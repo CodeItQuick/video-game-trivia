@@ -527,5 +527,203 @@ const seniorQuestions = [
         tags: ['Spec-Driven Workflow', 'Cost Trade-off'],
         explanation: 'A 2026 interview study found practitioners reported more reliable agent behavior together with higher planning and review costs. Spec-first work moves effort upstream rather than removing it. Fewer reviews is the opposite of what they reported.'
     },
+    {
+        setup: 'Task-specific mitigation guidance cut security findings by more than half across three frontier models in 2026.',
+        question: 'What caveat applies to the mitigation guidance results?',
+        a: 'Single model',
+        b: 'Outdated models',
+        c: 'Author-built methods',
+        e: 'Missing baselines',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Author-Built'],
+        explanation: 'The studies behind this claim used gpt-5, claude-4.5, gemini-2.5 and other recent models. Each method is author-built and measured against its own baselines. That is the caveat, not the number of models or a missing baseline.'
+    },
+    {
+        setup: 'A 2025 study varied prompt normativity levels on CWE-BENCH-PYTHON across several LLMs.',
+        question: 'Which prompt quality tracked insecure code as it fell?',
+        a: 'Prompt length',
+        b: 'Formal tone',
+        c: 'Goal clarity',
+        e: 'Code examples',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Normativity'],
+        explanation: 'The 2025 study found that as goal clarity, completeness and consistency fell, the likelihood of insecure code rose consistently. Length, tone and examples were not the measured qualities. A 2026 study with eight LLMs agrees.'
+    },
+    {
+        setup: 'A 2025 study found that model choice mattered most for code security. A teammate drops all security guidance as useless.',
+        question: 'What did that study find about the guidance itself?',
+        a: 'Raised vulnerabilities',
+        b: 'Zero effect',
+        c: 'Reduced vulnerabilities',
+        e: 'Cosmetic effect',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Guidance Value'],
+        explanation: 'The 2025 study of several commercial LLMs found that guidance still reduced vulnerabilities. The model had the largest effect, not the only effect. Dropping guidance throws away a real, smaller gain.'
+    },
+    {
+        setup: 'Your agent may ask only two questions before it codes a ticket. It has drafted five.',
+        question: 'Which question type earns the scarce question budget?',
+        a: 'Code-location questions',
+        b: 'Naming-style questions',
+        c: 'Behavior-changing questions',
+        e: 'Formatting questions',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Scarce Questions'],
+        explanation: 'Studies from 2025 and 2026 found that the questions worth asking are task-level ones whose answers change program behavior. Details the agent can recover from the codebase, such as locations, add little. Style questions do not change behavior.'
+    },
+    {
+        setup: 'You plan to raise a 7B code model\'s question budget from three to ten per task.',
+        question: 'What shape did accuracy against clarification rate take?',
+        a: 'Straight line',
+        b: 'U-shaped curve',
+        c: 'Log-shaped curve',
+        e: 'Flat line',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Accuracy Curve'],
+        explanation: 'On HumanEvalComm in 2026, a budget-constrained Qwen2.5-Coder-7B policy traced a log-shaped frontier. Early questions bought most of the accuracy, and later ones added little. More questions give diminishing returns.'
+    },
+    {
+        setup: 'Your clarification module ranks missing details before it asks simulated users. Task relevance is one property that mattered.',
+        question: 'Which other property decided which questions paid off?',
+        a: 'Question length',
+        b: 'Question order',
+        c: 'User answerability',
+        e: 'Model confidence',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'User Answerability'],
+        explanation: 'A 2026 study found that two properties decided which information was worth asking about. They were task relevance and what a user can realistically answer. Its 8B module matched GPT-5\'s resolution rate while asking 41 percent fewer questions.'
+    },
+    {
+        setup: 'Before coding starts, your agent\'s requirement summary misreads what the new feature must do.',
+        question: 'What did weak requirement understanding go with?',
+        a: 'Better final code',
+        b: 'Unchanged final code',
+        c: 'Weaker final code',
+        e: 'Faster final code',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Requirement Summary'],
+        explanation: 'On 2026 new-feature tasks, the quality of requirement understanding and of the plan was closely linked to final code performance. The link is correlational. A weak early step went with a weak result.'
+    },
+    {
+        setup: 'Your plan generator is unreliable, and about half of its plans for the agent are subpar.',
+        question: 'What does attaching every subpar plan risk?',
+        a: 'Small gain',
+        b: 'Neutral effect',
+        c: 'Net loss',
+        e: 'Large gain',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Plan Generator'],
+        explanation: 'A 2026 study of 21,120 SWE-agent runs found that a subpar plan hurt performance more than no plan at all. A standard plan helped. A weak plan generator can turn planning into a loss.'
+    },
+    {
+        setup: 'You copy a phased plan template tuned for one model onto a different model.',
+        question: 'Why can the copied plan template backfire?',
+        a: 'Token limits',
+        b: 'License terms',
+        c: 'Strategy mismatch',
+        e: 'Slower disks',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Plan Templates'],
+        explanation: 'Extra early phases lowered performance mainly when they did not match the model\'s own problem-solving strategy. The effect depends on the model, in this 2026 study of four LLMs. A template tuned for one model can mismatch another.'
+    },
+    {
+        setup: 'Generated tests strengthened a weak suite but barely stopped incomplete fixes. An oracle is the expected result a test checks.',
+        question: 'Why did generated tests miss the incomplete fixes?',
+        a: 'Too few tests',
+        b: 'Slow execution',
+        c: 'Absent oracle',
+        e: 'Wrong language',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Oracle Problem'],
+        explanation: 'A 2018 study ran UnsatGuided with the Nopol repair tool on 224 Defects4J bugs. Generated tests have no oracle for behavior that is missing. That oracle problem applies to any generated test, including an agent\'s.'
+    },
+    {
+        setup: 'A 2025 benchmark asked LLMs to generate verified code from 12,504 formal specifications in Dafny, Verus and Lean.',
+        question: 'What mostly decided verified-generation success there?',
+        a: 'Prose description',
+        b: 'Prompt tone',
+        c: 'Target language',
+        e: 'Task order',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Verification Language'],
+        explanation: 'The 2025 preprint found that success depended mostly on the language, 82 percent in Dafny, 44 percent in Verus and 27 percent in Lean. Adding a natural-language description did not significantly help. It is one benchmark.'
+    },
+    {
+        setup: 'Frontier agents got detailed specs, built applications, and wrote test suites for them.',
+        question: 'How did their verifying compare with their building?',
+        a: 'Verifies better',
+        b: 'Equally good',
+        c: 'Builds better',
+        e: 'Neither works',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Build Versus Verify'],
+        explanation: 'TestSuiteBench, 2026, found implementations that passed 82 percent of the reference tests. The agents\' own suites scored below 60 percent on mutation and missed input combinations. Agents can build software that they cannot verify.'
+    },
+    {
+        setup: 'You give ChatGPT-5 an analogous system\'s artifacts and a softgoal graph, a map of quality goals, with the interview transcript.',
+        question: 'What happened to the LLM\'s non-functional requirement F1?',
+        a: 'No change',
+        b: 'About halved',
+        c: 'Nearly doubled',
+        e: 'Over tenfold',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'NFR Coverage'],
+        explanation: 'In 2026, NFR F1 rose from 37 to 67 percent for ChatGPT-5 and from 33 to 62 percent for DeepSeek-V3. Claude Sonnet 4.6 reached full NFR recall. These were small case studies from one research group.'
+    },
+    {
+        setup: 'A 2026 pipeline rewrote 100 user stories and generated acceptance criteria for them in Spanish.',
+        question: 'How many generated acceptance criteria were correct?',
+        a: 'Almost none',
+        b: 'About a quarter',
+        c: 'Most of them',
+        e: 'Every one',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Acceptance Criteria'],
+        explanation: 'Expert review found 86.7 percent of the generated acceptance criteria correct. The same review judged 70 percent of rewrites better and 10 percent worse. The study was small, with 30 paired reviews.'
+    },
+    {
+        setup: 'Req2LTL with GPT-4o split aerospace requirements into parts before translating them into LTL, a temporal logic.',
+        question: 'How accurate was the split aerospace translation?',
+        a: 'About a tenth',
+        b: 'About half',
+        c: 'Nearly 90 percent',
+        e: 'All of them',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Decomposition'],
+        explanation: 'Req2LTL reached 88.4 percent semantic accuracy on aerospace requirements in 2025. A 2026 study across five safety-critical datasets also found that decomposition raised accuracy and cut validation. Each tool was compared with its own baselines.'
+    },
+    {
+        setup: 'You inherit a wiki of unverified, possibly wrong function docs. You can feed it to the agent or hold it back.',
+        question: 'Which wiki choice carries less risk for the agent?',
+        a: 'Feed it all',
+        b: 'Summarize it',
+        c: 'Withhold it',
+        e: 'Translate it',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Unverified Docs'],
+        explanation: 'A 2024 study found incorrect documentation greatly hindered code understanding, while missing documentation had no significant effect. Summaries and translations keep the errors. The study used understanding and completion tasks, not full agent runs.'
+    },
+    {
+        setup: 'Your agent writes code beside outdated comments, and the output looks plausible at review.',
+        question: 'Where will that agent\'s code most likely fail?',
+        a: 'Syntax errors',
+        b: 'Naming style',
+        c: 'Changed behavior',
+        e: 'Import order',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Plausible Failures'],
+        explanation: 'A 2026 study found outdated comments biased completions toward historical implementations. The output looked plausible overall but failed where the implementation had changed. Syntax and style were not where the damage showed.'
+    },
+    {
+        setup: 'Your drift checker asks an LLM whether code matches its docs, and you gate merges on its confidence score.',
+        question: 'How well did model confidence separate right from wrong verdicts?',
+        a: 'Very well',
+        b: 'Fairly well',
+        c: 'Near chance',
+        e: 'Without error',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Model Confidence'],
+        explanation: 'A 2026 study of seven LLMs and 22,339 responses found that confidence did not separate correct from incorrect judgments for six of the seven models. A confidence gate gives little signal.'
+    },
 ];
 exports.default = seniorQuestions;

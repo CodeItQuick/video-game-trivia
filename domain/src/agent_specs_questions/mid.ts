@@ -524,6 +524,204 @@ const midQuestions = [
         tags: ['Spec-Driven Workflow', 'Spec Checks'],
         explanation: 'A 2026 interview and repository study found that practitioners check the specification against the code mainly when a change is finished. They do not check it continuously. The evidence is qualitative.'
     },
+    {
+        setup: 'A 2026 study fed eight LLMs requirements with ambiguous security context or under-specified operational details.',
+        question: 'How much ambiguous-requirement output was vulnerable?',
+        a: 'About a tenth',
+        b: 'About a quarter',
+        c: 'Over half',
+        e: 'About a third',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'Ambiguous Requirements'],
+        explanation: 'Across 2,700 cases in 2026, every model averaged over 56 percent vulnerable output under these conditions. That is far above a tenth, a quarter or a third. Incomplete specifications make insecure code more likely.'
+    },
+    {
+        setup: 'Your team debates switching models or adding security guidance to every coding prompt.',
+        question: 'Which had the larger effect on code vulnerabilities?',
+        a: 'The security guidance',
+        b: 'Neither of them',
+        c: 'The model choice',
+        e: 'Both about equally',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'Model Choice'],
+        explanation: 'A 2025 study of several commercial LLMs found that the model had the largest effect on the security of generated code. Guidance still reduced vulnerabilities, but less. It is one study, so it supports the direction, not a size.'
+    },
+    {
+        setup: 'A 2026 case study gave a ReAct-style agent the architecture document as a first-class input.',
+        question: 'What happened to architectural conformance with the document?',
+        a: 'Clear drop',
+        b: 'Flat result',
+        c: 'Large gain',
+        e: 'Random swings',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'Conformance'],
+        explanation: 'The 2026 case study, with three experiments, found that the architecture document substantially improved the conformance of generated code. It is one study, and the model is not named in the abstract. No drop or flat result was reported.'
+    },
+    {
+        setup: 'Claude Code, Codex and OpenCode ran on real repository requests in 2026. Each failed run was traced to its failure point.',
+        question: 'How many runs failed at recovering implicit requirements?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Roughly a third',
+        e: 'Nearly all',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Failure Point'],
+        explanation: 'On 163 real repository tasks in 2026, recovering implicit requirements was the main point of failure, in 24.5 to 46.0 percent of runs. The average resolved rate was 31.5 percent. It is one benchmark.'
+    },
+    {
+        setup: 'Researchers sorted why failed code samples reasoned badly. External causes included unclear requirements, and internal causes were reasoning flaws.',
+        question: 'How common were external causes against internal ones?',
+        a: 'Far rarer',
+        b: 'Slightly rarer',
+        c: 'More common',
+        e: 'Never seen',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'External Causes'],
+        explanation: 'A 2025 study of 1,023 failed samples found that external factors, mainly unclear requirements and missing context, caused 53.60 percent of low-quality reasoning. Internal factors caused 40.10 percent. The models are not named in the abstract.'
+    },
+    {
+        setup: 'You raise a model\'s reasoning effort so it will spot ambiguous requirements before it codes.',
+        question: 'How much does extra reasoning effort help ambiguity spotting?',
+        a: 'Doubles it',
+        b: 'Large gain',
+        c: 'Marginal gain',
+        e: 'Full detection',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Reasoning Effort'],
+        explanation: 'On an interactive 2026 benchmark built from real programming tasks, six models gained only marginally in spotting ambiguity from more reasoning effort. Strong code generation did not carry over to clarification either. Clarification fell sharply as ambiguities per task rose.'
+    },
+    {
+        setup: 'Researchers scored each model\'s requirement summary and implementation plan before scoring its final feature code.',
+        question: 'What tracked final feature code performance closely?',
+        a: 'Response speed',
+        b: 'Comment count',
+        c: 'Plan quality',
+        e: 'Token count',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Intermediate Steps'],
+        explanation: 'On the 2026 NFEI benchmark, the quality of requirement understanding and of the plan was closely linked to final code performance. The link is correlational. Speed, comments and tokens were not the measured predictors.'
+    },
+    {
+        setup: 'A 2026 study of 21,120 SWE-agent runs gave agents a standard plan or no plan.',
+        question: 'How did the standard plan change issue resolution?',
+        a: 'Hurt it',
+        b: 'Left it unchanged',
+        c: 'Improved it',
+        e: 'Blocked it',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Standard Plan'],
+        explanation: 'A standard plan improved issue resolution across four models on SWE-bench Verified and Pro. A subpar plan in the same study hurt more than no plan. The value of a plan depends on its quality.'
+    },
+    {
+        setup: 'A 2026 study inserted extra task-relevant phases early in agent plans across four models.',
+        question: 'When did the extra early phases hurt most?',
+        a: 'Matched strategy',
+        b: 'Never at all',
+        c: 'Mismatched strategy',
+        e: 'Equally everywhere',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Phase Mismatch'],
+        explanation: 'Extra early phases can lower performance, mainly when they do not match the model\'s own problem-solving strategy. The effect depends on the model. The abstract gives the direction, not the size.'
+    },
+    {
+        setup: 'A 2024 system has the end user complete Gherkin scenarios, Given, When, Then acceptance criteria, before code generation.',
+        question: 'How did user satisfaction compare with the baselines?',
+        a: 'Lower',
+        b: 'Unchanged',
+        c: 'Higher',
+        e: 'Mixed',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'User Satisfaction'],
+        explanation: 'AgileGen, published in 2024, completed Gherkin scenarios with the end user. It scored 16.4 percent over the best existing method, and users rated it higher. It is one author-built system against baselines.'
+    },
+    {
+        setup: 'In a 2026 pilot, GPT-5 and Claude Sonnet 4.5 built Java APIs from Gherkin scenarios with embedded JSON.',
+        question: 'Besides logic failures, what did the generated APIs carry?',
+        a: 'Wrong language',
+        b: 'Missing endpoints',
+        c: 'Security flaws',
+        e: 'Clean code',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'API Security'],
+        explanation: 'The 2026 pilot also tested Gemini 2.5 Pro and Grok Code Fast 1. Agents implemented simple API scenarios but failed on complex business logic. The generated APIs carried security vulnerabilities and code-quality issues.'
+    },
+    {
+        setup: 'A teammate claims test-first adds nothing, since telling agents to write more tests did not help.',
+        question: 'What did an enforced test-first loop show on RepoEval?',
+        a: 'Worse results',
+        b: 'Equal results',
+        c: 'Better results',
+        e: 'Fewer tests',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'Enforced Test-First'],
+        explanation: 'TDD-Agent, 2026, made the model write executable tests before the code and refine both on execution feedback. It beat retrieval and agent baselines on RepoEval. An enforced test-first structure helps where an instruction to write more tests did not.'
+    },
+    {
+        setup: 'An expert panel reviewed LLM rewrites of user stories against the originals.',
+        question: 'What share of the story rewrites made things worse?',
+        a: 'None at all',
+        b: 'About half',
+        c: 'About a tenth',
+        e: 'Nearly all',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Rewrites'],
+        explanation: 'In a 2026 Spanish-language pipeline on 100 stories, experts judged 70 percent of rewrites better and 10 percent worse. Most rewrites help, but not all. The study was small.'
+    },
+    {
+        setup: 'A tool splits each requirement into small sub-specifications, and a person checks each part before formal translation.',
+        question: 'What happened to manual validation effort with the split?',
+        a: 'Much higher',
+        b: 'Unchanged',
+        c: 'Much lower',
+        e: 'Slightly higher',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Decomposition'],
+        explanation: 'Across five safety-critical datasets in 2026, splitting gave 1.57 times the accuracy with up to 10.83 times less manual validation. Small parts are easier to check. Each tool was compared with its own baselines.'
+    },
+    {
+        setup: 'Five 2026 LLMs wrote postconditions for 420 methods from real Python and Java projects.',
+        question: 'How did postcondition correctness compare with completeness?',
+        a: 'Complete, incorrect',
+        b: 'Both near perfect',
+        c: 'Correct, incomplete',
+        e: 'Both near zero',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Postconditions'],
+        explanation: 'The postconditions held on correct code more often than they rejected defective code. Correctness ran well ahead of completeness. The gap grew with repository dependencies and method complexity.'
+    },
+    {
+        setup: 'Two agents split one class and integrate worse than a single agent does.',
+        question: 'Besides coordination cost, what explains the remaining two-agent gap?',
+        a: 'Model size',
+        b: 'Token limits',
+        c: 'Uneven information',
+        e: 'Slow tools',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Agent Coordination'],
+        explanation: 'A 2026 study with Claude Sonnet and Haiku split the two-agent gap into coordination cost and information asymmetry. Each agent knew only part of what the other did. Model size and token limits were not the named causes.'
+    },
+    {
+        setup: 'Two agents build one class from a thin spec. A detector finds their clashes with 97 percent precision and reports them.',
+        question: 'What did those conflict reports add to accuracy?',
+        a: 'Large gain',
+        b: 'Full recovery',
+        c: 'Negligible gain',
+        e: 'Moderate gain',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Conflict Reports'],
+        explanation: 'In the 2026 study, conflict reports added no measurable benefit even though the detector reached 97 percent precision. Restoring the full specification is what recovered the single-agent ceiling of 89 percent.'
+    },
+    {
+        setup: 'A 2026 practice report compared how much teams used specifications with how well they followed architectural practices.',
+        question: 'What link did spec use show with architecture adherence?',
+        a: 'Zero link',
+        b: 'Negative link',
+        c: 'Positive link',
+        e: 'Perfect link',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Architecture Adherence'],
+        explanation: 'The 2026 practice report found a correlation of r=0.61 between specification use and adherence to architectural practices. That is a clear positive link, not a perfect one. Causality is unclear.'
+    },
 ];
 
 export default midQuestions;

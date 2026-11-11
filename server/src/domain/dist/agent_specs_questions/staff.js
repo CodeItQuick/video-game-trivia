@@ -528,5 +528,203 @@ const staffQuestions = [
         tags: ['Spec-Driven Workflow', 'Evidence Type'],
         explanation: 'The decay finding comes from a 2026 interview and repository study, and it is qualitative. The authors state the mechanism as something that may happen. No trial or benchmark measured it.'
     },
+    {
+        setup: 'A 2026 benchmark of 2,700 cases tested eight LLMs under ambiguous requirements and security-functionality conflicts.',
+        question: 'How many of the eight models averaged over half vulnerable?',
+        a: 'None of them',
+        b: 'One model',
+        c: 'All eight',
+        e: 'Half of them',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'Model Spread'],
+        explanation: 'Under ambiguous requirements, under-specified context or a security-functionality conflict, every model averaged over 56 percent vulnerable output. No model escaped the effect of an incomplete specification. Security-aware prompting improved results by up to 45 percent.'
+    },
+    {
+        setup: 'A 2025 study ranks model choice above security guidance for code security. Leadership wants a precise size.',
+        question: 'What can the model-choice security finding support?',
+        a: 'Exact percentage',
+        b: 'Universal law',
+        c: 'Direction only',
+        e: 'Nothing at all',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'Effect Size'],
+        explanation: 'The claim rests on one 2025 study of several commercial LLMs. It supports the direction, that model choice matters more than guidance, but not a size. A 2026 study agrees that the effect of security prompting varied by model.'
+    },
+    {
+        setup: 'Leadership funds writing fuller class-level specs to fix agent failures on real class tasks.',
+        question: 'Which investment did the class-task evidence favor instead?',
+        a: 'Longer specs',
+        b: 'Stricter tone',
+        c: 'Retrieved patterns',
+        e: 'Prose rewrites',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'Class Tasks'],
+        explanation: 'A 2025 preprint found that a more complete specification gave only 1 to 3 percent on real class-level tasks. Retrieved implementation patterns gave 4 to 7 percent. More specification is the weaker investment of the two.'
+    },
+    {
+        setup: 'Four studies back diminishing returns from more clarifying questions. They span code, tool calling, tau-Bench and NLP tasks.',
+        question: 'How many of the four studies tested code generation?',
+        a: 'All four',
+        b: 'Three',
+        c: 'One',
+        e: 'None',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Evidence Scope'],
+        explanation: 'Only the 2026 HumanEvalComm study with Qwen2.5-Coder-7B is on code. The others covered tool-calling agents, tau-Bench and NLP tasks. The pattern is consistent, but the code evidence rests on one small model.'
+    },
+    {
+        setup: 'Your org will route real repository requests to coding agents. A 2026 benchmark traced where such runs fail.',
+        question: 'Which org investment targets the main failure point?',
+        a: 'Faster CI',
+        b: 'Larger models',
+        c: 'Requirement capture',
+        e: 'Code search',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Rollout Investment'],
+        explanation: 'On 163 real repository tasks, recovering implicit requirements was the main point of failure, in 24.5 to 46.0 percent of runs across six backends. Capturing those requirements before the run targets that loss. It is one benchmark.'
+    },
+    {
+        setup: 'A 2026 study across three benchmarks found defect type predicted robustness better than model capacity.',
+        question: 'What does the defect-type abstract leave out?',
+        a: 'The benchmarks',
+        b: 'The defect types',
+        c: 'The model names',
+        e: 'The main finding',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Abstract Gaps'],
+        explanation: 'The 2026 abstract does not name the models it tested for robustness. That limits how far the capacity comparison can be checked. A 2025 study that did vary size found that larger models resisted flaws better.'
+    },
+    {
+        setup: 'A director reads the NFEI finding as proof that better plans cause better feature code.',
+        question: 'What kind of evidence is the NFEI plan link?',
+        a: 'Randomized trial',
+        b: 'Causal proof',
+        c: 'Correlational study',
+        e: 'Pooled meta-analysis',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Causal Reading'],
+        explanation: 'The 2026 NFEI study reports that plan quality was closely linked to final code performance, without a coefficient in the abstract. It is one correlational study. It does not show that improving a plan causes better code.'
+    },
+    {
+        setup: 'Your org wants plan review gates on all agent runs, citing the subpar-plan finding from 2026.',
+        question: 'What limits the subpar-plan finding\'s reach?',
+        a: 'Tiny sample',
+        b: 'Missing baseline',
+        c: 'Single scaffold',
+        e: 'Human raters',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Review Gates'],
+        explanation: 'The finding comes from 21,120 SWE-agent trajectories with four LLMs, so the sample is large. It had a no-plan baseline. It is one large study on one scaffold, so other harnesses are untested.'
+    },
+    {
+        setup: 'A vendor deck quotes an exact performance loss per extra early phase from the 2026 plan study.',
+        question: 'What does that plan study\'s abstract report?',
+        a: 'Exact sizes',
+        b: 'Null effect',
+        c: 'Direction only',
+        e: 'Gains only',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Vendor Claims'],
+        explanation: 'The 2026 study states that extra early phases can lower performance, mainly with a strategy mismatch. The abstract gives the direction, not the size. A precise loss per phase is not in that evidence.'
+    },
+    {
+        setup: 'Your org will auto-generate tests to harden weak acceptance suites before agent repair runs.',
+        question: 'What must people still supply against incomplete fixes?',
+        a: 'More generated tests',
+        b: 'Faster test runners',
+        c: 'Expected missing behavior',
+        e: 'Stricter code formatting',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Human Oracle'],
+        explanation: 'A 2018 study with the Nopol repair tool on 224 Defects4J bugs found that generated tests barely helped against incomplete fixes. Generated tests have no oracle for missing behavior. That oracle problem applies to any generated test, so the expected behavior must come from people.'
+    },
+    {
+        setup: 'A 2025 benchmark found that prose descriptions did not significantly help verified code generation from formal specifications.',
+        question: 'Which status limits that prose finding?',
+        a: 'Tiny sample',
+        b: 'Single language',
+        c: 'Preprint status',
+        e: 'Wide replication',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Preprint Status'],
+        explanation: 'The 2025 preprint covered 12,504 formal specifications in Dafny, Verus/Rust and Lean. It is one benchmark and a preprint, with models not named. The sample was large and spanned three languages.'
+    },
+    {
+        setup: 'Your org runs both small local models and large hosted ones. Writing class-level preconditions and postconditions costs effort.',
+        question: 'Where will explicit contracts pay off most?',
+        a: 'Large hosted models',
+        b: 'Neither model',
+        c: 'Small local models',
+        e: 'Equally both',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Model Size'],
+        explanation: 'A 2025 study of six LLMs on one medium-complexity system found that explicit preconditions and postconditions significantly raised pass rates. Smaller models gained the most, and Python gained more than C++. The abstract gives no effect size.'
+    },
+    {
+        setup: 'Stakeholders rated LLM rewrites of their own requirement statements higher on intent and readability.',
+        question: 'What weakens the stakeholder rewrite ratings?',
+        a: 'Blind raters',
+        b: 'Huge sample',
+        c: 'Self rating',
+        e: 'Many models',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Rating Validity'],
+        explanation: 'The 2026 study had 26 participants rate rewrites of their own 130 statements. Self-rating is weaker than independent review, and the model was not named. Expert review elsewhere found 10 percent of rewrites made stories worse.'
+    },
+    {
+        setup: 'Three decomposition tools each report gains in formalizing requirements. Two of the three papers share an author.',
+        question: 'What limits comparing the decomposition tools?',
+        a: 'Shared benchmark',
+        b: 'Huge datasets',
+        c: 'Own baselines',
+        e: 'Field deployment',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Tool Comparison'],
+        explanation: 'Each tool was compared with its own baselines, on different datasets from 2024 to 2026. Two of the three share an author. The direction agrees, but the sizes of the gains are not comparable.'
+    },
+    {
+        setup: 'Your organization needs in-house translation of requirements into CTL and ATL, two temporal logics.',
+        question: 'Which CTL translation approach does the evidence favor?',
+        a: 'Few-shot prompting',
+        b: 'Bigger general model',
+        c: 'Small fine-tuned model',
+        e: 'Longer examples',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Fine-tuning'],
+        explanation: 'Fine-tuned T5 beat few-shot GPT-3.5 on CTL in 2024, and fine-tuned Mistral beat few-shot GPT-4 in 2026. Fine-tuned 3B to 7B models nearly matched the best proprietary model on ATL. Tuning matched or beat size plus examples.'
+    },
+    {
+        setup: 'Finance wants every agent spec routed to a cheaper mid-tier model to cut token spend.',
+        question: 'What drove the mid-tier models\' extra token use?',
+        a: 'Long prompts',
+        b: 'Slow networks',
+        c: 'Debug loops',
+        e: 'Large specs',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Routing Policy'],
+        explanation: 'A 2026 study of six models found mid-tier models consumed more tokens than frontier models when they entered compile-and-debug loops. They also gave worse output. The spec was the same, so its size was not the cause.'
+    },
+    {
+        setup: 'A 2026 practice report found about twice as many documentation commits as feature commits in spec-driven projects.',
+        question: 'What limits generalizing that documentation commit ratio?',
+        a: 'Synthetic tasks',
+        b: 'Survey answers',
+        c: 'Single author',
+        e: 'Old models',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Single Author'],
+        explanation: 'The practice report covered 214 commits and 77 agent conversations, all from one author\'s projects. The work was real and recent, and the ratio came from commits, not surveys. One author\'s habits can drive the ratio.'
+    },
+    {
+        setup: 'Your org wants to cut human review time in spec-driven work. A 2026 practice report studied where errors start.',
+        question: 'Where did it recommend concentrating human review?',
+        a: 'Final merge',
+        b: 'Production logs',
+        c: 'Early planning',
+        e: 'Code formatting',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Review Placement'],
+        explanation: 'A 2026 industry practice report found that upstream errors in research and planning compound across later phases. It recommends front-loaded human review. This is practitioner experience without metrics, and it agrees with studies where experts kept control of design.'
+    },
 ];
 exports.default = staffQuestions;

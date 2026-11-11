@@ -65,7 +65,9 @@ describe('the floor under each Agent Specs & Planning category', () => {
     // it to 18, the size of Spec Content & Structure and Spec-Driven Workflow
     // after round 1. QUIZ-483 raised it to 30, the size of the same two lines
     // after round 2.
-    const QUESTIONS_PER_CATEGORY = 30;
+    // QUIZ-484 raised it to 42, the size of the same two lines after
+    // round 3.
+    const QUESTIONS_PER_CATEGORY = 42;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

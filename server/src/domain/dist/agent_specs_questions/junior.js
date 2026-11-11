@@ -527,5 +527,203 @@ const juniorQuestions = [
         tags: ['Spec-Driven Workflow', 'Spec Authorship'],
         explanation: 'A 2026 census of public GitHub repositories found that spec files are more often drafted by an AI tool and then curated than written by hand. The census covered public repositories only.'
     },
+    {
+        setup: 'Your quick prompt for a file upload endpoint leaves out who may upload and which file types are allowed.',
+        question: 'What does the vague upload prompt do to security?',
+        a: 'Same risk',
+        b: 'Lower risk',
+        c: 'Higher risk',
+        e: 'Slower code',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Vague Prompt'],
+        explanation: 'A 2025 study found that as the clarity, completeness and consistency of a prompt fell, insecure code became consistently more likely. A 2026 study with eight LLMs agrees. Missing context in the task raises the risk. It is not neutral.'
+    },
+    {
+        setup: 'A teammate wants to double the detail in your class-level spec to raise agent correctness on real code.',
+        question: 'How much did fuller class specs raise correctness?',
+        a: 'About double',
+        b: 'About 30 percent',
+        c: 'Under 5 percent',
+        e: 'Over half',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Spec Completeness'],
+        explanation: 'A 2025 preprint on real class-level tasks found that a more complete specification gave only 1 to 3 percent. Retrieved implementation patterns gave 4 to 7 percent. More specification detail is not the large lever the teammate expects.'
+    },
+    {
+        setup: 'Your real request to the agent is one line, while the benchmark issue for the same bug lists every field.',
+        question: 'How did one-line requests change resolution rates?',
+        a: 'Raised them',
+        b: 'Left them flat',
+        c: 'Lowered them',
+        e: 'Zeroed them',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Short Requests'],
+        explanation: 'A 2026 study with seven LLMs found that realistic short requests cut resolution by about 6 points on average against curated issues. Resolution fell, but it did not drop to zero. The missing desired behavior and motivation carried most of the loss.'
+    },
+    {
+        setup: 'Your generated code failed, and its reasoning trace looks muddled. The requirement left two edge cases unstated.',
+        question: 'What most likely caused the muddled reasoning?',
+        a: 'Weak model',
+        b: 'Low temperature',
+        c: 'Unclear requirement',
+        e: 'Random sampling',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Reasoning Failures'],
+        explanation: 'A 2025 study of over a thousand failed code samples traced most low-quality reasoning to external factors, mainly unclear requirements and missing context. Internal reasoning flaws caused a smaller share. Sampling settings were not the main cause.'
+    },
+    {
+        setup: 'You hand an agent a real repository request. The request leaves several expected behaviors unstated.',
+        question: 'Where do agent runs on such requests most often fail?',
+        a: 'Build setup',
+        b: 'Code syntax',
+        c: 'Implicit requirements',
+        e: 'Test running',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Implicit Requirements'],
+        explanation: 'A 2026 benchmark ran Claude Code, Codex and OpenCode on 163 real repository requests. Recovering requirements that the request left implicit was the main point of failure, in 24.5 to 46.0 percent of runs. It is one benchmark.'
+    },
+    {
+        setup: 'To keep runs fast, you tell your agent to ask questions only as a last resort.',
+        question: 'What does the agent then do on ambiguous tasks?',
+        a: 'Asks anyway',
+        b: 'Stops early',
+        c: 'Defaults silently',
+        e: 'Flags the gap',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Last Resort'],
+        explanation: 'Studies in 2026 found that agents cannot reliably judge when to ask. Conservative instructions made them silently pick a default on ambiguous tasks, and permissive ones made them over-ask on clear tasks. Neither wording fixed the judgment.'
+    },
+    {
+        setup: 'Seven models built new features from only a feature description and the repository, in a 2026 benchmark.',
+        question: 'What was their average feature test pass rate?',
+        a: 'About 90 percent',
+        b: 'About 60 percent',
+        c: 'About 30 percent',
+        e: 'Under 5 percent',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Feature Pass Rate'],
+        explanation: 'On the 2026 NFEI benchmark of real feature tasks, the average test pass rate was only 29.84 percent. The quality of requirement understanding and of the plan was closely linked to the final result.'
+    },
+    {
+        setup: 'A teammate says any rough plan beats none. Your only plan for the agent has several wrong steps.',
+        question: 'What do you do with the flawed plan?',
+        a: 'Send it anyway',
+        b: 'Expand the plan',
+        c: 'Withhold the plan',
+        e: 'Send it twice',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Flawed Plans'],
+        explanation: 'Across 21,120 SWE-agent runs in 2026, a standard plan improved issue resolution. A subpar plan hurt performance more than no plan at all. The belief that any plan helps is not what this study found.'
+    },
+    {
+        setup: 'A teammate adds five extra analysis phases to the start of every agent plan.',
+        question: 'What can the extra early phases do?',
+        a: 'Guarantee success',
+        b: 'Remove errors',
+        c: 'Lower performance',
+        e: 'Cut costs',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Extra Phases'],
+        explanation: 'A 2026 study of SWE-agent runs found that extra task-relevant phases inserted early in the plan can lower performance. The drop was mainly where the phases did not match the model\'s own strategy. More steps are not automatically better.'
+    },
+    {
+        setup: 'You and the end user write acceptance criteria as Given, When, Then scenarios before generation.',
+        question: 'How did the generated software compare with question-asking agents?',
+        a: 'Clearly worse',
+        b: 'Equally good',
+        c: 'Clearly better',
+        e: 'Slightly worse',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'User Scenarios'],
+        explanation: 'AgileGen, a 2024 system, completed Gherkin scenarios with the end user before generating code. It beat agents that question the user, and the best existing method by 16.4 percent, with higher user satisfaction. It is one author-built system.'
+    },
+    {
+        setup: 'You give a coding agent Gherkin scenarios, Given, When, Then steps with embedded JSON, for a Java API.',
+        question: 'Which API scenarios did the agents implement?',
+        a: 'All of them',
+        b: 'None of them',
+        c: 'Most simple ones',
+        e: 'Most complex ones',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'API Scenarios'],
+        explanation: 'A 2026 pilot gave GPT-5, Claude Sonnet 4.5, Gemini 2.5 Pro and Grok Code Fast 1 Gherkin scenarios for Java APIs. They implemented simple scenarios but failed on complex business logic. The generated APIs also carried security vulnerabilities.'
+    },
+    {
+        setup: 'Your agent writes executable tests before the code, then refines code and tests together on run results.',
+        question: 'How did this test-first loop compare with reasoning-only prompting?',
+        a: 'Scored lower',
+        b: 'Scored equal',
+        c: 'Scored higher',
+        e: 'Never finished',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Test-First Loop'],
+        explanation: 'TDD-Agent, a 2026 method, made the model write executable tests first and then refine code and tests together on execution feedback. It beat reasoning-only prompting on LiveCodeBench. The abstract gives the direction, not the size.'
+    },
+    {
+        setup: 'You draft follow-up questions for a stakeholder interview, and GPT-4o drafts its own set.',
+        question: 'How did GPT-4o follow-up questions compare with human ones?',
+        a: 'Much worse',
+        b: 'Slightly worse',
+        c: 'Equally good',
+        e: 'Off topic',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Follow-up Questions'],
+        explanation: 'Two 2025 experiments rated GPT-4o follow-up questions no worse than human-written ones on clarity, relevance and informativeness. Guided by known interviewer mistakes, they did better. This is one study of one model.'
+    },
+    {
+        setup: 'An LLM rewrites twenty of your requirement statements to make them clearer.',
+        question: 'What is your next step with the rewrites?',
+        a: 'Keep them all',
+        b: 'Drop them all',
+        c: 'Check each one',
+        e: 'Rewrite them twice',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Rewrites'],
+        explanation: 'In 2026 studies, most LLM rewrites improved the requirement. In one expert review, 70 percent improved the story and 10 percent made it worse. Each rewrite needs a check, since some get worse.'
+    },
+    {
+        setup: 'A teammate trusts an LLM to turn plain requirements straight into TLA+, a formal specification language for systems.',
+        question: 'How often were such TLA+ specifications semantically correct?',
+        a: 'Almost always',
+        b: 'About half',
+        c: 'Under a tenth',
+        e: 'About a third',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Formalization'],
+        explanation: 'Across 30 LLMs in 2026, at most 8.6 percent of natural-language-to-TLA+ specifications were semantically correct. Direct translation into a formal language is unreliable. Simpler logics such as LTL fared better in a smaller study.'
+    },
+    {
+        setup: 'You finish a spec for an agent task and plan to delete it once the code merges.',
+        question: 'How do experienced developers treat such agent specs?',
+        a: 'Throwaway notes',
+        b: 'Chat history',
+        c: 'Versioned artifacts',
+        e: 'Private drafts',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Spec Versioning'],
+        explanation: 'Interviews and surveys across 12 organizations in 2026 found that experienced developers treat specifications as artifacts. They test and version them alongside the code. Deleting the spec after merge throws that record away.'
+    },
+    {
+        setup: 'You think editing an existing agent spec is easier for the pipeline than writing the first one.',
+        question: 'How did edited specs compare with first versions?',
+        a: 'Far better',
+        b: 'Equally good',
+        c: 'Clearly worse',
+        e: 'Slightly better',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Spec Changes'],
+        explanation: 'A 2026 study compiled agents from behavioral specifications. First versions succeeded 92 percent of the time and evolved versions 58 percent. Changing a specification was harder for the pipeline than writing the first one.'
+    },
+    {
+        setup: 'You need a one-line fix in a legacy module. A teammate insists on a full spec first, as for new features.',
+        question: 'How do practitioners usually handle such small legacy changes?',
+        a: 'Write full spec',
+        b: 'Write formal proof',
+        c: 'Skip the spec',
+        e: 'Write two specs',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Small Changes'],
+        explanation: 'A 2026 interview and repository study found that practitioners apply spec-driven development selectively, mainly to new features. A 2026 practice report with a legacy case recommends starting with new features. A one-line legacy fix is not where they spend a spec.'
+    },
 ];
 exports.default = juniorQuestions;

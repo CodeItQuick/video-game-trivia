@@ -23007,8 +23007,27 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-484 · Grow the Agent Specs & Planning bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-483
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 256. The
+citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 256. 5 of the 72 record a folklore
+distractor. The floor ratchets to 42. Domain 643 and server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 9 | 13 | 9 | 11 | 42 |
+| Gaps & Clarification | 13 | 10 | 9 | 11 | 43 |
+| Plans & Decomposition | 11 | 10 | 12 | 10 | 43 |
+| Acceptance Criteria & Tests | 11 | 12 | 11 | 9 | 43 |
+| Drafting & Reviewing Specs | 10 | 10 | 11 | 12 | 43 |
+| Spec-Driven Workflow | 10 | 9 | 12 | 11 | 42 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-481 apply, less the
@@ -26026,7 +26045,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
-| QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-487 | Two AI ledgers grade the same long-context and retrieval findings                                                             | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
