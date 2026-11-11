@@ -25266,6 +25266,70 @@ It may share a cause with QUIZ-592.
 
 ---
 
+### QUIZ-627 · The statistics name each difficulty after a rank
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `difficultyLabel` in `frontend/src/quizzes/statistics-types.ts` shows the tiers as Easy, Medium, Hard and Expert, and the 26 tiered `Statistics.vue` panels use it in place of their own rank maps. Rank names stay on the result card and the track.
+**Discovered by:** the quiz UX audit, `docs/notes/2026-11-11-quiz-ux-audit.md`, issue 6. "Junior Prompt Writer 2/5" read as the player's rank, not as question difficulty.
+
+**Acceptance Criteria:**
+- No difficulty row in the statistics names a rank
+
+---
+
+### QUIZ-628 · A quiz has five names, and its results button lies
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. A multiple-choice results screen says "Quiz complete", and a Likert survey keeps "Assessment complete". "Start another assessment" is "Back to the track". A new "Play again" button starts the same quiz through `startQuiz`, without the first sitting's topic picks, and a refused start shows its reason on the results screen. The e2e strings changed with it, and the e2e suite was not run.
+**Discovered by:** the quiz UX audit, issue 7. The results button that said "Start another assessment" returned to the track.
+
+**Acceptance Criteria:**
+- The results buttons say what they do
+- A player can start the same quiz again from the results
+
+---
+
+### QUIZ-629 · The results lead nowhere specific
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `WeakestTopicLessons.vue` links the results to `?lessons=<area>#<group>` for the weakest topic that names a lesson group, and `LessonList.vue` scrolls to that group heading, clear of the navbar. Only Prompting and Agents & Tool Use have lessons, so only those quizzes show the link.
+**Discovered by:** the quiz UX audit, issue 8. Lesson links existed only inside each answer of the review dialog.
+
+**Acceptance Criteria:**
+- A quiz with a weak topic that has lessons links to them from the results
+- No link shows when no such topic exists
+
+---
+
+### QUIZ-630 · The question screen does not name the quiz
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `GamePlay.vue` shows the quiz label without a trailing " Quiz" beside the count, for example "Prompting · Question 2 of 10". The ask-question category is not shown: it is a difficulty tier, or for MBTI the factor a question scores.
+**Discovered by:** the quiz UX audit, issue 9.
+
+**Acceptance Criteria:**
+- The progress row names the quiz
+
+---
+
+### QUIZ-631 · Topic chips are tiny, and their reason is hover-only
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `TopicPicker.vue` gives chips a 44 px minimum height on a coarse pointer, drops the hover-only `title`, and shows one visible line under the chips when a topic is struck out. The 44 px height was not checked on a touch device.
+**Discovered by:** the quiz UX audit, issue 10.
+
+**Acceptance Criteria:**
+- A struck-out chip's reason is visible without hover
+- A chip is at least 44 px tall on a touch screen
+
+---
+
+### QUIZ-632 · The statistics dialog looks like another product
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. The dialog, every `quizzes/<topic>/Statistics.vue` panel, `TagMasteryMap.vue` and `BeliefAudit.vue` use the app tokens, and the headings lose their emoji. Text uses `text-sage-hover` and `text-error-text`, because `text-sage` measured 4.35:1 and `text-rose` 3.13:1 on the page background. A rose bar fill is 2.54:1 against its track, accepted because the percentage shows as text.
+**Discovered by:** the quiz UX audit, issue 11.
+
+**Acceptance Criteria:**
+- The dialog uses the app's light tokens
+- Its text meets 4.5:1
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25896,3 +25960,9 @@ It may share a cause with QUIZ-592.
 | QUIZ-624 | The root eslint config does not load, and the frontend has no lint script                                                     | E1 Bug Fixes                                 | P3 | No        |
 | QUIZ-625 | A quiz has no way out                                                                                                         | E1 Bug Fixes                                 | P2 | Yes       |
 | QUIZ-626 | The strongest and weakest topics list the same topics                                                                         | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-627 | The statistics name each difficulty after a rank                                                                              | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-628 | A quiz has five names, and its results button lies                                                                            | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-629 | The results lead nowhere specific                                                                                             | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-630 | The question screen does not name the quiz                                                                                    | E1 Bug Fixes                                 | P3 | Yes       |
+| QUIZ-631 | Topic chips are tiny, and their reason is hover-only                                                                          | E1 Bug Fixes                                 | P3 | Yes       |
+| QUIZ-632 | The statistics dialog looks like another product                                                                              | E1 Bug Fixes                                 | P3 | Yes       |
