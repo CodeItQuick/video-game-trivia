@@ -10,7 +10,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  gameOver: [finalMMR: number];
+  gameOver: [finalMMR: number, correctAnswers: number];
 }>();
 
 const quizDefinition = quizDefinitionFor(props.questionerType);
@@ -57,7 +57,7 @@ const answerQuestion = async (answerIdx: number) => {
     console.log(answerQuestionResponse);
 
     if (answerQuestionResponse?.gameOver) {
-      emit('gameOver', answerQuestionResponse?.currentPlayerMMR || 0);
+      emit('gameOver', answerQuestionResponse?.currentPlayerMMR || 0, answerQuestionResponse?.currentPlayerCoins || 0);
       return;
     }
 

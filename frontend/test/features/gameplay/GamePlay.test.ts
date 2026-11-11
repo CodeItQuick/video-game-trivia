@@ -356,12 +356,12 @@ describe('GamePlay – gameOver event', () => {
 
   it('emits gameOver when the backend signals the game is over', async () => {
     const wrapper = await mountAndAnswerWithGameOver();
-    expect(wrapper.emitted('gameOver')).toEqual([[3500]]);
+    expect(wrapper.emitted('gameOver')).toEqual([[3500, 1]]);
   });
 
-  it('emits gameOver carrying the MMR alone, since there is no name', async () => {
+  it('emits gameOver carrying the MMR and the right answers, since there is no name', async () => {
     const wrapper = await mountAndAnswerWithGameOver({ currentPlayerMMR: 3500 });
-    expect(wrapper.emitted('gameOver')![0]).toEqual([3500]);
+    expect(wrapper.emitted('gameOver')![0]).toEqual([3500, 1]);
   });
 
   it('emits gameOver with the final MMR from the backend', async () => {

@@ -46,6 +46,7 @@ const currentPage = ref<'quiz' | 'user-profile' | HomePage>(homePage);
 const gameInstance = ref(false);
 const gameOver = ref(false);
 const finalMMR = ref(0);
+const correctAnswers = ref(0);
 const sessionId = ref<string>('');
 const questionerType = ref<string>(quizRegistry[0]?.id || '');
 
@@ -69,9 +70,10 @@ const onGameCreated = (
   notice.value = newNotice ?? null;
 };
 
-const onGameOver = (mmr: number) => {
+const onGameOver = (mmr: number, correct: number) => {
   gameOver.value = true;
   finalMMR.value = mmr;
+  correctAnswers.value = correct;
 };
 
 const onRestart = () => {
@@ -145,6 +147,7 @@ const handleBackToGame = () => {
           <GameOver
             v-if="gameInstance && gameOver"
             :final-mmr="finalMMR"
+            :correct-answers="correctAnswers"
             :session-id="sessionId"
             :host-address="props.hostAddress"
             :questioner-type="questionerType"

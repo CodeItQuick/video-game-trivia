@@ -45,7 +45,7 @@ vi.mock('../../src/features/gameplay/GamePlay.vue', () => ({
 vi.mock('../../src/features/game-over/GameOver.vue', () => ({
   default: {
     name: 'GameOver',
-    props: ['finalMmr', 'sessionId', 'hostAddress', 'questionerType'],
+    props: ['finalMmr', 'correctAnswers', 'sessionId', 'hostAddress', 'questionerType'],
     emits: ['restart'],
     template: '<div data-testid="game-over" />',
   },
@@ -88,7 +88,7 @@ const startSitting = async (
 
 const playToGameOver = async (wrapper: ReturnType<typeof mountMain>) => {
   await startSitting(wrapper);
-  await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 3500);
+  await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 3500, 7);
   await flushPromises();
 };
 
@@ -210,6 +210,13 @@ describe('GamePage - game over transitions to GameOver', () => {
     await playToGameOver(wrapper);
 
     expect(wrapper.findComponent({ name: 'GameOver' }).props('finalMmr')).toBe(3500);
+  });
+
+  it('passes the right answers to GameOver as correctAnswers', async () => {
+    const wrapper = mountMain();
+    await playToGameOver(wrapper);
+
+    expect(wrapper.findComponent({ name: 'GameOver' }).props('correctAnswers')).toBe(7);
   });
 
   it('passes the sessionId through to GameOver', async () => {

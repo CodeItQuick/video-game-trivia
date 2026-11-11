@@ -6,6 +6,7 @@ import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
   finalMmr: number;
+  correctAnswers: number;
   sessionId: string;
   hostAddress: string;
   questionerType: string;
@@ -28,6 +29,12 @@ const requestNewInstance = () => {
 <template>
   <div class="p-4 text-center">
     <h1 class="text-3xl font-bold mb-4 font-heading enter-step enter-step--1">Assessment complete</h1>
+    <!-- The plain result comes first. A Likert quiz has no right answer. -->
+    <p
+      v-if="quizDefinition.answerStyle === 'multiple-choice'"
+      id="right-answers"
+      class="text-2xl font-semibold tabular-nums enter-step enter-step--1"
+    >{{ correctAnswers }} of {{ quizDefinition.totalQuestions }} right</p>
 
     <component
       class="enter-step enter-step--2"
