@@ -17,10 +17,10 @@ defineProps<{
 </script>
 
 <template>
-  <section id="belief-audit" class="bg-white/5 rounded-lg p-5">
-    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🔍 Your Belief Audit</h3>
+  <section id="belief-audit" class="bg-bg rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">Your Belief Audit</h3>
 
-    <p v-if="entries.length === 0" id="belief-audit-clean" class="m-0 text-[0.95rem] text-[#a0aec0]">
+    <p v-if="entries.length === 0" id="belief-audit-clean" class="m-0 text-[0.95rem] text-text-secondary">
       None of the answers you got wrong were the folklore ones. Whatever you missed here, you
       missed it on the evidence rather than on the myth.
     </p>
@@ -29,15 +29,15 @@ defineProps<{
       <div
         v-for="entry in entries"
         :key="entry.question + entry.folklore"
-        class="border-l-2 border-[#f6ad55] pl-4"
+        class="border-l-2 border-amber pl-4"
       >
-        <p class="m-0 text-[0.8rem] text-[#a0aec0]">{{ entry.question }}</p>
-        <p class="mt-1 mb-0 text-[0.95rem] text-[#f6ad55]">{{ entry.folklore }}</p>
-        <p v-if="entry.measuredInstead" class="mt-1 mb-0 text-[0.9rem] text-[#68d391]">
+        <p class="m-0 text-[0.8rem] text-text-secondary">{{ entry.question }}</p>
+        <p class="mt-1 mb-0 text-[0.95rem] text-amber">{{ entry.folklore }}</p>
+        <p v-if="entry.measuredInstead" class="mt-1 mb-0 text-[0.9rem] text-sage-hover">
           What was measured: {{ entry.measuredInstead }}
         </p>
         <ul v-if="entry.sources.length" class="mt-2 mb-0 pl-4 list-disc">
-          <li v-for="source in entry.sources" :key="source.n" class="text-[0.8rem] text-[#a0aec0]">
+          <li v-for="source in entry.sources" :key="source.n" class="text-[0.8rem] text-text-secondary">
             <a :href="source.url" target="_blank" rel="noopener" class="underline">{{ source.title }}</a>
             <span v-if="source.year"> ({{ source.year }})</span>
           </li>

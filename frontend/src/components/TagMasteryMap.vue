@@ -20,9 +20,9 @@ const untouched = computed(() => props.mastery.filter(tag => tag.untouched).leng
 </script>
 
 <template>
-  <section v-if="mastery.length > 0" id="tag-mastery-map" class="bg-white/5 rounded-lg p-5">
-    <h3 class="mt-0 mb-2 text-white text-[1.3rem]">🗺️ Your Mastery Map</h3>
-    <p id="mastery-gap-count" class="mt-0 mb-4 text-[0.85rem] text-[#a0aec0]">
+  <section v-if="mastery.length > 0" id="tag-mastery-map" class="bg-bg rounded-lg p-5">
+    <h3 class="mt-0 mb-2 text-text-primary font-heading text-[1.3rem]">Your Mastery Map</h3>
+    <p id="mastery-gap-count" class="mt-0 mb-4 text-[0.85rem] text-text-secondary">
       {{ untouched }} of {{ mastery.length }} topics not asked yet.
     </p>
 
@@ -33,12 +33,12 @@ const untouched = computed(() => props.mastery.filter(tag => tag.untouched).leng
         :id="`mastery-chip-${tag.tag}`"
         class="flex items-center gap-[0.4rem] px-3 py-[0.3rem] rounded-full text-[0.8rem] font-medium"
         :class="tag.untouched
-          ? 'border border-dashed border-[#a0aec0] text-[#a0aec0]'
-          : 'bg-[rgba(99,179,237,0.2)] text-[#63b3ed]'"
+          ? 'border border-dashed border-border-control text-text-secondary'
+          : 'bg-surface border border-border-control text-text-primary'"
       >
         <span :id="`mastery-name-${tag.tag}`">{{ tag.tag }}</span>
-        <span v-if="tag.untouched" class="opacity-75">not asked yet</span>
-        <span v-else class="opacity-75">{{ tag.covered }}/{{ tag.questions }} seen</span>
+        <span v-if="tag.untouched">not asked yet</span>
+        <span v-else>{{ tag.covered }}/{{ tag.questions }} seen</span>
       </div>
     </div>
   </section>

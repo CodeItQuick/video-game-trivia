@@ -410,34 +410,34 @@ describe('Statistics – belief audit', () => {
 // Developer quiz – performance CSS classes
 // ---------------------------------------------------------------------------
 
-// The chip colours come from getPerformanceChipClass, src/quizzes/statistics-types.ts:115.
+// The chip colours come from getPerformanceChipClass, src/quizzes/statistics-types.ts:118.
 describe('Statistics – performance CSS classes', () => {
-  it('colours a topic chip green at 80% or more', async () => {
+  it('colours a topic chip sage at 80% or more', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'algorithms', correct: 8, total: 10, percentage: 80 }],
     }));
-    expect(wrapper.find('#topic-chip-algorithms').classes()).toContain('text-[#68d391]');
+    expect(wrapper.find('#topic-chip-algorithms').classes()).toContain('text-sage-hover');
   });
 
-  it('colours a topic chip blue from 60% to below 80%', async () => {
+  it('colours a topic chip neutral from 60% to below 80%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'networking', correct: 6, total: 10, percentage: 60 }],
     }));
-    expect(wrapper.find('#topic-chip-networking').classes()).toContain('text-[#63b3ed]');
+    expect(wrapper.find('#topic-chip-networking').classes()).toContain('text-text-primary');
   });
 
-  it('colours a topic chip orange from 40% to below 60%', async () => {
+  it('colours a topic chip amber from 40% to below 60%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'security', correct: 4, total: 10, percentage: 40 }],
     }));
-    expect(wrapper.find('#topic-chip-security').classes()).toContain('text-[#f6ad55]');
+    expect(wrapper.find('#topic-chip-security').classes()).toContain('text-amber');
   });
 
-  it('colours a topic chip red below 40%', async () => {
+  it('colours a topic chip error-red below 40%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'cloud', correct: 3, total: 10, percentage: 30 }],
     }));
-    expect(wrapper.find('#topic-chip-cloud').classes()).toContain('text-[#fc8181]');
+    expect(wrapper.find('#topic-chip-cloud').classes()).toContain('text-error-text');
   });
 });
 

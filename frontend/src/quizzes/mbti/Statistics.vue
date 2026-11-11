@@ -118,104 +118,104 @@ const getMBTIDescription = (mbtiType: string): string => {
 
 <template>
   <!-- MBTI Type Result -->
-  <section v-if="calculatedMBTIType" class="bg-white/5 rounded-lg p-5 text-center">
-    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🎯 Your Developer Personality Type</h3>
-    <div class="bg-white/5 rounded-lg p-6 flex flex-col gap-3">
-      <div id="mbti-type-large" class="text-[3rem] font-extrabold text-[#61dafb] tracking-[0.2rem]">{{ calculatedMBTIType }}</div>
-      <div class="text-[1.2rem] font-semibold text-[#e2e8f0]" style="white-space: pre-line;">{{ getMBTITypeName(calculatedMBTIType) }}</div>
-      <div class="text-[0.9rem] text-[#a0aec0]">
+  <section v-if="calculatedMBTIType" class="bg-bg rounded-lg p-5 text-center">
+    <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">Your Developer Personality Type</h3>
+    <div class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-3">
+      <div id="mbti-type-large" class="text-[3rem] font-extrabold text-sage-hover tracking-[0.2rem]">{{ calculatedMBTIType }}</div>
+      <div class="text-[1.2rem] font-semibold text-text-primary" style="white-space: pre-line;">{{ getMBTITypeName(calculatedMBTIType) }}</div>
+      <div class="text-[0.9rem] text-text-secondary">
         Based on your responses, you lean towards this combination of traits
       </div>
-      <div class="text-[0.85rem] text-[#cbd5e0] leading-relaxed text-left">
+      <div class="text-[0.85rem] text-text-primary leading-relaxed text-left">
         {{ getMBTIDescription(calculatedMBTIType) }}
       </div>
-      <div class="text-[0.75rem] text-[#718096] mt-2">
+      <div class="text-[0.75rem] text-text-secondary mt-2">
         ⚠️ All data is AI Simulated. AI has guessed the personalities and description for you.
       </div>
     </div>
   </section>
 
   <!-- MBTI Dimension Breakdown -->
-  <section v-if="mbtiDimensionData.length > 0" class="bg-white/5 rounded-lg p-5">
-    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🧠 Your Personality Dimensions</h3>
+  <section v-if="mbtiDimensionData.length > 0" class="bg-bg rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">Your Personality Dimensions</h3>
     <div class="flex flex-col gap-6">
       <div
         v-for="dimension in mbtiDimensionData"
         :key="dimension.dimension"
-        class="bg-white/5 rounded-lg p-4"
+        class="bg-surface border border-border rounded-lg p-4"
       >
         <div class="flex justify-between items-center mb-2">
           <span class="font-semibold text-base">{{ dimension.emoji }} {{ dimension.dimension }}</span>
           <span
-            class="text-[0.9rem] text-[#a0aec0]"
+            class="text-[0.9rem] text-text-secondary"
             :class="`tendency-${dimension.letter.toLowerCase()}`"
           >
             {{ dimension.tendency }} ({{ dimension.score >= 0 ? '+' : '' }}{{ dimension.score }})
           </span>
         </div>
-        <div class="text-[0.85rem] text-[#a0aec0] mb-3 leading-normal">{{ dimension.description }}</div>
+        <div class="text-[0.85rem] text-text-secondary mb-3 leading-normal">{{ dimension.description }}</div>
         <div class="flex items-center gap-3">
-          <div class="font-bold text-[0.9rem] text-[#cbd5e0] w-6 text-center shrink-0">{{ dimension.dimension.split('/')[0] }}</div>
+          <div class="font-bold text-[0.9rem] text-text-primary w-6 text-center shrink-0">{{ dimension.dimension.split('/')[0] }}</div>
           <div class="flex-1">
             <div
-              class="relative h-2 bg-white/15 rounded after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-0.5 after:h-4 after:bg-white/30 after:rounded-[1px]"
+              class="relative h-2 bg-border rounded after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-0.5 after:h-4 after:bg-border-control after:rounded-[1px]"
             >
               <div
                 class="absolute top-1/2 translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5"
                 :style="{ right: `${getScalePosition(dimension.score)}%` }"
               >
-                <div class="w-4 h-4 bg-[#61dafb] rounded-full border-2 border-white shadow-[0_0_6px_rgba(97,218,251,0.6)]"></div>
-                <div class="text-xs font-bold text-[#61dafb] mt-1">{{ dimension.letter }}</div>
+                <div class="w-4 h-4 bg-sage rounded-full border-2 border-surface shadow-sm"></div>
+                <div class="text-xs font-bold text-sage-hover mt-1">{{ dimension.letter }}</div>
               </div>
             </div>
           </div>
-          <div class="font-bold text-[0.9rem] text-[#cbd5e0] w-6 text-center shrink-0">{{ dimension.dimension.split('/')[1] }}</div>
+          <div class="font-bold text-[0.9rem] text-text-primary w-6 text-center shrink-0">{{ dimension.dimension.split('/')[1] }}</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Strongest Areas -->
-  <section v-if="stats.strongestTopics.length > 0" class="bg-white/5 rounded-lg p-5">
-    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">💪 Your Strongest Areas</h3>
+  <section v-if="stats.strongestTopics.length > 0" class="bg-bg rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">Your Strongest Areas</h3>
     <div class="flex flex-col gap-3">
       <div v-for="topic in stats.strongestTopics" :key="topic.tag" class="flex flex-col gap-1">
         <div class="flex justify-between items-center">
           <span class="font-medium text-[0.95rem]">{{ topic.tag }}</span>
-          <span class="text-[0.85rem] text-[#a0aec0]">{{ topic.correct }}/{{ topic.total }}</span>
+          <span class="text-[0.85rem] text-text-secondary">{{ topic.correct }}/{{ topic.total }}</span>
         </div>
-        <div class="h-[6px] bg-white/10 rounded-[5px] overflow-hidden">
-          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-[#68d391]" :style="{ width: `${topic.percentage}%` }"></div>
+        <div class="h-[6px] bg-border rounded-[5px] overflow-hidden">
+          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-sage-hover" :style="{ width: `${topic.percentage}%` }"></div>
         </div>
-        <span class="text-[0.8rem] text-[#a0aec0] text-right">{{ topic.percentage.toFixed(0) }}%</span>
+        <span class="text-[0.8rem] text-text-secondary text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>
     </div>
   </section>
 
   <!-- Areas to Explore -->
-  <section v-if="stats.weakestTopics.length > 0" class="bg-white/5 rounded-lg p-5">
-    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">📚 Areas to Explore</h3>
+  <section v-if="stats.weakestTopics.length > 0" class="bg-bg rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">Areas to Explore</h3>
     <div class="flex flex-col gap-3">
       <div v-for="topic in stats.weakestTopics" :key="topic.tag" class="flex flex-col gap-1">
         <div class="flex justify-between items-center">
           <span class="font-medium text-[0.95rem]">{{ topic.tag }}</span>
-          <span class="text-[0.85rem] text-[#a0aec0]">{{ topic.correct }}/{{ topic.total }}</span>
+          <span class="text-[0.85rem] text-text-secondary">{{ topic.correct }}/{{ topic.total }}</span>
         </div>
-        <div class="h-[6px] bg-white/10 rounded-[5px] overflow-hidden">
+        <div class="h-[6px] bg-border rounded-[5px] overflow-hidden">
           <div
             class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out"
             :class="getPerformanceFillClass(topic.percentage)"
             :style="{ width: `${topic.percentage}%` }"
           ></div>
         </div>
-        <span class="text-[0.8rem] text-[#a0aec0] text-right">{{ topic.percentage.toFixed(0) }}%</span>
+        <span class="text-[0.8rem] text-text-secondary text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>
     </div>
   </section>
 
   <!-- All Question Categories -->
-  <section v-if="stats.tagPerformance.length > 0" class="bg-white/5 rounded-lg p-5">
-    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">📖 All Question Categories</h3>
+  <section v-if="stats.tagPerformance.length > 0" class="bg-bg rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">All Question Categories</h3>
     <div class="flex flex-wrap gap-2">
       <div
         v-for="topic in stats.tagPerformance"
@@ -224,7 +224,7 @@ const getMBTIDescription = (mbtiType: string): string => {
         :class="getPerformanceChipClass(topic.percentage)"
       >
         <span>{{ topic.tag }}</span>
-        <span class="opacity-75">{{ topic.correct }}/{{ topic.total }}</span>
+        <span>{{ topic.correct }}/{{ topic.total }}</span>
       </div>
     </div>
   </section>
