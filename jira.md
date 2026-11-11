@@ -21537,8 +21537,34 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-427 · Evidence for the thinnest Responsible AI categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-423, QUIZ-425
+
+**Shipped:** 2026-11-11 as pass 5. Ten queries, 87 new sources, **32
+keyable claims, 5 folklore rows and 3 contested rows** (`-78` to `-117`).
+Bias & Fairness went from 0 to 20: every code model tested writes code that
+treats demographic groups differently, executed bias tests fed back to the
+model remove most of it while fairness instructions and personas do not,
+aligned models keep implicit stereotypes, intrinsic bias metrics and standard
+benchmarks predict deployed bias poorly, LLM resume screening favors
+female-named candidates from 2024 on and changed race direction across
+generations, removing the protected attribute does not prevent discrimination,
+and fairness toolkits and mitigation methods rarely deliver in practice.
+Disclosure & Detection went from 6 to 18: code watermarks fail under
+variable renaming, the disclosure trust penalty replicates with independent
+teams and grows with the share AI drafted, and text detectors flag
+non-native writers. The folklore rows are `-80`, `-85`, `-95`, `-104` and
+`-116`. `-82` (reasoning reduces code bias), `-101` (fairness costs accuracy)
+and `-112` (disclosure lowers trust in every context) are `contested`, and
+none of them may key. `-113` to `-117` are about text detectors, so no
+question about code keys them. Positional bias in candidate selection was
+left to `llm_evaluation`, watermark removal attacks to `ai_security`, and
+persona bias in general chat to `prompting`. No other ledger was edited. **Rate
+3.2 keyable claims a query.** Every line now holds 18 or more keyable claims by
+hand count, so the gate holds and QUIZ-428 needs no re-slice: Licensing &
+Provenance 19, Privacy & Data Use 19, Disclosure & Detection 18, Policy &
+Regulation 19, Bias & Fairness 20. `validate-ledger.mjs` passes.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -25920,7 +25946,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | Yes       |
 | QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
-| QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | No        |
 | QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
