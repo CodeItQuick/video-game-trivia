@@ -53,7 +53,7 @@
 | E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-09 |
 | E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
-| E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
@@ -22147,6 +22147,20 @@ Measured on 2026-11-01, before any change:
 | Claims | **51**: 11 `strong`, 28 `moderate`, 11 `folklore` |
 | Keyable claims | **39** |
 
+**E35 is complete, 2026-11-11.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 161 rows at L4, with
+133 keyable, 25 folklore and 3 contested. It started at L2 with 39 keyable and
+11 folklore. Three research passes ran 30 queries, and a fourth mapped the bank.
+Every one of the 400 questions keys a `strong` or `moderate` claim, at
+**3.01 questions a claim** over 133 keyed claims. 92 of the 360 new questions
+record a folklore distractor. All four sharpening gates read 0 on all 400
+questions. Five review passes read every key against its claim, and they fixed 28 questions
+in place, three of them wrong keys. No claim sits at the ceiling of five.
+**Injection Defenses is nearest its ceiling**, with 66 questions on 19
+claims and 29 free slots. It is where the next pass on this bank starts, and
+it needs research first. The ledger's `## Open gaps` holds the `-15` regrade
+and the missing unit of the `-159` Ruby figure.
+
 **QUIZ-448 drew the category lines** on 2026-11-11, and the sections below
 record them.
 
@@ -22594,8 +22608,18 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-460 · Grow the AI Security bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-459
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 328 to 400.** Floor ratcheted
+to 66, zero empty cells, tier spread 1.00x. Lines hold 66 or 67, and every cell
+holds 16 or 17. The append refused nothing. Length, friction, short form and
+parallelism read 0 on all 400 questions, no file holds an em or en dash, and no
+new text holds a semicolon. Entry diff **72 added, 0 changed, 0 removed**. None
+at the ceiling. **22 questions record a folklore distractor.** The key review of
+#83 to #100 fixed 9 questions in place, one of them a wrong key (senior #83),
+in a separate commit. Domain 643 and server 331 passing, and the domain linter
+reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E35 row
@@ -26035,7 +26059,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
-| QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | No        |

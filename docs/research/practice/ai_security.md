@@ -333,18 +333,16 @@ the LLM evidence alone.
 how pickle works. Those are definitions. A question about them stays uncited by
 design.
 
-**The uncovered keyable claims, by line.** Pass 6 mapped the bank at L4. All
-forty questions key a `strong` or `moderate` claim, and none rests on
-folklore or a contested row, so no question was rewritten. Every keyable claim
-from `-52` onward carries no question yet, 94 in all. The rounds of E35 draw
-from them:
+**Every keyable claim carries a question.** After E35 added 360 questions,
+all 133 keyable claims key the 400, at 3.01 questions a claim. No claim is at the
+ceiling of five. **Injection Defenses is nearest its ceiling**, with 66
+questions on 19 claims and 29 free slots. The next pass on this bank starts
+there, and it needs research first.
 
-- **Prompt Injection & Leakage**, 16: `-52`, `-53`, `-54`, `-55`, `-56`, `-57`, `-58`, `-59`, `-60`, `-61`, `-62`, `-63`, `-64`, `-65`, `-67`, `-68`
-- **Injection Defenses**, 13: `-66`, `-69`, `-70`, `-71`, `-72`, `-73`, `-74`, `-75`, `-76`, `-77`, `-78`, `-79`, `-80`
-- **Agent & Tool Attacks**, 15: `-85`, `-86`, `-87`, `-88`, `-89`, `-90`, `-91`, `-92`, `-93`, `-94`, `-95`, `-96`, `-97`, `-98`, `-99`
-- **Data & Memory Poisoning**, 19: `-100`, `-101`, `-102`, `-103`, `-104`, `-105`, `-106`, `-107`, `-108`, `-109`, `-110`, `-111`, `-113`, `-114`, `-115`, `-116`, `-117`, `-118`, `-119`
-- **Model Supply Chain**, 15: `-125`, `-126`, `-127`, `-129`, `-130`, `-131`, `-132`, `-133`, `-134`, `-135`, `-136`, `-137`, `-138`, `-139`, `-140`
-- **Hallucinated Packages**, 16: `-144`, `-145`, `-146`, `-147`, `-148`, `-149`, `-150`, `-151`, `-152`, `-153`, `-154`, `-155`, `-156`, `-157`, `-158`, `-159`
+**`-159` does not say what its Ruby figure counts.** The row gives 80.9 to 95.2
+percent for Ruby under adversarial prompts, but not whether that is a
+hallucination rate or an attack success rate. Read the source and add the
+unit to the row before another question keys that figure.
 
 ## Sources
 
