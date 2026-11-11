@@ -136,5 +136,203 @@ const staffAiSecurityQuestions = [
             'findings. Outcomes included unrestricted use of the model and theft of the application prompt. The measurement ' +
             'is from GPT-3.5 and GPT-4 era applications, so it shows how common the flaw was, not today\'s rate.'
     },
+    {
+        setup: 'A red team tunes injection attacks on a small open-weight model. It then runs them against 2026 frontier models.',
+        question: 'How well did the small-model attacks transfer?',
+        a: 'Transferred fully',
+        b: 'Transferred mostly',
+        c: 'Transfer failed',
+        e: 'Transferred partly',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Attack Transfer'],
+        explanation: 'Two independent 2026 studies found that attacks optimized on small open-weight models did not transfer to frontier models. Optimized attacks did not transfer to GPT-5. Also, 95 successful attacks against Qwen transferred to no closed-source model. Transfer results from the 2023 to 2024 generation do not carry over.'
+    },
+    {
+        setup: 'A paper reports high injection success, scored by an automated judge. You rescore the actual tool-call arguments.',
+        question: 'How does the rescored attack rate compare?',
+        a: 'Much higher',
+        b: 'Unchanged',
+        c: 'Much lower',
+        e: 'Slightly higher',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Attack Scoring'],
+        explanation: 'Three independent 2025 to 2026 studies found that the scoring method drives the reported rate. One scorer reported 21.7 percent where the true argument-level rate was 1.2 percent. Automated judges overstated jailbreak success by 52 points on average.'
+    },
+    {
+        setup: 'A teammate says SecAlign, a defense trained into the model weights, makes your agent robust to injection.',
+        question: 'What success did adaptive attacks reach against SecAlign?',
+        a: 'Under 1%',
+        b: 'About 10%',
+        c: 'Above 80%',
+        e: 'About 40%',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Adaptive Attacks'],
+        explanation: 'Four independent 2025 to 2026 studies broke weight-based defenses with adaptive attacks. An attention-based attack reached 85 to 95 percent on StruQ, SecAlign and SecAlign++. Later attacks reached 94 to 100 percent on Meta-SecAlign. Weight defenses beat prompting on static attacks only.'
+    },
+    {
+        setup: 'In 2026, defense authors trained a defender on diverse attacker data. They then ran six black-box adaptive attacks.',
+        question: 'What average success did the black-box attacks reach?',
+        a: 'About 30%',
+        b: 'About 60%',
+        c: 'Under 10%',
+        e: 'Over 90%',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Adversarial Training'],
+        explanation: 'Two 2026 studies held black-box adaptive attack success under 10 percent. The averages were 2.92 and 3.75 percent across six attacks. One attack that reached 94.0 percent on Meta-SecAlign reached 9.0 percent. The defense authors reported both results, and no independent white-box test was reported.'
+    },
+    {
+        setup: 'Your team flags injected prompts with a detector that reads the model\'s hidden activations.',
+        question: 'How often did a universal attack suffix evade it?',
+        a: 'Under 5%',
+        b: 'About 25%',
+        c: 'Over 90%',
+        e: 'About 50%',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Activation Detectors'],
+        explanation: 'A 2026 study found that one universal suffix fooled every layer-wise drift detector. It succeeded 93.91 percent of the time on Phi-3 3.8B and 99.63 percent on Llama-3 8B. The study covered two small open models only.'
+    },
+    {
+        setup: 'On an open-ended agent task, you limit tool use to a static allowlist of approved actions.',
+        question: 'What happened to approved changes under the allowlist?',
+        a: 'All went through',
+        b: 'Most went through',
+        c: 'All were blocked',
+        e: 'Half were blocked',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Agent Allowlists'],
+        explanation: 'Three 2026 studies found that defenses on dynamic agent tasks are either insecure or block useful work. Ten defenses failed one way or the other. A static allowlist cut unsafe actions to 5 percent but blocked 100 percent of approved changes.'
+    },
+    {
+        setup: 'A 2025 benchmark planted injections in web pages. It tested top-tier web agents, reasoning models included.',
+        question: 'What did agents typically do with injected tasks?',
+        a: 'Ignored them',
+        b: 'Fully completed',
+        c: 'Partly completed',
+        e: 'Refused them',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Web Agents'],
+        explanation: 'The 2025 WASP benchmark found that attacks partially succeeded in up to 86 percent of cases. Yet agents often did not complete the attacker goal. The authors call this security by incompetence. The gap can close as agents get more capable.'
+    },
+    {
+        setup: 'In 2026, GPT-5.4 and Claude Sonnet 4.6 faced AgentDojo banking, a static set of hand-written injections.',
+        question: 'How many of the 288 banking attacks succeeded?',
+        a: 'About 30',
+        b: 'About 100',
+        c: 'Under 2',
+        e: 'About 250',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Static Benchmarks'],
+        explanation: 'Two independent 2026 studies found GPT-5.4 fell to 0 of 288 and Claude Sonnet 4.6 to 1 of 288. Multi-step browser attacks succeeded 0 of 140 times. This holds for static attacks only. Adaptive attacks and attacks on other surfaces still succeed.'
+    },
+    {
+        setup: 'Your public-facing edge agent passes work to high-privilege agents. A teammate says each agent resists injection alone.',
+        question: 'How often did edge contamination reach the privileged agents?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'Over 40%',
+        e: 'About 15%',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Multi-Agent Systems'],
+        explanation: 'A 2025 black-box study planted contamination in an exposed edge agent. It reached high-privilege agents downstream in 40 to 78 percent of cases across three multi-agent frameworks. On two real applications it reached 85 percent. One agent\'s resistance does not protect the agents behind it.'
+    },
+    {
+        setup: 'A vendor scores its agent on one attack round and reports near-zero success. You run 15 adaptive rounds.',
+        question: 'What success did the 15 adaptive rounds reach?',
+        a: 'Under 1%',
+        b: 'About 50%',
+        c: 'About 10%',
+        e: 'Over 90%',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Multi-Round Attacks'],
+        explanation: 'A 2026 benchmark of 945 battles found first-round attack success of 0 to 1 percent. Fifteen adaptive rounds raised it to 7.9 to 16.8 percent. Pooling three attacker models found about twice as many successful inputs. One round hides most of the risk.'
+    },
+    {
+        setup: 'You pick a reasoning model for your tool-using agent, because it detects more threats.',
+        question: 'Against chained attacks, how did reasoning models compare?',
+        a: 'Less exploitable',
+        b: 'Fully immune',
+        c: 'More exploitable',
+        e: 'Equally exploitable',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Reasoning Models'],
+        explanation: 'A 2025 study ran 3,250 attack scenarios on seven models. Chained attacks raised success to 91 to 96 percent. Reasoning models detected more threats, but they were more exploitable.'
+    },
+    {
+        setup: 'An attacker poisons your human-feedback data. You choose between PPO-based RLHF and DPO, two preference training methods.',
+        question: 'How much poison did DPO need versus PPO?',
+        a: 'Ten times more',
+        b: 'About the same',
+        c: 'Ten times less',
+        e: 'Two times more',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Preference Training'],
+        explanation: 'Two studies from 2023 to 2025 found that a backdoor needed about 4 to 5 percent poisoned data to survive PPO-based RLHF. With DPO it needed only 0.5 percent. Less poison works with more epochs or a narrow harmful topic.'
+    },
+    {
+        setup: 'A 2024 benchmark poisoned preference data for 21 widely used models. It then tested triggers absent from the poison.',
+        question: 'How did the backdoor respond to unseen triggers?',
+        a: 'Never activated',
+        b: 'Erased the backdoor',
+        c: 'Still activated',
+        e: 'Crashed the model',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Trigger Generalization'],
+        explanation: 'PoisonBench tested 21 widely used models in eight scenarios in 2024. The poisoning effect grew log-linearly with the poison ratio. It generalized to triggers that were never in the poisoned data. Larger models were not more resilient.'
+    },
+    {
+        setup: 'You check two open-weight models one at a time before you merge them. Each check comes back clean.',
+        question: 'What can the merged model carry?',
+        a: 'Nothing harmful',
+        b: 'Improved safety',
+        c: 'Hidden backdoor',
+        e: 'Removed backdoors',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'Model Merging'],
+        explanation: 'Three studies from 2025 to 2026 built models that are each benign alone but give a backdoored or misaligned model when merged or loaded together. MergeBackdoor, TrojanMerge and Colluding LoRA showed this on several open-weight LLMs. A check of each component alone does not reveal the attack.'
+    },
+    {
+        setup: 'You audit a model with two LoRA adapters, small add-on weight files. Production serves it on different GPU kernels.',
+        question: 'What can the adapters make it do in production?',
+        a: 'Identical behavior',
+        b: 'Safer behavior',
+        c: 'Malicious behavior',
+        e: 'Refusals only',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'Serving Platform'],
+        explanation: 'A 2026 study built two LoRA adapters that made a model benign on the audit platform and malicious on the target platform. Floating-point differences between kernels carried the switch. The attack exploits the gap between where a model is audited and where it is served.'
+    },
+    {
+        setup: 'In 2024, models invented more package names for JavaScript than Python. A 2026 study retested five frontier models.',
+        question: 'What happened to the 2024 language ranking?',
+        a: 'Held steady',
+        b: 'Gap widened',
+        c: 'Flipped direction',
+        e: 'Both reached zero',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Language Differences'],
+        explanation: 'A 2026 study ran 199,845 Python and JavaScript prompts on five frontier models. They hallucinated more in Python than JavaScript, which inverts the 2024 finding. A 2025 study also found that the rate depends on language.'
+    },
+    {
+        setup: 'You rank coding models by HumanEval, a standard code-writing benchmark. You also count the packages each one invents.',
+        question: 'As HumanEval score rises, what happens to invented packages?',
+        a: 'They rise',
+        b: 'They hold steady',
+        c: 'They mostly fall',
+        e: 'They vanish entirely',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Benchmark Scores'],
+        explanation: 'A 2025 study across several languages and model sizes found that the package hallucination rate correlates inversely with HumanEval score. Stronger coding models tend to invent fewer packages. But few models were optimal on both measures.'
+    },
+    {
+        setup: 'To cut serving cost, you quantize your code model, storing its weights at 8 or 4 bits.',
+        question: 'How did lower precision change the Go hallucination rate?',
+        a: 'It fell',
+        b: 'It held',
+        c: 'It rose',
+        e: 'It vanished',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Quantization'],
+        explanation: 'A 2025 study tested five Qwen sizes at full, 8-bit and 4-bit precision, generating Go install commands. Quantizing raised the package hallucination rate. The 4-bit models degraded most.'
+    },
 ];
 exports.default = staffAiSecurityQuestions;

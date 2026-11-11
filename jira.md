@@ -22447,8 +22447,44 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-455 · Grow the AI Security bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-449, QUIZ-454
+
+**Shipped:** 2026-11-11. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 17. Domain 643 and server 331 passing, and the domain linter
+reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Prompt Injection & Leakage | 5 | 5 | 5 | 4 | 19 |
+| Injection Defenses | 4 | 5 | 5 | 5 | 19 |
+| Agent & Tool Attacks | 5 | 5 | 5 | 5 | 20 |
+| Data & Memory Poisoning | 5 | 5 | 5 | 5 | 20 |
+| Model Supply Chain | 4 | 4 | 4 | 5 | 17 |
+| Hallucinated Packages | 5 | 4 | 4 | 4 | 17 |
+
+**Zero empty cells of 24, floor 17, tier spread 1.00x.** Every line is past
+ten, so QUIZ-456 can run. The round keyed 72 different claims, each one an
+uncovered keyable claim from passes 3 to 5, so 22 keyable claims stay
+uncovered for round 2. `claim-usage.mjs` reports zero at the ceiling in every
+line. **21 new questions record a folklore distractor**, across 15 folklore
+rows. No question keys a contested row.
+
+**Four agents drafted the round, one a tier**, from one brief and an assigned
+claim list. Each ran the append, friction, short-form, length and parallelism
+gates on a private copy of the bank and fixed its own flags, and each re-read
+every `c` against its claim. The junior keys were then read again against
+their claims in this session. The append refused nothing. QUIZ-296 did not
+fire: each tier file's last question already ended with a comma. The four
+answers that QUIZ-448 flagged for length were levelled in place, with no key
+and no stem touched: junior `#6`, `#7` and `#8`, and mid `#5`. The
+parallelism gate also flagged the old key of senior `#3`, "The model" beside
+three bare nouns, and it now reads "Model choice" with its meaning kept.
+Length, friction, short form and parallelism read 0 on all 112 questions, and
+no file holds an em or en dash. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -25952,7 +25988,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth                   | P1 | Yes       |
-| QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
