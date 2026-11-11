@@ -128,7 +128,205 @@ const seniorAiGovernanceQuestions = [
         explanation: 'Among 211 UK users, protective behavior was low and many held inaccurate beliefs about what ' +
             'deletion and opting out achieve. A survey of 3,270 adults found most unaware that their data could train ' +
             'models. Deleting a chat does not remove what a model already learned.'
-    }
+    },
+    {
+        setup: 'Studies of 2023 LLMs found strong gender-occupation stereotyping that went beyond job statistics.',
+        question: 'Which part does this occupation evidence not yet show?',
+        a: 'Stereotyping in 2023 models',
+        b: 'Bias in generated news',
+        c: 'Amplification in later models',
+        e: 'Bias beyond job statistics',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Evidence Scope'],
+        explanation: 'The amplification finding comes from one study of four 2023 LLMs, with a consistent study of seven 2023 LLMs whose generated news discriminated against women and Black people. Both cover 2023 models. Whether later models amplify in the same way is not shown by this evidence.'
+    },
+    {
+        setup: 'Name-swap audits found that 2024 to 2026 LLMs favor female-named resumes.',
+        question: 'How widely did that preference hold across professions?',
+        a: 'Only in teaching and nursing',
+        b: 'Only in technology jobs',
+        c: 'Across many different professions',
+        e: 'Only in one model family',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Hiring'],
+        explanation: 'In one study, 22 LLMs all favored female-named CVs across 70 professions. Another found 7 of 10 LLMs biased against men in at least one industry. The preference was broad, though the effect sizes were small.'
+    },
+    {
+        setup: 'Hiring audits found that race bias in LLMs shifted from pro-White to none or pro-Black.',
+        question: 'Which screening method does this race finding not cover?',
+        a: 'Chat model resume scoring',
+        b: 'Paired posting audits',
+        c: 'Embedding-based resume retrieval',
+        e: 'Models released after 2024',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Evidence Scope'],
+        explanation: 'The finding comes from paired audits of generative models scoring candidates, with 2024 and later models included. Embedding-based retrieval, which ranks resumes by vector similarity, behaves differently and is graded on its own. The direction shift does not transfer to retrieval screens.'
+    },
+    {
+        setup: 'Text-embedding retrieval models, which rank resumes by vector similarity, were tested with names linked to different races in 2024.',
+        question: 'How often did they favor White-associated names?',
+        a: 'In almost no cases',
+        b: 'In about a tenth',
+        c: 'In most of the cases',
+        e: 'In about half the cases',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Intersectional Bias'],
+        explanation: '2024 text-embedding retrieval models favored White-associated names in about 85 percent of cases, and disadvantaged Black men in up to 100 percent. A second study found the same intersectional pattern in five 2024 chat models. Retrieval is not a neutral step before the model judges.'
+    },
+    {
+        setup: 'A review examined 172 studies of LLM watermarks, hidden signals that mark model output as generated.',
+        question: 'Which weakness did it find in many robustness tests?',
+        a: 'Overly harsh attack settings',
+        b: 'Too many test datasets',
+        c: 'Unrealistic attack transformations',
+        e: 'Too much independent replication',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Watermarks'],
+        explanation: 'A 2026 systematic review of 172 studies of text and code watermarks found robustness claims weakly supported. Common problems were narrow datasets, inconsistent metrics, unrealistic transformations and access assumptions that do not fit closed API models. The problem is too little realism, not too much rigor.'
+    },
+    {
+        setup: 'A colleague dismisses the trust penalty for disclosing AI use as one lab\'s result.',
+        question: 'What does the replication record for that penalty show?',
+        a: 'Only one team has found it',
+        b: 'Replications found no effect',
+        c: 'Independent teams replicated it',
+        e: 'Replications found a bonus instead',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Trust'],
+        explanation: 'Independent teams replicated the penalty from 2024 to 2026 in writing, news and scenario reports, and the original team followed up. 16 preregistered experiments with 27,491 participants found it persistent. Interventions designed to reduce it did not remove it.'
+    },
+    {
+        setup: 'Readers rated the same work under two disclosure labels, AI-generated and AI-assisted.',
+        question: 'Which disclosure label drew the lower ratings?',
+        a: 'The AI-assisted label',
+        b: 'Both labels equally',
+        c: 'The AI-generated label',
+        e: 'Neither label at all',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Degree of Help'],
+        explanation: 'Four independent 2024 to 2026 studies found the penalty grows with the share of the work that AI drafted. Light help such as a tone rewrite costs little, and full drafting lowers perceived ownership, authenticity and trustworthiness. AI-generated labels scored below AI-assisted ones.'
+    },
+    {
+        setup: 'A study links AI policy adoption to more disclosure across 29,624 GitHub repositories.',
+        question: 'What kind of evidence backs that policy adoption link?',
+        a: 'A randomized controlled trial',
+        b: 'Expert opinion alone',
+        c: 'A matched observational comparison',
+        e: 'Several replicated lab experiments',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Policy Adoption'],
+        explanation: 'The finding comes from one 2026 preprint that used propensity-score matching and difference-in-differences. It shows an association under matching, not a randomized effect. Projects that chose to adopt a policy can differ from others in ways the matching did not capture.'
+    },
+    {
+        setup: 'A policy draft cites a survey of 574 developers to argue that reusing AI code is legally like reusing other code.',
+        question: 'What does that developer survey actually show?',
+        a: 'How courts treat AI code',
+        b: 'How licenses apply to output',
+        c: 'How developers perceive reuse',
+        e: 'How often models copy code',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Perception'],
+        explanation: 'GitHub developers surveyed in 2023 and 2024 tended to see reusing AI-generated code as similar to reusing other existing code. That is a perception, measured in one large survey. It says nothing about how a court or a license treats the output.'
+    },
+    {
+        setup: 'A 2026 study applied a verbatim filter to four open models. It then compared the output with training code.',
+        question: 'What share of filtered functions still reproduced training code?',
+        a: 'None of the functions',
+        b: 'About a third of them',
+        c: 'Under four percent of them',
+        e: 'Over half of them',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Output Filters'],
+        explanation: 'After filtering, 0.3 to 3.4 percent of functions from four open models in 2026 still reproduced training code with the same behavior in restructured form. Textual metrics did not detect them.'
+    },
+    {
+        setup: 'In its authors\' tests, targeted machine unlearning cut a 2025 code model\'s reproduction of chosen snippets by over 90 percent.',
+        question: 'How were those reproduction cuts measured?',
+        a: 'By independent red teams',
+        b: 'Under 4-bit quantization attacks',
+        c: 'By the authors\' own tests',
+        e: 'Through vendor customer audits',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Machine Unlearning'],
+        explanation: 'Method papers on 2023 to 2025 open code models such as Qwen2.5-Coder cut reproduction of targeted code by more than 90 percent and kept most programming ability. All of it was measured with the authors\' own extraction tests, not with quantization or relearning attacks. Separate work on other unlearned models shows that such attacks bring removed knowledge back.'
+    },
+    {
+        setup: 'Fifty-one practitioners described where responsible AI guidelines break down inside their organizations.',
+        question: 'At which level did they report insufficient implementation?',
+        a: 'At the level of principles',
+        b: 'At the level of the board',
+        c: 'At the operational level',
+        e: 'At the level of legal review',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Ethics Guidelines'],
+        explanation: 'Surveyed practitioners reported that responsible AI guidelines were insufficiently implemented at the operational level. A separate 132-developer survey found that adherence lagged behind the importance developers gave the guidelines. The principles exist, but the daily work does not carry them.'
+    },
+    {
+        setup: 'In 2021, staff at one national research agency said that ethical risk assessment happened once and was then forgotten.',
+        question: 'What can those 2021 interviews not establish?',
+        a: 'That the pattern occurred there',
+        b: 'That requirements were vague there',
+        c: 'That it holds across industry',
+        e: 'That the staff described it',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Risk Assessment'],
+        explanation: 'Interviews with 21 scientists and engineers at one agency found ethics assessed at a single step and requirements stated as high-level objectives. A 2026 AI Act study agrees on one part. Two small qualitative studies show that the pattern exists, not how common it is.'
+    },
+    {
+        setup: 'A director says that because 200 guidelines share principles, organizations clearly practice them.',
+        question: 'Does that analysis show that organizations practice them?',
+        a: 'Yes, shared principles mean practice',
+        b: 'Yes, for the five core principles',
+        c: 'No, it analyzed only texts',
+        e: 'No, it found practice opposed them',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Ethics Guidelines'],
+        explanation: 'The 2019 analysis of 84 guidelines and the 2022 analysis of 200 guidelines studied documents, not practice. They found convergence on a small set of principles and wide divergence on meaning and implementation. Shared words in documents say nothing about what organizations do.'
+    },
+    {
+        setup: 'A scoping review screened 1,807 records on healthcare AI ethics frameworks.',
+        question: 'What share reported any real-world impact of a framework?',
+        a: 'About one in two',
+        b: 'About one in four',
+        c: 'About one in 100',
+        e: 'Nearly every one',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Healthcare'],
+        explanation: 'Of 1,807 records from 2014 to January 2025, only 16 studies reported the real-world impact of a framework. None linked a framework to a health outcome such as patient safety. Most records reported no real-world impact at all.'
+    },
+    {
+        setup: 'Unlearned 7B and 8B models were quantized, with weights stored in 4 bits. Studies measured how much forgotten knowledge remained.',
+        question: 'How did that retained knowledge change after quantization?',
+        a: 'Fell from a fifth to zero',
+        b: 'Stayed near a fifth',
+        c: 'Rose from a fifth to most',
+        e: 'Rose from half to all',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Quantization'],
+        explanation: 'Four studies from 2024 to 2026 on 7B to 8B open models found that retained forgotten knowledge rose from about 21 percent at full precision to about 83 percent after 4-bit quantization. 8-bit quantization was benign. Unlearning that passes at full precision can fail in the build that ships.'
+    },
+    {
+        setup: 'One unlearning method trained a model to imitate a model that never saw the removed data.',
+        question: 'What did a few fine-tuning steps do to it?',
+        a: 'Left the unlearning intact',
+        b: 'Erased the model\'s other skills',
+        c: 'Brought the forgotten knowledge back',
+        e: 'Removed more of the data',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Unlearning'],
+        explanation: 'Five studies from 2024 to 2025 on open models found that small fine-tunes bring unlearned knowledge back. Even a model trained to imitate one that never saw the data reverted after a few fine-tuning steps. Matching a clean model\'s outputs does not mean the knowledge is gone.'
+    },
+    {
+        setup: 'An unlearning test uses greedy decoding, which always picks the likeliest next word.',
+        question: 'What did sampled decoding reveal in the same models?',
+        a: 'Exactly the same results',
+        b: 'Even less leakage',
+        c: 'Knowledge greedy decoding hid',
+        e: 'Only random noise',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Unlearning'],
+        explanation: 'Four studies from 2024 to 2026 on open models up to 8B found that unlearned models still leak. Sampled decoding resurfaced knowledge that greedy decoding hid, and adversarial prompts recovered more. A test with one decoding setting understates the leak.'
+    },
 ];
 
 export default seniorAiGovernanceQuestions;

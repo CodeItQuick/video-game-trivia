@@ -28,14 +28,6 @@ const tiersByName = {
     staff: staffQuestions,
 };
 
-// QUIZ-423 drew Bias & Fairness on a probe of the literature, before any
-// question carried it. Round 1, QUIZ-430, authors its first questions and
-// empties this list in the same diff.
-const NOT_YET_AUTHORED: readonly string[] = ['Bias & Fairness'];
-const authoredCategories = AI_GOVERNANCE_CATEGORIES.filter(
-    category => !NOT_YET_AUTHORED.includes(category),
-);
-
 describe('the Responsible AI bank', () => {
     it('tags every question with exactly two tags', () => {
         const wrong = bank.filter(question => question.tags.length !== 2);
@@ -59,10 +51,10 @@ describe('the Responsible AI bank', () => {
         expect(misplaced.map(question => question.question)).toEqual([]);
     });
 
-    it('leaves no authored category with nothing behind it', () => {
+    it('leaves no category with nothing behind it', () => {
         const used = new Set(bank.map(categoryOf));
 
-        expect(authoredCategories.filter(category => !used.has(category))).toEqual([]);
+        expect([...AI_GOVERNANCE_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
 });
 
@@ -70,18 +62,38 @@ describe('the floor under each Responsible AI category', () => {
     // Ratcheted by each step of E33 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-424 filed it at 8, the size
     // of Disclosure & Detection after the retag, over the four lines that
-    // held questions then.
-    const QUESTIONS_PER_CATEGORY = 8;
+    // held questions then. QUIZ-430 raised it to 16 over all five, after
+    // round 1 gave Bias & Fairness its first questions.
+    const QUESTIONS_PER_CATEGORY = 16;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
 
-    it('holds at least QUESTIONS_PER_CATEGORY questions in every authored category', () => {
-        const short = authoredCategories.filter(
+    it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
+        const short = AI_GOVERNANCE_CATEGORIES.filter(
             category => countIn(bank, category) < QUESTIONS_PER_CATEGORY,
         );
 
         expect(short).toEqual([]);
+    });
+
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        //
+        // QUIZ-424 deliberately left this out and QUIZ-430 adds it here, in the
+        // same diff as the questions that make it pass. Four of 20 cells were
+        // empty after the retag in QUIZ-423.
+        const missing = AI_GOVERNANCE_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
     });
 });
 

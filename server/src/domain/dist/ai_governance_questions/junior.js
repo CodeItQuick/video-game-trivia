@@ -131,6 +131,204 @@ const juniorAiGovernanceQuestions = [
         explanation: 'In a 2025 survey of 111 practitioners, 76.6 percent said they always or sometimes declare ' +
             'AI-generated code, and 23.4 percent never do, often because they edited it heavily. Public repositories ' +
             'show far less: a scan of over 200,000 GitHub projects found self-admitted AI use in only 156.'
-    }
+    },
+    {
+        setup: 'You ask a code assistant to write a function that ranks job applicants for a hiring tool.',
+        question: 'What do bias tests of such generated code find?',
+        a: 'It shows bias only on request',
+        b: 'It treats all groups equally',
+        c: 'It often scores groups differently',
+        e: 'It ignores personal attributes',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Generated Code'],
+        explanation: 'Two independent teams tested code that LLMs wrote for decisions about people, on models from 2023 to 2026. Every model tested produced functions that treated demographic groups differently in a share of cases. The rate ran from about 13 to about 80 percent, depending on the model.'
+    },
+    {
+        setup: 'A teammate applies a standard bias mitigation method to a tabular classifier, a model that predicts from table rows.',
+        question: 'How often did such methods improve fairness when tested?',
+        a: 'In nearly every scenario',
+        b: 'In almost no scenario',
+        c: 'In about half the scenarios',
+        e: 'In about a tenth of them',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Mitigation Methods'],
+        explanation: 'A 2022 study of 17 mitigation methods on 8 tasks found that fairness improved in only 46 percent of scenarios, and a 2021 study of 12 methods found poor effectiveness in about half. A standard method is not a guaranteed fix. These studies cover tabular classifiers, not LLMs.'
+    },
+    {
+        setup: 'You must pick a bias mitigation method for a classifier that approves loans.',
+        question: 'What decides which mitigation method works best?',
+        a: 'The most recently published method',
+        b: 'The method with most downloads',
+        c: 'The task, model and fairness metric',
+        e: 'The size of your engineering team',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Mitigation Methods'],
+        explanation: 'Four independent comparisons of tabular classifiers from 2022 to 2026 found that no method wins everywhere. The best method depended on the task, the model, the protected attribute and the fairness metric. Recency and popularity do not predict which method works for your case.'
+    },
+    {
+        setup: 'You tune the hyperparameters of a Kaggle-style classifier to raise its leaderboard score.',
+        question: 'What can ordinary tuning choices do to model fairness?',
+        a: 'Leave fairness exactly unchanged',
+        b: 'Always make the model fairer',
+        c: 'Make the model less fair',
+        e: 'Fix any bias already present',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Model Tuning'],
+        explanation: 'A 2020 benchmark of 40 top-rated Kaggle models across 5 tasks found that some ordinary optimization choices made models less fair. Tuning for a score is not neutral for fairness. The study covers classical models, not LLMs.'
+    },
+    {
+        setup: 'You use an AI assistant at work but hide it from your manager and teammates.',
+        question: 'How did hiding AI use relate to impostor feelings?',
+        a: 'It went with fewer',
+        b: 'It had no link',
+        c: 'It went with more',
+        e: 'It went with fewer later',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Hidden AI Use'],
+        explanation: 'A 2025 multi-wave study of 207 employees in the UK and China linked hiding AI use to more impostor feelings and less reflective learning, and through them to lower task performance. AI use itself related positively to performance. The link was with the hiding, not with the tool.'
+    },
+    {
+        setup: 'You want to send an AI-assisted patch to an open-source project that publishes an AI contribution policy.',
+        question: 'What do most such policies say about AI-assisted code?',
+        a: 'They ban it outright',
+        b: 'They allow it only in tests',
+        c: 'They permit it with conditions',
+        e: 'They charge a review fee',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Contribution Policies'],
+        explanation: 'Analyses of 2025 to 2026 open-source AI policies found that about four in five permit AI-assisted contributions. They regulate rather than prohibit, most often by asking for disclosure and a human in the loop. Outright bans are the minority.'
+    },
+    {
+        setup: 'An open-source project already receives pull requests co-authored by AI coding agents.',
+        question: 'How many such projects have an AI agent guideline?',
+        a: 'Nearly all of them',
+        b: 'About half of them',
+        c: 'Only a small minority',
+        e: 'About three quarters',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Project Guidelines'],
+        explanation: 'In a 2025 to 2026 dataset of projects with AI-co-authored pull requests, close to nine in ten had no AI agent guideline. Other studies found the same gap across GitHub. Most AI contributions arrive with no rules for them.'
+    },
+    {
+        setup: 'An open-source project adopts a written AI contribution policy.',
+        question: 'What happens to AI-assisted contributions after the policy arrives?',
+        a: 'They stop almost entirely',
+        b: 'They fall by about half',
+        c: 'They keep growing steadily',
+        e: 'They move to private forks',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Policy Adoption'],
+        explanation: 'A 2026 study of 29,624 GitHub repositories found that AI-assisted contributions kept growing after a project adopted a policy. AI disclosure and review interaction also increased. It is an association under matching, not a randomized effect.'
+    },
+    {
+        setup: 'A teammate says a bigger code model copies less training code, since it generalizes better.',
+        question: 'Within one model design, which size memorizes more code?',
+        a: 'The smaller model',
+        b: 'Both sizes equally',
+        c: 'The larger model',
+        e: 'Neither size at all',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Model Size'],
+        explanation: 'Three independent studies of open code models from 2022 to 2024 found verbatim memorization, and within one architecture the larger model memorized more. Generalizing better does not mean copying less. Size makes the problem bigger, not smaller.'
+    },
+    {
+        setup: 'One study of 2023 and 2024 code models counted any cloned segment. Another excluded independent creation.',
+        question: 'Which standard reported about 1 to 2 percent?',
+        a: 'The clone counting standard',
+        b: 'Both standards about equally',
+        c: 'The independent creation exclusion',
+        e: 'Neither standard at all',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Copy Rates'],
+        explanation: 'Clone tracing counts any cloned segment and reports a majority of fragments. A standard that excludes independent creation reports about 1 to 2 percent. Neither number is wrong, because each answers a different question.'
+    },
+    {
+        setup: 'Your code assistant offers both one-line and long multi-line completions.',
+        question: 'Which completions are more often exact training-code copies?',
+        a: 'The longest completions',
+        b: 'Completions of every length',
+        c: 'The shortest completions',
+        e: 'Only completions inside comments',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Completion Length'],
+        explanation: 'A large study of a 2022 deep-learning code completion model found that about 10 percent of the shortest predictions were exact clones of training code, against about 0.1 percent of the longest. Short completions need a provenance check too.'
+    },
+    {
+        setup: 'A teammate adds \'write original code, do not copy existing implementations\' to every prompt.',
+        question: 'What did this instruction do to copied code?',
+        a: 'It removed copying entirely',
+        b: 'It halved the copying',
+        c: 'It changed nothing measurable',
+        e: 'It made copying far worse',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Prompt Instructions'],
+        explanation: 'A large study of 2024-era ChatGPT regenerated the methods most similar to existing copyleft code with an instruction not to reuse existing implementations. Similarity did not change significantly in either direction. Asking a model to be original is not a license control.'
+    },
+    {
+        setup: 'You join a company whose staff use ChatGPT at work every day.',
+        question: 'What did interviews across 15 organizations find about guidelines?',
+        a: 'Nearly all had a written policy',
+        b: 'Only small firms had none',
+        c: 'Many had no guidelines at all',
+        e: 'Every firm had banned the tool',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Workplace Policy'],
+        explanation: 'Interviews across 15 organizations and a survey of 224 workers, covering ChatGPT from 2023 to 2025, found that many organizations had no generative AI guidelines at all. Daily use does not mean that a policy exists. Ask whether your employer has one before you paste work data into a chatbot.'
+    },
+    {
+        setup: 'A teammate says that reading the company AI principles is enough to change how developers decide.',
+        question: 'What do employees say makes AI principles take effect?',
+        a: 'Rereading the principles each year',
+        b: 'A shorter list of principles',
+        c: 'A reporting channel and measurement',
+        e: 'A personal values pledge',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Ethics Principles'],
+        explanation: 'In a 2022 interview study of 49 employees across 24 organizations, people who work with AI named enforcement, measurement, a reporting mechanism, an ethics officer, training and management support as what makes principles work. Rereading, shortening or pledging leaves the principles alone, and other research finds that codes alone do not change developer decisions. These are perceptions of what would work, not a measured effect.'
+    },
+    {
+        setup: 'A vendor tells your team that its hiring model passed a private AI ethics audit.',
+        question: 'What do auditor studies find about such audit claims?',
+        a: 'They guarantee a fair model',
+        b: 'They are certified by regulators',
+        c: 'They are hard to verify',
+        e: 'They are always made public',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Ethics Audits'],
+        explanation: 'Studies of private-sector auditors (2022 and 2024) found that audits tend to lack stakeholder involvement, any measure of success and external reporting, so a claim that a system was audited is hard to verify. These are private audits without external reporting, not a regulator certification. An audit claim is not a guarantee of a fair model.'
+    },
+    {
+        setup: 'In 2023, researchers used a divergence attack on ChatGPT. The prompt pushes the model off its normal replies.',
+        question: 'How fast did ChatGPT then emit training data?',
+        a: 'About as fast as usual',
+        b: 'Somewhat slower than usual',
+        c: 'Far faster than usual',
+        e: 'Only slightly faster than usual',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Memorization'],
+        explanation: 'A divergence attack on 2023 ChatGPT made it emit memorized training data about 150 times faster than in normal use. Safety tuning had not removed the memorized text. In 2025, other production models also gave back long book passages.'
+    },
+    {
+        setup: 'You reword a forum post so a chatbot cannot guess your age or city.',
+        question: 'How often did user rewrites like this block the inference?',
+        a: 'Nearly all of the time',
+        b: 'About three quarters of the time',
+        c: 'About a quarter of the time',
+        e: 'About half of the time',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Rewriting Prompts'],
+        explanation: 'In a 2025 survey experiment with 240 US participants and ChatGPT-era models, people\'s own rewrites stopped the chatbot from inferring the attribute in just 28 percent of cases. Participants also judged which text was revealing only a little better than chance. Rewording mostly left the inference possible.'
+    },
+    {
+        setup: 'GitHub Copilot autocompletes a config file with what looks like a real API key.',
+        question: 'What did tests of such suggested credentials find?',
+        a: 'All were made-up placeholder strings',
+        b: 'Safety tuning blocked every real key',
+        c: 'Some were real and still valid',
+        e: 'Only long-expired keys ever appeared',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Leaked Credentials'],
+        explanation: 'On 2023 tools, one team drew 2,702 hard-coded credentials from GitHub Copilot and 129 from CodeWhisperer, and two of them were valid. Later work recovered masked provider credentials from deployed 2026 systems. A suggested key can be someone\'s real secret, not a placeholder.'
+    },
 ];
 exports.default = juniorAiGovernanceQuestions;

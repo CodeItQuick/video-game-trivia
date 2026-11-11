@@ -21644,8 +21644,49 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-430 · Grow the Responsible AI bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-424, QUIZ-429
+
+**Shipped:** 2026-11-11. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff, the
+`NOT_YET_AUTHORED` exemption is gone, and the floor is ratcheted to 16, the
+size of Bias & Fairness after its first round. Domain 643 and server 331
+passing, and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Licensing & Provenance | 6 | 6 | 6 | 6 | 24 |
+| Privacy & Data Use | 7 | 5 | 6 | 6 | 24 |
+| Disclosure & Detection | 6 | 7 | 5 | 6 | 24 |
+| Policy & Regulation | 5 | 6 | 7 | 6 | 24 |
+| Bias & Fairness | 4 | 4 | 4 | 4 | 16 |
+
+**Zero empty cells of 20, floor 16, tier spread 1.00x.** Every line is past
+ten, so QUIZ-431 can run.
+
+**All five rounds were authored at once and appended one at a time.** A plan
+dealt the 360 slots over claims, tiers and rounds first, so that each claim
+takes three or four new questions spread over at least two tiers and never
+passes the ceiling of five. Ten authors then wrote every question for their
+own claims, so the questions on one claim ask about different facets. A
+scratch checker ran the friction, length, parallelism and stem gates and the
+stem check over a temporary copy of the bank, and every draft read clean
+before review. **Five reviewers then read every key of the 360 against its
+ledger row**, before any question reached the bank. They changed 91
+questions. Six keys stated more than their row: three in Policy &
+Regulation, two in Disclosure & Detection and one in Bias & Fairness. None
+named the wrong answer. The rest were near-duplicate facets, explanations
+that went past the row, and four wrong answers that a reader could defend.
+
+QUIZ-296 fired again: each tier file's tenth question ended without a comma
+and was fixed after the append. QUIZ-423 flagged no answer for length, so
+nothing was levelled. Length, friction, parallelism and stem gates 0 on all
+112 questions, and no file holds an em or en dash. Entry diff **72 added, 0
+changed, 0 removed**. 10 questions record a folklore distractor. None at the
+ceiling, and no new question keys `-09` or a contested row.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -25983,7 +26024,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | Yes       |
-| QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
