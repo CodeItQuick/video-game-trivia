@@ -723,6 +723,204 @@ const seniorQuestions = [
         tags: ['Spec-Driven Workflow', 'Model Confidence'],
         explanation: 'A 2026 study of seven LLMs and 22,339 responses found that confidence did not separate correct from incorrect judgments for six of the seven models. A confidence gate gives little signal.'
     },
+    {
+        setup: 'A 2026 case study gave an agent both an architecture document and an explicit implementation plan.',
+        question: 'What did the architecture document mainly improve?',
+        a: 'Token cost',
+        b: 'Functional correctness',
+        c: 'Architectural conformance',
+        e: 'Generation speed',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Plan Seam'],
+        explanation: 'The 2026 case study found that the architecture document substantially improved architectural conformance. The explicit implementation plan added functional correctness and modularity. Cost and speed were not the reported effects of the document.'
+    },
+    {
+        setup: 'Models scored 84 to 89 percent on synthetic class-level benchmarks in a 2025 preprint.',
+        question: 'How did correctness on real class tasks compare?',
+        a: 'Basically equal',
+        b: 'Slightly lower',
+        c: 'Far lower',
+        e: 'Somewhat higher',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Synthetic Gap'],
+        explanation: 'The same 2025 preprint measured 25 to 34 percent on real class-level tasks. Most failures were AttributeError, TypeError and AssertionError. Synthetic benchmark scores overstate how agents do on real classes.'
+    },
+    {
+        setup: 'You rank coding agents on curated benchmark issues, but your users write short requests.',
+        question: 'What can short realistic requests do to model rankings?',
+        a: 'Leave them unchanged',
+        b: 'Always invert them',
+        c: 'Change the order',
+        e: 'Make them random',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Model Ranking'],
+        explanation: 'A 2026 study with seven LLMs found that realistic short requests cut resolution by about 6 points on average. The drop differed by model, so it can reorder models. It does not always invert or randomize them.'
+    },
+    {
+        setup: 'You can complete a prompt checklist before generation, or let the model ask clarifying questions instead.',
+        question: 'Which route used fewer tokens in the 2026 comparison?',
+        a: 'Clarifying questions',
+        b: 'Both equal',
+        c: 'Completed checklist',
+        e: 'Neither measured',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Token Cost'],
+        explanation: 'A 2026 study of ChatGPT, Claude and Grok on four task types found that the checklist-completed prompt scored higher and used fewer tokens. The checklist gave up nothing on either measure. It is one small, rubric-scored study.'
+    },
+    {
+        setup: 'Your team generates RTL hardware code with a strong reasoning model. A 2025 study traced where such errors came from.',
+        question: 'Which fix targets the main RTL error source?',
+        a: 'Stronger reasoning',
+        b: 'More samples',
+        c: 'Clearer descriptions',
+        e: 'Faster hardware',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'RTL Errors'],
+        explanation: 'A 2025 study of RTL code from DeepSeek-v3.2-Speciale found that most errors came from missing domain knowledge and ambiguous design descriptions, not reasoning. A separate study on general code agrees that unclear requirements drive most bad reasoning. A stronger reasoner leaves the descriptions vague.'
+    },
+    {
+        setup: 'A prompt split request uncertainty from action confidence and raised clarification F1 on ALFWorld household tasks.',
+        question: 'What does this ALFWorld result show for code?',
+        a: 'Proven for code',
+        b: 'Disproved for code',
+        c: 'Untested on code',
+        e: 'Worse for code',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Transfer Limits'],
+        explanation: 'The 2026 prompt-based split was measured on web and household tasks with five models, not on code. A separate 2026 scaffold did decouple detection on SWE-bench, which supports the idea. The household result alone is untested on code.'
+    },
+    {
+        setup: 'Multi-level plans, from capabilities to files to functions, beat Claude Code at generating whole repositories.',
+        question: 'Which work do these multi-level planning gains cover?',
+        a: 'Existing repository edits',
+        b: 'Single functions',
+        c: 'New repositories',
+        e: 'Bug fixes',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Generation Scope'],
+        explanation: 'The four 2025 and 2026 studies measured generation of whole repositories from scratch. Edits to an existing repository are a separate claim, with GPT-4 era evidence. Single functions and bug fixes were not what these frameworks measured.'
+    },
+    {
+        setup: 'You can fund better plan generation or better execution that keeps to the plan, not both.',
+        question: 'Which investment do the plan-bottleneck studies favor?',
+        a: 'Plan generation',
+        b: 'Plan formatting',
+        c: 'Plan execution',
+        e: 'Neither one',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Investment Choice'],
+        explanation: 'Two 2026 studies found that better or more structured plans still left low-level execution as the main failure. The largest gains came from execution that keeps to the plan. Formatting is a plan change, so it does not address that.'
+    },
+    {
+        setup: 'A 2026 harness tested a phase planner alone, memory alone, and the two coupled together.',
+        question: 'Which harness setup resolved the most issues?',
+        a: 'Planner by itself',
+        b: 'Memory by itself',
+        c: 'Planner with memory',
+        e: 'Baseline harness only',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Coupled Parts'],
+        explanation: 'On SWE-bench Verified in 2026, a phase planner coupled with memory that triggers replanning resolved 2.8 to 5.0 more points. The coupling beat each part alone. Replanning needs the evidence that memory holds.'
+    },
+    {
+        setup: 'A tester model regenerated tests for each committed candidate, and it could also read the candidate\'s source.',
+        question: 'What did access to the candidate source add?',
+        a: 'Large gain',
+        b: 'Moderate gain',
+        c: 'Undetectable gain',
+        e: 'Large loss',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Source Access'],
+        explanation: 'GTDD, a 2026 paired experiment on a stateful key-value store, regenerated tests from a human-written behavioral contract. Giving the tester the candidate\'s source added no detectable benefit. The study is small, and the abstract gives no size.'
+    },
+    {
+        setup: 'Telling an agent which tests cover its change cut regressions by 70 percent in a 2026 study.',
+        question: 'Which boundary limits that test-map result?',
+        a: 'Proprietary models only',
+        b: 'Synthetic bugs only',
+        c: 'Open-weight models only',
+        e: 'Greenfield projects only',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Open-Weight Scope'],
+        explanation: 'The study used Qwen3-Coder 30B on 100 and Qwen3.5-35B-A3B on 25 SWE-bench Verified instances, on consumer hardware. The issues were real, from existing projects. Proprietary frontier agents were not tested.'
+    },
+    {
+        setup: 'Your agent\'s spec is a subset of developer-written tests. A colleague swaps in tests that the agent writes itself.',
+        question: 'Does the repository-level test evidence cover that swap?',
+        a: 'Fully covered',
+        b: 'Covered better',
+        c: 'Untested ground',
+        e: 'Contradicted outright',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Developer Tests'],
+        explanation: 'The 2025 result with Claude Sonnet 4 used a subset of developer-written tests, and which tests were selected mattered. Tests the agent writes itself are a different input that the study did not test.'
+    },
+    {
+        setup: 'In 2024, GPT-3.5 was given a few examples and asked to translate requirements into CTL, a temporal logic.',
+        question: 'How accurate were GPT-3.5\'s few-shot CTL translations?',
+        a: 'Nearly perfect',
+        b: 'Most correct',
+        c: 'Almost zero',
+        e: 'About half',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Few-shot Limits'],
+        explanation: 'Few-shot GPT-3.5 reached 2 percent on NL-to-CTL, while a fine-tuned T5 reached 46.4 percent. Later studies found small fine-tuned models matching or beating large prompted ones. Examples in the prompt did not substitute for tuning.'
+    },
+    {
+        setup: 'Three independent LLM formalizations of one requirement come back logically equivalent.',
+        question: 'What does that agreement show about the requirement?',
+        a: 'Clear wording',
+        b: 'Proven correctness',
+        c: 'Little alone',
+        e: 'Solver failure',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'One-way Signal'],
+        explanation: 'Disagreement between formalizations is a usable ambiguity signal, from a 2026 study of medical-device requirements. The signal is one-way. Models often collapse onto one wrong reading, so agreement does not show that the requirement is clear.'
+    },
+    {
+        setup: 'An LLM\'s design rationale adds many arguments that your experts never made.',
+        question: 'How many of those extra arguments were misleading?',
+        a: 'Most of them',
+        b: 'About half',
+        c: 'A tiny share',
+        e: 'Every one',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Extra Arguments'],
+        explanation: 'Five LLMs on 100 architecture problems in 2025 had precision of about 0.27 against expert rationale. Most of the extra arguments were helpful. Only 1.6 to 3.2 percent were misleading.'
+    },
+    {
+        setup: 'Frontier agents built 1,000 to 10,000 line systems from a published standard and a fixed API scaffold.',
+        question: 'Which standard-based tasks pulled agent success down most sharply?',
+        a: 'Shortest tasks',
+        b: 'Scaffolded tasks',
+        c: 'Spec-intensive tasks',
+        e: 'Web tasks',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Spec Intensity'],
+        explanation: 'In 2026, gpt-5.3-codex solved 19 of 22 and claude-opus-4.6 solved 15 of 22 MoonBit tasks. Success fell sharply on the most specification-intensive tasks. Every task had the scaffold, so the scaffold did not separate them.'
+    },
+    {
+        setup: 'Your specs list exact function names and data structures, and your agents follow them closely.',
+        question: 'What does that implementation detail cost the specs?',
+        a: 'Slower agents',
+        b: 'Worse code',
+        c: 'Faster decay',
+        e: 'Fewer tests',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Spec Decay'],
+        explanation: 'A 2026 interview study found that implementation detail in specifications helps agents but makes the specifications decay. The authors state the decay as a possibility from qualitative evidence. The detail does not make the code worse.'
+    },
+    {
+        setup: 'An error slips into the research phase of your spec pipeline, and nobody reviews that phase.',
+        question: 'What happens to that research error in later phases?',
+        a: 'Fades out',
+        b: 'Stays contained',
+        c: 'Grows larger',
+        e: 'Self-corrects',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Error Propagation'],
+        explanation: 'A 2026 industry practice report found that upstream errors in research and planning compound across later phases. It recommends front-loaded human review. The finding is practitioner experience without metrics.'
+    },
 ];
 
 export default seniorQuestions;

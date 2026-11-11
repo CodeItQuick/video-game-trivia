@@ -725,5 +725,203 @@ const juniorQuestions = [
         tags: ['Spec-Driven Workflow', 'Small Changes'],
         explanation: 'A 2026 interview and repository study found that practitioners apply spec-driven development selectively, mainly to new features. A 2026 practice report with a legacy case recommends starting with new features. A one-line legacy fix is not where they spend a spec.'
     },
+    {
+        setup: 'Your requirement for a date parser covers only the happy path. The bugs show up on boundary values.',
+        question: 'What should you add to the date parser requirement?',
+        a: 'More background',
+        b: 'Formal wording',
+        c: 'Edge cases',
+        e: 'Stricter tone',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Edge Cases'],
+        explanation: 'In a 2024 HumanEval+ study with four models, listing edge cases in the requirement raised edge-case correctness by about 16 points. Boundary values gained the most. More background, formal wording or a strict tone do not name the cases the code must handle.'
+    },
+    {
+        setup: 'Your spec gives the agent two rules. Use snake_case names in Python, and never use any loops.',
+        question: 'Which spec rule is the agent more likely to break?',
+        a: 'The naming rule',
+        b: 'Neither rule',
+        c: 'The loop ban',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Constraints'],
+        explanation: 'A 2026 preprint with 11 models found that constraints that oppose the model defaults failed 10 to 100 percent of the time. Conventional constraints reached 99 percent compliance or more. Snake_case in Python is a default, and a ban on loops opposes one.'
+    },
+    {
+        setup: 'In a 2026 single-model study, the full task spec was cut down to a bare user story.',
+        question: 'What happened to token spend with the bare story?',
+        a: 'Fell sharply',
+        b: 'Stayed flat',
+        c: 'Rose noticeably',
+        e: 'Fell slightly',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Token Spend'],
+        explanation: 'With Kimi K3 over 2,700 runs in 2026, the bare user story raised token spend by about 30 percent. Removing content made the agent spend more, not less. It is one study of one model.'
+    },
+    {
+        setup: 'Your agent may ask about a vague ticket. It plans twelve questions instead of three well-chosen ones.',
+        question: 'What do the extra nine questions mostly add?',
+        a: 'Twice the gain',
+        b: 'Steady gains',
+        c: 'Little gain',
+        e: 'Full coverage',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Question Count'],
+        explanation: 'Studies from 2023 to 2026 found diminishing returns from more clarifying questions. Targeted selection matched or beat broad asking with 1.5 to 2.7 times fewer questions. Only one of those studies was on code.'
+    },
+    {
+        setup: 'Your agent rated a ticket clear and ready, then built the wrong feature. Key details were missing from the ticket.',
+        question: 'How far can you trust the agent\'s readiness rating?',
+        a: 'Fully',
+        b: 'Mostly',
+        c: 'Weakly',
+        e: 'Inversely',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Self-Assessment'],
+        explanation: 'In a 2026 study, agents\' own pre-run self-assessments only weakly tracked the loss when key cues were removed from SWE-bench issues. Several studies found that agents struggle to tell a well-specified task from an underspecified one. Treat a readiness rating as a weak signal.'
+    },
+    {
+        setup: 'A 2026 study fed code models task descriptions with one of three defects, across three benchmarks.',
+        question: 'Which description defect did the most damage?',
+        a: 'Ambiguous wording',
+        b: 'Extra examples',
+        c: 'Missing details',
+        e: 'Spelling errors',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Defect Type'],
+        explanation: 'The 2026 study found that under-specification, where a needed detail is missing, did the most damage of the three defects. The defect type predicted robustness better than model capacity.'
+    },
+    {
+        setup: 'You ask an agent to generate a whole new repository from a product description.',
+        question: 'Which planning style gave the most passing repository tests?',
+        a: 'Free-form notes',
+        b: 'Unplanned agent',
+        c: 'Multi-level plan',
+        e: 'Chat history',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Repository Generation'],
+        explanation: 'Four independent groups in 2025 and 2026 found that a plan going from capabilities to files to functions beat free-form planning and unplanned agents. One framework passed about ten times the tests of baselines. Each framework was built by its own authors.'
+    },
+    {
+        setup: 'Your agent often fails, so a teammate rewrites its high-level plan in a formal planning language.',
+        question: 'Where did most failures in such studies come from?',
+        a: 'Plan format',
+        b: 'Network latency',
+        c: 'Step execution',
+        e: 'Plan length',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Failure Source'],
+        explanation: 'Two 2026 studies found that a better or more structured high-level plan left low-level execution as the main cause of failure. The largest gains came from execution that keeps to the plan. One of the two studies was on code.'
+    },
+    {
+        setup: 'Halfway through a task, your coding agent gets stuck repeating the same failed step.',
+        question: 'What is the better move for the agent\'s plan?',
+        a: 'Leave the plan',
+        b: 'Repeat the step',
+        c: 'Revise the plan',
+        e: 'Clear its memory',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Stuck Agent'],
+        explanation: 'In 2026, a phase planner with memory that replans when the agent is stuck resolved 2.8 to 5.0 more points of SWE-bench Verified. A plan revised from execution evidence beat the same harness without revision. Clearing memory removes the evidence that the revision uses.'
+    },
+    {
+        setup: 'Your issue comes with a correct formal specification, a machine-checkable statement of the required behavior.',
+        question: 'What did it do for Claude Opus 4.8\'s issue resolution?',
+        a: 'Lowered it',
+        b: 'Left it flat',
+        c: 'Raised it',
+        e: 'Halved it',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Formal Specs'],
+        explanation: 'On 500 SWE-bench Verified issues in 2026, a correct formal specification lifted Claude Opus 4.8 from 85 to 95 percent. A structured natural-language specification did not remove patches that passed tests yet admitted counterexamples.'
+    },
+    {
+        setup: 'A teammate says a patch that passes every project test must also follow the design rules.',
+        question: 'What should you check beyond the green test run?',
+        a: 'Code formatting',
+        b: 'Commit size',
+        c: 'Design constraints',
+        e: 'Test count',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Design Constraints'],
+        explanation: 'A 2026 study aligned 495 issues with SWE-bench Verified and Pro. Fewer than half of resolved issues fully met the project\'s design constraints. Stating the constraints in the issue reduced violations but did not remove them.'
+    },
+    {
+        setup: 'Your whole specification for a web app feature is its test suite, with no prose.',
+        question: 'What was the main failure on long test-only prompts?',
+        a: 'Syntax errors',
+        b: 'Slow output',
+        c: 'Lost instructions',
+        e: 'Wrong language',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Tests As Spec'],
+        explanation: 'In 2025, 19 frontier models built web apps from test suites alone across 1,000 tasks. Instruction following and in-context learning predicted success more than general coding skill. The main failure was losing instructions in long test-only prompts.'
+    },
+    {
+        setup: 'You ask an LLM to write the design rationale for an architecture decision your experts already argued.',
+        question: 'How much of the expert reasoning did the LLM cover?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Most of it',
+        e: 'Every point',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Design Rationale'],
+        explanation: 'Five LLMs on 100 architecture problems in 2025 reached recall of 0.63 to 0.72 against expert rationale. They also added many arguments the experts did not make. Most extras helped, and a few misled.'
+    },
+    {
+        setup: 'You want an LLM to formalize a long safety requirement, and a person must check the result.',
+        question: 'What is your next move with the long requirement?',
+        a: 'Run it whole',
+        b: 'Skip the check',
+        c: 'Split and check',
+        e: 'Check it whole',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Decomposition'],
+        explanation: 'In 2026, splitting a requirement into small sub-specifications checked one at a time gave 1.57 times the accuracy. Manual validation effort fell by up to 10.83 times. Checking the whole requirement at once costs more effort.'
+    },
+    {
+        setup: 'Two independent LLM runs formalize the same requirement. An SMT solver, a logic checker, proves the two versions inequivalent.',
+        question: 'What does this disagreement most likely signal?',
+        a: 'Solver bug',
+        b: 'Random noise',
+        c: 'Ambiguous wording',
+        e: 'Network error',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Ambiguity Signal'],
+        explanation: 'In a 2026 study of medical-device safety requirements, requirements with several readings produced formalizations that the solver proved inequivalent. Disagreement is a usable ambiguity signal. Agreement does not prove clarity, since models can share one wrong reading.'
+    },
+    {
+        setup: 'You rewrote a payment function but left its old header comment. An agent will now extend the function.',
+        question: 'What is your best move before the payment agent runs?',
+        a: 'Rename the function',
+        b: 'Lengthen the comment',
+        c: 'Update the comment',
+        e: 'Bump the timeout',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Comment Upkeep'],
+        explanation: 'A 2026 study found outdated comments pulled completions toward the old implementation. The output looked plausible but failed where the code had changed. A longer stale comment keeps the wrong design in front of the agent.'
+    },
+    {
+        setup: 'A teammate says your spec is so clear that a cheap model will match a frontier one.',
+        question: 'How did the cheaper models\' output quality compare?',
+        a: 'Much better',
+        b: 'Equally good',
+        c: 'Clearly worse',
+        e: 'Slightly better',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Cheaper Models'],
+        explanation: 'A 2026 study of six models found mid-tier models gave worse output on the same specification. In compile-and-debug loops they also used more tokens than frontier models. A clear spec does not make the model choice irrelevant.'
+    },
+    {
+        setup: 'You changed a method\'s code but not its docs. You plan to let the agent flag any mismatch.',
+        question: 'What is your better move for this method\'s docs?',
+        a: 'Trust the agent',
+        b: 'Remove the tests',
+        c: 'Update docs yourself',
+        e: 'Overlook the drift',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Doc Updates'],
+        explanation: 'A 2026 study found models detect drift far better when the document changes. When only the code changed, detection fell by 21 to 43 points. Code-side drift is the kind the agent tends to miss.'
+    },
 ];
 exports.default = juniorQuestions;

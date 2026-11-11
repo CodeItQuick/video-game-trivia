@@ -67,7 +67,9 @@ describe('the floor under each Agent Specs & Planning category', () => {
     // after round 2.
     // QUIZ-484 raised it to 42, the size of the same two lines after
     // round 3.
-    const QUESTIONS_PER_CATEGORY = 42;
+    // QUIZ-485 raised it to 54, the size of the same two lines after
+    // round 4.
+    const QUESTIONS_PER_CATEGORY = 54;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

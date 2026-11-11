@@ -724,5 +724,203 @@ const midQuestions = [
         tags: ['Spec-Driven Workflow', 'Architecture Adherence'],
         explanation: 'The 2026 practice report found a correlation of r=0.61 between specification use and adherence to architectural practices. That is a clear positive link, not a perfect one. Causality is unclear.'
     },
+    {
+        setup: 'On real class-level tasks, you can make the spec more complete or retrieve implementation patterns.',
+        question: 'Which raised class-level correctness more?',
+        a: 'Fuller spec',
+        b: 'Neither one',
+        c: 'Retrieved patterns',
+        e: 'Equal gains',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'Retrieved Patterns'],
+        explanation: 'A 2025 preprint found that a more complete input specification gave only 1 to 3 percent on real class-level tasks. Retrieved implementation patterns gave 4 to 7 percent. Both helped, but not equally.'
+    },
+    {
+        setup: 'In a 2026 one-model study, your team hopes a full spec makes runs less variable than a user story.',
+        question: 'What did the full spec do to run variance?',
+        a: 'Halved variance',
+        b: 'Raised variance',
+        c: 'Unchanged variance',
+        e: 'Removed variance',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'Run Variance'],
+        explanation: 'With Kimi K3 over 2,700 runs in 2026, reducing the full specification to a bare user story did not change run-to-run variance. It raised token spend instead. The full spec saved tokens, not variance.'
+    },
+    {
+        setup: 'A 2026 study compared real user requests with curated benchmark issues across seven models.',
+        question: 'Which request field carried the resolution effect?',
+        a: 'Environment details',
+        b: 'Reproduction steps',
+        c: 'Desired behavior',
+        e: 'Casual wording',
+        mmr: 200,
+        tags: ['Spec Content & Structure', 'Request Fields'],
+        explanation: 'The 2026 study found that the desired behavior and the motivation carried the effect on resolution. Environment information and reproduction steps added tokens without measurable benefit. Casual against formal wording had only small, model-dependent effects.'
+    },
+    {
+        setup: 'Six LLMs worked 341 repository tasks with simulated users in 2026. Some ran inside coding-agent harnesses, some as base models.',
+        question: 'How did harnesses change the requirement document?',
+        a: 'Much improved',
+        b: 'Slightly improved',
+        c: 'Unimproved quality',
+        e: 'Fully completed',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Harness Value'],
+        explanation: 'A 2026 benchmark found that coding-agent harnesses did not improve the requirement document over their base LLMs. A separate 2026 clarification method with the same LLM beat Claude Code and OpenHands on clarification recall and F1. The harness does not supply clarification skill.'
+    },
+    {
+        setup: 'A 2026 benchmark scored six LLMs on their clarifying questions and on the requirements document they produced.',
+        question: 'What else do you check besides question quality?',
+        a: 'Question count',
+        b: 'Response time',
+        c: 'Final document',
+        e: 'Token cost',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Document Quality'],
+        explanation: 'In this 2026 benchmark, stronger clarification effectiveness did not translate into higher document quality. Results also varied with the simulated user\'s persona. Good questions do not prove a good requirements document, so score the document itself.'
+    },
+    {
+        setup: 'A 2026 scaffold separated under-specification detection from execution on SWE-bench issues.',
+        question: 'Where did the split scaffold spend its questions?',
+        a: 'Random issues',
+        b: 'Simple issues',
+        c: 'Complex issues',
+        e: 'Recent issues',
+        mmr: 200,
+        tags: ['Gaps & Clarification', 'Detection Split'],
+        explanation: 'The 2026 scaffold that decoupled detection from execution saved its questions for complex SWE-bench issues and conserved them on simple ones. A separate prompt-based split raised clarification F1 on household tasks. Splitting the two decisions helps agents ask at the right times.'
+    },
+    {
+        setup: 'Several 2025 and 2026 frameworks plan a repository from capabilities to files to functions before writing code.',
+        question: 'How did these planned frameworks compare with Claude Code?',
+        a: 'Much worse',
+        b: 'Evenly matched',
+        c: 'Clearly better',
+        e: 'Slightly worse',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Layered Planning'],
+        explanation: 'RPG with ZeroRepo gained 27.3 points of coverage and 35.8 points of test accuracy over Claude Code in 2025. CodeSpec also beat Claude Code on FeatureBench in 2026. Each framework was built and tested by its own authors.'
+    },
+    {
+        setup: 'Two 2026 studies compared better high-level plans with execution that keeps strictly to the plan.',
+        question: 'Which change gave web and coding agents the largest gains?',
+        a: 'Fancier plan formats',
+        b: 'Longer plans',
+        c: 'Plan-faithful execution',
+        e: 'More agents',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Execution Gains'],
+        explanation: 'In 2026, web agents with PDDL plans and coding agents on SWE-bench Verified still failed mostly in low-level execution. The largest gains came from execution that keeps to the plan. A fancier or longer plan did not fix that.'
+    },
+    {
+        setup: 'A 2026 harness couples a phase planner with memory that triggers replanning when the agent is stuck.',
+        question: 'How much did replanning add on SWE-bench Verified?',
+        a: 'About fifty points',
+        b: 'No points',
+        c: 'A few points',
+        e: 'Over ninety points',
+        mmr: 200,
+        tags: ['Plans & Decomposition', 'Replanning'],
+        explanation: 'With Claude Haiku 4.5, DeepSeek-V4-Flash and an OpenHands port in 2026, the coupled planner and memory resolved 2.8 to 5.0 more points. The coupling beat each part alone. The gain is real but modest.'
+    },
+    {
+        setup: 'In a 2018 study, generated tests strengthened a repair tool\'s weak suite. Overfit patches pass the tests but are still wrong.',
+        question: 'Which overfit patches did the extra tests barely stop?',
+        a: 'Broken existing behavior',
+        b: 'Syntax errors',
+        c: 'Incomplete fixes',
+        e: 'Build failures',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'Overfitting'],
+        explanation: 'UnsatGuided, 2018, ran the Nopol repair tool on 224 Defects4J bugs. Generated tests cut patches that broke existing behavior but barely helped against incomplete fixes. Syntax errors and build failures never pass tests, so they are not overfitting.'
+    },
+    {
+        setup: 'Models generate verified code from a formal specification in Dafny, Verus or Lean.',
+        question: 'What did adding a plain-language task description change?',
+        a: 'Large gain',
+        b: 'Large loss',
+        c: 'Little change',
+        e: 'Doubled success',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'Formal Plus Prose'],
+        explanation: 'A 2025 preprint tested off-the-shelf LLMs on 12,504 formal specifications. Adding a natural-language description of the same task did not significantly improve verified code generation. Success depended mostly on the language.'
+    },
+    {
+        setup: 'Six 2025 models built one medium-complexity system from class-level specs, in Python and in C++.',
+        question: 'Where did explicit preconditions and postconditions help pass rates more?',
+        a: 'In C++',
+        b: 'Neither one',
+        c: 'In Python',
+        e: 'Equally both',
+        mmr: 200,
+        tags: ['Acceptance Criteria & Tests', 'Contracts By Language'],
+        explanation: 'A 2025 study had six LLMs build one system from class-level specifications. Explicit preconditions and postconditions significantly raised pass rates, more in Python than in C++. The smaller models gained the most.'
+    },
+    {
+        setup: 'An LLM wrote design rationale for 100 architecture problems, and researchers compared it with expert rationale.',
+        question: 'How much LLM rationale also appeared in expert rationale?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'About a quarter',
+        e: 'None at all',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Design Rationale'],
+        explanation: 'In 2025, precision against expert rationale was about 0.27, so most LLM arguments were not in the expert set. Recall was 0.63 to 0.72. Most of the extra arguments were still helpful.'
+    },
+    {
+        setup: 'An LLM and a human expert each drafted the same requirements document in a 2025 study.',
+        question: 'How much faster was the LLM requirements draft?',
+        a: 'About the same',
+        b: 'About twice',
+        c: 'Over a hundredfold',
+        e: 'Nearly tenfold',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Drafting Speed'],
+        explanation: 'An unnamed 2025 model drafted at 720 times the expert\'s speed and scored higher on alignment and completeness. Raters still credited the better-aligned documents to the human. People rated the drafts, so downstream outcomes were not measured.'
+    },
+    {
+        setup: 'Ten LLMs of different sizes wrote user stories, and experts checked them against acceptance quality criteria.',
+        question: 'What did larger models do to the user story gap?',
+        a: 'Closed it',
+        b: 'Reversed it',
+        c: 'Left it',
+        e: 'Doubled it',
+        mmr: 200,
+        tags: ['Drafting & Reviewing Specs', 'Model Size'],
+        explanation: 'In 2025, LLM stories met acceptance quality criteria less often than human ones, whatever the model\'s size. They were also less diverse and less often independent. Scale did not close the gap.'
+    },
+    {
+        setup: 'Gemini must consume a migration spec that Kiro\'s toolkit produced, and its output quality drops.',
+        question: 'Which Kiro spec remedy recovered much of the loss?',
+        a: 'Compressing it',
+        b: 'Lengthening it',
+        c: 'Rewriting it',
+        e: 'Ignoring it',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Spec Rewriting'],
+        explanation: 'A 2026 study of Kiro, Gemini and Copilot on Oracle-to-PostgreSQL scripts found that rewriting the spec for the consumer recovered much of the loss. Compression gave no universal benefit. The result covers one migration task family.'
+    },
+    {
+        setup: 'Before 2025, almost no public repositories had spec files for coding agents.',
+        question: 'About how many repositories held spec files a year later?',
+        a: 'A few dozen',
+        b: 'A few hundred',
+        c: 'Tens of thousands',
+        e: 'Tens of millions',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Adoption Growth'],
+        explanation: 'A 2026 census found 470,795 spec files in 73,030 public GitHub repositories, plus 98,574 Kiro files in 12,910 repositories. Spec-driven development went from almost nothing to that scale in about a year. The census covers public repositories only.'
+    },
+    {
+        setup: 'Researchers fed models code with outdated comments in 2026 and checked the completions.',
+        question: 'How did the outdated-comment completions look at first glance?',
+        a: 'Obviously broken',
+        b: 'Mostly blank',
+        c: 'Plausible looking',
+        e: 'Openly flagged',
+        mmr: 200,
+        tags: ['Spec-Driven Workflow', 'Hidden Errors'],
+        explanation: 'The 2026 study found that outdated comments biased completions toward historical implementations. The output looked plausible overall but failed where the implementation had changed. The errors did not announce themselves.'
+    },
 ];
 exports.default = midQuestions;

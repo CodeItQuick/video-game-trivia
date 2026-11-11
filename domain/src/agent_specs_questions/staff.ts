@@ -724,6 +724,204 @@ const staffQuestions = [
         tags: ['Spec-Driven Workflow', 'Review Placement'],
         explanation: 'A 2026 industry practice report found that upstream errors in research and planning compound across later phases. It recommends front-loaded human review. This is practitioner experience without metrics, and it agrees with studies where experts kept control of design.'
     },
+    {
+        setup: 'A 2026 preprint reports that a bare user story raised token spend by about 30 percent for one model.',
+        question: 'What does the token-spend abstract leave unreported?',
+        a: 'Token cost',
+        b: 'Output variance',
+        c: 'Functional correctness',
+        e: 'Thinking effort',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'Unmeasured Outcome'],
+        explanation: 'The study ran Kimi K3 at three thinking efforts over 2,700 runs. It measured cost and run-to-run variance, and its abstract reports cost, not correctness. A cheaper run is not shown to be a correct one.'
+    },
+    {
+        setup: 'Most coding agent leaderboards score models on curated SWE-bench issues with every field filled in.',
+        question: 'How do curated leaderboard issues differ from real prompts?',
+        a: 'Much shorter',
+        b: 'Basically identical',
+        c: 'Far richer',
+        e: 'Fewer fields',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'Leaderboard Validity'],
+        explanation: 'A 2026 study found that 88 percent of real prompts carried only a problem statement, against 7 percent of benchmark problems. Curated issues are far richer. Style differences, casual against formal, had only small effects.'
+    },
+    {
+        setup: 'Explicit edge-case hints in a 2024 study raised overall pass@1 for four models by a few points.',
+        question: 'How did the edge-case correctness gain compare with pass@1?',
+        a: 'About half',
+        b: 'About equal',
+        c: 'About double',
+        e: 'About tenfold',
+        mmr: 400,
+        tags: ['Spec Content & Structure', 'Gain Ratio'],
+        explanation: 'The 2024 HumanEval+ study found edge-case correctness rose by about 16 points, against about 9 points for overall pass@1. That is about 1.8 times the overall gain. Pass@1 hides most of what edge-case hints buy.'
+    },
+    {
+        setup: 'Two 2026 studies report that LiveCodeBench absorbs description defects. Your team cites them as independent replications.',
+        question: 'Why do the LiveCodeBench studies not count as independent?',
+        a: 'Different benchmarks',
+        b: 'Opposite findings',
+        c: 'Shared authors',
+        e: 'Retracted papers',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Independence'],
+        explanation: 'Both 2026 studies come from the same research group, so the ledger marks the claim as not independent. Their findings agree rather than conflict. Agreement inside one group is weaker than replication by another.'
+    },
+    {
+        setup: 'Your org plans to mandate checklists over clarifying-question prompts. Two 2026 studies back the policy.',
+        question: 'How strong is the evidence behind the checklist mandate?',
+        a: 'Over ten trials',
+        b: 'A meta-analysis',
+        c: 'Two small studies',
+        e: 'No published studies',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Policy Evidence'],
+        explanation: 'One 2026 study scored ChatGPT, Claude and Grok on rubric-scored tasks, and another tested 100 ambiguous prompts with an unnamed model. Both point the same way, and both are small. A mandate rests on moderate evidence.'
+    },
+    {
+        setup: 'A vendor demo shows strong requirement clarification from its coding-agent harness. You want to know what the harness itself adds.',
+        question: 'Which comparison isolates the harness\'s clarification value?',
+        a: 'The vendor demo',
+        b: 'The rival harness',
+        c: 'The base LLM',
+        e: 'The user survey',
+        mmr: 400,
+        tags: ['Gaps & Clarification', 'Same-Model Baseline'],
+        explanation: 'A 2026 benchmark of six LLMs compared harnesses against their own base LLMs, and the harnesses did not improve the requirement document. Only a same-model comparison separates the harness from the model. A demo, a rival or a survey cannot.'
+    },
+    {
+        setup: 'Four groups report large gains from multi-level repository plans over Claude Code and other baselines.',
+        question: 'What caveat applies to all four repository planning studies?',
+        a: 'Single human rater',
+        b: 'Missing baselines',
+        c: 'Author-built frameworks',
+        e: 'Tiny repositories',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Author Frameworks'],
+        explanation: 'RPG, ProjectGen, Repo0 and CodeSpec each built their own framework and tested it against baselines. Four independent groups agree, so the claim is strong. Each result still comes from its authors\' own system.'
+    },
+    {
+        setup: 'Your org cites two 2026 plan-bottleneck studies to set coding agent priorities.',
+        question: 'How much of that plan-bottleneck evidence is on code?',
+        a: 'None of it',
+        b: 'All of it',
+        c: 'Half the sources',
+        e: 'Most of it',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Source Coverage'],
+        explanation: 'One study used web agents with PDDL plans. The other tested three LLMs on four benchmarks, including SWE-bench Verified. Only one of the two sources is on code.'
+    },
+    {
+        setup: 'Your team plans to cite the 2023 ALFWorld closed-loop replanning result for coding agents.',
+        question: 'What limits the ALFWorld replanning result for code?',
+        a: 'Too recent',
+        b: 'Human-only raters',
+        c: 'Non-code tasks',
+        e: 'Missing static baseline',
+        mmr: 400,
+        tags: ['Plans & Decomposition', 'Non-Code Evidence'],
+        explanation: 'Closed-loop plan refinement beat static plans on ALFWorld and MiniWoB++ in 2023, and those are not code tasks. It did compare against static plans. The coding evidence is a separate 2026 SWE-bench Verified study.'
+    },
+    {
+        setup: 'Your team accepts agent test suites because 88 percent of the agent\'s tests pass on reference code.',
+        question: 'Which measure better shows those suites\' real strength?',
+        a: 'Pass rate',
+        b: 'Test count',
+        c: 'Mutation score',
+        e: 'Execution time',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Mutation Testing'],
+        explanation: 'TestSuiteBench, 2026, found that 88 percent of agent tests passed on reference code, yet the suites scored below 60 percent on mutation. Mutation scoring injects single-requirement bugs, about 74 per application. A passing suite can still miss many injected faults.'
+    },
+    {
+        setup: 'GTDD reported lower failures from regenerating tests against each candidate from a behavioral contract.',
+        question: 'Which limit should temper adopting that regeneration result?',
+        a: 'Many systems tested',
+        b: 'Named frontier model',
+        c: 'Single small experiment',
+        e: 'Huge effect size',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Small Experiment'],
+        explanation: 'GTDD, 2026, ran one paired experiment on a stateful key-value store. The model is not named, and the abstract gives no size. The result points in a direction, but the evidence is small.'
+    },
+    {
+        setup: 'Your org mandates test-driven development (TDD) instructions in every agent prompt to cut regressions.',
+        question: 'What does the 2026 regression evidence suggest instead?',
+        a: 'Longer prompts',
+        b: 'Stricter linting',
+        c: 'Test-to-code maps',
+        e: 'More retries',
+        mmr: 400,
+        tags: ['Acceptance Criteria & Tests', 'Regression Policy'],
+        explanation: 'A 2026 study with Qwen3-Coder 30B found that TDD instructions alone raised regressions from 6.08 to 9.94 percent. Telling the agent which tests cover its change cut them to 1.82 percent. Both used open-weight models on SWE-bench Verified.'
+    },
+    {
+        setup: 'A 2026 benchmark scored model-written postconditions on correctness and on completeness across 420 tasks.',
+        question: 'How was postcondition completeness measured?',
+        a: 'Line coverage',
+        b: 'Reviewer votes',
+        c: 'Defect discrimination',
+        e: 'Token count',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Measurement'],
+        explanation: 'Completeness meant defect discrimination, whether a postcondition rejects defective implementations. By that measure, five 2026 LLMs were more often correct than complete. Line coverage or votes would not show this gap.'
+    },
+    {
+        setup: 'You plan an ambiguity gate that flags a requirement when independent LLM formalizations disagree.',
+        question: 'Why can formalization agreement not clear a requirement?',
+        a: 'Solver limits',
+        b: 'Cost overruns',
+        c: 'Shared misreadings',
+        e: 'Version drift',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Ambiguity Gate'],
+        explanation: 'A 2026 medical-device study found disagreement between formalizations a usable ambiguity signal. The signal is one-way. Code models often collapse onto one wrong reading, so agreement can repeat the same mistake.'
+    },
+    {
+        setup: 'A study scored LLM design rationale against expert rationale and got precision of about 0.27.',
+        question: 'Why does that low rationale precision overstate the problem?',
+        a: 'Recall was zero',
+        b: 'Answers were copied',
+        c: 'Extras were helpful',
+        e: 'Ground truth leaked',
+        mmr: 400,
+        tags: ['Drafting & Reviewing Specs', 'Ground Truth'],
+        explanation: 'Expert rationale was the ground truth, so arguments outside it counted against precision. Most of those extra arguments were helpful, and only 1.6 to 3.2 percent misled. Recall was 0.63 to 0.72.'
+    },
+    {
+        setup: 'Your org will standardize on TypeScript contracts for specs, citing a 2026 six-model format study.',
+        question: 'What design limit weakens that format study\'s evidence?',
+        a: 'Single model',
+        b: 'Single format',
+        c: 'Nonrandom assignment',
+        e: 'Single trial',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Study Design'],
+        explanation: 'The 2026 study compared six models and five formats over 90 multi-turn trials. It is one non-randomized study. The model, format and trial counts were not the weakness.'
+    },
+    {
+        setup: 'A 2026 study found retrieval-based ingestion best when one agent consumes another toolkit\'s spec.',
+        question: 'What narrows how far that ingestion result travels?',
+        a: 'Single agent',
+        b: 'Small sample',
+        c: 'Migration only',
+        e: 'Unnamed tools',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Generalization'],
+        explanation: 'The study used Amazon Kiro, Google Gemini and GitHub Copilot on 1,802 Oracle-to-PostgreSQL scripts. All of them came from one migration task family. The agents were named and the script count was large.'
+    },
+    {
+        setup: 'Your org plans to split class-level work across two agents to finish faster.',
+        question: 'How did two agents integrate even with full specs?',
+        a: 'Better than one',
+        b: 'Same as one',
+        c: 'Worse than one',
+        e: 'Never integrated',
+        mmr: 400,
+        tags: ['Spec-Driven Workflow', 'Parallel Agents'],
+        explanation: 'In a 2026 study with Claude Sonnet and Haiku, two agents with the full specification reached 58 percent integration accuracy against 89 for one agent. Coordination cost and information asymmetry explain the gap.'
+    },
 ];
 
 export default staffQuestions;
