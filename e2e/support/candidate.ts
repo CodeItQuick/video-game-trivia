@@ -52,7 +52,7 @@ export const answerOptions = (page: Page) =>
     page.getByRole('group', { name: 'Answer options' }).getByRole('button');
 
 export const firstOption = (page: Page) => answerOptions(page).first();
-const gameOverBanner = (page: Page) => page.getByText('Assessment complete');
+const gameOverBanner = (page: Page) => page.getByText(/^(Quiz|Assessment) complete$/);
 /**
  * The question on the table. QUIZ-144 made this the signal that a sitting has
  * started: the name field used to stand in for it, and there is no longer one.

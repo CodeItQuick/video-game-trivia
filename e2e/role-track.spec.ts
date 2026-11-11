@@ -30,7 +30,7 @@ test('a branch is startable from the track and returns to it, rated', async ({ p
 
     await playToGameOver(page, concurrency);
 
-    await page.getByRole('button', { name: 'Start another assessment' }).click();
+    await page.getByRole('button', { name: 'Back to the track' }).click();
 
     // Back on the track rather than on the lobby, and the branch just sat now
     // carries the rung the sitting reached.
@@ -78,7 +78,7 @@ test.describe('every branch plays end to end', () => {
             await startBranch(page, branchId);
             await playToGameOver(page, quiz);
 
-            await expect(page.getByText('Assessment complete')).toBeVisible();
+            await expect(page.getByText(/^(Quiz|Assessment) complete$/)).toBeVisible();
 
             // Exactly one completion sentence, and it is this quiz's. Asserting
             // the whole set rather than "mine is present" is what rules out the
