@@ -22624,8 +22624,33 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-465 · Evidence for the thinnest Vibe Coding categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-461, QUIZ-463
+
+**Shipped:** 2026-11-11 as pass 5 of `docs/research/practice/vibe_coding.md`.
+Twenty queries aimed at Builders & Skills, Checking Unread Code and Prototype
+to Production, 32 new sources, **14 keyable claims** (`-68` to `-81`, all
+`moderate`). No folklore row and no regrade. Builders & Skills gained task
+decomposition, the language of the request, and the gender gap in technical
+use. Checking Unread Code gained stepwise views of an analysis, checks against
+the data, accessibility faults that checkers cannot see, scientific code that
+runs and is wrong, judging programs by example outputs, and AI testing agents.
+Prototype to Production gained accessibility failure, accessibility prompts,
+aging under load and deployment configuration. Whole-App Generation gained
+specialized frameworks. Seven queries gave no claim. Left to other ledgers,
+none edited: request ambiguity to `prompting` and `agent_specs`, productivity
+to `ai_workflow`, LLM-as-a-judge to `ai_code_review`, self-repair to
+`llm_fundamentals`, template security to `security`.
+**Keyable claims per line, by hand count,** without `-55`, `-57`, `-58` and
+`-60`, which the parent session retires as duplicates of `llm_fundamentals`
+and `ai_code_review` rows: Builders & Skills 12, Whole-App Generation 14,
+Checking Unread Code 14, Iteration & Repair 10, Prototype to Production 14.
+**Measured rate: 0.70 keyable claims a query,** down from 1.25. The gate needs
+16 more claims, about 23 queries at this rate, so QUIZ-466 cannot reach it
+alone. **Re-sliced:** QUIZ-466 takes Iteration & Repair and Builders & Skills,
+and QUIZ-651 takes the other three lines. `validate-ledger.mjs` passes at L3.
+`citation-entry-diff.mjs --area vibe_coding` 0 added, 0 changed, 0 removed.
+Domain 642 passing.
 **Discovered by:** planning E36 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -22644,10 +22669,33 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 **Depends on:** QUIZ-465
 **Discovered by:** planning E36 on 2026-11-01.
 
-QUIZ-288 is the template.
+QUIZ-288 is the template. **Re-sliced by QUIZ-465 on 2026-11-11.** At 0.70
+keyable claims a query, the 16 claims still owed need about 23 queries. This
+ticket takes Iteration & Repair (10, needs 6) and Builders & Skills (12,
+needs 4). QUIZ-651 takes the other three lines.
 
 **Acceptance Criteria:**
-- `claim-budget.mjs` reports every line at the gate
+- Iteration & Repair and Builders & Skills each reach 16 keyable claims by
+  hand count, or the ticket says why the literature stops short
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-651 · Take Checking, Production and Whole-App Vibe Coding lines to the gate
+**Type:** Research | **Priority:** P2
+**Depends on:** QUIZ-465
+**Discovered by:** QUIZ-465 on 2026-11-11, which measured 0.70 keyable claims
+a query and re-sliced QUIZ-466. **The cost:** without this ticket, QUIZ-466
+must run about 23 queries in one pass, twice the size of any earlier pass.
+
+Whole-App Generation, Checking Unread Code and Prototype to Production each
+hold 14 keyable claims by hand count and need 2 more. About nine queries at
+the measured rate. QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- The three lines each reach 16 keyable claims by hand count, or the ticket
+  says why the literature stops short
 - The ticket reports the measured claims a query
 - `validate-ledger.mjs` passes
 
@@ -22655,7 +22703,7 @@ QUIZ-288 is the template.
 
 ### QUIZ-467 · Map the Vibe Coding ledger to the bank at L4
 **Type:** Feature | **Priority:** P1
-**Depends on:** QUIZ-464, QUIZ-466
+**Depends on:** QUIZ-464, QUIZ-466, QUIZ-651
 **Discovered by:** planning E36 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -25971,7 +26019,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | Yes       |
 | QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth                   | P1 | No        |
 | QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
@@ -26140,3 +26188,4 @@ It may share a cause with QUIZ-592.
 | QUIZ-631 | Topic chips are tiny, and their reason is hover-only                                                                          | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-632 | The statistics dialog looks like another product                                                                              | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-650 | The game citation test still fails one full domain run in three                                                               | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
+| QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | No        |
