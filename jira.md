@@ -21497,7 +21497,31 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-426 · Harvest the folklore the Responsible AI distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 4. Eight queries aimed at the disconnect,
+33 new sources, **five folklore rows** (`-68`, `-69`, `-73`, `-76`, `-77`),
+each beside the finding that corrects it, and **17 keyable findings** banked
+on the way (`-56` to `-77`). The beliefs: that publishing AI ethics
+principles puts them into practice, that a required independent audit makes
+a system accountable, that a prompt with its identifiers removed reveals
+nothing personal, that telling an assistant to write original code keeps it
+from copying, and that an experienced reader can tell AI-written text. `-76`
+has only indirect belief evidence, and the other four have direct or fairly
+direct evidence. Policy & Regulation went from 7 to 19 keyable on ethics
+policy decoupled from practice, impact assessments that disagree, audits with
+no measure of success, the New York City hiring-audit law and AI Act
+implementation cost. Privacy & Data Use went from 16 to 19 on attribute
+inference from text that names no one, and Licensing & Provenance from 17 to
+19. Auditors who use AI went nowhere, and a pull request integration rate was
+left to `ai_workflow`. No other ledger was edited. `-68` sits close to `-36`:
+`-36` is the developer's decision and `-68` the organization's practice, so a
+question must keep that split. **Folklore per line:** Licensing & Provenance
+3, Privacy & Data Use 4, Disclosure & Detection 2, Policy & Regulation 4, Bias
+& Fairness 0. Bias & Fairness was left to QUIZ-427, which ran beside it and
+found three. Measured rate: 2.1 keyable claims a query, 2.8 graded rows a
+query.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 6 folklore rows serve forty questions today, and 400 questions need
@@ -25895,7 +25919,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | Yes       |
-| QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | No        |
