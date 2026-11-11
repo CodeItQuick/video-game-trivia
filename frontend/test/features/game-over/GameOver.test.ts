@@ -47,12 +47,12 @@ describe('GameOver - leaving the results (QUIZ-628)', () => {
     expect(wrapper.emitted()).not.toHaveProperty('replay');
   });
 
-  it('emits replay from Play this branch again', async () => {
+  it('emits replay from Play again', async () => {
     const wrapper = mountFor('developer');
 
     await wrapper.find('#play-again').trigger('click');
 
-    expect(wrapper.find('#play-again').text()).toBe('Play this branch again');
+    expect(wrapper.find('#play-again').text()).toBe('Play again');
     expect(wrapper.emitted()).toHaveProperty('replay', [[]]);
     expect(wrapper.emitted()).not.toHaveProperty('restart');
   });

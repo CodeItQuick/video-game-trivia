@@ -58,7 +58,7 @@ const activeNavItem = requestedTrack ?? '';
 
 /** QUIZ-155. Why the questions in this sitting look familiar. Not an error. */
 const notice = ref<string | null>(null);
-/** QUIZ-628. Why "Play this branch again" did not start. Cleared by any start. */
+/** QUIZ-628. Why "Play again" did not start. Cleared by any start. */
 const replayError = ref<string | null>(null);
 
 const onGameCreated = (

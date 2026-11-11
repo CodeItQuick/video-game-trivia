@@ -3,7 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import Main from '../../src/pages/GamePage.vue';
 import { startQuiz } from '../../src/start-quiz';
 
-// QUIZ-628. "Play this branch again" starts through the same call a branch
+// QUIZ-628. "Play again" starts through the same call a branch
 // does. Mocked here, so a test says what the server answered.
 vi.mock('../../src/start-quiz', () => ({ startQuiz: vi.fn() }));
 

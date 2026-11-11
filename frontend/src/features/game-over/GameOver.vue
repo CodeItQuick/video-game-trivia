@@ -86,7 +86,7 @@ const heading = computed(() =>
         @click="emit('replay')"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
       >
-        Play this branch again
+        Play again
       </button>
     </div>
 
