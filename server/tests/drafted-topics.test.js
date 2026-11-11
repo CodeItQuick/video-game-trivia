@@ -210,7 +210,7 @@ describe('the banks that offer a topic picker', () => {
      * QUIZ-384 and QUIZ-392, `llm-evaluation` between QUIZ-371 and QUIZ-379, and `agent-specs` between
      * QUIZ-474 and QUIZ-482.
      */
-    const UNDER_CONVERSION = ['agent-specs'];
+    const UNDER_CONVERSION = [];
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())
