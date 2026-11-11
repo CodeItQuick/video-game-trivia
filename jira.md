@@ -25255,6 +25255,17 @@ It may share a cause with QUIZ-592.
 
 ---
 
+### QUIZ-626 · The strongest and weakest topics list the same topics
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-11. `Statistics.getStrongestTopics` in `domain/src/statistics.ts` keeps topics above 50% right, and `getWeakestTopics` keeps topics at 50% or below, so each topic with two or more questions sits in one list only. The dialog already hides an empty list. Replayed against the audit sitting, the strongest list is empty and all three topics are areas for improvement. Stored results written before this date keep the old lists.
+**Discovered by:** the quiz UX audit, `docs/notes/2026-11-11-quiz-ux-audit.md`, issue 5. One Prompting sitting showed the same three topics under both headings, with a 0% topic as a strength.
+
+**Acceptance Criteria:**
+- No topic appears in both lists
+- A topic at 50% or below is never in the strongest list
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -25884,3 +25895,4 @@ It may share a cause with QUIZ-592.
 | QUIZ-623 | The results screen hides the right answers behind three MMR numbers                                                           | E1 Bug Fixes                                 | P2 | Yes       |
 | QUIZ-624 | The root eslint config does not load, and the frontend has no lint script                                                     | E1 Bug Fixes                                 | P3 | No        |
 | QUIZ-625 | A quiz has no way out                                                                                                         | E1 Bug Fixes                                 | P2 | Yes       |
+| QUIZ-626 | The strongest and weakest topics list the same topics                                                                         | E1 Bug Fixes                                 | P2 | Yes       |
