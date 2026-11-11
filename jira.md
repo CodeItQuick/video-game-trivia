@@ -22880,8 +22880,18 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-480 · Map the Agent Specs & Planning ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-477, QUIZ-479
+
+**Shipped:** 2026-11-11. Pass 10 maps the ledger to the bank at L4. All 40
+questions key a `strong` or `moderate` claim, and none keys a `folklore` or
+`contested` row, so no question needed a rewrite. The 38 keyable claims of
+passes 1 and 2 each carry a question. The 73 claims of passes 3 to 9 are
+listed as uncovered in `## Open gaps`, by line, and the rounds draw from
+them. `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs`
+passes. `citation-entry-diff.mjs --area agent_specs` reads 0 added,
+0 changed, 0 removed.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -25961,7 +25971,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-477 | Harvest the folklore the Agent Specs & Planning distractors need                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-478 | Evidence for the thinnest Agent Specs & Planning categories                                                                   | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-479 | Take the remaining Agent Specs & Planning categories to the gate                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
-| QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth        | P1 | No        |
+| QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth        | P1 | Yes        |
 | QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |

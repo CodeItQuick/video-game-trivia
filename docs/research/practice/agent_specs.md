@@ -2,8 +2,8 @@
 
 - **Area:** `agent_specs`
 - **Banks:** `domain/src/agent_specs_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 9
+- **Maturity:** L4
+- **Passes:** 10
 - **Last researched:** 2026-11-11
 
 This area was opened on 2026-11-01 by QUIZ-329, for the Agent Specs & Planning
@@ -187,6 +187,7 @@ before the run. Four neighbours already own parts of the subject:
 | 7 | 2026-11-11 | L3 | 6 | QUIZ-479. Spec Content & Structure: 7 keyable claims, no folklore |
 | 8 | 2026-11-11 | L3 | 5 | QUIZ-479. Acceptance Criteria & Tests: 11 keyable claims, 1 folklore row |
 | 9 | 2026-11-11 | L3 | 4 | QUIZ-479, re-sliced. Spec Content & Structure stood at 14, under the gate: 5 keyable claims |
+| 10 | 2026-11-11 | L4 | 0 | mapping pass for QUIZ-480: 40 of 40 questions key a strong or moderate claim, 73 keyable claims uncovered |
 
 Both passes ran in one session on the day QUIZ-329 was filed, because the
 ticket names L2 as its target. Pass 2 aimed at practitioner belief: the
@@ -270,6 +271,19 @@ Judging code against a requirement belongs to `ai_code_review-13`, the base
 vulnerability rate of generated code to `security`, constraint decay to
 `vibe_coding-18`, and judge reliability to `llm_evaluation`. A later pass here
 must not re-query those subjects.
+
+**Pass 10 is the L4 mapping pass.** All 40 questions key a `strong` or
+`moderate` claim, and no question keys a `folklore` or `contested` row. The 38
+keyable claims of passes 1 and 2 each carry a question. **73 keyable claims are
+uncovered**, all from passes 3 to 9, and they are what the E37 authoring rounds
+draw from:
+
+- **Spec Content & Structure**, 12: `-105` to `-111`, `-124` to `-128`
+- **Gaps & Clarification**, 11: `-81`, `-82`, `-84`, `-86` to `-93`
+- **Plans & Decomposition**, 10: `-94` to `-103`
+- **Acceptance Criteria & Tests**, 11: `-112` to `-122`
+- **Drafting & Reviewing Specs**, 18: `-61` to `-78`
+- **Spec-Driven Workflow**, 11: `-49` to `-59`
 
 **Three claims are contested.** `-10` turns on where a specification came
 from and how strong the consuming model is. `-48` waits for a study that
