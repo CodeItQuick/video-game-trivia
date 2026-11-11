@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue';
 import Statistics from './Statistics.vue';
 import QuestionHistory from './QuestionHistory.vue';
+import WeakestTopicLessons from './WeakestTopicLessons.vue';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -88,6 +89,13 @@ const heading = computed(() =>
         Play this branch again
       </button>
     </div>
+
+    <!-- QUIZ-629. Its own element, below the actions. -->
+    <WeakestTopicLessons
+      :session-id="props.sessionId"
+      :host-address="props.hostAddress"
+      :questioner-type="props.questionerType"
+    />
 
     <Statistics
       :show="showStatistics"

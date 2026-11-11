@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 import SimpleCard from '../../components/SimpleCard.vue';
 
 const props = defineProps<{
@@ -28,7 +28,27 @@ const load = async () => {
   }
 };
 
-onMounted(load);
+// QUIZ-629. `#<group title>` from the results screen. The list arrives after
+// the page loads, so the browser cannot jump to it alone. jsdom has no scrollIntoView.
+const root = ref<HTMLElement | null>(null);
+
+const scrollToLinkedGroup = async () => {
+  let wanted: string;
+  try {
+    wanted = decodeURIComponent(window.location.hash.slice(1));
+  } catch {
+    return;
+  }
+  if (!wanted) return;
+  await nextTick();
+  const heading = [...(root.value?.querySelectorAll('.lesson-group-title') ?? [])].find(h => h.textContent?.trim() === wanted);
+  heading?.scrollIntoView?.();
+};
+
+onMounted(async () => {
+  await load();
+  await scrollToLinkedGroup();
+});
 
 // QUIZ-584. The server sends the lessons in group order, so a section starts where the group changes.
 const sections = computed(() => {
@@ -46,7 +66,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
 </script>
 
 <template>
-  <section class="lesson-list max-w-3xl mx-auto">
+  <section ref="root" class="lesson-list max-w-3xl mx-auto">
     <p v-if="loading">Loading the lessons…</p>
 
     <div v-else-if="!listing" class="error-banner" role="alert">
