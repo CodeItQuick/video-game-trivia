@@ -74,26 +74,28 @@ const closeFromBackdrop = (event: MouseEvent) => {
     ref="dialog"
     id="statistics-overlay"
     aria-labelledby="statistics-title"
-    class="hidden open:flex fixed inset-0 m-0 w-full h-full max-w-none max-h-none items-center justify-center border-0 bg-transparent p-4 backdrop:bg-black/80"
+    class="hidden open:flex fixed inset-0 m-0 w-full h-full max-w-none max-h-none items-center justify-center border-0 bg-transparent p-4 backdrop:bg-black/50"
     @close="closeFromNative"
     @click="closeFromBackdrop"
   >
     <div
       v-if="show"
       id="statistics-modal"
-      class="bg-[#1a1a2e] rounded-xl p-8 max-w-[800px] w-full max-h-[90vh] overflow-y-auto overscroll-contain relative shadow-[0_4px_20px_rgba(0,0,0,0.5)] text-white [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-white/5 [&::-webkit-scrollbar-track]:rounded [&::-webkit-scrollbar-thumb]:bg-white/20 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb:hover]:bg-white/30"
+      class="bg-surface border border-border rounded-xl p-8 max-w-[800px] w-full max-h-[90vh] overflow-y-auto overscroll-contain relative shadow-[0_4px_20px_rgba(0,0,0,0.15)] text-text-primary [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-bg [&::-webkit-scrollbar-track]:rounded [&::-webkit-scrollbar-thumb]:bg-border-control [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb:hover]:bg-text-secondary"
       @click.stop
     >
       <button
         id="close-button"
-        class="absolute top-4 right-4 bg-white/10 hover:bg-white/20 border-none text-white text-2xl w-10 h-10 rounded-full cursor-pointer transition-colors duration-200"
+        class="absolute top-4 right-4 bg-border hover:bg-border-control border-none text-text-primary text-2xl w-10 h-10 rounded-full cursor-pointer transition-colors duration-200"
         aria-label="Close"
         @click="emit('close')"
       ><span aria-hidden="true">✕</span></button>
 
-      <h2 id="statistics-title" class="mt-0 mb-6 text-[#61dafb] text-2xl">📊 Performance Statistics</h2>
+      <!-- QUIZ-632. Light surface and app tokens, so the dialog reads as the
+           same product as the screen behind it. -->
+      <h2 id="statistics-title" class="mt-0 mb-6 text-text-primary font-heading text-2xl">Performance Statistics</h2>
 
-      <div v-if="loading" class="text-center p-8 text-[#ccc]">Loading statistics...</div>
+      <div v-if="loading" class="text-center p-8 text-text-secondary">Loading statistics...</div>
 
       <div v-else-if="error" class="error-banner">
         <span>{{ error }}</span>
@@ -115,16 +117,16 @@ const closeFromBackdrop = (event: MouseEvent) => {
              movement in the player's own MMR, which halves a penalty; this is
              the question's face value, added when right and subtracted when
              wrong. -->
-        <section v-if="stats.netMmr !== undefined" class="bg-white/5 rounded-lg p-5">
-          <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🎯 Branch progress</h3>
+        <section v-if="stats.netMmr !== undefined" class="bg-bg rounded-lg p-5">
+          <h3 class="mt-0 mb-4 text-text-primary font-heading text-[1.3rem]">Branch progress</h3>
           <div
             :id="stats.netMmr >= 0 ? 'net-mmr-positive' : 'net-mmr-negative'"
             class="text-[1.75rem] font-bold tabular-nums"
-            :class="stats.netMmr >= 0 ? 'text-[#68d391]' : 'text-[#fc8181]'"
+            :class="stats.netMmr >= 0 ? 'text-sage-hover' : 'text-error-text'"
           >
             {{ stats.netMmr >= 0 ? '+' : '' }}{{ stats.netMmr }}
           </div>
-          <p class="text-[0.8rem] text-[#a0aec0] mt-1">
+          <p class="text-[0.8rem] text-text-secondary mt-1">
             This quiz moves your progress on the track by this much. A right answer adds what the question is worth. A wrong one subtracts it.
           </p>
         </section>
