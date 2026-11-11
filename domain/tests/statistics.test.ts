@@ -94,13 +94,32 @@ describe('Statistics', () => {
         record(statistics, { tags: ['twice'], correct: true });
 
         expect(statistics.getStrongestTopics().map(tp => tp.tag)).toEqual(['twice']);
-        expect(statistics.getWeakestTopics().map(tp => tp.tag)).toEqual(['twice']);
+        expect(statistics.getWeakestTopics().map(tp => tp.tag)).toEqual([]);
+    });
+
+    it('puts a topic above half right in the strongest list only, and half or below in the weakest only', () => {
+        // QUIZ-626. Both lists once ranked the same topics, so a 0% topic was "strongest".
+        const statistics = new Statistics();
+        record(statistics, { tags: ['half'], correct: true });
+        record(statistics, { tags: ['half'], correct: false });
+        record(statistics, { tags: ['none'], correct: false });
+        record(statistics, { tags: ['none'], correct: false });
+        record(statistics, { tags: ['all'], correct: true });
+        record(statistics, { tags: ['all'], correct: true });
+
+        expect({
+            strongest: statistics.getStrongestTopics().map(tp => tp.tag),
+            weakest: statistics.getWeakestTopics().map(tp => tp.tag),
+        }).toEqual({ strongest: ['all'], weakest: ['none', 'half'] });
     });
 
     it('ranks the strongest topics best first and the weakest worst first', () => {
         // Asked in neither order, so both rankings have to reorder. Recording
         // them strongest-first would have let a missing sort pass.
         const statistics = new Statistics();
+        record(statistics, { tags: ['mostly'], correct: true });
+        record(statistics, { tags: ['mostly'], correct: true });
+        record(statistics, { tags: ['mostly'], correct: false });
         record(statistics, { tags: ['middling'], correct: true });
         record(statistics, { tags: ['middling'], correct: false });
         record(statistics, { tags: ['strong'], correct: true });
@@ -108,20 +127,19 @@ describe('Statistics', () => {
         record(statistics, { tags: ['weak'], correct: false });
         record(statistics, { tags: ['weak'], correct: false });
 
-        expect(statistics.getStrongestTopics().map(tp => tp.tag)).toEqual(['strong', 'middling', 'weak']);
-        expect(statistics.getWeakestTopics().map(tp => tp.tag)).toEqual(['weak', 'middling', 'strong']);
+        expect(statistics.getStrongestTopics().map(tp => tp.tag)).toEqual(['strong', 'mostly']);
+        expect(statistics.getWeakestTopics().map(tp => tp.tag)).toEqual(['weak', 'middling']);
     });
 
     it('returns three topics unless asked for another number', () => {
         const statistics = new Statistics();
-        record(statistics, { tags: ['a'], correct: true });
-        record(statistics, { tags: ['a'], correct: true });
-        record(statistics, { tags: ['b'], correct: true });
-        record(statistics, { tags: ['b'], correct: false });
-        record(statistics, { tags: ['c'], correct: false });
-        record(statistics, { tags: ['c'], correct: false });
-        record(statistics, { tags: ['d'], correct: false });
-        record(statistics, { tags: ['d'], correct: false });
+        recordTimes(statistics, 2, { tags: ['a'], correct: true });
+        recordTimes(statistics, 2, { tags: ['b'], correct: true });
+        recordTimes(statistics, 2, { tags: ['c'], correct: true });
+        recordTimes(statistics, 2, { tags: ['d'], correct: true });
+        recordTimes(statistics, 2, { tags: ['e'], correct: false });
+        recordTimes(statistics, 2, { tags: ['f'], correct: false });
+        recordTimes(statistics, 2, { tags: ['g'], correct: false });
 
         expect(statistics.getStrongestTopics()).toHaveLength(3);
         expect(statistics.getStrongestTopics(1).map(tp => tp.tag)).toEqual(['a']);
