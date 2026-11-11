@@ -16,13 +16,18 @@
           'topic-chip--picked': modelValue.includes(topic.tag),
           'topic-chip--short': tooFewLeft(topic),
         }"
-        :title="tooFewLeft(topic) ? shortReason(topic) : undefined"
         :disabled="tooFewLeft(topic) || (!modelValue.includes(topic.tag) && modelValue.length >= maxTags)"
         @click="togglePick(topic.tag)"
       >
         {{ topic.tag }} <span class="topic-chip__count">{{ topic.questions }}</span>
         <span v-if="tooFewLeft(topic)" class="sr-only">{{ shortReason(topic) }}</span>
       </button>
+      <!-- QUIZ-631. The reason, visible: a title showed only on hover, so touch
+           and keyboard users never saw it. Each struck chip already tells a
+           screen reader its own count, so this line is hidden from one. -->
+      <p v-if="(topics ?? []).some(tooFewLeft)" class="topics-hint" aria-hidden="true">
+        Struck-out topics have fewer than {{ questionsNeeded }} questions left for you.
+      </p>
     </div>
   </div>
 </template>
@@ -143,6 +148,14 @@ const togglePick = (tag: string) => {
   font-size: 0.72rem;
   color: var(--color-text-secondary);
   cursor: pointer;
+}
+
+/* QUIZ-631. A 44 px touch target on touch screens only, so the desktop card
+   keeps its compact chips. */
+@media (pointer: coarse) {
+  .topic-chip {
+    min-height: 44px;
+  }
 }
 
 .topic-chip--picked {
