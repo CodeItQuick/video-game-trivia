@@ -327,6 +327,204 @@ const seniorAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Unlearning'],
         explanation: 'Four studies from 2024 to 2026 on open models up to 8B found that unlearned models still leak. Sampled decoding resurfaced knowledge that greedy decoding hid, and adversarial prompts recovered more. A test with one decoding setting understates the leak.'
     },
+    {
+        setup: 'A colleague claims fairness toolkits miss what industry teams need, and you ask for the source.',
+        question: 'What kind of evidence backs that toolkit gap claim?',
+        a: 'Benchmarks of toolkit accuracy',
+        b: 'One vendor case study',
+        c: 'Practitioner interviews and surveys',
+        e: 'Mined commits from GitHub',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Fairness Toolkits'],
+        explanation: 'Four studies of people from 2019 to 2022 back it, among them 35 interviews plus 267 surveyed ML practitioners, and 33 practitioners from ten teams. Teams wanted help with data collection, blind spots, and choosing groups and metrics. The evidence is about people, so no model generation applies.'
+    },
+    {
+        setup: 'A colleague cites the finding that open-source teams abandon fairness mitigation code as settled fact.',
+        question: 'What evidence base supports that toolkit usage finding?',
+        a: 'Many studies across industry',
+        b: 'A survey of 5,000 developers',
+        c: 'One study of 20 projects',
+        e: 'A randomized trial of teams',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Fairness Toolkits'],
+        explanation: 'The finding comes from one 2025 mining study of 20 GitHub projects and 5,777 commits that used AIF360 or Fairlearn. It found toolkits used mostly for early diagnosis, with mitigation seldom adopted and short-lived. It is a small sample from one study, so treat it as moderate evidence.'
+    },
+    {
+        setup: 'Large tests of standard bias mitigation methods on tabular classifiers also tracked accuracy.',
+        question: 'How often were fairness and accuracy both made worse?',
+        a: 'In almost no scenarios tested',
+        b: 'In nearly every scenario tested',
+        c: 'In a quarter to a third',
+        e: 'In about three quarters of them',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Mitigation Methods'],
+        explanation: 'A 2022 study of 17 methods found both fairness and performance worse in 25 percent of scenarios, and a 2021 study of 12 methods found it in 34 percent. Mitigation can leave a model worse on both counts. The evidence covers tabular classifiers, not LLMs.'
+    },
+    {
+        setup: 'A mitigation method worked well for gender on your classifier. You plan to reuse it for race.',
+        question: 'What do comparisons of mitigation methods say about reuse?',
+        a: 'The result carries over unchanged',
+        b: 'The method now always fails',
+        c: 'The best method can differ',
+        e: 'Race needs no separate mitigation',
+        mmr: 300,
+        tags: ['Bias & Fairness', 'Mitigation Methods'],
+        explanation: 'Four independent comparisons of tabular classifiers from 2022 to 2026 found that the best method depends on the protected attribute, as well as the task, model and metric. A method that worked for one attribute is not shown to work for another. It is also not shown to fail, so test it again.'
+    },
+    {
+        setup: 'Second-language writing teachers judged whether student essays were written by ChatGPT.',
+        question: 'Which essay feature did they read as AI?',
+        a: 'Frequent spelling errors',
+        b: 'Personal anecdotes',
+        c: 'Grammatical accuracy',
+        e: 'Informal word choice',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Teacher Judgment'],
+        explanation: 'L2 writing teachers read grammatical accuracy as a sign of AI. Across four 2023 to 2024 studies with ChatGPT and GPT-4, teachers could not reliably tell AI essays from student essays and were overconfident in their judgments.'
+    },
+    {
+        setup: 'Researchers ran 16 AI-text detectors on essays written by GPT-4.',
+        question: 'How many of the 16 detectors were accurate?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'Only a few',
+        e: 'About three quarters',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Text Detectors'],
+        explanation: 'Only three of 16 detectors were accurate on GPT-4 essays, and most were not. Other 2023 to 2026 studies found false-positive rates from 0 to 100 percent across products. Accuracy differs sharply by product, so one detector\'s result does not transfer to another.'
+    },
+    {
+        setup: 'You compare open-source AI contribution policies from popular repositories.',
+        question: 'What share require contributors to disclose AI assistance?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Contribution Policies'],
+        explanation: 'Two 2025 to 2026 analyses found that 48.8 and 51 percent of policies require disclosure, most often in the pull request description or the commit message. Most policies permit AI, so permission is far more common than a disclosure duty. What must be disclosed varies widely.'
+    },
+    {
+        setup: 'A census compared pull request scans with commit-level detection of Claude Code adopters.',
+        question: 'What share of adopters did the pull request scan miss?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Most of them',
+        e: 'About a quarter',
+        mmr: 300,
+        tags: ['Disclosure & Detection', 'Agent Commits'],
+        explanation: 'A pull request census missed 79 percent of the Claude Code adopters that commit-level detection found, in agents from December 2024 to April 2026. Single signals see only the visible part of agent use. Some projects also use AI privately or remove attribution.'
+    },
+    {
+        setup: 'Relicensing means that an app republishes a model under its own license. Audits traced model licenses into downstream apps.',
+        question: 'How often did relicensing drop restrictive clauses?',
+        a: 'Almost never',
+        b: 'In nearly every case',
+        c: 'In about a third',
+        e: 'In about a hundredth',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Relicensing'],
+        explanation: 'A 2025 to 2026 audit of Hugging Face and GitHub found that 35.5 percent of model-to-application transitions dropped restrictive clauses by relicensing. Only 5.4 percent of applications kept compliant model notices. Use restrictions on a model do not reliably reach the app that ships it.'
+    },
+    {
+        setup: 'Data marking hides signals in code before release. You test whether small repositories trained a 2025 open code model.',
+        question: 'How often did the newest marking method detect such use?',
+        a: 'About half the time',
+        b: 'Almost never',
+        c: 'Over nine times in ten',
+        e: 'About a quarter of the time',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Data Marking'],
+        explanation: 'RepoMark detected the use of small repositories in training more than 90 percent of the time, at a 5 percent false detection rate, on 2024 to 2025 open code models. Earlier marking methods stayed below 55 percent.'
+    },
+    {
+        setup: 'Studies of 2024-era ChatGPT varied prompt settings and measured similarity to existing copyleft code.',
+        question: 'Which prompt change left copyleft similarity unchanged?',
+        a: 'The sampling temperature',
+        b: 'The prompt context size',
+        c: 'An originality instruction',
+        e: 'None, all of them mattered',
+        mmr: 300,
+        tags: ['Licensing & Provenance', 'Prompt Settings'],
+        explanation: 'In over 70,000 ChatGPT method implementations, a larger prompt context raised copyleft reproduction and a higher temperature lowered it. Regenerating the 239 methods with similarity above 0.90 with an instruction not to reuse existing implementations produced no significant change.'
+    },
+    {
+        setup: 'A colleague cites a 2023 review of AI impact assessment instruments as proof that they reduce harm.',
+        question: 'What did that impact assessment review actually examine?',
+        a: 'Harm rates before and after',
+        b: 'Outcomes in deployed systems',
+        c: 'Instrument content and structure',
+        e: 'Regulator enforcement decisions',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Impact Assessments'],
+        explanation: 'The 2023 systematic review compared the instruments themselves and found that they do not agree on content, structure or implementation. It did not measure their effect on outcomes. It supports using them as prompts for reflection, not as proof that harm goes down.'
+    },
+    {
+        setup: 'A teammate cites an Austrian survey to claim that human oversight makes AI systems safer.',
+        question: 'What did that safeguard survey actually measure?',
+        a: 'Incident rates after deployment',
+        b: 'Expert ratings of safety',
+        c: 'Public perception of risk',
+        e: 'Error rates under oversight',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Human Oversight'],
+        explanation: 'The 2026 survey of 1,557 Austrians measured perceived risk, not actual risk. Safeguards such as human oversight or certification lowered perceived risk in two of three vignettes. It says nothing about whether the systems became safer.'
+    },
+    {
+        setup: 'You compare your planned AI ethics audit with what private-sector auditors report doing.',
+        question: 'Which topics do private AI ethics audits concentrate on?',
+        a: 'Energy use and emissions',
+        b: 'Labor and supply chains',
+        c: 'Bias, privacy and explainability',
+        e: 'Security and uptime',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Ethics Audits'],
+        explanation: 'Studies of private-sector auditors (2022 and 2024) found audits concentrated on bias, privacy and explainability. The audits follow the stages of financial audits but tend to lack stakeholder involvement, any measure of success and external reporting. Claims that a system was audited are hard to verify.'
+    },
+    {
+        setup: 'New York City\'s 2023 law required bias audits of automated hiring tools. Most companies still considered their tools exempt.',
+        question: 'Why did companies consider their hiring tools exempt?',
+        a: 'Vendors carried all liability',
+        b: 'Audits were made voluntary',
+        c: 'Covered tools were narrowly defined',
+        e: 'Only public employers were covered',
+        mmr: 300,
+        tags: ['Policy & Regulation', 'Hiring Audits'],
+        explanation: 'A 2024 interview study of 17 experts and practitioners found that the narrowed definition of covered tools let most companies treat their tools as exempt. Auditors also struggled to get data from employers and vendors. The evidence covers one law in one city.'
+    },
+    {
+        setup: 'A 2026 study compared LLM pipelines with the best classical methods at re-identifying pseudonymous online users.',
+        question: 'How did LLM re-identification compare with classical methods?',
+        a: 'About equal to classical methods',
+        b: 'Worse than classical methods',
+        c: 'Far better than classical methods',
+        e: 'Better only on tiny datasets',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Re-identification'],
+        explanation: 'A 2026 LLM pipeline reached 68 percent recall at 90 percent precision, against near 0 percent for the best non-LLM method. 2026 LLM agents rebuilt 79.2 percent of identities in the sparse Netflix Prize setting, against 56.0 percent for a classical baseline. Pseudonyms that held up against classical linkage do not hold up against LLMs.'
+    },
+    {
+        setup: 'A redaction tool strips names, emails and phone numbers from prompts with high accuracy.',
+        question: 'What personal information does such redaction still leave exposed?',
+        a: 'Nothing personal at all',
+        b: 'Only the network address',
+        c: 'Attributes inferred from context',
+        e: 'Only the placeholder tokens',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Anonymization Limits'],
+        explanation: 'Sanitization removes PII, not what a model can infer from the rest of the text. 2023 models inferred personal attributes even after text anonymization, and the best 2026 anonymization tools stayed far from perfect when indirect identifiers were present. Redacted text is less identifying, not anonymous.'
+    },
+    {
+        setup: 'In a 2025 experiment, users and ChatGPT each rewrote posts to block a chatbot from inferring attributes.',
+        question: 'How did the users\' rewrites compare with ChatGPT\'s rewrites?',
+        a: 'Better than ChatGPT\'s rewrites',
+        b: 'Equal to ChatGPT\'s rewrites',
+        c: 'Worse than ChatGPT\'s rewrites',
+        e: 'Worse than every tool tested',
+        mmr: 300,
+        tags: ['Privacy & Data Use', 'Rewriting Prompts'],
+        explanation: 'In the 2025 survey experiment with 240 US participants, user rewrites blocked inference in just 28 percent of cases. They beat one sanitization tool but not ChatGPT. People judged which text was revealing only a little better than chance, so a manual rewrite is a weak privacy control.'
+    },
 ];
 
 export default seniorAiGovernanceQuestions;

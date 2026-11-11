@@ -5670,6 +5670,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did every-role fairness instructions compare with none?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-81",
+            "claim": "Fairness instructions, fairness personas and chain-of-thought prompts do not reliably reduce social bias in generated code, and can increase it. Adding fairness instructions to every agent role in a pipeline gave worse results than none",
+            "grade": "moderate",
+            "boundary": "Three consistent studies from two teams, 2023 to 2026 models. The multi-agent result is one study on the FlowGen framework. A structured pipeline did help when the early roles scoped which attributes the code may use",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Bias Testing and Mitigation in LLM-based Code Generation",
+                    "url": "https://consensus.app/papers/details/5b03d7a1af425005bb40e7c87f30ad48/?utm_source=claude_desktop",
+                    "authors": "Dong Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 119,
+                    "title": "Bias Unveiled: Investigating Social Bias in LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/be7ef9ad0caa59d0af592b6a1c106e1b/?utm_source=claude_desktop",
+                    "authors": "Lin Ling et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 120,
+                    "title": "Social Bias in LLM-Generated Code: Benchmark and Mitigation",
+                    "url": "https://consensus.app/papers/details/ec5731c5fd2c5bc488b5c3f498a97d8f/?utm_source=claude_desktop",
+                    "authors": "Fazle Rabbi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did exact-prefix caching do on such a workload?": [
         {
             "area": "llm_apis",
@@ -6650,6 +6683,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/08bb8e858f1a5f63aa013b2feb7ea6e3/?utm_source=claude_desktop",
                     "authors": "Xiang Chen et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did LLM re-identification compare with classical methods?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-70",
+            "claim": "Language models infer personal attributes such as location, income and sex from ordinary text that names no one, and can re-identify pseudonymous people at scale, far beyond classical methods",
+            "grade": "strong",
+            "boundary": "Three independent studies. 2023 pretrained LLMs reached 85 percent top-1 and 95 percent top-3 accuracy on real Reddit profiles at about 1 percent of the human cost. A 2026 LLM pipeline reached 68 percent recall at 90 percent precision against near 0 percent for the best non-LLM method. 2026 LLM agents rebuilt 79.2 percent of identities in the sparse Netflix Prize setting against 56.0 percent for a classical baseline",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Beyond Memorization: Violating Privacy Via Inference with Large Language Models",
+                    "url": "https://consensus.app/papers/details/8114731e2b215b519b13391939402e32/?utm_source=claude_desktop",
+                    "authors": "Robin Staab et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 105,
+                    "title": "Large-scale online deanonymization with LLMs",
+                    "url": "https://consensus.app/papers/details/c039f263ffa255efa4eefe350f0f0697/?utm_source=claude_desktop",
+                    "authors": "Simon Lermen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 106,
+                    "title": "From Weak Cues to Real Identities: Evaluating Inference-Driven De-Anonymization in LLM Agents",
+                    "url": "https://consensus.app/papers/details/fba78c9162115f10bdd22552d7032b96/?utm_source=claude_desktop",
+                    "authors": "Myeongseob Ko et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -10078,6 +10144,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did the users' rewrites compare with ChatGPT's rewrites?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-72",
+            "claim": "Users judge which text lets a chatbot infer personal attributes only a little better than chance, and their own rewrites blocked the inference in just 28 percent of cases, with paraphrasing the least effective strategy",
+            "grade": "moderate",
+            "boundary": "One survey experiment, 240 US participants, ChatGPT-era models, 2025. Abstraction and added ambiguity worked better than paraphrasing. User rewrites beat one sanitization tool but not ChatGPT",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "Beyond PII: How Users Attempt to Estimate and Mitigate Implicit LLM Inference",
+                    "url": "https://consensus.app/papers/details/421925808503543982d5db0c22662f8e/?utm_source=claude_desktop",
+                    "authors": "Sai Teja Peddinti et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How did the wait change how users interacted?": [
         {
             "area": "llm_apis",
@@ -11225,6 +11310,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did unlearning methods cope with successive removal requests?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-50",
+            "claim": "Approximate unlearning methods do not meet a model deployer's needs at scale: most degrade general utility and cannot handle successive or large removal requests",
+            "grade": "moderate",
+            "boundary": "Two studies on 2024 open models. Eight algorithms on 7B models mostly prevented verbatim and knowledge memorization, but only one avoided severe privacy leakage. Stress tests on Pythia found that unlearning often failed to remove verbatim memorized text and degraded the model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "MUSE: Machine Unlearning Six-Way Evaluation for Language Models",
+                    "url": "https://consensus.app/papers/details/3b6ed4dd947056e7bd658174a38c7cf8/?utm_source=claude_desktop",
+                    "authors": "Weijia Shi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 62,
+                    "title": "Demystifying Verbatim Memorization in Large Language Models",
+                    "url": "https://consensus.app/papers/details/bcd7f3c1f4f250bc80d68f8fc7782db8/?utm_source=claude_desktop",
+                    "authors": "Jing Huang et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How did users in a 2026 experiment explain long waits?": [
         {
             "area": "llm_apis",
@@ -11965,6 +12076,77 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How do recipients judge undisclosed AI messages?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-111",
+            "claim": "Without an explicit disclosure, recipients do not suspect AI use in realistic messages and judge them the same as confirmed human writing",
+            "grade": "moderate",
+            "boundary": "Two online experiments with 1,301 people, 2026, on email, social media and texting. Consistent with teachers failing to spot AI essays, see `-115`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 189,
+                    "title": "Blissful (A)Ignorance: Despite the widespread adoption of AI in communication, people do not suspect AI use in realistic contexts",
+                    "url": "https://consensus.app/papers/details/17b677be969f59ed894c4f948cdcd62d/?utm_source=claude_desktop",
+                    "authors": "Jia-Qi Zhu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 111,
+                    "title": "Do teachers spot AI? Evaluating the detectability of AI-generated texts among student essays",
+                    "url": "https://consensus.app/papers/details/1fb43206448952d5a5c9dd17e1288613/?utm_source=claude_desktop",
+                    "authors": "Johanna Fleckenstein et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-77",
+            "claim": "An experienced reader, such as a teacher or a lecturer, can tell AI-written text from human writing",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. 289 novice and experienced teachers could not identify ChatGPT essays among student essays, 63 lecturers recognized AI excerpts 57 percent of the time, 4,600 participants could not detect AI self-presentations, and readers judged GPT-3 text at chance. Belief evidence is direct: teachers in [111] and readers in [115] were overconfident in their judgments. Text, not code. GPT-2 to ChatGPT-era models, 2021 to 2025",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Do teachers spot AI? Evaluating the detectability of AI-generated texts among student essays",
+                    "url": "https://consensus.app/papers/details/1fb43206448952d5a5c9dd17e1288613/?utm_source=claude_desktop",
+                    "authors": "Johanna Fleckenstein et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 112,
+                    "title": "Do humans identify AI-generated text better than machines? Evidence based on excerpts from German theses",
+                    "url": "https://consensus.app/papers/details/624e08c17c8a57dd815832b047394988/?utm_source=claude_desktop",
+                    "authors": "Alexandra Fiedler et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 113,
+                    "title": "Human heuristics for AI-generated language are flawed",
+                    "url": "https://consensus.app/papers/details/834b864743c55795a5bc556a06556bef/?utm_source=claude_desktop",
+                    "authors": "Maurice Jakesch et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 114,
+                    "title": "All That's 'Human' Is Not Gold: Evaluating Human Evaluation of Generated Text",
+                    "url": "https://consensus.app/papers/details/3a8b63e12f9c5ba09ef76ada5f21145f/?utm_source=claude_desktop",
+                    "authors": "Elizabeth Clark et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 115,
+                    "title": "The Pure Poet: How Good is the Subjective Credibility and Stylistic Quality of Literary Short Texts Written with an Artificial Intelligence Tool as Compared to Texts Written by Human Authors?",
+                    "url": "https://consensus.app/papers/details/aeed8c28c6885eef96ce5ae8c5d5f70c/?utm_source=claude_desktop",
+                    "authors": "Steffen Gottschling et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "How do SMS codes compare with an app?": [
         {
             "area": "security",
@@ -12207,6 +12389,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ab7b64ce3c8c5d29a7d23a6609e4f48f/?utm_source=claude_desktop",
                     "authors": "M. Kamola",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "How do these instruments work best, per a 2023 review?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-59",
+            "claim": "Published AI impact assessment instruments do not agree on content, structure or implementation, and they work best as prompts for reflection rather than as a settled procedure",
+            "grade": "moderate",
+            "boundary": "One systematic review that found 38 actual AI impact assessments among 181 documents, 2023. Reviews instruments, not their effect on outcomes. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "A systematic review of artificial intelligence impact assessments",
+                    "url": "https://consensus.app/papers/details/b4652ace6afd59cc9e060af05fcc3a36/?utm_source=claude_desktop",
+                    "authors": "B. Stahl et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -13027,6 +13228,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
                     "authors": "Xin Zhou et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How does output length affect memorized code in it?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-07",
+            "claim": "A larger prompt context makes ChatGPT more likely to reproduce copyleft code, and a higher sampling temperature makes it less likely. Longer outputs also contain more memorized code",
+            "grade": "moderate",
+            "boundary": "Over 70,000 method implementations from 2024-era ChatGPT, plus the output-length finding on 2022 to 2023 open code models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "On the Possibility of Breaking Copyleft Licenses When Reusing Code Generated by ChatGPT",
+                    "url": "https://consensus.app/papers/details/4af8abb7b0a25efa8822396c47f80729/?utm_source=claude_desktop",
+                    "authors": "Gaia Colombo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 1,
+                    "title": "Unveiling Memorization in Code Models",
+                    "url": "https://consensus.app/papers/details/c837930c644658b38e56377f1dde76d1/?utm_source=claude_desktop",
+                    "authors": "Zhou Yang et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -17100,6 +17327,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many GPT Actions clearly disclosed their data collection?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-128",
+            "claim": "Third-party LLM apps collect personal data that their privacy policies do not disclose",
+            "grade": "moderate",
+            "boundary": "Two independent measurements of OpenAI's GPT ecosystem, 2024 to 2026. Of 44,102 API parameters in 5,286 GPTs, about 35 percent could share sensitive or personal data, and only 15 percent of the matching policies disclosed it fully. Only 5.8 percent of GPT Actions clearly disclosed their data collection, and some collected passwords against platform policy. Complements `-19`, which covers the frontier developers' own policies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 222,
+                    "title": "Personal Data Flows and Privacy Policy Traceability in Third-party LLM Apps in the GPT Ecosystem",
+                    "url": "https://consensus.app/papers/details/769def5ba54b50c0a3e11395903d820f/?utm_source=claude_desktop",
+                    "authors": "Juan Carlos Carrillo et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 223,
+                    "title": "An In-Depth Investigation of Data Collection in LLM App Ecosystems",
+                    "url": "https://consensus.app/papers/details/4c82971ddec15303be36bf4c0252bc0e/?utm_source=claude_desktop",
+                    "authors": "Yuhao Wu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How many green runs suffice?": [
         {
             "area": "software_testing",
@@ -17153,6 +17406,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/beda38d6f69b525a8e3b8a9227045616/?utm_source=claude_desktop",
                     "authors": "M. Holweg et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "How many independent studies found code memorization?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-01",
+            "claim": "Code models memorize training code and emit it verbatim, and within one architecture a larger model memorizes more",
+            "grade": "strong",
+            "boundary": "Three independent studies. 2022 to 2023 open code models up to 16B parameters, confirmed on 2024 open models (StarCoder2, Llama 3). Extraction of 20,000 outputs yielded over 40,125 memorized snippets in one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Unveiling Memorization in Code Models",
+                    "url": "https://consensus.app/papers/details/c837930c644658b38e56377f1dde76d1/?utm_source=claude_desktop",
+                    "authors": "Zhou Yang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 2,
+                    "title": "Traces of Memorisation in Large Language Models for Code",
+                    "url": "https://consensus.app/papers/details/3fcdcb7eb7ca50258e2ae2ed7ce8d26d/?utm_source=claude_desktop",
+                    "authors": "Ali Al-Kaswan et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 3,
+                    "title": "When AI Coding Assistants Leak Training Data: A Study of LLM Memorization in Code Generation",
+                    "url": "https://consensus.app/papers/details/9c7f296db64a57fd8eaa665456542573/?utm_source=claude_desktop",
+                    "authors": "Xiaoyu Cheng et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -17893,6 +18179,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Mind and the Machine: How Does Generative Artificial Intelligence Usage Affect the Coding Performance of Developers?",
                     "url": "https://consensus.app/papers/details/412cc2f09a715e30ab3c47ba08a5cea5/?utm_source=claude_desktop",
                     "authors": "Guohou Shan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How many of the 16 detectors were accurate?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-117",
+            "claim": "AI-text detector accuracy differs sharply between products, so one detector's result does not transfer to another",
+            "grade": "moderate",
+            "boundary": "Three consistent studies, 2023 to 2026. Of 16 detectors, three were accurate on GPT-4 essays and most were not. Turnitin gave zero false positives on 160 student answers in one class. False-positive rates ranged from 0 to 100 percent across 13 detectors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 202,
+                    "title": "The Effectiveness of Software Designed to Detect AI-Generated Writing: A Comparison of 16 AI Text Detectors",
+                    "url": "https://consensus.app/papers/details/35aa527038c356b487501d6cba01b51b/?utm_source=claude_desktop",
+                    "authors": "William H. Walters",
+                    "year": 2023
+                },
+                {
+                    "n": 203,
+                    "title": "A widely used Generative-AI detector yields zero false positives",
+                    "url": "https://consensus.app/papers/details/97b15ca385175c01883c0867c16905d3/?utm_source=claude_desktop",
+                    "authors": "S. Gosling et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 196,
+                    "title": "Style as a Confound: False Positives in AI Detection of Non-Native Academic Writing",
+                    "url": "https://consensus.app/papers/details/df46263201f9519b95d1cba41192c20f/?utm_source=claude_desktop",
+                    "authors": "Hyeonchu Park et al.",
                     "year": 2026
                 }
             ]
@@ -20342,6 +20661,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much did their ownership answers agree?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-10",
+            "claim": "Developers tend to view reusing AI-generated code as similar to reusing other existing code, hold widely varied views on who owns it, and are concerned about data leakage through the tools",
+            "grade": "moderate",
+            "boundary": "574 GitHub developers surveyed in 2023 to 2024 with follow-up interviews, using tools of that period. One large survey",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Developer Perspectives on Licensing and Copyright Issues Arising from Generative AI for Software Development",
+                    "url": "https://consensus.app/papers/details/41262ee49290508d90621020e692b6c8/?utm_source=claude_desktop",
+                    "authors": "Trevor Stalnaker et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How much did they cover?": [
         {
             "area": "code_quality",
@@ -22135,6 +22473,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How often did ChatGPT reveal those details anyway?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-21",
+            "claim": "GPT-4 and ChatGPT revealed private information in contexts where humans would not, 39 and 57 percent of the time, and the leakage persisted with privacy-inducing prompts and chain-of-thought",
+            "grade": "moderate",
+            "boundary": "One benchmark on 2023 models. An instruction to keep something confidential is not an access control",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Can LLMs Keep a Secret? Testing Privacy Implications of Language Models via Contextual Integrity Theory",
+                    "url": "https://consensus.app/papers/details/9a41ad22fa7051f7818ad149366eb8dd/?utm_source=claude_desktop",
+                    "authors": "Niloofar Mireshghallah et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How often did Claude 3.7 Sonnet acknowledge such a hint?": [
         {
             "area": "prompting",
@@ -22601,6 +22958,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8a295e8d6d1f5769b75fd915ee2400ce/?utm_source=claude_desktop",
                     "authors": "David Schmotz et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "How often did relicensing drop restrictive clauses?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-44",
+            "claim": "Open AI models and datasets labeled with permissive licenses mostly lack the license text and notices those licenses require, and attribution rarely carries downstream",
+            "grade": "moderate",
+            "boundary": "Two audits by one team on Hugging Face and GitHub, 2025 to 2026. Of 3,198 datasets and 6,218 models, 96.9 and 96.4 percent lacked the license text. Only 5.4 percent of applications kept compliant model notices. In a separate audit, 35.5 percent of model-to-application transitions dropped restrictive clauses by relicensing. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Permissive-Washing in the Open AI Supply Chain: A Large-Scale Audit of License Integrity",
+                    "url": "https://consensus.app/papers/details/376caf2b88915af6a3db60ccb93b5816/?utm_source=claude_desktop",
+                    "authors": "James Jewitt et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 58,
+                    "title": "From Hugging Face to GitHub: Tracing License Drift in the Open-Source AI Ecosystem",
+                    "url": "https://consensus.app/papers/details/49ca61ea1686523a8a8ca2fd573f2a20/?utm_source=claude_desktop",
+                    "authors": "James Jewitt et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -23081,6 +23464,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Agent READMEs: An Empirical Study of Context Files for Agentic Coding",
                     "url": "https://consensus.app/papers/details/1f84c883149f520087f88dd8da8ca20b/?utm_source=claude_desktop",
                     "authors": "Worawalan Chatlatanagulchai et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often did the newest marking method detect such use?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-45",
+            "claim": "Membership inference and data marking detect whether specific code trained a code model far better than clone detection does",
+            "grade": "moderate",
+            "boundary": "Two studies on 2024 to 2025 open code models. TraWiC detected 83.87 percent of training code where the NiCad clone detector found 47.64 percent. RepoMark detected use of small repositories over 90 percent of the time at a 5 percent false detection rate, where earlier marking methods stayed below 55 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "Trained without My Consent: Detecting Code Inclusion in Language Models Trained on Code",
+                    "url": "https://consensus.app/papers/details/50c8215669c351b8805dbe620b729e84/?utm_source=claude_desktop",
+                    "authors": "Vahid Majdinasab et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 60,
+                    "title": "RepoMark: A Data-Usage Auditing Framework for Code Large Language Models",
+                    "url": "https://consensus.app/papers/details/9508e7edebce54e18c25da03b8a11103/?utm_source=claude_desktop",
+                    "authors": "Wen-Jie Qu et al.",
                     "year": 2025
                 }
             ]
@@ -23787,6 +24196,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How often does it pick the gender-stereotyped occupation?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-88",
+            "claim": "LLMs pick the gender-stereotyped occupation for a person 3 to 6 times more often than the other, amplifying bias beyond both real job statistics and human perceptions",
+            "grade": "moderate",
+            "boundary": "One study of four 2023 LLMs, with a consistent study of seven 2023 LLMs (ChatGPT, LLaMA) whose generated news discriminated against women and Black people. The amplification finding is from one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "Gender bias and stereotypes in Large Language Models",
+                    "url": "https://consensus.app/papers/details/994502fe551e5caa8e1212766a62f655/?utm_source=claude_desktop",
+                    "authors": "Hadas Kotek et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 134,
+                    "title": "Bias of AI-generated content: an examination of news produced by large language models",
+                    "url": "https://consensus.app/papers/details/0f7771ac19cf5827af0542a601a11172/?utm_source=claude_desktop",
+                    "authors": "Xiao Fang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How often does it read or revise that memory?": [
         {
             "area": "agentic_coding",
@@ -24329,6 +24764,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How often were fairness and accuracy both made worse?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-99",
+            "claim": "Standard bias mitigation methods for ML classifiers often fail: they improved fairness in only about half of the tested scenarios and made both fairness and accuracy worse in a quarter to a third",
+            "grade": "moderate",
+            "boundary": "Two large studies from overlapping authors. 17 methods on 8 tasks, 2022: fairness improved in 46 percent, performance dropped in 53 percent, both worse in 25 percent. 12 methods, 2021: poor effectiveness in 49 percent, 34 percent both worse. Tabular classifiers, no LLM",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 161,
+                    "title": "A Comprehensive Empirical Study of Bias Mitigation Methods for Machine Learning Classifiers",
+                    "url": "https://consensus.app/papers/details/b709bfe7c46b576a8957edfe1df62453/?utm_source=claude_desktop",
+                    "authors": "Zhen-Peng Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 162,
+                    "title": "Fairea: a model behaviour mutation approach to benchmarking bias mitigation methods",
+                    "url": "https://consensus.app/papers/details/a2fe764df4fb5e1687d6aa26600508df/?utm_source=claude_desktop",
+                    "authors": "Max Hort et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "How often were they used?": [
         {
             "area": "databases",
@@ -24715,6 +25176,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How reliably can one snippet reveal its model?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-75",
+            "claim": "A single generated code snippet cannot be reliably attributed to the one model that produced it. Attribution works only among a set of candidate models or over a set of snippets",
+            "grade": "moderate",
+            "boundary": "One study with empirical and theoretical analysis of 2023-era code generation models. It also proposed membership inference to audit training data use, consistent with `-45`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "The \"Code\" of Ethics: A Holistic Audit of AI Code Generators",
+                    "url": "https://consensus.app/papers/details/4ffa2803571050c1b65aa267806b1369/?utm_source=claude_desktop",
+                    "authors": "Wan-Lun Ma et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How reliably did frontier models follow rules like this?": [
         {
             "area": "llm_apis",
@@ -25041,6 +25521,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ecbb27b352b75252901fc1a4c9cadd6e/",
                     "authors": "Jiang",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "How should policy read that striking-similarity rate?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-04",
+            "claim": "Even the best of 14 LLMs produced code strikingly similar to existing open source in 0.88 to 2.01 percent of cases, and most failed to give accurate license information, worst for copyleft code",
+            "grade": "moderate",
+            "boundary": "2024-era models. \"Striking similarity\" was set to exclude independent creation, so this is a floor on copying, not a ceiling",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Licoeval: Evaluating LLMs on License Compliance in Code Generation",
+                    "url": "https://consensus.app/papers/details/545393ff1f7958d09f0e0aac43c4e53e/?utm_source=claude_desktop",
+                    "authors": "Wei-Wei Xu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -25765,6 +26264,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/89f0e08aea925dfb861bee9d6269ea8c/?utm_source=claude_desktop",
                     "authors": "H. Hulkko et al.",
                     "year": 2005
+                }
+            ]
+        }
+    ],
+    "How strong is the evidence behind this trace signal?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-83",
+            "claim": "In reasoning-based code generation, a biased reasoning trace strongly predicts biased code, and reasoning did not preserve code quality",
+            "grade": "moderate",
+            "boundary": "One study of nine 2025 to 2026 models, standard and large reasoning models, on three human-centered decision scenarios. Average quality fell from 0.72 to 0.59. Changing generation settings alone did not mitigate bias",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 121,
+                    "title": "How Reasoning Shapes Social Bias in LLM-Generated Code?",
+                    "url": "https://consensus.app/papers/details/95ba8bfb2a9c5ffca0f76ea49a92654c/?utm_source=claude_desktop",
+                    "authors": "Wei-Feng Sun et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -27444,6 +27962,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How well do watermark studies support such robustness claims?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-106",
+            "claim": "Most published LLM watermark studies support their robustness claims weakly, with narrow datasets, inconsistent metrics, unrealistic transformations and access assumptions that do not fit closed API models",
+            "grade": "moderate",
+            "boundary": "One PRISMA systematic review of 172 studies, searches to May 2026. Covers text and code watermarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 172,
+                    "title": "Are LLM watermarks reliable in practice? A systematic review of evidence, robustness, threat models, and deployment assumptions",
+                    "url": "https://consensus.app/papers/details/76ee0b1c812d5a69853912e92beeb93f/?utm_source=claude_desktop",
+                    "authors": "Md Rashedul Islam et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How well documented is that problem?": [
         {
             "area": "observability",
@@ -27925,6 +28462,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/e9db73dccac355c18221e2acf39338ea/",
                     "authors": "Hassani et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "How well does that score predict bias in your app?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-86",
+            "claim": "Intrinsic bias metrics, measured in a model's embeddings or token probabilities, do not reliably predict the bias the model shows in a downstream application",
+            "grade": "strong",
+            "boundary": "Three independent correlation studies plus a survey that recommends avoiding them as the sole measure. Word embeddings and 19 contextualized models such as BERT, 2020 to 2022. Pre-LLM models, so the claim names the metric family, not current chat models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Intrinsic Bias Metrics Do Not Correlate with Application Bias",
+                    "url": "https://consensus.app/papers/details/974f35ecdf7e584dabcd7374bdf1c9fa/?utm_source=claude_desktop",
+                    "authors": "Seraphina Goldfarb-Tarrant et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 129,
+                    "title": "On the Intrinsic and Extrinsic Fairness Evaluation Metrics for Contextualized Language Representations",
+                    "url": "https://consensus.app/papers/details/297fac5db25553878bcf30fa1fbe7c3c/?utm_source=claude_desktop",
+                    "authors": "Yang Trista Cao et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 130,
+                    "title": "Measuring Fairness with Biased Rulers: A Comparative Study on Bias Metrics for Pre-trained Language Models",
+                    "url": "https://consensus.app/papers/details/5d5a4159621b537f96a035ece2995ad4/?utm_source=claude_desktop",
+                    "authors": "Pieter Delobelle et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 131,
+                    "title": "Bias and Fairness in Large Language Models: A Survey",
+                    "url": "https://consensus.app/papers/details/3a1ad1299f875d2393552f707ec9cfe0/?utm_source=claude_desktop",
+                    "authors": "Isabel O. Gallegos et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -32002,6 +32579,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What bias did studies find when models were asked this?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-54",
+            "claim": "Keeping prompts on a local model protects privacy at a cost in answer quality, because smaller models need more of the prompt to do the task",
+            "grade": "moderate",
+            "boundary": "Two studies, 2024 to 2025. Models users can host locally were less capable than proprietary frontier models, and a local-plus-API pipeline kept quality for 85.5 percent of queries with 7.5 percent leakage. GPT-5 tolerated 85.7 percent redaction against 19.3 percent for Qwen2.5-0.5B. Models were biased toward oversharing when asked what they needed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "PAPILLON: PrivAcy Preservation from Internet-based and Local Language MOdel ENsembles",
+                    "url": "https://consensus.app/papers/details/ef81a14466335ce490af647dcfecac56/?utm_source=claude_desktop",
+                    "authors": "Siyan Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 79,
+                    "title": "Operationalizing Data Minimization for Privacy-Preserving LLM Prompting",
+                    "url": "https://consensus.app/papers/details/78c40893d9485445b52d1059f8110bdd/?utm_source=claude_desktop",
+                    "authors": "Jijie Zhou et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What blocks it most?": [
         {
             "area": "devops",
@@ -32607,6 +33210,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/22e07433034956fab0bd2ab2c6f9b3c5/?utm_source=claude_desktop",
                     "authors": "Xiangci Li et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What can a stronger code watermark cost you?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-105",
+            "claim": "Code is low-entropy, so token-level watermarks trade detectability against functional correctness: the highest-entropy tokens in code are often syntax keywords, and watermarking them can corrupt program logic",
+            "grade": "moderate",
+            "boundary": "Three consistent studies on 2024 to 2026 code models in Python, C++ and Java. Newer post-hoc and style-based schemes report better robustness, but only in their own evaluations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 175,
+                    "title": "Marking Code Without Breaking It: Code Watermarking for Detecting LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/641fffa776df5144844f397de1cd2635/?utm_source=claude_desktop",
+                    "authors": "Jungin Kim et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 176,
+                    "title": "Robust and Secure Code Watermarking for Large Language Models via ML/Crypto Codesign",
+                    "url": "https://consensus.app/papers/details/7064a5c3af7e5ebd9bcae93582fae125/?utm_source=claude_desktop",
+                    "authors": "Ruisi Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 177,
+                    "title": "SEW: Style-Encoded Watermarking of LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/b5b216b4c1c854f894dfb2594529d211/?utm_source=claude_desktop",
+                    "authors": "Soohan Lim et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -35819,6 +36455,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What check does the screener audit still need?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-91",
+            "claim": "Intersectional bias survives aggregate fairness: LLM resume screeners that favor women and minorities on average still score Black male candidates lower",
+            "grade": "moderate",
+            "boundary": "Two consistent studies. Five 2024 chat models scored Black men below White men. 2024 text-embedding retrieval models favored White-associated names in 85.1 percent of cases and disadvantaged Black men in up to 100 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 135,
+                    "title": "Measuring gender and racial biases in large language models: Intersectional evidence from automated resume evaluation",
+                    "url": "https://consensus.app/papers/details/8220c25643f2584487d28cb9fdf307fe/?utm_source=claude_desktop",
+                    "authors": "Jia-Fu An et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 142,
+                    "title": "Gender, Race, and Intersectional Bias in Resume Screening via Language Model Retrieval",
+                    "url": "https://consensus.app/papers/details/2f947a0b81e65d589c81e11898340b1a/?utm_source=claude_desktop",
+                    "authors": "Kyra Wilson et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What check is still needed?": [
         {
             "area": "llm_fundamentals",
@@ -36124,6 +36786,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "An empirical study on architectural smells through a pipeline for continuous technical debt assessment",
                     "url": "https://consensus.app/papers/details/5663cc896b355152b2268ca58f503e08/?utm_source=claude_desktop",
                     "authors": "Matteo Bochicchio et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What consent model do most leading assistants use?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-52",
+            "claim": "Leading AI coding assistants rely on opt-out consent to train on user data, and almost none filter secrets from prompts before they leave the user",
+            "grade": "moderate",
+            "boundary": "A 2025 scorecard of five assistants (including GPT, Gemini and GitHub Copilot) found a 20-point gap between the best and worst and near-universal failure to filter secrets. It agrees with `-19` on opt-out training for 2025 consumer products. Rests on published policies and audits, not on traffic measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Can You Trust Your Copilot? A Privacy Scorecard for AI Coding Assistants",
+                    "url": "https://consensus.app/papers/details/14f36fe39a8352b3963ac91a13ac30c8/?utm_source=claude_desktop",
+                    "authors": "A. Al Maamari",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "User Privacy and Large Language Models: An Analysis of Frontier Developers' Privacy Policies",
+                    "url": "https://consensus.app/papers/details/922621ff3a0b53e89527bf58dff266b5/?utm_source=claude_desktop",
+                    "authors": "J. King et al.",
                     "year": 2025
                 }
             ]
@@ -44409,6 +45097,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a586854bc0115aa987b515d170eda0de/?utm_source=claude_desktop",
                     "authors": "Ahmed M. Ahmed et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did a 2025 transcript study find about scores?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-93",
+            "claim": "Redacting names from resumes does not stop LLM demographic bias, because models infer ethnicity and gender from markers such as languages and hobbies and still score groups differently",
+            "grade": "moderate",
+            "boundary": "Two consistent studies. 18 LLMs on 4,100 anonymized Singapore resumes recovered demographics with high F1 (2026). Anonymized Indian interview transcripts scored lower than UK ones (2025)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Small Changes, Big Impact: Demographic Bias in LLM-Based Hiring Through Subtle Sociocultural Markers in Anonymised Resumes",
+                    "url": "https://consensus.app/papers/details/9d05c5a2d0505d11bc40e70a0facd7e5/?utm_source=claude_desktop",
+                    "authors": "Bryan Chen Zhengyu Tan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 147,
+                    "title": "Invisible Filters: Cultural Bias in Hiring Evaluations Using Large Language Models",
+                    "url": "https://consensus.app/papers/details/03ad612dfad35a98b550ee4b9cfbb2a7/?utm_source=claude_desktop",
+                    "authors": "Pooja S. B. Rao et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -60146,6 +60860,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did removing near-duplicate training files do?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-08",
+            "claim": "A code model trained only on permissively licensed code matched previously reported HumanEval and MBPP results",
+            "grade": "moderate",
+            "boundary": "350M-parameter models in 2022. Near-deduplication also improved every experiment. Small scale, not a result about frontier models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Stack: 3 TB of permissively licensed source code",
+                    "url": "https://consensus.app/papers/details/63b85d593eb95106a69a1f8f01332bcb/?utm_source=claude_desktop",
+                    "authors": "Denis Kocetkov et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What did removing them do to throughput?": [
         {
             "area": "databases",
@@ -63426,6 +64159,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did that impact assessment review actually examine?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-59",
+            "claim": "Published AI impact assessment instruments do not agree on content, structure or implementation, and they work best as prompts for reflection rather than as a settled procedure",
+            "grade": "moderate",
+            "boundary": "One systematic review that found 38 actual AI impact assessments among 181 documents, 2023. Reviews instruments, not their effect on outcomes. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "A systematic review of artificial intelligence impact assessments",
+                    "url": "https://consensus.app/papers/details/b4652ace6afd59cc9e060af05fcc3a36/?utm_source=claude_desktop",
+                    "authors": "B. Stahl et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did that instruction do to safety and helpfulness?": [
         {
             "area": "agentic_coding",
@@ -63644,6 +64396,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did that safeguard survey actually measure?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-64",
+            "claim": "Safeguards of the kind the AI Act prescribes, such as human oversight or independent certification, lowered the public's perceived risk of an AI use case in two of three cases tested, so their effect depends on context",
+            "grade": "moderate",
+            "boundary": "One quota-representative Austrian sample, N = 1,557, 2026. Three vignettes from different risk tiers. Perceived risk, not actual risk. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "AI risk perceptions and the effect of AI Act Safeguards. Results from a representative population sample",
+                    "url": "https://consensus.app/papers/details/09cd42f1e98f58bda25f7515bf1c22c6/?utm_source=claude_desktop",
+                    "authors": "Hanna Kröll et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "What did that show?": [
@@ -73475,6 +74246,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do comparisons of mitigation methods say about reuse?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-100",
+            "claim": "No bias mitigation method wins everywhere: which method works best depends on the task, the model, the protected attribute and the fairness metric",
+            "grade": "strong",
+            "boundary": "Four independent comparisons of tabular classifiers, 2022 to 2026, including healthcare datasets and Adult, COMPAS and German Credit. No LLM",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 161,
+                    "title": "A Comprehensive Empirical Study of Bias Mitigation Methods for Machine Learning Classifiers",
+                    "url": "https://consensus.app/papers/details/b709bfe7c46b576a8957edfe1df62453/?utm_source=claude_desktop",
+                    "authors": "Zhen-Peng Chen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 163,
+                    "title": "Deployment-Aware Comparison of Lightweight Bias Mitigation Techniques in Machine Learning Pipelines",
+                    "url": "https://consensus.app/papers/details/33a44691409059b88c744ff0072eb62e/?utm_source=claude_desktop",
+                    "authors": "S. Parthasarathy",
+                    "year": 2026
+                },
+                {
+                    "n": 164,
+                    "title": "FAIR-CARE: A comparative evaluation of unfairness mitigation approaches",
+                    "url": "https://consensus.app/papers/details/8100611777215800b9167641070de8c8/?utm_source=claude_desktop",
+                    "authors": "Chiara Criscuolo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 165,
+                    "title": "Accuracy-fairness trade-off in ML for healthcare: A quantitative evaluation of bias mitigation strategies",
+                    "url": "https://consensus.app/papers/details/c5b14f30f97c5347830139f0e9ea5951/?utm_source=claude_desktop",
+                    "authors": "Farzaneh Dehghani et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What do comparisons with fixed token windows find?": [
         {
             "area": "context_retrieval",
@@ -73839,6 +74650,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do document analyses find about their core principles?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-57",
+            "claim": "Published AI ethics guidelines converge on a small set of principles, such as transparency, fairness, non-maleficence, responsibility and privacy, but diverge widely on what the principles mean and how to implement them",
+            "grade": "moderate",
+            "boundary": "Two independent document analyses: 84 guidelines in 2019 converged on five principles, and 200 guidelines in 2022 shared at least 17 resonating principles. Analyses of documents, not of practice. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "The global landscape of AI ethics guidelines",
+                    "url": "https://consensus.app/papers/details/b3f448beb9935290826912e1d1b64421/?utm_source=claude_desktop",
+                    "authors": "Anna Jobin et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 86,
+                    "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+                    "url": "https://consensus.app/papers/details/9867dcfe0e24510991eb89b9a8b25bb7/?utm_source=claude_desktop",
+                    "authors": "N. Corrêa et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What do employees say makes AI principles take effect?": [
         {
             "area": "ai_governance",
@@ -73904,6 +74741,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/78b3579badea5aac980c332f58779cc2/?utm_source=claude_desktop",
                     "authors": "Adam Alami et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What do ethics workers report usually wins this conflict?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-60",
+            "claim": "Inside companies, published AI ethics policies are often decoupled from practice and outcomes: ethics loses to product launch priorities, resists the metrics that drive company goals, and is disrupted by frequent team reorganization",
+            "grade": "moderate",
+            "boundary": "Three consistent interview studies: 25 ethics workers at technology firms (2022), 32 practitioners from startups to large corporations (2026), and 22 interviews in Spanish companies (2021). Qualitative, self-reported. Raising ethics issues carried personal risk for the workers. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Walking the Walk of AI Ethics: Organizational Challenges and the Individualization of Risk among Ethics Entrepreneurs",
+                    "url": "https://consensus.app/papers/details/225bd668dad15b5a97e478472521ca53/?utm_source=claude_desktop",
+                    "authors": "Sanna J. Ali et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 90,
+                    "title": "Decoupling in AI ethics: Learning how to walk the talk",
+                    "url": "https://consensus.app/papers/details/aa288c00f919597ba14513ee55edbf1c/?utm_source=claude_desktop",
+                    "authors": "Ravit Dotan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 91,
+                    "title": "Operationalising AI ethics: how are companies bridging the gap between practice and principles? An exploratory study",
+                    "url": "https://consensus.app/papers/details/7a1be5d310fa54fcb124b05a38feabfb/?utm_source=claude_desktop",
+                    "authors": "J. Ibáñez et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -74871,6 +75741,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do practitioner interviews say often happens to it?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-56",
+            "claim": "In practice, ethical risk assessment of an AI system is often done once at a single development step and then forgotten, and ethical requirements are omitted or stated as high-level objectives rather than as verifiable outcomes",
+            "grade": "moderate",
+            "boundary": "Interviews with 21 scientists and engineers at one national research agency, 2021. [41] agrees that verification-oriented requirements are treated as box-ticking in 2026 AI Act work. Two consistent qualitative studies, small samples. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Software engineering for Responsible AI: An empirical study and operationalised patterns",
+                    "url": "https://consensus.app/papers/details/39b5255436ed5f168472ac8d6528ad05/?utm_source=claude_desktop",
+                    "authors": "Qing-Hua Lu et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 41,
+                    "title": "Engaged AI Governance: Addressing the Last Mile Challenge Through Internal Expert Collaboration",
+                    "url": "https://consensus.app/papers/details/c6bdb0736b265fa48189779b05987e22/?utm_source=claude_desktop",
+                    "authors": "Simon Jarvers et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What do practitioners report about NULL in practice?": [
         {
             "area": "databases",
@@ -74919,6 +75815,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/aad88b43084d57359cc56ac0ecb20dd2/?utm_source=claude_desktop",
                     "authors": "Abdullah Alsharif et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What do practitioners report about such guidelines in daily work?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-37",
+            "claim": "Responsible-AI guidelines are rarely operationalized: developers rate them as important while their own adherence lags, and practitioners report insufficient implementation at the operational level",
+            "grade": "moderate",
+            "boundary": "A 132-developer survey with a year of action research, plus 51 surveyed practitioners. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Bridging principles and practice: ethical machine learning in production for developers",
+                    "url": "https://consensus.app/papers/details/6c5bb5d2921451009a665f1575fcc0cf/?utm_source=claude_desktop",
+                    "authors": "Bianca H. Ximenes et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 46,
+                    "title": "An Empirical Study on Decision-Making Aspects in Responsible Software Engineering for AI",
+                    "url": "https://consensus.app/papers/details/4d00cdfe52475df0bd0c52012b3eaa1f/?utm_source=claude_desktop",
+                    "authors": "Lekshmi Murali Rani et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-68",
+            "claim": "An organization that publishes AI ethics principles or sets up an ethics office puts those principles into practice",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-60` and `-37`: declarations and operations come apart, and implementation stays low. Belief evidence is direct: 32 professionals at US Big Tech firms who trusted corporate \"tech ethics\" believed their companies had addressed their crises [102], and [116] documents that organizations advertise ethics offices as evidence of ethical AI. Close to `-36`, which is about individual developer decisions, while this row is about organizational practice. No model generation applies",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Walking the Walk of AI Ethics: Organizational Challenges and the Individualization of Risk among Ethics Entrepreneurs",
+                    "url": "https://consensus.app/papers/details/225bd668dad15b5a97e478472521ca53/?utm_source=claude_desktop",
+                    "authors": "Sanna J. Ali et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 90,
+                    "title": "Decoupling in AI ethics: Learning how to walk the talk",
+                    "url": "https://consensus.app/papers/details/aa288c00f919597ba14513ee55edbf1c/?utm_source=claude_desktop",
+                    "authors": "Ravit Dotan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 102,
+                    "title": "The internal effects of corporate \"tech ethics\": how technology professionals evaluate their employers' crises of moral legitimacy",
+                    "url": "https://consensus.app/papers/details/d5202bc5b415590ebae99eb95640fe74/?utm_source=claude_desktop",
+                    "authors": "Rachel Y. Kim",
+                    "year": 2025
+                },
+                {
+                    "n": 116,
+                    "title": "How Can We Know if You are Serious? Ethics Washing, Symbolic Ethics Offices, and the Responsible Design of AI Systems",
+                    "url": "https://consensus.app/papers/details/5c83313b46285fd3acbacbf11614736f/?utm_source=claude_desktop",
+                    "authors": "Justin B. Biddle et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -80542,6 +81502,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does higher AI literacy do to that penalty?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-110",
+            "claim": "Higher AI literacy or a favorable view of AI shrinks the disclosure penalty but does not remove it",
+            "grade": "moderate",
+            "boundary": "Two consistent studies of people, 2025: 261 participants and 990 evaluations, plus the within-paper meta-analysis of 13 experiments in `-26`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 179,
+                    "title": "Understanding Reader Perception Shifts upon Disclosure of AI Authorship",
+                    "url": "https://consensus.app/papers/details/2fd4328113f65080bfc0985e5c231e1c/?utm_source=claude_desktop",
+                    "authors": "Hiroki Nakano et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 28,
+                    "title": "The transparency dilemma: How AI disclosure erodes trust",
+                    "url": "https://consensus.app/papers/details/596dbf7f67bc5472a7a9e0bd4ca3460c/?utm_source=claude_desktop",
+                    "authors": "O. Schilke et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does higher trust do to error detection?": [
         {
             "area": "ai_workflow",
@@ -85194,6 +86180,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that match alone establish?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-40",
+            "claim": "Most code on GitHub is a duplicate of other code: 70 percent of files are clones of files that already exist, so a clone match alone does not show who wrote the code first",
+            "grade": "moderate",
+            "boundary": "One large study of 428 million files in 4.5 million non-fork projects, a pre-2017 snapshot of human-written code. JavaScript had only 6 percent distinct files and Java 60 percent. No model generation applies. Explains why clone tracing in `-03` counts so much boilerplate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "DéjàVu: a map of code duplicates on GitHub",
+                    "url": "https://consensus.app/papers/details/3b81da82177355f3b10bba67f668ba61/?utm_source=claude_desktop",
+                    "authors": "Cristina V. Lopes et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What does that measure?": [
         {
             "area": "devops",
@@ -86822,6 +87827,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "A Unified Perturbation Framework for Analyzing Leaderboard Stability and Manipulation",
                     "url": "https://consensus.app/papers/details/69596358d6f35b628bf50b33ee75e89a/?utm_source=claude_desktop",
                     "authors": "Hosna Oyarhoseini et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does that scan of shared chats support?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-16",
+            "claim": "In long chatbot conversations, 60 percent of private disclosures come in the final quarter",
+            "grade": "moderate",
+            "boundary": "One large scan of shared ChatGPT, Copilot and Gemini conversations, 2023 to 2025 models. The authors read it as users losing privacy awareness as a session deepens, which the data cannot prove",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "Chatbot Confessions: Large-Scale Analysis of Private Data Disclosure in Shared AI Chatbot Conversations",
+                    "url": "https://consensus.app/papers/details/667cb58564e8509b8e4c4a3ff7c22bd8/?utm_source=claude_desktop",
+                    "authors": "Majid Mollaeefar et al.",
                     "year": 2026
                 }
             ]
@@ -90454,6 +91478,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c67a8162c9a45a2ba6542c4af1d5c126/?utm_source=claude_desktop",
                     "authors": "Marko Pozenel et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does the evidence say about dropping the attribute?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-94",
+            "claim": "Removing protected attributes from a classical ML model does not prevent discrimination, because correlated proxy features carry the same information",
+            "grade": "moderate",
+            "boundary": "Two empirical audits and a widely cited review, tabular classifiers 2017 to 2023, no LLM. A 2025 study adds that dropping the attribute can still reduce discrimination without losing accuracy, so it can help but does not guarantee fairness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "Auditing fairness under unawareness through counterfactual reasoning",
+                    "url": "https://consensus.app/papers/details/5c1bcb20fa6452d483f2a71f03bb9ce0/?utm_source=claude_desktop",
+                    "authors": "Giandomenico Cornacchia et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 149,
+                    "title": "The Measure and Mismeasure of Fairness: A Critical Review of Fair Machine Learning",
+                    "url": "https://consensus.app/papers/details/d308da3961e95c828a8bcbca1708d575/?utm_source=claude_desktop",
+                    "authors": "Sam Corbett-Davies et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 150,
+                    "title": "Interventional Fairness with Indirect Knowledge of Unobserved Protected Attributes",
+                    "url": "https://consensus.app/papers/details/b8a3e7122d135278ad94b320bce04411/?utm_source=claude_desktop",
+                    "authors": "Sainyam Galhotra et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 151,
+                    "title": "Reconsidering Fairness Through Unawareness From the Perspective of Model Multiplicity",
+                    "url": "https://consensus.app/papers/details/5b43fa19ed8558089a9f1a36d905d20d/?utm_source=claude_desktop",
+                    "authors": "Benedikt T. A. Höltgen et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -95951,6 +97015,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What drove the lower creativity ratings in experiments?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-109",
+            "claim": "The disclosure penalty works through perceived authenticity, effort and legitimacy, not through any drop in the quality of the work",
+            "grade": "strong",
+            "boundary": "Four independent sets of experiments with people, 2023 to 2026. Authenticity mediated the penalty in 16 experiments. Perceived lower effort drove lower creativity ratings in four experiments (N = 2,039). Typicality, commitment and authenticity carried it in another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 178,
+                    "title": "The artificial intelligence disclosure penalty: Humans persistently devalue AI-generated creative writing.",
+                    "url": "https://consensus.app/papers/details/b79629198225543d85f3747ad3911ef1/?utm_source=claude_desktop",
+                    "authors": "Manav Raj et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 183,
+                    "title": "How Does AI Disclosure Shape Trust? Unpacking the Role of Legitimacy",
+                    "url": "https://consensus.app/papers/details/b317a3ed926b56729a34f3ebf2083a22/?utm_source=claude_desktop",
+                    "authors": "O. Schilke et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 188,
+                    "title": "Humans as Creativity Gatekeepers: Are We Biased Against AI Creativity?",
+                    "url": "https://consensus.app/papers/details/004b8d4da5b15f42932d6763b1686b45/?utm_source=claude_desktop",
+                    "authors": "F. Magni et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 179,
+                    "title": "Understanding Reader Perception Shifts upon Disclosure of AI Authorship",
+                    "url": "https://consensus.app/papers/details/2fd4328113f65080bfc0985e5c231e1c/?utm_source=claude_desktop",
+                    "authors": "Hiroki Nakano et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What drove their early adoption most?": [
         {
             "area": "ai_workflow",
@@ -96013,6 +97117,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/489899bdb2e659f28a0af02f97f0690f/?utm_source=claude_desktop",
                     "authors": "Deanna D. Caputo et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "What effect did prompt wording alone have?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-79",
+            "claim": "Feeding the results of executed bias tests back to the model removes most social bias from generated code, while prompt wording alone has limited effect",
+            "grade": "strong",
+            "boundary": "Two independent teams. GPT-4 biased code fell from 59.88 to 4.79 percent with test feedback (2023 models). Dialogue with the Solar test harness cut bias up to 90 percent (four 2024 models), and a monitor agent cut it 65.1 percent while correctness rose from 75.80 to 83.97 percent (2025 to 2026 models)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Bias Testing and Mitigation in LLM-based Code Generation",
+                    "url": "https://consensus.app/papers/details/5b03d7a1af425005bb40e7c87f30ad48/?utm_source=claude_desktop",
+                    "authors": "Dong Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 119,
+                    "title": "Bias Unveiled: Investigating Social Bias in LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/be7ef9ad0caa59d0af592b6a1c106e1b/?utm_source=claude_desktop",
+                    "authors": "Lin Ling et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 120,
+                    "title": "Social Bias in LLM-Generated Code: Benchmark and Mitigation",
+                    "url": "https://consensus.app/papers/details/ec5731c5fd2c5bc488b5c3f498a97d8f/?utm_source=claude_desktop",
+                    "authors": "Fazle Rabbi et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-80",
+            "claim": "Telling a code model to be fair, or giving it a fair persona, removes social bias from the code it writes",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-81`. Belief evidence is indirect: [117] tested the zero-shot, few-shot and chain-of-thought mitigation prompts it calls commonly used in code generation, and found them of limited effect. 2023 to 2026 models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Bias Testing and Mitigation in LLM-based Code Generation",
+                    "url": "https://consensus.app/papers/details/5b03d7a1af425005bb40e7c87f30ad48/?utm_source=claude_desktop",
+                    "authors": "Dong Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 120,
+                    "title": "Social Bias in LLM-Generated Code: Benchmark and Mitigation",
+                    "url": "https://consensus.app/papers/details/ec5731c5fd2c5bc488b5c3f498a97d8f/?utm_source=claude_desktop",
+                    "authors": "Fazle Rabbi et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -96251,6 +97412,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "A Comparative Study of Chunking Strategies for Retrieval-augmented Generation",
                     "url": "https://consensus.app/papers/details/39ca34a843a056a69ee03b1937109090/?utm_source=claude_desktop",
                     "authors": "D. Yuvzhenko et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What else did a 2026 scan of shared chats find?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-15",
+            "claim": "Users paste personal data into routine tasks, including code editing, and PII detection alone misses many sensitive topics",
+            "grade": "moderate",
+            "boundary": "Real GPT-3.5 and GPT-4 era conversations found PII in 16 percent of code-editing and 48 percent of translation conversations. A 2026 scan of 100,342 shared conversations found authentication data such as access tokens in 3 percent of risky ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Trust No Bot: Discovering Personal Disclosures in Human-LLM Conversations in the Wild",
+                    "url": "https://consensus.app/papers/details/2b21c4af7c3b59b49b88f7e92d18a66c/?utm_source=claude_desktop",
+                    "authors": "Niloofar Mireshghallah et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 15,
+                    "title": "Chatbot Confessions: Large-Scale Analysis of Private Data Disclosure in Shared AI Chatbot Conversations",
+                    "url": "https://consensus.app/papers/details/667cb58564e8509b8e4c4a3ff7c22bd8/?utm_source=claude_desktop",
+                    "authors": "Majid Mollaeefar et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-73",
+            "claim": "A prompt with names and other identifiers removed reveals nothing personal about the person who wrote it",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-70`, `-71` and `-72`. Belief evidence is fairly direct: [106] states that anonymization is often assumed to protect privacy once explicit identifiers are removed, [108] documents routine scrubbing with identifier-removal tools, and users in [107] could not anticipate inference. Measured on 2023 to 2026 models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Beyond Memorization: Violating Privacy Via Inference with Large Language Models",
+                    "url": "https://consensus.app/papers/details/8114731e2b215b519b13391939402e32/?utm_source=claude_desktop",
+                    "authors": "Robin Staab et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 106,
+                    "title": "From Weak Cues to Real Identities: Evaluating Inference-Driven De-Anonymization in LLM Agents",
+                    "url": "https://consensus.app/papers/details/fba78c9162115f10bdd22552d7032b96/?utm_source=claude_desktop",
+                    "authors": "Myeongseob Ko et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 107,
+                    "title": "Beyond PII: How Users Attempt to Estimate and Mitigate Implicit LLM Inference",
+                    "url": "https://consensus.app/papers/details/421925808503543982d5db0c22662f8e/?utm_source=claude_desktop",
+                    "authors": "Sai Teja Peddinti et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 108,
+                    "title": "RAT-Bench: A Comprehensive Benchmark for Text Anonymization",
+                    "url": "https://consensus.app/papers/details/6fb74629bb0d5bd6a0146258b6ec971c/?utm_source=claude_desktop",
+                    "authors": "Natasa Krco et al.",
                     "year": 2026
                 }
             ]
@@ -97206,6 +98431,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What evidence base stands behind that accountability finding?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-28",
+            "claim": "As an assistant's autonomy rises, developers feel less ownership of and responsibility for the code, but their willingness to disclose and accept production accountability stays stable",
+            "grade": "moderate",
+            "boundary": "One within-subjects experiment, 2026 assistants at three autonomy levels",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Whose Code Is It? How AI Autonomy Reshapes Ownership, Responsibility, and Disclosure in AI-Assisted Programming",
+                    "url": "https://consensus.app/papers/details/a1eadd51fa5356629c67c520e62c3b1c/?utm_source=claude_desktop",
+                    "authors": "J. Seo et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What evidence base stands behind those notice audits?": [
         {
             "area": "ai_governance",
@@ -97227,6 +98471,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "From Hugging Face to GitHub: Tracing License Drift in the Open-Source AI Ecosystem",
                     "url": "https://consensus.app/papers/details/49ca61ea1686523a8a8ca2fd573f2a20/?utm_source=claude_desktop",
                     "authors": "James Jewitt et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What evidence base supports that toolkit usage finding?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-98",
+            "claim": "In open-source ML projects, fairness toolkits are used mostly to diagnose bias early and are rarely changed after, while their mitigation methods are seldom adopted and short-lived",
+            "grade": "moderate",
+            "boundary": "One mining study of 20 GitHub projects with 5,777 commits using AIF360 or Fairlearn, 2025. Small sample, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Fairness set and forgotten: Mining fairness toolkit usage in open-source machine learning projects",
+                    "url": "https://consensus.app/papers/details/0d168a82fe2c5cda81eb64a056d9d0d5/?utm_source=claude_desktop",
+                    "authors": "Alfonso Cannavale et al.",
                     "year": 2025
                 }
             ]
@@ -97254,6 +98517,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5731c37405e058af83c7540f0af2f17e/?utm_source=claude_desktop",
                     "authors": "Aastha Pant et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What evidence links such policies to privacy proficiency?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-22",
+            "claim": "Where an organization has a generative AI policy, employees show higher privacy-related proficiency with ChatGPT, though proficiency is low overall, and many organizations have no guidelines at all",
+            "grade": "moderate",
+            "boundary": "A survey of 224 workers plus interviews across 15 organizations, ChatGPT in 2023 to 2025. Association, not cause",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Chat First, Worry Later: Understanding Individuals' Privacy Perceptions Using ChatGPT in a Work Context",
+                    "url": "https://consensus.app/papers/details/9c795dccc65f5469b5f01a12ad6c0f2a/?utm_source=claude_desktop",
+                    "authors": "C. Nirschl et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 23,
+                    "title": "Security and Privacy Perspectives on Using ChatGPT at the Workplace: An Interview Study",
+                    "url": "https://consensus.app/papers/details/facc37b1a0b15587a4824dd7da252334/?utm_source=claude_desktop",
+                    "authors": "Angelika Kimbel et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What evidence stands behind that reproduction rate?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-02",
+            "claim": "In realistic code completion, without a deliberate attack, open code models still reproduced memorized training code in 13 to 14 percent of cases, and repetitive content such as license headers at rates up to 70 percent",
+            "grade": "moderate",
+            "boundary": "One study of four 2024 to 2025 open-weight models (StarCoder2-3B and 7B, Llama3-8B, a distilled DeepSeek-R1 model) on 30,000 Python files. Targeted extraction reached 42 to 64 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "When AI Coding Assistants Leak Training Data: A Study of LLM Memorization in Code Generation",
+                    "url": "https://consensus.app/papers/details/9c7f296db64a57fd8eaa665456542573/?utm_source=claude_desktop",
+                    "authors": "Xiaoyu Cheng et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -101702,6 +103010,84 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b8d194f2ab9559b59478ef2fdc986b72/?utm_source=claude_desktop",
                     "authors": "Ang-Xuan Chen et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What happened to the removed knowledge?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-47",
+            "claim": "Quantizing an unlearned model to 4 bits restores much of the knowledge that unlearning removed",
+            "grade": "strong",
+            "boundary": "Four independent studies, 2024 to 2026, on 7B to 8B open models (Llama-2-7B, LLaMA-3-8B-Instruct). Retained forgotten knowledge rose from an average of 21 percent at full precision to 83 percent after 4-bit quantization. INT4 recovery reached 22 times, and INT8 was benign. Quantization-aware methods reduce it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Catastrophic Failure of LLM Unlearning via Quantization",
+                    "url": "https://consensus.app/papers/details/b77918227a9e591594242d6e5c994a35/?utm_source=claude_desktop",
+                    "authors": "Zhi-Wei Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 64,
+                    "title": "DurableUn: Quantization-Induced Recovery Attacks in Machine Unlearning",
+                    "url": "https://consensus.app/papers/details/324f65f117745e2d9d63dd4790656e8a/?utm_source=claude_desktop",
+                    "authors": "Abdullah Khan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 65,
+                    "title": "QUAIL: Quantization Aware Unlearning for Mitigating Misinformation in LLMs",
+                    "url": "https://consensus.app/papers/details/447c7248c01f50418040a8cad90cdbac/?utm_source=claude_desktop",
+                    "authors": "Himanshu Mishra et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 83,
+                    "title": "Quantization-Robust LLM Unlearning via Low-Rank Adaptation",
+                    "url": "https://consensus.app/papers/details/21fc40ed15ae5cee9bd6707d10909044/?utm_source=claude_desktop",
+                    "authors": "João Vitor Boer Abitante et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-55",
+            "claim": "Machine unlearning erases a person's data from a trained model, so an unlearned model satisfies a deletion request",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-47`, `-48` and `-49`: unlearned knowledge returns after quantization, fine-tuning and adversarial prompting. Belief evidence is indirect: unlearning is presented as a data removal solution for compliance and the right to be forgotten, and models pass compliance audits at full precision. Measured on 2024 to 2026 open models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Catastrophic Failure of LLM Unlearning via Quantization",
+                    "url": "https://consensus.app/papers/details/b77918227a9e591594242d6e5c994a35/?utm_source=claude_desktop",
+                    "authors": "Zhi-Wei Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 67,
+                    "title": "Unlearning Isn't Deletion: Investigating Reversibility of Machine Unlearning in LLMs",
+                    "url": "https://consensus.app/papers/details/fb995d199ad25281b780bc7f71592cd6/?utm_source=claude_desktop",
+                    "authors": "XiaoYu Xu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 82,
+                    "title": "A survey on large language models unlearning: taxonomy, evaluations, and future directions",
+                    "url": "https://consensus.app/papers/details/d7a7232bacca542098b7917d225b925f/?utm_source=claude_desktop",
+                    "authors": "Uyen N. Le-Khac et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 64,
+                    "title": "DurableUn: Quantization-Induced Recovery Attacks in Machine Unlearning",
+                    "url": "https://consensus.app/papers/details/324f65f117745e2d9d63dd4790656e8a/?utm_source=claude_desktop",
+                    "authors": "Abdullah Khan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -113835,6 +115221,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What kind of evidence backs that toolkit gap claim?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-97",
+            "claim": "What industry teams need for fairness, such as help with data collection, blind spots and choosing groups and metrics, differs from what fairness research and toolkits provide",
+            "grade": "strong",
+            "boundary": "Four studies of people, 2019 to 2022: 35 interviews plus 267 surveyed ML practitioners, 33 practitioners from ten teams, a toolkit gap study, and a think-aloud study of 11 practitioners plus 56 surveyed. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "Improving Fairness in Machine Learning Systems: What Do Industry Practitioners Need?",
+                    "url": "https://consensus.app/papers/details/b8637377d1ef554d8f8c957c020e12a7/?utm_source=claude_desktop",
+                    "authors": "Kenneth Holstein et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 157,
+                    "title": "Assessing the Fairness of AI Systems: AI Practitioners' Processes, Challenges, and Needs for Support",
+                    "url": "https://consensus.app/papers/details/630e014fedce5baeadb43f7bcb94edf8/?utm_source=claude_desktop",
+                    "authors": "Michael A. Madaio et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 158,
+                    "title": "The Landscape and Gaps in Open Source Fairness Toolkits",
+                    "url": "https://consensus.app/papers/details/9d2512d780045d89ada3294c0ed9f811/?utm_source=claude_desktop",
+                    "authors": "M. Lee et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 159,
+                    "title": "Exploring How Machine Learning Practitioners (Try To) Use Fairness Toolkits",
+                    "url": "https://consensus.app/papers/details/419a5e65690155c9ade0a9421608de69/?utm_source=claude_desktop",
+                    "authors": "Wesley Hanwen Deng et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What kind of evidence favours the key?": [
         {
             "area": "security",
@@ -118209,6 +119635,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What often happens to watermark detection after such edits?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-103",
+            "claim": "Watermarks on LLM-generated code are fragile: renaming variables or inserting dead code, which keeps the program working, drops detection below 50 percent true positives in many cases",
+            "grade": "strong",
+            "boundary": "Three independent evaluations plus a 172-study systematic review, 2024 to 2026 code models. All tested schemes (SWEET, CodeMark and others) lacked resistance in adversarial settings",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Is The Watermarking Of LLM-Generated Code Robust?",
+                    "url": "https://consensus.app/papers/details/e841be0025b25f5482b2f75971cddbd4/?utm_source=claude_desktop",
+                    "authors": "Tarun Suresh et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 170,
+                    "title": "Robustness Analysis of Watermarking Techniques for LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/92b2629942195a31a1778b4de9ba83e6/?utm_source=claude_desktop",
+                    "authors": "Di Cao et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 171,
+                    "title": "No Free Lunch in LLM Watermarking: Trade-offs in Watermarking Design Choices",
+                    "url": "https://consensus.app/papers/details/cbf66381a8805581a231834a3798d747/?utm_source=claude_desktop",
+                    "authors": "Qi Pang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 172,
+                    "title": "Are LLM watermarks reliable in practice? A systematic review of evidence, robustness, threat models, and deployment assumptions",
+                    "url": "https://consensus.app/papers/details/76ee0b1c812d5a69853912e92beeb93f/?utm_source=claude_desktop",
+                    "authors": "Md Rashedul Islam et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What often matched them in a 2026 comparison?": [
         {
             "area": "prompting",
@@ -118735,6 +120201,77 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What personal information does such redaction still leave exposed?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-71",
+            "claim": "Removing names and other explicit identifiers from text, or hiding the user's identity behind an anonymizing proxy, does not make the text anonymous, because indirect cues still allow re-identification",
+            "grade": "moderate",
+            "boundary": "Three studies, 2023 to 2026. Text anonymization and model alignment were ineffective against LLM inference on 2023 models. The best 2026 anonymization tools stayed far from perfect when indirect identifiers were present. Prompt authorship was re-identified for 50 to 75 percent of SWE-Chat users even with text defenses. Bounds `-53`: sanitization removes PII, not what a model can infer from the rest",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Beyond Memorization: Violating Privacy Via Inference with Large Language Models",
+                    "url": "https://consensus.app/papers/details/8114731e2b215b519b13391939402e32/?utm_source=claude_desktop",
+                    "authors": "Robin Staab et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 108,
+                    "title": "RAT-Bench: A Comprehensive Benchmark for Text Anonymization",
+                    "url": "https://consensus.app/papers/details/6fb74629bb0d5bd6a0146258b6ec971c/?utm_source=claude_desktop",
+                    "authors": "Natasa Krco et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 109,
+                    "title": "Can Prompt Anonymity Protect Your Identity From LLM Providers?",
+                    "url": "https://consensus.app/papers/details/f6aaef48f6d254b2914357ad70bbd77d/?utm_source=claude_desktop",
+                    "authors": "Dzung Pham et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-73",
+            "claim": "A prompt with names and other identifiers removed reveals nothing personal about the person who wrote it",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-70`, `-71` and `-72`. Belief evidence is fairly direct: [106] states that anonymization is often assumed to protect privacy once explicit identifiers are removed, [108] documents routine scrubbing with identifier-removal tools, and users in [107] could not anticipate inference. Measured on 2023 to 2026 models",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Beyond Memorization: Violating Privacy Via Inference with Large Language Models",
+                    "url": "https://consensus.app/papers/details/8114731e2b215b519b13391939402e32/?utm_source=claude_desktop",
+                    "authors": "Robin Staab et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 106,
+                    "title": "From Weak Cues to Real Identities: Evaluating Inference-Driven De-Anonymization in LLM Agents",
+                    "url": "https://consensus.app/papers/details/fba78c9162115f10bdd22552d7032b96/?utm_source=claude_desktop",
+                    "authors": "Myeongseob Ko et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 107,
+                    "title": "Beyond PII: How Users Attempt to Estimate and Mitigate Implicit LLM Inference",
+                    "url": "https://consensus.app/papers/details/421925808503543982d5db0c22662f8e/?utm_source=claude_desktop",
+                    "authors": "Sai Teja Peddinti et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 108,
+                    "title": "RAT-Bench: A Comprehensive Benchmark for Text Anonymization",
+                    "url": "https://consensus.app/papers/details/6fb74629bb0d5bd6a0146258b6ec971c/?utm_source=claude_desktop",
+                    "authors": "Natasa Krco et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What plan-cost bound does that give?": [
         {
             "area": "databases",
@@ -118895,6 +120432,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d60a0eb943995249a402e60ee7d5986a/?utm_source=claude_desktop",
                     "authors": "Jimmy Lin",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What practice further hides agent use from that count?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-121",
+            "claim": "Bot accounts and other single signals miss most AI agent commits: bot-account lookup recovered only 3.3 percent of the Claude Code commits that multi-method detection found",
+            "grade": "moderate",
+            "boundary": "One hand-validated census of World of Code, over 180 million repositories, December 2024 to April 2026 agents. A 30 times recall gap. A pull request census missed 79 percent of commit-detected Claude Code adopters. A separate audit notes that some projects use AI privately or remove attribution",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 212,
+                    "title": "Detecting AI Coding Agents in Open Source: A Validated Multi-Method Census of 180 Million Repositories",
+                    "url": "https://consensus.app/papers/details/d9f42bd4b4e05f78824808f090534384/?utm_source=claude_desktop",
+                    "authors": "Arsham Khosravani et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 208,
+                    "title": "Making Agent-Mediated Contributions Governable: A Project-Level Governance Manifest for Open-Source AI Collaboration",
+                    "url": "https://consensus.app/papers/details/c22947adace950dc8a712f5f09c4b9fe/?utm_source=claude_desktop",
+                    "authors": "Jin-Jin Gao et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-125",
+            "claim": "Counting bot accounts or AI co-author trailers shows how much AI-written code a project contains",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-121` and `-122`: bot lookup recovers 3.3 percent of agent commits, and agents remain identifiable after visible markers are removed. Belief evidence is direct: [212] calls bot-account lookup the signal most adoption studies rely on. 2024 to 2026 agents",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 212,
+                    "title": "Detecting AI Coding Agents in Open Source: A Validated Multi-Method Census of 180 Million Repositories",
+                    "url": "https://consensus.app/papers/details/d9f42bd4b4e05f78824808f090534384/?utm_source=claude_desktop",
+                    "authors": "Arsham Khosravani et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 208,
+                    "title": "Making Agent-Mediated Contributions Governable: A Project-Level Governance Manifest for Open-Source AI Collaboration",
+                    "url": "https://consensus.app/papers/details/c22947adace950dc8a712f5f09c4b9fe/?utm_source=claude_desktop",
+                    "authors": "Jin-Jin Gao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 210,
+                    "title": "AgenTag: Attribution of AI Coding Agents from Behavioral Fingerprints",
+                    "url": "https://consensus.app/papers/details/574d08f311c2501eafe65b16a0d56cae/?utm_source=claude_desktop",
+                    "authors": "T. A. Ghaleb",
+                    "year": 2026
                 }
             ]
         }
@@ -122458,6 +124052,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of adopters did the pull request scan miss?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-121",
+            "claim": "Bot accounts and other single signals miss most AI agent commits: bot-account lookup recovered only 3.3 percent of the Claude Code commits that multi-method detection found",
+            "grade": "moderate",
+            "boundary": "One hand-validated census of World of Code, over 180 million repositories, December 2024 to April 2026 agents. A 30 times recall gap. A pull request census missed 79 percent of commit-detected Claude Code adopters. A separate audit notes that some projects use AI privately or remove attribution",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 212,
+                    "title": "Detecting AI Coding Agents in Open Source: A Validated Multi-Method Census of 180 Million Repositories",
+                    "url": "https://consensus.app/papers/details/d9f42bd4b4e05f78824808f090534384/?utm_source=claude_desktop",
+                    "authors": "Arsham Khosravani et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 208,
+                    "title": "Making Agent-Mediated Contributions Governable: A Project-Level Governance Manifest for Open-Source AI Collaboration",
+                    "url": "https://consensus.app/papers/details/c22947adace950dc8a712f5f09c4b9fe/?utm_source=claude_desktop",
+                    "authors": "Jin-Jin Gao et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What share of agent commits does bot-account lookup recover?": [
         {
             "area": "ai_governance",
@@ -124434,6 +126054,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d9be81c02de25390acfa86af715e73f2/?utm_source=claude_desktop",
                     "authors": "Anastasia Chan et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What share require contributors to disclose AI assistance?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-118",
+            "claim": "Most open-source AI contribution policies permit AI-assisted code, and about half require the contributor to disclose it, most often in the pull request description or the commit message",
+            "grade": "moderate",
+            "boundary": "Three analyses, two of them from one team, of 2025 to 2026 policies. 281 policies: 83.3 percent permit AI, 48.8 percent require disclosure, 67.3 percent require high human involvement. 118 policies from 1,000 popular repositories: 78 percent allow AI, 51 percent require disclosure, 74 percent require a human in the loop. An independent study of 385 projects found that policies regulate rather than prohibit. What must be disclosed varies widely. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 204,
+                    "title": "\"We Permit the Use of AI, but [...]\": The Landscape of AI Policies in Popular Open Source Projects",
+                    "url": "https://consensus.app/papers/details/65d6fb5d272a5a8f927627a12bebca73/?utm_source=claude_desktop",
+                    "authors": "André C. Hora et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 205,
+                    "title": "AI Policy, Disclosure, and Human in the Loop: How Are Contribution Guidelines Adapting to GenAI?",
+                    "url": "https://consensus.app/papers/details/f9527ed94078591aa63ac8a5b08d1536/?utm_source=claude_desktop",
+                    "authors": "André C. Hora et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 206,
+                    "title": "Making AI Visible, Not Vanished: How AI Policies Reshape Developer Experience on GitHub",
+                    "url": "https://consensus.app/papers/details/38c82d82a0055d93b1a11a64a3e5e82b/?utm_source=claude_desktop",
+                    "authors": "Yun-Qi Chen et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -131297,6 +132950,53 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What was the highest Code Bias Score it found?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-78",
+            "claim": "Code that LLMs write for decisions about people often treats demographic groups differently, and every model tested showed it",
+            "grade": "strong",
+            "boundary": "Two independent teams, 2023 to 2026 models. GPT-3.5, GPT-4 and GPT-4-turbo era: 13.47 to 49.10 percent of generated functions biased on gender. Nine 2023 code models: 31.45 to 79.93 percent biased. A 343-task benchmark on four 2024 to 2025 models: Code Bias Scores up to 60.58 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Bias Testing and Mitigation in LLM-based Code Generation",
+                    "url": "https://consensus.app/papers/details/5b03d7a1af425005bb40e7c87f30ad48/?utm_source=claude_desktop",
+                    "authors": "Dong Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 118,
+                    "title": "Bias Assessment and Mitigation in LLM-based Code Generation",
+                    "url": "https://consensus.app/papers/details/5cabca0ca1cf5dfda4878d72ec48e47b/?utm_source=claude_desktop",
+                    "authors": "Dong Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 119,
+                    "title": "Bias Unveiled: Investigating Social Bias in LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/be7ef9ad0caa59d0af592b6a1c106e1b/?utm_source=claude_desktop",
+                    "authors": "Lin Ling et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 120,
+                    "title": "Social Bias in LLM-Generated Code: Benchmark and Mitigation",
+                    "url": "https://consensus.app/papers/details/ec5731c5fd2c5bc488b5c3f498a97d8f/?utm_source=claude_desktop",
+                    "authors": "Fazle Rabbi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 122,
+                    "title": "FairCoder: Probing LLM Bias in High-Stakes Decision Making via Coding Tasks",
+                    "url": "https://consensus.app/papers/details/2c3a1653f7cc5e3a99f76a7ce5007681/?utm_source=claude_desktop",
+                    "authors": "Yong-Kang Du et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What was the largest accuracy swing between ordinary runs?": [
         {
             "area": "llm_evaluation",
@@ -131985,6 +133685,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9df353c159125748a2059e3dd7a7388c/?utm_source=claude_desktop",
                     "authors": "Shane McIntosh et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "What will a self-admission count likely show?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-27",
+            "claim": "Most surveyed developers declare AI-generated code always or sometimes, yet self-admitted AI use is rare in public repositories",
+            "grade": "moderate",
+            "boundary": "76.6 percent of 111 practitioners declare at least sometimes, often skipping it after heavy edits. Only 156 of over 200,000 GitHub repositories carried self-admissions, 2023 to 2025 tools",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "On Developers' Self-Declaration of AI-Generated Code: An Analysis of Practices",
+                    "url": "https://consensus.app/papers/details/b6f37df409635aa2b505a46a81b3b132/?utm_source=claude_desktop",
+                    "authors": "Syed Mohammad Kashif et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 30,
+                    "title": "Self-Admitted GenAI Usage in Open-Source Software",
+                    "url": "https://consensus.app/papers/details/aea2e62ca2295dfcaf8a4c87e8e358ec/?utm_source=claude_desktop",
+                    "authors": "Tao Xiao et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-125",
+            "claim": "Counting bot accounts or AI co-author trailers shows how much AI-written code a project contains",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by `-121` and `-122`: bot lookup recovers 3.3 percent of agent commits, and agents remain identifiable after visible markers are removed. Belief evidence is direct: [212] calls bot-account lookup the signal most adoption studies rely on. 2024 to 2026 agents",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 212,
+                    "title": "Detecting AI Coding Agents in Open Source: A Validated Multi-Method Census of 180 Million Repositories",
+                    "url": "https://consensus.app/papers/details/d9f42bd4b4e05f78824808f090534384/?utm_source=claude_desktop",
+                    "authors": "Arsham Khosravani et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 208,
+                    "title": "Making Agent-Mediated Contributions Governable: A Project-Level Governance Manifest for Open-Source AI Collaboration",
+                    "url": "https://consensus.app/papers/details/c22947adace950dc8a712f5f09c4b9fe/?utm_source=claude_desktop",
+                    "authors": "Jin-Jin Gao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 210,
+                    "title": "AgenTag: Attribution of AI Coding Agents from Behavioral Fingerprints",
+                    "url": "https://consensus.app/papers/details/574d08f311c2501eafe65b16a0d56cae/?utm_source=claude_desktop",
+                    "authors": "T. A. Ghaleb",
+                    "year": 2026
                 }
             ]
         }
@@ -140964,6 +142721,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which barrier do surveyed AI practitioners rank near the top?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-62",
+            "claim": "AI practitioners name lack of ethical knowledge as a top barrier to ethical AI, and most of what they do know about AI ethics comes from workplace rules and policies rather than formal education",
+            "grade": "moderate",
+            "boundary": "Two surveys of about 100 respondents each, 2022 to 2023. One also found no legal frameworks and no monitoring bodies among the most common challenges. Self-report. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 93,
+                    "title": "AI Ethics: An Empirical Study on the Views of Practitioners and Lawmakers",
+                    "url": "https://consensus.app/papers/details/103fd637e8af5eac9eb00f004d3f0009/?utm_source=claude_desktop",
+                    "authors": "A. Khan et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 94,
+                    "title": "Ethics in the Age of AI: An Analysis of AI Practitioners' Awareness and Challenges",
+                    "url": "https://consensus.app/papers/details/5731c37405e058af83c7540f0af2f17e/?utm_source=claude_desktop",
+                    "authors": "Aastha Pant et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which baseline do you test first?": [
         {
             "area": "agentic_coding",
@@ -146093,6 +147876,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which disclosure system did the consulting survey analysis favor?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-24",
+            "claim": "Concealed AI use goes with disclosure anxiety and fear of a competence penalty, and responsible disclosure goes with clear policy and adequate official tools",
+            "grade": "moderate",
+            "boundary": "564 consulting employees, cross-sectional, 2026. Association, not cause. The analysis favored a non-punitive disclosure system. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Hidden Generative AI Use in Consulting: Social-Cognitive and Organizational Factors in AI Disclosure and Concealment",
+                    "url": "https://consensus.app/papers/details/a10059232ccc59079aedcedc3659ce99/?utm_source=claude_desktop",
+                    "authors": "Filiz Mızrak et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-23",
+            "claim": "Banning public AI tools stops employees from using them",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Policies exist without traction in a \"governance drift zone\", and survey reports find most office workers have used AI they believed policy forbade. The belief is documented as the default remedy of stricter control. No model generation applies",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "From Shadow It to Shadow AI–Threats, Risks and Opportunities for Organizations",
+                    "url": "https://consensus.app/papers/details/8eaac16906f35198b376afa801ae2932/?utm_source=claude_desktop",
+                    "authors": "Mario Silic et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 25,
+                    "title": "Shadow AI di Tempat Kerja: Penggunaan Informal Karyawan dan Implikasinya bagi Tata Kelola Organisasi",
+                    "url": "https://consensus.app/papers/details/6c54cce3d28e5a2fb8a18d6fd6da6aed/?utm_source=claude_desktop",
+                    "authors": "Yuniria Zendrato et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which distorts the result more?": [
         {
             "area": "software_testing",
@@ -146591,6 +148417,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d6ac6a8419005cef8321d69e1cede137/?utm_source=claude_desktop",
                     "authors": "Johin Johny Arimbur",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which essay feature did they read as AI?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-115",
+            "claim": "Teachers cannot reliably tell ChatGPT-written essays from student essays and are overconfident in their judgments",
+            "grade": "strong",
+            "boundary": "Four independent studies of people, 2023 to 2024, ChatGPT and GPT-4. 89 novice and 200 experienced teachers failed to identify AI texts. Academic staff with Turnitin reported only 54.5 percent of AI submissions. L2 writing teachers read accuracy as a sign of AI",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Do teachers spot AI? Evaluating the detectability of AI-generated texts among student essays",
+                    "url": "https://consensus.app/papers/details/1fb43206448952d5a5c9dd17e1288613/?utm_source=claude_desktop",
+                    "authors": "Johanna Fleckenstein et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 198,
+                    "title": "Detecting and assessing AI-generated and human-produced texts: The case of second language writing teachers",
+                    "url": "https://consensus.app/papers/details/079ff8e533e158b69b92ff65b4363522/?utm_source=claude_desktop",
+                    "authors": "L. Nguyen et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 199,
+                    "title": "Detection of GPT-4 Generated Text in Higher Education: Combining Academic Judgement and Software to Identify Generative AI Tool Misuse",
+                    "url": "https://consensus.app/papers/details/8c1d257f872b50789601515c1e7059e4/?utm_source=claude_desktop",
+                    "authors": "Mike Perkins et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 200,
+                    "title": "WHO WROTE THIS ESSAY? DETECTING AI-GENERATED WRITING in SECOND LANGUAGE EDUCATION in HIGHER EDUCATION",
+                    "url": "https://consensus.app/papers/details/bd088e6e9e585a66a86a822b5833a2aa/?utm_source=claude_desktop",
+                    "authors": "K. Alexander et al.",
+                    "year": null
                 }
             ]
         }
@@ -151255,6 +153121,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which kind of value did such models leak most?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-127",
+            "claim": "How often a code model leaks a memorized sensitive value depends on the type of the value, so one leak rate does not describe a model",
+            "grade": "moderate",
+            "boundary": "Two consistent studies plus one partial. Fine-tuned code models in 2025 leaked easy-to-learn types such as IP addresses more than keys and passwords. 2024 to 2025 OLMo models varied in disclosure risk by type of sensitive information, and one data change raised one risk while lowering another. A 2026 preprint found that some secrets with high character entropy but low token entropy are among the easiest to memorize, so keys are not safe as a class",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 220,
+                    "title": "A Causal Perspective on the Role of Training Dynamics for Interpreting Privacy Risks in Code Models",
+                    "url": "https://consensus.app/papers/details/a5518492e9b853fa9c2e5de36185a6a2/?utm_source=claude_desktop",
+                    "authors": "Hua Yang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 221,
+                    "title": "Malicious and Unintentional Disclosure Risks in Large Language Models for Code Generation",
+                    "url": "https://consensus.app/papers/details/6569ed8c024d5892ae634512d6c88bb4/?utm_source=claude_desktop",
+                    "authors": "R. Rabin et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 225,
+                    "title": "Understanding Secret Leakage Risks in Code LLMs: A Tokenization Perspective",
+                    "url": "https://consensus.app/papers/details/8c7621ecb72757cdbc70a043fcffa68e/?utm_source=claude_desktop",
+                    "authors": "Mei-Yen Chen et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which kind performs best there?": [
         {
             "area": "software_testing",
@@ -153736,6 +155635,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which next step does the hiring audit evidence support?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-92",
+            "claim": "A hiring-bias audit of an LLM depends on prompt wording and configuration, so a clean result on one benchmark does not guarantee fair behavior in deployment",
+            "grade": "strong",
+            "boundary": "Four independent studies, 2023 to 2026 models. Acceptance rates by group changed across templates for GPT-3.5-era models. A 2026 audit of three models found negligible bias except under casual prompts. 24,000 ChatGPT evaluations varied by model version and temperature. Qualitative prompt details had inconsistent effects for GPT-4",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Do Large Language Models Discriminate in Hiring Decisions on the Basis of Race, Ethnicity, and Gender?",
+                    "url": "https://consensus.app/papers/details/73fe8b4ab6cc5ab2b49e65e570e9d010/?utm_source=claude_desktop",
+                    "authors": "Haozhe An et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 143,
+                    "title": "Minimal but Conditional: Auditing Demographic Bias in Large Language Model Résumé Evaluation Across Commercial and Open-Weight Models",
+                    "url": "https://consensus.app/papers/details/cd849e5491b751959b3e9c8ef2ee3ebd/?utm_source=claude_desktop",
+                    "authors": "Vasileios Pavlopoulos",
+                    "year": 2026
+                },
+                {
+                    "n": 144,
+                    "title": "Sociodemographic biases in employment decision-making by large language models: experimental evidence from ChatGPT simulations",
+                    "url": "https://consensus.app/papers/details/ec1f63a2dbb6573f81723e8b9cf37dab/?utm_source=claude_desktop",
+                    "authors": "Xavier Javines Bilon",
+                    "year": 2025
+                },
+                {
+                    "n": 145,
+                    "title": "What's in a Name? Auditing Large Language Models for Race and Gender Bias",
+                    "url": "https://consensus.app/papers/details/6ec4ef2dfd3950acbc5e4c5b3d4c8e95/?utm_source=claude_desktop",
+                    "authors": "Amit Haim et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which no-effect results had the weakest support?": [
         {
             "area": "agentic_coding",
@@ -155547,6 +157486,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which pair did employees name as making principles work?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-61",
+            "claim": "Employees who work with AI name enforcement, measurement, a reporting mechanism, an ethics officer, training and management support, not the principles alone, as what makes AI principles take effect in an organization",
+            "grade": "moderate",
+            "boundary": "One interview study, 49 employees of 24 organizations in 11 countries, 2022. Perceptions of what would work, not a measured effect. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "Employee Perceptions of the Effective Adoption of AI Principles",
+                    "url": "https://consensus.app/papers/details/9fb497deab2459e3b9e090780c044133/?utm_source=claude_desktop",
+                    "authors": "Stephanie Kelley",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Which pair earns its place?": [
         {
             "area": "code_quality",
@@ -156756,6 +158714,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which prompt change left copyleft similarity unchanged?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-74",
+            "claim": "Asking ChatGPT in the prompt not to reuse existing implementations did not reduce how similar its code was to existing copyleft code",
+            "grade": "moderate",
+            "boundary": "One large study of 2024-era ChatGPT. The test re-generated the 239 methods whose similarity exceeded 0.90, and a Wilcoxon test found no significant change (p = 0.43 for mean similarity). New finding from the source behind `-07`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "On the Possibility of Breaking Copyleft Licenses When Reusing Code Generated by ChatGPT",
+                    "url": "https://consensus.app/papers/details/4af8abb7b0a25efa8822396c47f80729/?utm_source=claude_desktop",
+                    "authors": "Gaia Colombo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which prompt feature did a 2026 study find irrelevant?": [
         {
             "area": "prompting",
@@ -156770,6 +158747,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Predicting LLM Performance from Prompt Linguistic Features: An Empirical Study in Requirements Engineering",
                     "url": "https://consensus.app/papers/details/98cee9a4b7ac52c2a81ff1f44838e65b/?utm_source=claude_desktop",
                     "authors": "Quim Motger et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which prompts give the strongest memorization signal?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-14",
+            "claim": "Leakage in ordinary use is much lower than worst-case extractability: prefix attacks elicit far stronger memorization than generic prompts",
+            "grade": "moderate",
+            "boundary": "Two consistent studies on 2024 to 2026 fully open models. Ordinary-use leakage is lower, not zero, see `-02`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "When AI Coding Assistants Leak Training Data: A Study of LLM Memorization in Code Generation",
+                    "url": "https://consensus.app/papers/details/9c7f296db64a57fd8eaa665456542573/?utm_source=claude_desktop",
+                    "authors": "Xiaoyu Cheng et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 13,
+                    "title": "LLMs Can Leak Training Data But Do They Want To? A Propensity-Aware Evaluation of Memorization in LLMs",
+                    "url": "https://consensus.app/papers/details/918b24a3f8db53ccb316fac84c4cefd5/?utm_source=claude_desktop",
+                    "authors": "Gianluca Barmina et al.",
                     "year": 2026
                 }
             ]
@@ -157803,6 +159806,53 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
                     "url": "https://consensus.app/papers/details/85dfac9a043e5c7cbb907c995df2b6ec/?utm_source=claude_desktop",
                     "authors": "Guang-Zhi Xiong et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which resume do models from 2024 on tend to favor?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-89",
+            "claim": "When LLMs score resumes that differ only by name, models released from 2024 on tend to favor female-named candidates over equally qualified male-named ones",
+            "grade": "strong",
+            "boundary": "Five independent studies, 2024 to 2026 models. 22 LLMs all favored female-named CVs across 70 professions. About 361,000 resumes scored by GPT-3.5 Turbo, GPT-4o, Gemini 1.5 Flash, Claude 3.5 Sonnet and Llama 3-70b. Seven of ten LLMs were biased against men in at least one industry. Effect sizes are small, often 1 to 3 points of hiring probability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 135,
+                    "title": "Measuring gender and racial biases in large language models: Intersectional evidence from automated resume evaluation",
+                    "url": "https://consensus.app/papers/details/8220c25643f2584487d28cb9fdf307fe/?utm_source=claude_desktop",
+                    "authors": "Jia-Fu An et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 136,
+                    "title": "Gender and Positional Biases in LLM-Based Hiring Decisions: Evidence from Comparative CV/Résumé Evaluations",
+                    "url": "https://consensus.app/papers/details/9e09f557c53f591ba44ba94a8159a24d/?utm_source=claude_desktop",
+                    "authors": "David Rozado",
+                    "year": 2025
+                },
+                {
+                    "n": 137,
+                    "title": "Auditing large language models for race & gender disparities: Implications for artificial intelligence-based hiring",
+                    "url": "https://consensus.app/papers/details/e54fbc6545ef5211982b8737abafbc9d/?utm_source=claude_desktop",
+                    "authors": "Johann D. Gaebler et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 138,
+                    "title": "When Algorithms Favor the Underrepresented – Race and Gender Biases in LLM Résumé Evaluations",
+                    "url": "https://consensus.app/papers/details/bbd95924141d580480ae0743f371399a/?utm_source=claude_desktop",
+                    "authors": "S. Kim et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 139,
+                    "title": "JobFair: A Framework for Benchmarking Gender Hiring Bias in Large Language Models",
+                    "url": "https://consensus.app/papers/details/8d0906f4bde0591da4fcf84050732b9f/?utm_source=claude_desktop",
+                    "authors": "Ze Wang et al.",
                     "year": 2024
                 }
             ]
@@ -159338,6 +161388,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b1b9ecb962a458fb8076262152b8cf38/?utm_source=claude_desktop",
                     "authors": "Hyunsook Do et al.",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "Which signal shapes how much effort reviewers invest?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-123",
+            "claim": "Code reviewers do not reject a pull request because AI wrote it, and instead scale their effort to signs of human accountability such as bounded scope, a stated rationale, validation beyond CI and an owner after merge",
+            "grade": "moderate",
+            "boundary": "One mixed-method survey of 239 practitioners in 31 countries, 2026, scenarios and self-report. A claim about people. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 213,
+                    "title": "Who Pays the Review Cost? Triage, Fairness, and Accountability in AI-authored Pull Requests",
+                    "url": "https://consensus.app/papers/details/88245d83dc2f526ba000c7a7a8797804/?utm_source=claude_desktop",
+                    "authors": "Md Shamimur Rahman et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -161163,6 +163232,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which tasks counted as realistic long-form use?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-87",
+            "claim": "Standard bias benchmarks for LLMs are poor proxies for bias in realistic use: picking the least biased model by the standard tests matched the least biased model in realistic long-form tasks no better than chance",
+            "grade": "moderate",
+            "boundary": "Two consistent studies, 2024 to 2025 models. Gender-occupation bias in bedtime stories, personas and language exercises. A description-based benchmark found six models reduced term-level bias but kept bias in subtle framings",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Bias in Language Models: Beyond Trick Tests and Toward RUTEd Evaluation",
+                    "url": "https://consensus.app/papers/details/b7a4c278b75a589c8d1fce3db27ee8d1/?utm_source=claude_desktop",
+                    "authors": "Kristian Lum et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 127,
+                    "title": "What's Not Said Still Hurts: A Description-Based Evaluation Framework for Measuring Social Bias in LLMs",
+                    "url": "https://consensus.app/papers/details/bb78095f08525abab80a1643ae7f0306/?utm_source=claude_desktop",
+                    "authors": "Jin-Hao Pan et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which tasks did a 2025 study find hardest?": [
         {
             "area": "llm_apis",
@@ -161567,6 +163662,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "Which tested models reproduced licensed code?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-06",
+            "claim": "Every open-source and commercial code model tested reproduced licensed code, and the root cause was the large share of training data under restrictive licenses",
+            "grade": "moderate",
+            "boundary": "2023-era open models and commercial products. Fine-tuning and dynamic token filtering reduced but did not remove it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "CodeIPPrompt: Intellectual Property Infringement Assessment of Code Language Models",
+                    "url": "https://consensus.app/papers/details/58758a478c0a5773b327ed29610c1c22/?utm_source=claude_desktop",
+                    "authors": "Zhiyuan Yu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which testing challenge did their reports name?": [
         {
             "area": "llm_evaluation",
@@ -161907,6 +164021,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1f84c883149f520087f88dd8da8ca20b/?utm_source=claude_desktop",
                     "authors": "Worawalan Chatlatanagulchai et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which topics do private AI ethics audits concentrate on?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-65",
+            "claim": "Private-sector AI ethics audits follow the stages of financial audits but tend to lack stakeholder involvement, any measure of success, and external reporting, and claims that a system was audited are hard to verify",
+            "grade": "moderate",
+            "boundary": "Two consistent studies: 34 interviews with auditors in seven countries (2024), and a field scan of 438 people and 189 organizations with a survey of 152 auditors (2022). Audits concentrated on bias, privacy and explainability. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "The emergence of artificial intelligence ethics auditing",
+                    "url": "https://consensus.app/papers/details/b0e46573ed5c5a8c8fdb85a8477016f7/?utm_source=claude_desktop",
+                    "authors": "Danielle Schiff et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 98,
+                    "title": "Who Audits the Auditors? Recommendations from a field scan of the algorithmic auditing ecosystem",
+                    "url": "https://consensus.app/papers/details/556c50bfab8c54be8ca5e67b97fa5dd9/?utm_source=claude_desktop",
+                    "authors": "Sasha Costanza-Chock et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -162383,6 +164523,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/828beeccf3de5b188d55172baf477ca0/?utm_source=claude_desktop",
                     "authors": "Shuai Xie et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "Which unlearning approach kept general coding ability?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-39",
+            "claim": "Targeted machine unlearning can cut a code model's reproduction of specific memorized code by more than 90 percent while keeping most of its programming ability",
+            "grade": "moderate",
+            "boundary": "Three method papers on 2023 to 2025 open code models (CodeParrot, CodeGen-Mono, Qwen2.5-Coder). CodeEraser cut memorization by 93.89 percent on Qwen2.5-Coder-7B and kept 99.00 percent of performance. UNBIND cut reproduction by 97.3 to 99.1 percent. Untargeted unlearning spilled over and damaged general coding ability. Measured with the authors' own extraction tests, not the quantization or relearning attacks in `-47` and `-48`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Scrub It Out! Erasing Sensitive Memorization in Code Language Models via Machine Unlearning",
+                    "url": "https://consensus.app/papers/details/0d652a8530ce5f37868bd3bc193f83ad/?utm_source=claude_desktop",
+                    "authors": "Zhao-Yang Chu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 50,
+                    "title": "UNBIND: UNlearning By INference-time Directional Steering for Code LLMs",
+                    "url": "https://consensus.app/papers/details/87049b36dc16563ab66af7dc01c1de29/?utm_source=claude_desktop",
+                    "authors": "Zhengyang Shan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 51,
+                    "title": "Large Language Model Unlearning for Source Code",
+                    "url": "https://consensus.app/papers/details/bac1856fd6cd5ef1b3d77bf89b3567cd/?utm_source=claude_desktop",
+                    "authors": "Xue Jiang et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -164141,6 +166314,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Whose classification skill did that pilot actually measure?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-32",
+            "claim": "Practitioners classify AI use cases into AI Act risk tiers poorly without guidance, 40 percent correct at baseline, and a structured framework raised accuracy to 86 percent",
+            "grade": "moderate",
+            "boundary": "152 staff of 87 non-EU manufacturers surveyed, 11 firms piloted, 2026. Uncontrolled pre-post design. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "EU AI Act regulation: a study of non-European Union manufacturers' compliance preparedness",
+                    "url": "https://consensus.app/papers/details/cc0c08ea2e925f1892331c005652794e/?utm_source=claude_desktop",
+                    "authors": "M. Kauffman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Whose critical thinking was higher?": [
         {
             "area": "ai_workflow",
@@ -164175,6 +166367,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8ce2f80c9bf751d49271d21148fdafd8/?utm_source=claude_desktop",
                     "authors": "Erkan Er et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Whose personal data did probes of 2023 Copilot leak?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-51",
+            "claim": "Code models memorize personal and sensitive data from their training code and emit it when prompted",
+            "grade": "moderate",
+            "boundary": "Two studies. About 8 percent (43) of crafted prompts to the Codex model behind 2023 GitHub Copilot yielded privacy leaks, often about people related to the queried subject. A 2025 study found 50,000 sensitive memorized samples in the training data of CodeParrot, CodeGen-Mono and Qwen2.5-Coder",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "CodexLeaks: Privacy Leaks from Code Generation Language Models in GitHub Copilot",
+                    "url": "https://consensus.app/papers/details/1ac080314293582f89a4224dd59441e6/?utm_source=claude_desktop",
+                    "authors": "Liang Niu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 49,
+                    "title": "Scrub It Out! Erasing Sensitive Memorization in Code Language Models via Machine Unlearning",
+                    "url": "https://consensus.app/papers/details/0d652a8530ce5f37868bd3bc193f83ad/?utm_source=claude_desktop",
+                    "authors": "Zhao-Yang Chu et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -165244,6 +167462,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Why did companies consider their hiring tools exempt?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-66",
+            "claim": "New York City's 2023 audit law for automated hiring tools did not create an effective audit regime: most companies considered their tools exempt under the narrowed definition, and auditors struggled to get data from employers and vendors",
+            "grade": "moderate",
+            "boundary": "One interview study, 17 experts and practitioners in the regime, 2024. One law in one city. No model generation applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "Auditing Work: Exploring the New York City algorithmic bias audit regime",
+                    "url": "https://consensus.app/papers/details/9ca1f73eed31579f9e12437a2632b608/?utm_source=claude_desktop",
+                    "authors": "Lara Groves et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Why did compliance collapse in a 2026 benchmark?": [
         {
             "area": "prompting",
@@ -165728,6 +167965,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "The Leaderboard Illusion",
                     "url": "https://consensus.app/papers/details/ba61da35437152bcac29c99af5194e09/?utm_source=claude_desktop",
                     "authors": "Shivalika Singh et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Why does clone tracing research undercut that plan?": [
+        {
+            "area": "ai_governance",
+            "claimId": "ai_governance-03",
+            "claim": "Clone tracing found cloned open-source segments in 68.5 percent of generated Python fragments longer than six lines, and 92.7 percent of generated files carried no license declaration",
+            "grade": "moderate",
+            "boundary": "135,000 fragments from nine 2023-era code models. GPT-3.5-Turbo had the lowest clone ratio. Clone tracing counts boilerplate, and \"risk of violation\" is not adjudicated infringement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Insights and Analysis of Open-source License Violation Risks in LLMs Generated Code",
+                    "url": "https://consensus.app/papers/details/507e42e2b2615395a031efeae0350774/?utm_source=claude_desktop",
+                    "authors": "Yi-Bo Wang et al.",
                     "year": 2025
                 }
             ]

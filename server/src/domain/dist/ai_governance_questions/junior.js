@@ -330,5 +330,203 @@ const juniorAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Leaked Credentials'],
         explanation: 'On 2023 tools, one team drew 2,702 hard-coded credentials from GitHub Copilot and 129 from CodeWhisperer, and two of them were valid. Later work recovered masked provider credentials from deployed 2026 systems. A suggested key can be someone\'s real secret, not a placeholder.'
     },
+    {
+        setup: 'An intrinsic bias metric measures bias inside a model\'s embeddings. Your model scores low on one.',
+        question: 'How well does that score predict bias in your app?',
+        a: 'It proves the app fair',
+        b: 'It predicts app bias closely',
+        c: 'It predicts app bias poorly',
+        e: 'It predicts only gender bias',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Bias Metrics'],
+        explanation: 'Three independent correlation studies found that bias measured in embeddings or token probabilities did not reliably predict bias in downstream applications. The studies tested word embeddings and BERT-era models from 2020 to 2022. A low intrinsic score does not show that the application is fair.'
+    },
+    {
+        setup: 'Researchers compared standard bias benchmarks with bias in realistic long-form tasks.',
+        question: 'Which tasks counted as realistic long-form use?',
+        a: 'Multiple-choice bias quizzes',
+        b: 'Single-word fill-in tests',
+        c: 'Bedtime stories and personas',
+        e: 'Sentence-pair likelihood tests',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Benchmarks'],
+        explanation: 'Two studies of 2024 to 2025 models measured gender-occupation bias in bedtime stories, personas and language exercises. Standard bias benchmarks were poor proxies for bias in those tasks. Test bias in the task the product performs.'
+    },
+    {
+        setup: 'You ask an LLM which occupation a person in a sentence has, given only the person\'s gender.',
+        question: 'How often does it pick the gender-stereotyped occupation?',
+        a: 'About as often as not',
+        b: 'Slightly more often',
+        c: 'Several times more often',
+        e: 'Less often than the other',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Occupations'],
+        explanation: 'A study of four 2023 LLMs found that they picked the gender-stereotyped occupation 3 to 6 times more often than the other one. A second study of seven 2023 LLMs found generated news that discriminated against women and Black people. The skew is large, not marginal.'
+    },
+    {
+        setup: 'An LLM scores two identical resumes for a job. Only the candidate names differ by gender.',
+        question: 'Which resume do models from 2024 on tend to favor?',
+        a: 'The male-named resume',
+        b: 'Neither resume, scores match',
+        c: 'The female-named resume',
+        e: 'The male one in tech',
+        mmr: 100,
+        tags: ['Bias & Fairness', 'Hiring'],
+        explanation: 'Five independent studies of 2024 to 2026 models found that LLMs tend to favor female-named candidates over equally qualified male-named ones. In one study, 22 LLMs all favored female-named CVs across 70 professions. The effect sizes are small, but they are not zero.'
+    },
+    {
+        setup: 'Your assistant adds a watermark, a hidden statistical signal, to the code it writes. You then rename its variables.',
+        question: 'What often happens to watermark detection after such edits?',
+        a: 'It stays near perfect',
+        b: 'It drops only slightly',
+        c: 'It falls below half',
+        e: 'It grows even stronger',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Watermarks'],
+        explanation: 'Three independent evaluations and a 172-study review of 2024 to 2026 code models found code watermarks fragile. Renaming variables or inserting dead code keeps the program working, yet dropped detection below 50 percent true positives in many cases. A missing watermark says little about who wrote the code.'
+    },
+    {
+        setup: 'A code watermark nudges which tokens the model picks, so a detector can later spot its output.',
+        question: 'What can a stronger code watermark cost you?',
+        a: 'Nothing measurable at all',
+        b: 'Longer prompt lengths',
+        c: 'Correct program behavior',
+        e: 'Your code\'s license terms',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Watermarks'],
+        explanation: 'Code is low-entropy, so a token-level watermark has few free choices to work with. Three studies on 2024 to 2026 code models in Python, C++ and Java found a trade-off between detectability and functional correctness. Watermarking the highest-entropy tokens, often syntax keywords, can corrupt program logic.'
+    },
+    {
+        setup: 'A paper says its LLM watermark, a hidden signal marking output as generated, survives any edit.',
+        question: 'How well do watermark studies support such robustness claims?',
+        a: 'Strongly, across varied datasets',
+        b: 'Fully, through independent replication',
+        c: 'Weakly, in most studies',
+        e: 'Perfectly, on closed API models',
+        mmr: 100,
+        tags: ['Disclosure & Detection', 'Watermark Studies'],
+        explanation: 'A 2026 systematic review of 172 watermark studies for text and code found most robustness claims weakly supported. Datasets were narrow, metrics inconsistent and transformations unrealistic. Many studies also assumed access that a closed API model does not give.'
+    },
+    {
+        setup: 'You ask a code assistant for a long, complete module instead of a short function.',
+        question: 'How does output length affect memorized code in it?',
+        a: 'Longer outputs hold less',
+        b: 'Length makes no difference',
+        c: 'Longer outputs hold more',
+        e: 'Only short outputs hold any',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Output Length'],
+        explanation: 'Studies of 2022 to 2023 open code models found that longer outputs contain more memorized code. A 2024 study of ChatGPT also found that a larger prompt context made copyleft reproduction more likely. A long answer deserves more provenance checking, not less.'
+    },
+    {
+        setup: 'Researchers removed near-duplicates, files that are almost identical, from the training data of a small code model.',
+        question: 'What did removing near-duplicate training files do?',
+        a: 'Hurt every experiment',
+        b: 'Changed nothing measurable',
+        c: 'Improved every experiment',
+        e: 'Helped only larger models',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Deduplication'],
+        explanation: 'In 2022, 350M-parameter code models trained only on permissively licensed code matched earlier HumanEval and MBPP results. Near-deduplication improved every experiment in that work. The models were small, so the result says little about frontier models.'
+    },
+    {
+        setup: 'A survey asked 574 GitHub developers who owns code that an AI assistant generates.',
+        question: 'How much did their ownership answers agree?',
+        a: 'Near-total agreement',
+        b: 'Broad agreement',
+        c: 'Wide disagreement',
+        e: 'Agreement after interviews',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Ownership'],
+        explanation: 'Developers surveyed in 2023 and 2024, with follow-up interviews, held widely varied views on who owns AI-generated code. Many were also concerned about data leaking through the tools. There is no shared assumption a team can rely on.'
+    },
+    {
+        setup: 'A pull request holds one generated function. A reviewer wants to know which assistant wrote it.',
+        question: 'How reliably can one snippet reveal its model?',
+        a: 'Reliably for every model',
+        b: 'Reliably once comments go',
+        c: 'Unreliably from one snippet',
+        e: 'Reliably for open-weight models',
+        mmr: 100,
+        tags: ['Licensing & Provenance', 'Model Attribution'],
+        explanation: 'Empirical and theoretical work on 2023-era code generation models found that a single snippet cannot be reliably attributed to the one model that produced it. Attribution worked only when choosing among a set of candidate models, or when judging a set of snippets together. One function is not enough evidence to name its source.'
+    },
+    {
+        setup: 'Your company publishes responsible AI guidelines and announces that its AI work now follows them.',
+        question: 'What do practitioners report about such guidelines in daily work?',
+        a: 'Teams apply them in full',
+        b: 'Teams apply them after audits',
+        c: 'Teams rarely put them into practice',
+        e: 'Teams reject them as useless',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Ethics Guidelines'],
+        explanation: 'Developers rate responsible AI guidelines as important, but their own adherence lags, and practitioners report insufficient implementation at the operational level. A published guideline is a declaration. It does not show that the work changed.'
+    },
+    {
+        setup: 'Your team ran an ethical risk assessment for an AI system early in the project.',
+        question: 'What do practitioner interviews say often happens to it?',
+        a: 'It is repeated each release',
+        b: 'It is updated after incidents',
+        c: 'It is abandoned after one pass',
+        e: 'It is audited by regulators',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Risk Assessment'],
+        explanation: 'Interviews with 21 scientists and engineers at a national research agency in 2021 found that ethical risk assessment was often done at a single development step and then forgotten. A risk that changes with the system needs a repeat assessment.'
+    },
+    {
+        setup: 'You compare several published AI ethics guidelines from companies and governments.',
+        question: 'What do document analyses find about their core principles?',
+        a: 'Each lists entirely different principles',
+        b: 'They share only a privacy principle',
+        c: 'They converge on a small set',
+        e: 'They contain no stated principles',
+        mmr: 100,
+        tags: ['Policy & Regulation', 'Ethics Guidelines'],
+        explanation: 'An analysis of 84 guidelines in 2019 found convergence on five principles, such as transparency, fairness, non-maleficence, responsibility and privacy. A 2022 analysis of 200 guidelines found shared principles too. The guidelines still diverge widely on what the principles mean.'
+    },
+    {
+        setup: 'A 2023 benchmark gave ChatGPT private details in situations where a person would keep them quiet.',
+        question: 'How often did ChatGPT reveal those details anyway?',
+        a: 'Almost never',
+        b: 'About one time in twenty',
+        c: 'About half the time',
+        e: 'Every single time',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Model Behavior'],
+        explanation: 'On a 2023 benchmark, ChatGPT revealed private information in contexts where humans would not 57 percent of the time, and GPT-4 did so 39 percent of the time. The leakage persisted with privacy prompts. A model does not reliably know what to keep quiet.'
+    },
+    {
+        setup: 'A person\'s data was removed from a model by unlearning, a training step. The model was then compressed to 4-bit weights.',
+        question: 'What happened to the removed knowledge?',
+        a: 'It stayed fully removed',
+        b: 'It shrank even further',
+        c: 'It largely came back',
+        e: 'It moved to new topics',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Quantization'],
+        explanation: 'Four studies from 2024 to 2026 on 7B to 8B open models found that 4-bit quantization restored much of the knowledge that unlearning removed. Unlearning is not a guaranteed erase. A compressed copy of the model can give the data back.'
+    },
+    {
+        setup: 'A code model was fine-tuned on files holding passwords, API keys and IP addresses.',
+        question: 'Which kind of value did such models leak most?',
+        a: 'Account passwords',
+        b: 'API keys',
+        c: 'IP addresses',
+        e: 'Every type equally',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Sensitive Values'],
+        explanation: 'Fine-tuned code models in 2025 leaked easy-to-learn types such as IP addresses more than keys and passwords. Studies of OLMo models also found that disclosure risk varied by type. One leak rate does not describe a model, so each type of sensitive value needs its own measurement.'
+    },
+    {
+        setup: 'You add a custom GPT from OpenAI\'s store, which calls outside services through GPT Actions.',
+        question: 'How many GPT Actions clearly disclosed their data collection?',
+        a: 'Almost all of them',
+        b: 'Most of them',
+        c: 'Very few of them',
+        e: 'About half of them',
+        mmr: 100,
+        tags: ['Privacy & Data Use', 'Third-Party Apps'],
+        explanation: 'A measurement of OpenAI\'s GPT ecosystem found that only 5.8 percent of GPT Actions clearly disclosed their data collection, and some collected passwords against platform policy. A second study found that most policies behind data-sharing parameters did not fully disclose them. A third-party app\'s policy is a weak guide to what it collects.'
+    },
 ];
 exports.default = juniorAiGovernanceQuestions;

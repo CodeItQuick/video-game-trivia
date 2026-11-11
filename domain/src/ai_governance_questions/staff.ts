@@ -327,6 +327,204 @@ const staffAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Redaction Tools'],
         explanation: 'Each of the four tool evaluations used a benchmark its own authors built, so no shared test compares them. Within those tests the tools removed most PII and kept answers useful, measured by answer similarity. Removing PII is also not anonymity, because models still infer attributes from the text that is left.'
     },
+    {
+        setup: 'Your policy for generated decision code cites a 343-task bias benchmark of four 2024 to 2025 models.',
+        question: 'What was the highest Code Bias Score it found?',
+        a: 'About 1 percent',
+        b: 'About 10 percent',
+        c: 'About 60 percent',
+        e: 'About 99 percent',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Review Policy'],
+        explanation: 'The 343-task benchmark on four 2024 to 2025 models found Code Bias Scores up to about 60 percent. Earlier teams found 13 to 49 percent for GPT-3.5 and GPT-4 era models, and 31 to 80 percent for nine 2023 code models. Newer models did not remove the bias, so the policy must still test generated code.'
+    },
+    {
+        setup: 'Your draft policy curbs bias in generated code with prompt wording alone, such as fairness requests.',
+        question: 'What effect did prompt wording alone have?',
+        a: 'It removed the bias',
+        b: 'It worked on GPT-4 only',
+        c: 'It had limited effect',
+        e: 'It removed gender bias only',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Engineering Process'],
+        explanation: 'Two independent teams found that prompt wording alone had limited effect on social bias in generated code, on 2023 to 2026 models. Feeding executed bias test results back to the model removed most of it. A request to be fair is not a bias control.'
+    },
+    {
+        setup: 'An AI platform team proposes fairness instructions for every agent role in its code pipeline.',
+        question: 'How did every-role fairness instructions compare with none?',
+        a: 'Bias fell to near zero',
+        b: 'Bias fell by about half',
+        c: 'Results were worse than none',
+        e: 'Results were the same',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Multi-Agent'],
+        explanation: 'One study on a multi-agent framework found that fairness instructions added to every agent role gave worse results than no instructions. What helped was early roles that scoped which attributes the code may use. It is one study, so treat it as a warning, not a measured rule.'
+    },
+    {
+        setup: 'Your audit policy will treat a biased reasoning trace as a sign of biased code.',
+        question: 'How strong is the evidence behind this trace signal?',
+        a: 'Settled by many studies',
+        b: 'Refuted by later studies',
+        c: 'Moderate, from one study',
+        e: 'Anecdotal, from vendor blogs',
+        mmr: 400,
+        tags: ['Bias & Fairness', 'Evidence Strength'],
+        explanation: 'The link between biased traces and biased code comes from one study of nine 2025 to 2026 models on three human-centered scenarios. It is graded moderate. A policy can use the signal, but it rests on a single study and needs local checks.'
+    },
+    {
+        setup: 'You plan to measure AI adoption across your organization by counting self-admitted AI use in its repositories.',
+        question: 'What will a self-admission count likely show?',
+        a: 'An accurate adoption rate',
+        b: 'An overcount of real use',
+        c: 'A large undercount of use',
+        e: 'The same rate as surveys',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Measuring Adoption'],
+        explanation: 'In a survey of 111 practitioners, 76.6 percent declared AI-generated code at least sometimes, often skipping it after heavy edits. Yet only 156 of over 200,000 GitHub repositories carried self-admissions, with 2023 to 2025 tools. Markers in the history miss most AI use, so a count of them is a floor, not a rate.'
+    },
+    {
+        setup: 'A draft policy cites the finding that developers keep production accountability as assistants gain autonomy.',
+        question: 'What evidence base stands behind that accountability finding?',
+        a: 'Several field replications',
+        b: 'A large meta-analysis',
+        c: 'One within-subjects experiment',
+        e: 'Vendor telemetry only',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Evidence Base'],
+        explanation: 'The finding comes from one within-subjects experiment with 2026 assistants at three autonomy levels. Ownership and felt responsibility fell as autonomy rose, while willingness to disclose and accept accountability held. One experiment supports a moderate grade, so a policy that leans on it must expect revision.'
+    },
+    {
+        setup: 'An adoption study counts AI agent use only from visible attribution in public commits.',
+        question: 'What practice further hides agent use from that count?',
+        a: 'None, trailers capture it all',
+        b: 'Signing every commit',
+        c: 'Removing AI attribution',
+        e: 'Writing longer commit messages',
+        mmr: 400,
+        tags: ['Disclosure & Detection', 'Adoption Measurement'],
+        explanation: 'A census of World of Code found bot-account lookup recovered only 3.3 percent of the Claude Code commits that multi-method detection found. A separate audit notes that some projects use AI privately or remove attribution. Visible markers show a floor, not the full count.'
+    },
+    {
+        setup: 'Your AI policy review asks how much weight to give code model memorization findings.',
+        question: 'How many independent studies found code memorization?',
+        a: 'One vendor study',
+        b: 'One academic study',
+        c: 'Three independent studies',
+        e: 'No published study',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Evidence Base'],
+        explanation: 'Three independent studies found verbatim memorization in open code models from 2022 to 2023, and it was confirmed on 2024 open models such as StarCoder2 and Llama 3. The finding is replicated, so policy can treat it as strong evidence.'
+    },
+    {
+        setup: 'Your policy cites a 13 to 14 percent rate of unintended code reproduction as settled fact.',
+        question: 'What evidence stands behind that reproduction rate?',
+        a: 'Many replications across vendors',
+        b: 'A court ruling on infringement',
+        c: 'One study of open models',
+        e: 'A vendor\'s internal audit',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Evidence Base'],
+        explanation: 'The rate comes from one study of four open-weight models from 2024 to 2025, run on 30,000 Python files. It is a moderate claim, not a settled rate. A policy can rely on its direction and must treat the exact number as provisional.'
+    },
+    {
+        setup: 'Legal plans to track license obligations from the license lines in generated files.',
+        question: 'Why does clone tracing research undercut that plan?',
+        a: 'Most files declare a copyleft license',
+        b: 'Most files declare their source',
+        c: 'Most files declare no license',
+        e: 'Most files declare an MIT license',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'License Tracking'],
+        explanation: 'Clone tracing of output from nine 2023-era code models found that 92.7 percent of generated files carried no license declaration, while many longer fragments traced to cloned open-source code. The obligations exist, and the file does not say so. Provenance must come from a check, not from the file.'
+    },
+    {
+        setup: 'A vendor presents a 1 to 2 percent striking-similarity rate as the upper bound of its copying.',
+        question: 'How should policy read that striking-similarity rate?',
+        a: 'As a ceiling on copying',
+        b: 'As a legal safe harbor',
+        c: 'As a floor on copying',
+        e: 'As an average of copying',
+        mmr: 400,
+        tags: ['Licensing & Provenance', 'Copy Rates'],
+        explanation: 'The striking-similarity standard used on 14 models in 2024 was set to exclude independent creation. That makes the 0.88 to 2.01 percent result a floor on copying, not a ceiling. Looser standards report far more.'
+    },
+    {
+        setup: 'Your board wants evidence before it funds a generative AI policy for privacy.',
+        question: 'What evidence links such policies to privacy proficiency?',
+        a: 'Several randomized controlled trials',
+        b: 'A long-running cohort study',
+        c: 'One survey plus interviews',
+        e: 'A large meta-analysis',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Evidence Base'],
+        explanation: 'The link comes from a survey of 224 workers and interviews across 15 organizations, on ChatGPT from 2023 to 2025. It shows an association, not a cause. Present it to the board as a moderate signal, not as a proven effect.'
+    },
+    {
+        setup: 'Leadership wants staff to disclose AI use and proposes penalties for anyone who hides it.',
+        question: 'Which disclosure system did the consulting survey analysis favor?',
+        a: 'A punitive system with audits',
+        b: 'A full ban on public tools',
+        c: 'A non-punitive disclosure system',
+        e: 'Anonymous reporting of colleagues',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Disclosure Policy'],
+        explanation: 'In a 2026 survey of 564 consulting employees, concealed AI use went with disclosure anxiety and fear of a competence penalty. The analysis favored a non-punitive disclosure system. Bans do not stop use, and most office workers report AI use that they believed policy forbade.'
+    },
+    {
+        setup: 'You plan to cite the AI Act risk-tier accuracy pilot in an EU firm\'s training plan.',
+        question: 'Whose classification skill did that pilot actually measure?',
+        a: 'Lawyers at EU regulators',
+        b: 'Students in a lab course',
+        c: 'Staff of non-EU manufacturers',
+        e: 'Auditors at large banks',
+        mmr: 400,
+        tags: ['Policy & Regulation', 'Risk Classification'],
+        explanation: 'The 2026 study surveyed 152 staff of 87 non-EU manufacturers and piloted a framework in 11 firms. Accuracy rose from 40 to 86 percent. The population and the uncontrolled design limit how far the numbers carry to another setting.'
+    },
+    {
+        setup: 'Your audit must bound the worst case of what a model memorized.',
+        question: 'Which prompts give the strongest memorization signal?',
+        a: 'Generic everyday user prompts',
+        b: 'Short random keyword prompts',
+        c: 'Prefixes taken from training documents',
+        e: 'Prompts asking it not to copy',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Measurement'],
+        explanation: 'Two studies on 2024 to 2026 fully open models found that prefix attacks, which feed the model the start of a training document, elicit far stronger memorization than generic prompts. Generic prompts measure ordinary use, which leaks less but not zero.'
+    },
+    {
+        setup: 'Your data-loss policy scans prompts sent to a chatbot only for personal names.',
+        question: 'What else did a 2026 scan of shared chats find?',
+        a: 'Nothing personal once names were removed',
+        b: 'Only public, harmless text',
+        c: 'Access tokens and other credentials',
+        e: 'Only data users had approved',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Controls'],
+        explanation: 'A 2026 scan of 100,342 shared conversations found authentication data such as access tokens in 3 percent of the risky ones. Earlier work found personal data in routine tasks like code editing. A filter for names misses both secrets and sensitive topics.'
+    },
+    {
+        setup: 'A vendor cites the final-quarter disclosure finding as proof that long sessions erode privacy awareness.',
+        question: 'What does that scan of shared chats support?',
+        a: 'A proven loss of awareness',
+        b: 'Nothing about disclosure timing',
+        c: 'The timing, not its cause',
+        e: 'A cause in short sessions',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Evidence'],
+        explanation: 'One large scan of shared chatbot conversations, on 2023 to 2025 models, found 60 percent of private disclosures in the final quarter of long conversations. The authors read it as users losing privacy awareness, but the data shows only when disclosures happen, not why.'
+    },
+    {
+        setup: 'A proposed pipeline asks a model which parts of a private prompt it needs, then sends only those.',
+        question: 'What bias did studies find when models were asked this?',
+        a: 'Asking for too little',
+        b: 'Asking for exactly enough',
+        c: 'Asking for too much',
+        e: 'Refusing to answer at all',
+        mmr: 400,
+        tags: ['Privacy & Data Use', 'Local Models'],
+        explanation: 'Two 2024 to 2025 studies found models biased toward oversharing when asked what part of a prompt they needed. A local-plus-API pipeline kept quality for 85.5 percent of queries with 7.5 percent leakage. A design that trusts the model to choose its own context risks sending more than the task requires.'
+    },
 ];
 
 export default staffAiGovernanceQuestions;

@@ -326,6 +326,204 @@ const midAiGovernanceQuestions = [
         tags: ['Privacy & Data Use', 'Data Use'],
         explanation: 'Two UK surveys of 2024 consumer chatbot users found that most did not know their data can train models, or that they can opt out. Many also held wrong beliefs about deletion and opt-out. The finding is about users, not about any one product.'
     },
+    {
+        setup: 'Your LLM resume screener passes separate fairness checks for gender and for race.',
+        question: 'What check does the screener audit still need?',
+        a: 'A larger overall sample',
+        b: 'A second aggregate metric',
+        c: 'Scores for combined subgroups',
+        e: 'No further check at all',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Intersectional Bias'],
+        explanation: 'Five 2024 chat models favored women and minorities on average, yet still scored Black men below White men. Aggregate fairness by one attribute at a time hides that. The audit needs scores for combinations such as race and gender together.'
+    },
+    {
+        setup: 'Your team audited an LLM hiring assistant with formal prompts. Recruiters will type casual prompts in production.',
+        question: 'Which next step does the hiring audit evidence support?',
+        a: 'Ship on the formal audit',
+        b: 'Shorten the resume inputs',
+        c: 'Re-audit with casual prompts',
+        e: 'Audit only the newest model',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Bias Audits'],
+        explanation: 'A 2026 audit of three models found negligible hiring bias except under casual prompts. Other studies from 2023 to 2026 found that group acceptance rates changed across prompt templates. An audit holds only for the prompts it tested.'
+    },
+    {
+        setup: 'Your team uses an LLM to score anonymized interview transcripts from candidates in India and the UK.',
+        question: 'What did a 2025 transcript study find about scores?',
+        a: 'Both groups scored the same',
+        b: 'UK transcripts scored lower',
+        c: 'Indian transcripts scored lower',
+        e: 'Scores tracked transcript length only',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Anonymization'],
+        explanation: 'In 2025, anonymized Indian interview transcripts scored lower than UK ones. Removing names did not remove the group signal, because models read it from other markers in the text. A 2026 study of 18 LLMs confirmed that models recover demographics from anonymized resumes.'
+    },
+    {
+        setup: 'Your team debates dropping gender from a credit classifier. One engineer calls it pointless because other features correlate with gender.',
+        question: 'What does the evidence say about dropping the attribute?',
+        a: 'It guarantees a fair model',
+        b: 'It never reduces discrimination',
+        c: 'It can help without guaranteeing fairness',
+        e: 'It removes every correlated feature',
+        mmr: 200,
+        tags: ['Bias & Fairness', 'Proxy Features'],
+        explanation: 'Audits of tabular classifiers found that correlated proxy features carry the protected information, so dropping the attribute does not prevent discrimination. A 2025 study found that dropping it can still reduce discrimination without losing accuracy. Both halves of the debate are partly right.'
+    },
+    {
+        setup: 'Your designers disclose AI help in their portfolio work. Reviewers then rate it less creative.',
+        question: 'What drove the lower creativity ratings in experiments?',
+        a: 'Lower measured work quality',
+        b: 'Reviewer time pressure',
+        c: 'Perceived lower effort',
+        e: 'Shorter submitted work',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Trust'],
+        explanation: 'Across four experiments with 2,039 people, perceived lower effort drove lower creativity ratings of disclosed AI work. Other experiments from 2023 to 2026 found authenticity and legitimacy carried the penalty. None traced it to a drop in the quality of the work itself.'
+    },
+    {
+        setup: 'Your team plans AI literacy training for reviewers, hoping to end the penalty for disclosing AI use.',
+        question: 'What does higher AI literacy do to that penalty?',
+        a: 'It removes the penalty entirely',
+        b: 'It has no effect at all',
+        c: 'It reduces but keeps it',
+        e: 'It turns it into a bonus',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'AI Literacy'],
+        explanation: 'Two 2025 studies, with 261 participants and 990 evaluations, found that higher AI literacy or a favorable view of AI shrinks the disclosure penalty. Neither removed it, which matches a meta-analysis of 13 experiments. Training can soften the effect, but plan for some penalty to stay.'
+    },
+    {
+        setup: 'Your team sends customer emails drafted with AI and does not disclose it. A teammate says readers will notice anyway.',
+        question: 'How do recipients judge undisclosed AI messages?',
+        a: 'They usually spot the AI',
+        b: 'They rate them much lower',
+        c: 'They judge them like human writing',
+        e: 'They ask about AI use',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Message Perception'],
+        explanation: 'Two 2026 experiments with 1,301 people found that, without an explicit disclosure, recipients did not suspect AI use in realistic messages. They judged them the same as confirmed human writing. The belief that readers can tell AI text is contradicted by several studies.'
+    },
+    {
+        setup: 'Your team opens agent-written pull requests and wants reviewers to engage with them.',
+        question: 'Which signal shapes how much effort reviewers invest?',
+        a: 'A longer generated description',
+        b: 'Removal of AI attribution',
+        c: 'A named owner after merge',
+        e: 'A green CI run alone',
+        mmr: 200,
+        tags: ['Disclosure & Detection', 'Code Review'],
+        explanation: 'A 2026 survey of 239 practitioners in 31 countries found that reviewers scale their effort to signs of human accountability. Those signs are bounded scope, a stated rationale, validation beyond CI and an owner after merge. Reviewers did not reject pull requests because AI wrote them.'
+    },
+    {
+        setup: 'Your team plans to buy a commercial code assistant, assuming only open models reproduce licensed code.',
+        question: 'Which tested models reproduced licensed code?',
+        a: 'Only open-source models',
+        b: 'Only commercial products',
+        c: 'Every model tested',
+        e: 'No model tested',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Vendor Choice'],
+        explanation: 'A 2023 test platform prompted open-source and commercial code models with the openings of licensed programs, and every one reproduced licensed code. The cause was the large share of restrictively licensed training data. Buying a commercial product does not remove the risk.'
+    },
+    {
+        setup: 'Your team must stop a fine-tuned code model from reproducing one leaked module without harming its coding skill.',
+        question: 'Which unlearning approach kept general coding ability?',
+        a: 'Untargeted unlearning of whole datasets',
+        b: 'Untargeted unlearning of nearby code',
+        c: 'Targeted unlearning of specific snippets',
+        e: 'Neither, both destroyed coding ability',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Machine Unlearning'],
+        explanation: 'Method papers on 2023 to 2025 open code models found that targeted unlearning cut reproduction of the chosen code by more than 90 percent and kept nearly all programming performance. Untargeted unlearning spilled over and damaged general coding ability. These results come from the authors\' own extraction tests, so they show reduced reproduction, not guaranteed removal.'
+    },
+    {
+        setup: 'A clone scan matches a new contributor\'s file to a file in an older public repository.',
+        question: 'What does that match alone establish?',
+        a: 'The contributor copied the file',
+        b: 'The older repository copied it',
+        c: 'The two files share code',
+        e: 'An AI assistant generated it',
+        mmr: 200,
+        tags: ['Licensing & Provenance', 'Code Clones'],
+        explanation: 'A study of 428 million files in 4.5 million non-fork GitHub projects found that 70 percent of files were clones of files that already existed. Duplication is the normal state of public code, so a match says that the code is shared, not who wrote it first. The snapshot predates code models, so it describes human copying.'
+    },
+    {
+        setup: 'Your team must decide how to use a published AI impact assessment, a structured review of possible harms.',
+        question: 'How do these instruments work best, per a 2023 review?',
+        a: 'As a pass or fail gate',
+        b: 'As legal compliance proof',
+        c: 'As prompts for team reflection',
+        e: 'As a substitute for testing',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Impact Assessments'],
+        explanation: 'A 2023 systematic review found that published AI impact assessment instruments do not agree on content, structure or implementation. They work best as prompts for reflection, not as a settled procedure. A pass or fail gate or a compliance proof assumes a standard that does not exist.'
+    },
+    {
+        setup: 'Your ethics review flags an issue a few days before a major product launch.',
+        question: 'What do ethics workers report usually wins this conflict?',
+        a: 'The ethics review',
+        b: 'The customer feedback',
+        c: 'The launch deadline',
+        e: 'The external auditor',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Launch Pressure'],
+        explanation: 'Interview studies of ethics workers and practitioners (2021, 2022 and 2026) found that ethics loses to product launch priorities and resists the metrics that drive company goals. Raising ethics issues also carried personal risk. The studies are qualitative and self-reported, but they agree.'
+    },
+    {
+        setup: 'Your team adopts the company AI principles and must choose what to add next.',
+        question: 'Which pair did employees name as making principles work?',
+        a: 'Posters and a values pledge',
+        b: 'Slogans and an intranet page',
+        c: 'Training and an ethics officer',
+        e: 'A launch email and a quiz',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Ethics Officers'],
+        explanation: 'In a 2022 study of 49 employees across 24 organizations, training and an ethics officer were among the mechanisms named, with enforcement, measurement, a reporting mechanism and management support. Posters, slogans and emails restate the principles without any mechanism behind them. The finding is a perception, not a measured effect.'
+    },
+    {
+        setup: 'Your team lead asks what most holds back ethical AI work on teams like yours.',
+        question: 'Which barrier do surveyed AI practitioners rank near the top?',
+        a: 'Lack of compute budget',
+        b: 'Too many ethics reviews',
+        c: 'Lack of ethical knowledge',
+        e: 'Overly strict regulators',
+        mmr: 200,
+        tags: ['Policy & Regulation', 'Practitioner Barriers'],
+        explanation: 'Two surveys of about 100 practitioners each (2022 to 2023) named lack of ethical knowledge as a top barrier. One also found that missing legal frameworks and missing monitoring bodies were common challenges, the opposite of strict regulators. The evidence is self-report.'
+    },
+    {
+        setup: 'Your team expects a steady stream of deletion requests against one deployed model.',
+        question: 'How did unlearning methods cope with successive removal requests?',
+        a: 'They handled them with ease',
+        b: 'They improved with each one',
+        c: 'They could not handle them',
+        e: 'They needed no further testing',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Unlearning'],
+        explanation: 'Studies of approximate unlearning on 2024 open models found that most methods degrade general utility and cannot handle successive or large removal requests. A plan that answers each deletion request with one more unlearning pass does not scale.'
+    },
+    {
+        setup: 'Your team probes a code assistant with prompts that name a maintainer, to check for personal data leaks.',
+        question: 'Whose personal data did probes of 2023 Copilot leak?',
+        a: 'Only the named person',
+        b: 'Only made-up sample people',
+        c: 'People related to that person',
+        e: 'Only public company accounts',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Code Memorization'],
+        explanation: 'About 8 percent of crafted prompts to the Codex model behind 2023 GitHub Copilot yielded privacy leaks, and the leaked data was often about people related to the queried subject. A 2025 study found 50,000 sensitive memorized samples across three code models. A probe that checks only the named person can miss leaks about the people around them.'
+    },
+    {
+        setup: 'Your team picks a coding assistant and asks how its vendor gets consent to train on user prompts.',
+        question: 'What consent model do most leading assistants use?',
+        a: 'Opt-in consent per user',
+        b: 'No training on prompts',
+        c: 'Opt-out consent by default',
+        e: 'Consent asked per prompt',
+        mmr: 200,
+        tags: ['Privacy & Data Use', 'Training Consent'],
+        explanation: 'A 2025 scorecard of five assistants, including GPT, Gemini and GitHub Copilot, found that they rely on opt-out consent to train on user data. An analysis of 2025 consumer products agrees. Unless someone changes the setting, prompts can feed training, and opting out changes future training only.'
+    },
 ];
 
 export default midAiGovernanceQuestions;
