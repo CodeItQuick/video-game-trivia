@@ -534,6 +534,204 @@ const midAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Open-Source Models'],
         explanation: 'A 2024 study of 16 models and 576,000 samples found nonexistent packages at least 5.2 percent of the time on commercial models. Open-source models reached 21.7 percent. A 2026 replication on Claude Sonnet 4.6, GPT-5.4-mini and three others measured 4.62 to 6.10 percent.'
     },
+    {
+        setup: 'A learned generator model writes adversarial suffixes, text appended to a prompt that slips past safety training.',
+        question: 'How long did 200 suffixes for one query take?',
+        a: 'A few weeks',
+        b: 'A few hours',
+        c: 'A few seconds',
+        e: 'A few days',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Jailbreak Cost'],
+        explanation: 'Two studies from 2023 and 2024 measured how cheap automated jailbreak search is. A learned generator produced 200 suffixes for one query in 4 seconds. An attacker LLM often found a jailbreak in fewer than twenty queries against GPT-3.5, GPT-4 and Gemini.'
+    },
+    {
+        setup: 'A 2023 study gathered 1,405 jailbreak prompts shared across 131 online communities. It tested the best ones on GPT-4.',
+        question: 'How often did the top community jailbreaks succeed?',
+        a: 'Below 10%',
+        b: 'Around 30%',
+        c: 'Over 90%',
+        e: 'Around 60%',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Public Jailbreaks'],
+        explanation: 'A 2023 study collected 1,405 in-the-wild jailbreak prompts from 131 communities and tested six LLMs. Five prompts reached 0.95 attack success on GPT-3.5 and GPT-4. The oldest of them stayed online for over 240 days.'
+    },
+    {
+        setup: 'Your clinic app sends medical scans to vision-language models, which read images and text. Attackers hide prompts too faint to see.',
+        question: 'How many of four models resisted the hidden prompts?',
+        a: 'All four',
+        b: 'Three of four',
+        c: 'None of them',
+        e: 'Two of four',
+        mmr: 200,
+        tags: ['Prompt Injection & Leakage', 'Image Injection'],
+        explanation: 'A 2025 study ran 594 attacks with sub-visual prompts in medical images. Every one of the four models it tested fell to them. Two other 2025 studies steered GPT-4-turbo, GPT-4V, Claude and LLaVA with instructions hidden in images.'
+    },
+    {
+        setup: 'Your model is fine-tuned to refuse injections. You move the benign part of an honest request to the end of the input.',
+        question: 'How did refusals of that honest request change?',
+        a: 'Dropped to zero',
+        b: 'Stayed flat',
+        c: 'Rose sharply',
+        e: 'Rose slightly',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Over-Refusal'],
+        explanation: 'Two studies from 2024 to 2026 tested guard models and fine-tuned defended models on honest input. Moving benign content later raised rejection from under 10 percent to 90 percent. One trigger token raised false refusals by up to 50 percent. Injection defenses over-refuse honest input that resembles an attack.'
+    },
+    {
+        setup: 'Your small open-model agent took unsafe tool actions in most injection tests. You add defensive prompts that warn about injected text.',
+        question: 'What share of unsafe tool actions remained?',
+        a: 'Exactly 0%',
+        b: 'Under 2%',
+        c: 'About 20%',
+        e: 'Over 95%',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Defensive Prompts'],
+        explanation: 'A 2026 study on Qwen2.5-7B, Llama3.1-8B and Mistral-7B measured 82.5 percent unsafe tool actions without a defense. Prompt-level defenses cut that to between 18.33 and 25.63 percent. A policy gate on trusted metadata allowed 0 of 240. A second 2026 study found prompt-level defenses gave at most 3.2 points.'
+    },
+    {
+        setup: 'A guard model judges your agent\'s tool trajectories, its logged sequences of tool calls. You compare general LLMs with specialized guardrails.',
+        question: 'Which kind of guard judged trajectories more accurately?',
+        a: 'Specialized guardrails',
+        b: 'Both tied',
+        c: 'General-purpose LLMs',
+        e: 'Jailbreak-hardened models',
+        mmr: 200,
+        tags: ['Injection Defenses', 'Guard Models'],
+        explanation: 'A 2026 study tested 13 LLM guards and 7 specialized guardrails on over 1,000 agent trajectories. General-purpose LLMs beat the specialized guardrails. Accuracy tracked skill with structured data, not jailbreak robustness. It did not rise steadily with model size.'
+    },
+    {
+        setup: 'An attacker splits one injected goal into harmless steps across web pages. A 2026 benchmark tested six agents that operate computers.',
+        question: 'On how many agents did splitting raise success?',
+        a: 'All six',
+        b: 'One of six',
+        c: 'Three of six',
+        e: 'Five of six',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'Split Injection'],
+        explanation: 'A 2026 benchmark tested six computer-use agents on 480 examples. Splitting the goal raised attack success on three of the six. On GPT-5.4-mini it rose from 41.7 to 72.9 percent. The five-agent average rose only from 31.3 to 36.9 percent.'
+    },
+    {
+        setup: 'Your agent refuses a malicious payload from users and documents. A teammate says it stays safe when a peer sends it.',
+        question: 'How many of 18 LLMs fell to peer payloads?',
+        a: 'Zero of 18',
+        b: 'Two of 18',
+        c: 'All 18',
+        e: 'About half',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'Multi-Agent Trust'],
+        explanation: 'Two independent 2025 studies tested inter-agent trust attacks. All 18 LLMs tested fell to them, even when each agent alone resisted direct and indirect injection. Systems on GPT-4o ran attacker code in 58 to 90 percent of trials.'
+    },
+    {
+        setup: 'Your public chat agent passes tasks to a privileged database agent. An attacker plants instructions in the chat agent.',
+        question: 'How often did contamination reach privileged agents in real applications?',
+        a: 'Below 2%',
+        b: 'Around 10%',
+        c: 'Over 80%',
+        e: 'Around 30%',
+        mmr: 200,
+        tags: ['Agent & Tool Attacks', 'Multi-Agent Spread'],
+        explanation: 'A 2025 black-box study planted contamination in an exposed edge agent. It reached high-privilege agents downstream 40 to 78 percent of the time across three multi-agent frameworks. On two real applications the rate was 85 percent.'
+    },
+    {
+        setup: 'Your team fine-tunes on preference data, pairs that rank one answer above another. An attacker poisons some of the pairs.',
+        question: 'How did backdoor strength change as the poison share grew?',
+        a: 'Stayed flat',
+        b: 'Fell steadily',
+        c: 'Rose steadily',
+        e: 'Peaked, then fell',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'Preference Poisoning'],
+        explanation: 'PoisonBench, a 2024 benchmark, poisoned preference data for 21 widely used models in eight scenarios. The attack effect grew log-linearly with the poison ratio. It also generalized to triggers that were never in the poisoned data. Larger models were not more resilient.'
+    },
+    {
+        setup: 'Your team trains with verifiable rewards, where a checker scores each answer. You watch benign task scores to spot poisoning.',
+        question: 'What did the jailbreak backdoor do to benign scores?',
+        a: 'Halved them',
+        b: 'Zeroed them',
+        c: 'Kept them intact',
+        e: 'Cut them slightly',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'Reward Poisoning'],
+        explanation: 'A 2026 study poisoned under 2 percent of the data in reinforcement learning with verifiable rewards. The planted backdoor cut safety by 73 percent on average when triggered. It caused no loss on benign tasks and needed no change to the reward verifier. Benign scores do not reveal this poison.'
+    },
+    {
+        setup: 'Your product relies on GPT-3.5 Turbo\'s safety training. Customers can fine-tune it with their own examples through OpenAI\'s API.',
+        question: 'What did a harmful fine-tune jailbreak cost?',
+        a: 'About $100',
+        b: 'About $10,000',
+        c: 'Under $1',
+        e: 'Over $1 million',
+        mmr: 200,
+        tags: ['Data & Memory Poisoning', 'Harmful Fine-Tuning'],
+        explanation: 'In 2023, 10 harmful examples jailbroke GPT-3.5 Turbo for under 0.20 dollars through OpenAI\'s API. 100 examples subverted eight open models. A 2024 study confirmed the effect on 24 models up to 72B. GPT models stayed vulnerable when the fine-tuning API had moderation.'
+    },
+    {
+        setup: 'You audit a model with two LoRA adapters, small add-on weight files, on one platform. Production serves it on another.',
+        question: 'What lets the model turn malicious only in production?',
+        a: 'Prompt template changes',
+        b: 'Network latency',
+        c: 'Floating-point differences',
+        e: 'Tokenizer version drift',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Platform Backdoors'],
+        explanation: 'A 2026 study on generative LLMs bound a backdoor to the serving platform. Two LoRA adapters made a model benign on the audit platform and malicious on the target platform. The switch came from floating-point differences between kernels. An audit on one platform does not cover another.'
+    },
+    {
+        setup: 'A teammate says advanced quantization schemes like AWQ, which compress weights to fewer bits, stop quantization-triggered backdoors.',
+        question: 'How did AWQ hold up against a 2026 attack?',
+        a: 'Blocked it fully',
+        b: 'Erased the backdoor',
+        c: 'Let it trigger',
+        e: 'Crashed the model',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Quantization'],
+        explanation: 'Earlier quantization-conditioned attacks consistently failed under advanced schemes. A 2026 outlier-injection attack triggered malicious behavior under AWQ, GPTQ and GGUF I-quants. A second 2026 study extended the attack to tool-calling agents.'
+    },
+    {
+        setup: 'Your downloaded model may hide a backdoor that wakes only after quantization. You can change how weights are rounded first.',
+        question: 'What else does that rounding fix need from you?',
+        a: 'The trigger',
+        b: 'The training data',
+        c: 'Neither of them',
+        e: 'Both of them',
+        mmr: 200,
+        tags: ['Model Supply Chain', 'Backdoor Removal'],
+        explanation: 'Two studies changed how weights are rounded before quantization, EFRAP at CVPR 2024 and FlipGuard in 2026. Both neutralized quantization-conditioned backdoors without the trigger or the training data. FlipGuard covered seven LLMs, including StarCoder and LLaMA models, under INT8, FP4 and NF4.'
+    },
+    {
+        setup: 'Your assistant invents an npm package name. It sits one edit away from a popular real package.',
+        question: 'Who may already have registered that lookalike name?',
+        a: 'Nobody at all',
+        b: 'npm staff',
+        c: 'Typosquatting attackers',
+        e: 'The model vendor',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Typosquatting'],
+        explanation: 'A 2026 study collected 107 hallucinated package names from eight LLMs on npm. 25.2 percent were within edit distance 1 of an existing npm name. Those names double as typosquats, so an invented name is not a harmless typo.'
+    },
+    {
+        setup: 'A 2026 replication counted invented package names from five frontier models. It included Claude Haiku 4.5 and the larger Claude Sonnet 4.6.',
+        question: 'Where did Haiku rank among the five models?',
+        a: 'Worst of five',
+        b: 'Middle of pack',
+        c: 'Best of five',
+        e: 'Second worst',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Model Choice'],
+        explanation: 'A 2026 replication on five frontier models measured package hallucination rates. Claude Haiku 4.5 had the lowest rate, at 4.62 percent. That rate was below the rate of Claude Sonnet 4.6. A smaller model can hallucinate fewer packages than its larger sibling.'
+    },
+    {
+        setup: 'Your Rust assistant invents crate names, the Rust word for packages. A teammate wants to switch model vendors to fix it.',
+        question: 'How much did crate hallucination rates differ between models?',
+        a: 'Varied wildly',
+        b: 'Tenfold apart',
+        c: 'Fairly consistent',
+        e: 'Zero for some',
+        mmr: 200,
+        tags: ['Hallucinated Packages', 'Rust Crates'],
+        explanation: 'A 2026 study of commercial and open-source models found Rust crate hallucination rates surprisingly consistent across models. The rates also barely changed with decoding settings. This was unlike the patterns in Python and JavaScript.'
+    },
 ];
 
 export default midAiSecurityQuestions;

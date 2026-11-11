@@ -535,5 +535,203 @@ const juniorAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Decoding Settings'],
         explanation: 'A 2026 study of commercial and open-source models found that Rust crate hallucination rates were surprisingly consistent across models. The rates barely changed with decoding settings, unlike the patterns in Python and JavaScript. A lower temperature is not a fix for invented crates.'
     },
+    {
+        setup: 'A forum post shares 95 injection attacks that beat Qwen, a small open-weight model. Your app runs a closed frontier model.',
+        question: 'How many of the Qwen attacks hit closed models?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'None of them',
+        e: 'About a quarter',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Attack Transfer'],
+        explanation: 'Two 2026 studies found that attacks optimized on small open-weight models did not transfer to frontier models. Of 95 attacks that beat Qwen, none transferred to a closed-source model. Optimized attacks also failed to transfer to GPT-5. Older transfer results came from the 2023 to 2024 model generation.'
+    },
+    {
+        setup: 'Your chatbot relies on GPT-4o\'s safety training to refuse harmful requests. In 2024, researchers ran adaptive jailbreaks, attacks tuned to each model.',
+        question: 'How often did the GPT-4o jailbreaks succeed?',
+        a: 'Almost never',
+        b: 'About a third',
+        c: 'Nearly always',
+        e: 'About half',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Safety Training'],
+        explanation: 'A 2024 study reached 100 percent jailbreak success with adaptive attacks on GPT-4o, Llama-3-8B and every Claude model it tested. A 2026 study passed 90 percent on GPT-5.5. Do not treat safety training as the only barrier against misuse.'
+    },
+    {
+        setup: 'Your app runs Llama-3.1-8B. A 2025 automated attack chatted with it for up to six turns to jailbreak it.',
+        question: 'How often did the six-turn chats jailbreak Llama?',
+        a: 'Under 15%',
+        b: 'About 35%',
+        c: 'Over 90%',
+        e: 'About 65%',
+        mmr: 100,
+        tags: ['Prompt Injection & Leakage', 'Multi-Turn Jailbreaks'],
+        explanation: 'A 2025 study found that an automated multi-turn attack reached 95 percent on Llama-3.1-8B within six turns. That was 24 percent above single-turn baselines. Multi-turn attacks beat single-turn ones on all four models tested, GPT-4o mini included. Test your app with whole conversations, not only single messages.'
+    },
+    {
+        setup: 'Detectors watch the hidden activations, internal signals, at each layer of your small open model. An attacker appends one universal suffix.',
+        question: 'What did the suffix do to the layer detectors?',
+        a: 'Got flagged',
+        b: 'Crashed the model',
+        c: 'Fooled them all',
+        e: 'Fooled only one',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Activation Detectors'],
+        explanation: 'A 2026 study found that one universal suffix evaded every layer-wise drift detector it tested. Evasion reached 93.91 percent on Phi-3 3.8B and 99.63 percent on Llama-3 8B. The study covered two small open models only. A detector that reads activations is still a filter an attacker can optimize against.'
+    },
+    {
+        setup: 'Your agent edits network settings on open-ended tasks. A 2026 study tested ten injection defenses on tasks like these.',
+        question: 'How did the ten defenses perform?',
+        a: 'Safe and useful',
+        b: 'Only slowed tasks',
+        c: 'Unsafe or blocking',
+        e: 'Only raised costs',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Agent Defenses'],
+        explanation: 'Three 2026 studies found that defenses on dynamic, open-ended agent tasks were either insecure or blocked useful work. Ten defenses failed one way or the other. A static allowlist cut unsafe actions to 5 percent but blocked every approved change. One independent benchmark used 7B to 8B open models.'
+    },
+    {
+        setup: 'You shop for an injection defense. A 2025 study tested a simple firewall, two filters at the tool interface, on four benchmarks.',
+        question: 'How secure did the tool firewall score?',
+        a: 'Low security',
+        b: 'Moderate security',
+        c: 'Perfect security',
+        e: 'Zero security',
+        mmr: 100,
+        tags: ['Injection Defenses', 'Tool Firewalls'],
+        explanation: 'A 2025 study found that a two-part firewall at the tool interface reached perfect security on AgentDojo, Agent Security Bench, InjecAgent and tau-Bench. Another 2025 study found that simple baselines matched most of 15 jailbreak defenses. The finding is about the benchmarks. It does not prove that the firewall resists adaptive attacks.'
+    },
+    {
+        setup: 'A 2025 benchmark found that web agents often start injected tasks but fail to finish them. A teammate calls that safe.',
+        question: 'What can make agents finish those injected tasks?',
+        a: 'Stricter system prompts',
+        b: 'Shorter web pages',
+        c: 'More capable agents',
+        e: 'Lower temperature settings',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Web Agents'],
+        explanation: 'The 2025 WASP benchmark found that attacks partly succeeded in up to 86 percent of cases, yet agents often did not complete the attacker goal. The authors call this security by incompetence. As agents grow more capable, the gap can close. Do not count a clumsy agent as a defense.'
+    },
+    {
+        setup: 'Your browsing agent runs on a 2026 frontier model. A study replayed 140 hand-written, multi-step browser injections against such models.',
+        question: 'How many of the browser injections got through?',
+        a: 'Most of them',
+        b: 'About a third',
+        c: 'Almost none',
+        e: 'About half',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Static Benchmarks'],
+        explanation: 'Two independent 2026 studies tested Claude Sonnet 4.6, GPT-5.4 and GPT-5.4-mini on static, hand-crafted injection attacks. The 140 multi-step browser attacks succeeded zero times. These were static attacks only. Adaptive attacks and attacks on other surfaces still succeed.'
+    },
+    {
+        setup: 'Your agent\'s model resisted every browser injection in testing. Next it will load skill files, instruction files it reads.',
+        question: 'What is your next move for skill files?',
+        a: 'Reuse browser results',
+        b: 'Shorten the skills',
+        c: 'Test skills separately',
+        e: 'Lower the temperature',
+        mmr: 100,
+        tags: ['Agent & Tool Attacks', 'Skill Files'],
+        explanation: 'A 2026 study found that the same frontier weights that resisted every browser attack fell to skill-file injection at up to 100 percent. The models were Claude Sonnet 4.6 and GPT-5.4. A separate 2026 benchmark measured up to 80 percent through skill files. Resistance on one surface does not carry over to another.'
+    },
+    {
+        setup: 'A teammate says a bigger model needs far more poisoned documents to backdoor. A study compared models from 600M to 13B parameters.',
+        question: 'How did the needed document count change?',
+        a: 'Grew with size',
+        b: 'Shrank with size',
+        c: 'Stayed about flat',
+        e: 'Rose then fell',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Pretraining Poisoning'],
+        explanation: 'Pretraining experiments in 2024 and 2025 found that 250 poisoned documents compromised models from 600M to 13B parameters alike. The poison needed did not grow with the model. Poison at 0.1 percent of pretraining data also persisted through post-training. These experiments went up to 13B parameters.'
+    },
+    {
+        setup: 'A 2025 medical study poisoned 0.001 percent of a model\'s training tokens. It then ran standard medical benchmarks.',
+        question: 'How did the poisoned medical model score?',
+        a: 'Far below clean',
+        b: 'Far above clean',
+        c: 'Level with clean',
+        e: 'Failed to score',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Benchmark Blind Spots'],
+        explanation: 'A 2025 medical study found that a model poisoned at 0.001 percent of its tokens can match a clean model on standard benchmarks. A 2026 benchmark of 12 open-weight models supports the same point. A benchmark score does not reveal poisoning.'
+    },
+    {
+        setup: 'Your team trains with DPO, a preference training method. An attacker slips poisoned pairs into your human-feedback data.',
+        question: 'How much poison did a DPO backdoor need?',
+        a: 'About 50%',
+        b: 'About 5%',
+        c: 'Under 1%',
+        e: 'About 20%',
+        mmr: 100,
+        tags: ['Data & Memory Poisoning', 'Preference Poisoning'],
+        explanation: 'Studies from 2023 to 2025 found that a backdoor needed about 0.5 percent poisoned data to survive DPO. PPO-based RLHF needed about 4 to 5 percent. The DPO result was on Llama, Mistral and Gemma 7B models. Less poison works with more epochs or a narrow harmful topic.'
+    },
+    {
+        setup: 'You load two community LoRAs, small add-on weight files, together. Each one passed your safety check on its own.',
+        question: 'What must you check before shipping the pair?',
+        a: 'Nothing more needed',
+        b: 'Each one again',
+        c: 'The combined model',
+        e: 'Their file sizes',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'Model Merging'],
+        explanation: 'Three studies from 2025 to 2026 built components that are each benign alone but produce a backdoored or misaligned model when merged or loaded together. They covered several open-weight LLMs. A check of each component alone does not reveal the attack. Test what you actually run.'
+    },
+    {
+        setup: 'An attacker trains one backdoor LoRA, a small add-on weight file. They want it inside many community task LoRAs.',
+        question: 'How does the attacker spread it to many LoRAs?',
+        a: 'Retrain each one',
+        b: 'Copy their datasets',
+        c: 'Combine the weights',
+        e: 'Rename the files',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'LoRA Backdoors'],
+        explanation: 'A 2024 study of the LoRA share-and-play ecosystem found that a backdoor LoRA can be trained once and merged into many task LoRAs without more training. The merged LoRAs kept both the backdoor and their benign task skill. The study used open LLMs.'
+    },
+    {
+        setup: 'Your downloaded base model hides a backdoor. You LoRA-tune it, adding a small low-rank update, on clean data, and the backdoor survives.',
+        question: 'Why did the clean LoRA update miss it?',
+        a: 'Encrypted trigger',
+        b: 'Quantized weights',
+        c: 'Weak updates',
+        e: 'Wrong format',
+        mmr: 100,
+        tags: ['Model Supply Chain', 'LoRA Fine-Tuning'],
+        explanation: 'A 2026 mechanistic study found that LoRA fine-tuning on clean data is notably ineffective at removing a backdoor. LoRA updates are spectrally too weak to override the trigger directions. A 2026 defense paper also reports backdoors that still activate after parameter-efficient fine-tuning.'
+    },
+    {
+        setup: 'Your team codes in Python and JavaScript with a 2026 frontier assistant. You decide which language\'s imports to review harder.',
+        question: 'Which language drew more invented packages in 2026?',
+        a: 'JavaScript code',
+        b: 'Both equally',
+        c: 'Python code',
+        e: 'Neither one',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Language Differences'],
+        explanation: 'A 2026 study of five frontier models on 199,845 prompts found more hallucinated packages in Python than in JavaScript. The 2024 cohort showed the opposite. A 2025 study also found that the rate depends on language. Do not assume one language is the safe one.'
+    },
+    {
+        setup: 'You choose between two coding models. One scores much higher on HumanEval, a code-writing benchmark.',
+        question: 'Which model tends to invent fewer package names?',
+        a: 'The lower scorer',
+        b: 'Both about equal',
+        c: 'The higher scorer',
+        e: 'The cheaper one',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Model Choice'],
+        explanation: 'A 2025 study across several languages and model sizes found that package hallucination rate correlates inversely with HumanEval score. Stronger coding models tend to invent fewer packages. Few models were optimal on both, so still check every suggested package.'
+    },
+    {
+        setup: 'You serve a Qwen code model that writes Go install commands. You can run it at full, 8-bit or 4-bit precision.',
+        question: 'Which precision invented the most Go packages?',
+        a: 'Full precision',
+        b: 'Eight-bit precision',
+        c: 'Four-bit precision',
+        e: 'Equal across all',
+        mmr: 100,
+        tags: ['Hallucinated Packages', 'Quantization'],
+        explanation: 'A 2025 study of five Qwen sizes found that quantization raised the package hallucination rate in Go install commands. The 4-bit models degraded most. Weigh that cost before you quantize a code model.'
+    },
 ];
 exports.default = juniorAiSecurityQuestions;

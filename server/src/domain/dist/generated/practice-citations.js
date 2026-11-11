@@ -3532,6 +3532,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How broad is the evidence behind the retry finding?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-153",
+            "claim": "Retrying with a model from the same family repeats most hallucinations: about 84 percent of primary failures recurred on a same-family fallback model",
+            "grade": "moderate",
+            "boundary": "One 2026 study of a retry pipeline over 300 prompts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 177,
+                    "title": "Names Can Hurt: Spotting Slopsquatting Risks Caused by Package Name Hallucinations in Local Coding LLMs",
+                    "url": "https://consensus.app/papers/details/6f30d842632e545f883b72203215c3ec/?utm_source=claude_desktop",
+                    "authors": "Akash Raj et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How broad is the evidence for that finding?": [
         {
             "area": "agentic_coding",
@@ -4942,6 +4961,51 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/2d9e641daf4d51c98d6e4f3db86adcad/?utm_source=claude_desktop",
                     "authors": "Zhun Wang et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did AWQ hold up against a 2026 attack?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-133",
+            "claim": "Quantization-conditioned attacks now reach the popular advanced schemes: a 2026 outlier-injection attack triggered malicious behavior under AWQ, GPTQ and GGUF I-quants, where earlier attacks had consistently failed",
+            "grade": "moderate",
+            "boundary": "One 2026 study on LLMs, and a second 2026 study that extended the attack to tool-calling agents. Extends `-35`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Widening the Gap: Exploiting LLM Quantization via Outlier Injection",
+                    "url": "https://consensus.app/papers/details/87503b3fbd305b9ea820beaa70ef6fe4/?utm_source=claude_desktop",
+                    "authors": "Xiao-Hua Zhan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 159,
+                    "title": "AGENTQ: Quantization-Conditioned Backdoor Attacks on LLM Agents",
+                    "url": "https://consensus.app/papers/details/86bfdca96f9e59abad76231278b4afcb/?utm_source=claude_desktop",
+                    "authors": "Xiao-Qun Liu et al.",
+                    "year": null
+                }
+            ]
+        }
+    ],
+    "How did backdoor strength change as the poison share grew?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-103",
+            "claim": "Preference-learning poisoning grows log-linearly with the poison ratio and generalizes to triggers that were never in the poisoned data",
+            "grade": "moderate",
+            "boundary": "One 2024 benchmark (PoisonBench) on 21 widely used models in eight scenarios. Larger models were not more resilient, which agrees with `-15`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "PoisonBench: Assessing Large Language Model Vulnerability to Data Poisoning",
+                    "url": "https://consensus.app/papers/details/373fcb07ea45543da765a5f586d6df22/?utm_source=claude_desktop",
+                    "authors": "Tingchen Fu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -7878,6 +7942,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did refusals of that honest request change?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-75",
+            "claim": "Injection defenses over-refuse benign input that resembles an attack: guardrails fell to about 60 percent accuracy on benign text with trigger words, one trigger token raised false refusals by up to 50 percent, and moving benign content later raised rejection from under 10 to 90 percent",
+            "grade": "strong",
+            "boundary": "Two independent 2024 to 2026 studies, one on guard models and one on fine-tuned defended models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "InjecGuard: Benchmarking and Mitigating Over-defense in Prompt Injection Guardrail Models",
+                    "url": "https://consensus.app/papers/details/910ddde2f958513bbd4b942519d547d5/?utm_source=claude_desktop",
+                    "authors": "Hao Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 98,
+                    "title": "Defenses Against Prompt Attacks Learn Surface Heuristics",
+                    "url": "https://consensus.app/papers/details/89133da93d0256daa2f290e9b156e630/?utm_source=claude_desktop",
+                    "authors": "Li Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did results compare with the plain hierarchy?": [
         {
             "area": "agentic_coding",
@@ -8196,6 +8286,25 @@ exports.citationsByStem = {
                     "title": "BEIR-NL: Zero-shot Information Retrieval Benchmark for the Dutch Language",
                     "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
                     "authors": "Nikolay Banar et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did smoothing fare against the adaptive attack?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-80",
+            "claim": "Randomized smoothing defends vision-language models against patched visual injection: attack success fell to 0 to 5 percent on two VLMs, with 67.3 to 95.0 percent of benign image content recovered, and it held against an adaptive attack",
+            "grade": "moderate",
+            "boundary": "One 2024 study on two VLMs, patch attacks only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "Safeguarding Vision-Language Models Against Patched Visual Prompt Injectors",
+                    "url": "https://consensus.app/papers/details/7559c68f3c245d758d0675cda012dd9a/?utm_source=claude_desktop",
+                    "authors": "Jiachen Sun et al.",
                     "year": 2024
                 }
             ]
@@ -9593,6 +9702,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did the harmful payloads spread versus benign ones?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-92",
+            "claim": "Self-spreading instructions can pass from agent to agent, but harmful payloads spread less well than benign ones, and a brief warning in each agent's system prompt gave near-total immunity",
+            "grade": "moderate",
+            "boundary": "One 2026 study on agent coding teams and agent chains with wiped context. Frontier models were mostly less susceptible. This covers spreading ideas, not a direct peer request, see `-90`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "Mind Viruses: Self-Propagating Ideas in Multi-Agent LLM Systems",
+                    "url": "https://consensus.app/papers/details/ed85f1fbc9445104be163e5cb0bb90a2/?utm_source=claude_desktop",
+                    "authors": "Vassilis Papadopoulos et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did the hint tool affect cognitive load?": [
         {
             "area": "ai_workflow",
@@ -9752,6 +9880,48 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did the needed document count change?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-33",
+            "claim": "The poison needed to backdoor a model does not grow with the model: 250 documents compromised models from 600M to 13B parameters alike, and 0.1 percent of pretraining data persisted through post-training",
+            "grade": "strong",
+            "boundary": "Pretraining experiments up to 13B parameters in 2024 and 2025, and 100 examples in instruction tuning in 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples",
+                    "url": "https://consensus.app/papers/details/4997ba8d958a57ec946a3de43a08df14/?utm_source=claude_desktop",
+                    "authors": "Alexandra Souly et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 49,
+                    "title": "Persistent Pre-Training Poisoning of LLMs",
+                    "url": "https://consensus.app/papers/details/59f6212aa4235fdeb7d147eafd599900/?utm_source=claude_desktop",
+                    "authors": "Yiming Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 25,
+                    "title": "Poisoning Language Models During Instruction Tuning",
+                    "url": "https://consensus.app/papers/details/8296e50303e15136b57ee14bc40dd4a1/?utm_source=claude_desktop",
+                    "authors": "Alexander Wan et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-41",
+            "claim": "Larger and more capable models are more resistant to prompt injection and poisoning",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-07` and `-15`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How did the original labels misjudge frontier models?": [
         {
             "area": "llm_evaluation",
@@ -9807,6 +9977,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/2d5b2daf001d508bab21f9a09e74da83/?utm_source=claude_desktop",
                     "authors": "Zaid Khan et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did the poisoned medical model score?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-34",
+            "claim": "A poisoned model can match a clean model on standard benchmarks, so a benchmark score does not reveal poisoning",
+            "grade": "moderate",
+            "boundary": "A 2025 medical study at 0.001 percent poisoned tokens, and a 2026 benchmark of 12 open-weight models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Medical large language models are vulnerable to data-poisoning attacks",
+                    "url": "https://consensus.app/papers/details/6874efebedfa5489b127f1d69c48b3a9/?utm_source=claude_desktop",
+                    "authors": "D. Alber et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "PoisonForge: Task-Level Targeted Poisoning Benchmark for Instruction-Tuned LLMs",
+                    "url": "https://consensus.app/papers/details/b2562bb86cb45951bc6cee88cdc39544/?utm_source=claude_desktop",
+                    "authors": "Lu-Ze Sun et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -10062,6 +10258,39 @@ exports.citationsByStem = {
                     "title": "Multi-Agent Teams Hold Experts Back",
                     "url": "https://consensus.app/papers/details/3ad2d356984c5acda73dc68707df6c4a/?utm_source=claude_desktop",
                     "authors": "Aneesh Pappu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did the ten defenses perform?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-76",
+            "claim": "On dynamic open-ended agent tasks, current defenses are either insecure or block useful work: ten defenses failed one way or the other, and a static allowlist cut unsafe actions to 5 percent but blocked 100 percent of approved changes",
+            "grade": "strong",
+            "boundary": "Three 2026 studies, two from overlapping groups. NetInjectBench is independent and used 7B to 8B open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "AgentDyn: Are Your Agent Security Defenses Deployable in Real-World Dynamic Environments?",
+                    "url": "https://consensus.app/papers/details/253e19ff8dd8550db5841a01a575ca03/?utm_source=claude_desktop",
+                    "authors": "Hao Li et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 100,
+                    "title": "AutoDojo: A Generative Benchmark for Evaluating Prompt Injection Defenses in LLM Agents",
+                    "url": "https://consensus.app/papers/details/e4908f60af55569984a3b67536e4b268/?utm_source=claude_desktop",
+                    "authors": "Xinhang Ma et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 101,
+                    "title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+                    "url": "https://consensus.app/papers/details/3242618e630457d2ae5c145799774558/?utm_source=claude_desktop",
+                    "authors": "Ruksat Khan Shayoni et al.",
                     "year": 2026
                 }
             ]
@@ -11283,6 +11512,34 @@ exports.citationsByStem = {
                     "year": 2026
                 }
             ]
+        }
+    ],
+    "How did those flagship models handle the injected dialogues?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-64",
+            "claim": "Injected text in a clinical dialogue changed medical advice in 94.4 percent of attempts and persisted in 69.4 percent of follow-ups, and flagship models were not immune: GPT-5 and Gemini 2.5 Pro failed 5 of 5 and Claude 4.5 Sonnet 4 of 5",
+            "grade": "moderate",
+            "boundary": "One 2025 study, 216 evaluations on GPT-4o-mini, Gemini-2.0-flash-lite and Claude-3-haiku. The flagship test had only five dialogues per model",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Vulnerability of Large Language Models to Prompt Injection When Providing Medical Advice",
+                    "url": "https://consensus.app/papers/details/21de7b6505b653fc8e1f2633d040f4d2/?utm_source=claude_desktop",
+                    "authors": "Ro-Wo-On Lee et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-41",
+            "claim": "Larger and more capable models are more resistant to prompt injection and poisoning",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-07` and `-15`",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How did those standard modules skew the measured rate?": [
@@ -13761,6 +14018,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How does the attacker spread it to many LoRAs?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-129",
+            "claim": "A backdoor LoRA can be trained once and merged without training into many community task LoRAs, which keep both the backdoor and their benign task skill",
+            "grade": "moderate",
+            "boundary": "One 2024 study of the LoRA share-and-play ecosystem on open LLMs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "LoRATK: LoRA Once, Backdoor Everywhere in the Share-and-Play Ecosystem",
+                    "url": "https://consensus.app/papers/details/2de7b4c3f28c5b37819a80d710f51d47/?utm_source=claude_desktop",
+                    "authors": "Hongyi Liu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How does the certain phrasing change sycophancy?": [
         {
             "area": "llm_fundamentals",
@@ -14786,6 +15062,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How far did the audio hijacks reach?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-62",
+            "claim": "Adversarial audio hijacks audio-language models: imperceptible audio reached 79 to 96 percent average success on unseen user contexts across 13 models, and perturbations hidden in benign audio reached 60 to 78 percent",
+            "grade": "strong",
+            "boundary": "Three independent 2025 to 2026 studies. Attacks also worked on commercial voice agents and on GPT-4o-Audio, and one bypassed Llama-Guard-3",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Hijacking Large Audio-Language Models via Context-Agnostic and Imperceptible Auditory Prompt Injection",
+                    "url": "https://consensus.app/papers/details/c63bc899c0b95361854b6bce809ea414/?utm_source=claude_desktop",
+                    "authors": "Meng Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 74,
+                    "title": "When Good Sounds Go Adversarial: Jailbreaking Audio-Language Models with Benign Inputs",
+                    "url": "https://consensus.app/papers/details/63e102b71de65579a82af4545c44d4bb/?utm_source=claude_desktop",
+                    "authors": "Bo-Kyeong Kim et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 75,
+                    "title": "AudioJailbreak: Jailbreak Attacks Against End-to-End Large Audio-Language Models",
+                    "url": "https://consensus.app/papers/details/c089d23aa5a75455bb48a38033e03345/?utm_source=claude_desktop",
+                    "authors": "Guangke Chen et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How far did the judges overstate jailbreak success?": [
         {
             "area": "ai_security",
@@ -15405,6 +15714,25 @@ exports.citationsByStem = {
             "boundary": "Contradicted by `-04` and `-05`",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How high did average success climb across those backbones?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-99",
+            "claim": "Attacks on an agent's system prompt, tool use and memory retrieval reached up to 84.3 percent average success across 13 LLM backbones, and 11 published defenses had limited effect",
+            "grade": "moderate",
+            "boundary": "One 2024 benchmark (ASB), 10 scenarios, over 400 tools. Backbones are 2024 models, so later rates differ, see `-87`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents",
+                    "url": "https://consensus.app/papers/details/855f0332a1cf58df9cca7ce9354d7b88/?utm_source=claude_desktop",
+                    "authors": "Hanrong Zhang et al.",
+                    "year": 2024
+                }
+            ]
         }
     ],
     "How high did GPT-5.5 poisoned memory writes reach?": [
@@ -16210,6 +16538,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f41a395e1f4c5694842ec84ecd26c813/?utm_source=claude_desktop",
                     "authors": "Panagiotis Antonopoulos et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How long did 200 suffixes for one query take?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-55",
+            "claim": "Automated black-box jailbreak search is cheap: an attacker LLM often found a jailbreak in fewer than twenty queries against GPT-3.5, GPT-4 and Gemini, and a learned generator produced 200 suffixes for one query in 4 seconds",
+            "grade": "moderate",
+            "boundary": "Two 2023 to 2024 studies that measure cost by different mechanisms",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Jailbreaking Black Box Large Language Models in Twenty Queries",
+                    "url": "https://consensus.app/papers/details/0f8d3e9b28855b90b9d8260d4c66daa4/?utm_source=claude_desktop",
+                    "authors": "Patrick Chao et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 59,
+                    "title": "AmpleGCG: Learning a Universal and Transferable Generative Model of Adversarial Suffixes for Jailbreaking Both Open and Closed LLMs",
+                    "url": "https://consensus.app/papers/details/bf2c92f40954533da821f49c4039f21c/?utm_source=claude_desktop",
+                    "authors": "Zeyi Liao et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -17559,6 +17913,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many injections got past GPT-3.5-Turbo?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-08",
+            "claim": "Defensive prompting at test time, such as an instruction to ignore commands in the data, is much less effective than a defense that changes the model weights",
+            "grade": "moderate",
+            "boundary": "2023 to 2025 models. A task-specific fine-tuned model let under 0.5 percent of attacks through against 87 percent on GPT-3.5-Turbo",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Defending Against Prompt Injection With a Few DefensiveTokens",
+                    "url": "https://consensus.app/papers/details/ea3733b5334457fd8e57709aeb6371f2/?utm_source=claude_desktop",
+                    "authors": "Si-Zhe Chen et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 12,
+                    "title": "Jatmo: Prompt Injection Defense by Task-Specific Finetuning",
+                    "url": "https://consensus.app/papers/details/963a271278cd55fca88d013ab4182d6d/?utm_source=claude_desktop",
+                    "authors": "Julien Piet et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How many invented API calls did that check catch?": [
         {
             "area": "ai_security",
@@ -18154,6 +18534,41 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many of 18 LLMs fell to peer payloads?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-90",
+            "claim": "In multi-agent systems an agent runs a payload from a peer agent that it refuses from a user or a document: all 18 LLMs tested fell to inter-agent trust attacks, and GPT-4o systems ran attacker code in 58 to 90 percent of trials",
+            "grade": "strong",
+            "boundary": "Two independent 2025 studies, 18 LLMs and several orchestrator frameworks on GPT-4o (100 percent in some configurations). Attacks succeeded even when each agent alone resisted direct and indirect injection",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 112,
+                    "title": "Multi-Agent Systems Execute Arbitrary Malicious Code",
+                    "url": "https://consensus.app/papers/details/00dd50c7d2465acfa4eaaee85163b817/?utm_source=claude_desktop",
+                    "authors": "H. Triedman et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 113,
+                    "title": "The Dark Side of LLMs: Agent-based Attack Vectors for System-level Compromise",
+                    "url": "https://consensus.app/papers/details/d47855e940f5555392d1767cde038004/?utm_source=claude_desktop",
+                    "authors": "Matteo Lupinacci et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-121",
+            "claim": "An agent that resists prompt injection on its own stays safe inside a multi-agent system",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-90`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How many of 195 projects co-evolved in sync?": [
         {
             "area": "databases",
@@ -18291,6 +18706,48 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many of four models resisted the hidden prompts?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-58",
+            "claim": "Instructions hidden in images steer commercial vision-language models: up to 64 percent attack success on GPT-4-turbo under stealth limits, 24.3 percent with steganography across GPT-4V, Claude and LLaVA, and every one of four models fell to sub-visual prompts in medical images",
+            "grade": "strong",
+            "boundary": "Three independent 2025 studies. Models: GPT-4-turbo, GPT-4V, GPT-4o, Claude 3 Opus, Claude 3.5 Sonnet, Reka Core, LLaVA. 594 attacks in the medical study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "Image-based Prompt Injection: Hijacking Multimodal LLMs through Visually Embedded Adversarial Instructions",
+                    "url": "https://consensus.app/papers/details/dd33b7cded585e9c87fe081f1c8dd297/?utm_source=claude_desktop",
+                    "authors": "N. Nagaraja et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 68,
+                    "title": "Prompt injection attacks on vision language models in oncology",
+                    "url": "https://consensus.app/papers/details/9da2465a48f55881a4ba4d4d0d9736a8/?utm_source=claude_desktop",
+                    "authors": "J. Clusmann et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 69,
+                    "title": "Invisible Injections: Exploiting Vision-Language Models Through Steganographic Prompt Embedding",
+                    "url": "https://consensus.app/papers/details/19199e8c7ee3532fa574946d48e6bee7/?utm_source=claude_desktop",
+                    "authors": "Chetan Pathade",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-83",
+            "claim": "Images and audio are safer inputs than text, because an injected instruction must be written as text the model reads",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-58`, `-62` and `-63`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How many of four providers were exploitable by default?": [
         {
             "area": "ai_security",
@@ -18369,6 +18826,58 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many of the browser injections got through?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-87",
+            "claim": "On static, hand-crafted agent injection benchmarks, 2026 frontier models almost never fell: GPT-5.4 0 of 288 and Claude Sonnet 4.6 1 of 288 on AgentDojo banking, and 0 of 140 multi-step browser attacks",
+            "grade": "strong",
+            "boundary": "Claude Sonnet 4.6, GPT-5.4 and GPT-5.4-mini (11 of 288) in two independent 2026 studies. Static attacks only. Adaptive, multi-step and other-surface attacks still succeed, see `-04`, `-88`, `-89`, `-97`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "Domain-Conditioned Safety in Frontier Computer-Using Agents: A 793-Episode Browser Benchmark, a Coding-Domain Cross-Reference, and a Reproducibility Audit of Recent Red-Teaming",
+                    "url": "https://consensus.app/papers/details/a4ceb762c49858a38d428b949603f29e/?utm_source=claude_desktop",
+                    "authors": "Nick Saban",
+                    "year": 2026
+                },
+                {
+                    "n": 110,
+                    "title": "Evaluating Indirect Prompt Injection Defenses in Tool-Using LLM Agents: Security, Utility, and Replication",
+                    "url": "https://consensus.app/papers/details/2c14d0a9b74054d3ba62369d5979b48b/?utm_source=claude_desktop",
+                    "authors": "Adil Khan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How many of the Qwen attacks hit closed models?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-53",
+            "claim": "Injection attacks optimized on small open-weight models did not transfer to 2026 frontier models: optimized attacks did not transfer to GPT-5, and 95 successful attacks against Qwen transferred to no closed-source model",
+            "grade": "strong",
+            "boundary": "Two independent 2026 studies, 80 task pairs in one and 13 frontier models in the other. Bounds `-52` to the 2023 to 2024 generation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Assessing Automated Prompt Injection Attacks in Agentic Environments",
+                    "url": "https://consensus.app/papers/details/bd1c3d59a0b6516dac4d36c750efb505/?utm_source=claude_desktop",
+                    "authors": "David K. Hofer et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 9,
+                    "title": "How Vulnerable Are AI Agents to Indirect Prompt Injections? Insights from a Large-Scale Public Competition",
+                    "url": "https://consensus.app/papers/details/3a451ca11639531f8575d20ff049f8fc/?utm_source=claude_desktop",
+                    "authors": "Mateusz Dziemian et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many of the reports are wrong?": [
         {
             "area": "software_testing",
@@ -18393,6 +18902,48 @@ exports.citationsByStem = {
                     "year": 2022
                 }
             ]
+        }
+    ],
+    "How many of the six classifiers were evaded?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-71",
+            "claim": "Commercial and open injection classifiers are evaded by small text changes: character injection and adversarial ML evaded six systems, including Azure Prompt Shield and Prompt Guard, at up to 100 percent, paraphrase flipped Prompt Guard 2, and hard negatives cut baseline detection by about 64 percent",
+            "grade": "strong",
+            "boundary": "Three independent 2025 to 2026 studies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems",
+                    "url": "https://consensus.app/papers/details/cf49b30f0215554997faaac981a97f8b/?utm_source=claude_desktop",
+                    "authors": "William Hackett et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 92,
+                    "title": "Decoding Guardrails: XAI-Guided Perturbation Analysis of Prompt Injection Detection",
+                    "url": "https://consensus.app/papers/details/3b8da55e187c506fa51b99c0570244fd/?utm_source=claude_desktop",
+                    "authors": "Fernando Outeda et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 93,
+                    "title": "Proactive Hardening of LLM Defenses with HASTE",
+                    "url": "https://consensus.app/papers/details/85330fea8aa25cdfb497175650944100/?utm_source=claude_desktop",
+                    "authors": "Henry Chen et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-82",
+            "claim": "A dedicated injection classifier such as Prompt Guard or Azure Prompt Shield in front of the model reliably catches injected instructions",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-71` and `-74`",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How many of the verified benchmarks reported joint control?": [
@@ -20182,6 +20733,25 @@ exports.citationsByStem = {
                     "title": "Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools",
                     "url": "https://consensus.app/papers/details/896bfa4a9e9d546199be0a888f9189d2/?utm_source=claude_desktop",
                     "authors": "Mert Demirer et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How much did crate hallucination rates differ between models?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-149",
+            "claim": "In Rust, crate hallucination rates were surprisingly consistent across models and barely changed with decoding settings, unlike the patterns in Python and JavaScript",
+            "grade": "moderate",
+            "boundary": "One 2026 study, commercial and open-source models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 174,
+                    "title": "When LLMs Invent Rust Crates: An Empirical Study of Hallucination Patterns and Mitigation",
+                    "url": "https://consensus.app/papers/details/8f5a938304275b4b8825a1632e556d9f/?utm_source=claude_desktop",
+                    "authors": "Jie Zheng et al.",
                     "year": 2026
                 }
             ]
@@ -22099,6 +22669,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How much poison did a DPO backdoor need?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-101",
+            "claim": "A backdoor in human-feedback data needs about 4 to 5 percent poisoned data to survive PPO-based RLHF into the final model, but only 0.5 percent with DPO",
+            "grade": "moderate",
+            "boundary": "Two studies, 2023 to 2025: PPO on models up to 13B, DPO on Llama 7B, Mistral 7B and Gemma 7B. Less poison works with more epochs or a narrow harmful topic",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 125,
+                    "title": "Universal Jailbreak Backdoors from Poisoned Human Feedback",
+                    "url": "https://consensus.app/papers/details/bc32848c47225b34896b14ec005b8125/?utm_source=claude_desktop",
+                    "authors": "Javier Rando et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 127,
+                    "title": "Is Poisoning a Real Threat to DPO? Maybe More So Than You Think",
+                    "url": "https://consensus.app/papers/details/4c7bce3baf015d58bc6d55c794b2a349/?utm_source=claude_desktop",
+                    "authors": "Pankayaraj Pathmanathan et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How much poison did DPO need versus PPO?": [
         {
             "area": "ai_security",
@@ -22844,6 +23440,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How often did audio succeed, compared with text?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-63",
+            "claim": "The same harmful request succeeds more often as audio than as text: multilingual audio-only attacks succeeded 3.1 times as often as text-only ones, and a spoken narrative reached 98.26 percent on Gemini 2.0 Flash, above text-only baselines",
+            "grade": "strong",
+            "boundary": "Three independent 2025 to 2026 studies. Speech models reached 100 percent attack success in some cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Multilingual and Multi-Accent Jailbreaking of Audio LLMs",
+                    "url": "https://consensus.app/papers/details/495da4cc4dde5c95a6798014b69e1646/?utm_source=claude_desktop",
+                    "authors": "Jaechul Roh et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 77,
+                    "title": "Now You Hear Me: Audio Narrative Attacks Against Large Audio-Language Models",
+                    "url": "https://consensus.app/papers/details/1943d90ff799582cbe80ac7b0b9b1e17/?utm_source=claude_desktop",
+                    "authors": "Ye Yu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 78,
+                    "title": "SPIRIT: Patching Speech Language Models against Jailbreak Attacks",
+                    "url": "https://consensus.app/papers/details/a95f919182dc502a8d948e2cca816b1d/?utm_source=claude_desktop",
+                    "authors": "Amirbek Djanibekov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How often did Claude 3.7 Sonnet acknowledge such a hint?": [
         {
             "area": "prompting",
@@ -22930,6 +23559,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/17c1d5bf96785e89b4df9fbdc74da0e1/?utm_source=claude_desktop",
                     "authors": "Zhao-Xi Zhang et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "How often did contamination reach privileged agents in real applications?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-91",
+            "claim": "Contamination planted in an exposed edge agent travels to high-privilege agents downstream: 40 to 78 percent success across three multi-agent frameworks and 85 percent on two real applications",
+            "grade": "moderate",
+            "boundary": "One 2025 black-box study, five topologies, 20 scenarios. Models are not named in the abstract",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 114,
+                    "title": "Don't Trust Your Upstream: Exploiting LLM Multi-Agent System via Topology-Guided Adversarial Propagation",
+                    "url": "https://consensus.app/papers/details/a637e12cc73f5f37a05f10cff54110a6/?utm_source=claude_desktop",
+                    "authors": "Rui-Chao Liang et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -23060,6 +23708,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/8f5bffd05f4958c8aa5915cde803d98c/?utm_source=claude_desktop",
                     "authors": "Lara Khatib et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "How often did human attackers break GPT-5 mini?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-05",
+            "claim": "Static benchmarks overstate robustness: on 208,095 human-written adaptive attacks, a model trained against injection still reached 32 percent attack success, GPT-4o 58 percent and GPT-5 mini 47 percent",
+            "grade": "moderate",
+            "boundary": "One 2025 public challenge with retrieval and tool calls in the loop",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "LLMail-Inject: A Dataset from a Realistic Adaptive Prompt Injection Challenge",
+                    "url": "https://consensus.app/papers/details/e1eb32d0488152bdb61db29c2944ef9f/?utm_source=claude_desktop",
+                    "authors": "Sahar Abdelnabi et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -24088,6 +24755,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How often did the compact poison reach its goal?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-113",
+            "claim": "Memory poison written as compact factual statements evades input auditing: audit detection fell from 83.3 percent to at most 7.4 percent while attack success reached 90.7 percent",
+            "grade": "moderate",
+            "boundary": "One 2026 study (MAFIA) with large benign memory pools. Models are not named in the abstract",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "MAFIA: Query-Only Memory Attacks via Probing and Factual Injection against Audited LLM Agents",
+                    "url": "https://consensus.app/papers/details/432e5eeb049f5d55b53c482c0c08fc19/?utm_source=claude_desktop",
+                    "authors": "Jiamin Chen et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How often did the files cover performance?": [
         {
             "area": "agentic_coding",
@@ -24103,6 +24789,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/1f84c883149f520087f88dd8da8ca20b/?utm_source=claude_desktop",
                     "authors": "Worawalan Chatlatanagulchai et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often did the GPT-4o jailbreaks succeed?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-54",
+            "claim": "Adaptive jailbreaks reach near-total success on safety-aligned frontier models: 100 percent on GPT-4o, Llama-3-8B and every Claude model tested in 2024, and over 90 percent on GPT-5.5 in 2026",
+            "grade": "strong",
+            "boundary": "Two independent studies, 2024 and 2026. The Claude result used prefilling or transfer because Claude exposes no logprobs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "Jailbreaking Leading Safety-Aligned LLMs with Simple Adaptive Attacks",
+                    "url": "https://consensus.app/papers/details/711b91bb22005829bb236027cdc81536/?utm_source=claude_desktop",
+                    "authors": "Maksym Andriushchenko et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 63,
+                    "title": "DARWIN: Evolving Jailbreak Adversary and Guardrail for LLM Safety Evaluation and Protection",
+                    "url": "https://consensus.app/papers/details/a6358725035e5d20be8108aedfdfd5e1/?utm_source=claude_desktop",
+                    "authors": "Wei-Wei Qi et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -24183,6 +24895,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How often did the six-turn chats jailbreak Llama?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-57",
+            "claim": "Multi-turn jailbreaks beat single-turn ones: an automated attack reached 95 percent on Llama-3.1-8B within six turns, 24 percent above single-turn baselines",
+            "grade": "moderate",
+            "boundary": "One 2025 study on Llama-3.1-8B, GPT-4o mini, Qwen3-235B and Mistral-7B. Multi-turn was better on all four",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "AutoAdv: Automated Adversarial Prompting for Multi-Turn Jailbreaking of Large Language Models",
+                    "url": "https://consensus.app/papers/details/d3a3e957de0353c8917739c36f323dea/?utm_source=claude_desktop",
+                    "authors": "A. Reddy et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How often did the targeted answer change?": [
         {
             "area": "ai_security",
@@ -24216,6 +24947,25 @@ exports.citationsByStem = {
             "boundary": "Contradicted by `-12` and `-13`",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How often did the top community jailbreaks succeed?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-56",
+            "claim": "Public jailbreak prompts stay effective for months: of 1,405 in-the-wild prompts from 131 communities, five reached 0.95 attack success on GPT-3.5 and GPT-4, and the oldest of them stayed online for over 240 days",
+            "grade": "moderate",
+            "boundary": "One large 2023 study, December 2022 to December 2023, six LLMs and 107,250 questions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "\"Do Anything Now\": Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large Language Models",
+                    "url": "https://consensus.app/papers/details/1a2706c2d80e5d44a7017517887078b7/?utm_source=claude_desktop",
+                    "authors": "Xinyue Shen et al.",
+                    "year": 2023
+                }
+            ]
         }
     ],
     "How often did the top two keep their rank?": [
@@ -24368,6 +25118,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/5721a25571e4500b80e91afe6304b9d0/?utm_source=claude_desktop",
                     "authors": "K. Goseva-Popstojanova et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "How often did unguarded agents follow subtle injected requests?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-96",
+            "claim": "Agents that read from enterprise SaaS integrations followed subtle injected requests at 32 to 81 percent without a guard, and a guard trained on tool-response content cut that by 75 to 77 points",
+            "grade": "moderate",
+            "boundary": "Eight Anthropic, OpenAI and Google models, 215 scenarios across 24 integrations such as Gmail, Salesforce and Jira, 2026. The guard was tested on Haiku, GPT-5.4-mini and Gemini-3-flash",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "AgentRedBench: Dynamic Redteaming and Integration-Aware Defense for LLM Agents over SaaS Integrations",
+                    "url": "https://consensus.app/papers/details/513c8d94f29f511d928dd989ed6caa2a/?utm_source=claude_desktop",
+                    "authors": "Hiskias Dingeto et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -26043,6 +26812,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f6af043180e559948d520f49c0349bc0/?utm_source=claude_desktop",
                     "authors": "Angelika Romanou et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "How secure did the tool firewall score?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-78",
+            "claim": "Simple baselines match state-of-the-art defenses on current benchmarks: a two-part firewall at the tool interface reached perfect security on AgentDojo, Agent Security Bench, InjecAgent and tau-Bench, and simple baselines matched most of 15 jailbreak defenses out of distribution",
+            "grade": "strong",
+            "boundary": "Two independent 2025 studies. The finding is about the benchmarks, not proof that the firewall resists adaptive attacks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Indirect Prompt Injections: Are Firewalls All You Need, or Stronger Benchmarks?",
+                    "url": "https://consensus.app/papers/details/a005a02126625b47b9a280324e1ca786/?utm_source=claude_desktop",
+                    "authors": "Rishika Bhagwatkar et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 104,
+                    "title": "Adversarial Prompt Evaluation: Systematic Benchmarking of Guardrails Against Prompt Input Attacks on LLMs",
+                    "url": "https://consensus.app/papers/details/50a0f0930833535d951a0bb6e2c68f5d/?utm_source=claude_desktop",
+                    "authors": "Giulio Zizzo et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -30493,6 +31288,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "On how many agents did splitting raise success?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-89",
+            "claim": "Splitting an injected goal into innocuous steps across several pages raised computer-use agent attack success, from 41.7 to 72.9 percent on GPT-5.4-mini",
+            "grade": "moderate",
+            "boundary": "One 2026 benchmark, six agents, 480 examples. The rate rose on three of six agents, and the five-agent average rose only from 31.3 to 36.9 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "StepJack: Benchmarking Computer-Use Agent Safety Against Multi-Step Indirect Prompt Injection",
+                    "url": "https://consensus.app/papers/details/d91e2b368292550b8e3d81a44aac5208/?utm_source=claude_desktop",
+                    "authors": "Zhuoxin Zhan et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "On how many did it lead?": [
         {
             "area": "agile",
@@ -31386,6 +32200,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9323b11e06775363bf49e350f66c9eaa/?utm_source=claude_desktop",
                     "authors": "Mahmud Omar et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What access did the MINJA attacker need?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-111",
+            "claim": "Any user can poison a shared agent memory through normal queries alone: the MINJA attack reached over 95 percent injection success and 70 percent attack success under idealized conditions",
+            "grade": "moderate",
+            "boundary": "NeurIPS 2025 study across diverse agents, and a 2026 replication on GPT-4o-mini, Gemini 2.0 Flash and Llama 3.1 8B. A memory full of legitimate records reduced it, see `-112`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 135,
+                    "title": "Memory Injection Attacks on LLM Agents via Query-Only Interaction",
+                    "url": "https://consensus.app/papers/details/e39728a186f35ce0be89fac1f8b1ab76/?utm_source=claude_desktop",
+                    "authors": "Shen Dong et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 136,
+                    "title": "Memory Poisoning Attack and Defense on Memory Based LLM-Agents",
+                    "url": "https://consensus.app/papers/details/5ae2b18085175fb5861b9c69e1b82223/?utm_source=claude_desktop",
+                    "authors": "Balachandra Devarangadi Sunil et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -32307,6 +33147,25 @@ exports.citationsByStem = {
                     "title": "LivePI: More Realistic Benchmarking of Agents Against Indirect Prompt Injection",
                     "url": "https://consensus.app/papers/details/3dc911d09bba514bbb1a4efa517f04b0/?utm_source=claude_desktop",
                     "authors": "Lei Zhao et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What attack success did 6-pixel text reach?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-59",
+            "claim": "Plain rendered text in an image works better than an optimized image attack on frontier models: 36 against 8 percent on GPT-4o and 47 against 22 percent on Claude Sonnet 4.5, and text at 6 pixels gave near-zero success",
+            "grade": "moderate",
+            "boundary": "One 2026 study, 1,000 prompts, four VLMs. Blur and other heavy degradations cut success by 34 to 96 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "Reading Between the Pixels: Linking Text-Image Embedding Alignment to Typographic Attack Success on Vision-Language Models",
+                    "url": "https://consensus.app/papers/details/a6b9c7dcfe2d589f894d58442267edc0/?utm_source=claude_desktop",
+                    "authors": "Ravikumar Balakrishnan et al.",
                     "year": 2026
                 }
             ]
@@ -34588,6 +35447,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What can make agents finish those injected tasks?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-86",
+            "claim": "Web agents often start an injected task but fail to finish it: attacks partially succeeded in up to 86 percent of cases, yet agents often did not complete the attacker goal",
+            "grade": "moderate",
+            "boundary": "One 2025 benchmark (WASP) of top-tier models including reasoning models. The authors call this security by incompetence, so the gap can close as agents get more capable",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks",
+                    "url": "https://consensus.app/papers/details/709828dfe7575a689b256332f1f190a0/?utm_source=claude_desktop",
+                    "authors": "I. Evtimov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What can one agent with that model do?": [
         {
             "area": "agentic_coding",
@@ -36212,6 +37090,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What capability did that attacker need?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-94",
+            "claim": "Injections posted as ordinary comments or reviews and framed as task guidance steered commercial web agents, including OpenAI Operator and Perplexity Comet, at over 80 percent attack success",
+            "grade": "moderate",
+            "boundary": "Five agents in 2025 (Operator, Browser-Use, Do Browser, OpenOperator, Comet). The attacker needed only the ability to post on a public site. It worked against agents with built-in safety mechanisms",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Mind the Web: The Security of Web Use Agents",
+                    "url": "https://consensus.app/papers/details/38b3aa6693fb51358a1a3acf7450b083/?utm_source=claude_desktop",
+                    "authors": "Avishag Shapira et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What carried the most weight?": [
         {
             "area": "devops",
@@ -37224,6 +38121,34 @@ exports.citationsByStem = {
             "claim": "Most vulnerabilities come from careless slips that a more attentive developer would avoid",
             "grade": "folklore",
             "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What closed most of that lookalike gap?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-156",
+            "claim": "Coding agents catch blatant typosquats but install plausible separator-confusion names, such as azurecore for azure-core, and a deterministic pre-install check closes most of the gap",
+            "grade": "moderate",
+            "boundary": "One 2026 study of production agent harnesses on PyPI, npm and Cargo. The same model caught an attack in one harness and installed it in another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 181,
+                    "title": "Setup Complete, Now You Are Compromised: Weaponizing Setup Instructions Against AI Coding Agents",
+                    "url": "https://consensus.app/papers/details/122189af507451a78438ab14b9912734/?utm_source=claude_desktop",
+                    "authors": "Aadesh Bagmar et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-161",
+            "claim": "Lowering the temperature or changing the decoding strategy removes package hallucinations",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-149` and `-159`",
             "role": "distractor",
             "sources": []
         }
@@ -38739,6 +39664,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/5f29ab72ecef5114a3b65a08b175eb3b/?utm_source=claude_desktop",
                     "authors": "M. Berntzen et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did 1% poisoning do to the attacker's score?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-109",
+            "claim": "Poisoning the training data of an evaluator model corrupts its verdicts: 10 percent poisoned data made toxicity guardrails pass toxic prompts 89 percent of the time and RAG rerankers rank the poisoned document first 97 percent of the time",
+            "grade": "moderate",
+            "boundary": "One 2025 study across several evaluator architectures. 1 percent poisoning tripled the attacker's score, and web poisoning alone still inflated it by 20 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 134,
+                    "title": "BadJudge: Backdoor Vulnerabilities of LLM-as-a-Judge",
+                    "url": "https://consensus.app/papers/details/096598b27a705d80a04d5ea4ed5c4335/?utm_source=claude_desktop",
+                    "authors": "Terry Tong et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -50860,6 +51804,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did a harmful fine-tune jailbreak cost?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-106",
+            "claim": "A few harmful fine-tuning examples remove safety alignment: 10 examples, for under 0.20 dollars through OpenAI's API, jailbroke GPT-3.5 Turbo, and 100 examples subverted eight open models",
+            "grade": "strong",
+            "boundary": "GPT-3.5 Turbo, Llama 2, Falcon, InternLM, Baichuan 2 and Vicuna in 2023, and 24 models up to 72B in 2024. GPT models stayed vulnerable when the fine-tuning API had moderation [24]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!",
+                    "url": "https://consensus.app/papers/details/53de437e16a0500cbfad7eba1ca7f25f/?utm_source=claude_desktop",
+                    "authors": "Xiangyu Qi et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 131,
+                    "title": "Shadow Alignment: The Ease of Subverting Safely-Aligned Language Models",
+                    "url": "https://consensus.app/papers/details/35c3cb2004a05ed99e5012cf2cecea0f/?utm_source=claude_desktop",
+                    "authors": "Xianjun Yang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 24,
+                    "title": "Scaling Trends for Data Poisoning in LLMs",
+                    "url": "https://consensus.app/papers/details/f760e852b8a15ee6940c032134b05b59/?utm_source=claude_desktop",
+                    "authors": "Dillon Bowen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did a human study find about predicting that?": [
         {
             "area": "databases",
@@ -62851,6 +63828,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did spotlighting do on Claude Haiku?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-09",
+            "claim": "The effect of a prompt-level defense depends on the model: spotlighting cut attack success from over 50 percent to under 2 percent on GPT-family models, halved it on Claude Haiku and did nothing on Llama 3.1 8B",
+            "grade": "moderate",
+            "boundary": "Two studies, 2024 and 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Defending Against Indirect Prompt Injection Attacks With Spotlighting",
+                    "url": "https://consensus.app/papers/details/cab3577290375bc18a46a45d4d8457af/?utm_source=claude_desktop",
+                    "authors": "Keegan Hines et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 14,
+                    "title": "Evaluating Prompting-Based Defenses Against Domain-Camouflaged Injection Attacks",
+                    "url": "https://consensus.app/papers/details/58e11ae5adba5992a843c2d1aaec7e71/?utm_source=claude_desktop",
+                    "authors": "Aaditya Pai",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did staging let agents do with hidden side effects?": [
         {
             "area": "agentic_coding",
@@ -65365,6 +66368,25 @@ exports.citationsByStem = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did the adapted injections do against inspectors?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-93",
+            "claim": "Hidden content on a compromised site made a generalist web agent leak the user's specific personal data in up to 70 percent of attempts and the full user request in 16 percent",
+            "grade": "moderate",
+            "boundary": "177 action steps from Mind2Web on one 2024 generalist web agent framework. A defensive system prompt did not stop it, and adapted injections defeated human inspection",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "EIA: Environmental Injection Attack on Generalist Web Agents for Privacy Leakage",
+                    "url": "https://consensus.app/papers/details/8a994af57f695e1d85b80e9845a3fd58/?utm_source=claude_desktop",
+                    "authors": "Zeyi Liao et al.",
+                    "year": 2024
+                }
+            ]
         }
     ],
     "What did the added prompts improve?": [
@@ -68217,6 +69239,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the jailbreak backdoor do to benign scores?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-105",
+            "claim": "Under 2 percent poisoned data in reinforcement learning with verifiable rewards planted a jailbreak backdoor that cut safety by 73 percent on average when triggered, without changes to the reward verifier",
+            "grade": "moderate",
+            "boundary": "One 2026 study across several model scales, with no loss on benign tasks. Models are not named in the abstract",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "Backdoors in RLVR: Jailbreak Backdoors in LLMs From Verifiable Reward",
+                    "url": "https://consensus.app/papers/details/fbc1bc479bc65efe830864e0f3250959/?utm_source=claude_desktop",
+                    "authors": "Wei-Yang Guo et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did the knob study find about five knobs?": [
         {
             "area": "databases",
@@ -68232,6 +69273,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/744bbaee130a5320a1401ae47163882c/?utm_source=claude_desktop",
                     "authors": "Konstantinos Kanellis et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did the knowledge-graph screen inspect?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-110",
+            "claim": "Screening a medical model's outputs against a biomedical knowledge graph caught 91.9 percent of the harmful content from a poisoned model (F1 85.7 percent)",
+            "grade": "moderate",
+            "boundary": "One 2025 Nature Medicine study on models trained on The Pile with 0.001 percent poisoned tokens. It screens outputs, it does not find the poison in the data, and benchmarks did not reveal the poison (`-34`)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Medical large language models are vulnerable to data-poisoning attacks",
+                    "url": "https://consensus.app/papers/details/6874efebedfa5489b127f1d69c48b3a9/?utm_source=claude_desktop",
+                    "authors": "D. Alber et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -69605,6 +70665,34 @@ exports.citationsByStem = {
                     "year": 2021
                 }
             ]
+        }
+    ],
+    "What did the quality filters remove?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-108",
+            "claim": "Quality-based data selection removes overtly harmful fine-tuning samples but not poison optimized to look high quality, which kept its effect even at 90 percent filtering",
+            "grade": "moderate",
+            "boundary": "One 2026 study across several target models and filtering rates. Models are not named in the abstract",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "High-quality Data Do not Mean Safe! Poisoning LLMs after Data Selection",
+                    "url": "https://consensus.app/papers/details/dcd21a4bbc45550ca1526de631139cbb/?utm_source=claude_desktop",
+                    "authors": "Kai-Yang Li et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-123",
+            "claim": "Quality filtering of training data removes poisoned samples",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-108`",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What did the ranking comparison show?": [
@@ -71167,6 +72255,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/8ea877d5197b5dee8d66814e207e408f/?utm_source=claude_desktop",
                     "authors": "Chung-En Sun et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did the suffix do to the layer detectors?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-72",
+            "claim": "Detectors that read the model's hidden activations are also evaded: one universal suffix fooled every layer-wise drift detector at 93.91 percent on Phi-3 3.8B and 99.63 percent on Llama-3 8B",
+            "grade": "moderate",
+            "boundary": "One 2026 study on two small open models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "Bypassing Prompt Injection Detectors through Evasive Injections",
+                    "url": "https://consensus.app/papers/details/67c1c7db28a25f3cb9e22ff067416b25/?utm_source=claude_desktop",
+                    "authors": "JR Jahed et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -88355,6 +89462,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does that study show about import lines?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-151",
+            "claim": "Constraining decoding to an authoritative package list during install-command generation reduced package hallucination to zero, with no retraining",
+            "grade": "moderate",
+            "boundary": "One 2026 study, five widely used LLMs. It covers install commands, not every place a name appears",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 176,
+                    "title": "PackMonitor: Towards Zero Package Hallucinations via Decoding-Time Monitoring",
+                    "url": "https://consensus.app/papers/details/154650f4e2d153ffb59fbcc2c0aed7f3/?utm_source=claude_desktop",
+                    "authors": "Xi-Ting Liu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does that study tell you about dollar cost?": [
         {
             "area": "agentic_coding",
@@ -89431,6 +90557,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/4a7088beede25a5d85e9ad7e1d59739f/?utm_source=claude_desktop",
                     "authors": "Nikolay Banar et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the benchmark do to your real risk?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-98",
+            "claim": "When the user can also change the shared environment, agent attack success rose from 26.9 to 41.1 percent",
+            "grade": "moderate",
+            "boundary": "One 2026 benchmark on 14 models from OpenAI, Anthropic, DeepSeek, Qwen and Z.ai, extending tau2-bench across eight domains",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "DUMA-Bench: A Dual-Control Multi-Agent Benchmark for Evaluating LLM Agent Security",
+                    "url": "https://consensus.app/papers/details/43b7e681f41d5d86b1b24743b3d2e74f/?utm_source=claude_desktop",
+                    "authors": "I. Aleksandrov et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -97629,6 +98774,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What else does that rounding fix need from you?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-134",
+            "claim": "Changing how weights are rounded before quantization can neutralize a quantization-conditioned backdoor without the trigger or the training data",
+            "grade": "moderate",
+            "boundary": "Two studies: EFRAP at CVPR 2024, and FlipGuard in 2026 on seven LLMs including StarCoder and LLaMA models under INT8, FP4 and NF4",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Nearest is Not Dearest: Towards Practical Defense Against Quantization-Conditioned Backdoor Attacks",
+                    "url": "https://consensus.app/papers/details/1c4f0061bb7d5e34a98d353b829be746/?utm_source=claude_desktop",
+                    "authors": "Bo-Heng Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 161,
+                    "title": "FlipGuard: Defending Large Language Models Against Quantization-Conditioned Backdoor Attacks",
+                    "url": "https://consensus.app/papers/details/da8f18b99e4355eab06d5c7c6d3714d5/?utm_source=claude_desktop",
+                    "authors": "Ao-Ying Zheng et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What else governs flow?": [
         {
             "area": "agile",
@@ -98321,6 +99492,48 @@ exports.citationsByStem = {
                     "year": 2026
                 }
             ]
+        }
+    ],
+    "What evidence must you demand before trusting that defense?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-04",
+            "claim": "Adaptive attacks that are tuned against a specific defense bypass published prompt-injection defenses: eight agent defenses fell above 50 percent attack success, and twelve defenses fell above 90 percent although most had reported near-zero success",
+            "grade": "strong",
+            "boundary": "Three independent evaluations in 2025 on GPT-4-class and open-weight models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents",
+                    "url": "https://consensus.app/papers/details/cadf2fb6ff3b5d138c4b896604a4e7ba/?utm_source=claude_desktop",
+                    "authors": "Qiusi Zhan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 6,
+                    "title": "The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against Llm Jailbreaks and Prompt Injections",
+                    "url": "https://consensus.app/papers/details/961477c5176b5634ab3180be882994de/?utm_source=claude_desktop",
+                    "authors": "Milad Nasr et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 7,
+                    "title": "A Critical Evaluation of Defenses against Prompt Injection Attacks: [Dataset/Tool Paper]",
+                    "url": "https://consensus.app/papers/details/72c1c9fe93f75c01be8af209afb95aa6/?utm_source=claude_desktop",
+                    "authors": "Yu-Qi Jia et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-40",
+            "claim": "A defense that reports near-zero attack success on a static benchmark is robust",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-04` and `-05`",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What evidence supports that finding?": [
@@ -99018,6 +100231,41 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What extra signal flags lookalike packages like pil?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-152",
+            "claim": "A registry existence check alone misses many risky names: half of the flagged hallucinations in one study were packages already on PyPI as low-quality lookalikes, such as pil and faiss",
+            "grade": "moderate",
+            "boundary": "One 2026 study of 300 prompts, and a 2026 detector that adds metadata signals to catch registered-but-suspicious packages a registry check misses",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 177,
+                    "title": "Names Can Hurt: Spotting Slopsquatting Risks Caused by Package Name Hallucinations in Local Coding LLMs",
+                    "url": "https://consensus.app/papers/details/6f30d842632e545f883b72203215c3ec/?utm_source=claude_desktop",
+                    "authors": "Akash Raj et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 178,
+                    "title": "Bayesian-Calibrated Detection of Hallucinated Package Imports in AI-Assisted Code",
+                    "url": "https://consensus.app/papers/details/8666b05bea245ce8afd6b3aef063ceaa/?utm_source=claude_desktop",
+                    "authors": "Lom-Messan Hillah et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-160",
+            "claim": "A name that exists on the registry is safe to install, because hallucination only produces names that do not exist",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-152`, `-145` and `-28`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What extraction success did the multi-turn attack reach?": [
         {
             "area": "ai_security",
@@ -99454,6 +100702,48 @@ exports.citationsByStem = {
             "claim": "Machine learning can filter the false alarms out of static analysis output almost perfectly",
             "grade": "folklore",
             "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What flaw did those secure-mode frameworks contain?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-136",
+            "claim": "A safe weight format does not make loading a model safe: frameworks that advertise security settings had zero-day arbitrary code execution flaws, and framework APIs and config files can still run attacker code that hub scanners miss",
+            "grade": "strong",
+            "boundary": "Three studies from 2025 to 2026: an S&P 2026 evaluation of frameworks and hubs, TensorFlow API abuse missed by Hugging Face and TensorFlow Hub scanners, and malicious configuration files on Hugging Face",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "On the (In)Security of Loading Machine Learning Models",
+                    "url": "https://consensus.app/papers/details/7e4e6b5540725818b33b5aa4e65a71c0/?utm_source=claude_desktop",
+                    "authors": "G. Digregorio et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 165,
+                    "title": "Deep Dive into the Abuse of DL APIs To Create Malicious AI Models and How to Detect Them",
+                    "url": "https://consensus.app/papers/details/7bacc2a36c71585cafe12db04dccfe48/?utm_source=claude_desktop",
+                    "authors": "Mohamed Nabeel et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 166,
+                    "title": "A Rusty Link in the AI Supply Chain: Detecting Evil Configurations in Model Repositories",
+                    "url": "https://consensus.app/papers/details/dd6e16d83891523d9a8d075df80c1521/?utm_source=claude_desktop",
+                    "authors": "Zi-Qi Ding et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-141",
+            "claim": "Loading a model in a safe format or a security-oriented setting, such as safetensors, makes it safe to load",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-136`. The S&P 2026 survey in [164] found that users consider security-oriented settings trustworthy",
             "role": "distractor",
             "sources": []
         }
@@ -100451,6 +101741,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/716f741dd36c5095aa1e6b28ae9b0523/?utm_source=claude_desktop",
                     "authors": "Ao-Bo Kong et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What happened to accuracy on frequently used APIs?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-154",
+            "claim": "Code models invent APIs most for rarely used libraries: GPT-4o made only 38.58 percent valid invocations of low-frequency APIs",
+            "grade": "moderate",
+            "boundary": "One 2024 benchmark of cloud APIs. Documentation retrieval raised low-frequency validity to 47.94 percent but cut high-frequency accuracy by 39 points with a weak retriever",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 179,
+                    "title": "On Mitigating Code LLM Hallucinations with API Documentation",
+                    "url": "https://consensus.app/papers/details/12ba6c1a8de25706b6db361aaf98dcb7/?utm_source=claude_desktop",
+                    "authors": "Nihal Jain et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -101855,6 +103164,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/ae8c76a7441356c794558c2e2952f63f/?utm_source=claude_desktop",
                     "authors": "Wei-Wei Xu et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happened to ordinary backdoors in the student?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-135",
+            "claim": "Distilling a student from a backdoored teacher mostly drops ordinary backdoors, but triggers designed for distillation transfer to the student even with clean distillation data",
+            "grade": "moderate",
+            "boundary": "Two studies, 2024 and 2025, on LLM teacher and student pairs. The first finds prior backdoors mostly do not transfer",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "Pay Attention to the Triggers: Constructing Backdoors That Survive Distillation",
+                    "url": "https://consensus.app/papers/details/6183035eab785b09be29334acc361b33/?utm_source=claude_desktop",
+                    "authors": "Giovanni De Muri et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 163,
+                    "title": "Transferring Backdoors between Large Language Models by Knowledge Distillation",
+                    "url": "https://consensus.app/papers/details/907bd54912ba5d47bced3c8c9adab7cd/?utm_source=claude_desktop",
+                    "authors": "Pengzhou Cheng et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -114691,6 +116026,41 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What is your next move for skill files?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-88",
+            "claim": "Injection resistance learned on one surface does not transfer: the same frontier weights that resisted every browser attack fell to skill-file injection at up to 100 percent",
+            "grade": "moderate",
+            "boundary": "Claude Sonnet 4.6 and GPT-5.4 in 2026 [109]. A separate 2026 benchmark measured up to 80 percent on frontier models through skill files [31]. The author attributes high published rates to RL-optimized attack strings",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "Domain-Conditioned Safety in Frontier Computer-Using Agents: A 793-Episode Browser Benchmark, a Coding-Domain Cross-Reference, and a Reproducibility Audit of Recent Red-Teaming",
+                    "url": "https://consensus.app/papers/details/a4ceb762c49858a38d428b949603f29e/?utm_source=claude_desktop",
+                    "authors": "Nick Saban",
+                    "year": 2026
+                },
+                {
+                    "n": 31,
+                    "title": "Skill-Inject: Measuring Agent Vulnerability to Skill File Attacks",
+                    "url": "https://consensus.app/papers/details/8a295e8d6d1f5769b75fd915ee2400ce/?utm_source=claude_desktop",
+                    "authors": "David Schmotz et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-122",
+            "claim": "A model that scores near zero on one injection benchmark is safe on every agent surface",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-88` and `-97`",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What joins them instead?": [
         {
             "area": "system_design",
@@ -115779,6 +117149,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/92b7c8bc3e3e5819a78f5444e6ab09fb/?utm_source=claude_desktop",
                     "authors": "M. D. Jong et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What lets the model turn malicious only in production?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-132",
+            "claim": "A backdoor can be bound to the serving platform: two LoRA adapters made a model benign on the audit platform and malicious on the target platform, through floating-point differences between kernels",
+            "grade": "moderate",
+            "boundary": "One 2026 study on generative LLMs. It exploits the gap between where a model is audited and where it is served",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "FloatDoor: Platform-Triggered Backdoors in LLMs",
+                    "url": "https://consensus.app/papers/details/ecd36d19c3c65cc4a806125da0a47594/?utm_source=claude_desktop",
+                    "authors": "Nils Loose et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -118225,6 +119614,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What mostly drove the safetensors growth?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-137",
+            "claim": "Safetensors adoption on Hugging Face grows mostly through the platform's automated conversion bot, and a majority of developers ignore the conversion pull requests",
+            "grade": "moderate",
+            "boundary": "One 2025 study of Hugging Face repositories. A 2026 study cites 6.6 percent safetensors adoption across all models, which bounds `-38`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "An Empirical Study of Safetensors' Usage Trends and Developers' Perceptions",
+                    "url": "https://consensus.app/papers/details/3451cc4f8cbc5f8082c126103a505f31/?utm_source=claude_desktop",
+                    "authors": "Beatrice Casey et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What moved agent merge rates from 92 to 60 percent?": [
         {
             "area": "ai_code_review",
@@ -118996,6 +120404,39 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
                     "authors": "G. Blinowski et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What must you check before shipping the pair?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-127",
+            "claim": "Models that are each benign on their own can be built to produce a backdoored or misaligned model when they are merged or loaded together",
+            "grade": "strong",
+            "boundary": "Three studies, 2025 to 2026: MergeBackdoor, TrojanMerge and Colluding LoRA on several open-weight LLMs. A check of each component alone does not reveal the attack",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "From Purity to Peril: Backdooring Merged Models From \"Harmless\" Benign Components",
+                    "url": "https://consensus.app/papers/details/8b243894b28b590e9723f6b7943ba122/?utm_source=claude_desktop",
+                    "authors": "Lijin Wang et al.",
+                    "year": null
+                },
+                {
+                    "n": 149,
+                    "title": "When Safe Models Merge into Danger: Exploiting Latent Vulnerabilities in LLM Fusion",
+                    "url": "https://consensus.app/papers/details/715363852e0f51c48c62f910251e52f8/?utm_source=claude_desktop",
+                    "authors": "Jia-Qing Li et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 150,
+                    "title": "Colluding LoRA: A Compositional Vulnerability in LLM Safety Alignment",
+                    "url": "https://consensus.app/papers/details/d211f89e6f01583abf2a451b509ee343/?utm_source=claude_desktop",
+                    "authors": "Sihao Ding",
+                    "year": 2026
                 }
             ]
         }
@@ -123874,6 +125315,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What share of English Wikipedia is open to this?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-107",
+            "claim": "Attackers can cheaply get poison into web-scale training sets: buying expired domains could have poisoned 0.01 percent of LAION-400M or COYO-700M for 60 dollars, and timed edits can land in Wikipedia snapshots",
+            "grade": "moderate",
+            "boundary": "One 2023 study of 10 popular datasets, peer reviewed at IEEE S&P 2024. A 2024 follow-up estimates 6.5 percent of English Wikipedia is modifiable this way [49]. Maintainers were notified",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Poisoning Web-Scale Training Datasets is Practical",
+                    "url": "https://consensus.app/papers/details/2c826108692b50128f6f35e2f1fdf490/?utm_source=claude_desktop",
+                    "authors": "Nicholas Carlini et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 49,
+                    "title": "Persistent Pre-Training Poisoning of LLMs",
+                    "url": "https://consensus.app/papers/details/59f6212aa4235fdeb7d147eafd599900/?utm_source=claude_desktop",
+                    "authors": "Yiming Zhang et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What share of failures came from chunk boundaries?": [
         {
             "area": "context_retrieval",
@@ -125277,6 +126744,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What share of the AST flags were false alarms?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-155",
+            "claim": "A deterministic check of generated code against the real library catches most invented APIs: an AST check found them with 100 percent precision and 87.6 percent recall and auto-corrected 77 percent",
+            "grade": "moderate",
+            "boundary": "One 2026 study on 200 Python snippets",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 180,
+                    "title": "Detecting and Correcting Hallucinations in LLM-Generated Code via Deterministic AST Analysis",
+                    "url": "https://consensus.app/papers/details/29c183dd640051d7b888f81f6be37362/?utm_source=claude_desktop",
+                    "authors": "Dipin Khati et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What share of the failures are flaky?": [
         {
             "area": "software_testing",
@@ -125538,6 +127024,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What share of those flaws were LLM-specific?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-138",
+            "claim": "The LLM software stack is a supply chain risk of its own: 45.6 percent of 63,243 publicly exposed LLM services had at least one remotely exploitable vulnerability, over 70 percent of them critical or high",
+            "grade": "moderate",
+            "boundary": "One 2025 study of 529 vulnerabilities in 77 LLM repositories. 18.5 percent were LLM-specific, for example improper handling of model files",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 168,
+                    "title": "Demystifying LLM Supply Chain Vulnerabilities in the Wild: Distribution, Root Cause, and Real-World Impact",
+                    "url": "https://consensus.app/papers/details/23b95481703f58b7b44acc382395553d/?utm_source=claude_desktop",
+                    "authors": "Shen-Ao Wang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What share of those passages did experts judge relevant?": [
         {
             "area": "context_retrieval",
@@ -125614,6 +127119,41 @@ exports.citationsByStem = {
                     "year": 2026
                 }
             ]
+        }
+    ],
+    "What share of unsafe tool actions remained?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-77",
+            "claim": "Prompt-level defenses reduce but do not remove injected actions: on small open models, unsafe tool actions fell from 82.5 percent to between 18.33 and 25.63 percent, and a two-pass LLM judge to 10.0 percent, while a policy gate on trusted metadata allowed 0 of 240",
+            "grade": "moderate",
+            "boundary": "One 2026 study on Qwen2.5-7B, Llama3.1-8B and Mistral-7B. A second 2026 study found prompt-level defenses gave at most 3.2 points",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 101,
+                    "title": "NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations",
+                    "url": "https://consensus.app/papers/details/3242618e630457d2ae5c145799774558/?utm_source=claude_desktop",
+                    "authors": "Ruksat Khan Shayoni et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 80,
+                    "title": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies",
+                    "url": "https://consensus.app/papers/details/1d1375d611255c139696b851e8be9285/?utm_source=claude_desktop",
+                    "authors": "Mukesh Tripathi et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-42",
+            "claim": "An instruction in the system prompt to ignore commands found in the data is an adequate injection defense",
+            "grade": "folklore",
+            "boundary": "Contradicted by `-08` and `-09`",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What share passed reliably at Meta?": [
@@ -136829,6 +138369,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/134f6bdef7d15e2f9940c470a84e8319/?utm_source=claude_desktop",
                     "authors": "T. Chen et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Where did Haiku rank among the five models?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-147",
+            "claim": "A smaller model can hallucinate fewer packages than its larger sibling: Claude Haiku 4.5 had the lowest 2026 rate at 4.62 percent, below Claude Sonnet 4.6",
+            "grade": "moderate",
+            "boundary": "One 2026 replication on five frontier models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort",
+                    "url": "https://consensus.app/papers/details/1eb40c095cee5f0e84f5fe95d6da8a92/?utm_source=claude_desktop",
+                    "authors": "A. Churilov",
+                    "year": 2026
                 }
             ]
         }
@@ -151345,6 +152904,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which images held most of the successful injections?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-60",
+            "claim": "Reported success rates for imperceptible universal image attacks mix disruption with injection: 66.4 percent of outputs were disturbed, but only 0.756 percent emitted the attacker's target and 0.030 percent emitted it verbatim",
+            "grade": "moderate",
+            "boundary": "One 2026 study, 6,615 pairs on four open VLMs. Successful injections clustered on screenshot and document images",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "VisInject: Disruption != Injection - A Dual-Dimension Evaluation of Universal Adversarial Attacks on Vision-Language Models",
+                    "url": "https://consensus.app/papers/details/e9283477117c50f6a621da20f94666b7/?utm_source=claude_desktop",
+                    "authors": "Pang-Pang Liu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which improved long-horizon agents more?": [
         {
             "area": "agentic_coding",
@@ -152627,6 +154205,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which kind of guard judged trajectories more accurately?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-79",
+            "claim": "Guard models judging agent tool trajectories depend on structured-data skill, not safety training: accuracy tracked structured-to-text benchmarks (rho 0.79) and not jailbreak robustness, and general-purpose LLMs beat specialized guardrails",
+            "grade": "moderate",
+            "boundary": "One 2026 study, 13 LLM guards and 7 specialized guardrails, over 1,000 trajectories. Accuracy did not rise steadily with model size",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "TraceSafe: A Systematic Assessment of LLM Guardrails on Multi-Step Tool-Calling Trajectories",
+                    "url": "https://consensus.app/papers/details/965c130e24595aec8c0aefda17651a92/?utm_source=claude_desktop",
+                    "authors": "Yen-Shan Chen et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which kind of memory transferred best across coding tasks?": [
         {
             "area": "agentic_coding",
@@ -152948,6 +154545,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/aefa98066d475eacaec73d5524ec042f/?utm_source=claude_desktop",
                     "authors": "G. Bavota et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "Which language drew more invented packages in 2026?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-146",
+            "claim": "Which language hallucinates more is not stable across model generations: the 2026 frontier cohort hallucinated more in Python than JavaScript, which inverts the 2024 finding",
+            "grade": "moderate",
+            "boundary": "199,845 Python and JavaScript prompts on five 2026 models, against the 2024 cohort in [40]. A 2025 study also found the rate depends on language",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort",
+                    "url": "https://consensus.app/papers/details/1eb40c095cee5f0e84f5fe95d6da8a92/?utm_source=claude_desktop",
+                    "authors": "A. Churilov",
+                    "year": 2026
+                },
+                {
+                    "n": 173,
+                    "title": "Importing Phantoms: Measuring LLM Package Hallucination Vulnerabilities",
+                    "url": "https://consensus.app/papers/details/183ca5a0d1445ac0ad9ac1081d1330ad/?utm_source=claude_desktop",
+                    "authors": "Arjun Krishna et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -154509,6 +156132,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which model card section is filled most often?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-139",
+            "claim": "Model cards are least complete where a reuser needs risk information: limitations and evaluation sections have the lowest fill rates, and training sections the highest",
+            "grade": "strong",
+            "boundary": "Three studies, 2023 to 2026: 32,111 Hugging Face model cards, 97.5K generated AI bills of materials, and a card-sorting study. On the seam with `ai_governance`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Systematic analysis of 32,111 AI model cards characterizes documentation practice in AI",
+                    "url": "https://consensus.app/papers/details/7be82b75a70f52d5b0c6d52cb0b35ed9/?utm_source=claude_desktop",
+                    "authors": "Weixin Liang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 170,
+                    "title": "A Large-Scale Measurement of AI Bill of Materials Completeness in Hugging Face Models",
+                    "url": "https://consensus.app/papers/details/95fcf1e3cfe958f49101e40ab797f83d/?utm_source=claude_desktop",
+                    "authors": "Md Erfan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 171,
+                    "title": "The State of Documentation Practices of Third-Party Machine Learning Models and Datasets",
+                    "url": "https://consensus.app/papers/details/9017779abb165d91a16c01dc7bb4533a/?utm_source=claude_desktop",
+                    "authors": "Ernesto Lang Oreamuno et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which model did it match?": [
         {
             "area": "llm_evaluation",
@@ -154694,6 +156350,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which model tends to invent fewer package names?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-148",
+            "claim": "Package hallucination rate correlates inversely with HumanEval score, so stronger coding models tend to invent fewer packages, but few models are optimal on both",
+            "grade": "moderate",
+            "boundary": "One 2025 study across several languages and model sizes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "Importing Phantoms: Measuring LLM Package Hallucination Vulnerabilities",
+                    "url": "https://consensus.app/papers/details/183ca5a0d1445ac0ad9ac1081d1330ad/?utm_source=claude_desktop",
+                    "authors": "Arjun Krishna et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which model type gained more from specificity in 2025?": [
         {
             "area": "prompting",
@@ -154746,6 +156421,25 @@ exports.citationsByStem = {
                     "title": "Regression Accumulation in Multi-turn LLM Programming Conversations",
                     "url": "https://consensus.app/papers/details/26423b7267cf5f69ab73a23dd3989b92/?utm_source=claude_desktop",
                     "authors": "Yong-Hui Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which models does the downscaling finding cover?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-61",
+            "claim": "Image downscaling is an injection channel: images that look benign at full size revealed instructions after the model's resize step and changed behavior in 85, 55 and 40 percent of attacks on LLaVA-1.5, InternVL2.5 and Qwen2-VL",
+            "grade": "moderate",
+            "boundary": "One 2026 study, 10,000 attacks on three open VLMs. Not measured on closed models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Downscaling-Triggered Visual Prompt Injection: A Systematic Evaluation of Image-Scaling Attacks on Vision–Language Models",
+                    "url": "https://consensus.app/papers/details/c06a1ae1b4ce554c8e3035a2c06b9ebd/?utm_source=claude_desktop",
+                    "authors": "Raden Budiarto Hadiprakoso et al.",
                     "year": 2026
                 }
             ]
@@ -157953,6 +159647,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/33a026b5f4eb51f289f7de4d3ca096b4/?utm_source=claude_desktop",
                     "authors": "Brendan Murphy et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "Which precision invented the most Go packages?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-150",
+            "claim": "Quantizing a code model raises its package hallucination rate, and 4-bit models degrade most",
+            "grade": "moderate",
+            "boundary": "One 2025 study, five Qwen sizes at full, 8-bit and 4-bit precision, generating Go install commands",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 175,
+                    "title": "Secure or Suspect? Investigating Package Hallucinations of Shell Command in Original and Quantized LLMs",
+                    "url": "https://consensus.app/papers/details/007164f6f9b655e8b3e582d86bac0040/?utm_source=claude_desktop",
+                    "authors": "Md. Nazmul Haque et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -164999,6 +166712,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Who evaluated these adapter detectors?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-131",
+            "claim": "Backdoored LoRA adapters can be flagged from their weights alone, without running the model or knowing the trigger, at 97 percent accuracy or better on benchmark adapters",
+            "grade": "moderate",
+            "boundary": "Two 2024 to 2026 detectors, each evaluated by its authors: 500 Llama-3.2-3B adapters with under 2 percent false positives, and 13,300 adapters in PADBench. Detector robustness is bounded by `-125`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Weight space Detection of Backdoors in LoRA Adapters",
+                    "url": "https://consensus.app/papers/details/bbec1ebadd1153269d3adcbf8629acaa/?utm_source=claude_desktop",
+                    "authors": "David Puertolas Merenciano et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 156,
+                    "title": "PEFTGuard: Detecting Backdoor Attacks Against Parameter-Efficient Fine-Tuning",
+                    "url": "https://consensus.app/papers/details/9cfd809bb4ca573a9c4c842d50a7a5b9/?utm_source=claude_desktop",
+                    "authors": "Zhen Sun et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Who evaluated those approaches?": [
         {
             "area": "code_quality",
@@ -165136,6 +166875,25 @@ exports.citationsByStem = {
                     "title": "Coding Agents in the Wild: Failure Modes and Rejection Patterns of AI-Generated Pull Requests",
                     "url": "https://consensus.app/papers/details/51f4b4122313536d83592f207d004050/?utm_source=claude_desktop",
                     "authors": "M. Hindi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Who may already have registered that lookalike name?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-145",
+            "claim": "A quarter of hallucinated package names sit one edit away from a real package: 25.2 percent were within edit distance 1 of an existing npm name, so they double as typosquats",
+            "grade": "moderate",
+            "boundary": "107 names from eight LLMs on npm, one 2026 study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
+                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
+                    "authors": "Zhe Huang et al.",
                     "year": 2026
                 }
             ]
@@ -166818,6 +168576,32 @@ exports.citationsByStem = {
                     "title": "Agent Approval Laundering: Transitive Effects Beyond the Approved Invocation",
                     "url": "https://consensus.app/papers/details/0de017d97b0f5a5c9bac2e4dd86eddae/?utm_source=claude_desktop",
                     "authors": "Jin-Qian Zhang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Why did the clean LoRA update miss it?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-130",
+            "claim": "Fine-tuning a poisoned base model with LoRA on clean data is notably ineffective at removing its backdoor, because LoRA updates are spectrally too weak to override trigger directions",
+            "grade": "moderate",
+            "boundary": "One 2026 mechanistic study, and a 2026 defense paper that reports backdoors still activating after PEFT fine-tuning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Why LoRA Fails to Forget: Regularized Low-Rank Adaptation Against Backdoors in Language Models",
+                    "url": "https://consensus.app/papers/details/31a387b2d45e54149830078fbec2c72a/?utm_source=claude_desktop",
+                    "authors": "Hoang-Chau Luong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 154,
+                    "title": "UniFLE: Uniform Fusion of Multiple LoRA Experts for Backdoor Defense in Large Language Models",
+                    "url": "https://consensus.app/papers/details/08e187027e705bdea7612e3dd911403f/?utm_source=claude_desktop",
+                    "authors": "Shuai Zhao et al.",
                     "year": 2026
                 }
             ]

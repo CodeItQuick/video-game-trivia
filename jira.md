@@ -22552,8 +22552,20 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-458 · Grow the AI Security bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-457
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 41, zero empty cells, tier spread 1.00x. Lines hold 41 to 44, and every cell
+holds 10 or 11. The planner aimed the round at the claims that carried the
+fewest questions, and each tier agent got the stems already keyed to each
+claim, so each new question asks a different facet. Each agent ran the gates on
+a private copy and re-read every `c` against its claim. The append refused
+nothing. QUIZ-296 did not fire. Length, friction, short form and parallelism
+read 0 on all 256 questions, no file holds an em or en dash, and no new text
+holds a semicolon. Entry diff **72 added, 0 changed, 0 removed**. None at the
+ceiling. **12 questions record a folklore distractor.** Domain 643 and server
+331 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-455 apply, less the
@@ -26011,7 +26023,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
-| QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |

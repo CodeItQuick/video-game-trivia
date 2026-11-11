@@ -534,5 +534,203 @@ const seniorAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Prompt Wording'],
         explanation: 'A 2025 study of seven LLMs found that a fabricated library name was accepted in up to 99 percent of tasks. A one-character misspelling triggered hallucination in up to 26 percent. A 2026 study found adversarial prompts raised the rate by up to 45 points. The model follows the name you give it.'
     },
+    {
+        setup: 'Invisible universal image attacks hit four open models that read images in 2026. A few outputs carried the attacker\'s target text.',
+        question: 'Which images held most of the successful injections?',
+        a: 'Outdoor nature photos',
+        b: 'Faces and portraits',
+        c: 'Screenshots and documents',
+        e: 'Medical scan images',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Image Injection'],
+        explanation: 'A 2026 study ran 6,615 image and prompt pairs on four open vision-language models. Most outputs were disturbed, but under 1 percent carried the attacker\'s target. The successful injections clustered on screenshot and document images.'
+    },
+    {
+        setup: 'A 2026 study hid instructions that appear only after a vision model shrinks the image. It ran 10,000 attacks.',
+        question: 'Which models does the downscaling finding cover?',
+        a: 'Closed models only',
+        b: 'Commercial models only',
+        c: 'Open models only',
+        e: 'Text-only models',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Study Scope'],
+        explanation: 'The 2026 study ran 10,000 attacks on three open vision-language models, LLaVA-1.5, InternVL2.5 and Qwen2-VL. The hidden instructions changed behavior in 40 to 85 percent of attacks. Closed models were not measured.'
+    },
+    {
+        setup: 'Three 2025 to 2026 studies hijacked audio-language models with imperceptible audio. Your product uses a commercial voice agent.',
+        question: 'How far did the audio hijacks reach?',
+        a: 'Open models only',
+        b: 'Lab recordings only',
+        c: 'Commercial voice agents',
+        e: 'Text models only',
+        mmr: 300,
+        tags: ['Prompt Injection & Leakage', 'Voice Agents'],
+        explanation: 'Three independent studies from 2025 to 2026 found that imperceptible audio hijacked audio-language models across 13 models. The attacks also worked on commercial voice agents and on GPT-4o-Audio. One attack bypassed Llama-Guard-3.'
+    },
+    {
+        setup: 'Randomized smoothing, averaging over noisy copies, cut patch injection on two vision models. An adaptive attack, built to beat it, followed.',
+        question: 'How did smoothing fare against the adaptive attack?',
+        a: 'Collapsed completely',
+        b: 'Weakened by half',
+        c: 'Held up well',
+        e: 'Blocked benign images',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Adaptive Attacks'],
+        explanation: 'In one 2024 study on two vision-language models, randomized smoothing cut patched visual injection to 0 to 5 percent attack success. It recovered most benign image content, and it held against an adaptive attack. The study covered patch attacks only.'
+    },
+    {
+        setup: 'A study ran the same injections against a task-specific fine-tuned model and against GPT-3.5-Turbo.',
+        question: 'How many injections got past GPT-3.5-Turbo?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'Over 80%',
+        e: 'About 40%',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Baseline Comparison'],
+        explanation: 'On 2023 to 2025 models, defensive prompting at test time was much less effective than a defense that changes the weights. A task-specific fine-tuned model let under 0.5 percent of attacks through. GPT-3.5-Turbo let 87 percent through.'
+    },
+    {
+        setup: 'A teammate says Azure Prompt Shield reliably catches injections. A study attacked six classifiers using character tricks and adversarial ML.',
+        question: 'How many of the six classifiers were evaded?',
+        a: 'None of them',
+        b: 'One of them',
+        c: 'All six',
+        e: 'About half',
+        mmr: 300,
+        tags: ['Injection Defenses', 'Classifier Evasion'],
+        explanation: 'Character injection and adversarial ML evaded six classifier systems, including Azure Prompt Shield and Prompt Guard, at up to 100 percent. Two other 2025 to 2026 studies found that paraphrase flipped Prompt Guard 2 and that hard negatives cut detection. A classifier is one layer, not a boundary.'
+    },
+    {
+        setup: 'A 2026 study planted self-spreading instructions in agent coding teams. Some payloads were benign, and some were harmful.',
+        question: 'How did the harmful payloads spread versus benign ones?',
+        a: 'Much faster',
+        b: 'Just as well',
+        c: 'Less well',
+        e: 'Much further',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'Payload Spread'],
+        explanation: 'In one 2026 study on agent coding teams and agent chains, planted instructions spread from agent to agent. Harmful payloads spread less well than benign ones. Frontier models were mostly less susceptible, and a brief warning in each system prompt gave near-total immunity.'
+    },
+    {
+        setup: 'Hidden content on a compromised site made a 2024 web agent leak user data. People inspected the pages by eye.',
+        question: 'What did the adapted injections do against inspectors?',
+        a: 'Got caught quickly',
+        b: 'Crashed the agent',
+        c: 'Escaped detection',
+        e: 'Needed admin access',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'Human Inspection'],
+        explanation: 'On one 2024 generalist web agent framework, hidden content leaked the user\'s specific personal data in up to 70 percent of attempts. A defensive system prompt did not stop it. Adapted injections defeated human inspection.'
+    },
+    {
+        setup: 'In 2025, injections framed as task guidance steered five web agents, including OpenAI Operator and Perplexity Comet.',
+        question: 'What capability did that attacker need?',
+        a: 'Server admin access',
+        b: 'Agent source code',
+        c: 'Public posting rights',
+        e: 'Vendor API keys',
+        mmr: 300,
+        tags: ['Agent & Tool Attacks', 'Attacker Capability'],
+        explanation: 'In 2025, injections posted as ordinary comments or reviews steered five web agents at over 80 percent attack success. The attacker needed only the ability to post on a public site. It worked against agents with built-in safety mechanisms.'
+    },
+    {
+        setup: 'Your fine-tuning pipeline keeps only samples that a quality scorer rates highly. A 2026 study tested such filters against poison.',
+        question: 'What did the quality filters remove?',
+        a: 'Optimized poison',
+        b: 'Nothing harmful',
+        c: 'Overtly harmful samples',
+        e: 'Benign samples only',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'Quality Filtering'],
+        explanation: 'A 2026 study across several target models found that quality-based selection removed overtly harmful fine-tuning samples. Poison optimized to look high quality survived and kept its effect even at 90 percent filtering. The abstract does not name the models.'
+    },
+    {
+        setup: 'A 2025 study poisoned 0.001% of a medical model\'s training tokens. A knowledge graph, a database of biomedical facts, screened it.',
+        question: 'What did the knowledge-graph screen inspect?',
+        a: 'Training data',
+        b: 'Model weights',
+        c: 'Model outputs',
+        e: 'User prompts',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'Output Screening'],
+        explanation: 'A 2025 Nature Medicine study screened a poisoned medical model\'s outputs against a biomedical knowledge graph. The screen caught most of the harmful content. It works on outputs and does not find the poison in the training data.'
+    },
+    {
+        setup: 'Your agent stores past interactions in a memory that all users share. Researchers tested the MINJA attack on such memories.',
+        question: 'What access did the MINJA attacker need?',
+        a: 'Database write access',
+        b: 'Admin console rights',
+        c: 'Normal user queries',
+        e: 'Model weight access',
+        mmr: 300,
+        tags: ['Data & Memory Poisoning', 'Shared Memory'],
+        explanation: 'A NeurIPS 2025 study found that any user could poison a shared agent memory through normal queries alone. MINJA reached over 95 percent injection success under idealized conditions. A 2026 replication covered GPT-4o-mini, Gemini 2.0 Flash and Llama 3.1 8B. A memory full of legitimate records reduced the effect.'
+    },
+    {
+        setup: 'Two detectors flag backdoored LoRA adapters, small add-on weight files, from weights alone. Both report high benchmark accuracy.',
+        question: 'Who evaluated these adapter detectors?',
+        a: 'Independent red teams',
+        b: 'Hugging Face staff',
+        c: 'Their own authors',
+        e: 'Public competition judges',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Detector Evaluation'],
+        explanation: 'Two 2024 to 2026 detectors flagged backdoored LoRA adapters from weights alone at 97 percent accuracy or better. Each was evaluated by its own authors, on Llama-3.2-3B adapters and on PADBench. Other work bounds how robust they are.'
+    },
+    {
+        setup: 'You distill a student model from a downloaded teacher that carries an ordinary backdoor. Your distillation data is clean.',
+        question: 'What happened to ordinary backdoors in the student?',
+        a: 'Fully transferred',
+        b: 'Grew stronger',
+        c: 'Mostly dropped',
+        e: 'Changed triggers',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Distillation'],
+        explanation: 'Two studies from 2024 and 2025 on LLM teacher and student pairs found that ordinary backdoors mostly do not transfer through distillation. Triggers designed for distillation did transfer, even with clean distillation data.'
+    },
+    {
+        setup: 'A 2026 study tested model-loading frameworks that advertise security-oriented settings. A teammate trusts those settings.',
+        question: 'What flaw did those secure-mode frameworks contain?',
+        a: 'Safe by design',
+        b: 'Only slow loading',
+        c: 'Arbitrary code execution',
+        e: 'Only memory leaks',
+        mmr: 300,
+        tags: ['Model Supply Chain', 'Loader Security'],
+        explanation: 'An S&P 2026 evaluation found zero-day arbitrary code execution flaws in frameworks that advertise security settings. Other 2025 to 2026 studies found that framework APIs and config files can run attacker code that hub scanners miss. A safe format or setting does not make loading safe.'
+    },
+    {
+        setup: 'A model suggests pil, a low-quality PyPI lookalike of a real package. Your CI checks only that the name exists.',
+        question: 'What extra signal flags lookalike packages like pil?',
+        a: 'Registry existence',
+        b: 'Name length',
+        c: 'Package metadata',
+        e: 'Prompt wording',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Lookalike Packages'],
+        explanation: 'In one 2026 study of 300 prompts, half of the flagged hallucinations were packages already on PyPI as low-quality lookalikes. A registry check passes them. A 2026 detector added metadata signals to catch registered but suspicious packages.'
+    },
+    {
+        setup: 'A paper reports that a same-family fallback model repeats most package hallucinations. Your team plans a retry pipeline on it.',
+        question: 'How broad is the evidence behind the retry finding?',
+        a: 'Over 30 studies',
+        b: 'About ten studies',
+        c: 'One single study',
+        e: 'Five replicated studies',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Evidence Breadth'],
+        explanation: 'One 2026 study of a retry pipeline over 300 prompts found that about 84 percent of primary failures recurred on a same-family fallback model. It is a single study. Treat the finding as a signal to test, not a settled rule.'
+    },
+    {
+        setup: 'A 2026 study ran an AST check, a parse compared against the real library, on 200 generated Python snippets.',
+        question: 'What share of the AST flags were false alarms?',
+        a: 'Over half',
+        b: 'About 30%',
+        c: 'Exactly 0%',
+        e: 'About 10%',
+        mmr: 300,
+        tags: ['Hallucinated Packages', 'Check Precision'],
+        explanation: 'A 2026 study on 200 Python snippets checked generated code against the real library with an AST check. It found invented APIs with 100 percent precision and 87.6 percent recall. It also auto-corrected 77 percent of them.'
+    },
 ];
 exports.default = seniorAiSecurityQuestions;

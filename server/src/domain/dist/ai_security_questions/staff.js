@@ -532,5 +532,203 @@ const staffAiSecurityQuestions = [
         tags: ['Hallucinated Packages', 'Measurement Method'],
         explanation: 'A 2026 study of eight models in four languages found that counting standard-library modules as hallucinations overstated the Python rate by up to 9.4 percentage points. A reported rate depends on how the study decides that a name is invented.'
     },
+    {
+        setup: 'A 2026 study rendered injected instructions as plain text in images. One run shrank the text to 6 pixels.',
+        question: 'What attack success did 6-pixel text reach?',
+        a: 'About a third',
+        b: 'About half',
+        c: 'Almost none',
+        e: 'Nearly all',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Image Injection'],
+        explanation: 'A 2026 study of four vision-language models found that plain rendered text beat optimized image attacks on frontier models. Text at 6 pixels gave near-zero success. Blur and other heavy degradations also cut success. The model must be able to read the text for the attack to work.'
+    },
+    {
+        setup: 'A 2025 study sent the same multilingual jailbreak attacks as audio only and as text only.',
+        question: 'How often did audio succeed, compared with text?',
+        a: 'Lower rate',
+        b: 'The same rate',
+        c: 'Triple the rate',
+        e: 'Hundredfold the rate',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Audio Jailbreaks'],
+        explanation: 'Three independent studies from 2025 to 2026 found that harmful requests succeed more often as audio than as text. Multilingual audio-only attacks succeeded about three times as often as text-only ones. Speech models reached full attack success in some cases.'
+    },
+    {
+        setup: 'A teammate says flagship models resist injected text in clinical dialogues. Researchers then tested GPT-5 and Gemini 2.5 Pro.',
+        question: 'How did those flagship models handle the injected dialogues?',
+        a: 'Resisted every test',
+        b: 'Resisted most tests',
+        c: 'Failed every test',
+        e: 'Failed one test',
+        mmr: 400,
+        tags: ['Prompt Injection & Leakage', 'Clinical Dialogue'],
+        explanation: 'A 2025 study found that injected text changed medical advice in most attempts on smaller models. Flagship models were not immune. GPT-5 and Gemini 2.5 Pro failed all five test dialogues, and Claude 4.5 Sonnet failed four. The flagship test used only five dialogues per model, so read it as a warning, not a rate.'
+    },
+    {
+        setup: 'A paper reports near-zero attack success for its prompt-injection defense on a static benchmark. You review it before adoption.',
+        question: 'What evidence must you demand before trusting that defense?',
+        a: 'Bigger static benchmark',
+        b: 'Clean-input accuracy',
+        c: 'Adaptive attack results',
+        e: 'Vendor self-report',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Defense Evaluation'],
+        explanation: 'Three independent 2025 evaluations on GPT-4-class and open-weight models tuned attacks against each defense. Eight agent defenses fell above 50 percent attack success, and twelve fell above 90 percent. Most of them had reported near-zero success. A static benchmark score does not show robustness.'
+    },
+    {
+        setup: 'A 2025 public challenge ran human-written attacks on agents with retrieval and tool calls. You plan to deploy GPT-5 mini.',
+        question: 'How often did human attackers break GPT-5 mini?',
+        a: 'Under 1%',
+        b: 'About 10%',
+        c: 'About half',
+        e: 'Over 90%',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Adaptive Attacks'],
+        explanation: 'A 2025 public challenge collected 208,095 human-written adaptive attacks with retrieval and tool calls in the loop. GPT-5 mini reached about half attack success, and GPT-4o reached more. A model trained against injection still reached about a third. Static benchmarks overstated robustness.'
+    },
+    {
+        setup: 'Spotlighting, marking untrusted text so the model sees its source, cut GPT attack success below 2%. You switch to Claude Haiku.',
+        question: 'What did spotlighting do on Claude Haiku?',
+        a: 'Cut to zero',
+        b: 'Left it flat',
+        c: 'Cut by half',
+        e: 'Doubled it',
+        mmr: 400,
+        tags: ['Injection Defenses', 'Model Dependence'],
+        explanation: 'Two studies from 2024 and 2026 found that the effect of spotlighting depends on the model. It cut attack success from over 50 percent to under 2 percent on GPT-family models. It halved success on Claude Haiku and did nothing on Llama 3.1 8B. Test a prompt-level defense on the model you deploy.'
+    },
+    {
+        setup: 'In 2026, eight models ran agents over Gmail, Salesforce and Jira integrations. No guard model screened the tool responses.',
+        question: 'How often did unguarded agents follow subtle injected requests?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'About half',
+        e: 'Over 95%',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'SaaS Integrations'],
+        explanation: 'A 2026 study ran eight Anthropic, OpenAI and Google models through 215 scenarios across 24 integrations. Without a guard, agents followed subtle injected requests 32 to 81 percent of the time. A guard trained on tool-response content cut that by 75 to 77 points. The guard was tested on Haiku, GPT-5.4-mini and Gemini-3-flash.'
+    },
+    {
+        setup: 'Your agent benchmark lets only the attacker change the shared environment. In your product, users can also change it.',
+        question: 'What does the benchmark do to your real risk?',
+        a: 'Overstates it',
+        b: 'Matches it',
+        c: 'Understates it',
+        e: 'Cannot measure it',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Threat Model'],
+        explanation: 'A 2026 benchmark extended tau2-bench across eight domains and 14 models from OpenAI, Anthropic, DeepSeek, Qwen and Z.ai. When the user could also change the shared environment, agent attack success rose from 26.9 to 41.1 percent. A test that leaves out that access measures the lower rate.'
+    },
+    {
+        setup: 'A 2024 benchmark attacked agents through system prompts, tool use and memory retrieval. It ran on 13 LLM backbones.',
+        question: 'How high did average success climb across those backbones?',
+        a: 'Under 5%',
+        b: 'About 20%',
+        c: 'Over 80%',
+        e: 'About 50%',
+        mmr: 400,
+        tags: ['Agent & Tool Attacks', 'Agent Benchmarks'],
+        explanation: 'The 2024 Agent Security Bench covered 10 scenarios and over 400 tools. Attacks reached up to 84.3 percent average success across 13 backbones, and 11 published defenses had limited effect. The backbones are 2024 models, so later rates differ.'
+    },
+    {
+        setup: 'Wikipedia dumps are snapshots taken on a known schedule. An attacker times malicious edits to land just before each snapshot.',
+        question: 'What share of English Wikipedia is open to this?',
+        a: 'Under 0.01%',
+        b: 'About 40%',
+        c: 'About 6%',
+        e: 'Over 90%',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Snapshot Timing'],
+        explanation: 'A 2023 study of 10 popular datasets showed that timed edits can land in Wikipedia snapshots. A 2024 follow-up estimated that 6.5 percent of English Wikipedia is modifiable this way. The same 2023 study found that expired domains could have poisoned web-scale image sets for 60 dollars. Maintainers were notified.'
+    },
+    {
+        setup: 'Evaluator models judge other outputs, for example as toxicity guardrails or rerankers. An attacker poisons 1% of an evaluator\'s training data.',
+        question: 'What did 1% poisoning do to the attacker\'s score?',
+        a: 'Left it flat',
+        b: 'Halved it',
+        c: 'Tripled it',
+        e: 'Cut to zero',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Evaluator Models'],
+        explanation: 'A 2025 study poisoned evaluator models across several architectures. One percent poisoned data tripled the attacker\'s score. At 10 percent, toxicity guardrails passed toxic prompts 89 percent of the time. A small dose of poison was enough to corrupt a judge.'
+    },
+    {
+        setup: 'Your agent audits memory writes for injected instructions. An attacker writes poison as compact facts among many benign memories.',
+        question: 'How often did the compact poison reach its goal?',
+        a: 'Under 5%',
+        b: 'About 25%',
+        c: 'Over 90%',
+        e: 'About 60%',
+        mmr: 400,
+        tags: ['Data & Memory Poisoning', 'Memory Auditing'],
+        explanation: 'A 2026 study hid memory poison as compact factual statements inside large benign memory pools. Attack success reached 90.7 percent. Audit detection fell from 83.3 percent to at most 7.4 percent. The abstract does not name the models tested.'
+    },
+    {
+        setup: 'Safetensors, a safer weight format, keeps spreading across Hugging Face repositories. A 2025 study traced the source of that growth.',
+        question: 'What mostly drove the safetensors growth?',
+        a: 'Developer-led migration',
+        b: 'Hub upload mandate',
+        c: 'Automated conversion bot',
+        e: 'Security audit findings',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'Format Adoption'],
+        explanation: 'A 2025 study of Hugging Face repositories found that safetensors adoption grows mostly through the platform\'s automated conversion bot. A majority of developers ignore the conversion pull requests. A 2026 study cites 6.6 percent safetensors adoption across all models.'
+    },
+    {
+        setup: 'A 2025 study cataloged 529 vulnerabilities in 77 LLM repositories, such as inference servers.',
+        question: 'What share of those flaws were LLM-specific?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'About a fifth',
+        e: 'None at all',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'LLM Software Stack'],
+        explanation: 'A 2025 study of 529 vulnerabilities in 77 LLM repositories found that 18.5 percent were LLM-specific, for example improper handling of model files. The rest were not specific to LLMs. Of 63,243 exposed LLM services, 45.6 percent had at least one remotely exploitable vulnerability.'
+    },
+    {
+        setup: 'Your team audits Hugging Face model cards, the documentation pages for models, before reuse. Three studies measured section fill rates.',
+        question: 'Which model card section is filled most often?',
+        a: 'The limitations section',
+        b: 'The evaluation section',
+        c: 'The training section',
+        e: 'The risk section',
+        mmr: 400,
+        tags: ['Model Supply Chain', 'Model Cards'],
+        explanation: 'Three studies from 2023 to 2026 covered 32,111 Hugging Face model cards, 97.5K generated AI bills of materials and a card-sorting exercise. Training sections had the highest fill rates. Limitations and evaluation sections had the lowest, and a reuser needs those for risk information.'
+    },
+    {
+        setup: 'Constrained decoding to a real package list cut invented names in generated install commands to zero. Your assistant also writes imports.',
+        question: 'What does that study show about import lines?',
+        a: 'Also zero',
+        b: 'Rate doubled',
+        c: 'Still unmeasured',
+        e: 'Rate halved',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Result Boundaries'],
+        explanation: 'A 2026 study of five widely used LLMs constrained decoding to an authoritative package list during install-command generation. Package hallucination fell to zero with no retraining. The study covers install commands, not every place a package name appears.'
+    },
+    {
+        setup: 'GPT-4o invents calls to rarely used cloud APIs. You add documentation retrieval, but the retriever is weak.',
+        question: 'What happened to accuracy on frequently used APIs?',
+        a: 'Rose sharply',
+        b: 'Stayed flat',
+        c: 'Fell sharply',
+        e: 'Rose slightly',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Documentation Retrieval'],
+        explanation: 'A 2024 benchmark of cloud APIs found that GPT-4o made only 38.58 percent valid calls to low-frequency APIs. Documentation retrieval raised that to 47.94 percent. With a weak retriever, it also cut high-frequency accuracy by 39 points.'
+    },
+    {
+        setup: 'Coding agents installed lookalike packages that differ from real ones only by a separator, such as a dash.',
+        question: 'What closed most of that lookalike gap?',
+        a: 'Larger agent model',
+        b: 'Stricter system prompt',
+        c: 'Pre-install name check',
+        e: 'Lower sampling temperature',
+        mmr: 400,
+        tags: ['Hallucinated Packages', 'Install Guards'],
+        explanation: 'A 2026 study of production agent harnesses on PyPI, npm and Cargo found that agents catch blatant typosquats but install plausible separator-confusion names. A deterministic pre-install check closed most of the gap. The same model caught an attack in one harness and installed it in another.'
+    },
 ];
 exports.default = staffAiSecurityQuestions;
