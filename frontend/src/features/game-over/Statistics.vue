@@ -116,7 +116,7 @@ const closeFromBackdrop = (event: MouseEvent) => {
              the question's face value, added when right and subtracted when
              wrong. -->
         <section v-if="stats.netMmr !== undefined" class="bg-white/5 rounded-lg p-5">
-          <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🎯 Worth on this branch</h3>
+          <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🎯 Branch progress</h3>
           <div
             :id="stats.netMmr >= 0 ? 'net-mmr-positive' : 'net-mmr-negative'"
             class="text-[1.75rem] font-bold tabular-nums"
@@ -125,7 +125,7 @@ const closeFromBackdrop = (event: MouseEvent) => {
             {{ stats.netMmr >= 0 ? '+' : '' }}{{ stats.netMmr }}
           </div>
           <p class="text-[0.8rem] text-[#a0aec0] mt-1">
-            A right answer adds what the question is worth. A wrong one subtracts it.
+            This quiz moves your progress on the track by this much. A right answer adds what the question is worth. A wrong one subtracts it.
           </p>
         </section>
         <!-- QUIZ-076. One map for every quiz with a bank, rather than a tenth

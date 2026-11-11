@@ -20,7 +20,7 @@ defineProps<{
     <div class="grid grid-cols-3 gap-4">
       <div class="bg-white/[0.08] rounded-lg p-4 text-center tabular-nums">
         <div class="text-[1.75rem] font-bold text-[#61dafb]">{{ stats.correctAnswers }}/{{ stats.totalAttempts }}</div>
-        <div class="text-[0.8rem] text-[#a0aec0] mt-1">Questions Answered</div>
+        <div class="text-[0.8rem] text-[#a0aec0] mt-1">Right answers</div>
       </div>
       <div class="bg-white/[0.08] rounded-lg p-4 text-center tabular-nums">
         <div class="text-[1.75rem] font-bold text-[#61dafb]">{{ stats.accuracyRate.toFixed(1) }}%</div>
@@ -34,7 +34,7 @@ defineProps<{
         >
           {{ stats.totalMmrGained >= 0 ? '+' : '' }}{{ stats.totalMmrGained }}
         </div>
-        <div class="text-[0.8rem] text-[#a0aec0] mt-1">Total MMR Change</div>
+        <div class="text-[0.8rem] text-[#a0aec0] mt-1">Rating change</div>
       </div>
     </div>
   </section>
