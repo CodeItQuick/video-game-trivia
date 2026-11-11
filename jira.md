@@ -22907,8 +22907,34 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-481 · Grow the Agent Specs & Planning bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-475, QUIZ-480
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 112. Every
+category-by-tier cell holds at least 3, so the no-empty-cell guard ships in
+this diff, and the floor ratchets from 3 to 18. The three answers that
+QUIZ-474 flagged for length (`junior.ts#9`, `senior.ts#7`, `staff.ts#6`)
+were levelled in their wrong answers, with no key touched. The citation
+entry diff reads 72 added, 0 changed, 0 removed. `answer-length-stats.mjs`
+reads 0 on every tier file, and `option-parallelism.mjs`,
+`short-form-stats.mjs` and `question-friction.mjs` read 0 of 112. 18 of the
+72 record a folklore distractor. Every question of the five rounds was
+hand-read against its ledger row by a reviewer who did not write it, before
+any round was appended: see QUIZ-486. QUIZ-296 bit as expected: the old last
+question in each tier file had no comma and was fixed by hand. Domain 643 and
+server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 3 | 7 | 3 | 5 | 18 |
+| Gaps & Clarification | 7 | 4 | 3 | 5 | 19 |
+| Plans & Decomposition | 5 | 4 | 6 | 4 | 19 |
+| Acceptance Criteria & Tests | 5 | 6 | 5 | 3 | 19 |
+| Drafting & Reviewing Specs | 4 | 4 | 5 | 6 | 19 |
+| Spec-Driven Workflow | 4 | 3 | 6 | 5 | 18 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -25972,7 +25998,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-478 | Evidence for the thinnest Agent Specs & Planning categories                                                                   | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-479 | Take the remaining Agent Specs & Planning categories to the gate                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth        | P1 | Yes        |
-| QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |

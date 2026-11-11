@@ -108,10 +108,10 @@ const juniorQuestions = [
     {
         setup: 'Researchers watched experienced developers use coding agents at work in 2025.',
         question: 'How did those developers hand off their work?',
-        a: 'Whole features',
-        b: 'Tests only',
+        a: 'Handed whole features',
+        b: 'Delegated tests only',
         c: 'Kept design control',
-        e: 'Avoided agents',
+        e: 'Avoided agents entirely',
         mmr: 100,
         tags: ['Spec-Driven Workflow', 'Practitioners'],
         explanation: 'Field observations and surveys found that experienced developers kept control of design and ' +
@@ -130,6 +130,204 @@ const juniorQuestions = [
         explanation: 'In a 2024 benchmark, more than 60 percent of responses from code models wrote code rather than ' +
             'asking, and Pass@1 fell by 35 to 52 percent. An agent built to ask recovered part of the loss. Asking is ' +
             'not the default behavior.'
-    }
+    },
+    {
+        setup: 'Your bug ticket for a repair agent has a vague title and two paragraphs of background prose.',
+        question: 'What should you add to the bug ticket first?',
+        a: 'Background prose',
+        b: 'Friendlier tone',
+        c: 'Fault location',
+        e: 'Longer summary',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Localization'],
+        explanation: 'Across 87 repair agents on SWE-bench Verified in 2026, localization information went with higher resolution. Ablations on Qwen and Gemma models showed both depended on localization cues. Longer reports went with lower odds, so more prose or a longer summary does not help.'
+    },
+    {
+        setup: 'A teammate rewrites the agent bug ticket with numbered, plain-English steps to reproduce the crash.',
+        question: 'How much did prose reproduction steps help agents?',
+        a: 'Large gain',
+        b: 'Moderate gain',
+        c: 'Little gain',
+        e: 'Doubled success',
+        mmr: 100,
+        tags: ['Spec Content & Structure', 'Prose Steps'],
+        explanation: 'A 2026 study of 87 repair agents found that qualities taught for human bug reports, such as prose steps to reproduce, added little. A second 2026 study agrees that prose reproduction steps added tokens without a measurable benefit. Reproduction scripts, not prose steps, went with agent success.'
+    },
+    {
+        setup: 'Pass@1 is the share solved on the first try. You remove one needed rule from each HumanEval problem for a 2024 model.',
+        question: 'What happens to the 2024 model\'s Pass@1?',
+        a: 'Barely changes',
+        b: 'Rises slightly',
+        c: 'Falls sharply',
+        e: 'Falls slightly',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Pass Rate'],
+        explanation: 'A 2024 benchmark edited HumanEval problems to be incomplete, ambiguous or inconsistent. Code models, including ChatGPT 3.5, mostly wrote code anyway, and Pass@1 fell by 35 to 52 percent. A small change or a rise is far from what was measured.'
+    },
+    {
+        setup: 'Your agent ran a DevOps task that never named which cluster to scale. The run finished with no errors.',
+        question: 'What is your next step on the cluster run?',
+        a: 'Keep the result',
+        b: 'Rerun the task',
+        c: 'Check the target',
+        e: 'Raise the timeout',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'Silent Guess'],
+        explanation: 'In a 2026 study of Claude Code, Codex and OpenCode, underspecified DevOps instructions made agents guess, not fail. Most runs crossed an action boundary, and an unclear target hurt action quality sharply. A clean finish does not show that the agent picked the right cluster.'
+    },
+    {
+        setup: 'Your agent works a refactor ticket that leaves the target API version open. You are online during the run.',
+        question: 'Which change most likely lifts success on this ticket?',
+        a: 'Longer timeout',
+        b: 'Extra reruns',
+        c: 'Question access',
+        e: 'Shorter ticket',
+        mmr: 100,
+        tags: ['Gaps & Clarification', 'User Answers'],
+        explanation: 'Four independent studies from 2024 to 2026 found that agents did much better on underspecified tasks once users supplied the missing facts. One benchmark measured a rise of up to 74 percent. More time, reruns or fewer words do not supply the missing version.'
+    },
+    {
+        setup: 'A teammate wants to drop the planning step from your GPT-4o code generation pipeline to save tokens.',
+        question: 'What does dropping the planning step likely cost?',
+        a: 'Nothing at all',
+        b: 'Some speed',
+        c: 'Code quality',
+        e: 'Model access',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Skipping Plans'],
+        explanation: 'Writing a plan before the code improved code generation in three independent lines of work from 2023 and 2024. Self-planning gained up to 25.4 percent relative over direct generation. Skipping the plan saves tokens but gives up that gain.'
+    },
+    {
+        setup: 'Your repository is too large to fit in the model\'s context window for a planning task.',
+        question: 'What can stand in for the full repository?',
+        a: 'Commit history',
+        b: 'Random file sample',
+        c: 'Grounded symbol plan',
+        e: 'Longer system prompt',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Context Budget'],
+        explanation: 'In a 2025 study, a plan grounded in the repository\'s real symbols used under 5 percent of a 128K context window. The planned approach matched GPT-4o given the whole repository in context. Commit history, random files and longer prompts were not what closed that gap.'
+    },
+    {
+        setup: 'A teammate says the agent wrote a clear plan, so you can skip checking what it does.',
+        question: 'What is your next move with this agent run?',
+        a: 'Skip the check',
+        b: 'Delete the plan',
+        c: 'Check its actions',
+        e: 'Rewrite the plan',
+        mmr: 100,
+        tags: ['Plans & Decomposition', 'Plan Trust'],
+        explanation: 'A 2026 study across four benchmarks found that only 22 to 45 percent of plan-then-act runs kept the declared plan structure. A written plan does not show what the agent did. Check the actions, because the plan alone is not evidence.'
+    },
+    {
+        setup: 'A repair agent hands you five candidate fixes for a crash that a user reported.',
+        question: 'Which check should filter the crash fixes first?',
+        a: 'Line count',
+        b: 'Agent confidence',
+        c: 'Reproduction test',
+        e: 'Commit message',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Reproduction Filter'],
+        explanation: 'A 2024 study ran GPT-4-era code agents on real GitHub issues. Generated tests that reproduce the reported issue, used as a filter, doubled the precision of SWE-Agent\'s fixes. Patch size, agent confidence and the commit message say nothing about whether the bug is gone.'
+    },
+    {
+        setup: 'A teammate tells the agent to write lots of tests, sure that it will then fix more issues.',
+        question: 'What will the test-heavy prompt do to resolved issues?',
+        a: 'About double',
+        b: 'About triple',
+        c: 'Roughly unchanged',
+        e: 'About half',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Test Instructions'],
+        explanation: 'In a 2026 study on SWE-bench Verified, prompts that raised or cut agent test writing did not change how many issues were resolved. Resolved and unresolved tasks showed similar test-writing rates. Most agent tests were print statements, not assertions.'
+    },
+    {
+        setup: 'You can generate a class in one shot, or method by method against each method\'s given tests.',
+        question: 'How did method-by-method generation compare on correct classes?',
+        a: 'Much worse',
+        b: 'Equally good',
+        c: 'Much better',
+        e: 'Slightly worse',
+        mmr: 100,
+        tags: ['Acceptance Criteria & Tests', 'Class Generation'],
+        explanation: 'A 2026 study gave eight LLMs the method-level public tests of each class. Generating each method against its tests, in dependency order with bounded repair, raised class-level correctness by 12 to 26 points over direct generation. The tests were given, not written by the model.'
+    },
+    {
+        setup: 'A teammate says an LLM can now take over the review of your requirements document.',
+        question: 'What share of expert-found issues does an LLM review catch?',
+        a: 'Nearly all',
+        b: 'About a fifth',
+        c: 'About half',
+        e: 'Almost none',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Requirement Review'],
+        explanation: 'Four independent studies agree that an off-the-shelf LLM finds about half of the issues expert reviewers find. The best of ten 2026 OpenAI and Anthropic models found a median of 47 percent. It cannot take over the review, and it catches far more than a fifth.'
+    },
+    {
+        setup: 'You ask an LLM for a first-draft requirements document. A junior engineer writes one for the same system.',
+        question: 'How did raters judge the LLM requirements draft?',
+        a: 'Far worse',
+        b: 'Slightly worse',
+        c: 'Equally good',
+        e: 'Unreadable',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Draft Quality'],
+        explanation: 'Studies from 2023 to 2025 rated LLM first drafts as good as, or better than, entry-level and expert human drafts. The drafts took a fraction of the time. People rated them, so downstream outcomes were not measured.'
+    },
+    {
+        setup: 'Your product owner asks an LLM to write the user stories for a new app.',
+        question: 'Where did LLM user stories fall short of human ones?',
+        a: 'Writing fluency',
+        b: 'Story format',
+        c: 'Story diversity',
+        e: 'Feature coverage',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'User Stories'],
+        explanation: 'Across 10 LLMs in 2025 and three models in 2026, LLM stories matched humans on coverage and style. They were less diverse, less often independent and unique, and met acceptance criteria less often. Fluency and format were as good or better.'
+    },
+    {
+        setup: 'A teammate pastes bare user stories into an LLM to get BDD scenarios, the given-when-then acceptance tests.',
+        question: 'What will most improve those BDD scenarios?',
+        a: 'Drop the stories',
+        b: 'Add more stories',
+        c: 'Write detailed requirements',
+        e: 'Raise the temperature',
+        mmr: 100,
+        tags: ['Drafting & Reviewing Specs', 'Input Quality'],
+        explanation: 'In a 2026 study of GPT-4, Claude 3 and Gemini on 500 user stories, detailed requirement descriptions gave high-quality BDD scenarios. User stories alone gave low-quality ones. The quality of the input set the quality of the scenarios.'
+    },
+    {
+        setup: 'A new teammate plans to write one spec, hand the whole feature to the agent, and walk away.',
+        question: 'Which part do experienced agent users keep for themselves?',
+        a: 'Variable naming',
+        b: 'Commit messages',
+        c: 'Design decisions',
+        e: 'Nothing at all',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Delegation'],
+        explanation: 'Field observations and surveys of developers in 2025 and 2026 found that experienced users keep control of design and planning. They do not hand off whole tasks. A 2026 practice report adds that errors made early in planning compound later, so the walk-away plan is the risky one.'
+    },
+    {
+        setup: 'Your module has no docstrings. A teammate offers to write quick guesses at what each function does.',
+        question: 'What do wrong docstring guesses do to model understanding?',
+        a: 'Help slightly',
+        b: 'Neutral effect',
+        c: 'Hurt badly',
+        e: 'Help greatly',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Wrong Docs'],
+        explanation: 'A 2024 study found that incorrect documentation greatly hindered a model\'s understanding of code. Incomplete or missing documentation had no significant effect. A wrong guess is worse than an empty docstring, so it cannot help.'
+    },
+    {
+        setup: 'Your team adopts a spec-driven workflow for its agent work. A lead asks where to start.',
+        question: 'Where do practitioners mostly apply spec-driven agent work?',
+        a: 'Each change',
+        b: 'Typo fixes',
+        c: 'New features',
+        e: 'Hotfixes only',
+        mmr: 100,
+        tags: ['Spec-Driven Workflow', 'Adoption Scope'],
+        explanation: 'A 2026 study of 21 practitioner interviews and 266 repositories found that teams apply spec-driven development selectively. They use it mainly for new features, not for every change. The evidence is qualitative.'
+    },
 ];
 exports.default = juniorQuestions;

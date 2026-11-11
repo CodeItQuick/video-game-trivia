@@ -82,10 +82,10 @@ const seniorQuestions = [
     {
         setup: 'A migration changes many interdependent files. One system plans the edits from the dependencies; baselines get the same context, no plan.',
         question: 'How many repositories built and passed checks?',
-        a: 'Both, equally',
-        b: 'Baselines only',
+        a: 'Both runs equally',
+        b: 'Baseline runs only',
         c: 'Planned runs only',
-        e: 'Neither approach',
+        e: 'Neither run type',
         mmr: 300,
         tags: ['Plans & Decomposition', 'Plan First'],
         explanation: 'With GPT-4 in 2023, the dependency-aware plan got 5 of 7 repositories to build and pass validity ' +
@@ -130,6 +130,204 @@ const seniorQuestions = [
         explanation: 'A controlled 2025 study found that agents fulfilled about half of the requirements, and that the ' +
             'main bottleneck was omitted requirements and weak self-verification. Success depended on how the agent ' +
             'architecture decomposed the work.'
-    }
+    },
+    {
+        setup: 'A 2026 study found pseudocode specs beat prose specs on five medium projects, with GPT-5 and two other models.',
+        question: 'What limits how far the pseudocode finding generalizes?',
+        a: 'Toy projects',
+        b: 'Single language',
+        c: 'Single study',
+        e: 'Missing baseline',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Generalization'],
+        explanation: 'The finding comes from one 2026 study with GPT-5, DeepSeek-V3.1 and Qwen-3.7. The projects were medium-sized and in several languages, and a natural-language spec was the baseline. A single study is the limit, so the claim is graded moderate.'
+    },
+    {
+        setup: 'Your platform team picks a spec granularity that human developers must also read and maintain.',
+        question: 'Which spec granularity suited human developers best?',
+        a: 'Line level',
+        b: 'Function level',
+        c: 'Module level',
+        e: 'Project level',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Granularity'],
+        explanation: 'A 2026 study compared line, function, module and project specifications. The module level gave the best balance of quality, stability and token use, and it was also the most usable for human developers. Coarser levels gave higher raw quality.'
+    },
+    {
+        setup: 'Across 87 agents, issues with reproduction scripts were resolved more often. A teammate concludes the scripts cause the gain.',
+        question: 'What weakens the causal reading of reproduction scripts?',
+        a: 'Too few agents',
+        b: 'Old models',
+        c: 'Observational data',
+        e: 'Synthetic issues',
+        mmr: 300,
+        tags: ['Spec Content & Structure', 'Causal Reading'],
+        explanation: 'The 87-agent analysis of 433 SWE-bench Verified issues in 2026 is observational. Only the later ablations on Qwen and Gemma models tested causes, and they pointed at localization and expected behavior. The issues were real and the agents were many.'
+    },
+    {
+        setup: 'You switch from a 2024 model to a much stronger 2026 model. Users can still answer its clarifying questions.',
+        question: 'How does the relative gain from interaction change?',
+        a: 'It grows',
+        b: 'It vanishes',
+        c: 'It shrinks',
+        e: 'It doubles',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Capability Shift'],
+        explanation: 'Studies from 2024 to 2026 found that interaction lifts results on underspecified tasks, but the relative gain shrinks as models grow more capable. It does not vanish, since a 2026 scaffold still closed the gap to fully specified tasks. Models also rarely recover if they do not engage early.'
+    },
+    {
+        setup: 'You tune your agent\'s prompt between permissive and conservative wording about asking. You want questions only on ambiguous tasks.',
+        question: 'Which wording reliably gets questions only when needed?',
+        a: 'Permissive works',
+        b: 'Conservative works',
+        c: 'Neither works',
+        e: 'Blending works',
+        mmr: 300,
+        tags: ['Gaps & Clarification', 'Prompt Wording'],
+        explanation: 'Studies in 2026 found that permissive instructions made agents over-ask on clear tasks, and conservative ones made them silently default on ambiguous ones. Prompting alone left instruction-tuned models asking on every query or asking vague questions. Wording does not supply the judgment.'
+    },
+    {
+        setup: 'A teammate cites plan-first gains to set planning defaults for a 2026 reasoning model.',
+        question: 'What gap does the plan-first evidence leave?',
+        a: 'Missing baselines',
+        b: 'Single small study',
+        c: 'Untested reasoners',
+        e: 'Non-code tasks',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Untested Models'],
+        explanation: 'Plan-first gains come from three independent lines of work with 2023 and 2024 models and model-written plans. Reasoning models were not tested. The studies had baselines and used code tasks, so those are not the gap.'
+    },
+    {
+        setup: 'You must migrate a package across 60 files of an existing repository with a GPT-4 class agent.',
+        question: 'What do you build before the agent edits files?',
+        a: 'Alphabetical edit order',
+        b: 'Whole repository paste',
+        c: 'Dependency-aware edit plan',
+        e: 'Largest files first',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Edit Ordering'],
+        explanation: 'In a 2023 GPT-4 era study on C# package migration, a dependency-aware plan of edits made 5 of 7 repositories build and pass checks. Baselines with the same context and no plan made none. A pasted repository is context without a plan.'
+    },
+    {
+        setup: 'Your reviewer approves a 2025 model\'s change because its chain-of-thought reasoning reads as correct.',
+        question: 'How often was code wrong despite correct reasoning?',
+        a: 'Almost never',
+        b: 'Nearly always',
+        c: 'One fifth',
+        e: 'About half',
+        mmr: 300,
+        tags: ['Plans & Decomposition', 'Reasoning Traces'],
+        explanation: 'In 2025 models, 18.5 percent of code was wrong although its chain of thought was correct. Agents also often depart from the plan they declare. Review the code, not only the reasoning.'
+    },
+    {
+        setup: 'In 2021, test-passing patches from pre-LLM repair tools were checked against formal specifications.',
+        question: 'About what share of those repair patches were correct?',
+        a: 'Nearly all',
+        b: 'About 90 percent',
+        c: 'About 60 percent',
+        e: 'About 10 percent',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Overfitting Share'],
+        explanation: 'Against formal specifications, about 59 percent of test-passing patches from seven repair tools were correct in 2021. A 2026 study found that a quarter of test-passing agent patches admitted counterexamples. Passing tests is a weaker bar than meeting a specification.'
+    },
+    {
+        setup: 'You state the project\'s design constraints directly in the issue before the agent starts.',
+        question: 'What did stating design constraints do to violations?',
+        a: 'Removed them',
+        b: 'Raised them',
+        c: 'Reduced them',
+        e: 'Doubled them',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Stated Constraints'],
+        explanation: 'In a 2026 study of 495 issues, stating the constraints in the issue reduced violations without removing them. Compliance was checked by an LLM-based verifier. Fewer than half of resolved issues fully met their design constraints.'
+    },
+    {
+        setup: 'On Google production bugs, stating pre-conditions and post-conditions before writing tests barely moved branch coverage.',
+        question: 'What did the condition-first step do to bug detection?',
+        a: 'Fell slightly',
+        b: 'Stayed flat',
+        c: 'Rose clearly',
+        e: 'Fell sharply',
+        mmr: 300,
+        tags: ['Acceptance Criteria & Tests', 'Coverage Versus Detection'],
+        explanation: 'On production bugs at Google in 2026, writing pre-conditions, post-conditions and undefined behavior first raised bug detection by 9.8 points. Branch coverage rose only 2.5 points. Coverage alone would understate what the step bought.'
+    },
+    {
+        setup: 'A teammate cites poor TLA+ results to call all LLM logic translation useless. Your requirements need only LTL, a simpler logic.',
+        question: 'How useful was LLM translation into LTL?',
+        a: 'Totally useless',
+        b: 'Formally verified',
+        c: 'Practically useful',
+        e: 'Always exact',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Simpler Logics'],
+        explanation: 'Across 30 LLMs in 2026, at most 8.6 percent of TLA+ specifications were semantically correct. A 2026 study of six LLMs on 15 requirements found practically useful NL-to-LTL performance. The gap is smaller for simpler logics.'
+    },
+    {
+        setup: 'Your LLM reviewer finds about half of expert issues, with some false flags. A manager wants to drop human review.',
+        question: 'Can this LLM reviewer replace human review?',
+        a: 'Fully replaces it',
+        b: 'Mostly replaces it',
+        c: 'Cannot replace it',
+        e: 'Beats human review',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Review Staffing'],
+        explanation: 'Four independent studies agree that an off-the-shelf LLM finds about half of expert-identified issues. The best 2026 model also raised 11 percent false flags. A reviewer that finds about half of the issues cannot replace human review.'
+    },
+    {
+        setup: 'Section 2 of your requirements document contradicts section 9. GPT-4 reviews the whole document zero-shot.',
+        question: 'What will GPT-4 most likely do with the contradiction?',
+        a: 'Flags it',
+        b: 'Fixes it',
+        c: 'Misses it',
+        e: 'Explains it',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Cross-referencing'],
+        explanation: 'Zero-shot GPT-4 on an industrial SRS in 2024 could not cross-reference across the document. In 2026, ten models almost always missed issues that need judgment. Conflicts between distant sections are the kind these reviewers miss.'
+    },
+    {
+        setup: 'An LLM gives feedback on your elicitation interview script, and human reviewers review the same script.',
+        question: 'How did the LLM\'s feedback differ from human reviewers\' feedback?',
+        a: 'Narrower focus',
+        b: 'Identical points',
+        c: 'Overly broad',
+        e: 'Zero suggestions',
+        mmr: 300,
+        tags: ['Drafting & Reviewing Specs', 'Script Feedback'],
+        explanation: 'A 2026 study found LLM feedback on interview scripts broad but over-inclusive against human reviewers. On user stories, LLM checkers also out-recall rule-based ones with more false positives. Broad coverage costs extra noise.'
+    },
+    {
+        setup: 'Your team uses a top frontier model. A colleague wants to rewrite your prose architecture spec as TypeScript contracts.',
+        question: 'How much does the format change that model\'s output?',
+        a: 'Doubles it',
+        b: 'Halves it',
+        c: 'Barely changes',
+        e: 'Breaks it',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Format Choice'],
+        explanation: 'A 2026 study of six models and five equivalent formats found that format barely changed quality on the strongest models. Code-proximate formats such as TypeScript contracts helped weaker models most. The rewrite pays off when the consuming model is weak.'
+    },
+    {
+        setup: 'Two Claude agents each build half of one class. You give them a thinned specification to save tokens.',
+        question: 'About what share of their integrations still worked?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'About a quarter',
+        e: 'About three quarters',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Split Classes'],
+        explanation: 'In a 2026 study with Claude Sonnet and Haiku on 51 class-generation tasks, two agents on a thin specification reached about 25 percent integration accuracy. With the full specification they reached 58 percent. A single agent fell from 89 to 56 percent, so both lost about 33 points.'
+    },
+    {
+        setup: 'A teammate says a detailed spec makes model settings irrelevant. You can raise reasoning effort from High to xHigh.',
+        question: 'What did raising reasoning effort do to corrective prompts?',
+        a: 'Doubled them',
+        b: 'Unchanged',
+        c: 'Cut five-fold',
+        e: 'Cut slightly',
+        mmr: 300,
+        tags: ['Spec-Driven Workflow', 'Reasoning Effort'],
+        explanation: 'In 90 runs in 2026 that built one application from one detailed specification, raising effort from High to xHigh cut corrective prompts about five-fold. First-try perfect runs rose from 28 to 89 percent. The specification was fixed, so the setting made the difference.'
+    },
 ];
 exports.default = seniorQuestions;
