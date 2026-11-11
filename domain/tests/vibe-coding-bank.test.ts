@@ -61,13 +61,9 @@ describe('the Vibe Coding bank', () => {
 describe('the floor under each Vibe Coding category', () => {
     // Ratcheted by each step of E36 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-462 filed it at 7, the size
-    // of the three smallest lines after the retag in QUIZ-461.
-    //
-    // No no-empty-cell guard yet. Whole-App Generation holds no junior
-    // question and Iteration & Repair no staff question after the retag, so
-    // that guard ships with round 1, in the same diff as
-    // the questions that make it pass.
-    const QUESTIONS_PER_CATEGORY = 7;
+    // of the three smallest lines after the retag in QUIZ-461. QUIZ-468
+    // raised it to 21, the size of Checking Unread Code after round 1.
+    const QUESTIONS_PER_CATEGORY = 21;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
@@ -78,6 +74,26 @@ describe('the floor under each Vibe Coding category', () => {
         );
 
         expect(short).toEqual([]);
+    });
+
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        //
+        // QUIZ-462 deliberately left this out and QUIZ-468 adds it here, in the
+        // same diff as the questions that make it pass. Whole-App Generation
+        // held no junior question and Iteration & Repair no staff question
+        // after the retag in QUIZ-461.
+        const missing = VIBE_CODING_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
     });
 });
 

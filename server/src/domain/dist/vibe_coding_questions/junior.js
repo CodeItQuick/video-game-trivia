@@ -133,6 +133,204 @@ const juniorQuestions = [
         explanation: 'Non-developers came for accessibility, the chance to build software at all. Novices emphasized ' +
             'learning and experimentation, and professionals used vibe coding most in work contexts. Practitioner ' +
             'accounts elsewhere name speed and accessibility as the main draws.'
-    }
+    },
+    {
+        setup: 'People who had never programmed tried to get a code model to build what they wanted, using plain chat prompts.',
+        question: 'What blocked these non-programmers most often?',
+        a: 'Slow responses',
+        b: 'Typing speed',
+        c: 'Missing vocabulary',
+        e: 'Feature overload',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Prompt Vocabulary'],
+        explanation: 'In a 2024 study of 67 non-programmers, the barrier was communication. They lacked the shared vocabulary and technical understanding to say what they wanted in terms the model could act on. Low-code customers editing an app through GPT-4 Turbo met the same gap. Both studies used pre-agent chat tools.'
+    },
+    {
+        setup: 'Beginning coders had to write prompts that made a code model solve problems at their own skill level.',
+        question: 'How did the beginners manage those prompts?',
+        a: 'Easily, first try',
+        b: 'Better than experts',
+        c: 'Mostly struggled',
+        e: 'Refused the task',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Describing Programs'],
+        explanation: 'In 2024, 120 beginning coders struggled to write and edit working prompts for problems they could have coded themselves. In a 2026 course of more than 900 CS1 students, the most common failure was leaving out key details. Describing a program in words is a skill of its own.'
+    },
+    {
+        setup: 'A 2026 survey asked non-developers, novices and professional developers why they vibe code.',
+        question: 'Where do the professionals mostly vibe code?',
+        a: 'Hobby projects',
+        b: 'School assignments',
+        c: 'Work contexts',
+        e: 'Game jams',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Motives'],
+        explanation: 'Motives differed by experience. Non-developers came for accessibility, novices for learning and experimentation, and professionals used vibe coding most in work contexts. A review of 518 first-hand accounts named speed and accessibility as the main motives overall.'
+    },
+    {
+        setup: 'Blind and low-vision programmers used AI code assistants in several 2025 studies.',
+        question: 'What did the assistants bring these programmers?',
+        a: 'Only new barriers',
+        b: 'Little real change',
+        c: 'Gains and barriers',
+        e: 'Complete equal access',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Assistive Access'],
+        explanation: 'They gained speed and access, and they met new barriers. They struggled to convey intent and to interpret output across views, were flooded by suggestions, and were more exposed to hallucinations than sighted colleagues. Three 2025 studies agree, including two weeks with GitHub Copilot.'
+    },
+    {
+        setup: 'Agents were asked to build a full website, with tests for the frontend, the backend and the database.',
+        question: 'Which part did the agents tend to build?',
+        a: 'Database only',
+        b: 'Backend only',
+        c: 'Frontend only',
+        e: 'Full stack',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Missing Backends'],
+        explanation: 'FullStack-Bench in 2026 found that agents tend to generate the frontend and leave out the rest. A study of six app builder platforms found fancy visual effects masking missing data processing and storage. A page that looks finished can have nothing behind it.'
+    },
+    {
+        setup: 'A 2026 benchmark asked 14 LLMs to generate games from written specifications, and then ran each project.',
+        question: 'Which did the generated games manage more often?',
+        a: 'Matching the spec',
+        b: 'Both equally',
+        c: 'Running at all',
+        e: 'Neither one',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Generated Games'],
+        explanation: 'In Spec2Game, whether a project executed ran well ahead of whether it met its specification, and game rules and ending conditions were the hardest parts. GameXpert-Bench found coding agents built playable foundations better than they verified runtime behavior. A game that runs is often not the game that was asked for.'
+    },
+    {
+        setup: 'Three coding agents each generated complete apps, and researchers tried to run all 300 in a clean environment.',
+        question: 'What share of the apps ran out of the box?',
+        a: 'Almost all',
+        b: 'Almost none',
+        c: 'About two thirds',
+        e: 'About one tenth',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Portability'],
+        explanation: 'In 2026, 68.3 percent of the artifacts ran out of the box, and Java ran at only 44 percent. Half of the failures were missing dependencies and configuration rather than faulty code. An app that runs on the builder\'s machine may not run anywhere else.'
+    },
+    {
+        setup: 'In 2026, six coding agents built whole projects from requirements, and judges checked each project.',
+        question: 'Which part did the projects most often get right?',
+        a: 'System design',
+        b: 'Data layer',
+        c: 'Basic functionality',
+        e: 'Resource management',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Basic Functionality'],
+        explanation: 'ProjDevBench found that generated projects passed basic functionality and failed on system design, the data layer and resource management. A 2026 backend study named data-layer defects the leading root cause. A demo exercises the part most likely to work.'
+    },
+    {
+        setup: 'In 2024, 15 first-year programming students had ChatGPT available while they solved course tasks.',
+        question: 'What did they often do with the whole task?',
+        a: 'Wrote it themselves',
+        b: 'Skipped it',
+        c: 'Pasted it in',
+        e: 'Asked a classmate',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Handing Over'],
+        explanation: 'In about a third of cases the students pasted the full task into ChatGPT, and they rarely verified the solution it returned. A 2025 think-aloud study on Replit saw the same pattern. Handing over the whole task also hands over the check.'
+    },
+    {
+        setup: 'A 2025 survey asked 527 researchers who write code with AI how they check its output.',
+        question: 'What did their confidence in the check track?',
+        a: 'Number of tests',
+        b: 'Review by peers',
+        c: 'Trust in tools',
+        e: 'Length of output',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Confidence'],
+        explanation: 'Most checked the output by running it, and automated tests and review by another person were rare. Confidence in the check tracked confidence in the tool and in oneself, not the strategy used. Feeling sure of a check says little about whether the check was any good.'
+    },
+    {
+        setup: 'A 2026 benchmark scored 14 coding systems on how generated web apps looked and on how they behaved.',
+        question: 'Which score was lower for almost every system?',
+        a: 'Visual match',
+        b: 'Neither, equal',
+        c: 'App behavior',
+        e: 'Load time',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Looks Right'],
+        explanation: 'Thirteen of 14 systems scored lower on behavior than on visual match. Audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure. Looking right is the easy half.'
+    },
+    {
+        setup: 'An AI teaching assistant logged more than 2,500 student questions over one semester, many of them about debugging.',
+        question: 'How much context did the typical debugging request carry?',
+        a: 'Full reproduction steps',
+        b: 'Detailed design notes',
+        c: 'Very little',
+        e: 'Complete test cases',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Debugging Requests'],
+        explanation: 'Many debugging queries gave no description of the problem or of the intended behavior. A 2025 lab study found ChatGPT users wrote brief zero-shot prompts and rarely refined them. The AI cannot fix what nobody described.'
+    },
+    {
+        setup: 'Students had a task that ChatGPT could not solve outright. They kept pasting its wrong code back and asking for a fix.',
+        question: 'Where did that habit lead most of them?',
+        a: 'Working solution',
+        b: 'Cleaner design',
+        c: 'Endless loops',
+        e: 'Model upgrade',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Fix Loops'],
+        explanation: 'Students given a task that ChatGPT could not solve directly fell into a loop of submitting its wrong code and asking it to fix it, instead of diagnosing the fault. Novices with GPT-4o in 2024 relied on repeated prompting the same way. Re-prompting does not reliably get there when the model is stuck.'
+    },
+    {
+        setup: 'On Replit, an online coding platform, 19 students thought aloud while they vibe coded.',
+        question: 'What were most of their prompts for?',
+        a: 'New features',
+        b: 'Styling changes',
+        c: 'Fixing bugs',
+        e: 'Writing docs',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Prompt Mix'],
+        explanation: 'Sixty-one percent of the students\' prompts were debugging requests. In thousands of IDE chat sessions, modification and debugging persisted turn after turn once the opening turns had framed the task. Most of a vibe coding session is repair, not new building.'
+    },
+    {
+        setup: 'Studies of recorded sessions found that vibe coding runs as a loop rather than one prompt.',
+        question: 'Which steps make up each pass of that loop?',
+        a: 'Plan, document, ship',
+        b: 'Design, code, deploy',
+        c: 'Generate, evaluate, revise',
+        e: 'Prompt once, publish',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'The Loop'],
+        explanation: 'A review of 47 sources and two studies of recorded sessions found an iterative loop of generation, evaluation and revision. The review names one-shot prompting as the common framing, and the evidence does not support it.'
+    },
+    {
+        setup: 'In 2024, 88 developers each built a website by prompting ChatGPT. The sites were then checked for accessibility.',
+        question: 'What share of the sites had violations?',
+        a: 'Almost none',
+        b: 'About a quarter',
+        c: 'Most of them',
+        e: 'About half',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Accessibility'],
+        explanation: 'Eighty-four percent of the ChatGPT-built sites had accessibility violations. AI design tools and generative website builders produced contrast, target size and screen reader problems too. Accessibility is a gap the builder must check for on purpose.'
+    },
+    {
+        setup: 'Product team members described where they use vibe coding in their work.',
+        question: 'Where do product teams mostly use vibe coding?',
+        a: 'Production backends',
+        b: 'Deployment pipelines',
+        c: 'Early prototypes',
+        e: 'Data migrations',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Product Teams'],
+        explanation: 'Interviews with 22 product team members found vibe coding used for early front-end prototypes and rarely for production. Integration with backends, APIs and deployment pipelines was the main bottleneck after the minimum viable product.'
+    },
+    {
+        setup: 'Vibe coders who build for speed were asked what worries them about the apps they made.',
+        question: 'Which concerns did they report most?',
+        a: 'Build speed',
+        b: 'Feature count',
+        c: 'Reliability, maintainability',
+        e: 'Visual design',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Self-Reported Concerns'],
+        explanation: 'Motivated by speed, vibe coders report reliability and maintainability concerns about what they built. The evidence is self-report from practitioner accounts and a multivocal review, not measurement.'
+    },
 ];
 exports.default = juniorQuestions;
