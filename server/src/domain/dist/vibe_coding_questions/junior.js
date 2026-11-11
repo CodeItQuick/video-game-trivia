@@ -9,7 +9,7 @@ const juniorQuestions = [
         c: 'CS achievement',
         e: 'Game experience',
         mmr: 100,
-        tags: ['Builders', 'Skills'],
+        tags: ['Builders & Skills', 'Programming Knowledge'],
         explanation: 'Both writing skill and computer-science achievement predicted how well students did, and CS ' +
             'achievement still predicted performance after general cognitive skills were controlled. A case study ' +
             'of a non-programmer reached the same point from the other side: debugging needed programming ' +
@@ -23,7 +23,7 @@ const juniorQuestions = [
         c: 'Running the app',
         e: 'Formal code review',
         mmr: 100,
-        tags: ['Verification', 'Quality Assurance'],
+        tags: ['Checking Unread Code', 'Quality Assurance'],
         explanation: 'Across 518 first-hand accounts, many vibe coders skipped testing, kept the output unmodified, or ' +
             'asked the AI to check its own work. Students on a vibe coding platform mostly tested common cases in ' +
             'the running prototype and only rarely read or edited the code.'
@@ -36,7 +36,7 @@ const juniorQuestions = [
         c: 'Two in three',
         e: 'All of them',
         mmr: 100,
-        tags: ['When to Read Code', 'Dead Ends'],
+        tags: ['Iteration & Repair', 'Dead Ends'],
         explanation: 'Seventeen of the 26 participants abandoned ChatGPT because of persistent failures, such as wrong ' +
             'or incomplete answers and lost context. Unhelpful responses made abandonment about 11 times more ' +
             'likely. A builder who cannot read the code has no other route when the assistant stalls.'
@@ -49,7 +49,7 @@ const juniorQuestions = [
         c: 'UI prototypes',
         e: 'Data pipelines',
         mmr: 100,
-        tags: ['Prototype vs Production', 'Fit for Purpose'],
+        tags: ['Prototype to Production', 'Fit for Purpose'],
         explanation: 'The evidence is strongest for prototypes and user-interface work, and weakest for production, ' +
             'data-intensive and safety-critical use. Evidence on long-term maintainability is still limited. A ' +
             'working demo is not evidence that the same approach holds up in production.'
@@ -62,7 +62,7 @@ const juniorQuestions = [
         c: 'Plausible wrong output',
         e: 'Build errors',
         mmr: 100,
-        tags: ['Verification', 'Silent Failures'],
+        tags: ['Checking Unread Code', 'Silent Failures'],
         explanation: 'The worst problems were not crashes but silent failures: outputs that looked plausible and were ' +
             'incomplete or wrong. A clinician-built app showed the same pattern, passing every automated case while ' +
             'an independent review corrected 17 of its expected results. A crash is easy to notice; a wrong answer ' +
@@ -76,7 +76,7 @@ const juniorQuestions = [
         c: 'One in three',
         e: 'Almost never',
         mmr: 100,
-        tags: ['When to Read Code', 'Comprehension'],
+        tags: ['Checking Unread Code', 'Comprehension'],
         explanation: 'Students succeeded on 32.5 percent of task instances. Unfamiliar syntax, language barriers and ' +
             'automation bias, the habit of trusting machine output, all played a part. Someone with less training ' +
             'than a CS1 student has even less chance of judging generated code by reading it.'
@@ -89,7 +89,7 @@ const juniorQuestions = [
         c: 'Many repeated intents',
         e: 'Prompts grew clearer',
         mmr: 100,
-        tags: ['When to Read Code', 'Re-prompting'],
+        tags: ['Iteration & Repair', 'Re-prompting'],
         explanation: 'For some participants nearly 40 percent of prompts repeated an earlier intent, and builders spent ' +
             'over 20 percent of session time waiting for the model. Builders described debugging by regeneration as ' +
             'rolling the dice. Asking again is not a reliable way to converge on a fix.'
@@ -102,7 +102,7 @@ const juniorQuestions = [
         c: 'Live operation',
         e: 'Tool choice',
         mmr: 100,
-        tags: ['Prototype vs Production', 'Deployment'],
+        tags: ['Prototype to Production', 'Deployment'],
         explanation: 'Non-technical users built high-fidelity throw-away prototypes quickly, which helped them explore ' +
             'ideas. Deployment and long-term maintenance still depended on technical expertise, and that is where ' +
             'they hit barriers.'
@@ -115,7 +115,7 @@ const juniorQuestions = [
         c: 'Under 10 minutes',
         e: 'About a day',
         mmr: 100,
-        tags: ['Builders', 'Domain Experts'],
+        tags: ['Prototype to Production', 'Domain Experts'],
         explanation: 'The working platform took four prompts, under 10 minutes and under two dollars of model use. A ' +
             'medical physicist built an inventory app meeting all eight requirements in about 13 hours. These are ' +
             'case reports written by the builders, and they say nothing about upkeep, but narrow tools for a domain ' +
@@ -129,7 +129,7 @@ const juniorQuestions = [
         c: 'Accessibility',
         e: 'Code quality',
         mmr: 100,
-        tags: ['Builders', 'Motivation'],
+        tags: ['Builders & Skills', 'Motivation'],
         explanation: 'Non-developers came for accessibility, the chance to build software at all. Novices emphasized ' +
             'learning and experimentation, and professionals used vibe coding most in work contexts. Practitioner ' +
             'accounts elsewhere name speed and accessibility as the main draws.'

@@ -22380,19 +22380,118 @@ Measured on 2026-11-01, before any change:
 | Claims | **37**: 1 `strong`, 28 `moderate`, 7 `folklore` |
 | Keyable claims | **29** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+The tier order is junior, mid, senior, staff, which is the order
+`VibeCodingQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read on 2026-11-11,
+and the header of every other AI ledger, before the lines below were drawn.
+`agent_specs` and `ai_security` declare no categories yet, and E37 and E35
+draw them in parallel, so their ledger headers were read instead.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The vulnerability rate of generated code | **security** | `security-48`, `-68`, `-75`, `-135`. A vibe coding benchmark's security score is not graded here |
+| Attacks on a system that runs a model | **ai_security** | that ledger's own header |
+| What a review of generated code catches, and agent pull request outcomes | **ai_code_review** | Verification & Tests, Pull Request Outcomes. This bank keeps the check made by a builder who does not read the code |
+| Productivity, time saved, learning and comprehension of one's own AI-assisted code | **ai_workflow** | that ledger's own header, and this ledger's header |
+| Defect density, complexity and smells of AI-written code | **code_quality** | `code_quality-29`, `-84`, `-104` |
+| Repository quality costs of agent code | **prompting**, until QUIZ-590 | `prompting-26`, `-27` |
+| Agent loops, guardrails, verifier gaming and benchmark validity | **agentic_coding** | Agent Loops & Tools, Verification & Benchmarks. This bank keeps whether a whole application built from a request works |
+| The drift of one conversation over many turns | **prompting** | Multi-Turn & Long Runs. This bank keeps the build loop of generation, check and repair |
+| The document written before an agent run | **agent_specs** | that ledger's own header |
+
+### The vocabulary
+
+Five lines, cut by what a person asks when they build software from prompts
+and do not read the code: who succeeds at it, whether a model can build the
+whole app, how they can tell that it works, how the loop of prompting and
+repair goes, and whether the result can go to production. Each line passes
+the three tests in `CONTEXT.md`. The keyable counts are a hand read of the
+`strong` and `moderate` rows, and `claim-budget.mjs` agrees.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Builders & Skills | which skill predicts vibe coding performance? | does CS achievement still predict once cognitive skills are controlled? | **5**, -01 to -04, -29 |
+| Whole-App Generation | does a frontier model build a whole app right first time? | why do agent-built backends fail as structural rules accumulate? | **7**, -13 to -18, -37 |
+| Checking Unread Code | how do most vibe coders check that the app works? | how far do evaluators agree on whether a generated app works? | **5**, -06, -19, -21, -22, -36 |
+| Iteration & Repair | is vibe coding one prompt that produces the app? | when do builders move from prompting to editing by hand? | **6**, -07, -23 to -25, -27, -33 |
+| Prototype to Production | where is the evidence for vibe coding strongest? | what engineering quality do app builder platforms reach? | **6**, -08 to -10, -12, -31, -35 |
+
+**Five and not six.** The ledger holds 29 keyable claims, and no sixth
+candidate had a keyable claim of its own.
+
+**Verification was renamed** Checking Unread Code, **App Generation was
+renamed** Whole-App Generation, and **When to Read Code was renamed**
+Iteration & Repair. The first two as bare names fail ADR 0003 against
+`ai_code_review` and `agentic_coding`. The third asked one question of a
+line that holds the whole loop.
+
+**Security of Vibe-Coded Apps, Code Quality of Generated Apps, Productivity,
+Multi-Turn Conversations and Agent Loops were rejected** under ADR 0003, as
+the table above says.
+
+**App Builder Platforms was rejected.** It names a product class, the second
+test. Their measured output sits under Prototype to Production.
+
+**Learning to Code by Vibe Coding was rejected.** A learning outcome belongs
+to `ai_workflow`, and no keyable claim here measures one.
+
+**Prompting Alone Never Works was rejected.** It states a finding, the third
+test.
+
+### The claim budget
+
+400 over five categories is 80 each. **The gate is 16** keyable claims a line
+(`--target 80`), 80 in all. The gate is **51 keyable claims away from 29**.
+Builders & Skills and Checking Unread Code, at 5 each, are the lines that can
+sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 20 cells, as E23 ran them. Whole-App
+Generation already holds 11 questions, so it takes less of each round, and
+the two empty cells, Whole-App Generation at junior and Iteration & Repair at
+staff, are round 1's first job.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-461 · Group the Vibe Coding bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `vibe-coding-categories.ts` declares the five lines
+and the ten renamed or rejected ones, the questioner exposes them, and all
+forty questions carry the category first. The second tag is the old second
+tag, except `junior.ts#1` and `senior.ts#10`, where `Skills` repeated a word
+of the category and became `Programming Knowledge`. `'vibe-coding'` is in
+`UNDER_CONVERSION`. Domain 636 and server 331 passing. The citation dry run
+reports 40 questions cited, unchanged, and the entry diff reads 0 added,
+0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 2 | 2 | 2 | 1 | 7 |
+| Whole-App Generation | **0** | 3 | 3 | 5 | 11 |
+| Checking Unread Code | 3 | 1 | 1 | 2 | 7 |
+| Iteration & Repair | 2 | 3 | 2 | **0** | 7 |
+| Prototype to Production | 3 | 1 | 2 | 2 | 8 |
+
+**Two empty cells of 20, a per-category floor of 7, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Builders & Skills 5, Whole-App
+Generation 7, Checking Unread Code 5, Iteration & Repair 6, Prototype to
+Production 6. Each line needs 16, so the ledger is short by 51. The hand
+count of keyable rows agrees.
+
+**`answer-length-stats.mjs`:** 0 of 10 flagged in each tier file.
+
 **Discovered by:** planning E36 on 2026-11-01.
 
 Draw the category lines for `domain/src/vibe_coding_questions/`, declare them, retag all forty
@@ -25794,7 +25893,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
 | QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | No        |
 | QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |

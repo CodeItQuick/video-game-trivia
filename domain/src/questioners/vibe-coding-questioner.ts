@@ -3,8 +3,11 @@ import juniorQuestions from '../vibe_coding_questions/junior.js';
 import midQuestions from '../vibe_coding_questions/mid.js';
 import seniorQuestions from '../vibe_coding_questions/senior.js';
 import staffQuestions from '../vibe_coding_questions/staff.js';
+import { VIBE_CODING_CATEGORIES } from '../vibe_coding_questions/vibe-coding-categories.js';
 
 export class VibeCodingQuestioner extends TieredQuestioner {
+    readonly categories: readonly string[] = VIBE_CODING_CATEGORIES;
+
     constructor() {
         super(juniorQuestions, midQuestions, seniorQuestions, staffQuestions, {
             easy:    'The category is Vibe Coding (Junior Vibe Coder)',

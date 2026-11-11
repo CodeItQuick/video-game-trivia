@@ -7,7 +7,7 @@ const midQuestions = [
         c: 'About 60 percent',
         e: 'About 10 percent',
         mmr: 200,
-        tags: ['App Generation', 'End-to-End Success'],
+        tags: ['Whole-App Generation', 'End-to-End Success'],
         explanation: 'The best model reached 61.8 percent on the held-out test split. Other 2026 benchmarks agree: ' +
             'the leading model built a fully correct app first time in under half of tasks, and project-level ' +
             'acceptance ran from about 27 to 55 percent. Building a whole working app from a description is still ' +
@@ -21,7 +21,7 @@ const midQuestions = [
         c: 'Most degraded',
         e: 'All failed',
         mmr: 200,
-        tags: ['App Generation', 'Compounding Errors'],
+        tags: ['Whole-App Generation', 'Compounding Errors'],
         explanation: 'Seven of nine models got worse when they extended their own code, and complete failures rose ' +
             'sharply. Extending a stable reference codebase was easier than building from zero. A vibe-coded app ' +
             'that grows by prompt after prompt is building on the weakest foundation the benchmark tested.'
@@ -34,7 +34,7 @@ const midQuestions = [
         c: 'Self-run tests',
         e: 'Bigger context',
         mmr: 200,
-        tags: ['Verification', 'Self-Testing'],
+        tags: ['Whole-App Generation', 'Self-Testing'],
         explanation: 'Whether the model tested its own work during generation correlated with end-to-end accuracy at ' +
             'r = 0.72. The link is correlational, but a separate benchmark also points to self-verification through ' +
             'generated tests as the key direction. A builder who cannot read code still controls whether testing ' +
@@ -48,7 +48,7 @@ const midQuestions = [
         c: 'Frequent, small',
         e: 'Stayed the same',
         mmr: 200,
-        tags: ['When to Read Code', 'Manual Editing'],
+        tags: ['Iteration & Repair', 'Manual Editing'],
         explanation: 'Students prompted for a first solution, then edited more often as complexity rose. Most edits ' +
             'were short last-mile repairs, many touching a single line. Deciding when to switch from prompting to ' +
             'editing is itself part of the skill.'
@@ -61,7 +61,7 @@ const midQuestions = [
         c: 'Missed critical flaws',
         e: 'Flagged everything',
         mmr: 200,
-        tags: ['Verification', 'Non-Programmers'],
+        tags: ['Checking Unread Code', 'Non-Programmers'],
         explanation: 'They often missed flaws serious enough to change a decision, many of which needed no technical ' +
             'knowledge to spot. Beginners judging generated code show the same gap. A warning that the AI makes ' +
             'mistakes does not give someone the means to find them.'
@@ -74,7 +74,7 @@ const midQuestions = [
         c: 'Broken backends',
         e: 'Unused features',
         mmr: 200,
-        tags: ['Prototype vs Production', 'App Builders'],
+        tags: ['Prototype to Production', 'App Builders'],
         explanation: 'Visually polished front ends often sat on absent or broken backend infrastructure, no platform ' +
             'scored above 60 percent on engineering quality, and concurrency handling fell as low as 6 percent. A ' +
             'demo that looks finished is a poor guide to whether it is ready to ship.'
@@ -87,7 +87,7 @@ const midQuestions = [
         c: 'Human-led hybrid',
         e: 'AI does everything',
         mmr: 200,
-        tags: ['Builders', 'Human Guidance'],
+        tags: ['Builders & Skills', 'Human Guidance'],
         explanation: 'People gave uniquely effective high-level instructions, while AI-provided instructions often led ' +
             'to performance collapse. Hybrid groups did best when humans led with the instructions and the AI ' +
             'handled evaluation. Direction is the part of vibe coding that the human is best placed to keep.'
@@ -100,7 +100,7 @@ const midQuestions = [
         c: 'Rarely faster',
         e: 'Twice as fast',
         mmr: 200,
-        tags: ['When to Read Code', 'Error Explanations'],
+        tags: ['Iteration & Repair', 'Error Explanations'],
         explanation: 'GPT-4 explanations beat the plain compiler message in only 1 of 6 tasks, measured by time to fix. ' +
             'A later study found rewritten messages rated clearer and less demanding without any significant gain ' +
             'in objective debugging. An explanation that feels better does not make the reader a faster fixer.'
@@ -113,7 +113,7 @@ const midQuestions = [
         c: 'Ability to verify',
         e: 'Nothing at all',
         mmr: 200,
-        tags: ['Builders', 'Experience'],
+        tags: ['Builders & Skills', 'Experience'],
         explanation: 'All three groups saw both the strengths and the limits of vibe-coded software in much the same ' +
             'way. What differed was the capacity to evaluate, debug and verify it, which tracked experience. The ' +
             'authors call it a perception-action gap: awareness of risk is shared, the means to act on it is not.'
@@ -126,7 +126,7 @@ const midQuestions = [
         c: 'Iterative loop',
         e: 'Pair programming',
         mmr: 200,
-        tags: ['Builders', 'Workflow'],
+        tags: ['Iteration & Repair', 'Workflow'],
         explanation: 'Vibe coding is often framed as a single prompt that produces an app. The evidence describes a ' +
             'loop of generation, evaluation and revision instead, and recorded sessions show builders cycling ' +
             'between prompting, running the app and repairing it.'

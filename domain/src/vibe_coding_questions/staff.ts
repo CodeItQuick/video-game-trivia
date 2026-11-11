@@ -7,7 +7,7 @@ const staffQuestions = [
         c: 'Under 50 percent',
         e: 'Under 5 percent',
         mmr: 400,
-        tags: ['App Generation', 'End-to-End Success'],
+        tags: ['Whole-App Generation', 'End-to-End Success'],
         explanation: 'Opus 4.6 and GPT-5.2 led with 46 and 42 percent, and no open-weight model passed 12 percent. Three ' +
             'other 2026 benchmarks put whole-app and whole-project success between about 27 and 62 percent. ' +
             'Reliable zero-to-one building is not yet what any model delivers.'
@@ -20,7 +20,7 @@ const staffQuestions = [
         c: 'Varied widely',
         e: 'Agreed when strict',
         mmr: 400,
-        tags: ['Verification', 'Evaluation'],
+        tags: ['Checking Unread Code', 'Evaluation'],
         explanation: 'Pairwise step-level agreement ran from 31.8 to 93.6 percent, so the choice of evaluator changed ' +
             'the result. A second benchmark built an evaluator that reached 99 percent agreement with human experts. ' +
             'Whether an app counts as working depends on who, or what, checks it.'
@@ -33,7 +33,7 @@ const staffQuestions = [
         c: 'System design',
         e: 'User interface',
         mmr: 400,
-        tags: ['App Generation', 'Failure Modes'],
+        tags: ['Whole-App Generation', 'Failure Modes'],
         explanation: 'Agents handled basic functionality and data structures but struggled with complex system ' +
             'design, time complexity and resource management, for 27.38 percent acceptance overall. A separate ' +
             'study found data-layer defects the leading cause of failure in generated backends.'
@@ -46,7 +46,7 @@ const staffQuestions = [
         c: 'r = 0.72',
         e: 'r = -0.40',
         mmr: 400,
-        tags: ['Verification', 'Self-Testing'],
+        tags: ['Whole-App Generation', 'Self-Testing'],
         explanation: 'The Pearson correlation was 0.72, a strong link between testing during generation and a working ' +
             'app. It is correlational, so it does not prove that adding tests causes success, but it names the ' +
             'behavior to look for when choosing how to build without reading code.'
@@ -59,7 +59,7 @@ const staffQuestions = [
         c: 'Under 60 percent',
         e: 'Under 10 percent',
         mmr: 400,
-        tags: ['Prototype vs Production', 'App Builders'],
+        tags: ['Prototype to Production', 'App Builders'],
         explanation: 'No platform scored above 60 percent on engineering quality, concurrency handling fell to 6 percent, ' +
             'and the human effort needed after generation varied widely. The authors call the results descriptive ' +
             'of their sample, but the production-readiness cliff was common to all six.'
@@ -72,7 +72,7 @@ const staffQuestions = [
         c: 'Compounded errors',
         e: 'Instant collapse',
         mmr: 400,
-        tags: ['App Generation', 'Compounding Errors'],
+        tags: ['Whole-App Generation', 'Compounding Errors'],
         explanation: 'When models extended their own generated code, seven of nine got worse and complete failures rose ' +
             'sharply. The same models did better on a stable reference codebase. A long-lived app built only by ' +
             'prompting compounds its own unreviewed defects.'
@@ -85,7 +85,7 @@ const staffQuestions = [
         c: 'Helped only partly',
         e: 'Had no effect',
         mmr: 400,
-        tags: ['Verification', 'Non-Programmers'],
+        tags: ['Checking Unread Code', 'Non-Programmers'],
         explanation: 'The reformatting had a positive effect, but participants still struggled to reason through the ' +
             'steps and alternatives. The authors conclude that business professionals cannot reliably verify ' +
             'AI-generated analyses on their own. Presentation narrows the gap; it does not close it.'
@@ -98,7 +98,7 @@ const staffQuestions = [
         c: 'Safety-critical production',
         e: 'Hackathon demos',
         mmr: 400,
-        tags: ['Prototype vs Production', 'Fit for Purpose'],
+        tags: ['Prototype to Production', 'Fit for Purpose'],
         explanation: 'Evidence is strongest for prototyping and user-interface work and weakest for production, ' +
             'data-intensive and safety-critical use, and maintainability evidence remains limited. A policy that ' +
             'allows vibe coding for production is running ahead of what has been measured.'
@@ -111,7 +111,7 @@ const staffQuestions = [
         c: 'Performance collapsed',
         e: 'Faster, same quality',
         mmr: 400,
-        tags: ['Builders', 'Human Guidance'],
+        tags: ['Builders & Skills', 'Human Guidance'],
         explanation: 'AI-provided instructions often resulted in performance collapse across 20 experiments with 737 ' +
             'participants. The best hybrids kept humans on instructions and gave the AI the evaluation. Handing the ' +
             'direction of a build to the model gives up the part people do best.'
@@ -124,7 +124,7 @@ const staffQuestions = [
         c: 'Convention-heavy ones',
         e: 'Newest frameworks',
         mmr: 400,
-        tags: ['App Generation', 'Structural Constraints'],
+        tags: ['Whole-App Generation', 'Structural Constraints'],
         explanation: 'Mid-tier models succeeded in minimal, explicit frameworks and did substantially worse in ' +
             'convention-heavy ones such as FastAPI and Django. Hidden conventions are structure the builder never ' +
             'sees, which is exactly what goes unchecked when nobody reads the code.'
