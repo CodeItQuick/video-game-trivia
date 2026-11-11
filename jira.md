@@ -22752,8 +22752,25 @@ the measured rate. QUIZ-288 is the template.
 ---
 
 ### QUIZ-467 · Map the Vibe Coding ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-464, QUIZ-466, QUIZ-651
+
+**Shipped:** 2026-11-11 as pass 8. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore or on
+a contested row, so nothing was rewritten and no index moved. The mapping read
+found two more rows that other ledgers own, and retired them in place: `-48`
+repeats `agentic_coding-48` and `-97`, and `-91` repeats `llm_fundamentals-10`.
+With the five retired in QUIZ-465, seven rows are retired. **84 claims are
+keyable** (1 `strong`, 83 `moderate`), 12 folklore and 1 contested. **55
+keyable claims are uncovered** and listed by line in `## Open gaps`, which is
+what the rounds draw from: Builders & Skills 12, Whole-App Generation 12,
+Checking Unread Code 11, Iteration & Repair 10, Prototype to Production 10.
+Keyable by line: Builders & Skills 17, Whole-App Generation 19, Checking
+Unread Code 16, Iteration & Repair 16, Prototype to Production 16. Three lines
+sit at the gate, so their 80 questions put every claim at the ceiling of
+five. The validator names each uncovered claim as a warning and passes.
+`validate-citation-wiring.mjs` passes, and the entry diff reads **0 added,
+0 changed, 0 removed**.
 **Discovered by:** planning E36 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -26071,7 +26088,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth                   | P1 | No        |
+| QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth                   | P1 | Yes       |
 | QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |

@@ -2,8 +2,8 @@
 
 - **Area:** `vibe_coding`
 - **Banks:** `domain/src/vibe_coding_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 7
+- **Maturity:** L4
+- **Passes:** 8
 - **Last researched:** 2026-11-11
 
 This area was opened on 2026-11-01 by QUIZ-327, for the Vibe Coding branch of
@@ -98,7 +98,7 @@ platform is. The ledger holds what happens when someone builds this way.
 | vibe_coding-45 | Novices given an AI assistant often hand it the whole task and rarely verify the solution it returns | moderate | 15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students | [42][6] | — |
 | vibe_coding-46 | Developers in real IDE chat sessions delegate diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves | moderate | 11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories, 2025 to 2026, with a 2025 grey literature review of checks delegated back to the AI | [47][3] | — |
 | vibe_coding-47 | Students building a frontend through an LLM alone were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge | moderate | One 2025 study of students restricted to LLM-written code on a frontend framework. Models not compared. One study only | [36] | — |
-| vibe_coding-48 | Steering a coding agent is mostly correction: users pushed back on agent output in half of all turns, and over 90 percent of visible resolutions of a misalignment needed an explicit user correction | moderate | Two 2026 studies of real sessions: about 18,000 open-source sessions, mostly Claude Code, and 20,574 IDE and CLI sessions from 1,639 repositories | [46][48] | — |
+| vibe_coding-48 | Steering a coding agent is mostly correction: users pushed back on agent output in half of all turns, and over 90 percent of visible resolutions of a misalignment needed an explicit user correction | retired | Retired on 2026-11-11 by QUIZ-467 as a duplicate of `agentic_coding-48` and `-97`, which own the developer's correction of a coding agent under ADR 0003. Kept so that the ID is never reused | [46][48] | — |
 | vibe_coding-49 | In 2026 agent workloads the long waits sit at the user: agent turns complete quickly, and the gaps between turns are user idle periods of minutes | moderate | Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026. Bounds `-07`, which measured waiting for the model in 2025 streamed chat sessions | [49][50] | — |
 | vibe_coding-50 | Builders who let the AI write freely produce code that works as well as scaffolded builders' code, but most of them cannot maintain it without the AI: 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate | moderate | A 2026 between-subjects experiment with 78 AI-native learners, Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study finding non-technical users blocked at maintenance. Short tasks, not months of upkeep | [33][17] | — |
 | vibe_coding-51 | Product teams use vibe coding for early front-end prototypes and rarely for production: integration with backends, APIs and deployment pipelines is the main bottleneck after the minimum viable product | moderate | Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users. Tools of 2025, models not named | [44][17] | — |
@@ -141,7 +141,7 @@ platform is. The ledger holds what happens when someone builds this way.
 | vibe_coding-88 | When a generated program is wrong, novices add detail to the request instead of starting over or reading the code: beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests | moderate | 120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026. `-61` holds the choice between editing and re-prompting by bug source | [19][108] | — |
 | vibe_coding-89 | Novices given a task that the AI cannot solve outright fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault | moderate | 37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging, and 2025 engineering students who could not find and fix bugs in generated MATLAB code. The learning outcomes of these studies belong to `ai_workflow` | [109][110][111] | — |
 | vibe_coding-90 | On small, well-specified exercises, a person who rewords the request or gives feedback recovers most first-attempt failures: Copilot solved about half of 166 CS1 problems first time and 60 percent of the rest after natural-language changes, and ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts | moderate | Codex-based Copilot in 2022 and ChatGPT in 2023, with the researchers, not novices, writing the feedback. Bounds the folklore `-26`: the gain holds for small exercises, not for whole apps or complex web tasks (`-25`) | [112][113] | — |
-| vibe_coding-91 | Because generation is random, a single run cannot tell a builder whether a change to the prompt helped: sampling variation could make a student prompt look more or less effective than it was, and builders describe repair as rolling the dice | moderate | StudentEval, 1,749 prompts from 80 students run on five code models in 2023, the 2024 controlled study of 120 beginning coders, and a 2025 grounded-theory study of live-streamed sessions | [114][19][1] | — |
+| vibe_coding-91 | Because generation is random, a single run cannot tell a builder whether a change to the prompt helped: sampling variation could make a student prompt look more or less effective than it was, and builders describe repair as rolling the dice | retired | Retired on 2026-11-11 by QUIZ-467 as a duplicate of `llm_fundamentals-10`, which owns run-to-run variation of generated code under ADR 0003. Kept so that the ID is never reused | [114][19][1] | — |
 | vibe_coding-92 | Most prompting in a vibe coding session is repair, not new features: 61 percent of students' prompts on Replit were debugging requests, and in IDE chat sessions modification and debugging persisted across consecutive turns once the opening turns had framed the task | moderate | 19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. Models not named | [6][47] | — |
 | vibe_coding-93 | Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers: they struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues | moderate | A 2025 task study of developers with visual impairments using an AI coding assistant, a two-week 2025 study of 16 screen reader programmers with GitHub Copilot, and 39 interviews with blind and low-vision software professionals in 2025 | [115][116][117] | — |
 | vibe_coding-94 | In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI: hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments | moderate | A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026, where the technically stronger teams used AI for technical support. Models mostly not named. Teams, not solo builders | [118][119][120] | — |
@@ -166,6 +166,7 @@ platform is. The ledger holds what happens when someone builds this way.
 | 5 | 2026-11-11 | L3 | 20 | QUIZ-465. Aimed at Builders & Skills, Checking Unread Code and Prototype to Production: 14 moderate claims (`-68` to `-81`), no folklore, no regrade. 0.70 keyable claims a query |
 | 6 | 2026-11-11 | L3 | 21 | QUIZ-466. Aimed at Iteration & Repair and Builders & Skills: 14 moderate claims (`-82` to `-95`), no folklore, no regrade. Each line reaches 18 keyable claims by hand count. 0.67 keyable claims a query |
 | 7 | 2026-11-11 | L3 | 29 | QUIZ-651. Aimed at Whole-App Generation, Checking Unread Code and Prototype to Production: 8 moderate claims (`-96` to `-103`), no folklore, no regrade. By hand count, Whole-App Generation reaches 18, Checking Unread Code 16 and Prototype to Production 16. 0.28 keyable claims a query |
+| 8 | 2026-11-11 | L4 | 0 | QUIZ-467. Mapping pass: 40 of 40 questions key a strong or moderate claim, 55 keyable claims uncovered. `-48` and `-91` retired as duplicates of `agentic_coding` and `llm_fundamentals` rows |
 
 Both passes ran in one session on the day QUIZ-327 was filed, because the ticket
 names L2 as its target. Pass 2 aimed at practitioner belief: the misconception
@@ -300,6 +301,32 @@ Verbatim, so a later pass can target what these did not reach.
 - `users detect errors in LLM-generated charts and visualizations: user study of whether people notice incorrect data mappings or misleading charts produced by natural language to visualization tools`
 
 ## Open gaps
+
+**L4 is reached (pass 8).** Every one of the forty questions keys a `strong` or
+`moderate` claim, and none keys a row graded below `moderate`. `-32`, the one
+contested row, keys no question. **84 claims are keyable** (1 `strong`, 83
+`moderate`) after `-48` and `-91` were retired: `-48` repeats
+`agentic_coding-48` and `-97`, and `-91` repeats `llm_fundamentals-10`.
+**55 keyable claims are uncovered**, listed by line below, and they are what
+the authoring rounds draw from:
+
+- **Builders & Skills**, 12: `-38`, `-39`, `-40`, `-68`, `-69`, `-70`, `-84`, `-85`, `-87`, `-93`, `-94`, `-95`
+- **Whole-App Generation**, 12: `-41`, `-42`, `-43`, `-44`, `-62`, `-63`, `-65`, `-81`, `-96`, `-97`, `-98`, `-99`
+- **Checking Unread Code**, 11: `-45`, `-46`, `-53`, `-71`, `-72`, `-73`, `-74`, `-75`, `-76`, `-100`, `-101`
+- **Iteration & Repair**, 10: `-47`, `-49`, `-61`, `-82`, `-83`, `-86`, `-88`, `-89`, `-90`, `-92`
+- **Prototype to Production**, 10: `-50`, `-51`, `-52`, `-67`, `-77`, `-78`, `-79`, `-80`, `-102`, `-103`
+
+**The covered claims by line.** Builders & Skills: `-01` to `-04`, `-29`.
+Whole-App Generation: `-13` to `-18`, `-37`. Checking Unread Code: `-06`,
+`-19`, `-21`, `-22`, `-36`. Iteration & Repair: `-07`, `-23` to `-25`, `-27`,
+`-33`. Prototype to Production: `-08` to `-10`, `-12`, `-31`, `-35`.
+
+**Keyable claims by line after the mapping:** Builders & Skills 17,
+Whole-App Generation 19, Checking Unread Code 16, Iteration & Repair 16,
+Prototype to Production 16. Three lines sit at the gate of 16, so at 80
+questions a line they reach the ceiling of five a claim. The last research
+pass ran at 0.28 keyable claims a query, so a further pass on those three
+lines needs new sources, not more queries of the same shape.
 
 **Five rows were retired on 2026-11-11 under ADR 0003.** `-55`, `-57`, `-58`
 and `-60` measure model self-verification and self-repair, which
