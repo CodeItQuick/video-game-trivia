@@ -118,3 +118,19 @@ export const getPerformanceChipClass = (percentage: number): string => {
   if (percentage >= 40) return 'bg-[rgba(246,173,85,0.2)] text-[#f6ad55]';
   return 'bg-[rgba(252,129,129,0.2)] text-[#fc8181]';
 };
+
+/**
+ * The difficulty of a question, in plain words. QUIZ-627: the panels named each
+ * tier after a rank, and a player read "Junior Developer 2/5" as their own rank.
+ * Rank names stay on the result card and the track. A tier the server adds
+ * later is shown by its key.
+ */
+export const difficultyLabel = (difficulty: string): string => {
+  const labels: Record<string, string> = {
+    easy: '🟢 Easy',
+    medium: '🟡 Medium',
+    hard: '🟠 Hard',
+    extreme: '🔴 Expert',
+  };
+  return labels[difficulty] ?? difficulty;
+};

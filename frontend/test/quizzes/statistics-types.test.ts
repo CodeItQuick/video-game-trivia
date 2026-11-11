@@ -3,7 +3,28 @@ import {
   getPerformanceClass,
   getPerformanceChipClass,
   getPerformanceFillClass,
+  difficultyLabel,
 } from '../../src/quizzes/statistics-types';
+
+// QUIZ-627: a tier is named as a difficulty, never as a rank.
+const tierNames = [
+  { difficulty: 'easy', label: '🟢 Easy' },
+  { difficulty: 'medium', label: '🟡 Medium' },
+  { difficulty: 'hard', label: '🟠 Hard' },
+  { difficulty: 'extreme', label: '🔴 Expert' },
+];
+
+describe('difficultyLabel', () => {
+  for (const tier of tierNames) {
+    it(`names the ${tier.difficulty} tier ${tier.label}`, () => {
+      expect(difficultyLabel(tier.difficulty)).toBe(tier.label);
+    });
+  }
+
+  it('names a tier it does not know by its key', () => {
+    expect(difficultyLabel('legendary')).toBe('legendary');
+  });
+});
 
 // The three helpers share one band ladder: 80, 60 and 40 are the boundaries,
 // and each band is inclusive of its lower bound. Each row is the lowest

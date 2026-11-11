@@ -1,20 +1,13 @@
 <script setup lang="ts">
 import type { StatisticsData } from '../statistics-types';
-import { getPerformanceFillClass, getPerformanceChipClass } from '../statistics-types';
+import { getPerformanceFillClass, getPerformanceChipClass, difficultyLabel } from '../statistics-types';
 
 defineProps<{
   stats: StatisticsData;
 }>();
 
-const getDifficultyLabel = (difficulty: string): string => {
-  const labels: { [key: string]: string } = {
-    easy: '🟢 Junior Eval Engineer',
-    medium: '🟡 Mid-level Eval Engineer',
-    hard: '🟠 Senior Eval Engineer',
-    extreme: '🔴 Staff Eval Engineer',
-  };
-  return labels[difficulty] ?? difficulty;
-};
+// QUIZ-627: the tiers read as difficulty, not as a rank.
+const getDifficultyLabel = difficultyLabel;
 </script>
 
 <template>
