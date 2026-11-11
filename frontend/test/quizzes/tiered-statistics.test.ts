@@ -1,14 +1,20 @@
 import { describe, it, expect } from 'vitest';
 import {
   tieredStatistics,
-  DIFFICULTIES,
   mountStatistics,
   unknownDifficultyBreakdown,
 } from '../support/quiz-statistics';
 
-// The nine tiered statistics panels share one template and differ only in what
-// they call each difficulty tier. The spec is parameterised over the catalog so
-// each quiz gets its own named tests.
+// The tiered statistics panels share one template. The spec is parameterised
+// over the catalog so each quiz gets its own named tests.
+
+// QUIZ-627: each tier is named as a difficulty, never as a rank.
+const tierNames = [
+  ['easy', '🟢 Easy'],
+  ['medium', '🟡 Medium'],
+  ['hard', '🟠 Hard'],
+  ['extreme', '🔴 Expert'],
+];
 
 for (const quiz of tieredStatistics) {
   describe(`${quiz.id} statistics`, () => {
@@ -43,9 +49,9 @@ for (const quiz of tieredStatistics) {
       expect(wrapper.find('#mmr-value-positive').exists()).toBe(true);
     });
 
-    for (const difficulty of DIFFICULTIES) {
-      it(`calls the ${difficulty} tier ${quiz.labels[difficulty]}`, () => {
-        expect(mountStatistics(quiz.component).text()).toContain(quiz.labels[difficulty]);
+    for (const [difficulty, name] of tierNames) {
+      it(`calls the ${difficulty} tier ${name}`, () => {
+        expect(mountStatistics(quiz.component).text()).toContain(name);
       });
     }
 

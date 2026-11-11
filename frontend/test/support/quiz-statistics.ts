@@ -11,101 +11,47 @@ import SecurityStatistics from '../../src/quizzes/security/Statistics.vue';
 import SoftwareTestingStatistics from '../../src/quizzes/software-testing/Statistics.vue';
 import SystemDesignStatistics from '../../src/quizzes/system-design/Statistics.vue';
 
-/** The four tiers a question can be drawn from, in the order they are shown. */
-export const DIFFICULTIES = ['easy', 'medium', 'hard', 'extreme'] as const;
-
-export type Difficulty = (typeof DIFFICULTIES)[number];
-
 /**
  * A statistics panel that breaks a sitting down by difficulty. The eight share
- * one template and differ only in what they call each tier.
+ * one template and, since QUIZ-627, one name for each tier.
  */
 export interface TieredStatistics {
   id: string;
   component: Component;
-  labels: Record<Difficulty, string>;
 }
 
 export const tieredStatistics: TieredStatistics[] = [
   {
     id: 'agile',
     component: AgileStatistics,
-    labels: {
-      easy: '\u{1F7E2} Team Member',
-      medium: '\u{1F7E1} Scrum Master',
-      hard: '\u{1F7E0} Agile Coach',
-      extreme: '\u{1F534} Enterprise Coach',
-    },
   },
   {
     id: 'code-quality',
     component: CodeQualityStatistics,
-    labels: {
-      easy: '\u{1F7E2} Code Reviewer',
-      medium: '\u{1F7E1} Clean Coder',
-      hard: '\u{1F7E0} Software Craftsperson',
-      extreme: '\u{1F534} Principal Engineer',
-    },
   },
   {
     id: 'developer',
     component: DeveloperStatistics,
-    labels: {
-      easy: '\u{1F7E2} Junior Developer',
-      medium: '\u{1F7E1} Mid-Level Developer',
-      hard: '\u{1F7E0} Senior Developer',
-      extreme: '\u{1F534} Staff Developer',
-    },
   },
   {
     id: 'devops',
     component: DevopsStatistics,
-    labels: {
-      easy: '\u{1F7E2} Rookie',
-      medium: '\u{1F7E1} SRE',
-      hard: '\u{1F7E0} Platform Engineer',
-      extreme: '\u{1F534} Staff Platform Engineer',
-    },
   },
   {
     id: 'frontend-specialisation',
     component: FrontendStatistics,
-    labels: {
-      easy: '\u{1F7E2} UI Developer',
-      medium: '\u{1F7E1} Frontend Developer',
-      hard: '\u{1F7E0} Senior Frontend Engineer',
-      extreme: '\u{1F534} Principal Frontend Engineer',
-    },
   },
   {
     id: 'security',
     component: SecurityStatistics,
-    labels: {
-      easy: '\u{1F7E2} Security Analyst',
-      medium: '\u{1F7E1} Penetration Tester',
-      hard: '\u{1F7E0} Security Engineer',
-      extreme: '\u{1F534} CISO',
-    },
   },
   {
     id: 'software-testing',
     component: SoftwareTestingStatistics,
-    labels: {
-      easy: '\u{1F7E2} Junior Tester',
-      medium: '\u{1F7E1} QA Engineer',
-      hard: '\u{1F7E0} Senior Tester',
-      extreme: '\u{1F534} Staff Tester',
-    },
   },
   {
     id: 'system-design',
     component: SystemDesignStatistics,
-    labels: {
-      easy: '\u{1F7E2} Architect',
-      medium: '\u{1F7E1} Principal',
-      hard: '\u{1F7E0} Staff',
-      extreme: '\u{1F534} Distinguished',
-    },
   },
 ];
 

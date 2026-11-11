@@ -267,19 +267,25 @@ describe('Statistics – developer difficulty breakdown', () => {
     expect(wrapper.text()).not.toContain('Performance by Difficulty');
   });
 
-  it('maps "easy" to the Junior Developer label', async () => {
+  // QUIZ-627: the tiers are difficulties, so no rank name reaches this panel.
+  it('maps "easy" to the Easy label', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Junior Developer');
+    expect(wrapper.text()).toContain('🟢 Easy');
   });
 
-  it('maps "medium" to the Mid-Level Developer label', async () => {
+  it('maps "medium" to the Medium label', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Mid-Level Developer');
+    expect(wrapper.text()).toContain('🟡 Medium');
   });
 
-  it('maps "hard" to the Senior Developer label', async () => {
+  it('maps "hard" to the Hard label', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Senior Developer');
+    expect(wrapper.text()).toContain('🟠 Hard');
+  });
+
+  it('shows no rank name in the difficulty breakdown', async () => {
+    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
+    expect(wrapper.text()).not.toContain('Junior Developer');
   });
 
   it('shows the score for each difficulty', async () => {
