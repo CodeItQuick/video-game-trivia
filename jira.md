@@ -21430,8 +21430,16 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-424 · Hold the Responsible AI tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-423
+
+**Shipped:** 2026-11-11. `domain/tests/ai-governance-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+authored category, a floor of 8 and the tiers within a tenth. Bias & Fairness
+held no question after the retag, so a named `NOT_YET_AUTHORED` list exempts
+it from the floor and from the empty-category check until QUIZ-430 empties
+the list. No-empty-cell is left for QUIZ-430. Domain 642 passing.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 `domain/tests/ai-governance-bank.test.ts`, modelled on
@@ -25861,7 +25869,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
-| QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | No        |
 | QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | No        |
