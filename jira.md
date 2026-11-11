@@ -22853,8 +22853,15 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-469 · Offer the Vibe Coding topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-468
+
+**Shipped:** 2026-11-11. `vibe-coding-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 21 or more and no empty cell.
+Server 331 and frontend 959 passing, and `vue-tsc -b` is clean. No component
+work: the picker is one component since QUIZ-162. The rebuilt `server/public`
+bundle is not part of this commit.
 **Discovered by:** planning E36 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -26134,7 +26141,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth                   | P1 | Yes       |
 | QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |

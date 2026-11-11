@@ -13,6 +13,7 @@ export const vibeCodingQuizDefinition: QuizDefinition = {
   questionerType: 'vibe-coding',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: vibeCodingGameOver,
   statisticsComponent: vibeCodingStatistics,
 };
