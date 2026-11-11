@@ -20514,6 +20514,11 @@ These rows grade the same findings, against ADR 0003:
 - `llm_fundamentals-114` against `llm_apis-33`
 - `agentic_coding-26` against `llm_apis-01` and `-02`
 - `ai_code_review-10` against `llm_fundamentals-32`
+- `agent_specs-105` to `-108`, security guidance written into the task
+  specification, against `agentic_coding-98`, security reminders during a run,
+  and the base vulnerability rate that the `security` ledger grades. E37 drew
+  the seam by hand on 2026-11-11: `agent_specs` keeps what the specification
+  says, and the others keep run actions and base rates
 
 No new question keys the duplicate rows. **The cost:** two banks can cite
 different grades for one finding after a regrade, and claim counts count it twice.
