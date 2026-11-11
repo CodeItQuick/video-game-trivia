@@ -21579,8 +21579,29 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-428 · Take the remaining Responsible AI categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-427
+
+**Shipped:** 2026-11-11 as pass 6. Four queries, 22 new sources, **11
+keyable claims and 1 folklore row** (`-118` to `-129`). Every line was already
+at the gate after QUIZ-427, so this pass bought headroom: a claim keys at most
+five questions, and the two lines with the most questions to carry were
+deepened. Disclosure & Detection went from 18 to 25 on open-source AI
+contribution policies, repositories with no AI guideline, the effect of
+adopting one, agent commits that bot accounts miss, agent fingerprints in pull
+request text, reviewers who weigh accountability rather than authorship, and
+students who see no need to declare. The folklore row `-125` is the belief that
+bot accounts or co-author trailers count a project's AI code. Privacy & Data
+Use went from 19 to 23 on memorized credentials, leak rates that depend on the
+type of value, undisclosed collection by third-party LLM apps, and agents that
+leak in a quarter of tasks while answering privacy questions correctly.
+Enterprise data handling and developer telemetry returned nothing gradable.
+No other ledger was edited. **Keyable claims 106, every line at 19 or more by
+hand count:** Licensing & Provenance 19, Privacy & Data Use 23, Disclosure &
+Detection 25, Policy & Regulation 19, Bias & Fairness 20. `claim-budget.mjs`
+still reports the referenced claims only, as QUIZ-288 recorded for E23.
+Folklore 19, contested 3. Rate 2.8 keyable claims a query.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -25947,7 +25968,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | Yes       |
 | QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | Yes       |
-| QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | No        |
 | QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
