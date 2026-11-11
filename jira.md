@@ -21614,8 +21614,21 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-429 · Map the Responsible AI ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-426, QUIZ-428
+
+**Shipped:** 2026-11-11 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **76 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from:
+Licensing & Provenance 10, Privacy & Data Use 15, Disclosure & Detection 19,
+Policy & Regulation 12, Bias & Fairness 20. The validator names each uncovered
+claim as a warning and passes. `validate-citation-wiring.mjs` passes, and the
+entry diff reads **0 added, 0 changed, 0 removed**, because the research
+passes extended no keyed row. `-09` duplicates `llm_fundamentals-104` and takes
+no new question. `-113` to `-117` grade text detectors, so no question about
+code keys them.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -25969,7 +25982,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
-| QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | No        |
+| QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | Yes       |
 | QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
 | QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |

@@ -2,8 +2,8 @@
 
 - **Area:** `ai_governance`
 - **Banks:** `domain/src/ai_governance_questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 6
+- **Maturity:** L4
+- **Passes:** 7
 - **Last researched:** 2026-11-11
 
 This area was opened on 2026-10-31 by QUIZ-321, for the Responsible AI branch of
@@ -185,6 +185,7 @@ it on the count, so no new question keys `-09`.
 | 4 | 2026-11-11 | L3 | 8 | 22 claims, 17 keyable and 5 folklore, aimed at practitioner belief |
 | 5 | 2026-11-11 | L3 | 10 | 40 claims, 32 keyable, 5 folklore and 3 contested, aimed at the thinnest lines |
 | 6 | 2026-11-11 | L3 | 4 | 12 claims, 11 keyable and 1 folklore, headroom for two lines |
+| 7 | 2026-11-11 | L4 | 0 | mapping pass, 76 uncovered keyable claims listed by line |
 
 Both passes ran in one session because QUIZ-321 targets L2. Pass 1 enumerated
 what the three ticket subjects measure. Pass 2 aimed at practitioner belief:
@@ -273,28 +274,55 @@ That subject belongs to `security`, so no claim here rests on it.
 
 ## Open gaps
 
-**The AI Act evidence is thin and qualitative.** `-32` is the only quantified
-claim, and it is an uncontrolled pilot. `-33` rests on four small interview
-studies. The Act's high-risk obligations apply from August 2026, so practice
-evidence will grow fast. The next pass must look for enforcement outcomes and
-for measured compliance cost, not readiness surveys.
+**L4 is reached (pass 7).** Every one of the forty questions keys a `strong` or
+`moderate` claim, and none keys a row graded below `moderate`, so no question
+was rewritten and no index moved. **76 keyable claims are uncovered**, and they
+are what the E33 rounds draw from:
 
-**Folklore with indirect belief evidence.** `-11` and `-31` are contradicted
-firmly, but no returned source quotes developers stating the belief. `-13` and
-`-20` have direct belief evidence. The next pass must query the belief itself:
-"developers believe AI generated code is original", "educators trust AI
-detectors".
+- **Licensing & Provenance**, 10: `-38` to `-45`, `-74`, `-75`
+- **Privacy & Data Use**, 15: `-47` to `-54`, `-70` to `-72`, `-126` to `-129`
+- **Disclosure & Detection**, 19: `-103`, `-105` to `-111`, `-113` to `-115`,
+  `-117` to `-124`
+- **Policy & Regulation**, 12: `-56` to `-67`
+- **Bias & Fairness**, 20: `-78`, `-79`, `-81`, `-83`, `-84`, `-86` to `-94`,
+  `-96` to `-100`, `-102`
 
-**Copyright ownership of generated code is unreached.** Who owns AI output is a
-legal question this ledger cannot grade. What practitioners do about it, for
-example indemnity clauses and code-referencing filters, was not searched.
+**The covered claims by line at pass 7.** Licensing & Provenance: `-01` to
+`-08`, `-10`. Privacy & Data Use: `-09`, `-12`, `-14` to `-19`, `-21`.
+Disclosure & Detection: `-25` to `-30`. Policy & Regulation: `-22`, `-24`,
+`-32` to `-35`, `-37`. `staff.ts#6` keys `-12` from Licensing & Provenance,
+because it asks about copyrighted text, and `-12` belongs to Privacy & Data Use.
 
-**Enterprise data terms are unreached.** `-19` covers consumer privacy
-policies. Whether enterprise or API customers' data stays out of training in
-practice, rather than on paper, was not searched and probably cannot be.
+**`-09` duplicates `llm_fundamentals-104` and takes no new question.** Its two
+questions stay under Privacy & Data Use. QUIZ-494 settles the pair.
 
-**Disclosure claims are from one team each.** `-24`, `-25` and `-26` are
-single-study rows. Replication is the next thing to look for.
+**Keyable claims by line, by hand count after pass 6.** Licensing & Provenance
+19, Privacy & Data Use 23, less `-09`, Disclosure & Detection 25, Policy &
+Regulation 19, Bias & Fairness 20. 106 in all.
+
+**The folklore per line after pass 6.** Licensing & Provenance 3 (`-11`, `-46`,
+`-76`), Privacy & Data Use 4 (`-13`, `-20`, `-55`, `-73`), Disclosure &
+Detection 4 (`-31`, `-77`, `-116`, `-125`), Policy & Regulation 4 (`-23`, `-36`,
+`-68`, `-69`), Bias & Fairness 3 (`-80`, `-85`, `-95`). `-76` and `-46` have
+only indirect belief evidence.
+
+**Three rows are `contested` and key nothing.** `-82`, whether reasoning
+reduces bias in generated code, `-101`, whether fairness must cost accuracy,
+and `-112`, whether disclosure lowers trust in every context.
+
+**Text is not code.** `-113` to `-117` grade detectors and readers of text. A
+question about code detection keys `-29`, `-30`, `-103` or `-105` instead.
+
+**Two seams for a question to keep.** `-68` is the organization's practice and
+`-36` the developer's decision. `-39`, code unlearning that cuts reproduction,
+holds only under the authors' own tests, and `-47` to `-49` show unlearning that
+fails under quantization, fine-tuning and adversarial prompts. A question must
+not key `-39` as deletion.
+
+**Unreached.** No returned paper evaluates a vendor's code-referencing filter
+or an indemnity clause. Enterprise and API data handling in practice, and
+developer telemetry, returned nothing gradable in two passes. Commit-level
+attribution has two rows, `-121` and `-122`, and no replication.
 
 **What no claim here can reach.** The text of the AI Act, GDPR or any license.
 A question that asks what the law says tests recall of statute, and the ledger
