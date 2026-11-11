@@ -87333,6 +87333,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that lookalike name double as?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-145",
+            "claim": "A quarter of hallucinated package names sit one edit away from a real package: 25.2 percent were within edit distance 1 of an existing npm name, so they double as typosquats",
+            "grade": "moderate",
+            "boundary": "107 names from eight LLMs on npm, one 2026 study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
+                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
+                    "authors": "Zhe Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does that make harder?": [
         {
             "area": "devops",
@@ -166904,25 +166923,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Coding Agents in the Wild: Failure Modes and Rejection Patterns of AI-Generated Pull Requests",
                     "url": "https://consensus.app/papers/details/51f4b4122313536d83592f207d004050/?utm_source=claude_desktop",
                     "authors": "M. Hindi et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "Who may already have registered that lookalike name?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-145",
-            "claim": "A quarter of hallucinated package names sit one edit away from a real package: 25.2 percent were within edit distance 1 of an existing npm name, so they double as typosquats",
-            "grade": "moderate",
-            "boundary": "107 names from eight LLMs on npm, one 2026 study",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 42,
-                    "title": "Package Hallucinations as Phantoms in Open-source Software Supply Chains: An Empirical Security Analysis",
-                    "url": "https://consensus.app/papers/details/7213376ef32256bd8b8da8ab0cb8a61e/?utm_source=claude_desktop",
-                    "authors": "Zhe Huang et al.",
                     "year": 2026
                 }
             ]

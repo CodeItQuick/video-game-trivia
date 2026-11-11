@@ -701,11 +701,11 @@ const midAiSecurityQuestions = [
     },
     {
         setup: 'Your assistant invents an npm package name. It sits one edit away from a popular real package.',
-        question: 'Who may already have registered that lookalike name?',
-        a: 'Nobody at all',
-        b: 'npm staff',
-        c: 'Typosquatting attackers',
-        e: 'The model vendor',
+        question: 'What does that lookalike name double as?',
+        a: 'A safe alias',
+        b: 'A reserved name',
+        c: 'A typosquat',
+        e: 'A deprecated name',
         mmr: 200,
         tags: ['Hallucinated Packages', 'Typosquatting'],
         explanation: 'A 2026 study collected 107 hallucinated package names from eight LLMs on npm. 25.2 percent were within edit distance 1 of an existing npm name. Those names double as typosquats, so an invented name is not a harmless typo.'

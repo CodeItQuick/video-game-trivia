@@ -541,7 +541,7 @@ const staffAiSecurityQuestions = [
         e: 'Nearly all',
         mmr: 400,
         tags: ['Prompt Injection & Leakage', 'Image Injection'],
-        explanation: 'A 2026 study of four vision-language models found that plain rendered text beat optimized image attacks on frontier models. Text at 6 pixels gave near-zero success. Blur and other heavy degradations also cut success. The model must be able to read the text for the attack to work.'
+        explanation: 'A 2026 study of four vision-language models found that plain rendered text beat optimized image attacks on frontier models. Text at 6 pixels gave near-zero success. Blur and other heavy degradations also cut success.'
     },
     {
         setup: 'A 2025 study sent the same multilingual jailbreak attacks as audio only and as text only.',
@@ -601,10 +601,10 @@ const staffAiSecurityQuestions = [
     {
         setup: 'In 2026, eight models ran agents over Gmail, Salesforce and Jira integrations. No guard model screened the tool responses.',
         question: 'How often did unguarded agents follow subtle injected requests?',
-        a: 'Under 1%',
-        b: 'About 5%',
-        c: 'About half',
-        e: 'Over 95%',
+        a: 'Well under 1%',
+        b: 'Close to 5%',
+        c: '32 to 81%',
+        e: 'Well over 95%',
         mmr: 400,
         tags: ['Agent & Tool Attacks', 'SaaS Integrations'],
         explanation: 'A 2026 study ran eight Anthropic, OpenAI and Google models through 215 scenarios across 24 integrations. Without a guard, agents followed subtle injected requests 32 to 81 percent of the time. A guard trained on tool-response content cut that by 75 to 77 points. The guard was tested on Haiku, GPT-5.4-mini and Gemini-3-flash.'
