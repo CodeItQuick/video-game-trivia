@@ -21,7 +21,7 @@ test('a tiered quiz reports a final score and shows its statistics', async ({ pa
     await startBranch(page, tiered.branchId);
     await playToGameOver(page, tiered.quiz);
 
-    await expect(page.getByText('Assessment complete')).toBeVisible();
+    await expect(page.getByText('Quiz complete')).toBeVisible();
     await expect(page.getByText(tiered.quiz.gameOverSentence)).toBeVisible();
 
     // Since QUIZ-073 the score is not shown during play at all: every quiz

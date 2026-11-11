@@ -89,7 +89,7 @@ test.describe('the result modals are real dialogs', () => {
         await openHistory(page);
 
         // A button behind the dialog cannot be reached by the pointer.
-        const blocked = await page.getByRole('button', { name: 'Start another assessment' })
+        const blocked = await page.getByRole('button', { name: 'Back to the track' })
             .click({ timeout: 1500 })
             .then(() => false, () => true);
         expect(blocked).toBe(true);

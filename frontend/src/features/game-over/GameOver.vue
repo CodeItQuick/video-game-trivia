@@ -14,6 +14,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   restart: [];
+  replay: [];
 }>();
 
 const showStatistics = ref(false);
@@ -24,11 +25,17 @@ const quizDefinition = computed(() => quizDefinitionFor(props.questionerType));
 const requestNewInstance = () => {
   emit('restart');
 };
+
+// QUIZ-628. "Quiz" is the one name for a sitting. A Likert survey keeps
+// "assessment": it scores a style, not knowledge, and its play screen already
+// calls it a Personality Assessment.
+const heading = computed(() =>
+  quizDefinition.value.answerStyle === 'likert' ? 'Assessment complete' : 'Quiz complete');
 </script>
 
 <template>
   <div class="p-4 text-center">
-    <h1 class="text-3xl font-bold mb-4 font-heading enter-step enter-step--1">Assessment complete</h1>
+    <h1 class="text-3xl font-bold mb-4 font-heading enter-step enter-step--1">{{ heading }}</h1>
     <!-- The plain result comes first. A Likert quiz has no right answer. -->
     <p
       v-if="quizDefinition.answerStyle === 'multiple-choice'"
@@ -45,7 +52,7 @@ const requestNewInstance = () => {
     />
 
     <!-- One primary action. Reviewing the answers is what the sitting was for,
-         so it takes the accent; the other two stay neutral. -->
+         so it takes the accent; the others stay neutral. -->
     <div class="flex flex-col gap-3 mt-8 max-w-md mx-auto enter-step enter-step--3">
       <button
         type="button"
@@ -68,7 +75,17 @@ const requestNewInstance = () => {
         @click="requestNewInstance"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
       >
-        Start another assessment
+        Back to the track
+      </button>
+
+      <!-- QUIZ-628. A new sitting of the same quiz, without the trip back. -->
+      <button
+        type="button"
+        id="play-again"
+        @click="emit('replay')"
+        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+      >
+        Play this branch again
       </button>
     </div>
 
