@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
+import { flushPromises } from '@vue/test-utils';
 import LessonPage from '../../../src/features/lessons/LessonPage.vue';
 import { HOST } from '../../support/api';
 import { mockFetchJson, mockFetchStatus } from '../../support/fetch-stubs';
@@ -201,6 +202,32 @@ describe('LessonPage', () => {
     await wrapper.find('.game-next').trigger('click');
 
     expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--primary');
+  });
+
+  // QUIZ-673. A step change is a history entry, not a page load, so the game keeps its state.
+  it('keeps a game answered when the learner goes Next and then Back', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+    const wrapper = await mountLesson(2);
+    await wrapper.find('.game-option').trigger('click');
+
+    await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
+    await wrapper.find('.lesson-step-back').trigger('click', { button: 0 });
+
+    expect(window.location.search).toBe('?lesson=tool-selection&step=2');
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 2 of 8');
+    expect(wrapper.findAll('.game-value').map(value => value.text())).toEqual(['(1%)', '(2%)']);
+    expect(vi.mocked(fetch).mock.calls.filter(([url]) => !String(url).includes('/progress'))).toHaveLength(1);
+  });
+
+  it('shows the step that the browser Back button returns to', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+    const wrapper = await mountLesson(2);
+
+    window.history.pushState(null, '', '?lesson=tool-selection&step=1');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    await flushPromises();
+
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 1 of 8');
   });
 
   it('fills the page Next on a step with no game', async () => {

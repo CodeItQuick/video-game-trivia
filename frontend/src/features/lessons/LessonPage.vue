@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { gradeClass } from '../../components/grade-class';
 import AppButton from '../../components/AppButton.vue';
 import GraphicView from './graphics/GraphicView.vue';
@@ -12,6 +12,7 @@ import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
 import { lessonSteps } from './lesson-steps';
 import type { LessonView } from './lesson-types';
+import { lessonLinkFromLocation } from '../../lesson-link';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
 
@@ -83,11 +84,40 @@ const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.
 
 // QUIZ-603, QUIZ-620. A lesson shows one step at a time. A step out of range shows the first.
 const steps = computed(() => (lesson.value ? lessonSteps(lesson.value) : []));
-const stepIndex = computed(() => (props.step <= steps.value.length ? props.step - 1 : 0));
-const visible = (key: string) => steps.value[stepIndex.value]?.key === key;
+const currentStep = ref(props.step);
+const stepIndex = computed(() => (currentStep.value <= steps.value.length ? currentStep.value - 1 : 0));
+const stepKey = computed(() => steps.value[stepIndex.value]?.key);
+const visible = (key: string) => stepKey.value === key;
+// QUIZ-673. A step mounts when first shown and then only hides, so a game keeps its state across Back and Next.
+const seen = reactive(new Set<string>());
+watch(stepKey, key => key && seen.add(key), { immediate: true });
+const mounted = (key: string) => seen.has(key);
 // QUIZ-672. Null on a step with no game. While its game is not finished, the game holds the filled button.
-const gameFinished = ref<boolean | null>(null);
+const finishedByStep = reactive<Record<string, boolean>>({});
+const gameFinished = computed(() => (stepKey.value ? finishedByStep[stepKey.value] ?? null : null));
 const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId)}&step=${index + 1}`;
+
+// QUIZ-673. A step change is a history entry, not a page load. A modified click still opens a new tab.
+const pageTop = ref<HTMLElement | null>(null);
+const showStep = async (step: number) => {
+  currentStep.value = step;
+  await nextTick();
+  // Focus also scrolls the heading into view, as a page load would.
+  pageTop.value?.focus();
+};
+const goToStep = (event: MouseEvent, index: number) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  window.history.pushState(null, '', stepHref(index));
+  void showStep(index + 1);
+  void recordProgress(stepIndex.value === steps.value.length - 1);
+};
+const onPopState = () => {
+  const link = lessonLinkFromLocation(window.location.search);
+  if (link.kind === 'lesson' && link.id === props.lessonId) void showStep(link.step);
+};
+onMounted(() => window.addEventListener('popstate', onPopState));
+onUnmounted(() => window.removeEventListener('popstate', onPopState));
 </script>
 
 <template>
@@ -105,35 +135,35 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
     </div>
 
     <template v-else>
-      <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-4">{{ lesson.title }}</h1>
+      <h1 ref="pageTop" tabindex="-1" class="text-(length:--type-xl) leading-snug font-semibold mb-4 focus:outline-none">{{ lesson.title }}</h1>
       <p class="lesson-step-count text-(length:--type-sm) font-semibold uppercase tracking-wide mb-4">
         Step {{ stepIndex + 1 }} of {{ steps.length }}
       </p>
 
-      <section v-if="visible('idea')" class="lesson-idea mb-6">
+      <section v-if="mounted('idea')" v-show="visible('idea')" class="lesson-idea mb-6">
         <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.idea }}</h2>
         <p>{{ lesson.idea }}</p>
       </section>
 
-      <LessonGame v-if="lesson.game && visible('game')" :game="lesson.game" @finished="gameFinished = $event" />
+      <LessonGame v-if="lesson.game && mounted('game')" v-show="visible('game')" :game="lesson.game" @finished="finishedByStep.game = $event" />
 
-      <section v-if="visible('show')" class="lesson-show mb-6">
+      <section v-if="mounted('show')" v-show="visible('show')" class="lesson-show mb-6">
         <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.show }}</h2>
         <p v-if="lesson.show.illustrative" class="text-(length:--type-sm) font-semibold uppercase tracking-wide">Example</p>
-        <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" @finished="gameFinished = $event" />
+        <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" @finished="finishedByStep.show = $event" />
       </section>
 
-      <GapGuesser v-if="lesson.gapGuesser && visible('gapGuesser')" :guesser="lesson.gapGuesser" @finished="gameFinished = $event" />
+      <GapGuesser v-if="lesson.gapGuesser && mounted('gapGuesser')" v-show="visible('gapGuesser')" :guesser="lesson.gapGuesser" @finished="finishedByStep.gapGuesser = $event" />
 
-      <section v-if="visible('why')" class="lesson-why mb-6 space-y-3">
+      <section v-if="mounted('why')" v-show="visible('why')" class="lesson-why mb-6 space-y-3">
         <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.why }}</h2>
-        <TruthCheckView v-if="lesson.truthCheck" :checks="lesson.truthCheck" :paragraphs="lesson.why" @finished="gameFinished = $event" />
+        <TruthCheckView v-if="lesson.truthCheck" :checks="lesson.truthCheck" :paragraphs="lesson.why" @finished="finishedByStep.why = $event" />
         <template v-else>
           <p v-for="paragraph in lesson.why" :key="paragraph">{{ paragraph }}</p>
         </template>
       </section>
 
-      <section v-if="visible('evidence')" class="lesson-evidence mb-6 space-y-3">
+      <section v-if="mounted('evidence')" v-show="visible('evidence')" class="lesson-evidence mb-6 space-y-3">
         <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.evidence }}</h2>
         <EvidenceBadges v-if="lesson.evidenceBadges" :badges="lesson.evidenceBadges" :claims="lesson.claims" />
         <div v-for="item in lesson.evidence" :key="item.text" class="space-y-3">
@@ -142,14 +172,14 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
         </div>
       </section>
 
-      <DetectiveCase v-if="lesson.detective && visible('detective')" :detective="lesson.detective" @finished="gameFinished = $event" />
+      <DetectiveCase v-if="lesson.detective && mounted('detective')" v-show="visible('detective')" :detective="lesson.detective" @finished="finishedByStep.detective = $event" />
 
-      <section v-if="lesson.myth && visible('myth')" class="lesson-myth mb-6">
+      <section v-if="lesson.myth && mounted('myth')" v-show="visible('myth')" class="lesson-myth mb-6">
         <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.myth.heading }}</h2>
         <p>{{ lesson.myth.text }}</p>
       </section>
 
-      <section v-if="visible('apply')" class="lesson-apply mb-6">
+      <section v-if="mounted('apply')" v-show="visible('apply')" class="lesson-apply mb-6">
         <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.apply }}</h2>
         <p class="mb-3">{{ lesson.applyIntro }}</p>
         <ul class="space-y-3 list-disc pl-5">
@@ -168,12 +198,12 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
         </div>
       </section>
 
-      <ShipItGame v-if="lesson.shipIt && visible('shipIt')" :ship-it="lesson.shipIt" @finished="gameFinished = $event" />
+      <ShipItGame v-if="lesson.shipIt && mounted('shipIt')" v-show="visible('shipIt')" :ship-it="lesson.shipIt" @finished="finishedByStep.shipIt = $event" />
 
-      <section v-if="visible('close')" class="lesson-close mb-6">
+      <section v-if="mounted('close')" v-show="visible('close')" class="lesson-close mb-6">
         <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.close }}</h2>
         <template v-if="lesson.bossFight">
-          <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="gameFinished = $event" />
+          <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="finishedByStep.close = $event" />
           <p class="lesson-not-covered text-(length:--type-sm) mt-3">
             {{ lesson.bossFight.notCovered }}
             <a v-if="lesson.bossFight.seeLessonId" :href="`?lesson=${lesson.bossFight.seeLessonId}`" class="text-sage underline">Read that lesson</a>
@@ -182,7 +212,7 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
         <p v-else>{{ lesson.close }}</p>
       </section>
 
-      <template v-if="visible('sources')">
+      <div v-if="mounted('sources')" v-show="visible('sources')">
       <section class="lesson-sources mb-4">
         <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">Sources</h2>
         <div v-for="claim in lesson.claims" :key="claim.claimId" class="mt-4">
@@ -214,12 +244,12 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
       <a :href="backHref" class="text-sage underline lesson-back">
         {{ lesson.trackId ? 'Back to the track' : 'Go to the start' }}
       </a>
-      </template>
+      </div>
 
       <nav class="lesson-steps flex justify-between mt-8">
-        <AppButton v-if="stepIndex > 0" variant="secondary" :href="stepHref(stepIndex - 1)" class="lesson-step-back">← Back</AppButton>
+        <AppButton v-if="stepIndex > 0" variant="secondary" :href="stepHref(stepIndex - 1)" class="lesson-step-back" @click="goToStep($event, stepIndex - 1)">← Back</AppButton>
         <span v-else />
-        <AppButton v-if="stepIndex < steps.length - 1" :variant="gameFinished === false ? 'secondary' : 'primary'" :href="stepHref(stepIndex + 1)" class="lesson-step-next">Next →</AppButton>
+        <AppButton v-if="stepIndex < steps.length - 1" :variant="gameFinished === false ? 'secondary' : 'primary'" :href="stepHref(stepIndex + 1)" class="lesson-step-next" @click="goToStep($event, stepIndex + 1)">Next →</AppButton>
         <!-- QUIZ-657. The last step leads on along the reading order the list shows. -->
         <AppButton
           v-else-if="lesson.nextLesson"
