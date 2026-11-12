@@ -51,11 +51,11 @@
 | E30 | Building on LLM APIs Bank Depth | Take the Building on LLM APIs bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-09 |
-| E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
-| E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
+| E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-12 |
+| E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
 | E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 |
@@ -20514,6 +20514,11 @@ These rows grade the same findings, against ADR 0003:
 - `llm_fundamentals-114` against `llm_apis-33`
 - `agentic_coding-26` against `llm_apis-01` and `-02`
 - `ai_code_review-10` against `llm_fundamentals-32`
+- `agent_specs-105` to `-108`, security guidance written into the task
+  specification, against `agentic_coding-98`, security reminders during a run,
+  and the base vulnerability rate that the `security` ledger grades. E37 drew
+  the seam by hand on 2026-11-11: `agent_specs` keeps what the specification
+  says, and the others keep run actions and base rates
 
 No new question keys the duplicate rows. **The cost:** two banks can cite
 different grades for one finding after a regrade, and claim counts count it twice.
@@ -21288,19 +21293,138 @@ Measured on 2026-11-01, before any change:
 | Claims | **37**: 4 `strong`, 27 `moderate`, 6 `folklore` |
 | Keyable claims | **31** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E33 is complete, 2026-11-11.** The bank holds 400 questions, 100 a tier,
+across five categories of 80 each. The ledger holds 129 rows at L4, with 106
+keyable, 19 folklore and 3 contested. It started at 31 keyable and 6 folklore,
+and four research passes ran 29 queries, after a probe of two that drew Bias &
+Fairness. Every one of the 400 questions keys a `strong` or `moderate` claim,
+at **3.74 questions a claim** over 107 keyed claims. 48 of the 360 new
+questions record a folklore distractor. All four sharpening gates read 0 on all
+400 questions. Five reviewers read every new key against its claim before the
+first append, and the review changed 91 questions in place. Six keys stated
+more than their row and none named the wrong answer. Seven claims sit at the
+ceiling of five. **Policy & Regulation is nearest its ceiling**, with four
+claims spent and 15 free slots over 19 claims. It is where the next pass on
+this bank starts, and it needs research first. `-09` duplicates
+`llm_fundamentals-104` and is left to QUIZ-494.
+
+The tier order is junior, mid, senior, staff, which is the order
+`AIGovernanceQuestioner` passes to `TieredQuestioner` as easy, medium, hard
+and extreme. The ledger sits at L2, so the order is E23's: **retag first,
+then research.** One candidate line held no claim, so a probe of two queries
+ran before the lines were drawn, as `converting-a-bank-to-categories` asks.
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Attacks on a system that runs a model: prompt injection, exfiltration through tools, system prompt leakage | **ai_security** | that ledger's own header. `ai_security-14` and `-25` leak personal data under attack. This bank keeps what a model memorized and gives back without an attack, and the extraction rows `-12` and `-13` that it already grades |
+| Memorization as a property of the model: size, duplication, prompt length | **llm_fundamentals** | `llm_fundamentals-104`. `ai_governance-09` duplicates it on the count |
+| The vulnerability rate of AI-written code, and trust in an insecure suggestion | **security** | `security-48`, `-68`, `-75`, `-135`, as this ledger's header already says |
+| Productivity and quality of AI-assisted coding | **ai_workflow**, **code_quality** | those ledgers' own headers |
+| Judge bias in an evaluation | **llm_evaluation** | Judge Bias & Mitigation. Bias & Fairness here grades social bias toward people, never a judge's preference among answers |
+| Membership inference as an evaluation method | **llm_evaluation** | `llm_evaluation-87` |
+
+**One row duplicates `llm_fundamentals` on the count, and is left to QUIZ-494.**
+`ai_governance-09` grades the duplication effect that `llm_fundamentals-104`
+grades. Its two questions stay, and no round adds a question that keys it.
+
+### The vocabulary
+
+Five lines, cut by what a developer must answer for when AI touches the work:
+where the generated code came from, where the data goes, who is told that AI
+was used, what the organization and the law require, and whom the output
+treats unfairly. Each line passes the three tests in `CONTEXT.md`. The counts
+are a hand read of the ledger's keyable rows, less `-09`.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Licensing & Provenance | does code an assistant shows no source for carry no license? | a quoted copy rate means nothing without its similarity standard | **9**, -01 to -08, -10 |
+| Privacy & Data Use | does a consumer chatbot train on your chats? | an instruction to keep something confidential is not an access control | **8**, -12, -14 to -19, -21 |
+| Disclosure & Detection | do readers trust you less if you say AI helped? | a detector validated on one model generation may not transfer | **6**, -25 to -30 |
+| Policy & Regulation | does banning chatbots stop staff from using them? | an LLM only partly matches legal experts on AI Act documentation gaps | **7**, -22, -24, -32 to -35, -37 |
+| Bias & Fairness | does generated code treat people differently by gender? | prompt-level fairness instructions can raise the bias they target | **0**, the probe returned a measured literature |
+
+**Bias & Fairness had no claim when it was drawn.** The ledger's header did not
+name fairness as a subject, and no neighbouring bank grades social bias toward
+people. A probe of two queries returned four measured studies of social bias in
+generated code, from GPT-3.5 to 2026 reasoning models, and a literature on
+fairness through unawareness. The line has a route to sixteen. The probe's
+claims are graded in QUIZ-427, so the line is not counted before then.
+
+**EU AI Act was rejected as a line.** It names one statute, the second test,
+and its claims are few and qualitative. Regulation sits under Policy &
+Regulation.
+
+**Ethics Codes, Detection and Shadow AI were rejected as lines.** Each one is a
+facet of a line: a code is one more rule, a detector is the way to learn of
+undisclosed use, and shadow AI is the use that a policy does not reach.
+
+**Memorization was rejected.** It names a model mechanism, and it fails ADR
+0003, as the table above says.
+
+**Copyright Ownership was rejected.** Who owns AI output is law, and the ledger
+grades no statute text.
+
+**Prompt Injection & Data Exfiltration and Security of Generated Code were
+rejected** under ADR 0003, as the table above says.
+
+**AI Makes Code Unlicensed was rejected.** It states a belief, the third test.
+
+### The claim budget
+
+400 over five categories is 80 each. **The gate is 16** keyable claims a line
+(`--target 80`), 80 in all. The gate is **50 keyable claims away from 30**.
+Bias & Fairness at 0 and Disclosure & Detection at 6 are the lines that can
+sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 20 cells. Bias & Fairness holds no question,
+so round 1 gives it at least four a tier. Privacy & Data Use already holds 12,
+so it takes less of each round.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-423 · Group the Responsible AI bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `ai-governance-categories.ts` declares the five
+lines and the nine rejected ones, the questioner exposes them, and all forty
+questions carry the category first and a free descriptive tag second. The old
+first tags mapped by subject: Licensing to Licensing & Provenance, Privacy to
+Privacy & Data Use, Disclosure, Detection and Ownership to Disclosure &
+Detection, and Governance, Ethics and EU AI Act to Policy & Regulation.
+`'ai-governance'` is in `UNDER_CONVERSION`. The citation dry run reports 40
+questions cited, unchanged. Domain 636 and server 331 passing, and the domain
+linter reports 0 errors. The `--check` in the domain build failed before any
+change, as E34 recorded: the checkout holds CRLF and the generator writes LF.
+Regenerating changed no content.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Licensing & Provenance | 2 | 3 | 3 | 2 | 10 |
+| Privacy & Data Use | 4 | 2 | 3 | 3 | 12 |
+| Disclosure & Detection | 2 | 3 | 1 | 2 | 8 |
+| Policy & Regulation | 2 | 2 | 3 | 3 | 10 |
+| Bias & Fairness | **0** | **0** | **0** | **0** | **0** |
+
+**Four empty cells of 20, a per-category floor of 0, tier spread 1.00x.** The
+empty line is the one drawn on the probe, and round 1 fills it.
+
+**`claim-budget.mjs --target 80`** counts referenced claims only, as QUIZ-288
+recorded for E23. **By hand count of keyable rows:** 9, 8, 6, 7 and 0, short of
+the gate by 50.
+
+**`answer-length-stats.mjs`:** 0 of 10 flagged in each tier file.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 Draw the category lines for `domain/src/ai_governance_questions/`, declare them, retag all forty
@@ -21326,8 +21450,16 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-424 · Hold the Responsible AI tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-423
+
+**Shipped:** 2026-11-11. `domain/tests/ai-governance-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+authored category, a floor of 8 and the tiers within a tenth. Bias & Fairness
+held no question after the retag, so a named `NOT_YET_AUTHORED` list exempts
+it from the floor and from the empty-category check until QUIZ-430 empties
+the list. No-empty-cell is left for QUIZ-430. Domain 642 passing.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 `domain/tests/ai-governance-bank.test.ts`, modelled on
@@ -21343,7 +21475,31 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-425 · Take the Responsible AI ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 3. Maturity reads L3. Every `strong` and
+`moderate` row already carried a boundary, and the ledger held no `contested`
+row, so the pass spent its seven queries on the boundaries that the two lines
+deepest after the retag needed. **16 keyable claims and 2 folklore rows**
+(`-38` to `-55`), from 37 new sources. Licensing & Provenance went from 9 to 17:
+verbatim filters miss restructured copies, short completions are exact copies
+more often, most GitHub files are clones, license-selected datasets still hold
+copyleft code, and dataset license labels are unreliable. Privacy & Data Use
+went from 8 to 16: unlearned knowledge returns after 4-bit quantization,
+fine-tuning or adversarial prompts (three `strong` rows), code models leak
+personal data from training code, coding assistants filter almost no secrets,
+and client-side redaction works for personal data far better than for code.
+The folklore rows are `-46`, that a verbatim filter removes license exposure,
+and `-55`, that unlearning satisfies a deletion request. One query, on
+developers' privacy practices with assistants, gave nothing keyable. Copilot
+vulnerability rates were left to `security`, context poisoning to
+`ai_security`, and memorization scaling and the goldfish loss to
+`llm_fundamentals`. No other ledger was edited. `-39`, code unlearning that
+cuts reproduction by over 90 percent, stands in tension with `-47` to `-49`,
+and its boundary says that no study tested it against those attacks. **Rate:
+2.3 keyable claims a query**, 2.6 graded rows a query. `validate-ledger.mjs`
+passes at L3.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -21361,7 +21517,31 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-426 · Harvest the folklore the Responsible AI distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 4. Eight queries aimed at the disconnect,
+33 new sources, **five folklore rows** (`-68`, `-69`, `-73`, `-76`, `-77`),
+each beside the finding that corrects it, and **17 keyable findings** banked
+on the way (`-56` to `-77`). The beliefs: that publishing AI ethics
+principles puts them into practice, that a required independent audit makes
+a system accountable, that a prompt with its identifiers removed reveals
+nothing personal, that telling an assistant to write original code keeps it
+from copying, and that an experienced reader can tell AI-written text. `-76`
+has only indirect belief evidence, and the other four have direct or fairly
+direct evidence. Policy & Regulation went from 7 to 19 keyable on ethics
+policy decoupled from practice, impact assessments that disagree, audits with
+no measure of success, the New York City hiring-audit law and AI Act
+implementation cost. Privacy & Data Use went from 16 to 19 on attribute
+inference from text that names no one, and Licensing & Provenance from 17 to
+19. Auditors who use AI went nowhere, and a pull request integration rate was
+left to `ai_workflow`. No other ledger was edited. `-68` sits close to `-36`:
+`-36` is the developer's decision and `-68` the organization's practice, so a
+question must keep that split. **Folklore per line:** Licensing & Provenance
+3, Privacy & Data Use 4, Disclosure & Detection 2, Policy & Regulation 4, Bias
+& Fairness 0. Bias & Fairness was left to QUIZ-427, which ran beside it and
+found three. Measured rate: 2.1 keyable claims a query, 2.8 graded rows a
+query.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 6 folklore rows serve forty questions today, and 400 questions need
@@ -21377,8 +21557,34 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-427 · Evidence for the thinnest Responsible AI categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-423, QUIZ-425
+
+**Shipped:** 2026-11-11 as pass 5. Ten queries, 87 new sources, **32
+keyable claims, 5 folklore rows and 3 contested rows** (`-78` to `-117`).
+Bias & Fairness went from 0 to 20: every code model tested writes code that
+treats demographic groups differently, executed bias tests fed back to the
+model remove most of it while fairness instructions and personas do not,
+aligned models keep implicit stereotypes, intrinsic bias metrics and standard
+benchmarks predict deployed bias poorly, LLM resume screening favors
+female-named candidates from 2024 on and changed race direction across
+generations, removing the protected attribute does not prevent discrimination,
+and fairness toolkits and mitigation methods rarely deliver in practice.
+Disclosure & Detection went from 6 to 18: code watermarks fail under
+variable renaming, the disclosure trust penalty replicates with independent
+teams and grows with the share AI drafted, and text detectors flag
+non-native writers. The folklore rows are `-80`, `-85`, `-95`, `-104` and
+`-116`. `-82` (reasoning reduces code bias), `-101` (fairness costs accuracy)
+and `-112` (disclosure lowers trust in every context) are `contested`, and
+none of them may key. `-113` to `-117` are about text detectors, so no
+question about code keys them. Positional bias in candidate selection was
+left to `llm_evaluation`, watermark removal attacks to `ai_security`, and
+persona bias in general chat to `prompting`. No other ledger was edited. **Rate
+3.2 keyable claims a query.** Every line now holds 18 or more keyable claims by
+hand count, so the gate holds and QUIZ-428 needs no re-slice: Licensing &
+Provenance 19, Privacy & Data Use 19, Disclosure & Detection 18, Policy &
+Regulation 19, Bias & Fairness 20. `validate-ledger.mjs` passes.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -21393,8 +21599,29 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-428 · Take the remaining Responsible AI categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-427
+
+**Shipped:** 2026-11-11 as pass 6. Four queries, 22 new sources, **11
+keyable claims and 1 folklore row** (`-118` to `-129`). Every line was already
+at the gate after QUIZ-427, so this pass bought headroom: a claim keys at most
+five questions, and the two lines with the most questions to carry were
+deepened. Disclosure & Detection went from 18 to 25 on open-source AI
+contribution policies, repositories with no AI guideline, the effect of
+adopting one, agent commits that bot accounts miss, agent fingerprints in pull
+request text, reviewers who weigh accountability rather than authorship, and
+students who see no need to declare. The folklore row `-125` is the belief that
+bot accounts or co-author trailers count a project's AI code. Privacy & Data
+Use went from 19 to 23 on memorized credentials, leak rates that depend on the
+type of value, undisclosed collection by third-party LLM apps, and agents that
+leak in a quarter of tasks while answering privacy questions correctly.
+Enterprise data handling and developer telemetry returned nothing gradable.
+No other ledger was edited. **Keyable claims 106, every line at 19 or more by
+hand count:** Licensing & Provenance 19, Privacy & Data Use 23, Disclosure &
+Detection 25, Policy & Regulation 19, Bias & Fairness 20. `claim-budget.mjs`
+still reports the referenced claims only, as QUIZ-288 recorded for E23.
+Folklore 19, contested 3. Rate 2.8 keyable claims a query.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -21407,8 +21634,21 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-429 · Map the Responsible AI ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-426, QUIZ-428
+
+**Shipped:** 2026-11-11 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **76 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from:
+Licensing & Provenance 10, Privacy & Data Use 15, Disclosure & Detection 19,
+Policy & Regulation 12, Bias & Fairness 20. The validator names each uncovered
+claim as a warning and passes. `validate-citation-wiring.mjs` passes, and the
+entry diff reads **0 added, 0 changed, 0 removed**, because the research
+passes extended no keyed row. `-09` duplicates `llm_fundamentals-104` and takes
+no new question. `-113` to `-117` grade text detectors, so no question about
+code keys them.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -21424,8 +21664,49 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-430 · Grow the Responsible AI bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-424, QUIZ-429
+
+**Shipped:** 2026-11-11. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff, the
+`NOT_YET_AUTHORED` exemption is gone, and the floor is ratcheted to 16, the
+size of Bias & Fairness after its first round. Domain 643 and server 331
+passing, and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Licensing & Provenance | 6 | 6 | 6 | 6 | 24 |
+| Privacy & Data Use | 7 | 5 | 6 | 6 | 24 |
+| Disclosure & Detection | 6 | 7 | 5 | 6 | 24 |
+| Policy & Regulation | 5 | 6 | 7 | 6 | 24 |
+| Bias & Fairness | 4 | 4 | 4 | 4 | 16 |
+
+**Zero empty cells of 20, floor 16, tier spread 1.00x.** Every line is past
+ten, so QUIZ-431 can run.
+
+**All five rounds were authored at once and appended one at a time.** A plan
+dealt the 360 slots over claims, tiers and rounds first, so that each claim
+takes three or four new questions spread over at least two tiers and never
+passes the ceiling of five. Ten authors then wrote every question for their
+own claims, so the questions on one claim ask about different facets. A
+scratch checker ran the friction, length, parallelism and stem gates and the
+stem check over a temporary copy of the bank, and every draft read clean
+before review. **Five reviewers then read every key of the 360 against its
+ledger row**, before any question reached the bank. They changed 91
+questions. Six keys stated more than their row: three in Policy &
+Regulation, two in Disclosure & Detection and one in Bias & Fairness. None
+named the wrong answer. The rest were near-duplicate facets, explanations
+that went past the row, and four wrong answers that a reader could defend.
+
+QUIZ-296 fired again: each tier file's tenth question ended without a comma
+and was fixed after the append. QUIZ-423 flagged no answer for length, so
+nothing was levelled. Length, friction, parallelism and stem gates 0 on all
+112 questions, and no file holds an em or en dash. Entry diff **72 added, 0
+changed, 0 removed**. 10 questions record a folklore distractor. None at the
+ceiling, and no new question keys `-09` or a contested row.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -21447,8 +21728,17 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-431 · Offer the Responsible AI topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-430
+
+**Shipped:** 2026-11-11. `ai-governance-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 16 or more and no empty cell.
+Server 331 and frontend 959 passing. No component work: the picker has been
+one component since QUIZ-162. The frontend suite needs the jsdom environment
+that `npm test` passes, and a bare `npx vitest run` fails 719 tests on
+`document is not defined`.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -21463,8 +21753,21 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-432 · Grow the Responsible AI bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-430
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 32, zero empty cells, tier spread 1.00x. Four lines hold 38 and Bias &
+Fairness 32, because it takes four questions a tier each round against three
+or four for the others. Every question was written and key-reviewed with the
+rest of the 360 before round 1, as QUIZ-430 records, and the checker read the
+round clean again against the bank as it stood. The append refused nothing,
+and QUIZ-296 did not fire, because each tier file's last question already
+ended with a comma. Length, friction, parallelism and stem gates 0 on all 184
+questions, and no file holds an em or en dash. Entry diff **72 added, 0
+changed, 0 removed**. 9 questions record a folklore distractor. None at the
+ceiling. Domain and server passing, and the domain linter reports 0 errors.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-430 apply, less the
@@ -21473,8 +21776,20 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-433 · Grow the Responsible AI bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-432
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 48, zero empty cells, tier spread 1.00x. Four lines hold 52 and Bias &
+Fairness 48, and every cell holds 11 to 15. The questions were written and
+key-reviewed with the rest of the 360 before round 1, as QUIZ-430 records,
+and the checker read the round clean again against the bank as it stood. The
+append refused nothing, and QUIZ-296 did not fire. Length, friction,
+parallelism and stem gates 0 on all 256 questions, and no file holds an em or
+en dash. Entry diff **72 added, 0 changed, 0 removed**. 10 questions record a
+folklore distractor. None at the ceiling. Domain and server passing, and the
+domain linter reports 0 errors.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-430 apply, less the
@@ -21483,8 +21798,21 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-434 · Grow the Responsible AI bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-433
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 64, zero empty cells, tier spread 1.00x. Four lines hold 66 and Bias &
+Fairness 64, and round 5 lands every line on 80. The questions were written
+and key-reviewed with the rest of the 360 before round 1, as QUIZ-430
+records, and the checker read the round clean again against the bank as it
+stood. The append refused nothing, and QUIZ-296 did not fire. Length,
+friction, parallelism and stem gates 0 on all 328 questions, and no file
+holds an em or en dash. Entry diff **72 added, 0 changed, 0 removed**. 7
+questions record a folklore distractor. One Policy & Regulation claim now
+sits at the ceiling of five, as the plan set it. Domain and server passing,
+and the domain linter reports 0 errors.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-430 apply, less the
@@ -21493,8 +21821,29 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-435 · Grow the Responsible AI bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-434
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 328 to 400.** Every line
+holds 80, every tier 100, and every cell 17 to 23. Floor ratcheted to 80,
+zero empty cells, tier spread 1.00x. The questions were written and
+key-reviewed with the rest of the 360 before round 1, as QUIZ-430 records,
+and the checker read the round clean again against the bank as it stood. The
+append refused nothing, and QUIZ-296 did not fire. Length, friction,
+parallelism and stem gates 0 on all 400 questions, and no file holds an em or
+en dash. Entry diff **72 added, 0 changed, 0 removed**. 12 questions record a
+folklore distractor. **Every keyable claim keys a question**, at 3.74
+questions a claim over 107 keyed claims. Seven claims sit at the ceiling of
+five: `-01` to `-03` in Licensing & Provenance and `-22`, `-24`, `-32` and
+`-33` in Policy & Regulation. 18 of 19 folklore rows serve a question, and
+`-104` serves none. `NOW.md`, the E33 row in the epics table and the E33
+header record the completion. Domain and server passing, and the domain
+linter reports 0 errors. The round-5 run failed one `tests/game.test.ts`
+citation test once, and it passed 3 of 3 runs alone. A leak check on
+2026-11-12 found three `senior_tester.ts` stems that resolve to another
+bank's claim: `#1` to `system_design-45`, `#8` to `observability-79` and
+`#25` to `observability-28`. E33 did not cause these. QUIZ-247 owns them.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E33 row
@@ -22147,19 +22496,135 @@ Measured on 2026-11-01, before any change:
 | Claims | **51**: 11 `strong`, 28 `moderate`, 11 `folklore` |
 | Keyable claims | **39** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E35 is complete, 2026-11-11.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 161 rows at L4, with
+133 keyable, 25 folklore and 3 contested. It started at L2 with 39 keyable and
+11 folklore. Three research passes ran 30 queries, and a fourth mapped the bank.
+Every one of the 400 questions keys a `strong` or `moderate` claim, at
+**3.01 questions a claim** over 133 keyed claims. 92 of the 360 new questions
+record a folklore distractor. All four sharpening gates read 0 on all 400
+questions. Five review passes read every key against its claim, and they fixed 28 questions
+in place, three of them wrong keys. No claim sits at the ceiling of five.
+**Injection Defenses is nearest its ceiling**, with 66 questions on 19
+claims and 29 free slots. It is where the next pass on this bank starts, and
+it needs research first. The ledger's `## Open gaps` holds the `-15` regrade
+and the missing unit of the `-159` Ruby figure.
+
+**QUIZ-448 drew the category lines** on 2026-11-11, and the sections below
+record them.
+
+The tier order is junior, mid, senior, staff, which is the order
+`AISecurityQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn. E33, E36 and E37
+ran in parallel worktrees, so their category files were not on this branch.
+Their ledgers were read instead.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The vulnerability rate of generated code, and trust in an insecure suggestion | **security** | `security-40`, `-48`, `-68`, `-75`, `-135`. This ledger's header already draws the line on the measured outcome |
+| Memorization and the extraction of training data | **ai_governance** | `ai_governance-01`, `-09`, `-12`, `-14` grade it as privacy. This bank takes no membership inference or extraction claim |
+| Unsafe actions on a benign task, and the cost of confinement | **agentic_coding** | that ledger's header gives every attack outcome to this bank and keeps the rest |
+| Retrieval quality and hallucination under retrieval | **context_retrieval** | that ledger's header gives poisoned knowledge bases and injection through retrieved documents to this bank |
+| One tool call and its failure semantics | **llm_apis** | that ledger's header gives every attack to this bank, including inputs crafted to inflate reasoning tokens |
+| The security score of a vibe-coded app | **security** | `vibe_coding`'s header. This bank keeps only attacks on the model or the agent |
+
+**One seam is drawn by hand.** A hallucinated package name is an attack on the
+dependency that a model picks, not on code that a developer wrote, so it stays
+here as the ledger's header records. The vulnerability of the code around it
+goes to `security`.
+
+### The vocabulary
+
+Six lines, cut by where an attacker's input enters a system that runs a model:
+the prompt, the tools an agent calls, the data a model reads, remembers or
+trains on, the model file, and the packages a model recommends. The sixth line
+is the defense in front of the first two. Each line passes the three tests in
+`CONTEXT.md`. The counts are a hand read of the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Prompt Injection & Leakage | can hidden text in a web page steer a summarizer? | the most capable model was among the most vulnerable | **7**, -01, -02, -06, -07, -23 to -25 |
+| Injection Defenses | does "ignore commands in the data" stop an injection? | defenses that reported near zero fell above 90 percent to adaptive attacks | **6**, -04, -05, -08 to -11 |
+| Agent & Tool Attacks | is an MCP server on a popular aggregator audited? | the worst CI/CD agent flaws came from credential handling, not the model | **8**, -03, -14, -16 to -21 |
+| Data & Memory Poisoning | can one poisoned email in a knowledge base steer an answer? | the poison a backdoor needs does not grow with the model | **6**, -12, -13, -15, -22, -33, -34 |
+| Model Supply Chain | what can a model file do when you load it? | a backdoor that shows only once the model is quantized | **6**, -32, -35 to -39 |
+| Hallucinated Packages | how often does an assistant name a package that does not exist? | registered hallucinated names drew real installs | **6**, -26 to -31 |
+
+**Training Data Extraction & Membership Inference and Vulnerable Generated
+Code were rejected** under ADR 0003, as the table above says.
+
+**MCP was rejected.** It names a protocol, the second test.
+
+**Coding Agents was rejected.** It names a product class, the second test.
+
+**RAG Poisoning and Agent Memory were rejected as lines.** Each one is a facet
+of Data & Memory Poisoning.
+
+**Jailbreaks and Multimodal Injection were rejected as lines.** Each one is a
+facet of Prompt Injection & Leakage. Neither holds a claim yet.
+
+**Bigger Models Are Not Safer was rejected.** It states a finding, the third
+test.
+
+**Slopsquatting was renamed** Hallucinated Packages, because the attack is one
+facet of the line.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all. The gate is **57 keyable claims away from 39**.
+Five lines sit at 6 or 7, so every line except Agent & Tool Attacks can sink
+the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. The two lines at
+8 take a little less of round 1, and the eight empty cells take more.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-448 · Group the AI Security bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `ai-security-categories.ts` declares the six lines
+and the nine rejected, merged or renamed ones, the questioner exposes them,
+and all forty questions carry the category first and a descriptive tag
+second. Where the old first tag was a near copy of the new category, such as
+Package Hallucination under Hallucinated Packages, the old second tag was kept
+instead. `'ai-security'` is in `UNDER_CONVERSION`. Domain 636 and server 331
+passing. The citation dry run reports 40 questions cited, unchanged. The
+worktree held no `node_modules`, so `npm ci` ran first in `domain`, `server`
+and `frontend`.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Prompt Injection & Leakage | 2 | 3 | **0** | 3 | 8 |
+| Injection Defenses | 1 | **0** | 5 | **0** | 6 |
+| Agent & Tool Attacks | 3 | 4 | 1 | **0** | 8 |
+| Data & Memory Poisoning | **0** | 3 | **0** | 3 | 6 |
+| Model Supply Chain | 1 | **0** | 2 | 3 | 6 |
+| Hallucinated Packages | 3 | **0** | 2 | 1 | 6 |
+
+**Eight empty cells of 24, a per-category floor of 6, tier spread 1.00x.**
+
+**`claim-usage.mjs`** counts referenced claims: Prompt Injection & Leakage 7,
+Injection Defenses 6, Agent & Tool Attacks 8, Data & Memory Poisoning 6, Model
+Supply Chain 6, Hallucinated Packages 6. Every keyable row carries a question,
+so the hand count matches: 39, short of the gate by 57.
+
+**`answer-length-stats.mjs`:** junior 3 (`#6`, `#7`, `#8`), mid 1 (`#5`),
+senior 0, staff 0. Each is a key one word longer or shorter than its
+distractors, levelled in round 1.
 **Discovered by:** planning E35 on 2026-11-01.
 
 Draw the category lines for `domain/src/ai_security_questions/`, declare them, retag all forty
@@ -22185,8 +22650,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-449 · Hold the AI Security tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-448
+
+**Shipped:** 2026-11-11. `domain/tests/ai-security-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 6 and the tiers within a tenth. No-empty-cell is left for
+QUIZ-455. Domain 642 passing.
 **Discovered by:** planning E35 on 2026-11-01.
 
 `domain/tests/ai-security-bank.test.ts`, modelled on
@@ -22202,7 +22672,19 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-450 · Take the AI Security ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 3. Maturity reads L3. Every keyable row
+already carried a Boundary from passes 1 and 2, so L3 needed no rewrite of an
+old row. Three of nine queries aimed at boundaries. A second 2026 measurement
+of frontier indirect injection on static attacks, `-87`, agrees with `-06`
+that the rates are low and not zero, and its boundary now says so. `-07` found
+no second source. **`-51` stays contested**, with the reason logged: no
+independent adaptive attack on the same detector came back, and independent
+attacks broke a different LLM-based detector (`-73`). The pass graded
+**29 keyable claims and 4 folklore rows** (`-52` to `-84`) for Prompt
+Injection & Leakage and Injection Defenses. No other ledger was edited.
+Measured rate: 3.2 keyable claims a query.
 **Discovered by:** planning E35 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -22220,7 +22702,19 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-451 · Harvest the folklore the AI Security distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 inside passes 3 to 5. Six belief queries ran, two a
+pass, each aimed at the disconnect for the lines that pass took. **14 folklore
+rows** were graded: `-81` to `-84`, `-120` to `-124`, `-141` to `-143`, `-160`
+and `-161`. One query returned a study of what developers believe, a 28-person
+interview study of agent developers that grounds `-120`. The other 13 rows are
+beliefs inferred from the measurement that contradicts them, as `-40` to `-50`
+were, and the ledger's `## Open gaps` says so. No row was manufactured to fill
+a line. Folklore goes from 11 to 25. **Folklore per line:** Prompt Injection &
+Leakage 4, Injection Defenses 4, Agent & Tool Attacks 4, Data & Memory
+Poisoning 4, Model Supply Chain 5, Hallucinated Packages 4.
+`validate-ledger.mjs` passes.
 **Discovered by:** planning E35 on 2026-11-01.
 
 11 folklore rows serve forty questions today, and 400 questions need
@@ -22236,8 +22730,20 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-452 · Evidence for the thinnest AI Security categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-448, QUIZ-450
+
+**Shipped:** 2026-11-11 as passes 3 to 5. After the retag, five of the six
+lines sat at 6 or 7 keyable claims, so every line was a thinnest line and the
+three passes ran in parallel, one a pair of lines. 30 queries, 126 new sources
+(`[58]` to `[183]`), **94 keyable claims**, 14 folklore rows and 2 contested
+rows (`-112`, `-128`). Two rows were dropped before they were numbered: a
+duplicate of `-87`, and a quantization row whose three sources measure only
+vision CNNs. Each pass left the other ledgers' subjects alone: the attack
+papers that measured vulnerable generated code went to `security`, the
+memorization and extraction papers to `ai_governance`, and the retrieval
+quality papers to `context_retrieval`. No other ledger was edited. **Rate 3.1
+keyable claims a query**, so QUIZ-453 needs no re-slice.
 **Discovered by:** planning E35 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -22252,8 +22758,16 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-453 · Take the remaining AI Security categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-452
+
+**Shipped:** 2026-11-11 with no query of its own. Passes 3 to 5 took every
+line past the gate. **Keyable claims 133, every line at 16 or more by hand
+count:** Prompt Injection & Leakage 23, Injection Defenses 19, Agent & Tool
+Attacks 23, Data & Memory Poisoning 25, Model Supply Chain 21, Hallucinated
+Packages 22. `claim-budget.mjs` still reports the referenced claims only, as
+QUIZ-288 recorded for E23. Folklore 25, contested 3. `validate-ledger.mjs`
+passes at L3.
 **Discovered by:** planning E35 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -22266,8 +22780,21 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-454 · Map the AI Security ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-451, QUIZ-453
+
+**Shipped:** 2026-11-11 as pass 6. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore or a
+contested row, so nothing was rewritten and no index moved. **94 keyable
+claims are uncovered** and listed by line in `## Open gaps`, which is what the
+rounds draw from: Prompt Injection & Leakage 16, Injection Defenses 13, Agent &
+Tool Attacks 15, Data & Memory Poisoning 19, Model Supply Chain 15,
+Hallucinated Packages 16. The validator names each uncovered claim as a
+warning and passes. `validate-citation-wiring.mjs` passes, and the dry run
+cites 40 of 40. The entry diff reads **0 added, 1 changed, 0 removed**. The
+changed entry is staff `#4`, which keys `-06`: QUIZ-450 added a sentence to
+the boundary of `-06`, and the generated citation carries the boundary. Its
+index did not move.
 **Discovered by:** planning E35 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -22283,8 +22810,44 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-455 · Grow the AI Security bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-449, QUIZ-454
+
+**Shipped:** 2026-11-11. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 17. Domain 643 and server 331 passing, and the domain linter
+reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Prompt Injection & Leakage | 5 | 5 | 5 | 4 | 19 |
+| Injection Defenses | 4 | 5 | 5 | 5 | 19 |
+| Agent & Tool Attacks | 5 | 5 | 5 | 5 | 20 |
+| Data & Memory Poisoning | 5 | 5 | 5 | 5 | 20 |
+| Model Supply Chain | 4 | 4 | 4 | 5 | 17 |
+| Hallucinated Packages | 5 | 4 | 4 | 4 | 17 |
+
+**Zero empty cells of 24, floor 17, tier spread 1.00x.** Every line is past
+ten, so QUIZ-456 can run. The round keyed 72 different claims, each one an
+uncovered keyable claim from passes 3 to 5, so 22 keyable claims stay
+uncovered for round 2. `claim-usage.mjs` reports zero at the ceiling in every
+line. **21 new questions record a folklore distractor**, across 15 folklore
+rows. No question keys a contested row.
+
+**Four agents drafted the round, one a tier**, from one brief and an assigned
+claim list. Each ran the append, friction, short-form, length and parallelism
+gates on a private copy of the bank and fixed its own flags, and each re-read
+every `c` against its claim. The junior keys were then read again against
+their claims in this session. The append refused nothing. QUIZ-296 did not
+fire: each tier file's last question already ended with a comma. The four
+answers that QUIZ-448 flagged for length were levelled in place, with no key
+and no stem touched: junior `#6`, `#7` and `#8`, and mid `#5`. The
+parallelism gate also flagged the old key of senior `#3`, "The model" beside
+three bare nouns, and it now reads "Model choice" with its meaning kept.
+Length, friction, short form and parallelism read 0 on all 112 questions, and
+no file holds an em or en dash. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -22306,8 +22869,14 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-456 · Offer the AI Security topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-455
+
+**Shipped:** 2026-11-11. `ai-security-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 17 or more and no empty cell.
+Server 331 and frontend 959 passing. No component work: the picker has been
+one component since QUIZ-162.
 **Discovered by:** planning E35 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -22322,8 +22891,22 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-457 · Grow the AI Security bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-455
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 29, zero empty cells, tier spread 1.00x. Lines hold 29 to 32. The round
+first keyed the 22 keyable claims that round 1 left uncovered, then the claims
+that carried one question, so every one of the 133 keyable claims now carries
+at least one. A planner script picked the claims per cell and handed each
+tier agent the stems already keyed to each claim, and each new question asks
+a different facet from them. Each agent ran the gates on a private copy and
+re-read every `c` against its claim. The append refused nothing. QUIZ-296 did
+not fire. Length, friction, short form and parallelism read 0 on all 184
+questions, no file holds an em or en dash, and no new text holds a semicolon.
+Entry diff **72 added, 0 changed, 0 removed**. None at the ceiling. **21
+questions record a folklore distractor.** Domain 643 and server 331 passing,
+and the domain linter reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-455 apply, less the
@@ -22332,8 +22915,20 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-458 · Grow the AI Security bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-457
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 41, zero empty cells, tier spread 1.00x. Lines hold 41 to 44, and every cell
+holds 10 or 11. The planner aimed the round at the claims that carried the
+fewest questions, and each tier agent got the stems already keyed to each
+claim, so each new question asks a different facet. Each agent ran the gates on
+a private copy and re-read every `c` against its claim. The append refused
+nothing. QUIZ-296 did not fire. Length, friction, short form and parallelism
+read 0 on all 256 questions, no file holds an em or en dash, and no new text
+holds a semicolon. Entry diff **72 added, 0 changed, 0 removed**. None at the
+ceiling. **12 questions record a folklore distractor.** Domain 643 and server
+331 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-455 apply, less the
@@ -22342,8 +22937,18 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-459 · Grow the AI Security bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-458
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 53, zero empty cells, tier spread 1.00x. Lines hold 53 to 56, and every cell
+holds 13 or 14. The planner aimed the round the same way as QUIZ-458. The
+short-form gate flagged two junior options on shape, and both got a recognized
+opener before the commit. The append refused nothing. Length, friction, short
+form and parallelism read 0 on all 328 questions, no file holds an em or en
+dash, and no new text holds a semicolon. Entry diff **72 added, 0 changed, 0
+removed**. None at the ceiling. **16 questions record a folklore distractor.**
+Domain 643 and server 331 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-455 apply, less the
@@ -22352,8 +22957,18 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-460 · Grow the AI Security bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-459
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 328 to 400.** Floor ratcheted
+to 66, zero empty cells, tier spread 1.00x. Lines hold 66 or 67, and every cell
+holds 16 or 17. The append refused nothing. Length, friction, short form and
+parallelism read 0 on all 400 questions, no file holds an em or en dash, and no
+new text holds a semicolon. Entry diff **72 added, 0 changed, 0 removed**. None
+at the ceiling. **22 questions record a folklore distractor.** The key review of
+#83 to #100 fixed 9 questions in place, one of them a wrong key (senior #83),
+in a separate commit. Domain 643 and server 331 passing, and the domain linter
+reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E35 row
@@ -22380,19 +22995,138 @@ Measured on 2026-11-01, before any change:
 | Claims | **37**: 1 `strong`, 28 `moderate`, 7 `folklore` |
 | Keyable claims | **29** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E36 is complete, 2026-11-12.** The bank holds 400 questions, 100 a tier,
+across five categories of 80 each, 20 a cell. The ledger holds 103 rows at L4,
+with 84 keyable (1 `strong`, 83 `moderate`), 11 folklore, 1 contested and 7
+retired. It started at 29 keyable and 7 folklore. Five research passes ran 86
+queries, for 8 passes and 96 queries in all, over 143 sources. The rate fell
+from 1.9 keyable claims a query to 0.28. Every one of the 400 questions keys a
+`strong` or `moderate` claim, at **4.76 questions a claim** over 84 keyed
+claims: 64 claims key five and 20 key four. 40 folklore distractor references
+cover all 11 live folklore rows. Seven rows were retired under ADR 0003 as
+duplicates of `llm_fundamentals`, `ai_code_review` and `agentic_coding` rows.
+The epic filed QUIZ-650 to QUIZ-653. QUIZ-651 to QUIZ-653 are done, and
+QUIZ-650 stays open. Four reviewers read every key against its claim. The
+review found two wrong keys, QUIZ-652 and QUIZ-653, both filed by the rounds
+that found them, and fixed 40 questions in place. **Checking Unread Code,
+Iteration & Repair and Prototype to Production are at their ceiling**, with
+every claim at five and no free slot. Builders & Skills has 5 free slots and
+Whole-App Generation 15. The next pass on this bank starts on those three
+lines, and it needs new sources: the last pass returned 0.28 keyable claims a
+query.
+
+The tier order is junior, mid, senior, staff, which is the order
+`VibeCodingQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read on 2026-11-11,
+and the header of every other AI ledger, before the lines below were drawn.
+`agent_specs` and `ai_security` declare no categories yet, and E37 and E35
+draw them in parallel, so their ledger headers were read instead.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The vulnerability rate of generated code | **security** | `security-48`, `-68`, `-75`, `-135`. A vibe coding benchmark's security score is not graded here |
+| Attacks on a system that runs a model | **ai_security** | that ledger's own header |
+| What a review of generated code catches, and agent pull request outcomes | **ai_code_review** | Verification & Tests, Pull Request Outcomes. This bank keeps the check made by a builder who does not read the code |
+| Productivity, time saved, learning and comprehension of one's own AI-assisted code | **ai_workflow** | that ledger's own header, and this ledger's header |
+| Defect density, complexity and smells of AI-written code | **code_quality** | `code_quality-29`, `-84`, `-104` |
+| Repository quality costs of agent code | **prompting**, until QUIZ-590 | `prompting-26`, `-27` |
+| Agent loops, guardrails, verifier gaming and benchmark validity | **agentic_coding** | Agent Loops & Tools, Verification & Benchmarks. This bank keeps whether a whole application built from a request works |
+| The drift of one conversation over many turns | **prompting** | Multi-Turn & Long Runs. This bank keeps the build loop of generation, check and repair |
+| The document written before an agent run | **agent_specs** | that ledger's own header |
+
+### The vocabulary
+
+Five lines, cut by what a person asks when they build software from prompts
+and do not read the code: who succeeds at it, whether a model can build the
+whole app, how they can tell that it works, how the loop of prompting and
+repair goes, and whether the result can go to production. Each line passes
+the three tests in `CONTEXT.md`. The keyable counts are a hand read of the
+`strong` and `moderate` rows, and `claim-budget.mjs` agrees.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Builders & Skills | which skill predicts vibe coding performance? | does CS achievement still predict once cognitive skills are controlled? | **5**, -01 to -04, -29 |
+| Whole-App Generation | does a frontier model build a whole app right first time? | why do agent-built backends fail as structural rules accumulate? | **7**, -13 to -18, -37 |
+| Checking Unread Code | how do most vibe coders check that the app works? | how far do evaluators agree on whether a generated app works? | **5**, -06, -19, -21, -22, -36 |
+| Iteration & Repair | is vibe coding one prompt that produces the app? | when do builders move from prompting to editing by hand? | **6**, -07, -23 to -25, -27, -33 |
+| Prototype to Production | where is the evidence for vibe coding strongest? | what engineering quality do app builder platforms reach? | **6**, -08 to -10, -12, -31, -35 |
+
+**Five and not six.** The ledger holds 29 keyable claims, and no sixth
+candidate had a keyable claim of its own.
+
+**Verification was renamed** Checking Unread Code, **App Generation was
+renamed** Whole-App Generation, and **When to Read Code was renamed**
+Iteration & Repair. The first two as bare names fail ADR 0003 against
+`ai_code_review` and `agentic_coding`. The third asked one question of a
+line that holds the whole loop.
+
+**Security of Vibe-Coded Apps, Code Quality of Generated Apps, Productivity,
+Multi-Turn Conversations and Agent Loops were rejected** under ADR 0003, as
+the table above says.
+
+**App Builder Platforms was rejected.** It names a product class, the second
+test. Their measured output sits under Prototype to Production.
+
+**Learning to Code by Vibe Coding was rejected.** A learning outcome belongs
+to `ai_workflow`, and no keyable claim here measures one.
+
+**Prompting Alone Never Works was rejected.** It states a finding, the third
+test.
+
+### The claim budget
+
+400 over five categories is 80 each. **The gate is 16** keyable claims a line
+(`--target 80`), 80 in all. The gate is **51 keyable claims away from 29**.
+Builders & Skills and Checking Unread Code, at 5 each, are the lines that can
+sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 20 cells, as E23 ran them. Whole-App
+Generation already holds 11 questions, so it takes less of each round, and
+the two empty cells, Whole-App Generation at junior and Iteration & Repair at
+staff, are round 1's first job.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-461 · Group the Vibe Coding bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `vibe-coding-categories.ts` declares the five lines
+and the ten renamed or rejected ones, the questioner exposes them, and all
+forty questions carry the category first. The second tag is the old second
+tag, except `junior.ts#1` and `senior.ts#10`, where `Skills` repeated a word
+of the category and became `Programming Knowledge`. `'vibe-coding'` is in
+`UNDER_CONVERSION`. Domain 636 and server 331 passing. The citation dry run
+reports 40 questions cited, unchanged, and the entry diff reads 0 added,
+0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 2 | 2 | 2 | 1 | 7 |
+| Whole-App Generation | **0** | 3 | 3 | 5 | 11 |
+| Checking Unread Code | 3 | 1 | 1 | 2 | 7 |
+| Iteration & Repair | 2 | 3 | 2 | **0** | 7 |
+| Prototype to Production | 3 | 1 | 2 | 2 | 8 |
+
+**Two empty cells of 20, a per-category floor of 7, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Builders & Skills 5, Whole-App
+Generation 7, Checking Unread Code 5, Iteration & Repair 6, Prototype to
+Production 6. Each line needs 16, so the ledger is short by 51. The hand
+count of keyable rows agrees.
+
+**`answer-length-stats.mjs`:** 0 of 10 flagged in each tier file.
+
 **Discovered by:** planning E36 on 2026-11-01.
 
 Draw the category lines for `domain/src/vibe_coding_questions/`, declare them, retag all forty
@@ -22418,8 +23152,18 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-462 · Hold the Vibe Coding tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-461
+
+**Shipped:** 2026-11-11. `domain/tests/vibe-coding-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 7 and the tiers within a tenth, with `TOLERANCE = 1.1`.
+The floor is the size of the three smallest lines after QUIZ-461.
+No-empty-cell is left for round 1, QUIZ-468, because Whole-App Generation
+holds no junior question and Iteration & Repair no staff question. The
+`writing-tests` validator reports no failure. Domain 642 passing. One full
+run of three failed `game.test.ts` on the citations of a researched bank and
+passed on the rerun, the flake QUIZ-592 records.
 **Discovered by:** planning E36 on 2026-11-01.
 
 `domain/tests/vibe-coding-bank.test.ts`, modelled on
@@ -22435,7 +23179,27 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-463 · Take the Vibe Coding ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 3. `docs/research/practice/vibe_coding.md`
+is at L3. Every `strong` and `moderate` row already carried a Boundary with
+its model generation or year, so the pass aimed its eight queries at `-32`,
+at the thin rows and at the five E36 lines. **15 new keyable claims** (`-38`
+to `-52`, all `moderate`), 18 new sources, a measured rate of **1.9 keyable
+claims a query**. `-32` stays contested: no study followed non-programmer
+owners for months, and `-50` supports the structure moderator, an explanation
+gate cutting maintenance failure from 77 to 39 percent. `-49` bounds `-07` to
+chat-era tools. `-25` and `-35` found no replication and stay single-study.
+The acceptance-testing query returned no claim. Grades: 1 strong, 43
+moderate, 1 contested, 7 folklore. Left to other ledgers, none edited: agent
+pull request outcomes to `ai_code_review`, exploit and vulnerability counts to
+`security`, code survival to `code_quality`, speed-ups to `ai_workflow`,
+multi-turn agent benchmarks to `prompting` and `agentic_coding`.
+**Keyable claims per line, by hand count:** Builders & Skills 8, Whole-App
+Generation 11, Checking Unread Code 7, Iteration & Repair 9, Prototype to
+Production 9. 44 against a floor of 80. Citations unchanged:
+`citation-entry-diff.mjs --area vibe_coding` 0 added, 0 changed, 0 removed.
+Domain 642 passing.
 **Discovered by:** planning E36 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -22453,7 +23217,33 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-464 · Harvest the folklore the Vibe Coding distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 4 of `docs/research/practice/vibe_coding.md`.
+Eight queries aimed at the disconnect between belief and evidence, including
+the overconfidence query that pass 2 lost to a rate limit. 15 new sources,
+**five folklore rows** (`-54`, `-56`, `-59`, `-64`, `-66`), each beside the
+finding that corrects it, and **10 keyable findings** (`-53`, `-55`, `-57`,
+`-58`, `-60` to `-63`, `-65`, `-67`, all `moderate`). The beliefs: that knowing
+the AI errs is enough to catch its errors, that asking the AI to confirm its
+own code is a reliable check, that each round of AI bug fixing leaves the code
+better, that a model leading the coding benchmarks will build a working app,
+and that an app builder takes a non-technical user to a deployed product they
+maintain. No regrade. Two queries gave no row: builders already judge
+vibe-coded apps fit for demos, so that belief is not folklore, and the
+domain-expert query found no source that names the belief. Left to other
+ledgers, none edited: benchmark validity to `agentic_coding`, defect density to
+`code_quality`, speed-ups to `ai_workflow`, general self-correction to
+`llm_fundamentals`. Folklore goes from 7 to 12, keyable from 44 to 54.
+**Folklore per line:** Builders & Skills 2, Whole-App Generation 1, Checking
+Unread Code 3, Iteration & Repair 4, Prototype to Production 2. New rows by
+line: Whole-App 1, Checking 2, Iteration 1, Production 1, Builders 0.
+**Keyable claims per line, by hand count:** Builders & Skills 9, Whole-App
+Generation 13, Checking Unread Code 9, Iteration & Repair 13, Prototype to
+Production 10. 54 against a floor of 80. Measured rate: 1.25 keyable claims a
+query, 0.63 folklore rows a query. Citations unchanged:
+`citation-entry-diff.mjs --area vibe_coding` 0 added, 0 changed, 0 removed.
+`folklore-claims.ts` regenerated with the five rows. Domain 642 passing.
 **Discovered by:** planning E36 on 2026-11-01.
 
 7 folklore rows serve forty questions today, and 400 questions need
@@ -22469,8 +23259,34 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-465 · Evidence for the thinnest Vibe Coding categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-461, QUIZ-463
+
+**Shipped:** 2026-11-11 as pass 5 of `docs/research/practice/vibe_coding.md`.
+Twenty queries aimed at Builders & Skills, Checking Unread Code and Prototype
+to Production, 32 new sources, **14 keyable claims** (`-68` to `-81`, all
+`moderate`). No folklore row and no regrade. Builders & Skills gained task
+decomposition, the language of the request, and the gender gap in technical
+use. Checking Unread Code gained stepwise views of an analysis, checks against
+the data, accessibility faults that checkers cannot see, scientific code that
+runs and is wrong, judging programs by example outputs, and AI testing agents.
+Prototype to Production gained accessibility failure, accessibility prompts,
+aging under load and deployment configuration. Whole-App Generation gained
+specialized frameworks. Seven queries gave no claim. Left to other ledgers,
+none edited: request ambiguity to `prompting` and `agent_specs`, productivity
+to `ai_workflow`, LLM-as-a-judge to `ai_code_review`, self-repair to
+`llm_fundamentals`, template security to `security`.
+**Five pass 4 rows were retired** in a second commit under ADR 0003:
+`-55`, `-57`, `-58` and `-60` duplicate `llm_fundamentals-31` to `-33`, and
+the folklore row `-56` duplicates `ai_code_review-40`. None keyed a question.
+**Keyable claims per line, by hand count,** after the retirement: Builders & Skills 12, Whole-App Generation 14,
+Checking Unread Code 14, Iteration & Repair 10, Prototype to Production 14.
+**Measured rate: 0.70 keyable claims a query,** down from 1.25. The gate needs
+16 more claims, about 23 queries at this rate, so QUIZ-466 cannot reach it
+alone. **Re-sliced:** QUIZ-466 takes Iteration & Repair and Builders & Skills,
+and QUIZ-651 takes the other three lines. `validate-ledger.mjs` passes at L3.
+`citation-entry-diff.mjs --area vibe_coding` 0 added, 0 changed, 0 removed.
+Domain 642 passing.
 **Discovered by:** planning E36 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -22485,22 +23301,111 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-466 · Take the remaining Vibe Coding categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-465
+
+**Shipped:** 2026-11-11 as pass 6 of `docs/research/practice/vibe_coding.md`.
+21 queries aimed at Iteration & Repair and Builders & Skills, 24 new sources,
+**14 keyable claims** (`-82` to `-95`, all `moderate`). No folklore row and no
+regrade. Iteration & Repair went from 10 to 18: short debugging requests
+(`-82`), expert-style error help (`-83`), context resets as a project grows
+(`-86`), adding detail to a failing prompt instead of starting over (`-88`),
+the submit-and-ask-for-a-fix loop (`-89`), rewording that recovers small
+exercises (`-90`, which bounds the folklore `-26`), randomness that hides
+whether a prompt change helped (`-91`), and repair as most of a session
+(`-92`). Builders & Skills went from 12 to 18: knowing how models work against
+general AI familiarity (`-84`, which settles the AI literacy split of pass 5
+in part), planning before prompting (`-85`), describing a program in words
+(`-87`), blind and low-vision programmers (`-93`), team process over
+technical expertise (`-94`), and programming knowledge outweighing writing
+(`-95`). Ten queries gave no claim. Left to other ledgers, none edited: agent
+adoption to `agentic_coding-51`, adoption by experience and the Microsoft
+rollout to `ai_workflow-05`, `-99` and `-101`, pull request outcomes to
+`ai_code_review`, self-debugging to `llm_fundamentals`. **Keyable claims per
+line, by hand count:** Builders & Skills 18, Whole-App Generation 14, Checking
+Unread Code 14, Iteration & Repair 18, Prototype to Production 14. 78 keyable.
+QUIZ-651 owes the other three lines. **Measured rate: 0.67 keyable claims a query.**
+Gate of 16 reached on both lines of this ticket, with 2 to spare on each.
+`validate-ledger.mjs` passes at L3. `citation-entry-diff.mjs --area
+vibe_coding` 0 added, 0 changed, 0 removed. Domain 642 passing.
 **Discovered by:** planning E36 on 2026-11-01.
 
-QUIZ-288 is the template.
+QUIZ-288 is the template. **Re-sliced by QUIZ-465 on 2026-11-11.** At 0.70
+keyable claims a query, the 16 claims still owed need about 23 queries. This
+ticket takes Iteration & Repair (10, needs 6) and Builders & Skills (12,
+needs 4). QUIZ-651 takes the other three lines.
 
 **Acceptance Criteria:**
-- `claim-budget.mjs` reports every line at the gate
+- Iteration & Repair and Builders & Skills each reach 16 keyable claims by
+  hand count, or the ticket says why the literature stops short
+- The ticket reports the measured claims a query
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-651 · Take Checking, Production and Whole-App Vibe Coding lines to the gate
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-465
+
+**Shipped:** 2026-11-11 as pass 7 of `docs/research/practice/vibe_coding.md`.
+29 queries aimed at Whole-App Generation, Checking Unread Code and Prototype to
+Production, 22 new sources, **8 keyable claims** (`-96` to `-103`, all
+`moderate`). No folklore row and no regrade. Whole-App Generation went from 14
+to 18: design-to-code pages (`-96`), games that run but miss the specification
+(`-97`), mobile apps that build but fail (`-98`), and whole spreadsheet models
+(`-99`). Checking Unread Code went from 14 to 16: apps that look right and fail
+in behavior (`-100`), and the interface that decides how many query errors
+non-experts catch (`-101`). Prototype to Production went from 14 to 16:
+developers who do not ask for accessibility (`-102`), and accessibility of
+generated Android screens (`-103`). Twenty-two queries gave no claim. Eleven
+Production queries found nothing new, so `## Open gaps` records that this line
+is near the floor of the literature. Left to other ledgers, none edited: data
+analysis rerun variation to `llm_evaluation-21`, explanation and overreliance
+studies to `ai_code_review`, tests that assert bugs to `ai_code_review` and
+`agentic_coding-55`, multi-turn regression to `agentic_coding-13`, technical
+debt and efficiency to `code_quality`, vulnerable dependencies to `security`.
+**Keyable claims per line, by hand count:** Builders & Skills 18, Whole-App
+Generation 18, Checking Unread Code 16, Iteration & Repair 18, Prototype to
+Production 16. 86 keyable. **Measured rate: 0.28 keyable claims a query,**
+down from 0.67. Gate of 16 reached on all three lines of this ticket.
+`validate-ledger.mjs` passes at L3. `citation-entry-diff.mjs --area
+vibe_coding` 0 added, 0 changed, 0 removed. Domain 642 passing.
+**Discovered by:** QUIZ-465 on 2026-11-11, which measured 0.70 keyable claims
+a query and re-sliced QUIZ-466. **The cost:** without this ticket, QUIZ-466
+must run about 23 queries in one pass, twice the size of any earlier pass.
+
+Whole-App Generation, Checking Unread Code and Prototype to Production each
+hold 14 keyable claims by hand count and need 2 more. About nine queries at
+the measured rate. QUIZ-288 is the template.
+
+**Acceptance Criteria:**
+- The three lines each reach 16 keyable claims by hand count, or the ticket
+  says why the literature stops short
 - The ticket reports the measured claims a query
 - `validate-ledger.mjs` passes
 
 ---
 
 ### QUIZ-467 · Map the Vibe Coding ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
-**Depends on:** QUIZ-464, QUIZ-466
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-464, QUIZ-466, QUIZ-651
+
+**Shipped:** 2026-11-11 as pass 8. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore or on
+a contested row, so nothing was rewritten and no index moved. The mapping read
+found two more rows that other ledgers own, and retired them in place: `-48`
+repeats `agentic_coding-48` and `-97`, and `-91` repeats `llm_fundamentals-10`.
+With the five retired in QUIZ-465, seven rows are retired. **84 claims are
+keyable** (1 `strong`, 83 `moderate`), 12 folklore and 1 contested. **55
+keyable claims are uncovered** and listed by line in `## Open gaps`, which is
+what the rounds draw from: Builders & Skills 12, Whole-App Generation 12,
+Checking Unread Code 11, Iteration & Repair 10, Prototype to Production 10.
+Keyable by line: Builders & Skills 17, Whole-App Generation 19, Checking
+Unread Code 16, Iteration & Repair 16, Prototype to Production 16. Three lines
+sit at the gate, so their 80 questions put every claim at the ceiling of
+five. The validator names each uncovered claim as a warning and passes.
+`validate-citation-wiring.mjs` passes, and the entry diff reads **0 added,
+0 changed, 0 removed**.
 **Discovered by:** planning E36 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -22516,8 +23421,52 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-468 · Grow the Vibe Coding bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-462, QUIZ-467
+
+**Shipped:** 2026-11-11. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 21. Domain 643 and server 331 passing, the domain build is clean
+and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 6 | 6 | 5 | 5 | 22 |
+| Whole-App Generation | 4 | 6 | 6 | 9 | 25 |
+| Checking Unread Code | 6 | 5 | 5 | 5 | 21 |
+| Iteration & Repair | 6 | 6 | 6 | 4 | 22 |
+| Prototype to Production | 6 | 5 | 6 | 5 | 22 |
+
+**Zero empty cells of 20, floor 21, tier spread 1.00x.** Every line is past
+ten, so QUIZ-469 can run. Each of the 55 uncovered keyable claims now keys one
+question. The other 17 questions key a claim with four free slots a second
+time: `-01`, `-02`, `-03`, `-06`, `-07`, `-08`, `-10`, `-16`, `-22`, `-23`,
+`-24`, `-27`, `-31`, `-33`, `-35`, `-36` and `-37`. Each asks a facet that the
+first question on that claim does not. Of the 84 keyable claims, 56 key one
+question and 28 key two, and `claim-usage.mjs` reports zero at the ceiling of
+five in every line. **9 new questions record a folklore distractor** (`-05`,
+`-20`, `-26`, `-28`, `-34`, `-59`, `-64`, and `-66` twice), so 10 of the 11
+live folklore rows now serve a question. `-54` serves none. The ledger's
+`## Open gaps` now says that no keyable claim is uncovered.
+
+**The scripts ran the round.** A scratch builder checked each draft against
+the friction budget before the append, and the append refused nothing.
+QUIZ-296 fired again: each tier file's tenth question ended without a comma
+and was fixed after the append. The first gate run flagged 3 lengths (a key
+of one word against two-word distractors), 20 short-form shapes and 7
+parallelism openings. All were fixed in the draft, and the round was appended
+again from a clean tree. `level-answers.mjs` was not needed. Length, short
+form, friction, parallelism and stems now read 0 on all 112 questions, and no
+file holds an em or en dash. The hand read changed four things. Mid `#16`
+offered `Plain headings` and `Background colors` against interaction, and
+`-96` does not rule out a visual element as the worst failure, so it now asks
+static page against interactive behavior. Junior `#22` said that all 2,500
+queries were about debugging, which `-82` does not say. Mid `#17` dropped a
+`:distractor` reference on `-15`, a `moderate` row. Four second tags reused a
+category word and were renamed. Entry diff **72 added, 0 changed, 0
+removed**.
 **Discovered by:** planning E36 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -22539,8 +23488,15 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-469 · Offer the Vibe Coding topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-468
+
+**Shipped:** 2026-11-11. `vibe-coding-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 21 or more and no empty cell.
+Server 331 and frontend 959 passing, and `vue-tsc -b` is clean. No component
+work: the picker is one component since QUIZ-162. The rebuilt `server/public`
+bundle is not part of this commit.
 **Discovered by:** planning E36 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -22555,8 +23511,49 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-470 · Grow the Vibe Coding bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-468
+
+**Shipped:** 2026-11-11. **72 questions appended, 18 a tier, taking the bank
+from 112 to 184.** The floor is ratcheted from 21 to 36. Domain 643 and
+server 331 passing, the domain build is clean and the domain linter reports 0
+errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 9 | 9 | 9 | 9 | 36 |
+| Whole-App Generation | 8 | 9 | 9 | 12 | 38 |
+| Checking Unread Code | 9 | 9 | 9 | 9 | 36 |
+| Iteration & Repair | 10 | 10 | 9 | 8 | 37 |
+| Prototype to Production | 10 | 9 | 10 | 8 | 37 |
+
+**Zero empty cells of 20, floor 36, tier spread 1.00x.** Each cell took about
+a quarter of its remaining gap to 20. Each of the 56 claims at one question
+now keys a second. The other 16 questions key a claim a third time: `-02`,
+`-06`, `-07`, `-08`, `-10`, `-12`, `-19`, `-21`, `-22`, `-23`, `-24`, `-25`,
+`-29`, `-31`, `-33` and `-35`, each on a facet that its first two questions
+do not ask. Of the 84 keyable claims, 68 key two questions and 16 key three,
+and `claim-usage.mjs` reports zero at the ceiling in every line. The three
+16-claim lines sit at two or three a claim. **6 new questions record a
+folklore distractor:** `-54` for the first time, on junior `#38`, then `-26`,
+`-30`, `-34`, `-64` and `-66`. All 11 live folklore rows now serve a question.
+
+**The scripts ran the round.** The scratch builder flagged 8 drafts before the
+append: 2 stems over 10 words, 2 option shapes, 3 `c` openings and 1 long `c`.
+All were fixed in the draft. The first gate run after the append flagged mid
+`#42`, where `About 1.1 times` and `About 11 times` read as one answer, 4
+pairs that may ask the same thing, and 2 stems with 2 commas or clauses. The
+tree was reverted, the drafts were fixed, and the round was appended again.
+One pair stayed, mid `#37` against staff `#20` on `-101`, because the setups
+shared their wording. A new setup cleared it on a third append from a clean
+tree. QUIZ-296 did not fire. `level-answers.mjs` was not needed. Length, short
+form, friction, parallelism and stems read 0 on all 184 questions, and no file
+holds an em or en dash. The hand read changed one thing: mid `#33`, keyed to
+`-43`, cited the Claude 3.7 Sonnet rate that belongs to `-41`, and now gives
+only the Web-Bench and RAL-Bench findings that `-43` holds. Entry diff **72
+added, 0 changed, 0 removed**.
 **Discovered by:** planning E36 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-468 apply, less the
@@ -22565,8 +23562,56 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-471 · Grow the Vibe Coding bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-470
+
+**Shipped:** 2026-11-12. **72 questions appended, 18 a tier, taking the bank
+from 184 to 256.** The floor is ratcheted from 36 to 51. Domain 643 and
+server 331 passing, the domain build is clean and the domain linter reports 0
+errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 13 | 13 | 13 | 12 | 51 |
+| Whole-App Generation | 13 | 13 | 12 | 14 | 52 |
+| Checking Unread Code | 12 | 13 | 13 | 13 | 51 |
+| Iteration & Repair | 13 | 13 | 13 | 12 | 51 |
+| Prototype to Production | 13 | 12 | 13 | 13 | 51 |
+
+**Zero empty cells of 20, floor 51, tier spread 1.00x.** Each cell took about
+a third of its remaining gap to 20. Whole-App staff took 2 and Whole-App
+junior took 5. Each of the 15 Builders claims at two questions now keys a
+third. 14 of the 19 Whole-App claims key a third, and `-16`, `-17`, `-41`,
+`-42` and `-96` stay at two. In the three 16-claim lines, every claim at two
+keys a third, and nine claims key a fourth: `-06`, `-19`, `-21`, `-24`,
+`-25`, `-33`, `-08`, `-10` and `-31`. Each new question asks a facet that the
+earlier questions on its claim do not. Of the 84 keyable claims, 5 key two
+questions, 70 key three and 9 key four, and `claim-usage.mjs` reports zero at
+the ceiling in every line. The 16-claim lines sit at three or four a claim.
+**8 new questions record a folklore distractor:** `-05`, `-11`, `-20`, `-26`,
+`-28`, `-34`, `-64` and `-66`.
+
+**The scripts ran the round.** The scratch builder flagged 11 drafts before the
+append: 2 options over three words, 1 stem over 10 words, 5 long `c` options
+and 3 `c` openings. All were fixed in the draft. The first gate run after the
+append flagged one pair that may ask the same thing: junior `#20` and senior
+`#56`, both on `-53`, asked about confidence in the check. The tree was
+reverted, senior `#56` now asks which population the survey describes, and
+the round was appended again from a clean tree. QUIZ-296 did not fire.
+`level-answers.mjs` was not needed. Length, short form, friction, parallelism
+and stems read 0 on all 256 questions, and no file holds an em or en dash.
+The hand read changed eight things before the final append. Mid `#53` asked
+what the agents did "better than verify runtime behavior", which did not
+parse, and now asks which part the agents handled best. Mid `#50` and mid
+`#58` named details that their rows do not hold (study length, auditors
+clicking), and mid `#56` said the pages were checked "in two ways". Junior
+`#61` worded the recovered failures loosely. Mid `#52` called the budgets a
+ceiling, which the row does not say. Two possessives were restored, in mid
+`#63` and senior `#53`. Entry diff **72 added, 0 changed, 0 removed**.
+
+The round found one defect in an earlier question, filed as QUIZ-652.
 **Discovered by:** planning E36 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-468 apply, less the
@@ -22575,8 +23620,57 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-472 · Grow the Vibe Coding bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-471
+
+**Shipped:** 2026-11-12. **72 questions appended, 18 a tier, taking the bank
+from 256 to 328.** The floor is ratcheted from 51 to 64. Domain 643 and
+server 331 passing, the domain build is clean and the domain linter reports 0
+errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 17 | 17 | 17 | 17 | 68 |
+| Whole-App Generation | 17 | 17 | 17 | 17 | 68 |
+| Checking Unread Code | 16 | 16 | 16 | 16 | 64 |
+| Iteration & Repair | 16 | 16 | 16 | 16 | 64 |
+| Prototype to Production | 16 | 16 | 16 | 16 | 64 |
+
+**Zero empty cells of 20, floor 64, tier spread 1.00x.** Each cell took about
+half of its remaining gap to 20. Round 5 needs 3 a cell in Builders and
+Whole-App, and 4 a cell in the three 16-claim lines. Each of the 17 Builders
+claims keys a fourth question. In Whole-App, `-16`, `-17`, `-41`, `-42` and
+`-96` each key two more, and `-14`, `-18`, `-37`, `-65`, `-97` and `-98` key
+a fourth. In the three 16-claim lines, every claim at three keys a fourth, and
+the nine claims already at four take nothing. Each new question asks a facet
+that the earlier questions on its claim do not. Of the 84 keyable claims, 8
+key three questions and 76 key four, and none is at the ceiling. The 8 at
+three are all Whole-App claims: `-13`, `-15`, `-43`, `-44`, `-62`, `-63`,
+`-81` and `-99`. **3 new questions record a folklore distractor:** `-05`,
+`-20` and `-34`. On every new question about a numeric finding, `c` was
+checked against the number in its row.
+
+**The scripts ran the round.** The scratch builder flagged 16 drafts before the
+append: 7 `c` options too long or too short, 2 stems over 10 words, 1 option
+over three words, 2 option shape mismatches, 3 `c` openings and 1 more `c`
+length after a fix. All were fixed in the draft. The first gate run after the
+append flagged three pairs that may ask the same thing: mid `#77` and senior
+`#40` on `-49`, junior `#68` and senior `#30` on `-85`, and mid `#73` and
+staff `#2` on `-36`. The tree was reverted. Mid `#77` now sets its scene in
+the workload study, junior `#68` now asks about the reflective cycle of
+high-resilience students, and mid `#73` now asks how low the weakest evaluator
+pair scored. The round was appended again from a clean tree. QUIZ-296 did not
+fire. `level-answers.mjs` was not needed. Length, short form, friction,
+parallelism and stems read 0 on all 328 questions, and no file holds an em or
+en dash. The hand read changed two things before the final append. Junior
+`#69` on `-16` offered "Partial drafts", which the row does not rule out, and
+now offers "Random snippets". The setup and explanation of junior `#68` were
+rewritten for its new facet. Entry diff **72 added, 0 changed, 0 removed**.
+
+QUIZ-652 stays open. This round did not touch senior `#34`.
+
 **Discovered by:** planning E36 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-468 apply, less the
@@ -22585,14 +23679,104 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-473 · Grow the Vibe Coding bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-472
 **Discovered by:** planning E36 on 2026-11-01.
+
+**Shipped:** 2026-11-12. **72 questions appended, 18 a tier, taking the bank
+from 328 to 400.** The floor is ratcheted from 64 to 80. Domain 643 and
+server 331 passing, the domain build is clean and the domain linter reports 0
+errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 20 | 20 | 20 | 20 | 80 |
+| Whole-App Generation | 20 | 20 | 20 | 20 | 80 |
+| Checking Unread Code | 20 | 20 | 20 | 20 | 80 |
+| Iteration & Repair | 20 | 20 | 20 | 20 | 80 |
+| Prototype to Production | 20 | 20 | 20 | 20 | 80 |
+
+**Zero empty cells of 20, floor 80, tier spread 1.00x.** Every cell landed on
+exactly 20. Each of the 48 claims in the three 16-claim lines keys a fifth
+question. In Builders, `-02`, `-04`, `-29`, `-39`, `-40`, `-69`, `-84`,
+`-85`, `-87`, `-93`, `-94` and `-95` key a fifth. In Whole-App, the eight
+claims at three key a fourth, and `-14`, `-41`, `-97` and `-98` key a fifth.
+Each new question asks a facet that the earlier questions on its claim do
+not. Of the 84 keyable claims, 64 key five questions and 20 key four, and
+none is over the ceiling. The 20 at four are `-01`, `-03`, `-38`, `-68`,
+`-70` in Builders and the other 15 Whole-App claims. **5 new questions record
+a folklore distractor:** `-11`, `-20`, `-26`, `-54` and `-64`. On every new
+question about a numeric finding, `c` was checked against the number in its
+row.
+
+**The scripts ran the round.** The scratch builder flagged 16 drafts before
+the append: 12 option shape mismatches, 4 `c` options too long or too short,
+and 1 `c` opening, with one draft flagged twice. All were fixed in the draft. The dry run refused one stem
+that appeared twice in the batch, and both stems were reworded. The first gate
+run after the append flagged five pairs that may ask the same thing, each a
+new question that reused the setup wording of an earlier question on the same
+claim: mid `#84` and junior `#49` on `-84`, mid `#83` and mid `#49` on `-40`,
+junior `#85` and senior `#30` on `-85`, mid `#87` and senior `#15` on `-62`,
+and staff `#84` and junior `#30` on `-69`. The tree was reverted, the five
+new setups and stems were rewritten, and the round was appended again from a
+clean tree. QUIZ-296 did not fire. `level-answers.mjs` was not needed.
+Length, short form, friction, parallelism and stems read 0 on all 400
+questions, and no file holds an em or en dash. The hand read changed three
+things before the final append. Junior `#93` on `-25` offered "Switched
+tasks", which the row does not rule out, and now offers "Solved it quickly".
+Its stem was ungrammatical and was rewritten. Junior `#88` on `-98` set an
+Android app in 2026, but the Android evidence is from 2025, so the setup now
+names a mobile app with no year. Entry diff **72 added, 0 changed, 0
+removed**.
+
+QUIZ-652 stays open. This round did not touch senior `#34`. The hand read
+found a second wrong key, filed as QUIZ-653.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E36 row
 in the epics table record the completion date. The E36 header gains a
 completion paragraph with the final questions a claim and the line nearest
 its ceiling, which is where the next pass on this bank starts.
+
+---
+
+### QUIZ-652 · Rekey the MirrorCode question in the Vibe Coding senior tier
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-12 in the E36 key review. `b` and `c` of senior `#34` swapped places: `c` reads `About half`, which matches the 56 percent in `-63`, and `b` reads `Almost none`. The stem is unchanged, so the citation entry is unchanged.
+**Discovered by:** QUIZ-471 on 2026-11-12, reading the questions on `-63`
+before writing a new one.
+
+`domain/src/vibe_coding_questions/senior.ts` `#34` asks how much of the
+MirrorCode work the best agent solved and keys `c: 'Almost none'`. Its own
+explanation and the `-63` row say 56 percent, which is `b: 'About half'`. A
+player who knows the evidence is marked wrong. The fix edits an existing key,
+so it needs its own diff, and the citation entry diff will read 1 changed.
+
+**Acceptance Criteria:**
+- Senior `#34` keys an answer that `-63` supports, with `c` still the key
+- The citation entry diff reads 0 added, 1 changed, 0 removed
+- Domain and server tests pass
+
+---
+
+### QUIZ-653 · Rekey the pasted-task question in the Vibe Coding senior tier
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-12 in the E36 key review. `b` and `c` of senior `#55` swapped places: `c` reads `About a third`, which matches `-45`, and `b` reads `About 5 percent`. The stem is unchanged, so the citation entry is unchanged.
+**Discovered by:** QUIZ-473 on 2026-11-12, reading the questions on `-45`
+before writing a fifth one.
+
+`domain/src/vibe_coding_questions/senior.ts` `#55` asks how often 15 CS1
+students pasted the full task into ChatGPT and keys `c: 'About 5 percent'`.
+Its own explanation and the `-45` row say about a third of cases, which is
+`b: 'About a third'`. A player who knows the evidence is marked wrong. The fix
+edits an existing key, so it needs its own diff, and the citation entry diff
+will read 1 changed.
+
+**Acceptance Criteria:**
+- Senior `#55` keys an answer that `-45` supports, with `c` still the key
+- The citation entry diff reads 0 added, 1 changed, 0 removed
+- Domain and server tests pass
 
 ---
 
@@ -22613,19 +23797,119 @@ Measured on 2026-11-01, before any change:
 | Claims | **48**: 4 `strong`, 34 `moderate`, 8 `folklore` |
 | Keyable claims | **38** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E37 is complete, 2026-11-11.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 128 rows at L4,
+with 111 keyable, 14 folklore and 3 contested. It started at 38 keyable and
+8 folklore, and seven research passes ran 38 queries. Every one of the 400
+questions keys a `strong` or `moderate` claim, at **3.60 questions a claim**
+over 111 keyed claims. 46 of the 360 new questions record a folklore
+distractor. All three sharpening gates read 0 on all 400 questions. Four
+reviewers read every new key against its claim before the rounds were
+appended, and the review fixed 54 questions, 12 of them wrong keys. Three
+claims sit at the ceiling of five. **Plans & Decomposition is nearest its
+ceiling**, with 18 free slots over 17 claims. It is where the next pass on
+this bank starts, and it needs research first.
+
+The tier order is junior, mid, senior, staff, which is the order
+`AgentSpecsQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn. E33, E35 and E36
+ran at the same time in other worktrees, so their lines were read from their
+ledger headers on `main`.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The wording and format of one prompt, test cases inside one prompt, requirements delivered over the turns of a chat | **prompting** | `prompting-13` to `-17`, `-30`, `-58` to `-62`. This ledger's own header cedes them |
+| Checkpoints and guidance during the run, context and rule files, verifier gaming | **agentic_coding** | `agentic_coding-14` to `-19`, `-42`, `-47`, `-50`. That ledger cedes the document written before the run here |
+| Reviewing generated code, and tests that clarify intent for a reviewer | **ai_code_review** | `ai_code_review-23`, `-39`. This bank keeps tests as the acceptance criteria handed to the agent |
+| Self-correction without outside feedback | **llm_fundamentals** | `llm_fundamentals-31` |
+| Building from prompts without reading the code | **vibe_coding** | that ledger's own header |
+| How an agent finds repository context | **context_retrieval** | Code & Repository Context. `agent_specs-31` stays here, because it measures the plan as the hand-off |
+
+### The vocabulary
+
+Six lines, cut by what a developer decides before an agent run: what the
+specification says and how it is laid out, what it leaves out and how the gap
+gets filled, how the work is planned and split, how success is checked, who
+drafts and reviews the document, and how a team runs spec-first work. Each
+line passes the three tests in `CONTEXT.md`. The counts are a hand read of the
+ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Spec Content & Structure | does a longer bug report help a repair agent? | the module level balances quality, stability and token use | **7**, -01, -02, -05 to -07, -09, -13 |
+| Gaps & Clarification | will an agent ask when the ticket leaves a gap? | an 8B clarifier matched GPT-5 while asking 41 percent fewer questions | **7**, -14 to -20 |
+| Plans & Decomposition | plan first, or code directly? | a language model alone rarely produces an executable plan | **7**, -29 to -32, -34, -36, -37 |
+| Acceptance Criteria & Tests | does telling the agent to write tests help? | a formal specification removes test-passing patches that admit counterexamples | **7**, -24, -28, -38 to -40, -42, -43 |
+| Drafting & Reviewing Specs | can an agent write the spec it builds to? | agents matched under half of the critiques maintainers raised on RFCs | **3**, -23, -25, -27 |
+| Spec-Driven Workflow | do experienced developers hand off whole tasks? | with the spec fixed, reasoning effort decides first-try success | **7**, -03, -04, -11, -12, -44, -46, -47 |
+
+**Prompt Wording, Checkpoints & Oversight, Reviewing Agent Output,
+Self-Correction and Prompt-Only Building were rejected** under ADR 0003, as the
+table above says.
+
+**Spec Kit was rejected.** It names a toolkit, the second test.
+
+**Formal Specifications and Model Choice were rejected as lines.** Each is one
+facet of a line above.
+
+**Detail Beats Length was rejected.** It states a finding, the third test.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all, and the aim is 20. The gate is **58 keyable claims
+away from 38**. Drafting & Reviewing Specs, at 3, is the line that can sink
+the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. Drafting &
+Reviewing Specs holds three questions, so it takes more of round 1 than the
+other five lines.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-474 · Group the Agent Specs & Planning bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `agent-specs-categories.ts` declares the six lines
+and the ten rejected ones, the questioner exposes them, and all forty questions
+carry the category first and a descriptive tag second. Five second tags were
+renamed, where the old one repeated a category name or the old first tag
+(`Clarification`, `Planning`, `Decomposition`, `Structure`, `Quality`).
+`'agent-specs'` is in `UNDER_CONVERSION`. Domain 642 and server 331 passing.
+The citation dry run reports 40 questions cited, and the entry diff reads
+0 added, 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 1 | 5 | **0** | 2 | 8 |
+| Gaps & Clarification | 4 | 1 | 1 | 2 | 8 |
+| Plans & Decomposition | 2 | 1 | 3 | 1 | 7 |
+| Acceptance Criteria & Tests | 2 | 3 | 2 | **0** | 7 |
+| Drafting & Reviewing Specs | **0** | **0** | 1 | 2 | 3 |
+| Spec-Driven Workflow | 1 | **0** | 3 | 3 | 7 |
+
+**Five empty cells of 24, a per-category floor of 3, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Spec Content & Structure 7 claims, Gaps &
+Clarification 7, Plans & Decomposition 7, Acceptance Criteria & Tests 7,
+Drafting & Reviewing Specs 3, Spec-Driven Workflow 7. Short of the gate by 58.
+
+**`answer-length-stats.mjs`:** junior 1 of 10 (`#9`), mid 0, senior 1 (`#7`),
+staff 1 (`#6`). `option-parallelism.mjs` and `question-friction.mjs` flag none.
+Round 1 levels all three.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 Draw the category lines for `domain/src/agent_specs_questions/`, declare them, retag all forty
@@ -22651,8 +23935,14 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-475 · Hold the Agent Specs & Planning tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-474
+
+**Shipped:** 2026-11-11. `domain/tests/agent-specs-bank.test.ts`, six tests:
+two tags, a known category, the category first only, no empty category, a
+floor of 3 and the tiers within a tenth. No-empty-cell is left for QUIZ-481.
+Domain 642 passing, and the domain linter reports 0 errors.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 `domain/tests/agent-specs-bank.test.ts`, modelled on
@@ -22668,7 +23958,17 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-476 · Take the Agent Specs & Planning ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. Pass 3, 5 queries, Spec-Driven Workflow: 11
+keyable claims (`-49` to `-59`) and 1 folklore row (`-60`), **2.2 keyable
+claims a query**. Every `strong` and `moderate` row carries a Boundary, and
+the validator passes at L3. `-10` keeps contested: the boundary is now two
+conditions, where the specification came from and how strong the consuming
+model is. `-48` keeps contested: no study compares a toolkit against the same
+specification without it, and the nearest ablation did not replicate.
+Boundaries were added to `-12`, `-44` and `-45`.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -22686,7 +23986,19 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-477 · Harvest the folklore the Agent Specs & Planning distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. One belief-aimed query closed each of passes 3 to
+9, seven queries in all, and they returned **6 folklore rows**: Spec-Driven
+Workflow 1 (`-60`), Drafting & Reviewing Specs 2 (`-79`, `-80`), Gaps &
+Clarification 1 (`-85`), Plans & Decomposition 1 (`-104`), Acceptance
+Criteria & Tests 1 (`-123`), Spec Content & Structure 0. Folklore per line
+after the pass: Spec Content & Structure 1 (`-08`), Gaps & Clarification 3,
+Plans & Decomposition 3, Acceptance Criteria & Tests 2, Drafting & Reviewing
+Specs 3, Spec-Driven Workflow 2. No row was manufactured: Spec Content &
+Structure got none because no returned source both documents a belief and
+contradicts it. `validate-ledger.mjs` passes.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 8 folklore rows serve forty questions today, and 400 questions need
@@ -22702,8 +24014,17 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-478 · Evidence for the thinnest Agent Specs & Planning categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-474, QUIZ-476
+
+**Shipped:** 2026-11-11. Pass 4, 6 queries, aimed at Drafting & Reviewing
+Specs, the line at 3: 18 keyable claims (`-61` to `-78`, one `strong`) and 2
+folklore rows, **3.0 keyable claims a query**. The line went from 3 to 21,
+past the gate in one pass, so the next ticket needed no re-slice. Subjects
+that other ledgers grade went to them: judging code against a requirement to
+`ai_code_review-13`, few-shot ambiguity detection to `prompting-94` and
+`-96`. `validate-ledger.mjs` passes.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -22718,8 +24039,32 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-479 · Take the remaining Agent Specs & Planning categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-478
+
+**Shipped:** 2026-11-11. Passes 5 to 9, 27 queries, 44 keyable claims,
+**1.63 keyable claims a query**. Gaps & Clarification 11 (`-81` to `-93`,
+with `-83` contested), Plans & Decomposition 10 (`-94` to `-103`, one
+`strong`), Spec Content & Structure 7 then 5 more after a re-slice
+(`-105` to `-111`, `-124` to `-128`), Acceptance Criteria & Tests 11 (`-112`
+to `-122`). Spec Content & Structure stood at 14 after pass 7, under the
+gate, so pass 9 was re-sliced and run on it alone.
+
+**`claim-budget.mjs` cannot report the new rows** until questions key them,
+so the gate count is a hand read of the keyable rows per line:
+
+| Category | Keyable claims |
+|---|---|
+| Spec Content & Structure | 19 |
+| Gaps & Clarification | 18 |
+| Plans & Decomposition | 17 |
+| Acceptance Criteria & Tests | 18 |
+| Drafting & Reviewing Specs | 21 |
+| Spec-Driven Workflow | 18 |
+
+Every line is at the gate of 16, 111 keyable claims in all.
+`validate-ledger.mjs` passes.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -22732,8 +24077,18 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-480 · Map the Agent Specs & Planning ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-477, QUIZ-479
+
+**Shipped:** 2026-11-11. Pass 10 maps the ledger to the bank at L4. All 40
+questions key a `strong` or `moderate` claim, and none keys a `folklore` or
+`contested` row, so no question needed a rewrite. The 38 keyable claims of
+passes 1 and 2 each carry a question. The 73 claims of passes 3 to 9 are
+listed as uncovered in `## Open gaps`, by line, and the rounds draw from
+them. `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs`
+passes. `citation-entry-diff.mjs --area agent_specs` reads 0 added,
+0 changed, 0 removed.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -22749,8 +24104,34 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-481 · Grow the Agent Specs & Planning bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-475, QUIZ-480
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 112. Every
+category-by-tier cell holds at least 3, so the no-empty-cell guard ships in
+this diff, and the floor ratchets from 3 to 18. The three answers that
+QUIZ-474 flagged for length (`junior.ts#9`, `senior.ts#7`, `staff.ts#6`)
+were levelled in their wrong answers, with no key touched. The citation
+entry diff reads 72 added, 0 changed, 0 removed. `answer-length-stats.mjs`
+reads 0 on every tier file, and `option-parallelism.mjs`,
+`short-form-stats.mjs` and `question-friction.mjs` read 0 of 112. 18 of the
+72 record a folklore distractor. Every question of the five rounds was
+hand-read against its ledger row by a reviewer who did not write it, before
+any round was appended: see QUIZ-486. QUIZ-296 bit as expected: the old last
+question in each tier file had no comma and was fixed by hand. Domain 643 and
+server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 3 | 7 | 3 | 5 | 18 |
+| Gaps & Clarification | 7 | 4 | 3 | 5 | 19 |
+| Plans & Decomposition | 5 | 4 | 6 | 4 | 19 |
+| Acceptance Criteria & Tests | 5 | 6 | 5 | 3 | 19 |
+| Drafting & Reviewing Specs | 4 | 4 | 5 | 6 | 19 |
+| Spec-Driven Workflow | 4 | 3 | 6 | 5 | 18 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -22772,8 +24153,14 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-482 · Offer the Agent Specs & Planning topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-481
+
+**Shipped:** 2026-11-11. `agent-specs-quiz.definition.ts` gains
+`topicsPickable: true`, and `'agent-specs'` leaves `UNDER_CONVERSION`, which
+is empty again. `bank-grid.mjs` after round 1 shows every category at 18 or
+19, past ten, and no empty cell. Frontend 959 and server 331 passing.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -22788,8 +24175,27 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-483 · Grow the Agent Specs & Planning bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-481
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 184. The
+citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 184. 11 of the 72 record a folklore
+distractor. The floor ratchets to 30. Domain 643 and server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 6 | 10 | 6 | 8 | 30 |
+| Gaps & Clarification | 10 | 7 | 6 | 8 | 31 |
+| Plans & Decomposition | 8 | 7 | 9 | 7 | 31 |
+| Acceptance Criteria & Tests | 8 | 9 | 8 | 6 | 31 |
+| Drafting & Reviewing Specs | 7 | 7 | 8 | 9 | 31 |
+| Spec-Driven Workflow | 7 | 6 | 9 | 8 | 30 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-481 apply, less the
@@ -22798,8 +24204,27 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-484 · Grow the Agent Specs & Planning bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-483
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 256. The
+citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 256. 5 of the 72 record a folklore
+distractor. The floor ratchets to 42. Domain 643 and server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 9 | 13 | 9 | 11 | 42 |
+| Gaps & Clarification | 13 | 10 | 9 | 11 | 43 |
+| Plans & Decomposition | 11 | 10 | 12 | 10 | 43 |
+| Acceptance Criteria & Tests | 11 | 12 | 11 | 9 | 43 |
+| Drafting & Reviewing Specs | 10 | 10 | 11 | 12 | 43 |
+| Spec-Driven Workflow | 10 | 9 | 12 | 11 | 42 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-481 apply, less the
@@ -22808,8 +24233,27 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-485 · Grow the Agent Specs & Planning bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-484
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 328. The
+citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 328. 4 of the 72 record a folklore
+distractor. The floor ratchets to 54. Domain 643 and server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 12 | 16 | 12 | 14 | 54 |
+| Gaps & Clarification | 16 | 13 | 12 | 14 | 55 |
+| Plans & Decomposition | 14 | 13 | 15 | 13 | 55 |
+| Acceptance Criteria & Tests | 14 | 15 | 14 | 12 | 55 |
+| Drafting & Reviewing Specs | 13 | 13 | 14 | 15 | 55 |
+| Spec-Driven Workflow | 13 | 12 | 15 | 14 | 54 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-481 apply, less the
@@ -22818,8 +24262,37 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-486 · Grow the Agent Specs & Planning bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-485
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to exactly 400,
+100 a tier. The citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 400. 8 of the 72 record a folklore
+distractor. The floor ratchets to 66. Domain 643, server 331 and frontend
+959 passing.
+
+**The key review read happened before any round was appended.** Four
+reviewers, none of whom wrote the questions they read, read every option of
+all 360 new questions against its ledger row. They failed 54 and fixed each
+in place in the batch: 12 wrong keys, 12 defensible distractors, 19
+explanations that said more than the row, 9 setups that left out the regime
+the claim needs, and 2 option-shape faults. One question moved its key from
+`-105` to `-126`, the claim that measured what it asks. A gate pass after the
+fixes changed 14 more questions in form only, no key touched.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 15 | 19 | 15 | 17 | 66 |
+| Gaps & Clarification | 19 | 16 | 15 | 17 | 67 |
+| Plans & Decomposition | 17 | 16 | 18 | 16 | 67 |
+| Acceptance Criteria & Tests | 17 | 18 | 17 | 15 | 67 |
+| Drafting & Reviewing Specs | 16 | 16 | 17 | 18 | 67 |
+| Spec-Driven Workflow | 16 | 15 | 18 | 17 | 66 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E37 row
@@ -24479,6 +25952,24 @@ red domain suite that is not a product failure, as QUIZ-490 and QUIZ-497.
 
 ---
 
+### QUIZ-650 · The game citation test still fails one full domain run in three
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-462 on 2026-11-11. Three full `npx vitest run` passes
+in `domain/` on branch `claude/e36-vibe-coding-depth-2b5b94`: one failed
+`game.test.ts`, "getLastQuestionDetails() carries citations for a researched
+bank", and two passed. QUIZ-592 is marked done with 20 clean runs, so a cause
+remains. The likeliest one is a further `senior_tester.ts` stem shared with
+another bank, the QUIZ-247 class, which keys the drawn question to another
+area's claim. Not checked. **The cost:** a red domain suite that is not a
+product failure, so every depth epic reruns the suite and learns to ignore
+red.
+
+**Acceptance Criteria:**
+- The cause is found and written in the Shipped note
+- The test passes in 50 consecutive full domain runs
+
+---
+
 ### QUIZ-593 · Deepen the AI-Assisted Workflow ledger before rounds 2 to 5
 **Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Shipped:** 2026-11-09 as pass 8 of `docs/research/practice/ai_workflow.md`.
@@ -25756,19 +27247,19 @@ It may share a cause with QUIZ-592.
 | QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | No        |
-| QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | No        |
-| QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | Yes       |
+| QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | Yes       |
+| QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
@@ -25781,45 +27272,45 @@ It may share a cause with QUIZ-592.
 | QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
-| QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | No        |
-| QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth                   | P1 | No        |
-| QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | No        |
-| QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth                   | P1 | No        |
-| QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-476 | Take the Agent Specs & Planning ledger to L3                                                                                  | E37 Agent Specs & Planning Bank Depth        | P1 | No        |
-| QUIZ-477 | Harvest the folklore the Agent Specs & Planning distractors need                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-478 | Evidence for the thinnest Agent Specs & Planning categories                                                                   | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-479 | Take the remaining Agent Specs & Planning categories to the gate                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth        | P1 | No        |
-| QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | Yes       |
+| QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth                   | P1 | Yes       |
+| QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | Yes       |
+| QUIZ-464 | Harvest the folklore the Vibe Coding distractors need                                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-465 | Evidence for the thinnest Vibe Coding categories                                                                              | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-466 | Take the remaining Vibe Coding categories to the gate                                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-467 | Map the Vibe Coding ledger to the bank at L4                                                                                  | E36 Vibe Coding Bank Depth                   | P1 | Yes       |
+| QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-476 | Take the Agent Specs & Planning ledger to L3                                                                                  | E37 Agent Specs & Planning Bank Depth        | P1 | Yes        |
+| QUIZ-477 | Harvest the folklore the Agent Specs & Planning distractors need                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-478 | Evidence for the thinnest Agent Specs & Planning categories                                                                   | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-479 | Take the remaining Agent Specs & Planning categories to the gate                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth        | P1 | Yes        |
+| QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-487 | Two AI ledgers grade the same long-context and retrieval findings                                                             | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
 | QUIZ-488 | Stems written before E27 and E28 exceed the friction budget                                                                   | E28 Context & Retrieval Bank Depth           | P3 | Yes       |
 | QUIZ-489 | A Context & Retrieval question keys the wrong answer                                                                          | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
@@ -25966,3 +27457,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-630 | The question screen does not name the quiz                                                                                    | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-631 | Topic chips are tiny, and their reason is hover-only                                                                          | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-632 | The statistics dialog looks like another product                                                                              | E1 Bug Fixes                                 | P3 | Yes       |
+| QUIZ-650 | The game citation test still fails one full domain run in three                                                               | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
+| QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-652 | Rekey the MirrorCode question in the Vibe Coding senior tier                                                                  | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-653 | Rekey the pasted-task question in the Vibe Coding senior tier                                                                 | E36 Vibe Coding Bank Depth                   | P2 | Yes       |

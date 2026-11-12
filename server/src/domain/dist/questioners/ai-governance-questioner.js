@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../ai_governance_questions/junior.j
 const mid_js_1 = __importDefault(require("../ai_governance_questions/mid.js"));
 const senior_js_1 = __importDefault(require("../ai_governance_questions/senior.js"));
 const staff_js_1 = __importDefault(require("../ai_governance_questions/staff.js"));
+const ai_governance_categories_js_1 = require("../ai_governance_questions/ai-governance-categories.js");
 class AIGovernanceQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = ai_governance_categories_js_1.AI_GOVERNANCE_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is Responsible AI (Junior AI Steward)',

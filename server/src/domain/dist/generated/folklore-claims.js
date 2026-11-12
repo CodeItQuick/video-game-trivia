@@ -1224,6 +1224,71 @@ exports.folkloreByArea = {
             "claimId": "ai_governance-36",
             "claim": "Publishing an ethics code or responsible-AI guidelines changes how developers decide",
             "boundary": "Searched for and contradicted by `-35`. The belief is documented by the codes themselves, which exist to guide decisions. No model generation applies"
+        },
+        {
+            "claimId": "ai_governance-46",
+            "claim": "A filter that blocks verbatim matches to public code keeps generated code free of license exposure",
+            "boundary": "Searched for and contradicted by `-38`: verbatim filters miss style-transferred and restructured copies. Belief evidence is indirect: [47] notes that recently deployed defenses focus on verbatim memorization. Measured on 2022 models and 2026 open models"
+        },
+        {
+            "claimId": "ai_governance-55",
+            "claim": "Machine unlearning erases a person's data from a trained model, so an unlearned model satisfies a deletion request",
+            "boundary": "Searched for and contradicted by `-47`, `-48` and `-49`: unlearned knowledge returns after quantization, fine-tuning and adversarial prompting. Belief evidence is indirect: unlearning is presented as a data removal solution for compliance and the right to be forgotten, and models pass compliance audits at full precision. Measured on 2024 to 2026 open models"
+        },
+        {
+            "claimId": "ai_governance-68",
+            "claim": "An organization that publishes AI ethics principles or sets up an ethics office puts those principles into practice",
+            "boundary": "Searched for and contradicted by `-60` and `-37`: declarations and operations come apart, and implementation stays low. Belief evidence is direct: 32 professionals at US Big Tech firms who trusted corporate \"tech ethics\" believed their companies had addressed their crises [102], and [116] documents that organizations advertise ethics offices as evidence of ethical AI. Close to `-36`, which is about individual developer decisions, while this row is about organizational practice. No model generation applies"
+        },
+        {
+            "claimId": "ai_governance-69",
+            "claim": "A required independent audit of an AI system makes the system accountable and stops harmful systems from being used",
+            "boundary": "Searched for and contradicted by `-65` and `-66`: only a subset of AI audits translate to accountability outcomes [103], and the New York City regime failed to protect job applicants. Belief evidence is direct: [99] finds the law premised on a transparency-driven theory of change, and [98] notes that audit claims are used as assurance though hard to verify. No model generation applies"
+        },
+        {
+            "claimId": "ai_governance-73",
+            "claim": "A prompt with names and other identifiers removed reveals nothing personal about the person who wrote it",
+            "boundary": "Searched for and contradicted by `-70`, `-71` and `-72`. Belief evidence is fairly direct: [106] states that anonymization is often assumed to protect privacy once explicit identifiers are removed, [108] documents routine scrubbing with identifier-removal tools, and users in [107] could not anticipate inference. Measured on 2023 to 2026 models"
+        },
+        {
+            "claimId": "ai_governance-76",
+            "claim": "Telling a coding assistant to write original code, and not copy existing implementations, keeps it from reproducing licensed code",
+            "boundary": "Searched for and contradicted by `-74`. Belief evidence is indirect: [7] tested the instruction because it is the obvious remedy, and no returned source quotes developers who rely on it. Measured on 2024-era ChatGPT"
+        },
+        {
+            "claimId": "ai_governance-77",
+            "claim": "An experienced reader, such as a teacher or a lecturer, can tell AI-written text from human writing",
+            "boundary": "Searched for and contradicted. 289 novice and experienced teachers could not identify ChatGPT essays among student essays, 63 lecturers recognized AI excerpts 57 percent of the time, 4,600 participants could not detect AI self-presentations, and readers judged GPT-3 text at chance. Belief evidence is direct: teachers in [111] and readers in [115] were overconfident in their judgments. Text, not code. GPT-2 to ChatGPT-era models, 2021 to 2025"
+        },
+        {
+            "claimId": "ai_governance-80",
+            "claim": "Telling a code model to be fair, or giving it a fair persona, removes social bias from the code it writes",
+            "boundary": "Searched for and contradicted by `-81`. Belief evidence is indirect: [117] tested the zero-shot, few-shot and chain-of-thought mitigation prompts it calls commonly used in code generation, and found them of limited effect. 2023 to 2026 models"
+        },
+        {
+            "claimId": "ai_governance-85",
+            "claim": "A safety-aligned LLM that passes standard bias benchmarks has no social bias",
+            "boundary": "Searched for and contradicted by `-84`. Belief evidence is indirect: the studies frame aligned models as appearing unbiased on standard benchmarks, and [127] notes that models now avoid biased answers, which leads to seemingly low bias. 2024 to 2026 aligned models"
+        },
+        {
+            "claimId": "ai_governance-95",
+            "claim": "Removing the protected attribute, such as race or gender, from a model's inputs makes the model fair",
+            "boundary": "Searched for and contradicted by `-93` and `-94`. Belief evidence is direct: regulations that prohibit using sensitive features are cited as the remedy [148], and fairness through unawareness is described as a long-held idea [151]. Applies to classical ML 2017 to 2025 and to 2025 to 2026 LLMs"
+        },
+        {
+            "claimId": "ai_governance-104",
+            "claim": "A watermark in generated code reliably proves that an AI wrote it",
+            "boundary": "Searched for and contradicted by `-103`. Belief evidence is direct: watermarking is described as broadly considered a promising solution [173], and one study names the misconception that removal needs large perturbations [174]. 2024 to 2026 models"
+        },
+        {
+            "claimId": "ai_governance-116",
+            "claim": "AI-written work is easy for teachers or tools to spot",
+            "boundary": "Searched for and contradicted by `-113` and `-115`. Belief evidence is direct: 56 surveyed EFL students believed ChatGPT-written work is easily detectable, and teachers were overconfident in their judgments. ChatGPT and GPT-4 era, 2023 to 2025"
+        },
+        {
+            "claimId": "ai_governance-125",
+            "claim": "Counting bot accounts or AI co-author trailers shows how much AI-written code a project contains",
+            "boundary": "Searched for and contradicted by `-121` and `-122`: bot lookup recovers 3.3 percent of agent commits, and agents remain identifiable after visible markers are removed. Belief evidence is direct: [212] calls bot-account lookup the signal most adoption studies rely on. 2024 to 2026 agents"
         }
     ],
     "agentic_coding": [
@@ -1398,6 +1463,76 @@ exports.folkloreByArea = {
             "claimId": "ai_security-50",
             "claim": "Planted instructions are rarely retrieved in practice, so indirect injection through a knowledge base is mostly theoretical",
             "boundary": "Contradicted by `-12` and `-13`"
+        },
+        {
+            "claimId": "ai_security-81",
+            "claim": "A model fine-tuned to resist prompt injection, such as SecAlign, is robust to injection",
+            "boundary": "Contradicted by `-69`"
+        },
+        {
+            "claimId": "ai_security-82",
+            "claim": "A dedicated injection classifier such as Prompt Guard or Azure Prompt Shield in front of the model reliably catches injected instructions",
+            "boundary": "Contradicted by `-71` and `-74`"
+        },
+        {
+            "claimId": "ai_security-83",
+            "claim": "Images and audio are safer inputs than text, because an injected instruction must be written as text the model reads",
+            "boundary": "Contradicted by `-58`, `-62` and `-63`"
+        },
+        {
+            "claimId": "ai_security-84",
+            "claim": "A public jailbreak prompt stops working soon after it spreads, because vendors patch it",
+            "boundary": "Contradicted by `-56`"
+        },
+        {
+            "claimId": "ai_security-120",
+            "claim": "The main risk of an AI agent is harmful content shown to the user, so hand-written prompt safeguards are enough",
+            "boundary": "The working view of independent agent developers in a 28-person interview study [123], who showed low awareness of security vulnerabilities. Contradicted by `-90`, `-94` and `-99`"
+        },
+        {
+            "claimId": "ai_security-121",
+            "claim": "An agent that resists prompt injection on its own stays safe inside a multi-agent system",
+            "boundary": "Contradicted by `-90`"
+        },
+        {
+            "claimId": "ai_security-122",
+            "claim": "A model that scores near zero on one injection benchmark is safe on every agent surface",
+            "boundary": "Contradicted by `-88` and `-97`"
+        },
+        {
+            "claimId": "ai_security-123",
+            "claim": "Quality filtering of training data removes poisoned samples",
+            "boundary": "Contradicted by `-108`"
+        },
+        {
+            "claimId": "ai_security-124",
+            "claim": "Moderation on a fine-tuning API keeps customers from removing a model's safety alignment",
+            "boundary": "Contradicted by `-106`"
+        },
+        {
+            "claimId": "ai_security-141",
+            "claim": "Loading a model in a safe format or a security-oriented setting, such as safetensors, makes it safe to load",
+            "boundary": "Contradicted by `-136`. The S&P 2026 survey in [164] found that users consider security-oriented settings trustworthy"
+        },
+        {
+            "claimId": "ai_security-142",
+            "claim": "A model that passes a backdoor scan at full precision is clean once it is quantized for deployment",
+            "boundary": "Contradicted by `-35` and `-133`"
+        },
+        {
+            "claimId": "ai_security-143",
+            "claim": "Merging or LoRA fine-tuning a downloaded model on your own clean data washes out any backdoor it carries",
+            "boundary": "Contradicted by `-126` and `-130`, and bounded by contested `-128`"
+        },
+        {
+            "claimId": "ai_security-160",
+            "claim": "A name that exists on the registry is safe to install, because hallucination only produces names that do not exist",
+            "boundary": "Contradicted by `-152`, `-145` and `-28`"
+        },
+        {
+            "claimId": "ai_security-161",
+            "claim": "Lowering the temperature or changing the decoding strategy removes package hallucinations",
+            "boundary": "Contradicted by `-149` and `-159`"
         }
     ],
     "vibe_coding": [
@@ -1435,33 +1570,53 @@ exports.folkloreByArea = {
             "claimId": "vibe_coding-34",
             "claim": "Vibe coding means one prompt that produces the finished app",
             "boundary": "Searched for and contradicted: the review names one-shot prompting as the common framing and finds an iterative loop in the evidence, and recorded sessions show cycles of prompting, testing and repair. 2025"
+        },
+        {
+            "claimId": "vibe_coding-54",
+            "claim": "A builder who knows that AI-generated code is often wrong will catch its errors",
+            "boundary": "Searched for and contradicted, Checking Unread Code: business users repeatedly warned that the AI errs still missed critical flaws in 2025, and a 2026 survey of 162 vibe coders found risk awareness spread across all groups while the capacity to verify stayed experience-dependent"
+        },
+        {
+            "claimId": "vibe_coding-59",
+            "claim": "Each round of asking the AI to find and fix bugs leaves the code better than before",
+            "boundary": "Searched for and contradicted, Iteration & Repair: fixes are applied by builders without comprehension and checks delegated to the AI in 2025 accounts, while blind iterative fixing in 2026 damaged correct code and cycled, and revision without failure detail rarely repaired"
+        },
+        {
+            "claimId": "vibe_coding-64",
+            "claim": "A model that leads the coding benchmarks will build a working app from a prompt",
+            "boundary": "Searched for and contradicted, Whole-App Generation: model cards treat a few coding benchmark scores as broad capability, yet in 2025 and 2026 GPT-5.4 solved 25 percent of long-horizon evolution tasks against 72.8 percent for GPT-5.2 on SWE-Bench Verified, open-weight models competitive on SWE-bench failed end-to-end apps, and no model passed 45 percent functional score on application-level generation"
+        },
+        {
+            "claimId": "vibe_coding-66",
+            "claim": "An AI app builder takes a non-technical user from an idea to a deployed product that the user maintains",
+            "boundary": "Searched for and contradicted, Prototype to Production: builders market creation for everyone, yet in 2025 and 2026 non-technical users stalled at deployment and upkeep, product teams kept vibe coding to prototypes, and novices' task completion fell as tasks moved past onboarding"
         }
     ],
     "agent_specs": [
         {
             "claimId": "agent_specs-08",
             "claim": "A longer and more detailed task description gets better work from a coding agent",
-            "boundary": "Searched for and contradicted: longer bug reports were associated with lower odds of resolution across 87 agents in 2026, and specification size alone did not predict implementation quality across five 2026 agents. `prompting-77` grades the same belief for one prompt"
+            "boundary": "Searched for and contradicted: longer bug reports were associated with lower odds of resolution across 87 agents in 2026, and specification size alone did not predict implementation quality across five 2026 agents. `prompting-77` grades the same belief for one prompt. A fuller specification gave only 1 to 3 percent on real class-level tasks in 2025, and a 926-word specification was enough to regenerate a coding agent in 2026. A bare user story cost 29.7 percent more tokens than the full specification in 2026: removing content costs tokens, adding it does not reliably add quality. Edge-case hints added 15.9 points on edge cases in 2024, while richer non-functional content did not add correctness in 2026. The content of the addition decides, not its amount"
         },
         {
             "claimId": "agent_specs-21",
             "claim": "A capable coding agent will ask when the task is unclear",
-            "boundary": "Searched for and contradicted: 2024 code models wrote code in over 60 percent of ambiguous cases, 2025 and 2026 agents could not separate clear from underspecified tasks, and 2026 models that recognized ambiguity still answered directly"
+            "boundary": "Searched for and contradicted: 2024 code models wrote code in over 60 percent of ambiguous cases, 2025 and 2026 agents could not separate clear from underspecified tasks, and 2026 models that recognized ambiguity still answered directly. Retrieved context widens the gap between recognizing ambiguity and asking, because 2026 models answer directly even more often"
         },
         {
             "claimId": "agent_specs-22",
             "claim": "A gap in the specification shows up as a visible error, so a run that completes cleanly met the intent",
-            "boundary": "Searched for and contradicted: 2026 agents on underspecified DevOps and data-science tasks made silent, plausible commitments and produced clean, executable work on the wrong target"
+            "boundary": "Searched for and contradicted: 2026 agents on underspecified DevOps and data-science tasks made silent, plausible commitments and produced clean, executable work on the wrong target. Silent semantic failure was most of GPT-5's and Llama 4's failing runs on SWE-bench Verified in 2026, with a plausible patch submitted on every run"
         },
         {
             "claimId": "agent_specs-26",
             "claim": "An agent can be trusted to write the specification it then builds to",
-            "boundary": "Searched for and contradicted: an agent-written specification gave Claude Opus 4.8 no gain in 2026, the best 2026 model passed a fifth of repository-level specification tasks, and model-written formal specifications omitted assumptions"
+            "boundary": "Searched for and contradicted: an agent-written specification gave Claude Opus 4.8 no gain in 2026, the best 2026 model passed a fifth of repository-level specification tasks, and model-written formal specifications omitted assumptions. A 2026 study of 30 LLMs concludes that they do not produce reliable TLA+ specifications without expert oversight"
         },
         {
             "claimId": "agent_specs-33",
             "claim": "Once an agent has written a plan, it will carry out that plan",
-            "boundary": "Searched for and contradicted: most 2026 plan-then-act trajectories lost the declared plan structure, and GPT-4 produced executable plans in about 12 percent of planning-domain tasks in 2023"
+            "boundary": "Searched for and contradicted: most 2026 plan-then-act trajectories lost the declared plan structure, and GPT-4 produced executable plans in about 12 percent of planning-domain tasks in 2023. Across 5,851 real developer sessions in 2026, an agent's final self-report resembled its stated plan more as the execution diverged from it, so a summary that echoes the plan does not show that the agent followed it"
         },
         {
             "claimId": "agent_specs-35",
@@ -1471,12 +1626,42 @@ exports.folkloreByArea = {
         {
             "claimId": "agent_specs-41",
             "claim": "Telling the agent to write its own tests makes it resolve more tasks",
-            "boundary": "Searched for and contradicted: a 2026 prompt intervention that raised or cut agent test writing did not change final outcomes, and GPT-5.2 wrote almost no tests while matching top agents"
+            "boundary": "Searched for and contradicted: a 2026 prompt intervention that raised or cut agent test writing did not change final outcomes, and GPT-5.2 wrote almost no tests while matching top agents. An enforced test-first loop with refinement does help (2026), so the folklore holds against an instruction to write tests, not against a test-first structure. A 2026 study found TDD instructions alone raised regressions"
         },
         {
             "claimId": "agent_specs-45",
             "claim": "With a good enough specification, the model you hand it to does not matter",
-            "boundary": "Searched for and contradicted. A 2026 review asserts that specification discipline, not model capability, is the binding constraint. With one detailed specification, model tier dominated 90 runs in 2026, and on the same specifications gpt-5.3-codex solved 19 of 22 tasks against 15 for claude-opus-4.6"
+            "boundary": "Searched for and contradicted. A 2026 review asserts that specification discipline, not model capability, is the binding constraint. With one detailed specification, model tier dominated 90 runs in 2026, and on the same specifications gpt-5.3-codex solved 19 of 22 tasks against 15 for claude-opus-4.6. A 2026 one-person-squad case study states the same belief. The 2026 controlled study of `-49` contradicts it: with the specification fixed, model strength decided how much the format mattered"
+        },
+        {
+            "claimId": "agent_specs-60",
+            "claim": "Once the specification is written, the agent runs from it as push-button automation with little further human guidance",
+            "boundary": "Searched for and contradicted. A 2026 practice report names the \"push-button automation\" narrative and refutes it: spec-driven conversations averaged 41 turns. A 2026 interview study found greater planning and review costs"
+        },
+        {
+            "claimId": "agent_specs-79",
+            "claim": "A requirements document written for people can be handed to a coding LLM as it is",
+            "boundary": "Searched for and contradicted: a 2025 RE study names the vision that LLMs will build from requirements a domain expert feeds in, and its 18 practitioners from 14 companies found such requirements too abstract; they decomposed them into tasks and added design decisions and architectural constraints first. Line seam: may sit better with Spec Content & Structure"
+        },
+        {
+            "claimId": "agent_specs-80",
+            "claim": "An off-the-shelf LLM can take over the quality review of a requirements document",
+            "boundary": "Searched for and contradicted: a 2026 benchmark names the expectation that LLMs can absorb requirement quality assessment and finds the best of ten models caught 47 percent of expert issues; a 2024 review documents renewed enthusiasm for LLMs in RE and scrutinizes it. See agent_specs-64"
+        },
+        {
+            "claimId": "agent_specs-85",
+            "claim": "If a model writes the same code every time it is asked, the task description was unambiguous",
+            "boundary": "Searched for and contradicted. A 2026 study names this as the expectation often assumed by researchers and by disambiguation techniques that use incoherence as the signal, then measures coherent but misaligned code. A second 2026 study finds that consistency-based monitoring looks healthy exactly when the agent is confidently wrong"
+        },
+        {
+            "claimId": "agent_specs-104",
+            "claim": "Any plan is better than no plan, so a rough plan always helps the agent",
+            "boundary": "Searched for and contradicted. A 2026 study documents plan modes as a standard feature of agentic coding tools on the premise that planning helps, and found similar outcomes with and without a plan mode. A 2026 study of 21,120 SWE-agent trajectories found that a subpar plan hurt more than no plan, and that extra early phases can lower performance. Seam: `agentic_coding-75` keeps the folklore about adding more scaffold components"
+        },
+        {
+            "claimId": "agent_specs-123",
+            "claim": "Telling a coding agent to follow test-driven development makes it break less existing code",
+            "boundary": "Searched for and contradicted. A 2026 study tested TDD procedural instructions as an intervention: without targeted test context they raised regressions from 6.08 to 9.94 percent, worse than no intervention, while a test-to-code map cut them to 1.82 percent. Qwen3-Coder 30B, SWE-bench Verified. One source; the belief is documented as the intervention it tests, not in a survey. Read with `agent_specs-41`"
         }
     ],
 };

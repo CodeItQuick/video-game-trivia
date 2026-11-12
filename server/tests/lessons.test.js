@@ -61,11 +61,11 @@ describe('GET /api/lessons?area=', () => {
 });
 
 describe('GET /api/folklore', () => {
-    it('serves the 8 folklore claims of agent_specs and the track', async () => {
+    it('serves the 14 folklore claims of agent_specs and the track', async () => {
         const response = await app.inject({ method: 'GET', url: '/api/folklore?area=agent_specs' });
         const body = JSON.parse(response.body);
 
-        expect(body.claims).toHaveLength(8);
+        expect(body.claims).toHaveLength(14);
         expect(body.claims[0].claimId).toBe('agent_specs-08');
         expect(body.trackId).toBe('ai-assisted-developer');
     });
