@@ -18,6 +18,9 @@ watch(waiting, cards => emit('finished', cards.length === 0), { immediate: true 
 const tally = computed(() => `${right.value} of ${props.graphic.cards.length} sorted right.`);
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
 const announcement = ref('');
+// QUIZ-686. The bin buttons sit in one row under the tray at every width, one column for each bin, so the
+// selected card and every bin are in view together. The placed cards go below them, in the same columns from sm up.
+const binColumns = computed(() => ({ '--bin-columns': `repeat(${props.graphic.bins.length}, minmax(0, 1fr))` }));
 const inBin = (bin: number) => props.graphic.cards.filter((_, index) => placed.value[index] === bin);
 
 const place = (bin: number) => {
@@ -50,20 +53,26 @@ const place = (bin: number) => {
     </ul>
     <p v-else class="lineup-tally font-semibold mb-4">{{ tally }}</p>
 
-    <div class="grid gap-3 sm:grid-cols-3">
+    <div class="lineup-bins grid grid-cols-(--bin-columns) gap-3 mb-3" :style="binColumns">
+      <button
+        v-for="(bin, binIndex) in graphic.bins"
+        :key="bin"
+        type="button"
+        class="lineup-bin-target rounded border border-border-control p-3 text-left font-semibold"
+        :class="selected !== null ? 'text-sage underline' : ''"
+        @click="place(binIndex)"
+      >
+        {{ bin }}
+      </button>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-(--bin-columns)" :style="binColumns">
       <section
         v-for="(bin, binIndex) in graphic.bins"
         :key="bin"
-        class="lineup-bin rounded border border-border-control p-3 min-h-24"
+        class="lineup-bin"
+        :class="{ 'hidden sm:block': !inBin(binIndex).length }"
       >
-        <button
-          type="button"
-          class="lineup-bin-target w-full text-left font-semibold mb-2"
-          :class="selected !== null ? 'text-sage underline' : ''"
-          @click="place(binIndex)"
-        >
-          {{ bin }}
-        </button>
+        <p class="text-sm font-semibold mb-1 sm:hidden">{{ bin }}</p>
         <div v-for="card in inBin(binIndex)" :key="card.label" class="lineup-placed text-sm mb-2 border-l-4 pl-2" :class="card.bin === binIndex ? 'border-sage' : 'border-rose'">
           <p class="font-semibold">{{ card.label }}</p>
           <p v-if="card.bin !== binIndex" class="lineup-belongs text-rose">Belongs in: {{ graphic.bins[card.bin] }}</p>

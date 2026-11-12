@@ -67,6 +67,15 @@ describe('LineupGraphic', () => {
     expect(wrapper.findAll('.lineup-tray')).toHaveLength(0);
   });
 
+  // QUIZ-686.
+  it('puts every bin button in one row, one column for each bin', () => {
+    const wrapper = mountLineup();
+
+    expect(wrapper.find('.lineup-bins').classes()).toContain('grid-cols-(--bin-columns)');
+    expect(wrapper.find('.lineup-bins').attributes('style')).toBe('--bin-columns: repeat(2, minmax(0, 1fr));');
+    expect(wrapper.findAll('.lineup-bins .lineup-bin-target')).toHaveLength(2);
+  });
+
   // QUIZ-704.
   it('announces each placed card, then the tally, from one live region', async () => {
     const wrapper = mountLineup();
