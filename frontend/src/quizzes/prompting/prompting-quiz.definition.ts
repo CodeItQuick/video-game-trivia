@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import promptingGameOver from './GameOver.vue';
-import promptingStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const promptingQuizDefinition: QuizDefinition = {
   id: 'prompting',
@@ -15,5 +15,5 @@ export const promptingQuizDefinition: QuizDefinition = {
   answerCount: 4,
   topicsPickable: true,
   gameOverComponent: promptingGameOver,
-  statisticsComponent: promptingStatistics,
+  statisticsComponent: TieredStatistics,
 };

@@ -104,10 +104,9 @@ files through to the built `server/src/domain/dist/` output.
 `server/src/domain/dist/` as a hand-edited target — it is `tsc` output from
 `domain/`, and editing it is undone by the next build.
 
-**Deferred:** collapsing the four near-identical `GameOver.vue`/`Statistics.vue`
-pairs into one generic component. Deferred deliberately on 2026-08-29: it is a
-refactor of existing quizzes, not a step in adding one, and doing it inside a
-quiz build means the new quiz's commit also changes four shipped ones.
+**Done:** QUIZ-717 drew the 25 identical statistics panels from
+`frontend/src/components/TieredStatistics.vue`. A new tiered quiz points its
+`statisticsComponent` at that file and writes no `Statistics.vue` of its own.
 
 ## Invariants
 
@@ -120,9 +119,10 @@ every quiz, or `... . <quiz-id>` for the one being built.
   and serves developer questions under the new quiz's name.
 - **The definition is both imported and pushed into `quizRegistry`.** An import
   with no array entry compiles, ships, and displays nothing.
-- **A registered quiz has `GameOver.vue` and `Statistics.vue` in its own
-  directory.** The generic screens resolve with `?? quizRegistry[0]!`, so a
-  missing pair renders the developer quiz's results rather than failing.
+- **A definition sets both views, and each `./*.vue` view it imports exists.**
+  A view is the quiz's own file or a shared one in `frontend/src/components/`.
+  The generic screens resolve with `?? quizRegistry[0]!`, so a missing view
+  renders the developer quiz's results rather than failing.
 - **Stat types are imported from `frontend/src/quizzes/statistics-types.ts`.**
   A redeclared `StatisticsData` stops tracking the real shape the moment a field
   is added, and the mismatch shows as a blank section, not an error.
@@ -222,9 +222,10 @@ unreviewable one. Say which ones are failing and let that be its own change.
   usually are.** `frontend-specialisation/frontend-quiz.definition.ts` exports
   `id: 'frontend'`. Only `questionerType` has to match anything, and it has to
   match the factory.
-- **Copying a `Statistics.vue` and pulling its types into the file.** The
-  original imports them from `statistics-types.ts`; a copy that inlines them
-  looks identical and rots separately.
+- **Copying a `Statistics.vue` for a tiered quiz.** 25 copies had the same
+  bytes until QUIZ-717, so a style fix reached one of them. Use
+  `TieredStatistics.vue`. A quiz with its own panel imports its types from
+  `statistics-types.ts`, because a copy that inlines them rots separately.
 - **Editing `server/src/domain/dist/` to make the server pick up the quiz.**
   It is `tsc` output. Build `domain/` instead; the next build discards the edit.
 - **Shipping 40 questions with one tag each.** It renders perfectly and quietly

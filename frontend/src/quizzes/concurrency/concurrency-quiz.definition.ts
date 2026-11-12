@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import concurrencyGameOver from './GameOver.vue';
-import concurrencyStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const concurrencyQuizDefinition: QuizDefinition = {
   id: 'concurrency',
@@ -14,5 +14,5 @@ export const concurrencyQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: concurrencyGameOver,
-  statisticsComponent: concurrencyStatistics,
+  statisticsComponent: TieredStatistics,
 };

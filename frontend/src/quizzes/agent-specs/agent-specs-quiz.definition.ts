@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import agentSpecsGameOver from './GameOver.vue';
-import agentSpecsStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const agentSpecsQuizDefinition: QuizDefinition = {
   id: 'agent-specs',
@@ -15,5 +15,5 @@ export const agentSpecsQuizDefinition: QuizDefinition = {
   answerCount: 4,
   topicsPickable: true,
   gameOverComponent: agentSpecsGameOver,
-  statisticsComponent: agentSpecsStatistics,
+  statisticsComponent: TieredStatistics,
 };

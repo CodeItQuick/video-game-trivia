@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import AgileGameOver from './GameOver.vue';
-import AgileStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const agileQuizDefinition: QuizDefinition = {
   id: 'agile',
@@ -17,5 +17,5 @@ export const agileQuizDefinition: QuizDefinition = {
   // Six categories, each past ten questions since round 1 of E21. QUIZ-260.
   topicsPickable: true,
   gameOverComponent: AgileGameOver,
-  statisticsComponent: AgileStatistics,
+  statisticsComponent: TieredStatistics,
 };

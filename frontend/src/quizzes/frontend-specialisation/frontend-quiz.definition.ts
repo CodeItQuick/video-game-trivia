@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import FrontendGameOver from './GameOver.vue';
-import FrontendStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const frontendQuizDefinition: QuizDefinition = {
   id: 'frontend',
@@ -15,5 +15,5 @@ export const frontendQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: FrontendGameOver,
-  statisticsComponent: FrontendStatistics,
+  statisticsComponent: TieredStatistics,
 };

@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import apiDesignGameOver from './GameOver.vue';
-import apiDesignStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const apiDesignQuizDefinition: QuizDefinition = {
   id: 'api-design',
@@ -14,5 +14,5 @@ export const apiDesignQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: apiDesignGameOver,
-  statisticsComponent: apiDesignStatistics,
+  statisticsComponent: TieredStatistics,
 };

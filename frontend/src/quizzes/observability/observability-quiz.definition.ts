@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import observabilityGameOver from './GameOver.vue';
-import observabilityStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const observabilityQuizDefinition: QuizDefinition = {
   id: 'observability',
@@ -17,5 +17,5 @@ export const observabilityQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: observabilityGameOver,
-  statisticsComponent: observabilityStatistics,
+  statisticsComponent: TieredStatistics,
 };

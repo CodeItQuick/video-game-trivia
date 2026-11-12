@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import databasesGameOver from './GameOver.vue';
-import databasesStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const databasesQuizDefinition: QuizDefinition = {
   id: 'databases',
@@ -14,6 +14,6 @@ export const databasesQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: databasesGameOver,
-  statisticsComponent: databasesStatistics,
+  statisticsComponent: TieredStatistics,
   topicsPickable: true,
 };

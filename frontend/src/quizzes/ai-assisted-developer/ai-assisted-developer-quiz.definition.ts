@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import aiAssistedDeveloperGameOver from './GameOver.vue';
-import aiAssistedDeveloperStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 /**
  * The role test for the second track, E24. It is in the registry so the Game
@@ -19,5 +19,5 @@ export const aiAssistedDeveloperQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: aiAssistedDeveloperGameOver,
-  statisticsComponent: aiAssistedDeveloperStatistics,
+  statisticsComponent: TieredStatistics,
 };

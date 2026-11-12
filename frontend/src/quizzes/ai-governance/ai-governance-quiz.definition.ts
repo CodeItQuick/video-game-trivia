@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import aIGovernanceGameOver from './GameOver.vue';
-import aIGovernanceStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const aIGovernanceQuizDefinition: QuizDefinition = {
   id: 'ai-governance',
@@ -15,5 +15,5 @@ export const aIGovernanceQuizDefinition: QuizDefinition = {
   answerCount: 4,
   topicsPickable: true,
   gameOverComponent: aIGovernanceGameOver,
-  statisticsComponent: aIGovernanceStatistics,
+  statisticsComponent: TieredStatistics,
 };

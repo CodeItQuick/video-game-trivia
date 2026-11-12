@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import aICodeReviewGameOver from './GameOver.vue';
-import aICodeReviewStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const aICodeReviewQuizDefinition: QuizDefinition = {
   id: 'ai-code-review',
@@ -15,5 +15,5 @@ export const aICodeReviewQuizDefinition: QuizDefinition = {
   answerCount: 4,
   topicsPickable: true,
   gameOverComponent: aICodeReviewGameOver,
-  statisticsComponent: aICodeReviewStatistics,
+  statisticsComponent: TieredStatistics,
 };

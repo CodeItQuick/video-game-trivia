@@ -2,18 +2,13 @@ import { mount } from '@vue/test-utils';
 import type { Component } from 'vue';
 import type { StatisticsData } from '../../src/quizzes/statistics-types';
 
-import AgileStatistics from '../../src/quizzes/agile/Statistics.vue';
-import CodeQualityStatistics from '../../src/quizzes/code-quality/Statistics.vue';
-import DeveloperStatistics from '../../src/quizzes/developer/Statistics.vue';
-import DevopsStatistics from '../../src/quizzes/devops/Statistics.vue';
-import FrontendStatistics from '../../src/quizzes/frontend-specialisation/Statistics.vue';
-import SecurityStatistics from '../../src/quizzes/security/Statistics.vue';
+import TieredStatisticsPanel from '../../src/components/TieredStatistics.vue';
 import SoftwareTestingStatistics from '../../src/quizzes/software-testing/Statistics.vue';
-import SystemDesignStatistics from '../../src/quizzes/system-design/Statistics.vue';
 
 /**
- * A statistics panel that breaks a sitting down by difficulty. The eight share
- * one template and, since QUIZ-627, one name for each tier.
+ * A statistics panel that breaks a sitting down by difficulty. Seven of the
+ * eight render the shared panel since QUIZ-717, and since QUIZ-627 all eight
+ * give each tier one name.
  */
 export interface TieredStatistics {
   id: string;
@@ -23,27 +18,27 @@ export interface TieredStatistics {
 export const tieredStatistics: TieredStatistics[] = [
   {
     id: 'agile',
-    component: AgileStatistics,
+    component: TieredStatisticsPanel,
   },
   {
     id: 'code-quality',
-    component: CodeQualityStatistics,
+    component: TieredStatisticsPanel,
   },
   {
     id: 'developer',
-    component: DeveloperStatistics,
+    component: TieredStatisticsPanel,
   },
   {
     id: 'devops',
-    component: DevopsStatistics,
+    component: TieredStatisticsPanel,
   },
   {
     id: 'frontend-specialisation',
-    component: FrontendStatistics,
+    component: TieredStatisticsPanel,
   },
   {
     id: 'security',
-    component: SecurityStatistics,
+    component: TieredStatisticsPanel,
   },
   {
     id: 'software-testing',
@@ -51,7 +46,7 @@ export const tieredStatistics: TieredStatistics[] = [
   },
   {
     id: 'system-design',
-    component: SystemDesignStatistics,
+    component: TieredStatisticsPanel,
   },
 ];
 

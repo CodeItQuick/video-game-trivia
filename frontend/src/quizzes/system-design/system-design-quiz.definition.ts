@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import SystemDesignGameOver from './GameOver.vue';
-import SystemDesignStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const systemDesignQuizDefinition: QuizDefinition = {
   id: 'system-design',
@@ -18,5 +18,5 @@ export const systemDesignQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: SystemDesignGameOver,
-  statisticsComponent: SystemDesignStatistics,
+  statisticsComponent: TieredStatistics,
 };

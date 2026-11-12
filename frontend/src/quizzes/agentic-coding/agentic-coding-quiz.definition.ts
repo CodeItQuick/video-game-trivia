@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import agenticCodingGameOver from './GameOver.vue';
-import agenticCodingStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const agenticCodingQuizDefinition: QuizDefinition = {
   id: 'agentic-coding',
@@ -15,5 +15,5 @@ export const agenticCodingQuizDefinition: QuizDefinition = {
   answerCount: 4,
   topicsPickable: true,
   gameOverComponent: agenticCodingGameOver,
-  statisticsComponent: agenticCodingStatistics,
+  statisticsComponent: TieredStatistics,
 };

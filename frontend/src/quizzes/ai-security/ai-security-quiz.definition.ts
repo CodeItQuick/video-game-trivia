@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import aISecurityGameOver from './GameOver.vue';
-import aISecurityStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const aISecurityQuizDefinition: QuizDefinition = {
   id: 'ai-security',
@@ -15,5 +15,5 @@ export const aISecurityQuizDefinition: QuizDefinition = {
   answerCount: 4,
   topicsPickable: true,
   gameOverComponent: aISecurityGameOver,
-  statisticsComponent: aISecurityStatistics,
+  statisticsComponent: TieredStatistics,
 };

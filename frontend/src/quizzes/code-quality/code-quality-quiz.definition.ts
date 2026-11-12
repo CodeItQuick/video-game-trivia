@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import CodeQualityGameOver from './GameOver.vue';
-import CodeQualityStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const codeQualityQuizDefinition: QuizDefinition = {
   id: 'code-quality',
@@ -18,5 +18,5 @@ export const codeQualityQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: CodeQualityGameOver,
-  statisticsComponent: CodeQualityStatistics,
+  statisticsComponent: TieredStatistics,
 };

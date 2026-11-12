@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import DevOpsGameOver from './GameOver.vue';
-import DevOpsStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const devopsQuizDefinition: QuizDefinition = {
   id: 'devops',
@@ -19,5 +19,5 @@ export const devopsQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: DevOpsGameOver,
-  statisticsComponent: DevOpsStatistics,
+  statisticsComponent: TieredStatistics,
 };

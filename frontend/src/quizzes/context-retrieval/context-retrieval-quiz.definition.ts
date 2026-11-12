@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import contextRetrievalGameOver from './GameOver.vue';
-import contextRetrievalStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const contextRetrievalQuizDefinition: QuizDefinition = {
   id: 'context-retrieval',
@@ -14,6 +14,6 @@ export const contextRetrievalQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: contextRetrievalGameOver,
-  statisticsComponent: contextRetrievalStatistics,
+  statisticsComponent: TieredStatistics,
   topicsPickable: true,
 };

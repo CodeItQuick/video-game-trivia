@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import lLMApisGameOver from './GameOver.vue';
-import lLMApisStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const lLMApisQuizDefinition: QuizDefinition = {
   id: 'llm-apis',
@@ -15,5 +15,5 @@ export const lLMApisQuizDefinition: QuizDefinition = {
   answerCount: 4,
   topicsPickable: true,
   gameOverComponent: lLMApisGameOver,
-  statisticsComponent: lLMApisStatistics,
+  statisticsComponent: TieredStatistics,
 };

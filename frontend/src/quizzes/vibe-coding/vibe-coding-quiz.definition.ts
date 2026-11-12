@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import vibeCodingGameOver from './GameOver.vue';
-import vibeCodingStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const vibeCodingQuizDefinition: QuizDefinition = {
   id: 'vibe-coding',
@@ -15,5 +15,5 @@ export const vibeCodingQuizDefinition: QuizDefinition = {
   answerCount: 4,
   topicsPickable: true,
   gameOverComponent: vibeCodingGameOver,
-  statisticsComponent: vibeCodingStatistics,
+  statisticsComponent: TieredStatistics,
 };

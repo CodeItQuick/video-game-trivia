@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import aIWorkflowGameOver from './GameOver.vue';
-import aIWorkflowStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const aIWorkflowQuizDefinition: QuizDefinition = {
   id: 'ai-workflow',
@@ -15,5 +15,5 @@ export const aIWorkflowQuizDefinition: QuizDefinition = {
   answerCount: 4,
   topicsPickable: true,
   gameOverComponent: aIWorkflowGameOver,
-  statisticsComponent: aIWorkflowStatistics,
+  statisticsComponent: TieredStatistics,
 };
