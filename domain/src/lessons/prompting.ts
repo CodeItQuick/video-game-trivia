@@ -2569,7 +2569,7 @@ export const whenPersonaHurts: Lesson = {
         apply: 'Keeping a persona from costing you',
         close: 'Boss fight',
     },
-    idea: 'A persona costs a few words, so what is the harm in adding one? Can a friendly backstory or a role-play frame make the answer worse, and on which tasks? This lesson looks at four rows on that question, and one of them points the other way. The rows measured nine models in 2025, three backbone models, among them Llama 3 and GPT-4, in a 2024 study, ChatGPT in 2023, and instruction-tuned and reasoning models in a 2026 study.',
+    idea: 'A persona costs a few words, so what is the harm in adding one? Can a friendly backstory or a role-play frame make the answer worse, and on which tasks? This lesson looks at four findings on that question, and one of them points the other way. The research measured nine models in 2025, three backbone models, among them Llama 3 and GPT-4, in a 2024 study, ChatGPT in 2023, and instruction-tuned and reasoning models in a 2026 study.',
     show: {
         illustrative: false,
         alt: 'In a 2026 study on instruction-tuned and reasoning models, expert personas improved alignment on generative tasks and damaged accuracy on discriminative ones.',
@@ -2593,10 +2593,10 @@ export const whenPersonaHurts: Lesson = {
     },
     why: [
         'Start with the details you add to make a persona feel real. On nine 2025 models, irrelevant details in a persona, such as a name or a hobby, can drop task performance by almost 30 percentage points. Mitigation strategies worked only for the largest, most capable models. That result covers irrelevant details, not the expert role itself.',
-        'Does the kind of task matter? A 2026 study on instruction-tuned and reasoning models varied the task type, the length of the prompt and the placement of the persona. Expert personas improved alignment on generative tasks while they damaged accuracy on discriminative ones. The row names no model, so this lesson gives the year of the study.',
+        'Does the kind of task matter? A 2026 study on instruction-tuned and reasoning models varied the task type, the length of the prompt and the placement of the persona. Expert personas improved alignment on generative tasks while they damaged accuracy on discriminative ones. The finding names no model, so this lesson gives the year of the study.',
         'Role-play is the next case. One 2024 study, published in two versions, tested role-play personas on twelve reasoning datasets with three backbone models. Role-play personas can degrade zero-shot reasoning: they lowered accuracy on 7 of 12 datasets for Llama 3 and on 4 of 12 even for GPT-4. In that study, personas generated for each question were more stable than handcrafted ones.',
-        'Now the row that points the other way. In 2023, on ChatGPT across twelve reasoning benchmarks, a designed role-play prompt raised zero-shot accuracy, from 53.5 to 63.8 percent on AQuA. The row says that the prompt acted as a trigger for step-by-step reasoning. Its boundary adds that a 2024 replication found no significant effect for expert prompting on later models, so the generation is the boundary.',
-        'So does role-play help reasoning or hurt it? The 2023 row found a gain for ChatGPT with a designed role-play prompt. The 2024 row found losses on 7 of 12 datasets for Llama 3 and 4 of 12 for GPT-4 with role-play personas. The rows give different models, years and prompts, and this lesson picks neither. Each result keeps its own model and year.',
+        'Now the finding that points the other way. In 2023, on ChatGPT across twelve reasoning benchmarks, a designed role-play prompt raised zero-shot accuracy, from 53.5 to 63.8 percent on AQuA. The finding says that the prompt acted as a trigger for step-by-step reasoning. Its boundary adds that a 2024 replication found no significant effect for expert prompting on later models, so the generation is the boundary.',
+        'So does role-play help reasoning or hurt it? The 2023 work found a gain for ChatGPT with a designed role-play prompt. The 2024 work found losses on 7 of 12 datasets for Llama 3 and 4 of 12 for GPT-4 with role-play personas. The findings give different models, years and prompts, and this lesson picks neither. Each result keeps its own model and year.',
     ],
     truthCheck: [
         {
@@ -2645,7 +2645,7 @@ export const whenPersonaHurts: Lesson = {
             },
             {
                 text: 'Test the prompt with and without the persona on your own tickets before you keep it.',
-                feedback: 'The rows point in different directions, so your own task decides.',
+                feedback: 'The findings point in different directions, so your own task decides.',
             },
         ],
     },
@@ -2684,7 +2684,7 @@ export const whenPersonaHurts: Lesson = {
             },
         ],
     },
-    applyIntro: 'So how do you keep a persona from costing you? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So how do you keep a persona from costing you? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         {
             text: 'Expect that irrelevant details in a persona, such as a name or a hobby, can drop task performance by almost 30 percentage points, as on nine 2025 models.',
