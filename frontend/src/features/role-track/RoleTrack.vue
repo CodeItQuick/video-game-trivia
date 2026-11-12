@@ -4,7 +4,7 @@
       <h1 class="track-title">{{ track?.label ?? 'Role track' }}</h1>
       <div class="track-title-bar" aria-hidden="true"></div>
       <p class="track-subtitle">
-        Every branch of the role, in a recommended order.
+        Every branch of the role, in a recommended order. Each one tests what you know of one subject.
       </p>
 
       <!-- QUIZ-122. The coverage sits with the score on purpose: a high number

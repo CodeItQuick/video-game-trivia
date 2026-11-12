@@ -5,7 +5,7 @@ import lLMEvaluationStatistics from './Statistics.vue';
 export const lLMEvaluationQuizDefinition: QuizDefinition = {
   id: 'llm-evaluation',
   label: 'Evaluating LLM Output Quiz',
-  description: 'Measures whether you can tell when an evaluation of model output deserves to be trusted.',
+  description: 'When an evaluation of model output deserves to be trusted.',
   emoji: '⚖️',
   buttonColor: 'bg-cyan-700 hover:bg-cyan-800 focus:bg-cyan-800',
   totalQuestions: 10,

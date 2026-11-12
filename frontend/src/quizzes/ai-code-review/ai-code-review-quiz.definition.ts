@@ -5,7 +5,7 @@ import aICodeReviewStatistics from './Statistics.vue';
 export const aICodeReviewQuizDefinition: QuizDefinition = {
   id: 'ai-code-review',
   label: 'Reviewing AI-Generated Code Quiz',
-  description: 'Measures whether you know where generated code goes wrong and what review of it misses.',
+  description: 'Where generated code goes wrong, and what a review of it misses.',
   emoji: '🔍',
   buttonColor: 'bg-rose-700 hover:bg-rose-800 focus:bg-rose-800',
   totalQuestions: 10,

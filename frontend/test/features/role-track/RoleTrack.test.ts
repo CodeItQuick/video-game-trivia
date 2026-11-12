@@ -194,7 +194,7 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('.track-subtitle').text()).toBe('Every branch of the role, in a recommended order.');
+    expect(wrapper.find('.track-subtitle').text()).toBe('Every branch of the role, in a recommended order. Each one tests what you know of one subject.');
   });
 
   it('shows the rung a player reached on a branch they have sat', async () => {

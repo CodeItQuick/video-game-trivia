@@ -5,7 +5,7 @@ import promptingStatistics from './Statistics.vue';
 export const promptingQuizDefinition: QuizDefinition = {
   id: 'prompting',
   label: 'Prompting Quiz',
-  description: 'Measures whether you know which prompting habits change model output and which only feel like they do.',
+  description: 'Which prompting habits change model output, and which only feel like they do.',
   emoji: '💬',
   buttonColor: 'bg-indigo-700 hover:bg-indigo-800 focus:bg-indigo-800',
   totalQuestions: 10,

@@ -5,7 +5,7 @@ import aIWorkflowStatistics from './Statistics.vue';
 export const aIWorkflowQuizDefinition: QuizDefinition = {
   id: 'ai-workflow',
   label: 'AI-Assisted Workflow Quiz',
-  description: 'Measures whether your beliefs about AI productivity match what studies of developers found.',
+  description: 'AI productivity, as studies of developers measured it rather than as it feels.',
   emoji: '⚡',
   buttonColor: 'bg-amber-700 hover:bg-amber-800 focus:bg-amber-800',
   totalQuestions: 10,

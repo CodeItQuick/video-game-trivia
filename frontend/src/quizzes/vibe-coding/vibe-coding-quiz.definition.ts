@@ -5,7 +5,7 @@ import vibeCodingStatistics from './Statistics.vue';
 export const vibeCodingQuizDefinition: QuizDefinition = {
   id: 'vibe-coding',
   label: 'Vibe Coding Quiz',
-  description: 'Measures whether you know what happens to software built from prompts without a read of the code.',
+  description: 'Software built from prompts without a read of the code, and what happens to it.',
   emoji: '🎛️',
   buttonColor: 'bg-fuchsia-700 hover:bg-fuchsia-800 focus:bg-fuchsia-800',
   totalQuestions: 10,

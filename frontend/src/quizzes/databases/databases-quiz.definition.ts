@@ -5,7 +5,7 @@ import databasesStatistics from './Statistics.vue';
 export const databasesQuizDefinition: QuizDefinition = {
   id: 'databases',
   label: 'Databases & SQL Quiz',
-  description: 'Measures whether you can name what a query costs before you run it.',
+  description: 'What a query costs, before you run it.',
   emoji: '🗄️',
   buttonColor: 'bg-sky-700 hover:bg-sky-800 focus:bg-sky-800',
   totalQuestions: 10,

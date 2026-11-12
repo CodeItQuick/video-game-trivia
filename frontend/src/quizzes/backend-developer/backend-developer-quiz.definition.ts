@@ -12,7 +12,7 @@ import backendDeveloperStatistics from './Statistics.vue';
 export const backendDeveloperQuizDefinition: QuizDefinition = {
   id: 'backend-developer',
   label: 'Backend Developer Test',
-  description: 'Measures where you stand across the whole backend role, not one corner of it.',
+  description: 'Where you stand across the whole backend role, not one corner of it.',
   emoji: '🧭',
   buttonColor: 'bg-sage hover:bg-sage-hover focus:bg-sage-hover',
   totalQuestions: 10,

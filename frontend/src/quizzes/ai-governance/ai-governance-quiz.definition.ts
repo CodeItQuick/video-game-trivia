@@ -5,7 +5,7 @@ import aIGovernanceStatistics from './Statistics.vue';
 export const aIGovernanceQuizDefinition: QuizDefinition = {
   id: 'ai-governance',
   label: 'Responsible AI Quiz',
-  description: 'Measures whether you know what licensing, privacy and regulation require of AI-assisted development in practice.',
+  description: 'Licensing, privacy and regulation, and what they require of AI-assisted development in practice.',
   emoji: '🏛️',
   buttonColor: 'bg-fuchsia-700 hover:bg-fuchsia-800 focus:bg-fuchsia-800',
   totalQuestions: 10,

@@ -5,7 +5,7 @@ import apiDesignStatistics from './Statistics.vue';
 export const apiDesignQuizDefinition: QuizDefinition = {
   id: 'api-design',
   label: 'APIs & HTTP Quiz',
-  description: 'Measures whether the interfaces you design can change without breaking their callers.',
+  description: 'Interfaces that can change without breaking their callers.',
   emoji: '🔌',
   buttonColor: 'bg-teal-700 hover:bg-teal-800 focus:bg-teal-800',
   totalQuestions: 10,

@@ -5,7 +5,7 @@ import AgileStatistics from './Statistics.vue';
 export const agileQuizDefinition: QuizDefinition = {
   id: 'agile',
   label: 'Agile & Team Practices Quiz',
-  description: 'Measures whether you can tell an agile practice from the ceremony that replaced it.',
+  description: 'Telling an agile practice from the ceremony that replaced it.',
   emoji: '🔄',
   buttonColor: 'bg-green-600 hover:bg-green-700 focus:bg-green-700',
   totalQuestions: 10,

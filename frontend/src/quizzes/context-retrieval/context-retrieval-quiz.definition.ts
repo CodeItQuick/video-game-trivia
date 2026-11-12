@@ -5,7 +5,7 @@ import contextRetrievalStatistics from './Statistics.vue';
 export const contextRetrievalQuizDefinition: QuizDefinition = {
   id: 'context-retrieval',
   label: 'Context & Retrieval Quiz',
-  description: 'Measures whether you know what retrieval and a long context actually buy a model, and where they fail.',
+  description: 'Retrieval and long context: what they actually buy a model, and where they fail.',
   emoji: '📚',
   buttonColor: 'bg-sky-700 hover:bg-sky-800 focus:bg-sky-800',
   totalQuestions: 10,

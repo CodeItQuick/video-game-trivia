@@ -5,7 +5,7 @@ import observabilityStatistics from './Statistics.vue';
 export const observabilityQuizDefinition: QuizDefinition = {
   id: 'observability',
   label: 'Observability Quiz',
-  description: 'Measures whether you could diagnose your own service at three in the morning.',
+  description: 'Diagnosing your own service at three in the morning.',
   emoji: '🔭',
   buttonColor: 'bg-cyan-700 hover:bg-cyan-800 focus:bg-cyan-800',
   totalQuestions: 10,

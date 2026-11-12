@@ -5,7 +5,7 @@ import agenticCodingStatistics from './Statistics.vue';
 export const agenticCodingQuizDefinition: QuizDefinition = {
   id: 'agentic-coding',
   label: 'Agents & Tool Use Quiz',
-  description: 'Measures whether you know how coding agents behave when they act with tools over many steps.',
+  description: 'How coding agents behave when they act with tools over many steps.',
   emoji: '🤖',
   buttonColor: 'bg-slate-700 hover:bg-slate-800 focus:bg-slate-800',
   totalQuestions: 10,

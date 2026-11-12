@@ -5,7 +5,7 @@ import SystemDesignStatistics from './Statistics.vue';
 export const systemDesignQuizDefinition: QuizDefinition = {
   id: 'system-design',
   label: 'System Design Quiz',
-  description: 'Measures whether you can defend a design under a constraint you did not choose.',
+  description: 'Defending a design under a constraint you did not choose.',
   emoji: '🏗️',
   buttonColor: 'bg-teal-600 hover:bg-teal-700 focus:bg-teal-700',
   totalQuestions: 10,

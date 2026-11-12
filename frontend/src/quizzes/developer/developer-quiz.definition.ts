@@ -5,7 +5,7 @@ import DeveloperStatistics from './Statistics.vue';
 export const developerQuizDefinition: QuizDefinition = {
   id: 'developer',
   label: 'Senior Developer Quiz',
-  description: 'Measures general engineering judgement across the whole stack, and finds the level you answer at.',
+  description: 'General engineering judgement across the whole stack, and the level you answer at.',
   emoji: '📊',
   buttonColor: 'bg-blue-600 hover:bg-blue-700 focus:bg-blue-700',
   totalQuestions: 10,

@@ -5,7 +5,7 @@ import aISecurityStatistics from './Statistics.vue';
 export const aISecurityQuizDefinition: QuizDefinition = {
   id: 'ai-security',
   label: 'AI Security Quiz',
-  description: 'Measures whether you know how systems that run a model are attacked, and which defences hold.',
+  description: 'How systems that run a model are attacked, and which defences hold.',
   emoji: '🛡️',
   buttonColor: 'bg-red-700 hover:bg-red-800 focus:bg-red-800',
   totalQuestions: 10,

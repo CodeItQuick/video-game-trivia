@@ -5,7 +5,7 @@ import lLMFundamentalsStatistics from './Statistics.vue';
 export const lLMFundamentalsQuizDefinition: QuizDefinition = {
   id: 'llm-fundamentals',
   label: 'How LLMs Work Quiz',
-  description: 'Measures whether your picture of how a language model behaves matches what has been measured.',
+  description: 'How a language model behaves, as measured rather than as pictured.',
   emoji: '🧠',
   buttonColor: 'bg-violet-700 hover:bg-violet-800 focus:bg-violet-800',
   totalQuestions: 10,
