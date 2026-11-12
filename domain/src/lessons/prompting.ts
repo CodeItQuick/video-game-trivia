@@ -2980,7 +2980,7 @@ export const politenessAndTone: Lesson = {
         culprit: 2,
         solution: 'The polite rewrite. The model, the settings and the questions did not change, and polite prompts mainly change the style of the answer.',
     },
-    applyIntro: 'So what do you do with the tone of a prompt? The three headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So what do you do with the tone of a prompt? The three headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         {
             text: 'Expect recent general-purpose models to be broadly robust to prompt tone in mixed-domain use, as on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025.',
