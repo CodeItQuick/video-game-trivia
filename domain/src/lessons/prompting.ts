@@ -1441,7 +1441,7 @@ export const wordingStructureThatHelp: Lesson = {
         apply: 'Changing a prompt on purpose',
         close: 'Boss fight',
     },
-    idea: 'A change of format or wording can move a model, and a few methods make a prompt less fragile. This lesson asks the other question: can a change of wording or structure help? Which changes raised a result, on which models, and which changes hurt? The rows measured models from 2024 to 2026, including Mixtral 8x7B, GPT-4o, GPT-4.1 and o3-mini.',
+    idea: 'A change of format or wording can move a model, and a few methods make a prompt less fragile. This lesson asks the other question: can a change of wording or structure help? Which changes raised a result, on which models, and which changes hurt? The research measured models from 2024 to 2026, including Mixtral 8x7B, GPT-4o, GPT-4.1 and o3-mini.',
     show: {
         illustrative: false,
         alt: 'Changing the vocabulary gave a 6.7 percent median gain on Mixtral 8x7B and 5.5 percent on LLaMA 3 8B in 2024. Well-structured legal text raised GPT-4.1 by about 20 points in 2025, while GPT-4o barely moved. In 2026, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable, and letting a model rewrite the prompt made results worse. On five OpenAI models in 2026, format, persona and urgency constraints that are harmless alone can combine to cut pass rates 3 to 12 points beyond what each predicts.',
@@ -1459,9 +1459,9 @@ export const wordingStructureThatHelp: Lesson = {
     },
     why: [
         'Start with wording. A 2024 study of five models across 120 tasks found that rewording a prompt in specific ways can raise task performance. Changing the vocabulary gave a 6.7 percent median gain on Mixtral 8x7B, and LLaMA 3 8B gained 5.5 percent. The study controlled prompt length and proximity to training data.',
-        'Can you tell in advance how well a wording will do? In 2026, on 9,000 controlled prompt variants and five open models, measurable linguistic features of a prompt predicted how well it would perform before it was run. The study explained about 40 percent of the variance in performance. In that work, lexical variety did not predict performance. The row does not name the features, so this lesson does not either.',
+        'Can you tell in advance how well a wording will do? In 2026, on 9,000 controlled prompt variants and five open models, measurable linguistic features of a prompt predicted how well it would perform before it was run. The study explained about 40 percent of the variance in performance. In that work, lexical variety did not predict performance. The finding does not name the features, so this lesson does not either.',
         'Now look at structure. In a 2025 study of contract question answering, how well the input was structured mattered more to some models than others. Well-structured legal text raised GPT-4.1 by about 20 points, while GPT-4o barely moved. Markdown input with a structure notice in the system prompt scored best on GPT-4.1.',
-        'What about a coding task? On five variants of HumanEval in 2026, over 8,200 executions, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable. In the same study, letting a model rewrite the prompt made results worse. The row says "a little", and this lesson keeps that word.',
+        'What about a coding task? On five variants of HumanEval in 2026, over 8,200 executions, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable. In the same study, letting a model rewrite the prompt made results worse. The finding says "a little", and this lesson keeps that word.',
         'Can constraints that each look harmless add up to harm? In 22,140 evaluations on five OpenAI models in 2026, format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts. The GPT-4o family showed the effect, and the GPT-4.1 family resisted it. In that study, o3-mini sometimes gained from structured output.',
     ],
     truthCheck: [
@@ -1532,7 +1532,7 @@ export const wordingStructureThatHelp: Lesson = {
             },
         ],
     },
-    applyIntro: 'So which changes do you try, and which do you watch? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So which changes do you try, and which do you watch? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         {
             text: 'Try changing the vocabulary of a prompt, which can raise task performance and gave a 6.7 percent median gain on Mixtral 8x7B in a 2024 study.',
