@@ -4408,19 +4408,19 @@ export const goodAtPrompting: Lesson = {
     claimIds: ['prompting-132', 'prompting-133', 'prompting-134', 'prompting-135', 'prompting-136', 'prompting-29', 'prompting-123'],
     headings: {
         idea: 'Two people, one model',
-        show: 'Six rows on the people who write prompts',
-        why: 'What each row found',
+        show: 'Six findings on the people who write prompts',
+        why: 'What was found',
         evidence: 'How firm this is',
         apply: 'Getting better at it',
         close: 'Boss fight',
     },
-    idea: 'Say two people sit down with the same model and the same task, and one of them gets far better answers. Is it a bag of tricks, a gift, or something you can learn? This lesson looks at six rows on the people who write prompts, from studies in 2023, 2024 and 2025 and a review of papers from 2022 to 2024. The named models are GPT-3 in 2023 and ChatGPT in 2024. The previous lesson asked whether a machine writes better prompts, and this one asks what helps a person write good ones.',
+    idea: 'Say two people sit down with the same model and the same task, and one of them gets far better answers. Is it a bag of tricks, a gift, or something you can learn? This lesson looks at six findings on the people who write prompts, from studies in 2023, 2024 and 2025 and a review of papers from 2022 to 2024. The named models are GPT-3 in 2023 and ChatGPT in 2024. The previous lesson asked whether a machine writes better prompts, and this one asks what helps a person write good ones.',
     show: {
         illustrative: false,
         alt: 'Training in clear requirements improved prompts far more than training in tricks in 2024. A systematic search over definitions, instructions and examples improved agreement much more than personas or chain of thought in 2025. Better-structured prompts got better answers from ChatGPT in 2024. Developers who wrote dozens of prompts still struggled to predict the model in 2024. Prompt changes in 243 repositories were managed ad hoc in 2024. Many medical prompt-design papers had no non-prompt baseline.',
         graphic: {
             kind: 'table',
-            columns: ['What was studied', 'What the row found', 'People, models and year'],
+            columns: ['What was studied', 'What was found', 'People, models and year'],
             rows: [
                 [
                     'Training in clear, complete requirements, against training in prompting tricks',
@@ -4459,9 +4459,9 @@ export const goodAtPrompting: Lesson = {
         'Start with training. In a 2024 randomized experiment with 30 novices, training people to write clear, complete requirements improved their prompts far more than training them in prompting tricks. The gains were 20 percent against 1 percent, and automatic prompt optimization did not close that gap. Requirement quality tracked output quality.',
         'What about the parts of a prompt? In a 2025 study on several models and psychological constructs, a systematic search over definitions, instructions and examples improved agreement with human coders much more than personas, chain of thought or explanations did. The search used a held-out training split, which is the method and not a trick.',
         'Does skill show up in the answers? Among students using ChatGPT in 2024, prompting skill predicted output quality: people who wrote better-structured prompts got better answers. AI literacy partly predicted the skill. That result covers students using ChatGPT only.',
-        'Does writing many prompts give you a feel for the model? In interviews with 20 prompt developers in 2024, across several models, developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond. A 2023 study of non-experts with GPT-3 found that they overgeneralized from single successes. The row names no model for the 2024 interviews, so this lesson gives their year.',
-        'And prompts inside software? In 1,262 prompt changes in 243 GitHub repositories in 2024, prompts were managed ad hoc. Only 21.9 percent of prompt changes were explained in a commit message, and prompts were rarely reused. The changes also introduced logical inconsistencies. The row also rests on a 2025 survey of 74 software professionals, and it names no model.',
-        'What about the studies behind the advice? The row says that the prompting literature frequently lacks a baseline. In a review of 114 papers from 2022 to 2024, 61 percent of prompt-design studies reported no comparison against a non-prompt approach. The review covers the medical domain only. The row is a statement about the evidence base, and it names no model.',
+        'Does writing many prompts give you a feel for the model? In interviews with 20 prompt developers in 2024, across several models, developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond. A 2023 study of non-experts with GPT-3 found that they overgeneralized from single successes. The finding names no model for the 2024 interviews, so this lesson gives their year.',
+        'And prompts inside software? In 1,262 prompt changes in 243 GitHub repositories in 2024, prompts were managed ad hoc. Only 21.9 percent of prompt changes were explained in a commit message, and prompts were rarely reused. The changes also introduced logical inconsistencies. The finding also rests on a 2025 survey of 74 software professionals, and it names no model.',
+        'What about the studies behind the advice? The finding says that the prompting literature frequently lacks a baseline. In a review of 114 papers from 2022 to 2024, 61 percent of prompt-design studies reported no comparison against a non-prompt approach. The review covers the medical domain only. The finding is a statement about the evidence base, and it names no model.',
     ],
     truthCheck: [
         { statement: 'Training in prompting tricks improved novices\' prompts more than training in clear requirements.', verdict: 'False' },
@@ -4484,7 +4484,7 @@ export const goodAtPrompting: Lesson = {
     myth: {
         claimId: 'prompting-123',
         heading: 'The myth of the prompt trick',
-        text: 'The belief goes like this: learning prompt tricks such as role-play and "think step by step" is what makes someone good at prompting. The ledger searched for this belief and found it contradicted. A 2024 randomized experiment found that training on writing clear requirements gave 20 percent gains against 1 percent for conventional trick-based training. A 2025 study found that personas and chain of thought gave the smallest and least consistent gains. A 2024 replication found that most tricks had no significant effect on newer models.',
+        text: 'The belief goes like this: learning prompt tricks such as role-play and "think step by step" is what makes someone good at prompting. We searched the research for this belief and found it contradicted. A 2024 randomized experiment found that training on writing clear requirements gave 20 percent gains against 1 percent for conventional trick-based training. A 2025 study found that personas and chain of thought gave the smallest and least consistent gains. A 2024 replication found that most tricks had no significant effect on newer models.',
     },
     gapGuesser: {
         heading: 'Gap guesser',
