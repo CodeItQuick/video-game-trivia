@@ -54,7 +54,7 @@ const removeAccount = async () => {
 
 <template>
   <nav :class="['bg-surface border-b border-border', isDark ? 'dark' : '']">
-    <div class="container flex items-center justify-center flex-wrap gap-y-1 px-4 py-3 sm:p-6 mx-auto text-sm sm:text-base text-gray-600 capitalize dark:text-gray-300">
+    <div class="container flex items-center justify-center flex-wrap gap-y-1 px-4 py-3 sm:p-6 mx-auto text-sm sm:text-base text-gray-600 capitalize">
       <button
         v-for="item in items"
         :key="item.id"
@@ -65,8 +65,8 @@ const removeAccount = async () => {
           'transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap',
           'border-b-2',
           activeItem === item.id
-            ? 'text-gray-800 dark:text-gray-200 border-sage'
-            : 'border-transparent hover:text-gray-800 dark:hover:text-gray-200 hover:border-sage'
+            ? 'text-gray-800 border-sage'
+            : 'border-transparent hover:text-gray-800 hover:border-sage'
         ]"
       >
         <svg
@@ -82,7 +82,7 @@ const removeAccount = async () => {
       <template v-if="session.available">
         <span
           v-if="session.isAuthenticated.value"
-          class="mx-1 sm:mx-6 whitespace-nowrap text-gray-800 dark:text-gray-200"
+          class="mx-1 sm:mx-6 whitespace-nowrap text-gray-800"
           data-testid="account-name"
         >{{ session.name.value }}</span>
 
@@ -90,7 +90,7 @@ const removeAccount = async () => {
           v-if="session.isAuthenticated.value"
           type="button"
           id="delete-account"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap text-sm underline border-b-2 border-transparent hover:text-gray-800 dark:hover:text-gray-200"
+          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap text-sm underline border-b-2 border-transparent hover:text-gray-800"
           @click="removeAccount"
         >
           Delete account
@@ -100,7 +100,7 @@ const removeAccount = async () => {
           v-if="session.isAuthenticated.value"
           type="button"
           id="log-out"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-gray-800 dark:hover:text-gray-200 hover:border-sage"
+          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-gray-800 hover:border-sage"
           @click="session.logOut()"
         >
           Log out
@@ -110,7 +110,7 @@ const removeAccount = async () => {
           v-else
           type="button"
           id="log-in"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-gray-800 dark:hover:text-gray-200 hover:border-sage"
+          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-gray-800 hover:border-sage"
           @click="session.logIn()"
         >
           Log in
