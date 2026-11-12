@@ -229,6 +229,26 @@ describe('LessonPage', () => {
     expect(wrapper.find('.lesson-back').text()).toBe('Back to the track');
   });
 
+  // QUIZ-658. Eight steps with a game: the last is Sources.
+  const progressPosts = () => vi.mocked(fetch).mock.calls.filter(([url]) => String(url).includes('/progress'));
+
+  it('records the lesson as completed when the last step page loads', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+
+    await mountLesson(8);
+
+    expect(progressPosts().map(([url, init]) => [String(url).split('?')[0], init?.method, init?.body]))
+      .toEqual([[`${HOST}/api/lessons/tool-selection/progress`, 'POST', '{"completed":true}']]);
+  });
+
+  it('records nothing on a step page before the last', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+
+    await mountLesson(7);
+
+    expect(progressPosts()).toEqual([]);
+  });
+
   it('shows the first step for a step past the end', async () => {
     mockFetchJson({ ...LESSON, game: GAME });
 

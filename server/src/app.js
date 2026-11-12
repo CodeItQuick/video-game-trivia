@@ -12,6 +12,7 @@ const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
 const { createBranchProgress, progressDelta } = require('./branch-progress');
+const { createLessonProgress } = require('./lesson-progress');
 const { checkSchema } = require('./schema-check');
 const {
     questionerForPlayer,
@@ -77,6 +78,9 @@ const tiers = createPlayerTier({ logger: fastify.log });
 // QUIZ-150. The net MMR a player has earned on each branch. Moved by a delta
 // per answer, never recomputed, so a reworded question cannot lower it.
 const progress = createBranchProgress({ logger: fastify.log });
+
+// QUIZ-658. Which lessons each player has completed, keyed the same way.
+const lessonProgress = createLessonProgress({ logger: fastify.log });
 
 // QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
 // caller typed, and an account would be addressable by anyone who guessed it.
@@ -454,6 +458,7 @@ fastify.delete('/api/me', async function (request, reply) {
         progress.forget(account),
         tiers.forget(account),
         results.forgetPlayer(account),
+        lessonProgress.forget(account),
     ]);
 
     // False when no management application is configured. The player is told,
@@ -590,8 +595,19 @@ fastify.get('/api/lessons', async function (request, reply) {
     const area = String(request.query.area ?? '');
     const track = roleTracks.find(candidate => candidate.branches.some(b => areaOf(b.id) === area));
     const branch = track?.branches.find(b => areaOf(b.id) === area);
+    // QUIZ-658. The same identity rule as /api/track, so a list says what this
+    // player completed. No id means a stranger, who has completed nothing.
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+    const summaries = lessonSummaries(allLessons, area, citationsByStem);
+    const statuses = identity.playerId
+        ? await lessonProgress.statusesFor(identity.playerId, summaries.map(summary => summary.id))
+        : {};
     reply.send({
-        lessons: lessonSummaries(allLessons, area, citationsByStem),
+        lessons: summaries.map(summary => ({ ...summary, status: statuses[summary.id] ?? null })),
         branchId: branch?.id ?? null,
         trackId: track?.id ?? null
     });
@@ -627,6 +643,26 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
     // QUIZ-657. The lesson after this one in the reading order, or null.
     const nextLesson = nextLessonOf(allLessons, lesson);
     reply.send({ ...buildLessonView(lesson, citationsByStem, roleTracks), ...bossFight, nextLesson });
+})
+/**
+ * QUIZ-658. Records that a player reached the last step page of a lesson. The
+ * flag is trusted: it changes only this player's own list.
+ */
+fastify.post('/api/lessons/:id/progress', async function (request, reply) {
+    const lesson = allLessons.find(candidate => candidate.id === request.params.id);
+    if (!lesson) {
+        reply.code(404).send({ error: 'Lesson not available' });
+        return;
+    }
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+    if (identity.playerId && request.body?.completed === true) {
+        await lessonProgress.markCompleted(identity.playerId, lesson.id);
+    }
+    reply.send({ recorded: Boolean(identity.playerId) });
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);

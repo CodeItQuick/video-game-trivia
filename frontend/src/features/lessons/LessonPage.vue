@@ -11,6 +11,8 @@ import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
 import { lessonSteps } from './lesson-steps';
 import type { LessonView } from './lesson-types';
+import { playerId } from '../../player-identity';
+import { useAuthSession } from '../../auth-session';
 
 const props = withDefaults(defineProps<{
   hostAddress: string;
@@ -35,10 +37,31 @@ const load = async () => {
     }
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     lesson.value = await response.json();
+    if (stepIndex.value === steps.value.length - 1) void recordCompleted();
   } catch {
     error.value = 'Failed to load the lesson.';
   } finally {
     loading.value = false;
+  }
+};
+
+const session = useAuthSession();
+
+/**
+ * QUIZ-658. Reaching the last step page completes the lesson for this player.
+ * A failed write is not worth a banner: the lesson itself still works, and the
+ * list only shows one card unmarked.
+ */
+const recordCompleted = async () => {
+  try {
+    const token = await session.token();
+    await fetch(`${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}/progress?player_id=${playerId()}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: JSON.stringify({ completed: true }),
+    });
+  } catch {
+    // Nothing to tell the reader. See above.
   }
 };
 

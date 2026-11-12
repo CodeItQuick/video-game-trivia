@@ -1,24 +1,33 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
 import SimpleCard from '../../components/SimpleCard.vue';
+import { playerId } from '../../player-identity';
+import { useAuthSession } from '../../auth-session';
 
 const props = defineProps<{
   hostAddress: string;
   area: string;
 }>();
 
-type Summary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null };
+type Summary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null; status: 'completed' | null };
 type Listing = { lessons: Summary[]; branchId: string | null; trackId: string | null };
 
 const listing = ref<Listing | null>(null);
 const loading = ref(true);
 const error = ref<string | null>(null);
 
+const session = useAuthSession();
+
 const load = async () => {
   loading.value = true;
   error.value = null;
   try {
-    const response = await fetch(`${props.hostAddress}/api/lessons?area=${encodeURIComponent(props.area)}`);
+    // QUIZ-658. Identified the way the track is, so the list says what this player completed.
+    const token = await session.token();
+    const response = await fetch(
+      `${props.hostAddress}/api/lessons?area=${encodeURIComponent(props.area)}&player_id=${playerId()}`,
+      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
+    );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     listing.value = await response.json();
   } catch {
@@ -92,6 +101,8 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
                     <span aria-hidden="true"> · </span>
                     <span class="lesson-list-minutes">{{ lesson.minutes }} min read</span>
                   </p>
+                  <!-- QUIZ-658. Said in words, so the colour is not the message. -->
+                  <p v-if="lesson.status === 'completed'" class="lesson-status lesson-status--completed text-sm font-semibold mt-2 text-sage-hover">✓ Completed</p>
                 </template>
               </SimpleCard>
             </li>

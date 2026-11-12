@@ -90,3 +90,45 @@ describe('GET /api/folklore', () => {
         expect(JSON.parse(response.body)).toEqual({ claims: [], trackId: 'backend-developer' });
     });
 });
+
+/**
+ * QUIZ-658. The store is one per process, so each test names its own player.
+ */
+describe('lesson progress', () => {
+    const complete = (lessonId, playerId, completed = true) =>
+        app.inject({ method: 'POST', url: `/api/lessons/${lessonId}/progress?player_id=${playerId}`, payload: { completed } });
+    const statusOf = async (lessonId, playerId) => {
+        const response = await app.inject({ method: 'GET', url: `/api/lessons?area=agentic_coding&player_id=${playerId}` });
+        return JSON.parse(response.body).lessons.find(lesson => lesson.id === lessonId).status;
+    };
+
+    it('shows a lesson as completed once the player reaches its last step', async () => {
+        await complete('tool-selection', 'reader-1');
+
+        expect(await statusOf('tool-selection', 'reader-1')).toBe('completed');
+    });
+
+    it('marks nothing for a step page that is not the last', async () => {
+        await complete('tool-selection', 'reader-2', false);
+
+        expect(await statusOf('tool-selection', 'reader-2')).toBe(null);
+    });
+
+    it('keeps the completions of one player off the list of another', async () => {
+        await complete('tool-selection', 'reader-3');
+
+        expect(await statusOf('tool-selection', 'reader-4')).toBe(null);
+    });
+
+    it('answers 404 for a lesson that does not exist', async () => {
+        const response = await complete('nope', 'reader-5');
+
+        expect(response.statusCode).toBe(404);
+    });
+
+    it('records nothing for a caller with no player id', async () => {
+        const response = await app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress', payload: { completed: true } });
+
+        expect(JSON.parse(response.body)).toEqual({ recorded: false });
+    });
+});

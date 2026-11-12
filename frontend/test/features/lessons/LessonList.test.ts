@@ -9,6 +9,7 @@ afterEach(() => {
   // QUIZ-629. jsdom has no scrollIntoView, so the scroll test adds one.
   delete (Element.prototype as Partial<Element>).scrollIntoView;
   window.location.hash = '';
+  localStorage.clear();
 });
 
 const LISTING = {
@@ -105,6 +106,25 @@ describe('LessonList', () => {
     await mountList();
 
     expect(scrollIntoView.mock.contexts.map(heading => (heading as Element).textContent)).toEqual(['Personas & Tone']);
+  });
+
+  // QUIZ-658. In words on the card, and on no other card.
+  it('says Completed on a completed lesson and nothing on the others', async () => {
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], status: null }] });
+
+    const wrapper = await mountList();
+
+    expect(wrapper.findAll('.lesson-card').map(card => card.find('.lesson-status').exists())).toEqual([true, false]);
+    expect(wrapper.find('.lesson-status').text()).toBe('✓ Completed');
+  });
+
+  it('names the player when it asks for the list', async () => {
+    localStorage.setItem('quiz.playerId', 'reader-guid');
+    mockFetchJson(LISTING);
+
+    await mountList();
+
+    expect(vi.mocked(fetch).mock.calls[0][0]).toBe(`${HOST}/api/lessons?area=agentic_coding&player_id=reader-guid`);
   });
 
   it('links back to the track', async () => {
