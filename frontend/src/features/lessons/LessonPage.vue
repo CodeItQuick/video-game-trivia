@@ -64,6 +64,8 @@ const recordProgress = async (completed: boolean) => {
     const token = await session.token();
     await fetch(`${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}/progress?player_id=${playerId()}`, {
       method: 'POST',
+      // QUIZ-674. The write outlives a click that leaves the page.
+      keepalive: true,
       headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: JSON.stringify({ completed }),
     });
@@ -95,6 +97,8 @@ const mounted = (key: string) => seen.has(key);
 // QUIZ-672. Null on a step with no game. While its game is not finished, the game holds the filled button.
 const finishedByStep = reactive<Record<string, boolean>>({});
 const gameFinished = computed(() => (stepKey.value ? finishedByStep[stepKey.value] ?? null : null));
+// QUIZ-674. The boss fight is the last game, so a learner who finishes it has completed the lesson.
+watch(() => finishedByStep.close, done => done && recordProgress(true));
 const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId)}&step=${index + 1}`;
 
 // QUIZ-673. A step change is a history entry, not a page load. A modified click still opens a new tab.
@@ -206,7 +210,7 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
           <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="finishedByStep.close = $event" />
           <p class="lesson-not-covered text-(length:--type-sm) mt-3">
             {{ lesson.bossFight.notCovered }}
-            <a v-if="lesson.bossFight.seeLessonId" :href="`?lesson=${lesson.bossFight.seeLessonId}`" class="text-sage underline">Read that lesson</a>
+            <a v-if="lesson.bossFight.seeLessonId" :href="`?lesson=${lesson.bossFight.seeLessonId}`" class="text-sage underline" @click="recordProgress(true)">Read that lesson</a>
           </p>
         </template>
         <p v-else>{{ lesson.close }}</p>

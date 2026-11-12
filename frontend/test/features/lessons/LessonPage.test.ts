@@ -298,6 +298,33 @@ describe('LessonPage', () => {
     expect(progressPosts().map(([, init]) => init?.body)).toEqual(['{"completed":false}']);
   });
 
+  // QUIZ-674. Seven steps with no game: the close step is the sixth.
+  const BOSS_LESSON = {
+    ...LESSON,
+    close: undefined,
+    bossFight: { notCovered: 'This lesson does not cover memory.', seeLessonId: 'agent-memory' },
+    questions: [{ claimId: 'agentic_coding-26', setup: '', question: 'Which tool?', options: ['A', 'B'], answer: 0, explanation: '' }],
+  };
+
+  it('records the lesson as completed when the learner finishes the boss fight', async () => {
+    mockFetchJson(BOSS_LESSON);
+    const wrapper = await mountLesson(6);
+
+    await wrapper.find('.boss-option').trigger('click');
+    await wrapper.find('.boss-next').trigger('click');
+
+    expect(progressPosts().map(([, init]) => init?.body)).toEqual(['{"completed":false}', '{"completed":true}']);
+  });
+
+  it('records the lesson as completed when the learner leaves through "Read that lesson"', async () => {
+    mockFetchJson(BOSS_LESSON);
+    const wrapper = await mountLesson(6);
+
+    await wrapper.find('.lesson-not-covered a').trigger('click');
+
+    expect(progressPosts().map(([, init]) => init?.body)).toEqual(['{"completed":false}', '{"completed":true}']);
+  });
+
   it('shows the first step for a step past the end', async () => {
     mockFetchJson({ ...LESSON, game: GAME });
 
