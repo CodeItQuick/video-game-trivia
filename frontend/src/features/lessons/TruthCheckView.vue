@@ -64,7 +64,7 @@ const dotClass = (index: number) => {
           <p class="truth-statement font-heading text-lg flex-1">“{{ check.statement }}”</p>
           <span
             v-if="picks[index]"
-            class="truth-stamp shrink-0 -rotate-6 border-2 rounded px-2 py-0.5 text-sm font-bold uppercase tracking-widest"
+            class="truth-stamp stamp-in shrink-0 -rotate-6 border-2 rounded px-2 py-0.5 text-sm font-bold uppercase tracking-widest"
             :class="STAMP[check.verdict]"
           >{{ check.verdict }}</span>
         </div>
