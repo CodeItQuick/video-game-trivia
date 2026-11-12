@@ -115,19 +115,20 @@
                   {{ starting === branch.id ? 'Starting…' : startLabel(branch) }}
                 </button>
               </div>
-
-              <!-- QUIZ-162. A branch is where the subjects actually live, so
-                   the picker belongs here. QUIZ-654 closed it under the start
-                   button, because a full sitting needs no topics. -->
-              <TopicPicker
-                v-if="branch.questionerType && hasTopics(branch)"
-                :picker-id="`branch-${branch.id}`"
-                :host-address="hostAddress"
-                :questioner-type="branch.questionerType"
-                :model-value="picked[branch.id] ?? []"
-                @update:model-value="value => (picked = { ...picked, [branch.id]: value })"
-              />
             </div>
+
+            <!-- QUIZ-162. A branch is where the subjects actually live, so
+                 the picker belongs here. QUIZ-654 closed it under the start
+                 button, because a full sitting needs no topics. QUIZ-664 moved
+                 it out of .branch__main, into the card's second grid row. -->
+            <TopicPicker
+              v-if="branch.questionerType && hasTopics(branch)"
+              :picker-id="`branch-${branch.id}`"
+              :host-address="hostAddress"
+              :questioner-type="branch.questionerType"
+              :model-value="picked[branch.id] ?? []"
+              @update:model-value="value => (picked = { ...picked, [branch.id]: value })"
+            />
           </li>
       </ol>
     </div>
@@ -436,8 +437,8 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 /* QUIZ-655. Left-aligned, so an odd last card still reads as the end of the
    path rather than as a centred branch on its own. */
 .track-list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   list-style: none;
   margin: 0;
@@ -446,20 +447,22 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 }
 
 /* ── Node ── */
-/* Half the row less half the gap, so two cards fill it and never a third. */
+/* QUIZ-664. Two rows from the list's grid: the card body, then the topics. An
+   open topic list grows only the second row, so the card beside it keeps its
+   action row level with this one instead of dropping it to the bottom. */
 .branch {
-  flex: 0 1 calc(50% - 8px);
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 6px;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 16px 20px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  display: flex;
-  gap: 20px;
 }
 
 .branch__main {
-  flex: 1 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -623,8 +626,8 @@ const startType = async (startingId: string, questionerType: string, tags: strin
     padding: 0 16px;
   }
 
-  .branch {
-    flex: 1 1 100%;
+  .track-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>
