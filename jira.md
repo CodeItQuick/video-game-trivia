@@ -55,7 +55,7 @@
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
 | E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 |
@@ -20514,6 +20514,11 @@ These rows grade the same findings, against ADR 0003:
 - `llm_fundamentals-114` against `llm_apis-33`
 - `agentic_coding-26` against `llm_apis-01` and `-02`
 - `ai_code_review-10` against `llm_fundamentals-32`
+- `agent_specs-105` to `-108`, security guidance written into the task
+  specification, against `agentic_coding-98`, security reminders during a run,
+  and the base vulnerability rate that the `security` ledger grades. E37 drew
+  the seam by hand on 2026-11-11: `agent_specs` keeps what the specification
+  says, and the others keep run actions and base rates
 
 No new question keys the duplicate rows. **The cost:** two banks can cite
 different grades for one finding after a regrade, and claim counts count it twice.
@@ -22613,19 +22618,119 @@ Measured on 2026-11-01, before any change:
 | Claims | **48**: 4 `strong`, 34 `moderate`, 8 `folklore` |
 | Keyable claims | **38** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E37 is complete, 2026-11-11.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 128 rows at L4,
+with 111 keyable, 14 folklore and 3 contested. It started at 38 keyable and
+8 folklore, and seven research passes ran 38 queries. Every one of the 400
+questions keys a `strong` or `moderate` claim, at **3.60 questions a claim**
+over 111 keyed claims. 46 of the 360 new questions record a folklore
+distractor. All three sharpening gates read 0 on all 400 questions. Four
+reviewers read every new key against its claim before the rounds were
+appended, and the review fixed 54 questions, 12 of them wrong keys. Three
+claims sit at the ceiling of five. **Plans & Decomposition is nearest its
+ceiling**, with 18 free slots over 17 claims. It is where the next pass on
+this bank starts, and it needs research first.
+
+The tier order is junior, mid, senior, staff, which is the order
+`AgentSpecsQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn. E33, E35 and E36
+ran at the same time in other worktrees, so their lines were read from their
+ledger headers on `main`.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The wording and format of one prompt, test cases inside one prompt, requirements delivered over the turns of a chat | **prompting** | `prompting-13` to `-17`, `-30`, `-58` to `-62`. This ledger's own header cedes them |
+| Checkpoints and guidance during the run, context and rule files, verifier gaming | **agentic_coding** | `agentic_coding-14` to `-19`, `-42`, `-47`, `-50`. That ledger cedes the document written before the run here |
+| Reviewing generated code, and tests that clarify intent for a reviewer | **ai_code_review** | `ai_code_review-23`, `-39`. This bank keeps tests as the acceptance criteria handed to the agent |
+| Self-correction without outside feedback | **llm_fundamentals** | `llm_fundamentals-31` |
+| Building from prompts without reading the code | **vibe_coding** | that ledger's own header |
+| How an agent finds repository context | **context_retrieval** | Code & Repository Context. `agent_specs-31` stays here, because it measures the plan as the hand-off |
+
+### The vocabulary
+
+Six lines, cut by what a developer decides before an agent run: what the
+specification says and how it is laid out, what it leaves out and how the gap
+gets filled, how the work is planned and split, how success is checked, who
+drafts and reviews the document, and how a team runs spec-first work. Each
+line passes the three tests in `CONTEXT.md`. The counts are a hand read of the
+ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Spec Content & Structure | does a longer bug report help a repair agent? | the module level balances quality, stability and token use | **7**, -01, -02, -05 to -07, -09, -13 |
+| Gaps & Clarification | will an agent ask when the ticket leaves a gap? | an 8B clarifier matched GPT-5 while asking 41 percent fewer questions | **7**, -14 to -20 |
+| Plans & Decomposition | plan first, or code directly? | a language model alone rarely produces an executable plan | **7**, -29 to -32, -34, -36, -37 |
+| Acceptance Criteria & Tests | does telling the agent to write tests help? | a formal specification removes test-passing patches that admit counterexamples | **7**, -24, -28, -38 to -40, -42, -43 |
+| Drafting & Reviewing Specs | can an agent write the spec it builds to? | agents matched under half of the critiques maintainers raised on RFCs | **3**, -23, -25, -27 |
+| Spec-Driven Workflow | do experienced developers hand off whole tasks? | with the spec fixed, reasoning effort decides first-try success | **7**, -03, -04, -11, -12, -44, -46, -47 |
+
+**Prompt Wording, Checkpoints & Oversight, Reviewing Agent Output,
+Self-Correction and Prompt-Only Building were rejected** under ADR 0003, as the
+table above says.
+
+**Spec Kit was rejected.** It names a toolkit, the second test.
+
+**Formal Specifications and Model Choice were rejected as lines.** Each is one
+facet of a line above.
+
+**Detail Beats Length was rejected.** It states a finding, the third test.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all, and the aim is 20. The gate is **58 keyable claims
+away from 38**. Drafting & Reviewing Specs, at 3, is the line that can sink
+the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. Drafting &
+Reviewing Specs holds three questions, so it takes more of round 1 than the
+other five lines.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-474 · Group the Agent Specs & Planning bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `agent-specs-categories.ts` declares the six lines
+and the ten rejected ones, the questioner exposes them, and all forty questions
+carry the category first and a descriptive tag second. Five second tags were
+renamed, where the old one repeated a category name or the old first tag
+(`Clarification`, `Planning`, `Decomposition`, `Structure`, `Quality`).
+`'agent-specs'` is in `UNDER_CONVERSION`. Domain 642 and server 331 passing.
+The citation dry run reports 40 questions cited, and the entry diff reads
+0 added, 0 changed, 0 removed.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 1 | 5 | **0** | 2 | 8 |
+| Gaps & Clarification | 4 | 1 | 1 | 2 | 8 |
+| Plans & Decomposition | 2 | 1 | 3 | 1 | 7 |
+| Acceptance Criteria & Tests | 2 | 3 | 2 | **0** | 7 |
+| Drafting & Reviewing Specs | **0** | **0** | 1 | 2 | 3 |
+| Spec-Driven Workflow | 1 | **0** | 3 | 3 | 7 |
+
+**Five empty cells of 24, a per-category floor of 3, tier spread 1.00x.**
+
+**`claim-budget.mjs --target 80`:** Spec Content & Structure 7 claims, Gaps &
+Clarification 7, Plans & Decomposition 7, Acceptance Criteria & Tests 7,
+Drafting & Reviewing Specs 3, Spec-Driven Workflow 7. Short of the gate by 58.
+
+**`answer-length-stats.mjs`:** junior 1 of 10 (`#9`), mid 0, senior 1 (`#7`),
+staff 1 (`#6`). `option-parallelism.mjs` and `question-friction.mjs` flag none.
+Round 1 levels all three.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 Draw the category lines for `domain/src/agent_specs_questions/`, declare them, retag all forty
@@ -22651,8 +22756,14 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-475 · Hold the Agent Specs & Planning tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-474
+
+**Shipped:** 2026-11-11. `domain/tests/agent-specs-bank.test.ts`, six tests:
+two tags, a known category, the category first only, no empty category, a
+floor of 3 and the tiers within a tenth. No-empty-cell is left for QUIZ-481.
+Domain 642 passing, and the domain linter reports 0 errors.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 `domain/tests/agent-specs-bank.test.ts`, modelled on
@@ -22668,7 +22779,17 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-476 · Take the Agent Specs & Planning ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. Pass 3, 5 queries, Spec-Driven Workflow: 11
+keyable claims (`-49` to `-59`) and 1 folklore row (`-60`), **2.2 keyable
+claims a query**. Every `strong` and `moderate` row carries a Boundary, and
+the validator passes at L3. `-10` keeps contested: the boundary is now two
+conditions, where the specification came from and how strong the consuming
+model is. `-48` keeps contested: no study compares a toolkit against the same
+specification without it, and the nearest ablation did not replicate.
+Boundaries were added to `-12`, `-44` and `-45`.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -22686,7 +22807,19 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-477 · Harvest the folklore the Agent Specs & Planning distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. One belief-aimed query closed each of passes 3 to
+9, seven queries in all, and they returned **6 folklore rows**: Spec-Driven
+Workflow 1 (`-60`), Drafting & Reviewing Specs 2 (`-79`, `-80`), Gaps &
+Clarification 1 (`-85`), Plans & Decomposition 1 (`-104`), Acceptance
+Criteria & Tests 1 (`-123`), Spec Content & Structure 0. Folklore per line
+after the pass: Spec Content & Structure 1 (`-08`), Gaps & Clarification 3,
+Plans & Decomposition 3, Acceptance Criteria & Tests 2, Drafting & Reviewing
+Specs 3, Spec-Driven Workflow 2. No row was manufactured: Spec Content &
+Structure got none because no returned source both documents a belief and
+contradicts it. `validate-ledger.mjs` passes.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 8 folklore rows serve forty questions today, and 400 questions need
@@ -22702,8 +22835,17 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-478 · Evidence for the thinnest Agent Specs & Planning categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-474, QUIZ-476
+
+**Shipped:** 2026-11-11. Pass 4, 6 queries, aimed at Drafting & Reviewing
+Specs, the line at 3: 18 keyable claims (`-61` to `-78`, one `strong`) and 2
+folklore rows, **3.0 keyable claims a query**. The line went from 3 to 21,
+past the gate in one pass, so the next ticket needed no re-slice. Subjects
+that other ledgers grade went to them: judging code against a requirement to
+`ai_code_review-13`, few-shot ambiguity detection to `prompting-94` and
+`-96`. `validate-ledger.mjs` passes.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -22718,8 +22860,32 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-479 · Take the remaining Agent Specs & Planning categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-478
+
+**Shipped:** 2026-11-11. Passes 5 to 9, 27 queries, 44 keyable claims,
+**1.63 keyable claims a query**. Gaps & Clarification 11 (`-81` to `-93`,
+with `-83` contested), Plans & Decomposition 10 (`-94` to `-103`, one
+`strong`), Spec Content & Structure 7 then 5 more after a re-slice
+(`-105` to `-111`, `-124` to `-128`), Acceptance Criteria & Tests 11 (`-112`
+to `-122`). Spec Content & Structure stood at 14 after pass 7, under the
+gate, so pass 9 was re-sliced and run on it alone.
+
+**`claim-budget.mjs` cannot report the new rows** until questions key them,
+so the gate count is a hand read of the keyable rows per line:
+
+| Category | Keyable claims |
+|---|---|
+| Spec Content & Structure | 19 |
+| Gaps & Clarification | 18 |
+| Plans & Decomposition | 17 |
+| Acceptance Criteria & Tests | 18 |
+| Drafting & Reviewing Specs | 21 |
+| Spec-Driven Workflow | 18 |
+
+Every line is at the gate of 16, 111 keyable claims in all.
+`validate-ledger.mjs` passes.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -22732,8 +22898,18 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-480 · Map the Agent Specs & Planning ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-477, QUIZ-479
+
+**Shipped:** 2026-11-11. Pass 10 maps the ledger to the bank at L4. All 40
+questions key a `strong` or `moderate` claim, and none keys a `folklore` or
+`contested` row, so no question needed a rewrite. The 38 keyable claims of
+passes 1 and 2 each carry a question. The 73 claims of passes 3 to 9 are
+listed as uncovered in `## Open gaps`, by line, and the rounds draw from
+them. `validate-ledger.mjs` passes at L4 and `validate-citation-wiring.mjs`
+passes. `citation-entry-diff.mjs --area agent_specs` reads 0 added,
+0 changed, 0 removed.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -22749,8 +22925,34 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-481 · Grow the Agent Specs & Planning bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-475, QUIZ-480
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 112. Every
+category-by-tier cell holds at least 3, so the no-empty-cell guard ships in
+this diff, and the floor ratchets from 3 to 18. The three answers that
+QUIZ-474 flagged for length (`junior.ts#9`, `senior.ts#7`, `staff.ts#6`)
+were levelled in their wrong answers, with no key touched. The citation
+entry diff reads 72 added, 0 changed, 0 removed. `answer-length-stats.mjs`
+reads 0 on every tier file, and `option-parallelism.mjs`,
+`short-form-stats.mjs` and `question-friction.mjs` read 0 of 112. 18 of the
+72 record a folklore distractor. Every question of the five rounds was
+hand-read against its ledger row by a reviewer who did not write it, before
+any round was appended: see QUIZ-486. QUIZ-296 bit as expected: the old last
+question in each tier file had no comma and was fixed by hand. Domain 643 and
+server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 3 | 7 | 3 | 5 | 18 |
+| Gaps & Clarification | 7 | 4 | 3 | 5 | 19 |
+| Plans & Decomposition | 5 | 4 | 6 | 4 | 19 |
+| Acceptance Criteria & Tests | 5 | 6 | 5 | 3 | 19 |
+| Drafting & Reviewing Specs | 4 | 4 | 5 | 6 | 19 |
+| Spec-Driven Workflow | 4 | 3 | 6 | 5 | 18 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -22772,8 +22974,14 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-482 · Offer the Agent Specs & Planning topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-481
+
+**Shipped:** 2026-11-11. `agent-specs-quiz.definition.ts` gains
+`topicsPickable: true`, and `'agent-specs'` leaves `UNDER_CONVERSION`, which
+is empty again. `bank-grid.mjs` after round 1 shows every category at 18 or
+19, past ten, and no empty cell. Frontend 959 and server 331 passing.
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -22788,8 +22996,27 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-483 · Grow the Agent Specs & Planning bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-481
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 184. The
+citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 184. 11 of the 72 record a folklore
+distractor. The floor ratchets to 30. Domain 643 and server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 6 | 10 | 6 | 8 | 30 |
+| Gaps & Clarification | 10 | 7 | 6 | 8 | 31 |
+| Plans & Decomposition | 8 | 7 | 9 | 7 | 31 |
+| Acceptance Criteria & Tests | 8 | 9 | 8 | 6 | 31 |
+| Drafting & Reviewing Specs | 7 | 7 | 8 | 9 | 31 |
+| Spec-Driven Workflow | 7 | 6 | 9 | 8 | 30 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-481 apply, less the
@@ -22798,8 +23025,27 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-484 · Grow the Agent Specs & Planning bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-483
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 256. The
+citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 256. 5 of the 72 record a folklore
+distractor. The floor ratchets to 42. Domain 643 and server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 9 | 13 | 9 | 11 | 42 |
+| Gaps & Clarification | 13 | 10 | 9 | 11 | 43 |
+| Plans & Decomposition | 11 | 10 | 12 | 10 | 43 |
+| Acceptance Criteria & Tests | 11 | 12 | 11 | 9 | 43 |
+| Drafting & Reviewing Specs | 10 | 10 | 11 | 12 | 43 |
+| Spec-Driven Workflow | 10 | 9 | 12 | 11 | 42 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-481 apply, less the
@@ -22808,8 +23054,27 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-485 · Grow the Agent Specs & Planning bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-484
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to 328. The
+citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 328. 4 of the 72 record a folklore
+distractor. The floor ratchets to 54. Domain 643 and server 331 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 12 | 16 | 12 | 14 | 54 |
+| Gaps & Clarification | 16 | 13 | 12 | 14 | 55 |
+| Plans & Decomposition | 14 | 13 | 15 | 13 | 55 |
+| Acceptance Criteria & Tests | 14 | 15 | 14 | 12 | 55 |
+| Drafting & Reviewing Specs | 13 | 13 | 14 | 15 | 55 |
+| Spec-Driven Workflow | 13 | 12 | 15 | 14 | 54 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-481 apply, less the
@@ -22818,8 +23083,37 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-486 · Grow the Agent Specs & Planning bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-485
+
+**Shipped:** 2026-11-11. 72 questions appended, 18 a tier, to exactly 400,
+100 a tier. The citation entry diff reads 72 added, 0 changed, 0 removed.
+`answer-length-stats.mjs` reads 0 on every tier file, and
+`option-parallelism.mjs`, `short-form-stats.mjs` and
+`question-friction.mjs` read 0 of 400. 8 of the 72 record a folklore
+distractor. The floor ratchets to 66. Domain 643, server 331 and frontend
+959 passing.
+
+**The key review read happened before any round was appended.** Four
+reviewers, none of whom wrote the questions they read, read every option of
+all 360 new questions against its ledger row. They failed 54 and fixed each
+in place in the batch: 12 wrong keys, 12 defensible distractors, 19
+explanations that said more than the row, 9 setups that left out the regime
+the claim needs, and 2 option-shape faults. One question moved its key from
+`-105` to `-126`, the claim that measured what it asks. A gate pass after the
+fixes changed 14 more questions in form only, no key touched.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Spec Content & Structure | 15 | 19 | 15 | 17 | 66 |
+| Gaps & Clarification | 19 | 16 | 15 | 17 | 67 |
+| Plans & Decomposition | 17 | 16 | 18 | 16 | 67 |
+| Acceptance Criteria & Tests | 17 | 18 | 17 | 15 | 67 |
+| Drafting & Reviewing Specs | 16 | 16 | 17 | 18 | 67 |
+| Spec-Driven Workflow | 16 | 15 | 18 | 17 | 66 |
+
 **Discovered by:** planning E37 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E37 row
@@ -25807,19 +26101,19 @@ It may share a cause with QUIZ-592.
 | QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-476 | Take the Agent Specs & Planning ledger to L3                                                                                  | E37 Agent Specs & Planning Bank Depth        | P1 | No        |
-| QUIZ-477 | Harvest the folklore the Agent Specs & Planning distractors need                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-478 | Evidence for the thinnest Agent Specs & Planning categories                                                                   | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-479 | Take the remaining Agent Specs & Planning categories to the gate                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth        | P1 | No        |
-| QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
-| QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
+| QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-476 | Take the Agent Specs & Planning ledger to L3                                                                                  | E37 Agent Specs & Planning Bank Depth        | P1 | Yes        |
+| QUIZ-477 | Harvest the folklore the Agent Specs & Planning distractors need                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-478 | Evidence for the thinnest Agent Specs & Planning categories                                                                   | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-479 | Take the remaining Agent Specs & Planning categories to the gate                                                              | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-480 | Map the Agent Specs & Planning ledger to the bank at L4                                                                       | E37 Agent Specs & Planning Bank Depth        | P1 | Yes        |
+| QUIZ-481 | Grow the Agent Specs & Planning bank, round 1 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-482 | Offer the Agent Specs & Planning topics in the picker                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-483 | Grow the Agent Specs & Planning bank, round 2 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-484 | Grow the Agent Specs & Planning bank, round 3 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-485 | Grow the Agent Specs & Planning bank, round 4 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
+| QUIZ-486 | Grow the Agent Specs & Planning bank, round 5 of five                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | Yes        |
 | QUIZ-487 | Two AI ledgers grade the same long-context and retrieval findings                                                             | E28 Context & Retrieval Bank Depth           | P2 | Yes       |
 | QUIZ-488 | Stems written before E27 and E28 exceed the friction budget                                                                   | E28 Context & Retrieval Bank Depth           | P3 | Yes       |
 | QUIZ-489 | A Context & Retrieval question keys the wrong answer                                                                          | E28 Context & Retrieval Bank Depth           | P2 | Yes       |

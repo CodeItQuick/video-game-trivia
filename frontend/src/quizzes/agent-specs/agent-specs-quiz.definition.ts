@@ -13,6 +13,7 @@ export const agentSpecsQuizDefinition: QuizDefinition = {
   questionerType: 'agent-specs',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: agentSpecsGameOver,
   statisticsComponent: agentSpecsStatistics,
 };

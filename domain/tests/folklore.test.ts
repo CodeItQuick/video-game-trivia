@@ -17,7 +17,11 @@ describe('folkloreFor', () => {
         expect(folkloreFor('agent_specs')[0]).toEqual({
             claimId: 'agent_specs-08',
             claim: 'A longer and more detailed task description gets better work from a coding agent',
-            boundary: 'Searched for and contradicted: longer bug reports were associated with lower odds of resolution across 87 agents in 2026, and specification size alone did not predict implementation quality across five 2026 agents. `prompting-77` grades the same belief for one prompt',
+            boundary: 'Searched for and contradicted: longer bug reports were associated with lower odds of resolution across 87 agents in 2026, and specification size alone did not predict implementation quality across five 2026 agents. `prompting-77` grades the same belief for one prompt. ' +
+                'A fuller specification gave only 1 to 3 percent on real class-level tasks in 2025, and a 926-word specification was enough to regenerate a coding agent in 2026. ' +
+                'A bare user story cost 29.7 percent more tokens than the full specification in 2026: removing content costs tokens, adding it does not reliably add quality. ' +
+                'Edge-case hints added 15.9 points on edge cases in 2024, while richer non-functional content did not add correctness in 2026. ' +
+                'The content of the addition decides, not its amount',
         });
     });
 
