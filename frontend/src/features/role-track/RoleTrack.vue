@@ -57,18 +57,15 @@
            alone depends on two parents. The real edges are the "After ..." text
            in each card, and the line contradicted them. -->
       <div v-for="(level, depth) in levels" :key="depth" class="track-level">
-        <!-- Two cards a row at most. In a pair the left card puts its topics
-             on the left, so both sit on the outside. A card alone keeps them
-             on the right. -->
+        <!-- Two cards a row at most. -->
         <ul v-for="(row, index) in pairs(level)" :key="index" class="track-row">
           <li
-            v-for="(branch, side) in row"
+            v-for="branch in row"
             :key="branch.id"
             class="branch"
             :class="{
               'branch--unbuilt': !branch.built,
               'branch--complete': branch.progress?.complete,
-              'branch--topics-left': hasTopics(branch) && side === 0 && row.length === 2,
             }"
             :id="`branch-${branch.id}`"
           >
@@ -116,20 +113,19 @@
                   {{ starting === branch.id ? 'Starting…' : startLabel(branch) }}
                 </button>
               </div>
-            </div>
 
-            <!-- QUIZ-162. A branch is where the subjects actually live, so
-                 the picker the lobby card offers belongs here as well. The
-                 topics sit open in the right column, with no toggle. -->
-            <TopicPicker
-              v-if="branch.questionerType && hasTopics(branch)"
-              class="branch__topics"
-              :picker-id="`branch-${branch.id}`"
-              :host-address="hostAddress"
-              :questioner-type="branch.questionerType"
-              :model-value="picked[branch.id] ?? []"
-              @update:model-value="value => (picked = { ...picked, [branch.id]: value })"
-            />
+              <!-- QUIZ-162. A branch is where the subjects actually live, so
+                   the picker belongs here. QUIZ-654 closed it under the start
+                   button, because a full sitting needs no topics. -->
+              <TopicPicker
+                v-if="branch.questionerType && hasTopics(branch)"
+                :picker-id="`branch-${branch.id}`"
+                :host-address="hostAddress"
+                :questioner-type="branch.questionerType"
+                :model-value="picked[branch.id] ?? []"
+                @update:model-value="value => (picked = { ...picked, [branch.id]: value })"
+              />
+            </div>
           </li>
         </ul>
       </div>
@@ -482,21 +478,6 @@ const pairs = (level: TrackBranch[]): TrackBranch[][] =>
   gap: 6px;
 }
 
-/* The left card of a pair mirrors its columns, so its topics sit on the
-   outside edge of the row. Below 641 px the cards stack, so it does not apply. */
-@media (min-width: 641px) {
-  .branch--topics-left {
-    flex-direction: row-reverse;
-  }
-
-  .branch--topics-left .branch__topics {
-    padding-left: 0;
-    padding-right: 20px;
-    border-left: none;
-    border-right: 1px solid var(--color-border);
-  }
-}
-
 /* A branch with no bank recedes by sitting flat on the page instead of on a
    raised card. Opacity did the same job by fading the text with it, which put
    the label at 3.75:1 and the body copy at 2.31:1. */
@@ -574,14 +555,6 @@ const pairs = (level: TrackBranch[]): TrackBranch[][] =>
   border-color: var(--color-sage);
 }
 
-/* QUIZ-162. The right column. The border marks it off from the title. */
-.branch__topics {
-  flex: 1 1 0;
-  min-width: 0;
-  padding-left: 20px;
-  border-left: 1px solid var(--color-border);
-}
-
 /* Auto, not a fixed gap: a row stretches its cards to one height, and the
    nodes carry different numbers of chips. A fixed gap left the buttons on a
    ragged line across the row. */
@@ -649,19 +622,6 @@ const pairs = (level: TrackBranch[]): TrackBranch[][] =>
 
   .branch {
     flex: 1 1 100%;
-    flex-direction: column;
-  }
-
-  .branch__main,
-  .branch__topics {
-    flex: none;
-  }
-
-  .branch__topics {
-    padding-left: 0;
-    padding-top: 12px;
-    border-left: none;
-    border-top: 1px solid var(--color-border);
   }
 }
 </style>

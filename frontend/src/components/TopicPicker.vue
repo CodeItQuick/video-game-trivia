@@ -1,8 +1,17 @@
 <template>
   <!-- QUIZ-078. Optional: picking nothing behaves exactly as before. -->
   <div class="topics">
-    <h3 class="topics-title">Topics (optional)</h3>
-    <div :id="`topics-${pickerId}`" class="topics-list">
+    <!-- QUIZ-654. Closed by default. A dozen open pickers put about sixty chips
+         beside the one primary action, and a full sitting needs none of them. -->
+    <button
+      type="button"
+      :id="`topics-toggle-${pickerId}`"
+      class="topics-toggle"
+      :aria-expanded="open"
+      :aria-controls="`topics-${pickerId}`"
+      @click="toggleOpen"
+    >{{ toggleLabel }}</button>
+    <div v-if="open" :id="`topics-${pickerId}`" class="topics-list">
       <p v-if="!topics" class="topics-hint">Loading topics…</p>
       <p v-else-if="failed" class="topics-hint">Failed to load the topics for this quiz.</p>
       <p v-else class="topics-hint">Pick up to {{ maxTags }}. Anything else stays out of the sitting.</p>
@@ -41,7 +50,7 @@
  * live in the caller, because the caller is what starts the sitting: this
  * component stores nothing, and closing the tab forgets them.
  */
-import { onMounted, ref } from 'vue';
+import { computed, ref } from 'vue';
 import { playerId } from '../player-identity';
 import { useAuthSession } from '../auth-session';
 
@@ -66,8 +75,24 @@ const maxTags = ref(2);
 // offered as unpickable rather than refused after the player commits to it.
 const questionsNeeded = ref(0);
 
-// The topics show without a click, so the list loads with the card.
-onMounted(async () => {
+const open = ref(false);
+
+// QUIZ-654. A closed list still names its picks, so a narrowed sitting is
+// never hidden behind the toggle.
+const toggleLabel = computed(() => {
+  if (open.value) return 'Hide topics';
+  if (props.modelValue.length > 0) return `Topics: ${props.modelValue.length} picked`;
+  return 'Pick topics';
+});
+
+// QUIZ-654. The list loads on its first open, not with the card, so a page of
+// closed pickers sends no requests.
+const toggleOpen = () => {
+  open.value = !open.value;
+  if (open.value && topics.value === null) void loadTopics();
+};
+
+const loadTopics = async () => {
   try {
     // QUIZ-158. Identified the same way the start request is, because the
     // counts are what this player can still be asked and not what the bank holds.
@@ -85,7 +110,7 @@ onMounted(async () => {
     failed.value = true;
     topics.value = [];
   }
-});
+};
 
 /**
  * A tag, as an HTML id. QUIZ-159 gave a category spaces and an ampersand, and
@@ -116,12 +141,21 @@ const togglePick = (tag: string) => {
   cursor: default;
 }
 
-.topics-title {
-  margin: 0;
+.topics-toggle {
+  padding: 4px 0;
+  border: none;
+  background: none;
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--color-text-secondary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.topics-toggle:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 
 .topics-list {
@@ -153,7 +187,8 @@ const togglePick = (tag: string) => {
 /* QUIZ-631. A 44 px touch target on touch screens only, so the desktop card
    keeps its compact chips. */
 @media (pointer: coarse) {
-  .topic-chip {
+  .topic-chip,
+  .topics-toggle {
     min-height: 44px;
   }
 }
