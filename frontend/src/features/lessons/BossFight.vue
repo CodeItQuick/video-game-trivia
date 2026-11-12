@@ -89,7 +89,7 @@ const optionClass = (option: number) => {
         v-for="(option, optionIndex) in question.options"
         :key="option"
         type="button"
-        class="boss-option block w-full text-left px-3 py-2 mb-2 rounded border"
+        class="boss-option block w-full text-left px-3 py-2 mb-2 rounded-(--corner-md) border"
         :class="optionClass(optionIndex)"
         @click="pick(optionIndex)"
       >

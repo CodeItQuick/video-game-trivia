@@ -71,7 +71,7 @@ const optionClass = (option: number) => {
         ref="optionButtons"
         :key="option.text"
         type="button"
-        class="game-option block w-full text-left px-3 py-2 mb-2 rounded border"
+        class="game-option block w-full text-left px-3 py-2 mb-2 rounded-(--corner-md) border"
         :class="optionClass(index)"
         @click="pick(index)"
       >
