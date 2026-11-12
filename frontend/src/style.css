@@ -19,12 +19,51 @@
   /* Darkened from #6B7280, which measured 4.40:1 on --color-bg and missed the
      4.5 floor. Same hue (220deg) and saturation, four points of lightness. */
   --color-text-secondary: #626875;
+  /* Text steps of the two accents (QUIZ-722). Ratios are on --color-bg, then
+     --color-surface. Sage text is the hover value: 6.15:1, 6.77:1. */
+  --color-sage-text: #3A6357;
+  /* Same hue as --color-rose, darker. 4.85:1, 5.33:1. */
+  --color-rose-text: #A2554B;
+  /* Answer feedback. Not sage, so a right answer does not read as a link.
+     5.80:1, 6.38:1 and 5.69:1, 6.26:1. */
+  --color-correct: #2E6B3F;
+  --color-incorrect: #A4402F;
+  /* Evidence grades, for the badge text. Contested stays amber (5.02:1,
+     5.52:1). Strong 6.32:1, 6.95:1. Moderate 6.55:1, 7.20:1. Folklore
+     6.14:1, 6.76:1. Unsupported and retired 5.08:1, 5.59:1. */
+  --color-grade-strong: #245E86;
+  --color-grade-moderate: #4A4FA0;
+  --color-grade-contested: #8A6116;
+  --color-grade-folklore: #7A4A7E;
+  --color-grade-unsupported: #626875;
+  --color-grade-retired: #626875;
   --color-error-bg: #fef2f2;
   --color-error-border: #fca5a5;
   --color-error-text: #b91c1c;
   --color-error-action: #dc2626;
   --color-error-action-hover: #b91c1c;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  /* Corner, not radius (QUIZ-715). Tailwind's rounded-lg reads --corner-lg,
+     so a --corner-lg of 12px would grow its 243 uses from 8px. A nested
+     corner is the outer corner less the padding, and never more than the
+     outer corner. */
+  --corner-sm: 6px;
+  --corner-md: 8px;
+  --corner-lg: 12px;
+  --corner-full: 9999px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Type, not text (QUIZ-714). Tailwind's text-xl reads --text-xl, so a
+     --text-xl of 1.75rem would grow its 45 uses from 1.25rem. A size between
+     two steps takes the nearest one. A tie moves away from --type-base, so
+     0.8rem text gets no new line break. */
+  --type-xs: 0.75rem;
+  --type-sm: 0.85rem;
+  --type-base: 1rem;
+  --type-lg: 1.25rem;
+  --type-xl: 1.75rem;
+  --type-2xl: 2.5rem;
   --font-heading: 'Libre Baskerville', Georgia, serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
 }
@@ -36,8 +75,8 @@ body {
 }
 
 /* ── Error banner ──
-   One banner for every screen. The dismiss radius is 6px inside the banner's
-   8px so the two curves stay concentric. */
+   One banner for every screen. The dismiss takes --corner-sm inside the
+   banner's --corner-md, so the two curves stay concentric. */
 .error-banner {
   display: flex;
   align-items: center;
@@ -45,10 +84,10 @@ body {
   padding: 12px 16px;
   background-color: var(--color-error-bg);
   border: 1px solid var(--color-error-border);
-  border-radius: 8px;
+  border-radius: var(--corner-md);
   color: var(--color-error-text);
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: var(--type-sm);
 }
 
 .error-dismiss {
@@ -57,11 +96,11 @@ body {
   background-color: var(--color-error-action);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--corner-sm);
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background-color var(--duration-fast) ease;
 }
 
 .error-dismiss:hover {

@@ -79,6 +79,16 @@ names that meaning.
 | `--color-sage-hover` | `#3A6357` | Hover on sage, and sage-colored text. Plain sage text measures 4.35:1 on the page (QUIZ-632). |
 | `--color-rose` | `#C4756A` | A fill only. As text it measures 3.13:1. |
 | `--color-amber` | `#8A6116` | The "Partly" verdict of a truth check. About 4.8:1 on `--color-bg`. |
+| `--color-sage-text` | `#3A6357` | Sage-colored text. The same value as `--color-sage-hover`. 6.15:1 on `--color-bg`, 6.77:1 on `--color-surface`. |
+| `--color-rose-text` | `#A2554B` | Rose-colored text. 4.85:1 and 5.33:1. |
+| `--color-correct` | `#2E6B3F` | A right answer. It is not the link color. 5.80:1 and 6.38:1. |
+| `--color-incorrect` | `#A4402F` | A wrong answer. 5.69:1 and 6.26:1. |
+| `--color-grade-strong` | `#245E86` | The "strong" evidence grade. 6.32:1 and 6.95:1. |
+| `--color-grade-moderate` | `#4A4FA0` | The "moderate" evidence grade. 6.55:1 and 7.20:1. |
+| `--color-grade-contested` | `#8A6116` | The "contested" evidence grade. The amber value. 5.02:1 and 5.52:1. |
+| `--color-grade-folklore` | `#7A4A7E` | The "folklore" evidence grade. 6.14:1 and 6.76:1. |
+| `--color-grade-unsupported` | `#626875` | The "unsupported" evidence grade. 5.08:1 and 5.59:1. |
+| `--color-grade-retired` | `#626875` | The "retired" evidence grade. It shares the unsupported value. |
 | `--color-text-primary` | `#1E2328` | Body text and headings |
 | `--color-text-secondary` | `#626875` | Supporting text. It measures 4.5:1 or more on `--color-bg`. |
 | `--color-error-*` | 5 values | The error banner only |
@@ -94,18 +104,78 @@ has it, and the role test changes to an outline (QUIZ-656).
 | `--font-heading` | Libre Baskerville | Page and card titles |
 | `--font-body` | DM Sans | Everything else |
 
-No size tokens exist yet. QUIZ-714 adds a scale.
+The size tokens are named `--type-*`, not `--text-*`. Tailwind's `text-xl`
+reads `--text-xl`, so a `--text-xl` of 1.75rem would change 45 uses of
+`text-xl` from 1.25rem. In Tailwind markup, write
+`text-(length:--type-sm)`.
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--type-xs` | `0.75rem` | A chip, a hint, or a small link. 12 px is the floor for a state that the player reads. |
+| `--type-sm` | `0.85rem` | Supporting text, a small button, or the error banner |
+| `--type-base` | `1rem` | Body text and card titles |
+| `--type-lg` | `1.25rem` | A section heading, or a large button |
+| `--type-xl` | `1.75rem` | A page heading on the lesson pages, or the track title on a phone |
+| `--type-2xl` | `2.5rem` | The track title, and the track score |
+
+A size between two steps takes the nearest step. A tie moves away from
+`--type-base`. Thus 0.8rem takes `--type-xs`, and 1.5rem takes `--type-xl`.
 
 ### Motion
 
 | Token | Value | Use it for |
 |---|---|---|
 | `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Color and size transitions |
+| `--duration-fast` | `150ms` | A small control, for example the error dismiss button |
+| `--duration-base` | `200ms` | A button or a card |
+
+### Corner
+
+The radius tokens are named `--corner-*`, not `--radius-*`. Tailwind's
+`rounded-lg` reads `--radius-lg`, so a `--radius-lg` of 12px would change
+243 uses of `rounded-lg` from 8px to 12px.
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--corner-sm` | `6px` | A chip, or a control inside a `--corner-md` box |
+| `--corner-md` | `8px` | A button, or the error banner |
+| `--corner-lg` | `12px` | A card, or a large button |
+| `--corner-full` | `9999px` | A pill, or a bar with round ends |
+
+A nested corner is the outer corner less the padding. It is never more than
+the outer corner. The error banner shows the rule: the dismiss button takes
+`--corner-sm` inside the banner's `--corner-md`.
+
+### Shadow
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--shadow-card` | `0 1px 3px rgba(0, 0, 0, 0.06)` | A raised card |
 
 `style.css` stops all animation under `prefers-reduced-motion`, with one
 exception: the question cross-fade, which changes only opacity.
 
 ## Patterns
+
+### Buttons
+
+Use `frontend/src/components/AppButton.vue` for a button or a link that
+looks like a button. Its `variant` prop is `primary` (the default),
+`secondary` or `text`. It renders an `<a>` when it gets an `href`, and a
+`<button type="button">` otherwise. Its rules are inside `:where()`, so a
+page can change a size or a color with one class and no `!important`.
+
+Every variant has these states:
+
+| State | Visual |
+|---|---|
+| Focus | 2 px `--color-text-primary` outline, 2 px offset. It measures 14.40:1 on `--color-bg`, 15.83:1 on `--color-surface` and 3.31:1 on sage. |
+| Disabled | 0.7 opacity, default cursor |
+| Touch screen | A 44 px minimum height |
+
+The track page, the topic picker toggle and the step buttons of the lesson
+pages use it (QUIZ-719). The buttons of the error banner keep the error
+banner pattern.
 
 ### Primary button
 
@@ -116,24 +186,25 @@ once a page, for the action that the page exists for.
 |---|---|
 | Default | `--color-sage` fill |
 | Hover | `--color-sage-hover` fill |
-| Focus | 2 px `--color-text-primary` outline, 2 px offset |
-| Disabled | 0.7 opacity, default cursor |
 
 Examples: `.track-test__start` in `RoleTrack.vue`, `.lesson-step-next` in
 `LessonPage.vue`.
 
 ### Secondary button
 
-A `--color-surface` fill, a 1 px border, and primary text. A branch start
-button fills with sage on hover, so the card under the pointer shows its
-action (QUIZ-120). Examples: `.branch__start` and
-`.track-test__start--secondary` in `RoleTrack.vue`.
+A `--color-surface` fill, a 1 px `--color-border-control` border, primary
+text, and a 44 px minimum height. Hover fills it with `--color-bg`. A branch
+start button keeps the faint `--color-border`, and it fills with sage on
+hover, so the card under the pointer shows its action (QUIZ-120). Examples:
+`.branch__start` and `.track-test__start--secondary` in `RoleTrack.vue`,
+`.lesson-step-back` in `LessonPage.vue`.
 
 ### Text button
 
-Underlined text with no fill, for an optional action. Example:
-`.topics-toggle` in `TopicPicker.vue`. On a touch screen its hit area is
-44 px.
+Underlined text with no fill, for an optional action. It takes the weight and
+the color of its parent. Its hit area is 24 px tall, and 44 px on a touch
+screen. Examples: `.topics-toggle` in `TopicPicker.vue`, `.branch__lessons`
+in `RoleTrack.vue`.
 
 ### Chip
 
@@ -157,8 +228,8 @@ in visible text (QUIZ-631).
 ### Error banner
 
 The classes `.error-banner` and `.error-dismiss` in `style.css`, used on
-every screen. The dismiss button has a 6 px radius inside the banner's 8 px,
-so the two curves stay concentric. Give the banner `role="alert"`.
+every screen. The dismiss button takes `--corner-sm` inside the banner's
+`--corner-md`, so the two curves stay concentric. Give the banner `role="alert"`.
 
 ### Status in words
 

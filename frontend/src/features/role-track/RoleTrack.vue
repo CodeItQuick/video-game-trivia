@@ -24,16 +24,16 @@
          through on a first visit. One sitting crosses the whole role, so it is
          the primary action and every branch below it is the long way round. -->
     <div v-if="!loading && track" class="track-test">
-      <button
-        type="button"
+      <AppButton
         id="start-role-test"
         class="track-test__start"
         :class="{ 'track-test__start--secondary': nextStepId }"
+        :variant="nextStepId ? 'secondary' : 'primary'"
         :disabled="starting === ROLE_TEST"
         @click="startRoleTest"
       >
         {{ starting === ROLE_TEST ? 'Starting…' : 'Take the 10-question test' }}
-      </button>
+      </AppButton>
       <p class="track-test__note">
         Ten questions drawn from across the role. No account needed.
       </p>
@@ -99,24 +99,25 @@
               <!-- Lessons first, then the quiz: a player reads before a sitting. -->
               <div class="branch__actions">
                 <!-- QUIZ-540. The area is the branch id with '_' for '-'. -->
-                <a
+                <AppButton
                   v-if="branch.lessonCount > 0"
+                  variant="text"
                   :id="`lessons-branch-${branch.id}`"
                   class="branch__lessons"
                   :href="`?lessons=${branch.id.replace(/-/g, '_')}`"
-                >{{ lessonsLabel(branch) }}</a>
+                >{{ lessonsLabel(branch) }}</AppButton>
                 <!-- QUIZ-120. Without this the track is a page a player reads and
                      then leaves, and the tier it shows changes somewhere else. -->
-                <button
+                <AppButton
                   v-if="branch.built"
-                  type="button"
+                  variant="secondary"
                   class="branch__start"
                   :id="`start-branch-${branch.id}`"
                   :disabled="starting === branch.id"
                   @click="start(branch)"
                 >
                   {{ starting === branch.id ? 'Starting…' : startLabel(branch) }}
-                </button>
+                </AppButton>
               </div>
             </div>
 
@@ -144,6 +145,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
 import TopicPicker from '../../components/TopicPicker.vue';
+import AppButton from '../../components/AppButton.vue';
 import { useAuthSession } from '../../auth-session';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
@@ -329,7 +331,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-title {
   font-family: var(--font-heading);
-  font-size: 2.5rem;
+  font-size: var(--type-2xl);
   font-weight: 700;
   color: var(--color-text-primary);
   margin: 0 0 12px;
@@ -340,13 +342,13 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   width: 48px;
   height: 3px;
   background-color: var(--color-sage);
-  border-radius: 2px;
+  border-radius: var(--corner-full);
   margin-bottom: 16px;
 }
 
 .track-subtitle {
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--type-base);
   color: var(--color-text-secondary);
   margin: 0;
 }
@@ -362,7 +364,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-score__number {
   font-family: var(--font-heading);
-  font-size: 2.25rem;
+  font-size: var(--type-2xl);
   font-weight: 700;
   color: var(--color-sage);
   line-height: 1;
@@ -370,13 +372,13 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-score__of {
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: var(--type-sm);
   color: var(--color-text-secondary);
 }
 
 .track-score__coverage {
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
   color: var(--color-text-secondary);
   margin-left: 8px;
 }
@@ -395,44 +397,18 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   text-align: center;
 }
 
+/* QUIZ-656. Once a next step exists it takes the accent, so the role test
+   steps down to the secondary variant and the page keeps one focal point. */
 .track-test__start {
   padding: 16px 32px;
-  font-size: 1.125rem;
-  font-weight: 600;
-  font-family: var(--font-body);
-  color: #fff;
-  background: var(--color-sage);
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: background-color 200ms var(--ease-out);
-}
-
-.track-test__start:hover:not(:disabled) {
-  background: var(--color-sage-hover);
-}
-
-.track-test__start:disabled {
-  cursor: default;
-  opacity: 0.7;
-}
-
-/* QUIZ-656. Once a next step exists it takes the accent, so the role test
-   steps down to an outline and the page keeps one focal point. */
-.track-test__start--secondary {
-  color: var(--color-text-primary);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-control);
-}
-
-.track-test__start--secondary:hover:not(:disabled) {
-  background: var(--color-bg);
+  font-size: var(--type-lg);
+  border-radius: var(--corner-lg);
 }
 
 .track-test__note {
   margin-top: 8px;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: var(--type-sm);
   color: var(--color-text-secondary);
 }
 
@@ -488,7 +464,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
      size alike and their action rows stay level. */
   padding: 16px 20px 12px;
   border-bottom: none;
-  border-radius: 12px 12px 0 0;
+  border-radius: var(--corner-lg) var(--corner-lg) 0 0;
 }
 
 .branch__topics {
@@ -497,15 +473,15 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   margin-top: -1px;
   padding: 1px 20px 16px;
   border-top: none;
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border-radius: 0 0 var(--corner-lg) var(--corner-lg);
+  box-shadow: var(--shadow-card);
 }
 
 /* A branch with no topic picker is one box. */
 .branch__main:last-child {
   border-bottom: 1px solid var(--color-border);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border-radius: var(--corner-lg);
+  box-shadow: var(--shadow-card);
 }
 
 /* A branch with no bank recedes by sitting flat on the page instead of on a
@@ -519,7 +495,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .branch__label {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: var(--type-base);
   font-weight: 700;
   color: var(--color-text-primary);
   margin: 0;
@@ -528,7 +504,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .branch__measures {
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
   color: var(--color-text-primary);
   margin: 0;
   line-height: 1.4;
@@ -538,7 +514,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
    it is sized to be read rather than skimmed past. */
 .branch__after {
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: var(--type-xs);
   color: var(--color-text-secondary);
   margin: 0;
 }
@@ -549,10 +525,10 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   padding: 2px 8px;
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--corner-sm);
   font-family: var(--font-body);
   /* QUIZ-668. 12 px, the floor for a state the player reads. */
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
@@ -612,19 +588,14 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 /* The accent lands on the node the player is pointing at, the way the lobby
    card's CTA does. Thirteen full-strength buttons would mark nothing. */
+/* The keyboard indicator is AppButton's ring, not the hover accent. With the
+   pointer resting on a card, an identical treatment says nothing about where
+   focus sits. */
 .branch__start {
   align-self: stretch;
   padding: 8px;
-  min-height: 44px;
-  background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease;
+  border-color: var(--color-border);
+  font-size: var(--type-sm);
 }
 
 .branch__start:hover:not(:disabled),
@@ -634,33 +605,16 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   color: white;
 }
 
-/* The keyboard indicator is a ring, not the hover accent. With the pointer
-   resting on a card, an identical treatment says nothing about where focus
-   sits. The ring clears 3:1 on the surface, the page and the sage hover. */
-.branch__start:focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 2px;
-}
-
-.branch__start:disabled {
-  cursor: not-allowed;
-  opacity: 0.8;
-}
-
-/* QUIZ-667. 24 px tall, the WCAG 2.5.8 minimum. */
+/* QUIZ-667. AppButton's text variant is 24 px tall, the WCAG 2.5.8 minimum. */
 .branch__lessons {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
+  padding: 0;
+  font-size: var(--type-sm);
   color: var(--color-text-primary);
-  text-decoration: underline;
 }
 
 @media (max-width: 640px) {
   .track-title {
-    font-size: 1.8rem;
+    font-size: var(--type-xl);
   }
 
   .track-body {
