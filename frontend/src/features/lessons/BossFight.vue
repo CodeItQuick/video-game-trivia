@@ -76,7 +76,7 @@ const optionClass = (option: number) => {
     <div class="flex items-center gap-3 mb-4">
       <!-- QUIZ-703. A label names only an element with a role, and the role hides the glyphs inside it. -->
       <span class="boss-hearts text-text-primary text-lg tracking-widest" role="img" :aria-label="`${hearts} of ${HEARTS} hearts`">
-        <span v-for="heart in HEARTS" :key="heart" :class="{ 'opacity-25': heart > hearts }">♥</span>
+        <span v-for="heart in HEARTS" :key="heart" class="heart-fade" :class="{ 'opacity-25': heart > hearts }">♥</span>
       </span>
       <span class="boss-bar flex-1 flex gap-1" role="img" :aria-label="`Boss hit ${hits} of ${questions.length} times`">
         <span

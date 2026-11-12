@@ -149,14 +149,18 @@ body {
   }
 }
 
-/* The guard above is deliberately blunt. These two are opacity only, which is
+/* The guard above is deliberately blunt. These are opacity only, which is
    not what reduced motion protects against, so they stay — gentler, not gone. */
 @media (prefers-reduced-motion: reduce) {
   .question-enter-active,
-  .question-leave-active {
+  .question-leave-active,
+  .heart-fade {
     transition-duration: 120ms !important;
   }
 }
+
+/* QUIZ-713. A lost boss heart fades. Opacity only, so reduced motion keeps it. */
+.heart-fade { transition: opacity var(--duration-base) var(--ease-out); }
 
 /* QUIZ-712. The lesson game buttons ease their verdict colors, and scale on a press when motion is welcome. */
 .press-feedback {
