@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import ShipItGame from '../../../src/features/lessons/ShipItGame.vue';
 import type { ShipIt } from '../../../src/features/lessons/lesson-types';
 
@@ -30,6 +30,45 @@ describe('ShipItGame', () => {
     expect(wrapper.findAll('.ship-it-feedback').map(feedback => feedback.text())).toEqual(['The worst wording cannot be predicted.']);
     expect(wrapper.findAll('.ship-it-option').map(option => option.attributes('disabled'))).toEqual([undefined, '']);
     expect(wrapper.findAll('.ship-it-result')).toHaveLength(0);
+  });
+
+  // QUIZ-672.
+  it('reports finished only when it ships', async () => {
+    const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT } });
+
+    await optionNamed(wrapper, 'Ship it now.').trigger('click');
+    await optionNamed(wrapper, 'Run a few wordings.').trigger('click');
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [true]]);
+  });
+
+  // QUIZ-701.
+  it('moves the focus to the feedback of each pick', async () => {
+    const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT }, attachTo: document.body });
+    const focused = () => document.activeElement?.className.split(' ')[0];
+
+    await optionNamed(wrapper, 'Ship it now.').trigger('click');
+    await flushPromises();
+    expect(focused()).toBe('ship-it-feedback');
+    await optionNamed(wrapper, 'Run a few wordings.').trigger('click');
+    await flushPromises();
+
+    expect(document.activeElement?.textContent).toBe('The spread shows the gap.');
+    wrapper.unmount();
+  });
+
+  // QUIZ-704.
+  it('announces a wrong pick and the ship from one live region', async () => {
+    const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT } });
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+
+    await optionNamed(wrapper, 'Ship it now.').trigger('click');
+    expect(region.text()).toBe('Wrong call: Ship it now.');
+    await optionNamed(wrapper, 'Run a few wordings.').trigger('click');
+
+    expect(region.text()).toBe('Shipped, after 1 wrong call.');
+    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
   });
 
   it('ships on the option with no claim and says that no study tested it', async () => {

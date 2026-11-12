@@ -15,6 +15,13 @@ const mountBadges = (badges: { claimId: string; label: string }[]) =>
   mount(EvidenceBadges, { props: { badges, claims: CLAIMS } });
 
 describe('EvidenceBadges', () => {
+  // QUIZ-684. jsdom has no layout, so the test pins the class that stops the stretch.
+  it('keeps each badge at its own height in the grid', () => {
+    const wrapper = mount(EvidenceBadges, { props: { badges: [], claims: [] } });
+
+    expect(wrapper.find('.evidence-badges').classes()).toContain('items-start');
+  });
+
   it('shows the grade, the label and the first source of each badge', () => {
     const wrapper = mountBadges([{ claimId: 'p-1', label: 'Paraphrase gap' }]);
 
@@ -24,12 +31,12 @@ describe('EvidenceBadges', () => {
     expect(badge.find('.badge-source').text()).toBe('Bowen Cao et al., 2024');
   });
 
-  it('puts the boundary behind the badge, and says so when the ledger records none', () => {
+  it('puts the boundary behind the badge, and says so, without the word ledger, when there is none', () => {
     const wrapper = mountBadges([{ claimId: 'p-1', label: 'One' }, { claimId: 'p-2', label: 'Two' }]);
 
     expect(wrapper.findAll('details .badge-boundary').map(boundary => boundary.text())).toEqual([
       'Measured on ChatGPT and six open models.',
-      'The ledger records no boundary for this grade.',
+      'The studies set no limit on this grade.',
     ]);
     expect(wrapper.findAll('.evidence-badge')[1]!.findAll('.badge-source')).toHaveLength(0);
   });

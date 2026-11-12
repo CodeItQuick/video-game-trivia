@@ -7,6 +7,7 @@ import TableGraphic from './TableGraphic.vue';
 import ToggleGraphic from './ToggleGraphic.vue';
 
 defineProps<{ graphic: Graphic; alt: string }>();
+defineEmits<{ finished: [done: boolean] }>();
 </script>
 
 <template>
@@ -14,5 +15,5 @@ defineProps<{ graphic: Graphic; alt: string }>();
   <TableGraphic v-else-if="graphic.kind === 'table'" :graphic="graphic" />
   <BarsGraphic v-else-if="graphic.kind === 'bars'" :graphic="graphic" :alt="alt" />
   <FlowGraphic v-else-if="graphic.kind === 'flow'" :graphic="graphic" :alt="alt" />
-  <LineupGraphic v-else-if="graphic.kind === 'lineup'" :graphic="graphic" />
+  <LineupGraphic v-else-if="graphic.kind === 'lineup'" :graphic="graphic" @finished="$emit('finished', $event)" />
 </template>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import LessonGame from '../../../src/features/lessons/LessonGame.vue';
 import type { Game } from '../../../src/features/lessons/lesson-types';
 
@@ -32,8 +32,8 @@ describe('LessonGame', () => {
     await options(wrapper)[1]!.trigger('click');
 
     expect(wrapper.findAll('.game-value').map(v => v.text())).toEqual(['(61%)', '(78%)']);
-    expect(wrapper.find('.game-result').text()).toBe('Correct. Gap: 17 points.');
-    expect(wrapper.find('.game-score').text()).toBe('Score: 1');
+    expect(wrapper.find('.game-result').text()).toBe('Right. The answer is “Is it positive?”. Gap: 17 points.');
+    expect(wrapper.find('.game-score').text()).toBe('Score: 1 of 2');
   });
 
   it('keeps the first pick when the reader clicks again', async () => {
@@ -42,8 +42,8 @@ describe('LessonGame', () => {
     await options(wrapper)[0]!.trigger('click');
     await options(wrapper)[1]!.trigger('click');
 
-    expect(wrapper.find('.game-result').text()).toBe('Not this time. Gap: 17 points.');
-    expect(wrapper.find('.game-score').text()).toBe('Score: 0');
+    expect(wrapper.find('.game-result').text()).toBe('Wrong. The answer is “Is it positive?”. Gap: 17 points.');
+    expect(wrapper.find('.game-score').text()).toBe('Score: 0 of 2');
   });
 
   it('shows the finding and the final score after the last round', async () => {
@@ -52,11 +52,52 @@ describe('LessonGame', () => {
     await options(wrapper)[1]!.trigger('click');
     await wrapper.find('.game-next').trigger('click');
     await options(wrapper)[0]!.trigger('click');
-    expect(wrapper.find('.game-next').text()).toBe('See the finding');
+    expect(wrapper.find('.game-next').text()).toBe('See the result');
     await wrapper.find('.game-next').trigger('click');
 
-    expect(wrapper.find('.game-final').text()).toBe('You scored 2 of 2.');
+    expect(wrapper.find('.game-final').text()).toBe('Score: 2 of 2.');
     expect(wrapper.find('.game-finding').text()).toBe('The worst paraphrase cannot be predicted.');
+  });
+
+  // QUIZ-704.
+  it('announces each result from one live region', async () => {
+    const wrapper = mount(LessonGame, { props: { game: GAME } });
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+
+    await options(wrapper)[1]!.trigger('click');
+
+    expect(region.text()).toBe('Right. The answer is “Is it positive?”. Gap: 17 points.');
+    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
+  });
+
+  // QUIZ-672.
+  it('reports finished only after the finding shows', async () => {
+    const wrapper = mount(LessonGame, { props: { game: { ...GAME, rounds: [GAME.rounds[0]!] } } });
+
+    await options(wrapper)[1]!.trigger('click');
+    await wrapper.find('.game-next').trigger('click');
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [true]]);
+  });
+
+  // QUIZ-701.
+  it('moves the focus to the next control, then to the final score', async () => {
+    const wrapper = mount(LessonGame, { props: { game: GAME }, attachTo: document.body });
+    const focused = () => document.activeElement?.className.split(' ')[0];
+
+    await options(wrapper)[1]!.trigger('click');
+    await flushPromises();
+    expect(focused()).toBe('game-next');
+    await wrapper.find('.game-next').trigger('click');
+    await flushPromises();
+    expect(focused()).toBe('game-option');
+    await options(wrapper)[0]!.trigger('click');
+    await wrapper.find('.game-next').trigger('click');
+    await flushPromises();
+
+    expect(focused()).toBe('game-final');
+    wrapper.unmount();
   });
 
   it('labels illustrative values, and only those', () => {

@@ -1,32 +1,48 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { Game } from './lesson-types';
 
 const props = defineProps<{ game: Game }>();
+// QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
+const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const roundIndex = ref(0);
 const picked = ref<number | null>(null);
 const score = ref(0);
 const finished = ref(false);
+watch(finished, done => emit('finished', done), { immediate: true });
+
+const optionButtons = useTemplateRef<HTMLButtonElement[]>('optionButtons');
+const nextButton = useTemplateRef<HTMLButtonElement>('nextButton');
+const finalResult = useTemplateRef<HTMLElement>('finalResult');
+// QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
+const focus = (target: () => HTMLElement | null | undefined) => void nextTick(() => target()?.focus());
 
 const round = computed(() => props.game.rounds[roundIndex.value]!);
 const winner = computed(() => (round.value.options[0].value > round.value.options[1].value ? 0 : 1));
 const gap = computed(() => Math.abs(round.value.options[0].value - round.value.options[1].value));
 const lastRound = computed(() => roundIndex.value === props.game.rounds.length - 1);
+const resultText = computed(() =>
+  `${picked.value === winner.value ? 'Right.' : 'Wrong.'} The answer is “${round.value.options[winner.value].text}”. Gap: ${gap.value} points.`);
+// QUIZ-704. One live region from the first render, so a screen reader hears every result.
+const announcement = computed(() => (picked.value === null ? '' : resultText.value));
 
 const pick = (option: number) => {
   if (picked.value !== null) return;
   picked.value = option;
   if (option === winner.value) score.value++;
+  focus(() => nextButton.value);
 };
 
 const next = () => {
   if (lastRound.value) {
     finished.value = true;
+    focus(() => finalResult.value);
     return;
   }
   roundIndex.value++;
   picked.value = null;
+  focus(() => optionButtons.value?.[0]);
 };
 
 const optionClass = (option: number) => {
@@ -39,10 +55,11 @@ const optionClass = (option: number) => {
 <template>
   <section class="lesson-game mb-6 rounded border border-border-control p-4">
     <h2 class="text-xl font-semibold mb-2">{{ game.heading }}</h2>
-    <div class="flex justify-between text-sm mb-3">
+    <p class="game-announcement sr-only" role="status">{{ announcement }}</p>
+    <div class="flex justify-between text-sm mb-3 tabular-nums">
       <span v-if="!finished" class="game-round">Round {{ roundIndex + 1 }} of {{ game.rounds.length }}</span>
       <span v-else>Done</span>
-      <span class="game-score">Score: {{ score }}</span>
+      <span class="game-score">Score: {{ score }} of {{ game.rounds.length }}</span>
     </div>
 
     <template v-if="!finished">
@@ -50,6 +67,7 @@ const optionClass = (option: number) => {
       <p class="font-semibold mb-3">{{ game.question }}</p>
       <button
         v-for="(option, index) in round.options"
+        ref="optionButtons"
         :key="option.text"
         type="button"
         class="game-option block w-full text-left px-3 py-2 mb-2 rounded border"
@@ -60,16 +78,14 @@ const optionClass = (option: number) => {
         {{ option.text }}
         <span v-if="picked !== null" class="game-value">({{ option.value }}{{ game.unit }})</span>
       </button>
-      <p v-if="picked !== null" class="game-result mb-3" role="status">
-        {{ picked === winner ? 'Correct.' : 'Not this time.' }} Gap: {{ gap }} points.
-      </p>
-      <button v-if="picked !== null" type="button" class="game-next text-sage underline" @click="next">
-        {{ lastRound ? 'See the finding' : 'Next round' }}
+      <p v-if="picked !== null" class="game-result mb-3">{{ resultText }}</p>
+      <button v-if="picked !== null" ref="nextButton" type="button" class="game-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
+        {{ lastRound ? 'See the result' : 'Next round' }}
       </button>
     </template>
 
     <template v-else>
-      <p class="game-final font-semibold mb-2">You scored {{ score }} of {{ game.rounds.length }}.</p>
+      <p ref="finalResult" class="game-final font-semibold mb-2" tabindex="-1">Score: {{ score }} of {{ game.rounds.length }}.</p>
       <p class="game-finding">{{ game.finding }}</p>
     </template>
 
