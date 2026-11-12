@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Fails when a hard-coded design value count in frontend/src rises above its
 // baseline, and lowers the baseline when a count falls (QUIZ-721).
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';

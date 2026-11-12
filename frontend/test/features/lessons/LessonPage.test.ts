@@ -195,13 +195,12 @@ describe('LessonPage', () => {
     mockFetchJson({ ...LESSON, game: GAME });
 
     const wrapper = await mountLesson(2);
-    expect(wrapper.find('.lesson-step-next').classes()).toContain('border');
-    expect(wrapper.find('.lesson-step-next').classes()).not.toContain('bg-sage');
+    expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--secondary');
 
     await wrapper.find('.game-option').trigger('click');
     await wrapper.find('.game-next').trigger('click');
 
-    expect(wrapper.find('.lesson-step-next').classes()).toContain('bg-sage');
+    expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--primary');
   });
 
   it('fills the page Next on a step with no game', async () => {
@@ -209,7 +208,7 @@ describe('LessonPage', () => {
 
     const wrapper = await mountLesson(1);
 
-    expect(wrapper.find('.lesson-step-next').classes()).toContain('bg-sage');
+    expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--primary');
   });
 
   it('shows no back link on the first step and no next link on the last', async () => {
