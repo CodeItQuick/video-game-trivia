@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { BossQuestion } from './lesson-types';
 import { answerLabel } from './answer-label';
+import RoundFade from './RoundFade.vue';
 
 // The bank questions of the lesson's claims, one at a time. A right answer
 // knocks a segment off the boss bar, a wrong one costs a heart. QUIZ-600.
@@ -87,7 +88,8 @@ const optionClass = (option: number) => {
       </span>
     </div>
 
-    <template v-if="fighting">
+    <RoundFade @entered="refocus">
+    <div v-if="fighting" :key="index">
       <p class="boss-progress text-sm mb-1 tabular-nums">Round {{ index + 1 }} of {{ questions.length }}</p>
       <p v-if="question.setup" class="boss-setup mb-1">{{ question.setup }}</p>
       <p class="boss-question font-semibold mb-3">{{ question.question }}</p>
@@ -109,9 +111,9 @@ const optionClass = (option: number) => {
           {{ index === questions.length - 1 ? 'See the result' : 'Next round' }}
         </button>
       </template>
-    </template>
+    </div>
 
-    <div v-else-if="won" class="boss-won" tabindex="-1">
+    <div v-else-if="won" key="won" class="boss-won" tabindex="-1">
       <p class="font-semibold text-lg">{{ bossLeft === 0 ? 'Boss defeated.' : 'You survived.' }}</p>
       <p>
         Score: {{ hits }} of {{ questions.length }}, with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.
@@ -120,10 +122,11 @@ const optionClass = (option: number) => {
       <button v-if="bossLeft > 0" type="button" class="boss-retry press-feedback mt-2 px-6 py-2.5 rounded-md border border-border-control" @click="retry">Try again</button>
     </div>
 
-    <div v-if="defeated" class="boss-lost">
+    <div v-else-if="defeated" key="lost" class="boss-lost">
       <p v-if="picked !== null && question.explanation" class="boss-explanation text-sm mb-3">{{ question.explanation }}</p>
       <p class="font-semibold text-lg">Out of hearts.</p>
       <button type="button" class="boss-retry press-feedback px-6 py-2.5 rounded-md border border-border-control" @click="retry">Try again</button>
     </div>
+    </RoundFade>
   </div>
 </template>
