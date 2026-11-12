@@ -28081,6 +28081,28 @@ Each tier label keeps its word, so the color is not the only cue.
 - Each ratio is 4.5:1 or more on the background it sits on
 - The statistics panels use no Tailwind default palette color
 
+**Blocked on 2026-11-12, by the wave 2 "Tier colors" session.** The premise
+is stale. QUIZ-632 (`4023a2ab`, 2026-11-11) removed the `red-700`,
+`orange-700` and `amber-700` classes from the panels before the audit was
+filed. `TieredStatistics.vue` uses no default palette color, so the third
+criterion is met. No color marks a difficulty tier. Each tier shows its word
+and an emoji, and its bar color comes from the percentage band in
+`getPerformanceFillClass` and `getPerformanceChipClass`, in
+`frontend/src/quizzes/statistics-types.ts`. A tier token would have no user.
+The band text colors are existing tokens, measured on `--color-bg`, then on
+`--color-surface`, where the chips sit:
+
+- `--color-sage-hover`: 6.15:1, 6.77:1
+- `--color-text-primary`: 14.40:1, 15.83:1
+- `--color-amber`: 5.02:1, 5.52:1
+- `--color-error-text`: 5.88:1, 6.47:1
+
+Each passes 4.5:1. The comment on `--color-amber` says "about 4.8:1", and
+`--color-error-text` has no ratio comment. To name the bands as tokens, the
+change is to `statistics-types.ts` and to the error and amber comments in
+`style.css`, and the session did not own those files. Decide whether to close
+this ticket as met by QUIZ-632, or to rewrite it as band tokens.
+
 ---
 
 ### QUIZ-717 · Draw the 25 identical statistics panels from one component
