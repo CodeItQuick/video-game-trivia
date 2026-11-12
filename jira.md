@@ -21833,7 +21833,11 @@ five: `-01` to `-03` in Licensing & Provenance and `-22`, `-24`, `-32` and
 `-33` in Policy & Regulation. 18 of 19 folklore rows serve a question, and
 `-104` serves none. `NOW.md`, the E33 row in the epics table and the E33
 header record the completion. Domain and server passing, and the domain
-linter reports 0 errors.
+linter reports 0 errors. The round-5 run failed one `tests/game.test.ts`
+citation test once, and it passed 3 of 3 runs alone. A leak check on
+2026-11-12 found three `senior_tester.ts` stems that resolve to another
+bank's claim: `#1` to `system_design-45`, `#8` to `observability-79` and
+`#25` to `observability-28`. E33 did not cause these. QUIZ-247 owns them.
 
 **Discovered by:** planning E33 on 2026-11-01.
 
