@@ -55,6 +55,15 @@ describe('GapGuesser', () => {
     expect(wrapper.find('.gap-final').text()).toBe('You scored 100 of 200.');
   });
 
+  // QUIZ-695.
+  it('keeps the guess and the counters at a fixed digit width', () => {
+    const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });
+
+    expect(wrapper.find('.gap-guess').classes()).toContain('tabular-nums');
+    expect(wrapper.find('.gap-guess span').attributes('style')).toBe('min-width: 3ch;');
+    expect(wrapper.find('.gap-round').element.parentElement!.classList).toContain('tabular-nums');
+  });
+
   // QUIZ-702.
   it('gives the slider its unit and describes it by its question', async () => {
     const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });

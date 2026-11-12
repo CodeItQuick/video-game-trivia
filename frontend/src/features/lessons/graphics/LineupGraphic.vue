@@ -71,6 +71,6 @@ const place = (bin: number) => {
         </div>
       </section>
     </div>
-    <p v-if="placedCount && waiting.length" class="text-sm mt-2">{{ placedCount }} of {{ graphic.cards.length }} placed.</p>
+    <p v-if="placedCount && waiting.length" class="text-sm mt-2 tabular-nums">{{ placedCount }} of {{ graphic.cards.length }} placed.</p>
   </div>
 </template>

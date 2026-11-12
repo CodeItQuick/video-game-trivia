@@ -78,7 +78,7 @@ const optionClass = (option: number) => {
     </div>
 
     <template v-if="fighting">
-      <p class="boss-progress text-sm mb-1">Question {{ index + 1 }} of {{ questions.length }}</p>
+      <p class="boss-progress text-sm mb-1 tabular-nums">Question {{ index + 1 }} of {{ questions.length }}</p>
       <p v-if="question.setup" class="boss-setup mb-1">{{ question.setup }}</p>
       <p class="boss-question font-semibold mb-3">{{ question.question }}</p>
       <button

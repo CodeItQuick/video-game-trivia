@@ -30,6 +30,9 @@ watch(finished, done => emit('finished', done), { immediate: true });
 // The slider moves in steps as fine as the answer, so a decimal answer can be hit. A score is a whole number.
 const decimals = (value: number) => (String(value).split('.')[1] ?? '').length;
 const step = computed(() => 10 ** -Math.max(decimals(round.value.low), decimals(round.value.high)));
+// QUIZ-695. DM Sans as loaded has no tabular figures, so the guess gets a box as wide as its longest value.
+// A ch is the width of 0, the widest digit.
+const guessWidth = computed(() => `${Math.max(String(round.value.min).length, String(round.value.max).length) + (step.value < 1 ? -Math.log10(step.value) + 1 : 0)}ch`);
 const distance = computed(() => Math.max(round.value.low - guess.value, guess.value - round.value.high, 0));
 const pointsLostPerUnit = computed(() => 100 / ((round.value.max - round.value.min) * ZERO_SCORE_SHARE_OF_RANGE));
 const score = computed(() => Math.max(Math.round(100 - distance.value * pointsLostPerUnit.value), 0));
@@ -64,7 +67,7 @@ const next = () => {
   <section class="gap-guesser mb-6 rounded border border-border-control p-4">
     <h2 class="text-xl font-semibold mb-2">{{ guesser.heading }}</h2>
     <p class="gap-announcement sr-only" role="status">{{ announcement }}</p>
-    <div class="flex justify-between text-sm mb-3">
+    <div class="flex justify-between text-sm mb-3 tabular-nums">
       <span v-if="!finished" class="gap-round">Round {{ roundIndex + 1 }} of {{ guesser.rounds.length }}</span>
       <span v-else>Done</span>
       <span class="gap-total">Total: {{ total }}</span>
@@ -73,7 +76,7 @@ const next = () => {
     <template v-if="!finished">
       <p :id="questionId" class="gap-question font-semibold mb-3">{{ round.question }}</p>
       <label class="block mb-3">
-        <span class="gap-guess text-3xl font-bold text-primary">{{ guess }}{{ round.unit }}</span>
+        <span class="gap-guess text-3xl font-bold text-primary tabular-nums"><span class="inline-block text-right" :style="{ minWidth: guessWidth }">{{ guess }}</span>{{ round.unit }}</span>
         <input
           ref="slider"
           v-model.number="guess"

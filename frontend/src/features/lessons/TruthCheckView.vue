@@ -51,7 +51,7 @@ const dotClass = (index: number) => {
       <span class="flex gap-1.5" aria-hidden="true">
         <span v-for="(_, index) in checks" :key="index" class="truth-dot w-3 h-3 rounded-full border-2" :class="dotClass(index)" />
       </span>
-      <span v-if="judged" class="truth-tally text-sm ml-auto">{{ right }} of {{ judged }} right</span>
+      <span v-if="judged" class="truth-tally text-sm ml-auto tabular-nums">{{ right }} of {{ judged }} right</span>
     </div>
 
     <ol ref="list" class="space-y-4">

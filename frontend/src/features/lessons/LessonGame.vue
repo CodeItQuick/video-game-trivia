@@ -55,7 +55,7 @@ const optionClass = (option: number) => {
   <section class="lesson-game mb-6 rounded border border-border-control p-4">
     <h2 class="text-xl font-semibold mb-2">{{ game.heading }}</h2>
     <p class="game-announcement sr-only" role="status">{{ announcement }}</p>
-    <div class="flex justify-between text-sm mb-3">
+    <div class="flex justify-between text-sm mb-3 tabular-nums">
       <span v-if="!finished" class="game-round">Round {{ roundIndex + 1 }} of {{ game.rounds.length }}</span>
       <span v-else>Done</span>
       <span class="game-score">Score: {{ score }}</span>
