@@ -54,7 +54,7 @@
 | E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
-| E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-12 |
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
 | E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 |
@@ -22379,6 +22379,26 @@ Measured on 2026-11-01, before any change:
 | Ledger maturity | **L2** |
 | Claims | **37**: 1 `strong`, 28 `moderate`, 7 `folklore` |
 | Keyable claims | **29** |
+
+**E36 is complete, 2026-11-12.** The bank holds 400 questions, 100 a tier,
+across five categories of 80 each, 20 a cell. The ledger holds 103 rows at L4,
+with 84 keyable (1 `strong`, 83 `moderate`), 11 folklore, 1 contested and 7
+retired. It started at 29 keyable and 7 folklore. Five research passes ran 86
+queries, for 8 passes and 96 queries in all, over 143 sources. The rate fell
+from 1.9 keyable claims a query to 0.28. Every one of the 400 questions keys a
+`strong` or `moderate` claim, at **4.76 questions a claim** over 84 keyed
+claims: 64 claims key five and 20 key four. 40 folklore distractor references
+cover all 11 live folklore rows. Seven rows were retired under ADR 0003 as
+duplicates of `llm_fundamentals`, `ai_code_review` and `agentic_coding` rows.
+The epic filed QUIZ-650 to QUIZ-653. QUIZ-651 to QUIZ-653 are done, and
+QUIZ-650 stays open. Four reviewers read every key against its claim. The
+review found two wrong keys, QUIZ-652 and QUIZ-653, both filed by the rounds
+that found them, and fixed 40 questions in place. **Checking Unread Code,
+Iteration & Repair and Prototype to Production are at their ceiling**, with
+every claim at five and no free slot. Builders & Skills has 5 free slots and
+Whole-App Generation 15. The next pass on this bank starts on those three
+lines, and it needs new sources: the last pass returned 0.28 keyable claims a
+query.
 
 The tier order is junior, mid, senior, staff, which is the order
 `VibeCodingQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
