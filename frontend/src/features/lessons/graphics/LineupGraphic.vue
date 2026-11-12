@@ -15,17 +15,24 @@ const waiting = computed(() => props.graphic.cards.map((card, index) => ({ card,
 const right = computed(() => placed.value.filter((bin, index) => bin === props.graphic.cards[index]!.bin).length);
 const placedCount = computed(() => placed.value.filter(bin => bin !== null).length);
 watch(waiting, cards => emit('finished', cards.length === 0), { immediate: true });
+const tally = computed(() => `${right.value} of ${props.graphic.cards.length} sorted right.`);
+// QUIZ-704. One live region from the first render, so a screen reader hears every result.
+const announcement = ref('');
 const inBin = (bin: number) => props.graphic.cards.filter((_, index) => placed.value[index] === bin);
 
 const place = (bin: number) => {
   if (selected.value === null) return;
+  const card = props.graphic.cards[selected.value]!;
   placed.value[selected.value] = bin;
   selected.value = null;
+  const result = card.bin === bin ? 'right bin' : `belongs in ${props.graphic.bins[card.bin]}`;
+  announcement.value = `${card.label}: ${result}.${waiting.value.length ? '' : ` ${tally.value}`}`;
 };
 </script>
 
 <template>
   <div class="lineup-graphic">
+    <p class="lineup-announcement sr-only" role="status">{{ announcement }}</p>
     <p class="mb-3">{{ graphic.prompt }}</p>
 
     <ul v-if="waiting.length" class="lineup-tray flex flex-wrap gap-2 mb-4">
@@ -41,7 +48,7 @@ const place = (bin: number) => {
         </button>
       </li>
     </ul>
-    <p v-else class="lineup-tally font-semibold mb-4" role="status">{{ right }} of {{ graphic.cards.length }} sorted right.</p>
+    <p v-else class="lineup-tally font-semibold mb-4">{{ tally }}</p>
 
     <div class="grid gap-3 sm:grid-cols-3">
       <section

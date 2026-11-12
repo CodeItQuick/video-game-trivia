@@ -26,6 +26,9 @@ const fighting = computed(() => !defeated.value && !won.value);
 watch(fighting, active => emit('finished', !active), { immediate: true });
 // Only a clean sweep empties the boss bar, so only a clean sweep defeats the boss.
 const bossLeft = computed(() => props.questions.length - hits.value);
+const resultText = computed(() => (picked.value === question.value?.answer ? 'Hit!' : 'The boss hits back. You lose a heart.'));
+// QUIZ-704. One live region from the first render, so a screen reader hears every result.
+const announcement = computed(() => (picked.value === null ? '' : `${resultText.value}${defeated.value ? ' Out of hearts.' : ''}`));
 
 const pick = (option: number) => {
   if (picked.value !== null) return;
@@ -58,6 +61,7 @@ const optionClass = (option: number) => {
 
 <template>
   <div ref="fight" class="boss-fight rounded border-2 border-text-primary p-4">
+    <p class="boss-announcement sr-only" role="status">{{ announcement }}</p>
     <div class="flex items-center gap-3 mb-4">
       <!-- QUIZ-703. A label names only an element with a role, and the role hides the glyphs inside it. -->
       <span class="boss-hearts text-rose text-lg tracking-widest" role="img" :aria-label="`${hearts} of ${HEARTS} hearts`">
@@ -89,9 +93,7 @@ const optionClass = (option: number) => {
         {{ option }}
       </button>
       <template v-if="picked !== null">
-        <p class="boss-result font-semibold" role="status">
-          {{ picked === question.answer ? 'Hit!' : 'The boss hits back. You lose a heart.' }}
-        </p>
+        <p class="boss-result font-semibold">{{ resultText }}</p>
         <p v-if="picked !== question.answer && question.explanation" class="boss-explanation text-sm mt-1">{{ question.explanation }}</p>
         <button v-if="!defeated" type="button" class="boss-next mt-3 px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
           {{ index === questions.length - 1 ? 'Finish the fight' : 'Next question' }}
@@ -99,7 +101,7 @@ const optionClass = (option: number) => {
       </template>
     </template>
 
-    <div v-else-if="won" class="boss-won" role="status" tabindex="-1">
+    <div v-else-if="won" class="boss-won" tabindex="-1">
       <p class="font-semibold text-lg">{{ bossLeft === 0 ? 'Boss defeated.' : 'You survived.' }}</p>
       <p>
         You landed {{ hits }} of {{ questions.length }} hits with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.
@@ -108,7 +110,7 @@ const optionClass = (option: number) => {
       <button v-if="bossLeft > 0" type="button" class="boss-retry mt-2 px-6 py-2.5 rounded-md border border-border-control" @click="retry">Fight again</button>
     </div>
 
-    <div v-if="defeated" class="boss-lost" role="status">
+    <div v-if="defeated" class="boss-lost">
       <p v-if="picked !== null && question.explanation" class="boss-explanation text-sm mb-3">{{ question.explanation }}</p>
       <p class="font-semibold text-lg">Out of hearts.</p>
       <button type="button" class="boss-retry px-6 py-2.5 rounded-md border border-border-control" @click="retry">Try again</button>

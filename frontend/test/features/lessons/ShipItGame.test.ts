@@ -43,7 +43,7 @@ describe('ShipItGame', () => {
   });
 
   // QUIZ-701.
-  it('moves the focus to the feedback of a wrong pick, then to the result', async () => {
+  it('moves the focus to the feedback of each pick', async () => {
     const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT }, attachTo: document.body });
     const focused = () => document.activeElement?.className.split(' ')[0];
 
@@ -53,8 +53,22 @@ describe('ShipItGame', () => {
     await optionNamed(wrapper, 'Run a few wordings.').trigger('click');
     await flushPromises();
 
-    expect(focused()).toBe('ship-it-result');
+    expect(document.activeElement?.textContent).toBe('The spread shows the gap.');
     wrapper.unmount();
+  });
+
+  // QUIZ-704.
+  it('announces a wrong pick and the ship from one live region', async () => {
+    const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT } });
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+
+    await optionNamed(wrapper, 'Ship it now.').trigger('click');
+    expect(region.text()).toBe('Wrong call: Ship it now.');
+    await optionNamed(wrapper, 'Run a few wordings.').trigger('click');
+
+    expect(region.text()).toBe('Shipped, after 1 wrong call.');
+    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
   });
 
   it('ships on the option with no claim and says that no study tested it', async () => {

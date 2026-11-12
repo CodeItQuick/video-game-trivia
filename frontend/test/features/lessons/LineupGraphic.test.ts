@@ -67,6 +67,20 @@ describe('LineupGraphic', () => {
     expect(wrapper.findAll('.lineup-tray')).toHaveLength(0);
   });
 
+  // QUIZ-704.
+  it('announces each placed card, then the tally, from one live region', async () => {
+    const wrapper = mountLineup();
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+
+    await sort(wrapper, 'Clinical models', 0);
+    expect(region.text()).toBe('Clinical models: belongs in More brittle.');
+    await sort(wrapper, 'Larger models', 0);
+
+    expect(region.text()).toBe('Larger models: right bin. 1 of 2 sorted right.');
+    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
+  });
+
   // QUIZ-672. GraphicView passes the report on to the page.
   it('reports finished through GraphicView once every card is placed', async () => {
     const wrapper = mount(GraphicView, { props: { graphic: LINEUP, alt: 'alt' } });

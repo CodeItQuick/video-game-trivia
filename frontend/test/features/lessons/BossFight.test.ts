@@ -33,6 +33,23 @@ describe('BossFight', () => {
     expect(fullSegments(wrapper)).toBe(4);
   });
 
+  // QUIZ-704.
+  it('announces each answer, and the end of the hearts, from one live region', async () => {
+    const wrapper = mount(BossFight, { props: { questions: [question(1)] } });
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+    const oneHeart = mount(BossFight, { props: { questions: QUESTIONS } });
+    await answerAndGoOn(oneHeart, 0);
+    await answerAndGoOn(oneHeart, 0);
+
+    await answer(wrapper, 1);
+    await answer(oneHeart, 0);
+
+    expect(region.text()).toBe('Hit!');
+    expect(oneHeart.find('[role="status"]').text()).toBe('The boss hits back. You lose a heart. Out of hearts.');
+    expect(oneHeart.findAll('[role="status"]')).toHaveLength(1);
+  });
+
   // QUIZ-703.
   it('names the hearts and the boss bar as images, so the glyphs are not read one by one', async () => {
     const wrapper = mountFight();

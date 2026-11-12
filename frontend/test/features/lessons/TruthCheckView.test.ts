@@ -25,14 +25,28 @@ describe('TruthCheckView', () => {
   });
 
   // QUIZ-701.
-  it('moves the focus to the result that replaces the verdict buttons', async () => {
+  it('moves the focus to the paragraph that replaces the verdict buttons', async () => {
     const wrapper = mount(TruthCheckView, { props: { checks: CHECKS, paragraphs: PARAGRAPHS }, attachTo: document.body });
 
     await choose(wrapper, 1, 'True');
     await flushPromises();
 
-    expect(document.activeElement).toBe(wrapper.findAll('.truth-item')[1]!.find('.truth-result').element);
+    expect(document.activeElement).toBe(wrapper.findAll('.truth-item')[1]!.find('.truth-paragraph').element);
     wrapper.unmount();
+  });
+
+  // QUIZ-704.
+  it('announces each verdict from one live region', async () => {
+    const wrapper = mountCheck();
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+
+    await choose(wrapper, 0, 'True');
+    expect(region.text()).toBe('Statement 1: True. You called it.');
+    await choose(wrapper, 1, 'False');
+
+    expect(region.text()).toBe('Statement 2: Partly. You said False.');
+    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
   });
 
   it('shows every statement at once, with no paragraph and no stamp', () => {

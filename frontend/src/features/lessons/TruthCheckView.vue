@@ -17,6 +17,10 @@ const STAMP: Record<Verdict, string> = {
 const RULE: Record<Verdict, string> = { True: 'border-sage', False: 'border-rose', Partly: 'border-amber' };
 
 const list = useTemplateRef<HTMLElement>('list');
+// QUIZ-704. One live region from the first render, so a screen reader hears every result.
+const announcement = ref('');
+const resultText = (index: number) =>
+  (picks.value[index] === props.checks[index]!.verdict ? 'You called it.' : `You said ${picks.value[index]}.`);
 
 const picks = ref<(Verdict | null)[]>(props.checks.map(() => null));
 const right = computed(() => picks.value.filter((pick, index) => pick === props.checks[index]!.verdict).length);
@@ -26,8 +30,10 @@ watch(judged, count => emit('finished', count === props.checks.length), { immedi
 const pick = (index: number, verdict: Verdict) => {
   if (picks.value[index] !== null) return;
   picks.value[index] = verdict;
-  // QUIZ-701. The verdict buttons go, so the focus moves to the result that replaces them.
-  void nextTick(() => list.value?.children[index]?.querySelector<HTMLElement>('.truth-result')?.focus());
+  // Named by its number, so two results in the same words still change the region.
+  announcement.value = `Statement ${index + 1}: ${props.checks[index]!.verdict}. ${resultText(index)}`;
+  // QUIZ-701. The verdict buttons go, so the focus moves to the paragraph that explains the verdict.
+  void nextTick(() => list.value?.children[index]?.querySelector<HTMLElement>('.truth-paragraph')?.focus());
 };
 
 const dotClass = (index: number) => {
@@ -39,6 +45,7 @@ const dotClass = (index: number) => {
 
 <template>
   <div class="truth-check">
+    <p class="truth-announcement sr-only" role="status">{{ announcement }}</p>
     <div class="flex items-center gap-3 mb-4">
       <span class="text-sm font-semibold uppercase tracking-wide">True or false?</span>
       <span class="flex gap-1.5" aria-hidden="true">
@@ -69,10 +76,8 @@ const dotClass = (index: number) => {
           </button>
         </div>
         <template v-else>
-          <p class="truth-result text-sm mt-1" role="status" tabindex="-1">
-            {{ picks[index] === check.verdict ? 'You called it.' : `You said ${picks[index]}.` }}
-          </p>
-          <p class="truth-paragraph mt-2">{{ paragraphs[index] }}</p>
+          <p class="truth-result text-sm mt-1">{{ resultText(index) }}</p>
+          <p class="truth-paragraph mt-2" tabindex="-1">{{ paragraphs[index] }}</p>
         </template>
       </li>
     </ol>

@@ -17,6 +17,18 @@ const DETECTIVE: Detective = {
 };
 
 describe('DetectiveCase', () => {
+  // QUIZ-704.
+  it('announces the verdict from one live region', async () => {
+    const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+
+    await wrapper.findAll('.detective-suspect')[1]!.trigger('click');
+
+    expect(region.text()).toBe('Case closed. The wording.');
+    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
+  });
+
   // QUIZ-672.
   it('reports finished once the reader accuses a suspect', async () => {
     const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });

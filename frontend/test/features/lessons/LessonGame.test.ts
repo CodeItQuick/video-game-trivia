@@ -59,6 +59,18 @@ describe('LessonGame', () => {
     expect(wrapper.find('.game-finding').text()).toBe('The worst paraphrase cannot be predicted.');
   });
 
+  // QUIZ-704.
+  it('announces each result from one live region', async () => {
+    const wrapper = mount(LessonGame, { props: { game: GAME } });
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+
+    await options(wrapper)[1]!.trigger('click');
+
+    expect(region.text()).toBe('Correct. Gap: 17 points.');
+    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
+  });
+
   // QUIZ-672.
   it('reports finished only after the finding shows', async () => {
     const wrapper = mount(LessonGame, { props: { game: { ...GAME, rounds: [GAME.rounds[0]!] } } });

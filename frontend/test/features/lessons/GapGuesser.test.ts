@@ -55,6 +55,18 @@ describe('GapGuesser', () => {
     expect(wrapper.find('.gap-final').text()).toBe('You scored 100 of 200.');
   });
 
+  // QUIZ-704.
+  it('announces each result from one live region', async () => {
+    const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+
+    await guessAndLock(wrapper, 45);
+
+    expect(region.text()).toBe('Answer: 45 points. You scored 100.');
+    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
+  });
+
   // QUIZ-672.
   it('reports finished only after the total shows', async () => {
     const wrapper = mount(GapGuesser, { props: { guesser: { heading: 'G', rounds: [GUESSER.rounds[0]!] } } });
