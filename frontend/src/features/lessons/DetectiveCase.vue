@@ -12,7 +12,9 @@ watch(accused, suspect => emit('finished', suspect !== null), { immediate: true 
 
 const solved = computed(() => accused.value === props.detective.culprit);
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
-const announcement = computed(() => (accused.value === null ? '' : `${solved.value ? 'Case closed.' : 'Wrong suspect.'} ${props.detective.solution}`));
+const resultText = computed(() =>
+  `${solved.value ? 'Right.' : 'Wrong.'} The culprit is “${props.detective.suspects[props.detective.culprit]}”.`);
+const announcement = computed(() => (accused.value === null ? '' : `${resultText.value} ${props.detective.solution}`));
 
 const open = (clue: number) => {
   if (!opened.value.includes(clue)) opened.value.push(clue);
@@ -47,7 +49,7 @@ const suspectClass = (suspect: number) => {
       >
         <span class="block font-semibold text-amber">{{ clue.label }}</span>
         <span v-if="opened.includes(index)" class="detective-clue-text block text-sm mt-1">{{ clue.text }}</span>
-        <span v-else class="block text-sm italic">Tap to open</span>
+        <span v-else class="block text-sm italic">Show the clue</span>
       </button>
     </div>
 
@@ -65,7 +67,7 @@ const suspectClass = (suspect: number) => {
     </button>
 
     <div v-if="accused !== null" class="detective-verdict mt-3">
-      <p class="font-semibold">{{ solved ? 'Case closed.' : 'Wrong suspect.' }}</p>
+      <p class="font-semibold">{{ resultText }}</p>
       <p class="detective-solution">{{ detective.solution }}</p>
       <p class="detective-clue-count text-sm mt-1">You opened {{ opened.length }} of {{ detective.clues.length }} clues.</p>
     </div>

@@ -40,7 +40,7 @@ const answer = computed(() =>
   round.value.low === round.value.high ? `${round.value.low}` : `${round.value.low} to ${round.value.high}`
 );
 const lastRound = computed(() => roundIndex.value === props.guesser.rounds.length - 1);
-const resultText = computed(() => `Answer: ${answer.value}${round.value.unit}. You scored ${score.value}.`);
+const resultText = computed(() => `Answer: ${answer.value}${round.value.unit}. Score: ${score.value} of 100.`);
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
 const announcement = computed(() => (locked.value ? resultText.value : ''));
 
@@ -70,7 +70,7 @@ const next = () => {
     <div class="flex justify-between text-sm mb-3 tabular-nums">
       <span v-if="!finished" class="gap-round">Round {{ roundIndex + 1 }} of {{ guesser.rounds.length }}</span>
       <span v-else>Done</span>
-      <span class="gap-total">Total: {{ total }}</span>
+      <span class="gap-total">Score: {{ total }} of {{ guesser.rounds.length * 100 }}</span>
     </div>
 
     <template v-if="!finished">
@@ -103,13 +103,13 @@ const next = () => {
         <p class="gap-answer font-semibold" :class="distance === 0 ? 'text-sage' : 'text-rose'">{{ resultText }}</p>
         <p class="gap-reveal text-sm mb-3">{{ round.reveal }}</p>
         <button ref="nextButton" type="button" class="gap-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
-          {{ lastRound ? 'See your total' : 'Next round' }}
+          {{ lastRound ? 'See the result' : 'Next round' }}
         </button>
       </div>
     </template>
 
     <p v-else ref="finalResult" class="gap-final font-semibold" tabindex="-1">
-      You scored {{ total }} of {{ guesser.rounds.length * 100 }}.
+      Score: {{ total }} of {{ guesser.rounds.length * 100 }}.
     </p>
   </section>
 </template>

@@ -22,7 +22,8 @@ const round = computed(() => props.game.rounds[roundIndex.value]!);
 const winner = computed(() => (round.value.options[0].value > round.value.options[1].value ? 0 : 1));
 const gap = computed(() => Math.abs(round.value.options[0].value - round.value.options[1].value));
 const lastRound = computed(() => roundIndex.value === props.game.rounds.length - 1);
-const resultText = computed(() => `${picked.value === winner.value ? 'Correct.' : 'Not this time.'} Gap: ${gap.value} points.`);
+const resultText = computed(() =>
+  `${picked.value === winner.value ? 'Right.' : 'Wrong.'} The answer is “${round.value.options[winner.value].text}”. Gap: ${gap.value} points.`);
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
 const announcement = computed(() => (picked.value === null ? '' : resultText.value));
 
@@ -58,7 +59,7 @@ const optionClass = (option: number) => {
     <div class="flex justify-between text-sm mb-3 tabular-nums">
       <span v-if="!finished" class="game-round">Round {{ roundIndex + 1 }} of {{ game.rounds.length }}</span>
       <span v-else>Done</span>
-      <span class="game-score">Score: {{ score }}</span>
+      <span class="game-score">Score: {{ score }} of {{ game.rounds.length }}</span>
     </div>
 
     <template v-if="!finished">
@@ -79,12 +80,12 @@ const optionClass = (option: number) => {
       </button>
       <p v-if="picked !== null" class="game-result mb-3">{{ resultText }}</p>
       <button v-if="picked !== null" ref="nextButton" type="button" class="game-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
-        {{ lastRound ? 'See the finding' : 'Next round' }}
+        {{ lastRound ? 'See the result' : 'Next round' }}
       </button>
     </template>
 
     <template v-else>
-      <p ref="finalResult" class="game-final font-semibold mb-2" tabindex="-1">You scored {{ score }} of {{ game.rounds.length }}.</p>
+      <p ref="finalResult" class="game-final font-semibold mb-2" tabindex="-1">Score: {{ score }} of {{ game.rounds.length }}.</p>
       <p class="game-finding">{{ game.finding }}</p>
     </template>
 

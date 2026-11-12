@@ -63,7 +63,7 @@ describe('LineupGraphic', () => {
     await sort(wrapper, 'Larger models', 0);
     await sort(wrapper, 'Clinical models', 0);
 
-    expect(wrapper.find('.lineup-tally').text()).toBe('1 of 2 sorted right.');
+    expect(wrapper.find('.lineup-tally').text()).toBe('Score: 1 of 2.');
     expect(wrapper.findAll('.lineup-tray')).toHaveLength(0);
   });
 
@@ -83,10 +83,10 @@ describe('LineupGraphic', () => {
     expect(region.text()).toBe('');
 
     await sort(wrapper, 'Clinical models', 0);
-    expect(region.text()).toBe('Clinical models: belongs in More brittle.');
+    expect(region.text()).toBe('Clinical models: wrong, it belongs in More brittle.');
     await sort(wrapper, 'Larger models', 0);
 
-    expect(region.text()).toBe('Larger models: right bin. 1 of 2 sorted right.');
+    expect(region.text()).toBe('Larger models: right. Score: 1 of 2.');
     expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
   });
 

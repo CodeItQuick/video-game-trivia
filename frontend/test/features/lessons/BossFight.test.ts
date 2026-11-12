@@ -28,7 +28,7 @@ describe('BossFight', () => {
   it('opens on the first question with three hearts and a full boss bar', () => {
     const wrapper = mountFight();
 
-    expect(wrapper.find('.boss-progress').text()).toBe('Question 1 of 4');
+    expect(wrapper.find('.boss-progress').text()).toBe('Round 1 of 4');
     expect(wrapper.find('.boss-hearts').attributes('aria-label')).toBe('3 of 3 hearts');
     expect(fullSegments(wrapper)).toBe(4);
   });
@@ -45,8 +45,8 @@ describe('BossFight', () => {
     await answer(wrapper, 1);
     await answer(oneHeart, 0);
 
-    expect(region.text()).toBe('Hit!');
-    expect(oneHeart.find('[role="status"]').text()).toBe('The boss hits back. You lose a heart. Out of hearts.');
+    expect(region.text()).toBe('Right. The answer is “Beta”. The boss takes a hit.');
+    expect(oneHeart.find('[role="status"]').text()).toBe('Wrong. The answer is “Beta”. You lose a heart. Out of hearts.');
     expect(oneHeart.findAll('[role="status"]')).toHaveLength(1);
   });
 
@@ -65,7 +65,7 @@ describe('BossFight', () => {
 
     await answer(wrapper, 1);
 
-    expect(wrapper.find('.boss-result').text()).toBe('Hit!');
+    expect(wrapper.find('.boss-result').text()).toBe('Right. The answer is “Beta”. The boss takes a hit.');
     expect(fullSegments(wrapper)).toBe(3);
     expect(wrapper.findAll('.boss-explanation')).toHaveLength(0);
   });
@@ -76,7 +76,7 @@ describe('BossFight', () => {
     await answer(wrapper, 0);
     await answer(wrapper, 1);
 
-    expect(wrapper.find('.boss-result').text()).toBe('The boss hits back. You lose a heart.');
+    expect(wrapper.find('.boss-result').text()).toBe('Wrong. The answer is “Beta”. You lose a heart.');
     expect(wrapper.find('.boss-explanation').text()).toBe('Because 1.');
     expect(wrapper.find('.boss-hearts').attributes('aria-label')).toBe('2 of 3 hearts');
     expect(fullSegments(wrapper)).toBe(4);
@@ -92,7 +92,7 @@ describe('BossFight', () => {
 
     expect(wrapper.findAll('.boss-won p').map(line => line.text())).toEqual([
       'Boss defeated.',
-      'You landed 4 of 4 hits with 3 hearts left.',
+      'Score: 4 of 4, with 3 hearts left.',
     ]);
     expect(wrapper.findAll('.boss-won .boss-retry')).toHaveLength(0);
   });
@@ -107,9 +107,9 @@ describe('BossFight', () => {
 
     expect(wrapper.findAll('.boss-won p').map(line => line.text())).toEqual([
       'You survived.',
-      'You landed 3 of 4 hits with 2 hearts left. The boss has 1 hit left.',
+      'Score: 3 of 4, with 2 hearts left. The boss has 1 hit left.',
     ]);
-    expect(wrapper.find('.boss-won .boss-retry').text()).toBe('Fight again');
+    expect(wrapper.find('.boss-won .boss-retry').text()).toBe('Try again');
   });
 
   // QUIZ-672.
@@ -154,7 +154,7 @@ describe('BossFight', () => {
 
     await wrapper.find('.boss-retry').trigger('click');
 
-    expect(wrapper.find('.boss-progress').text()).toBe('Question 1 of 4');
+    expect(wrapper.find('.boss-progress').text()).toBe('Round 1 of 4');
     expect(wrapper.find('.boss-hearts').attributes('aria-label')).toBe('3 of 3 hearts');
   });
 });

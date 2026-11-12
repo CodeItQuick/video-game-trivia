@@ -15,7 +15,7 @@ const waiting = computed(() => props.graphic.cards.map((card, index) => ({ card,
 const right = computed(() => placed.value.filter((bin, index) => bin === props.graphic.cards[index]!.bin).length);
 const placedCount = computed(() => placed.value.filter(bin => bin !== null).length);
 watch(waiting, cards => emit('finished', cards.length === 0), { immediate: true });
-const tally = computed(() => `${right.value} of ${props.graphic.cards.length} sorted right.`);
+const tally = computed(() => `Score: ${right.value} of ${props.graphic.cards.length}.`);
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
 const announcement = ref('');
 // QUIZ-686. The bin buttons sit in one row under the tray at every width, one column for each bin, so the
@@ -28,7 +28,7 @@ const place = (bin: number) => {
   const card = props.graphic.cards[selected.value]!;
   placed.value[selected.value] = bin;
   selected.value = null;
-  const result = card.bin === bin ? 'right bin' : `belongs in ${props.graphic.bins[card.bin]}`;
+  const result = card.bin === bin ? 'right' : `wrong, it belongs in ${props.graphic.bins[card.bin]}`;
   announcement.value = `${card.label}: ${result}.${waiting.value.length ? '' : ` ${tally.value}`}`;
 };
 </script>

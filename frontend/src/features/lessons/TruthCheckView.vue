@@ -19,8 +19,12 @@ const RULE: Record<Verdict, string> = { True: 'border-sage', False: 'border-rose
 const list = useTemplateRef<HTMLElement>('list');
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
 const announcement = ref('');
-const resultText = (index: number) =>
-  (picks.value[index] === props.checks[index]!.verdict ? 'You called it.' : `You said ${picks.value[index]}.`);
+const IN_WORDS: Record<Verdict, string> = { True: 'true', False: 'false', Partly: 'partly true' };
+const resultText = (index: number) => {
+  const verdict = props.checks[index]!.verdict;
+  const statement = `The statement is ${IN_WORDS[verdict]}.`;
+  return picks.value[index] === verdict ? `Right. ${statement}` : `Wrong. You said ${IN_WORDS[picks.value[index]!]}. ${statement}`;
+};
 
 const picks = ref<(Verdict | null)[]>(props.checks.map(() => null));
 const right = computed(() => picks.value.filter((pick, index) => pick === props.checks[index]!.verdict).length);
@@ -31,7 +35,7 @@ const pick = (index: number, verdict: Verdict) => {
   if (picks.value[index] !== null) return;
   picks.value[index] = verdict;
   // Named by its number, so two results in the same words still change the region.
-  announcement.value = `Statement ${index + 1}: ${props.checks[index]!.verdict}. ${resultText(index)}`;
+  announcement.value = `Statement ${index + 1}: ${resultText(index)}`;
   // QUIZ-701. The verdict buttons go, so the focus moves to the paragraph that explains the verdict.
   void nextTick(() => list.value?.children[index]?.querySelector<HTMLElement>('.truth-paragraph')?.focus());
 };
@@ -51,7 +55,7 @@ const dotClass = (index: number) => {
       <span class="flex gap-1.5" aria-hidden="true">
         <span v-for="(_, index) in checks" :key="index" class="truth-dot w-3 h-3 rounded-full border-2" :class="dotClass(index)" />
       </span>
-      <span v-if="judged" class="truth-tally text-sm ml-auto tabular-nums">{{ right }} of {{ judged }} right</span>
+      <span v-if="judged" class="truth-tally text-sm ml-auto tabular-nums">Score: {{ right }} of {{ checks.length }}</span>
     </div>
 
     <ol ref="list" class="space-y-4">

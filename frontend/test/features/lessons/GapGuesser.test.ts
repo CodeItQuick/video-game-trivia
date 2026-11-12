@@ -29,9 +29,9 @@ describe('GapGuesser', () => {
 
     await guessAndLock(wrapper, 45);
 
-    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 45 points. You scored 100.');
+    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 45 points. Score: 100 of 100.');
     expect(wrapper.find('.gap-reveal').text()).toBe('Up to 45.');
-    expect(wrapper.find('.gap-total').text()).toBe('Total: 100');
+    expect(wrapper.find('.gap-total').text()).toBe('Score: 100 of 200');
   });
 
   it('takes 4 points for each unit away from the answer range', async () => {
@@ -41,7 +41,7 @@ describe('GapGuesser', () => {
 
     await guessAndLock(wrapper, 62);
 
-    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 40 to 57%. You scored 80.');
+    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 40 to 57%. Score: 80 of 100.');
   });
 
   it('scores 0 for a guess more than 25 units away, then shows the total', async () => {
@@ -52,7 +52,7 @@ describe('GapGuesser', () => {
 
     await wrapper.find('.gap-next').trigger('click');
 
-    expect(wrapper.find('.gap-final').text()).toBe('You scored 100 of 200.');
+    expect(wrapper.find('.gap-final').text()).toBe('Score: 100 of 200.');
   });
 
   // QUIZ-695.
@@ -83,7 +83,7 @@ describe('GapGuesser', () => {
 
     await guessAndLock(wrapper, 45);
 
-    expect(region.text()).toBe('Answer: 45 points. You scored 100.');
+    expect(region.text()).toBe('Answer: 45 points. Score: 100 of 100.');
     expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
   });
 
@@ -123,7 +123,7 @@ describe('GapGuesser', () => {
     await guessAndLock(wrapper, 4.1);
 
     expect(wrapper.find('.gap-slider').attributes('step')).toBe('0.01');
-    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 3.97 points. You scored 99.');
+    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 3.97 points. Score: 99 of 100.');
   });
 
   it('scores a guess on a 0 to 1 slider as hard as one on 0 to 100', async () => {
@@ -132,6 +132,6 @@ describe('GapGuesser', () => {
 
     await guessAndLock(wrapper, 0.513);
 
-    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 0.613 points. You scored 60.');
+    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 0.613 points. Score: 60 of 100.');
   });
 });
