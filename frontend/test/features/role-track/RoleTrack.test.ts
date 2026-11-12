@@ -27,6 +27,7 @@ const branch = (
   dependsOn,
   built: true,
   lessonCount: 0,
+  lessonsCompleted: 0,
   rating: reached,
   progress: { progress: reached.progress, complete: reached.progress >= reached.threshold && reached.threshold > 0 },
 });
@@ -39,6 +40,7 @@ const unbuiltBranch = (id: string, label: string, dependsOn: string[] = []) => (
   dependsOn,
   built: false,
   lessonCount: 0,
+  lessonsCompleted: 0,
   rating: null,
   progress: null,
 });
@@ -77,6 +79,21 @@ describe('RoleTrack lessons link', () => {
 
     expect(wrapper.findAll('.branch__actions > *').map(action => action.attributes('id')))
       .toEqual(['lessons-branch-agentic-coding', 'start-branch-agentic-coding']);
+  });
+
+  // QUIZ-662.
+  it('names how many lessons the player completed beside the link', async () => {
+    mockFetchJson({ ...TRACK, branches: [{ ...branch('prompting', 'Prompting', 'prompting'), lessonCount: 35, lessonsCompleted: 4 }] });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#lessons-branch-prompting').text()).toBe('Lessons · 4 of 35 completed');
+  });
+
+  it('shows the plain link before the player completes a lesson', async () => {
+    mockFetchJson({ ...TRACK, branches: [{ ...branch('prompting', 'Prompting', 'prompting'), lessonCount: 35 }] });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#lessons-branch-prompting').text()).toBe('Lessons');
   });
 
   it('shows no link on a branch without lessons', async () => {

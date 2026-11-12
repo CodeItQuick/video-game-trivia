@@ -101,7 +101,7 @@
                   :id="`lessons-branch-${branch.id}`"
                   class="branch__lessons"
                   :href="`?lessons=${branch.id.replace(/-/g, '_')}`"
-                >Lessons</a>
+                >{{ lessonsLabel(branch) }}</a>
                 <!-- QUIZ-120. Without this the track is a page a player reads and
                      then leaves, and the tier it shows changes somewhere else. -->
                 <button
@@ -169,6 +169,8 @@ interface TrackBranch {
   built: boolean;
   /** How many lessons teach this branch. QUIZ-540. */
   lessonCount: number;
+  /** How many of them this player has completed. QUIZ-662. */
+  lessonsCompleted: number;
   /** Null on a branch with no bank: there is nothing to have reached. */
   rating: BranchRating | null;
   /** Null on a branch with no bank. QUIZ-150. */
@@ -239,6 +241,10 @@ const hasTopics = (branch: TrackBranch): boolean =>
   branch.questionerType !== null && definitionFor(branch)?.topicsPickable === true;
 
 const starting = ref<string | null>(null);
+
+/** QUIZ-662. The count appears once there is one, so a new player sees a plain link. */
+const lessonsLabel = (branch: TrackBranch): string =>
+  branch.lessonsCompleted > 0 ? `Lessons · ${branch.lessonsCompleted} of ${branch.lessonCount} completed` : 'Lessons';
 
 /** A branch already sat invites the player back to climb, not to begin again. */
 /**

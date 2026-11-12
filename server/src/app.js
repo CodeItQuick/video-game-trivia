@@ -528,7 +528,11 @@ fastify.get('/api/track', async function (request, reply) {
     }
     const playerId = identity.playerId;
     const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
-    const [reached, accuracy, earned] = await Promise.all([
+    // QUIZ-662. Every lesson on the track, read in one go as the tiers are.
+    const trackLessonIds = allLessons
+        .filter(lesson => track.branches.some(branch => areaOf(branch.id) === lesson.area))
+        .map(lesson => lesson.id);
+    const [reached, accuracy, earned, lessonStatuses] = await Promise.all([
         playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
         // QUIZ-123. player_tier already holds one row per player per quiz, so
         // grouping it is the cohort. No player leaves the store with it.
@@ -537,7 +541,8 @@ fastify.get('/api/track', async function (request, reply) {
         // 006, so this needed no change to the results table.
         playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({}),
         // QUIZ-150. One read for thirteen branches, as the tiers are read.
-        playerId ? progress.progressesFor(playerId, built) : Promise.resolve({})
+        playerId ? progress.progressesFor(playerId, built) : Promise.resolve({}),
+        playerId ? lessonProgress.statusesFor(playerId, trackLessonIds) : Promise.resolve({})
     ]);
 
     const branches = track.branches.map(branch => ({
@@ -548,6 +553,10 @@ fastify.get('/api/track', async function (request, reply) {
         built: branch.questionerType !== null,
         // QUIZ-540. Lets the track page offer a Lessons link only where one exists.
         lessonCount: lessonCountFor(allLessons, areaOf(branch.id)),
+        // QUIZ-662. How many of those lessons this player has completed.
+        lessonsCompleted: allLessons
+            .filter(lesson => lesson.area === areaOf(branch.id) && lessonStatuses[lesson.id] === 'completed')
+            .length,
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
         // QUIZ-151. The rung is where the player's progress falls between zero
