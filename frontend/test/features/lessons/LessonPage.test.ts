@@ -129,15 +129,6 @@ describe('LessonPage', () => {
     expect(wrapper.find('a.lesson-back').attributes('href')).toBe('?track=ai-assisted-developer');
   });
 
-  it('links back to the lessons of its area', async () => {
-    mockFetchJson(LESSON);
-
-    const wrapper = await mountLesson(7);
-
-    expect(wrapper.find('a.lesson-list-back').text()).toBe('Back to the lessons');
-    expect(wrapper.find('a.lesson-list-back').attributes('href')).toBe('?lessons=agentic_coding');
-  });
-
   it('shows the stored myth heading on the step after the evidence', async () => {
     mockFetchJson({ ...LESSON, myth: { claimId: 'agentic_coding-31', heading: 'The Myth of the Everything Agent', text: 'A myth.' } });
 
@@ -261,6 +252,16 @@ describe('LessonPage', () => {
     expect(link.text()).toBe('Next lesson: What a tool returns →');
   });
 
+  // QUIZ-681. The way on before the sources, and only one link that starts with "Back".
+  it('puts the next-lesson button before the sources and says Back once', async () => {
+    mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
+
+    const wrapper = await mountLesson(8);
+
+    expect(wrapper.findAll('.lesson-next-lesson, .lesson-sources h2').map(element => element.text())).toEqual(['Next lesson: What a tool returns →', 'Sources']);
+    expect(wrapper.findAll('a').map(link => link.text()).filter(text => /^(← )?Back/.test(text))).toEqual(['← Back']);
+  });
+
   it('shows no next-lesson link before the last step', async () => {
     mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
 
@@ -275,7 +276,7 @@ describe('LessonPage', () => {
     const wrapper = await mountLesson(8);
 
     expect(wrapper.findAll('.lesson-next-lesson')).toHaveLength(0);
-    expect(wrapper.find('.lesson-back').text()).toBe('Back to the track');
+    expect(wrapper.find('.lesson-back').text()).toBe('Go to the track');
   });
 
   // QUIZ-658. Eight steps with a game: the last is Sources.

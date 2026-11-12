@@ -222,6 +222,18 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
       </section>
 
       <div v-if="mounted('sources')" v-show="visible('sources')">
+      <!-- QUIZ-657, QUIZ-681. The way on comes first, above the sources, along the reading order the list shows. -->
+      <div class="lesson-finish flex flex-col items-start gap-3 mb-8">
+        <AppButton
+          v-if="lesson.nextLesson"
+          :href="`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`"
+          class="lesson-next-lesson"
+        >Next lesson: {{ lesson.nextLesson.title }} →</AppButton>
+        <a :href="backHref" class="text-sage underline lesson-back">
+          {{ lesson.trackId ? 'Go to the track' : 'Go to the start' }}
+        </a>
+      </div>
+
       <section class="lesson-sources mb-4">
         <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">Sources</h2>
         <div v-for="claim in lesson.claims" :key="claim.claimId" class="mt-4">
@@ -249,22 +261,12 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
       </section>
 
       <p class="lesson-questions mb-4">{{ questionLabel }}</p>
-      <a :href="`?lessons=${lesson.area}`" class="text-sage underline lesson-list-back mr-6">Back to the lessons</a>
-      <a :href="backHref" class="text-sage underline lesson-back">
-        {{ lesson.trackId ? 'Back to the track' : 'Go to the start' }}
-      </a>
       </div>
 
-      <nav class="lesson-steps flex justify-between mt-8">
-        <AppButton v-if="stepIndex > 0" variant="secondary" :href="stepHref(stepIndex - 1)" class="lesson-step-back" @click="goToStep($event, stepIndex - 1)">← Back</AppButton>
+      <nav class="lesson-steps flex justify-between gap-3 mt-8">
+        <AppButton v-if="stepIndex > 0" variant="secondary" :href="stepHref(stepIndex - 1)" class="lesson-step-back whitespace-nowrap" @click="goToStep($event, stepIndex - 1)">← Back</AppButton>
         <span v-else />
         <AppButton v-if="stepIndex < steps.length - 1" :variant="gameFinished === false ? 'secondary' : 'primary'" :href="stepHref(stepIndex + 1)" class="lesson-step-next" @click="goToStep($event, stepIndex + 1)">Next →</AppButton>
-        <!-- QUIZ-657. The last step leads on along the reading order the list shows. -->
-        <AppButton
-          v-else-if="lesson.nextLesson"
-          :href="`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`"
-          class="lesson-next-lesson"
-        >Next lesson: {{ lesson.nextLesson.title }} →</AppButton>
       </nav>
     </template>
   </article>
