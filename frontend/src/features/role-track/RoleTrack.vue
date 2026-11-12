@@ -4,7 +4,7 @@
       <h1 class="track-title">{{ track?.label ?? 'Role track' }}</h1>
       <div class="track-title-bar" aria-hidden="true"></div>
       <p class="track-subtitle">
-        Every branch of the role, in the order they build on each other.
+        Every branch of the role, in a recommended order.
       </p>
 
       <!-- QUIZ-122. The coverage sits with the score on purpose: a high number
@@ -51,16 +51,14 @@
         <button type="button" class="error-dismiss" @click="error = null">Dismiss</button>
       </div>
 
-      <!-- QUIZ-146. No connecting line. One centred spine per row read as a
-           single trunk running top to bottom, which says the thirteen branches
-           are a sequence. They are not: the track is a graph, and System Design
-           alone depends on two parents. The real edges are the "After ..." text
-           in each card, and the line contradicted them. -->
-      <div v-for="(level, depth) in levels" :key="depth" class="track-level">
-        <!-- Two cards a row at most. -->
-        <ul v-for="(row, index) in pairs(level)" :key="index" class="track-row">
+      <!-- QUIZ-655. One list in the track's recommended order, two cards a
+           row, read left to right. The position is the order, so no card
+           carries a number. The order is a recommendation and the track is
+           still a graph, so the "After ..." text in each card states the real
+           edges (QUIZ-146). -->
+      <ol class="track-list">
           <li
-            v-for="branch in row"
+            v-for="branch in track.branches"
             :key="branch.id"
             class="branch"
             :class="{
@@ -127,14 +125,13 @@
               />
             </div>
           </li>
-        </ul>
-      </div>
+      </ol>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
 import TopicPicker from '../../components/TopicPicker.vue';
@@ -274,35 +271,6 @@ const startType = async (startingId: string, questionerType: string, tags: strin
     starting.value = null;
   }
 };
-
-/**
- * How many branches stand between this one and the start of the track. A branch
- * sits one row below the deepest thing it depends on, which is what turns a list
- * of edges into a roadmap without measuring anything in the DOM.
- */
-const depthOf = (branch: TrackBranch, branches: TrackBranch[], seen: Set<string>): number => {
-  if (branch.dependsOn.length === 0 || seen.has(branch.id)) return 0;
-  seen.add(branch.id);
-  const depths = branch.dependsOn.map(id => {
-    const parent = branches.find(candidate => candidate.id === id);
-    return parent ? depthOf(parent, branches, seen) + 1 : 0;
-  });
-  seen.delete(branch.id);
-  return Math.max(...depths);
-};
-
-const levels = computed<TrackBranch[][]>(() => {
-  const branches = track.value?.branches ?? [];
-  const rows: TrackBranch[][] = [];
-  for (const branch of branches) {
-    const depth = depthOf(branch, branches, new Set());
-    (rows[depth] ??= []).push(branch);
-  }
-  return rows.filter(row => row !== undefined);
-});
-
-const pairs = (level: TrackBranch[]): TrackBranch[][] =>
-  Array.from({ length: Math.ceil(level.length / 2) }, (_, index) => level.slice(index * 2, index * 2 + 2));
 </script>
 
 <style scoped>
@@ -432,24 +400,11 @@ const pairs = (level: TrackBranch[]): TrackBranch[][] =>
   padding: 0 24px;
 }
 
-.track-level {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Rows are separated by space rather than by a line, so depth still reads
-   without asserting an order the domain does not have. */
-.track-level + .track-level {
-  margin-top: 28px;
-}
-
-
-
-.track-row {
+/* QUIZ-655. Left-aligned, so an odd last card still reads as the end of the
+   path rather than as a centred branch on its own. */
+.track-list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 16px;
   list-style: none;
   margin: 0;

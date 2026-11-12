@@ -159,38 +159,25 @@ describe('RoleTrack', () => {
       .toContain('After Concurrency and Databases & SQL');
   });
 
-  it('puts a branch one row below the deepest thing it depends on', async () => {
+  // QUIZ-655. The server sends the branches in the recommended order, and the
+  // page keeps it. Depth rows put five cards first with nothing to choose by.
+  it('lists the branches in one ordered list, in the order the server sends', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    const rows = wrapper.findAll('.track-row').map(row => row.findAll('.branch').map(node => node.attributes('id')));
-
-    expect(rows).toEqual([
-      ['branch-fundamentals'],
-      ['branch-concurrency', 'branch-databases'],
-      ['branch-system-design'],
+    expect(wrapper.findAll('ol.track-list > .branch').map(node => node.attributes('id'))).toEqual([
+      'branch-fundamentals',
+      'branch-concurrency',
+      'branch-databases',
+      'branch-system-design',
     ]);
   });
 
-  it('puts at most two branches in a row', async () => {
-    mockFetchJson({
-      ...TRACK,
-      branches: [
-        branch('fundamentals', 'Fundamentals', 'developer'),
-        branch('concurrency', 'Concurrency', 'concurrency', ['fundamentals']),
-        branch('apis', 'APIs', 'apis', ['fundamentals']),
-        branch('devops', 'DevOps', 'devops', ['fundamentals']),
-      ],
-    });
+  it('says the order is a recommendation', async () => {
+    mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    const rows = wrapper.findAll('.track-row').map(row => row.findAll('.branch').map(node => node.attributes('id')));
-
-    expect(rows).toEqual([
-      ['branch-fundamentals'],
-      ['branch-concurrency', 'branch-apis'],
-      ['branch-devops'],
-    ]);
+    expect(wrapper.find('.track-subtitle').text()).toBe('Every branch of the role, in a recommended order.');
   });
 
   it('shows the rung a player reached on a branch they have sat', async () => {
