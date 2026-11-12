@@ -563,19 +563,21 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 /* Auto, not a fixed gap: a row stretches its cards to one height, and the
    nodes carry different numbers of chips. A fixed gap left the buttons on a
-   ragged line across the row. */
+   ragged line across the row. QUIZ-667. A column, so the lessons link sits
+   above the start button and takes none of its width. */
 .branch__actions {
   margin-top: auto;
   padding-top: 6px;
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 
 /* The accent lands on the node the player is pointing at, the way the lobby
    card's CTA does. Thirteen full-strength buttons would mark nothing. */
 .branch__start {
-  flex: 1;
+  align-self: stretch;
   padding: 8px;
   min-height: 44px;
   background-color: var(--color-surface);
@@ -609,12 +611,15 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   opacity: 0.8;
 }
 
+/* QUIZ-667. 24 px tall, the WCAG 2.5.8 minimum. */
 .branch__lessons {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   font-family: var(--font-body);
   font-size: 0.85rem;
   color: var(--color-text-primary);
   text-decoration: underline;
-  text-align: center;
 }
 
 @media (max-width: 640px) {
