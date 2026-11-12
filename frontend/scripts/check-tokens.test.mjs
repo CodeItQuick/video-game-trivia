@@ -32,6 +32,15 @@ describe('check-tokens', () => {
         expect(found.focusVisibleGaps).toEqual(['src/Gap.vue']);
     });
 
+    it('covers a button whose class has a focus-visible rule in the global CSS', () => {
+        const found = findHardCodedValues([
+            { path: 'src/Covered.vue', text: '<button type="button" class="error-dismiss">Dismiss</button>' },
+            { path: 'src/Mixed.vue', text: '<button class="error-dismiss">Dismiss</button><a href="/">Home</a>' },
+        ], '.error-dismiss:focus-visible { outline: 2px solid; }');
+
+        expect(found.focusVisibleGaps).toEqual(['src/Mixed.vue']);
+    });
+
     it('lowers the stored baseline when a count falls', () => {
         const found = findHardCodedValues([{ path: 'src/A.vue', text: '#fff' }]);
 
