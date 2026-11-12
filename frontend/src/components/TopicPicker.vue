@@ -179,7 +179,7 @@ const togglePick = (tag: string) => {
 .topic-chip {
   padding: 3px 10px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--corner-full);
   background-color: var(--color-bg);
   font-family: var(--font-body);
   font-size: 0.72rem;

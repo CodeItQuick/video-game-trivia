@@ -111,6 +111,31 @@ No size tokens exist yet. QUIZ-714 adds a scale.
 | Token | Value | Use it for |
 |---|---|---|
 | `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Color and size transitions |
+| `--duration-fast` | `150ms` | A small control, for example the error dismiss button |
+| `--duration-base` | `200ms` | A button or a card |
+
+### Corner
+
+The radius tokens are named `--corner-*`, not `--radius-*`. Tailwind's
+`rounded-lg` reads `--radius-lg`, so a `--radius-lg` of 12px would change
+243 uses of `rounded-lg` from 8px to 12px.
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--corner-sm` | `6px` | A chip, or a control inside a `--corner-md` box |
+| `--corner-md` | `8px` | A button, or the error banner |
+| `--corner-lg` | `12px` | A card, or a large button |
+| `--corner-full` | `9999px` | A pill, or a bar with round ends |
+
+A nested corner is the outer corner less the padding. It is never more than
+the outer corner. The error banner shows the rule: the dismiss button takes
+`--corner-sm` inside the banner's `--corner-md`.
+
+### Shadow
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--shadow-card` | `0 1px 3px rgba(0, 0, 0, 0.06)` | A raised card |
 
 `style.css` stops all animation under `prefers-reduced-motion`, with one
 exception: the question cross-fade, which changes only opacity.
@@ -167,8 +192,8 @@ in visible text (QUIZ-631).
 ### Error banner
 
 The classes `.error-banner` and `.error-dismiss` in `style.css`, used on
-every screen. The dismiss button has a 6 px radius inside the banner's 8 px,
-so the two curves stay concentric. Give the banner `role="alert"`.
+every screen. The dismiss button takes `--corner-sm` inside the banner's
+`--corner-md`, so the two curves stay concentric. Give the banner `role="alert"`.
 
 ### Status in words
 

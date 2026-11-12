@@ -340,7 +340,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   width: 48px;
   height: 3px;
   background-color: var(--color-sage);
-  border-radius: 2px;
+  border-radius: var(--corner-full);
   margin-bottom: 16px;
 }
 
@@ -403,9 +403,9 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   color: #fff;
   background: var(--color-sage);
   border: none;
-  border-radius: 12px;
+  border-radius: var(--corner-lg);
   cursor: pointer;
-  transition: background-color 200ms var(--ease-out);
+  transition: background-color var(--duration-base) var(--ease-out);
 }
 
 .track-test__start:hover:not(:disabled) {
@@ -488,7 +488,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
      size alike and their action rows stay level. */
   padding: 16px 20px 12px;
   border-bottom: none;
-  border-radius: 12px 12px 0 0;
+  border-radius: var(--corner-lg) var(--corner-lg) 0 0;
 }
 
 .branch__topics {
@@ -497,15 +497,15 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   margin-top: -1px;
   padding: 1px 20px 16px;
   border-top: none;
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border-radius: 0 0 var(--corner-lg) var(--corner-lg);
+  box-shadow: var(--shadow-card);
 }
 
 /* A branch with no topic picker is one box. */
 .branch__main:last-child {
   border-bottom: 1px solid var(--color-border);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border-radius: var(--corner-lg);
+  box-shadow: var(--shadow-card);
 }
 
 /* A branch with no bank recedes by sitting flat on the page instead of on a
@@ -549,7 +549,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   padding: 2px 8px;
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--corner-sm);
   font-family: var(--font-body);
   /* QUIZ-668. 12 px, the floor for a state the player reads. */
   font-size: 0.75rem;
@@ -619,12 +619,12 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--corner-md);
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color var(--duration-base) ease, color var(--duration-base) ease;
 }
 
 .branch__start:hover:not(:disabled),
