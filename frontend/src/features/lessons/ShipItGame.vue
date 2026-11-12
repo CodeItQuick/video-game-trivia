@@ -45,8 +45,8 @@ const showsFeedback = (option: ShipItOption) =>
           type="button"
           class="ship-it-option block w-full text-left px-3 py-2 rounded border-l-4"
           :class="{
-            'border-rose text-rose line-through': ruledOut.includes(option.text),
-            'border-sage text-sage font-semibold': shipped && isAnswer(option),
+            'border-incorrect text-incorrect line-through': ruledOut.includes(option.text),
+            'border-correct text-correct font-semibold': shipped && isAnswer(option),
             'border-border-control hover:bg-gray-50': !ruledOut.includes(option.text) && !(shipped && isAnswer(option)),
           }"
           :disabled="shipped || ruledOut.includes(option.text)"

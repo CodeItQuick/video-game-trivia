@@ -43,7 +43,7 @@ const pick = (index: number, verdict: Verdict) => {
 const dotClass = (index: number) => {
   const chosen = picks.value[index];
   if (chosen === null) return 'border-border-control';
-  return chosen === props.checks[index]!.verdict ? 'bg-sage border-sage' : 'bg-rose border-rose';
+  return chosen === props.checks[index]!.verdict ? 'bg-correct border-correct' : 'bg-incorrect border-incorrect';
 };
 </script>
 
