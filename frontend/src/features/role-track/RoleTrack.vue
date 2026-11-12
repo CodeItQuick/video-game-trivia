@@ -126,6 +126,7 @@
                  it out of .branch__main, into the card's second grid row. -->
             <TopicPicker
               v-if="branch.questionerType && hasTopics(branch)"
+              class="branch__topics"
               :picker-id="`branch-${branch.id}`"
               :host-address="hostAddress"
               :questioner-type="branch.questionerType"
@@ -460,19 +461,22 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 }
 
 /* ── Node ── */
-/* QUIZ-664. Two rows from the list's grid: the card body, then the topics. An
-   open topic list grows only the second row, so the card beside it keeps its
-   action row level with this one instead of dropping it to the bottom. */
+/* QUIZ-664. Two rows from the list's grid: the card body, then the topics.
+   The card is drawn by its two parts, not by the <li>, so the body stretches
+   to the row and keeps closed cards level, while the topic panel sits at the
+   top of its row. An open list grows only its own card, and the card beside
+   it keeps its size instead of stretching around an empty area. */
 .branch {
   display: grid;
   grid-row: span 2;
   grid-template-rows: subgrid;
-  row-gap: 6px;
+  row-gap: 0;
+}
+
+.branch__main,
+.branch__topics {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 16px 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 .branch__main {
@@ -480,12 +484,34 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   display: flex;
   flex-direction: column;
   gap: 6px;
+  /* The same bottom padding with or without topics, so the bodies in a row
+     size alike and their action rows stay level. */
+  padding: 16px 20px 12px;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+}
+
+.branch__topics {
+  align-self: start;
+  /* Overlaps the body by a pixel, so no seam shows between the two parts. */
+  margin-top: -1px;
+  padding: 1px 20px 16px;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* A branch with no topic picker is one box. */
+.branch__main:last-child {
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 /* A branch with no bank recedes by sitting flat on the page instead of on a
    raised card. Opacity did the same job by fading the text with it, which put
    the label at 3.75:1 and the body copy at 2.31:1. */
-.branch--unbuilt {
+.branch--unbuilt .branch__main {
   background-color: var(--color-bg);
   border-style: dashed;
   box-shadow: none;
@@ -566,7 +592,8 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 /* A finished branch is still startable, so this changes its edge and nothing
    about whether it can be played. */
-.branch--complete {
+.branch--complete .branch__main,
+.branch--complete .branch__topics {
   border-color: var(--color-sage);
 }
 
