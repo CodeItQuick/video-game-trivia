@@ -43,7 +43,7 @@ const showsFeedback = (option: ShipItOption) =>
       <li v-for="option in options" :key="option.text">
         <button
           type="button"
-          class="ship-it-option block w-full text-left px-3 py-2 rounded-(--corner-md) border-l-4"
+          class="ship-it-option press-feedback block w-full text-left px-3 py-2 rounded-(--corner-md) border-l-4"
           :class="{
             'border-incorrect text-incorrect line-through': ruledOut.includes(option.text),
             'border-correct text-correct font-semibold': shipped && isAnswer(option),
