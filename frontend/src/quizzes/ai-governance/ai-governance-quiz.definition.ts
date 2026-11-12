@@ -13,6 +13,7 @@ export const aIGovernanceQuizDefinition: QuizDefinition = {
   questionerType: 'ai-governance',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: aIGovernanceGameOver,
   statisticsComponent: aIGovernanceStatistics,
 };

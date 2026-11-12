@@ -51,7 +51,7 @@
 | E30 | Building on LLM APIs Bank Depth | Take the Building on LLM APIs bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 |
 | E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-09 |
-| E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
 | E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
@@ -21293,19 +21293,138 @@ Measured on 2026-11-01, before any change:
 | Claims | **37**: 4 `strong`, 27 `moderate`, 6 `folklore` |
 | Keyable claims | **31** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E33 is complete, 2026-11-11.** The bank holds 400 questions, 100 a tier,
+across five categories of 80 each. The ledger holds 129 rows at L4, with 106
+keyable, 19 folklore and 3 contested. It started at 31 keyable and 6 folklore,
+and four research passes ran 29 queries, after a probe of two that drew Bias &
+Fairness. Every one of the 400 questions keys a `strong` or `moderate` claim,
+at **3.74 questions a claim** over 107 keyed claims. 48 of the 360 new
+questions record a folklore distractor. All four sharpening gates read 0 on all
+400 questions. Five reviewers read every new key against its claim before the
+first append, and the review changed 91 questions in place. Six keys stated
+more than their row and none named the wrong answer. Seven claims sit at the
+ceiling of five. **Policy & Regulation is nearest its ceiling**, with four
+claims spent and 15 free slots over 19 claims. It is where the next pass on
+this bank starts, and it needs research first. `-09` duplicates
+`llm_fundamentals-104` and is left to QUIZ-494.
+
+The tier order is junior, mid, senior, staff, which is the order
+`AIGovernanceQuestioner` passes to `TieredQuestioner` as easy, medium, hard
+and extreme. The ledger sits at L2, so the order is E23's: **retag first,
+then research.** One candidate line held no claim, so a probe of two queries
+ran before the lines were drawn, as `converting-a-bank-to-categories` asks.
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Attacks on a system that runs a model: prompt injection, exfiltration through tools, system prompt leakage | **ai_security** | that ledger's own header. `ai_security-14` and `-25` leak personal data under attack. This bank keeps what a model memorized and gives back without an attack, and the extraction rows `-12` and `-13` that it already grades |
+| Memorization as a property of the model: size, duplication, prompt length | **llm_fundamentals** | `llm_fundamentals-104`. `ai_governance-09` duplicates it on the count |
+| The vulnerability rate of AI-written code, and trust in an insecure suggestion | **security** | `security-48`, `-68`, `-75`, `-135`, as this ledger's header already says |
+| Productivity and quality of AI-assisted coding | **ai_workflow**, **code_quality** | those ledgers' own headers |
+| Judge bias in an evaluation | **llm_evaluation** | Judge Bias & Mitigation. Bias & Fairness here grades social bias toward people, never a judge's preference among answers |
+| Membership inference as an evaluation method | **llm_evaluation** | `llm_evaluation-87` |
+
+**One row duplicates `llm_fundamentals` on the count, and is left to QUIZ-494.**
+`ai_governance-09` grades the duplication effect that `llm_fundamentals-104`
+grades. Its two questions stay, and no round adds a question that keys it.
+
+### The vocabulary
+
+Five lines, cut by what a developer must answer for when AI touches the work:
+where the generated code came from, where the data goes, who is told that AI
+was used, what the organization and the law require, and whom the output
+treats unfairly. Each line passes the three tests in `CONTEXT.md`. The counts
+are a hand read of the ledger's keyable rows, less `-09`.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Licensing & Provenance | does code an assistant shows no source for carry no license? | a quoted copy rate means nothing without its similarity standard | **9**, -01 to -08, -10 |
+| Privacy & Data Use | does a consumer chatbot train on your chats? | an instruction to keep something confidential is not an access control | **8**, -12, -14 to -19, -21 |
+| Disclosure & Detection | do readers trust you less if you say AI helped? | a detector validated on one model generation may not transfer | **6**, -25 to -30 |
+| Policy & Regulation | does banning chatbots stop staff from using them? | an LLM only partly matches legal experts on AI Act documentation gaps | **7**, -22, -24, -32 to -35, -37 |
+| Bias & Fairness | does generated code treat people differently by gender? | prompt-level fairness instructions can raise the bias they target | **0**, the probe returned a measured literature |
+
+**Bias & Fairness had no claim when it was drawn.** The ledger's header did not
+name fairness as a subject, and no neighbouring bank grades social bias toward
+people. A probe of two queries returned four measured studies of social bias in
+generated code, from GPT-3.5 to 2026 reasoning models, and a literature on
+fairness through unawareness. The line has a route to sixteen. The probe's
+claims are graded in QUIZ-427, so the line is not counted before then.
+
+**EU AI Act was rejected as a line.** It names one statute, the second test,
+and its claims are few and qualitative. Regulation sits under Policy &
+Regulation.
+
+**Ethics Codes, Detection and Shadow AI were rejected as lines.** Each one is a
+facet of a line: a code is one more rule, a detector is the way to learn of
+undisclosed use, and shadow AI is the use that a policy does not reach.
+
+**Memorization was rejected.** It names a model mechanism, and it fails ADR
+0003, as the table above says.
+
+**Copyright Ownership was rejected.** Who owns AI output is law, and the ledger
+grades no statute text.
+
+**Prompt Injection & Data Exfiltration and Security of Generated Code were
+rejected** under ADR 0003, as the table above says.
+
+**AI Makes Code Unlicensed was rejected.** It states a belief, the third test.
+
+### The claim budget
+
+400 over five categories is 80 each. **The gate is 16** keyable claims a line
+(`--target 80`), 80 in all. The gate is **50 keyable claims away from 30**.
+Bias & Fairness at 0 and Disclosure & Detection at 6 are the lines that can
+sink the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 20 cells. Bias & Fairness holds no question,
+so round 1 gives it at least four a tier. Privacy & Data Use already holds 12,
+so it takes less of each round.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-423 · Group the Responsible AI bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `ai-governance-categories.ts` declares the five
+lines and the nine rejected ones, the questioner exposes them, and all forty
+questions carry the category first and a free descriptive tag second. The old
+first tags mapped by subject: Licensing to Licensing & Provenance, Privacy to
+Privacy & Data Use, Disclosure, Detection and Ownership to Disclosure &
+Detection, and Governance, Ethics and EU AI Act to Policy & Regulation.
+`'ai-governance'` is in `UNDER_CONVERSION`. The citation dry run reports 40
+questions cited, unchanged. Domain 636 and server 331 passing, and the domain
+linter reports 0 errors. The `--check` in the domain build failed before any
+change, as E34 recorded: the checkout holds CRLF and the generator writes LF.
+Regenerating changed no content.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Licensing & Provenance | 2 | 3 | 3 | 2 | 10 |
+| Privacy & Data Use | 4 | 2 | 3 | 3 | 12 |
+| Disclosure & Detection | 2 | 3 | 1 | 2 | 8 |
+| Policy & Regulation | 2 | 2 | 3 | 3 | 10 |
+| Bias & Fairness | **0** | **0** | **0** | **0** | **0** |
+
+**Four empty cells of 20, a per-category floor of 0, tier spread 1.00x.** The
+empty line is the one drawn on the probe, and round 1 fills it.
+
+**`claim-budget.mjs --target 80`** counts referenced claims only, as QUIZ-288
+recorded for E23. **By hand count of keyable rows:** 9, 8, 6, 7 and 0, short of
+the gate by 50.
+
+**`answer-length-stats.mjs`:** 0 of 10 flagged in each tier file.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 Draw the category lines for `domain/src/ai_governance_questions/`, declare them, retag all forty
@@ -21331,8 +21450,16 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-424 · Hold the Responsible AI tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-423
+
+**Shipped:** 2026-11-11. `domain/tests/ai-governance-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+authored category, a floor of 8 and the tiers within a tenth. Bias & Fairness
+held no question after the retag, so a named `NOT_YET_AUTHORED` list exempts
+it from the floor and from the empty-category check until QUIZ-430 empties
+the list. No-empty-cell is left for QUIZ-430. Domain 642 passing.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 `domain/tests/ai-governance-bank.test.ts`, modelled on
@@ -21348,7 +21475,31 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-425 · Take the Responsible AI ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 3. Maturity reads L3. Every `strong` and
+`moderate` row already carried a boundary, and the ledger held no `contested`
+row, so the pass spent its seven queries on the boundaries that the two lines
+deepest after the retag needed. **16 keyable claims and 2 folklore rows**
+(`-38` to `-55`), from 37 new sources. Licensing & Provenance went from 9 to 17:
+verbatim filters miss restructured copies, short completions are exact copies
+more often, most GitHub files are clones, license-selected datasets still hold
+copyleft code, and dataset license labels are unreliable. Privacy & Data Use
+went from 8 to 16: unlearned knowledge returns after 4-bit quantization,
+fine-tuning or adversarial prompts (three `strong` rows), code models leak
+personal data from training code, coding assistants filter almost no secrets,
+and client-side redaction works for personal data far better than for code.
+The folklore rows are `-46`, that a verbatim filter removes license exposure,
+and `-55`, that unlearning satisfies a deletion request. One query, on
+developers' privacy practices with assistants, gave nothing keyable. Copilot
+vulnerability rates were left to `security`, context poisoning to
+`ai_security`, and memorization scaling and the goldfish loss to
+`llm_fundamentals`. No other ledger was edited. `-39`, code unlearning that
+cuts reproduction by over 90 percent, stands in tension with `-47` to `-49`,
+and its boundary says that no study tested it against those attacks. **Rate:
+2.3 keyable claims a query**, 2.6 graded rows a query. `validate-ledger.mjs`
+passes at L3.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -21366,7 +21517,31 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-426 · Harvest the folklore the Responsible AI distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 4. Eight queries aimed at the disconnect,
+33 new sources, **five folklore rows** (`-68`, `-69`, `-73`, `-76`, `-77`),
+each beside the finding that corrects it, and **17 keyable findings** banked
+on the way (`-56` to `-77`). The beliefs: that publishing AI ethics
+principles puts them into practice, that a required independent audit makes
+a system accountable, that a prompt with its identifiers removed reveals
+nothing personal, that telling an assistant to write original code keeps it
+from copying, and that an experienced reader can tell AI-written text. `-76`
+has only indirect belief evidence, and the other four have direct or fairly
+direct evidence. Policy & Regulation went from 7 to 19 keyable on ethics
+policy decoupled from practice, impact assessments that disagree, audits with
+no measure of success, the New York City hiring-audit law and AI Act
+implementation cost. Privacy & Data Use went from 16 to 19 on attribute
+inference from text that names no one, and Licensing & Provenance from 17 to
+19. Auditors who use AI went nowhere, and a pull request integration rate was
+left to `ai_workflow`. No other ledger was edited. `-68` sits close to `-36`:
+`-36` is the developer's decision and `-68` the organization's practice, so a
+question must keep that split. **Folklore per line:** Licensing & Provenance
+3, Privacy & Data Use 4, Disclosure & Detection 2, Policy & Regulation 4, Bias
+& Fairness 0. Bias & Fairness was left to QUIZ-427, which ran beside it and
+found three. Measured rate: 2.1 keyable claims a query, 2.8 graded rows a
+query.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 6 folklore rows serve forty questions today, and 400 questions need
@@ -21382,8 +21557,34 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-427 · Evidence for the thinnest Responsible AI categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-423, QUIZ-425
+
+**Shipped:** 2026-11-11 as pass 5. Ten queries, 87 new sources, **32
+keyable claims, 5 folklore rows and 3 contested rows** (`-78` to `-117`).
+Bias & Fairness went from 0 to 20: every code model tested writes code that
+treats demographic groups differently, executed bias tests fed back to the
+model remove most of it while fairness instructions and personas do not,
+aligned models keep implicit stereotypes, intrinsic bias metrics and standard
+benchmarks predict deployed bias poorly, LLM resume screening favors
+female-named candidates from 2024 on and changed race direction across
+generations, removing the protected attribute does not prevent discrimination,
+and fairness toolkits and mitigation methods rarely deliver in practice.
+Disclosure & Detection went from 6 to 18: code watermarks fail under
+variable renaming, the disclosure trust penalty replicates with independent
+teams and grows with the share AI drafted, and text detectors flag
+non-native writers. The folklore rows are `-80`, `-85`, `-95`, `-104` and
+`-116`. `-82` (reasoning reduces code bias), `-101` (fairness costs accuracy)
+and `-112` (disclosure lowers trust in every context) are `contested`, and
+none of them may key. `-113` to `-117` are about text detectors, so no
+question about code keys them. Positional bias in candidate selection was
+left to `llm_evaluation`, watermark removal attacks to `ai_security`, and
+persona bias in general chat to `prompting`. No other ledger was edited. **Rate
+3.2 keyable claims a query.** Every line now holds 18 or more keyable claims by
+hand count, so the gate holds and QUIZ-428 needs no re-slice: Licensing &
+Provenance 19, Privacy & Data Use 19, Disclosure & Detection 18, Policy &
+Regulation 19, Bias & Fairness 20. `validate-ledger.mjs` passes.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -21398,8 +21599,29 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-428 · Take the remaining Responsible AI categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-427
+
+**Shipped:** 2026-11-11 as pass 6. Four queries, 22 new sources, **11
+keyable claims and 1 folklore row** (`-118` to `-129`). Every line was already
+at the gate after QUIZ-427, so this pass bought headroom: a claim keys at most
+five questions, and the two lines with the most questions to carry were
+deepened. Disclosure & Detection went from 18 to 25 on open-source AI
+contribution policies, repositories with no AI guideline, the effect of
+adopting one, agent commits that bot accounts miss, agent fingerprints in pull
+request text, reviewers who weigh accountability rather than authorship, and
+students who see no need to declare. The folklore row `-125` is the belief that
+bot accounts or co-author trailers count a project's AI code. Privacy & Data
+Use went from 19 to 23 on memorized credentials, leak rates that depend on the
+type of value, undisclosed collection by third-party LLM apps, and agents that
+leak in a quarter of tasks while answering privacy questions correctly.
+Enterprise data handling and developer telemetry returned nothing gradable.
+No other ledger was edited. **Keyable claims 106, every line at 19 or more by
+hand count:** Licensing & Provenance 19, Privacy & Data Use 23, Disclosure &
+Detection 25, Policy & Regulation 19, Bias & Fairness 20. `claim-budget.mjs`
+still reports the referenced claims only, as QUIZ-288 recorded for E23.
+Folklore 19, contested 3. Rate 2.8 keyable claims a query.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -21412,8 +21634,21 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-429 · Map the Responsible AI ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-426, QUIZ-428
+
+**Shipped:** 2026-11-11 as pass 7. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore, so
+nothing was rewritten and no index moved. **76 keyable claims are uncovered**
+and listed by line in `## Open gaps`, which is what the rounds draw from:
+Licensing & Provenance 10, Privacy & Data Use 15, Disclosure & Detection 19,
+Policy & Regulation 12, Bias & Fairness 20. The validator names each uncovered
+claim as a warning and passes. `validate-citation-wiring.mjs` passes, and the
+entry diff reads **0 added, 0 changed, 0 removed**, because the research
+passes extended no keyed row. `-09` duplicates `llm_fundamentals-104` and takes
+no new question. `-113` to `-117` grade text detectors, so no question about
+code keys them.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -21429,8 +21664,49 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-430 · Grow the Responsible AI bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-424, QUIZ-429
+
+**Shipped:** 2026-11-11. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff, the
+`NOT_YET_AUTHORED` exemption is gone, and the floor is ratcheted to 16, the
+size of Bias & Fairness after its first round. Domain 643 and server 331
+passing, and the domain linter reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Licensing & Provenance | 6 | 6 | 6 | 6 | 24 |
+| Privacy & Data Use | 7 | 5 | 6 | 6 | 24 |
+| Disclosure & Detection | 6 | 7 | 5 | 6 | 24 |
+| Policy & Regulation | 5 | 6 | 7 | 6 | 24 |
+| Bias & Fairness | 4 | 4 | 4 | 4 | 16 |
+
+**Zero empty cells of 20, floor 16, tier spread 1.00x.** Every line is past
+ten, so QUIZ-431 can run.
+
+**All five rounds were authored at once and appended one at a time.** A plan
+dealt the 360 slots over claims, tiers and rounds first, so that each claim
+takes three or four new questions spread over at least two tiers and never
+passes the ceiling of five. Ten authors then wrote every question for their
+own claims, so the questions on one claim ask about different facets. A
+scratch checker ran the friction, length, parallelism and stem gates and the
+stem check over a temporary copy of the bank, and every draft read clean
+before review. **Five reviewers then read every key of the 360 against its
+ledger row**, before any question reached the bank. They changed 91
+questions. Six keys stated more than their row: three in Policy &
+Regulation, two in Disclosure & Detection and one in Bias & Fairness. None
+named the wrong answer. The rest were near-duplicate facets, explanations
+that went past the row, and four wrong answers that a reader could defend.
+
+QUIZ-296 fired again: each tier file's tenth question ended without a comma
+and was fixed after the append. QUIZ-423 flagged no answer for length, so
+nothing was levelled. Length, friction, parallelism and stem gates 0 on all
+112 questions, and no file holds an em or en dash. Entry diff **72 added, 0
+changed, 0 removed**. 10 questions record a folklore distractor. None at the
+ceiling, and no new question keys `-09` or a contested row.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -21452,8 +21728,17 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-431 · Offer the Responsible AI topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-430
+
+**Shipped:** 2026-11-11. `ai-governance-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 16 or more and no empty cell.
+Server 331 and frontend 959 passing. No component work: the picker has been
+one component since QUIZ-162. The frontend suite needs the jsdom environment
+that `npm test` passes, and a bare `npx vitest run` fails 719 tests on
+`document is not defined`.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -21468,8 +21753,21 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-432 · Grow the Responsible AI bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-430
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 32, zero empty cells, tier spread 1.00x. Four lines hold 38 and Bias &
+Fairness 32, because it takes four questions a tier each round against three
+or four for the others. Every question was written and key-reviewed with the
+rest of the 360 before round 1, as QUIZ-430 records, and the checker read the
+round clean again against the bank as it stood. The append refused nothing,
+and QUIZ-296 did not fire, because each tier file's last question already
+ended with a comma. Length, friction, parallelism and stem gates 0 on all 184
+questions, and no file holds an em or en dash. Entry diff **72 added, 0
+changed, 0 removed**. 9 questions record a folklore distractor. None at the
+ceiling. Domain and server passing, and the domain linter reports 0 errors.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-430 apply, less the
@@ -21478,8 +21776,20 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-433 · Grow the Responsible AI bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-432
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 48, zero empty cells, tier spread 1.00x. Four lines hold 52 and Bias &
+Fairness 48, and every cell holds 11 to 15. The questions were written and
+key-reviewed with the rest of the 360 before round 1, as QUIZ-430 records,
+and the checker read the round clean again against the bank as it stood. The
+append refused nothing, and QUIZ-296 did not fire. Length, friction,
+parallelism and stem gates 0 on all 256 questions, and no file holds an em or
+en dash. Entry diff **72 added, 0 changed, 0 removed**. 10 questions record a
+folklore distractor. None at the ceiling. Domain and server passing, and the
+domain linter reports 0 errors.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-430 apply, less the
@@ -21488,8 +21798,21 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-434 · Grow the Responsible AI bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-433
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 64, zero empty cells, tier spread 1.00x. Four lines hold 66 and Bias &
+Fairness 64, and round 5 lands every line on 80. The questions were written
+and key-reviewed with the rest of the 360 before round 1, as QUIZ-430
+records, and the checker read the round clean again against the bank as it
+stood. The append refused nothing, and QUIZ-296 did not fire. Length,
+friction, parallelism and stem gates 0 on all 328 questions, and no file
+holds an em or en dash. Entry diff **72 added, 0 changed, 0 removed**. 7
+questions record a folklore distractor. One Policy & Regulation claim now
+sits at the ceiling of five, as the plan set it. Domain and server passing,
+and the domain linter reports 0 errors.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-430 apply, less the
@@ -21498,8 +21821,29 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-435 · Grow the Responsible AI bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-434
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 328 to 400.** Every line
+holds 80, every tier 100, and every cell 17 to 23. Floor ratcheted to 80,
+zero empty cells, tier spread 1.00x. The questions were written and
+key-reviewed with the rest of the 360 before round 1, as QUIZ-430 records,
+and the checker read the round clean again against the bank as it stood. The
+append refused nothing, and QUIZ-296 did not fire. Length, friction,
+parallelism and stem gates 0 on all 400 questions, and no file holds an em or
+en dash. Entry diff **72 added, 0 changed, 0 removed**. 12 questions record a
+folklore distractor. **Every keyable claim keys a question**, at 3.74
+questions a claim over 107 keyed claims. Seven claims sit at the ceiling of
+five: `-01` to `-03` in Licensing & Provenance and `-22`, `-24`, `-32` and
+`-33` in Policy & Regulation. 18 of 19 folklore rows serve a question, and
+`-104` serves none. `NOW.md`, the E33 row in the epics table and the E33
+header record the completion. Domain and server passing, and the domain
+linter reports 0 errors. The round-5 run failed one `tests/game.test.ts`
+citation test once, and it passed 3 of 3 runs alone. A leak check on
+2026-11-12 found three `senior_tester.ts` stems that resolve to another
+bank's claim: `#1` to `system_design-45`, `#8` to `observability-79` and
+`#25` to `observability-28`. E33 did not cause these. QUIZ-247 owns them.
+
 **Discovered by:** planning E33 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E33 row
@@ -26316,19 +26660,19 @@ It may share a cause with QUIZ-592.
 | QUIZ-420 | Grow the AI-Assisted Workflow bank, round 3 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-421 | Grow the AI-Assisted Workflow bank, round 4 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
 | QUIZ-422 | Grow the AI-Assisted Workflow bank, round 5 of five                                                                           | E32 AI-Assisted Workflow Bank Depth          | P2 | Yes       |
-| QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | No        |
-| QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | No        |
-| QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
-| QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | No        |
+| QUIZ-423 | Group the Responsible AI bank into categories                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-424 | Hold the Responsible AI tiers level and ratchet a per-category floor                                                          | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-425 | Take the Responsible AI ledger to L3                                                                                          | E33 Responsible AI Bank Depth                | P1 | Yes       |
+| QUIZ-426 | Harvest the folklore the Responsible AI distractors need                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-427 | Evidence for the thinnest Responsible AI categories                                                                           | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-428 | Take the remaining Responsible AI categories to the gate                                                                      | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-429 | Map the Responsible AI ledger to the bank at L4                                                                               | E33 Responsible AI Bank Depth                | P1 | Yes       |
+| QUIZ-430 | Grow the Responsible AI bank, round 1 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-431 | Offer the Responsible AI topics in the picker                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-432 | Grow the Responsible AI bank, round 2 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-433 | Grow the Responsible AI bank, round 3 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-434 | Grow the Responsible AI bank, round 4 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
+| QUIZ-435 | Grow the Responsible AI bank, round 5 of five                                                                                 | E33 Responsible AI Bank Depth                | P2 | Yes       |
 | QUIZ-436 | Group the Agents & Tool Use bank into categories                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-437 | Hold the Agents & Tool Use tiers level and ratchet a per-category floor                                                       | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-438 | Harvest the folklore the Agents & Tool Use distractors need                                                                   | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
