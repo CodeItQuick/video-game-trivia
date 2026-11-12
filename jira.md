@@ -26823,7 +26823,7 @@ It may share a cause with QUIZ-592.
 
 ## E45 — Track Page Order
 
-**E45 is complete, 2026-11-12.** Each branch card closes its topics behind a toggle, the AI-Assisted Developer branches sit in a recommended order, and the first unfinished branch says "Next step". A browser check and the role-track, accessibility and journey e2e specs passed on both tracks.
+**E45 is complete, 2026-11-12.** Each branch card closes its topics behind a toggle, the AI-Assisted Developer branches sit in a recommended order, and the first unfinished branch says "Next step". A browser check and the role-track, accessibility and journey e2e specs passed on both tracks. QUIZ-657 then led each lesson to the next one in its reading order.
 
 Filed on 2026-11-12. A Sleak review of the AI-Assisted Developer track page
 found two problems. First, every branch card shows its topic picker open, so
@@ -26933,7 +26933,8 @@ full accent on the page, per Sleak's accent rule.
 ---
 
 ### QUIZ-657 · Lead each lesson to the next lesson in its reading order
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `22c84d9e`. `readingOrder` and `nextLessonOf` in `domain/src/lessons/lesson-view.ts`, and `lessonSummaries` reads `readingOrder`. `/api/lessons/:id` sends `nextLesson`, and the last step of `LessonPage.vue` shows "Next lesson: <title> →". `wording-and-structure-that-help` leads to `choosing-few-shot-examples`, and `what-makes-someone-good-at-prompting` leads nowhere. Domain 671/671, server 333/333, frontend 967/967. No browser check: a stale server held port 3000.
 **Discovered by:** the user, on 2026-11-12, after E45. The user asked for a
 logical order for the lessons as well. E41 and E42 already put both lesson
 areas in groups, in a reading order, but the order shows only on the list. The
@@ -27605,4 +27606,4 @@ link stays. The groups and their order do not change, because
 | QUIZ-654 | Hide each branch's topics until the player asks for them                                                                      | E45 Track Page Order                         | P2 | Yes       |
 | QUIZ-655 | Arrange the AI-Assisted Developer branches in a recommended order                                                             | E45 Track Page Order                         | P2 | Yes       |
 | QUIZ-656 | Mark the next step on a track                                                                                                 | E45 Track Page Order                         | P3 | Yes       |
-| QUIZ-657 | Lead each lesson to the next lesson in its reading order                                                                      | E45 Track Page Order                         | P2 | No        |
+| QUIZ-657 | Lead each lesson to the next lesson in its reading order                                                                      | E45 Track Page Order                         | P2 | Yes       |
