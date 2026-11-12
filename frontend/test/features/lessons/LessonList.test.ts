@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import LessonList from '../../../src/features/lessons/LessonList.vue';
 import { HOST } from '../../support/api';
-import { mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
+import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 
 afterEach(() => {
@@ -153,6 +153,41 @@ describe('LessonList', () => {
     await mountList();
 
     expect(vi.mocked(fetch).mock.calls[0][0]).toBe(`${HOST}/api/lessons?area=agentic_coding&player_id=reader-guid`);
+  });
+
+  // QUIZ-678.
+  it('names the branch in the heading', async () => {
+    mockFetchByPath({ '/api/track': { branches: [{ id: 'agentic-coding', label: 'Agents & Tool Use' }] } }, LISTING);
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('h1').text()).toBe('Agents & Tool Use lessons');
+  });
+
+  it('leads with one Continue button to the first lesson not completed, and counts the completed', async () => {
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], status: null }] });
+
+    const wrapper = await mountList();
+
+    expect(wrapper.findAll('.app-button--primary').map(button => [button.text(), button.attributes('href')]))
+      .toEqual([['Continue: Another lesson →', '?lesson=other']]);
+    expect(wrapper.find('.lesson-list-completed').text()).toBe('1 of 2 completed');
+  });
+
+  it('says Start on the button when the learner has read no lesson', async () => {
+    mockFetchJson(LISTING);
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('.lesson-list-continue').text()).toBe('Start: How an agent chooses a tool →');
+  });
+
+  it('shows no Continue button when every lesson is completed', async () => {
+    mockFetchJson({ ...LISTING, lessons: LISTING.lessons.map(lesson => ({ ...lesson, status: 'completed' })) });
+
+    const wrapper = await mountList();
+
+    expect(wrapper.findAll('.lesson-list-continue')).toHaveLength(0);
   });
 
   it('links back to the track', async () => {

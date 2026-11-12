@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
 import SimpleCard from '../../components/SimpleCard.vue';
+import AppButton from '../../components/AppButton.vue';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
 import { rememberedStep } from './lesson-steps';
@@ -31,10 +32,27 @@ const load = async () => {
     );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     listing.value = await response.json();
+    void loadBranchLabel();
   } catch {
     error.value = 'The lessons did not load. Check your connection, then try again.';
   } finally {
     loading.value = false;
+  }
+};
+
+// QUIZ-678. The list API names the branch by id only, and the track holds its label.
+// Without it the heading says "Lessons", so a failed read is not worth a banner.
+const branchLabel = ref<string | null>(null);
+const loadBranchLabel = async () => {
+  const { branchId, trackId } = listing.value ?? {};
+  if (!branchId || !trackId) return;
+  try {
+    const response = await fetch(`${props.hostAddress}/api/track?track=${encodeURIComponent(trackId)}`);
+    if (!response.ok) return;
+    const track: { branches: { id: string; label: string }[] } = await response.json();
+    branchLabel.value = track.branches.find(branch => branch.id === branchId)?.label ?? null;
+  } catch {
+    // The heading stays "Lessons".
   }
 };
 
@@ -74,6 +92,10 @@ const sections = computed(() => {
 // QUIZ-675. A started lesson opens where this browser left it, and a completed one on step 1.
 const lessonHref = (lesson: Summary) =>
   lesson.status === 'started' && rememberedStep(lesson.id) > 1 ? `?lesson=${lesson.id}&step=${rememberedStep(lesson.id)}` : `?lesson=${lesson.id}`;
+// QUIZ-678. One way in: the first lesson in reading order that this player has not completed.
+const nextUp = computed(() => listing.value?.lessons.find(lesson => lesson.status !== 'completed') ?? null);
+const anyRead = computed(() => listing.value?.lessons.some(lesson => Boolean(lesson.status)) ?? false);
+const completedCount = computed(() => listing.value?.lessons.filter(lesson => lesson.status === 'completed').length ?? 0);
 const questionLabel = (count: number) => (count === 1 ? '1 question' : `${count} questions`);
 const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId}` : '/');
 </script>
@@ -92,9 +114,13 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
       <a :href="backHref()" class="text-sage underline lesson-back inline-block text-(length:--type-sm) mb-2">
         {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
       </a>
-      <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-4">Lessons</h1>
+      <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-1">{{ branchLabel ? `${branchLabel} lessons` : 'Lessons' }}</h1>
       <p v-if="listing.lessons.length === 0" class="lesson-list-empty mb-4">No lessons yet</p>
       <template v-else>
+        <p class="lesson-list-completed text-(length:--type-sm) mb-4">{{ completedCount }} of {{ listing.lessons.length }} completed</p>
+        <AppButton v-if="nextUp" :href="lessonHref(nextUp)" class="lesson-list-continue mb-2">
+          {{ anyRead ? 'Continue' : 'Start' }}: {{ nextUp.title }} →
+        </AppButton>
         <div v-for="section in sections" :key="section.title ?? ''" class="lesson-group">
           <h2 v-if="section.title" class="lesson-group-title text-(length:--type-lg) leading-snug font-semibold mt-6 mb-3 scroll-mt-24">{{ section.title }}</h2>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
