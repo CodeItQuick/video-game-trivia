@@ -357,6 +357,55 @@ describe('RoleTrack', () => {
 });
 
 // ---------------------------------------------------------------------------
+// The next step — QUIZ-656
+// ---------------------------------------------------------------------------
+
+describe('RoleTrack – the next step', () => {
+  const STAFF = rating(4, 'Staff', 2400);
+  const nextSteps = (wrapper: Awaited<ReturnType<typeof mountTrack>>) =>
+    wrapper.findAll('.branch--next').map(node => node.attributes('id'));
+
+  it('marks no next step before the player has a rung, so the role test keeps the accent', async () => {
+    mockFetchJson({ ...TRACK, branches: [branch('fundamentals', 'Fundamentals', 'developer')] });
+    const wrapper = await mountTrack();
+
+    expect(nextSteps(wrapper)).toEqual([]);
+    expect(wrapper.find('#start-role-test').classes()).not.toContain('track-test__start--secondary');
+  });
+
+  it('marks the first built branch not complete, in words, once the player has a rung', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(nextSteps(wrapper)).toEqual(['branch-fundamentals']);
+    expect(wrapper.find('#branch-fundamentals .chip--next').text()).toBe('Next step');
+    expect(wrapper.find('#start-role-test').classes()).toContain('track-test__start--secondary');
+  });
+
+  it('passes over a complete branch and a branch with no bank', async () => {
+    mockFetchJson({
+      ...TRACK,
+      branches: [
+        branch('concurrency', 'Concurrency', 'concurrency', [], STAFF),
+        unbuiltBranch('databases', 'Databases & SQL'),
+        branch('system-design', 'System Design', 'system-design'),
+      ],
+    });
+    const wrapper = await mountTrack();
+
+    expect(nextSteps(wrapper)).toEqual(['branch-system-design']);
+  });
+
+  it('marks no next step when every branch is complete', async () => {
+    mockFetchJson({ ...TRACK, branches: [branch('concurrency', 'Concurrency', 'concurrency', [], STAFF)] });
+    const wrapper = await mountTrack();
+
+    expect(nextSteps(wrapper)).toEqual([]);
+    expect(wrapper.text()).not.toContain('Next step');
+  });
+});
+
+// ---------------------------------------------------------------------------
 // The whole-role test — QUIZ-132
 // ---------------------------------------------------------------------------
 

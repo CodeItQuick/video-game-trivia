@@ -26,6 +26,7 @@
         type="button"
         id="start-role-test"
         class="track-test__start"
+        :class="{ 'track-test__start--secondary': nextStepId }"
         :disabled="starting === ROLE_TEST"
         @click="startRoleTest"
       >
@@ -64,6 +65,7 @@
             :class="{
               'branch--unbuilt': !branch.built,
               'branch--complete': branch.progress?.complete,
+              'branch--next': branch.id === nextStepId,
             }"
             :id="`branch-${branch.id}`"
           >
@@ -88,6 +90,8 @@
                    colour, and a player who has finished a branch is exactly who
                    wants to see it at a glance. -->
               <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
+              <!-- QUIZ-656. Said in words, so the accent is not the message. -->
+              <span v-if="branch.id === nextStepId" class="chip chip--next">Next step</span>
 
               <!-- Lessons first, then the quiz: a player reads before a sitting. -->
               <div class="branch__actions">
@@ -131,7 +135,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
 import TopicPicker from '../../components/TopicPicker.vue';
@@ -237,6 +241,17 @@ const hasTopics = (branch: TrackBranch): boolean =>
 const starting = ref<string | null>(null);
 
 /** A branch already sat invites the player back to climb, not to begin again. */
+/**
+ * QUIZ-656. The first built branch, in the track's order, that is not complete.
+ * Undefined until the player has a rung anywhere, because before that the role
+ * test is the way in and keeps the one full accent on the page.
+ */
+const nextStepId = computed<string | undefined>(() => {
+  const branches = track.value?.branches ?? [];
+  if (!branches.some(branch => (branch.rating?.level ?? 0) > 0)) return undefined;
+  return branches.find(branch => branch.built && !branch.progress?.complete)?.id;
+});
+
 const startLabel = (branch: TrackBranch): string =>
   (branch.rating?.level ?? 0) > 0 ? 'Climb this branch' : 'Start this branch';
 
@@ -381,6 +396,18 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   opacity: 0.7;
 }
 
+/* QUIZ-656. Once a next step exists it takes the accent, so the role test
+   steps down to an outline and the page keeps one focal point. */
+.track-test__start--secondary {
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+}
+
+.track-test__start--secondary:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
 .track-test__note {
   margin-top: 8px;
   font-family: var(--font-body);
@@ -502,6 +529,21 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   border-color: var(--color-sage);
   color: var(--color-sage);
   font-weight: 600;
+}
+
+/* QUIZ-656. Sage-hover, because plain sage text measured 4.35:1 on the page
+   background (QUIZ-632). */
+.chip--next {
+  border-color: var(--color-sage-hover);
+  color: var(--color-sage-hover);
+  font-weight: 600;
+}
+
+/* QUIZ-656. The one start button that carries the full accent at rest. */
+.branch--next .branch__start:not(:disabled) {
+  background-color: var(--color-sage);
+  border-color: var(--color-sage);
+  color: white;
 }
 
 /* A finished branch is still startable, so this changes its edge and nothing
