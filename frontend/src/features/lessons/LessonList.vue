@@ -160,16 +160,16 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
               >
                 <a :href="lessonHref(lesson)" class="text-sage underline font-semibold text-(length:--type-lg) leading-snug text-pretty lesson-list-title after:absolute after:inset-0">{{ lesson.title }}</a>
                 <p class="lesson-list-opening mt-2 text-pretty" :class="{ 'text-text-secondary': lesson.status === 'completed' }">{{ lesson.opening }}</p>
-                <!-- The meta lines sit at the foot of the card, so two cards in a row align them. -->
+                <!-- The meta line is the last line of the card, so two cards in a row align it. -->
                 <div class="mt-auto pt-2 text-(length:--type-sm)">
+                  <!-- QUIZ-658, QUIZ-660. Said in words, so the colour is not the message. -->
+                  <p v-if="lesson.status === 'completed'" class="lesson-status lesson-status--completed font-semibold mb-2 text-sage-hover">✓ Completed</p>
+                  <p v-else-if="lesson.status === 'started'" class="lesson-status lesson-status--started mb-2">Started</p>
                   <p>
                     <span class="lesson-list-count">{{ questionLabel(lesson.questionCount) }}</span>
                     <span aria-hidden="true"> · </span>
                     <span class="lesson-list-minutes">{{ lesson.minutes }} min read</span>
                   </p>
-                  <!-- QUIZ-658, QUIZ-660. Said in words, so the colour is not the message. -->
-                  <p v-if="lesson.status === 'completed'" class="lesson-status lesson-status--completed font-semibold mt-2 text-sage-hover">✓ Completed</p>
-                  <p v-else-if="lesson.status === 'started'" class="lesson-status lesson-status--started mt-2">Started</p>
                 </div>
               </div>
             </li>
