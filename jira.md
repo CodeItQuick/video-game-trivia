@@ -2543,6 +2543,18 @@ return no citations.
 - The test controls the draw, with a spy on `Math.random` or a fixed question
   order, and passes on 50 runs in a row
 
+**Wave 2 note, 2026-11-12:** the lesson flow session saw three more tests fail
+once and pass on the next run. That session changed no domain or server code.
+Other sessions ran builds on the same machine at the same time.
+
+- `domain/tests/game.test.ts`: "plays a three-player game through GameRunner
+  and logs a score". The domain suite then passed twice (674/674).
+- `server/tests/auth.test.js`: "refuses a bad token on /api/ rather than
+  serving the anonymous path".
+- `server/tests/session-continuity.test.js`: "asks a question against an
+  instance that never made the session". The server suite then passed
+  (359/359).
+
 ---
 
 ## E3 — Question Banks
