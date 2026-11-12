@@ -2096,7 +2096,7 @@ export const stepByStepOrAllAtOnce: Lesson = {
             },
         ],
     },
-    applyIntro: 'So how do we work with the agent? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says how often to check in, because no row gives a rate.',
+    applyIntro: 'So how do we work with the agent? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says how often to check in, because no finding gives a rate.',
     apply: [
         { text: 'Work with an agent incrementally on a real issue rather than delegating the whole task in one shot.', claimId: 'agentic_coding-47', headline: 'Work with the agent incrementally' },
         { text: "Take part in an agent's decisions step by step, since with a spreadsheet agent that surfaced errors that a review of the finished output would have missed.", claimId: 'agentic_coding-85', headline: 'Take part in its decisions step by step' },
