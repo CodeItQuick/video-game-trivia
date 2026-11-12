@@ -1732,7 +1732,7 @@ export const whatExamplesTeach: Lesson = {
         apply: 'Writing examples with this in mind',
         close: 'Boss fight',
     },
-    idea: 'A few-shot prompt raises two questions: which examples to choose, and what a model takes from them. This lesson asks the second one. Does a model learn the answer from each labeled pair, or does it work out which task you mean? The rows measured GPT-3 in 2021, 12 models including GPT-3 in 2022, the GPT-3, LLaMA and OPT families in 2023, and Llama 2, Llama 3, Mistral and OLMo models in 2024.',
+    idea: 'A few-shot prompt raises two questions: which examples to choose, and what a model takes from them. This lesson asks the second one. Does a model learn the answer from each labeled pair, or does it work out which task you mean? The research measured GPT-3 in 2021, 12 models including GPT-3 in 2022, the GPT-3, LLaMA and OPT families in 2023, and Llama 2, Llama 3, Mistral and OLMo models in 2024.',
     show: {
         illustrative: false,
         alt: 'On the GPT-3, LLaMA and OPT families in 2023, few-shot examples worked in two ways. Recognizing the task did not improve with more examples or model size. Learning a new mapping did improve.',
@@ -1757,8 +1757,8 @@ export const whatExamplesTeach: Lesson = {
     why: [
         'Start with the labels. In 2022, on 12 models including GPT-3, on classification and multiple choice, the correctness of the labels in few-shot examples mattered little. Random labels barely hurt. The label space, the input distribution and the format drove the gain.',
         'So what is an example doing? A 2023 study of the GPT-3, LLaMA and OPT families on classification datasets found that few-shot examples work in two ways. Recognizing the task did not improve with more examples or with model size. Learning a new mapping did. The flow above shows the two routes.',
-        'Can you skip the examples altogether? On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. The row gives the reason: the examples located a known task more than they taught a new one. The ledger notes that the later 2023 work measured those two effects separately.',
-        'Does that mean you can drop the examples? A 2024 study measured Llama 2, Llama 3, Mistral and OLMo models with a log-likelihood sensitivity index. Adding even one few-shot exemplar almost always reduced prompt sensitivity substantially, though it did not remove it. The GPT-3 result from 2021 measured accuracy and this result measured prompt sensitivity, and no row tests the two against each other. This lesson states both and does not pick one.',
+        'Can you skip the examples altogether? On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. The finding gives the reason: the examples located a known task more than they taught a new one. Our review notes that the later 2023 work measured those two effects separately.',
+        'Does that mean you can drop the examples? A 2024 study measured Llama 2, Llama 3, Mistral and OLMo models with a log-likelihood sensitivity index. Adding even one few-shot exemplar almost always reduced prompt sensitivity substantially, though it did not remove it. The GPT-3 result from 2021 measured accuracy and this result measured prompt sensitivity, and no finding tests the two against each other. This lesson states both and does not pick one.',
     ],
     truthCheck: [
         { statement: 'Few-shot examples with random labels barely hurt the result.', verdict: 'True' },
@@ -1827,7 +1827,7 @@ export const whatExamplesTeach: Lesson = {
         culprit: 3,
         solution: 'Label correctness matters little. The data and the grader did not change, the model did react to the format of the examples, and correct labels were not what drove the gain.',
     },
-    applyIntro: 'So how do you write examples with this in mind? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So how do you write examples with this in mind? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         {
             text: 'Expect the label space, the input distribution and the format of your examples to drive the gain more than the correctness of each label, as on 12 models including GPT-3 in 2022.',
