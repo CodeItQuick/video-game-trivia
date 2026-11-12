@@ -2,7 +2,7 @@ const juniorQuestions = [
     {
         setup: 'A preregistered study tested 100 students on vibe coding, which means building software from prompts without editing the code.',
         question: 'Which skill predicted their vibe coding performance?',
-        a: 'Prompt wording',
+        a: 'AI familiarity',
         b: 'Keyboard speed',
         c: 'CS achievement',
         e: 'Game experience',
@@ -22,9 +22,9 @@ const juniorQuestions = [
         e: 'Formal code review',
         mmr: 100,
         tags: ['Checking Unread Code', 'Quality Assurance'],
-        explanation: 'Across 518 first-hand accounts, many vibe coders skipped testing, kept the output unmodified, or ' +
-            'asked the AI to check its own work. Students on a vibe coding platform mostly tested common cases in ' +
-            'the running prototype and only rarely read or edited the code.'
+        explanation: 'Across 101 practitioner sources, vibe coders mostly checked by running the app. Many skipped ' +
+            'quality assurance, kept the output unmodified, or asked the AI to check its own work. Students on ' +
+            'Replit and builders at a hackathon rarely read or edited the code.'
     },
     {
         setup: 'In a 2024 study, 26 participants used ChatGPT on a complex web development task.',
@@ -35,8 +35,8 @@ const juniorQuestions = [
         e: 'All of them',
         mmr: 100,
         tags: ['Iteration & Repair', 'Dead Ends'],
-        explanation: 'Seventeen of the 26 participants abandoned ChatGPT because of persistent failures, such as wrong ' +
-            'or incomplete answers and lost context. Unhelpful responses made abandonment about 11 times more ' +
+        explanation: 'Seventeen of the 26 participants abandoned ChatGPT. Persistent unhelpful responses made ' +
+            'abandonment about 11 times more ' +
             'likely. A builder who cannot read the code has no other route when the assistant stalls.'
     },
     {
@@ -75,8 +75,8 @@ const juniorQuestions = [
         e: 'Almost never',
         mmr: 100,
         tags: ['Checking Unread Code', 'Comprehension'],
-        explanation: 'Students succeeded on 32.5 percent of task instances. Unfamiliar syntax, language barriers and ' +
-            'automation bias, the habit of trusting machine output, all played a part. Someone with less training ' +
+        explanation: 'Students succeeded on 32.5 percent of task instances. Automation bias, the habit of trusting ' +
+            'machine output, was among the causes. Someone with less training ' +
             'than a CS1 student has even less chance of judging generated code by reading it.'
     },
     {
@@ -106,7 +106,7 @@ const juniorQuestions = [
             'they hit barriers.'
     },
     {
-        setup: 'A proteomics researcher used vibe coding to build a data analysis app with upload, statistics and plots.',
+        setup: 'In 2026, a domain expert with little coding experience used vibe coding to build an omics analysis platform.',
         question: 'How long did the build take?',
         a: 'About a month',
         b: 'About a week',
@@ -114,10 +114,9 @@ const juniorQuestions = [
         e: 'About a day',
         mmr: 100,
         tags: ['Prototype to Production', 'Domain Experts'],
-        explanation: 'The working platform took four prompts, under 10 minutes and under two dollars of model use. A ' +
-            'medical physicist built an inventory app meeting all eight requirements in about 13 hours. These are ' +
-            'case reports written by the builders, and they say nothing about upkeep, but narrow tools for a domain ' +
-            'expert are where vibe coding is fastest.'
+        explanation: 'The working platform took four prompts and under 10 minutes. A clinical inventory app meeting ' +
+            'all eight requirements took about 13 hours. These are self-evaluated case reports of narrow tools, ' +
+            'written by the builders, and they say nothing about long-term upkeep.'
     },
     {
         setup: 'A survey of 162 vibe coders compared non-coders, novices and professional developers.',
@@ -210,7 +209,7 @@ const juniorQuestions = [
         explanation: 'In 2026, 68.3 percent of the artifacts ran out of the box, and Java ran at only 44 percent. Half of the failures were missing dependencies and configuration rather than faulty code. An app that runs on the builder\'s machine may not run anywhere else.'
     },
     {
-        setup: 'In 2026, six coding agents built whole projects from requirements, and judges checked each project.',
+        setup: 'In 2026, six coding agents built whole projects from requirements, and a benchmark checked each project.',
         question: 'Which part did the projects most often get right?',
         a: 'System design',
         b: 'Data layer',
@@ -383,7 +382,7 @@ const juniorQuestions = [
         e: 'Brand-new one',
         mmr: 100,
         tags: ['Whole-App Generation', 'Framework Choice'],
-        explanation: 'Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones. In BaxBench in 2025, OpenAI o1 was best at 62 percent correct across 392 tasks, and a 2026 study in eight frameworks found mid-tier models did well on Flask and worse on Django.'
+        explanation: 'Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones. In BaxBench in 2025, OpenAI o1 was best at 62 percent correct across 392 tasks, and a 2026 study in eight frameworks agreed.'
     },
     {
         setup: 'In 2026, KOCO-BENCH tested coding agents on project tasks in specialized domains. Claude Code was the best agent.',
@@ -486,7 +485,7 @@ const juniorQuestions = [
     },
     {
         setup: 'Twelve novices used Wix ADI, an AI full-site generator, on onboarding tasks and then on customization tasks.',
-        question: 'How many completed the hardest customization task?',
+        question: 'How many completed the later customization task?',
         a: 'Nearly all',
         b: 'About two thirds',
         c: 'About a third',
@@ -863,7 +862,7 @@ const juniorQuestions = [
         question: 'How did the explanations make the errors feel?',
         a: 'More confusing',
         b: 'Less familiar',
-        c: 'Much clearer',
+        c: 'Less confusing',
         e: 'More hidden',
         mmr: 100,
         tags: ['Iteration & Repair', 'Felt Clarity'],

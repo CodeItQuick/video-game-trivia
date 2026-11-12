@@ -11,8 +11,7 @@ const seniorQuestions = [
         mmr: 300,
         tags: ['Whole-App Generation', 'Structural Constraints'],
         explanation: 'Assertion pass rates fell by 27.28 points on average from the baseline to fully specified tasks, ' +
-            'a pattern the authors call constraint decay. Data-layer defects, such as wrong queries and ORM ' +
-            'violations, were the leading cause. Production structure is exactly what an unread vibe-coded backend ' +
+            'and data-layer defects were the leading cause. Production structure is exactly what an unread vibe-coded backend ' +
             'is most likely to get wrong.'
     },
     {
@@ -51,8 +50,7 @@ const seniorQuestions = [
         mmr: 300,
         tags: ['Iteration & Repair', 'Dead Ends'],
         explanation: 'Unhelpful responses raised the likelihood of abandonment by a factor of 11, and 17 of 26 ' +
-            'participants gave up. Each additional prompt lowered the probability by 17 percent, so persistence ' +
-            'helped only when the answers were improving.'
+            'participants gave up. The evidence is one study with ChatGPT of 2024.'
     },
     {
         setup: 'A clinician built an app with AI. Users rated its usability at 92 of 100, and all 78 automated test cases passed.',
@@ -63,8 +61,8 @@ const seniorQuestions = [
         e: 'Slow database',
         mmr: 300,
         tags: ['Checking Unread Code', 'Independent Review'],
-        explanation: 'Reviewers corrected 17 of the 78 expected results, found mislabelled instruments, an analytics ' +
-            'tag that broke the app\'s privacy claim, and text too small and low in contrast for accessibility. ' +
+        explanation: 'Reviewers corrected 17 of the 78 expected results, found a privacy breach, and found ' +
+            'accessibility failures. ' +
             'Happy users and passing tests did not establish that the app was correct.'
     },
     {
@@ -116,7 +114,7 @@ const seniorQuestions = [
         e: 'Barely usable',
         mmr: 300,
         tags: ['Prototype to Production', 'Perceived Quality'],
-        explanation: 'Vibe coders reported instant success and flow, yet most saw the result as fast but flawed, with ' +
+        explanation: 'Motivated by speed, most vibe coders saw the result as fast but flawed, with ' +
             'reliability and maintainability concerns. This is self-report, not measurement, and it agrees with ' +
             'what benchmarks of generated apps find.'
     },
@@ -390,8 +388,8 @@ const seniorQuestions = [
         setup: 'In 2026, MirrorCode had frontier agents reimplement programs from their behavior alone, without the source.',
         question: 'How much of that work did the best agent solve?',
         a: 'Nearly all',
-        b: 'About half',
-        c: 'Almost none',
+        b: 'Almost none',
+        c: 'About half',
         e: 'About a tenth',
         mmr: 300,
         tags: ['Whole-App Generation', 'Behavior Alone'],
@@ -519,7 +517,7 @@ const seniorQuestions = [
         explanation: 'Non-technical users can build high-fidelity throw-away prototypes, but deployment and long-term maintenance stay dependent on technical expertise. A 2026 survey of 85 users with 39 interviews, a 2025 hackathon and a health educator\'s account agree.'
     },
     {
-        setup: 'Six AI app builders built multi-role business apps in 2026. Testers scored concurrency, handling many users at once.',
+        setup: 'Six AI app builders built apps in three domains in 2026. Testers scored concurrency, handling many users at once.',
         question: 'How low did concurrency handling score?',
         a: 'About 95 percent',
         b: 'About 60 percent',
@@ -607,7 +605,7 @@ const seniorQuestions = [
         explanation: 'A model\'s general coding rank does not carry over to specialized frameworks. Top general-domain models did not consistently lead across 12 application domains, and the best coding agent reached about a third of domain-specific project tasks. A trial in the target domain tells the team more than the general rank.'
     },
     {
-        setup: 'Marketing and sales staff could not reliably verify AI-generated analyses in a 2025 study.',
+        setup: 'Marketing and sales staff could not reliably verify AI-generated code in a 2025 study.',
         question: 'Which other group showed the same verification gap?',
         a: 'Senior engineers',
         b: 'Security auditors',
@@ -621,8 +619,8 @@ const seniorQuestions = [
         setup: 'In 2024, 15 CS1 students had ChatGPT available while they solved their course tasks.',
         question: 'How often did they paste the full task?',
         a: 'Nearly all',
-        b: 'About a third',
-        c: 'About 5 percent',
+        b: 'About 5 percent',
+        c: 'About a third',
         e: 'About 90 percent',
         mmr: 300,
         tags: ['Checking Unread Code', 'Pasted Tasks'],
@@ -992,7 +990,7 @@ const seniorQuestions = [
         explanation: 'Building a working website from scratch failed most functional tests for the leading 2025 pairings. Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time in Web-Bench, which held 50 projects of 20 tasks each.'
     },
     {
-        setup: 'Business users were told that the AI often errs before they checked its generated analyses.',
+        setup: 'Business users were told that the AI often errs before they checked its generated code.',
         question: 'How much did that warning protect them?',
         a: 'Completely',
         b: 'Quite well',

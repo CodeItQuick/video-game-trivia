@@ -8,12 +8,12 @@ const staffQuestions = [
         e: 'Under 5 percent',
         mmr: 400,
         tags: ['Whole-App Generation', 'End-to-End Success'],
-        explanation: 'Opus 4.6 and GPT-5.2 led with 46 and 42 percent, and no open-weight model passed 12 percent. Three ' +
+        explanation: 'Opus 4.6 built a fully correct app first time in 46 percent of tasks, and it led with GPT-5.2. Three ' +
             'other 2026 benchmarks put whole-app and whole-project success between about 27 and 62 percent. ' +
             'Reliable zero-to-one building is not yet what any model delivers.'
     },
     {
-        setup: 'A benchmark of generated web apps compared how often different automated evaluators agreed, step by step.',
+        setup: 'A 2026 benchmark of generated web apps compared how often different automated evaluators agreed, step by step.',
         question: 'How consistent were the evaluators?',
         a: 'Always agreed',
         b: 'Never agreed',
@@ -29,17 +29,17 @@ const staffQuestions = [
         setup: 'A 2026 benchmark gave six coding agents full project requirements and judged the repositories they produced.',
         question: 'Where did the agents fail most?',
         a: 'Basic features',
-        b: 'Data structures',
+        b: 'Code syntax',
         c: 'System design',
         e: 'User interface',
         mmr: 400,
         tags: ['Whole-App Generation', 'Failure Modes'],
-        explanation: 'Agents handled basic functionality and data structures but struggled with complex system ' +
-            'design, time complexity and resource management, for 27.38 percent acceptance overall. A separate ' +
-            'study found data-layer defects the leading cause of failure in generated backends.'
+        explanation: 'Agents passed basic functionality but failed on system design, the data layer and resource ' +
+            'management. A separate 2026 study named data-layer defects the leading root cause of failure in ' +
+            'generated backends.'
     },
     {
-        setup: 'Across 16 frontier models, a benchmark correlated self-testing during generation with end-to-end app accuracy.',
+        setup: 'Across 16 frontier models of 2026, a benchmark correlated self-testing during generation with end-to-end app accuracy.',
         question: 'How strong was the correlation?',
         a: 'r = 0.05',
         b: 'r = 0.30',
@@ -52,17 +52,17 @@ const staffQuestions = [
             'behavior to look for when choosing how to build without reading code.'
     },
     {
-        setup: 'Six AI app builder platforms were scored on the engineering quality of the multi-role apps they generated.',
+        setup: 'In 2026, six AI app builder platforms were scored on the engineering quality of apps they generated in three domains.',
         question: 'What was the best engineering quality score?',
         a: 'Above 90 percent',
         b: 'About 80 percent',
         c: 'Under 60 percent',
         e: 'Under 10 percent',
         mmr: 400,
-        tags: ['Prototype to Production', 'App Builders'],
-        explanation: 'No platform scored above 60 percent on engineering quality, concurrency handling fell to 6 percent, ' +
-            'and the human effort needed after generation varied widely. The authors call the results descriptive ' +
-            'of their sample, but the production-readiness cliff was common to all six.'
+        tags: ['Prototype to Production', 'Builder Platforms'],
+        explanation: 'No platform scored above 60 percent on engineering quality, and concurrency handling fell as low ' +
+            'as 6 percent. The platforms produced polished user interfaces over absent or broken backends. The ' +
+            'authors call the results descriptive of their sample.'
     },
     {
         setup: 'Your team plans to grow a vibe-coded app for a year by prompting the same model for each new feature.',
@@ -78,7 +78,7 @@ const staffQuestions = [
             'prompting compounds its own unreviewed defects.'
     },
     {
-        setup: 'Non-programmers missed flaws in AI data analyses, so researchers split each answer into clear steps with alternatives.',
+        setup: 'In 2025, business users missed flaws in AI-generated code, so researchers reformatted each answer step by step.',
         question: 'Did the restructuring fix their verification?',
         a: 'Fully fixed it',
         b: 'Made it worse',
@@ -86,12 +86,12 @@ const staffQuestions = [
         e: 'Had no effect',
         mmr: 400,
         tags: ['Checking Unread Code', 'Non-Programmers'],
-        explanation: 'The reformatting had a positive effect, but participants still struggled to reason through the ' +
-            'steps and alternatives. The authors conclude that business professionals cannot reliably verify ' +
-            'AI-generated analyses on their own. Presentation narrows the gap; it does not close it.'
+        explanation: 'Step-by-step reformatting helped, but only partly. Business users who were warned that the AI ' +
+            'errs still missed critical flaws, and many of those flaws needed no technical knowledge to spot. ' +
+            'Presentation narrows the gap, and it does not close it.'
     },
     {
-        setup: 'A 2026 review of 47 sources mapped the evidence on vibe coding by type of use.',
+        setup: 'A review of 47 sources to October 2025 mapped the evidence on vibe coding by type of use.',
         question: 'Where is the evidence weakest?',
         a: 'UI prototypes',
         b: 'Personal tools',
@@ -117,7 +117,7 @@ const staffQuestions = [
             'direction of a build to the model gives up the part people do best.'
     },
     {
-        setup: 'Agents generated the same backends in several web frameworks, from minimal ones like Flask to convention-heavy ones like Django.',
+        setup: 'In 2026, agents generated the same backends in eight web frameworks, from minimal ones like Flask to convention-heavy ones like Django.',
         question: 'Where did mid-tier models perform worst?',
         a: 'Minimal frameworks',
         b: 'Equal everywhere',
@@ -126,7 +126,7 @@ const staffQuestions = [
         mmr: 400,
         tags: ['Whole-App Generation', 'Structural Constraints'],
         explanation: 'Mid-tier models succeeded in minimal, explicit frameworks and did substantially worse in ' +
-            'convention-heavy ones such as FastAPI and Django. Hidden conventions are structure the builder never ' +
+            'convention-heavy ones such as Django. Hidden conventions are structure the builder never ' +
             'sees, which is exactly what goes unchecked when nobody reads the code.'
     },
     {
@@ -199,7 +199,7 @@ const staffQuestions = [
         setup: 'Benchmarks tested whether the top models on general coding also lead on specialized frameworks across 12 domains.',
         question: 'Did the general ranking carry over to specialized domains?',
         a: 'Yes, exactly',
-        b: 'Yes, mostly',
+        b: 'Yes, reliably',
         c: 'Only inconsistently',
         e: 'Fully reversed',
         mmr: 400,
@@ -218,7 +218,7 @@ const staffQuestions = [
         explanation: 'OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task, and the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct. A successful build hides whether the app works.'
     },
     {
-        setup: 'A builder plans to hand the check of a generated web app to an AI testing agent.',
+        setup: 'In 2026, a builder plans to hand the check of a generated web app to an AI testing agent.',
         question: 'How reliable were such agents at finding real bugs?',
         a: 'Highly reliable',
         b: 'Mostly reliable',
@@ -229,7 +229,7 @@ const staffQuestions = [
         explanation: 'Every vision-language model tested performed poorly at finding annotated bugs in 102 AI-generated web apps, and an agent tester\'s bug reports on 120 websites were 85 percent false positives. Handing the check to another AI does not yet replace it.'
     },
     {
-        setup: 'Non-experts checked text-to-SQL queries, database queries written from plain requests, with interactive step-by-step explanations.',
+        setup: 'In 2024, non-experts checked text-to-SQL queries, database queries written from plain requests, with interactive step-by-step explanations.',
         question: 'How did their error-catching accuracy change?',
         a: 'It dropped',
         b: 'Barely moved',
@@ -295,7 +295,7 @@ const staffQuestions = [
         explanation: 'Perceived gains did not reach objective debugging performance. In a 2024 study with GPT-4, explanations beat compiler messages in only 1 of 6 tasks. An explanation that feels clearer is not a faster fix.'
     },
     {
-        setup: 'Six LLMs wrote cloud infrastructure templates, the configuration files that deploy an app, for 153 scenarios.',
+        setup: 'In 2025, six LLMs wrote cloud infrastructure templates, the configuration files that deploy an app, for 153 scenarios.',
         question: 'How often was a template deployable on the first try?',
         a: 'Nearly always',
         b: 'About two thirds',
@@ -306,7 +306,7 @@ const staffQuestions = [
         explanation: 'Templates were deployable on the first attempt 20.8 to 30.2 percent of the time. In 2026, seven models resolved 52.9 to 75 percent of deployment tasks, with service readiness the largest failure stage. Going live is a weak step of its own.'
     },
     {
-        setup: 'LLMs generated native Android screens with different layout methods, and researchers counted the accessibility issues.',
+        setup: 'In 2026, LLMs generated native Android screens with different layout methods, and researchers counted the accessibility issues.',
         question: 'Which layout method gave the more accessible screens?',
         a: 'XML layouts',
         b: 'Equal results',
@@ -317,7 +317,7 @@ const staffQuestions = [
         explanation: 'Across 702 issues in four studies, Jetpack Compose screens were more accessible than screens built with other layout methods. The same paper found that explicit requests for accessibility often added problems. Native mobile screens carry accessibility faults too.'
     },
     {
-        setup: 'Non-technical users sent real app requests to a platform that deploys code. An existing LLM app platform also tried them.',
+        setup: 'In 2025, non-technical users sent app requests to a platform that deploys code. An existing LLM app platform also tried them.',
         question: 'How did that existing platform do on these requests?',
         a: 'Matched humans',
         b: 'Beat everyone',
@@ -588,7 +588,7 @@ const staffQuestions = [
         c: 'Only rarely',
         e: 'Each commit',
         mmr: 400,
-        tags: ['Checking Unread Code', 'Code Engagement'],
+        tags: ['Checking Unread Code', 'Hands-On Editing'],
         explanation: 'Vibe coders mostly verify by running the app. Quality assurance is often skipped, outputs are kept unmodified or checks are delegated back to the AI, and builders rarely analyze or edit the code. A 2025 hackathon also observed limited engagement with engineering practice.'
     },
     {
@@ -643,7 +643,7 @@ const staffQuestions = [
         c: 'About 60 percent',
         e: 'Nearly all',
         mmr: 400,
-        tags: ['Iteration & Repair', 'Repair Share'],
+        tags: ['Iteration & Repair', 'Debugging Share'],
         explanation: 'Most prompting in a vibe coding session is repair: 61 percent of the prompts of students on Replit were debugging requests. In IDE chat sessions, modification and debugging persisted across consecutive turns once the opening turns had framed the task.'
     },
     {
@@ -677,7 +677,7 @@ const staffQuestions = [
         e: 'Ended failures',
         mmr: 400,
         tags: ['Prototype to Production', 'Explanation Gate'],
-        explanation: 'During an AI blackout, 77 percent of free builders failed a maintenance task, against 39 percent with an explanation gate. Code quality with the AI available was about equal. The tasks were short, not months of upkeep.'
+        explanation: 'During an AI blackout, 77 percent of free builders failed a maintenance task, against 39 percent with an explanation gate. With the AI available, their code worked about as well as the code of the gated builders. The tasks were short, not months of upkeep.'
     },
     {
         setup: 'A team reports that taking vibe-coded software toward production shifted effort to stating left-out constraints.',
@@ -982,7 +982,7 @@ const staffQuestions = [
         a: 'Higher accuracy',
         b: 'Same accuracy',
         c: 'Lower accuracy',
-        e: 'Faster delivery',
+        e: 'Perfect accuracy',
         mmr: 400,
         tags: ['Whole-App Generation', 'No Self-Tests'],
         explanation: 'Self-testing during generation predicts whether a generated application works, with a Pearson correlation of 0.72 against end-to-end accuracy across 16 frontier models of 2026. The link is correlational.'

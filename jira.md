@@ -23107,7 +23107,8 @@ its ceiling, which is where the next pass on this bank starts.
 ---
 
 ### QUIZ-652 · Rekey the MirrorCode question in the Vibe Coding senior tier
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-12 in the E36 key review. `b` and `c` of senior `#34` swapped places: `c` reads `About half`, which matches the 56 percent in `-63`, and `b` reads `Almost none`. The stem is unchanged, so the citation entry is unchanged.
 **Discovered by:** QUIZ-471 on 2026-11-12, reading the questions on `-63`
 before writing a new one.
 
@@ -23125,7 +23126,8 @@ so it needs its own diff, and the citation entry diff will read 1 changed.
 ---
 
 ### QUIZ-653 · Rekey the pasted-task question in the Vibe Coding senior tier
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-12 in the E36 key review. `b` and `c` of senior `#55` swapped places: `c` reads `About a third`, which matches `-45`, and `b` reads `About 5 percent`. The stem is unchanged, so the citation entry is unchanged.
 **Discovered by:** QUIZ-473 on 2026-11-12, reading the questions on `-45`
 before writing a fifth one.
 
@@ -26533,5 +26535,5 @@ It may share a cause with QUIZ-592.
 | QUIZ-632 | The statistics dialog looks like another product                                                                              | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-650 | The game citation test still fails one full domain run in three                                                               | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
 | QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-652 | Rekey the MirrorCode question in the Vibe Coding senior tier                                                                  | E36 Vibe Coding Bank Depth                   | P2 | No        |
-| QUIZ-653 | Rekey the pasted-task question in the Vibe Coding senior tier                                                                 | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-652 | Rekey the MirrorCode question in the Vibe Coding senior tier                                                                  | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-653 | Rekey the pasted-task question in the Vibe Coding senior tier                                                                 | E36 Vibe Coding Bank Depth                   | P2 | Yes       |

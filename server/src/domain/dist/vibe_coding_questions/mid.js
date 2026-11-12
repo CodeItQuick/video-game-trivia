@@ -85,7 +85,7 @@ const midQuestions = [
         setup: 'Across 20 experiments with 737 participants, groups vibe coded with either humans or AI giving the instructions.',
         question: 'Which arrangement performed best?',
         a: 'AI-led instructions',
-        b: 'Humans do everything',
+        b: 'AI-led hybrid',
         c: 'Human-led hybrid',
         e: 'AI does everything',
         mmr: 200,
@@ -117,8 +117,8 @@ const midQuestions = [
         mmr: 200,
         tags: ['Builders & Skills', 'Experience'],
         explanation: 'All three groups saw both the strengths and the limits of vibe-coded software in much the same ' +
-            'way. What differed was the capacity to evaluate, debug and verify it, which tracked experience. The ' +
-            'authors call it a perception-action gap: awareness of risk is shared, the means to act on it is not.'
+            'way. What differed was the capacity to evaluate, debug and verify it, which tracked experience. ' +
+            'Awareness of risk is shared, but the means to act on it is not.'
     },
     {
         setup: 'A review of 47 peer-reviewed and practitioner sources described how vibe coding actually proceeds.',
@@ -989,7 +989,7 @@ const midQuestions = [
         e: 'Project setup',
         mmr: 200,
         tags: ['Whole-App Generation', 'Runtime Behavior'],
-        explanation: 'A generated game that runs is often not the game that was asked for. In GameXpert-Bench in 2026, coding agents built playable foundations better than they verified runtime behavior, and game rules and ending conditions were the hardest parts.'
+        explanation: 'A generated game that runs is often not the game that was asked for. In GameXpert-Bench in 2026, coding agents built playable foundations better than they verified runtime behavior. Across game benchmarks, rules and ending conditions were the hardest parts.'
     },
     {
         setup: 'In 2025, beginning programmers understood what LLM-generated code does in only about a third of task instances.',
