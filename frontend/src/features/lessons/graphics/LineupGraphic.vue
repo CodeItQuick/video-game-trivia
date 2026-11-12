@@ -34,7 +34,7 @@ const place = (bin: number) => {
 </script>
 
 <template>
-  <div class="lineup-graphic">
+  <div class="lineup-graphic rounded-(--corner-lg) border border-border bg-surface p-4">
     <p class="lineup-announcement sr-only" role="status">{{ announcement }}</p>
     <p class="mb-3">{{ graphic.prompt }}</p>
 

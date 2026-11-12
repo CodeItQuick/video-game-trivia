@@ -48,7 +48,7 @@ const dotClass = (index: number) => {
 </script>
 
 <template>
-  <div class="truth-check">
+  <div class="truth-check rounded-(--corner-lg) border border-border bg-surface p-4">
     <p class="truth-announcement sr-only" role="status">{{ announcement }}</p>
     <div class="flex items-center gap-3 mb-4">
       <span class="text-sm font-semibold uppercase tracking-wide">True or false?</span>
