@@ -27724,6 +27724,13 @@ moves. The round counters, the scores and the step counter do the same.
   two-digit values
 - The counters and scores use tabular numbers
 
+**Wave 1 note, 2026-11-12:** the counters and scores carry `tabular-nums`, but
+the class has no effect. DM Sans, as `index.html` loads it from Google Fonts,
+has no tabular figures. In the browser at 40 px, "111111" measures 74.89 px and
+"888888" measures 145.92 px, with or without `tabular-nums`. The second
+criterion is not met until the counters use a font with tabular figures. The
+guess box in `ch` meets the first criterion.
+
 ---
 
 ### QUIZ-696 · Keep the navigation readable when the system uses dark mode
