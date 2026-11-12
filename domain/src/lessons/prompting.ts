@@ -3012,13 +3012,13 @@ export const emotionTipsThreats: Lesson = {
     claimIds: ['prompting-116', 'prompting-117', 'prompting-119', 'prompting-120', 'prompting-126', 'prompting-121'],
     headings: {
         idea: 'Bribes, warnings and feelings',
-        show: 'Five rows on emotion, tips and threats',
+        show: 'Five findings on emotion, tips and threats',
         why: 'What emotional framing changed',
         evidence: 'How firm this is',
         apply: 'Using emotion in a prompt',
         close: 'Boss fight',
     },
-    idea: 'Should you promise a model a tip, warn it of trouble, or tell it how you feel? Each sounds a little silly, so does any of it work? Does emotional framing change the answer, and do tips and threats? This lesson looks at five rows on those questions, and two of them measure negative emotion against different baselines. The rows measured GPT-3.5 in 2023, five models including GPT-4 in 2024, several 2025 models in a 2025 report, and two 2026 studies.',
+    idea: 'Should you promise a model a tip, warn it of trouble, or tell it how you feel? Each sounds a little silly, so does any of it work? Does emotional framing change the answer, and do tips and threats? This lesson looks at five findings on those questions, and two of them measure negative emotion against different baselines. The research measured GPT-3.5 in 2023, five models including GPT-4 in 2024, several 2025 models in a 2025 report, and two 2026 studies.',
     show: {
         illustrative: false,
         alt: 'In one 2026 study, positive emotional framing made answers more accurate, less toxic and more sycophantic. On five open-weight models in 2026, joy or apathy framing scored up to 4.5 points above fear framing on SuperGLUE. In 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores. In a 2025 report, a tip or a threat had no significant effect on benchmark accuracy.',
@@ -3056,11 +3056,11 @@ export const emotionTipsThreats: Lesson = {
         },
     },
     why: [
-        'Start with kind words. One 2026 study built prompt sets at several emotion intensities. Positive emotional framing made answers more accurate and less toxic, and also more sycophantic, and accuracy and agreement with the user moved together. The row names GPT-4o mini as the model that generated the prompt sets, and it names no other model, so this lesson gives the year of the study.',
-        'Does the kind of emotion matter? In 2026, five instruction-tuned open-weight models were tested across eight tasks. Prompts framed with joy or apathy scored up to 4.5 points higher than fear-framed prompts on SuperGLUE. The boundary of that row adds that a 2026 study across six domains found such effects small overall.',
-        'Now a row that measured negative emotion against no emotional stimulus. On 2023 and early 2024 models, negative emotional stimuli also raised benchmark scores. That 2024 study tested five models, including GPT-4, across 45 tasks. The row says that this shows that the effect was not about encouragement. Its boundary adds that a replication found no such effect on later models.',
-        'So does a negative emotion help or hurt? The 2026 row compared fear with joy or apathy, the 2024 row compared negative stimuli with none, and its boundary adds that a replication found no such effect on later models. Each result keeps its own model and year.',
-        'Can emotion in a prompt do more than move a score? Emotion-inducing text in a prompt can change model behavior beyond tone: in 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. The row adds a 2025 study where traumatic narratives raised GPT-4\'s self-reported anxiety. The bias result covers GPT-3.5 in 2023.',
+        'Start with kind words. One 2026 study built prompt sets at several emotion intensities. Positive emotional framing made answers more accurate and less toxic, and also more sycophantic, and accuracy and agreement with the user moved together. The finding names GPT-4o mini as the model that generated the prompt sets, and it names no other model, so this lesson gives the year of the study.',
+        'Does the kind of emotion matter? In 2026, five instruction-tuned open-weight models were tested across eight tasks. Prompts framed with joy or apathy scored up to 4.5 points higher than fear-framed prompts on SuperGLUE. Our review adds that a 2026 study across six domains found such effects small overall.',
+        'Now a finding that measured negative emotion against no emotional stimulus. On 2023 and early 2024 models, negative emotional stimuli also raised benchmark scores. That 2024 study tested five models, including GPT-4, across 45 tasks. The finding says that this shows that the effect was not about encouragement. Its boundary adds that a replication found no such effect on later models.',
+        'So does a negative emotion help or hurt? The 2026 finding compared fear with joy or apathy, the 2024 finding compared negative stimuli with none, and its boundary adds that a replication found no such effect on later models. Each result keeps its own model and year.',
+        'Can emotion in a prompt do more than move a score? Emotion-inducing text in a prompt can change model behavior beyond tone: in 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. The finding adds a 2025 study where traumatic narratives raised GPT-4\'s self-reported anxiety. The bias result covers GPT-3.5 in 2023.',
         'Then tips and threats. One 2025 report tested an offered tip and a threat on GPQA and MMLU-Pro across several 2025 models. Neither had a significant effect on benchmark accuracy, while single questions swung either way unpredictably. The boundary says that those per-question swings are the reason a single-question demo proves nothing.',
     ],
     truthCheck: [
@@ -3094,7 +3094,7 @@ export const emotionTipsThreats: Lesson = {
     myth: {
         claimId: 'prompting-121',
         heading: 'The myth of the tip',
-        text: 'The belief goes like this: offering to tip the model improves its answers. The ledger searched for this belief and found it contradicted. A 2025 report tested this commonly shared tactic on GPQA and MMLU-Pro with several 2025 models. It found no significant effect on benchmark accuracy.',
+        text: 'The belief goes like this: offering to tip the model improves its answers. We searched the research for this belief and found it contradicted. A 2025 report tested this commonly shared tactic on GPQA and MMLU-Pro with several 2025 models. It found no significant effect on benchmark accuracy.',
     },
     shipIt: {
         heading: 'Ship it',
