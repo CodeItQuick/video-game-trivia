@@ -85,6 +85,16 @@ describe('BossFight', () => {
     expect(wrapper.find('.boss-won .boss-retry').text()).toBe('Fight again');
   });
 
+  // QUIZ-672.
+  it('reports finished at the end of the fight, and unfinished on retry', async () => {
+    const wrapper = mount(BossFight, { props: { questions: [question(1)] } });
+
+    await answerAndGoOn(wrapper, 0);
+    await wrapper.find('.boss-retry').trigger('click');
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [true], [false]]);
+  });
+
   it('ends the fight at zero hearts, and starts it again on retry', async () => {
     const wrapper = mountFight();
 

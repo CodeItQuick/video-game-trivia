@@ -32,6 +32,16 @@ describe('ShipItGame', () => {
     expect(wrapper.findAll('.ship-it-result')).toHaveLength(0);
   });
 
+  // QUIZ-672.
+  it('reports finished only when it ships', async () => {
+    const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT } });
+
+    await optionNamed(wrapper, 'Ship it now.').trigger('click');
+    await optionNamed(wrapper, 'Run a few wordings.').trigger('click');
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [true]]);
+  });
+
   it('ships on the option with no claim and says that no study tested it', async () => {
     const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT } });
     await optionNamed(wrapper, 'Ship it now.').trigger('click');

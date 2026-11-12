@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import type { TruthCheck, Verdict } from './lesson-types';
 
 // Every statement shows at once, unlike the stepped game and deck. A pick
 // stamps the verdict and opens the paragraph that explains it. QUIZ-599.
 const props = defineProps<{ checks: TruthCheck[]; paragraphs: string[] }>();
+// QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
+const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const VERDICTS: Verdict[] = ['True', 'False', 'Partly'];
 const STAMP: Record<Verdict, string> = {
@@ -17,6 +19,7 @@ const RULE: Record<Verdict, string> = { True: 'border-sage', False: 'border-rose
 const picks = ref<(Verdict | null)[]>(props.checks.map(() => null));
 const right = computed(() => picks.value.filter((pick, index) => pick === props.checks[index]!.verdict).length);
 const judged = computed(() => picks.value.filter(pick => pick !== null).length);
+watch(judged, count => emit('finished', count === props.checks.length), { immediate: true });
 
 const pick = (index: number, verdict: Verdict) => {
   if (picks.value[index] === null) picks.value[index] = verdict;

@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import type { BossQuestion } from './lesson-types';
 
 // The bank questions of the lesson's claims, one at a time. A right answer
 // knocks a segment off the boss bar, a wrong one costs a heart. QUIZ-600.
 const props = defineProps<{ questions: BossQuestion[] }>();
+// QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
+const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const HEARTS = 3;
 
@@ -17,6 +19,7 @@ const question = computed(() => props.questions[index.value]!);
 const defeated = computed(() => hearts.value === 0);
 const won = computed(() => !defeated.value && index.value === props.questions.length);
 const fighting = computed(() => !defeated.value && !won.value);
+watch(fighting, active => emit('finished', !active), { immediate: true });
 // Only a clean sweep empties the boss bar, so only a clean sweep defeats the boss.
 const bossLeft = computed(() => props.questions.length - hits.value);
 
@@ -82,7 +85,7 @@ const optionClass = (option: number) => {
           {{ picked === question.answer ? 'Hit!' : 'The boss hits back. You lose a heart.' }}
         </p>
         <p v-if="picked !== question.answer && question.explanation" class="boss-explanation text-sm mt-1">{{ question.explanation }}</p>
-        <button v-if="!defeated" type="button" class="boss-next text-sage underline mt-3" @click="next">
+        <button v-if="!defeated" type="button" class="boss-next mt-3 px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
           {{ index === questions.length - 1 ? 'Finish the fight' : 'Next question' }}
         </button>
       </template>
@@ -94,13 +97,13 @@ const optionClass = (option: number) => {
         You landed {{ hits }} of {{ questions.length }} hits with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.
         <template v-if="bossLeft > 0">The boss has {{ bossLeft }} {{ bossLeft === 1 ? 'hit' : 'hits' }} left.</template>
       </p>
-      <button v-if="bossLeft > 0" type="button" class="boss-retry text-sage underline mt-2" @click="retry">Fight again</button>
+      <button v-if="bossLeft > 0" type="button" class="boss-retry mt-2 px-6 py-2.5 rounded-md border border-border-control" @click="retry">Fight again</button>
     </div>
 
     <div v-if="defeated" class="boss-lost" role="status">
       <p v-if="picked !== null && question.explanation" class="boss-explanation text-sm mb-3">{{ question.explanation }}</p>
       <p class="font-semibold text-lg">Out of hearts.</p>
-      <button type="button" class="boss-retry text-sage underline" @click="retry">Try again</button>
+      <button type="button" class="boss-retry px-6 py-2.5 rounded-md border border-border-control" @click="retry">Try again</button>
     </div>
   </div>
 </template>

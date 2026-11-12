@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import type { ShipIt, ShipItOption } from './lesson-types';
 
 const props = defineProps<{ shipIt: ShipIt }>();
+// QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
+const emit = defineEmits<{ finished: [done: boolean] }>();
 
 // Sorted, so the answer does not sit in one fixed place. QUIZ-606.
 const options = computed(() => [...props.shipIt.options].sort((a, b) => a.text.localeCompare(b.text)));
 const ruledOut = ref<string[]>([]);
 const shipped = ref(false);
+watch(shipped, done => emit('finished', done), { immediate: true });
 
 const isAnswer = (option: ShipItOption) => !option.claimId;
 

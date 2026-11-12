@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import type { GapGuesser } from './lesson-types';
 
 const props = defineProps<{ guesser: GapGuesser }>();
+// QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
+const emit = defineEmits<{ finished: [done: boolean] }>();
 
 // 100 inside the answer, and 0 a quarter of the slider range away, so a small range scores as hard as a large one.
 // On a range of 0 to 100 that is 4 points for each unit. QUIZ-604.
@@ -14,6 +16,7 @@ const guess = ref(Math.round((round.value.min + round.value.max) / 2));
 const locked = ref(false);
 const total = ref(0);
 const finished = ref(false);
+watch(finished, done => emit('finished', done), { immediate: true });
 
 // The slider moves in steps as fine as the answer, so a decimal answer can be hit. A score is a whole number.
 const decimals = (value: number) => (String(value).split('.')[1] ?? '').length;
@@ -79,7 +82,7 @@ const next = () => {
           Answer: {{ answer }}{{ round.unit }}. You scored {{ score }}.
         </p>
         <p class="gap-reveal text-sm mb-3">{{ round.reveal }}</p>
-        <button type="button" class="gap-next text-sage underline" @click="next">
+        <button type="button" class="gap-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
           {{ lastRound ? 'See your total' : 'Next round' }}
         </button>
       </div>

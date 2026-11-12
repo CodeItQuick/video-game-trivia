@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import type { Graphic } from '../lesson-types';
 
 // Tap a card, then tap a bin: no drag, so it works on a phone and with a
 // keyboard. A placed card shows whether the bin is right, and its result. QUIZ-601.
 const props = defineProps<{ graphic: Extract<Graphic, { kind: 'lineup' }> }>();
+// QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
+const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const selected = ref<number | null>(null);
 const placed = ref<(number | null)[]>(props.graphic.cards.map(() => null));
@@ -12,6 +14,7 @@ const placed = ref<(number | null)[]>(props.graphic.cards.map(() => null));
 const waiting = computed(() => props.graphic.cards.map((card, index) => ({ card, index })).filter(({ index }) => placed.value[index] === null));
 const right = computed(() => placed.value.filter((bin, index) => bin === props.graphic.cards[index]!.bin).length);
 const placedCount = computed(() => placed.value.filter(bin => bin !== null).length);
+watch(waiting, cards => emit('finished', cards.length === 0), { immediate: true });
 const inBin = (bin: number) => props.graphic.cards.filter((_, index) => placed.value[index] === bin);
 
 const place = (bin: number) => {

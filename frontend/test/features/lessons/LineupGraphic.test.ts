@@ -67,6 +67,16 @@ describe('LineupGraphic', () => {
     expect(wrapper.findAll('.lineup-tray')).toHaveLength(0);
   });
 
+  // QUIZ-672. GraphicView passes the report on to the page.
+  it('reports finished through GraphicView once every card is placed', async () => {
+    const wrapper = mount(GraphicView, { props: { graphic: LINEUP, alt: 'alt' } });
+
+    await sort(wrapper, 'Larger models', 0);
+    await sort(wrapper, 'Clinical models', 1);
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [false], [true]]);
+  });
+
   it('draws through GraphicView', () => {
     const wrapper = mount(GraphicView, { props: { graphic: LINEUP, alt: 'alt' } });
 

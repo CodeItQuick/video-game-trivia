@@ -55,6 +55,16 @@ describe('GapGuesser', () => {
     expect(wrapper.find('.gap-final').text()).toBe('You scored 100 of 200.');
   });
 
+  // QUIZ-672.
+  it('reports finished only after the total shows', async () => {
+    const wrapper = mount(GapGuesser, { props: { guesser: { heading: 'G', rounds: [GUESSER.rounds[0]!] } } });
+
+    await guessAndLock(wrapper, 45);
+    await wrapper.find('.gap-next').trigger('click');
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [true]]);
+  });
+
   it('steps the slider as finely as a decimal answer, and rounds the score', async () => {
     const decimal: Guesser = { heading: 'G', rounds: [{ ...GUESSER.rounds[0]!, low: 3.97, high: 3.97 }] };
     const wrapper = mount(GapGuesser, { props: { guesser: decimal } });

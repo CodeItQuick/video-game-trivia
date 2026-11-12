@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import type { Detective } from './lesson-types';
 
 const props = defineProps<{ detective: Detective }>();
+// QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
+const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const opened = ref<number[]>([]);
 const accused = ref<number | null>(null);
+watch(accused, suspect => emit('finished', suspect !== null), { immediate: true });
 
 const solved = computed(() => accused.value === props.detective.culprit);
 

@@ -14,6 +14,16 @@ const choose = (wrapper: ReturnType<typeof mount>, item: number, verdict: string
   wrapper.findAll('.truth-item')[item]!.findAll('.truth-choice').find(choice => choice.text() === verdict)!.trigger('click');
 
 describe('TruthCheckView', () => {
+  // QUIZ-672.
+  it('reports finished only when every statement is judged', async () => {
+    const wrapper = mountCheck();
+
+    await choose(wrapper, 0, 'True');
+    await choose(wrapper, 1, 'True');
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [false], [true]]);
+  });
+
   it('shows every statement at once, with no paragraph and no stamp', () => {
     const wrapper = mountCheck();
 

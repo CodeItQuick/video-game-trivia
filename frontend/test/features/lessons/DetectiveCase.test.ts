@@ -17,6 +17,15 @@ const DETECTIVE: Detective = {
 };
 
 describe('DetectiveCase', () => {
+  // QUIZ-672.
+  it('reports finished once the reader accuses a suspect', async () => {
+    const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
+
+    await wrapper.findAll('.detective-suspect')[0]!.trigger('click');
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [true]]);
+  });
+
   it('hides each clue until the reader opens it', async () => {
     const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
 

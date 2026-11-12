@@ -59,6 +59,16 @@ describe('LessonGame', () => {
     expect(wrapper.find('.game-finding').text()).toBe('The worst paraphrase cannot be predicted.');
   });
 
+  // QUIZ-672.
+  it('reports finished only after the finding shows', async () => {
+    const wrapper = mount(LessonGame, { props: { game: { ...GAME, rounds: [GAME.rounds[0]!] } } });
+
+    await options(wrapper)[1]!.trigger('click');
+    await wrapper.find('.game-next').trigger('click');
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [true]]);
+  });
+
   it('labels illustrative values, and only those', () => {
     const illustrative = mount(LessonGame, { props: { game: GAME } });
     const sourced = mount(LessonGame, { props: { game: { ...GAME, illustrative: false } } });

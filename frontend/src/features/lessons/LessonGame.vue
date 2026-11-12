@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import type { Game } from './lesson-types';
 
 const props = defineProps<{ game: Game }>();
+// QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
+const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const roundIndex = ref(0);
 const picked = ref<number | null>(null);
 const score = ref(0);
 const finished = ref(false);
+watch(finished, done => emit('finished', done), { immediate: true });
 
 const round = computed(() => props.game.rounds[roundIndex.value]!);
 const winner = computed(() => (round.value.options[0].value > round.value.options[1].value ? 0 : 1));
@@ -63,7 +66,7 @@ const optionClass = (option: number) => {
       <p v-if="picked !== null" class="game-result mb-3" role="status">
         {{ picked === winner ? 'Correct.' : 'Not this time.' }} Gap: {{ gap }} points.
       </p>
-      <button v-if="picked !== null" type="button" class="game-next text-sage underline" @click="next">
+      <button v-if="picked !== null" type="button" class="game-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
         {{ lastRound ? 'See the finding' : 'Next round' }}
       </button>
     </template>
