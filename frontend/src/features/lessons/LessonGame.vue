@@ -47,8 +47,8 @@ const next = () => {
 
 const optionClass = (option: number) => {
   if (picked.value === null) return 'border-border-control hover:bg-gray-50';
-  if (option === winner.value) return 'border-sage text-sage font-semibold';
-  return option === picked.value ? 'border-rose text-rose' : 'border-border-control';
+  if (option === winner.value) return 'border-correct text-correct font-semibold';
+  return option === picked.value ? 'border-incorrect text-incorrect' : 'border-border-control';
 };
 </script>
 
