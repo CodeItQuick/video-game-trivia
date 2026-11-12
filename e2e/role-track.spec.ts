@@ -25,7 +25,7 @@ test('the track draws every branch of the role, each startable', async ({ page }
 test('a branch is startable from the track and returns to it, rated', async ({ page }) => {
     await openTrack(page);
 
-    await expect(page.locator('#branch-concurrency')).toContainText('Not started');
+    await expect(page.locator('#branch-concurrency .chip--rated')).toHaveCount(0);
     await page.locator('#start-branch-concurrency').click();
 
     await playToGameOver(page, concurrency);
@@ -35,7 +35,7 @@ test('a branch is startable from the track and returns to it, rated', async ({ p
     // Back on the track rather than on the lobby, and the branch just sat now
     // carries the rung the sitting reached.
     await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
-    await expect(page.locator('#branch-concurrency')).not.toContainText('Not started');
+    await expect(page.locator('#branch-concurrency .chip--rated')).toHaveCount(1);
 });
 
 test('a track link opens the track directly', async ({ page }) => {

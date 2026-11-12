@@ -81,12 +81,13 @@
               <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
               <!-- QUIZ-151. The rung and how far into the branch it is. No
                    correctness rate: on a roadmap card that stops being feedback
-                   about a sitting and becomes a label on a person. -->
+                   about a sitting and becomes a label on a person. QUIZ-668. A
+                   branch never sat shows no chip: twelve "Not started" chips
+                   repeated one fact, and no chip still reads as no zero. -->
               <span
-                v-else-if="branch.rating"
-                class="chip"
-                :class="branch.rating.level > 0 ? 'chip--rated' : 'chip--unplayed'"
-              >{{ branch.rating.label }}<template v-if="branch.rating.level > 0"> · {{ branch.rating.progress }} / {{ branch.rating.threshold }}</template></span>
+                v-else-if="branch.rating && branch.rating.level > 0"
+                class="chip chip--rated"
+              >{{ branch.rating.label }} · {{ branch.rating.progress }} / {{ branch.rating.threshold }}</span>
               <!-- QUIZ-152. Complete says so in words. The border alone would
                    leave the state unreadable to anyone who cannot separate it by
                    colour, and a player who has finished a branch is exactly who
@@ -514,7 +515,8 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   border: 1px solid var(--color-border);
   border-radius: 6px;
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  /* QUIZ-668. 12 px, the floor for a state the player reads. */
+  font-size: 0.75rem;
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
@@ -527,11 +529,6 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   border-color: var(--color-border-control);
   color: var(--color-text-primary);
   font-weight: 600;
-}
-
-/* A branch the player has never sat says so, rather than reading as a zero. */
-.chip--unplayed {
-  border-style: dashed;
 }
 
 /* QUIZ-152. The chip carries the word, so the colour is reinforcement and not

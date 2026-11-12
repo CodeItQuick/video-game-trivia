@@ -205,12 +205,13 @@ describe('RoleTrack', () => {
     expect(wrapper.find('#branch-concurrency .chip').classes()).toContain('chip--rated');
   });
 
-  it('says a branch is not started rather than scoring it zero', async () => {
+  // QUIZ-668. Twelve "Not started" chips repeated one fact on a new player's page.
+  it('shows no rating chip on a branch the player has never sat', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-fundamentals').text()).toContain('Not started');
-    expect(wrapper.find('#branch-fundamentals .chip').classes()).toContain('chip--unplayed');
+    expect(wrapper.find('#branch-fundamentals .chip--rated').exists()).toBe(false);
+    expect(wrapper.find('#branch-fundamentals').text()).not.toContain('Not started');
   });
 
   it('puts no rating on a branch with no bank', async () => {
@@ -350,7 +351,6 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-fundamentals').text()).toContain('Not started');
     expect(wrapper.find('#branch-fundamentals').text()).not.toContain('/');
   });
 
