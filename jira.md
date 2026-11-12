@@ -27312,6 +27312,22 @@ Not filed: logical CSS properties (`ps-` in place of `pl-`), because the app has
 no right-to-left language. Also not filed: `antialiased` on the root, because
 its only effect is on macOS, and no pass measured that.
 
+**Lanes.** The tickets run in six lanes. A lane owns its files, so two lanes
+can run at the same time in their own worktrees. Inside a lane, the tickets
+run one at a time.
+
+| Lane | Tickets | Files | Start |
+|---|---|---|---|
+| Foundation (E49) | QUIZ-714, QUIZ-715, QUIZ-719 | `style.css`, `AppButton.vue` | Now |
+| A. Lesson flow | QUIZ-672 to QUIZ-679, QUIZ-681 to QUIZ-683, QUIZ-685, QUIZ-687, QUIZ-691, QUIZ-705, QUIZ-706, QUIZ-709 | `LessonPage.vue`, `LessonList.vue`, `lesson-steps.ts` | Now |
+| B. Game behavior | QUIZ-684, QUIZ-686, QUIZ-688, QUIZ-695, QUIZ-701 to QUIZ-704 | The game components | Now |
+| C. Lesson copy | QUIZ-680, QUIZ-689, QUIZ-690 | `domain/src/lessons` | Now |
+| D. Lesson visuals | QUIZ-692 to QUIZ-694, QUIZ-697 to QUIZ-700, QUIZ-707, QUIZ-708, QUIZ-710 to QUIZ-713 | The game components, `style.css` | After the Foundation lane and lane B |
+| E. Palette and E49 | QUIZ-717, then QUIZ-716, QUIZ-718, QUIZ-696, QUIZ-720, and QUIZ-721 last | The quiz panels, `Navbar.vue`, the palette | Now |
+
+Lane D waits for lane B because both lanes change the game components. A lane D
+ticket that uses a token names its Foundation ticket in **Depends on**.
+
 ### QUIZ-672 · Keep the learner in a game until the game ends
 **Type:** Bug | **Priority:** P2
 **Discovered by:** the `ux-heuristics` and `sleak` passes on 2026-11-12. On a
@@ -27610,6 +27626,7 @@ same lesson as "Next lesson".
 
 ### QUIZ-692 · Stop the browser from making a false bold
 **Type:** Bug | **Priority:** P3
+**Depends on:** QUIZ-714
 **Discovered by:** the `better-typography` pass on 2026-11-12.
 `frontend/index.html:11` loads DM Sans at 400, 500 and 600 only. Weight 700 is
 used in `GapGuesser.vue:57`, `EvidenceBadges.vue:25`, `LessonPage.vue:187`,
@@ -27623,6 +27640,7 @@ bold.
 
 ### QUIZ-693 · Keep the lesson text to about 70 characters a line
 **Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-714
 **Discovered by:** the `better-typography` pass on 2026-11-12. The lesson is
 768 px wide (`LessonPage.vue:91`), so paragraphs run 84 to 99 characters a
 line. The source lines on step 10 reach 107. The cells of the evidence table
@@ -27637,6 +27655,7 @@ cells sit in the middle of their row.
 
 ### QUIZ-694 · Set the lesson headings in the heading font
 **Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-714
 **Discovered by:** the `better-typography` pass on 2026-11-12. The lesson pages
 load Libre Baskerville (`--font-heading`) but use it only on the truth
 statement. The results screens use it on their headings. The lesson headings
@@ -27814,6 +27833,7 @@ say so (`LessonPage.vue:195-200`).
 
 ### QUIZ-707 · Give every game panel the same frame
 **Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-715
 **Discovered by:** the `better-ui`, `sleak` and `better-colors` passes on
 2026-11-12. The game panels use four frames: a black 2 px border on the boss
 fight, a dashed amber border on the detective case, a gray border on three
@@ -27870,6 +27890,7 @@ for less motion still sees it.
 
 ### QUIZ-711 · Fade each new game round in place
 **Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-715
 **Discovered by:** the motion pass on 2026-11-12. "Next round" replaces the
 content under the pointer with no sign of the change
 (`GapGuesser.vue:54-86`, `LessonGame.vue:48-69`, `BossFight.vue:65-89`). The
@@ -27886,6 +27907,7 @@ quiz already fades its questions with `<Transition name="question">`
 
 ### QUIZ-712 · Give the lesson buttons press feedback
 **Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-719
 **Discovered by:** the `better-ui` pass and the motion pass on 2026-11-12. The
 step buttons and the game options have no transition and no `:active` state, so
 the verdict colors snap on. `ButtonGroup.vue:74` already gives the quiz buttons
@@ -27900,6 +27922,7 @@ this feedback.
 
 ### QUIZ-713 · Show a boss hit and a verdict stamp with a short motion
 **Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-715
 **Discovered by:** the motion pass on 2026-11-12. A lost heart and a boss bar
 segment change at once, outside where the learner looks (`BossFight.vue:53`,
 `:59`). The verdict stamp of the true-or-false check (`TruthCheckView.vue:46-50`)
@@ -28061,6 +28084,7 @@ Other screens move when somebody changes them.
 gray, red and other default palette classes stay in about 30 files, and 8
 files hold a hex value, for example `#007bff` and `#6B7280`. `ButtonGroup.vue`
 and `Navbar.vue` carry 8 `dark:` classes, but the app has no dark theme.
+QUIZ-696 deletes the classes in `Navbar.vue`, and this ticket deletes the rest.
 
 Map each class or hex value to the nearest token. Delete the `dark:` classes.
 A value with no matching token gets a new token only when two or more screens
