@@ -1178,6 +1178,12 @@ The fix is one of two things, and which one is the decision: regenerate the file
 if the ledgers are the truth, or work out why it drifted if the generator is
 wrong. Regenerating blind would silently rewrite cited questions.
 
+**Found 2026-11-12** by the wave 2 Lesson visuals session: in a fresh Windows
+worktree with `core.autocrlf=true`, the check fails although the content
+matches. Running the generator rewrote both generated files, and
+`git diff --ignore-cr-at-eol` showed no change, so the check failed on line
+endings alone. The domain build then passed. The generator code was not read.
+
 **Value alone:** `npm run build` works in `domain`, so the citation check runs
 again instead of being bypassed, and the next person following `domain/CLAUDE.md`
 is not stopped by it.
@@ -27754,7 +27760,8 @@ only on the lessons.
 ---
 
 ### QUIZ-697 · Make sage and rose text readable on the page background
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Note:** Built on `claude/w2-lesson-visuals-4f3677` in `f7c5f327` and `763e3040`. The game components, the graphics and the folklore link use `--color-sage-text` and `--color-rose-text`. The answer text moved to the answer tokens in QUIZ-698. Not done: the links in `LessonPage.vue` and `LessonList.vue` still use `text-sage`, and the Lesson flow session owns those files. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-722
 **Discovered by:** the `better-colors` and `better-accessibility` passes on
 2026-11-12. Sage `#4A7C6B` on `#F5F4F1` measures 4.35:1, and rose `#C4756A`
@@ -27770,7 +27777,8 @@ the games use these steps.
 ---
 
 ### QUIZ-698 · Mark the correct answer with its own color and words
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Note:** Built on `claude/w2-lesson-visuals-4f3677` in `4090d66d`, `95d58e99`, `57050f6e`, `494c623f`, `d6481b34`, `9dc0ffb5`, `1250c38a` and `ff1e7523`. Every game marks answers with `--color-correct` and `--color-incorrect`. The lesson game, boss fight and detective case say "Your answer" and "Correct answer" (`answer-label.ts`) and have no `aria-pressed`. The boss hearts are ink, not rose. The ship-it game has no label, because a learner picks until the answer ships: its ruled-out options keep their strike-through and feedback. `95d58e99` left two truth check assertions on the old classes for one commit, and `ff1e7523` fixed them. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-722
 **Discovered by:** the `better-colors` and `better-accessibility` passes on
 2026-11-12. Sage means "a link" and "correct", so an answered option looks like
@@ -27788,7 +27796,8 @@ are left in the boss fight are rose, which also means "incorrect".
 ---
 
 ### QUIZ-699 · Keep amber for answers that are partly true
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Note:** Built on `claude/w2-lesson-visuals-4f3677` in `93439ca9`. The detective case has no amber. Amber stays only on the "Partly" verdict and the contested grade. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Discovered by:** the `better-colors` pass on 2026-11-12. The detective frame
 and its clue labels are amber (`DetectiveCase.vue:28`, `:42`). Amber also means
 "Partly" (`style.css:16`) and "contested" (`grade-class.ts:9`).
@@ -27800,7 +27809,8 @@ and its clue labels are amber (`DetectiveCase.vue:28`, `:42`). Amber also means
 ---
 
 ### QUIZ-700 · Give the evidence grades their own badge colors
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `f2547a6a`, on `claude/w2-lesson-visuals-4f3677`. `grade-class.ts` draws each badge on the surface with a border and text in its grade token, so the color no longer changes with the background. Folklore is purple, and unsupported and retired share gray. The quiz evidence badges in `QuestionEvidence.vue` use the same function, so they change too. No `.vue` file changed. `check:tokens` fell from 199 to 187 palette classes.
 **Depends on:** QUIZ-722
 **Discovered by:** the `better-colors` pass on 2026-11-12. The grade badges
 (`grade-class.ts:7-12`) use raw Tailwind colors at 30 percent alpha, so their
@@ -27897,7 +27907,8 @@ say so (`LessonPage.vue:195-200`).
 ---
 
 ### QUIZ-707 · Give every game panel the same frame
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Note:** Built on `claude/w2-lesson-visuals-4f3677` in `c864d064`, `bb9275ab` and `9da4de02`. Seven game panels share a 1 px `--color-border` border, `--corner-lg` and the surface background, the truth check and the lineup included. The options take `--corner-md`, the next step down in `docs/design-system.md`, not the panel corner less its 16 px inset, which is below zero. Not done: the boss fight heading and the takeaway box are in `LessonPage.vue`, which the Lesson flow session owns. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-715
 **Discovered by:** the `better-ui`, `sleak` and `better-colors` passes on
 2026-11-12. The game panels use four frames: a black 2 px border on the boss
@@ -27914,7 +27925,8 @@ the other games show it inside. Panels and options both use a 4 px radius.
 ---
 
 ### QUIZ-708 · Use one warm hover color on the game options
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Note:** Built on `claude/w2-lesson-visuals-4f3677` in `4fbc02b0` and `92cfc01f`. Every game option, clue, lineup card and bin hovers to `--color-bg`, which shows on the white panel from QUIZ-707. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Discovered by:** the `better-colors` and `better-ui` passes on 2026-11-12.
 Three games use `hover:bg-gray-50`, a cool gray that measures 1.05:1 on the
 warm page, so the hover is almost invisible. Two games use `hover:bg-surface`.
@@ -27940,7 +27952,8 @@ so it has no style.
 ---
 
 ### QUIZ-710 · Stop the bar charts from growing on load
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `5c8b7f34`, on `claude/w2-lesson-visuals-4f3677`. `bar-chart-config.ts` sets `animation: false`, so the bars show their final length on the first frame for every reader. A test in `graphics.test.ts` checks it. Motion review against the `improve-animations` rules: no finding, because the change removes motion.
 **Discovered by:** the motion pass on 2026-11-12, on
 `instructions-fade-over-turns` and `is-the-stated-reason-the-real-reason`.
 Chart.js grows the bars from zero over 1000 ms by default
@@ -27954,7 +27967,8 @@ for less motion still sees it.
 ---
 
 ### QUIZ-711 · Fade each new game round in place
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Note:** Built on `claude/w2-lesson-visuals-4f3677` in `c697576f`, `45df5ea1`, `f787db1a`, `17a9a45e`, `f0c8d1c6`, `98e3b74e`, `6d0a7070` and `d9179df0`. The question fade rules moved from `GamePlay.vue` to `style.css`. `RoundFade.vue` wraps them with `mode="out-in"`, makes the leaving round inert, and lets the game move the focus again when the new round enters. In the browser, two quick presses of Enter on "Next round" moved one round, and the focus landed on the first option. Motion review: `review-animations` is not available to a session, so the diff was read against the `improve-animations` rules, with no finding. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-715
 **Discovered by:** the motion pass on 2026-11-12. "Next round" replaces the
 content under the pointer with no sign of the change
@@ -27971,7 +27985,8 @@ quiz already fades its questions with `<Transition name="question">`
 ---
 
 ### QUIZ-712 · Give the lesson buttons press feedback
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Note:** Built on `claude/w2-lesson-visuals-4f3677` in `4e2ce570`, `c463718d`, `e30c9dc1` and `fc644773`. A `.press-feedback` rule in `style.css` eases color changes over `--duration-fast` and scales a pressed game button to 0.97 only without reduced motion. The motion review asked for `--ease-out` on the scale (`fc644773`). Not done: the step buttons are `AppButton`, which this session does not own. Its transition is 200 ms and it has no press scale. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-719
 **Discovered by:** the `better-ui` pass and the motion pass on 2026-11-12. The
 step buttons and the game options have no transition and no `:active` state, so
@@ -27986,7 +28001,8 @@ this feedback.
 ---
 
 ### QUIZ-713 · Show a boss hit and a verdict stamp with a short motion
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Note:** Built on `claude/w2-lesson-visuals-4f3677` in `8906512a`, `3f2e9d78` and `07432a53`. A lost heart fades over `--duration-base`, and the verdict stamp scales in from 1.25 over 200 ms. With reduced motion the heart fades over 120 ms, and the stamp fades in over 120 ms with no scale. Motion review against the `improve-animations` rules: no finding. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-715
 **Discovered by:** the motion pass on 2026-11-12. A lost heart and a boss bar
 segment change at once, outside where the learner looks (`BossFight.vue:53`,
@@ -28912,7 +28928,7 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-697 | Make sage and rose text readable on the page background                                                                       | E48 Prompting Lessons UX                     | P2 | No        |
 | QUIZ-698 | Mark the correct answer with its own color and words                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-699 | Keep amber for answers that are partly true                                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-700 | Give the evidence grades their own badge colors                                                                               | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-700 | Give the evidence grades their own badge colors                                                                               | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-701 | Keep the keyboard focus in the game after each action                                                                         | E48 Prompting Lessons UX                     | P2 | Yes        |
 | QUIZ-702 | Say the unit of the gap guesser value                                                                                         | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-703 | Let a screen reader hear the boss hearts and bar                                                                              | E48 Prompting Lessons UX                     | P3 | Yes        |
@@ -28922,7 +28938,7 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-707 | Give every game panel the same frame                                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-708 | Use one warm hover color on the game options                                                                                  | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-709 | Show a panel while a lesson loads or is not found                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-710 | Stop the bar charts from growing on load                                                                                      | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-710 | Stop the bar charts from growing on load                                                                                      | E48 Prompting Lessons UX                     | P2 | Yes        |
 | QUIZ-711 | Fade each new game round in place                                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-712 | Give the lesson buttons press feedback                                                                                        | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-713 | Show a boss hit and a verdict stamp with a short motion                                                                       | E48 Prompting Lessons UX                     | P3 | No        |
