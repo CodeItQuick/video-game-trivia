@@ -136,6 +136,14 @@ body {
   }
 }
 
+/* QUIZ-712. The lesson game buttons ease their verdict colors, and scale on a press when motion is welcome. */
+.press-feedback {
+  transition: color var(--duration-fast), background-color var(--duration-fast), border-color var(--duration-fast), scale var(--duration-fast);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .press-feedback:active:not(:disabled) { scale: 0.97; }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
