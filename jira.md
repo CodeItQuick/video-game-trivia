@@ -27366,11 +27366,12 @@ tickets are partly done:
   "rows" in about 46 places.
 - QUIZ-695: the step counter in `LessonPage.vue` has no tabular figures.
 
-Every other wave 1 ticket that changed a `.vue` file waits for an
-`interface-review` of its diff.
+The user accepted the review findings of every other wave 1 ticket that changed a
+`.vue` file on 2026-11-12, so those tickets are done.
 
 ### QUIZ-672 · Keep the learner in a game until the game ends
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `ae2fd2be`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. A game step shows one filled button at most, and the page button stays secondary until the game ends.
 **Discovered by:** the `ux-heuristics` and `sleak` passes on 2026-11-12. On a
 game step, the filled "Next →" button of the page (`LessonPage.vue:219`) sits
 under the game. The action that continues the game is an underlined text link
@@ -27564,7 +27565,8 @@ under the 812 px fold on six of the ten steps.
 ---
 
 ### QUIZ-684 · Keep a closed evidence badge the same when its neighbour opens
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `eb644edc`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. A closed evidence badge keeps its size when its neighbour opens.
 **Discovered by:** the `better-layout` pass on 2026-11-12. At 1280 px, an open
 badge on step 5 (`EvidenceBadges.vue:2`) stretches the closed badge next to it
 from 106 px to 178 px. The clue grid in `DetectiveCase.vue:7` does the same.
@@ -27588,7 +27590,8 @@ collapse. The six groups read as one list of 35 cards.
 ---
 
 ### QUIZ-686 · Keep the lineup bins in view while the learner sorts
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `e35edf77`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. The lineup bins stay in view while the learner sorts. The width at 320 px is not verified.
 **Discovered by:** the `better-layout` pass on 2026-11-12, on step 3 of
 `same-request-different-words`. At 375 px, the card tray is 348 px high and the
 third bin is under the fold. The learner scrolls down and up for each of five
@@ -27618,7 +27621,8 @@ kind of bare count on the track page.
 ---
 
 ### QUIZ-688 · Use one label for each game action
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `bafe56d0`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. Each game action has one label. The review found that "Lock it in" and "Wrong call" remain.
 **Discovered by:** the `better-writing` pass on 2026-11-12. The games use six
 labels for the action that moves on: "Next round", "See the finding", "See your
 total", "Next question", "Finish the fight" and "Lock it in". The score shows
@@ -27734,7 +27738,8 @@ guess box in `ch` meets the first criterion.
 ---
 
 ### QUIZ-696 · Keep the navigation readable when the system uses dark mode
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `9989730b`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. `Navbar.vue` has no `dark:` class, so the labels stay readable on the white surface.
 **Discovered by:** the `better-colors` pass on 2026-11-12. `Navbar.vue:57`,
 `:68-69`, `:85` and `:93` use `dark:` classes. Tailwind v4 applies them when
 the operating system is in dark mode, but `style.css` defines no dark theme. In
@@ -27809,7 +27814,8 @@ gray. Step 10 of the format lesson shows a folklore badge.
 ---
 
 ### QUIZ-701 · Keep the keyboard focus in the game after each action
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `cb5dd72d`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. The keyboard focus stays in the game after each action.
 **Discovered by:** the `better-accessibility` pass on 2026-11-12. In the
 browser, the focus moved to `body` after "Lock it in", "Next round" and "Next
 question". The clicked control is removed, and nothing takes the focus. A
@@ -27824,7 +27830,8 @@ keyboard user starts again at the top of the page. The games are
 ---
 
 ### QUIZ-702 · Say the unit of the gap guesser value
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `22c78b63`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. The gap guesser says the unit of its value. The review found that some units in the domain data are empty.
 **Discovered by:** the `better-accessibility` pass on 2026-11-12. The slider
 (`GapGuesser.vue:55-67`) has no `aria-valuetext`, so a screen reader says "50",
 not "50 points". The question is not linked to the slider.
@@ -27836,7 +27843,8 @@ not "50 points". The question is not linked to the slider.
 ---
 
 ### QUIZ-703 · Let a screen reader hear the boss hearts and bar
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `f6e0f2e7`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. A screen reader hears the boss hearts and bar.
 **Discovered by:** the `better-accessibility` pass on 2026-11-12. In
 `BossFight.vue:52-62`, `aria-label` is on a plain span. ARIA does not name a
 generic element, so a screen reader can skip it.
@@ -27848,7 +27856,8 @@ generic element, so a screen reader can skip it.
 ---
 
 ### QUIZ-704 · Announce each game result from one stable live region
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `f64b4146`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. Each game result is announced from one stable live region. The review found that the speech timing is not verified.
 **Discovered by:** the `better-accessibility` pass on 2026-11-12. Each
 `role="status"` element is added together with its text, so a screen reader can
 miss the announcement. The true-or-false check adds one region for each
@@ -28008,7 +28017,8 @@ alone. QUIZ-717 goes before QUIZ-716, because one shared panel makes the tier
 colors a change to one file in place of 25.
 
 ### QUIZ-714 · Add a type scale and use it on the shared screens
-**Type:** Refactoring | **Priority:** P2
+**Type:** Refactoring | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `f241156b`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. The type scale tokens are in `style.css`, and the shared screens use them. The screenshots in the criteria are not verified.
 **Discovered by:** the design system audit on 2026-11-12. The code holds 14
 font sizes in scoped CSS and 11 more as arbitrary classes. `text-[0.8rem]`
 alone has 203 uses. No token names a size, so two screens that mean the same
@@ -28032,7 +28042,8 @@ pages and `style.css`. The quiz panels change in QUIZ-717.
 ---
 
 ### QUIZ-715 · Add radius, shadow and duration tokens
-**Type:** Refactoring | **Priority:** P3
+**Type:** Refactoring | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `076bccc5`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. The corner, shadow and duration tokens are in `style.css`.
 **Discovered by:** the design system audit on 2026-11-12. The code uses 6
 Tailwind radius sizes, 7 scoped radius values and `rounded-[5px]` with 168
 uses. It has 5 transition durations and 2 shadow values, and no token for
@@ -28073,7 +28084,8 @@ Each tier label keeps its word, so the color is not the only cue.
 ---
 
 ### QUIZ-717 · Draw the 25 identical statistics panels from one component
-**Type:** Refactoring | **Priority:** P2
+**Type:** Refactoring | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `6fe99ff5`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. The 25 identical statistics panels come from one component. The review found that `validate-quiz.mjs:132` reads a missing `Statistics.vue`.
 **Discovered by:** the design system audit on 2026-11-12. 25 of the 31
 `quizzes/<topic>/Statistics.vue` files have the same bytes. A style fix
 reaches one copy only if somebody repeats it 25 times. The tests in
@@ -28093,7 +28105,8 @@ of the 25 quiz definitions points its statistics view at it, and its own
 ---
 
 ### QUIZ-718 · Give the results screen its rank titles as data
-**Type:** Refactoring | **Priority:** P3
+**Type:** Refactoring | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `15514ac6`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. The results screen reads its rank titles from data. The review found that the `!` in `RankedGameOver.vue:12` can crash.
 **Discovered by:** the design system audit on 2026-11-12. The 31
 `quizzes/<topic>/GameOver.vue` files are all different, but two of them
 differ in 14 lines: six rank titles and the quiz name. The difference is
@@ -28112,7 +28125,8 @@ file.
 ---
 
 ### QUIZ-719 · Add a button component with a visible focus style
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `5878d05c`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. `AppButton.vue` has a visible focus style, and the step navigation of the lesson pages uses it. Every error banner button gets the same ring from `style.css` (`c94c5ef6`).
 **Discovered by:** the design system audit on 2026-11-12. 49 buttons carry
 49 class strings. Only 4 of the 30 files with buttons or links define a
 `:focus-visible` style, so most keyboard users get the browser default, which
@@ -28161,7 +28175,8 @@ need it.
 ---
 
 ### QUIZ-721 · Stop new hard-coded design values with a ratchet check
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `1887c215`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. `npm run check:tokens` fails when a count rises. It counts a button with a global focus rule as covered (`0c33816f`).
 **Discovered by:** the design system audit on 2026-11-12. The counts in
 `docs/design-system.md` came from `grep`, and nothing stops them from rising
 again after QUIZ-714 to QUIZ-720.
@@ -28869,7 +28884,7 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-669 | Lead each branch description with its subject                                                                                 | E47 Track Page Polish                        | P3 | Yes        |
 | QUIZ-670 | Label the question count on a topic chip                                                                                      | E47 Track Page Polish                        | P3 | Yes        |
 | QUIZ-671 | Name the track in the browser tab                                                                                             | E47 Track Page Polish                        | P3 | Yes        |
-| QUIZ-672 | Keep the learner in a game until the game ends                                                                                | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-672 | Keep the learner in a game until the game ends                                                                                | E48 Prompting Lessons UX                     | P2 | Yes        |
 | QUIZ-673 | Change lesson steps without a page load                                                                                       | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-674 | Mark a lesson complete when the learner finishes its last game                                                                | E48 Prompting Lessons UX                     | P2 | No        |
 | QUIZ-675 | Open a started lesson at the step where the learner stopped                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
@@ -28881,11 +28896,11 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-681 | Lead the last step with the next lesson                                                                                       | E48 Prompting Lessons UX                     | P2 | No        |
 | QUIZ-682 | Make the step heading the main heading of a step                                                                              | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-683 | Keep the step buttons in one place on a phone                                                                                 | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-684 | Keep a closed evidence badge the same when its neighbour opens                                                                | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-684 | Keep a closed evidence badge the same when its neighbour opens                                                                | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-685 | Separate the lesson groups on the list                                                                                        | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-686 | Keep the lineup bins in view while the learner sorts                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-686 | Keep the lineup bins in view while the learner sorts                                                                          | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-687 | Say what the question count on a lesson counts                                                                                | E48 Prompting Lessons UX                     | P2 | No        |
-| QUIZ-688 | Use one label for each game action                                                                                            | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-688 | Use one label for each game action                                                                                            | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-689 | Use sentence case for every lesson heading                                                                                    | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-690 | Remove ledger words from the lesson steps                                                                                     | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-691 | Name the lesson that "Read that lesson" opens                                                                                 | E48 Prompting Lessons UX                     | P3 | No        |
@@ -28893,15 +28908,15 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-693 | Keep the lesson text to about 70 characters a line                                                                            | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-694 | Set the lesson headings in the heading font                                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-695 | Keep numbers still while they change                                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-696 | Keep the navigation readable when the system uses dark mode                                                                   | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-696 | Keep the navigation readable when the system uses dark mode                                                                   | E48 Prompting Lessons UX                     | P2 | Yes        |
 | QUIZ-697 | Make sage and rose text readable on the page background                                                                       | E48 Prompting Lessons UX                     | P2 | No        |
 | QUIZ-698 | Mark the correct answer with its own color and words                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-699 | Keep amber for answers that are partly true                                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-700 | Give the evidence grades their own badge colors                                                                               | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-701 | Keep the keyboard focus in the game after each action                                                                         | E48 Prompting Lessons UX                     | P2 | No        |
-| QUIZ-702 | Say the unit of the gap guesser value                                                                                         | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-703 | Let a screen reader hear the boss hearts and bar                                                                              | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-704 | Announce each game result from one stable live region                                                                         | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-701 | Keep the keyboard focus in the game after each action                                                                         | E48 Prompting Lessons UX                     | P2 | Yes        |
+| QUIZ-702 | Say the unit of the gap guesser value                                                                                         | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-703 | Let a screen reader hear the boss hearts and bar                                                                              | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-704 | Announce each game result from one stable live region                                                                         | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-705 | Name the lesson and the step in the browser tab                                                                               | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-706 | Label the step navigation and the source links                                                                                | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-707 | Give every game panel the same frame                                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
@@ -28911,13 +28926,13 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-711 | Fade each new game round in place                                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-712 | Give the lesson buttons press feedback                                                                                        | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-713 | Show a boss hit and a verdict stamp with a short motion                                                                       | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-714 | Add a type scale and use it on the shared screens                                                                             | E49 Design System                            | P2 | No        |
-| QUIZ-715 | Add radius, shadow and duration tokens                                                                                        | E49 Design System                            | P3 | No        |
+| QUIZ-714 | Add a type scale and use it on the shared screens                                                                             | E49 Design System                            | P2 | Yes        |
+| QUIZ-715 | Add radius, shadow and duration tokens                                                                                        | E49 Design System                            | P3 | Yes        |
 | QUIZ-716 | Name the difficulty tier colors as tokens                                                                                     | E49 Design System                            | P2 | No        |
-| QUIZ-717 | Draw the 25 identical statistics panels from one component                                                                    | E49 Design System                            | P2 | No        |
-| QUIZ-718 | Give the results screen its rank titles as data                                                                               | E49 Design System                            | P3 | No        |
-| QUIZ-719 | Add a button component with a visible focus style                                                                             | E49 Design System                            | P2 | No        |
+| QUIZ-717 | Draw the 25 identical statistics panels from one component                                                                    | E49 Design System                            | P2 | Yes        |
+| QUIZ-718 | Give the results screen its rank titles as data                                                                               | E49 Design System                            | P3 | Yes        |
+| QUIZ-719 | Add a button component with a visible focus style                                                                             | E49 Design System                            | P2 | Yes        |
 | QUIZ-720 | Replace the remaining default palette and hex colors with tokens                                                              | E49 Design System                            | P3 | No        |
-| QUIZ-721 | Stop new hard-coded design values with a ratchet check                                                                        | E49 Design System                            | P2 | No        |
+| QUIZ-721 | Stop new hard-coded design values with a ratchet check                                                                        | E49 Design System                            | P2 | Yes        |
 | QUIZ-722 | Add color tokens for text, answers and evidence grades                                                                        | E49 Design System                            | P2 | Yes       |
 | QUIZ-723 | A citation test in the domain suite fails on some runs                                                                        | E2 Tech Debt                                 | P3 | No        |
