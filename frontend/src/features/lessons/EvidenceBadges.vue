@@ -4,7 +4,7 @@ import { gradeClass } from '../../components/grade-class';
 import type { LessonClaim } from './lesson-types';
 
 // One badge for each claim: its grade, a label, and its first source. Opening
-// a badge shows the boundary of the grade, from the ledger. QUIZ-602.
+// a badge shows the boundary of the grade, from the ledger. QUIZ-602. The page never names the ledger. QUIZ-690.
 // The grid aligns its items to the start, so an open badge does not stretch the one beside it. QUIZ-684.
 const props = defineProps<{ badges: { claimId: string; label: string }[]; claims: LessonClaim[] }>();
 
@@ -30,7 +30,7 @@ const rows = computed(() => props.badges.flatMap(badge => {
           </span>
         </summary>
         <p class="badge-boundary text-sm px-3 pb-3">
-          {{ row.claim.boundary || 'The ledger records no boundary for this grade.' }}
+          {{ row.claim.boundary || 'The studies set no limit on this grade.' }}
         </p>
       </details>
     </li>

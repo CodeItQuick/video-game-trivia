@@ -31,12 +31,12 @@ describe('EvidenceBadges', () => {
     expect(badge.find('.badge-source').text()).toBe('Bowen Cao et al., 2024');
   });
 
-  it('puts the boundary behind the badge, and says so when the ledger records none', () => {
+  it('puts the boundary behind the badge, and says so, without the word ledger, when there is none', () => {
     const wrapper = mountBadges([{ claimId: 'p-1', label: 'One' }, { claimId: 'p-2', label: 'Two' }]);
 
     expect(wrapper.findAll('details .badge-boundary').map(boundary => boundary.text())).toEqual([
       'Measured on ChatGPT and six open models.',
-      'The ledger records no boundary for this grade.',
+      'The studies set no limit on this grade.',
     ]);
     expect(wrapper.findAll('.evidence-badge')[1]!.findAll('.badge-source')).toHaveLength(0);
   });
