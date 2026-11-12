@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watchEffect } from 'vue';
 import AppButton from '../../components/AppButton.vue';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
+import { SITE_TITLE, pageTitle } from '../../page-title';
 import { rememberedStep } from './lesson-steps';
 
 const props = defineProps<{
@@ -91,6 +92,14 @@ const sections = computed(() => {
 // QUIZ-675. A started lesson opens where this browser left it, and a completed one on step 1.
 const lessonHref = (lesson: Summary) =>
   lesson.status === 'started' && rememberedStep(lesson.id) > 1 ? `?lesson=${lesson.id}&step=${rememberedStep(lesson.id)}` : `?lesson=${lesson.id}`;
+// QUIZ-705. The tab names the branch once the track says what it is called.
+watchEffect(() => {
+  if (listing.value) document.title = pageTitle(branchLabel.value ? `${branchLabel.value} lessons` : 'Lessons');
+});
+onUnmounted(() => {
+  document.title = SITE_TITLE;
+});
+
 // QUIZ-678. One way in: the first lesson in reading order that this player has not completed.
 const nextUp = computed(() => listing.value?.lessons.find(lesson => lesson.status !== 'completed') ?? null);
 const anyRead = computed(() => listing.value?.lessons.some(lesson => Boolean(lesson.status)) ?? false);

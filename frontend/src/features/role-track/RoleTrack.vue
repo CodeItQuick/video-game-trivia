@@ -147,6 +147,7 @@ import { startQuiz } from '../../start-quiz';
 import TopicPicker from '../../components/TopicPicker.vue';
 import AppButton from '../../components/AppButton.vue';
 import { useAuthSession } from '../../auth-session';
+import { SITE_TITLE, pageTitle } from '../../page-title';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -221,7 +222,7 @@ const load = async () => {
     );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     track.value = await response.json();
-    document.title = `${track.value!.label} · ${SITE_TITLE}`;
+    document.title = pageTitle(track.value!.label);
   } catch {
     error.value = 'Failed to load the track.';
   } finally {
@@ -231,11 +232,8 @@ const load = async () => {
 
 onMounted(load);
 
-/**
- * QUIZ-671. The title in `index.html`. A track names itself in the tab, so two
- * open tracks differ there, and every other screen gets the plain title back.
- */
-const SITE_TITLE = 'Developer Quizzes';
+// QUIZ-671. A track names itself in the tab, so two open tracks differ there,
+// and every other screen gets the plain title back.
 onUnmounted(() => {
   document.title = SITE_TITLE;
 });

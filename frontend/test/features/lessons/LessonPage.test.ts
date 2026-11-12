@@ -425,6 +425,16 @@ describe('LessonPage', () => {
     expect(wrapper.find('.error-dismiss').text()).toBe('Try again');
   });
 
+  // QUIZ-705.
+  it('names the step and the lesson in the tab, and follows a step change', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+    const wrapper = await mountLesson(2);
+
+    await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
+
+    expect(document.title).toBe('Step 3 of 8 · How an agent chooses a tool · Developer Quizzes');
+  });
+
   it('shows a not-found notice and no lesson content on a 404', async () => {
     mockFetchStatus(404);
 

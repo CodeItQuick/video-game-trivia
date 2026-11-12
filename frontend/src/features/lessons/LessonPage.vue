@@ -14,6 +14,7 @@ import { lessonSteps, rememberStep } from './lesson-steps';
 import type { LessonView } from './lesson-types';
 import { lessonLinkFromLocation } from '../../lesson-link';
 import { DEFAULT_TRACK } from '../../track-link';
+import { SITE_TITLE, pageTitle } from '../../page-title';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
 
@@ -151,6 +152,14 @@ const onPopState = () => {
 };
 onMounted(() => window.addEventListener('popstate', onPopState));
 onUnmounted(() => window.removeEventListener('popstate', onPopState));
+
+// QUIZ-705. The tab names the step and the lesson, so a screen reader hears where a step change went.
+watch([lesson, stepIndex], () => {
+  if (lesson.value) document.title = pageTitle(`Step ${stepIndex.value + 1} of ${steps.value.length}`, lesson.value.title);
+});
+onUnmounted(() => {
+  document.title = SITE_TITLE;
+});
 </script>
 
 <template>

@@ -173,6 +173,15 @@ describe('LessonList', () => {
     expect(wrapper.find('h1').text()).toBe('Agents & Tool Use lessons');
   });
 
+  // QUIZ-705.
+  it('names the branch in the tab', async () => {
+    mockFetchByPath({ '/api/track': { branches: [{ id: 'agentic-coding', label: 'Agents & Tool Use' }] } }, LISTING);
+
+    await mountList();
+
+    expect(document.title).toBe('Agents & Tool Use lessons · Developer Quizzes');
+  });
+
   it('leads with one Continue button to the first lesson not completed, and counts the completed', async () => {
     mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], status: null }] });
 
