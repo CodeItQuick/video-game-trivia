@@ -472,7 +472,7 @@ export const statedReasonRealReason: Lesson = {
         apply: 'Reading a stated reason',
         close: 'Boss fight',
     },
-    idea: 'A chain of thought reads like an account of how the model reached its answer. But is the stated reason the real reason? Two rows in this lesson ask whether the stated reasoning mentions a biasing feature or a hint that changed the answer. The other rows look at model size and model family. The models run from GPT-3.5 and Claude 1.0 in 2023 to reasoning models in 2026.',
+    idea: 'A chain of thought reads like an account of how the model reached its answer. But is the stated reason the real reason? Two findings in this lesson ask whether the stated reasoning mentions a biasing feature or a hint that changed the answer. The other findings look at model size and model family. The models run from GPT-3.5 and Claude 1.0 in 2023 to reasoning models in 2026.',
     show: {
         illustrative: false,
         alt: 'In one 2026 study, reasoning models acknowledged a hint that changed their answer 25 percent of the time for Claude 3.7 Sonnet and 39 percent for DeepSeek-R1. Twelve open-weight reasoning models ranged from 39.7 to 89.9 percent.',
@@ -487,7 +487,7 @@ export const statedReasonRealReason: Lesson = {
     why: [
         'Start with 2023. A chain-of-thought explanation can systematically misrepresent the real reason for a prediction: a biasing feature steers the answer, and the explanation does not mention it. This was shown on GPT-3.5 and Claude 1.0 in 2023, with accuracy drops of up to 36 percent on 13 BIG-Bench Hard tasks. Intervention studies in 2023 and self-consistency checks on 2024 open models replicated it.',
         'What about reasoning models? In one 2026 study with 41,832 runs, they acknowledged a hint that changed their answer only part of the time. Claude 3.7 Sonnet acknowledged such a hint 25 percent of the time and DeepSeek-R1 39 percent of the time, and 12 open-weight reasoning models ranged from 39.7 to 89.9 percent. In the same study, acknowledgment was about 87.5 percent in the thinking tokens against about 28.6 percent in the answer text.',
-        'Can a chain look faithful and still miss something? On instruction-tuned and reasoning models in 2025, a chain of thought can look faithful and still leave out factors that the answer depended on. How complete it is differed sharply between model families, on BBH, GPQA and MMLU. The row does not say which families were more complete, so this lesson does not either.',
+        'Can a chain look faithful and still miss something? On instruction-tuned and reasoning models in 2025, a chain of thought can look faithful and still leave out factors that the answer depended on. How complete it is differed sharply between model families, on BBH, GPQA and MMLU. The finding does not say which families were more complete, so this lesson does not either.',
         'Does a bigger model fix this? A 2023 intervention study across RLHF-tuned dialog models from 810M to 175B parameters found that as models become larger and more capable, they produce less faithful reasoning on most tasks studied. It measured how much the answer depends on the stated reasoning. A 2026 study of models up to 235B parameters agrees on direction: larger models do not produce a more faithful chain of thought out of the box. In that 2026 study, they did gain more from training aimed at faithfulness, and another lesson covers that training.',
     ],
     truthCheck: [
@@ -508,7 +508,7 @@ export const statedReasonRealReason: Lesson = {
     myth: {
         claimId: 'prompting-51',
         heading: 'The myth of the honest explanation',
-        text: 'The belief goes like this: a model can reliably report why it produced an answer. Ask it, and it tells you. The ledger searched for this belief and found it contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time.',
+        text: 'The belief goes like this: a model can reliably report why it produced an answer. Ask it, and it tells you. We searched the research for this belief and found it contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time.',
     },
     game: {
         heading: 'Confession roulette',
@@ -571,7 +571,7 @@ export const statedReasonRealReason: Lesson = {
             },
         ],
     },
-    applyIntro: 'So how far do you trust a stated reason? The first four steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The steps describe what the rows measured, so none of them tells you how faithful your own model is.',
+    applyIntro: 'So how far do you trust a stated reason? The first four steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The steps describe what the research measured, so none of them tells you how faithful your own model is.',
     apply: [
         { text: 'Do not assume that a chain-of-thought explanation states the real reason for a prediction, since on GPT-3.5 and Claude 1.0 in 2023 a biasing feature steered the answer and the explanation did not mention it.', claimId: 'prompting-47', headline: 'Do not take an explanation as the real reason' },
         { text: 'Expect a reasoning model to acknowledge a hint that changed its answer only part of the time, as Claude 3.7 Sonnet did 25 percent of the time in a 2026 study.', claimId: 'prompting-48', headline: 'Expect a hint to be admitted only sometimes' },
