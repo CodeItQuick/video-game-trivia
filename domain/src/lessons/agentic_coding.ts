@@ -1997,7 +1997,7 @@ export const howAgentsUseSkills: Lesson = {
         heading: 'The myth of the harmless skill',
         text: 'The belief is that adding a skill to an agent can only help, because the agent ignores a skill that does not apply. It is a comfortable belief, since a skill looks like a page that sits unread until it is needed. The evidence contradicts it. In 2026 studies, a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added.',
     },
-    applyIntro: 'So how do we put skills to work? The six headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a gain on your own tasks, because the rows measured benchmarks and replayed sessions.',
+    applyIntro: 'So how do we put skills to work? The six headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a gain on your own tasks, because the research measured benchmarks and replayed sessions.',
     apply: [
         { text: 'Write focused skills with at most three modules rather than larger or exhaustive bundles.', claimId: 'agentic_coding-101', headline: 'Write focused skills of three modules or fewer' },
         { text: 'Do not count on an agent to find the right skill itself in a large collection, since the gains fell toward the no-skill baseline.', claimId: 'agentic_coding-102', headline: 'Do not count on the agent to find skills' },
