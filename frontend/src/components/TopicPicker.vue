@@ -149,7 +149,7 @@ const togglePick = (tag: string) => {
   border: none;
   background: none;
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
   font-weight: 600;
   color: var(--color-text-secondary);
   text-decoration: underline;
@@ -172,7 +172,7 @@ const togglePick = (tag: string) => {
   width: 100%;
   margin: 0;
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: var(--type-xs);
   color: var(--color-text-secondary);
 }
 
@@ -182,7 +182,7 @@ const togglePick = (tag: string) => {
   border-radius: var(--corner-full);
   background-color: var(--color-bg);
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: var(--type-xs);
   color: var(--color-text-secondary);
   cursor: pointer;
 }

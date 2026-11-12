@@ -54,6 +54,16 @@
   --corner-lg: 12px;
   --corner-full: 9999px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Type, not text (QUIZ-714). Tailwind's text-xl reads --text-xl, so a
+     --text-xl of 1.75rem would grow its 45 uses from 1.25rem. A size between
+     two steps takes the nearest one. A tie moves away from --type-base, so
+     0.8rem text gets no new line break. */
+  --type-xs: 0.75rem;
+  --type-sm: 0.85rem;
+  --type-base: 1rem;
+  --type-lg: 1.25rem;
+  --type-xl: 1.75rem;
+  --type-2xl: 2.5rem;
   --font-heading: 'Libre Baskerville', Georgia, serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
 }
@@ -77,7 +87,7 @@ body {
   border-radius: var(--corner-md);
   color: var(--color-error-text);
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: var(--type-sm);
 }
 
 .error-dismiss {
@@ -88,7 +98,7 @@ body {
   border: none;
   border-radius: var(--corner-sm);
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
   cursor: pointer;
   transition: background-color var(--duration-fast) ease;
 }

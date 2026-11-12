@@ -104,7 +104,22 @@ has it, and the role test changes to an outline (QUIZ-656).
 | `--font-heading` | Libre Baskerville | Page and card titles |
 | `--font-body` | DM Sans | Everything else |
 
-No size tokens exist yet. QUIZ-714 adds a scale.
+The size tokens are named `--type-*`, not `--text-*`. Tailwind's `text-xl`
+reads `--text-xl`, so a `--text-xl` of 1.75rem would change 45 uses of
+`text-xl` from 1.25rem. In Tailwind markup, write
+`text-(length:--type-sm)`.
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--type-xs` | `0.75rem` | A chip, a hint, or a small link. 12 px is the floor for a state that the player reads. |
+| `--type-sm` | `0.85rem` | Supporting text, a small button, or the error banner |
+| `--type-base` | `1rem` | Body text and card titles |
+| `--type-lg` | `1.25rem` | A section heading, or a large button |
+| `--type-xl` | `1.75rem` | A page heading on the lesson pages, or the track title on a phone |
+| `--type-2xl` | `2.5rem` | The track title, and the track score |
+
+A size between two steps takes the nearest step. A tie moves away from
+`--type-base`. Thus 0.8rem takes `--type-xs`, and 1.5rem takes `--type-xl`.
 
 ### Motion
 

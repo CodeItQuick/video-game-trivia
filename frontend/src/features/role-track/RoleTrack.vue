@@ -329,7 +329,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-title {
   font-family: var(--font-heading);
-  font-size: 2.5rem;
+  font-size: var(--type-2xl);
   font-weight: 700;
   color: var(--color-text-primary);
   margin: 0 0 12px;
@@ -346,7 +346,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-subtitle {
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--type-base);
   color: var(--color-text-secondary);
   margin: 0;
 }
@@ -362,7 +362,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-score__number {
   font-family: var(--font-heading);
-  font-size: 2.25rem;
+  font-size: var(--type-2xl);
   font-weight: 700;
   color: var(--color-sage);
   line-height: 1;
@@ -370,13 +370,13 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-score__of {
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: var(--type-sm);
   color: var(--color-text-secondary);
 }
 
 .track-score__coverage {
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
   color: var(--color-text-secondary);
   margin-left: 8px;
 }
@@ -397,7 +397,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-test__start {
   padding: 16px 32px;
-  font-size: 1.125rem;
+  font-size: var(--type-lg);
   font-weight: 600;
   font-family: var(--font-body);
   color: #fff;
@@ -432,7 +432,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 .track-test__note {
   margin-top: 8px;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: var(--type-sm);
   color: var(--color-text-secondary);
 }
 
@@ -519,7 +519,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .branch__label {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: var(--type-base);
   font-weight: 700;
   color: var(--color-text-primary);
   margin: 0;
@@ -528,7 +528,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .branch__measures {
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
   color: var(--color-text-primary);
   margin: 0;
   line-height: 1.4;
@@ -538,7 +538,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
    it is sized to be read rather than skimmed past. */
 .branch__after {
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: var(--type-xs);
   color: var(--color-text-secondary);
   margin: 0;
 }
@@ -552,7 +552,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   border-radius: var(--corner-sm);
   font-family: var(--font-body);
   /* QUIZ-668. 12 px, the floor for a state the player reads. */
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
@@ -621,7 +621,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   border: 1px solid var(--color-border);
   border-radius: var(--corner-md);
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: var(--type-sm);
   font-weight: 600;
   cursor: pointer;
   transition: background-color var(--duration-base) ease, color var(--duration-base) ease;
@@ -653,14 +653,14 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   align-items: center;
   min-height: 24px;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: var(--type-sm);
   color: var(--color-text-primary);
   text-decoration: underline;
 }
 
 @media (max-width: 640px) {
   .track-title {
-    font-size: 1.8rem;
+    font-size: var(--type-xl);
   }
 
   .track-body {
