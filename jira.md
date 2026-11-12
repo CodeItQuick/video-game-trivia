@@ -26963,6 +26963,187 @@ link stays. The groups and their order do not change, because
 
 ---
 
+## E46 — Lesson Progress
+
+Filed on 2026-11-12. The user asked for a clear view of which lessons a player
+completed and which the player did not open yet. Today the app records nothing
+about a lesson. The list shows 61 cards that look the same on every visit, and
+QUIZ-657's next-lesson link cannot say where a player stopped.
+
+**Storage follows the quiz storage.** A guest has no store of their own in the
+browser. The browser keeps one GUID in `localStorage` (`quiz.playerId`), and
+the server keeps the guest's rows in Postgres under that GUID. A verified token
+replaces the GUID with the Auth0 subject (QUIZ-135). `/api/claim` moves a
+guest's rows onto the account at sign-in (QUIZ-136), and `DELETE /api/me`
+deletes them (QUIZ-138). Lesson progress takes the same path, so a guest and a
+signed-in player use one mechanism. A list of lesson ids in `localStorage` was
+rejected: it would not follow a player to a second device, and the claim would
+need a second channel.
+
+**Two facts, one row.** A lesson is *started* when the player opens any of its
+step pages. It is *completed* when the player reaches its last step page.
+Neither fact is cleared, as `completed_at` on `branch_progress` is not cleared.
+A boss fight that the player loses still counts as completed, because the
+lesson is reading, not a test. The quiz measures what the player knows.
+
+**What the player sees.** A lesson card says "Completed" or "Started" in words,
+and an unopened card shows neither. The colour reinforces the word and does not
+replace it, as on the branch cards (QUIZ-152).
+
+QUIZ-658 records and shows completed lessons through the in-memory store.
+QUIZ-659 keeps them in Postgres. QUIZ-660 adds the started state. QUIZ-661
+moves them onto an account at sign-in. QUIZ-662 puts the count on the track
+card. QUIZ-663 leads the last step of a completed lesson to the first lesson
+not yet completed.
+
+### QUIZ-658 · Record a completed lesson and show it on the lesson list
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the user, on 2026-11-12, after QUIZ-657. The lessons have a
+reading order and a next-lesson link, but nothing says which lessons a player
+finished.
+
+Add `server/src/lesson-progress.js` with an in-memory store behind the
+interface `branch-progress.js` uses: `markCompleted(playerId, lessonId)`,
+`statusesFor(playerId, lessonIds)` and `forget(playerId)`. The Postgres store
+is QUIZ-659, so this ticket is usable in development and in the tests.
+
+`POST /api/lessons/:id/progress` takes `{ completed: true }` and identifies the
+player the way `/api/start` does: the token if there is one, else
+`player_id`. An unknown lesson id answers 404. The last step page of
+`LessonPage.vue` sends it once on load. `GET /api/lessons?area=` takes
+`player_id` and the token, and gives each summary a `status` of `completed` or
+`null`. `DELETE /api/me` calls `forget`.
+
+The server trusts the client's `completed` flag. Nothing depends on it except
+the player's own list, so a forged flag harms nobody.
+
+**Acceptance Criteria:**
+- Reaching the last step page of a lesson marks it completed for that player
+- A step page other than the last marks nothing
+- The lesson list shows "Completed" in words on each completed card, and
+  nothing on the other cards
+- A second player's list shows none of the first player's completions
+- `DELETE /api/me` removes the account's lesson progress
+- A POST for an unknown lesson id answers 404 and stores nothing
+
+---
+
+### QUIZ-659 · Keep lesson progress in Postgres
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the user, on 2026-11-12, with QUIZ-658. Progress in memory
+is lost at every deploy, so a player's completions would vanish without an
+error.
+**Depends on:** QUIZ-658
+
+Add `server/migrations/010_lesson_progress.sql`:
+
+```sql
+CREATE TABLE IF NOT EXISTS lesson_progress (
+    player_id    text        NOT NULL,
+    lesson_id    text        NOT NULL,
+    started_at   timestamptz,
+    completed_at timestamptz,
+    PRIMARY KEY (player_id, lesson_id)
+);
+```
+
+`started_at` is in the table now, so QUIZ-660 needs no second migration.
+`createLessonProgress` picks the Postgres store when `DATABASE_URL` is set and
+falls back to memory with a warning, as `createBranchProgress` does. Add the
+table to `schema-check.js`, so `npm run check:schema` reports a deploy that
+did not run the migration.
+
+A lesson id is a slug in `domain/src/lessons/*.ts`. A renamed id leaves its
+rows behind, and the renamed lesson shows as not started. No lesson id has
+changed since E38, so this ticket accepts that.
+
+**Acceptance Criteria:**
+- A completion survives a server restart against Postgres
+- A second completion of one lesson keeps the first `completed_at`
+- `npm run check:schema` names `lesson_progress` when the migration is missing
+- With no `DATABASE_URL`, the server logs that lesson progress is in memory
+
+---
+
+### QUIZ-660 · Show a lesson that was opened but not finished as Started
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-12. The user asked to see which
+lessons are not yet viewed, as well as which are completed. With QUIZ-658
+alone, a lesson that a player left halfway looks the same as one they never
+opened.
+**Depends on:** QUIZ-659
+
+Every step page sends `{ completed: false }` on load, and the store sets
+`started_at` once. The summary `status` becomes `completed`, `started` or
+`null`, and `completed` wins over `started`. A started card says "Started" in
+words.
+
+**Acceptance Criteria:**
+- Opening any step page of an unopened lesson marks it started
+- A started lesson that is then completed shows "Completed" only
+- A second visit keeps the first `started_at`
+- An unopened lesson card shows neither word
+
+---
+
+### QUIZ-661 · Move a guest's lesson progress onto the account at sign-in
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the user, on 2026-11-12. A guest reads lessons, then signs
+in, and the account must not start with an empty lesson list. `/api/claim`
+already moves the other four stores.
+**Depends on:** QUIZ-658
+
+Add `reassign(fromPlayerId, toPlayerId)` to both stores, and call it in
+`/api/claim`. If the account already has a row for a lesson, keep the earlier
+`started_at` and the earlier `completed_at` from the two rows. A plain update
+of `player_id` would break the primary key on that lesson.
+
+**Acceptance Criteria:**
+- After a claim, the account shows the guest's completed lessons
+- A lesson that both the guest and the account completed keeps the earlier
+  `completed_at`, and the claim does not fail
+- After a claim, the guest GUID has no lesson rows
+
+---
+
+### QUIZ-662 · Show how many lessons a branch has completed on its track card
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-12. The track page is where a player
+chooses what to do next, and its Lessons link does not say how far the player
+read.
+**Depends on:** QUIZ-658
+
+`GET /api/track` adds `lessonsCompleted` to each branch beside `lessonCount`.
+The branch card's link reads "Lessons · 4 of 35 completed" once the player
+completed one, and "Lessons" before that.
+
+**Acceptance Criteria:**
+- A branch with completed lessons shows the count beside its Lessons link
+- A branch with none shows "Lessons" alone
+- A branch with no lessons shows no link, as now
+
+---
+
+### QUIZ-663 · Lead a completed lesson to the first lesson not yet completed
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the user, on 2026-11-12. QUIZ-657 leads each lesson to the
+next one in the reading order. A player who returns after a break and opens a
+lesson they finished long ago is then led into lessons they also finished.
+**Depends on:** QUIZ-658
+
+`nextLesson` on `/api/lessons/:id` becomes the first lesson after this one, in
+the reading order, that the player has not completed. If every later lesson is
+completed, it is the first one in the area that is not completed. If every
+lesson is completed, it is null.
+
+**Acceptance Criteria:**
+- A completed next lesson is passed over
+- With every later lesson completed, the link goes to the earliest lesson
+  not completed
+- With every lesson completed, the page shows no next-lesson link
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -27607,3 +27788,9 @@ link stays. The groups and their order do not change, because
 | QUIZ-655 | Arrange the AI-Assisted Developer branches in a recommended order                                                             | E45 Track Page Order                         | P2 | Yes       |
 | QUIZ-656 | Mark the next step on a track                                                                                                 | E45 Track Page Order                         | P3 | Yes       |
 | QUIZ-657 | Lead each lesson to the next lesson in its reading order                                                                      | E45 Track Page Order                         | P2 | Yes       |
+| QUIZ-658 | Record a completed lesson and show it on the lesson list                                                                      | E46 Lesson Progress                          | P2 | No        |
+| QUIZ-659 | Keep lesson progress in Postgres                                                                                              | E46 Lesson Progress                          | P2 | No        |
+| QUIZ-660 | Show a lesson that was opened but not finished as Started                                                                     | E46 Lesson Progress                          | P3 | No        |
+| QUIZ-661 | Move a guest's lesson progress onto the account at sign-in                                                                    | E46 Lesson Progress                          | P2 | No        |
+| QUIZ-662 | Show how many lessons a branch has completed on its track card                                                                | E46 Lesson Progress                          | P3 | No        |
+| QUIZ-663 | Lead a completed lesson to the first lesson not yet completed                                                                 | E46 Lesson Progress                          | P3 | No        |
