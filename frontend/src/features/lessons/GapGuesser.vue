@@ -94,7 +94,7 @@ const next = () => {
       <button
         v-if="!locked"
         type="button"
-        class="gap-lock px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover"
+        class="gap-lock press-feedback px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover"
         @click="lock"
       >
         Lock it in
@@ -102,7 +102,7 @@ const next = () => {
       <div v-else>
         <p class="gap-answer font-semibold" :class="distance === 0 ? 'text-correct' : 'text-incorrect'">{{ resultText }}</p>
         <p class="gap-reveal text-sm mb-3">{{ round.reveal }}</p>
-        <button ref="nextButton" type="button" class="gap-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
+        <button ref="nextButton" type="button" class="gap-next press-feedback px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
           {{ lastRound ? 'See the result' : 'Next round' }}
         </button>
       </div>

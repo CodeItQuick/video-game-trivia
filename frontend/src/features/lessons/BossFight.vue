@@ -89,7 +89,7 @@ const optionClass = (option: number) => {
         v-for="(option, optionIndex) in question.options"
         :key="option"
         type="button"
-        class="boss-option block w-full text-left px-3 py-2 mb-2 rounded-(--corner-md) border"
+        class="boss-option press-feedback block w-full text-left px-3 py-2 mb-2 rounded-(--corner-md) border"
         :class="optionClass(optionIndex)"
         @click="pick(optionIndex)"
       >
@@ -99,7 +99,7 @@ const optionClass = (option: number) => {
       <template v-if="picked !== null">
         <p class="boss-result font-semibold">{{ resultText }}</p>
         <p v-if="picked !== question.answer && question.explanation" class="boss-explanation text-sm mt-1">{{ question.explanation }}</p>
-        <button v-if="!defeated" type="button" class="boss-next mt-3 px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
+        <button v-if="!defeated" type="button" class="boss-next press-feedback mt-3 px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
           {{ index === questions.length - 1 ? 'See the result' : 'Next round' }}
         </button>
       </template>
@@ -111,13 +111,13 @@ const optionClass = (option: number) => {
         Score: {{ hits }} of {{ questions.length }}, with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.
         <template v-if="bossLeft > 0">The boss has {{ bossLeft }} {{ bossLeft === 1 ? 'hit' : 'hits' }} left.</template>
       </p>
-      <button v-if="bossLeft > 0" type="button" class="boss-retry mt-2 px-6 py-2.5 rounded-md border border-border-control" @click="retry">Try again</button>
+      <button v-if="bossLeft > 0" type="button" class="boss-retry press-feedback mt-2 px-6 py-2.5 rounded-md border border-border-control" @click="retry">Try again</button>
     </div>
 
     <div v-if="defeated" class="boss-lost">
       <p v-if="picked !== null && question.explanation" class="boss-explanation text-sm mb-3">{{ question.explanation }}</p>
       <p class="font-semibold text-lg">Out of hearts.</p>
-      <button type="button" class="boss-retry px-6 py-2.5 rounded-md border border-border-control" @click="retry">Try again</button>
+      <button type="button" class="boss-retry press-feedback px-6 py-2.5 rounded-md border border-border-control" @click="retry">Try again</button>
     </div>
   </div>
 </template>

@@ -71,7 +71,7 @@ const optionClass = (option: number) => {
         ref="optionButtons"
         :key="option.text"
         type="button"
-        class="game-option block w-full text-left px-3 py-2 mb-2 rounded-(--corner-md) border"
+        class="game-option press-feedback block w-full text-left px-3 py-2 mb-2 rounded-(--corner-md) border"
         :class="optionClass(index)"
         @click="pick(index)"
       >
@@ -80,7 +80,7 @@ const optionClass = (option: number) => {
         <span v-if="answerLabel(index, picked, winner)" class="game-answer-label block text-sm">{{ answerLabel(index, picked, winner) }}</span>
       </button>
       <p v-if="picked !== null" class="game-result mb-3">{{ resultText }}</p>
-      <button v-if="picked !== null" ref="nextButton" type="button" class="game-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
+      <button v-if="picked !== null" ref="nextButton" type="button" class="game-next press-feedback px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
         {{ lastRound ? 'See the result' : 'Next round' }}
       </button>
     </template>
