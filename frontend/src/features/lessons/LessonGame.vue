@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { Game } from './lesson-types';
 import { answerLabel } from './answer-label';
+import RoundFade from './RoundFade.vue';
 
 const props = defineProps<{ game: Game }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
@@ -69,7 +70,8 @@ const optionClass = (option: number) => {
       <span class="game-score">Score: {{ score }} of {{ game.rounds.length }}</span>
     </div>
 
-    <template v-if="!finished">
+    <RoundFade @entered="refocus">
+    <div v-if="!finished" :key="roundIndex">
       <p class="game-task text-sm mb-1">Task: {{ round.task }}</p>
       <p class="font-semibold mb-3">{{ game.question }}</p>
       <button
@@ -89,12 +91,13 @@ const optionClass = (option: number) => {
       <button v-if="picked !== null" ref="nextButton" type="button" class="game-next press-feedback px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
         {{ lastRound ? 'See the result' : 'Next round' }}
       </button>
-    </template>
+    </div>
 
-    <template v-else>
+    <div v-else key="final">
       <p ref="finalResult" class="game-final font-semibold mb-2" tabindex="-1">Score: {{ score }} of {{ game.rounds.length }}.</p>
       <p class="game-finding">{{ game.finding }}</p>
-    </template>
+    </div>
+    </RoundFade>
 
     <p v-if="game.illustrative" class="game-illustrative text-sm italic mt-3">Illustrative values, not study data.</p>
   </section>
