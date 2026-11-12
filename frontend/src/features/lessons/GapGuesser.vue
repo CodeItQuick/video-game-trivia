@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue';
 import type { GapGuesser } from './lesson-types';
+import RoundFade from './RoundFade.vue';
 
 const props = defineProps<{ guesser: GapGuesser }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
@@ -79,7 +80,8 @@ const next = () => {
       <span class="gap-total">Score: {{ total }} of {{ guesser.rounds.length * 100 }}</span>
     </div>
 
-    <template v-if="!finished">
+    <RoundFade @entered="refocus">
+    <div v-if="!finished" :key="roundIndex">
       <p :id="questionId" class="gap-question font-semibold mb-3">{{ round.question }}</p>
       <label class="block mb-3">
         <span class="gap-guess text-3xl font-bold text-primary tabular-nums"><span class="inline-block text-right" :style="{ minWidth: guessWidth }">{{ guess }}</span>{{ round.unit }}</span>
@@ -112,10 +114,11 @@ const next = () => {
           {{ lastRound ? 'See the result' : 'Next round' }}
         </button>
       </div>
-    </template>
+    </div>
 
-    <p v-else ref="finalResult" class="gap-final font-semibold" tabindex="-1">
+    <p v-else key="final" ref="finalResult" class="gap-final font-semibold" tabindex="-1">
       Score: {{ total }} of {{ guesser.rounds.length * 100 }}.
     </p>
+    </RoundFade>
   </section>
 </template>
