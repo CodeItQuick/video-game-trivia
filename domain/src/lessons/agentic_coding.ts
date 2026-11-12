@@ -2735,7 +2735,7 @@ export const teamOfAgentsHelps: Lesson = {
             },
         ],
     },
-    applyIntro: 'So should your agent get teammates? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents a team needs, because no row gives a number.',
+    applyIntro: 'So should your agent get teammates? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents a team needs, because no finding gives a number.',
     apply: [
         { text: 'Measure your single agent before you add more agents, since the stronger it is, the less multi-agent coordination helps.', claimId: 'agentic_coding-99', headline: 'Measure your single agent first' },
         { text: 'Check functional correctness, not only how clean the code is, when you split a process across role agents.', claimId: 'agentic_coding-100', headline: 'Check functional correctness, not only clean code' },
