@@ -14,7 +14,13 @@ const slider = useTemplateRef<HTMLInputElement>('slider');
 const nextButton = useTemplateRef<HTMLButtonElement>('nextButton');
 const finalResult = useTemplateRef<HTMLElement>('finalResult');
 // QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
-const focus = (target: () => HTMLElement | null | undefined) => void nextTick(() => target()?.focus());
+// QUIZ-711. A new round mounts after the old one fades out, so the focus moves again when it enters.
+let focusTarget: () => HTMLElement | null | undefined = () => null;
+const refocus = () => focusTarget()?.focus();
+const focus = (target: typeof focusTarget) => {
+  focusTarget = target;
+  void nextTick(refocus);
+};
 
 // QUIZ-702. The slider says its unit and is described by its question.
 const questionId = useId();
