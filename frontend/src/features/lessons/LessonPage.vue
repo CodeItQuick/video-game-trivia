@@ -164,9 +164,23 @@ onUnmounted(() => {
 
 <template>
   <article class="lesson-page max-w-3xl mx-auto">
-    <p v-if="loading">Loading the lesson…</p>
+    <!-- QUIZ-709. Bars in the places of the lines that replace them, so the page does not jump. -->
+    <div v-if="loading" class="lesson-loading motion-safe:animate-pulse" role="status">
+      <span class="sr-only">Loading the lesson…</span>
+      <div class="h-5 w-24 rounded bg-border mb-2" />
+      <div class="h-6 w-2/3 rounded bg-border" />
+      <div class="h-5 w-28 rounded bg-border mt-1 mb-2" />
+      <div class="h-9 w-1/2 rounded bg-border mb-4" />
+      <div class="space-y-2">
+        <div class="h-5 rounded bg-border" />
+        <div class="h-5 rounded bg-border" />
+        <div class="h-5 rounded bg-border" />
+        <div class="h-5 w-3/4 rounded bg-border" />
+      </div>
+    </div>
 
-    <section v-else-if="notFound" id="lesson-not-found" class="card">
+    <!-- QUIZ-709. The frame of the game panels. -->
+    <section v-else-if="notFound" id="lesson-not-found" class="rounded border border-border-control bg-surface p-4">
       <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-4">Lesson not found</h1>
       <!-- QUIZ-677. An unknown id names no branch, so the way out is the track the app opens on. -->
       <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline lesson-not-found-track">Go to the {{ DEFAULT_TRACK.label }} track</a>

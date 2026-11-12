@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { flushPromises } from '@vue/test-utils';
 import LessonPage from '../../../src/features/lessons/LessonPage.vue';
 import { HOST } from '../../support/api';
-import { mockFetchByPath, mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
+import { mockFetchByPath, mockFetchHolding, mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 
 afterEach(() => {
@@ -443,6 +443,16 @@ describe('LessonPage', () => {
     await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
 
     expect(document.title).toBe('Step 3 of 8 · How an agent chooses a tool · Developer Quizzes');
+  });
+
+  // QUIZ-709.
+  it('shows placeholder bars, with a status for a screen reader, while the lesson loads', async () => {
+    mockFetchHolding([LESSON], 0);
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.find('.lesson-loading').attributes('role')).toBe('status');
+    expect(wrapper.find('.lesson-loading').text()).toBe('Loading the lesson…');
   });
 
   it('shows a not-found notice and no lesson content on a 404', async () => {

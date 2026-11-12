@@ -111,7 +111,17 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
 
 <template>
   <section ref="root" class="lesson-list max-w-3xl mx-auto">
-    <p v-if="loading">Loading the lessons…</p>
+    <!-- QUIZ-709. Bars and cards in the places of what replaces them, so the page does not jump. -->
+    <div v-if="loading" class="lesson-loading motion-safe:animate-pulse" role="status">
+      <span class="sr-only">Loading the lessons…</span>
+      <div class="h-5 w-32 rounded bg-border mb-2" />
+      <div class="h-9 w-1/2 rounded bg-border mb-1" />
+      <div class="h-5 w-36 rounded bg-border mb-4" />
+      <div class="h-11 w-72 max-w-full rounded-md bg-border" />
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+        <li v-for="card in 4" :key="card" class="h-48 rounded-lg bg-border" />
+      </ul>
+    </div>
 
     <div v-else-if="!listing" class="error-banner" role="alert">
       <span>{{ error }}</span>
