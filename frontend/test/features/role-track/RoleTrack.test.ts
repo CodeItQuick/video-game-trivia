@@ -537,6 +537,17 @@ describe('RoleTrack – the 10-question role test', () => {
       expect(wrapper.find(`#topics-branch-${CONVERTED}`).text()).toContain('Flakiness & Reliability');
     });
 
+    // QUIZ-670. A bare "20" on a chip read as a score.
+    it('labels the question count on a topic chip', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      await openTopics(wrapper, CONVERTED);
+
+      expect(wrapper.find(`#topic-branch-${CONVERTED}-flakiness-reliability .topic-chip__count`).text()).toBe('20 questions left for you');
+      expect(wrapper.find(`#topics-branch-${CONVERTED} .topics-hint`).text()).toContain('The number is the questions left for you.');
+    });
+
     it('names the count of picks on a closed list, and keeps them', async () => {
       withTopics();
       const wrapper = await mountTrack();

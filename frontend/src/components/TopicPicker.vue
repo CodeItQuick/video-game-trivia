@@ -14,7 +14,10 @@
     <div v-if="open" :id="`topics-${pickerId}`" class="topics-list">
       <p v-if="!topics" class="topics-hint">Loading topics…</p>
       <p v-else-if="failed" class="topics-hint">Failed to load the topics for this quiz.</p>
-      <p v-else class="topics-hint">Pick up to {{ maxTags }}. Anything else stays out of the sitting.</p>
+      <!-- QUIZ-670. The count on a chip had no label, so it read as a score. -->
+      <p v-else class="topics-hint">
+        Pick up to {{ maxTags }}. Anything else stays out of the sitting. The number is the questions left for you.
+      </p>
       <button
         v-for="topic in topics ?? []"
         :key="topic.tag"
@@ -28,7 +31,7 @@
         :disabled="tooFewLeft(topic) || (!modelValue.includes(topic.tag) && modelValue.length >= maxTags)"
         @click="togglePick(topic.tag)"
       >
-        {{ topic.tag }} <span class="topic-chip__count">{{ topic.questions }}</span>
+        {{ topic.tag }} <span class="topic-chip__count">{{ topic.questions }}<span class="sr-only"> questions left for you</span></span>
         <span v-if="tooFewLeft(topic)" class="sr-only">{{ shortReason(topic) }}</span>
       </button>
       <!-- QUIZ-631. The reason, visible: a title showed only on hover, so touch
