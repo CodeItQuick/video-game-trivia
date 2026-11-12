@@ -95,7 +95,8 @@ const lessonHref = (lesson: Summary) =>
 const nextUp = computed(() => listing.value?.lessons.find(lesson => lesson.status !== 'completed') ?? null);
 const anyRead = computed(() => listing.value?.lessons.some(lesson => Boolean(lesson.status)) ?? false);
 const completedCount = computed(() => listing.value?.lessons.filter(lesson => lesson.status === 'completed').length ?? 0);
-const questionLabel = (count: number) => (count === 1 ? '1 question' : `${count} questions`);
+// QUIZ-687. The count is of the quiz questions that cite the lesson's claims, not the length of the lesson.
+const questionLabel = (count: number) => (count === 1 ? 'Backs 1 quiz question' : `Backs ${count} quiz questions`);
 const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId}` : '/');
 </script>
 

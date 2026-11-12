@@ -125,7 +125,7 @@ describe('LessonPage', () => {
 
     const wrapper = await mountLesson(7);
 
-    expect(wrapper.text()).toContain('1 question');
+    expect(wrapper.find('.lesson-questions').text()).toBe('Backs 1 quiz question');
     expect(wrapper.find('a.lesson-back').attributes('href')).toBe('?track=ai-assisted-developer');
   });
 

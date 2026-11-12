@@ -56,7 +56,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.findAll('.lesson-list-count').map(count => count.text())).toEqual(['1 question', '3 questions']);
+    expect(wrapper.findAll('.lesson-list-count').map(count => count.text())).toEqual(['Backs 1 quiz question', 'Backs 3 quiz questions']);
   });
 
   it('draws each lesson as one card', async () => {

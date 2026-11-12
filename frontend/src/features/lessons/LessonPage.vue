@@ -77,8 +77,9 @@ const recordProgress = async (completed: boolean) => {
 
 onMounted(load);
 
+// QUIZ-687. The count is of the quiz questions that cite the lesson's claims, not the length of the lesson.
 const questionLabel = computed(() =>
-  lesson.value?.questionCount === 1 ? '1 question' : `${lesson.value?.questionCount} questions`
+  lesson.value?.questionCount === 1 ? 'Backs 1 quiz question' : `Backs ${lesson.value?.questionCount} quiz questions`
 );
 // A step with no claim is the conclusion the graded steps lead to. QUIZ-597.
 const gradedSteps = computed(() => lesson.value?.apply.filter(step => step.claimId) ?? []);
