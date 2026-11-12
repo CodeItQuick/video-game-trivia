@@ -1738,13 +1738,13 @@ export const rulesFadeInSession: Lesson = {
         'Start with the fall itself. Inside one agent session, compliance with a context-file convention falls as the agent writes more code, at about 5.6 percent lower odds per generated function. That was 1,650 Claude Code sessions in 2026, mainly with Sonnet 4.6 and with an Opus 4.6 check, on two TypeScript codebases. Two limits come with the result. The researchers found it during analysis rather than specifying it in advance, and the fall was non-monotonic.',
         'So is the shape of the file to blame? The same factorial study varied the structure of the context file: its size, the position of an instruction, the file architecture and contradictions in adjacent files. None of these produced a detectable effect on instruction adherence. For size and for contradictions, the null results have affirmative Bayes factors. For position and architecture, the study only failed to reject the null.',
         'Then there is memory. A remembered correction is not a followed one: with a memory system in place, 57.5 percent of applicable preference checks were still violated. Corrections compiled into runtime checks cut violations sharply. The study also ran coding-agent tasks on ClawArena, where held-out violations fell from 100.0 to 37.6 percent. That was one 2026 study with Mem0 memory and simulated users, on tasks from anonymized real-user friction cases.',
-        'Put the three findings side by side, and notice what they do not say. No row gives a cause for the fall in compliance. The memory result is about remembered corrections, not about conventions in a context file. So the title of this lesson names what happened, and the rows leave the reason open.',
+        'Put the three findings side by side, and notice what they do not say. No finding gives a cause for the fall in compliance. The memory result is about remembered corrections, not about conventions in a context file. So the title of this lesson names what happened, and the findings leave the reason open.',
     ],
     truthCheck: [
         { statement: 'Compliance with a context-file convention fell as the agent wrote more code in one session.', verdict: 'True' },
         { statement: 'Changing the size of the context file changed instruction adherence.', verdict: 'False' },
         { statement: 'A memory system kept the corrections, and the agent then followed them.', verdict: 'Partly' },
-        { statement: 'The rows explain why compliance falls inside a session.', verdict: 'False' },
+        { statement: 'The findings explain why compliance falls inside a session.', verdict: 'False' },
     ],
     evidence: [],
     evidenceBadges: [
@@ -1789,7 +1789,7 @@ export const rulesFadeInSession: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we do about a rule that fades? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a rule that holds to the end of a session, because no row gives one.',
+    applyIntro: 'So what do we do about a rule that fades? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a rule that holds to the end of a session, because no finding gives one.',
     apply: [
         { text: 'Expect compliance with a context-file convention to fall as an agent writes more code in one session.', claimId: 'agentic_coding-14', headline: 'Expect compliance to fall over a session' },
         { text: 'Do not count on a change to the size, instruction position or architecture of a context file to raise instruction adherence.', claimId: 'agentic_coding-15', headline: 'Do not count on restructuring the file' },
