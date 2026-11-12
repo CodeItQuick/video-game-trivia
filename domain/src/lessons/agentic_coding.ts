@@ -2245,7 +2245,7 @@ export const checkingPlanSteppingIn: Lesson = {
     why: [
         "Start with the plan. Users of a plan-then-execute agent trusted plausible but flawed plans. The agent did well only with a high-quality plan and the user involved in the execution. That was 248 participants on six daily-assistant tasks of different risk, in 2025, with a model that the abstract does not name. The plan was the agent's own, not a specification that the user wrote.",
         'So in that study, a good plan alone was not enough. What about stepping in once the run starts? The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene, because control returned too early or too late. That was 48 participants in 192 live web sessions, in 2026.',
-        'The same study found two more things. Users judged whether an action was correct, not whether it was safe. Upfront plan approval also reduced scrutiny at run time. It is one study, and the ledger notes that.',
+        'The same study found two more things. Users judged whether an action was correct, not whether it was safe. Upfront plan approval also reduced scrutiny at run time. It is one study, and our review notes that.',
         'Then there is the case of one person and many agents. When one person supervises several AI agents that depend on one another, less severe errors are masked and workload rises. That was a mixed-methods study with 80 participants and AI teammates in a decision task, in 2026. Perceptions of the agents followed the limited sensitivity of users to error severity, not their understanding of the agents.',
         'Notice where these studies were run. The plan study used daily-assistant tasks, the oversight study used live web sessions, and the third study used a decision task. None of the three watched a coding agent, so this lesson does not say that the same results hold for one.',
     ],
@@ -2305,7 +2305,7 @@ export const checkingPlanSteppingIn: Lesson = {
         heading: 'The myth of the approved plan',
         text: "The belief is that approving an agent's plan before the run keeps the run safe. It is a tidy belief, because one approval feels like one decision made well. The evidence contradicts it. Plans left unlisted safeguards open, upfront approval reduced scrutiny at run time, and users trusted plausible but flawed plans, with 2025 and 2026 agents.",
     },
-    applyIntro: 'So how do we check a plan and step in? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says when to take back control, because no row gives a right moment.',
+    applyIntro: 'So how do we check a plan and step in? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says when to take back control, because no finding gives a right moment.',
     apply: [
         { text: 'Do not take a plausible plan for a sound one, since users trusted plausible but flawed plans.', claimId: 'agentic_coding-79', headline: 'Do not take a plausible plan for sound' },
         { text: 'Stay involved in the execution after you approve a plan, since the agent did well only with a high-quality plan and the user involved in the execution.', claimId: 'agentic_coding-79', headline: 'Stay involved after you approve' },
