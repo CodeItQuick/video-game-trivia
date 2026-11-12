@@ -323,6 +323,13 @@ onUnmounted(() => {
      screen, so Next is in the same place on every step, with no scroll. The
      bar clears the safe area, and the page leaves room for it. -->
 <style scoped>
+/* QUIZ-693. The page stays 768 px wide for the games, but its prose keeps to
+   about 70 characters a line. :deep() reaches the paragraphs a game draws.
+   In em, not ch: the zero of DM Sans is wide, so 62ch held 88 characters. */
+.lesson-page :deep(:is(p, li)) {
+  max-width: 34em;
+}
+
 @media (max-width: 639px) {
   .lesson-page {
     padding-bottom: 88px;
