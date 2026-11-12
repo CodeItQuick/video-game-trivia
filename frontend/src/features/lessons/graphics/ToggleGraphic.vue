@@ -38,8 +38,8 @@ const select = (value: unknown) => {
         :key="item.name"
         class="toggle-item px-2 py-0.5 rounded border"
         :class="{
-          'border-rose text-rose font-semibold': item.mark === 'warn',
-          'border-sage text-sage font-semibold': item.mark === 'good',
+          'border-rose text-rose-text font-semibold': item.mark === 'warn',
+          'border-sage text-sage-text font-semibold': item.mark === 'good',
         }"
       >
         <span v-if="item.mark === 'warn'" aria-label="Warning">! </span>

@@ -59,7 +59,7 @@ const place = (bin: number) => {
         :key="bin"
         type="button"
         class="lineup-bin-target rounded border border-border-control p-3 text-left font-semibold"
-        :class="selected !== null ? 'text-sage underline' : ''"
+        :class="selected !== null ? 'text-sage-text underline' : ''"
         @click="place(binIndex)"
       >
         {{ bin }}

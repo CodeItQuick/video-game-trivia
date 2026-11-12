@@ -20,7 +20,7 @@ const rows = computed(() => props.badges.flatMap(badge => {
       <details class="group">
         <summary class="cursor-pointer p-3 flex flex-wrap items-center gap-2">
           <!-- A flex summary hides the browser's own marker, so the badge draws one. -->
-          <span class="badge-cue text-sage text-sm w-full order-last" aria-hidden="true">
+          <span class="badge-cue text-sage-text text-sm w-full order-last" aria-hidden="true">
             <span class="inline-block transition-transform group-open:rotate-90">▸</span> Why this grade
           </span>
           <span class="badge-grade px-2 py-0.5 rounded text-xs font-bold" :class="gradeClass(row.claim.grade)">{{ row.claim.grade }}</span>
