@@ -2514,7 +2514,7 @@ export const parallelAgentsOneRepo: Lesson = {
         heading: 'The myth of separate files',
         text: 'The belief is that giving each parallel agent its own branch or its own files keeps their work from colliding. It is an appealing belief, because separate files look like separate work. The evidence contradicts it. With 2026 agents, 47.3 percent of textual conflicts between agent pull requests occurred with disjoint authored file sets, and patches that passed alone failed when merged.',
     },
-    applyIntro: 'So how do we run agents side by side? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents to run at once, because no row gives a number.',
+    applyIntro: 'So how do we run agents side by side? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents to run at once, because no finding gives a number.',
     apply: [
         { text: 'Expect two agents on separate features in one repository to succeed less together than alone.', claimId: 'agentic_coding-63', headline: 'Expect two agents to succeed less together' },
         { text: 'Expect merge conflicts when agents open concurrent pull requests to one repository, more often for cross-agent pairs than for same-agent pairs.', claimId: 'agentic_coding-64', headline: 'Expect merge conflicts, more often across agents' },
