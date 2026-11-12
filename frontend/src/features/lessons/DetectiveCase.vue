@@ -33,7 +33,7 @@ const suspectClass = (suspect: number) => {
 </script>
 
 <template>
-  <section class="detective-case mb-6 rounded border border-border-control p-4">
+  <section class="detective-case mb-6 rounded-(--corner-lg) border border-border bg-surface p-4">
     <h2 class="text-xl font-semibold mb-2">{{ detective.heading }}</h2>
     <p class="detective-announcement sr-only" role="status">{{ announcement }}</p>
     <p class="detective-brief mb-4">{{ detective.case }}</p>

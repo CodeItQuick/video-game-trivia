@@ -54,7 +54,7 @@ const optionClass = (option: number) => {
 </script>
 
 <template>
-  <section class="lesson-game mb-6 rounded border border-border-control p-4">
+  <section class="lesson-game mb-6 rounded-(--corner-lg) border border-border bg-surface p-4">
     <h2 class="text-xl font-semibold mb-2">{{ game.heading }}</h2>
     <p class="game-announcement sr-only" role="status">{{ announcement }}</p>
     <div class="flex justify-between text-sm mb-3 tabular-nums">

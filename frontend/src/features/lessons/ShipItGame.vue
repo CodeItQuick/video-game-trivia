@@ -34,7 +34,7 @@ const showsFeedback = (option: ShipItOption) =>
 </script>
 
 <template>
-  <section class="ship-it mb-6 rounded border border-border-control p-4">
+  <section class="ship-it mb-6 rounded-(--corner-lg) border border-border bg-surface p-4">
     <h2 class="text-xl font-semibold mb-2">{{ shipIt.heading }}</h2>
     <p class="ship-it-announcement sr-only" role="status">{{ announcement }}</p>
     <p class="ship-it-scenario mb-4">{{ shipIt.scenario }}</p>

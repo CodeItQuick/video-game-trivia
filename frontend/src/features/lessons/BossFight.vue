@@ -64,7 +64,7 @@ const optionClass = (option: number) => {
 </script>
 
 <template>
-  <div ref="fight" class="boss-fight rounded border-2 border-text-primary p-4">
+  <div ref="fight" class="boss-fight rounded-(--corner-lg) border border-border bg-surface p-4">
     <p class="boss-announcement sr-only" role="status">{{ announcement }}</p>
     <div class="flex items-center gap-3 mb-4">
       <!-- QUIZ-703. A label names only an element with a role, and the role hides the glyphs inside it. -->

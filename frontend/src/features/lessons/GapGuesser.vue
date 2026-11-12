@@ -64,7 +64,7 @@ const next = () => {
 </script>
 
 <template>
-  <section class="gap-guesser mb-6 rounded border border-border-control p-4">
+  <section class="gap-guesser mb-6 rounded-(--corner-lg) border border-border bg-surface p-4">
     <h2 class="text-xl font-semibold mb-2">{{ guesser.heading }}</h2>
     <p class="gap-announcement sr-only" role="status">{{ announcement }}</p>
     <div class="flex justify-between text-sm mb-3 tabular-nums">
