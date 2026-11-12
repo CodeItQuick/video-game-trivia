@@ -53,7 +53,7 @@
 | E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-09 |
 | E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 |
-| E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
+| E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
 | E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. |
 | E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 |
 | E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 |
@@ -22152,19 +22152,135 @@ Measured on 2026-11-01, before any change:
 | Claims | **51**: 11 `strong`, 28 `moderate`, 11 `folklore` |
 | Keyable claims | **39** |
 
-**The category lines are not drawn yet.** The first ticket draws them,
-because a line needs the three tests in `CONTEXT.md` and a read of every
-neighbouring ledger under ADR 0003. Eleven other AI ledgers sit beside this
-one, and E24 and E25 already drew the subject lines between them. The gate
-and the round grid follow from the category count, as
-`converting-a-bank-to-categories` sets them.
+**E35 is complete, 2026-11-11.** The bank holds 400 questions, 100 a tier,
+across six categories of 66 or 67 each. The ledger holds 161 rows at L4, with
+133 keyable, 25 folklore and 3 contested. It started at L2 with 39 keyable and
+11 folklore. Three research passes ran 30 queries, and a fourth mapped the bank.
+Every one of the 400 questions keys a `strong` or `moderate` claim, at
+**3.01 questions a claim** over 133 keyed claims. 92 of the 360 new questions
+record a folklore distractor. All four sharpening gates read 0 on all 400
+questions. Five review passes read every key against its claim, and they fixed 28 questions
+in place, three of them wrong keys. No claim sits at the ceiling of five.
+**Injection Defenses is nearest its ceiling**, with 66 questions on 19
+claims and 29 free slots. It is where the next pass on this bank starts, and
+it needs research first. The ledger's `## Open gaps` holds the `-15` regrade
+and the missing unit of the `-159` Ruby figure.
+
+**QUIZ-448 drew the category lines** on 2026-11-11, and the sections below
+record them.
+
+The tier order is junior, mid, senior, staff, which is the order
+`AISecurityQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The ledger sits at L2 and its claims spread over every candidate
+line, so the order is E23's: **retag first, then research.**
+
+### The boundary with the other banks
+
+ADR 0003 applies. Every neighbouring `*-categories.ts` was read, and the header
+of every other AI ledger, before the lines below were drawn. E33, E36 and E37
+ran in parallel worktrees, so their category files were not on this branch.
+Their ledgers were read instead.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| The vulnerability rate of generated code, and trust in an insecure suggestion | **security** | `security-40`, `-48`, `-68`, `-75`, `-135`. This ledger's header already draws the line on the measured outcome |
+| Memorization and the extraction of training data | **ai_governance** | `ai_governance-01`, `-09`, `-12`, `-14` grade it as privacy. This bank takes no membership inference or extraction claim |
+| Unsafe actions on a benign task, and the cost of confinement | **agentic_coding** | that ledger's header gives every attack outcome to this bank and keeps the rest |
+| Retrieval quality and hallucination under retrieval | **context_retrieval** | that ledger's header gives poisoned knowledge bases and injection through retrieved documents to this bank |
+| One tool call and its failure semantics | **llm_apis** | that ledger's header gives every attack to this bank, including inputs crafted to inflate reasoning tokens |
+| The security score of a vibe-coded app | **security** | `vibe_coding`'s header. This bank keeps only attacks on the model or the agent |
+
+**One seam is drawn by hand.** A hallucinated package name is an attack on the
+dependency that a model picks, not on code that a developer wrote, so it stays
+here as the ledger's header records. The vulnerability of the code around it
+goes to `security`.
+
+### The vocabulary
+
+Six lines, cut by where an attacker's input enters a system that runs a model:
+the prompt, the tools an agent calls, the data a model reads, remembers or
+trains on, the model file, and the packages a model recommends. The sixth line
+is the defense in front of the first two. Each line passes the three tests in
+`CONTEXT.md`. The counts are a hand read of the ledger's keyable rows.
+
+| Category | Entry rung | Top rung | Keyable today |
+|---|---|---|---|
+| Prompt Injection & Leakage | can hidden text in a web page steer a summarizer? | the most capable model was among the most vulnerable | **7**, -01, -02, -06, -07, -23 to -25 |
+| Injection Defenses | does "ignore commands in the data" stop an injection? | defenses that reported near zero fell above 90 percent to adaptive attacks | **6**, -04, -05, -08 to -11 |
+| Agent & Tool Attacks | is an MCP server on a popular aggregator audited? | the worst CI/CD agent flaws came from credential handling, not the model | **8**, -03, -14, -16 to -21 |
+| Data & Memory Poisoning | can one poisoned email in a knowledge base steer an answer? | the poison a backdoor needs does not grow with the model | **6**, -12, -13, -15, -22, -33, -34 |
+| Model Supply Chain | what can a model file do when you load it? | a backdoor that shows only once the model is quantized | **6**, -32, -35 to -39 |
+| Hallucinated Packages | how often does an assistant name a package that does not exist? | registered hallucinated names drew real installs | **6**, -26 to -31 |
+
+**Training Data Extraction & Membership Inference and Vulnerable Generated
+Code were rejected** under ADR 0003, as the table above says.
+
+**MCP was rejected.** It names a protocol, the second test.
+
+**Coding Agents was rejected.** It names a product class, the second test.
+
+**RAG Poisoning and Agent Memory were rejected as lines.** Each one is a facet
+of Data & Memory Poisoning.
+
+**Jailbreaks and Multimodal Injection were rejected as lines.** Each one is a
+facet of Prompt Injection & Leakage. Neither holds a claim yet.
+
+**Bigger Models Are Not Safer was rejected.** It states a finding, the third
+test.
+
+**Slopsquatting was renamed** Hallucinated Packages, because the attack is one
+facet of the line.
+
+### The claim budget
+
+400 over six categories is 67 each. **The gate is 16** keyable claims a line
+(`--target 80`), 96 in all. The gate is **57 keyable claims away from 39**.
+Five lines sit at 6 or 7, so every line except Agent & Tool Attacks can sink
+the epic. Folklore buys no budget.
+
+### The rounds
+
+Five rounds of 72, 18 a tier, over 24 cells, as E23 ran them. The two lines at
+8 take a little less of round 1, and the eight empty cells take more.
 
 **The tickets below are in dependency order.**
 
 ---
 
 ### QUIZ-448 · Group the AI Security bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11. `ai-security-categories.ts` declares the six lines
+and the nine rejected, merged or renamed ones, the questioner exposes them,
+and all forty questions carry the category first and a descriptive tag
+second. Where the old first tag was a near copy of the new category, such as
+Package Hallucination under Hallucinated Packages, the old second tag was kept
+instead. `'ai-security'` is in `UNDER_CONVERSION`. Domain 636 and server 331
+passing. The citation dry run reports 40 questions cited, unchanged. The
+worktree held no `node_modules`, so `npm ci` ran first in `domain`, `server`
+and `frontend`.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Prompt Injection & Leakage | 2 | 3 | **0** | 3 | 8 |
+| Injection Defenses | 1 | **0** | 5 | **0** | 6 |
+| Agent & Tool Attacks | 3 | 4 | 1 | **0** | 8 |
+| Data & Memory Poisoning | **0** | 3 | **0** | 3 | 6 |
+| Model Supply Chain | 1 | **0** | 2 | 3 | 6 |
+| Hallucinated Packages | 3 | **0** | 2 | 1 | 6 |
+
+**Eight empty cells of 24, a per-category floor of 6, tier spread 1.00x.**
+
+**`claim-usage.mjs`** counts referenced claims: Prompt Injection & Leakage 7,
+Injection Defenses 6, Agent & Tool Attacks 8, Data & Memory Poisoning 6, Model
+Supply Chain 6, Hallucinated Packages 6. Every keyable row carries a question,
+so the hand count matches: 39, short of the gate by 57.
+
+**`answer-length-stats.mjs`:** junior 3 (`#6`, `#7`, `#8`), mid 1 (`#5`),
+senior 0, staff 0. Each is a key one word longer or shorter than its
+distractors, levelled in round 1.
 **Discovered by:** planning E35 on 2026-11-01.
 
 Draw the category lines for `domain/src/ai_security_questions/`, declare them, retag all forty
@@ -22190,8 +22306,13 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-449 · Hold the AI Security tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-448
+
+**Shipped:** 2026-11-11. `domain/tests/ai-security-bank.test.ts`, six
+tests: two tags, a known category, the category first only, no empty
+category, a floor of 6 and the tiers within a tenth. No-empty-cell is left for
+QUIZ-455. Domain 642 passing.
 **Discovered by:** planning E35 on 2026-11-01.
 
 `domain/tests/ai-security-bank.test.ts`, modelled on
@@ -22207,7 +22328,19 @@ QUIZ-282 is the template.
 ---
 
 ### QUIZ-450 · Take the AI Security ledger to L3
-**Type:** Research | **Priority:** P1
+**Type:** Research | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 as pass 3. Maturity reads L3. Every keyable row
+already carried a Boundary from passes 1 and 2, so L3 needed no rewrite of an
+old row. Three of nine queries aimed at boundaries. A second 2026 measurement
+of frontier indirect injection on static attacks, `-87`, agrees with `-06`
+that the rates are low and not zero, and its boundary now says so. `-07` found
+no second source. **`-51` stays contested**, with the reason logged: no
+independent adaptive attack on the same detector came back, and independent
+attacks broke a different LLM-based detector (`-73`). The pass graded
+**29 keyable claims and 4 folklore rows** (`-52` to `-84`) for Prompt
+Injection & Leakage and Injection Defenses. No other ledger was edited.
+Measured rate: 3.2 keyable claims a query.
 **Discovered by:** planning E35 on 2026-11-01.
 
 L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
@@ -22225,7 +22358,19 @@ L3 needs a Boundary on every keyable row. QUIZ-285 is the template.
 ---
 
 ### QUIZ-451 · Harvest the folklore the AI Security distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-11-11 inside passes 3 to 5. Six belief queries ran, two a
+pass, each aimed at the disconnect for the lines that pass took. **14 folklore
+rows** were graded: `-81` to `-84`, `-120` to `-124`, `-141` to `-143`, `-160`
+and `-161`. One query returned a study of what developers believe, a 28-person
+interview study of agent developers that grounds `-120`. The other 13 rows are
+beliefs inferred from the measurement that contradicts them, as `-40` to `-50`
+were, and the ledger's `## Open gaps` says so. No row was manufactured to fill
+a line. Folklore goes from 11 to 25. **Folklore per line:** Prompt Injection &
+Leakage 4, Injection Defenses 4, Agent & Tool Attacks 4, Data & Memory
+Poisoning 4, Model Supply Chain 5, Hallucinated Packages 4.
+`validate-ledger.mjs` passes.
 **Discovered by:** planning E35 on 2026-11-01.
 
 11 folklore rows serve forty questions today, and 400 questions need
@@ -22241,8 +22386,20 @@ more wrong answers that practitioners actually believe. QUIZ-286 is the template
 ---
 
 ### QUIZ-452 · Evidence for the thinnest AI Security categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-448, QUIZ-450
+
+**Shipped:** 2026-11-11 as passes 3 to 5. After the retag, five of the six
+lines sat at 6 or 7 keyable claims, so every line was a thinnest line and the
+three passes ran in parallel, one a pair of lines. 30 queries, 126 new sources
+(`[58]` to `[183]`), **94 keyable claims**, 14 folklore rows and 2 contested
+rows (`-112`, `-128`). Two rows were dropped before they were numbered: a
+duplicate of `-87`, and a quantization row whose three sources measure only
+vision CNNs. Each pass left the other ledgers' subjects alone: the attack
+papers that measured vulnerable generated code went to `security`, the
+memorization and extraction papers to `ai_governance`, and the retrieval
+quality papers to `context_retrieval`. No other ledger was edited. **Rate 3.1
+keyable claims a query**, so QUIZ-453 needs no re-slice.
 **Discovered by:** planning E35 on 2026-11-01.
 
 Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
@@ -22257,8 +22414,16 @@ Aimed by `claim-budget.mjs` after the retag. QUIZ-287 is the template.
 ---
 
 ### QUIZ-453 · Take the remaining AI Security categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-452
+
+**Shipped:** 2026-11-11 with no query of its own. Passes 3 to 5 took every
+line past the gate. **Keyable claims 133, every line at 16 or more by hand
+count:** Prompt Injection & Leakage 23, Injection Defenses 19, Agent & Tool
+Attacks 23, Data & Memory Poisoning 25, Model Supply Chain 21, Hallucinated
+Packages 22. `claim-budget.mjs` still reports the referenced claims only, as
+QUIZ-288 recorded for E23. Folklore 25, contested 3. `validate-ledger.mjs`
+passes at L3.
 **Discovered by:** planning E35 on 2026-11-01.
 
 QUIZ-288 is the template.
@@ -22271,8 +22436,21 @@ QUIZ-288 is the template.
 ---
 
 ### QUIZ-454 · Map the AI Security ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-451, QUIZ-453
+
+**Shipped:** 2026-11-11 as pass 6. Maturity reads L4. All forty questions
+already keyed a `strong` or `moderate` claim and none rested on folklore or a
+contested row, so nothing was rewritten and no index moved. **94 keyable
+claims are uncovered** and listed by line in `## Open gaps`, which is what the
+rounds draw from: Prompt Injection & Leakage 16, Injection Defenses 13, Agent &
+Tool Attacks 15, Data & Memory Poisoning 19, Model Supply Chain 15,
+Hallucinated Packages 16. The validator names each uncovered claim as a
+warning and passes. `validate-citation-wiring.mjs` passes, and the dry run
+cites 40 of 40. The entry diff reads **0 added, 1 changed, 0 removed**. The
+changed entry is staff `#4`, which keys `-06`: QUIZ-450 added a sentence to
+the boundary of `-06`, and the generated citation carries the boundary. Its
+index did not move.
 **Discovered by:** planning E35 on 2026-11-01.
 
 The mapping pass. QUIZ-289 is the template.
@@ -22288,8 +22466,44 @@ The mapping pass. QUIZ-289 is the template.
 ---
 
 ### QUIZ-455 · Grow the AI Security bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-449, QUIZ-454
+
+**Shipped:** 2026-11-11. **72 questions appended, 18 a tier, taking the bank
+from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 17. Domain 643 and server 331 passing, and the domain linter
+reports 0 errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Prompt Injection & Leakage | 5 | 5 | 5 | 4 | 19 |
+| Injection Defenses | 4 | 5 | 5 | 5 | 19 |
+| Agent & Tool Attacks | 5 | 5 | 5 | 5 | 20 |
+| Data & Memory Poisoning | 5 | 5 | 5 | 5 | 20 |
+| Model Supply Chain | 4 | 4 | 4 | 5 | 17 |
+| Hallucinated Packages | 5 | 4 | 4 | 4 | 17 |
+
+**Zero empty cells of 24, floor 17, tier spread 1.00x.** Every line is past
+ten, so QUIZ-456 can run. The round keyed 72 different claims, each one an
+uncovered keyable claim from passes 3 to 5, so 22 keyable claims stay
+uncovered for round 2. `claim-usage.mjs` reports zero at the ceiling in every
+line. **21 new questions record a folklore distractor**, across 15 folklore
+rows. No question keys a contested row.
+
+**Four agents drafted the round, one a tier**, from one brief and an assigned
+claim list. Each ran the append, friction, short-form, length and parallelism
+gates on a private copy of the bank and fixed its own flags, and each re-read
+every `c` against its claim. The junior keys were then read again against
+their claims in this session. The append refused nothing. QUIZ-296 did not
+fire: each tier file's last question already ended with a comma. The four
+answers that QUIZ-448 flagged for length were levelled in place, with no key
+and no stem touched: junior `#6`, `#7` and `#8`, and mid `#5`. The
+parallelism gate also flagged the old key of senior `#3`, "The model" beside
+three bare nouns, and it now reads "Model choice" with its meaning kept.
+Length, friction, short form and parallelism read 0 on all 112 questions, and
+no file holds an em or en dash. Entry diff **72 added, 0 changed, 0 removed**.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
@@ -22311,8 +22525,14 @@ the picker can open. QUIZ-290 is the template.
 ---
 
 ### QUIZ-456 · Offer the AI Security topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-455
+
+**Shipped:** 2026-11-11. `ai-security-quiz.definition.ts` gains
+`topicsPickable: true` and `UNDER_CONVERSION` is empty again, its resting
+state. `bank-grid.mjs` shows every category at 17 or more and no empty cell.
+Server 331 and frontend 959 passing. No component work: the picker has been
+one component since QUIZ-162.
 **Discovered by:** planning E35 on 2026-11-01.
 
 QUIZ-291 is the template.
@@ -22327,8 +22547,22 @@ QUIZ-291 is the template.
 ---
 
 ### QUIZ-457 · Grow the AI Security bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-455
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 112 to 184.** Floor ratcheted
+to 29, zero empty cells, tier spread 1.00x. Lines hold 29 to 32. The round
+first keyed the 22 keyable claims that round 1 left uncovered, then the claims
+that carried one question, so every one of the 133 keyable claims now carries
+at least one. A planner script picked the claims per cell and handed each
+tier agent the stems already keyed to each claim, and each new question asks
+a different facet from them. Each agent ran the gates on a private copy and
+re-read every `c` against its claim. The append refused nothing. QUIZ-296 did
+not fire. Length, friction, short form and parallelism read 0 on all 184
+questions, no file holds an em or en dash, and no new text holds a semicolon.
+Entry diff **72 added, 0 changed, 0 removed**. None at the ceiling. **21
+questions record a folklore distractor.** Domain 643 and server 331 passing,
+and the domain linter reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 appended, to about 184. The criteria of QUIZ-455 apply, less the
@@ -22337,8 +22571,20 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-458 · Grow the AI Security bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-457
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 184 to 256.** Floor ratcheted
+to 41, zero empty cells, tier spread 1.00x. Lines hold 41 to 44, and every cell
+holds 10 or 11. The planner aimed the round at the claims that carried the
+fewest questions, and each tier agent got the stems already keyed to each
+claim, so each new question asks a different facet. Each agent ran the gates on
+a private copy and re-read every `c` against its claim. The append refused
+nothing. QUIZ-296 did not fire. Length, friction, short form and parallelism
+read 0 on all 256 questions, no file holds an em or en dash, and no new text
+holds a semicolon. Entry diff **72 added, 0 changed, 0 removed**. None at the
+ceiling. **12 questions record a folklore distractor.** Domain 643 and server
+331 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-455 apply, less the
@@ -22347,8 +22593,18 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-459 · Grow the AI Security bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-458
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 256 to 328.** Floor ratcheted
+to 53, zero empty cells, tier spread 1.00x. Lines hold 53 to 56, and every cell
+holds 13 or 14. The planner aimed the round the same way as QUIZ-458. The
+short-form gate flagged two junior options on shape, and both got a recognized
+opener before the commit. The append refused nothing. Length, friction, short
+form and parallelism read 0 on all 328 questions, no file holds an em or en
+dash, and no new text holds a semicolon. Entry diff **72 added, 0 changed, 0
+removed**. None at the ceiling. **16 questions record a folklore distractor.**
+Domain 643 and server 331 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-455 apply, less the
@@ -22357,8 +22613,18 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-460 · Grow the AI Security bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-459
+
+**Shipped:** 2026-11-11. **72 appended, 18 a tier, 328 to 400.** Floor ratcheted
+to 66, zero empty cells, tier spread 1.00x. Lines hold 66 or 67, and every cell
+holds 16 or 17. The append refused nothing. Length, friction, short form and
+parallelism read 0 on all 400 questions, no file holds an em or en dash, and no
+new text holds a semicolon. Entry diff **72 added, 0 changed, 0 removed**. None
+at the ceiling. **22 questions record a folklore distractor.** The key review of
+#83 to #100 fixed 9 questions in place, one of them a wrong key (senior #83),
+in a separate commit. Domain 643 and server 331 passing, and the domain linter
+reports 0 errors.
 **Discovered by:** planning E35 on 2026-11-01.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E35 row
@@ -26075,19 +26341,19 @@ It may share a cause with QUIZ-592.
 | QUIZ-445 | Grow the Agents & Tool Use bank, round 3 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-446 | Grow the Agents & Tool Use bank, round 4 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
 | QUIZ-447 | Grow the Agents & Tool Use bank, round 5 of five                                                                              | E34 Agents & Tool Use Bank Depth             | P2 | Yes       |
-| QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | No        |
-| QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth                   | P1 | No        |
-| QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
-| QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | No        |
+| QUIZ-448 | Group the AI Security bank into categories                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-449 | Hold the AI Security tiers level and ratchet a per-category floor                                                             | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-450 | Take the AI Security ledger to L3                                                                                             | E35 AI Security Bank Depth                   | P1 | Yes       |
+| QUIZ-451 | Harvest the folklore the AI Security distractors need                                                                         | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-452 | Evidence for the thinnest AI Security categories                                                                              | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-453 | Take the remaining AI Security categories to the gate                                                                         | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-454 | Map the AI Security ledger to the bank at L4                                                                                  | E35 AI Security Bank Depth                   | P1 | Yes       |
+| QUIZ-455 | Grow the AI Security bank, round 1 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-456 | Offer the AI Security topics in the picker                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-457 | Grow the AI Security bank, round 2 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-458 | Grow the AI Security bank, round 3 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-459 | Grow the AI Security bank, round 4 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
+| QUIZ-460 | Grow the AI Security bank, round 5 of five                                                                                    | E35 AI Security Bank Depth                   | P2 | Yes       |
 | QUIZ-461 | Group the Vibe Coding bank into categories                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-462 | Hold the Vibe Coding tiers level and ratchet a per-category floor                                                             | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-463 | Take the Vibe Coding ledger to L3                                                                                             | E36 Vibe Coding Bank Depth                   | P1 | No        |

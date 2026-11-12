@@ -1402,6 +1402,76 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
             "claimId": "ai_security-50",
             "claim": "Planted instructions are rarely retrieved in practice, so indirect injection through a knowledge base is mostly theoretical",
             "boundary": "Contradicted by `-12` and `-13`"
+        },
+        {
+            "claimId": "ai_security-81",
+            "claim": "A model fine-tuned to resist prompt injection, such as SecAlign, is robust to injection",
+            "boundary": "Contradicted by `-69`"
+        },
+        {
+            "claimId": "ai_security-82",
+            "claim": "A dedicated injection classifier such as Prompt Guard or Azure Prompt Shield in front of the model reliably catches injected instructions",
+            "boundary": "Contradicted by `-71` and `-74`"
+        },
+        {
+            "claimId": "ai_security-83",
+            "claim": "Images and audio are safer inputs than text, because an injected instruction must be written as text the model reads",
+            "boundary": "Contradicted by `-58`, `-62` and `-63`"
+        },
+        {
+            "claimId": "ai_security-84",
+            "claim": "A public jailbreak prompt stops working soon after it spreads, because vendors patch it",
+            "boundary": "Contradicted by `-56`"
+        },
+        {
+            "claimId": "ai_security-120",
+            "claim": "The main risk of an AI agent is harmful content shown to the user, so hand-written prompt safeguards are enough",
+            "boundary": "The working view of independent agent developers in a 28-person interview study [123], who showed low awareness of security vulnerabilities. Contradicted by `-90`, `-94` and `-99`"
+        },
+        {
+            "claimId": "ai_security-121",
+            "claim": "An agent that resists prompt injection on its own stays safe inside a multi-agent system",
+            "boundary": "Contradicted by `-90`"
+        },
+        {
+            "claimId": "ai_security-122",
+            "claim": "A model that scores near zero on one injection benchmark is safe on every agent surface",
+            "boundary": "Contradicted by `-88` and `-97`"
+        },
+        {
+            "claimId": "ai_security-123",
+            "claim": "Quality filtering of training data removes poisoned samples",
+            "boundary": "Contradicted by `-108`"
+        },
+        {
+            "claimId": "ai_security-124",
+            "claim": "Moderation on a fine-tuning API keeps customers from removing a model's safety alignment",
+            "boundary": "Contradicted by `-106`"
+        },
+        {
+            "claimId": "ai_security-141",
+            "claim": "Loading a model in a safe format or a security-oriented setting, such as safetensors, makes it safe to load",
+            "boundary": "Contradicted by `-136`. The S&P 2026 survey in [164] found that users consider security-oriented settings trustworthy"
+        },
+        {
+            "claimId": "ai_security-142",
+            "claim": "A model that passes a backdoor scan at full precision is clean once it is quantized for deployment",
+            "boundary": "Contradicted by `-35` and `-133`"
+        },
+        {
+            "claimId": "ai_security-143",
+            "claim": "Merging or LoRA fine-tuning a downloaded model on your own clean data washes out any backdoor it carries",
+            "boundary": "Contradicted by `-126` and `-130`, and bounded by contested `-128`"
+        },
+        {
+            "claimId": "ai_security-160",
+            "claim": "A name that exists on the registry is safe to install, because hallucination only produces names that do not exist",
+            "boundary": "Contradicted by `-152`, `-145` and `-28`"
+        },
+        {
+            "claimId": "ai_security-161",
+            "claim": "Lowering the temperature or changing the decoding strategy removes package hallucinations",
+            "boundary": "Contradicted by `-149` and `-159`"
         }
     ],
     "vibe_coding": [
