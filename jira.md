@@ -27912,6 +27912,188 @@ shows with no motion.
 
 ---
 
+## E49 — Design System
+
+Filed on 2026-11-12. A design system audit (`docs/design-system.md`) scored
+the frontend at 52 / 100. The color tokens are complete and their contrast is
+measured. Every other category is missing: there are no type, radius, shadow
+or duration tokens, so the same values repeat hundreds of times as arbitrary
+classes. 38 files use the Tailwind default palette. 49 buttons carry 49 class
+strings, and only 4 of 30 files with buttons or links define a focus style.
+25 statistics panels are identical copies, and 31 results screens differ only
+in their data.
+
+The tickets add the missing tokens, share the copied components, add a button
+component, and add a check that stops new hard-coded values. Each one ships
+alone. QUIZ-717 goes before QUIZ-716, because one shared panel makes the tier
+colors a change to one file in place of 25.
+
+### QUIZ-714 · Add a type scale and use it on the shared screens
+**Type:** Refactoring | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12. The code holds 14
+font sizes in scoped CSS and 11 more as arbitrary classes. `text-[0.8rem]`
+alone has 203 uses. No token names a size, so two screens that mean the same
+size can drift.
+
+Add size tokens to the `@theme` block of `frontend/src/style.css`. A scale of
+six steps covers the values in use: `--text-xs` (0.75rem), `--text-sm`
+(0.85rem), `--text-base` (1rem), `--text-lg` (1.25rem), `--text-xl`
+(1.75rem) and `--text-2xl` (2.5rem). Map each current value to the nearest
+step. Replace the sizes in `RoleTrack.vue`, `TopicPicker.vue`, the lesson
+pages and `style.css`. The quiz panels change in QUIZ-717.
+
+**Acceptance Criteria:**
+- `style.css` defines the six size tokens, and `docs/design-system.md` lists
+  them
+- The track page, the topic picker and the lesson pages use no font size
+  outside the tokens
+- A screenshot of each changed page at 375 px and 1280 px shows no text that
+  wraps or clips where it did not before
+
+---
+
+### QUIZ-715 · Add radius, shadow and duration tokens
+**Type:** Refactoring | **Priority:** P3
+**Discovered by:** the design system audit on 2026-11-12. The code uses 6
+Tailwind radius sizes, 7 scoped radius values and `rounded-[5px]` with 168
+uses. It has 5 transition durations and 2 shadow values, and no token for
+any of them.
+
+Add `--radius-sm` (6px), `--radius-md` (8px), `--radius-lg` (12px) and
+`--radius-full`. Add `--shadow-card` (`0 1px 3px rgba(0, 0, 0, 0.06)`). Add
+`--duration-fast` (150ms) and `--duration-base` (200ms). A nested element
+keeps the concentric rule: the inner radius is the outer radius less the
+padding, as the error banner does.
+
+**Acceptance Criteria:**
+- `style.css` defines the tokens, and `docs/design-system.md` lists them
+- `RoleTrack.vue`, `TopicPicker.vue` and the error banner use the tokens and
+  no literal radius, shadow or duration
+- No nested pair in those files breaks the concentric rule
+
+---
+
+### QUIZ-716 · Name the difficulty tier colors as tokens
+**Type:** Refactoring | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12. 84 of the 88 uses
+of `text-red-700`, `text-orange-700` and `text-amber-700` color the
+difficulty tiers in the statistics panels. No token names that meaning, and
+nobody measured their contrast on `--color-bg`.
+**Depends on:** QUIZ-717
+
+Add one token for each tier, for example `--color-tier-hard`, and use them in
+the shared statistics panel. Measure each one on `--color-bg` and on
+`--color-surface`, and write the ratio beside it as the existing tokens do.
+Each tier label keeps its word, so the color is not the only cue.
+
+**Acceptance Criteria:**
+- Each tier color is a token with its measured ratio in a comment
+- Each ratio is 4.5:1 or more on the background it sits on
+- The statistics panels use no Tailwind default palette color
+
+---
+
+### QUIZ-717 · Draw the 25 identical statistics panels from one component
+**Type:** Refactoring | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12. 25 of the 31
+`quizzes/<topic>/Statistics.vue` files have the same bytes. A style fix
+reaches one copy only if somebody repeats it 25 times. The tests in
+`frontend/test/quizzes/tiered-statistics.test.ts` already treat them as one
+template.
+
+Move the shared file to `frontend/src/components/TieredStatistics.vue`. Each
+of the 25 quiz definitions points its statistics view at it, and its own
+`Statistics.vue` is deleted. The six panels that differ stay as they are.
+
+**Acceptance Criteria:**
+- One file holds the tiered statistics panel, and the 25 copies are gone
+- `tiered-statistics.test.ts` passes for every quiz it covered before
+- The six different panels are unchanged
+- `adding-a-quiz` tells a new tiered quiz to use the shared panel
+
+---
+
+### QUIZ-718 · Give the results screen its rank titles as data
+**Type:** Refactoring | **Priority:** P3
+**Discovered by:** the design system audit on 2026-11-12. The 31
+`quizzes/<topic>/GameOver.vue` files are all different, but two of them
+differ in 14 lines: six rank titles and the quiz name. The difference is
+data, and a layout fix must be made 31 times.
+
+Add the rank titles and the quiz name to each quiz definition. One shared
+results component reads them. Quizzes whose results screen has a different
+layout, for example `leadership`, `mbti` and `work-style`, keep their own
+file.
+
+**Acceptance Criteria:**
+- Each tiered quiz shows the same rank titles and quiz name as before
+- The quizzes with the shared layout have no `GameOver.vue` of their own
+- The quizzes with a different layout are unchanged
+
+---
+
+### QUIZ-719 · Add a button component with a visible focus style
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12. 49 buttons carry
+49 class strings. Only 4 of the 30 files with buttons or links define a
+`:focus-visible` style, so most keyboard users get the browser default, which
+is faint on the sage fill.
+
+Add `frontend/src/components/AppButton.vue` with three variants: primary,
+secondary and text, as `docs/design-system.md` describes them. Each variant
+has a 2 px focus ring in `--color-text-primary`, a 44 px hit area on a touch
+screen, and a disabled state. It renders an `<a>` when it gets an `href`, and
+a `<button>` otherwise. Use it on the track page and the lesson pages first.
+Other screens move when somebody changes them.
+
+**Acceptance Criteria:**
+- `AppButton` renders each variant with the states in the design document
+- Each variant shows a focus ring that measures 3:1 against its background
+- The track page and the lesson pages use `AppButton` for every button
+- The existing tests for those pages pass without a change to what they
+  assert
+
+---
+
+### QUIZ-720 · Replace the remaining default palette and hex colors with tokens
+**Type:** Refactoring | **Priority:** P3
+**Discovered by:** the design system audit on 2026-11-12. After QUIZ-716, the
+gray, red and other default palette classes stay in about 30 files, and 8
+files hold a hex value, for example `#007bff` and `#6B7280`. `ButtonGroup.vue`
+and `Navbar.vue` carry 8 `dark:` classes, but the app has no dark theme.
+
+Map each class or hex value to the nearest token. Delete the `dark:` classes.
+A value with no matching token gets a new token only when two or more screens
+need it.
+
+**Acceptance Criteria:**
+- No `.vue` file uses a Tailwind default palette color or a hex value
+- No `.vue` file has a `dark:` class
+- Each changed text color measures 4.5:1 or more on its background
+
+---
+
+### QUIZ-721 · Stop new hard-coded design values with a ratchet check
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12. The counts in
+`docs/design-system.md` came from `grep`, and nothing stops them from rising
+again after QUIZ-714 to QUIZ-720.
+
+Add `frontend/scripts/check-tokens.mjs` and an `npm run check:tokens` script.
+It counts four things in `frontend/src`: hex colors in `.vue` files, Tailwind
+default palette classes, arbitrary size classes such as `text-[0.8rem]`, and
+`:focus-visible` gaps. It compares each count to a baseline file and fails
+when a count rises. A lower count updates the baseline, so the check ratchets
+down as the tickets land.
+
+**Acceptance Criteria:**
+- `npm run check:tokens` prints the four counts
+- A new hex color in a `.vue` file fails the check, with the file and line
+- A change that removes a hard-coded value lowers the stored baseline
+- The current code passes, with the baseline at today's counts
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -28612,3 +28794,11 @@ shows with no motion.
 | QUIZ-711 | Fade each new game round in place                                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-712 | Give the lesson buttons press feedback                                                                                        | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-713 | Show a boss hit and a verdict stamp with a short motion                                                                       | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-714 | Add a type scale and use it on the shared screens                                                                             | E49 Design System                            | P2 | No        |
+| QUIZ-715 | Add radius, shadow and duration tokens                                                                                        | E49 Design System                            | P3 | No        |
+| QUIZ-716 | Name the difficulty tier colors as tokens                                                                                     | E49 Design System                            | P2 | No        |
+| QUIZ-717 | Draw the 25 identical statistics panels from one component                                                                    | E49 Design System                            | P2 | No        |
+| QUIZ-718 | Give the results screen its rank titles as data                                                                               | E49 Design System                            | P3 | No        |
+| QUIZ-719 | Add a button component with a visible focus style                                                                             | E49 Design System                            | P2 | No        |
+| QUIZ-720 | Replace the remaining default palette and hex colors with tokens                                                              | E49 Design System                            | P3 | No        |
+| QUIZ-721 | Stop new hard-coded design values with a ratchet check                                                                        | E49 Design System                            | P2 | No        |
