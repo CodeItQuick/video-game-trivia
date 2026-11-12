@@ -2014,13 +2014,13 @@ export const howManyRulesPromptHolds: Lesson = {
         apply: 'Writing a prompt with many rules',
         close: 'Boss fight',
     },
-    idea: 'Your system prompt started with five rules. Then you added a sixth after a bad answer, three more after a review, and now the count is a guess. Does each new rule cost you anything, or does the model keep them all? This lesson looks at what the rows found when they stacked rules and instructions in one prompt, and at ways of writing instructions that helped. The rows measured GPT-3-series models in 2021, several models in a 2023 study, five models in one 2026 study, and Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in another.',
+    idea: 'Your system prompt started with five rules. Then you added a sixth after a bad answer, three more after a review, and now the count is a guess. Does each new rule cost you anything, or does the model keep them all? This lesson looks at what studies found when they stacked rules and instructions in one prompt, and at ways of writing instructions that helped. The research measured GPT-3-series models in 2021, several models in a 2023 study, five models in one 2026 study, and Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in another.',
     show: {
         illustrative: false,
         alt: 'In a 2026 study of five models, fully compliant responses fell to zero by 80 rules. On Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in 2026, compliance fell non-linearly from about 96 percent to as low as 20 percent with up to 20 stacked constraints. On GPT-3-series models in 2021, reframing an instruction improved few-shot performance by 12.5 percent. In a 2023 study, a fixed, task-agnostic instruction prefix improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones.',
         graphic: {
             kind: 'table',
-            columns: ['What the prompt held', 'What the row found', 'Models and year'],
+            columns: ['What the prompt held', 'What was found', 'Models and year'],
             rows: [
                 ['10 to 160 simultaneous rules in a system prompt', 'Fully compliant responses fell to zero by 80 rules, for every model, format and placement tested', 'Five models, 2026'],
                 ['Up to 20 stacked constraints', 'Compliance fell non-linearly, from about 96 percent to as low as 20 percent', 'Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash, 2026'],
@@ -2031,9 +2031,9 @@ export const howManyRulesPromptHolds: Lesson = {
     },
     why: [
         'Start with the count. In one controlled study of five 2026 models on a synthetic, contamination-free corpus, the number of simultaneous rules in a system prompt grew from 10 to 160. The rate of fully compliant responses fell to zero by 80 rules, for every model, format and placement tested. Placement mattered at least as much as format, and the direction of the placement effect was model-specific.',
-        'What happens at a smaller count? In 2026, Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash were given up to 20 stacked constraints in one prompt. Compliance fell non-linearly, from about 96 percent to as low as 20 percent. The row gives the reason: some instructions cannot be satisfied together. In that study, a one-call rewrite of the stacked prompt helped weaker models by up to 11 points.',
+        'What happens at a smaller count? In 2026, Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash were given up to 20 stacked constraints in one prompt. Compliance fell non-linearly, from about 96 percent to as low as 20 percent. The finding gives the reason: some instructions cannot be satisfied together. In that study, a one-call rewrite of the stacked prompt helped weaker models by up to 11 points.',
         'So how do you phrase an instruction? In 2021, on GPT-3-series models across 12 tasks, reframing an instruction improved few-shot performance by 12.5 percent. The reframing split a complex task into simpler ones or itemized its steps. Reframed instructions also cut the number of examples needed.',
-        'A second change adds a fixed prefix in front of the task. A 2023 study of several base and instruction-tuned models found that a fixed, task-agnostic instruction prefix improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones. The row does not name the models, so this lesson gives the year of the study. The 2021 and 2023 results come from earlier models than the 2026 studies, so each finding here keeps its own year.',
+        'A second change adds a fixed prefix in front of the task. A 2023 study of several base and instruction-tuned models found that a fixed, task-agnostic instruction prefix improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones. The finding does not name the models, so this lesson gives the year of the study. The 2021 and 2023 results come from earlier models than the 2026 studies, so each finding here keeps its own year.',
     ],
     truthCheck: [
         { statement: 'Full compliance fell to zero by 80 rules for every model tested.', verdict: 'True' },
@@ -2104,7 +2104,7 @@ export const howManyRulesPromptHolds: Lesson = {
             },
         ],
     },
-    applyIntro: 'So how do you write a prompt that holds many rules? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So how do you write a prompt that holds many rules? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         {
             text: 'Expect full compliance to fall as the rules in a system prompt grow, as it fell to zero by 80 rules for every model, format and placement in a 2026 study of five models.',
