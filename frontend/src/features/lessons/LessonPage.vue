@@ -181,7 +181,7 @@ onUnmounted(() => {
 
     <!-- QUIZ-709. The frame of the game panels. -->
     <section v-else-if="notFound" id="lesson-not-found" class="rounded border border-border-control bg-surface p-4">
-      <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-4">Lesson not found</h1>
+      <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Lesson not found</h1>
       <!-- QUIZ-677. An unknown id names no branch, so the way out is the track the app opens on. -->
       <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline lesson-not-found-track">Go to the {{ DEFAULT_TRACK.label }} track</a>
     </section>
@@ -200,8 +200,8 @@ onUnmounted(() => {
       <p ref="pageTop" tabindex="-1" class="lesson-step-count text-(length:--type-sm) text-text-secondary tabular-nums mb-2 focus:outline-none">
         Step {{ stepIndex + 1 }} of {{ steps.length }}
       </p>
-      <!-- A game draws its own heading, so a game step has none here. -->
-      <h1 v-if="!onGameStep" class="lesson-step-heading text-(length:--type-xl) leading-snug font-semibold mb-4">{{ steps[stepIndex]?.title }}</h1>
+      <!-- A game draws its own heading, so a game step has none here. QUIZ-694: the heading font, which loads at 700. -->
+      <h1 v-if="!onGameStep" class="lesson-step-heading font-heading text-(length:--type-xl) leading-snug font-bold mb-4">{{ steps[stepIndex]?.title }}</h1>
 
       <section v-if="mounted('idea')" v-show="visible('idea')" class="lesson-idea mb-6">
         <p>{{ lesson.idea }}</p>

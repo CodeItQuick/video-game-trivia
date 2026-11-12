@@ -133,7 +133,8 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
       <a :href="backHref()" class="text-sage underline lesson-back inline-block text-(length:--type-sm) mb-2">
         {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
       </a>
-      <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-1">{{ branchLabel ? `${branchLabel} lessons` : 'Lessons' }}</h1>
+      <!-- QUIZ-694. The heading font, as on the results screens. Libre Baskerville loads at 700. -->
+      <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-1">{{ branchLabel ? `${branchLabel} lessons` : 'Lessons' }}</h1>
       <p v-if="listing.lessons.length === 0" class="lesson-list-empty mb-4">No lessons yet</p>
       <template v-else>
         <p class="lesson-list-completed text-(length:--type-sm) mb-4">{{ completedCount }} of {{ listing.lessons.length }} completed</p>
@@ -143,7 +144,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
         <!-- QUIZ-685. A flex gap does not collapse, so the groups sit 32 px apart, twice the gap between cards. -->
         <div class="lesson-groups flex flex-col gap-8 mt-6">
         <div v-for="section in sections" :key="section.title ?? ''" class="lesson-group">
-          <h2 v-if="section.title" class="lesson-group-title text-(length:--type-lg) leading-snug font-semibold mb-3 scroll-mt-24">{{ section.title }}</h2>
+          <h2 v-if="section.title" class="lesson-group-title font-heading text-(length:--type-lg) leading-snug font-bold mb-3 scroll-mt-24">{{ section.title }}</h2>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- QUIZ-679. A card of its own: 16 px sides, so the text column is 311 px at 375 px.
                  The title link stretches over the card, so a click anywhere opens the lesson. -->
