@@ -26934,7 +26934,7 @@ full accent on the page, per Sleak's accent rule.
 
 ### QUIZ-657 · Lead each lesson to the next lesson in its reading order
 **Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
-**Shipped:** `22c84d9e`. `readingOrder` and `nextLessonOf` in `domain/src/lessons/lesson-view.ts`, and `lessonSummaries` reads `readingOrder`. `/api/lessons/:id` sends `nextLesson`, and the last step of `LessonPage.vue` shows "Next lesson: <title> →". `wording-and-structure-that-help` leads to `choosing-few-shot-examples`, and `what-makes-someone-good-at-prompting` leads nowhere. Domain 671/671, server 333/333, frontend 967/967. No browser check: a stale server held port 3000.
+**Shipped:** `22c84d9e`. `readingOrder` and `nextLessonOf` in `domain/src/lessons/lesson-view.ts`, and `lessonSummaries` reads `readingOrder`. `/api/lessons/:id` sends `nextLesson`, and the last step of `LessonPage.vue` shows "Next lesson: <title> →". `wording-and-structure-that-help` leads to `choosing-few-shot-examples`, and `what-makes-someone-good-at-prompting` leads nowhere. Domain 671/671, server 333/333, frontend 967/967. A browser check followed step 9 of `wording-and-structure-that-help` to `choosing-few-shot-examples`, and found no next link and no console error on step 10 of `what-makes-someone-good-at-prompting`.
 **Discovered by:** the user, on 2026-11-12, after E45. The user asked for a
 logical order for the lessons as well. E41 and E42 already put both lesson
 areas in groups, in a reading order, but the order shows only on the list. The
