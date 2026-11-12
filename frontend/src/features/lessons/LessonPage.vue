@@ -283,7 +283,7 @@ onUnmounted(() => {
                 class="underline hover:no-underline"
                 target="_blank"
                 rel="noopener noreferrer"
-              >{{ source.title }}</a>
+              >{{ source.title }}<span class="sr-only"> (opens in a new tab)</span></a>
               <span v-if="source.authors">
                 ({{ source.authors }}<template v-if="source.year">, {{ source.year }}</template>)
               </span>
@@ -295,7 +295,8 @@ onUnmounted(() => {
       <p class="lesson-questions mb-4">{{ questionLabel }}</p>
       </div>
 
-      <nav class="lesson-steps flex justify-between gap-3 mt-8">
+      <!-- QUIZ-706. Named, so it differs from the site navigation. -->
+      <nav class="lesson-steps flex justify-between gap-3 mt-8" aria-label="Lesson steps">
         <AppButton v-if="stepIndex > 0" variant="secondary" :href="stepHref(stepIndex - 1)" class="lesson-step-back whitespace-nowrap" @click="goToStep($event, stepIndex - 1)">← Back</AppButton>
         <span v-else />
         <AppButton v-if="stepIndex < steps.length - 1" :variant="gameFinished === false ? 'secondary' : 'primary'" :href="stepHref(stepIndex + 1)" class="lesson-step-next" @click="goToStep($event, stepIndex + 1)">Next →</AppButton>

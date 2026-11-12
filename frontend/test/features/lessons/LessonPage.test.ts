@@ -112,6 +112,16 @@ describe('LessonPage', () => {
     expect(wrapper.findAll('.lesson-why > p')).toHaveLength(0);
   });
 
+  // QUIZ-706.
+  it('names the step navigation and says that a source opens a new tab', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountLesson(7);
+
+    expect(wrapper.find('nav').attributes('aria-label')).toBe('Lesson steps');
+    expect(wrapper.find('.lesson-sources li a').text()).toBe('A Study (opens in a new tab)');
+  });
+
   it('labels a contested claim as disagreement', async () => {
     mockFetchJson({ ...LESSON, claims: [claim('contested')] });
 
