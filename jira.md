@@ -26932,6 +26932,36 @@ full accent on the page, per Sleak's accent rule.
 
 ---
 
+### QUIZ-657 · Lead each lesson to the next lesson in its reading order
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the user, on 2026-11-12, after E45. The user asked for a
+logical order for the lessons as well. E41 and E42 already put both lesson
+areas in groups, in a reading order, but the order shows only on the list. The
+last step of a lesson has no way forward, so a player goes back to the list
+after each of the 61 lessons to find the next one.
+
+The reading order is `lessonGroups` in `domain/src/lessons/groups.ts`, read
+across the group boundaries. An area with no groups uses `allLessons` order.
+`lessonSummaries` already places the lessons in that order, so one function
+gives the order to both the list and the lesson. `/api/lessons/:id` sends a
+`nextLesson` with its id and title, or null for the last lesson of the area.
+
+On the last step, the place of the "Next →" button shows "Next lesson: <title>
+→". The last lesson of an area shows no such link, and its "Back to the track"
+link stays. The groups and their order do not change, because
+`docs/notes/2026-11-08-prompting-lesson-plan.md` and
+`docs/notes/2026-11-08-agentic-coding-lesson-plan.md` give their reasons.
+
+**Acceptance Criteria:**
+- The list and the next-lesson link use one reading order
+- The last lesson of a group leads to the first lesson of the next group
+- The last lesson of an area has a `nextLesson` of null, and its page shows no
+  next-lesson link
+- A step other than the last shows no next-lesson link
+- The order of the lesson list does not change
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -27575,3 +27605,4 @@ full accent on the page, per Sleak's accent rule.
 | QUIZ-654 | Hide each branch's topics until the player asks for them                                                                      | E45 Track Page Order                         | P2 | Yes       |
 | QUIZ-655 | Arrange the AI-Assisted Developer branches in a recommended order                                                             | E45 Track Page Order                         | P2 | Yes       |
 | QUIZ-656 | Mark the next step on a track                                                                                                 | E45 Track Page Order                         | P3 | Yes       |
+| QUIZ-657 | Lead each lesson to the next lesson in its reading order                                                                      | E45 Track Page Order                         | P2 | No        |
