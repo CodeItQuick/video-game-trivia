@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { BossQuestion } from './lesson-types';
+import { answerLabel } from './answer-label';
 
 // The bank questions of the lesson's claims, one at a time. A right answer
 // knocks a segment off the boss bar, a wrong one costs a heart. QUIZ-600.
@@ -67,7 +68,7 @@ const optionClass = (option: number) => {
     <p class="boss-announcement sr-only" role="status">{{ announcement }}</p>
     <div class="flex items-center gap-3 mb-4">
       <!-- QUIZ-703. A label names only an element with a role, and the role hides the glyphs inside it. -->
-      <span class="boss-hearts text-rose text-lg tracking-widest" role="img" :aria-label="`${hearts} of ${HEARTS} hearts`">
+      <span class="boss-hearts text-text-primary text-lg tracking-widest" role="img" :aria-label="`${hearts} of ${HEARTS} hearts`">
         <span v-for="heart in HEARTS" :key="heart" :class="{ 'opacity-25': heart > hearts }">♥</span>
       </span>
       <span class="boss-bar flex-1 flex gap-1" role="img" :aria-label="`Boss hit ${hits} of ${questions.length} times`">
@@ -90,10 +91,10 @@ const optionClass = (option: number) => {
         type="button"
         class="boss-option block w-full text-left px-3 py-2 mb-2 rounded border"
         :class="optionClass(optionIndex)"
-        :aria-pressed="picked === optionIndex"
         @click="pick(optionIndex)"
       >
         {{ option }}
+        <span v-if="answerLabel(optionIndex, picked, question.answer)" class="boss-answer-label block text-sm">{{ answerLabel(optionIndex, picked, question.answer) }}</span>
       </button>
       <template v-if="picked !== null">
         <p class="boss-result font-semibold">{{ resultText }}</p>
