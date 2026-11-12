@@ -57,7 +57,7 @@ const retry = () => {
 };
 
 const optionClass = (option: number) => {
-  if (picked.value === null) return 'border-border-control hover:bg-surface';
+  if (picked.value === null) return 'border-border-control hover:bg-bg';
   if (option === question.value.answer) return 'border-correct text-correct font-semibold';
   return option === picked.value ? 'border-incorrect text-incorrect' : 'border-border-control';
 };

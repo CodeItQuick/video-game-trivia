@@ -47,7 +47,7 @@ const showsFeedback = (option: ShipItOption) =>
           :class="{
             'border-incorrect text-incorrect line-through': ruledOut.includes(option.text),
             'border-correct text-correct font-semibold': shipped && isAnswer(option),
-            'border-border-control hover:bg-gray-50': !ruledOut.includes(option.text) && !(shipped && isAnswer(option)),
+            'border-border-control hover:bg-bg': !ruledOut.includes(option.text) && !(shipped && isAnswer(option)),
           }"
           :disabled="shipped || ruledOut.includes(option.text)"
           @click="pick(option)"

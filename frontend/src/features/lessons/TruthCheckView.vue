@@ -73,7 +73,7 @@ const dotClass = (index: number) => {
             v-for="verdict in VERDICTS"
             :key="verdict"
             type="button"
-            class="truth-choice px-3 py-1 rounded-full border border-border-control text-sm hover:bg-surface"
+            class="truth-choice px-3 py-1 rounded-full border border-border-control text-sm hover:bg-bg"
             @click="pick(index, verdict)"
           >
             {{ verdict }}

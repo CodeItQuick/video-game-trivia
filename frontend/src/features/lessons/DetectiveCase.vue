@@ -26,7 +26,7 @@ const accuse = (suspect: number) => {
 };
 
 const suspectClass = (suspect: number) => {
-  if (accused.value === null) return 'border-border-control hover:bg-gray-50';
+  if (accused.value === null) return 'border-border-control hover:bg-bg';
   if (suspect === props.detective.culprit) return 'border-correct text-correct font-semibold';
   return suspect === accused.value ? 'border-incorrect text-incorrect' : 'border-border-control';
 };
