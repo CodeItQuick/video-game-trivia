@@ -3,14 +3,14 @@
   <div class="topics">
     <!-- QUIZ-654. Closed by default. A dozen open pickers put about sixty chips
          beside the one primary action, and a full sitting needs none of them. -->
-    <button
-      type="button"
+    <AppButton
+      variant="text"
       :id="`topics-toggle-${pickerId}`"
       class="topics-toggle"
       :aria-expanded="open"
       :aria-controls="`topics-${pickerId}`"
       @click="toggleOpen"
-    >{{ toggleLabel }}</button>
+    >{{ toggleLabel }}</AppButton>
     <div v-if="open" :id="`topics-${pickerId}`" class="topics-list">
       <p v-if="!topics" class="topics-hint">Loading topics…</p>
       <p v-else-if="failed" class="topics-hint">Failed to load the topics for this quiz.</p>
@@ -56,6 +56,7 @@
 import { computed, ref } from 'vue';
 import { playerId } from '../player-identity';
 import { useAuthSession } from '../auth-session';
+import AppButton from './AppButton.vue';
 
 interface Topic { tag: string; questions: number }
 
@@ -145,20 +146,9 @@ const togglePick = (tag: string) => {
 }
 
 .topics-toggle {
-  padding: 4px 0;
-  border: none;
-  background: none;
-  font-family: var(--font-body);
   font-size: var(--type-xs);
   font-weight: 600;
   color: var(--color-text-secondary);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.topics-toggle:focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 2px;
 }
 
 .topics-list {
@@ -190,8 +180,7 @@ const togglePick = (tag: string) => {
 /* QUIZ-631. A 44 px touch target on touch screens only, so the desktop card
    keeps its compact chips. */
 @media (pointer: coarse) {
-  .topic-chip,
-  .topics-toggle {
+  .topic-chip {
     min-height: 44px;
   }
 }

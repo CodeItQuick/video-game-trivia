@@ -157,6 +157,26 @@ exception: the question cross-fade, which changes only opacity.
 
 ## Patterns
 
+### Buttons
+
+Use `frontend/src/components/AppButton.vue` for a button or a link that
+looks like a button. Its `variant` prop is `primary` (the default),
+`secondary` or `text`. It renders an `<a>` when it gets an `href`, and a
+`<button type="button">` otherwise. Its rules are inside `:where()`, so a
+page can change a size or a color with one class and no `!important`.
+
+Every variant has these states:
+
+| State | Visual |
+|---|---|
+| Focus | 2 px `--color-text-primary` outline, 2 px offset. It measures 14.40:1 on `--color-bg`, 15.83:1 on `--color-surface` and 3.31:1 on sage. |
+| Disabled | 0.7 opacity, default cursor |
+| Touch screen | A 44 px minimum height |
+
+The track page, the topic picker toggle and the step buttons of the lesson
+pages use it (QUIZ-719). The buttons of the error banner keep the error
+banner pattern.
+
 ### Primary button
 
 A sage fill with white text, 600 weight, and a 44 px minimum height. Use it
@@ -166,24 +186,25 @@ once a page, for the action that the page exists for.
 |---|---|
 | Default | `--color-sage` fill |
 | Hover | `--color-sage-hover` fill |
-| Focus | 2 px `--color-text-primary` outline, 2 px offset |
-| Disabled | 0.7 opacity, default cursor |
 
 Examples: `.track-test__start` in `RoleTrack.vue`, `.lesson-step-next` in
 `LessonPage.vue`.
 
 ### Secondary button
 
-A `--color-surface` fill, a 1 px border, and primary text. A branch start
-button fills with sage on hover, so the card under the pointer shows its
-action (QUIZ-120). Examples: `.branch__start` and
-`.track-test__start--secondary` in `RoleTrack.vue`.
+A `--color-surface` fill, a 1 px `--color-border-control` border, primary
+text, and a 44 px minimum height. Hover fills it with `--color-bg`. A branch
+start button keeps the faint `--color-border`, and it fills with sage on
+hover, so the card under the pointer shows its action (QUIZ-120). Examples:
+`.branch__start` and `.track-test__start--secondary` in `RoleTrack.vue`,
+`.lesson-step-back` in `LessonPage.vue`.
 
 ### Text button
 
-Underlined text with no fill, for an optional action. Example:
-`.topics-toggle` in `TopicPicker.vue`. On a touch screen its hit area is
-44 px.
+Underlined text with no fill, for an optional action. It takes the weight and
+the color of its parent. Its hit area is 24 px tall, and 44 px on a touch
+screen. Examples: `.topics-toggle` in `TopicPicker.vue`, `.branch__lessons`
+in `RoleTrack.vue`.
 
 ### Chip
 

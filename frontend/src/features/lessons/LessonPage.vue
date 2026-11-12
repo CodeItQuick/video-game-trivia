@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { gradeClass } from '../../components/grade-class';
+import AppButton from '../../components/AppButton.vue';
 import GraphicView from './graphics/GraphicView.vue';
 import LessonGame from './LessonGame.vue';
 import GapGuesser from './GapGuesser.vue';
@@ -214,15 +215,15 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
       </template>
 
       <nav class="lesson-steps flex justify-between mt-8">
-        <a v-if="stepIndex > 0" :href="stepHref(stepIndex - 1)" class="lesson-step-back px-6 py-2.5 rounded-md border border-border-control">← Back</a>
+        <AppButton v-if="stepIndex > 0" variant="secondary" :href="stepHref(stepIndex - 1)" class="lesson-step-back">← Back</AppButton>
         <span v-else />
-        <a v-if="stepIndex < steps.length - 1" :href="stepHref(stepIndex + 1)" class="lesson-step-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover">Next →</a>
+        <AppButton v-if="stepIndex < steps.length - 1" :href="stepHref(stepIndex + 1)" class="lesson-step-next">Next →</AppButton>
         <!-- QUIZ-657. The last step leads on along the reading order the list shows. -->
-        <a
+        <AppButton
           v-else-if="lesson.nextLesson"
           :href="`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`"
-          class="lesson-next-lesson px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover"
-        >Next lesson: {{ lesson.nextLesson.title }} →</a>
+          class="lesson-next-lesson"
+        >Next lesson: {{ lesson.nextLesson.title }} →</AppButton>
       </nav>
     </template>
   </article>
