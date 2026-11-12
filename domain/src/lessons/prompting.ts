@@ -2731,19 +2731,19 @@ export const personaWordingSimulatedPeople: Lesson = {
     claimIds: ['prompting-88', 'prompting-91', 'prompting-92'],
     headings: {
         idea: 'Asking the model to be someone',
-        show: 'Three rows on personas of people',
+        show: 'Three findings on personas of people',
         why: 'Change, simulation and wording',
         evidence: 'How firm this is',
         apply: 'Writing a persona of a person',
         close: 'Boss fight',
     },
-    idea: 'Say you want a model to answer as a kind of person rather than as an expert: a nurse in her fifties, or a first-year student. How much does that persona change what the model says, and how well does the model stand in for that group? And does the way you word the persona change how the model portrays the group? This lesson looks at three rows on those questions. The rows measured seven models in 2024, a 70B model in 2024, and five open models in 2025.',
+    idea: 'Say you want a model to answer as a kind of person rather than as an expert: a nurse in her fifties, or a first-year student. How much does that persona change what the model says, and how well does the model stand in for that group? And does the way you word the persona change how the model portrays the group? This lesson looks at three findings on those questions. The research measured seven models in 2024, a 70B model in 2024, and five open models in 2025.',
     show: {
         illustrative: false,
         alt: 'Across seven 2024 models, 162 persona prompts varied model behavior more than 30 rewordings of "a helpful assistant". For a 70B model in 2024, persona variables explained less than 10 percent of the variance in human annotations, so simulating a group gave only modest gains. Across five open models in 2025, interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one.',
         graphic: {
             kind: 'table',
-            columns: ['What the prompt held', 'What the row found', 'Models and year'],
+            columns: ['What the prompt held', 'What was found', 'Models and year'],
             rows: [
                 ['162 personas, against 30 rewordings of "a helpful assistant"', 'Persona prompts varied model behavior more than the rewordings did', 'Seven models, 2024'],
                 ['A persona to simulate a group of annotators', 'Persona variables explain less than 10 percent of the variance in human annotations, and the gains are modest', 'A 70B model on subjective NLP datasets, 2024'],
@@ -2753,10 +2753,10 @@ export const personaWordingSimulatedPeople: Lesson = {
     },
     why: [
         'A persona here means a description of a person, such as an age, a job, a background or a name. The last two lessons looked mostly at expert and role-play personas. This lesson looks at personas that ask the model for a point of view, and at the words that set one up.',
-        'Start with how much a persona moves a model at all. A 2024 study gave seven models 162 personas across objective and subjective datasets. As a control, it used 30 rewordings of the same neutral instruction, "a helpful assistant". Personas changed model behavior more than those paraphrases did. The row notes that the control setting is what makes this a persona effect and not plain prompt sensitivity.',
+        'Start with how much a persona moves a model at all. A 2024 study gave seven models 162 personas across objective and subjective datasets. As a control, it used 30 rewordings of the same neutral instruction, "a helpful assistant". Personas changed model behavior more than those paraphrases did. The finding notes that the control setting is what makes this a persona effect and not plain prompt sensitivity.',
         'Can a persona stand in for a group of people? A 2024 study used a 70B model on subjective NLP datasets. Persona variables explain less than 10 percent of the variance in human annotations, so prompting a model with a persona to simulate a group gives only modest gains. The gains were largest where annotators disagreed a little.',
         'Does the wording of the persona prompt matter? A 2025 study tested five open models across 15 intersectional demographic groups. How a persona prompt was worded changed how a model portrayed a group. Interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one.',
-        'The three rows fit together only loosely. The first asks how much a persona changes a model, the second asks how well a persona simulates a group, and the third asks how the wording changes the way a model portrays one. So each finding here keeps its own models and year, and this lesson does not join them into one rule.',
+        'The three findings fit together only loosely. The first asks how much a persona changes a model, the second asks how well a persona simulates a group, and the third asks how the wording changes the way a model portrays one. So each finding here keeps its own models and year, and this lesson does not join them into one rule.',
     ],
     truthCheck: [
         {
@@ -2775,7 +2775,7 @@ export const personaWordingSimulatedPeople: Lesson = {
             statement: 'Interview-style framing reduced stereotyping in how models portrayed a group.',
             verdict: 'True',
         },
-        { statement: 'The three rows combine into one rule for persona prompts.', verdict: 'False' },
+        { statement: 'The three findings combine into one rule for persona prompts.', verdict: 'False' },
     ],
     evidence: [],
     evidenceBadges: [
@@ -2843,7 +2843,7 @@ export const personaWordingSimulatedPeople: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do you do when a prompt asks a model to be someone? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So what do you do when a prompt asks a model to be someone? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         {
             text: 'Expect a persona to change model behavior more than a reworded neutral instruction does, as across seven models in 2024.',
