@@ -71,7 +71,7 @@ describe('TruthCheckView', () => {
     expect(item.find('.truth-result').text()).toBe('Right. The statement is true.');
     expect(item.find('.truth-paragraph').text()).toBe('The gap can reach 45 points.');
     expect(item.findAll('.truth-choice')).toHaveLength(0);
-    expect(wrapper.findAll('.truth-dot')[0]!.classes()).toContain('bg-sage');
+    expect(wrapper.findAll('.truth-dot')[0]!.classes()).toContain('bg-correct');
     expect(wrapper.find('.truth-tally').text()).toBe('Score: 1 of 2');
   });
 
@@ -84,7 +84,7 @@ describe('TruthCheckView', () => {
     expect(item.find('.truth-stamp').text()).toBe('Partly');
     expect(item.find('.truth-stamp').classes()).toContain('text-amber');
     expect(item.find('.truth-result').text()).toBe('Wrong. You said true. The statement is partly true.');
-    expect(wrapper.findAll('.truth-dot')[1]!.classes()).toContain('bg-rose');
+    expect(wrapper.findAll('.truth-dot')[1]!.classes()).toContain('bg-incorrect');
     expect(wrapper.find('.truth-tally').text()).toBe('Score: 0 of 2');
   });
 });
