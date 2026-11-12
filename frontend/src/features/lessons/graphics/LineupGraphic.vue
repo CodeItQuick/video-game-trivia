@@ -43,7 +43,7 @@ const place = (bin: number) => {
         <button
           type="button"
           class="lineup-card px-3 py-2 rounded border-2 text-left"
-          :class="selected === index ? 'border-sage bg-surface font-semibold' : 'border-border-control border-dashed'"
+          :class="selected === index ? 'border-sage bg-surface font-semibold' : 'border-border-control border-dashed hover:bg-bg'"
           :aria-pressed="selected === index"
           @click="selected = index"
         >
@@ -58,7 +58,7 @@ const place = (bin: number) => {
         v-for="(bin, binIndex) in graphic.bins"
         :key="bin"
         type="button"
-        class="lineup-bin-target rounded border border-border-control p-3 text-left font-semibold"
+        class="lineup-bin-target rounded-(--corner-md) border border-border-control p-3 text-left font-semibold hover:bg-bg"
         :class="selected !== null ? 'text-sage-text underline' : ''"
         @click="place(binIndex)"
       >

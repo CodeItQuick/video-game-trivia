@@ -44,7 +44,7 @@ const suspectClass = (suspect: number) => {
         v-for="(clue, index) in detective.clues"
         :key="clue.label"
         type="button"
-        class="detective-clue text-left rounded-(--corner-md) border border-border-control p-3"
+        class="detective-clue text-left rounded-(--corner-md) border border-border-control p-3 hover:bg-bg"
         :aria-expanded="opened.includes(index)"
         @click="open(index)"
       >
