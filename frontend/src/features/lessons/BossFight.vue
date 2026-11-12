@@ -59,10 +59,11 @@ const optionClass = (option: number) => {
 <template>
   <div ref="fight" class="boss-fight rounded border-2 border-text-primary p-4">
     <div class="flex items-center gap-3 mb-4">
-      <span class="boss-hearts text-rose text-lg tracking-widest" :aria-label="`${hearts} of ${HEARTS} hearts`">
+      <!-- QUIZ-703. A label names only an element with a role, and the role hides the glyphs inside it. -->
+      <span class="boss-hearts text-rose text-lg tracking-widest" role="img" :aria-label="`${hearts} of ${HEARTS} hearts`">
         <span v-for="heart in HEARTS" :key="heart" :class="{ 'opacity-25': heart > hearts }">♥</span>
       </span>
-      <span class="flex-1 flex gap-1" :aria-label="`Boss hit ${hits} of ${questions.length} times`">
+      <span class="boss-bar flex-1 flex gap-1" role="img" :aria-label="`Boss hit ${hits} of ${questions.length} times`">
         <span
           v-for="segment in questions.length"
           :key="segment"

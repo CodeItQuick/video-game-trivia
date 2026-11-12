@@ -33,6 +33,16 @@ describe('BossFight', () => {
     expect(fullSegments(wrapper)).toBe(4);
   });
 
+  // QUIZ-703.
+  it('names the hearts and the boss bar as images, so the glyphs are not read one by one', async () => {
+    const wrapper = mountFight();
+
+    await answer(wrapper, 1);
+
+    expect(wrapper.find('.boss-hearts').attributes('role')).toBe('img');
+    expect(wrapper.find('.boss-bar').attributes()).toMatchObject({ role: 'img', 'aria-label': 'Boss hit 1 of 4 times' });
+  });
+
   it('knocks a segment off the boss bar on a right answer', async () => {
     const wrapper = mountFight();
 
