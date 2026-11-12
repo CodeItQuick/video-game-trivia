@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { Game } from './lesson-types';
+import { answerLabel } from './answer-label';
 
 const props = defineProps<{ game: Game }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
@@ -72,11 +73,11 @@ const optionClass = (option: number) => {
         type="button"
         class="game-option block w-full text-left px-3 py-2 mb-2 rounded border"
         :class="optionClass(index)"
-        :aria-pressed="picked === index"
         @click="pick(index)"
       >
         {{ option.text }}
         <span v-if="picked !== null" class="game-value">({{ option.value }}{{ game.unit }})</span>
+        <span v-if="answerLabel(index, picked, winner)" class="game-answer-label block text-sm">{{ answerLabel(index, picked, winner) }}</span>
       </button>
       <p v-if="picked !== null" class="game-result mb-3">{{ resultText }}</p>
       <button v-if="picked !== null" ref="nextButton" type="button" class="game-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
