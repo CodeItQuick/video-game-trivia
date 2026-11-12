@@ -962,7 +962,7 @@ export const sameRequestDifferentWords: Lesson = {
         apply: 'Living With Wording Sensitivity',
         close: 'Boss Fight',
     },
-    idea: 'The lesson on format changed the layout of a prompt and kept its words. This one keeps the request and changes the words. Ask the same question two ways, and do you get the same answer? The rows in this lesson measured paraphrases of one request on models from 2024 to 2026, including ChatGPT, Llama-2-70B-chat, GPT-4o and Gemini 1.5 Pro.',
+    idea: 'Two prompts can make the same request in different words. This lesson keeps the request and changes only the words. Ask the same question two ways, and do you get the same answer? The rows in this lesson measured paraphrases of one request on models from 2024 to 2026, including ChatGPT, Llama-2-70B-chat, GPT-4o and Gemini 1.5 Pro.',
     show: {
         illustrative: false,
         alt: 'The gap between the best and the worst paraphrase of one request reached 45 points on ChatGPT and six open models in 2024, and the worst paraphrase could not be predicted in advance. Scaling and instruction tuning made the GPT, LLaMA and BLOOM families more stable in 2024, with pockets of variability at every difficulty level. Fine-tuning for robustness left a gap of 40 to 57 percent of performance on open models in 2026. Clinical models were more brittle to phrasing than general-purpose Llama 2, Alpaca and Mistral models in 2024. Proprietary multimodal models were more sensitive than open ones in 2025, with accuracy moving by up to 15 percent.',
@@ -1296,7 +1296,7 @@ export const makingPromptLessFragile: Lesson = {
         apply: 'Spreading the Prompt Out',
         close: 'Boss Fight',
     },
-    idea: 'The last three lessons measured how much the format and the wording of a prompt move a model, and what that does to a score. So what can you do about it? This lesson looks at three methods from the rows: mix the formatting styles of the few-shot examples, sample answers across paraphrases, and average over a full set of prompt variants. The rows measured several open models, black-box models, and GPT-3, GPT-4 and Llama 3.1, all in 2025.',
+    idea: 'A change to the format or the wording of a prompt can move a model, and with it a score. So what can you do about it? This lesson looks at three methods from the rows: mix the formatting styles of the few-shot examples, sample answers across paraphrases, and average over a full set of prompt variants. The rows measured several open models, black-box models, and GPT-3, GPT-4 and Llama 3.1, all in 2025.',
     show: {
         illustrative: false,
         alt: 'In five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025, the order and the labels of options biased the answer. Telling the model that the order was randomized did not help. Averaging over a full set of prompt variants removed the bias.',
@@ -1441,7 +1441,7 @@ export const wordingStructureThatHelp: Lesson = {
         apply: 'Changing a Prompt on Purpose',
         close: 'Boss Fight',
     },
-    idea: 'The lessons before this one measured how format and wording can move a model, and how to make a prompt less fragile. This one asks the other question: can a change of wording or structure help? Which changes raised a result, on which models, and which changes hurt? The rows measured models from 2024 to 2026, including Mixtral 8x7B, GPT-4o, GPT-4.1 and o3-mini.',
+    idea: 'A change of format or wording can move a model, and a few methods make a prompt less fragile. This lesson asks the other question: can a change of wording or structure help? Which changes raised a result, on which models, and which changes hurt? The rows measured models from 2024 to 2026, including Mixtral 8x7B, GPT-4o, GPT-4.1 and o3-mini.',
     show: {
         illustrative: false,
         alt: 'Changing the vocabulary gave a 6.7 percent median gain on Mixtral 8x7B and 5.5 percent on LLaMA 3 8B in 2024. Well-structured legal text raised GPT-4.1 by about 20 points in 2025, while GPT-4o barely moved. In 2026, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable, and letting a model rewrite the prompt made results worse. On five OpenAI models in 2026, format, persona and urgency constraints that are harmless alone can combine to cut pass rates 3 to 12 points beyond what each predicts.',
@@ -1732,7 +1732,7 @@ export const whatExamplesTeach: Lesson = {
         apply: 'Writing Examples With This in Mind',
         close: 'Boss Fight',
     },
-    idea: 'The last lesson asked which examples to choose and in what order. This one asks a different question: what does a model take from an example at all? Does it learn the answer from each labeled pair, or does it work out which task you mean? The rows measured GPT-3 in 2021, 12 models including GPT-3 in 2022, the GPT-3, LLaMA and OPT families in 2023, and Llama 2, Llama 3, Mistral and OLMo models in 2024.',
+    idea: 'A few-shot prompt raises two questions: which examples to choose, and what a model takes from them. This lesson asks the second one. Does a model learn the answer from each labeled pair, or does it work out which task you mean? The rows measured GPT-3 in 2021, 12 models including GPT-3 in 2022, the GPT-3, LLaMA and OPT families in 2023, and Llama 2, Llama 3, Mistral and OLMo models in 2024.',
     show: {
         illustrative: false,
         alt: 'On the GPT-3, LLaMA and OPT families in 2023, few-shot examples worked in two ways. Recognizing the task did not improve with more examples or model size. Learning a new mapping did improve.',
