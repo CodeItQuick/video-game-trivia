@@ -33,7 +33,7 @@ const suspectClass = (suspect: number) => {
 </script>
 
 <template>
-  <section class="detective-case mb-6 rounded border-2 border-dashed border-amber p-4">
+  <section class="detective-case mb-6 rounded border border-border-control p-4">
     <h2 class="text-xl font-semibold mb-2">{{ detective.heading }}</h2>
     <p class="detective-announcement sr-only" role="status">{{ announcement }}</p>
     <p class="detective-brief mb-4">{{ detective.case }}</p>
@@ -48,7 +48,7 @@ const suspectClass = (suspect: number) => {
         :aria-expanded="opened.includes(index)"
         @click="open(index)"
       >
-        <span class="block font-semibold text-amber">{{ clue.label }}</span>
+        <span class="block font-semibold">{{ clue.label }}</span>
         <span v-if="opened.includes(index)" class="detective-clue-text block text-sm mt-1">{{ clue.text }}</span>
         <span v-else class="block text-sm italic">Show the clue</span>
       </button>
