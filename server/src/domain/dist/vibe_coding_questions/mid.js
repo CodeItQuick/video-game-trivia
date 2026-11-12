@@ -727,5 +727,203 @@ const midQuestions = [
         tags: ['Prototype to Production', 'Professional Sites'],
         explanation: 'Websites built from prompts mostly ship with accessibility failures. The LLM-built sites of 20 professional developers in 2026 had consistent structural failures, and 84 percent of ChatGPT-built sites from 88 developers had violations in 2024.'
     },
+    {
+        setup: 'Studies of 2025 found vibe coding to be a spectrum, from builders who never inspect code to builders who adapt it.',
+        question: 'What kind of studies produced that finding?',
+        a: 'Controlled experiments',
+        b: 'Benchmark leaderboards',
+        c: 'Qualitative studies',
+        e: 'Telemetry logs',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Study Method'],
+        explanation: 'Vibe coding is a spectrum of practice, not one practice. The evidence is three qualitative studies of 2025 sessions, videos, interviews and forum posts. The models behind the tools are not named.'
+    },
+    {
+        setup: 'A 2026 Verilog benchmark gave hardware design requests in English and in other languages.',
+        question: 'Which models lost the most accuracy?',
+        a: 'Commercial models',
+        b: 'Neither group',
+        c: 'Open-source models',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Verilog Requests'],
+        explanation: 'Writing the request in a language other than English costs accuracy, and the cost shrinks with current commercial models. On the 2026 Verilog benchmark, open-source models lost up to about a quarter of their accuracy while commercial models stayed near parity.'
+    },
+    {
+        setup: 'Three studies linked knowing how language models work with better results from LLM tools.',
+        question: 'What kind of evidence backs that link?',
+        a: 'Large field trials',
+        b: 'Industry telemetry',
+        c: 'Small studies only',
+        e: 'Pooled meta-analyses',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Evidence Base'],
+        explanation: 'General AI familiarity does not predict success with LLM tools, but knowing how the models work does. The evidence is three small studies from 2024 to 2026, with 45, 36 and 33 students, and one of them is a preprint.'
+    },
+    {
+        setup: 'In 2026, ten student design teams built products with generative AI.',
+        question: 'How did the technically stronger teams use it?',
+        a: 'Team leadership',
+        b: 'Final grading',
+        c: 'Technical support',
+        e: 'Idea voting',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Strong Teams'],
+        explanation: 'In teams that build with generative AI, how the team works decides the result more than technical expertise or AI access. In ten design teams of 2026, the technically stronger teams used AI for technical support. These are teams, not solo builders.'
+    },
+    {
+        setup: 'In 2025, WebGen-Bench found that Bolt.diy gave the best results at building websites from scratch.',
+        question: 'Which model was Bolt.diy running on?',
+        a: 'GPT-3.5',
+        b: 'Mistral-7B',
+        c: 'DeepSeek-R1',
+        e: 'StarCoder2',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Leading Pairing'],
+        explanation: 'Building a working website from scratch failed most functional tests for the leading 2025 pairings. The best, Bolt.diy on DeepSeek-R1, passed under a third of test cases. The 2026 frontier rates are a separate finding.'
+    },
+    {
+        setup: 'In 2025, BaxBench gave models 392 backend tasks across several web frameworks.',
+        question: 'How often was the best model correct?',
+        a: 'About 95 percent',
+        b: 'About 10 percent',
+        c: 'About 60 percent',
+        e: 'Under 1 percent',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Backend Correctness'],
+        explanation: 'Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones. On BaxBench, OpenAI o1 was best at about 60 percent correct. The exploit rates of the same benchmark belong to security.'
+    },
+    {
+        setup: 'In 2026, agents built backends while structural requirements piled up, from baseline to fully specified tasks.',
+        question: 'By about how much did assertion pass rates fall?',
+        a: 'About 3 points',
+        b: 'About 80 points',
+        c: 'About 30 points',
+        e: 'About 60 points',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Pass Rate Drop'],
+        explanation: 'As structural requirements accumulate, agent-built backends fail more. Assertion pass rates fell about 27 points on average from baseline to fully specified tasks, with data-layer defects the leading cause. The study covered eight web frameworks.'
+    },
+    {
+        setup: 'A coding agent generated a complete app for you, and colleagues will run it on their own machines.',
+        question: 'Which check does the 2026 evidence support first?',
+        a: 'Code formatting',
+        b: 'Screenshot review',
+        c: 'Clean-machine run',
+        e: 'Prompt rewording',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Clean Machine'],
+        explanation: 'A complete app generated by a coding agent often does not run on another machine. About two thirds of 300 artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration.'
+    },
+    {
+        setup: 'In 2026, two benchmarks ran several judges on the same generated web apps and scored each pair for overlap.',
+        question: 'How low did the weakest pair score?',
+        a: 'About 95 percent',
+        b: 'About 75 percent',
+        c: 'About 30 percent',
+        e: 'About 60 percent',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Lowest Agreement'],
+        explanation: 'Whether a generated app counts as working depends on who checks. Pairwise step-level agreement between evaluators ran from about 32 to 94 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts.'
+    },
+    {
+        setup: 'In 2025, open-source LLMs wrote scientific analysis code for a benchmark.',
+        question: 'What did the benchmark find in their results?',
+        a: 'Flawless output',
+        b: 'Rare failures',
+        c: 'Unreliable results',
+        e: 'Exact replications',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Misleading Results'],
+        explanation: 'Generated code that runs can still be scientifically wrong. A 2025 benchmark of open-source LLMs writing scientific analysis code found frequent failures and misleading results. The finding is about domain-specific scientific code.'
+    },
+    {
+        setup: 'In 2024, 26 participants tried the existing error-handling mechanisms of text-to-SQL tools.',
+        question: 'How much did those mechanisms help?',
+        a: 'Strong help',
+        b: 'Complete help',
+        c: 'Limited help',
+        e: 'Decisive help',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Existing Mechanisms'],
+        explanation: 'How a generated database query is shown decides how many errors non-experts catch. A 2024 study found existing error-handling mechanisms of limited help, while interactive step-by-step explanations raised accuracy from about half to 85 percent.'
+    },
+    {
+        setup: 'A 2025 study found that vibe coding sessions hold much waiting and many repeated prompts.',
+        question: 'How many sessions did that study cover?',
+        a: 'Over 5,000 sessions',
+        b: 'About 700 sessions',
+        c: 'Seven sessions',
+        e: 'About 70,000 sessions',
+        mmr: 200,
+        tags: ['Iteration & Repair', 'Sample Size'],
+        explanation: 'Much of a vibe coding session is waiting and repetition. The evidence is one 2025 grounded-theory study of seven live-streamed sessions and 254 prompts. It is a small sample, and the tools are those the streamers chose.'
+    },
+    {
+        setup: 'A June 2026 study of agent workloads found that the long waits sat with users, not models.',
+        question: 'About how many Copilot users did its data cover?',
+        a: 'About 300',
+        b: 'About 30,000',
+        c: 'About 3 million',
+        e: 'About 300 million',
+        mmr: 200,
+        tags: ['Iteration & Repair', 'Trace Scale'],
+        explanation: 'In 2026 agent workloads the long waits sit at the user. Agent turns complete quickly, and the gaps between turns are user idle periods of minutes. The traces covered about 3.2 million GitHub Copilot users.'
+    },
+    {
+        setup: 'An AI teaching assistant logged more than 2,500 student questions in 2023, many about debugging.',
+        question: 'What did many debugging questions leave out?',
+        a: 'Student IDs',
+        b: 'Course codes',
+        c: 'Intended behavior',
+        e: 'Polite greetings',
+        mmr: 200,
+        tags: ['Iteration & Repair', 'Missing Description'],
+        explanation: 'Novices who ask an AI for debugging help mostly send short requests with little context. Many debugging queries gave no description of the problem or the intended behavior. These are students on course tasks, not builders of whole apps.'
+    },
+    {
+        setup: 'A 2026 evaluation scored six AI app builder platforms in three domains.',
+        question: 'How did the authors describe the reach of their results?',
+        a: 'Universal law',
+        b: 'Industry standard',
+        c: 'Sample-specific description',
+        e: 'Final verdict',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Sample Scope'],
+        explanation: 'AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality. The authors call the results descriptive of their sample of six platforms.'
+    },
+    {
+        setup: 'Human developers handled real app requests from non-technical users on a platform that hid deployment.',
+        question: 'About what share did the humans complete?',
+        a: 'About 50 percent',
+        b: 'About 30 percent',
+        c: 'About 90 percent',
+        e: 'About 15 percent',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Human Baseline Rate'],
+        explanation: 'Even with deployment abstracted away, GPT-4o built and deployed working code for about 70 percent of real prompts from non-technical users, against about 90 percent for humans. This is one 2025 study on a function-as-a-service platform.'
+    },
+    {
+        setup: 'A builder plans to add a request for accessibility to every prompt and then skip accessibility testing.',
+        question: 'What does the 2025 evidence say about that plan?',
+        a: 'Prompt is enough',
+        b: 'Testing harms results',
+        c: 'Testing still needed',
+        e: 'Tools fix it',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Prompt Plan'],
+        explanation: 'Asking for accessibility in the prompt does not make a generated site accessible. With ChatGPT and Claude it reduced violations but semantic barriers persisted, and across five AI design tools it did not improve compliance.'
+    },
+    {
+        setup: 'Generated service apps pass their functional tests, and the team wants to catch problems before launch.',
+        question: 'Which test would expose memory growth over time?',
+        a: 'Functional tests',
+        b: 'Lint checks',
+        c: 'Sustained-load tests',
+        e: 'Screenshot tests',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Load Testing'],
+        explanation: 'Generated service applications that pass their functional tests degrade under sustained load, with memory growing steadily over 48- to 50-hour runs. Human-written versions aged the same way, so the lesson is that functional tests miss it.'
+    },
 ];
 exports.default = midQuestions;

@@ -726,6 +726,204 @@ const juniorQuestions = [
         tags: ['Prototype to Production', 'Explicit Requests'],
         explanation: 'Generated native Android screens carry accessibility faults, and the 2026 paper found that explicit requests for accessibility often added problems. Jetpack Compose screens were more accessible than other layout methods. This agrees with the finding that asking for accessibility in the prompt does not make a site accessible.'
     },
+    {
+        setup: 'In 2026, vibe coding groups did better when humans, not an AI, gave the instructions.',
+        question: 'Across how many experiments did that pattern appear?',
+        a: 'One experiment',
+        b: 'About two hundred',
+        c: 'About twenty',
+        e: 'Over a thousand',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Evidence Size'],
+        explanation: 'Human-led instruction beats AI-led instruction in vibe coding, and hybrids did best when humans instructed and the AI evaluated. The finding comes from 20 experiments with 737 participants in 2026. The models are not named.'
+    },
+    {
+        setup: 'In 2025, researchers watched experienced professional developers use coding agents in their daily work.',
+        question: 'Who led the design work in those sessions?',
+        a: 'The agents',
+        b: 'Project managers',
+        c: 'The developers',
+        e: 'Outside consultants',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Design Control'],
+        explanation: 'Experienced professional developers mostly do not vibe code with agents. They keep control of design and implementation, and they use their expertise to steer the agent. The evidence is field observation of 13 developers and a survey of 99 in 2025.'
+    },
+    {
+        setup: 'A learner with no programming background wants to build software with ChatGPT.',
+        question: 'Which skill is most worth practicing first?',
+        a: 'Typing faster',
+        b: 'Longer prompts',
+        c: 'Task breakdown',
+        e: 'Memorizing shortcuts',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Task Breakdown'],
+        explanation: 'The ability to break a task into parts predicts success when building with an LLM. A computational thinking score predicted who could develop software with ChatGPT, and learners without programming knowledge could not turn a task into requests the model could act on.'
+    },
+    {
+        setup: 'In a 2025 study of 50 senior students, the high-resilience ones planned more before prompting an AI coding assistant.',
+        question: 'In what kind of loop did they work?',
+        a: 'Copy-paste loop',
+        b: 'Random guessing',
+        c: 'Reflective cycle',
+        e: 'Rushed sprint',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Reflective Cycle'],
+        explanation: 'Planning before prompting marks the students who succeed with an AI coding assistant. High-resilience students planned significantly more and worked in a reflective cycle, while struggling students used the assistant reactively for answers.'
+    },
+    {
+        setup: 'In 2026, ViBench found that some existing code made building an app easier for a model.',
+        question: 'What kind of existing code helped the model?',
+        a: 'Any old code',
+        b: 'Its own output',
+        c: 'Stable reference code',
+        e: 'Random snippets',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Stable Base'],
+        explanation: 'Extending a stable reference codebase is easier for a model than building the same application from zero. Extending code the model generated itself is the opposite case, where errors compound. Both findings come from ViBench in 2026.'
+    },
+    {
+        setup: 'In 2025, FeatBench measured how well coding agents added features to real repositories.',
+        question: 'What did each agent receive as its request?',
+        a: 'Failing test file',
+        b: 'Code skeleton',
+        c: 'Plain-language request',
+        e: 'UI mockup',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Request Form'],
+        explanation: 'Implementing a feature in an existing repository from a pure natural-language request is hard. The best agent and model pairing succeeded on about 30 percent of tasks, with tests guarding against regressions. FeatBench used four leading models of 2025.'
+    },
+    {
+        setup: 'In 2025, Claude 3.7 Sonnet generated board games for the Boardwalk benchmark.',
+        question: 'About what share of the games had no errors?',
+        a: 'About 95 percent',
+        b: 'About 5 percent',
+        c: 'About 55 percent',
+        e: 'About 25 percent',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Board Games'],
+        explanation: 'A generated game that runs is often not the game that was asked for. In Boardwalk, Claude 3.7 Sonnet produced about 55 percent of board games with no errors. Game rules and ending conditions are the hardest parts to get right.'
+    },
+    {
+        setup: 'In 2026, eight LLMs built OpenHarmony mobile apps, and nearly every app built without errors.',
+        question: 'About what share of the apps completed their task?',
+        a: 'About 99 percent',
+        b: 'About 90 percent',
+        c: 'About 50 percent',
+        e: 'About 5 percent',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Task Completion'],
+        explanation: 'A successful build hides whether a generated mobile app works. OpenHarmony apps built in 95 to 100 percent of tasks, while only about half completed the task. On Android, the best of 12 LLMs made under a fifth of the apps functionally correct.'
+    },
+    {
+        setup: 'In 2025 and 2026, researchers studied 11,579 IDE chat sessions from 899 Cursor and GitHub Copilot users.',
+        question: 'Where did those chat sessions come from?',
+        a: 'Private emails',
+        b: 'Help-desk tickets',
+        c: 'Public repositories',
+        e: 'Classroom recordings',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Session Source'],
+        explanation: 'Developers in real IDE chat sessions delegate diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves. The sessions were committed to public repositories, so they show real use, not a lab task.'
+    },
+    {
+        setup: 'Analysts checked an AI-generated data analysis without reading every line of its code.',
+        question: 'What did they compare the results with?',
+        a: 'Random guesses',
+        b: 'Font sizes',
+        c: 'Known values',
+        e: 'Server logs',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Known Results'],
+        explanation: 'People checking an AI-generated data analysis check the data as much as the code. They compare results with values they already know and inspect intermediate tables. The evidence is two small qualitative studies from 2024.'
+    },
+    {
+        setup: 'You cannot read the data-cleaning script that a model wrote for you.',
+        question: 'What lets you judge the script without reading it?',
+        a: 'Its line count',
+        b: 'Its file name',
+        c: 'Its example outputs',
+        e: 'Its variable names',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Example Outputs'],
+        explanation: 'Checking behavior on concrete inputs lets people judge programs they cannot read. Non-programmers who compared candidate outputs on chosen inputs matched expert annotators most of the time, and visual tests improved issue detection in data-wrangling scripts.'
+    },
+    {
+        setup: 'In 2026, mainstream models that read screenshots tried to find bugs in 102 AI-generated web apps.',
+        question: 'What kind of models were they?',
+        a: 'Speech models',
+        b: 'Chess engines',
+        c: 'Vision-language models',
+        e: 'Weather models',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Screenshot Models'],
+        explanation: 'Handing the check of a generated web app to an AI testing agent is not yet reliable. Every vision-language model tested performed poorly at finding the annotated bugs, and an agent tester filed mostly false positives in 2025.'
+    },
+    {
+        setup: 'Novices read plain-language explanations of their errors from GPT-4 in a 2024 study.',
+        question: 'How did the explanations make the errors feel?',
+        a: 'More confusing',
+        b: 'Less familiar',
+        c: 'Much clearer',
+        e: 'More hidden',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Felt Clarity'],
+        explanation: 'An LLM explanation of an error makes novices feel the error is clearer without making them fix it faster. GPT-4 explanations beat compiler messages in only one of six tasks, and a 2026 study found that perceived gains did not reach measured performance.'
+    },
+    {
+        setup: 'In a 2026 experience report, one developer built a large project with coding agents over 283 sessions.',
+        question: 'About how many lines of code did it reach?',
+        a: 'About 100',
+        b: 'About 1,000',
+        c: 'About 100,000',
+        e: 'About 10 million',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Project Size'],
+        explanation: 'As a project grows, builders manage the context of the model on purpose. In one build of about 108,000 lines, agents lost coherence across sessions until project knowledge was written down. This is one part-time developer over 70 days.'
+    },
+    {
+        setup: 'In 2023, ChatGPT tried 184 bioinformatics exercises, and researchers gave feedback after each failed attempt.',
+        question: 'About what share did it solve within seven attempts?',
+        a: 'About 50 percent',
+        b: 'About 25 percent',
+        c: 'Over 95 percent',
+        e: 'About 75 percent',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Bioinformatics Exercises'],
+        explanation: 'On small, well-specified exercises, rewording or feedback recovers most first-attempt failures. ChatGPT went from about 75 percent of the exercises to over 95 percent within seven attempts. The researchers wrote the feedback, and the gain does not extend to whole apps.'
+    },
+    {
+        setup: 'In 2026, learners who let the AI write freely mostly failed a maintenance task during an AI blackout.',
+        question: 'How long was the maintenance work in that study?',
+        a: 'Months of upkeep',
+        b: 'Full semesters',
+        c: 'Short tasks',
+        e: 'Whole years',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Task Length'],
+        explanation: 'Builders who let the AI write freely produce code that works as well as scaffolded builders, but most cannot maintain it without the AI. The experiment used short tasks with Cursor on Claude 3.5 Sonnet, not months of upkeep.'
+    },
+    {
+        setup: 'A full-stack team took two vibe-coded systems toward production in 2026.',
+        question: 'Which job did the generator leave for the team?',
+        a: 'Button colors',
+        b: 'Page titles',
+        c: 'Background processing',
+        e: 'Font sizes',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Background Jobs'],
+        explanation: 'Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints that the generator leaves out. Examples are tenant isolation, background processing and integration. The evidence is one team report and product team interviews.'
+    },
+    {
+        setup: 'In 2025, five AI design tools generated 50 user interfaces that were then tested for accessibility.',
+        question: 'Which problems did the generated designs show?',
+        a: 'Slow page loads',
+        b: 'Broken payments',
+        c: 'Contrast, target size',
+        e: 'Spelling mistakes',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Design Tool Faults'],
+        explanation: 'Websites built from prompts mostly ship with accessibility failures. AI design tools and website builders produced contrast, target size and screen reader problems, and most ChatGPT-built sites in a 2024 study had violations.'
+    },
 ];
 
 export default juniorQuestions;

@@ -727,5 +727,203 @@ const seniorQuestions = [
         tags: ['Prototype to Production', 'Cause of Failures'],
         explanation: 'Developers without accessibility training rarely ask an AI coding assistant for accessible code and skip suggested manual steps such as replacing placeholder alt text. This gives a cause for the accessibility failures that most prompt-built websites ship with.'
     },
+    {
+        setup: 'In 2025, a grey literature review read 518 first-hand accounts of why people vibe code.',
+        question: 'Which motives did the accounts name most?',
+        a: 'Cost and security',
+        b: 'Fun and status',
+        c: 'Speed and accessibility',
+        e: 'Jobs and grades',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Main Motives'],
+        explanation: 'What draws people to vibe coding differs by experience. Non-developers come for accessibility, novices for learning, and professionals use it at work. The 2025 review of 518 first-hand accounts named speed and accessibility as the main motives.'
+    },
+    {
+        setup: 'In a 2026 dataset of open-source agent sessions, the agent wrote virtually all committed code in 41 percent.',
+        question: 'About what share were entirely human-written?',
+        a: 'About 1 percent',
+        b: 'About 70 percent',
+        c: 'About a quarter',
+        e: 'About 90 percent',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Human-Only Sessions'],
+        explanation: 'Real coding agent use is bimodal. In 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it. The dataset covers almost 18,000 open-source sessions, mostly Claude Code.'
+    },
+    {
+        setup: 'A 2025 hackathon study found that women used generative AI less than men for coding and prototyping.',
+        question: 'What did that study actually measure?',
+        a: 'Build outcomes',
+        b: 'Code quality',
+        c: 'Self-reported use',
+        e: 'Prize results',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Self-Reported Use'],
+        explanation: 'Generative AI has not evened out who does the technical building. Women reported less use than men for coding, prototyping and API integration. The data is self-reported use, not build outcomes.'
+    },
+    {
+        setup: 'In a 2025 task study, developers with visual impairments used an AI coding assistant.',
+        question: 'Besides conveying intent, what did they struggle with?',
+        a: 'Learning shortcuts',
+        b: 'Buying licenses',
+        c: 'Interpreting output',
+        e: 'Finding tutorials',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Interpreting Output'],
+        explanation: 'Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers. They struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations.'
+    },
+    {
+        setup: 'A startup in 2025 plans to launch a website built from scratch by the leading agent, untested.',
+        question: 'What did 2025 benchmarks show such sites do?',
+        a: 'Pass every test',
+        b: 'Pass most tests',
+        c: 'Fail most tests',
+        e: 'Never compile',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Launch Plan'],
+        explanation: 'Building a working website from scratch failed most functional tests for the leading 2025 pairings. The best agent and model passed under a third of test cases, and Claude 3.7 Sonnet solved about a quarter of sequential tasks first time.'
+    },
+    {
+        setup: 'A team must generate its backend in Django, a convention-heavy framework, instead of minimal Flask.',
+        question: 'What does the evidence predict for the generated backend?',
+        a: 'Fewer failures',
+        b: 'Identical results',
+        c: 'More failures',
+        e: 'Zero failures',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Framework Conventions'],
+        explanation: 'Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones. A 2026 study in eight frameworks and BaxBench in 2025 both point the same way.'
+    },
+    {
+        setup: 'In 2024, GPT-4o turned screenshots of web pages into code, and some elements ended up misplaced.',
+        question: 'What else did it do to page elements?',
+        a: 'Animated them',
+        b: 'Encrypted them',
+        c: 'Omitted them',
+        e: 'Translated them',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Element Errors'],
+        explanation: 'Turning a screenshot or mockup into a web page fails mostly on the visual elements themselves. Models omit, distort and misplace elements, and they generate interactive behavior worse than the static page.'
+    },
+    {
+        setup: 'RepoZero, a 2026 whole-repository benchmark, named one direction as critical for generated apps.',
+        question: 'Which direction did RepoZero name?',
+        a: 'Larger context windows',
+        b: 'Faster token output',
+        c: 'Self-verification through tests',
+        e: 'Longer prompts',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Self-Verification'],
+        explanation: 'Self-testing during generation predicts whether a generated application works, with a strong correlation of about 0.72 across 16 frontier models. RepoZero independently names self-verification through generated tests as the critical direction.'
+    },
+    {
+        setup: 'In 2026, ProjDevBench found agent-built projects failing on system design and resource management.',
+        question: 'Which third area also failed?',
+        a: 'Basic functionality',
+        b: 'Starter features',
+        c: 'Data layer',
+        e: 'Core happy paths',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Data Layer'],
+        explanation: 'Generated projects pass basic functionality and fail on system design, the data layer and resource management. A 2026 backend study also named data-layer defects the leading root cause.'
+    },
+    {
+        setup: 'A 2025 study of 32 CS1 students measured how well they understood LLM-generated code.',
+        question: 'Which kind of code does that finding cover?',
+        a: 'Own AI-assisted code',
+        b: 'Textbook examples',
+        c: 'Code others generated',
+        e: 'Exam solutions',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Code Ownership'],
+        explanation: 'Beginning programmers understood what LLM-generated code does in only about a third of task instances, with automation bias among the causes. The finding covers code the student did not write, not their own AI-assisted code.'
+    },
+    {
+        setup: 'A 2026 analysis checked 300 user interfaces generated by three commercial models for semantic accessibility violations.',
+        question: 'About how many violations did it find?',
+        a: 'Under 10',
+        b: 'About 50',
+        c: 'Over 500',
+        e: 'Over 50,000',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Violation Count'],
+        explanation: 'A generated interface can pass automated accessibility checks and still fail screen reader users. The 300 UIs held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see.'
+    },
+    {
+        setup: 'In 2026, VISTA scored 14 coding systems on generated web apps and on generated mobile apps.',
+        question: 'On which platform was the best joint score lower?',
+        a: 'Web apps',
+        b: 'Both equal',
+        c: 'Mobile apps',
+        e: 'Neither platform',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Platform Gap'],
+        explanation: 'A generated app can look right and still fail in behavior. On VISTA, 13 of 14 systems scored lower on behavior than on visual match, and the best joint score was about 0.55 on web and about 0.38 on mobile.'
+    },
+    {
+        setup: 'Two studies of CS1 students compared expert-style error help with stock LLM explanations, in 2024 and 2025.',
+        question: 'What design did both studies use?',
+        a: 'Field telemetry',
+        b: 'Survey only',
+        c: 'Within-subjects design',
+        e: 'Single case',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Study Design'],
+        explanation: 'Error help shaped like the explanation of an expert speeds novice repair where a stock LLM explanation does not. Both studies were within-subjects, with CS1 students on six debugging tasks each.'
+    },
+    {
+        setup: 'In a 2026 course, more than 900 CS1 students saw their prompts to GPT-4o mini fail.',
+        question: 'Which step did they mostly skip?',
+        a: 'Adding detail',
+        b: 'Restating intent',
+        c: 'Tracing tests',
+        e: 'Rewording requests',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Skipped Step'],
+        explanation: 'When a generated program is wrong, novices add detail to the request instead of starting over or reading the code. Students whose prompts failed clarified their intent instead of tracing the code or the failing tests.'
+    },
+    {
+        setup: 'Researchers read 11,579 Cursor and GitHub Copilot chat sessions, turn by turn, from 2025 to 2026.',
+        question: 'What did the opening turns of a session mostly do?',
+        a: 'Fixed bugs',
+        b: 'Wrote tests',
+        c: 'Framed the task',
+        e: 'Finished the job',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Opening Turns'],
+        explanation: 'Most prompting in a vibe coding session is repair, not new features. In IDE chat sessions the opening turns framed the task, and modification and debugging then persisted across consecutive turns.'
+    },
+    {
+        setup: 'A 2026 review mapped where vibe coding evidence is strong and where it is thin.',
+        question: 'What evidence stays limited for production use?',
+        a: 'Prototype speed',
+        b: 'Interface polish',
+        c: 'Long-term maintainability',
+        e: 'Demo quality',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Limited Evidence'],
+        explanation: 'The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use. Maintainability evidence remains limited. The review describes where evidence exists, not a failure rate.'
+    },
+    {
+        setup: 'Product teams use vibe coding for early prototypes and rarely for production, per 2025 and 2026 research.',
+        question: 'How was that product team evidence gathered?',
+        a: 'Telemetry logs',
+        b: 'Benchmark runs',
+        c: 'Interviews, surveys',
+        e: 'Controlled trials',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Team Evidence'],
+        explanation: 'Product teams use vibe coding for early front-end prototypes and rarely for production, and integration is the main bottleneck after the MVP. The evidence is interviews with 22 product team members and a survey of 85 users.'
+    },
+    {
+        setup: 'In 2026, one paper ran four studies of Android screens generated by ChatGPT, Sabiá and GitHub Copilot.',
+        question: 'How many mobile UI types did the studies cover?',
+        a: 'One type',
+        b: 'Two types',
+        c: 'Seven types',
+        e: 'Ten types',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Screen Types'],
+        explanation: 'Generated native Android screens carry accessibility faults too, and the layout toolkit matters. One 2026 paper with four studies covered seven mobile UI types and found 702 issues.'
+    },
 ];
 exports.default = seniorQuestions;

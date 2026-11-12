@@ -725,5 +725,203 @@ const staffQuestions = [
         tags: ['Prototype to Production', 'Study Setting'],
         explanation: 'Non-technical users can build high-fidelity throw-away prototypes, but deployment and long-term maintenance stay dependent on technical expertise. The evidence covers cloud development environments of 2025 to 2026.'
     },
+    {
+        setup: 'A 2026 survey found that non-coders, novices and professionals rate their vibe-coded software similarly.',
+        question: 'Which group can best debug and verify that software?',
+        a: 'Non-coding builders',
+        b: 'Complete novices',
+        c: 'Experienced developers',
+        e: 'Each group alike',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Debugging Capacity'],
+        explanation: 'Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly. Their capacity to evaluate, debug and verify it differs with experience, so similar ratings do not mean similar checking.'
+    },
+    {
+        setup: 'A founder with no programming background plans to vibe code an app and fix every bug by prompting.',
+        question: 'What did a 2025 case study find debugging demanded?',
+        a: 'Prompting alone',
+        b: 'Upgrading models',
+        c: 'Programming concepts',
+        e: 'Waiting longer',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Debugging Foundation'],
+        explanation: 'Programming knowledge still predicts vibe coding success. In a preregistered 2026 study, CS achievement predicted performance, and a 2025 case study found that debugging demanded a foundation in programming concepts.'
+    },
+    {
+        setup: 'In 2024, 67 people who could not program tried to get a code model to build what they wanted.',
+        question: 'What kind of study was it?',
+        a: 'Field survey',
+        b: 'Benchmark run',
+        c: 'Controlled study',
+        e: 'Log analysis',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Study Method'],
+        explanation: 'People who cannot program hit a communication barrier when they prompt a code model. They lack the shared vocabulary and technical understanding to state what they want. The evidence is a 2024 controlled study and a 2024 low-code user study.'
+    },
+    {
+        setup: 'An instructor cites beginners who struggled to write working prompts as evidence about all non-programmers.',
+        question: 'Who were the participants in that evidence?',
+        a: 'Non-programmers',
+        b: 'Professional engineers',
+        c: 'Programming students',
+        e: 'Hiring managers',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Participant Group'],
+        explanation: 'Beginners cannot reliably describe in words a program that they could write. The participants were programming students, not non-programmers, whose vocabulary barrier is a separate finding.'
+    },
+    {
+        setup: 'In a 2026 study of 100 students, CS achievement and writing skill both predicted vibe coding performance.',
+        question: 'How much unique variance did CS add, relative to writing?',
+        a: 'Roughly equal',
+        b: 'Roughly half',
+        c: 'Roughly twice',
+        e: 'Roughly tenfold',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Variance Ratio'],
+        explanation: 'Of the two skills that predict vibe coding performance, programming knowledge outweighs writing. CS achievement correlated more strongly than writing skill and added about twice the unique variance.'
+    },
+    {
+        setup: 'A colleague says it is settled that extending a stable reference codebase beats building from zero.',
+        question: 'How much independent evidence backs that finding?',
+        a: 'Many replications',
+        b: 'Field telemetry',
+        c: 'Single benchmark',
+        e: 'Large surveys',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'Single Benchmark'],
+        explanation: 'Extending a stable reference codebase is easier for a model than building the same application from zero. The finding comes from one 2026 benchmark, ViBench, the same study that found errors compounding in Vibe-on-Vibe.'
+    },
+    {
+        setup: 'FeatBench in 2025 checked agent-built features in real repositories with pass-to-pass tests.',
+        question: 'What did those pass-to-pass tests guard against?',
+        a: 'Slow builds',
+        b: 'Style drift',
+        c: 'Behavior regressions',
+        e: 'Prompt leaks',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'Regression Guard'],
+        explanation: 'Implementing a feature in an existing repository from a pure natural-language request is hard, with the best pairing at about 30 percent. Pass-to-pass tests checked that existing behavior still worked, guarding against regressions.'
+    },
+    {
+        setup: 'In 2024, Design2Code judges asked whether pages GPT-4V generated from screenshots could replace the originals.',
+        question: 'How often did they judge the pages fit?',
+        a: 'About 95 percent',
+        b: 'About 20 percent',
+        c: 'About 50 percent',
+        e: 'About 5 percent',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'Replacement Rate'],
+        explanation: 'Turning a screenshot into a web page fails mostly on the visual elements themselves. On 484 real pages, judges found GPT-4V pages fit to replace the original in about half of cases.'
+    },
+    {
+        setup: 'Evidence that novices hand an AI assistant the whole task comes from a 2024 CS1 study and one more.',
+        question: 'What kind of study was the second?',
+        a: 'Industry survey',
+        b: 'Benchmark run',
+        c: 'Think-aloud study',
+        e: 'Telemetry log',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Second Setting'],
+        explanation: 'Novices given an AI assistant often hand it the whole task and rarely verify what it returns. The evidence is 15 CS1 students with ChatGPT in 2024 and a 2025 think-aloud study of students on Replit.'
+    },
+    {
+        setup: 'A 2025 survey asked 527 research coders how they check the code that AI writes for them.',
+        question: 'What was their most common check?',
+        a: 'Peer review',
+        b: 'Writing tests',
+        c: 'Running it',
+        e: 'Formal proofs',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Main Check'],
+        explanation: 'People who code with AI mostly check its output by running it. Automated tests and review by another person are rare, and confidence in the check tracks confidence in the tool and in oneself.'
+    },
+    {
+        setup: 'A vendor plans to sell step formatting as the fix for business users who check AI data analysis.',
+        question: 'How much did step formatting help business users?',
+        a: 'Fully solved',
+        b: 'Made worse',
+        c: 'Only partly',
+        e: 'Zero effect',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Business Users'],
+        explanation: 'Breaking AI-generated data analysis into visible steps helps people check it. A 2025 survey found that step formatting helped business users only partly, and the stronger results come from research prototypes.'
+    },
+    {
+        setup: 'Evidence says fixing a vibe-coded app by prompting alone is a roll of the dice.',
+        question: 'Which kind of evidence supports that finding?',
+        a: 'Large controlled trials',
+        b: 'Production telemetry',
+        c: 'Qualitative session studies',
+        e: 'Benchmark leaderboards',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Evidence Type'],
+        explanation: 'Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts. The evidence is a grounded-theory study, a framework analysis of 8 hours of sessions and a case study, all from 2025.'
+    },
+    {
+        setup: 'Students who asked an LLM to fix errors more often ended a frontend build with runnable code.',
+        question: 'How much evidence backs that link?',
+        a: 'Many replications',
+        b: 'Pooled meta-analyses',
+        c: 'Single study',
+        e: 'Industry telemetry',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Single Study'],
+        explanation: 'Students building a frontend through an LLM alone were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge. One 2025 study is the whole evidence.'
+    },
+    {
+        setup: 'Students edited code for runnable bugs and refined prompts for prompt-caused bugs in a 2026 study.',
+        question: 'In what setting was this found?',
+        a: 'Industry hackathon',
+        b: 'Open-source projects',
+        c: 'Prompt-centered course',
+        e: 'Bootcamp interviews',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Course Setting'],
+        explanation: 'Learners who meet a runnable bug in generated code tend to edit the code directly, while a prompt-caused bug leads them to refine the prompt. The evidence is 2,636 sessions from 917 introductory students in a prompt-centered course with injected bugs.'
+    },
+    {
+        setup: 'A tutor sees a student keep pasting the same wrong ChatGPT code back with a request to fix it.',
+        question: 'Which step is the student skipping?',
+        a: 'Prompting again',
+        b: 'Pasting the code',
+        c: 'Diagnosing the fault',
+        e: 'Asking for fixes',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Missing Diagnosis'],
+        explanation: 'Novices given a task that the AI cannot solve outright fall into a loop of submitting the wrong code and asking the AI to fix it. They do this instead of diagnosing the fault themselves.'
+    },
+    {
+        setup: 'A 2025 study watched twelve novices build sites with Wix ADI, an AI full-site generator.',
+        question: 'Which method did the study use to follow them?',
+        a: 'Brain scans',
+        b: 'Code audits',
+        c: 'Eye tracking',
+        e: 'Sales data',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Eye Tracking'],
+        explanation: 'Novices in an AI full-site generator finish onboarding but fail more as the work moves to customization. The study followed twelve novices with eye tracking, and a 2026 study found non-technical users blocked past prototyping.'
+    },
+    {
+        setup: 'A team plans to let an LLM write its Kubernetes configuration and ship it without a trial deployment.',
+        question: 'What does the 2025 and 2026 evidence favor?',
+        a: 'Direct production push',
+        b: 'Template reuse only',
+        c: 'Trial deployment first',
+        e: 'Larger cluster size',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Trial Deploy'],
+        explanation: 'Deployment configuration is a weak step in going live. LLM templates were deployable on the first attempt only about a quarter of the time, and service readiness was the largest failure stage in later deployment tasks.'
+    },
+    {
+        setup: 'Two studies found that untrained developers rarely ask GitHub Copilot for accessible code.',
+        question: 'How independent is the evidence behind that finding?',
+        a: 'Many independent labs',
+        b: 'Industry-wide audit',
+        c: 'Single research group',
+        e: 'Vendor white paper',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Research Group'],
+        explanation: 'Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps it suggests. Both studies come from one research group, with GitHub Copilot.'
+    },
 ];
 exports.default = staffQuestions;

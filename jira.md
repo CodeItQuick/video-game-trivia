@@ -22985,8 +22985,57 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-472 · Grow the Vibe Coding bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-471
+
+**Shipped:** 2026-11-12. **72 questions appended, 18 a tier, taking the bank
+from 256 to 328.** The floor is ratcheted from 51 to 64. Domain 643 and
+server 331 passing, the domain build is clean and the domain linter reports 0
+errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 17 | 17 | 17 | 17 | 68 |
+| Whole-App Generation | 17 | 17 | 17 | 17 | 68 |
+| Checking Unread Code | 16 | 16 | 16 | 16 | 64 |
+| Iteration & Repair | 16 | 16 | 16 | 16 | 64 |
+| Prototype to Production | 16 | 16 | 16 | 16 | 64 |
+
+**Zero empty cells of 20, floor 64, tier spread 1.00x.** Each cell took about
+half of its remaining gap to 20. Round 5 needs 3 a cell in Builders and
+Whole-App, and 4 a cell in the three 16-claim lines. Each of the 17 Builders
+claims keys a fourth question. In Whole-App, `-16`, `-17`, `-41`, `-42` and
+`-96` each key two more, and `-14`, `-18`, `-37`, `-65`, `-97` and `-98` key
+a fourth. In the three 16-claim lines, every claim at three keys a fourth, and
+the nine claims already at four take nothing. Each new question asks a facet
+that the earlier questions on its claim do not. Of the 84 keyable claims, 8
+key three questions and 76 key four, and none is at the ceiling. The 8 at
+three are all Whole-App claims: `-13`, `-15`, `-43`, `-44`, `-62`, `-63`,
+`-81` and `-99`. **3 new questions record a folklore distractor:** `-05`,
+`-20` and `-34`. On every new question about a numeric finding, `c` was
+checked against the number in its row.
+
+**The scripts ran the round.** The scratch builder flagged 16 drafts before the
+append: 7 `c` options too long or too short, 2 stems over 10 words, 1 option
+over three words, 2 option shape mismatches, 3 `c` openings and 1 more `c`
+length after a fix. All were fixed in the draft. The first gate run after the
+append flagged three pairs that may ask the same thing: mid `#77` and senior
+`#40` on `-49`, junior `#68` and senior `#30` on `-85`, and mid `#73` and
+staff `#2` on `-36`. The tree was reverted. Mid `#77` now sets its scene in
+the workload study, junior `#68` now asks about the reflective cycle of
+high-resilience students, and mid `#73` now asks how low the weakest evaluator
+pair scored. The round was appended again from a clean tree. QUIZ-296 did not
+fire. `level-answers.mjs` was not needed. Length, short form, friction,
+parallelism and stems read 0 on all 328 questions, and no file holds an em or
+en dash. The hand read changed two things before the final append. Junior
+`#69` on `-16` offered "Partial drafts", which the row does not rule out, and
+now offers "Random snippets". The setup and explanation of junior `#68` were
+rewritten for its new facet. Entry diff **72 added, 0 changed, 0 removed**.
+
+QUIZ-652 stays open. This round did not touch senior `#34`.
+
 **Discovered by:** planning E36 on 2026-11-01.
 
 About 72 appended, to about 328. The criteria of QUIZ-468 apply, less the
@@ -26251,7 +26300,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
