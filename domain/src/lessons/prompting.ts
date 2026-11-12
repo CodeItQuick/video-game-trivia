@@ -3121,7 +3121,7 @@ export const emotionTipsThreats: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do you do with emotion, tips and threats? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So what do you do with emotion, tips and threats? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         {
             text: 'Expect positive emotional framing to make answers more accurate and less toxic and also more sycophantic, as in one 2026 study.',
