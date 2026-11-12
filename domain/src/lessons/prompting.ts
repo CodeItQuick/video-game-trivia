@@ -3420,7 +3420,7 @@ export const instructionsFadeOverTurns: Lesson = {
         apply: 'Keeping an instruction in force',
         close: 'Boss fight',
     },
-    idea: 'You set a rule in the first message, or in the system prompt, and the model follows it. Ten turns later, does it still? This lesson looks at five rows on what happens to an instruction as a conversation goes on. The rows measured 14 models including o1-preview in 2024, LLaMA2-chat-70B and GPT-3.5 in 2024, a 2026 benchmark on current assistants, 12 models in 2026, and studies of reminders from 2025 and 2026. Another lesson, in the agentic coding area, looks at how a context-file rule fades inside one agent session.',
+    idea: 'You set a rule in the first message, or in the system prompt, and the model follows it. Ten turns later, does it still? This lesson looks at five findings on what happens to an instruction as a conversation goes on. The research measured 14 models including o1-preview in 2024, LLaMA2-chat-70B and GPT-3.5 in 2024, a 2026 benchmark on current assistants, 12 models in 2026, and studies of reminders from 2025 and 2026. Another lesson, in the agentic coding area, looks at how a context-file rule fades inside one agent session.',
     show: {
         illustrative: false,
         alt: 'On o1-preview in 2024, instruction-following accuracy dropped from 0.877 at the first turn to 0.707 at the third.',
@@ -3435,9 +3435,9 @@ export const instructionsFadeOverTurns: Lesson = {
     why: [
         'Start with a reasoning model. A 2024 benchmark tested 14 models across eight languages over several turns. Instruction-following accuracy fell with each additional turn, even for a reasoning model: o1-preview dropped from 0.877 at the first turn to 0.707 at the third. Non-Latin scripts had higher error rates.',
         'How fast does a system-prompt instruction drift? A 2024 study measured it on LLaMA2-chat-70B and GPT-3.5, in self-chats between two instructed chatbots. A system-prompt instruction drifted within eight rounds of conversation. The authors trace the drift to attention decaying over long exchanges.',
-        'What about several constraints at once? A 2026 benchmark built its constraints from real conversations, and tested current assistants. Constraint-following accuracy fell as a conversation grew: by more than 11 percent for one constraint, and by more than 40 percent for several at once. Constraints added or replaced in the middle of a conversation cost more than 9 percent. The row names no model, so this lesson gives the year of the benchmark.',
+        'What about several constraints at once? A 2026 benchmark built its constraints from real conversations, and tested current assistants. Constraint-following accuracy fell as a conversation grew: by more than 11 percent for one constraint, and by more than 40 percent for several at once. Constraints added or replaced in the middle of a conversation cost more than 9 percent. The finding names no model, so this lesson gives the year of the benchmark.',
         'Do all instructions fade alike? A 2026 study ran 4,416 trials across 12 models from 8 providers. Prohibitions in a system prompt decayed over turns while requirements held. In the reported case, Mistral Large 3, compliance with "never do X" fell from 73 percent at turn 5 to 33 percent at turn 16. Re-injecting the constraints before the decay restored compliance.',
-        'Can a reminder help? A 2025 study on open-weight models found that simple reminders reliably reduced divergence. Two 2025 and 2026 studies kept global instructions in a dedicated prefix, and that improved instruction adherence on 1.7B to 7B models. The row draws one finding from these studies: re-stating persistent instructions during a conversation reduces drift from the user\'s goal.',
+        'Can a reminder help? A 2025 study on open-weight models found that simple reminders reliably reduced divergence. Two 2025 and 2026 studies kept global instructions in a dedicated prefix, and that improved instruction adherence on 1.7B to 7B models. Our review draws one finding from these studies: re-stating persistent instructions during a conversation reduces drift from the user\'s goal.',
     ],
     truthCheck: [
         { statement: 'Instruction-following accuracy held steady across turns for the reasoning model o1-preview.', verdict: 'False' },
@@ -3512,7 +3512,7 @@ export const instructionsFadeOverTurns: Lesson = {
             },
         ],
     },
-    applyIntro: 'So how do you keep an instruction in force? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So how do you keep an instruction in force? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         { text: 'Expect instruction-following accuracy to fall with each additional turn, even for a reasoning model, as o1-preview dropped from 0.877 at the first turn to 0.707 at the third in 2024.', claimId: 'prompting-60', headline: 'Expect accuracy to fall with each turn' },
         { text: 'Expect a system-prompt instruction to drift within eight rounds of conversation, as on LLaMA2-chat-70B and GPT-3.5 in 2024.', claimId: 'prompting-158', headline: 'Expect drift within eight rounds' },
