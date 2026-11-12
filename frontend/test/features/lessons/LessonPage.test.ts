@@ -7,6 +7,7 @@ import { mountAndFlush } from '../../support/mounting';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  localStorage.clear();
 });
 
 const claim = (grade: string) => ({
@@ -323,6 +324,16 @@ describe('LessonPage', () => {
     await wrapper.find('.lesson-not-covered a').trigger('click');
 
     expect(progressPosts().map(([, init]) => init?.body)).toEqual(['{"completed":false}', '{"completed":true}']);
+  });
+
+  // QUIZ-675. LessonList reads the step back from this key.
+  it('stores the step that the learner is on', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+    const wrapper = await mountLesson(2);
+
+    await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
+
+    expect(localStorage.getItem('quiz.lessonStep.tool-selection')).toBe('3');
   });
 
   it('shows the first step for a step past the end', async () => {

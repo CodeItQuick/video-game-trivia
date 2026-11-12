@@ -24,6 +24,25 @@ const LISTING = {
 const mountList = () => mountAndFlush(LessonList, { hostAddress: HOST, area: 'agentic_coding' });
 
 describe('LessonList', () => {
+  // QUIZ-675. LessonPage stores the step under this key as the learner moves.
+  it('opens a started lesson on the step where this browser left it', async () => {
+    localStorage.setItem('quiz.lessonStep.tool-selection', '6');
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'started' }] });
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('.lesson-list-title').attributes('href')).toBe('?lesson=tool-selection&step=6');
+  });
+
+  it('opens a completed lesson on its first step', async () => {
+    localStorage.setItem('quiz.lessonStep.tool-selection', '6');
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }] });
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('.lesson-list-title').attributes('href')).toBe('?lesson=tool-selection');
+  });
+
   it('links each title to its lesson', async () => {
     mockFetchJson(LISTING);
 

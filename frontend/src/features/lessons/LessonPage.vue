@@ -10,7 +10,7 @@ import ShipItGame from './ShipItGame.vue';
 import TruthCheckView from './TruthCheckView.vue';
 import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
-import { lessonSteps } from './lesson-steps';
+import { lessonSteps, rememberStep } from './lesson-steps';
 import type { LessonView } from './lesson-types';
 import { lessonLinkFromLocation } from '../../lesson-link';
 import { playerId } from '../../player-identity';
@@ -93,6 +93,7 @@ const visible = (key: string) => stepKey.value === key;
 // QUIZ-673. A step mounts when first shown and then only hides, so a game keeps its state across Back and Next.
 const seen = reactive(new Set<string>());
 watch(stepKey, key => key && seen.add(key), { immediate: true });
+watch(stepKey, key => key && rememberStep(props.lessonId, stepIndex.value + 1));
 const mounted = (key: string) => seen.has(key);
 // QUIZ-672. Null on a step with no game. While its game is not finished, the game holds the filled button.
 const finishedByStep = reactive<Record<string, boolean>>({});

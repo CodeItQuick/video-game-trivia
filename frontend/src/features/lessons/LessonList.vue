@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, ref } from 'vue';
 import SimpleCard from '../../components/SimpleCard.vue';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
+import { rememberedStep } from './lesson-steps';
 
 const props = defineProps<{
   hostAddress: string;
@@ -70,6 +71,9 @@ const sections = computed(() => {
   return result;
 });
 
+// QUIZ-675. A started lesson opens where this browser left it, and a completed one on step 1.
+const lessonHref = (lesson: Summary) =>
+  lesson.status === 'started' && rememberedStep(lesson.id) > 1 ? `?lesson=${lesson.id}&step=${rememberedStep(lesson.id)}` : `?lesson=${lesson.id}`;
 const questionLabel = (count: number) => (count === 1 ? '1 question' : `${count} questions`);
 const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId}` : '/');
 </script>
@@ -94,7 +98,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
             <li v-for="lesson in section.lessons" :key="lesson.id" class="lesson-card">
               <SimpleCard :show-read-more="false" :show-header="false" class="h-full">
                 <template #content>
-                  <a :href="`?lesson=${lesson.id}`" class="text-sage underline font-semibold lesson-list-title">{{ lesson.title }}</a>
+                  <a :href="lessonHref(lesson)" class="text-sage underline font-semibold lesson-list-title">{{ lesson.title }}</a>
                   <p class="lesson-list-opening mt-2">{{ lesson.opening }}</p>
                   <p class="text-(length:--type-sm) mt-2">
                     <span class="lesson-list-count">{{ questionLabel(lesson.questionCount) }}</span>
