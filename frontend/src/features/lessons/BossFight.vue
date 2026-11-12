@@ -13,7 +13,13 @@ const HEARTS = 3;
 
 const fight = useTemplateRef<HTMLElement>('fight');
 // QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
-const focus = (selector: string) => void nextTick(() => fight.value?.querySelector<HTMLElement>(selector)?.focus());
+// QUIZ-711. A new round mounts after the old one fades out, so the focus moves again when it enters.
+let focusSelector = '';
+const refocus = () => fight.value?.querySelector<HTMLElement>(focusSelector)?.focus();
+const focus = (selector: string) => {
+  focusSelector = selector;
+  void nextTick(refocus);
+};
 
 const index = ref(0);
 const picked = ref<number | null>(null);
