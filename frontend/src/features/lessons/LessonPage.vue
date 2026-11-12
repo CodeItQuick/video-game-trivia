@@ -47,6 +47,7 @@ const load = async () => {
     }
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     lesson.value = await response.json();
+    void loadSeeLessonTitle();
     void recordProgress(stepIndex.value === steps.value.length - 1);
   } catch {
     error.value = 'The lesson did not load. Check your connection, then try again.';
@@ -76,6 +77,29 @@ const recordProgress = async (completed: boolean) => {
 };
 
 onMounted(load);
+
+/**
+ * QUIZ-691. The lesson that the boss fight's note points to, by title. The
+ * lesson API sends only its id, and the list of the area holds the titles.
+ * Without the title the link says "Read that lesson", so a failed read is
+ * not worth a banner.
+ */
+const seeLessonTitle = ref<string | null>(null);
+const loadSeeLessonTitle = async () => {
+  const seeLessonId = lesson.value?.bossFight?.seeLessonId;
+  if (!seeLessonId || seeLessonId === lesson.value?.nextLesson?.id) return;
+  try {
+    const response = await fetch(`${props.hostAddress}/api/lessons?area=${encodeURIComponent(lesson.value!.area)}`);
+    if (!response.ok) return;
+    const listing: { lessons: { id: string; title: string }[] } = await response.json();
+    seeLessonTitle.value = listing.lessons.find(candidate => candidate.id === seeLessonId)?.title ?? null;
+  } catch {
+    // The link keeps its plain text.
+  }
+};
+// The next-lesson button on the last step already opens that lesson.
+const showSeeLesson = computed(() =>
+  Boolean(lesson.value?.bossFight?.seeLessonId) && lesson.value?.bossFight?.seeLessonId !== lesson.value?.nextLesson?.id);
 
 // QUIZ-687. The count is of the quiz questions that cite the lesson's claims, not the length of the lesson.
 const questionLabel = computed(() =>
@@ -215,7 +239,7 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
           <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="finishedByStep.close = $event" />
           <p class="lesson-not-covered text-(length:--type-sm) mt-3">
             {{ lesson.bossFight.notCovered }}
-            <a v-if="lesson.bossFight.seeLessonId" :href="`?lesson=${lesson.bossFight.seeLessonId}`" class="text-sage underline" @click="recordProgress(true)">Read that lesson</a>
+            <a v-if="showSeeLesson" :href="`?lesson=${lesson.bossFight.seeLessonId}`" class="text-sage underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>
           </p>
         </template>
         <p v-else>{{ lesson.close }}</p>

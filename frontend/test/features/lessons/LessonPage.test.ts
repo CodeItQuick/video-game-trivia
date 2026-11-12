@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { flushPromises } from '@vue/test-utils';
 import LessonPage from '../../../src/features/lessons/LessonPage.vue';
 import { HOST } from '../../support/api';
-import { mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
+import { mockFetchByPath, mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 
 afterEach(() => {
@@ -327,6 +327,23 @@ describe('LessonPage', () => {
     await wrapper.find('.boss-next').trigger('click');
 
     expect(progressPosts().map(([, init]) => init?.body)).toEqual(['{"completed":false}', '{"completed":true}']);
+  });
+
+  // QUIZ-691. The list of the area holds the title.
+  it('names the lesson that the not-covered link opens', async () => {
+    mockFetchByPath({ '/api/lessons?area=': { lessons: [{ id: 'agent-memory', title: 'What agent memory keeps' }] } }, BOSS_LESSON);
+
+    const wrapper = await mountLesson(6);
+
+    expect(wrapper.find('.lesson-not-covered a').text()).toBe('Read “What agent memory keeps”');
+  });
+
+  it('shows no not-covered link when it opens the next lesson', async () => {
+    mockFetchJson({ ...BOSS_LESSON, nextLesson: { id: 'agent-memory', title: 'What agent memory keeps' } });
+
+    const wrapper = await mountLesson(6);
+
+    expect(wrapper.findAll('.lesson-not-covered a')).toHaveLength(0);
   });
 
   it('records the lesson as completed when the learner leaves through "Read that lesson"', async () => {
