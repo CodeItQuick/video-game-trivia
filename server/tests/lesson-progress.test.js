@@ -1,8 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
+import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);
-const { InMemoryLessonProgress } = require('../src/lesson-progress');
+const { InMemoryLessonProgress, PostgresLessonProgress, createLessonProgress } = require('../src/lesson-progress');
+
+afterEach(() => vi.unstubAllEnvs());
+
+const progressWithoutADatabase = () =>
+    new PostgresLessonProgress({ connectionString: UNREACHABLE, logger: { error: () => {} } });
 
 /** QUIZ-658. Which lessons a player has completed. */
 describe('InMemoryLessonProgress', () => {
@@ -38,5 +44,39 @@ describe('InMemoryLessonProgress', () => {
 
         expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual({ 'tool-selection': null });
         expect(await store.statusesFor('player-2', ['tool-selection'])).toEqual({ 'tool-selection': 'completed' });
+    });
+});
+
+/** QUIZ-659. The durable store, against a database that is never there. */
+describe('PostgresLessonProgress', () => {
+    it('keeps the lesson working when the completion write fails', async () => {
+        await expect(progressWithoutADatabase().markCompleted('player-1', 'tool-selection')).resolves.toBe(undefined);
+    });
+
+    it('answers nothing completed rather than half the data when a read fails', async () => {
+        const store = progressWithoutADatabase();
+        await store.markCompleted('player-1', 'tool-selection');
+
+        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual({ 'tool-selection': null });
+    });
+
+    it('asks nothing when the caller asks about no lessons', async () => {
+        expect(await progressWithoutADatabase().statusesFor('player-1', [])).toEqual({});
+    });
+});
+
+describe('createLessonProgress', () => {
+    it('says out loud that progress is in memory when there is no database', () => {
+        vi.stubEnv('DATABASE_URL', '');
+        const logger = { warn: vi.fn() };
+
+        expect(createLessonProgress({ logger })).toBeInstanceOf(InMemoryLessonProgress);
+        expect(logger.warn).toHaveBeenCalledWith('[lessons] DATABASE_URL is not set, so lesson progress is in memory and is lost at restart');
+    });
+
+    it('uses Postgres when DATABASE_URL names a database', () => {
+        vi.stubEnv('DATABASE_URL', UNREACHABLE);
+
+        expect(createLessonProgress({ logger: { warn: vi.fn() } })).toBeInstanceOf(PostgresLessonProgress);
     });
 });
