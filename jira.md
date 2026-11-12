@@ -27312,23 +27312,28 @@ Not filed: logical CSS properties (`ps-` in place of `pl-`), because the app has
 no right-to-left language. Also not filed: `antialiased` on the root, because
 its only effect is on macOS, and no pass measured that.
 
-**Lanes.** The tickets run in six lanes. A lane owns its files, so two lanes
-can run at the same time in their own worktrees. Inside a lane, the tickets
-run one at a time.
+**Waves.** E48 and E49 run together in three waves. In a wave, each session
+runs in its own worktree and owns its files. Inside a session, the tickets run
+one at a time, in the order given. The full plan, with the files that each
+session owns and the steps at the end of a wave, is in
+`docs/notes/2026-11-12-e48-e49-wave-plan.md`.
 
-| Lane | Tickets | Files | Start |
-|---|---|---|---|
-| Foundation (E49) | QUIZ-714, QUIZ-715, QUIZ-719, QUIZ-721, QUIZ-722 | `style.css`, `AppButton.vue` | Now |
-| A. Lesson flow | QUIZ-672 to QUIZ-679, QUIZ-681 to QUIZ-683, QUIZ-685, QUIZ-687, QUIZ-691, QUIZ-705, QUIZ-706, QUIZ-709 | `LessonPage.vue`, `LessonList.vue`, `lesson-steps.ts` | Now |
-| B. Game behavior | QUIZ-684, QUIZ-686, QUIZ-688, QUIZ-695, QUIZ-701 to QUIZ-704 | The game components | Now |
-| C. Lesson copy | QUIZ-680, QUIZ-689, QUIZ-690 | `domain/src/lessons` | Now |
-| D. Lesson visuals | QUIZ-692 to QUIZ-694, QUIZ-697 to QUIZ-700, QUIZ-707, QUIZ-708, QUIZ-710 to QUIZ-713 | The game components, `style.css` | After the Foundation lane and lane B |
-| E. Palette and E49 | QUIZ-717, then QUIZ-716, QUIZ-718, QUIZ-696, QUIZ-720 | The quiz panels, `Navbar.vue`, the palette | Now |
+| Wave | Session | Tickets, in order |
+|---|---|---|
+| 1 | Foundation | QUIZ-722, QUIZ-715, QUIZ-714, QUIZ-719 |
+| 1 | Ratchet | QUIZ-721 |
+| 1 | Games | QUIZ-672, QUIZ-673, QUIZ-701, QUIZ-703, QUIZ-704, QUIZ-702, QUIZ-695, QUIZ-684, QUIZ-686, QUIZ-688, QUIZ-690 |
+| 1 | Lesson copy | QUIZ-680, QUIZ-689 |
+| 1 | Quiz panels | QUIZ-717, QUIZ-718 |
+| 1 | Navigation | QUIZ-696 |
+| 2 | Lesson flow | QUIZ-674 to QUIZ-679, QUIZ-681 to QUIZ-683, QUIZ-685, QUIZ-687, QUIZ-691, QUIZ-705, QUIZ-706, QUIZ-709, then QUIZ-694, QUIZ-693, QUIZ-692 |
+| 2 | Lesson visuals | QUIZ-697 to QUIZ-700, QUIZ-707, QUIZ-708, QUIZ-712, QUIZ-710, QUIZ-711, QUIZ-713 |
+| 2 | Tier colors | QUIZ-716 |
+| 3 | Palette sweep | QUIZ-720 |
 
-Lane D waits for lane B because both lanes change the game components. A lane D
-ticket that uses a token names its Foundation ticket in **Depends on**.
-QUIZ-721 runs early in the Foundation lane, so that no lane adds a hard-coded
-value. Its baseline then falls as each lane lands.
+A ticket that uses a token names its Foundation ticket in **Depends on**.
+QUIZ-721 runs in wave 1, so that no session adds a hard-coded value. Its
+baseline then falls as each wave lands.
 
 ### QUIZ-672 · Keep the learner in a game until the game ends
 **Type:** Bug | **Priority:** P2
