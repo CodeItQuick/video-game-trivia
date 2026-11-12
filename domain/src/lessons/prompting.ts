@@ -3641,7 +3641,7 @@ export const agentDriftLongRuns: Lesson = {
         apply: 'Planning for a long run',
         close: 'Boss fight',
     },
-    idea: 'An agent gets through the first few steps of a task without a slip. Then step nine goes sideways, step ten follows it, and by step sixteen the run is somewhere you never sent it. Does a long run only add more chances to fail, or does something else go on as it grows? This lesson looks at five rows on how agents hold up over long runs, from a 2026 study of nine models, traces of 2025 state-of-the-art models, 22 frontier models in 2026 and a 2026 synthesis. Another lesson, in the agentic coding area, looks at how to recover a run that drifted.',
+    idea: 'An agent gets through the first few steps of a task without a slip. Then step nine goes sideways, step ten follows it, and by step sixteen the run is somewhere you never sent it. Does a long run only add more chances to fail, or does something else go on as it grows? This lesson looks at five findings on how agents hold up over long runs, from a 2026 study of nine models, traces of 2025 state-of-the-art models, 22 frontier models in 2026 and a 2026 synthesis. Another lesson, in the agentic coding area, looks at how to recover a run that drifted.',
     show: {
         illustrative: false,
         alt: 'In tau-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models, each additional deviation in an environment-mutating step cut the odds of success by up to 92 percent on Airline and 96 percent on Retail. Deviations in read-only steps had little effect.',
@@ -3665,7 +3665,7 @@ export const agentDriftLongRuns: Lesson = {
     },
     why: [
         'Start with the count of steps. A 2026 study ran nine models from 1.2B to 671B parameters, including three deployed proprietary systems, over 10,664 trajectories. Agent task success decayed geometrically with the number of dependent steps. On a tool-use loop, every model tested fell from near-perfect success to near zero within sixteen steps. Per-step reliability rose with scale, but it saturated well below 1.',
-        'Does a smaller context window help? The same 2026 study bounded the context window of an agent. That steepened the long-horizon decay instead of easing it. The row gives the reason: the decay follows step count rather than context length.',
+        'Does a smaller context window help? The same 2026 study bounded the context window of an agent. That steepened the long-horizon decay instead of easing it. The finding gives the reason: the decay follows step count rather than context length.',
         'Which steps matter most? In τ-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models, agent failures concentrated in environment-mutating steps. Each additional deviation in a mutating action cut the odds of success by up to 92 percent on Airline and 96 percent on Retail. Deviations in read-only steps had little effect.',
         'Does one wrong turn lead to another? In 2026, 22 frontier models were run on 108 tool-use tasks, three runs each. Agent drift was self-reinforcing: each tool call off the usual solution path raised the probability that the next call was also off the path by 22.7 percentage points. The gap only opened after the first half of the trajectory.',
         'And the wider picture? A 2026 synthesis of 27 benchmark, taxonomy and audit papers from 2023 to 2026 found that agent failures compound nonlinearly with task length. Strong sub-task performance does not reliably become end-to-end success. Added scaffolding does not consistently improve reliability.',
@@ -3689,7 +3689,7 @@ export const agentDriftLongRuns: Lesson = {
     myth: {
         claimId: 'prompting-70',
         heading: 'The myth of the reliable step',
-        text: 'The belief goes like this: an agent that succeeds at each step of a task will succeed at the whole task. The ledger searched for this belief and found it contradicted. Per-step reliability below 1 compounds across steps. Sub-task success does not translate into end-to-end success.',
+        text: 'The belief goes like this: an agent that succeeds at each step of a task will succeed at the whole task. We searched the research for this belief and found it contradicted. Per-step reliability below 1 compounds across steps. Sub-task success does not translate into end-to-end success.',
     },
     gapGuesser: {
         heading: 'Gap guesser',
@@ -3732,7 +3732,7 @@ export const agentDriftLongRuns: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do you plan for when an agent faces a long run? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So what do you plan for when an agent faces a long run? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         { text: 'Expect agent task success to decay geometrically with the number of dependent steps, as every model tested fell from near-perfect success to near zero within sixteen steps on a tool-use loop in a 2026 study.', claimId: 'prompting-64', headline: 'Expect success to decay with each dependent step' },
         { text: 'Expect a bounded context window to steepen long-horizon decay instead of easing it, as in that 2026 study of nine models.', claimId: 'prompting-65', headline: 'Expect a bounded context to steepen decay' },
