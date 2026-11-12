@@ -185,6 +185,12 @@ const togglePick = (tag: string) => {
   }
 }
 
+/* The AppButton ring, so a keyboard user sees which chip is next. */
+.topic-chip:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
 .topic-chip--picked {
   background-color: var(--color-sage);
   border-color: var(--color-sage);
