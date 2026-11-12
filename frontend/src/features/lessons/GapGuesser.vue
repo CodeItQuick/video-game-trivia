@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
+import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue';
 import type { GapGuesser } from './lesson-types';
 
 const props = defineProps<{ guesser: GapGuesser }>();
@@ -15,6 +15,9 @@ const nextButton = useTemplateRef<HTMLButtonElement>('nextButton');
 const finalResult = useTemplateRef<HTMLElement>('finalResult');
 // QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
 const focus = (target: () => HTMLElement | null | undefined) => void nextTick(() => target()?.focus());
+
+// QUIZ-702. The slider says its unit and is described by its question.
+const questionId = useId();
 
 const roundIndex = ref(0);
 const round = computed(() => props.guesser.rounds[roundIndex.value]!);
@@ -68,7 +71,7 @@ const next = () => {
     </div>
 
     <template v-if="!finished">
-      <p class="gap-question font-semibold mb-3">{{ round.question }}</p>
+      <p :id="questionId" class="gap-question font-semibold mb-3">{{ round.question }}</p>
       <label class="block mb-3">
         <span class="gap-guess text-3xl font-bold text-primary">{{ guess }}{{ round.unit }}</span>
         <input
@@ -81,6 +84,8 @@ const next = () => {
           :step="step"
           :disabled="locked"
           aria-label="Your guess"
+          :aria-valuetext="`${guess}${round.unit}`"
+          :aria-describedby="questionId"
         >
       </label>
       <button

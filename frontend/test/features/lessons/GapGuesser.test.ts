@@ -55,6 +55,17 @@ describe('GapGuesser', () => {
     expect(wrapper.find('.gap-final').text()).toBe('You scored 100 of 200.');
   });
 
+  // QUIZ-702.
+  it('gives the slider its unit and describes it by its question', async () => {
+    const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });
+    const slider = wrapper.find('.gap-slider');
+
+    await slider.setValue(62);
+
+    expect(slider.attributes('aria-valuetext')).toBe('62 points');
+    expect(wrapper.find(`#${slider.attributes('aria-describedby')}`).text()).toBe('How many points apart?');
+  });
+
   // QUIZ-704.
   it('announces each result from one live region', async () => {
     const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });
