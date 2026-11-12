@@ -32,7 +32,7 @@ describe('GET /api/track', () => {
     it('gives every branch the fields the page draws', async () => {
         const body = JSON.parse((await track()).body);
 
-        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'progress', 'questionerType', 'rating'];
+        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'progress', 'questionerType', 'rating'];
 
         expect(body.branches.map(branch => Object.keys(branch).sort())).toEqual(body.branches.map(() => fields));
     });
@@ -77,5 +77,22 @@ describe('GET /api/track lessonCount', () => {
 
         expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'] })
             .toEqual({ agentic: 26, prompting: 35 });
+    });
+});
+
+describe('GET /api/track lessonsCompleted', () => {
+    const completedOn = async (playerId) => {
+        const { branches } = JSON.parse((await track(`?track=ai-assisted-developer&player_id=${playerId}`)).body);
+        return Object.fromEntries(branches.map(branch => [branch.id, branch.lessonsCompleted]));
+    };
+
+    // QUIZ-662. Counted per branch, and only for the lessons that player completed.
+    it('counts the lessons a player completed on the branch that teaches them', async () => {
+        await app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress?player_id=track-reader-1', payload: { completed: true } });
+        await app.inject({ method: 'POST', url: '/api/lessons/why-agents-fail/progress?player_id=track-reader-1', payload: { completed: false } });
+
+        const counts = await completedOn('track-reader-1');
+
+        expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'] }).toEqual({ agentic: 1, prompting: 0 });
     });
 });

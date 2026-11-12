@@ -71,15 +71,42 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
  */
 export type LessonSummary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null };
 
+/**
+ * The lessons of one area in reading order, each with its group. QUIZ-657: the
+ * list and the next-lesson link both read this, so they cannot disagree.
+ */
+export function readingOrder(
+    lessons: readonly Lesson[], area: string, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
+): { lesson: Lesson; group: string | null }[] {
+    const ofArea = lessons.filter(lesson => lesson.area === area);
+    return groups.length === 0
+        ? ofArea.map(lesson => ({ lesson, group: null }))
+        : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
+}
+
+/**
+ * The lesson after this one in its area's reading order, or null for the last.
+ * QUIZ-657. QUIZ-663: a lesson in `completed` is passed over, and with every
+ * later lesson completed the path goes back to the earliest one that is not.
+ */
+export function nextLessonOf(
+    lessons: readonly Lesson[], lesson: Lesson, groups: readonly LessonGroup[] = lessonGroups[lesson.area] ?? [],
+    completed: ReadonlySet<string> = new Set(),
+): { id: string; title: string } | null {
+    const ordered = readingOrder(lessons, lesson.area, groups).map(placed => placed.lesson);
+    const position = ordered.findIndex(candidate => candidate.id === lesson.id);
+    // A lesson no group lists is off the path, so it leads nowhere.
+    if (position === -1) return null;
+    const unread = (candidate: Lesson) => candidate.id !== lesson.id && !completed.has(candidate.id);
+    const next = ordered.slice(position + 1).find(unread) ?? ordered.slice(0, position).find(unread);
+    return next ? { id: next.id, title: next.title } : null;
+}
+
 /** The lessons of one area, as list rows in group order. Reuses the view's question count. */
 export function lessonSummaries(
     lessons: readonly Lesson[], area: string, citations: Citations, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
 ): LessonSummary[] {
-    const ofArea = lessons.filter(lesson => lesson.area === area);
-    const placed = groups.length === 0
-        ? ofArea.map(lesson => ({ lesson, group: null }))
-        : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
-    return placed.map(({ lesson, group }) => ({
+    return readingOrder(lessons, area, groups).map(({ lesson, group }) => ({
         id: lesson.id,
         title: lesson.title,
         questionCount: buildLessonView(lesson, citations, []).questionCount,

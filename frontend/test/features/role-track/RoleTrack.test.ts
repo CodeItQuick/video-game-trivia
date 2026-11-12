@@ -27,6 +27,7 @@ const branch = (
   dependsOn,
   built: true,
   lessonCount: 0,
+  lessonsCompleted: 0,
   rating: reached,
   progress: { progress: reached.progress, complete: reached.progress >= reached.threshold && reached.threshold > 0 },
 });
@@ -39,6 +40,7 @@ const unbuiltBranch = (id: string, label: string, dependsOn: string[] = []) => (
   dependsOn,
   built: false,
   lessonCount: 0,
+  lessonsCompleted: 0,
   rating: null,
   progress: null,
 });
@@ -77,6 +79,21 @@ describe('RoleTrack lessons link', () => {
 
     expect(wrapper.findAll('.branch__actions > *').map(action => action.attributes('id')))
       .toEqual(['lessons-branch-agentic-coding', 'start-branch-agentic-coding']);
+  });
+
+  // QUIZ-662.
+  it('names how many lessons the player completed beside the link', async () => {
+    mockFetchJson({ ...TRACK, branches: [{ ...branch('prompting', 'Prompting', 'prompting'), lessonCount: 35, lessonsCompleted: 4 }] });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#lessons-branch-prompting').text()).toBe('Lessons · 4 of 35 completed');
+  });
+
+  it('shows the plain link before the player completes a lesson', async () => {
+    mockFetchJson({ ...TRACK, branches: [{ ...branch('prompting', 'Prompting', 'prompting'), lessonCount: 35 }] });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#lessons-branch-prompting').text()).toBe('Lessons');
   });
 
   it('shows no link on a branch without lessons', async () => {
@@ -159,38 +176,25 @@ describe('RoleTrack', () => {
       .toContain('After Concurrency and Databases & SQL');
   });
 
-  it('puts a branch one row below the deepest thing it depends on', async () => {
+  // QUIZ-655. The server sends the branches in the recommended order, and the
+  // page keeps it. Depth rows put five cards first with nothing to choose by.
+  it('lists the branches in one ordered list, in the order the server sends', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    const rows = wrapper.findAll('.track-row').map(row => row.findAll('.branch').map(node => node.attributes('id')));
-
-    expect(rows).toEqual([
-      ['branch-fundamentals'],
-      ['branch-concurrency', 'branch-databases'],
-      ['branch-system-design'],
+    expect(wrapper.findAll('ol.track-list > .branch').map(node => node.attributes('id'))).toEqual([
+      'branch-fundamentals',
+      'branch-concurrency',
+      'branch-databases',
+      'branch-system-design',
     ]);
   });
 
-  it('puts at most two branches in a row', async () => {
-    mockFetchJson({
-      ...TRACK,
-      branches: [
-        branch('fundamentals', 'Fundamentals', 'developer'),
-        branch('concurrency', 'Concurrency', 'concurrency', ['fundamentals']),
-        branch('apis', 'APIs', 'apis', ['fundamentals']),
-        branch('devops', 'DevOps', 'devops', ['fundamentals']),
-      ],
-    });
+  it('says the order is a recommendation', async () => {
+    mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    const rows = wrapper.findAll('.track-row').map(row => row.findAll('.branch').map(node => node.attributes('id')));
-
-    expect(rows).toEqual([
-      ['branch-fundamentals'],
-      ['branch-concurrency', 'branch-apis'],
-      ['branch-devops'],
-    ]);
+    expect(wrapper.find('.track-subtitle').text()).toBe('Every branch of the role, in a recommended order.');
   });
 
   it('shows the rung a player reached on a branch they have sat', async () => {
@@ -370,6 +374,55 @@ describe('RoleTrack', () => {
 });
 
 // ---------------------------------------------------------------------------
+// The next step — QUIZ-656
+// ---------------------------------------------------------------------------
+
+describe('RoleTrack – the next step', () => {
+  const STAFF = rating(4, 'Staff', 2400);
+  const nextSteps = (wrapper: Awaited<ReturnType<typeof mountTrack>>) =>
+    wrapper.findAll('.branch--next').map(node => node.attributes('id'));
+
+  it('marks no next step before the player has a rung, so the role test keeps the accent', async () => {
+    mockFetchJson({ ...TRACK, branches: [branch('fundamentals', 'Fundamentals', 'developer')] });
+    const wrapper = await mountTrack();
+
+    expect(nextSteps(wrapper)).toEqual([]);
+    expect(wrapper.find('#start-role-test').classes()).not.toContain('track-test__start--secondary');
+  });
+
+  it('marks the first built branch not complete, in words, once the player has a rung', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(nextSteps(wrapper)).toEqual(['branch-fundamentals']);
+    expect(wrapper.find('#branch-fundamentals .chip--next').text()).toBe('Next step');
+    expect(wrapper.find('#start-role-test').classes()).toContain('track-test__start--secondary');
+  });
+
+  it('passes over a complete branch and a branch with no bank', async () => {
+    mockFetchJson({
+      ...TRACK,
+      branches: [
+        branch('concurrency', 'Concurrency', 'concurrency', [], STAFF),
+        unbuiltBranch('databases', 'Databases & SQL'),
+        branch('system-design', 'System Design', 'system-design'),
+      ],
+    });
+    const wrapper = await mountTrack();
+
+    expect(nextSteps(wrapper)).toEqual(['branch-system-design']);
+  });
+
+  it('marks no next step when every branch is complete', async () => {
+    mockFetchJson({ ...TRACK, branches: [branch('concurrency', 'Concurrency', 'concurrency', [], STAFF)] });
+    const wrapper = await mountTrack();
+
+    expect(nextSteps(wrapper)).toEqual([]);
+    expect(wrapper.text()).not.toContain('Next step');
+  });
+});
+
+// ---------------------------------------------------------------------------
 // The whole-role test — QUIZ-132
 // ---------------------------------------------------------------------------
 
@@ -439,25 +492,67 @@ describe('RoleTrack – the 10-question role test', () => {
       { gameInstanceMade: true, sessionId: 'sitting-10' },
     );
 
+    /** QUIZ-654. Opens the picker on a branch, which is when its topics load. */
+    const openTopics = async (wrapper: Awaited<ReturnType<typeof mountTrack>>, id: string) => {
+      await wrapper.find(`#topics-toggle-branch-${id}`).trigger('click');
+      await flushPromises();
+    };
+
     it('offers one on a branch whose bank has categories', async () => {
       withTopics();
       const wrapper = await mountTrack();
 
-      expect(wrapper.find(`#topics-branch-${CONVERTED}`).exists()).toBe(true);
+      expect(wrapper.find(`#topics-toggle-branch-${CONVERTED}`).text()).toBe('Pick topics');
+    });
+
+    // QUIZ-654. About sixty open chips beside one primary action.
+    it('keeps every topic list closed, and unloaded, when the page loads', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find(`#topics-branch-${CONVERTED}`).exists()).toBe(false);
+      expect(wrapper.find(`#topics-toggle-branch-${CONVERTED}`).attributes('aria-expanded')).toBe('false');
+      expect(vi.mocked(fetch).mock.calls.map(([url]) => String(url)).filter(url => url.includes('/api/tags'))).toEqual([]);
+    });
+
+    it('opens the topic list the toggle controls', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      await openTopics(wrapper, CONVERTED);
+
+      const toggle = wrapper.find(`#topics-toggle-branch-${CONVERTED}`);
+      expect(toggle.attributes('aria-expanded')).toBe('true');
+      expect(toggle.attributes('aria-controls')).toBe(`topics-branch-${CONVERTED}`);
+      expect(toggle.text()).toBe('Hide topics');
+      expect(wrapper.find(`#topics-branch-${CONVERTED}`).text()).toContain('Flakiness & Reliability');
+    });
+
+    it('names the count of picks on a closed list, and keeps them', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      await openTopics(wrapper, CONVERTED);
+      await wrapper.find(`#topic-branch-${CONVERTED}-flakiness-reliability`).trigger('click');
+      await openTopics(wrapper, CONVERTED);
+
+      expect(wrapper.find(`#topics-toggle-branch-${CONVERTED}`).text()).toBe('Topics: 1 picked');
+      await openTopics(wrapper, CONVERTED);
+      expect(wrapper.find(`#topic-branch-${CONVERTED}-flakiness-reliability`).classes()).toContain('topic-chip--picked');
     });
 
     it('offers none on a branch with no bank', async () => {
       withTopics();
       const wrapper = await mountTrack();
 
-      expect(wrapper.find('#topics-branch-databases').exists()).toBe(false);
+      expect(wrapper.find('#topics-toggle-branch-databases').exists()).toBe(false);
     });
 
     it('offers none on a bank with no categories yet', async () => {
       withTopics();
       const wrapper = await mountTrack();
 
-      expect(wrapper.find('#topics-branch-concurrency').exists()).toBe(false);
+      expect(wrapper.find('#topics-toggle-branch-concurrency').exists()).toBe(false);
       expect(wrapper.find('#start-branch-concurrency').exists()).toBe(true);
     });
 
@@ -465,8 +560,9 @@ describe('RoleTrack – the 10-question role test', () => {
       withTopics();
       const wrapper = await mountTrack();
 
-      await flushPromises();
+      await openTopics(wrapper, CONVERTED);
       await wrapper.find(`#topic-branch-${CONVERTED}-flakiness-reliability`).trigger('click');
+      await openTopics(wrapper, CONVERTED);
       await wrapper.find(`#start-branch-${CONVERTED}`).trigger('click');
       await flushPromises();
 
@@ -485,6 +581,7 @@ describe('RoleTrack – the 10-question role test', () => {
         {},
       );
       const wrapper = await mountTrack();
+      await openTopics(wrapper, CONVERTED);
 
       expect(wrapper.find(`#topics-branch-${CONVERTED} p[aria-hidden="true"]`).text())
         .toBe('Struck-out topics have fewer than 10 questions left for you.');
@@ -494,25 +591,10 @@ describe('RoleTrack – the 10-question role test', () => {
     it('shows no struck-out reason when every topic can fill a sitting', async () => {
       withTopics();
       const wrapper = await mountTrack();
+      await openTopics(wrapper, CONVERTED);
 
+      expect(wrapper.find(`#topics-branch-${CONVERTED}`).exists()).toBe(true);
       expect(wrapper.find(`#topics-branch-${CONVERTED} p[aria-hidden="true"]`).exists()).toBe(false);
-    });
-
-    it('puts the topics of the left card in a pair on its left', async () => {
-      withTopics();
-      const wrapper = await mountTrack();
-
-      expect(wrapper.find(`#branch-${CONVERTED}`).classes()).toContain('branch--topics-left');
-    });
-
-    it('keeps the topics of a card alone in its row on the right', async () => {
-      mockFetchByPath(
-        { '/api/track': { ...TRACK, branches: [branch(CONVERTED, 'Software Testing', CONVERTED)] }, '/api/tags': { tags: [] } },
-        {},
-      );
-      const wrapper = await mountTrack();
-
-      expect(wrapper.find(`#branch-${CONVERTED}`).classes()).not.toContain('branch--topics-left');
     });
 
     it('sends the whole-role test no tags and offers it no picker', async () => {

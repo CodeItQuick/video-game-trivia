@@ -26821,6 +26821,337 @@ It may share a cause with QUIZ-592.
 
 ---
 
+## E45 — Track Page Order
+
+**E45 is complete, 2026-11-12.** Each branch card closes its topics behind a toggle, the AI-Assisted Developer branches sit in a recommended order, and the first unfinished branch says "Next step". A browser check and the role-track, accessibility and journey e2e specs passed on both tracks. QUIZ-657 then led each lesson to the next one in its reading order.
+
+Filed on 2026-11-12. A Sleak review of the AI-Assisted Developer track page
+found two problems. First, every branch card shows its topic picker open, so
+the page shows about 60 topic chips next to 12 start buttons. Second, the page
+gives no order. The subtitle says "in the order they build on each other", but
+the cards sit in depth rows, and a row does not say which card comes first.
+QUIZ-654 hides the topics. QUIZ-655 arranges the branches in a recommended
+order. QUIZ-656 marks the next step. Each ticket ships and plays alone.
+
+`RoleTrack.vue` draws every track, so each change also reaches the Backend
+Developer page. The tickets accept that.
+
+### QUIZ-654 · Hide each branch's topics until the player asks for them
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `359ede85`. `TopicPicker.vue` opens from a "Pick topics" button with `aria-expanded` and `aria-controls`, names "Topics: N picked" while closed, and fetches `/api/tags` on its first open. The card is one column. A browser check found 0 chips and 0 tags requests on load, and a 44 px toggle at 375 px. Frontend 960/960.
+**Discovered by:** the user, on 2026-11-12, in a Sleak review of the
+AI-Assisted Developer page. The optional topics took too much space and added
+too many buttons. Sleak rates this High: about 60 chips compete with the one
+primary action, the role test.
+
+QUIZ-162 put the `TopicPicker` open in a right column of each branch card,
+"with no toggle". A player who wants a full sitting does not need the chips.
+Replace the open column with a disclosure button under the start button. The
+button reads "Pick topics". With picks made and the list closed, it reads
+"Topics: 2 picked", so a closed list does not hide a narrowed sitting.
+
+The card becomes one column, so the `branch--topics-left` mirror goes away. The
+picker fetches `/api/tags` when it first opens, not when the card mounts. This
+removes 12 requests from the page load.
+
+**Acceptance Criteria:**
+- Every topic list is closed when the page loads
+- The toggle is a `<button>` with `aria-expanded` and `aria-controls`, and its
+  hit area is 44 px on touch screens
+- With picks made and the list closed, the toggle names the count of picks
+- Picks survive a close and an open, and the branch sitting still sends them
+- No `/api/tags` request goes out before a toggle opens
+- A branch without `topicsPickable` shows no toggle
+
+---
+
+### QUIZ-655 · Arrange the AI-Assisted Developer branches in a recommended order
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `77d42fd9`. `aiAssistedDeveloperTrack.branches` is in the order below, and `trackProblems` reports "comes before ..., which it depends on". `RoleTrack.vue` draws one `ol.track-list` in array order, with no number, and the depth rows are gone. The role test shuffles its branches, so the order changes only the page. Domain 666/666, server 331/331.
+**Discovered by:** the user, on 2026-11-12, in the same Sleak review. The page
+gives no order for the lessons and quizzes. The depth rows put 5 cards first,
+and nothing says which of them to start with.
+
+The order of `branches` in `domain/src/role-track.ts` becomes the recommended
+order, so the track needs no new field. `trackProblems` gets one rule: a branch
+must come after every branch it depends on. The Backend Developer array already
+passes that rule. The AI-Assisted Developer array passes it, but it puts AI
+Security before Vibe Coding. Reorder it to this path:
+
+1. How LLMs Work. It explains why a model acts the way the later branches assume.
+2. Prompting
+3. Context & Retrieval
+4. Evaluating LLM Output
+5. Reviewing AI-Generated Code
+6. AI-Assisted Workflow
+7. Vibe Coding
+8. Building on LLM APIs
+9. Agents & Tool Use
+10. Agent Specs & Planning
+11. AI Security
+12. Responsible AI
+
+The page draws the branches as one `<ol>` in that order, two cards a row,
+read left to right. The position is the order, so no card shows a number.
+The depth rows go. The "After ..." line stays,
+because it still states the real edges. Inside a step, Lessons comes before
+the start button, as it does now. The subtitle changes to "Every branch of the
+role, in a recommended order."
+
+**Acceptance Criteria:**
+- `trackProblems` reports a branch that comes before a branch it depends on
+- The AI-Assisted Developer branches are in the order above, and the track has
+  no problems
+- The page lists the branches in a single `<ol>` in array order, with no
+  visible number
+- The Backend Developer page shows its branches in their current array order
+- The subtitle no longer claims an order the page does not show
+
+---
+
+### QUIZ-656 · Mark the next step on a track
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `32844fbd`. `nextStepId` in `RoleTrack.vue` is the first built branch not complete, once the player has a rung anywhere. That card carries a "Next step" chip and the only full-accent start button, and the role test becomes an outline. With every branch complete, no card is marked and the role test takes the accent back. Frontend 964/964.
+**Discovered by:** the user, on 2026-11-12, in the same Sleak review. The card
+order tells a player the path, but not where they are on it.
+**Depends on:** QUIZ-655
+
+The next step is the first built branch, in order, that is not complete. Its
+card says "Next step", and its start button carries the full accent. Every
+other start button stays neutral, as now. The role test stays the primary
+action until the player has a rating on any branch. After that, the next step
+takes the accent and the role test becomes an outline button. This keeps one
+full accent on the page, per Sleak's accent rule.
+
+**Acceptance Criteria:**
+- A player with no ratings sees the role test as the only full-accent button
+- A player with a rating sees exactly one "Next step" card, the first built
+  branch not complete
+- A player who completed every branch sees no "Next step" card
+- The "Next step" label is text, not only colour
+
+---
+
+### QUIZ-657 · Lead each lesson to the next lesson in its reading order
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `22c84d9e`. `readingOrder` and `nextLessonOf` in `domain/src/lessons/lesson-view.ts`, and `lessonSummaries` reads `readingOrder`. `/api/lessons/:id` sends `nextLesson`, and the last step of `LessonPage.vue` shows "Next lesson: <title> →". `wording-and-structure-that-help` leads to `choosing-few-shot-examples`, and `what-makes-someone-good-at-prompting` leads nowhere. Domain 671/671, server 333/333, frontend 967/967. A browser check followed step 9 of `wording-and-structure-that-help` to `choosing-few-shot-examples`, and found no next link and no console error on step 10 of `what-makes-someone-good-at-prompting`.
+**Discovered by:** the user, on 2026-11-12, after E45. The user asked for a
+logical order for the lessons as well. E41 and E42 already put both lesson
+areas in groups, in a reading order, but the order shows only on the list. The
+last step of a lesson has no way forward, so a player goes back to the list
+after each of the 61 lessons to find the next one.
+
+The reading order is `lessonGroups` in `domain/src/lessons/groups.ts`, read
+across the group boundaries. An area with no groups uses `allLessons` order.
+`lessonSummaries` already places the lessons in that order, so one function
+gives the order to both the list and the lesson. `/api/lessons/:id` sends a
+`nextLesson` with its id and title, or null for the last lesson of the area.
+
+On the last step, the place of the "Next →" button shows "Next lesson: <title>
+→". The last lesson of an area shows no such link, and its "Back to the track"
+link stays. The groups and their order do not change, because
+`docs/notes/2026-11-08-prompting-lesson-plan.md` and
+`docs/notes/2026-11-08-agentic-coding-lesson-plan.md` give their reasons.
+
+**Acceptance Criteria:**
+- The list and the next-lesson link use one reading order
+- The last lesson of a group leads to the first lesson of the next group
+- The last lesson of an area has a `nextLesson` of null, and its page shows no
+  next-lesson link
+- A step other than the last shows no next-lesson link
+- The order of the lesson list does not change
+
+---
+
+## E46 — Lesson Progress
+
+**E46 is complete, 2026-11-12.** A lesson card says "Started" or "✓ Completed", the track card counts completed lessons, the next-lesson link passes over completed lessons, and a guest's progress follows them onto an account. Migration 010 is applied to the database in `server/.env`, and the store SQL was checked there. A deploy to any other database needs `npm run migrate -- 010` first.
+
+Filed on 2026-11-12. The user asked for a clear view of which lessons a player
+completed and which the player did not open yet. Today the app records nothing
+about a lesson. The list shows 61 cards that look the same on every visit, and
+QUIZ-657's next-lesson link cannot say where a player stopped.
+
+**Storage follows the quiz storage.** A guest has no store of their own in the
+browser. The browser keeps one GUID in `localStorage` (`quiz.playerId`), and
+the server keeps the guest's rows in Postgres under that GUID. A verified token
+replaces the GUID with the Auth0 subject (QUIZ-135). `/api/claim` moves a
+guest's rows onto the account at sign-in (QUIZ-136), and `DELETE /api/me`
+deletes them (QUIZ-138). Lesson progress takes the same path, so a guest and a
+signed-in player use one mechanism. A list of lesson ids in `localStorage` was
+rejected: it would not follow a player to a second device, and the claim would
+need a second channel.
+
+**Two facts, one row.** A lesson is *started* when the player opens any of its
+step pages. It is *completed* when the player reaches its last step page.
+Neither fact is cleared, as `completed_at` on `branch_progress` is not cleared.
+A boss fight that the player loses still counts as completed, because the
+lesson is reading, not a test. The quiz measures what the player knows.
+
+**What the player sees.** A lesson card says "Completed" or "Started" in words,
+and an unopened card shows neither. The colour reinforces the word and does not
+replace it, as on the branch cards (QUIZ-152).
+
+QUIZ-658 records and shows completed lessons through the in-memory store.
+QUIZ-659 keeps them in Postgres. QUIZ-660 adds the started state. QUIZ-661
+moves them onto an account at sign-in. QUIZ-662 puts the count on the track
+card. QUIZ-663 leads the last step of a completed lesson to the first lesson
+not yet completed.
+
+### QUIZ-658 · Record a completed lesson and show it on the lesson list
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `8158f6a6`. `server/src/lesson-progress.js` holds the in-memory store, and `POST /api/lessons/:id/progress` records a completion for the token or `player_id`. `/api/lessons` gives each summary a `status`, the list card says "✓ Completed", and `DELETE /api/me` calls `forget`. An unknown id answers 404. A browser check completed `why-agents-fail` and saw the word on its card only. Server 342/342, frontend 971/971.
+**Discovered by:** the user, on 2026-11-12, after QUIZ-657. The lessons have a
+reading order and a next-lesson link, but nothing says which lessons a player
+finished.
+
+Add `server/src/lesson-progress.js` with an in-memory store behind the
+interface `branch-progress.js` uses: `markCompleted(playerId, lessonId)`,
+`statusesFor(playerId, lessonIds)` and `forget(playerId)`. The Postgres store
+is QUIZ-659, so this ticket is usable in development and in the tests.
+
+`POST /api/lessons/:id/progress` takes `{ completed: true }` and identifies the
+player the way `/api/start` does: the token if there is one, else
+`player_id`. An unknown lesson id answers 404. The last step page of
+`LessonPage.vue` sends it once on load. `GET /api/lessons?area=` takes
+`player_id` and the token, and gives each summary a `status` of `completed` or
+`null`. `DELETE /api/me` calls `forget`.
+
+The server trusts the client's `completed` flag. Nothing depends on it except
+the player's own list, so a forged flag harms nobody.
+
+**Acceptance Criteria:**
+- Reaching the last step page of a lesson marks it completed for that player
+- A step page other than the last marks nothing
+- The lesson list shows "Completed" in words on each completed card, and
+  nothing on the other cards
+- A second player's list shows none of the first player's completions
+- `DELETE /api/me` removes the account's lesson progress
+- A POST for an unknown lesson id answers 404 and stores nothing
+
+---
+
+### QUIZ-659 · Keep lesson progress in Postgres
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `75a9616c`. `server/migrations/010_lesson_progress.sql`, `PostgresLessonProgress`, and a `lesson_progress` entry in `schema-check.js`. `createLessonProgress` warns that progress is in memory when `DATABASE_URL` is not set. On 2026-11-12, before the migration, `npm run check:schema` named the four `lesson_progress` columns and `010_lesson_progress.sql` and exited 1. With approval, `npm run migrate -- 010` applied it to the database in `server/.env`, and `check:schema` then passed. A script ran the real store through the Neon driver with `e46-verify-` player ids: a new store instance read back a completion and a start, and a second completion kept both first stamps. The script deleted its rows.
+**Discovered by:** the user, on 2026-11-12, with QUIZ-658. Progress in memory
+is lost at every deploy, so a player's completions would vanish without an
+error.
+**Depends on:** QUIZ-658
+
+Add `server/migrations/010_lesson_progress.sql`:
+
+```sql
+CREATE TABLE IF NOT EXISTS lesson_progress (
+    player_id    text        NOT NULL,
+    lesson_id    text        NOT NULL,
+    started_at   timestamptz,
+    completed_at timestamptz,
+    PRIMARY KEY (player_id, lesson_id)
+);
+```
+
+`started_at` is in the table now, so QUIZ-660 needs no second migration.
+`createLessonProgress` picks the Postgres store when `DATABASE_URL` is set and
+falls back to memory with a warning, as `createBranchProgress` does. Add the
+table to `schema-check.js`, so `npm run check:schema` reports a deploy that
+did not run the migration.
+
+A lesson id is a slug in `domain/src/lessons/*.ts`. A renamed id leaves its
+rows behind, and the renamed lesson shows as not started. No lesson id has
+changed since E38, so this ticket accepts that.
+
+**Acceptance Criteria:**
+- A completion survives a server restart against Postgres
+- A second completion of one lesson keeps the first `completed_at`
+- `npm run check:schema` names `lesson_progress` when the migration is missing
+- With no `DATABASE_URL`, the server logs that lesson progress is in memory
+
+---
+
+### QUIZ-660 · Show a lesson that was opened but not finished as Started
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `b1b1f338`. Every step page posts `{ completed: false }` or `{ completed: true }`, both stores set `started_at` once, and `completed` wins over `started`. The list card says "Started". A browser check opened step 2 of `what-drives-agent-result` and saw "Started" on its card. Server 353/353, frontend 972/972.
+**Discovered by:** the user, on 2026-11-12. The user asked to see which
+lessons are not yet viewed, as well as which are completed. With QUIZ-658
+alone, a lesson that a player left halfway looks the same as one they never
+opened.
+**Depends on:** QUIZ-659
+
+Every step page sends `{ completed: false }` on load, and the store sets
+`started_at` once. The summary `status` becomes `completed`, `started` or
+`null`, and `completed` wins over `started`. A started card says "Started" in
+words.
+
+**Acceptance Criteria:**
+- Opening any step page of an unopened lesson marks it started
+- A started lesson that is then completed shows "Completed" only
+- A second visit keeps the first `started_at`
+- An unopened lesson card shows neither word
+
+---
+
+### QUIZ-661 · Move a guest's lesson progress onto the account at sign-in
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `c35e1e25`. `reassign` on both stores, called from `/api/claim`. In Postgres one `INSERT ... SELECT ... ON CONFLICT` keeps the earlier of each stamp with `LEAST`, then deletes the guest rows. The in-memory merge is tested. On 2026-11-12 the same script ran the Postgres merge against the database in `server/.env`: the account kept the guest's earlier stamps on a lesson both held, gained the guest's other lessons, and the guest had no rows left. `forget` then removed the account rows. Server 357/357.
+**Discovered by:** the user, on 2026-11-12. A guest reads lessons, then signs
+in, and the account must not start with an empty lesson list. `/api/claim`
+already moves the other four stores.
+**Depends on:** QUIZ-658
+
+Add `reassign(fromPlayerId, toPlayerId)` to both stores, and call it in
+`/api/claim`. If the account already has a row for a lesson, keep the earlier
+`started_at` and the earlier `completed_at` from the two rows. A plain update
+of `player_id` would break the primary key on that lesson.
+
+**Acceptance Criteria:**
+- After a claim, the account shows the guest's completed lessons
+- A lesson that both the guest and the account completed keeps the earlier
+  `completed_at`, and the claim does not fail
+- After a claim, the guest GUID has no lesson rows
+
+---
+
+### QUIZ-662 · Show how many lessons a branch has completed on its track card
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `948b6fb8`. `/api/track` adds `lessonsCompleted` to each branch from one `statusesFor` read, and the link reads "Lessons · 1 of 26 completed" in a browser check. Server 358/358, frontend 974/974.
+**Discovered by:** the user, on 2026-11-12. The track page is where a player
+chooses what to do next, and its Lessons link does not say how far the player
+read.
+**Depends on:** QUIZ-658
+
+`GET /api/track` adds `lessonsCompleted` to each branch beside `lessonCount`.
+The branch card's link reads "Lessons · 4 of 35 completed" once the player
+completed one, and "Lessons" before that.
+
+**Acceptance Criteria:**
+- A branch with completed lessons shows the count beside its Lessons link
+- A branch with none shows "Lessons" alone
+- A branch with no lessons shows no link, as now
+
+---
+
+### QUIZ-663 · Lead a completed lesson to the first lesson not yet completed
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `23839111`. `nextLessonOf` takes the completed ids, passes over them, and goes back to the earliest lesson not completed. `/api/lessons/:id` reads them for the token or `player_id`, and reads anonymously on a bad token. The last lesson of an area now leads back to the first unread lesson, so two QUIZ-657 tests changed to that rule. A browser check led `what-drives-agent-result` past the completed `why-agents-fail`. Domain 674/674, server 359/359.
+**Discovered by:** the user, on 2026-11-12. QUIZ-657 leads each lesson to the
+next one in the reading order. A player who returns after a break and opens a
+lesson they finished long ago is then led into lessons they also finished.
+**Depends on:** QUIZ-658
+
+`nextLesson` on `/api/lessons/:id` becomes the first lesson after this one, in
+the reading order, that the player has not completed. If every later lesson is
+completed, it is the first one in the area that is not completed. If every
+lesson is completed, it is null.
+
+**Acceptance Criteria:**
+- A completed next lesson is passed over
+- With every later lesson completed, the link goes to the earliest lesson
+  not completed
+- With every lesson completed, the page shows no next-lesson link
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -27461,3 +27792,13 @@ It may share a cause with QUIZ-592.
 | QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-652 | Rekey the MirrorCode question in the Vibe Coding senior tier                                                                  | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-653 | Rekey the pasted-task question in the Vibe Coding senior tier                                                                 | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-654 | Hide each branch's topics until the player asks for them                                                                      | E45 Track Page Order                         | P2 | Yes       |
+| QUIZ-655 | Arrange the AI-Assisted Developer branches in a recommended order                                                             | E45 Track Page Order                         | P2 | Yes       |
+| QUIZ-656 | Mark the next step on a track                                                                                                 | E45 Track Page Order                         | P3 | Yes       |
+| QUIZ-657 | Lead each lesson to the next lesson in its reading order                                                                      | E45 Track Page Order                         | P2 | Yes       |
+| QUIZ-658 | Record a completed lesson and show it on the lesson list                                                                      | E46 Lesson Progress                          | P2 | Yes       |
+| QUIZ-659 | Keep lesson progress in Postgres                                                                                              | E46 Lesson Progress                          | P2 | Yes       |
+| QUIZ-660 | Show a lesson that was opened but not finished as Started                                                                     | E46 Lesson Progress                          | P3 | Yes       |
+| QUIZ-661 | Move a guest's lesson progress onto the account at sign-in                                                                    | E46 Lesson Progress                          | P2 | Yes       |
+| QUIZ-662 | Show how many lessons a branch has completed on its track card                                                                | E46 Lesson Progress                          | P3 | Yes       |
+| QUIZ-663 | Lead a completed lesson to the first lesson not yet completed                                                                 | E46 Lesson Progress                          | P3 | Yes       |

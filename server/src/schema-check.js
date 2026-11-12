@@ -36,6 +36,9 @@ const EXPECTED = {
     },
     branch_progress: {
         '008_branch_progress.sql': ['player_id', 'questioner_type', 'progress', 'completed_at']
+    },
+    lesson_progress: {
+        '010_lesson_progress.sql': ['player_id', 'lesson_id', 'started_at', 'completed_at']
     }
 };
 

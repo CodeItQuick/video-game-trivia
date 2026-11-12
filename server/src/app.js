@@ -12,6 +12,7 @@ const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
 const { createBranchProgress, progressDelta } = require('./branch-progress');
+const { createLessonProgress } = require('./lesson-progress');
 const { checkSchema } = require('./schema-check');
 const {
     questionerForPlayer,
@@ -29,7 +30,7 @@ const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
-const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex } = require('./domain/dist/lessons/lesson-view');
+const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex, nextLessonOf } = require('./domain/dist/lessons/lesson-view');
 const { bossQuestions, lessonBanks } = require('./domain/dist/lessons/boss-fight');
 const { folkloreFor } = require('./domain/dist/folklore');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
@@ -77,6 +78,9 @@ const tiers = createPlayerTier({ logger: fastify.log });
 // QUIZ-150. The net MMR a player has earned on each branch. Moved by a delta
 // per answer, never recomputed, so a reworded question cannot lower it.
 const progress = createBranchProgress({ logger: fastify.log });
+
+// QUIZ-658. Which lessons each player has completed, keyed the same way.
+const lessonProgress = createLessonProgress({ logger: fastify.log });
 
 // QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
 // caller typed, and an account would be addressable by anyone who guessed it.
@@ -426,6 +430,8 @@ fastify.post('/api/claim', async function (request, reply) {
         // account with everything else they earned anonymously.
         progress.reassign(browser, account),
         results.reassign(browser, account),
+        // QUIZ-661. The lessons a guest read follow them onto the account.
+        lessonProgress.reassign(browser, account),
     ]);
 
     reply.send({ claimed: true });
@@ -454,6 +460,7 @@ fastify.delete('/api/me', async function (request, reply) {
         progress.forget(account),
         tiers.forget(account),
         results.forgetPlayer(account),
+        lessonProgress.forget(account),
     ]);
 
     // False when no management application is configured. The player is told,
@@ -521,7 +528,11 @@ fastify.get('/api/track', async function (request, reply) {
     }
     const playerId = identity.playerId;
     const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
-    const [reached, accuracy, earned] = await Promise.all([
+    // QUIZ-662. Every lesson on the track, read in one go as the tiers are.
+    const trackLessonIds = allLessons
+        .filter(lesson => track.branches.some(branch => areaOf(branch.id) === lesson.area))
+        .map(lesson => lesson.id);
+    const [reached, accuracy, earned, lessonStatuses] = await Promise.all([
         playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
         // QUIZ-123. player_tier already holds one row per player per quiz, so
         // grouping it is the cohort. No player leaves the store with it.
@@ -530,7 +541,8 @@ fastify.get('/api/track', async function (request, reply) {
         // 006, so this needed no change to the results table.
         playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({}),
         // QUIZ-150. One read for thirteen branches, as the tiers are read.
-        playerId ? progress.progressesFor(playerId, built) : Promise.resolve({})
+        playerId ? progress.progressesFor(playerId, built) : Promise.resolve({}),
+        playerId ? lessonProgress.statusesFor(playerId, trackLessonIds) : Promise.resolve({})
     ]);
 
     const branches = track.branches.map(branch => ({
@@ -541,6 +553,10 @@ fastify.get('/api/track', async function (request, reply) {
         built: branch.questionerType !== null,
         // QUIZ-540. Lets the track page offer a Lessons link only where one exists.
         lessonCount: lessonCountFor(allLessons, areaOf(branch.id)),
+        // QUIZ-662. How many of those lessons this player has completed.
+        lessonsCompleted: allLessons
+            .filter(lesson => lesson.area === areaOf(branch.id) && lessonStatuses[lesson.id] === 'completed')
+            .length,
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
         // QUIZ-151. The rung is where the player's progress falls between zero
@@ -590,8 +606,19 @@ fastify.get('/api/lessons', async function (request, reply) {
     const area = String(request.query.area ?? '');
     const track = roleTracks.find(candidate => candidate.branches.some(b => areaOf(b.id) === area));
     const branch = track?.branches.find(b => areaOf(b.id) === area);
+    // QUIZ-658. The same identity rule as /api/track, so a list says what this
+    // player completed. No id means a stranger, who has completed nothing.
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+    const summaries = lessonSummaries(allLessons, area, citationsByStem);
+    const statuses = identity.playerId
+        ? await lessonProgress.statusesFor(identity.playerId, summaries.map(summary => summary.id))
+        : {};
     reply.send({
-        lessons: lessonSummaries(allLessons, area, citationsByStem),
+        lessons: summaries.map(summary => ({ ...summary, status: statuses[summary.id] ?? null })),
         branchId: branch?.id ?? null,
         trackId: track?.id ?? null
     });
@@ -612,7 +639,9 @@ fastify.get('/api/lesson-index', async function (request, reply) {
 })
 /**
  * QUIZ-539. A lesson with its claims, grades and sources, and how many
- * questions the claims key. It names no player, so it needs no token.
+ * questions the claims key. QUIZ-663: a player id or token only steers the
+ * next-lesson link past lessons already completed. A bad token reads the
+ * lesson anonymously rather than refusing it.
  */
 fastify.get('/api/lessons/:id', async function (request, reply) {
     const lesson = allLessons.find(candidate => candidate.id === request.params.id);
@@ -624,7 +653,37 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
     const bossFight = lesson.bossFight
         ? { questions: bossQuestions(lesson, citationsByStem, lessonBanks[lesson.area] ?? []) }
         : {};
-    reply.send({ ...buildLessonView(lesson, citationsByStem, roleTracks), ...bossFight });
+    // QUIZ-657, QUIZ-663. The next lesson in the reading order this player has
+    // not completed, or null.
+    const identity = await resolvePlayer(request, tokens);
+    const areaIds = allLessons.filter(candidate => candidate.area === lesson.area).map(candidate => candidate.id);
+    const statuses = identity.playerId ? await lessonProgress.statusesFor(identity.playerId, areaIds) : {};
+    const completed = new Set(areaIds.filter(id => statuses[id] === 'completed'));
+    const nextLesson = nextLessonOf(allLessons, lesson, undefined, completed);
+    reply.send({ ...buildLessonView(lesson, citationsByStem, roleTracks), ...bossFight, nextLesson });
+})
+/**
+ * QUIZ-658, QUIZ-660. Records that a player opened a step page of a lesson,
+ * and with `completed` that it was the last one. The flag is trusted: it
+ * changes only this player's own list.
+ */
+fastify.post('/api/lessons/:id/progress', async function (request, reply) {
+    const lesson = allLessons.find(candidate => candidate.id === request.params.id);
+    if (!lesson) {
+        reply.code(404).send({ error: 'Lesson not available' });
+        return;
+    }
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+    if (identity.playerId) {
+        await (request.body?.completed === true
+            ? lessonProgress.markCompleted(identity.playerId, lesson.id)
+            : lessonProgress.markStarted(identity.playerId, lesson.id));
+    }
+    reply.send({ recorded: Boolean(identity.playerId) });
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);

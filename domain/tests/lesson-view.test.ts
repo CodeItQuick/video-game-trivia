@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { areaOf, buildLessonView, lessonCountFor, lessonIndex, lessonSummaries } from '../src/lessons/lesson-view.js';
+import { areaOf, buildLessonView, lessonCountFor, lessonIndex, lessonSummaries, nextLessonOf } from '../src/lessons/lesson-view.js';
 import { toolSelection } from '../src/lessons/agentic_coding.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
@@ -135,5 +135,55 @@ describe('lessonSummaries Agents & Tool Use groups', () => {
             'Agent Loops & Tools', 'Context Files & Memory', 'Delegation & Oversight',
             'Verification & Benchmarks', 'Guardrails & Permissions', 'Multi-Agent Coordination',
         ]);
+    });
+});
+
+/** QUIZ-657. The lesson after this one, along the order the list shows. */
+describe('nextLessonOf', () => {
+    const first = { ...toolSelection, id: 'first', title: 'First' };
+    const second = { ...toolSelection, id: 'second', title: 'Second' };
+    const stray = { ...toolSelection, id: 'stray', title: 'Stray' };
+    const groups = [{ title: 'Later', lessonIds: ['second'] }, { title: 'Earlier', lessonIds: ['first'] }];
+
+    it('leads the last lesson of a group to the first lesson of the next group', () => {
+        expect(nextLessonOf([first, second], second, groups)).toEqual({ id: 'first', title: 'First' });
+    });
+
+    // QUIZ-663 changed this: an earlier lesson not completed is still ahead.
+    it('leads the last lesson of an area nowhere once every earlier lesson is completed', () => {
+        expect(nextLessonOf([first, second], first, groups, new Set(['second']))).toBe(null);
+    });
+
+    it('leads a lesson no group lists nowhere', () => {
+        expect(nextLessonOf([first, second, stray], stray, groups)).toBe(null);
+    });
+
+    it('follows allLessons order in an area with no groups', () => {
+        expect(nextLessonOf([first, second], first, [])).toEqual({ id: 'second', title: 'Second' });
+    });
+
+    // QUIZ-663. One group of three, read first to third.
+    describe('with lessons the player completed', () => {
+        const third = { ...toolSelection, id: 'third', title: 'Third' };
+        const inOrder = [{ title: 'Only', lessonIds: ['first', 'second', 'third'] }];
+        const lessons = [first, second, third];
+
+        it('passes over a completed next lesson', () => {
+            expect(nextLessonOf(lessons, first, inOrder, new Set(['second']))).toEqual({ id: 'third', title: 'Third' });
+        });
+
+        it('goes back to the earliest lesson not completed when every later one is', () => {
+            expect(nextLessonOf(lessons, third, inOrder, new Set(['second']))).toEqual({ id: 'first', title: 'First' });
+        });
+
+        it('leads nowhere when every other lesson is completed', () => {
+            expect(nextLessonOf(lessons, second, inOrder, new Set(['first', 'third']))).toBe(null);
+        });
+    });
+
+    it('crosses from Prompt Format & Wording to Instructions & Examples on real data', () => {
+        const lastOfFormat = allLessons.find(lesson => lesson.id === 'wording-and-structure-that-help')!;
+
+        expect(nextLessonOf(allLessons, lastOfFormat)).toEqual({ id: 'choosing-few-shot-examples', title: 'Choosing few-shot examples' });
     });
 });

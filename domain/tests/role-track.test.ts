@@ -47,6 +47,13 @@ describe('trackProblems', () => {
 
         expect(problems).toContain('concurrency depends on itself');
     });
+
+    // QUIZ-655. The page draws the branches in array order.
+    it('reports a branch that comes before a branch it depends on', () => {
+        const problems = trackProblems(trackWith([branchOf('security', 'security', ['api-design']), branchOf('api-design')]));
+
+        expect(problems).toEqual(['security comes before api-design, which it depends on']);
+    });
 });
 
 describe('backendDeveloperTrack', () => {
@@ -102,7 +109,24 @@ describe('the AI-Assisted Developer track, E24', () => {
         const roots = aiAssistedDeveloperTrack.branches.filter(branch => branch.dependsOn.length === 0);
 
         // src/role-track.ts aiAssistedDeveloperTrack: two branches list no dependsOn.
-        expect(roots.map(branch => branch.id)).toEqual(['prompting', 'llm-fundamentals']);
+        expect(roots.map(branch => branch.id)).toEqual(['llm-fundamentals', 'prompting']);
+    });
+
+    it('holds its branches in the QUIZ-655 recommended order', () => {
+        expect(aiAssistedDeveloperTrack.branches.map(branch => branch.id)).toEqual([
+            'llm-fundamentals',
+            'prompting',
+            'context-retrieval',
+            'llm-evaluation',
+            'ai-code-review',
+            'ai-workflow',
+            'vibe-coding',
+            'llm-apis',
+            'agentic-coding',
+            'agent-specs',
+            'ai-security',
+            'ai-governance',
+        ]);
     });
 });
 

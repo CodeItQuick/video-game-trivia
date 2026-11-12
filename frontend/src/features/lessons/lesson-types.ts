@@ -99,6 +99,8 @@ export type LessonView = {
   questions?: BossQuestion[];
   claims: LessonClaim[];
   questionCount: number;
+  // The lesson after this one in the reading order, or null for the last. QUIZ-657.
+  nextLesson: { id: string; title: string } | null;
   branchId: string | null;
   trackId: string | null;
 };

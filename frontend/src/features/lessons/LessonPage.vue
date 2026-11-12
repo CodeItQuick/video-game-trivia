@@ -11,6 +11,8 @@ import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
 import { lessonSteps } from './lesson-steps';
 import type { LessonView } from './lesson-types';
+import { playerId } from '../../player-identity';
+import { useAuthSession } from '../../auth-session';
 
 const props = withDefaults(defineProps<{
   hostAddress: string;
@@ -23,22 +25,48 @@ const loading = ref(true);
 const notFound = ref(false);
 const error = ref<string | null>(null);
 
+const session = useAuthSession();
+
 const load = async () => {
   loading.value = true;
   error.value = null;
   notFound.value = false;
   try {
-    const response = await fetch(`${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}`);
+    // QUIZ-663. Identified, so the next-lesson link passes over what this player completed.
+    const token = await session.token();
+    const response = await fetch(
+      `${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}?player_id=${playerId()}`,
+      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
+    );
     if (response.status === 404) {
       notFound.value = true;
       return;
     }
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     lesson.value = await response.json();
+    void recordProgress(stepIndex.value === steps.value.length - 1);
   } catch {
     error.value = 'Failed to load the lesson.';
   } finally {
     loading.value = false;
+  }
+};
+
+/**
+ * QUIZ-658, QUIZ-660. Any step page starts the lesson for this player, and the
+ * last one completes it. A failed write is not worth a banner: the lesson
+ * itself still works, and the list only shows one card unmarked.
+ */
+const recordProgress = async (completed: boolean) => {
+  try {
+    const token = await session.token();
+    await fetch(`${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}/progress?player_id=${playerId()}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: JSON.stringify({ completed }),
+    });
+  } catch {
+    // Nothing to tell the reader. See above.
   }
 };
 
@@ -189,6 +217,12 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
         <a v-if="stepIndex > 0" :href="stepHref(stepIndex - 1)" class="lesson-step-back px-6 py-2.5 rounded-md border border-border-control">← Back</a>
         <span v-else />
         <a v-if="stepIndex < steps.length - 1" :href="stepHref(stepIndex + 1)" class="lesson-step-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover">Next →</a>
+        <!-- QUIZ-657. The last step leads on along the reading order the list shows. -->
+        <a
+          v-else-if="lesson.nextLesson"
+          :href="`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`"
+          class="lesson-next-lesson px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover"
+        >Next lesson: {{ lesson.nextLesson.title }} →</a>
       </nav>
     </template>
   </article>

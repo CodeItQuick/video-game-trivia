@@ -28,6 +28,21 @@ describe('GET /api/lessons/:id', () => {
         expect(JSON.parse(response.body).questions).toBe(undefined);
     });
 
+    // QUIZ-657. tool-selection is third of five in Agent Loops & Tools (groups.ts).
+    it('sends the next lesson in the reading order', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
+
+        expect(JSON.parse(response.body).nextLesson)
+            .toEqual({ id: 'tool-returns-and-server-claims', title: 'What a tool returns and what a server claims' });
+    });
+
+    // QUIZ-663. A stranger has completed nothing, so the path goes back to the first lesson.
+    it('leads the last lesson of an area back to the earliest lesson not completed', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/what-makes-someone-good-at-prompting' });
+
+        expect(JSON.parse(response.body).nextLesson).toEqual({ id: 'how-much-format-moves-a-model', title: 'How much format moves a model' });
+    });
+
     it('answers 404 for a lesson that does not exist', async () => {
         const response = await app.inject({ method: 'GET', url: '/api/lessons/nope' });
 
@@ -74,5 +89,68 @@ describe('GET /api/folklore', () => {
         const response = await app.inject({ method: 'GET', url: '/api/folklore?area=security' });
 
         expect(JSON.parse(response.body)).toEqual({ claims: [], trackId: 'backend-developer' });
+    });
+});
+
+/**
+ * QUIZ-658. The store is one per process, so each test names its own player.
+ */
+describe('lesson progress', () => {
+    const complete = (lessonId, playerId, completed = true) =>
+        app.inject({ method: 'POST', url: `/api/lessons/${lessonId}/progress?player_id=${playerId}`, payload: { completed } });
+    const statusOf = async (lessonId, playerId) => {
+        const response = await app.inject({ method: 'GET', url: `/api/lessons?area=agentic_coding&player_id=${playerId}` });
+        return JSON.parse(response.body).lessons.find(lesson => lesson.id === lessonId).status;
+    };
+
+    it('shows a lesson as completed once the player reaches its last step', async () => {
+        await complete('tool-selection', 'reader-1');
+
+        expect(await statusOf('tool-selection', 'reader-1')).toBe('completed');
+    });
+
+    // QUIZ-660.
+    it('shows a lesson as started when a step page before the last loads', async () => {
+        await complete('tool-selection', 'reader-2', false);
+
+        expect(await statusOf('tool-selection', 'reader-2')).toBe('started');
+    });
+
+    it('shows a started lesson that is then completed as completed', async () => {
+        await complete('tool-selection', 'reader-6', false);
+        await complete('tool-selection', 'reader-6');
+
+        expect(await statusOf('tool-selection', 'reader-6')).toBe('completed');
+    });
+
+    it('shows an unopened lesson as neither', async () => {
+        expect(await statusOf('tool-selection', 'reader-7')).toBe(null);
+    });
+
+    it('keeps the completions of one player off the list of another', async () => {
+        await complete('tool-selection', 'reader-3');
+
+        expect(await statusOf('tool-selection', 'reader-4')).toBe(null);
+    });
+
+    // QUIZ-663. tool-selection leads to tool-returns-and-server-claims, then agent-loop-cost (groups.ts).
+    it('leads past a next lesson the player completed', async () => {
+        await complete('tool-returns-and-server-claims', 'reader-8');
+
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection?player_id=reader-8' });
+
+        expect(JSON.parse(response.body).nextLesson).toEqual({ id: 'agent-loop-cost', title: 'What an agent loop costs' });
+    });
+
+    it('answers 404 for a lesson that does not exist', async () => {
+        const response = await complete('nope', 'reader-5');
+
+        expect(response.statusCode).toBe(404);
+    });
+
+    it('records nothing for a caller with no player id', async () => {
+        const response = await app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress', payload: { completed: true } });
+
+        expect(JSON.parse(response.body)).toEqual({ recorded: false });
     });
 });

@@ -24,6 +24,7 @@ export type Branch = {
 export type RoleTrack = {
     id: string;
     label: string;
+    /** In the recommended order, which comes after every dependency. QUIZ-655. */
     branches: Branch[];
 };
 
@@ -63,19 +64,21 @@ export const backendDeveloperTrack: RoleTrack = {
 export const aiAssistedDeveloperTrack: RoleTrack = {
     id: 'ai-assisted-developer',
     label: 'AI-Assisted Developer',
+    // QUIZ-655. The recommended order. How LLMs Work comes first, because it
+    // explains why a model acts the way the later branches assume.
     branches: [
-        branch('prompting', 'Prompting', 'prompting'),
         branch('llm-fundamentals', 'How LLMs Work', 'llm-fundamentals'),
+        branch('prompting', 'Prompting', 'prompting'),
         branch('context-retrieval', 'Context & Retrieval', 'context-retrieval', ['llm-fundamentals']),
         branch('llm-evaluation', 'Evaluating LLM Output', 'llm-evaluation', ['llm-fundamentals']),
-        branch('llm-apis', 'Building on LLM APIs', 'llm-apis', ['llm-fundamentals']),
         branch('ai-code-review', 'Reviewing AI-Generated Code', 'ai-code-review', ['prompting']),
         branch('ai-workflow', 'AI-Assisted Workflow', 'ai-workflow', ['prompting']),
-        branch('ai-governance', 'Responsible AI', 'ai-governance', ['prompting']),
-        branch('agentic-coding', 'Agents & Tool Use', 'agentic-coding', ['llm-apis', 'context-retrieval']),
-        branch('ai-security', 'AI Security', 'ai-security', ['agentic-coding']),
         branch('vibe-coding', 'Vibe Coding', 'vibe-coding', ['prompting']),
+        branch('llm-apis', 'Building on LLM APIs', 'llm-apis', ['llm-fundamentals']),
+        branch('agentic-coding', 'Agents & Tool Use', 'agentic-coding', ['llm-apis', 'context-retrieval']),
         branch('agent-specs', 'Agent Specs & Planning', 'agent-specs', ['agentic-coding']),
+        branch('ai-security', 'AI Security', 'ai-security', ['agentic-coding']),
+        branch('ai-governance', 'Responsible AI', 'ai-governance', ['prompting']),
     ],
 };
 
@@ -99,21 +102,25 @@ export function isBuilt(branch: Branch): boolean {
  */
 export function trackProblems(track: RoleTrack): string[] {
     const problems: string[] = [];
-    const ids = new Set(track.branches.map(branch => branch.id));
+    const ids = track.branches.map(branch => branch.id);
 
-    for (const branch of track.branches) {
+    track.branches.forEach((branch, position) => {
         if (branch.questionerType !== null && !REGISTERED_QUESTIONER_TYPES.includes(branch.questionerType)) {
             problems.push(`${branch.id} names questioner type ${branch.questionerType}, which no questioner answers to`);
         }
         for (const required of branch.dependsOn) {
-            if (!ids.has(required)) {
+            if (!ids.includes(required)) {
                 problems.push(`${branch.id} depends on ${required}, which is not a branch of this track`);
+            }
+            // QUIZ-655. The array order is the recommended order the page draws.
+            if (ids.indexOf(required) > position) {
+                problems.push(`${branch.id} comes before ${required}, which it depends on`);
             }
         }
         if (branch.dependsOn.includes(branch.id)) {
             problems.push(`${branch.id} depends on itself`);
         }
-    }
+    });
 
     return problems;
 }

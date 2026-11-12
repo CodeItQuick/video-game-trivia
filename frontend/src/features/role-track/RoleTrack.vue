@@ -4,7 +4,7 @@
       <h1 class="track-title">{{ track?.label ?? 'Role track' }}</h1>
       <div class="track-title-bar" aria-hidden="true"></div>
       <p class="track-subtitle">
-        Every branch of the role, in the order they build on each other.
+        Every branch of the role, in a recommended order.
       </p>
 
       <!-- QUIZ-122. The coverage sits with the score on purpose: a high number
@@ -26,6 +26,7 @@
         type="button"
         id="start-role-test"
         class="track-test__start"
+        :class="{ 'track-test__start--secondary': nextStepId }"
         :disabled="starting === ROLE_TEST"
         @click="startRoleTest"
       >
@@ -51,24 +52,20 @@
         <button type="button" class="error-dismiss" @click="error = null">Dismiss</button>
       </div>
 
-      <!-- QUIZ-146. No connecting line. One centred spine per row read as a
-           single trunk running top to bottom, which says the thirteen branches
-           are a sequence. They are not: the track is a graph, and System Design
-           alone depends on two parents. The real edges are the "After ..." text
-           in each card, and the line contradicted them. -->
-      <div v-for="(level, depth) in levels" :key="depth" class="track-level">
-        <!-- Two cards a row at most. In a pair the left card puts its topics
-             on the left, so both sit on the outside. A card alone keeps them
-             on the right. -->
-        <ul v-for="(row, index) in pairs(level)" :key="index" class="track-row">
+      <!-- QUIZ-655. One list in the track's recommended order, two cards a
+           row, read left to right. The position is the order, so no card
+           carries a number. The order is a recommendation and the track is
+           still a graph, so the "After ..." text in each card states the real
+           edges (QUIZ-146). -->
+      <ol class="track-list">
           <li
-            v-for="(branch, side) in row"
+            v-for="branch in track.branches"
             :key="branch.id"
             class="branch"
             :class="{
               'branch--unbuilt': !branch.built,
               'branch--complete': branch.progress?.complete,
-              'branch--topics-left': hasTopics(branch) && side === 0 && row.length === 2,
+              'branch--next': branch.id === nextStepId,
             }"
             :id="`branch-${branch.id}`"
           >
@@ -93,6 +90,8 @@
                    colour, and a player who has finished a branch is exactly who
                    wants to see it at a glance. -->
               <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
+              <!-- QUIZ-656. Said in words, so the accent is not the message. -->
+              <span v-if="branch.id === nextStepId" class="chip chip--next">Next step</span>
 
               <!-- Lessons first, then the quiz: a player reads before a sitting. -->
               <div class="branch__actions">
@@ -102,7 +101,7 @@
                   :id="`lessons-branch-${branch.id}`"
                   class="branch__lessons"
                   :href="`?lessons=${branch.id.replace(/-/g, '_')}`"
-                >Lessons</a>
+                >{{ lessonsLabel(branch) }}</a>
                 <!-- QUIZ-120. Without this the track is a page a player reads and
                      then leaves, and the tier it shows changes somewhere else. -->
                 <button
@@ -116,23 +115,21 @@
                   {{ starting === branch.id ? 'Starting…' : startLabel(branch) }}
                 </button>
               </div>
-            </div>
 
-            <!-- QUIZ-162. A branch is where the subjects actually live, so
-                 the picker the lobby card offers belongs here as well. The
-                 topics sit open in the right column, with no toggle. -->
-            <TopicPicker
-              v-if="branch.questionerType && hasTopics(branch)"
-              class="branch__topics"
-              :picker-id="`branch-${branch.id}`"
-              :host-address="hostAddress"
-              :questioner-type="branch.questionerType"
-              :model-value="picked[branch.id] ?? []"
-              @update:model-value="value => (picked = { ...picked, [branch.id]: value })"
-            />
+              <!-- QUIZ-162. A branch is where the subjects actually live, so
+                   the picker belongs here. QUIZ-654 closed it under the start
+                   button, because a full sitting needs no topics. -->
+              <TopicPicker
+                v-if="branch.questionerType && hasTopics(branch)"
+                :picker-id="`branch-${branch.id}`"
+                :host-address="hostAddress"
+                :questioner-type="branch.questionerType"
+                :model-value="picked[branch.id] ?? []"
+                @update:model-value="value => (picked = { ...picked, [branch.id]: value })"
+              />
+            </div>
           </li>
-        </ul>
-      </div>
+      </ol>
     </div>
   </div>
 </template>
@@ -172,6 +169,8 @@ interface TrackBranch {
   built: boolean;
   /** How many lessons teach this branch. QUIZ-540. */
   lessonCount: number;
+  /** How many of them this player has completed. QUIZ-662. */
+  lessonsCompleted: number;
   /** Null on a branch with no bank: there is nothing to have reached. */
   rating: BranchRating | null;
   /** Null on a branch with no bank. QUIZ-150. */
@@ -243,7 +242,22 @@ const hasTopics = (branch: TrackBranch): boolean =>
 
 const starting = ref<string | null>(null);
 
+/** QUIZ-662. The count appears once there is one, so a new player sees a plain link. */
+const lessonsLabel = (branch: TrackBranch): string =>
+  branch.lessonsCompleted > 0 ? `Lessons · ${branch.lessonsCompleted} of ${branch.lessonCount} completed` : 'Lessons';
+
 /** A branch already sat invites the player back to climb, not to begin again. */
+/**
+ * QUIZ-656. The first built branch, in the track's order, that is not complete.
+ * Undefined until the player has a rung anywhere, because before that the role
+ * test is the way in and keeps the one full accent on the page.
+ */
+const nextStepId = computed<string | undefined>(() => {
+  const branches = track.value?.branches ?? [];
+  if (!branches.some(branch => (branch.rating?.level ?? 0) > 0)) return undefined;
+  return branches.find(branch => branch.built && !branch.progress?.complete)?.id;
+});
+
 const startLabel = (branch: TrackBranch): string =>
   (branch.rating?.level ?? 0) > 0 ? 'Climb this branch' : 'Start this branch';
 
@@ -278,35 +292,6 @@ const startType = async (startingId: string, questionerType: string, tags: strin
     starting.value = null;
   }
 };
-
-/**
- * How many branches stand between this one and the start of the track. A branch
- * sits one row below the deepest thing it depends on, which is what turns a list
- * of edges into a roadmap without measuring anything in the DOM.
- */
-const depthOf = (branch: TrackBranch, branches: TrackBranch[], seen: Set<string>): number => {
-  if (branch.dependsOn.length === 0 || seen.has(branch.id)) return 0;
-  seen.add(branch.id);
-  const depths = branch.dependsOn.map(id => {
-    const parent = branches.find(candidate => candidate.id === id);
-    return parent ? depthOf(parent, branches, seen) + 1 : 0;
-  });
-  seen.delete(branch.id);
-  return Math.max(...depths);
-};
-
-const levels = computed<TrackBranch[][]>(() => {
-  const branches = track.value?.branches ?? [];
-  const rows: TrackBranch[][] = [];
-  for (const branch of branches) {
-    const depth = depthOf(branch, branches, new Set());
-    (rows[depth] ??= []).push(branch);
-  }
-  return rows.filter(row => row !== undefined);
-});
-
-const pairs = (level: TrackBranch[]): TrackBranch[][] =>
-  Array.from({ length: Math.ceil(level.length / 2) }, (_, index) => level.slice(index * 2, index * 2 + 2));
 </script>
 
 <style scoped>
@@ -417,6 +402,18 @@ const pairs = (level: TrackBranch[]): TrackBranch[][] =>
   opacity: 0.7;
 }
 
+/* QUIZ-656. Once a next step exists it takes the accent, so the role test
+   steps down to an outline and the page keeps one focal point. */
+.track-test__start--secondary {
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+}
+
+.track-test__start--secondary:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
 .track-test__note {
   margin-top: 8px;
   font-family: var(--font-body);
@@ -436,24 +433,11 @@ const pairs = (level: TrackBranch[]): TrackBranch[][] =>
   padding: 0 24px;
 }
 
-.track-level {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Rows are separated by space rather than by a line, so depth still reads
-   without asserting an order the domain does not have. */
-.track-level + .track-level {
-  margin-top: 28px;
-}
-
-
-
-.track-row {
+/* QUIZ-655. Left-aligned, so an odd last card still reads as the end of the
+   path rather than as a centred branch on its own. */
+.track-list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 16px;
   list-style: none;
   margin: 0;
@@ -480,21 +464,6 @@ const pairs = (level: TrackBranch[]): TrackBranch[][] =>
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-/* The left card of a pair mirrors its columns, so its topics sit on the
-   outside edge of the row. Below 641 px the cards stack, so it does not apply. */
-@media (min-width: 641px) {
-  .branch--topics-left {
-    flex-direction: row-reverse;
-  }
-
-  .branch--topics-left .branch__topics {
-    padding-left: 0;
-    padding-right: 20px;
-    border-left: none;
-    border-right: 1px solid var(--color-border);
-  }
 }
 
 /* A branch with no bank recedes by sitting flat on the page instead of on a
@@ -568,18 +537,25 @@ const pairs = (level: TrackBranch[]): TrackBranch[][] =>
   font-weight: 600;
 }
 
+/* QUIZ-656. Sage-hover, because plain sage text measured 4.35:1 on the page
+   background (QUIZ-632). */
+.chip--next {
+  border-color: var(--color-sage-hover);
+  color: var(--color-sage-hover);
+  font-weight: 600;
+}
+
+/* QUIZ-656. The one start button that carries the full accent at rest. */
+.branch--next .branch__start:not(:disabled) {
+  background-color: var(--color-sage);
+  border-color: var(--color-sage);
+  color: white;
+}
+
 /* A finished branch is still startable, so this changes its edge and nothing
    about whether it can be played. */
 .branch--complete {
   border-color: var(--color-sage);
-}
-
-/* QUIZ-162. The right column. The border marks it off from the title. */
-.branch__topics {
-  flex: 1 1 0;
-  min-width: 0;
-  padding-left: 20px;
-  border-left: 1px solid var(--color-border);
 }
 
 /* Auto, not a fixed gap: a row stretches its cards to one height, and the
@@ -649,19 +625,6 @@ const pairs = (level: TrackBranch[]): TrackBranch[][] =>
 
   .branch {
     flex: 1 1 100%;
-    flex-direction: column;
-  }
-
-  .branch__main,
-  .branch__topics {
-    flex: none;
-  }
-
-  .branch__topics {
-    padding-left: 0;
-    padding-top: 12px;
-    border-left: none;
-    border-top: 1px solid var(--color-border);
   }
 }
 </style>

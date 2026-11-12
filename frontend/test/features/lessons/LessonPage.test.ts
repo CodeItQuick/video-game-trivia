@@ -47,6 +47,7 @@ const LESSON = {
   questionCount: 1,
   branchId: 'agentic-coding',
   trackId: 'ai-assisted-developer',
+  nextLesson: null,
 };
 
 const GAME = {
@@ -198,6 +199,55 @@ describe('LessonPage', () => {
     expect(first.findAll('.lesson-step-back')).toHaveLength(0);
     expect(last.findAll('.lesson-step-next')).toHaveLength(0);
     expect(last.findAll('h2').map(heading => heading.text())).toEqual(['Sources']);
+  });
+
+  // QUIZ-657. Eight steps with a game: the last is Sources.
+  it('leads the last step to the next lesson in the reading order', async () => {
+    mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
+
+    const wrapper = await mountLesson(8);
+
+    const link = wrapper.find('.lesson-next-lesson');
+    expect(link.attributes('href')).toBe('?lesson=tool-returns-and-server-claims');
+    expect(link.text()).toBe('Next lesson: What a tool returns →');
+  });
+
+  it('shows no next-lesson link before the last step', async () => {
+    mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
+
+    const wrapper = await mountLesson(7);
+
+    expect(wrapper.findAll('.lesson-next-lesson')).toHaveLength(0);
+  });
+
+  it('shows no next-lesson link on the last lesson of an area', async () => {
+    mockFetchJson({ ...LESSON, game: GAME, nextLesson: null });
+
+    const wrapper = await mountLesson(8);
+
+    expect(wrapper.findAll('.lesson-next-lesson')).toHaveLength(0);
+    expect(wrapper.find('.lesson-back').text()).toBe('Back to the track');
+  });
+
+  // QUIZ-658. Eight steps with a game: the last is Sources.
+  const progressPosts = () => vi.mocked(fetch).mock.calls.filter(([url]) => String(url).includes('/progress'));
+
+  it('records the lesson as completed when the last step page loads', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+
+    await mountLesson(8);
+
+    expect(progressPosts().map(([url, init]) => [String(url).split('?')[0], init?.method, init?.body]))
+      .toEqual([[`${HOST}/api/lessons/tool-selection/progress`, 'POST', '{"completed":true}']]);
+  });
+
+  // QUIZ-660.
+  it('records the lesson as started on a step page before the last', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+
+    await mountLesson(7);
+
+    expect(progressPosts().map(([, init]) => init?.body)).toEqual(['{"completed":false}']);
   });
 
   it('shows the first step for a step past the end', async () => {
