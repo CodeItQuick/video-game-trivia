@@ -27178,6 +27178,7 @@ and the row of `.track-list` stretches every card in it to the tallest card.
 - With topics open on one card, the action row of the card next to it stays
   in the same place
 - The cards in a row still read as one row when every list is closed
+- The card beside an open list keeps its own height (added 2026-11-12, after the user saw the neighbour still stretch)
 
 ---
 
