@@ -163,6 +163,23 @@ describe('LessonList', () => {
     expect(wrapper.find('.lesson-back').attributes('href')).toBe('?track=ai-assisted-developer');
   });
 
+  // QUIZ-677. Above the first group, not under the last card.
+  it('puts the link back to the track first on the page', async () => {
+    mockFetchJson(LISTING);
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('.lesson-list').element.firstElementChild?.textContent?.trim()).toBe('Back to the track');
+  });
+
+  it('says what to do when the request fails', async () => {
+    mockFetchRejected();
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('.error-banner span').text()).toBe('The lessons did not load. Check your connection, then try again.');
+  });
+
   it('says there are no lessons and links back to the start', async () => {
     mockFetchJson({ lessons: [], branchId: null, trackId: null });
 

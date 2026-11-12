@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { flushPromises } from '@vue/test-utils';
 import LessonPage from '../../../src/features/lessons/LessonPage.vue';
 import { HOST } from '../../support/api';
-import { mockFetchJson, mockFetchStatus } from '../../support/fetch-stubs';
+import { mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 
 afterEach(() => {
@@ -368,6 +368,32 @@ describe('LessonPage', () => {
     const wrapper = await mountLesson(6);
 
     expect(wrapper.find('.lesson-close p').text()).toBe('An agent picks from what it sees.');
+  });
+
+  // QUIZ-677.
+  it('links every step to the lessons of its area', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountLesson(3);
+
+    expect(wrapper.find('.lesson-list-link').attributes('href')).toBe('?lessons=agentic_coding');
+  });
+
+  it('links a lesson that is not found to the track the app opens on', async () => {
+    mockFetchStatus(404);
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.find('.lesson-not-found-track').attributes('href')).toBe('?track=backend-developer');
+  });
+
+  it('says what to do when the lesson does not load', async () => {
+    mockFetchRejected();
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.find('.error-banner span').text()).toBe('The lesson did not load. Check your connection, then try again.');
+    expect(wrapper.find('.error-dismiss').text()).toBe('Try again');
   });
 
   it('shows a not-found notice and no lesson content on a 404', async () => {

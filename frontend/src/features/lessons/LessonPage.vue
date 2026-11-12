@@ -13,6 +13,7 @@ import EvidenceBadges from './EvidenceBadges.vue';
 import { lessonSteps, rememberStep } from './lesson-steps';
 import type { LessonView } from './lesson-types';
 import { lessonLinkFromLocation } from '../../lesson-link';
+import { DEFAULT_TRACK } from '../../track-link';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
 
@@ -48,7 +49,7 @@ const load = async () => {
     lesson.value = await response.json();
     void recordProgress(stepIndex.value === steps.value.length - 1);
   } catch {
-    error.value = 'Failed to load the lesson.';
+    error.value = 'The lesson did not load. Check your connection, then try again.';
   } finally {
     loading.value = false;
   }
@@ -131,7 +132,8 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
 
     <section v-else-if="notFound" id="lesson-not-found" class="card">
       <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-4">Lesson not found</h1>
-      <a href="/" class="text-sage underline">Go to the start</a>
+      <!-- QUIZ-677. An unknown id names no branch, so the way out is the track the app opens on. -->
+      <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline lesson-not-found-track">Go to the {{ DEFAULT_TRACK.label }} track</a>
     </section>
 
     <div v-else-if="!lesson" class="error-banner" role="alert">
@@ -140,6 +142,8 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
     </div>
 
     <template v-else>
+      <!-- QUIZ-677. Every step has a way out to the list of its branch. -->
+      <a :href="`?lessons=${lesson.area}`" class="lesson-list-link inline-block text-(length:--type-sm) text-sage underline mb-2">All lessons</a>
       <h1 ref="pageTop" tabindex="-1" class="text-(length:--type-xl) leading-snug font-semibold mb-4 focus:outline-none">{{ lesson.title }}</h1>
       <p class="lesson-step-count text-(length:--type-sm) font-semibold uppercase tracking-wide mb-4">
         Step {{ stepIndex + 1 }} of {{ steps.length }}

@@ -32,7 +32,7 @@ const load = async () => {
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     listing.value = await response.json();
   } catch {
-    error.value = 'Failed to load the lessons.';
+    error.value = 'The lessons did not load. Check your connection, then try again.';
   } finally {
     loading.value = false;
   }
@@ -88,6 +88,10 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
     </div>
 
     <template v-else>
+      <!-- QUIZ-677. The way back sits above the first group, not under 35 cards. -->
+      <a :href="backHref()" class="text-sage underline lesson-back inline-block text-(length:--type-sm) mb-2">
+        {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
+      </a>
       <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-4">Lessons</h1>
       <p v-if="listing.lessons.length === 0" class="lesson-list-empty mb-4">No lessons yet</p>
       <template v-else>
@@ -114,9 +118,6 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
           </ul>
         </div>
       </template>
-      <a :href="backHref()" class="text-sage underline lesson-back">
-        {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
-      </a>
     </template>
   </section>
 </template>
