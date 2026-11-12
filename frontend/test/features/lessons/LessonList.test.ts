@@ -68,6 +68,15 @@ describe('LessonList', () => {
       .toEqual(['How an agent chooses a tool', 'Another lesson']);
   });
 
+  // QUIZ-679. Muted, and still said in words by the status line.
+  it('mutes a completed card and leaves the others as they are', async () => {
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], status: null }] });
+
+    const wrapper = await mountList();
+
+    expect(wrapper.findAll('.lesson-card > div').map(card => card.classes().includes('lesson-card--completed'))).toEqual([true, false]);
+  });
+
   it('stacks the cards in one column and shows two from the sm width', async () => {
     mockFetchJson(LISTING);
 

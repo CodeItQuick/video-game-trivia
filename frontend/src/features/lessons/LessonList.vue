@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
-import SimpleCard from '../../components/SimpleCard.vue';
 import AppButton from '../../components/AppButton.vue';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
@@ -124,22 +123,27 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
         <div v-for="section in sections" :key="section.title ?? ''" class="lesson-group">
           <h2 v-if="section.title" class="lesson-group-title text-(length:--type-lg) leading-snug font-semibold mt-6 mb-3 scroll-mt-24">{{ section.title }}</h2>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-            <!-- QUIZ-581. The content slot, because the card's own title link calls preventDefault. -->
+            <!-- QUIZ-679. A card of its own: 16 px sides, so the text column is 311 px at 375 px.
+                 The title link stretches over the card, so a click anywhere opens the lesson. -->
             <li v-for="lesson in section.lessons" :key="lesson.id" class="lesson-card">
-              <SimpleCard :show-read-more="false" :show-header="false" class="h-full">
-                <template #content>
-                  <a :href="lessonHref(lesson)" class="text-sage underline font-semibold lesson-list-title">{{ lesson.title }}</a>
-                  <p class="lesson-list-opening mt-2">{{ lesson.opening }}</p>
-                  <p class="text-(length:--type-sm) mt-2">
+              <div
+                class="relative h-full flex flex-col px-4 py-4 rounded-lg"
+                :class="lesson.status === 'completed' ? 'lesson-card--completed bg-bg border border-border' : 'bg-surface shadow-md'"
+              >
+                <a :href="lessonHref(lesson)" class="text-sage underline font-semibold text-(length:--type-lg) leading-snug text-pretty lesson-list-title after:absolute after:inset-0">{{ lesson.title }}</a>
+                <p class="lesson-list-opening mt-2 text-pretty" :class="{ 'text-text-secondary': lesson.status === 'completed' }">{{ lesson.opening }}</p>
+                <!-- The meta lines sit at the foot of the card, so two cards in a row align them. -->
+                <div class="mt-auto pt-2 text-(length:--type-sm)">
+                  <p>
                     <span class="lesson-list-count">{{ questionLabel(lesson.questionCount) }}</span>
                     <span aria-hidden="true"> · </span>
                     <span class="lesson-list-minutes">{{ lesson.minutes }} min read</span>
                   </p>
                   <!-- QUIZ-658, QUIZ-660. Said in words, so the colour is not the message. -->
-                  <p v-if="lesson.status === 'completed'" class="lesson-status lesson-status--completed text-(length:--type-sm) font-semibold mt-2 text-sage-hover">✓ Completed</p>
-                  <p v-else-if="lesson.status === 'started'" class="lesson-status lesson-status--started text-(length:--type-sm) mt-2">Started</p>
-                </template>
-              </SimpleCard>
+                  <p v-if="lesson.status === 'completed'" class="lesson-status lesson-status--completed font-semibold mt-2 text-sage-hover">✓ Completed</p>
+                  <p v-else-if="lesson.status === 'started'" class="lesson-status lesson-status--started mt-2">Started</p>
+                </div>
+              </div>
             </li>
           </ul>
         </div>
