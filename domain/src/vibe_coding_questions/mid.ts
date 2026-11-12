@@ -923,6 +923,204 @@ const midQuestions = [
         tags: ['Prototype to Production', 'Load Testing'],
         explanation: 'Generated service applications that pass their functional tests degrade under sustained load, with memory growing steadily over 48- to 50-hour runs. Human-written versions aged the same way, so the lesson is that functional tests miss it.'
     },
+    {
+        setup: 'Researchers in 2026 counted who wrote the committed code in open-source agent sessions.',
+        question: 'Which tool appeared in most of those sessions?',
+        a: 'GitHub Copilot',
+        b: 'Cursor Agent',
+        c: 'Claude Code',
+        e: 'Devin',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Main Agent'],
+        explanation: 'Real coding agent use is bimodal. In 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it. About 85 percent of the almost 18,000 open-source sessions were Claude Code.'
+    },
+    {
+        setup: 'Three small studies from 2024 to 2026 ranked learners by their knowledge of how LLMs function.',
+        question: 'Where did the most knowledgeable learners land on scores?',
+        a: 'Lowest of all',
+        b: 'Near the middle',
+        c: 'Highest of all',
+        e: 'Below average',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Top Scorers'],
+        explanation: 'Knowing how the models work predicts success with LLM tools, where general AI familiarity does not. The students who best understood the models used them most deliberately and scored highest. The evidence is three small studies from 2024 to 2026.'
+    },
+    {
+        setup: 'In 2024, 120 beginning coders struggled to write working prompts that made a code model solve problems.',
+        question: 'How hard were those problems for their skill?',
+        a: 'Far beyond it',
+        b: 'Graduate level',
+        c: 'At their level',
+        e: 'Expert level',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Problem Level'],
+        explanation: 'Beginners cannot reliably describe in words a program that they could write. 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, in a 2024 controlled study with a code model of 2023.'
+    },
+    {
+        setup: 'In 2026, ProjDevBench and RepoZero measured how often agent-built projects passed project-level acceptance.',
+        question: 'About how high did the best acceptance rate reach?',
+        a: 'About 95 percent',
+        b: 'About 75 percent',
+        c: 'About 55 percent',
+        e: 'About 5 percent',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Project Acceptance'],
+        explanation: 'Building a whole working application from a specification remains unreliable for frontier models. Project-level acceptance ran from 27.38 to 55 percent in 2026 benchmarks, and the best of 16 models reached 61.8 percent of held-out workflows.'
+    },
+    {
+        setup: 'Non-technical people sent subscription chatbots such as Gemini Pro a 2025 request for an app with 16 functions.',
+        question: 'Roughly how many of those functions got built?',
+        a: 'About 2',
+        b: 'About 6',
+        c: 'About 12',
+        e: 'None at all',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Paid Functions'],
+        explanation: 'The model tier decides much of a whole-app outcome. In 2025, paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4. In 2026, whole-repository pass@1 across 13 frontier models ran from 11.7 to 67.7 percent.'
+    },
+    {
+        setup: 'In 2026, coding agents built 97 games across 11 genres for GameXpert-Bench.',
+        question: 'Where did the agents fall shortest?',
+        a: 'Playable foundations',
+        b: 'Starting screens',
+        c: 'Runtime verification',
+        e: 'Project setup',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Runtime Behavior'],
+        explanation: 'A generated game that runs is often not the game that was asked for. In GameXpert-Bench in 2026, coding agents built playable foundations better than they verified runtime behavior, and game rules and ending conditions were the hardest parts.'
+    },
+    {
+        setup: 'In 2025, beginning programmers understood what LLM-generated code does in only about a third of task instances.',
+        question: 'About how many CS1 students took part?',
+        a: 'About 3',
+        b: 'About 3,000',
+        c: 'About 30',
+        e: 'About 300,000',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Study Size'],
+        explanation: 'Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes. The study had 32 CS1 students on 160 task instances in 2025.'
+    },
+    {
+        setup: 'In 2025, 527 research coders rated their confidence in how they check AI-written code.',
+        question: 'How closely did confidence follow the check they used?',
+        a: 'Very closely',
+        b: 'Exactly',
+        c: 'Barely',
+        e: 'Closely',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Strategy Link'],
+        explanation: 'People who code with AI mostly check its output by running it. Confidence in the check tracks confidence in the tool and in oneself, not the strategy used. The evidence is 527 accounts from a 2025 survey of researchers who write code.'
+    },
+    {
+        setup: 'People checking AI-generated data analyses compared results with known values and inspected intermediate tables.',
+        question: 'What kind of studies found these checking habits?',
+        a: 'Large surveys',
+        b: 'Randomized trials',
+        c: 'Qualitative studies',
+        e: 'Usage telemetry',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Evidence Kind'],
+        explanation: 'People checking an AI-generated data analysis check the data as much as the code. The evidence is a 2024 qualitative study of 22 analysts and a 2024 formative study of 8 users, both small qualitative samples.'
+    },
+    {
+        setup: 'A clinician-built app scored 92 on usability and passed all 78 automated cases. Reviewers then checked its privacy.',
+        question: 'What did the reviewers find about its privacy?',
+        a: 'Nothing wrong',
+        b: 'Extra encryption',
+        c: 'Privacy breach',
+        e: 'Stricter settings',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Privacy Claim'],
+        explanation: 'The most consequential defects in deployed AI-built tools are silent. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach.'
+    },
+    {
+        setup: 'A 2025 study timed seven live-streamed vibe coding sessions and found much waiting and repetition.',
+        question: 'Who picked the tools used in those sessions?',
+        a: 'The researchers',
+        b: 'Tool vendors',
+        c: 'The streamers',
+        e: 'Their employers',
+        mmr: 200,
+        tags: ['Iteration & Repair', 'Tool Choice'],
+        explanation: 'Much of a vibe coding session is waiting and repetition. The evidence is one 2025 study of 7 live-streamed sessions and 254 prompts. The sample is small, and the tools are those the streamers chose in 2025.'
+    },
+    {
+        setup: 'In 2025, introductory students switched between prompting an AI and editing code by hand.',
+        question: 'About how many interactions did that study log?',
+        a: 'About 130',
+        b: 'About 1,300',
+        c: 'About 13,000',
+        e: 'About 1.3 million',
+        mmr: 200,
+        tags: ['Iteration & Repair', 'Interaction Count'],
+        explanation: 'Builders move from prompting to manual editing as tasks get harder, and most of those edits are short last-mile repairs. The evidence is 13,305 interactions from 355 introductory students in 2025.'
+    },
+    {
+        setup: 'Developers in 11,579 IDE chat sessions managed what the model knew as their projects grew.',
+        question: 'Where did these developers keep their plans?',
+        a: 'In their heads',
+        b: 'In chat only',
+        c: 'In persistent files',
+        e: 'In email',
+        mmr: 200,
+        tags: ['Iteration & Repair', 'Plan Files'],
+        explanation: 'As a project grows, builders manage the model context on purpose. Developers in real IDE chat sessions start new sessions to refresh context and keep plans in persistent files. The evidence is 11,579 Cursor and GitHub Copilot sessions, 2025 to 2026.'
+    },
+    {
+        setup: 'In 2022, Copilot attempted 166 small first-year programming problems before anyone reworded the requests.',
+        question: 'About what share did it solve first time?',
+        a: 'About 10 percent',
+        b: 'Nearly all',
+        c: 'About half',
+        e: 'About 90 percent',
+        mmr: 200,
+        tags: ['Iteration & Repair', 'First-Try Share'],
+        explanation: 'On small, well-specified exercises, rewording the request recovers most first-attempt failures. Copilot solved about half of 166 CS1 problems first time and 60 percent of the rest after natural-language changes, with researchers writing the changes.'
+    },
+    {
+        setup: 'A clinician with little coding experience vibe coded an inventory app that met all eight requirements.',
+        question: 'About how long did the build take?',
+        a: 'About 13 minutes',
+        b: 'About 13 weeks',
+        c: 'About 13 hours',
+        e: 'About 13 months',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Clinical Build'],
+        explanation: 'Domain experts with little or no coding experience can build working single-purpose tools quickly. A clinical inventory app met all eight requirements in about 13 hours. The 2026 case reports are self-evaluated and silent on long-term upkeep.'
+    },
+    {
+        setup: 'In 2026, learners let an AI write freely in Cursor, then faced a maintenance task without the AI.',
+        question: 'About what share of them failed?',
+        a: 'About 10 percent',
+        b: 'About 40 percent',
+        c: 'About 75 percent',
+        e: 'About 99 percent',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Blackout Failures'],
+        explanation: 'Builders who let the AI write freely produce working code, but most cannot maintain it without the AI. 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate, in a 2026 experiment.'
+    },
+    {
+        setup: 'A team will take a vibe-coded system toward production in 2026.',
+        question: 'What must the team write down and audit?',
+        a: 'Marketing copy',
+        b: 'Prompt history',
+        c: 'Missing constraints',
+        e: 'Color palette',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Constraint Audit'],
+        explanation: 'Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration. The evidence is small: one 2026 team report and 2025 interviews.'
+    },
+    {
+        setup: 'Generated service apps that passed their functional tests ran under sustained load for about two days.',
+        question: 'In how many app and environment combinations did memory grow?',
+        a: 'One of them',
+        b: 'None of them',
+        c: 'Most of them',
+        e: 'Half of them',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Aging Spread'],
+        explanation: 'Generated service applications that pass their functional tests degrade under sustained load. In 48- to 50-hour runs, memory grew steadily in most application and environment combinations. Human-written versions aged the same way, so functional tests miss it.'
+    },
 ];
 
 export default midQuestions;

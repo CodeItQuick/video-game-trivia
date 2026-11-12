@@ -924,6 +924,204 @@ const juniorQuestions = [
         tags: ['Prototype to Production', 'Design Tool Faults'],
         explanation: 'Websites built from prompts mostly ship with accessibility failures. AI design tools and website builders produced contrast, target size and screen reader problems, and most ChatGPT-built sites in a 2024 study had violations.'
     },
+    {
+        setup: 'In 2026, a controlled framework compared vibe coding groups led by human instructions with groups led by AI instructions.',
+        question: 'About how many participants took part overall?',
+        a: 'About 70',
+        b: 'About 7,000',
+        c: 'About 700',
+        e: 'About 70,000',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Participant Count'],
+        explanation: 'Human-led instruction beats AI-led instruction in vibe coding, and hybrids did best when humans instructed and the AI evaluated. The finding comes from 20 experiments with 737 participants in 2026. The models are not named.'
+    },
+    {
+        setup: 'Blind and low-vision programmers used AI code assistants in 2025 studies, including two weeks with GitHub Copilot.',
+        question: 'Which gain did the assistants give these programmers?',
+        a: 'Lower prices',
+        b: 'Larger fonts',
+        c: 'More speed',
+        e: 'Louder audio',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Speed Gains'],
+        explanation: 'Blind and low-vision programmers gain speed and access from AI code assistants. They also meet new barriers: they struggle to convey intent and to interpret output, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues.'
+    },
+    {
+        setup: 'A 2026 classroom study found that strong computational thinkers in grade eight leaned on an AI helper differently.',
+        question: 'What purpose did those strong thinkers give the helper?',
+        a: 'Copying answers',
+        b: 'Skipping tests',
+        c: 'Understanding code',
+        e: 'Avoiding plans',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Understanding First'],
+        explanation: 'Planning before prompting marks the students who succeed with an AI coding assistant. High computational-thinking students used the assistant to understand code, while struggling students used it reactively for answers. The evidence comes from small student studies of 2023 to 2026.'
+    },
+    {
+        setup: 'In 2026, ViBench had nine models keep extending web apps that each model had generated earlier.',
+        question: 'How many of the nine models got worse?',
+        a: 'One of nine',
+        b: 'None of them',
+        c: 'Seven of nine',
+        e: 'Two of nine',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Degraded Models'],
+        explanation: 'Errors compound when a model extends code it generated itself. Seven of nine models degraded in the Vibe-on-Vibe setting, and complete failure rates rose sharply. The models of 2026 included Claude Opus 4.6 and GPT-5.2.'
+    },
+    {
+        setup: 'In 2026, coding agents asked to build full websites tended to generate the frontend only.',
+        question: 'Which other tools showed the same pattern?',
+        a: 'Spreadsheet tools',
+        b: 'Compiler suites',
+        c: 'App builders',
+        e: 'Code linters',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Platforms Too'],
+        explanation: 'Agents asked to build a website tend to generate the frontend only, and fancy visual effects mask missing data processing and storage. A 2026 benchmark with frontend, backend and database tests and six app builder platforms in 2026 both showed it.'
+    },
+    {
+        setup: 'A model generated your mobile app, and it builds without a single error.',
+        question: 'What must you still check next?',
+        a: 'Build logs',
+        b: 'App icon',
+        c: 'Task completion',
+        e: 'File size',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'After the Build'],
+        explanation: 'A successful build hides whether a generated mobile app works. OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task, and the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct.'
+    },
+    {
+        setup: 'Vibe coders in 2025 practitioner accounts described the quality assurance step on their projects.',
+        question: 'What usually happened to that step?',
+        a: 'Done twice over',
+        b: 'Fully automated',
+        c: 'Often skipped',
+        e: 'Done by experts',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Skipped Assurance'],
+        explanation: 'Vibe coders mostly verify by running the app. Quality assurance is often skipped, outputs are kept unmodified, or checks go back to the AI. The evidence is a 2025 review of 101 practitioner sources, a 2025 Replit study and a 2025 hackathon.'
+    },
+    {
+        setup: 'In 2025 and 2026, developers committed thousands of Cursor and GitHub Copilot chat sessions to public repositories.',
+        question: 'About how many developers wrote those sessions?',
+        a: 'About 9',
+        b: 'About 90',
+        c: 'About 900',
+        e: 'About 90,000',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Developer Count'],
+        explanation: 'Developers in real IDE chat sessions delegate diagnosis, comprehension and validation to the AI rather than check code and outputs themselves. The evidence is 11,579 Cursor and GitHub Copilot sessions from 899 developers, 2025 to 2026.'
+    },
+    {
+        setup: 'In 2022, non-programmers judged candidate SQL programs by comparing their outputs on inputs they chose.',
+        question: 'Which model wrote the candidate programs?',
+        a: 'CodeBERT',
+        b: 'AlphaCode',
+        c: 'Codex',
+        e: 'PolyCoder',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Candidate Source'],
+        explanation: 'Checking behavior on concrete inputs lets people judge programs they cannot read. Non-programmers who chose between the outputs of candidate SQL programs from Codex matched expert annotators at 75 percent accuracy in a 2022 study.'
+    },
+    {
+        setup: 'In 2026, researchers examined four web apps from three vibe coding systems for failures.',
+        question: 'How many of the apps held a silent failure?',
+        a: 'No app',
+        b: 'One app',
+        c: 'Every app',
+        e: 'Two apps',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Four-App Study'],
+        explanation: 'A generated web app can look right and still fail in behavior. In a 2026 study of four apps from three vibe coding systems, every app held a silent failure, with 23 failures in all.'
+    },
+    {
+        setup: 'In 2024, a participant on a complex web task kept getting unhelpful replies from ChatGPT.',
+        question: 'What did such participants often do?',
+        a: 'Got there eventually',
+        b: 'Finished faster',
+        c: 'Gave up',
+        e: 'Solved it quickly',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Likely Outcome'],
+        explanation: 'Persistent unhelpful responses drive builders to give up. 17 of 26 participants abandoned ChatGPT in a complex web task, and unhelpful responses raised the likelihood of abandonment by a factor of 11. The evidence is one 2024 study.'
+    },
+    {
+        setup: 'In 2024, novices fixed six buggy programs with either compiler messages or GPT-4 explanations.',
+        question: 'In how many tasks were the GPT-4 explanations faster?',
+        a: 'All six',
+        b: 'Five tasks',
+        c: 'One task',
+        e: 'Three tasks',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Faster Tasks'],
+        explanation: 'An LLM explanation of an error makes novices feel the error is clearer without making them fix it faster. GPT-4 explanations beat compiler messages in only 1 of 6 tasks in a 2024 study of 106 students.'
+    },
+    {
+        setup: 'In 2024, CS1 students fixed bugs with error explanations, and one set beat GPT-4 for repair speed.',
+        question: 'Who wrote the explanations that beat GPT-4?',
+        a: 'The model itself',
+        b: 'The compiler',
+        c: 'Human experts',
+        e: 'Fellow students',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Expert Authors'],
+        explanation: 'Error help shaped like an expert explanation speeds novice repair where a stock LLM explanation does not. Handwritten expert explanations beat GPT-4 in 2024, and GPT-4o tuned to the expert style beat baseline GPT-4o in 2025.'
+    },
+    {
+        setup: 'In a 2025 study, students built a frontend with an LLM and asked it to fix errors.',
+        question: 'How much of the code could students write themselves?',
+        a: 'All of it',
+        b: 'Half of it',
+        c: 'None of it',
+        e: 'Most of it',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'LLM-Only Rule'],
+        explanation: 'Students who built a frontend through an LLM alone were more likely to end with runnable code when they asked it to fix errors. The students could use only LLM-written code. The evidence is one 2025 study.'
+    },
+    {
+        setup: 'In 2025 and 2026, non-technical users built throw-away prototypes by vibe coding.',
+        question: 'How polished could those prototypes be?',
+        a: 'Barely working',
+        b: 'Paper sketches',
+        c: 'High fidelity',
+        e: 'Text only',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Prototype Fidelity'],
+        explanation: 'Non-technical users can build high-fidelity throw-away prototypes by vibe coding, but deployment and long-term maintenance stay dependent on technical expertise. The evidence is a 2026 survey with interviews, a 2025 hackathon and a 2026 first-person account.'
+    },
+    {
+        setup: 'An AI app builder gave a founder a polished multi-role app that works in the demo.',
+        question: 'What must the founder check before launch?',
+        a: 'Demo is enough',
+        b: 'Logo design',
+        c: 'Backend behavior',
+        e: 'Page layout',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Launch Check'],
+        explanation: 'AI app builder platforms produce polished user interfaces over absent or broken backends, and none of six platforms scored above 60 percent on engineering quality in 2026. Concurrency handling scored as low as 6 percent.'
+    },
+    {
+        setup: 'Product team members in 2025 described which part of a product they build by vibe coding.',
+        question: 'Which part do they mostly vibe code?',
+        a: 'Database layer',
+        b: 'Billing system',
+        c: 'Front end',
+        e: 'Release pipeline',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Front-End Work'],
+        explanation: 'Product teams use vibe coding for early front-end prototypes and rarely for production. Integration with backends, APIs and deployment pipelines is the main bottleneck after the minimum viable product. The evidence is 22 interviews in 2025 and a 2026 survey.'
+    },
+    {
+        setup: 'In 2025, twelve novices used Wix ADI, an AI full-site generator, starting with its onboarding tasks.',
+        question: 'How did the novices do at onboarding?',
+        a: 'Mostly failed',
+        b: 'Never started',
+        c: 'Mostly finished',
+        e: 'Skipped it',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Onboarding Tasks'],
+        explanation: 'Novices in an AI full-site generator finish onboarding but fail more as the work moves to customization. Task completion fell to 67 and then 33 percent for twelve novices with Wix ADI in 2025.'
+    },
 ];
 
 export default juniorQuestions;

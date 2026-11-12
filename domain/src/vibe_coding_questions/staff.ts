@@ -921,6 +921,204 @@ const staffQuestions = [
         tags: ['Prototype to Production', 'Research Group'],
         explanation: 'Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps it suggests. Both studies come from one research group, with GitHub Copilot.'
     },
+    {
+        setup: 'A preregistered 2026 study tested 100 tertiary students in a vibe coding environment.',
+        question: 'What did that study environment mirror?',
+        a: 'Paper worksheets',
+        b: 'Robot kits',
+        c: 'Commercial tools',
+        e: 'Spreadsheet macros',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Study Environment'],
+        explanation: 'Programming knowledge still predicts vibe coding success. Writing skill and CS achievement both predicted performance in a preregistered 2026 study of 100 tertiary students, in an environment that mirrors commercial tools.'
+    },
+    {
+        setup: 'A 2024 benchmark translated its coding instructions into Chinese and reran them on nine models.',
+        question: 'What was the minimum loss in pass@1?',
+        a: 'About 1 percent',
+        b: 'About 60 percent',
+        c: 'About 13 percent',
+        e: 'About 90 percent',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Language Cost'],
+        explanation: 'Writing the request in a language other than English costs accuracy, and the cost shrinks with current commercial models. Chinese instructions cut pass@1 by at least 13 percent across nine code models in 2024.'
+    },
+    {
+        setup: 'A preregistered 2026 study of 100 students correlated CS achievement with vibe coding performance.',
+        question: 'About how strong was that correlation?',
+        a: 'About 0.04',
+        b: 'About 0.95',
+        c: 'About 0.4',
+        e: 'About -0.4',
+        mmr: 400,
+        tags: ['Builders & Skills', 'CS Correlation'],
+        explanation: 'Of the two skills that predict vibe coding performance, programming knowledge outweighs writing. CS achievement correlated at r = .39 and writing skill at r = .29, with CS adding about twice the unique variance.'
+    },
+    {
+        setup: 'A team must pick a model to generate a whole application in 2026.',
+        question: 'Which evidence must drive the choice?',
+        a: 'HumanEval scores',
+        b: 'Model size',
+        c: 'App-level results',
+        e: 'Release date',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'Model Choice'],
+        explanation: 'Near-saturated function-level scores do not carry over to whole applications. No model of 16 exceeded a 45 percent functional score on application-level generation in 2026, while HumanEval Pass@1 stood at 99.4 percent.'
+    },
+    {
+        setup: 'An analyst receives a finance spreadsheet model that an agent built, with many chained calculations.',
+        question: 'What must the analyst do with it?',
+        a: 'Skip the review',
+        b: 'Add more chains',
+        c: 'Check each link',
+        e: 'Run it unchecked',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'Chained Formulas'],
+        explanation: 'Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations. The evidence is 18 agents in 2026 and studies of GPT models.'
+    },
+    {
+        setup: 'Your coding agent never runs tests on its own work while it generates a whole web app.',
+        question: 'What does the 2026 evidence predict for the app?',
+        a: 'Higher accuracy',
+        b: 'Same accuracy',
+        c: 'Lower accuracy',
+        e: 'Faster delivery',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'No Self-Tests'],
+        explanation: 'Self-testing during generation predicts whether a generated application works, with a Pearson correlation of 0.72 against end-to-end accuracy across 16 frontier models of 2026. The link is correlational.'
+    },
+    {
+        setup: 'In 2024, first-year programming students often handed whole course tasks to ChatGPT.',
+        question: 'About how many students did that study observe?',
+        a: 'About 1,500',
+        b: 'About 150',
+        c: 'About 15',
+        e: 'About 15,000',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Novice Sample'],
+        explanation: 'Novices given an AI assistant often hand it the whole task and rarely verify the solution it returns. The evidence is 15 CS1 students with ChatGPT in 2024 and a 2025 Replit think-aloud study of students.'
+    },
+    {
+        setup: 'In 2026, 300 generated user interfaces passed automated accessibility checks yet held hundreds of semantic violations.',
+        question: 'What do those automated checkers actually inspect?',
+        a: 'Content meaning',
+        b: 'Screen reader output',
+        c: 'Syntax only',
+        e: 'User feedback',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Automated Limits'],
+        explanation: 'A generated interface can pass automated accessibility checks and still fail screen reader users. 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see.'
+    },
+    {
+        setup: 'An LLM-written LAMMPS input script for a lab simulation passes the parser on the first run.',
+        question: 'What must happen before the lab trusts its results?',
+        a: 'Parser rerun',
+        b: 'Nothing further',
+        c: 'Scientific review',
+        e: 'Faster hardware',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Scientific Review'],
+        explanation: 'Generated code that runs can still be scientifically wrong. LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct in 2026.'
+    },
+    {
+        setup: 'An AI testing agent filed dozens of bug reports on a builder\'s generated web app.',
+        question: 'What must the builder do with those reports?',
+        a: 'Fix every one',
+        b: 'Ignore them all',
+        c: 'Check each one',
+        e: 'Delete the app',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Agent Reports'],
+        explanation: 'Handing the check of a generated web app to an AI testing agent is not yet reliable. An agent tester produced 85 percent false positives on 120 websites in 2025, and vision-language models found few annotated bugs in 2026.'
+    },
+    {
+        setup: 'A 2025 framework analysis studied recorded vibe coding sessions in which builders fixed apps by prompting.',
+        question: 'About how many hours of sessions did it analyze?',
+        a: 'About 8',
+        b: 'About 800',
+        c: 'About 80',
+        e: 'About 8,000',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Session Hours'],
+        explanation: 'Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts. The evidence includes a 2025 framework analysis of 8 hours of sessions and a 2025 grounded-theory study.'
+    },
+    {
+        setup: 'A 2025 review found that vibe coding runs as a loop of generation, evaluation and revision.',
+        question: 'Which kinds of sources did that review draw on?',
+        a: 'Vendor ads only',
+        b: 'Single benchmark',
+        c: 'Academic and practitioner',
+        e: 'Patent filings',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Multivocal Review'],
+        explanation: 'Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt. The evidence is a multivocal review of 47 peer-reviewed and practitioner sources to October 2025 and two 2025 qualitative session studies.'
+    },
+    {
+        setup: 'Beginning coders kept extending failing prompts to a 2023 code model instead of starting fresh.',
+        question: 'About how many beginners took part in that study?',
+        a: 'About 12',
+        b: 'About 1,200',
+        c: 'About 120',
+        e: 'About 12,000',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Beginner Sample'],
+        explanation: 'When a generated program is wrong, novices add detail to the request instead of starting over or reading the code. The evidence is 120 beginning coders with a code model of 2023 and more than 900 CS1 students with GPT-4o mini in 2026.'
+    },
+    {
+        setup: 'Students thought aloud on Replit in 2025, and most of their prompts were debugging requests.',
+        question: 'About how many students thought aloud?',
+        a: 'About 2',
+        b: 'About 200',
+        c: 'About 20',
+        e: 'About 2,000',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Replit Sample'],
+        explanation: 'Most prompting in a vibe coding session is repair, not new features. 61 percent of prompts from 19 students thinking aloud on Replit in 2025 were debugging requests.'
+    },
+    {
+        setup: 'A 2025 review gathered first-hand accounts in which vibe coders judged their apps fast but flawed.',
+        question: 'About how many accounts did the review gather?',
+        a: 'About 50',
+        b: 'About 5',
+        c: 'About 500',
+        e: 'About 50,000',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Account Count'],
+        explanation: 'Vibe coders themselves mostly judge the result fast but flawed. Motivated by speed, they report reliability and maintainability concerns in 518 first-hand accounts from 2025. This is self-report, not measurement.'
+    },
+    {
+        setup: 'In 2025, two evaluations tested whether asking for accessibility in the prompt made generated sites accessible.',
+        question: 'Which standard did both evaluations test against?',
+        a: 'ISO 9001',
+        b: 'PCI DSS 4.0',
+        c: 'WCAG 2.1',
+        e: 'OWASP Top 10',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Audit Standard'],
+        explanation: 'Asking for accessibility in the prompt does not make a generated site accessible. With ChatGPT and Claude it reduced violations but semantic barriers persisted, and five AI design tools did not improve. Both 2025 evaluations used WCAG 2.1.'
+    },
+    {
+        setup: 'Benchmarks in 2025 and 2026 tested LLMs on cloud templates and on Docker and Kubernetes tasks.',
+        question: 'Which step of going live did they show is weak?',
+        a: 'Marketing copy',
+        b: 'App naming',
+        c: 'Deployment configuration',
+        e: 'Logo design',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Weak Step'],
+        explanation: 'Deployment configuration is a weak step in going live. Six LLMs produced deployable templates on the first attempt 20.8 to 30.2 percent of the time, and seven models resolved 52.9 to 75 percent of deployment tasks.'
+    },
+    {
+        setup: 'A team adds a request for accessibility to every prompt that generates its Android screens.',
+        question: 'What does the 2026 evidence say the team must do?',
+        a: 'Skip all testing',
+        b: 'Add more requests',
+        c: 'Check every screen',
+        e: 'Drop the audit',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Request Plan'],
+        explanation: 'Generated native Android screens carry accessibility faults, with 702 issues across four 2026 studies. The same paper found that explicit requests for accessibility often added problems, so the screens still need an audit.'
+    },
 ];
 
 export default staffQuestions;

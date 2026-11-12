@@ -66,8 +66,9 @@ describe('the floor under each Vibe Coding category', () => {
     // QUIZ-470 raised it to 36, the size of Builders & Skills and Checking
     // Unread Code after round 2. QUIZ-471 raised it to 51, the size of every
     // line except Whole-App Generation after round 3. QUIZ-472 raised it to
-    // 64, the size of the three 16-claim lines after round 4.
-    const QUESTIONS_PER_CATEGORY = 64;
+    // 64, the size of the three 16-claim lines after round 4. QUIZ-473
+    // raised it to 80, the size of every line after round 5.
+    const QUESTIONS_PER_CATEGORY = 80;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

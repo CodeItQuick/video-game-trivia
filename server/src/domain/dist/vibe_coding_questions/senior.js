@@ -925,5 +925,203 @@ const seniorQuestions = [
         tags: ['Prototype to Production', 'Screen Types'],
         explanation: 'Generated native Android screens carry accessibility faults too, and the layout toolkit matters. One 2026 paper with four studies covered seven mobile UI types and found 702 issues.'
     },
+    {
+        setup: 'A 2026 survey compared how non-coders, novices and professionals judge and verify vibe-coded software.',
+        question: 'About how many vibe coders answered it?',
+        a: 'About 16',
+        b: 'About 1,600',
+        c: 'About 160',
+        e: 'About 16,000',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Survey Size'],
+        explanation: 'Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience. The evidence is a 2026 survey of 162 vibe coders and a 2025 think-aloud study.'
+    },
+    {
+        setup: 'A 2025 interview study placed professional developers on a continuum of how they work with coding agents.',
+        question: 'What sat at the two ends of that continuum?',
+        a: 'Speed and cost',
+        b: 'Fear and trust',
+        c: 'Delegation, co-creation',
+        e: 'Junior and senior',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Continuum Ends'],
+        explanation: 'Experienced professional developers mostly do not vibe code with agents. They keep control and steer the agent. A 2025 interview study placed developers on a continuum from delegation to co-creation.'
+    },
+    {
+        setup: 'In 2025 and 2026 studies, how people worked together decided results with generative AI more than expertise did.',
+        question: 'Whose results does that evidence cover?',
+        a: 'Solo founders',
+        b: 'Lone hobbyists',
+        c: 'Student teams',
+        e: 'AI agents alone',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Team Scope'],
+        explanation: 'In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI. The evidence is student hackathons and team experiments in 2025 and 2026. It covers teams, not solo builders.'
+    },
+    {
+        setup: 'In 2026, frontier agents in SWE-AGI built systems of 1,000 to 10,000 lines and solved most tasks.',
+        question: 'What input did the agents build those systems from?',
+        a: 'Vague user stories',
+        b: 'Screenshots only',
+        c: 'Authoritative standards',
+        e: 'Chat transcripts',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Spec Input'],
+        explanation: 'Given a precise authoritative specification, 2026 frontier agents built large whole systems. The best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines in SWE-AGI. The budgets were large.'
+    },
+    {
+        setup: 'Benchmarks from 2024 to 2026 checked whether top general coding models also lead in specialized application domains.',
+        question: 'Across how many domains did DomainCodeBench test them?',
+        a: '2 domains',
+        b: '120 domains',
+        c: '12 domains',
+        e: '1 domain',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Domain Count'],
+        explanation: 'A model\'s general coding rank does not carry over to specialized frameworks. Top general-domain models did not consistently lead across 12 application domains in DomainCodeBench, and the best coding agent reached 34.2 percent on domain-specific project tasks.'
+    },
+    {
+        setup: 'In 2025, Web-Bench tested Claude 3.7 Sonnet on 50 web projects.',
+        question: 'How was each Web-Bench project structured?',
+        a: 'Single large task',
+        b: 'Random puzzles',
+        c: 'Sequential tasks',
+        e: 'Parallel teams',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Task Sequences'],
+        explanation: 'Building a working website from scratch failed most functional tests for the leading 2025 pairings. Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time in Web-Bench, which held 50 projects of 20 tasks each.'
+    },
+    {
+        setup: 'Business users were told that the AI often errs before they checked its generated analyses.',
+        question: 'How much did that warning protect them?',
+        a: 'Completely',
+        b: 'Quite well',
+        c: 'Very little',
+        e: 'Mostly well',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Warning Effect'],
+        explanation: 'People who cannot program cannot reliably verify AI-generated code. Business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, in a 2025 survey study. Beginners judging generated code showed the same.'
+    },
+    {
+        setup: 'A team reports that its generated web app works, judged by one automated evaluator.',
+        question: 'What must the report also state?',
+        a: 'Prompt length',
+        b: 'Model price',
+        c: 'Which evaluator',
+        e: 'Build time',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Reporting Verdicts'],
+        explanation: 'Whether a generated app counts as working depends on who checks. Pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent in two 2026 benchmarks, so a verdict means little without its evaluator.'
+    },
+    {
+        setup: 'In 2024, non-experts checked generated database queries with SQLucid interactive step-by-step explanations.',
+        question: 'About how far did their accuracy rise?',
+        a: 'About 2 points',
+        b: 'About 10 points',
+        c: 'About 40 points',
+        e: 'About 90 points',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Accuracy Gain'],
+        explanation: 'How a generated database query is shown decides how many errors non-experts catch. With interactive step-by-step explanations, accuracy rose from 48 to 85 percent in a 2024 study, against 56 and 67 percent for two earlier correction methods.'
+    },
+    {
+        setup: 'Four studies from 2023 to 2025 found that visible steps made errors in AI data analysis easier to find.',
+        question: 'How large was each study\'s group?',
+        a: 'Over 1,000',
+        b: 'About 500',
+        c: 'Under 25',
+        e: 'About 200',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Group Sizes'],
+        explanation: 'Breaking AI-generated data analysis into visible steps helps people check it. The evidence is four small within-subjects studies from 2023 to 2025, with 18, 24, 12 and 18 participants, and research prototypes rather than commercial builders.'
+    },
+    {
+        setup: 'In 2025 streamed sessions, builders spent over 20 percent of their time waiting for the model.',
+        question: 'How had the long waits changed by 2026?',
+        a: 'Grew much longer',
+        b: 'Stayed the same',
+        c: 'Moved to users',
+        e: 'Vanished entirely',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Shifted Waits'],
+        explanation: 'In 2026 agent workloads the long waits sit at the user. Agent turns complete quickly, and the gaps between turns are user idle periods of minutes. This bounds the 2025 finding of waiting for the model in streamed chat sessions.'
+    },
+    {
+        setup: 'In 2026, introductory students in a prompt-centered course met bugs in generated code.',
+        question: 'How did those bugs get into the code?',
+        a: 'Random model errors',
+        b: 'Student typos',
+        c: 'Injected on purpose',
+        e: 'Network glitches',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Bug Origin'],
+        explanation: 'Learners who meet a runnable bug in generated code tend to edit the code directly, while a wrong program caused by the prompt leads them to refine the prompt. The evidence is 2,636 sessions from 917 students in a 2026 course with injected bugs.'
+    },
+    {
+        setup: 'An LLM teaching assistant logged more than 2,500 student questions over a 2023 semester.',
+        question: 'About how many students asked those questions?',
+        a: 'About 5',
+        b: 'About 500',
+        c: 'About 50',
+        e: 'About 5,000',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Student Count'],
+        explanation: 'Novices who ask an AI for debugging help mostly send short requests with little context. The evidence is more than 2,500 queries from 52 students to an LLM teaching assistant in 2023, and a 2025 lab study of 20 students with ChatGPT.'
+    },
+    {
+        setup: 'Novices fell into a loop of pasting wrong generated code back and asking the AI to fix it.',
+        question: 'Which kind of task set off that loop?',
+        a: 'Short trivial exercises',
+        b: 'Pure reading quizzes',
+        c: 'Tasks beyond AI',
+        e: 'Small group projects',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Loop Trigger'],
+        explanation: 'Novices given a task that the AI cannot solve outright fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault. Studies of 2024 and 2025 with ChatGPT and GPT-4o showed it.'
+    },
+    {
+        setup: 'A 2026 review mapped where evidence for vibe coding is strong and where it is weak.',
+        question: 'Besides safety-critical work, where is the evidence weakest?',
+        a: 'UI mockups',
+        b: 'Landing pages',
+        c: 'Data-intensive systems',
+        e: 'Personal tools',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Thin Evidence'],
+        explanation: 'The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use. The map describes where evidence exists, not a measured failure rate.'
+    },
+    {
+        setup: 'In 2025, GPT-4o and human developers handled the same real requests from non-technical users.',
+        question: 'About how far behind the humans was GPT-4o?',
+        a: 'About 2 points',
+        b: 'About 50 points',
+        c: 'About 17 points',
+        e: 'About 80 points',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Human Gap'],
+        explanation: 'Even with deployment abstracted away, an LLM built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans. The evidence is one 2025 study with GPT-4o.'
+    },
+    {
+        setup: 'In 2024, 88 developers built websites by prompting ChatGPT, and most sites had accessibility violations.',
+        question: 'Which model generation did those developers prompt?',
+        a: 'GPT-5',
+        b: 'o3',
+        c: 'GPT-3.5',
+        e: 'Llama-4',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Model Era'],
+        explanation: 'Websites built from prompts mostly ship with accessibility failures. 84 percent of sites that 88 developers built with ChatGPT on GPT-3.5 in 2024 had violations, and AI design tools and website builders showed similar problems.'
+    },
+    {
+        setup: 'Two studies by one group found that untrained developers rarely ask GitHub Copilot for accessible code.',
+        question: 'About how many developers took part in each study?',
+        a: 'About 2,000',
+        b: 'About 200',
+        c: 'About 20',
+        e: 'About 20,000',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Sample Sizes'],
+        explanation: 'Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps it suggests. The evidence is a 2024 study of 16 developers and a 2025 study of 20 novices with GitHub Copilot.'
+    },
 ];
 exports.default = seniorQuestions;

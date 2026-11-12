@@ -23044,9 +23044,60 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-473 · Grow the Vibe Coding bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-472
 **Discovered by:** planning E36 on 2026-11-01.
+
+**Shipped:** 2026-11-12. **72 questions appended, 18 a tier, taking the bank
+from 328 to 400.** The floor is ratcheted from 64 to 80. Domain 643 and
+server 331 passing, the domain build is clean and the domain linter reports 0
+errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 20 | 20 | 20 | 20 | 80 |
+| Whole-App Generation | 20 | 20 | 20 | 20 | 80 |
+| Checking Unread Code | 20 | 20 | 20 | 20 | 80 |
+| Iteration & Repair | 20 | 20 | 20 | 20 | 80 |
+| Prototype to Production | 20 | 20 | 20 | 20 | 80 |
+
+**Zero empty cells of 20, floor 80, tier spread 1.00x.** Every cell landed on
+exactly 20. Each of the 48 claims in the three 16-claim lines keys a fifth
+question. In Builders, `-02`, `-04`, `-29`, `-39`, `-40`, `-69`, `-84`,
+`-85`, `-87`, `-93`, `-94` and `-95` key a fifth. In Whole-App, the eight
+claims at three key a fourth, and `-14`, `-41`, `-97` and `-98` key a fifth.
+Each new question asks a facet that the earlier questions on its claim do
+not. Of the 84 keyable claims, 64 key five questions and 20 key four, and
+none is over the ceiling. The 20 at four are `-01`, `-03`, `-38`, `-68`,
+`-70` in Builders and the other 15 Whole-App claims. **5 new questions record
+a folklore distractor:** `-11`, `-20`, `-26`, `-54` and `-64`. On every new
+question about a numeric finding, `c` was checked against the number in its
+row.
+
+**The scripts ran the round.** The scratch builder flagged 16 drafts before
+the append: 12 option shape mismatches, 4 `c` options too long or too short,
+and 1 `c` opening, with one draft flagged twice. All were fixed in the draft. The dry run refused one stem
+that appeared twice in the batch, and both stems were reworded. The first gate
+run after the append flagged five pairs that may ask the same thing, each a
+new question that reused the setup wording of an earlier question on the same
+claim: mid `#84` and junior `#49` on `-84`, mid `#83` and mid `#49` on `-40`,
+junior `#85` and senior `#30` on `-85`, mid `#87` and senior `#15` on `-62`,
+and staff `#84` and junior `#30` on `-69`. The tree was reverted, the five
+new setups and stems were rewritten, and the round was appended again from a
+clean tree. QUIZ-296 did not fire. `level-answers.mjs` was not needed.
+Length, short form, friction, parallelism and stems read 0 on all 400
+questions, and no file holds an em or en dash. The hand read changed three
+things before the final append. Junior `#93` on `-25` offered "Switched
+tasks", which the row does not rule out, and now offers "Solved it quickly".
+Its stem was ungrammatical and was rewritten. Junior `#88` on `-98` set an
+Android app in 2026, but the Android evidence is from 2025, so the setup now
+names a mobile app with no year. Entry diff **72 added, 0 changed, 0
+removed**.
+
+QUIZ-652 stays open. This round did not touch senior `#34`. The hand read
+found a second wrong key, filed as QUIZ-653.
 
 To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E36 row
 in the epics table record the completion date. The E36 header gains a
@@ -23068,6 +23119,25 @@ so it needs its own diff, and the citation entry diff will read 1 changed.
 
 **Acceptance Criteria:**
 - Senior `#34` keys an answer that `-63` supports, with `c` still the key
+- The citation entry diff reads 0 added, 1 changed, 0 removed
+- Domain and server tests pass
+
+---
+
+### QUIZ-653 · Rekey the pasted-task question in the Vibe Coding senior tier
+**Type:** Bug | **Priority:** P2
+**Discovered by:** QUIZ-473 on 2026-11-12, reading the questions on `-45`
+before writing a fifth one.
+
+`domain/src/vibe_coding_questions/senior.ts` `#55` asks how often 15 CS1
+students pasted the full task into ChatGPT and keys `c: 'About 5 percent'`.
+Its own explanation and the `-45` row say about a third of cases, which is
+`b: 'About a third'`. A player who knows the evidence is marked wrong. The fix
+edits an existing key, so it needs its own diff, and the citation entry diff
+will read 1 changed.
+
+**Acceptance Criteria:**
+- Senior `#55` keys an answer that `-45` supports, with `c` still the key
 - The citation entry diff reads 0 added, 1 changed, 0 removed
 - Domain and server tests pass
 
@@ -26301,7 +26371,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-475 | Hold the Agent Specs & Planning tiers level and ratchet a per-category floor                                                  | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
 | QUIZ-476 | Take the Agent Specs & Planning ledger to L3                                                                                  | E37 Agent Specs & Planning Bank Depth        | P1 | No        |
@@ -26464,3 +26534,4 @@ It may share a cause with QUIZ-592.
 | QUIZ-650 | The game citation test still fails one full domain run in three                                                               | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
 | QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-652 | Rekey the MirrorCode question in the Vibe Coding senior tier                                                                  | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-653 | Rekey the pasted-task question in the Vibe Coding senior tier                                                                 | E36 Vibe Coding Bank Depth                   | P2 | No        |
