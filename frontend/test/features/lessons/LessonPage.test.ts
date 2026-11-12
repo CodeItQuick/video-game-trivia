@@ -190,6 +190,27 @@ describe('LessonPage', () => {
     expect(wrapper.find('.lesson-step-next').attributes('href')).toBe('?lesson=tool-selection&step=3');
   });
 
+  // QUIZ-672. One filled button: the game's own until it shows its finding, then the page's.
+  it('keeps the page Next secondary until the game on the step finishes', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+
+    const wrapper = await mountLesson(2);
+    expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--secondary');
+
+    await wrapper.find('.game-option').trigger('click');
+    await wrapper.find('.game-next').trigger('click');
+
+    expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--primary');
+  });
+
+  it('fills the page Next on a step with no game', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+
+    const wrapper = await mountLesson(1);
+
+    expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--primary');
+  });
+
   it('shows no back link on the first step and no next link on the last', async () => {
     mockFetchJson({ ...LESSON, game: GAME });
 

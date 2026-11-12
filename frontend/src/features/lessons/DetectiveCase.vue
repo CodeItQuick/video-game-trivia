@@ -1,13 +1,20 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import type { Detective } from './lesson-types';
 
 const props = defineProps<{ detective: Detective }>();
+// QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
+const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const opened = ref<number[]>([]);
 const accused = ref<number | null>(null);
+watch(accused, suspect => emit('finished', suspect !== null), { immediate: true });
 
 const solved = computed(() => accused.value === props.detective.culprit);
+// QUIZ-704. One live region from the first render, so a screen reader hears every result.
+const resultText = computed(() =>
+  `${solved.value ? 'Right.' : 'Wrong.'} The culprit is “${props.detective.suspects[props.detective.culprit]}”.`);
+const announcement = computed(() => (accused.value === null ? '' : `${resultText.value} ${props.detective.solution}`));
 
 const open = (clue: number) => {
   if (!opened.value.includes(clue)) opened.value.push(clue);
@@ -27,10 +34,11 @@ const suspectClass = (suspect: number) => {
 <template>
   <section class="detective-case mb-6 rounded border-2 border-dashed border-amber p-4">
     <h2 class="text-xl font-semibold mb-2">{{ detective.heading }}</h2>
+    <p class="detective-announcement sr-only" role="status">{{ announcement }}</p>
     <p class="detective-brief mb-4">{{ detective.case }}</p>
 
     <p class="text-sm font-semibold uppercase tracking-wide mb-2">Clues</p>
-    <div class="grid gap-2 sm:grid-cols-2 mb-4">
+    <div class="detective-clues grid gap-2 sm:grid-cols-2 items-start mb-4">
       <button
         v-for="(clue, index) in detective.clues"
         :key="clue.label"
@@ -41,7 +49,7 @@ const suspectClass = (suspect: number) => {
       >
         <span class="block font-semibold text-amber">{{ clue.label }}</span>
         <span v-if="opened.includes(index)" class="detective-clue-text block text-sm mt-1">{{ clue.text }}</span>
-        <span v-else class="block text-sm italic">Tap to open</span>
+        <span v-else class="block text-sm italic">Show the clue</span>
       </button>
     </div>
 
@@ -58,8 +66,8 @@ const suspectClass = (suspect: number) => {
       {{ suspect }}
     </button>
 
-    <div v-if="accused !== null" class="detective-verdict mt-3" role="status">
-      <p class="font-semibold">{{ solved ? 'Case closed.' : 'Wrong suspect.' }}</p>
+    <div v-if="accused !== null" class="detective-verdict mt-3">
+      <p class="font-semibold">{{ resultText }}</p>
       <p class="detective-solution">{{ detective.solution }}</p>
       <p class="detective-clue-count text-sm mt-1">You opened {{ opened.length }} of {{ detective.clues.length }} clues.</p>
     </div>

@@ -2525,6 +2525,26 @@ code.
 
 ---
 
+### QUIZ-723 · A citation test in the domain suite fails on some runs
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the end-of-wave checks of E48 and E49 wave 1 on
+2026-11-12. `getLastQuestionDetails() carries citations for a researched bank`
+in `domain/tests/game.test.ts` failed once in a full `npm test`. It passed
+alone, and the full domain suite then passed three times (674/674). Wave 1 did
+not change `game.ts` or that test.
+
+The test calls `askUntilCited` (`domain/tests/support/games.ts`) for up to 200
+asks. 7 of the 10 `senior_tester` questions carry a citation, so 200 random
+asks with no cited question is not the likely cause. Find what makes an ask
+return no citations.
+
+**Acceptance Criteria:**
+- The cause is named
+- The test controls the draw, with a spy on `Math.random` or a fixed question
+  order, and passes on 50 runs in a row
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -27152,6 +27172,1045 @@ lesson is completed, it is null.
 
 ---
 
+## E47 — Track Page Polish
+
+**E47 is complete, 2026-11-12.** The cards keep their action rows level when topics open, the navigation fits one line at 375 px, the score has a label, every action row is the same, a branch never played shows no chip, the descriptions lead with their subject, the topic counts have a label, and the tab names the track. Frontend 978/978, and the role-track, accessibility and journey e2e specs passed 39 with the existing Likert skip. When topics open, only that card grows. A `better-interface` pre-review found that the signed-in navigation scrolled out of view, and `ba9e1fc4` fixed it. The user accepted its four low findings in place of an `interface-review` run. The frontend has no lint script, and the root `eslint.config.js` fails on a missing `@eslint/eslintrc`.
+
+Filed on 2026-11-12. A design critique of the AI-Assisted Developer track page,
+signed out with no progress, at 800 px and at 375 px, found eleven problems.
+The notes are in `docs/notes/2026-11-12-track-page-design-critique.md`. E45
+already decided two of them. QUIZ-655 chose a left-to-right order with no
+visible number, and QUIZ-656 keeps the role test as the start until the player
+has a rating. The critique found no new evidence against either decision, so
+neither has a ticket here. The rest are QUIZ-664 to QUIZ-671. Each ticket
+ships alone.
+
+`RoleTrack.vue` draws every track, so each change also reaches the Backend
+Developer page. The tickets accept that.
+
+### QUIZ-664 · Keep a card the same when its neighbour opens topics
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `ab5e03db`. `.track-list` is a two-column grid, and each `.branch` spans two rows as a subgrid: the card body, then `TopicPicker`. `8a518a12` then drew each card as its body and a topic panel set to `align-self: start`, so only the open card grows. A browser check found the Prompting body and panel at the same position and size before and after How LLMs Work opened its topics.
+**Discovered by:** the design critique on 2026-11-12. With "Pick topics" open
+on How LLMs Work, the Prompting card next to it stretched to the same height.
+Its "Lessons" link and start button dropped to the bottom of the card and left
+an empty area of about 120 px. QUIZ-654 put the picker under the start button,
+and the row of `.track-list` stretches every card in it to the tallest card.
+
+**Acceptance Criteria:**
+- With topics open on one card, the action row of the card next to it stays
+  in the same place
+- The cards in a row still read as one row when every list is closed
+- The card beside an open list keeps its own height (added 2026-11-12, after the user saw the neighbour still stretch)
+
+---
+
+### QUIZ-665 · Keep the navigation on one line on a phone
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `5050e8a1`. `Navbar.vue` uses `text-sm`, `px-4 py-3` and `whitespace-nowrap` under 640 px, and `justify-center-safe` with `overflow-x-auto`, so a wider signed-in bar scrolls instead of clipping. `ba9e1fc4` replaced the scroll with `flex-wrap` and `mx-1`, so the signed-in controls wrap whole. A browser check at 375 px measured 47 px signed out, and 73 px on two lines with the signed-in controls added by hand.
+**Discovered by:** the design critique on 2026-11-12. At 375 px each navigation
+label wraps: "Backend Developer" and "AI-Assisted Developer" take two lines,
+and "Log in" breaks after "Log". The header is about 120 px high on an 812 px
+screen.
+
+**Acceptance Criteria:**
+- At 375 px, no navigation label wraps
+- At 375 px, the header is 64 px high or less
+- The current track stays marked as current
+
+---
+
+### QUIZ-666 · Say what the track score counts
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `8471a8fe`. `.track-score` is one `<p>`, and it reads "0 / 100 progress on the role".
+**Discovered by:** the design critique on 2026-11-12. The track header shows
+"0 / 100" next to "0 of 12 branches complete". Nothing on the page says what
+the 100 counts, so a new player cannot read the number.
+
+**Acceptance Criteria:**
+- The score carries a label, or a line next to it says what it counts
+- A screen reader reads the score and its label as one statement
+
+---
+
+### QUIZ-667 · Give every branch card the same action row
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `93edb9bd`. `.branch__actions` is a column, so "Lessons" sits above the start button. A browser check measured every start button at 374 px and both links at 24 px.
+**Discovered by:** the design critique on 2026-11-12. Two of the twelve cards,
+Prompting and Agents & Tool Use, show a "Lessons" link in the action row. The
+link takes width from the start button, so the start buttons have two widths
+across the grid. The link is also 20 px high, under the 24 px of WCAG 2.5.8.
+
+**Acceptance Criteria:**
+- The start button has the same width on every card
+- The "Lessons" link keeps its place before the start button in reading order
+- The "Lessons" link has a hit area of 24 px or more
+
+---
+
+### QUIZ-668 · Hide "Not started" on a branch the player never played
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `65837a85`. A branch at level 0 shows no rating chip, `.chip--unplayed` is gone, and `.chip` is 12 px. `e2e/role-track.spec.ts` checks `.chip--rated` in place of the "Not started" text.
+**Discovered by:** the design critique on 2026-11-12. With no progress, all
+twelve cards show the same "Not started" chip, at 11.5 px. It repeats one fact
+twelve times and adds a row to every card.
+
+**Acceptance Criteria:**
+- A branch with no sitting shows no rating chip
+- A branch with a sitting shows its rating chip as now
+- A rating chip is 12 px or larger
+
+---
+
+### QUIZ-669 · Lead each branch description with its subject
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `81a1188e`. All 28 `Measures ...` descriptions lead with their subject, and the track subtitle adds "Each one tests what you know of one subject." `description.test.ts` lost its QUIZ-121 "Measures or Maps" prefix rule and now checks that a description does not start with its label. The two role-test descriptions share four words, but neither is a branch card.
+**Discovered by:** the design critique on 2026-11-12. All twelve descriptions
+start with "Measures whether you know" or "Measures whether your". The part that
+tells the branches apart starts after the fourth or fifth word, so a reader who
+scans the grid reads the same words twelve times.
+
+**Acceptance Criteria:**
+- No two descriptions start with the same four words
+- The page says once, above the list, what a branch measures
+
+---
+
+### QUIZ-670 · Label the question count on a topic chip
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `64290911`. The count carries a hidden " questions left for you", and the hint adds "The number is the questions left for you." The count is what the player can still be asked, not the bank size.
+**Discovered by:** the design critique on 2026-11-12. An open topic list shows
+chips such as "Hallucination & Fabrication 67". The number has no label, so a
+player cannot tell a count of questions from a score.
+
+**Acceptance Criteria:**
+- Each chip says or exposes "67 questions", not a bare number
+- A screen reader reads the label with the count
+
+---
+
+### QUIZ-671 · Name the track in the browser tab
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `825f31ea`. `RoleTrack.vue` sets `<label> · Developer Quizzes` when the track loads and restores "Developer Quizzes" on unmount.
+**Discovered by:** the design critique on 2026-11-12. Every page has the title
+"Developer Quizzes" from `frontend/index.html`, so two open tracks look the same
+in the tab bar and in the browser history.
+
+**Acceptance Criteria:**
+- A track page has the track name in its title, for example
+  "AI-Assisted Developer · Developer Quizzes"
+- Other pages keep the current title
+
+---
+
+## E48 — Prompting Lessons UX
+
+Filed on 2026-11-12. Nine UX skill passes read the Prompting lesson list
+(`?lessons=prompting`) and the ten step pages of `how-much-format-moves-a-model`.
+Each pass ran in its own subagent and changed no code. The passes ran in this
+order: `ux-heuristics`, `sleak`, `better-layout`, `better-writing`,
+`better-typography`, `better-colors`, `better-accessibility`, `better-ui`, and
+`find-animation-opportunities`. The reports are in
+`docs/notes/2026-11-12-prompting-lessons-ux-passes.md`.
+
+The passes found about 60 problems. Two or more passes found the same problem
+in many cases, so each ticket here names every pass that found it. The tickets
+are in the pass order, from the largest decision to the smallest. Each ticket
+ships alone.
+
+Four steps of the UX order did not run. `variant`, `prototype` and `break` are
+not installed. A subagent cannot load `review-animations`, so the motion pass
+reviewed the existing motion by hand. Run `/review-animations` and `break` on
+the diff of each motion ticket.
+
+The lesson components draw every lesson of every branch, so each change also
+reaches the Agents & Tool Use lessons. The tickets accept that. A ticket that
+changes a `.vue` file stays open until `interface-review` passes on its diff
+(`.claude/rules/interface-review.md`).
+
+Not filed: logical CSS properties (`ps-` in place of `pl-`), because the app has
+no right-to-left language. Also not filed: `antialiased` on the root, because
+its only effect is on macOS, and no pass measured that.
+
+**Waves.** E48 and E49 run together in three waves. In a wave, each session
+runs in its own worktree and owns its files. Inside a session, the tickets run
+one at a time, in the order given. The full plan, with the files that each
+session owns and the steps at the end of a wave, is in
+`docs/notes/2026-11-12-e48-e49-wave-plan.md`.
+
+| Wave | Session | Tickets, in order |
+|---|---|---|
+| 1 | Foundation | QUIZ-722, QUIZ-715, QUIZ-714, QUIZ-719 |
+| 1 | Ratchet | QUIZ-721 |
+| 1 | Games | QUIZ-672, QUIZ-673, QUIZ-701, QUIZ-703, QUIZ-704, QUIZ-702, QUIZ-695, QUIZ-684, QUIZ-686, QUIZ-688, QUIZ-690 |
+| 1 | Lesson copy | QUIZ-680, QUIZ-689 |
+| 1 | Quiz panels | QUIZ-717, QUIZ-718 |
+| 1 | Navigation | QUIZ-696 |
+| 2 | Lesson flow | QUIZ-673, QUIZ-674 to QUIZ-679, QUIZ-681 to QUIZ-683, QUIZ-685, QUIZ-687, QUIZ-691, QUIZ-705, QUIZ-706, QUIZ-709, then QUIZ-694, QUIZ-693, QUIZ-692, and the rest of QUIZ-689 and QUIZ-695 |
+| 2 | Lesson visuals | QUIZ-697 to QUIZ-700, QUIZ-707, QUIZ-708, QUIZ-712, QUIZ-710, QUIZ-711, QUIZ-713 |
+| 2 | Tier colors | QUIZ-716 |
+| 2 | Lesson copy | The rest of QUIZ-690 |
+| 3 | Palette sweep | QUIZ-720 |
+
+A ticket that uses a token names its Foundation ticket in **Depends on**.
+QUIZ-721 runs in wave 1, so that no session adds a hard-coded value. Its
+baseline then falls as each wave lands.
+
+**Wave 1 result, 2026-11-12.** Six branches merged into `fill-out-epics`.
+QUIZ-673 stopped, because it needs `LessonPage.vue`, and moved to wave 2. Three
+tickets are partly done:
+
+- QUIZ-689: the group titles on the lesson list stay in title case, because a
+  `.vue` file matches on them.
+- QUIZ-690: the lesson text in `domain/src/lessons` still says "ledger" or
+  "rows" in about 46 places.
+- QUIZ-695: the step counter in `LessonPage.vue` has no tabular figures.
+
+Every other wave 1 ticket that changed a `.vue` file waits for an
+`interface-review` of its diff.
+
+### QUIZ-672 · Keep the learner in a game until the game ends
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the `ux-heuristics` and `sleak` passes on 2026-11-12. On a
+game step, the filled "Next →" button of the page (`LessonPage.vue:219`) sits
+under the game. The action that continues the game is an underlined text link
+("Next round", "Next question", "Try again"). On step 3, "Lock it in" and
+"Next →" are both filled sage buttons. A learner who clicks the filled button
+leaves the step before the last round and never sees the finding. The
+`better-ui` pass found the same text links in `LessonGame.vue:66`,
+`GapGuesser.vue:82` and `BossFight.vue:85`.
+
+**Acceptance Criteria:**
+- In every state of every game, one filled button shows at most
+- While a game is not finished, a filled button continues the game
+- The page "Next →" is the filled button only after the game shows its finding
+
+The first two criteria changed on 2026-11-12, after the interface review of
+wave 1. Before the learner picks, a game shows only outlined options and an
+outlined page "Next →". A filled option button is the wrong fix.
+
+---
+
+### QUIZ-673 · Change lesson steps without a page load
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the `ux-heuristics` pass on 2026-11-12. Each step link is an
+`<a href>`, so each step is a full page load. The game state lives in refs
+(`BossFight.vue:151-154`), so Back and then Next resets a boss fight to its
+start. A walk of the steps also showed a blank page with "Loading the lesson…"
+on step 4 while the lesson loaded again.
+
+**Acceptance Criteria:**
+- After two hits in a boss fight, Back and then Next still shows two hits
+- No step change shows "Loading the lesson…"
+- The URL still carries `&step=N`, and the browser Back button goes to the
+  step before
+
+---
+
+### QUIZ-674 · Mark a lesson complete when the learner finishes its last game
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the `ux-heuristics` pass on 2026-11-12. The app records a
+completed lesson only when the Sources step loads (`LessonPage.vue:47`,
+`lesson-steps.ts:19`). A learner who finishes the boss fight and leaves stays
+"Started" on the list. The "Read that lesson" link on the close step
+(`LessonPage.vue:176`) leaves before the Sources step, so it causes the same
+result.
+
+**Acceptance Criteria:**
+- A learner who leaves on the close step after the boss fight sees "Completed"
+  on the card
+- A learner who leaves through "Read that lesson" sees "Completed" on the card
+  of the lesson that they left
+
+---
+
+### QUIZ-675 · Open a started lesson at the step where the learner stopped
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `ux-heuristics` pass on 2026-11-12. The card link has no
+step (`LessonList.vue:97`), and the progress write sends only `completed`
+(`LessonPage.vue:66`). A learner who stopped on step 6 starts again on step 1.
+
+**Acceptance Criteria:**
+- A learner who leaves a lesson on step 6 opens it again on step 6 from its card
+- A completed lesson opens on step 1
+
+---
+
+### QUIZ-676 · Close the branch after its last lesson
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `ux-heuristics` pass on 2026-11-12. For the last lesson,
+`what-makes-someone-good-at-prompting`, the API returns lesson 1 as
+`nextLesson`. The learner gets no sign that the branch is finished, and the
+"Next lesson" button starts the branch again.
+
+**Acceptance Criteria:**
+- The last step of the last lesson in a branch shows no "Next lesson" button
+- That step says that the branch is finished, and its filled button goes back
+  to the track
+
+---
+
+### QUIZ-677 · Give every lesson page a way back to the list
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the review of the pages before the passes, and the
+`ux-heuristics` and `better-writing` passes on 2026-11-12. A lesson step has no
+link to the list or the track until the last step. "Lesson not found" links to
+`/` (`LessonPage.vue:96`). The load errors have only "Try again" and say
+"Failed to load the lessons." with no next step. The list shows its only way
+back at the bottom, under 35 cards.
+
+**Acceptance Criteria:**
+- Every step has a link to the lesson list of its branch
+- `?lesson=nope` links to a lesson list or to the track
+- Each error message says what to do next, and the page has a control for it
+- The list has a link back to the track above its first group
+
+---
+
+### QUIZ-678 · Lead the lesson list with one Continue button
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the review of the pages before the passes, and the `sleak`
+pass on 2026-11-12. The list is 7127 px high at 375 px. All 35 card titles have
+the same sage accent, and nothing says where to start. The heading says
+"Lessons", not the branch, and the page has no count of the lessons completed.
+
+**Acceptance Criteria:**
+- The heading names the branch, for example "Prompting lessons"
+- One filled button above the first group opens the first lesson not completed,
+  and its label names that lesson
+- A line under the heading says how many lessons the learner completed, for
+  example "4 of 35 completed"
+- The list has no other filled button
+
+---
+
+### QUIZ-679 · Make the lesson card easy to scan
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `sleak`, `better-layout` and `better-typography` passes
+on 2026-11-12. The card title and the opening are both 16 px. A completed card
+looks the same as a card not read. The card has 32 px of side padding, so the
+text column at 375 px is 279 px wide. The meta lines of two cards in one row
+sit 24 px apart. Only the title is a link. Eleven titles or openings end on a
+last line under 60 px wide.
+
+**Acceptance Criteria:**
+- The title is 18 px or larger and larger than the opening
+- A completed card is visually muted, and still says "Completed" in words
+- At 375 px, the text column is 311 px wide or more
+- The meta lines of the cards in one row are at the same height
+- A click anywhere on the card opens the lesson
+- At 1024 px, no card opening ends on a last line under 60 px wide
+
+---
+
+### QUIZ-680 · Write card openings that do not depend on the lesson before
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `bc16dd1c`, merged in wave 1. Four Prompting lessons open with a sentence that names no other lesson. The lesson check, domain 674/674 and server 359/359 pass.
+**Discovered by:** the review of the pages before the passes on 2026-11-12. A
+card shows the first sentence of the lesson as its opening. Some of these
+sentences refer to the lesson before, for example "The last three lessons
+measured how much the format and the wording of a prompt move a model". On a
+card, the reader does not know which lessons those are.
+
+**Acceptance Criteria:**
+- No card opening refers to another lesson
+- The first paragraph of each lesson still reads correctly
+
+---
+
+### QUIZ-681 · Lead the last step with the next lesson
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the `sleak`, `better-layout` and `better-writing` passes on
+2026-11-12. Step 10 starts with six source claims. At 375 px, "Next lesson"
+starts at 1739 px. The step has three links that start with "Back": "← Back",
+"Back to the lessons" and "Back to the track". At 375 px, the gap between
+"← Back" and "Next lesson" is 0 px, and the arrow of "← Back" wraps.
+
+**Acceptance Criteria:**
+- At 375 x 812, the "Next lesson" button starts above 812 px
+- The sources come after the next-lesson button
+- No two links on one step start with "Back"
+- At 375 px, every gap between the step controls is 12 px or more, and
+  "← Back" stays on one line
+
+---
+
+### QUIZ-682 · Make the step heading the main heading of a step
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `sleak` and `better-typography` passes on 2026-11-12.
+The 24 px lesson title repeats at the top of all ten steps and takes two lines
+on a phone. The 20 px step heading starts 195 px down. The counter "STEP 1 OF
+10" uses the same uppercase style as the "EXAMPLE", "CLUES" and "TRUE OR FALSE?"
+labels.
+
+**Acceptance Criteria:**
+- On every step, the step heading is larger than the lesson title
+- The page has one `h1`
+- The step counter has a style different from the content labels
+
+---
+
+### QUIZ-683 · Keep the step buttons in one place on a phone
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-layout` pass on 2026-11-12. At 375 px, the top
+of the Next button moves between 479 px and 1789 px from step to step. It is
+under the 812 px fold on six of the ten steps.
+
+**Acceptance Criteria:**
+- At 375 x 812, the Next button is at the same place on all ten steps, with no
+  scroll
+- The buttons clear the safe area at the bottom of the screen
+
+---
+
+### QUIZ-684 · Keep a closed evidence badge the same when its neighbour opens
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the `better-layout` pass on 2026-11-12. At 1280 px, an open
+badge on step 5 (`EvidenceBadges.vue:2`) stretches the closed badge next to it
+from 106 px to 178 px. The clue grid in `DetectiveCase.vue:7` does the same.
+QUIZ-664 is the same defect on the track page.
+
+**Acceptance Criteria:**
+- With one badge open, the badge next to it stays 106 px high
+- The clue grid behaves the same
+
+---
+
+### QUIZ-685 · Separate the lesson groups on the list
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-layout` pass on 2026-11-12. The gap between two
+cards is 16 px and the gap between two groups is 24 px, because the margins
+collapse. The six groups read as one list of 35 cards.
+
+**Acceptance Criteria:**
+- The gap between two groups is 32 px or more
+
+---
+
+### QUIZ-686 · Keep the lineup bins in view while the learner sorts
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-layout` pass on 2026-11-12, on step 3 of
+`same-request-different-words`. At 375 px, the card tray is 348 px high and the
+third bin is under the fold. The learner scrolls down and up for each of five
+cards. At 1280 px, two bins sit in a grid of three columns, and a 248 px column
+stays empty.
+
+**Acceptance Criteria:**
+- At 375 x 812, the selected card and every bin are visible together
+- At 1280 px, two bins fill the row
+
+---
+
+### QUIZ-687 · Say what the question count on a lesson counts
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the `better-writing` pass on 2026-11-12. The card and the
+last step show "17 questions" for `how-much-format-moves-a-model`
+(`LessonList.vue:100`, `LessonPage.vue:209`). The number counts the quiz
+questions that cite the claims of the lesson. The lesson itself asks five. A
+learner reads the number as the length of the lesson. QUIZ-670 fixed the same
+kind of bare count on the track page.
+
+**Acceptance Criteria:**
+- The label says what the number counts, for example "Backs 17 quiz questions",
+  or the count is removed
+- A screen reader reads the label with the count
+
+---
+
+### QUIZ-688 · Use one label for each game action
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-writing` pass on 2026-11-12. The games use six
+labels for the action that moves on: "Next round", "See the finding", "See your
+total", "Next question", "Finish the fight" and "Lock it in". The score shows
+as "Score:", "Total:" and "N of M right". The feedback uses idioms such as "You
+called it." and "Not this time.", and "You said False." does not give the
+correct answer. A clue says "Tap to open" on a pointer device.
+
+**Acceptance Criteria:**
+- Each game action has one label in all the games
+- Every score shows as "Score: N of M"
+- Every result says the correct answer in words
+- No label tells the learner to tap
+
+---
+
+### QUIZ-689 · Use sentence case for every lesson heading
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-writing` pass on 2026-11-12. The step headings
+from the API use title case ("Same Content, New Clothes", "Boss Fight"). The
+lesson titles, "So what do you do?" and "Sources" use sentence case.
+
+**Acceptance Criteria:**
+- Every `h1`, `h2` and `h3` on the list and the steps is in sentence case
+
+---
+
+### QUIZ-690 · Remove ledger words from the lesson steps
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-writing` pass on 2026-11-12.
+`EvidenceBadges.vue:32` says "The ledger records no boundary". The `applyIntro`
+of four lessons says "The rows measured other models". A learner does not know
+the ledger or its rows.
+
+**Acceptance Criteria:**
+- The words "ledger" and "rows" do not show on any step
+
+---
+
+### QUIZ-691 · Name the lesson that "Read that lesson" opens
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-writing` and `better-accessibility` passes on
+2026-11-12. "Read that lesson" (`LessonPage.vue:176`) does not say where it
+goes, and it makes no sense out of context. For the format lesson, it opens the
+same lesson as "Next lesson".
+
+**Acceptance Criteria:**
+- The link text contains the title of the lesson that it opens
+- The link does not show when it opens the same lesson as "Next lesson"
+
+---
+
+### QUIZ-692 · Stop the browser from making a false bold
+**Type:** Bug | **Priority:** P3
+**Depends on:** QUIZ-714
+**Discovered by:** the `better-typography` pass on 2026-11-12.
+`frontend/index.html:11` loads DM Sans at 400, 500 and 600 only. Weight 700 is
+used in `GapGuesser.vue:57`, `EvidenceBadges.vue:25`, `LessonPage.vue:187`,
+`TruthCheckView.vue:48` and `TableGraphic.vue:12`, so the browser makes a false
+bold.
+
+**Acceptance Criteria:**
+- No DM Sans text computes a weight of 700 unless DM Sans 700 is loaded
+
+---
+
+### QUIZ-693 · Keep the lesson text to about 70 characters a line
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-714
+**Discovered by:** the `better-typography` pass on 2026-11-12. The lesson is
+768 px wide (`LessonPage.vue:91`), so paragraphs run 84 to 99 characters a
+line. The source lines on step 10 reach 107. The cells of the evidence table
+(`TableGraphic.vue`) are 16 px text that takes three or four lines, and short
+cells sit in the middle of their row.
+
+**Acceptance Criteria:**
+- At 1280 px, no paragraph or list item is longer than 75 characters a line
+- In each table row, the text of every cell starts at the same height
+
+---
+
+### QUIZ-694 · Set the lesson headings in the heading font
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-714
+**Discovered by:** the `better-typography` pass on 2026-11-12. The lesson pages
+load Libre Baskerville (`--font-heading`) but use it only on the truth
+statement. The results screens use it on their headings. The lesson headings
+use DM Sans.
+
+**Acceptance Criteria:**
+- The `h1` and `h2` of the list and the steps compute a family that starts with
+  "Libre Baskerville"
+
+---
+
+### QUIZ-695 · Keep numbers still while they change
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-typography` pass on 2026-11-12. The 30 px guess
+in the gap guesser (`GapGuesser.vue:57`) moves left and right as the slider
+moves. The round counters, the scores and the step counter do the same.
+
+**Acceptance Criteria:**
+- The width of the guess stays the same while the slider moves across
+  two-digit values
+- The counters and scores use tabular numbers
+
+**Wave 1 note, 2026-11-12:** the counters and scores carry `tabular-nums`, but
+the class has no effect. DM Sans, as `index.html` loads it from Google Fonts,
+has no tabular figures. In the browser at 40 px, "111111" measures 74.89 px and
+"888888" measures 145.92 px, with or without `tabular-nums`. The second
+criterion is not met until the counters use a font with tabular figures. The
+guess box in `ch` meets the first criterion.
+
+---
+
+### QUIZ-696 · Keep the navigation readable when the system uses dark mode
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the `better-colors` pass on 2026-11-12. `Navbar.vue:57`,
+`:68-69`, `:85` and `:93` use `dark:` classes. Tailwind v4 applies them when
+the operating system is in dark mode, but `style.css` defines no dark theme. In
+dark mode, the navigation text is `gray-300` on white (1.47:1), and the current
+item is `gray-200` on white (1.24:1). The navigation shows on every page, not
+only on the lessons.
+
+**Acceptance Criteria:**
+- With dark mode emulated, the navigation colors do not change, or every
+  navigation label measures 4.5:1 or more
+
+---
+
+### QUIZ-697 · Make sage and rose text readable on the page background
+**Type:** Bug | **Priority:** P2
+**Depends on:** QUIZ-722
+**Discovered by:** the `better-colors` and `better-accessibility` passes on
+2026-11-12. Sage `#4A7C6B` on `#F5F4F1` measures 4.35:1, and rose `#C4756A`
+measures 3.13:1. Both are under the 4.5:1 of WCAG 1.4.3. Each hue has one step
+for fill, border and text. The links, the results and the answer colors in all
+the games use these steps.
+
+**Acceptance Criteria:**
+- A text token for sage and a text token for rose each measure 4.5:1 or more on
+  `--color-bg`
+- All text in sage or rose on the lesson pages uses these tokens
+
+---
+
+### QUIZ-698 · Mark the correct answer with its own color and words
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-722
+**Discovered by:** the `better-colors` and `better-accessibility` passes on
+2026-11-12. Sage means "a link" and "correct", so an answered option looks like
+a link. Only color and bold mark the correct option (`LessonGame.vue:34`,
+`BossFight.vue:44`, `DetectiveCase.vue:22`, `ShipItGame.vue:36`). The answer
+buttons carry `aria-pressed` and stay enabled after the pick. The hearts that
+are left in the boss fight are rose, which also means "incorrect".
+
+**Acceptance Criteria:**
+- Correct and incorrect answers use their own color tokens, not the link color
+- The picked option says "Your answer", and the correct option says "Correct
+  answer", in text
+- A one-shot answer has no `aria-pressed`
+
+---
+
+### QUIZ-699 · Keep amber for answers that are partly true
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-colors` pass on 2026-11-12. The detective frame
+and its clue labels are amber (`DetectiveCase.vue:28`, `:42`). Amber also means
+"Partly" (`style.css:16`) and "contested" (`grade-class.ts:9`).
+
+**Acceptance Criteria:**
+- The detective case uses no amber
+- Amber on the lesson pages means only "Partly" or "contested"
+
+---
+
+### QUIZ-700 · Give the evidence grades their own badge colors
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-722
+**Discovered by:** the `better-colors` pass on 2026-11-12. The grade badges
+(`grade-class.ts:7-12`) use raw Tailwind colors at 30 percent alpha, so their
+color changes with the background. Folklore, unsupported and retired share one
+gray. Step 10 of the format lesson shows a folklore badge.
+
+**Acceptance Criteria:**
+- Each grade badge uses a color token
+- Folklore has a color different from unsupported and retired
+
+---
+
+### QUIZ-701 · Keep the keyboard focus in the game after each action
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the `better-accessibility` pass on 2026-11-12. In the
+browser, the focus moved to `body` after "Lock it in", "Next round" and "Next
+question". The clicked control is removed, and nothing takes the focus. A
+keyboard user starts again at the top of the page. The games are
+`GapGuesser.vue`, `TruthCheckView.vue`, `BossFight.vue`, `LessonGame.vue` and
+`ShipItGame.vue`.
+
+**Acceptance Criteria:**
+- After each game action, the focus is on the result or on the next control,
+  and never on `body`
+
+---
+
+### QUIZ-702 · Say the unit of the gap guesser value
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the `better-accessibility` pass on 2026-11-12. The slider
+(`GapGuesser.vue:55-67`) has no `aria-valuetext`, so a screen reader says "50",
+not "50 points". The question is not linked to the slider.
+
+**Acceptance Criteria:**
+- A screen reader reads the value of the slider with its unit
+- The slider is described by its question
+
+---
+
+### QUIZ-703 · Let a screen reader hear the boss hearts and bar
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the `better-accessibility` pass on 2026-11-12. In
+`BossFight.vue:52-62`, `aria-label` is on a plain span. ARIA does not name a
+generic element, so a screen reader can skip it.
+
+**Acceptance Criteria:**
+- A screen reader reads the hearts that are left and the state of the boss bar
+- A screen reader does not read the heart glyphs one by one
+
+---
+
+### QUIZ-704 · Announce each game result from one stable live region
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the `better-accessibility` pass on 2026-11-12. Each
+`role="status"` element is added together with its text, so a screen reader can
+miss the announcement. The true-or-false check adds one region for each
+statement. The feedback for a wrong pick in the ship-it game
+(`ShipItGame.vue:44`) has no live region.
+
+**Acceptance Criteria:**
+- Each game has one live region that exists before its first result
+- A screen reader announces every result, the ship-it wrong pick included
+
+---
+
+### QUIZ-705 · Name the lesson and the step in the browser tab
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-accessibility` pass on 2026-11-12. The title is
+"Developer Quizzes" on every step and on the list. A screen reader announces
+the title after each page load, so it gives no clue to the new step. QUIZ-671
+did the same for the track page in `RoleTrack.vue`.
+
+**Acceptance Criteria:**
+- A step has a title such as "Step 2 of 10 · How much format moves a model ·
+  Developer Quizzes"
+- The list has the branch name in its title
+
+---
+
+### QUIZ-706 · Label the step navigation and the source links
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the `better-accessibility` pass on 2026-11-12. The page has
+two `nav` landmarks with no name. The source links open a new tab and do not
+say so (`LessonPage.vue:195-200`).
+
+**Acceptance Criteria:**
+- Each `nav` landmark on a lesson page has its own name
+- Each source link tells a screen reader that it opens a new tab
+
+---
+
+### QUIZ-707 · Give every game panel the same frame
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-715
+**Discovered by:** the `better-ui`, `sleak` and `better-colors` passes on
+2026-11-12. The game panels use four frames: a black 2 px border on the boss
+fight, a dashed amber border on the detective case, a gray border on three
+games, and a sage 2 px border on the takeaway box. The list cards use a shadow
+with a raw `bg-white`. The boss fight shows its heading outside its frame, and
+the other games show it inside. Panels and options both use a 4 px radius.
+
+**Acceptance Criteria:**
+- All game panels share one border, radius and background
+- Every game heading is inside its frame
+- The radius of a panel equals the radius of its options plus their inset
+
+---
+
+### QUIZ-708 · Use one warm hover color on the game options
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-colors` and `better-ui` passes on 2026-11-12.
+Three games use `hover:bg-gray-50`, a cool gray that measures 1.05:1 on the
+warm page, so the hover is almost invisible. Two games use `hover:bg-surface`.
+
+**Acceptance Criteria:**
+- `hover:bg-gray-50` does not occur in `frontend/src/features/lessons/`
+- Every game option shows the same hover color
+
+---
+
+### QUIZ-709 · Show a panel while a lesson loads or is not found
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the `better-ui` pass on 2026-11-12. The list and the lesson
+show a plain "Loading…" line (`LessonList.vue:79`, `LessonPage.vue:92`).
+"Lesson not found" uses `class="card"`, and no stylesheet defines that class,
+so it has no style.
+
+**Acceptance Criteria:**
+- The loading state has the height of the content that replaces it, so the
+  page does not jump
+- "Lesson not found" shows in the same frame as the other panels
+
+---
+
+### QUIZ-710 · Stop the bar charts from growing on load
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the motion pass on 2026-11-12, on
+`instructions-fade-over-turns` and `is-the-stated-reason-the-real-reason`.
+Chart.js grows the bars from zero over 1000 ms by default
+(`graphics/bar-chart-config.ts:25-34`). JavaScript drives that motion, so the
+reduced-motion guard in `style.css:74` does not stop it. A learner who asked
+for less motion still sees it.
+
+**Acceptance Criteria:**
+- The bars show their final length on the first frame
+
+---
+
+### QUIZ-711 · Fade each new game round in place
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-715
+**Discovered by:** the motion pass on 2026-11-12. "Next round" replaces the
+content under the pointer with no sign of the change
+(`GapGuesser.vue:54-86`, `LessonGame.vue:48-69`, `BossFight.vue:65-89`). The
+quiz already fades its questions with `<Transition name="question">`
+(`GamePlay.vue:163`).
+
+**Acceptance Criteria:**
+- A new round fades in over about 160 ms, and the old round fades out over
+  about 80 ms
+- A click during the fade-out does not answer the new round
+- With reduced motion, the fade follows the existing exception in `style.css`
+
+---
+
+### QUIZ-712 · Give the lesson buttons press feedback
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-719
+**Discovered by:** the `better-ui` pass and the motion pass on 2026-11-12. The
+step buttons and the game options have no transition and no `:active` state, so
+the verdict colors snap on. `ButtonGroup.vue:74` already gives the quiz buttons
+this feedback.
+
+**Acceptance Criteria:**
+- The step buttons and the game options scale down a little when pressed
+- Color changes on these controls take about 150 ms
+- With reduced motion, the controls do not scale
+
+---
+
+### QUIZ-713 · Show a boss hit and a verdict stamp with a short motion
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-715
+**Discovered by:** the motion pass on 2026-11-12. A lost heart and a boss bar
+segment change at once, outside where the learner looks (`BossFight.vue:53`,
+`:59`). The verdict stamp of the true-or-false check (`TruthCheckView.vue:46-50`)
+shows with no motion.
+
+**Acceptance Criteria:**
+- A lost heart fades over about 200 ms
+- The verdict stamp presses in over about 200 ms
+- With reduced motion, only opacity changes
+
+---
+
+## E49 — Design System
+
+Filed on 2026-11-12. A design system audit (`docs/design-system.md`) scored
+the frontend at 52 / 100. The color tokens are complete and their contrast is
+measured. Every other category is missing: there are no type, radius, shadow
+or duration tokens, so the same values repeat hundreds of times as arbitrary
+classes. 38 files use the Tailwind default palette. 49 buttons carry 49 class
+strings, and only 4 of 30 files with buttons or links define a focus style.
+25 statistics panels are identical copies, and 31 results screens differ only
+in their data.
+
+The tickets add the missing tokens, share the copied components, add a button
+component, and add a check that stops new hard-coded values. Each one ships
+alone. QUIZ-717 goes before QUIZ-716, because one shared panel makes the tier
+colors a change to one file in place of 25.
+
+### QUIZ-714 · Add a type scale and use it on the shared screens
+**Type:** Refactoring | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12. The code holds 14
+font sizes in scoped CSS and 11 more as arbitrary classes. `text-[0.8rem]`
+alone has 203 uses. No token names a size, so two screens that mean the same
+size can drift.
+
+Add size tokens to the `@theme` block of `frontend/src/style.css`. A scale of
+six steps covers the values in use: `--text-xs` (0.75rem), `--text-sm`
+(0.85rem), `--text-base` (1rem), `--text-lg` (1.25rem), `--text-xl`
+(1.75rem) and `--text-2xl` (2.5rem). Map each current value to the nearest
+step. Replace the sizes in `RoleTrack.vue`, `TopicPicker.vue`, the lesson
+pages and `style.css`. The quiz panels change in QUIZ-717.
+
+**Acceptance Criteria:**
+- `style.css` defines the six size tokens, and `docs/design-system.md` lists
+  them
+- The track page, the topic picker and the lesson pages use no font size
+  outside the tokens
+- A screenshot of each changed page at 375 px and 1280 px shows no text that
+  wraps or clips where it did not before
+
+---
+
+### QUIZ-715 · Add radius, shadow and duration tokens
+**Type:** Refactoring | **Priority:** P3
+**Discovered by:** the design system audit on 2026-11-12. The code uses 6
+Tailwind radius sizes, 7 scoped radius values and `rounded-[5px]` with 168
+uses. It has 5 transition durations and 2 shadow values, and no token for
+any of them.
+
+Add `--radius-sm` (6px), `--radius-md` (8px), `--radius-lg` (12px) and
+`--radius-full`. Add `--shadow-card` (`0 1px 3px rgba(0, 0, 0, 0.06)`). Add
+`--duration-fast` (150ms) and `--duration-base` (200ms). A nested element
+keeps the concentric rule: the inner radius is the outer radius less the
+padding, as the error banner does.
+
+**Acceptance Criteria:**
+- `style.css` defines the tokens, and `docs/design-system.md` lists them
+- `RoleTrack.vue`, `TopicPicker.vue` and the error banner use the tokens and
+  no literal radius, shadow or duration
+- No nested pair in those files breaks the concentric rule
+
+---
+
+### QUIZ-716 · Name the difficulty tier colors as tokens
+**Type:** Refactoring | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12. 84 of the 88 uses
+of `text-red-700`, `text-orange-700` and `text-amber-700` color the
+difficulty tiers in the statistics panels. No token names that meaning, and
+nobody measured their contrast on `--color-bg`.
+**Depends on:** QUIZ-717
+
+Add one token for each tier, for example `--color-tier-hard`, and use them in
+the shared statistics panel. Measure each one on `--color-bg` and on
+`--color-surface`, and write the ratio beside it as the existing tokens do.
+Each tier label keeps its word, so the color is not the only cue.
+
+**Acceptance Criteria:**
+- Each tier color is a token with its measured ratio in a comment
+- Each ratio is 4.5:1 or more on the background it sits on
+- The statistics panels use no Tailwind default palette color
+
+---
+
+### QUIZ-717 · Draw the 25 identical statistics panels from one component
+**Type:** Refactoring | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12. 25 of the 31
+`quizzes/<topic>/Statistics.vue` files have the same bytes. A style fix
+reaches one copy only if somebody repeats it 25 times. The tests in
+`frontend/test/quizzes/tiered-statistics.test.ts` already treat them as one
+template.
+
+Move the shared file to `frontend/src/components/TieredStatistics.vue`. Each
+of the 25 quiz definitions points its statistics view at it, and its own
+`Statistics.vue` is deleted. The six panels that differ stay as they are.
+
+**Acceptance Criteria:**
+- One file holds the tiered statistics panel, and the 25 copies are gone
+- `tiered-statistics.test.ts` passes for every quiz it covered before
+- The six different panels are unchanged
+- `adding-a-quiz` tells a new tiered quiz to use the shared panel
+
+---
+
+### QUIZ-718 · Give the results screen its rank titles as data
+**Type:** Refactoring | **Priority:** P3
+**Discovered by:** the design system audit on 2026-11-12. The 31
+`quizzes/<topic>/GameOver.vue` files are all different, but two of them
+differ in 14 lines: six rank titles and the quiz name. The difference is
+data, and a layout fix must be made 31 times.
+
+Add the rank titles and the quiz name to each quiz definition. One shared
+results component reads them. Quizzes whose results screen has a different
+layout, for example `leadership`, `mbti` and `work-style`, keep their own
+file.
+
+**Acceptance Criteria:**
+- Each tiered quiz shows the same rank titles and quiz name as before
+- The quizzes with the shared layout have no `GameOver.vue` of their own
+- The quizzes with a different layout are unchanged
+
+---
+
+### QUIZ-719 · Add a button component with a visible focus style
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12. 49 buttons carry
+49 class strings. Only 4 of the 30 files with buttons or links define a
+`:focus-visible` style, so most keyboard users get the browser default, which
+is faint on the sage fill.
+
+Add `frontend/src/components/AppButton.vue` with three variants: primary,
+secondary and text, as `docs/design-system.md` describes them. Each variant
+has a 2 px focus ring in `--color-text-primary`, a 44 px hit area on a touch
+screen, and a disabled state. It renders an `<a>` when it gets an `href`, and
+a `<button>` otherwise. Use it on the track page and the lesson pages first.
+Other screens move when somebody changes them.
+
+**Acceptance Criteria:**
+- `AppButton` renders each variant with the states in the design document
+- Each variant shows a focus ring that measures 3:1 against its background
+- The track page and the step navigation of the lesson pages use `AppButton`
+  for every button
+- The error banner buttons keep the `.error-dismiss` class, and the answer
+  buttons inside the lesson games are out of scope
+
+The third criterion changed on 2026-11-12, after the interface review of wave
+1. The games session owned the game components in wave 1. QUIZ-707 and
+QUIZ-712 change the game buttons in wave 2.
+- The existing tests for those pages pass without a change to what they
+  assert
+
+---
+
+### QUIZ-720 · Replace the remaining default palette and hex colors with tokens
+**Type:** Refactoring | **Priority:** P3
+**Discovered by:** the design system audit on 2026-11-12. After QUIZ-716, the
+gray, red and other default palette classes stay in about 30 files, and 8
+files hold a hex value, for example `#007bff` and `#6B7280`. `ButtonGroup.vue`
+and `Navbar.vue` carry 8 `dark:` classes, but the app has no dark theme.
+QUIZ-696 deletes the classes in `Navbar.vue`, and this ticket deletes the rest.
+
+Map each class or hex value to the nearest token. Delete the `dark:` classes.
+A value with no matching token gets a new token only when two or more screens
+need it.
+
+**Acceptance Criteria:**
+- No `.vue` file uses a Tailwind default palette color or a hex value
+- No `.vue` file has a `dark:` class
+- Each changed text color measures 4.5:1 or more on its background
+
+---
+
+### QUIZ-721 · Stop new hard-coded design values with a ratchet check
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12. The counts in
+`docs/design-system.md` came from `grep`, and nothing stops them from rising
+again after QUIZ-714 to QUIZ-720.
+
+Add `frontend/scripts/check-tokens.mjs` and an `npm run check:tokens` script.
+It counts four things in `frontend/src`: hex colors in `.vue` files, Tailwind
+default palette classes, arbitrary size classes such as `text-[0.8rem]`, and
+`:focus-visible` gaps. It compares each count to a baseline file and fails
+when a count rises. A lower count updates the baseline, so the check ratchets
+down as the tickets land.
+
+**Acceptance Criteria:**
+- `npm run check:tokens` prints the four counts
+- A new hex color in a `.vue` file fails the check, with the file and line
+- A change that removes a hard-coded value lowers the stored baseline
+- The current code passes, with the baseline at today's counts
+
+---
+
+### QUIZ-722 · Add color tokens for text, answers and evidence grades
+**Type:** Refactoring | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `8e8280f8`, merged in wave 1. `style.css` defines the sage and rose text tokens, `--color-correct`, `--color-incorrect` and one token for each evidence grade, each with its measured ratio. `docs/design-system.md` lists them. No `.vue` file changed.
+**Discovered by:** the design system audit on 2026-11-12, read against the
+`better-colors` pass in E48. QUIZ-697, QUIZ-698 and QUIZ-700 each need a color
+that no token holds. If each ticket defines its own value in a game component,
+the lesson pages get three local palettes.
+
+Add these tokens to the `@theme` block of `frontend/src/style.css`. Measure
+each one on `--color-bg` and on `--color-surface`, and write the ratio beside
+it, as the existing tokens do.
+
+- A sage text token and a rose text token. `--color-sage-hover` can be the
+  sage text token, because it already measures 4.5:1 or more.
+- `--color-correct` and `--color-incorrect`, which are not the link color.
+- One token for each evidence grade in `grade-class.ts`: strong, moderate,
+  contested, folklore, unsupported and retired. Folklore has its own color.
+  Unsupported and retired can share one. Contested stays amber.
+
+This ticket only defines the tokens and lists them in `docs/design-system.md`.
+QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
+
+**Acceptance Criteria:**
+- `style.css` defines the tokens, each with its measured ratio in a comment
+- Each text token measures 4.5:1 or more on `--color-bg` and `--color-surface`
+- `docs/design-system.md` lists each token and what it means
+- No `.vue` file changes
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -27802,3 +28861,63 @@ lesson is completed, it is null.
 | QUIZ-661 | Move a guest's lesson progress onto the account at sign-in                                                                    | E46 Lesson Progress                          | P2 | Yes       |
 | QUIZ-662 | Show how many lessons a branch has completed on its track card                                                                | E46 Lesson Progress                          | P3 | Yes       |
 | QUIZ-663 | Lead a completed lesson to the first lesson not yet completed                                                                 | E46 Lesson Progress                          | P3 | Yes       |
+| QUIZ-664 | Keep a card the same when its neighbour opens topics                                                                          | E47 Track Page Polish                        | P2 | Yes        |
+| QUIZ-665 | Keep the navigation on one line on a phone                                                                                    | E47 Track Page Polish                        | P2 | Yes        |
+| QUIZ-666 | Say what the track score counts                                                                                               | E47 Track Page Polish                        | P3 | Yes        |
+| QUIZ-667 | Give every branch card the same action row                                                                                    | E47 Track Page Polish                        | P3 | Yes        |
+| QUIZ-668 | Hide "Not started" on a branch the player never played                                                                        | E47 Track Page Polish                        | P3 | Yes        |
+| QUIZ-669 | Lead each branch description with its subject                                                                                 | E47 Track Page Polish                        | P3 | Yes        |
+| QUIZ-670 | Label the question count on a topic chip                                                                                      | E47 Track Page Polish                        | P3 | Yes        |
+| QUIZ-671 | Name the track in the browser tab                                                                                             | E47 Track Page Polish                        | P3 | Yes        |
+| QUIZ-672 | Keep the learner in a game until the game ends                                                                                | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-673 | Change lesson steps without a page load                                                                                       | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-674 | Mark a lesson complete when the learner finishes its last game                                                                | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-675 | Open a started lesson at the step where the learner stopped                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-676 | Close the branch after its last lesson                                                                                        | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-677 | Give every lesson page a way back to the list                                                                                 | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-678 | Lead the lesson list with one Continue button                                                                                 | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-679 | Make the lesson card easy to scan                                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-680 | Write card openings that do not depend on the lesson before                                                                   | E48 Prompting Lessons UX                     | P3 | Yes       |
+| QUIZ-681 | Lead the last step with the next lesson                                                                                       | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-682 | Make the step heading the main heading of a step                                                                              | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-683 | Keep the step buttons in one place on a phone                                                                                 | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-684 | Keep a closed evidence badge the same when its neighbour opens                                                                | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-685 | Separate the lesson groups on the list                                                                                        | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-686 | Keep the lineup bins in view while the learner sorts                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-687 | Say what the question count on a lesson counts                                                                                | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-688 | Use one label for each game action                                                                                            | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-689 | Use sentence case for every lesson heading                                                                                    | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-690 | Remove ledger words from the lesson steps                                                                                     | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-691 | Name the lesson that "Read that lesson" opens                                                                                 | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-692 | Stop the browser from making a false bold                                                                                     | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-693 | Keep the lesson text to about 70 characters a line                                                                            | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-694 | Set the lesson headings in the heading font                                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-695 | Keep numbers still while they change                                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-696 | Keep the navigation readable when the system uses dark mode                                                                   | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-697 | Make sage and rose text readable on the page background                                                                       | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-698 | Mark the correct answer with its own color and words                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-699 | Keep amber for answers that are partly true                                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-700 | Give the evidence grades their own badge colors                                                                               | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-701 | Keep the keyboard focus in the game after each action                                                                         | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-702 | Say the unit of the gap guesser value                                                                                         | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-703 | Let a screen reader hear the boss hearts and bar                                                                              | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-704 | Announce each game result from one stable live region                                                                         | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-705 | Name the lesson and the step in the browser tab                                                                               | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-706 | Label the step navigation and the source links                                                                                | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-707 | Give every game panel the same frame                                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-708 | Use one warm hover color on the game options                                                                                  | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-709 | Show a panel while a lesson loads or is not found                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-710 | Stop the bar charts from growing on load                                                                                      | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-711 | Fade each new game round in place                                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-712 | Give the lesson buttons press feedback                                                                                        | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-713 | Show a boss hit and a verdict stamp with a short motion                                                                       | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-714 | Add a type scale and use it on the shared screens                                                                             | E49 Design System                            | P2 | No        |
+| QUIZ-715 | Add radius, shadow and duration tokens                                                                                        | E49 Design System                            | P3 | No        |
+| QUIZ-716 | Name the difficulty tier colors as tokens                                                                                     | E49 Design System                            | P2 | No        |
+| QUIZ-717 | Draw the 25 identical statistics panels from one component                                                                    | E49 Design System                            | P2 | No        |
+| QUIZ-718 | Give the results screen its rank titles as data                                                                               | E49 Design System                            | P3 | No        |
+| QUIZ-719 | Add a button component with a visible focus style                                                                             | E49 Design System                            | P2 | No        |
+| QUIZ-720 | Replace the remaining default palette and hex colors with tokens                                                              | E49 Design System                            | P3 | No        |
+| QUIZ-721 | Stop new hard-coded design values with a ratchet check                                                                        | E49 Design System                            | P2 | No        |
+| QUIZ-722 | Add color tokens for text, answers and evidence grades                                                                        | E49 Design System                            | P2 | Yes       |
+| QUIZ-723 | A citation test in the domain suite fails on some runs                                                                        | E2 Tech Debt                                 | P3 | No        |

@@ -1,12 +1,18 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { BossQuestion } from './lesson-types';
 
 // The bank questions of the lesson's claims, one at a time. A right answer
 // knocks a segment off the boss bar, a wrong one costs a heart. QUIZ-600.
 const props = defineProps<{ questions: BossQuestion[] }>();
+// QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
+const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const HEARTS = 3;
+
+const fight = useTemplateRef<HTMLElement>('fight');
+// QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
+const focus = (selector: string) => void nextTick(() => fight.value?.querySelector<HTMLElement>(selector)?.focus());
 
 const index = ref(0);
 const picked = ref<number | null>(null);
@@ -17,19 +23,28 @@ const question = computed(() => props.questions[index.value]!);
 const defeated = computed(() => hearts.value === 0);
 const won = computed(() => !defeated.value && index.value === props.questions.length);
 const fighting = computed(() => !defeated.value && !won.value);
+watch(fighting, active => emit('finished', !active), { immediate: true });
 // Only a clean sweep empties the boss bar, so only a clean sweep defeats the boss.
 const bossLeft = computed(() => props.questions.length - hits.value);
+const resultText = computed(() => {
+  const answer = `The answer is “${question.value?.options[question.value.answer]}”.`;
+  return picked.value === question.value?.answer ? `Right. ${answer} The boss takes a hit.` : `Wrong. ${answer} You lose a heart.`;
+});
+// QUIZ-704. One live region from the first render, so a screen reader hears every result.
+const announcement = computed(() => (picked.value === null ? '' : `${resultText.value}${defeated.value ? ' Out of hearts.' : ''}`));
 
 const pick = (option: number) => {
   if (picked.value !== null) return;
   picked.value = option;
   if (option === question.value.answer) hits.value++;
   else hearts.value--;
+  focus('.boss-next, .boss-lost .boss-retry');
 };
 
 const next = () => {
   index.value++;
   picked.value = null;
+  focus('.boss-option, .boss-won');
 };
 
 const retry = () => {
@@ -37,6 +52,7 @@ const retry = () => {
   picked.value = null;
   hits.value = 0;
   hearts.value = HEARTS;
+  focus('.boss-option');
 };
 
 const optionClass = (option: number) => {
@@ -47,12 +63,14 @@ const optionClass = (option: number) => {
 </script>
 
 <template>
-  <div class="boss-fight rounded border-2 border-text-primary p-4">
+  <div ref="fight" class="boss-fight rounded border-2 border-text-primary p-4">
+    <p class="boss-announcement sr-only" role="status">{{ announcement }}</p>
     <div class="flex items-center gap-3 mb-4">
-      <span class="boss-hearts text-rose text-lg tracking-widest" :aria-label="`${hearts} of ${HEARTS} hearts`">
+      <!-- QUIZ-703. A label names only an element with a role, and the role hides the glyphs inside it. -->
+      <span class="boss-hearts text-rose text-lg tracking-widest" role="img" :aria-label="`${hearts} of ${HEARTS} hearts`">
         <span v-for="heart in HEARTS" :key="heart" :class="{ 'opacity-25': heart > hearts }">♥</span>
       </span>
-      <span class="flex-1 flex gap-1" :aria-label="`Boss hit ${hits} of ${questions.length} times`">
+      <span class="boss-bar flex-1 flex gap-1" role="img" :aria-label="`Boss hit ${hits} of ${questions.length} times`">
         <span
           v-for="segment in questions.length"
           :key="segment"
@@ -63,7 +81,7 @@ const optionClass = (option: number) => {
     </div>
 
     <template v-if="fighting">
-      <p class="boss-progress text-sm mb-1">Question {{ index + 1 }} of {{ questions.length }}</p>
+      <p class="boss-progress text-sm mb-1 tabular-nums">Round {{ index + 1 }} of {{ questions.length }}</p>
       <p v-if="question.setup" class="boss-setup mb-1">{{ question.setup }}</p>
       <p class="boss-question font-semibold mb-3">{{ question.question }}</p>
       <button
@@ -78,29 +96,27 @@ const optionClass = (option: number) => {
         {{ option }}
       </button>
       <template v-if="picked !== null">
-        <p class="boss-result font-semibold" role="status">
-          {{ picked === question.answer ? 'Hit!' : 'The boss hits back. You lose a heart.' }}
-        </p>
+        <p class="boss-result font-semibold">{{ resultText }}</p>
         <p v-if="picked !== question.answer && question.explanation" class="boss-explanation text-sm mt-1">{{ question.explanation }}</p>
-        <button v-if="!defeated" type="button" class="boss-next text-sage underline mt-3" @click="next">
-          {{ index === questions.length - 1 ? 'Finish the fight' : 'Next question' }}
+        <button v-if="!defeated" type="button" class="boss-next mt-3 px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
+          {{ index === questions.length - 1 ? 'See the result' : 'Next round' }}
         </button>
       </template>
     </template>
 
-    <div v-else-if="won" class="boss-won" role="status">
+    <div v-else-if="won" class="boss-won" tabindex="-1">
       <p class="font-semibold text-lg">{{ bossLeft === 0 ? 'Boss defeated.' : 'You survived.' }}</p>
       <p>
-        You landed {{ hits }} of {{ questions.length }} hits with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.
+        Score: {{ hits }} of {{ questions.length }}, with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.
         <template v-if="bossLeft > 0">The boss has {{ bossLeft }} {{ bossLeft === 1 ? 'hit' : 'hits' }} left.</template>
       </p>
-      <button v-if="bossLeft > 0" type="button" class="boss-retry text-sage underline mt-2" @click="retry">Fight again</button>
+      <button v-if="bossLeft > 0" type="button" class="boss-retry mt-2 px-6 py-2.5 rounded-md border border-border-control" @click="retry">Try again</button>
     </div>
 
-    <div v-if="defeated" class="boss-lost" role="status">
+    <div v-if="defeated" class="boss-lost">
       <p v-if="picked !== null && question.explanation" class="boss-explanation text-sm mb-3">{{ question.explanation }}</p>
       <p class="font-semibold text-lg">Out of hearts.</p>
-      <button type="button" class="boss-retry text-sage underline" @click="retry">Try again</button>
+      <button type="button" class="boss-retry px-6 py-2.5 rounded-md border border-border-control" @click="retry">Try again</button>
     </div>
   </div>
 </template>

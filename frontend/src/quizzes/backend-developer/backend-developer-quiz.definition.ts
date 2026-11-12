@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import backendDeveloperGameOver from './GameOver.vue';
-import backendDeveloperStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 /**
  * The role test. QUIZ-132.
@@ -12,7 +12,7 @@ import backendDeveloperStatistics from './Statistics.vue';
 export const backendDeveloperQuizDefinition: QuizDefinition = {
   id: 'backend-developer',
   label: 'Backend Developer Test',
-  description: 'Measures where you stand across the whole backend role, not one corner of it.',
+  description: 'Where you stand across the whole backend role, not one corner of it.',
   emoji: '🧭',
   buttonColor: 'bg-sage hover:bg-sage-hover focus:bg-sage-hover',
   totalQuestions: 10,
@@ -21,5 +21,5 @@ export const backendDeveloperQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: backendDeveloperGameOver,
-  statisticsComponent: backendDeveloperStatistics,
+  statisticsComponent: TieredStatistics,
 };

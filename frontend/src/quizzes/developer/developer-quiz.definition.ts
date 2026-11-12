@@ -1,11 +1,11 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import DeveloperGameOver from './GameOver.vue';
-import DeveloperStatistics from './Statistics.vue';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const developerQuizDefinition: QuizDefinition = {
   id: 'developer',
   label: 'Senior Developer Quiz',
-  description: 'Measures general engineering judgement across the whole stack, and finds the level you answer at.',
+  description: 'General engineering judgement across the whole stack, and the level you answer at.',
   emoji: '📊',
   buttonColor: 'bg-blue-600 hover:bg-blue-700 focus:bg-blue-700',
   totalQuestions: 10,
@@ -15,5 +15,5 @@ export const developerQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: DeveloperGameOver,
-  statisticsComponent: DeveloperStatistics,
+  statisticsComponent: TieredStatistics,
 };

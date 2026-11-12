@@ -1,11 +1,11 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import CodeQualityGameOver from './GameOver.vue';
-import CodeQualityStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const codeQualityQuizDefinition: QuizDefinition = {
   id: 'code-quality',
   label: 'Code Quality & Clean Code Quiz',
-  description: 'Measures whether you can name the specific flaw in a piece of code, not just dislike it.',
+  description: 'Naming the specific flaw in a piece of code, not just disliking it.',
   emoji: '🧹',
   buttonColor: 'bg-teal-600 hover:bg-teal-700 focus:bg-teal-700',
   totalQuestions: 10,
@@ -17,6 +17,15 @@ export const codeQualityQuizDefinition: QuizDefinition = {
   topicsPickable: true,
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: CodeQualityGameOver,
-  statisticsComponent: CodeQualityStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Code Quality & Clean Code Quiz',
+    ranks: [
+      { below: 2000, title: 'Code Reviewer' },
+      { below: 2500, title: 'Clean Coder' },
+      { below: 3000, title: 'Software Craftsperson' },
+      { below: 4000, title: 'Principal Engineer' },
+      { below: Infinity, title: '🏆 Clean Code Legend' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };

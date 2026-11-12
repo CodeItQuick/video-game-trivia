@@ -1,11 +1,11 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import promptingGameOver from './GameOver.vue';
-import promptingStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const promptingQuizDefinition: QuizDefinition = {
   id: 'prompting',
   label: 'Prompting Quiz',
-  description: 'Measures whether you know which prompting habits change model output and which only feel like they do.',
+  description: 'Which prompting habits change model output, and which only feel like they do.',
   emoji: '💬',
   buttonColor: 'bg-indigo-700 hover:bg-indigo-800 focus:bg-indigo-800',
   totalQuestions: 10,
@@ -14,6 +14,16 @@ export const promptingQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: promptingGameOver,
-  statisticsComponent: promptingStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Prompting Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring Prompt Writer' },
+      { below: 2500, title: 'Junior Prompt Writer' },
+      { below: 3000, title: 'Mid-level Prompt Writer' },
+      { below: 3500, title: 'Senior Prompt Writer' },
+      { below: 4000, title: 'Staff Prompt Writer' },
+      { below: Infinity, title: '🏆 Prompt Craftsperson' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };

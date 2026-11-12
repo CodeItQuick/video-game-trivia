@@ -1,11 +1,11 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import aISecurityGameOver from './GameOver.vue';
-import aISecurityStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const aISecurityQuizDefinition: QuizDefinition = {
   id: 'ai-security',
   label: 'AI Security Quiz',
-  description: 'Measures whether you know how systems that run a model are attacked, and which defences hold.',
+  description: 'How systems that run a model are attacked, and which defences hold.',
   emoji: '🛡️',
   buttonColor: 'bg-red-700 hover:bg-red-800 focus:bg-red-800',
   totalQuestions: 10,
@@ -14,6 +14,16 @@ export const aISecurityQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: aISecurityGameOver,
-  statisticsComponent: aISecurityStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'AI Security Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring AI Security Engineer' },
+      { below: 2500, title: 'Junior AI Security Engineer' },
+      { below: 3000, title: 'Mid-level AI Security Engineer' },
+      { below: 3500, title: 'Senior AI Security Engineer' },
+      { below: 4000, title: 'Staff AI Security Engineer' },
+      { below: Infinity, title: '🏆 Red Team Lead' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };

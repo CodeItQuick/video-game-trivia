@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { gradeClass } from '../../components/grade-class';
+import AppButton from '../../components/AppButton.vue';
 import GraphicView from './graphics/GraphicView.vue';
 import LessonGame from './LessonGame.vue';
 import GapGuesser from './GapGuesser.vue';
@@ -84,6 +85,8 @@ const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.
 const steps = computed(() => (lesson.value ? lessonSteps(lesson.value) : []));
 const stepIndex = computed(() => (props.step <= steps.value.length ? props.step - 1 : 0));
 const visible = (key: string) => steps.value[stepIndex.value]?.key === key;
+// QUIZ-672. Null on a step with no game. While its game is not finished, the game holds the filled button.
+const gameFinished = ref<boolean | null>(null);
 const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId)}&step=${index + 1}`;
 </script>
 
@@ -92,7 +95,7 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
     <p v-if="loading">Loading the lesson…</p>
 
     <section v-else-if="notFound" id="lesson-not-found" class="card">
-      <h1 class="text-2xl font-semibold mb-4">Lesson not found</h1>
+      <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-4">Lesson not found</h1>
       <a href="/" class="text-sage underline">Go to the start</a>
     </section>
 
@@ -102,36 +105,36 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
     </div>
 
     <template v-else>
-      <h1 class="text-2xl font-semibold mb-4">{{ lesson.title }}</h1>
-      <p class="lesson-step-count text-sm font-semibold uppercase tracking-wide mb-4">
+      <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-4">{{ lesson.title }}</h1>
+      <p class="lesson-step-count text-(length:--type-sm) font-semibold uppercase tracking-wide mb-4">
         Step {{ stepIndex + 1 }} of {{ steps.length }}
       </p>
 
       <section v-if="visible('idea')" class="lesson-idea mb-6">
-        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.idea }}</h2>
+        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.idea }}</h2>
         <p>{{ lesson.idea }}</p>
       </section>
 
-      <LessonGame v-if="lesson.game && visible('game')" :game="lesson.game" />
+      <LessonGame v-if="lesson.game && visible('game')" :game="lesson.game" @finished="gameFinished = $event" />
 
       <section v-if="visible('show')" class="lesson-show mb-6">
-        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.show }}</h2>
-        <p v-if="lesson.show.illustrative" class="text-sm font-semibold uppercase tracking-wide">Example</p>
-        <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" />
+        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.show }}</h2>
+        <p v-if="lesson.show.illustrative" class="text-(length:--type-sm) font-semibold uppercase tracking-wide">Example</p>
+        <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" @finished="gameFinished = $event" />
       </section>
 
-      <GapGuesser v-if="lesson.gapGuesser && visible('gapGuesser')" :guesser="lesson.gapGuesser" />
+      <GapGuesser v-if="lesson.gapGuesser && visible('gapGuesser')" :guesser="lesson.gapGuesser" @finished="gameFinished = $event" />
 
       <section v-if="visible('why')" class="lesson-why mb-6 space-y-3">
-        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.why }}</h2>
-        <TruthCheckView v-if="lesson.truthCheck" :checks="lesson.truthCheck" :paragraphs="lesson.why" />
+        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.why }}</h2>
+        <TruthCheckView v-if="lesson.truthCheck" :checks="lesson.truthCheck" :paragraphs="lesson.why" @finished="gameFinished = $event" />
         <template v-else>
           <p v-for="paragraph in lesson.why" :key="paragraph">{{ paragraph }}</p>
         </template>
       </section>
 
       <section v-if="visible('evidence')" class="lesson-evidence mb-6 space-y-3">
-        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.evidence }}</h2>
+        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.evidence }}</h2>
         <EvidenceBadges v-if="lesson.evidenceBadges" :badges="lesson.evidenceBadges" :claims="lesson.claims" />
         <div v-for="item in lesson.evidence" :key="item.text" class="space-y-3">
           <p>{{ item.text }}</p>
@@ -139,21 +142,21 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
         </div>
       </section>
 
-      <DetectiveCase v-if="lesson.detective && visible('detective')" :detective="lesson.detective" />
+      <DetectiveCase v-if="lesson.detective && visible('detective')" :detective="lesson.detective" @finished="gameFinished = $event" />
 
       <section v-if="lesson.myth && visible('myth')" class="lesson-myth mb-6">
-        <h2 class="text-xl font-semibold mb-2">{{ lesson.myth.heading }}</h2>
+        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.myth.heading }}</h2>
         <p>{{ lesson.myth.text }}</p>
       </section>
 
       <section v-if="visible('apply')" class="lesson-apply mb-6">
-        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.apply }}</h2>
+        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.apply }}</h2>
         <p class="mb-3">{{ lesson.applyIntro }}</p>
         <ul class="space-y-3 list-disc pl-5">
           <li v-for="step in gradedSteps" :key="step.text" :class="{ 'list-none -ml-5': step.headline }">
             <details v-if="step.headline">
               <summary class="font-semibold cursor-pointer">{{ step.headline }}</summary>
-              <p class="step-text mt-1 text-sm">{{ step.text }}</p>
+              <p class="step-text mt-1 text-(length:--type-sm)">{{ step.text }}</p>
             </details>
             <template v-else>{{ step.text }}</template>
           </li>
@@ -161,17 +164,17 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
         <div v-if="takeaways.length" class="lesson-takeaway mt-4 rounded border-2 border-sage p-4">
           <h3 class="font-semibold mb-2">So what do you do?</h3>
           <p v-for="step in takeaways" :key="step.text" class="mb-2">{{ step.text }}</p>
-          <p class="text-sm italic">Our conclusion from the findings above. No study tested it directly.</p>
+          <p class="text-(length:--type-sm) italic">Our conclusion from the findings above. No study tested it directly.</p>
         </div>
       </section>
 
-      <ShipItGame v-if="lesson.shipIt && visible('shipIt')" :ship-it="lesson.shipIt" />
+      <ShipItGame v-if="lesson.shipIt && visible('shipIt')" :ship-it="lesson.shipIt" @finished="gameFinished = $event" />
 
       <section v-if="visible('close')" class="lesson-close mb-6">
-        <h2 class="text-xl font-semibold mb-2">{{ lesson.headings.close }}</h2>
+        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.close }}</h2>
         <template v-if="lesson.bossFight">
-          <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" />
-          <p class="lesson-not-covered text-sm mt-3">
+          <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="gameFinished = $event" />
+          <p class="lesson-not-covered text-(length:--type-sm) mt-3">
             {{ lesson.bossFight.notCovered }}
             <a v-if="lesson.bossFight.seeLessonId" :href="`?lesson=${lesson.bossFight.seeLessonId}`" class="text-sage underline">Read that lesson</a>
           </p>
@@ -181,17 +184,17 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
 
       <template v-if="visible('sources')">
       <section class="lesson-sources mb-4">
-        <h2 class="text-xl font-semibold mb-2">Sources</h2>
+        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">Sources</h2>
         <div v-for="claim in lesson.claims" :key="claim.claimId" class="mt-4">
           <div class="flex items-center gap-2 mb-1">
-            <span class="px-2 py-0.5 rounded text-xs font-bold" :class="gradeClass(claim.grade)">
+            <span class="px-2 py-0.5 rounded text-(length:--type-xs) font-bold" :class="gradeClass(claim.grade)">
               {{ claim.grade }}
             </span>
-            <span v-if="claim.grade === 'contested'" class="text-sm font-semibold">The evidence disagrees</span>
+            <span v-if="claim.grade === 'contested'" class="text-(length:--type-sm) font-semibold">The evidence disagrees</span>
           </div>
           <p class="italic">{{ claim.claim }}</p>
           <ul v-if="claim.sources.length" class="space-y-1">
-            <li v-for="source in claim.sources" :key="source.n" class="text-sm">
+            <li v-for="source in claim.sources" :key="source.n" class="text-(length:--type-sm)">
               <a
                 :href="source.url"
                 class="underline hover:no-underline"
@@ -214,15 +217,15 @@ const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId
       </template>
 
       <nav class="lesson-steps flex justify-between mt-8">
-        <a v-if="stepIndex > 0" :href="stepHref(stepIndex - 1)" class="lesson-step-back px-6 py-2.5 rounded-md border border-border-control">← Back</a>
+        <AppButton v-if="stepIndex > 0" variant="secondary" :href="stepHref(stepIndex - 1)" class="lesson-step-back">← Back</AppButton>
         <span v-else />
-        <a v-if="stepIndex < steps.length - 1" :href="stepHref(stepIndex + 1)" class="lesson-step-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover">Next →</a>
+        <AppButton v-if="stepIndex < steps.length - 1" :variant="gameFinished === false ? 'secondary' : 'primary'" :href="stepHref(stepIndex + 1)" class="lesson-step-next">Next →</AppButton>
         <!-- QUIZ-657. The last step leads on along the reading order the list shows. -->
-        <a
+        <AppButton
           v-else-if="lesson.nextLesson"
           :href="`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`"
-          class="lesson-next-lesson px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover"
-        >Next lesson: {{ lesson.nextLesson.title }} →</a>
+          class="lesson-next-lesson"
+        >Next lesson: {{ lesson.nextLesson.title }} →</AppButton>
       </nav>
     </template>
   </article>

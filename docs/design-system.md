@@ -1,0 +1,249 @@
+# Design System
+
+This document describes the design system of the frontend as it is on
+2026-11-12. It has three parts: an audit, the current tokens and patterns, and
+the extensions that E49 in `jira.md` plans.
+
+The source of truth for every value is `frontend/src/style.css`. Its `@theme`
+block registers each token as a CSS variable and as a Tailwind utility, so
+`bg-sage` and `var(--color-sage)` hold one value.
+
+## Audit
+
+The audit counted values in the 96 `.vue` files under `frontend/src`. The
+counts come from `grep` and can change after any commit.
+
+**Score: 52 / 100.** This number is a judgment, not a measurement. The color
+tokens are complete and documented, and their contrast is measured. Every other
+token category is missing, and the components are copied, not shared.
+
+### Token coverage
+
+| Category | Tokens defined | Values that bypass the tokens |
+|---|---|---|
+| Color | 16 | 38 files use the Tailwind default palette, for example `text-red-700` (30 uses) and `text-gray-700` (8 uses). 8 files hold a hex value. |
+| Type size | 0 | 14 sizes in scoped CSS and 11 as arbitrary classes. `text-[0.8rem]` has 203 uses. |
+| Radius | 0 | 6 Tailwind sizes, 7 scoped values, and `rounded-[5px]` with 168 uses. |
+| Shadow | 0 | 2 scoped values and 3 Tailwind sizes. |
+| Motion | 1 easing | 5 durations. `400ms` has 84 uses. |
+| Spacing | 0 | Tailwind's default scale, with no project rule. |
+| Font family | 2 | None. |
+
+84 of the 88 uses of `text-red-700`, `text-orange-700` and `text-amber-700` are
+in the quiz statistics panels. They color the difficulty tiers, and no token
+names that meaning.
+
+### Component completeness
+
+| Pattern | Shared component | States | Focus style | Docs |
+|---|---|---|---|---|
+| Button | None. 49 buttons carry 49 class strings. | Varies | 4 of 30 files | This file |
+| Error banner | Global classes in `style.css`, used in 12 places | Default, hover | Browser default | This file |
+| Chip | Scoped to `RoleTrack.vue` and `TopicPicker.vue` | Rated, complete, next, unbuilt, picked, short | Browser default | This file |
+| Card | `SimpleCard.vue` (1 user) and scoped `.branch` | Default, complete, unbuilt, next | Not applicable | This file |
+| Topic picker | `TopicPicker.vue` | Closed, open, loading, failed | Ring on the toggle | This file |
+| Statistics panel | None. 31 copies, and 25 are identical. | Not applicable | Not applicable | `quizzes/CLAUDE.md` |
+| Results screen | None. 31 copies that differ in rank titles and the quiz name. | Not applicable | Not applicable | `quizzes/CLAUDE.md` |
+
+### Naming
+
+- The repo has `features/game-over/Statistics.vue` and 31
+  `quizzes/<topic>/Statistics.vue` files. The name does not say which one
+  is the shell and which one is the panel.
+- Scoped classes use BEM (`branch__start`, `chip--rated`), and Tailwind
+  markup uses utilities. Both styles are in use, with no rule for which one a
+  new component uses.
+- `ButtonGroup.vue` and `Navbar.vue` carry 8 `dark:` classes, but the app has
+  no dark theme.
+
+### Priority actions
+
+1. Add type, radius, shadow and duration tokens. The arbitrary values repeat
+   hundreds of times, so one token replaces many values.
+2. Draw the 25 identical statistics panels from one component. This removes
+   most of the repeated arbitrary values in one change.
+3. Add a button component with a visible focus style. Today 26 of the 30
+   files with buttons or links depend on the browser's default focus ring.
+
+## Tokens
+
+### Color
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--color-bg` | `#F5F4F1` | The page background |
+| `--color-surface` | `#FFFFFF` | Cards and raised controls |
+| `--color-border` | `#E0DDD8` | Structural borders, which can be faint |
+| `--color-border-control` | `#918675` | The border of a control. It measures 3.25:1 on `--color-bg`. |
+| `--color-sage` | `#4A7C6B` | The one primary action on a page, as a fill with white text |
+| `--color-sage-hover` | `#3A6357` | Hover on sage, and sage-colored text. Plain sage text measures 4.35:1 on the page (QUIZ-632). |
+| `--color-rose` | `#C4756A` | A fill only. As text it measures 3.13:1. |
+| `--color-amber` | `#8A6116` | The "Partly" verdict of a truth check. About 4.8:1 on `--color-bg`. |
+| `--color-sage-text` | `#3A6357` | Sage-colored text. The same value as `--color-sage-hover`. 6.15:1 on `--color-bg`, 6.77:1 on `--color-surface`. |
+| `--color-rose-text` | `#A2554B` | Rose-colored text. 4.85:1 and 5.33:1. |
+| `--color-correct` | `#2E6B3F` | A right answer. It is not the link color. 5.80:1 and 6.38:1. |
+| `--color-incorrect` | `#A4402F` | A wrong answer. 5.69:1 and 6.26:1. |
+| `--color-grade-strong` | `#245E86` | The "strong" evidence grade. 6.32:1 and 6.95:1. |
+| `--color-grade-moderate` | `#4A4FA0` | The "moderate" evidence grade. 6.55:1 and 7.20:1. |
+| `--color-grade-contested` | `#8A6116` | The "contested" evidence grade. The amber value. 5.02:1 and 5.52:1. |
+| `--color-grade-folklore` | `#7A4A7E` | The "folklore" evidence grade. 6.14:1 and 6.76:1. |
+| `--color-grade-unsupported` | `#626875` | The "unsupported" evidence grade. 5.08:1 and 5.59:1. |
+| `--color-grade-retired` | `#626875` | The "retired" evidence grade. It shares the unsupported value. |
+| `--color-text-primary` | `#1E2328` | Body text and headings |
+| `--color-text-secondary` | `#626875` | Supporting text. It measures 4.5:1 or more on `--color-bg`. |
+| `--color-error-*` | 5 values | The error banner only |
+
+**Accent rule.** A page has one full-sage element at rest. The role test
+button has it until the player has a rung. After that, the "Next step" branch
+has it, and the role test changes to an outline (QUIZ-656).
+
+### Type
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--font-heading` | Libre Baskerville | Page and card titles |
+| `--font-body` | DM Sans | Everything else |
+
+The size tokens are named `--type-*`, not `--text-*`. Tailwind's `text-xl`
+reads `--text-xl`, so a `--text-xl` of 1.75rem would change 45 uses of
+`text-xl` from 1.25rem. In Tailwind markup, write
+`text-(length:--type-sm)`.
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--type-xs` | `0.75rem` | A chip, a hint, or a small link. 12 px is the floor for a state that the player reads. |
+| `--type-sm` | `0.85rem` | Supporting text, a small button, or the error banner |
+| `--type-base` | `1rem` | Body text and card titles |
+| `--type-lg` | `1.25rem` | A section heading, or a large button |
+| `--type-xl` | `1.75rem` | A page heading on the lesson pages, or the track title on a phone |
+| `--type-2xl` | `2.5rem` | The track title, and the track score |
+
+A size between two steps takes the nearest step. A tie moves away from
+`--type-base`. Thus 0.8rem takes `--type-xs`, and 1.5rem takes `--type-xl`.
+
+### Motion
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Color and size transitions |
+| `--duration-fast` | `150ms` | A small control, for example the error dismiss button |
+| `--duration-base` | `200ms` | A button or a card |
+
+### Corner
+
+The radius tokens are named `--corner-*`, not `--radius-*`. Tailwind's
+`rounded-lg` reads `--radius-lg`, so a `--radius-lg` of 12px would change
+243 uses of `rounded-lg` from 8px to 12px.
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--corner-sm` | `6px` | A chip, or a control inside a `--corner-md` box |
+| `--corner-md` | `8px` | A button, or the error banner |
+| `--corner-lg` | `12px` | A card, or a large button |
+| `--corner-full` | `9999px` | A pill, or a bar with round ends |
+
+A nested corner is the outer corner less the padding. It is never more than
+the outer corner. The error banner shows the rule: the dismiss button takes
+`--corner-sm` inside the banner's `--corner-md`.
+
+### Shadow
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--shadow-card` | `0 1px 3px rgba(0, 0, 0, 0.06)` | A raised card |
+
+`style.css` stops all animation under `prefers-reduced-motion`, with one
+exception: the question cross-fade, which changes only opacity.
+
+## Patterns
+
+### Buttons
+
+Use `frontend/src/components/AppButton.vue` for a button or a link that
+looks like a button. Its `variant` prop is `primary` (the default),
+`secondary` or `text`. It renders an `<a>` when it gets an `href`, and a
+`<button type="button">` otherwise. Its rules are inside `:where()`, so a
+page can change a size or a color with one class and no `!important`.
+
+Every variant has these states:
+
+| State | Visual |
+|---|---|
+| Focus | 2 px `--color-text-primary` outline, 2 px offset. It measures 14.40:1 on `--color-bg`, 15.83:1 on `--color-surface` and 3.31:1 on sage. |
+| Disabled | 0.7 opacity, default cursor |
+| Touch screen | A 44 px minimum height |
+
+The track page, the topic picker toggle and the step buttons of the lesson
+pages use it (QUIZ-719). The buttons of the error banner keep the error
+banner pattern.
+
+### Primary button
+
+A sage fill with white text, 600 weight, and a 44 px minimum height. Use it
+once a page, for the action that the page exists for.
+
+| State | Visual |
+|---|---|
+| Default | `--color-sage` fill |
+| Hover | `--color-sage-hover` fill |
+
+Examples: `.track-test__start` in `RoleTrack.vue`, `.lesson-step-next` in
+`LessonPage.vue`.
+
+### Secondary button
+
+A `--color-surface` fill, a 1 px `--color-border-control` border, primary
+text, and a 44 px minimum height. Hover fills it with `--color-bg`. A branch
+start button keeps the faint `--color-border`, and it fills with sage on
+hover, so the card under the pointer shows its action (QUIZ-120). Examples:
+`.branch__start` and `.track-test__start--secondary` in `RoleTrack.vue`,
+`.lesson-step-back` in `LessonPage.vue`.
+
+### Text button
+
+Underlined text with no fill, for an optional action. It takes the weight and
+the color of its parent. Its hit area is 24 px tall, and 44 px on a touch
+screen. Examples: `.topics-toggle` in `TopicPicker.vue`, `.branch__lessons`
+in `RoleTrack.vue`.
+
+### Chip
+
+A small label with a 1 px border. It states a fact in words, and its color only
+reinforces the word (QUIZ-152).
+
+| Variant | Visual | Meaning |
+|---|---|---|
+| Default | `--color-border` border, secondary text | A neutral fact, for example "No bank yet" |
+| Rated | `--color-border-control` border, primary text, 600 weight | A rung the player reached |
+| Complete | Sage border and text | A finished branch |
+| Next | Sage-hover border and text | The next step on the track |
+
+A branch that the player has not sat shows no chip. Twelve "Not started" chips
+repeated one fact (E47).
+
+Topic chips in `TopicPicker.vue` are pill-shaped. A picked chip has a sage
+fill, and a chip with too few questions has a line through it, with its reason
+in visible text (QUIZ-631).
+
+### Error banner
+
+The classes `.error-banner` and `.error-dismiss` in `style.css`, used on
+every screen. The dismiss button takes `--corner-sm` inside the banner's
+`--corner-md`, so the two curves stay concentric. Give the banner `role="alert"`.
+
+### Status in words
+
+A lesson card shows "✓ Completed" or "Started" (QUIZ-658, QUIZ-660). A branch
+card shows "✓ Complete" and "Next step". Never show a state by color only.
+
+## Rules for a new component
+
+1. Take a color from the tokens. Do not use the Tailwind default palette or
+   a hex value.
+2. Give every button and link a visible `:focus-visible` style.
+3. Give every control a 44 px hit area on a touch screen.
+4. Say each state in words.
+5. Keep one full-accent element on a page.
+
+E49 in `jira.md` adds the missing tokens, a button component and a check that
+stops new hard-coded values.

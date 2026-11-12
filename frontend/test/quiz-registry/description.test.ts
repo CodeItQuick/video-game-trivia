@@ -19,9 +19,11 @@ describe('every quiz description', () => {
     expect(new Set(descriptions).size).toBe(descriptions.length);
   });
 
+  // QUIZ-669 dropped the "Measures whether you" prefix: on the track page it
+  // started twelve cards with the same words, and the subtitle now says it once.
   for (const quiz of quizRegistry) {
     it(`names what the score of ${quiz.id} measures rather than restating the label`, () => {
-      expect(quiz.description).toMatch(/^(Measures|Maps)\b/);
+      expect(quiz.description.slice(0, quiz.label.length).toLowerCase()).not.toBe(quiz.label.toLowerCase());
     });
   }
 

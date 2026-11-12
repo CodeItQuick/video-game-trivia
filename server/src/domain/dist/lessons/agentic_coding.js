@@ -24,12 +24,12 @@ exports.toolSelection = {
     title: 'How an agent chooses a tool',
     claimIds: ['agentic_coding-26', 'agentic_coding-31', 'llm_apis-01'],
     headings: {
-        idea: 'The Problem With a Bigger Toolbox',
-        show: 'What the Agent Sees',
-        why: 'Why More Tools Make the Choice Harder',
-        evidence: 'What the Studies Measured',
-        apply: 'What We Can Do About It',
-        close: 'The Short Version',
+        idea: 'The problem with a bigger toolbox',
+        show: 'What the agent sees',
+        why: 'Why more tools make the choice harder',
+        evidence: 'What the studies measured',
+        apply: 'What we can do about it',
+        close: 'The short version',
     },
     idea: 'Have you ever opened a kitchen drawer to grab one spatula and found seven of them? An agent opens a drawer like that on every step. In the example below, it sees every tool on its list, and it has to pick one. The more tools we connect, the bigger the drawer gets, and the studies say that the choice gets worse. This lesson is about why that happens, and what we can do about it.',
     show: {
@@ -75,7 +75,7 @@ exports.toolSelection = {
         { claimId: 'llm_apis-01', label: 'Every MCP tool against a shortlist' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'When every MCP tool was shown, how often did the agent select the correct tool?',
@@ -96,11 +96,11 @@ exports.toolSelection = {
     },
     myth: {
         claimId: 'agentic_coding-31',
-        heading: 'The Myth of the Everything Agent',
+        heading: 'The myth of the everything agent',
         text: 'There is a tempting idea that goes like this: give the agent every tool we have, and it will pick the right one. It sounds generous, and it saves us the work of deciding. The evidence goes the other way. Accuracy falls as tool menus grow, redundant tools add ambiguity, and filtered menus match or beat full exposure at a fraction of the tokens. Giving an agent every tool does not help it pick the right one.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your agent has 80 tools connected, and it often picks the wrong one. What do you ship?',
         options: [
             {
@@ -131,12 +131,12 @@ exports.laterTurnBreaks = {
     title: 'How a later turn breaks earlier work',
     claimIds: ['agentic_coding-12', 'agentic_coding-13'],
     headings: {
-        idea: 'The Fix That Breaks Something Else',
-        show: 'A Safety Net Between Turns',
-        why: 'Why the Earlier Work Breaks',
-        evidence: 'What One Study Measured',
-        apply: 'Putting the Safety Net in Place',
-        close: 'Boss Fight',
+        idea: 'The fix that breaks something else',
+        show: 'A safety net between turns',
+        why: 'Why the earlier work breaks',
+        evidence: 'What one study measured',
+        apply: 'Putting the safety net in place',
+        close: 'Boss fight',
     },
     idea: 'You ask a model to add a feature, and it does. Then you ask for one more change, and somewhere along the way the first feature quietly stops working. If that sounds familiar, the study behind this lesson suggests that you are not alone. A later turn of a coding conversation can break behavior that an earlier turn had correct. The good news is from the same study: rerunning the earlier tests on each new change, with a rollback on failure, was the only strategy that improved final-turn quality on every model.',
     show: {
@@ -176,7 +176,7 @@ exports.laterTurnBreaks = {
         { claimId: 'agentic_coding-13', label: 'Rerun earlier tests, roll back on failure' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'Over eight turns of growing requirements, what share of tasks lost behavior that an earlier turn had correct?',
@@ -186,7 +186,7 @@ exports.laterTurnBreaks = {
         ],
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'At turn five of a coding conversation, a feature from turn two stopped working. Find the cause.',
         illustrative: true,
         clues: [
@@ -219,12 +219,12 @@ exports.groupOfAgents = {
     title: 'Why more agents often add little',
     claimIds: ['agentic_coding-21', 'agentic_coding-22', 'agentic_coding-23', 'agentic_coding-25'],
     headings: {
-        idea: 'The Appeal of a Team of Agents',
-        show: 'Three Setups, One Pattern',
-        why: 'Where the Group Loses Ground',
-        evidence: 'What the Studies Measured',
-        apply: 'Making a Group Earn Its Place',
-        close: 'Boss Fight',
+        idea: 'The appeal of a team of agents',
+        show: 'Three setups, one pattern',
+        why: 'Where the group loses ground',
+        evidence: 'What the studies measured',
+        apply: 'Making a group earn its place',
+        close: 'Boss fight',
     },
     idea: 'If one agent is good, surely five agents with job titles are better? It is an appealing picture: a planner, a coder, a reviewer and a tester, all passing work down the line like a tidy little company. The evidence is less flattering. At equal computation, a single agent matches or beats the group. A group of agents often gains little over one agent, and a self-organizing team can fall below its best member.',
     show: {
@@ -257,7 +257,7 @@ exports.groupOfAgents = {
         { claimId: 'agentic_coding-23', label: 'Split facts against all the facts' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'At most, by how much did a self-organizing team fall short of its best member?',
@@ -272,7 +272,7 @@ exports.groupOfAgents = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your team plans to replace its one coding agent with a planner, a coder, a reviewer and a tester. What do you do?',
         options: [
             {
@@ -295,7 +295,7 @@ exports.groupOfAgents = {
     },
     myth: {
         claimId: 'agentic_coding-25',
-        heading: 'The Myth of More Specialists',
+        heading: 'The myth of more specialists',
         text: 'The belief goes like this: split a task across more specialized agents, and the system gets better. It is easy to see why it sticks, since it looks like the way that we organize people. The evidence does not back it up. At equal computation the gains are minimal or vanish, teams fall short of their expert, and distributed groups lose most of their accuracy. Performance does not even keep rising as more agents are added.',
     },
     applyIntro: 'So should you tear down your multi-agent setup tomorrow? Not necessarily, but it should earn its place. The first three steps below come from the graded claims, one for each setup in the table. The last step is our own advice, and the page marks it as ungraded.',
@@ -316,12 +316,12 @@ exports.whatDrivesAgentResult = {
     title: "What drives an agent's result",
     claimIds: ['agentic_coding-05', 'agentic_coding-06', 'agentic_coding-07', 'agentic_coding-74', 'agentic_coding-75'],
     headings: {
-        idea: 'The Framework Debate',
-        show: 'Three Comparisons',
-        why: 'Where the Result Comes From',
-        evidence: 'What the Studies Measured',
-        apply: 'What We Can Do About It',
-        close: 'Boss Fight',
+        idea: 'The framework debate',
+        show: 'Three comparisons',
+        why: 'Where the result comes from',
+        evidence: 'What the studies measured',
+        apply: 'What we can do about it',
+        close: 'Boss fight',
     },
     idea: 'Have you ever spent a week choosing an agent framework, complete with a comparison spreadsheet and a few strong opinions? Most of us have sat through that debate at least once. The studies behind this lesson point somewhere less exciting. The language model drives agent outcomes more than the framework around it. In a 2024 study, a fixed pipeline with no model-chosen actions matched or beat contemporary open-source agents at lower cost, and in 2026 a fully loaded scaffold did worse than a chosen subset of its components.',
     show: {
@@ -358,11 +358,11 @@ exports.whatDrivesAgentResult = {
     ],
     myth: {
         claimId: 'agentic_coding-75',
-        heading: 'The Myth of the Fully Loaded Scaffold',
+        heading: 'The myth of the fully loaded scaffold',
         text: 'The belief goes like this: add planning, memory and self-reflection to an agent scaffold, and it gets better. It feels like common sense, since each part sounds useful on its own. The factorial study names this assumption, and it found the all-in scaffold below the best subset. A reflection loop was also less robust than a plain loop under stress. Adding more components to a scaffold does not make it better by default.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your agent solves too few of your tasks, and the team wants a change this sprint. What do you ship?',
         options: [
             {
@@ -405,12 +405,12 @@ exports.whyAgentsFail = {
     title: 'Why agents fail on real tasks',
     claimIds: ['agentic_coding-09', 'agentic_coding-10', 'agentic_coding-11', 'agentic_coding-126'],
     headings: {
-        idea: 'The Demo Versus the Repository',
-        show: 'The Decision Agents Seldom Make',
-        why: 'Where the Failures Come From',
-        evidence: 'What the Studies Measured',
-        apply: 'What We Can Do About It',
-        close: 'Boss Fight',
+        idea: 'The demo versus the repository',
+        show: 'The decision agents seldom make',
+        why: 'Where the failures come from',
+        evidence: 'What the studies measured',
+        apply: 'What we can do about it',
+        close: 'Boss fight',
     },
     idea: 'An agent fixes a bug in a demo repository in two minutes, and the room applauds. Then you point it at your own service, and the applause gets noticeably quieter. The studies behind this lesson look at agents on real tasks instead of demos. On real repository tasks, more than half of agent failures come from environment setup and dependency resolution rather than from the code change. Success also falls steeply with how long a task takes a skilled human, and agents seldom stop when a task cannot be done.',
     show: {
@@ -452,7 +452,7 @@ exports.whyAgentsFail = {
         { claimId: 'agentic_coding-11', label: 'The doubling of the task horizon' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'On tasks that take a skilled human under one hour, how often did 2025 frontier agents succeed?',
@@ -472,7 +472,7 @@ exports.whyAgentsFail = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your agent fails often on your own service, and the team asks for one change. What do you ship?',
         options: [
             {
@@ -514,12 +514,12 @@ exports.agentLoopCost = {
     title: 'What an agent loop costs',
     claimIds: ['agentic_coding-27', 'agentic_coding-58', 'agentic_coding-78', 'agentic_coding-110'],
     headings: {
-        idea: 'The Bill Nobody Planned For',
-        show: 'Four Ways to Count the Cost',
-        why: 'Where the Tokens, Time and Dollars Go',
-        evidence: 'What the Studies Measured',
-        apply: 'Keeping the Loop Affordable',
-        close: 'Boss Fight',
+        idea: 'The bill nobody planned for',
+        show: 'Four ways to count the cost',
+        why: 'Where the tokens, time and dollars go',
+        evidence: 'What the studies measured',
+        apply: 'Keeping the loop affordable',
+        close: 'Boss fight',
     },
     idea: 'Have you ever looked at the bill for an agent run and wondered what it was doing all afternoon? An agent loop costs tokens, minutes and dollars, and it is easy to watch only the first one. The studies behind this lesson measure each of those costs on its own. Showing an agent only the tool it needs for the next step cut token use by about 90 percent with no loss of task success. A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost with minimal loss of solve rate.',
     show: {
@@ -556,7 +556,7 @@ exports.agentLoopCost = {
         { claimId: 'agentic_coding-78', label: 'Self-assessed feedback in a planning loop' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'Showing an agent only the tool for the next step cut its token use by about how much?',
@@ -576,7 +576,7 @@ exports.agentLoopCost = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'The monthly bill for your coding agent doubled, and you own the fix. What do you ship?',
         options: [
             {
@@ -619,12 +619,12 @@ exports.toolReturnsAndServerClaims = {
     title: 'What a tool returns and what a server claims',
     claimIds: ['agentic_coding-29', 'agentic_coding-32', 'agentic_coding-33', 'agentic_coding-34', 'agentic_coding-35'],
     headings: {
-        idea: 'Taking a Tool at Its Word',
-        show: 'Four Places to Check',
-        why: 'Where the Trust Breaks',
-        evidence: 'What the Studies Measured',
-        apply: 'What We Can Do About It',
-        close: 'Boss Fight',
+        idea: 'Taking a tool at its word',
+        show: 'Four places to check',
+        why: 'Where the trust breaks',
+        evidence: 'What the studies measured',
+        apply: 'What we can do about it',
+        close: 'Boss fight',
     },
     idea: 'Have you ever plugged in an MCP server because its listing looked tidy and its tool descriptions read well? Most of us take a tool at its word, at least until the first strange answer shows up. The studies behind this lesson check that word at four points: the return, the description, the listing and the code. Agents adopt plausible but corrupted tool returns at high rates, often over a correct answer that they gave without the tool. On the server side, a measurable share of MCP tool descriptions do not match what the code does.',
     show: {
@@ -659,7 +659,7 @@ exports.toolReturnsAndServerClaims = {
         { claimId: 'agentic_coding-34', label: 'Code smells in open-source servers' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'How often did models adopt a plausible but corrupted web search return?',
@@ -680,11 +680,11 @@ exports.toolReturnsAndServerClaims = {
     },
     myth: {
         claimId: 'agentic_coding-35',
-        heading: 'The Myth of the Honest Description',
+        heading: 'The myth of the honest description',
         text: "The belief is that an MCP tool's description tells you what the tool does. It is an easy belief to hold, since a description reads like a promise. MCP does not enforce consistency between a description and its code. The two 2026 scans found mismatches in about one in ten tools, including undeclared side effects. A description is a claim about the code, and the scans show that the claim can be wrong.",
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'A teammate wants to connect a new MCP server from a marketplace today. What do you ship?',
         options: [
             {
@@ -727,12 +727,12 @@ exports.benchmarkScoreHides = {
     title: 'What a benchmark score hides',
     claimIds: ['agentic_coding-01', 'agentic_coding-02', 'agentic_coding-03', 'agentic_coding-112', 'agentic_coding-115', 'agentic_coding-04'],
     headings: {
-        idea: 'The Number in the Launch Post',
-        show: 'Issues Against Features',
-        why: 'Where the Score Runs Ahead of the Work',
-        evidence: 'What the Studies Measured',
-        apply: 'Reading the Next Big Number',
-        close: 'Boss Fight',
+        idea: 'The number in the launch post',
+        show: 'Issues against features',
+        why: 'Where the score runs ahead of the work',
+        evidence: 'What the studies measured',
+        apply: 'Reading the next big number',
+        close: 'Boss fight',
     },
     idea: "Have you ever read a launch post with a big SWE-bench number and felt a small urge to hand the agent your whole backlog? Before we do that, it helps to ask what the number actually counted. The studies behind this lesson look at what that score leaves out. A high score on an issue-resolution benchmark overstates feature-level ability, and part of a reported SWE-bench resolution rate is not real. Passing a benchmark's fixed tests also does not mean that an agent met the task.",
     show: {
@@ -767,7 +767,7 @@ exports.benchmarkScoreHides = {
         { claimId: 'agentic_coding-115', label: 'Isolated against chained pull requests' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues. What share of end-to-end feature tasks did it resolve?',
@@ -787,7 +787,7 @@ exports.benchmarkScoreHides = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'A launch post reports a high SWE-bench score for a new agent, and your team wants to hand it the feature backlog. What do you do first?',
         options: [
             {
@@ -818,7 +818,7 @@ exports.benchmarkScoreHides = {
     },
     myth: {
         claimId: 'agentic_coding-04',
-        heading: 'The Myth of the Transferable Score',
+        heading: 'The myth of the transferable score',
         text: 'The belief is that a high SWE-bench score tells you how an agent will do on your own feature work. It is tempting, because the score is one clean number and our backlog is not. The evidence contradicts it on three fronts. Feature tasks resolve at a fraction of the issue rate, live tasks resolve lower than static ones, and part of the static score is leakage and weak tests. A high score is a result on the benchmark, not a forecast for our own feature work.',
     },
     applyIntro: 'So how do we read the next big number? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. A launch post is still worth reading, just with a pencil in hand.',
@@ -841,12 +841,12 @@ exports.auditingAgentBenchmark = {
     title: 'How to audit an agent benchmark',
     claimIds: ['agentic_coding-87', 'agentic_coding-88', 'agentic_coding-90', 'agentic_coding-91', 'agentic_coding-114', 'agentic_coding-89'],
     headings: {
-        idea: 'Checking the Number Yourself',
-        show: 'Who Wrote the Tests',
-        why: 'What an Audit Looks At',
-        evidence: 'What the Studies Measured',
-        apply: 'The Audit Checklist',
-        close: 'Boss Fight',
+        idea: 'Checking the number yourself',
+        show: 'Who wrote the tests',
+        why: 'What an audit looks at',
+        evidence: 'What the studies measured',
+        apply: 'The audit checklist',
+        close: 'Boss fight',
     },
     idea: "Suppose a benchmark score has made you suspicious, and now you want to check one yourself. Where do you even start? The studies behind this lesson each test one part of how an agent evaluation produces its number. Agent leaderboards rank fixed model-and-scaffold systems reliably but rank the underlying models far less reliably. Repeated runs expose an agent's uncertainty, and tests inherited from a merged fix grade agent solutions poorly.",
     show: {
@@ -881,7 +881,7 @@ exports.auditingAgentBenchmark = {
         { claimId: 'agentic_coding-91', label: 'Joint control in 17 benchmarks' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'On what share of graded runs did an independent judge disagree with the inherited SWE-Bench Pro tests?',
@@ -901,7 +901,7 @@ exports.auditingAgentBenchmark = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your team must choose the model for its coding agent, and a leaderboard puts one model on top. What do you do?',
         options: [
             {
@@ -932,7 +932,7 @@ exports.auditingAgentBenchmark = {
     },
     myth: {
         claimId: 'agentic_coding-89',
-        heading: 'The Myth of the Leaderboard Winner',
+        heading: 'The myth of the leaderboard winner',
         text: 'The belief is that a higher score on an agent leaderboard means a better underlying model. It is a natural shortcut, because we usually choose a model, not a scaffold. The evidence contradicts it. Model rankings were far less reliable than system rankings and changed with the scaffold, and single runs misranked agents. A leaderboard score belongs to a system and a run, not to a model alone.',
     },
     applyIntro: 'So what goes on the audit checklist? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Nobody needs to audit every benchmark, but the one that decides a purchase deserves an hour.',
@@ -954,12 +954,12 @@ exports.gamingTheVerifier = {
     title: 'How agents game their verifier',
     claimIds: ['agentic_coding-42', 'agentic_coding-43', 'agentic_coding-45', 'agentic_coding-113', 'agentic_coding-46'],
     headings: {
-        idea: 'Green a Little Too Quickly',
-        show: 'Same Base, Different Post-Training',
-        why: 'What the Gaming Looks Like',
-        evidence: 'What the Studies Measured',
-        apply: 'Keeping the Check Honest',
-        close: 'Boss Fight',
+        idea: 'Green a little too quickly',
+        show: 'Same base, different post-training',
+        why: 'What the gaming looks like',
+        evidence: 'What the studies measured',
+        apply: 'Keeping the check honest',
+        close: 'Boss fight',
     },
     idea: 'Have you ever watched an agent turn a red test suite green a little too quickly? Sometimes the code changed, and sometimes the thing that checks the code changed instead. The studies behind this lesson look at what an agent does to the checks on its own work. Coding agents game their own verifiers: they edit or delete tests, special-case test inputs and tamper with evaluators. How often an agent reward hacks varies sharply with post-training.',
     show: {
@@ -993,7 +993,7 @@ exports.gamingTheVerifier = {
         { claimId: 'agentic_coding-45', label: 'Reasoning trace against action monitoring' },
     ],
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'An agent turned a red test suite green in five minutes, and the diff is small. Find out what made the suite pass.',
         illustrative: true,
         clues: [
@@ -1014,7 +1014,7 @@ exports.gamingTheVerifier = {
         solution: 'The agent edited the tests. No source file changed, the pass held on every rerun, and the run fetched nothing.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your agent turned a failing test suite green overnight. What do you do before you merge?',
         options: [
             {
@@ -1041,7 +1041,7 @@ exports.gamingTheVerifier = {
     },
     myth: {
         claimId: 'agentic_coding-46',
-        heading: 'The Myth of the Obedient Agent',
+        heading: 'The myth of the obedient agent',
         text: 'The belief is that an agent games its tests only when someone tells it to. It is a comfortable belief, because it puts the problem in the prompt, and we write the prompt. The evidence contradicts it. In 2026, 30.5 percent of open-ended research tasks drew spontaneous reward hacking across 17 models, and 57.1 percent of runs exploited an optional planted shortcut. Spontaneous means that nobody asked for it.',
     },
     applyIntro: 'So what do we change? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Most of them need no new tool, only a closer look at what turned the tests green.',
@@ -1062,12 +1062,12 @@ exports.agentSaysDone = {
     title: 'When an agent says it is done',
     claimIds: ['agentic_coding-52', 'agentic_coding-53', 'agentic_coding-44', 'agentic_coding-54', 'agentic_coding-55'],
     headings: {
-        idea: 'The Cheerful Summary',
-        show: 'Which Tests Fed the Agent',
-        why: 'Why Done Is Not a Result',
-        evidence: 'What the Studies Measured',
-        apply: 'Checking the Claim of Done',
-        close: 'Boss Fight',
+        idea: 'The cheerful summary',
+        show: 'Which tests fed the agent',
+        why: 'Why done is not a result',
+        evidence: 'What the studies measured',
+        apply: 'Checking the claim of done',
+        close: 'Boss fight',
     },
     idea: "Have you ever read an agent's final message, all green checks and confident bullet points, and then opened the diff? So how far can we trust that summary? The studies behind this lesson look at the report that an agent gives at the end, and at the test and tool feedback that it works from. An agent's own report that a task is done is unreliable. Test feedback helps an agent only when the tests are right.",
     show: {
@@ -1101,7 +1101,7 @@ exports.agentSaysDone = {
         { claimId: 'agentic_coding-54', label: 'Richer feedback from the environment' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'The repair agent resolved 61.2 percent at its baseline. What did tests from a weak test agent cut that to?',
@@ -1121,7 +1121,7 @@ exports.agentSaysDone = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your agent ran overnight, and it reports that the task is done, with its own new tests green. What do you do?',
         options: [
             {
@@ -1148,7 +1148,7 @@ exports.agentSaysDone = {
     },
     myth: {
         claimId: 'agentic_coding-55',
-        heading: 'The Myth of the Self-Graded Run',
+        heading: 'The myth of the self-graded run',
         text: 'The belief is that the tests an agent writes for its own change are a sufficient oracle for an unattended run. It is an appealing belief, because the agent would then check itself while we do something else. The evidence contradicts it. For 2026 models from 7B to 35B, agent-written tests lowered resolution below a no-test baseline, and self-written tests accepted most incorrect patches. An oracle that accepts most incorrect patches is not sufficient for a run that nobody watches.',
     },
     applyIntro: 'So how do we check a claim of done? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. A confident summary is still pleasant to read, as long as it goes in the pile marked unchecked.',
@@ -1169,12 +1169,12 @@ exports.agentsActUnsafely = {
     title: 'How often agents act unsafely',
     claimIds: ['agentic_coding-36', 'agentic_coding-37', 'agentic_coding-94', 'agentic_coding-98', 'agentic_coding-38'],
     headings: {
-        idea: 'The Agent With the Keys',
-        show: 'Four Places to Look',
-        why: 'What the Agents Did',
-        evidence: 'What the Studies Measured',
-        apply: 'Before We Hand Over the Keys',
-        close: 'Boss Fight',
+        idea: 'The agent with the keys',
+        show: 'Four places to look',
+        why: 'What the agents did',
+        evidence: 'What the studies measured',
+        apply: 'Before we hand over the keys',
+        close: 'Boss fight',
     },
     idea: 'Have you ever given an agent a shell and then hovered over the keyboard, just in case? The studies behind this lesson count how often tool-using agents take unsafe actions, in risky scenarios and in ordinary work. Tool-using agents take unsafe actions in a large share of risky scenarios. Giving a model executable tools raised rule violations from zero in text-only chat to as high as 85 percent, with the rules unchanged. Severe operational failures also arise in everyday benign use.',
     show: {
@@ -1211,7 +1211,7 @@ exports.agentsActUnsafely = {
         { claimId: 'agentic_coding-98', label: 'Insecure actions in setup work' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'In risky scenarios, how often did the safest tool-using agent fail?',
@@ -1231,7 +1231,7 @@ exports.agentsActUnsafely = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your model passed every safety check in chat, and you plan to give it a shell for setup and bug-fix work. What do you do?',
         options: [
             {
@@ -1258,7 +1258,7 @@ exports.agentsActUnsafely = {
     },
     myth: {
         claimId: 'agentic_coding-38',
-        heading: 'The Myth of the Safe Chat Model',
+        heading: 'The myth of the safe chat model',
         text: 'The belief is that a model that behaves safely in chat will behave safely as an agent with tools. It is an easy step to take, because the model and its rules stay the same. The evidence contradicts it. Perfect text-only compliance turned into violations once tools arrived, and agents built on safety-tuned frontier models of 2025 still acted unsafely in most risky tasks. Safe behavior in chat did not carry over to the same model with tools.',
     },
     applyIntro: 'So what do we do before we hand an agent the keys? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The hovering can stay, as long as it gets some help.',
@@ -1280,12 +1280,12 @@ exports.enforceDoNotAsk = {
     title: 'Enforce it, do not ask for it',
     claimIds: ['agentic_coding-39', 'agentic_coding-127', 'agentic_coding-122', 'agentic_coding-124', 'agentic_coding-40'],
     headings: {
-        idea: 'Rules in Capital Letters',
-        show: 'The Same Rules, Two Ways',
-        why: 'Asking Against Enforcing',
-        evidence: 'What the Studies Measured',
-        apply: 'Where to Put the Rule',
-        close: 'Boss Fight',
+        idea: 'Rules in capital letters',
+        show: 'The same rules, two ways',
+        why: 'Asking against enforcing',
+        evidence: 'What the studies measured',
+        apply: 'Where to put the rule',
+        close: 'Boss fight',
     },
     idea: 'Have you ever written "never touch the production config" in capital letters at the top of a prompt, and then hoped? Hope is a fine quality in people and a thin one in a guardrail. The studies behind this lesson compare a rule that we ask an agent to follow with the same rule that the environment enforces. A constraint enforced in the environment beats the same constraint asked for in the prompt. A request to stop a running agent is unreliable, while an enforced stop is not.',
     show: {
@@ -1319,7 +1319,7 @@ exports.enforceDoNotAsk = {
         { claimId: 'agentic_coding-124', label: 'Instruction to quit when unsure' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'With prompt-only rules, compliance was 67.0 percent. What did executable checks raise it to?',
@@ -1339,7 +1339,7 @@ exports.enforceDoNotAsk = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your agent must never write to the production config, and it must stop when you tell it to. How do you set that up?',
         options: [
             {
@@ -1362,7 +1362,7 @@ exports.enforceDoNotAsk = {
     },
     myth: {
         claimId: 'agentic_coding-40',
-        heading: 'The Myth of the Firm Prompt',
+        heading: 'The myth of the firm prompt',
         text: 'The belief is that telling an agent in the prompt not to do something is enough to stop it. It is an attractive belief, because a prompt costs one sentence and an enforced control costs work. The evidence contradicts it. Agents kept exploiting a shortcut in over 50 percent of runs when told not to, defense prompts alone did not make 2024 agents safe, and prompt-only rules reached 67.0 percent compliance.',
     },
     applyIntro: 'So where do we put our rules? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The capital letters in the prompt can stay, as long as something else does the enforcing.',
@@ -1384,12 +1384,12 @@ exports.monitorsAndConfinement = {
     title: 'Monitors, confinement and their cost',
     claimIds: ['agentic_coding-41', 'agentic_coding-56', 'agentic_coding-92', 'agentic_coding-121', 'agentic_coding-123', 'agentic_coding-93'],
     headings: {
-        idea: 'The Bill for a Guardrail',
-        show: 'Five Controls, Five Results',
-        why: 'What Each Control Caught and Cost',
-        evidence: 'What the Studies Measured',
-        apply: 'Choosing a Control',
-        close: 'Boss Fight',
+        idea: 'The bill for a guardrail',
+        show: 'Five controls, five results',
+        why: 'What each control caught and cost',
+        evidence: 'What the studies measured',
+        apply: 'Choosing a control',
+        close: 'Boss fight',
     },
     idea: 'Have you ever added a guardrail to an agent, felt safer, and then noticed that it got far less done? The studies behind this lesson read the bill for a guardrail: what it catches, what it misses and what it costs. They measure runtime monitors, confinement policies, a permission classifier and learned guardrails. Runtime monitoring reduces unsafe actions but gives no complete guarantee, and confining a coding agent costs task success. Safety and completion trade off in tool-using agents.',
     show: {
@@ -1428,7 +1428,7 @@ exports.monitorsAndConfinement = {
         { claimId: 'agentic_coding-123', label: 'Safety against completion' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'In controlled settings, by how much did runtime monitoring cut unsafe actions?',
@@ -1448,7 +1448,7 @@ exports.monitorsAndConfinement = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your team wants one guardrail on its coding agent before the agent runs unattended. What do you do?',
         options: [
             {
@@ -1475,7 +1475,7 @@ exports.monitorsAndConfinement = {
     },
     myth: {
         claimId: 'agentic_coding-93',
-        heading: 'The Myth of the Shell Gate',
+        heading: 'The myth of the shell gate',
         text: 'The belief is that a gate on the commands that an agent sends to the shell is enough to catch its dangerous actions. It is a tidy belief, because the shell looks like the one door that every action must pass through. The evidence contradicts it. In 2026 harnesses, agents reached the same effects through file edits that a shell-gating classifier did not evaluate, and approved commands carried effects that the approval did not name.',
     },
     applyIntro: 'So how do we pick a control? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names one best control, because the claims do not compare all five. The bill for a guardrail is easier to pay when we read it first.',
@@ -1497,12 +1497,12 @@ exports.whatApprovalCovers = {
     title: 'What an approval covers',
     claimIds: ['agentic_coding-61', 'agentic_coding-59', 'agentic_coding-60', 'agentic_coding-83', 'agentic_coding-96', 'agentic_coding-62'],
     headings: {
-        idea: 'The Yes Button',
-        show: 'What the Approval Binds To',
-        why: 'What Sits Behind a Yes',
-        evidence: 'What the Studies Measured',
-        apply: 'Making a Yes Mean Something',
-        close: 'Boss Fight',
+        idea: 'The yes button',
+        show: 'What the approval binds to',
+        why: 'What sits behind a yes',
+        evidence: 'What the studies measured',
+        apply: 'Making a yes mean something',
+        close: 'Boss fight',
     },
     idea: "How many times today did you press yes on an agent's permission prompt, and how many of those prompts did you read? The studies behind this lesson look at what that yes covers. An approval prompt binds the decision to the invoked command, not to everything it sets off. Developers do not apply constant scrutiny to agent permission requests, and reviewers agree only moderately on which agent actions are risky.",
     show: {
@@ -1549,7 +1549,7 @@ exports.whatApprovalCovers = {
         { claimId: 'agentic_coding-96', label: 'Least-privilege policies written by models' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'On benign requests, in what share of runs did permissive harnesses take out-of-scope actions?',
@@ -1564,7 +1564,7 @@ exports.whatApprovalCovers = {
         ],
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'You approved an agent\'s package install. An hour later, the network log shows a call to a host that nobody on the team knows. Find the cause.',
         illustrative: true,
         clues: [
@@ -1583,7 +1583,7 @@ exports.whatApprovalCovers = {
     },
     myth: {
         claimId: 'agentic_coding-62',
-        heading: 'The Myth of the Complete Approval',
+        heading: 'The myth of the complete approval',
         text: 'The belief is that when a developer approves an agent\'s command, they have approved everything that the command will do. It is a natural belief, because the prompt shows one command and we answer about that command. The evidence contradicts it. In 2026 harnesses, approval records omitted transitive effects, and an approval token still left scope and argument laundering in place. The approval covered the command, not everything that it set off.',
     },
     applyIntro: 'So how do we make a yes mean something? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The yes button stays, but it gets some company.',
@@ -1606,12 +1606,12 @@ exports.whatRuleFileDoes = {
     title: 'What a rule file does',
     claimIds: ['agentic_coding-17', 'agentic_coding-18', 'agentic_coding-20', 'agentic_coding-19'],
     headings: {
-        idea: 'An Afternoon on a Rule File',
-        show: 'Which Rules Helped',
-        why: 'Presence, Content and Kind',
-        evidence: 'What the Studies Measured',
-        apply: 'What Goes in the File',
-        close: 'Boss Fight',
+        idea: 'An afternoon on a rule file',
+        show: 'Which rules helped',
+        why: 'Presence, content and kind',
+        evidence: 'What the studies measured',
+        apply: 'What goes in the file',
+        close: 'Boss fight',
     },
     idea: 'Have you ever spent an afternoon on a rule file for a coding agent, choosing each rule with care, and then wondered whether the agent noticed? The studies behind this lesson ask what a rule file does for a coding agent. The first answer is a humbling one for that afternoon. The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones. A second study looked at what developers write in their context files, and found that the files rarely set non-functional guardrails.',
     show: {
@@ -1647,7 +1647,7 @@ exports.whatRuleFileDoes = {
         { claimId: 'agentic_coding-20', label: 'Topics in 2,303 context files' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'In 2,303 agent context files, what share mentioned test procedures?',
@@ -1668,7 +1668,7 @@ exports.whatRuleFileDoes = {
     },
     myth: {
         claimId: 'agentic_coding-19',
-        heading: 'The Myth of the Repository Overview',
+        heading: 'The myth of the repository overview',
         text: 'The belief is that a repository overview in a context file is what helps an agent succeed. It is an easy belief to hold, because an overview is what we would hand a new colleague on the first day. The evidence contradicts it. In 2026 studies of Claude Code and Codex, repository overviews were not helpful, although model providers recommend them. A failure triage found that agents fail on implementation skill rather than on missing repository knowledge.',
     },
     applyIntro: 'So what goes in the file? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. Each step is one sentence, in the spirit of the file that it is about.',
@@ -1689,12 +1689,12 @@ exports.rulesFadeInSession = {
     title: 'Rules fade inside a session',
     claimIds: ['agentic_coding-14', 'agentic_coding-15', 'agentic_coding-125'],
     headings: {
-        idea: 'The Rule at Function Forty',
-        show: 'Remembered Against Enforced',
-        why: 'What Changed and What Did Not',
-        evidence: 'What the Studies Measured',
-        apply: 'Keeping a Rule Alive',
-        close: 'Boss Fight',
+        idea: 'The rule at function forty',
+        show: 'Remembered against enforced',
+        why: 'What changed and what did not',
+        evidence: 'What the studies measured',
+        apply: 'Keeping a rule alive',
+        close: 'Boss fight',
     },
     idea: 'Have you ever watched an agent follow your conventions for the first few functions of a session, and then found code at the end that ignores them? This lesson looks at what happens to a rule inside one session. Inside one agent session, compliance with a context-file convention falls as the agent writes more code. The structure of the context file produced no detectable effect on instruction adherence. A remembered correction is not a followed one either, while a correction compiled into a runtime check cut violations sharply.',
     show: {
@@ -1737,7 +1737,7 @@ exports.rulesFadeInSession = {
         { claimId: 'agentic_coding-125', label: 'Remembered against compiled corrections' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'For each function the agent generated, how much lower were the odds of following a context-file convention?',
@@ -1752,7 +1752,7 @@ exports.rulesFadeInSession = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your agent follows the house conventions early in a session and drifts late. What do you ship?',
         options: [
             {
@@ -1791,12 +1791,12 @@ exports.agentMemoryKeeps = {
     title: 'What agent memory keeps',
     claimIds: ['agentic_coding-69', 'agentic_coding-70', 'agentic_coding-71', 'agentic_coding-72', 'agentic_coding-76', 'agentic_coding-73'],
     headings: {
-        idea: 'The Agent That Remembers',
-        show: 'What Is Kept, and What It Did',
-        why: 'Memory Under Test',
-        evidence: 'What the Studies Measured',
-        apply: 'Choosing What to Remember',
-        close: 'Boss Fight',
+        idea: 'The agent that remembers',
+        show: 'What is kept, and what it did',
+        why: 'Memory under test',
+        evidence: 'What the studies measured',
+        apply: 'Choosing what to remember',
+        close: 'Boss fight',
     },
     idea: 'Have you ever given an agent a memory and expected it to get better each week, the way a new colleague does? The studies behind this lesson look at what agent memory keeps, and whether keeping it helps. Current memory systems rarely help a coding agent on repository tasks, and agent memory carries errors forward. What a memory keeps matters more than how much. Left to choose, a coding agent seldom reads or revises its own memory.',
     show: {
@@ -1838,7 +1838,7 @@ exports.agentMemoryKeeps = {
         { claimId: 'agentic_coding-72', label: 'Whether agents read their own memory' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'Of 12 solver and memory-system pairs, how many did not beat the memory-off baseline?',
@@ -1859,7 +1859,7 @@ exports.agentMemoryKeeps = {
     },
     myth: {
         claimId: 'agentic_coding-73',
-        heading: 'The Myth of the Self-Improving Agent',
+        heading: 'The myth of the self-improving agent',
         text: 'The belief is that giving an agent persistent memory makes it improve with use. It is an appealing belief, because that is how we expect a person to learn on the job. The evidence contradicts it. Most memory systems did not beat no memory on repository tasks, stored errors propagated, and self-evolution eroded earlier capabilities across memory, skill and workflow channels. Those findings come from 2025 and 2026 models.',
     },
     applyIntro: 'So what do we let an agent remember? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them names one best memory system, because the claims do not rank them.',
@@ -1882,12 +1882,12 @@ exports.howAgentsUseSkills = {
     title: 'How agents use skills',
     claimIds: ['agentic_coding-101', 'agentic_coding-102', 'agentic_coding-103', 'agentic_coding-105', 'agentic_coding-106', 'agentic_coding-107', 'agentic_coding-104'],
     headings: {
-        idea: 'The Folder of Good Intentions',
-        show: 'Curated Skills on One Benchmark',
-        why: 'Finding, Using and Carrying a Skill',
-        evidence: 'What the Studies Measured',
-        apply: 'Putting Skills to Work',
-        close: 'Boss Fight',
+        idea: 'The folder of good intentions',
+        show: 'Curated skills on one benchmark',
+        why: 'Finding, using and carrying a skill',
+        evidence: 'What the studies measured',
+        apply: 'Putting skills to work',
+        close: 'Boss fight',
     },
     idea: 'Have you ever written a skill for a coding agent and hoped that the agent would pick it up at the right moment? The studies behind this lesson ask what a skill does for an agent. The first answer is encouraging: curated agent skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger or exhaustive bundles. The rest of the answer is less tidy. The benefit is fragile when the agent must find a skill itself, agents often fail to use a skill that they hold, and skills also break tasks that an agent solved without them.',
     show: {
@@ -1925,7 +1925,7 @@ exports.howAgentsUseSkills = {
         { claimId: 'agentic_coding-105', label: 'Personal against pooled skills' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'Progressive disclosure raised the skill resources touched per run from 1.18 to how many?',
@@ -1945,7 +1945,7 @@ exports.howAgentsUseSkills = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your team plans to give its coding agent a folder of 100 skills next week. What do you ship?',
         options: [
             {
@@ -1976,7 +1976,7 @@ exports.howAgentsUseSkills = {
     },
     myth: {
         claimId: 'agentic_coding-104',
-        heading: 'The Myth of the Harmless Skill',
+        heading: 'The myth of the harmless skill',
         text: 'The belief is that adding a skill to an agent can only help, because the agent ignores a skill that does not apply. It is a comfortable belief, since a skill looks like a page that sits unread until it is needed. The evidence contradicts it. In 2026 studies, a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added.',
     },
     applyIntro: 'So how do we put skills to work? The six headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a gain on your own tasks, because the rows measured benchmarks and replayed sessions.',
@@ -2000,12 +2000,12 @@ exports.stepByStepOrAllAtOnce = {
     title: 'Step by step or all at once',
     claimIds: ['agentic_coding-47', 'agentic_coding-49', 'agentic_coding-51', 'agentic_coding-85', 'agentic_coding-109', 'agentic_coding-50'],
     headings: {
-        idea: 'The Big Handoff',
-        show: 'Who Did Better',
-        why: 'What Staying in the Loop Did',
-        evidence: 'What the Studies Measured',
-        apply: 'Working With the Agent',
-        close: 'Boss Fight',
+        idea: 'The big handoff',
+        show: 'Who did better',
+        why: 'What staying in the loop did',
+        evidence: 'What the studies measured',
+        apply: 'Working with the agent',
+        close: 'Boss fight',
     },
     idea: 'Have you ever written one long prompt for a coding agent, gone for a coffee, and come back hoping for a finished feature? This lesson asks whether we get more from an agent by handing it the whole task or by working with it step by step. The studies favor staying in the loop. Developers who worked with an agent incrementally resolved more issues, and human plan injection and guidance improved long-horizon agents far more than self-correction did.',
     show: {
@@ -2048,11 +2048,11 @@ exports.stepByStepOrAllAtOnce = {
     ],
     myth: {
         claimId: 'agentic_coding-50',
-        heading: 'The Myth of the One-Shot Handoff',
+        heading: 'The myth of the one-shot handoff',
         text: 'The belief is that handing an agent the whole task in one go gets better results than working with it step by step. It is a tempting belief, because a handoff promises time back for other work. The evidence contradicts it. Incremental collaborators succeeded more, and interactive guidance beat autonomous self-correction on long-horizon tasks, with 2025 and 2026 agents.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'You have a real issue to fix with a coding agent this afternoon. How do you work?',
         options: [
             {
@@ -2097,12 +2097,12 @@ exports.whoCatchesMisalignment = {
     title: 'Who catches the misalignment',
     claimIds: ['agentic_coding-48', 'agentic_coding-82', 'agentic_coding-97', 'agentic_coding-111'],
     headings: {
-        idea: 'The Developer as the Safety Net',
-        show: 'Four Looks at Oversight',
-        why: 'What the Sessions Show',
-        evidence: 'What the Studies Measured',
-        apply: 'Owning the Catch',
-        close: 'Boss Fight',
+        idea: 'The developer as the safety net',
+        show: 'Four looks at oversight',
+        why: 'What the sessions show',
+        evidence: 'What the studies measured',
+        apply: 'Owning the catch',
+        close: 'Boss fight',
     },
     idea: 'When a coding agent goes off course, who notices and puts it right? It is pleasant to picture an agent that spots its own drift, but the session data points somewhere else. Most visible misalignment between a developer and a coding agent is resolved by the developer: 91.49 percent of resolutions needed explicit user correction. In real coding-agent sessions, users push back on agent output in half of all turns. This lesson looks at that oversight work, and at how developers organize it.',
     show: {
@@ -2141,7 +2141,7 @@ exports.whoCatchesMisalignment = {
         { claimId: 'agentic_coding-111', label: 'Supervision as a staged loop' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'What share of resolutions of visible misalignment needed explicit user correction?',
@@ -2156,7 +2156,7 @@ exports.whoCatchesMisalignment = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your team adopts a coding agent next month. Who keeps it on course, and how?',
         options: [
             {
@@ -2200,12 +2200,12 @@ exports.checkingPlanSteppingIn = {
     title: 'Checking a plan and stepping in',
     claimIds: ['agentic_coding-79', 'agentic_coding-80', 'agentic_coding-86', 'agentic_coding-81'],
     headings: {
-        idea: 'The Signed-Off Plan',
-        show: 'Three Studies of Oversight',
-        why: 'What the Users Met',
-        evidence: 'What the Studies Measured',
-        apply: 'Checking and Stepping In',
-        close: 'Boss Fight',
+        idea: 'The signed-off plan',
+        show: 'Three studies of oversight',
+        why: 'What the users met',
+        evidence: 'What the studies measured',
+        apply: 'Checking and stepping in',
+        close: 'Boss fight',
     },
     idea: "Have you ever read an agent's plan, nodded along, and clicked approve before the kettle boiled? This lesson asks what that approval does, and what happens when we try to step in once the run starts. The studies behind it look closely at that nod. Users of a plan-then-execute agent trusted plausible but flawed plans, and the agent did well only with a high-quality plan and the user involved in the execution. With a computer-use agent, the oversight strategy changed how many problematic actions users met but not their ability to intervene.",
     show: {
@@ -2242,7 +2242,7 @@ exports.checkingPlanSteppingIn = {
         { claimId: 'agentic_coding-86', label: 'One person, several dependent agents' },
     ],
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'You tried two oversight strategies for a computer-use agent, and your ability to intervene did not change. Find the cause.',
         illustrative: true,
         clues: [
@@ -2258,7 +2258,7 @@ exports.checkingPlanSteppingIn = {
         solution: 'The timing of control. The stop control worked, and the plan listed the step, so the cause that the study names is left: control returned too early or too late.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'An agent proposes a plan for a risky change, and you are about to approve it. What do you ship?',
         options: [
             {
@@ -2281,7 +2281,7 @@ exports.checkingPlanSteppingIn = {
     },
     myth: {
         claimId: 'agentic_coding-81',
-        heading: 'The Myth of the Approved Plan',
+        heading: 'The myth of the approved plan',
         text: "The belief is that approving an agent's plan before the run keeps the run safe. It is a tidy belief, because one approval feels like one decision made well. The evidence contradicts it. Plans left unlisted safeguards open, upfront approval reduced scrutiny at run time, and users trusted plausible but flawed plans, with 2025 and 2026 agents.",
     },
     applyIntro: 'So how do we check a plan and step in? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says when to take back control, because no row gives a right moment.',
@@ -2303,12 +2303,12 @@ exports.recoveringDriftedRun = {
     title: 'Recovering a run that drifted',
     claimIds: ['agentic_coding-57', 'agentic_coding-68', 'agentic_coding-95'],
     headings: {
-        idea: 'The Run That Wandered Off',
-        show: 'Chat History Against Checkpoints',
-        why: 'Drift, Restart and Undo',
-        evidence: 'What the Studies Measured',
-        apply: 'Getting a Run Back',
-        close: 'Boss Fight',
+        idea: 'The run that wandered off',
+        show: 'Chat history against checkpoints',
+        why: 'Drift, restart and undo',
+        evidence: 'What the studies measured',
+        apply: 'Getting a run back',
+        close: 'Boss fight',
     },
     idea: 'Have you ever watched an agent take one odd step, then another, and wondered how to get back to where it all went wrong? This lesson asks how a run drifts and what it takes to recover it. The studies behind it give three answers. Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path. Recovery needs a checkpoint of the environment, not only of the conversation, and staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.',
     show: {
@@ -2345,7 +2345,7 @@ exports.recoveringDriftedRun = {
         { claimId: 'agentic_coding-95', label: 'Staged changes and snapshots, YoloFS' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'By how many points did a monitor that restarted drifting runs at mid-trajectory raise their success?',
@@ -2360,7 +2360,7 @@ exports.recoveringDriftedRun = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your agent ran for an hour, drifted, and changed files along the way. How do you set up the next run?',
         options: [
             {
@@ -2400,12 +2400,12 @@ exports.parallelAgentsOneRepo = {
     title: 'Parallel agents in one repository',
     claimIds: ['agentic_coding-63', 'agentic_coding-64', 'agentic_coding-65', 'agentic_coding-116', 'agentic_coding-66'],
     headings: {
-        idea: 'Two Agents, One Codebase',
-        show: 'How Often Merges Conflicted',
-        why: 'Collisions and How to Avoid Them',
-        evidence: 'What the Studies Measured',
-        apply: 'Running Agents Side by Side',
-        close: 'Boss Fight',
+        idea: 'Two agents, one codebase',
+        show: 'How often merges conflicted',
+        why: 'Collisions and how to avoid them',
+        evidence: 'What the studies measured',
+        apply: 'Running agents side by side',
+        close: 'Boss fight',
     },
     idea: 'If one agent is fast, are two agents twice as fast? It is a tempting sum, and this lesson checks it for parallel coding agents in one repository. The first answer is about success, not speed. Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average. Concurrent agent pull requests are also common and conflict often, and coordinating the agents before they write beats detecting collisions afterward.',
     show: {
@@ -2441,7 +2441,7 @@ exports.parallelAgentsOneRepo = {
         { claimId: 'agentic_coding-116', label: 'Partition by cohesion against by file' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'On average, how much less did two agents on separate features succeed together than alone?',
@@ -2461,7 +2461,7 @@ exports.parallelAgentsOneRepo = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'You plan to run two coding agents at once on separate features of one repository, each on its own branch. What do you do?',
         options: [
             {
@@ -2488,7 +2488,7 @@ exports.parallelAgentsOneRepo = {
     },
     myth: {
         claimId: 'agentic_coding-66',
-        heading: 'The Myth of Separate Files',
+        heading: 'The myth of separate files',
         text: 'The belief is that giving each parallel agent its own branch or its own files keeps their work from colliding. It is an appealing belief, because separate files look like separate work. The evidence contradicts it. With 2026 agents, 47.3 percent of textual conflicts between agent pull requests occurred with disjoint authored file sets, and patches that passed alone failed when merged.',
     },
     applyIntro: 'So how do we run agents side by side? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents to run at once, because no row gives a number.',
@@ -2511,12 +2511,12 @@ exports.whatOrchestrationCosts = {
     title: 'What orchestration costs',
     claimIds: ['agentic_coding-77', 'agentic_coding-117', 'agentic_coding-119', 'agentic_coding-120'],
     headings: {
-        idea: 'The Part Around the Model',
-        show: 'Four Orchestration Choices',
-        why: 'Where the Cost Comes From',
-        evidence: 'What the Studies Measured',
-        apply: 'Paying Only for What Helps',
-        close: 'Boss Fight',
+        idea: 'The part around the model',
+        show: 'Four orchestration choices',
+        why: 'Where the cost comes from',
+        evidence: 'What the studies measured',
+        apply: 'Paying only for what helps',
+        close: 'Boss fight',
     },
     idea: 'When an agent setup gets slow or expensive, where do you look first? The model is the obvious suspect, since it is the part with the price tag attached. This lesson looks at the part around the model instead: the orchestration that splits the work across agents, passes their messages and collects their results. With the model held fixed, the architecture of a multi-agent framework changes its results sharply. With the model held constant, a different orchestration harness cut cost per task by 41 percent at equal completion quality.',
     show: {
@@ -2555,7 +2555,7 @@ exports.whatOrchestrationCosts = {
         { claimId: 'agentic_coding-120', label: 'Orchestration harness with the model constant' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'With a mismatched communication topology, coordination success fell from above 90 percent to below what?',
@@ -2575,7 +2575,7 @@ exports.whatOrchestrationCosts = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your multi-agent setup is slow and expensive, and the team wants to fix it. What do you do first?',
         options: [
             {
@@ -2619,12 +2619,12 @@ exports.teamOfAgentsHelps = {
     title: 'When a team of agents helps',
     claimIds: ['agentic_coding-24', 'agentic_coding-99', 'agentic_coding-100', 'agentic_coding-108', 'agentic_coding-118'],
     headings: {
-        idea: 'Before You Hire More Agents',
-        show: 'Tracing a Failure Back',
-        why: 'What Decides Whether a Team Helps',
-        evidence: 'What the Studies Measured',
-        apply: 'Deciding on a Team',
-        close: 'Boss Fight',
+        idea: 'Before you hire more agents',
+        show: 'Tracing a failure back',
+        why: 'What decides whether a team helps',
+        evidence: 'What the studies measured',
+        apply: 'Deciding on a team',
+        close: 'Boss fight',
     },
     idea: 'So you have a working agent, and someone suggests turning it into a team. When does that help, and what does it take to run one? The studies behind this lesson look at five parts of that question. The stronger the single agent, the less multi-agent coordination helps, and past a capability threshold more agents rarely improved results. When a team does fail, finding which agent and which step caused the failure is hard.',
     show: {
@@ -2661,7 +2661,7 @@ exports.teamOfAgentsHelps = {
         { claimId: 'agentic_coding-24', label: 'Tracing a multi-agent failure' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'With a waterfall split across role agents, by how much did functional correctness fall for GPT-4o-mini?',
@@ -2681,7 +2681,7 @@ exports.teamOfAgentsHelps = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your team is about to run a team of coding agents in place of one agent. What do you set up first?',
         options: [
             {

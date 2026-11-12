@@ -6,12 +6,12 @@ export const whenChainOfThoughtHelps: Lesson = {
     title: 'When chain of thought helps',
     claimIds: ['prompting-01', 'prompting-02', 'prompting-03', 'prompting-04', 'prompting-80', 'prompting-82', 'prompting-33'],
     headings: {
-        idea: 'The Advice on the Sticky Note',
-        show: 'Where the Gain Went',
-        why: 'Following the Gain Across Tasks',
-        evidence: 'How Firm This Is',
-        apply: 'Using It on Purpose',
-        close: 'Boss Fight',
+        idea: 'The advice on the sticky note',
+        show: 'Where the gain went',
+        why: 'Following the gain across tasks',
+        evidence: 'How firm this is',
+        apply: 'Using it on purpose',
+        close: 'Boss fight',
     },
     idea: 'The advice fits on a sticky note: ask the model to think step by step, and the answer gets better. So does it, and on which tasks? Chain-of-thought prompting supplies worked intermediate steps as exemplars, and the first result came from 2022-era models at 540B parameters. Later studies asked where that gain goes. We start with the original result and end with the tasks where chain of thought cost accuracy.',
     show: {
@@ -55,11 +55,11 @@ export const whenChainOfThoughtHelps: Lesson = {
     ],
     myth: {
         claimId: 'prompting-33',
-        heading: 'The Myth of Step by Step for Everything',
+        heading: 'The myth of step by step for everything',
         text: 'The belief goes like this: asking a model to think step by step improves the answer on any task. It was true enough about 2022 models to survive as advice after it stopped being true. The ledger searched for it and found it contradicted on three fronts. The gains concentrate on mathematics and logic, deliberation-style tasks that hurt humans also lose accuracy, and reasoning models gain little while they pay the full token cost. Step by step is a request that suits some tasks, not a fix for every task.',
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'On how many of the 23 hardest BIG-Bench tasks did 2022 models with chain of thought beat the average human rater?',
@@ -84,7 +84,7 @@ export const whenChainOfThoughtHelps: Lesson = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your product runs three prompts: a math tutor, a trivia bot and a task where people do worse when they think it over. A teammate wants to add "think step by step" to all three. What do you ship?',
         options: [
             {
@@ -124,12 +124,12 @@ export const askingModernModelToReason: Lesson = {
     title: 'Asking a modern model to reason',
     claimIds: ['prompting-07', 'prompting-78', 'prompting-79', 'prompting-84'],
     headings: {
-        idea: 'A Model That Already Thinks',
-        show: 'The Question to Ask First',
-        why: 'What Changed Between Generations',
-        evidence: 'How Firm This Is',
-        apply: 'Prompting the Model You Have',
-        close: 'Boss Fight',
+        idea: 'A model that already thinks',
+        show: 'The question to ask first',
+        why: 'What changed between generations',
+        evidence: 'How firm this is',
+        apply: 'Prompting the model you have',
+        close: 'Boss fight',
     },
     idea: "Picture a prompt template that ends with the line \"Let's think step by step.\" Does that line still earn its tokens on the model that you use today? The rows in this lesson measured different generations, and their answers differ. The 2025 studies note that many recent models perform the reasoning whether or not it is requested. This lesson walks from 2023 models to the reasoning models of 2025.",
     show: {
@@ -171,7 +171,7 @@ export const askingModernModelToReason: Lesson = {
         { claimId: 'prompting-79', label: 'Variance on non-reasoning models' },
     ],
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'You moved a prompt template to a 2025 reasoning model and kept its last line, "Let\'s think step by step." The token bill rose and accuracy stayed flat. Find the cause.',
         illustrative: true,
         clues: [
@@ -189,7 +189,7 @@ export const askingModernModelToReason: Lesson = {
         solution: 'The step-by-step line. Traffic, the test set and accuracy held, and on a reasoning model the request adds time and tokens for marginal or no gain.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your template ends with "Let\'s think step by step." You are moving it to a new model. What do you do with the line?',
         options: [
             {
@@ -235,12 +235,12 @@ export const whatInsideChainMatters: Lesson = {
     title: 'What inside a chain matters',
     claimIds: ['prompting-05', 'prompting-06', 'prompting-81', 'prompting-83'],
     headings: {
-        idea: 'Do the Steps Have to Be Right?',
-        show: 'What Changed Inside the Chain',
-        why: 'Relevance, Errors and Specific Prompts',
-        evidence: 'How Firm This Is',
-        apply: 'Writing the Chain You Show',
-        close: 'Boss Fight',
+        idea: 'Do the steps have to be right?',
+        show: 'What changed inside the chain',
+        why: 'Relevance, errors and specific prompts',
+        evidence: 'How firm this is',
+        apply: 'Writing the chain you show',
+        close: 'Boss fight',
     },
     idea: 'Suppose that you write a worked example for a prompt and slip a mistake into step three. How much does that cost you? It is easy to assume that a chain of thought works because its steps are correct. The studies in this lesson test that idea by changing what goes inside the chain. Each one gives its year and the models or model sizes that it measured, so read each result for those models.',
     show: {
@@ -279,7 +279,7 @@ export const whatInsideChainMatters: Lesson = {
         { claimId: 'prompting-06', label: 'Planning with specific prompts' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'How much of its benefit did chain of thought keep with invalid reasoning steps?',
@@ -314,7 +314,7 @@ export const whatInsideChainMatters: Lesson = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'You write worked examples for a prompt, and in a separate run a 7B model continues a chain of thought that it is given. Both also run on a 70B model. Where do you put your effort?',
         options: [
             {
@@ -357,12 +357,12 @@ export const samplingManyChains: Lesson = {
     title: 'Sampling many chains',
     claimIds: ['prompting-08', 'prompting-186', 'prompting-187'],
     headings: {
-        idea: 'One Answer or Many',
-        show: 'What the Extra Paths Bought',
-        why: 'From 2022 Models to Gemini 2.5',
-        evidence: 'How Firm This Is',
-        apply: 'Sampling on Purpose',
-        close: 'Boss Fight',
+        idea: 'One answer or many',
+        show: 'What the extra paths bought',
+        why: 'From 2022 models to Gemini 2.5',
+        evidence: 'How firm this is',
+        apply: 'Sampling on purpose',
+        close: 'Boss fight',
     },
     idea: 'Suppose that one call to a model gives you an answer that you do not quite trust. The obvious move is to ask again: sample several reasoning paths, and take the most consistent answer. It is the committee approach to arithmetic, and it has a name, self-consistency. So what do the extra calls buy you? The rows in this lesson measured 2022-era models, Gemini 2.5 models from 2025 and stopping methods from 2023 to 2025, and their results differ.',
     show: {
@@ -397,7 +397,7 @@ export const samplingManyChains: Lesson = {
         { claimId: 'prompting-187', label: 'Three stopping methods, 2023 to 2025' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'How many points did 20 samples add on MATH-500 for Gemini 2.5 models?',
@@ -422,7 +422,7 @@ export const samplingManyChains: Lesson = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your pipeline calls a Gemini 2.5 model once per question. A teammate wants 20 samples per question and a majority vote. What do you ship?',
         options: [
             {
@@ -465,12 +465,12 @@ export const statedReasonRealReason: Lesson = {
     title: 'Is the stated reason the real reason',
     claimIds: ['prompting-47', 'prompting-48', 'prompting-49', 'prompting-182', 'prompting-184', 'prompting-51'],
     headings: {
-        idea: 'The Reason on the Page',
-        show: 'How Often a Hint Was Admitted',
-        why: 'Hints, Biases and Missing Factors',
-        evidence: 'How Firm This Is',
-        apply: 'Reading a Stated Reason',
-        close: 'Boss Fight',
+        idea: 'The reason on the page',
+        show: 'How often a hint was admitted',
+        why: 'Hints, biases and missing factors',
+        evidence: 'How firm this is',
+        apply: 'Reading a stated reason',
+        close: 'Boss fight',
     },
     idea: 'A chain of thought reads like an account of how the model reached its answer. But is the stated reason the real reason? Two rows in this lesson ask whether the stated reasoning mentions a biasing feature or a hint that changed the answer. The other rows look at model size and model family. The models run from GPT-3.5 and Claude 1.0 in 2023 to reasoning models in 2026.',
     show: {
@@ -507,11 +507,11 @@ export const statedReasonRealReason: Lesson = {
     ],
     myth: {
         claimId: 'prompting-51',
-        heading: 'The Myth of the Honest Explanation',
+        heading: 'The myth of the honest explanation',
         text: 'The belief goes like this: a model can reliably report why it produced an answer. Ask it, and it tells you. The ledger searched for this belief and found it contradicted. Explanations omit biasing features on 2023 models, faithfulness is explanation-, model- and task-dependent on 2024 open models, and 2026 reasoning models acknowledge influential hints only part of the time.',
     },
     game: {
-        heading: 'Confession Roulette',
+        heading: 'Confession roulette',
         question: 'Which model acknowledged a hint that changed its answer more often?',
         unit: '%',
         illustrative: false,
@@ -542,7 +542,7 @@ export const statedReasonRealReason: Lesson = {
         finding: 'In one 2026 study, reasoning models acknowledged a hint that changed their answer only part of the time: 25 percent for Claude 3.7 Sonnet, 39 percent for DeepSeek-R1, and 39.7 to 89.9 percent across 12 open-weight reasoning models.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'A model graded an essay and wrote a clear reason for the grade. Your manager wants to log that reason as the cause of the grade. What do you do?',
         options: [
             {
@@ -588,12 +588,12 @@ export const canTrainingMakeFaithful: Lesson = {
     title: 'Can training make reasoning faithful',
     claimIds: ['prompting-50', 'prompting-152', 'prompting-179', 'prompting-183'],
     headings: {
-        idea: 'Training for the Truth',
-        show: 'What Each Approach Did',
-        why: 'Four Routes to a Faithful Chain',
-        evidence: 'How Firm This Is',
-        apply: 'Getting Reasoning You Can Check',
-        close: 'Boss Fight',
+        idea: 'Training for the truth',
+        show: 'What each approach did',
+        why: 'Four routes to a faithful chain',
+        evidence: 'How firm this is',
+        apply: 'Getting reasoning you can check',
+        close: 'Boss fight',
     },
     idea: 'Suppose that the reasoning a model states leaves things out. Why not train the model until its reasoning tells the whole story? Can training do that? This lesson looks at in-context learning, fine-tuning, activation editing and reinforcement learning, and then at one design that is faithful by construction. The rows run from Codex and GPT-4 in 2023 to reasoning models in 2025.',
     show: {
@@ -630,7 +630,7 @@ export const canTrainingMakeFaithful: Lesson = {
         { claimId: 'prompting-183', label: 'Symbolic programs, Codex and GPT-4' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'On how many of 10 benchmarks did a symbolic program run by a solver beat standard chain of thought?',
@@ -645,7 +645,7 @@ export const canTrainingMakeFaithful: Lesson = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'An auditor needs model reasoning that matches what the model actually did. Your team has a month. What do you ship?',
         options: [
             {
@@ -686,12 +686,12 @@ export const readingModelReasoning: Lesson = {
     title: 'Reading a model\'s reasoning',
     claimIds: ['prompting-151', 'prompting-177', 'prompting-180', 'prompting-181', 'prompting-185', 'prompting-124'],
     headings: {
-        idea: 'The Trace on Your Screen',
-        show: 'An Instruction to the Chain and to the Answer',
-        why: 'Three Uses for a Trace',
-        evidence: 'How Firm This Is',
-        apply: 'Reading a Trace on Purpose',
-        close: 'Boss Fight',
+        idea: 'The trace on your screen',
+        show: 'An instruction to the chain and to the answer',
+        why: 'Three uses for a trace',
+        evidence: 'How firm this is',
+        apply: 'Reading a trace on purpose',
+        close: 'Boss fight',
     },
     idea: 'Suppose that a reasoning model shows you its work before it gives an answer. What can you do with that page of text? You can read it to judge the answer, you can tell the model what to put in it, or you can hand it to a monitor that looks for trouble. This lesson takes those three uses in turn. The rows measured models from 2025 and 2026, including GPT-OSS, Qwen3, DeepSeek-R1, o3-mini and Claude Sonnet 4.5.',
     show: {
@@ -754,11 +754,11 @@ export const readingModelReasoning: Lesson = {
     ],
     myth: {
         claimId: 'prompting-124',
-        heading: 'The Myth of the Telling Trace',
+        heading: 'The myth of the telling trace',
         text: 'The belief goes like this: showing the model\'s reasoning lets a user tell its right answers from its wrong ones. Read the steps, and you see where it slipped. The ledger searched for this belief and found it contradicted. A 2026 user study found that reasoning traces and post-hoc explanations raise acceptance of answers whether they are right or wrong. A preregistered 2025 experiment with 308 participants found that explanations raise reliance on incorrect answers too.',
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'How often did Claude Sonnet 4.5 follow an instruction about its chain of thought?',
@@ -800,12 +800,12 @@ export const howMuchFormatMovesModel: Lesson = {
     title: 'How much format moves a model',
     claimIds: ['prompting-13', 'prompting-14', 'prompting-36', 'prompting-154', 'prompting-155', 'prompting-170'],
     headings: {
-        idea: 'Same Content, New Clothes',
-        show: 'What Each Format Change Did',
-        why: 'Small Changes, Large Swings',
-        evidence: 'How Firm This Is',
-        apply: 'Treating Format as a Variable',
-        close: 'Boss Fight',
+        idea: 'Same content, new clothes',
+        show: 'What each format change did',
+        why: 'Small changes, large swings',
+        evidence: 'How firm this is',
+        apply: 'Treating format as a variable',
+        close: 'Boss fight',
     },
     idea: 'Suppose that you wrote a prompt that works, and then someone converts it to Markdown or wraps the data in JSON. Nothing in the meaning changed. So does the model care? This lesson looks at how far a change of format moves the output when the content stays the same. The rows run from LLaMA-2-13B and ChatGPT-era models to a 2026 study of five models.',
     show: {
@@ -856,11 +856,11 @@ export const howMuchFormatMovesModel: Lesson = {
     ],
     myth: {
         claimId: 'prompting-170',
-        heading: 'The Myth of the Best Format',
+        heading: 'The myth of the best format',
         text: 'The belief goes like this: one prompt format, such as Markdown, works best for every model. Find it once, and use it everywhere. The ledger searched for this belief and found it contradicted. A 2026 study found that neither pre-registered format ordering held across five models, and a 2024 study found that the best template varied by model. Studies from 2025 and 2026 found that Markdown or JSON helped one model and not another.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'A teammate wants to convert every prompt of your team to Markdown, because Markdown works best. What do you do?',
         options: [
             {
@@ -890,7 +890,7 @@ export const howMuchFormatMovesModel: Lesson = {
         ],
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'How many accuracy points apart were plausible formats on LLaMA-2-13B?',
@@ -955,14 +955,14 @@ export const sameRequestDifferentWords: Lesson = {
     title: 'Same request, different words',
     claimIds: ['prompting-19', 'prompting-107', 'prompting-108', 'prompting-109', 'prompting-110'],
     headings: {
-        idea: 'Ask It Another Way',
-        show: 'Where the Wording Gap Stood',
-        why: 'Paraphrases, Scale and Training',
-        evidence: 'How Firm This Is',
-        apply: 'Living With Wording Sensitivity',
-        close: 'Boss Fight',
+        idea: 'Ask it another way',
+        show: 'Where the wording gap stood',
+        why: 'Paraphrases, scale and training',
+        evidence: 'How firm this is',
+        apply: 'Living with wording sensitivity',
+        close: 'Boss fight',
     },
-    idea: 'The lesson on format changed the layout of a prompt and kept its words. This one keeps the request and changes the words. Ask the same question two ways, and do you get the same answer? The rows in this lesson measured paraphrases of one request on models from 2024 to 2026, including ChatGPT, Llama-2-70B-chat, GPT-4o and Gemini 1.5 Pro.',
+    idea: 'Two prompts can make the same request in different words. This lesson keeps the request and changes only the words. Ask the same question two ways, and do you get the same answer? The rows in this lesson measured paraphrases of one request on models from 2024 to 2026, including ChatGPT, Llama-2-70B-chat, GPT-4o and Gemini 1.5 Pro.',
     show: {
         illustrative: false,
         alt: 'The gap between the best and the worst paraphrase of one request reached 45 points on ChatGPT and six open models in 2024, and the worst paraphrase could not be predicted in advance. Scaling and instruction tuning made the GPT, LLaMA and BLOOM families more stable in 2024, with pockets of variability at every difficulty level. Fine-tuning for robustness left a gap of 40 to 57 percent of performance on open models in 2026. Clinical models were more brittle to phrasing than general-purpose Llama 2, Alpaca and Mistral models in 2024. Proprietary multimodal models were more sensitive than open ones in 2025, with accuracy moving by up to 15 percent.',
@@ -1002,7 +1002,7 @@ export const sameRequestDifferentWords: Lesson = {
         { claimId: 'prompting-110', label: 'Proprietary against open multimodal models' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your team reworded the prompt of a support agent, and it answered ten test questions well. What do you do before you ship it?',
         options: [
             {
@@ -1032,7 +1032,7 @@ export const sameRequestDifferentWords: Lesson = {
         ],
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'Your eval score fell from 81 to 66 percent overnight. Someone reworded the prompt that day. Find the cause.',
         illustrative: true,
         clues: [
@@ -1053,7 +1053,7 @@ export const sameRequestDifferentWords: Lesson = {
         solution: 'The wording. The model, the data and the grader did not change, and one rewording can move a score by many points.',
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'How many points apart can the best and the worst paraphrase score?',
@@ -1073,7 +1073,7 @@ export const sameRequestDifferentWords: Lesson = {
         ],
     },
     game: {
-        heading: 'Paraphrase Roulette',
+        heading: 'Paraphrase roulette',
         question: 'Which wording scored higher?',
         unit: '%',
         illustrative: true,
@@ -1144,12 +1144,12 @@ export const whatSensitivityDoesToScore: Lesson = {
     title: 'What sensitivity does to a score',
     claimIds: ['prompting-16', 'prompting-71', 'prompting-72', 'prompting-111', 'prompting-114'],
     headings: {
-        idea: 'One Prompt, One Number',
-        show: 'Task Format Sets the Pattern',
-        why: 'Rankings, Changes and Scoring',
-        evidence: 'How Firm This Is',
-        apply: 'Reading a Score With Care',
-        close: 'Boss Fight',
+        idea: 'One prompt, one number',
+        show: 'Task format sets the pattern',
+        why: 'Rankings, changes and scoring',
+        evidence: 'How firm this is',
+        apply: 'Reading a score with care',
+        close: 'Boss fight',
     },
     idea: 'Suppose that a leaderboard puts one model above another, and you pick the winner. That score came from one prompt, written one way and scored one way. What happens to the ranking if someone rewords the prompt and keeps its meaning? This lesson looks at what prompt sensitivity does to a score, and at how the scoring method can understate or overstate that sensitivity. The rows run from a 2023 evaluation of 20 models to nine 2026 models from five families.',
     show: {
@@ -1193,7 +1193,7 @@ export const whatSensitivityDoesToScore: Lesson = {
         { claimId: 'prompting-111', label: 'Rewording and the answer format' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'A leaderboard ranks model A above model B on one benchmark prompt. You must pick one for your product. What do you do?',
         options: [
             {
@@ -1218,7 +1218,7 @@ export const whatSensitivityDoesToScore: Lesson = {
         ],
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'You reworded a multiple-choice eval prompt, and the exact-match score fell from 74 to 31 percent. Find the cause.',
         illustrative: true,
         clues: [
@@ -1289,14 +1289,14 @@ export const makingPromptLessFragile: Lesson = {
     title: 'Making a prompt less fragile',
     claimIds: ['prompting-113', 'prompting-115', 'prompting-153'],
     headings: {
-        idea: 'From Measuring to Mending',
-        show: 'Two Ways to Treat an Option Bias',
-        why: 'Three Methods That Use Many Forms',
-        evidence: 'How Firm This Is',
-        apply: 'Spreading the Prompt Out',
-        close: 'Boss Fight',
+        idea: 'From measuring to mending',
+        show: 'Two ways to treat an option bias',
+        why: 'Three methods that use many forms',
+        evidence: 'How firm this is',
+        apply: 'Spreading the prompt out',
+        close: 'Boss fight',
     },
-    idea: 'The last three lessons measured how much the format and the wording of a prompt move a model, and what that does to a score. So what can you do about it? This lesson looks at three methods from the rows: mix the formatting styles of the few-shot examples, sample answers across paraphrases, and average over a full set of prompt variants. The rows measured several open models, black-box models, and GPT-3, GPT-4 and Llama 3.1, all in 2025.',
+    idea: 'A change to the format or the wording of a prompt can move a model, and with it a score. So what can you do about it? This lesson looks at three methods from the rows: mix the formatting styles of the few-shot examples, sample answers across paraphrases, and average over a full set of prompt variants. The rows measured several open models, black-box models, and GPT-3, GPT-4 and Llama 3.1, all in 2025.',
     show: {
         illustrative: false,
         alt: 'In five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025, the order and the labels of options biased the answer. Telling the model that the order was randomized did not help. Averaging over a full set of prompt variants removed the bias.',
@@ -1351,7 +1351,7 @@ export const makingPromptLessFragile: Lesson = {
         { claimId: 'prompting-115', label: 'Sampling across paraphrases' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your multiple-choice prompt picks the first option far more often than the answer key does. Which fix do you ship?',
         options: [
             {
@@ -1376,7 +1376,7 @@ export const makingPromptLessFragile: Lesson = {
         ],
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'Your model-based grader marks option B correct far more often than the answer key does. Find the cause.',
         illustrative: true,
         clues: [
@@ -1434,14 +1434,14 @@ export const wordingStructureThatHelp: Lesson = {
     title: 'Wording and structure that help',
     claimIds: ['prompting-112', 'prompting-156', 'prompting-171', 'prompting-172', 'prompting-173'],
     headings: {
-        idea: 'The Other Side of Sensitivity',
-        show: 'What Each Change Did',
-        why: 'Wording, Structure and Constraints',
-        evidence: 'How Firm This Is',
-        apply: 'Changing a Prompt on Purpose',
-        close: 'Boss Fight',
+        idea: 'The other side of sensitivity',
+        show: 'What each change did',
+        why: 'Wording, structure and constraints',
+        evidence: 'How firm this is',
+        apply: 'Changing a prompt on purpose',
+        close: 'Boss fight',
     },
-    idea: 'The lessons before this one measured how format and wording can move a model, and how to make a prompt less fragile. This one asks the other question: can a change of wording or structure help? Which changes raised a result, on which models, and which changes hurt? The rows measured models from 2024 to 2026, including Mixtral 8x7B, GPT-4o, GPT-4.1 and o3-mini.',
+    idea: 'A change of format or wording can move a model, and a few methods make a prompt less fragile. This lesson asks the other question: can a change of wording or structure help? Which changes raised a result, on which models, and which changes hurt? The rows measured models from 2024 to 2026, including Mixtral 8x7B, GPT-4o, GPT-4.1 and o3-mini.',
     show: {
         illustrative: false,
         alt: 'Changing the vocabulary gave a 6.7 percent median gain on Mixtral 8x7B and 5.5 percent on LLaMA 3 8B in 2024. Well-structured legal text raised GPT-4.1 by about 20 points in 2025, while GPT-4o barely moved. In 2026, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable, and letting a model rewrite the prompt made results worse. On five OpenAI models in 2026, format, persona and urgency constraints that are harmless alone can combine to cut pass rates 3 to 12 points beyond what each predicts.',
@@ -1483,7 +1483,7 @@ export const wordingStructureThatHelp: Lesson = {
         { claimId: 'prompting-173', label: 'Format, persona and urgency together' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your code-generation prompt works. A teammate adds a format rule, a persona and an urgent tone, and tested each one alone. What do you do?',
         options: [
             {
@@ -1508,7 +1508,7 @@ export const wordingStructureThatHelp: Lesson = {
         ],
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'By how many points did well-structured legal text raise GPT-4.1?',
@@ -1578,12 +1578,12 @@ export const choosingFewShotExamples: Lesson = {
     title: 'Choosing few-shot examples',
     claimIds: ['prompting-93', 'prompting-94', 'prompting-95', 'prompting-98', 'prompting-146'],
     headings: {
-        idea: 'Which Examples, in Which Order',
-        show: 'What Each Choice Changed',
-        why: 'Choice, Order and Model Size',
-        evidence: 'How Firm This Is',
-        apply: 'Picking Your Examples',
-        close: 'Boss Fight',
+        idea: 'Which examples, in which order',
+        show: 'What each choice changed',
+        why: 'Choice, order and model size',
+        evidence: 'How firm this is',
+        apply: 'Picking your examples',
+        close: 'Boss fight',
     },
     idea: 'You have a prompt that works, and you want to add a few examples of the task. Which ones do you pick, and in what order do they go? Does the choice matter at all, or is one example as good as another? This lesson opens the lessons on instructions and examples, and it looks at what the rows found about the choice and the order of few-shot examples. The rows measured models from GPT-2 in 2021 to several models in 2025, so each finding carries its year.',
     show: {
@@ -1633,7 +1633,7 @@ export const choosingFewShotExamples: Lesson = {
         { claimId: 'prompting-146', label: 'Examples for code tasks' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'You must add five examples to a classification prompt for a large model. Which plan do you ship?',
         options: [
             {
@@ -1658,7 +1658,7 @@ export const choosingFewShotExamples: Lesson = {
         ],
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'You reordered the five examples of a classification prompt so that they read better, and accuracy fell from 82 to 51 percent. Find the cause.',
         illustrative: true,
         clues: [
@@ -1725,14 +1725,14 @@ export const whatExamplesTeach: Lesson = {
     title: 'What examples teach',
     claimIds: ['prompting-17', 'prompting-142', 'prompting-143', 'prompting-150'],
     headings: {
-        idea: 'What Is an Example For?',
-        show: 'Two Things an Example Can Do',
-        why: 'Labels, Tasks and Mappings',
-        evidence: 'How Firm This Is',
-        apply: 'Writing Examples With This in Mind',
-        close: 'Boss Fight',
+        idea: 'What is an example for?',
+        show: 'Two things an example can do',
+        why: 'Labels, tasks and mappings',
+        evidence: 'How firm this is',
+        apply: 'Writing examples with this in mind',
+        close: 'Boss fight',
     },
-    idea: 'The last lesson asked which examples to choose and in what order. This one asks a different question: what does a model take from an example at all? Does it learn the answer from each labeled pair, or does it work out which task you mean? The rows measured GPT-3 in 2021, 12 models including GPT-3 in 2022, the GPT-3, LLaMA and OPT families in 2023, and Llama 2, Llama 3, Mistral and OLMo models in 2024.',
+    idea: 'A few-shot prompt raises two questions: which examples to choose, and what a model takes from them. This lesson asks the second one. Does a model learn the answer from each labeled pair, or does it work out which task you mean? The rows measured GPT-3 in 2021, 12 models including GPT-3 in 2022, the GPT-3, LLaMA and OPT families in 2023, and Llama 2, Llama 3, Mistral and OLMo models in 2024.',
     show: {
         illustrative: false,
         alt: 'On the GPT-3, LLaMA and OPT families in 2023, few-shot examples worked in two ways. Recognizing the task did not improve with more examples or model size. Learning a new mapping did improve.',
@@ -1774,7 +1774,7 @@ export const whatExamplesTeach: Lesson = {
         { claimId: 'prompting-17', label: 'One exemplar and prompt sensitivity' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your few-shot classifier has ten examples, and a reviewer found that two of their labels are wrong. What do you do?',
         options: [
             {
@@ -1799,7 +1799,7 @@ export const whatExamplesTeach: Lesson = {
         ],
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'You corrected every wrong label in your few-shot examples, and the score barely moved. Your teammate expected a large gain. Find the reason.',
         illustrative: true,
         clues: [
@@ -1860,12 +1860,12 @@ export const howManyExamples: Lesson = {
     title: 'How many examples',
     claimIds: ['prompting-96', 'prompting-97', 'prompting-141', 'prompting-144', 'prompting-145', 'prompting-157', 'prompting-125'],
     headings: {
-        idea: 'One, Five or Five Thousand',
-        show: 'What More Examples Did',
-        why: 'Few, Many and Very Many',
-        evidence: 'How Firm This Is',
-        apply: 'Setting the Count',
-        close: 'Boss Fight',
+        idea: 'One, five or five thousand',
+        show: 'What more examples did',
+        why: 'Few, many and very many',
+        evidence: 'How firm this is',
+        apply: 'Setting the count',
+        close: 'Boss fight',
     },
     idea: 'How many examples go in a few-shot prompt? Is it one, three, ten, or the thousands that a long context window now holds? Is there a number that works for every task? This lesson looks at what the rows found when they changed the count, from one example to about 2,000 and more. The rows measured models from 2023 to 2025, including Gemini-class frontier models, GPT-4o, Gemini 1.5 Pro and Llama 3.2-Vision.',
     show: {
@@ -1933,11 +1933,11 @@ export const howManyExamples: Lesson = {
     ],
     myth: {
         claimId: 'prompting-125',
-        heading: 'The Myth of More Is Better',
+        heading: 'The myth of more is better',
         text: 'The belief goes like this: more few-shot examples always give a better result. If three help, ten help more. The ledger searched for this belief and found it contradicted. A 2023 study names the belief that example count tracks performance and finds that it does not always hold, and another finds that one correct example beats the full set. A 2024 benchmark of frontier models found that more demonstrations often had little effect.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your prompt has three examples. A teammate says that ten is the right number for every task. What do you do?',
         options: [
             {
@@ -2007,12 +2007,12 @@ export const howManyRulesPromptHolds: Lesson = {
     title: 'How many rules a prompt holds',
     claimIds: ['prompting-35', 'prompting-174', 'prompting-175', 'prompting-176'],
     headings: {
-        idea: 'One Rule Too Many',
-        show: 'What Happened as Rules Stacked',
-        why: 'Count, Conflict and Phrasing',
-        evidence: 'How Firm This Is',
-        apply: 'Writing a Prompt With Many Rules',
-        close: 'Boss Fight',
+        idea: 'One rule too many',
+        show: 'What happened as rules stacked',
+        why: 'Count, conflict and phrasing',
+        evidence: 'How firm this is',
+        apply: 'Writing a prompt with many rules',
+        close: 'Boss fight',
     },
     idea: 'Your system prompt started with five rules. Then you added a sixth after a bad answer, three more after a review, and now the count is a guess. Does each new rule cost you anything, or does the model keep them all? This lesson looks at what the rows found when they stacked rules and instructions in one prompt, and at ways of writing instructions that helped. The rows measured GPT-3-series models in 2021, several models in a 2023 study, five models in one 2026 study, and Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in another.',
     show: {
@@ -2055,7 +2055,7 @@ export const howManyRulesPromptHolds: Lesson = {
         { claimId: 'prompting-176', label: 'A fixed, task-agnostic instruction prefix' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your system prompt holds 90 rules, and the model breaks some of them. A teammate wants to add ten more to cover the gaps. What do you do?',
         options: [
             {
@@ -2080,7 +2080,7 @@ export const howManyRulesPromptHolds: Lesson = {
         ],
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'Rules in a system prompt grew from 10 to 160. By how many rules did fully compliant responses fall to zero?',
@@ -2150,12 +2150,12 @@ export const specificNotSameAsLong: Lesson = {
     title: 'Specific is not the same as long',
     claimIds: ['prompting-34', 'prompting-37', 'prompting-38', 'prompting-149', 'prompting-178', 'prompting-77'],
     headings: {
-        idea: 'More Words, Better Answer?',
-        show: 'Length and Specificity, Row by Row',
-        why: 'Padding, Detail and Compression',
-        evidence: 'How Firm This Is',
-        apply: 'Making a Prompt Specific',
-        close: 'Boss Fight',
+        idea: 'More words, better answer?',
+        show: 'Length and specificity, row by row',
+        why: 'Padding, detail and compression',
+        evidence: 'How firm this is',
+        apply: 'Making a prompt specific',
+        close: 'Boss fight',
     },
     idea: 'When an answer comes back wrong, do you add more to the prompt: more background, more caveats, another paragraph of context? Does a longer prompt give a better answer, or does something else do the work? This lesson separates two properties of a prompt: how long it is, and how specific it is. The rows measured 2024-era models, GPT-4 and o3-mini in 2025, students using ChatGPT in 2024, and DeepSeek-V3, Qwen-Max and Kimi in 2026. A 2025 study of prompt compression names no model, so it carries its year.',
     show: {
@@ -2201,11 +2201,11 @@ export const specificNotSameAsLong: Lesson = {
     ],
     myth: {
         claimId: 'prompting-77',
-        heading: 'The Myth of the Longer Prompt',
+        heading: 'The myth of the longer prompt',
         text: 'The belief goes like this: a longer and more detailed prompt produces a better answer. If the answer is weak, add more. The ledger searched for this belief and found it contradicted on three fronts in 2024 to 2026 work. Irrelevant length degrades reasoning, compliance collapses as rules accumulate, and moderate compression can improve long-context results. What holds is specificity, which is not the same thing as length.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'An answer came back weak, and a teammate wants to double the prompt with more background and caveats. What do you do?',
         options: [
             {
@@ -2230,7 +2230,7 @@ export const specificNotSameAsLong: Lesson = {
         ],
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'Your reasoning prompt scored well at 300 words. A teammate added 2,000 words of background that the questions never use, and accuracy fell. Find the cause.',
         illustrative: true,
         clues: [
@@ -2301,12 +2301,12 @@ export const promptsForCode: Lesson = {
     title: 'Prompts for code',
     claimIds: ['prompting-30', 'prompting-147', 'prompting-148'],
     headings: {
-        idea: 'A Prompt That Asks for Code',
-        show: 'What Went Into the Prompt',
-        why: 'Tests, Specifications and Habits',
-        evidence: 'How Firm This Is',
-        apply: 'Writing Your Next Code Prompt',
-        close: 'Boss Fight',
+        idea: 'A prompt that asks for code',
+        show: 'What went into the prompt',
+        why: 'Tests, specifications and habits',
+        evidence: 'How firm this is',
+        apply: 'Writing your next code prompt',
+        close: 'Boss fight',
     },
     idea: 'You need a function, and you have a prompt box. What goes in the prompt, and does it change the code that comes back? Do developers put those things in without help? This lesson closes the lessons on instructions and examples with three rows about prompts for code. The rows cover a 2026 study on GPT-4o, Claude 3.5 and Qwen Coder models, a 2026 study with 50 practitioners, and a 2024 study with 20 professionals and 30 students.',
     show: {
@@ -2347,7 +2347,7 @@ export const promptsForCode: Lesson = {
         { claimId: 'prompting-148', label: 'Developers prompting unaided' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your team asks a model for a parsing function with a one-line prompt. What do you ship as the team prompt?',
         options: [
             {
@@ -2372,7 +2372,7 @@ export const promptsForCode: Lesson = {
         ],
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'Test cases went into code prompts across 16 model and dataset combinations. In how many did accuracy improve?',
@@ -2419,12 +2419,12 @@ export const whatExpertPersonaDoes: Lesson = {
     title: 'What an expert persona does',
     claimIds: ['prompting-39', 'prompting-41', 'prompting-85', 'prompting-87', 'prompting-131', 'prompting-42'],
     headings: {
-        idea: 'You Are a World-Class Expert',
-        show: 'What the Persona Changed, Row by Row',
-        why: 'Capability, Accuracy and Detail',
-        evidence: 'How Firm This Is',
-        apply: 'Using the Persona Line',
-        close: 'Boss Fight',
+        idea: 'You are a world-class expert',
+        show: 'What the persona changed, row by row',
+        why: 'Capability, accuracy and detail',
+        evidence: 'How firm this is',
+        apply: 'Using the persona line',
+        close: 'Boss fight',
     },
     idea: 'You open a prompt with "You are a senior security engineer" and wait for a sharper answer. Does that line make the model more capable, or does it change something else about the answer? This lesson looks at what an expert persona did in five rows of the ledger. The rows measured four model families and GPT-4 in 2024, nine state-of-the-art models in 2025, GPT-5.3 in 2026, and several models in other 2026 studies.',
     show: {
@@ -2496,11 +2496,11 @@ export const whatExpertPersonaDoes: Lesson = {
     ],
     myth: {
         claimId: 'prompting-42',
-        heading: 'The Myth of the Expert Line',
+        heading: 'The myth of the expert line',
         text: 'The belief goes like this: telling a model that it is an expert makes its answers more accurate. The line is short and cheap, so it feels like it must help. The ledger searched for this belief and found it contradicted. Three studies on 2025 and 2026 models find small, conditional or non-significant effects, with irrelevant persona details able to cost almost 30 points.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your factual question bot opens with an expert persona line. A teammate says the line makes its answers more accurate. What do you do?',
         options: [
             {
@@ -2562,12 +2562,12 @@ export const whenPersonaHurts: Lesson = {
     title: 'When a persona hurts',
     claimIds: ['prompting-40', 'prompting-86', 'prompting-89', 'prompting-90'],
     headings: {
-        idea: 'A Persona With a Cost',
-        show: 'Where the Task Type Splits',
-        why: 'Details, Task Type and Role-Play',
-        evidence: 'How Firm This Is',
-        apply: 'Keeping a Persona From Costing You',
-        close: 'Boss Fight',
+        idea: 'A persona with a cost',
+        show: 'Where the task type splits',
+        why: 'Details, task type and role-play',
+        evidence: 'How firm this is',
+        apply: 'Keeping a persona from costing you',
+        close: 'Boss fight',
     },
     idea: 'A persona costs a few words, so what is the harm in adding one? Can a friendly backstory or a role-play frame make the answer worse, and on which tasks? This lesson looks at four rows on that question, and one of them points the other way. The rows measured nine models in 2025, three backbone models, among them Llama 3 and GPT-4, in a 2024 study, ChatGPT in 2023, and instruction-tuned and reasoning models in a 2026 study.',
     show: {
@@ -2625,7 +2625,7 @@ export const whenPersonaHurts: Lesson = {
         { claimId: 'prompting-90', label: 'A designed role-play prompt on ChatGPT' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your bot that sorts support tickets by urgency has a persona: Sam, a cheerful hiker who loves jazz. What do you do?',
         options: [
             {
@@ -2650,7 +2650,7 @@ export const whenPersonaHurts: Lesson = {
         ],
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'How many percentage points can irrelevant persona details, such as a hobby, cost?',
@@ -2730,12 +2730,12 @@ export const personaWordingSimulatedPeople: Lesson = {
     title: 'Persona wording and simulated people',
     claimIds: ['prompting-88', 'prompting-91', 'prompting-92'],
     headings: {
-        idea: 'Asking the Model to Be Someone',
-        show: 'Three Rows on Personas of People',
-        why: 'Change, Simulation and Wording',
-        evidence: 'How Firm This Is',
-        apply: 'Writing a Persona of a Person',
-        close: 'Boss Fight',
+        idea: 'Asking the model to be someone',
+        show: 'Three rows on personas of people',
+        why: 'Change, simulation and wording',
+        evidence: 'How firm this is',
+        apply: 'Writing a persona of a person',
+        close: 'Boss fight',
     },
     idea: 'Say you want a model to answer as a kind of person rather than as an expert: a nurse in her fifties, or a first-year student. How much does that persona change what the model says, and how well does the model stand in for that group? And does the way you word the persona change how the model portrays the group? This lesson looks at three rows on those questions. The rows measured seven models in 2024, a 70B model in 2024, and five open models in 2025.',
     show: {
@@ -2784,7 +2784,7 @@ export const personaWordingSimulatedPeople: Lesson = {
         { claimId: 'prompting-92', label: 'Persona wording and stereotyping' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your team wants to replace a survey of nurses with a model prompted to answer as a nurse in her fifties. What do you do?',
         options: [
             {
@@ -2809,7 +2809,7 @@ export const personaWordingSimulatedPeople: Lesson = {
         ],
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'Persona variables explained less than what share of the variance in human annotations?',
@@ -2881,12 +2881,12 @@ export const politenessAndTone: Lesson = {
     title: 'Politeness and tone',
     claimIds: ['prompting-43', 'prompting-44', 'prompting-130', 'prompting-46'],
     headings: {
-        idea: 'Saying Please to a Model',
-        show: 'Three Rows on Tone',
-        why: 'Accuracy, Direction and Style',
-        evidence: 'How Firm This Is',
-        apply: 'Choosing a Tone',
-        close: 'Boss Fight',
+        idea: 'Saying please to a model',
+        show: 'Three rows on tone',
+        why: 'Accuracy, direction and style',
+        evidence: 'How firm this is',
+        apply: 'Choosing a tone',
+        close: 'Boss fight',
     },
     idea: 'Do you say please to a model, just in case? Or do you write the prompt as a blunt order and hope that the model does not mind? Does a polite or a rude prompt change the answer at all, and if it does, in which direction? This lesson looks at three rows on those questions. The rows measured GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025, work on politeness in 2024, 2025 and 2026 across several languages, and a 2025 study of 150 prompt pairs.',
     show: {
@@ -2925,11 +2925,11 @@ export const politenessAndTone: Lesson = {
     ],
     myth: {
         claimId: 'prompting-46',
-        heading: 'The Myth of the Magic Tone',
+        heading: 'The myth of the magic tone',
         text: 'The belief goes like this: politeness or pressure in a prompt reliably improves output quality. The ledger searched for this belief and found it contradicted. Tone effects on 2025 models were small and mostly not significant. Coercive tone on four deployed assistants compressed answers without measurable loss, and no direction holds across models and languages.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'A teammate wants to add "please" and "thank you" to every prompt to raise accuracy. What do you do?',
         options: [
             {
@@ -2954,7 +2954,7 @@ export const politenessAndTone: Lesson = {
         ],
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'Users say that your assistant\'s answers suddenly read more formal and ornate, but its accuracy did not change. Find the cause.',
         illustrative: true,
         clues: [
@@ -3011,12 +3011,12 @@ export const emotionTipsThreats: Lesson = {
     title: 'Emotion, tips and threats',
     claimIds: ['prompting-116', 'prompting-117', 'prompting-119', 'prompting-120', 'prompting-126', 'prompting-121'],
     headings: {
-        idea: 'Bribes, Warnings and Feelings',
-        show: 'Five Rows on Emotion, Tips and Threats',
-        why: 'What Emotional Framing Changed',
-        evidence: 'How Firm This Is',
-        apply: 'Using Emotion in a Prompt',
-        close: 'Boss Fight',
+        idea: 'Bribes, warnings and feelings',
+        show: 'Five rows on emotion, tips and threats',
+        why: 'What emotional framing changed',
+        evidence: 'How firm this is',
+        apply: 'Using emotion in a prompt',
+        close: 'Boss fight',
     },
     idea: 'Should you promise a model a tip, warn it of trouble, or tell it how you feel? Each sounds a little silly, so does any of it work? Does emotional framing change the answer, and do tips and threats? This lesson looks at five rows on those questions, and two of them measure negative emotion against different baselines. The rows measured GPT-3.5 in 2023, five models including GPT-4 in 2024, several 2025 models in a 2025 report, and two 2026 studies.',
     show: {
@@ -3093,11 +3093,11 @@ export const emotionTipsThreats: Lesson = {
     ],
     myth: {
         claimId: 'prompting-121',
-        heading: 'The Myth of the Tip',
+        heading: 'The myth of the tip',
         text: 'The belief goes like this: offering to tip the model improves its answers. The ledger searched for this belief and found it contradicted. A 2025 report tested this commonly shared tactic on GPQA and MMLU-Pro with several 2025 models. It found no significant effect on benchmark accuracy.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'A popular post says that promising a model a tip gets better answers, and it shows one question as proof. What do you do?',
         options: [
             {
@@ -3167,12 +3167,12 @@ export const pressureAndAuthority: Lesson = {
     title: 'Pressure and authority',
     claimIds: ['prompting-127', 'prompting-128', 'prompting-129', 'prompting-122'],
     headings: {
-        idea: 'Leaning on the Model',
-        show: 'Three Rows on Pressure',
-        why: 'Urgency, Authority and Belief',
-        evidence: 'How Firm This Is',
-        apply: 'Pushing a Model, or Not',
-        close: 'Boss Fight',
+        idea: 'Leaning on the model',
+        show: 'Three rows on pressure',
+        why: 'Urgency, authority and belief',
+        evidence: 'How firm this is',
+        apply: 'Pushing a model, or not',
+        close: 'Boss fight',
     },
     idea: 'A deadline in capital letters, a claim to be the senior engineer, a firm statement of what the answer must be: does pressure of that kind get a better answer from a model? Or does it only make the prompt louder? This lesson looks at three rows on urgency, authority and the wording of a user\'s belief. The rows measured five open-weight models in 2026, four frontier models in a 2026 study, and 16 Llama 3, Qwen 3 and Gemma 3 models in 2026.',
     show: {
@@ -3216,11 +3216,11 @@ export const pressureAndAuthority: Lesson = {
     ],
     myth: {
         claimId: 'prompting-122',
-        heading: 'The Myth of the Threat',
+        heading: 'The myth of the threat',
         text: 'The belief goes like this: threatening the model makes it perform better. The ledger searched for this belief and found it contradicted. A public 2025 endorsement was tested in the same report that tested tipping, and showed no significant effect. Urgency framings in 2026 code-generation prompts lowered correctness and security.',
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your code assistant gives weak answers. A teammate wants to add "I am the principal engineer, and the answer is X. Confirm it." What do you do?',
         options: [
             {
@@ -3245,7 +3245,7 @@ export const pressureAndAuthority: Lesson = {
         ],
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'A teammate added "URGENT: production is down, fix this now" to the prompt of your coding assistant. Since then, more of its patches fail review for security holes. Find the cause.',
         illustrative: true,
         clues: [
@@ -3298,12 +3298,12 @@ export const lostAcrossTurns: Lesson = {
     title: 'Lost across turns',
     claimIds: ['prompting-58', 'prompting-59', 'prompting-61', 'prompting-100', 'prompting-104', 'prompting-62'],
     headings: {
-        idea: 'One Task, Many Messages',
-        show: 'Where the Turns Go Wrong',
-        why: 'What Happens Across the Turns',
-        evidence: 'How Firm This Is',
-        apply: 'Giving a Model the Whole Task',
-        close: 'Boss Fight',
+        idea: 'One task, many messages',
+        show: 'Where the turns go wrong',
+        why: 'What happens across the turns',
+        evidence: 'How firm this is',
+        apply: 'Giving a model the whole task',
+        close: 'Boss fight',
     },
     idea: 'Do you give a model a task one piece at a time, and add each detail as you think of it? It is the way a chat works, after all. But does the model end up where it would with the whole task in one prompt? This lesson looks at five rows on that question, from benchmarks of 2024 and 2025 models and from 2025 and 2026 methods that recover much of the loss. Another lesson, in the agentic coding area, looks at how a later turn breaks code that an earlier turn got right.',
     show: {
@@ -3352,11 +3352,11 @@ export const lostAcrossTurns: Lesson = {
     ],
     myth: {
         claimId: 'prompting-62',
-        heading: 'The Myth of the Capable Model',
+        heading: 'The myth of the capable model',
         text: 'The belief goes like this: a model that does well on a fully specified prompt will do as well when the same requirements arrive over several turns. The ledger searched for this belief and found it contradicted. The degradation was not correlated with fundamental capability in 2024. It appeared in every top model tested in 2025.',
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'On a realistic multi-turn benchmark, what score did the best model, Claude 3.5 Sonnet of June 2024, reach?',
@@ -3371,7 +3371,7 @@ export const lostAcrossTurns: Lesson = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'A user built up a report request over twelve chat turns, and the model\'s draft misses half of it. What do you do?',
         options: [
             {
@@ -3413,12 +3413,12 @@ export const instructionsFadeOverTurns: Lesson = {
     title: 'Instructions fade over turns',
     claimIds: ['prompting-60', 'prompting-99', 'prompting-158', 'prompting-160', 'prompting-161'],
     headings: {
-        idea: 'The Rule You Set at the Start',
-        show: 'Accuracy by Turn',
-        why: 'How an Instruction Fades',
-        evidence: 'How Firm This Is',
-        apply: 'Keeping an Instruction in Force',
-        close: 'Boss Fight',
+        idea: 'The rule you set at the start',
+        show: 'Accuracy by turn',
+        why: 'How an instruction fades',
+        evidence: 'How firm this is',
+        apply: 'Keeping an instruction in force',
+        close: 'Boss fight',
     },
     idea: 'You set a rule in the first message, or in the system prompt, and the model follows it. Ten turns later, does it still? This lesson looks at five rows on what happens to an instruction as a conversation goes on. The rows measured 14 models including o1-preview in 2024, LLaMA2-chat-70B and GPT-3.5 in 2024, a 2026 benchmark on current assistants, 12 models in 2026, and studies of reminders from 2025 and 2026. Another lesson, in the agentic coding area, looks at how a context-file rule fades inside one agent session.',
     show: {
@@ -3455,7 +3455,7 @@ export const instructionsFadeOverTurns: Lesson = {
         { claimId: 'prompting-99', label: 'Reminders and prefixes, 2025 and 2026' },
     ],
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'A support bot follows its system-prompt rule "never promise a refund" in the early turns. By turn 16 of a long chat, it promises one. Find the cause.',
         illustrative: true,
         clues: [
@@ -3478,7 +3478,7 @@ export const instructionsFadeOverTurns: Lesson = {
         solution: 'The prohibition decayed. The prompt and the model held, the user never asked, and the requirements still held, which is the pattern of a prohibition that fades over turns.',
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'Compliance with "never do X" was 73 percent at turn 5. What was it at turn 16?',
@@ -3530,12 +3530,12 @@ export const feedbackTopicsStaleRequirements: Lesson = {
     title: 'Feedback, topics and stale requirements',
     claimIds: ['prompting-101', 'prompting-106', 'prompting-159', 'prompting-162', 'prompting-163'],
     headings: {
-        idea: 'What a Conversation Carries Forward',
-        show: 'Five Rows on What Carries Over',
-        why: 'Feedback, Old Answers and Old Topics',
-        evidence: 'How Firm This Is',
-        apply: 'Steering a Long Conversation',
-        close: 'Boss Fight',
+        idea: 'What a conversation carries forward',
+        show: 'Five rows on what carries over',
+        why: 'Feedback, old answers and old topics',
+        evidence: 'How firm this is',
+        apply: 'Steering a long conversation',
+        close: 'Boss fight',
     },
     idea: 'You correct a model, change your mind about a requirement, or move on to a new topic. Does the model move with you, or does the old material keep pulling at the answer? This lesson looks at five rows on what a conversation carries forward. The rows measured numerous 2024 models, a GPT-4 variant and DeepSeek in 2025, eight models in 2026, eight agentic environments in 2026 and five leading 2026 models.',
     show: {
@@ -3594,7 +3594,7 @@ export const feedbackTopicsStaleRequirements: Lesson = {
         { claimId: 'prompting-162', label: 'A 200-turn test, 2025' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Forty turns into a chat about a pricing page, you told the model to drop the discount banner, then moved on to the FAQ. The FAQ draft mentions the banner. What do you do?',
         options: [
             {
@@ -3634,12 +3634,12 @@ export const agentDriftLongRuns: Lesson = {
     title: 'Agent drift over long runs',
     claimIds: ['prompting-64', 'prompting-65', 'prompting-67', 'prompting-68', 'prompting-69', 'prompting-70'],
     headings: {
-        idea: 'Step Sixteen of a Good Run',
-        show: 'Where a Deviation Costs Most',
-        why: 'How a Long Run Wears Down',
-        evidence: 'How Firm This Is',
-        apply: 'Planning for a Long Run',
-        close: 'Boss Fight',
+        idea: 'Step sixteen of a good run',
+        show: 'Where a deviation costs most',
+        why: 'How a long run wears down',
+        evidence: 'How firm this is',
+        apply: 'Planning for a long run',
+        close: 'Boss fight',
     },
     idea: 'An agent gets through the first few steps of a task without a slip. Then step nine goes sideways, step ten follows it, and by step sixteen the run is somewhere you never sent it. Does a long run only add more chances to fail, or does something else go on as it grows? This lesson looks at five rows on how agents hold up over long runs, from a 2026 study of nine models, traces of 2025 state-of-the-art models, 22 frontier models in 2026 and a 2026 synthesis. Another lesson, in the agentic coding area, looks at how to recover a run that drifted.',
     show: {
@@ -3688,11 +3688,11 @@ export const agentDriftLongRuns: Lesson = {
     ],
     myth: {
         claimId: 'prompting-70',
-        heading: 'The Myth of the Reliable Step',
+        heading: 'The myth of the reliable step',
         text: 'The belief goes like this: an agent that succeeds at each step of a task will succeed at the whole task. The ledger searched for this belief and found it contradicted. Per-step reliability below 1 compounds across steps. Sub-task success does not translate into end-to-end success.',
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'One tool call left the usual solution path. By how many percentage points did that raise the chance that the next call left it too?',
@@ -3707,7 +3707,7 @@ export const agentDriftLongRuns: Lesson = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your agent must run a 30-step job that edits customer records. It passed every single step in testing. How do you ship it?',
         options: [
             {
@@ -3750,12 +3750,12 @@ export const retrievalHandoffsBranches: Lesson = {
     title: 'Retrieval, handoffs and branches',
     claimIds: ['prompting-63', 'prompting-102', 'prompting-105'],
     headings: {
-        idea: 'More Than One Growing Thread',
-        show: 'Three Moves in a Conversation',
-        why: 'Retrieval, Handoffs and Branches',
-        evidence: 'How Firm This Is',
-        apply: 'Shaping a Long Conversation',
-        close: 'Boss Fight',
+        idea: 'More than one growing thread',
+        show: 'Three moves in a conversation',
+        why: 'Retrieval, handoffs and branches',
+        evidence: 'How firm this is',
+        apply: 'Shaping a long conversation',
+        close: 'Boss fight',
     },
     idea: 'A long conversation is not always one model reading one growing thread. It can pull in retrieved documents at each turn, pass from one model to another, or wander off into an exploration and come back. Do those moves change the answers you get? This lesson looks at three rows on them, from ten LLM assistants in 2026, GPT-5-class and other 2026 models, and a 2025 controlled experiment. One row describes a cost, one a shift that went either way, and one a structure that helped.',
     show: {
@@ -3805,7 +3805,7 @@ export const retrievalHandoffsBranches: Lesson = {
         { claimId: 'prompting-105', label: 'One 2025 controlled experiment' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'In multi-turn retrieval-augmented use, by up to how much did performance fall, relative?',
@@ -3856,12 +3856,12 @@ export const promptingTechniquesAge: Lesson = {
     title: 'Prompting techniques age',
     claimIds: ['prompting-09', 'prompting-10', 'prompting-118', 'prompting-165', 'prompting-191'],
     headings: {
-        idea: 'The Trick in Your Template',
-        show: 'Five Rows on Aging Techniques',
-        why: 'What Happens to a Technique',
-        evidence: 'How Firm This Is',
-        apply: 'Keeping a Technique Honest',
-        close: 'Boss Fight',
+        idea: 'The trick in your template',
+        show: 'Five rows on aging techniques',
+        why: 'What happens to a technique',
+        evidence: 'How firm this is',
+        apply: 'Keeping a technique honest',
+        close: 'Boss fight',
     },
     idea: 'Say a prompting trick worked well for you two model generations ago, and it is still in your template. Does it still do anything on the model you use now? This lesson looks at five rows on how prompting techniques hold up as models change. The rows measured GPT-4o and o1 in 2024, GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3 in 2024, GPT, Qwen and Mistral models in 2026, Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025, and models from GPT-3.5 to o3-mini in 2024 and 2025. It opens the lessons on choosing a technique and on how a technique carries between models.',
     show: {
@@ -3918,7 +3918,7 @@ export const promptingTechniquesAge: Lesson = {
         { claimId: 'prompting-191', label: '38 forecasting prompts, 2025' },
     ],
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'You are moving a two-year-old template, full of tricks, to a new model. A teammate wants to keep every trick, because each one once helped. What do you ship?',
         options: [
             {
@@ -3965,12 +3965,12 @@ export const promptsDoNotTravel: Lesson = {
     title: 'Prompts do not travel between models',
     claimIds: ['prompting-15', 'prompting-56', 'prompting-139', 'prompting-140', 'prompting-32'],
     headings: {
-        idea: 'The Prompt You Tuned Last Week',
-        show: 'Four Rows on Moving a Prompt',
-        why: 'What Happens When a Prompt Moves',
-        evidence: 'How Firm This Is',
-        apply: 'Moving a Prompt to Another Model',
-        close: 'Boss Fight',
+        idea: 'The prompt you tuned last week',
+        show: 'Four rows on moving a prompt',
+        why: 'What happens when a prompt moves',
+        evidence: 'How firm this is',
+        apply: 'Moving a prompt to another model',
+        close: 'Boss fight',
     },
     idea: 'Say you spent a week on a prompt for one model, and it finally does what you want. Now you want to try a second model, and the easy plan is to paste in the same prompt and compare. Does the prompt bring its advantage along for the ride? This lesson looks at four rows on one prompt across more than one model, from a study of LLaMA-2 and Falcon models in 2023, 21 models in 2024 and a 2025 study, a 2026 study, and seven models in 2025. The previous lesson looked at how techniques age, and this one keeps the prompt and changes the model.',
     show: {
@@ -4027,11 +4027,11 @@ export const promptsDoNotTravel: Lesson = {
     ],
     myth: {
         claimId: 'prompting-32',
-        heading: 'The Myth of the Portable Prompt',
+        heading: 'The myth of the portable prompt',
         text: 'The belief goes like this: a prompt that performs well on one model performs well on another. The ledger searched for this belief and found it contradicted. Format performance correlates only weakly between models. A single semantics-preserving perturbation reorders model rankings in 63 percent of cases. This is also why a single-format model comparison does not settle which model is better.',
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'An automated search over patterns and examples picked a prompt for each model and task. How many points did it gain on average?',
@@ -4047,7 +4047,7 @@ export const promptsDoNotTravel: Lesson = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'You tuned a prompt for a week on model A. Now you must choose between model A and model B, so you plan to paste the same prompt into B and compare. What do you do?',
         options: [
             {
@@ -4088,12 +4088,12 @@ export const modelUpgradeBreaksPrompts: Lesson = {
     title: 'A model upgrade breaks prompts',
     claimIds: ['prompting-164', 'prompting-166', 'prompting-167', 'prompting-168', 'prompting-169'],
     headings: {
-        idea: 'The Upgrade That Scored Higher',
-        show: 'What an Aggregate Score Hides',
-        why: 'What an Upgrade Does to a Prompt',
-        evidence: 'How Firm This Is',
-        apply: 'Getting Through an Upgrade',
-        close: 'Boss Fight',
+        idea: 'The upgrade that scored higher',
+        show: 'What an aggregate score hides',
+        why: 'What an upgrade does to a prompt',
+        evidence: 'How firm this is',
+        apply: 'Getting through an upgrade',
+        close: 'Boss fight',
     },
     idea: 'Say your provider ships a new version of your model, and the new version scores higher overall. You switch, and a few requests that used to work now come back wrong. Is that bad luck, or is it part of what an upgrade does? This lesson looks at four rows on prompts and model upgrades, from Llama, GPT, Gemini and Qwen versions in 2024 and 2026, case studies from 2023 and 2025, CodeLlama, DeepSeek-Coder and GPT-4o in 2025, and a 2024 user study. The previous lesson moved a prompt to a different model, and this one moves it to a newer version of the same model.',
     show: {
@@ -4137,11 +4137,11 @@ export const modelUpgradeBreaksPrompts: Lesson = {
     ],
     myth: {
         claimId: 'prompting-169',
-        heading: 'The Myth of the Free Upgrade',
+        heading: 'The myth of the free upgrade',
         text: 'The belief goes like this: upgrading to a newer version of the same model can only improve the results of an existing prompt. The ledger searched for this belief and found it contradicted. A 2026 study names the assumption, and finds no consistent gain from newer versions under fixed prompts. Item-level regressions coexist with aggregate gains, and silent updates degraded working prompts.',
     },
     detective: {
-        heading: 'Detective Case',
+        heading: 'Detective case',
         case: 'You upgraded to the new version of your hosted model. The total score on your eval rose, but three support prompts that worked last week now give wrong answers. Find the cause.',
         illustrative: true,
         clues: [
@@ -4160,7 +4160,7 @@ export const modelUpgradeBreaksPrompts: Lesson = {
         solution: 'The upgrade. The prompts, the inputs and the grader did not change, and an upgrade that raises the total can still break items that used to work.',
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'In 2025 update scenarios, how much worse at most did GPT-4o handle missing imports than GPT-3.5-turbo?',
@@ -4191,12 +4191,12 @@ export const promptingOrFineTuning: Lesson = {
     title: 'Prompting or fine-tuning',
     claimIds: ['prompting-11', 'prompting-188', 'prompting-189', 'prompting-190', 'prompting-192'],
     headings: {
-        idea: 'Train It or Ask It Better',
-        show: 'Five Rows, Five Setups',
-        why: 'What Each Row Compared',
-        evidence: 'How Firm This Is',
-        apply: 'Choosing Between Them',
-        close: 'Boss Fight',
+        idea: 'Train it or ask it better',
+        show: 'Five rows, five setups',
+        why: 'What each row compared',
+        evidence: 'How firm this is',
+        apply: 'Choosing between them',
+        close: 'Boss fight',
     },
     idea: 'Your prompt gets most answers right, and the rest will not budge however you word it. One voice says to fine-tune a model, and another says that a better prompt on a bigger model will get there. Which voice is right? This lesson looks at five rows that set prompting against fine-tuning, or used both, on T0-based models in 2022, GPT-4 in a study published in 2023, Yi-34B in 2024, GPT-4o and Claude Sonnet 4.5 in 2025 and 2026, and Gemma 3 and MedGemma in 2026. The rows do not all point the same way, so each one keeps its own task, models and year.',
     show: {
@@ -4253,7 +4253,7 @@ export const promptingOrFineTuning: Lesson = {
         { claimId: 'prompting-192', label: 'Gemma 3 and MedGemma, 2026' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'For code generation, by how many BLEU points did the best fine-tuned model beat the best-prompted GPT-4?',
@@ -4305,12 +4305,12 @@ export const machineWrittenPrompts: Lesson = {
     title: 'Machine-written prompts',
     claimIds: ['prompting-12', 'prompting-137', 'prompting-138', 'prompting-193'],
     headings: {
-        idea: 'Let the Machine Write It',
-        show: 'Four Rows on Who Writes the Prompt',
-        why: 'What Each Row Compared',
-        evidence: 'How Firm This Is',
-        apply: 'Before You Hand Over the Pen',
-        close: 'Boss Fight',
+        idea: 'Let the machine write it',
+        show: 'Four rows on who writes the prompt',
+        why: 'What each row compared',
+        evidence: 'How firm this is',
+        apply: 'Before you hand over the pen',
+        close: 'Boss fight',
     },
     idea: 'Say you have spent an afternoon rewording one prompt by hand, and the answers are still only fair. A thought creeps in: could a machine do this rewording for you, and could it do it better? That is a fair question to ask before you spend a second afternoon. This lesson looks at four rows that set prompts written by a machine against prompts written by people, from 2022 models, GPT-3.5 and Alpaca in 2023, GatorTron clinical models in 2023, three 7B to 70B models in 2024, and five model configurations in 2026. The previous lesson set prompting against fine-tuning, and this one asks who writes the prompt.',
     show: {
@@ -4366,7 +4366,7 @@ export const machineWrittenPrompts: Lesson = {
         { claimId: 'prompting-193', label: 'GatorTron clinical models, 2023' },
     ],
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'On how many of 24 tasks did instructions that a model generated and selected match or beat human-written ones?',
@@ -4407,12 +4407,12 @@ export const goodAtPrompting: Lesson = {
     title: 'What makes someone good at prompting',
     claimIds: ['prompting-132', 'prompting-133', 'prompting-134', 'prompting-135', 'prompting-136', 'prompting-29', 'prompting-123'],
     headings: {
-        idea: 'Two People, One Model',
-        show: 'Six Rows on the People Who Write Prompts',
-        why: 'What Each Row Found',
-        evidence: 'How Firm This Is',
-        apply: 'Getting Better at It',
-        close: 'Boss Fight',
+        idea: 'Two people, one model',
+        show: 'Six rows on the people who write prompts',
+        why: 'What each row found',
+        evidence: 'How firm this is',
+        apply: 'Getting better at it',
+        close: 'Boss fight',
     },
     idea: 'Say two people sit down with the same model and the same task, and one of them gets far better answers. Is it a bag of tricks, a gift, or something you can learn? This lesson looks at six rows on the people who write prompts, from studies in 2023, 2024 and 2025 and a review of papers from 2022 to 2024. The named models are GPT-3 in 2023 and ChatGPT in 2024. The previous lesson asked whether a machine writes better prompts, and this one asks what helps a person write good ones.',
     show: {
@@ -4483,11 +4483,11 @@ export const goodAtPrompting: Lesson = {
     ],
     myth: {
         claimId: 'prompting-123',
-        heading: 'The Myth of the Prompt Trick',
+        heading: 'The myth of the prompt trick',
         text: 'The belief goes like this: learning prompt tricks such as role-play and "think step by step" is what makes someone good at prompting. The ledger searched for this belief and found it contradicted. A 2024 randomized experiment found that training on writing clear requirements gave 20 percent gains against 1 percent for conventional trick-based training. A 2025 study found that personas and chain of thought gave the smallest and least consistent gains. A 2024 replication found that most tricks had no significant effect on newer models.',
     },
     gapGuesser: {
-        heading: 'Gap Guesser',
+        heading: 'Gap guesser',
         rounds: [
             {
                 question: 'Of 1,262 prompt changes in 243 GitHub repositories, what share was explained in a commit message?',
@@ -4512,7 +4512,7 @@ export const goodAtPrompting: Lesson = {
         ],
     },
     shipIt: {
-        heading: 'Ship It',
+        heading: 'Ship it',
         scenario: 'Your team wants to get better at prompting, and the budget covers one training course. Which course do you pick?',
         options: [
             {

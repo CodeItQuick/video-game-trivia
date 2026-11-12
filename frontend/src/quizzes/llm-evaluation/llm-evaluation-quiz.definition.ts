@@ -1,11 +1,11 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import lLMEvaluationGameOver from './GameOver.vue';
-import lLMEvaluationStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const lLMEvaluationQuizDefinition: QuizDefinition = {
   id: 'llm-evaluation',
   label: 'Evaluating LLM Output Quiz',
-  description: 'Measures whether you can tell when an evaluation of model output deserves to be trusted.',
+  description: 'When an evaluation of model output deserves to be trusted.',
   emoji: '⚖️',
   buttonColor: 'bg-cyan-700 hover:bg-cyan-800 focus:bg-cyan-800',
   totalQuestions: 10,
@@ -14,6 +14,16 @@ export const lLMEvaluationQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: lLMEvaluationGameOver,
-  statisticsComponent: lLMEvaluationStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Evaluating LLM Output Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring Eval Engineer' },
+      { below: 2500, title: 'Junior Eval Engineer' },
+      { below: 3000, title: 'Mid-level Eval Engineer' },
+      { below: 3500, title: 'Senior Eval Engineer' },
+      { below: 4000, title: 'Staff Eval Engineer' },
+      { below: Infinity, title: '🏆 Eval Architect' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };

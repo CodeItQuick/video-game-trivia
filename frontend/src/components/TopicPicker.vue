@@ -3,18 +3,21 @@
   <div class="topics">
     <!-- QUIZ-654. Closed by default. A dozen open pickers put about sixty chips
          beside the one primary action, and a full sitting needs none of them. -->
-    <button
-      type="button"
+    <AppButton
+      variant="text"
       :id="`topics-toggle-${pickerId}`"
       class="topics-toggle"
       :aria-expanded="open"
       :aria-controls="`topics-${pickerId}`"
       @click="toggleOpen"
-    >{{ toggleLabel }}</button>
+    >{{ toggleLabel }}</AppButton>
     <div v-if="open" :id="`topics-${pickerId}`" class="topics-list">
       <p v-if="!topics" class="topics-hint">Loading topics…</p>
       <p v-else-if="failed" class="topics-hint">Failed to load the topics for this quiz.</p>
-      <p v-else class="topics-hint">Pick up to {{ maxTags }}. Anything else stays out of the sitting.</p>
+      <!-- QUIZ-670. The count on a chip had no label, so it read as a score. -->
+      <p v-else class="topics-hint">
+        Pick up to {{ maxTags }}. Anything else stays out of the sitting. The number is the questions left for you.
+      </p>
       <button
         v-for="topic in topics ?? []"
         :key="topic.tag"
@@ -28,7 +31,7 @@
         :disabled="tooFewLeft(topic) || (!modelValue.includes(topic.tag) && modelValue.length >= maxTags)"
         @click="togglePick(topic.tag)"
       >
-        {{ topic.tag }} <span class="topic-chip__count">{{ topic.questions }}</span>
+        {{ topic.tag }} <span class="topic-chip__count">{{ topic.questions }}<span class="sr-only"> questions left for you</span></span>
         <span v-if="tooFewLeft(topic)" class="sr-only">{{ shortReason(topic) }}</span>
       </button>
       <!-- QUIZ-631. The reason, visible: a title showed only on hover, so touch
@@ -53,6 +56,7 @@
 import { computed, ref } from 'vue';
 import { playerId } from '../player-identity';
 import { useAuthSession } from '../auth-session';
+import AppButton from './AppButton.vue';
 
 interface Topic { tag: string; questions: number }
 
@@ -142,20 +146,9 @@ const togglePick = (tag: string) => {
 }
 
 .topics-toggle {
-  padding: 4px 0;
-  border: none;
-  background: none;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
   font-weight: 600;
   color: var(--color-text-secondary);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.topics-toggle:focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 2px;
 }
 
 .topics-list {
@@ -169,17 +162,17 @@ const togglePick = (tag: string) => {
   width: 100%;
   margin: 0;
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: var(--type-xs);
   color: var(--color-text-secondary);
 }
 
 .topic-chip {
   padding: 3px 10px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--corner-full);
   background-color: var(--color-bg);
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: var(--type-xs);
   color: var(--color-text-secondary);
   cursor: pointer;
 }
@@ -187,10 +180,15 @@ const togglePick = (tag: string) => {
 /* QUIZ-631. A 44 px touch target on touch screens only, so the desktop card
    keeps its compact chips. */
 @media (pointer: coarse) {
-  .topic-chip,
-  .topics-toggle {
+  .topic-chip {
     min-height: 44px;
   }
+}
+
+/* The AppButton ring, so a keyboard user sees which chip is next. */
+.topic-chip:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 
 .topic-chip--picked {

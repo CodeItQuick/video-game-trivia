@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import BossFight from '../../../src/features/lessons/BossFight.vue';
 import type { BossQuestion } from '../../../src/features/lessons/lesson-types';
 
@@ -28,9 +28,36 @@ describe('BossFight', () => {
   it('opens on the first question with three hearts and a full boss bar', () => {
     const wrapper = mountFight();
 
-    expect(wrapper.find('.boss-progress').text()).toBe('Question 1 of 4');
+    expect(wrapper.find('.boss-progress').text()).toBe('Round 1 of 4');
     expect(wrapper.find('.boss-hearts').attributes('aria-label')).toBe('3 of 3 hearts');
     expect(fullSegments(wrapper)).toBe(4);
+  });
+
+  // QUIZ-704.
+  it('announces each answer, and the end of the hearts, from one live region', async () => {
+    const wrapper = mount(BossFight, { props: { questions: [question(1)] } });
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+    const oneHeart = mount(BossFight, { props: { questions: QUESTIONS } });
+    await answerAndGoOn(oneHeart, 0);
+    await answerAndGoOn(oneHeart, 0);
+
+    await answer(wrapper, 1);
+    await answer(oneHeart, 0);
+
+    expect(region.text()).toBe('Right. The answer is “Beta”. The boss takes a hit.');
+    expect(oneHeart.find('[role="status"]').text()).toBe('Wrong. The answer is “Beta”. You lose a heart. Out of hearts.');
+    expect(oneHeart.findAll('[role="status"]')).toHaveLength(1);
+  });
+
+  // QUIZ-703.
+  it('names the hearts and the boss bar as images, so the glyphs are not read one by one', async () => {
+    const wrapper = mountFight();
+
+    await answer(wrapper, 1);
+
+    expect(wrapper.find('.boss-hearts').attributes('role')).toBe('img');
+    expect(wrapper.find('.boss-bar').attributes()).toMatchObject({ role: 'img', 'aria-label': 'Boss hit 1 of 4 times' });
   });
 
   it('knocks a segment off the boss bar on a right answer', async () => {
@@ -38,7 +65,7 @@ describe('BossFight', () => {
 
     await answer(wrapper, 1);
 
-    expect(wrapper.find('.boss-result').text()).toBe('Hit!');
+    expect(wrapper.find('.boss-result').text()).toBe('Right. The answer is “Beta”. The boss takes a hit.');
     expect(fullSegments(wrapper)).toBe(3);
     expect(wrapper.findAll('.boss-explanation')).toHaveLength(0);
   });
@@ -49,7 +76,7 @@ describe('BossFight', () => {
     await answer(wrapper, 0);
     await answer(wrapper, 1);
 
-    expect(wrapper.find('.boss-result').text()).toBe('The boss hits back. You lose a heart.');
+    expect(wrapper.find('.boss-result').text()).toBe('Wrong. The answer is “Beta”. You lose a heart.');
     expect(wrapper.find('.boss-explanation').text()).toBe('Because 1.');
     expect(wrapper.find('.boss-hearts').attributes('aria-label')).toBe('2 of 3 hearts');
     expect(fullSegments(wrapper)).toBe(4);
@@ -65,7 +92,7 @@ describe('BossFight', () => {
 
     expect(wrapper.findAll('.boss-won p').map(line => line.text())).toEqual([
       'Boss defeated.',
-      'You landed 4 of 4 hits with 3 hearts left.',
+      'Score: 4 of 4, with 3 hearts left.',
     ]);
     expect(wrapper.findAll('.boss-won .boss-retry')).toHaveLength(0);
   });
@@ -80,9 +107,40 @@ describe('BossFight', () => {
 
     expect(wrapper.findAll('.boss-won p').map(line => line.text())).toEqual([
       'You survived.',
-      'You landed 3 of 4 hits with 2 hearts left. The boss has 1 hit left.',
+      'Score: 3 of 4, with 2 hearts left. The boss has 1 hit left.',
     ]);
-    expect(wrapper.find('.boss-won .boss-retry').text()).toBe('Fight again');
+    expect(wrapper.find('.boss-won .boss-retry').text()).toBe('Try again');
+  });
+
+  // QUIZ-672.
+  it('reports finished at the end of the fight, and unfinished on retry', async () => {
+    const wrapper = mount(BossFight, { props: { questions: [question(1)] } });
+
+    await answerAndGoOn(wrapper, 0);
+    await wrapper.find('.boss-retry').trigger('click');
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [true], [false]]);
+  });
+
+  // QUIZ-701.
+  it('moves the focus to the next control after each action', async () => {
+    const wrapper = mount(BossFight, { props: { questions: [question(1), question(2)] }, attachTo: document.body });
+    const focused = () => document.activeElement?.className.split(' ')[0];
+
+    await answer(wrapper, 0);
+    await flushPromises();
+    expect(focused()).toBe('boss-next');
+    await wrapper.find('.boss-next').trigger('click');
+    await flushPromises();
+    expect(focused()).toBe('boss-option');
+    await answerAndGoOn(wrapper, 1);
+    await flushPromises();
+    expect(focused()).toBe('boss-won');
+    await wrapper.find('.boss-retry').trigger('click');
+    await flushPromises();
+
+    expect(focused()).toBe('boss-option');
+    wrapper.unmount();
   });
 
   it('ends the fight at zero hearts, and starts it again on retry', async () => {
@@ -96,7 +154,7 @@ describe('BossFight', () => {
 
     await wrapper.find('.boss-retry').trigger('click');
 
-    expect(wrapper.find('.boss-progress').text()).toBe('Question 1 of 4');
+    expect(wrapper.find('.boss-progress').text()).toBe('Round 1 of 4');
     expect(wrapper.find('.boss-hearts').attributes('aria-label')).toBe('3 of 3 hearts');
   });
 });

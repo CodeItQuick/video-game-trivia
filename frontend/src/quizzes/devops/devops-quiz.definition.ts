@@ -1,11 +1,11 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import DevOpsGameOver from './GameOver.vue';
-import DevOpsStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const devopsQuizDefinition: QuizDefinition = {
   id: 'devops',
   label: 'DevOps & Cloud Quiz',
-  description: 'Measures whether you understand what happens between a merged commit and a serving process.',
+  description: 'Everything between a merged commit and a serving process.',
   emoji: '☁️',
   buttonColor: 'bg-orange-600 hover:bg-orange-700 focus:bg-orange-700',
   totalQuestions: 10,
@@ -18,6 +18,16 @@ export const devopsQuizDefinition: QuizDefinition = {
   topicsPickable: true,
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: DevOpsGameOver,
-  statisticsComponent: DevOpsStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'DevOps & Cloud Quiz',
+    ranks: [
+      { below: 2000, title: 'On-Call Rookie' },
+      { below: 2500, title: 'Site Reliability Engineer' },
+      { below: 3000, title: 'Senior SRE' },
+      { below: 3500, title: 'Platform Engineer' },
+      { below: 4000, title: 'Staff Platform Engineer' },
+      { below: Infinity, title: '🔥 Reliability Legend' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };

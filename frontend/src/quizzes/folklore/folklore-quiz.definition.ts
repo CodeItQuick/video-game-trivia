@@ -5,7 +5,7 @@ import FolkloreStatistics from './Statistics.vue';
 export const folkloreQuizDefinition: QuizDefinition = {
   id: 'folklore',
   label: 'Folklore Hunt',
-  description: 'Measures whether you can separate an engineering claim with evidence behind it from one that is repeated.',
+  description: 'Engineering claims with evidence behind them, against claims that are only repeated.',
   emoji: '🕵️',
   buttonColor: 'bg-amber-600 hover:bg-amber-700 focus:bg-amber-700',
   totalQuestions: 10,

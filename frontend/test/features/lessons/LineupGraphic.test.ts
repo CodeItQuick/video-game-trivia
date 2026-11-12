@@ -63,8 +63,41 @@ describe('LineupGraphic', () => {
     await sort(wrapper, 'Larger models', 0);
     await sort(wrapper, 'Clinical models', 0);
 
-    expect(wrapper.find('.lineup-tally').text()).toBe('1 of 2 sorted right.');
+    expect(wrapper.find('.lineup-tally').text()).toBe('Score: 1 of 2.');
     expect(wrapper.findAll('.lineup-tray')).toHaveLength(0);
+  });
+
+  // QUIZ-686.
+  it('puts every bin button in one row, one column for each bin', () => {
+    const wrapper = mountLineup();
+
+    expect(wrapper.find('.lineup-bins').classes()).toContain('grid-cols-(--bin-columns)');
+    expect(wrapper.find('.lineup-bins').attributes('style')).toBe('--bin-columns: repeat(2, minmax(0, 1fr));');
+    expect(wrapper.findAll('.lineup-bins .lineup-bin-target')).toHaveLength(2);
+  });
+
+  // QUIZ-704.
+  it('announces each placed card, then the tally, from one live region', async () => {
+    const wrapper = mountLineup();
+    const region = wrapper.find('[role="status"]');
+    expect(region.text()).toBe('');
+
+    await sort(wrapper, 'Clinical models', 0);
+    expect(region.text()).toBe('Clinical models: wrong, it belongs in More brittle.');
+    await sort(wrapper, 'Larger models', 0);
+
+    expect(region.text()).toBe('Larger models: right. Score: 1 of 2.');
+    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
+  });
+
+  // QUIZ-672. GraphicView passes the report on to the page.
+  it('reports finished through GraphicView once every card is placed', async () => {
+    const wrapper = mount(GraphicView, { props: { graphic: LINEUP, alt: 'alt' } });
+
+    await sort(wrapper, 'Larger models', 0);
+    await sort(wrapper, 'Clinical models', 1);
+
+    expect(wrapper.emitted('finished')).toEqual([[false], [false], [true]]);
   });
 
   it('draws through GraphicView', () => {

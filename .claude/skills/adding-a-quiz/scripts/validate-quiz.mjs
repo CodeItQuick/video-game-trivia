@@ -123,9 +123,12 @@ function checkQuiz(symbol) {
     if (!new RegExp('export const ' + symbol + '\\b').test(source)) {
         failures.push(`${path.basename(definition)} does not export ${symbol}`);
     }
-    for (const view of ['GameOver.vue', 'Statistics.vue']) {
+    // A view is the quiz's own file or a shared one in components/ (QUIZ-717).
+    for (const [, view] of source.matchAll(/from '\.\/(\w+\.vue)'/g)) {
         if (!fs.existsSync(path.join(dir, view))) failures.push(`missing ${relative}/${view}`);
     }
+    if (!/gameOverComponent:/.test(source)) failures.push(`${path.basename(definition)} sets no gameOverComponent`);
+    if (!/statisticsComponent:/.test(source)) failures.push(`${path.basename(definition)} sets no statisticsComponent`);
     const statistics = read(path.join(dir, 'Statistics.vue')) ?? '';
     if (/interface\s+(TagPerformance|StatisticsData|CategoryPerformance)\b/.test(statistics)) {
         failures.push(`${relative}/Statistics.vue redeclares a type that belongs in quizzes/statistics-types.ts`);

@@ -194,7 +194,7 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('.track-subtitle').text()).toBe('Every branch of the role, in a recommended order.');
+    expect(wrapper.find('.track-subtitle').text()).toBe('Every branch of the role, in a recommended order. Each one tests what you know of one subject.');
   });
 
   it('shows the rung a player reached on a branch they have sat', async () => {
@@ -205,12 +205,13 @@ describe('RoleTrack', () => {
     expect(wrapper.find('#branch-concurrency .chip').classes()).toContain('chip--rated');
   });
 
-  it('says a branch is not started rather than scoring it zero', async () => {
+  // QUIZ-668. Twelve "Not started" chips repeated one fact on a new player's page.
+  it('shows no rating chip on a branch the player has never sat', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-fundamentals').text()).toContain('Not started');
-    expect(wrapper.find('#branch-fundamentals .chip').classes()).toContain('chip--unplayed');
+    expect(wrapper.find('#branch-fundamentals .chip--rated').exists()).toBe(false);
+    expect(wrapper.find('#branch-fundamentals').text()).not.toContain('Not started');
   });
 
   it('puts no rating on a branch with no bank', async () => {
@@ -297,6 +298,32 @@ describe('RoleTrack', () => {
     expect(wrapper.find('.track-score').text()).toContain('1 of 3 branches complete');
   });
 
+  // QUIZ-666. A bare "/ 100" did not say what the number counts.
+  it('labels the score as progress on the role, in one paragraph', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('.track-score').element.tagName).toBe('P');
+    expect(wrapper.find('.track-score__of').text()).toBe('/ 100 progress on the role');
+  });
+
+  // QUIZ-671. Two open tracks looked the same in the tab bar.
+  it('names the track in the browser tab', async () => {
+    mockFetchJson(TRACK);
+    await mountTrack();
+
+    expect(document.title).toBe('Backend Developer · Developer Quizzes');
+  });
+
+  it('gives the plain title back when the track closes', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    wrapper.unmount();
+
+    expect(document.title).toBe('Developer Quizzes');
+  });
+
   // QUIZ-152. Complete is said in words, so it does not depend on the reader
   // separating one border colour from another.
   it('says a finished branch is complete, in words', async () => {
@@ -341,7 +368,6 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-fundamentals').text()).toContain('Not started');
     expect(wrapper.find('#branch-fundamentals').text()).not.toContain('/');
   });
 
@@ -526,6 +552,17 @@ describe('RoleTrack – the 10-question role test', () => {
       expect(toggle.attributes('aria-controls')).toBe(`topics-branch-${CONVERTED}`);
       expect(toggle.text()).toBe('Hide topics');
       expect(wrapper.find(`#topics-branch-${CONVERTED}`).text()).toContain('Flakiness & Reliability');
+    });
+
+    // QUIZ-670. A bare "20" on a chip read as a score.
+    it('labels the question count on a topic chip', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      await openTopics(wrapper, CONVERTED);
+
+      expect(wrapper.find(`#topic-branch-${CONVERTED}-flakiness-reliability .topic-chip__count`).text()).toBe('20 questions left for you');
+      expect(wrapper.find(`#topics-branch-${CONVERTED} .topics-hint`).text()).toContain('The number is the questions left for you.');
     });
 
     it('names the count of picks on a closed list, and keeps them', async () => {

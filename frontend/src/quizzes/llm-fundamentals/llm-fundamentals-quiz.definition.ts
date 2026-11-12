@@ -1,11 +1,11 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import lLMFundamentalsGameOver from './GameOver.vue';
-import lLMFundamentalsStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const lLMFundamentalsQuizDefinition: QuizDefinition = {
   id: 'llm-fundamentals',
   label: 'How LLMs Work Quiz',
-  description: 'Measures whether your picture of how a language model behaves matches what has been measured.',
+  description: 'How a language model behaves, as measured rather than as pictured.',
   emoji: '🧠',
   buttonColor: 'bg-violet-700 hover:bg-violet-800 focus:bg-violet-800',
   totalQuestions: 10,
@@ -14,6 +14,16 @@ export const lLMFundamentalsQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: lLMFundamentalsGameOver,
-  statisticsComponent: lLMFundamentalsStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'How LLMs Work Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring LLM Practitioner' },
+      { below: 2500, title: 'Junior LLM Practitioner' },
+      { below: 3000, title: 'Mid-level LLM Practitioner' },
+      { below: 3500, title: 'Senior LLM Practitioner' },
+      { below: 4000, title: 'Staff LLM Practitioner' },
+      { below: Infinity, title: '🏆 Model Whisperer' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };
