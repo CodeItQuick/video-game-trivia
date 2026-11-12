@@ -128,7 +128,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
             <li v-for="lesson in section.lessons" :key="lesson.id" class="lesson-card">
               <div
                 class="relative h-full flex flex-col px-4 py-4 rounded-lg"
-                :class="lesson.status === 'completed' ? 'lesson-card--completed bg-bg border border-border' : 'bg-surface shadow-md'"
+                :class="lesson.status === 'completed' ? 'lesson-card--completed bg-bg ring-1 ring-border' : 'bg-surface shadow-md'"
               >
                 <a :href="lessonHref(lesson)" class="text-sage underline font-semibold text-(length:--type-lg) leading-snug text-pretty lesson-list-title after:absolute after:inset-0">{{ lesson.title }}</a>
                 <p class="lesson-list-opening mt-2 text-pretty" :class="{ 'text-text-secondary': lesson.status === 'completed' }">{{ lesson.opening }}</p>
