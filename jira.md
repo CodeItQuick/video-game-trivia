@@ -27318,15 +27318,17 @@ run one at a time.
 
 | Lane | Tickets | Files | Start |
 |---|---|---|---|
-| Foundation (E49) | QUIZ-714, QUIZ-715, QUIZ-719 | `style.css`, `AppButton.vue` | Now |
+| Foundation (E49) | QUIZ-714, QUIZ-715, QUIZ-719, QUIZ-721, QUIZ-722 | `style.css`, `AppButton.vue` | Now |
 | A. Lesson flow | QUIZ-672 to QUIZ-679, QUIZ-681 to QUIZ-683, QUIZ-685, QUIZ-687, QUIZ-691, QUIZ-705, QUIZ-706, QUIZ-709 | `LessonPage.vue`, `LessonList.vue`, `lesson-steps.ts` | Now |
 | B. Game behavior | QUIZ-684, QUIZ-686, QUIZ-688, QUIZ-695, QUIZ-701 to QUIZ-704 | The game components | Now |
 | C. Lesson copy | QUIZ-680, QUIZ-689, QUIZ-690 | `domain/src/lessons` | Now |
 | D. Lesson visuals | QUIZ-692 to QUIZ-694, QUIZ-697 to QUIZ-700, QUIZ-707, QUIZ-708, QUIZ-710 to QUIZ-713 | The game components, `style.css` | After the Foundation lane and lane B |
-| E. Palette and E49 | QUIZ-717, then QUIZ-716, QUIZ-718, QUIZ-696, QUIZ-720, and QUIZ-721 last | The quiz panels, `Navbar.vue`, the palette | Now |
+| E. Palette and E49 | QUIZ-717, then QUIZ-716, QUIZ-718, QUIZ-696, QUIZ-720 | The quiz panels, `Navbar.vue`, the palette | Now |
 
 Lane D waits for lane B because both lanes change the game components. A lane D
 ticket that uses a token names its Foundation ticket in **Depends on**.
+QUIZ-721 runs early in the Foundation lane, so that no lane adds a hard-coded
+value. Its baseline then falls as each lane lands.
 
 ### QUIZ-672 · Keep the learner in a game until the game ends
 **Type:** Bug | **Priority:** P2
@@ -27697,6 +27699,7 @@ only on the lessons.
 
 ### QUIZ-697 · Make sage and rose text readable on the page background
 **Type:** Bug | **Priority:** P2
+**Depends on:** QUIZ-722
 **Discovered by:** the `better-colors` and `better-accessibility` passes on
 2026-11-12. Sage `#4A7C6B` on `#F5F4F1` measures 4.35:1, and rose `#C4756A`
 measures 3.13:1. Both are under the 4.5:1 of WCAG 1.4.3. Each hue has one step
@@ -27712,6 +27715,7 @@ the games use these steps.
 
 ### QUIZ-698 · Mark the correct answer with its own color and words
 **Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-722
 **Discovered by:** the `better-colors` and `better-accessibility` passes on
 2026-11-12. Sage means "a link" and "correct", so an answered option looks like
 a link. Only color and bold mark the correct option (`LessonGame.vue:34`,
@@ -27741,6 +27745,7 @@ and its clue labels are amber (`DetectiveCase.vue:28`, `:42`). Amber also means
 
 ### QUIZ-700 · Give the evidence grades their own badge colors
 **Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-722
 **Discovered by:** the `better-colors` pass on 2026-11-12. The grade badges
 (`grade-class.ts:7-12`) use raw Tailwind colors at 30 percent alpha, so their
 color changes with the background. Folklore, unsupported and retired share one
@@ -28115,6 +28120,35 @@ down as the tickets land.
 - A new hex color in a `.vue` file fails the check, with the file and line
 - A change that removes a hard-coded value lowers the stored baseline
 - The current code passes, with the baseline at today's counts
+
+---
+
+### QUIZ-722 · Add color tokens for text, answers and evidence grades
+**Type:** Refactoring | **Priority:** P2
+**Discovered by:** the design system audit on 2026-11-12, read against the
+`better-colors` pass in E48. QUIZ-697, QUIZ-698 and QUIZ-700 each need a color
+that no token holds. If each ticket defines its own value in a game component,
+the lesson pages get three local palettes.
+
+Add these tokens to the `@theme` block of `frontend/src/style.css`. Measure
+each one on `--color-bg` and on `--color-surface`, and write the ratio beside
+it, as the existing tokens do.
+
+- A sage text token and a rose text token. `--color-sage-hover` can be the
+  sage text token, because it already measures 4.5:1 or more.
+- `--color-correct` and `--color-incorrect`, which are not the link color.
+- One token for each evidence grade in `grade-class.ts`: strong, moderate,
+  contested, folklore, unsupported and retired. Folklore has its own color.
+  Unsupported and retired can share one. Contested stays amber.
+
+This ticket only defines the tokens and lists them in `docs/design-system.md`.
+QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
+
+**Acceptance Criteria:**
+- `style.css` defines the tokens, each with its measured ratio in a comment
+- Each text token measures 4.5:1 or more on `--color-bg` and `--color-surface`
+- `docs/design-system.md` lists each token and what it means
+- No `.vue` file changes
 
 ---
 
@@ -28826,3 +28860,4 @@ down as the tickets land.
 | QUIZ-719 | Add a button component with a visible focus style                                                                             | E49 Design System                            | P2 | No        |
 | QUIZ-720 | Replace the remaining default palette and hex colors with tokens                                                              | E49 Design System                            | P3 | No        |
 | QUIZ-721 | Stop new hard-coded design values with a ratchet check                                                                        | E49 Design System                            | P2 | No        |
+| QUIZ-722 | Add color tokens for text, answers and evidence grades                                                                        | E49 Design System                            | P2 | No        |
