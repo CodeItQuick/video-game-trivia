@@ -36,10 +36,11 @@ describe('GET /api/lessons/:id', () => {
             .toEqual({ id: 'tool-returns-and-server-claims', title: 'What a tool returns and what a server claims' });
     });
 
-    it('sends a null next lesson for the last lesson of an area', async () => {
+    // QUIZ-663. A stranger has completed nothing, so the path goes back to the first lesson.
+    it('leads the last lesson of an area back to the earliest lesson not completed', async () => {
         const response = await app.inject({ method: 'GET', url: '/api/lessons/what-makes-someone-good-at-prompting' });
 
-        expect(JSON.parse(response.body).nextLesson).toBe(null);
+        expect(JSON.parse(response.body).nextLesson).toEqual({ id: 'how-much-format-moves-a-model', title: 'How much format moves a model' });
     });
 
     it('answers 404 for a lesson that does not exist', async () => {
@@ -130,6 +131,15 @@ describe('lesson progress', () => {
         await complete('tool-selection', 'reader-3');
 
         expect(await statusOf('tool-selection', 'reader-4')).toBe(null);
+    });
+
+    // QUIZ-663. tool-selection leads to tool-returns-and-server-claims, then agent-loop-cost (groups.ts).
+    it('leads past a next lesson the player completed', async () => {
+        await complete('tool-returns-and-server-claims', 'reader-8');
+
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection?player_id=reader-8' });
+
+        expect(JSON.parse(response.body).nextLesson).toEqual({ id: 'agent-loop-cost', title: 'What an agent loop costs' });
     });
 
     it('answers 404 for a lesson that does not exist', async () => {

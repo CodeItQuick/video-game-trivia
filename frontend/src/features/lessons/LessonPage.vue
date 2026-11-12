@@ -25,12 +25,19 @@ const loading = ref(true);
 const notFound = ref(false);
 const error = ref<string | null>(null);
 
+const session = useAuthSession();
+
 const load = async () => {
   loading.value = true;
   error.value = null;
   notFound.value = false;
   try {
-    const response = await fetch(`${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}`);
+    // QUIZ-663. Identified, so the next-lesson link passes over what this player completed.
+    const token = await session.token();
+    const response = await fetch(
+      `${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}?player_id=${playerId()}`,
+      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
+    );
     if (response.status === 404) {
       notFound.value = true;
       return;
@@ -44,8 +51,6 @@ const load = async () => {
     loading.value = false;
   }
 };
-
-const session = useAuthSession();
 
 /**
  * QUIZ-658, QUIZ-660. Any step page starts the lesson for this player, and the
