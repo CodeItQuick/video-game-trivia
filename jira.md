@@ -26823,6 +26823,8 @@ It may share a cause with QUIZ-592.
 
 ## E45 — Track Page Order
 
+**E45 is complete, 2026-11-12.** Each branch card closes its topics behind a toggle, the AI-Assisted Developer branches sit in a recommended order, and the first unfinished branch says "Next step". A browser check and the role-track, accessibility and journey e2e specs passed on both tracks.
+
 Filed on 2026-11-12. A Sleak review of the AI-Assisted Developer track page
 found two problems. First, every branch card shows its topic picker open, so
 the page shows about 60 topic chips next to 12 start buttons. Second, the page
@@ -26835,7 +26837,8 @@ order. QUIZ-656 marks the next step. Each ticket ships and plays alone.
 Developer page. The tickets accept that.
 
 ### QUIZ-654 · Hide each branch's topics until the player asks for them
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `359ede85`. `TopicPicker.vue` opens from a "Pick topics" button with `aria-expanded` and `aria-controls`, names "Topics: N picked" while closed, and fetches `/api/tags` on its first open. The card is one column. A browser check found 0 chips and 0 tags requests on load, and a 44 px toggle at 375 px. Frontend 960/960.
 **Discovered by:** the user, on 2026-11-12, in a Sleak review of the
 AI-Assisted Developer page. The optional topics took too much space and added
 too many buttons. Sleak rates this High: about 60 chips compete with the one
@@ -26863,7 +26866,8 @@ removes 12 requests from the page load.
 ---
 
 ### QUIZ-655 · Arrange the AI-Assisted Developer branches in a recommended order
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `77d42fd9`. `aiAssistedDeveloperTrack.branches` is in the order below, and `trackProblems` reports "comes before ..., which it depends on". `RoleTrack.vue` draws one `ol.track-list` in array order, with no number, and the depth rows are gone. The role test shuffles its branches, so the order changes only the page. Domain 666/666, server 331/331.
 **Discovered by:** the user, on 2026-11-12, in the same Sleak review. The page
 gives no order for the lessons and quizzes. The depth rows put 5 cards first,
 and nothing says which of them to start with.
@@ -26906,7 +26910,8 @@ role, in a recommended order."
 ---
 
 ### QUIZ-656 · Mark the next step on a track
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `32844fbd`. `nextStepId` in `RoleTrack.vue` is the first built branch not complete, once the player has a rung anywhere. That card carries a "Next step" chip and the only full-accent start button, and the role test becomes an outline. With every branch complete, no card is marked and the role test takes the accent back. Frontend 964/964.
 **Discovered by:** the user, on 2026-11-12, in the same Sleak review. The card
 order tells a player the path, but not where they are on it.
 **Depends on:** QUIZ-655
@@ -27567,6 +27572,6 @@ full accent on the page, per Sleak's accent rule.
 | QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-652 | Rekey the MirrorCode question in the Vibe Coding senior tier                                                                  | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-653 | Rekey the pasted-task question in the Vibe Coding senior tier                                                                 | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-654 | Hide each branch's topics until the player asks for them                                                                      | E45 Track Page Order                         | P2 | No        |
-| QUIZ-655 | Arrange the AI-Assisted Developer branches in a recommended order                                                             | E45 Track Page Order                         | P2 | No        |
-| QUIZ-656 | Mark the next step on a track                                                                                                 | E45 Track Page Order                         | P3 | No        |
+| QUIZ-654 | Hide each branch's topics until the player asks for them                                                                      | E45 Track Page Order                         | P2 | Yes       |
+| QUIZ-655 | Arrange the AI-Assisted Developer branches in a recommended order                                                             | E45 Track Page Order                         | P2 | Yes       |
+| QUIZ-656 | Mark the next step on a track                                                                                                 | E45 Track Page Order                         | P3 | Yes       |
