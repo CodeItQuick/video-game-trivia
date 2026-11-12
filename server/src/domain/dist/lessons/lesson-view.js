@@ -3,6 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.claimsById = claimsById;
 exports.areaOf = areaOf;
 exports.buildLessonView = buildLessonView;
+exports.readingOrder = readingOrder;
+exports.nextLessonOf = nextLessonOf;
 exports.lessonSummaries = lessonSummaries;
 exports.lessonIndex = lessonIndex;
 exports.lessonCountFor = lessonCountFor;
@@ -45,13 +47,27 @@ function buildLessonView(lesson, citations, tracks) {
     }
     return { ...lesson, claims, questionCount, branchId, trackId };
 }
-/** The lessons of one area, as list rows in group order. Reuses the view's question count. */
-function lessonSummaries(lessons, area, citations, groups = groups_js_1.lessonGroups[area] ?? []) {
+/**
+ * The lessons of one area in reading order, each with its group. QUIZ-657: the
+ * list and the next-lesson link both read this, so they cannot disagree.
+ */
+function readingOrder(lessons, area, groups = groups_js_1.lessonGroups[area] ?? []) {
     const ofArea = lessons.filter(lesson => lesson.area === area);
-    const placed = groups.length === 0
+    return groups.length === 0
         ? ofArea.map(lesson => ({ lesson, group: null }))
         : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
-    return placed.map(({ lesson, group }) => ({
+}
+/** The lesson after this one in its area's reading order, or null for the last. QUIZ-657. */
+function nextLessonOf(lessons, lesson, groups = groups_js_1.lessonGroups[lesson.area] ?? []) {
+    const ordered = readingOrder(lessons, lesson.area, groups).map(placed => placed.lesson);
+    const position = ordered.findIndex(candidate => candidate.id === lesson.id);
+    // A lesson no group lists is off the path, so it leads nowhere.
+    const next = position === -1 ? undefined : ordered[position + 1];
+    return next ? { id: next.id, title: next.title } : null;
+}
+/** The lessons of one area, as list rows in group order. Reuses the view's question count. */
+function lessonSummaries(lessons, area, citations, groups = groups_js_1.lessonGroups[area] ?? []) {
+    return readingOrder(lessons, area, groups).map(({ lesson, group }) => ({
         id: lesson.id,
         title: lesson.title,
         questionCount: buildLessonView(lesson, citations, []).questionCount,

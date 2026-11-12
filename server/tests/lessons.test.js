@@ -28,6 +28,20 @@ describe('GET /api/lessons/:id', () => {
         expect(JSON.parse(response.body).questions).toBe(undefined);
     });
 
+    // QUIZ-657. tool-selection is third of five in Agent Loops & Tools (groups.ts).
+    it('sends the next lesson in the reading order', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
+
+        expect(JSON.parse(response.body).nextLesson)
+            .toEqual({ id: 'tool-returns-and-server-claims', title: 'What a tool returns and what a server claims' });
+    });
+
+    it('sends a null next lesson for the last lesson of an area', async () => {
+        const response = await app.inject({ method: 'GET', url: '/api/lessons/what-makes-someone-good-at-prompting' });
+
+        expect(JSON.parse(response.body).nextLesson).toBe(null);
+    });
+
     it('answers 404 for a lesson that does not exist', async () => {
         const response = await app.inject({ method: 'GET', url: '/api/lessons/nope' });
 

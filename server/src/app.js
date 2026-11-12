@@ -29,7 +29,7 @@ const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
-const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex } = require('./domain/dist/lessons/lesson-view');
+const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex, nextLessonOf } = require('./domain/dist/lessons/lesson-view');
 const { bossQuestions, lessonBanks } = require('./domain/dist/lessons/boss-fight');
 const { folkloreFor } = require('./domain/dist/folklore');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
@@ -624,7 +624,9 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
     const bossFight = lesson.bossFight
         ? { questions: bossQuestions(lesson, citationsByStem, lessonBanks[lesson.area] ?? []) }
         : {};
-    reply.send({ ...buildLessonView(lesson, citationsByStem, roleTracks), ...bossFight });
+    // QUIZ-657. The lesson after this one in the reading order, or null.
+    const nextLesson = nextLessonOf(allLessons, lesson);
+    reply.send({ ...buildLessonView(lesson, citationsByStem, roleTracks), ...bossFight, nextLesson });
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);
