@@ -297,6 +297,15 @@ describe('RoleTrack', () => {
     expect(wrapper.find('.track-score').text()).toContain('1 of 3 branches complete');
   });
 
+  // QUIZ-666. A bare "/ 100" did not say what the number counts.
+  it('labels the score as progress on the role, in one paragraph', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('.track-score').element.tagName).toBe('P');
+    expect(wrapper.find('.track-score__of').text()).toBe('/ 100 progress on the role');
+  });
+
   // QUIZ-152. Complete is said in words, so it does not depend on the reader
   // separating one border colour from another.
   it('says a finished branch is complete, in words', async () => {

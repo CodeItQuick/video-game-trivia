@@ -9,13 +9,15 @@
 
       <!-- QUIZ-122. The coverage sits with the score on purpose: a high number
            over two branches of nine is not mastery of the role. -->
-      <div v-if="track?.rating" class="track-score">
+      <!-- QUIZ-666. A paragraph, so a screen reader reads the number and its
+           label as one statement. -->
+      <p v-if="track?.rating" class="track-score">
         <span class="track-score__number">{{ track.rating.score }}</span>
-        <span class="track-score__of">/ 100</span>
+        <span class="track-score__of">/ 100 progress on the role</span>
         <span class="track-score__coverage">
           {{ track.rating.complete }} of {{ track.rating.rateable }} branches complete
         </span>
-      </div>
+      </p>
     </header>
 
     <!-- QUIZ-132. Thirteen branches is thirteen sittings, which nobody plays
@@ -341,7 +343,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   display: flex;
   align-items: baseline;
   gap: 6px;
-  margin-top: 20px;
+  margin: 20px 0 0;
   flex-wrap: wrap;
   justify-content: center;
 }
