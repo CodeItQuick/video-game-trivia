@@ -131,7 +131,7 @@ export const askingModernModelToReason: Lesson = {
         apply: 'Prompting the model you have',
         close: 'Boss fight',
     },
-    idea: "Picture a prompt template that ends with the line \"Let's think step by step.\" Does that line still earn its tokens on the model that you use today? The rows in this lesson measured different generations, and their answers differ. The 2025 studies note that many recent models perform the reasoning whether or not it is requested. This lesson walks from 2023 models to the reasoning models of 2025.",
+    idea: "Picture a prompt template that ends with the line \"Let's think step by step.\" Does that line still earn its tokens on the model that you use today? The research in this lesson measured different generations, and their answers differ. The 2025 studies note that many recent models perform the reasoning whether or not it is requested. This lesson walks from 2023 models to the reasoning models of 2025.",
     show: {
         illustrative: false,
         alt: 'A flow: if the model already writes steps without being asked, asking for chain of thought stops helping, and on models with explicit built-in reasoning it adds time and tokens for marginal or no accuracy gain. If it does not, asking can still help, as it did for ChatGPT in 2023 on reasoning tasks other than arithmetic.',
@@ -154,7 +154,7 @@ export const askingModernModelToReason: Lesson = {
         'A 2023 study of ChatGPT found a limit. On instruction-tuned chat models, asking for chain of thought stops helping on tasks where the model already reasons by default. Zero-shot chain of thought gave no gain on arithmetic for ChatGPT, while it still helped other reasoning tasks. The boundary is whether the model already writes steps without being asked.',
         'Now jump to the reasoning models of 2025. For models with explicit built-in reasoning, asking for chain of thought produces marginal or no accuracy gain while it significantly increases time and tokens. Two independent studies found this, both on 2025-era reasoning models. A 2025 report also found the ChatGPT pattern on recent non-reasoning models that reason unprompted.',
         'What about a non-reasoning model? On non-reasoning models, a chain-of-thought request raises the average a little and also adds answer variability. So it sometimes breaks questions that the model would otherwise get right. The 2025 report measured this on several 2024 and 2025 non-reasoning models with repeated trials. It is a statement about variance, not about the mean.',
-        'Notice what the four rows have in common. Each one names the model generation that it measured. A result on one generation is a result on that generation, and that is why each result in this lesson carries its year.',
+        'Notice what the four findings have in common. Each one names the model generation that it measured. A result on one generation is a result on that generation, and that is why each result in this lesson carries its year.',
     ],
     truthCheck: [
         { statement: 'Zero-shot reasoning prompts helped six 2023 models, and GPT-4 gained most.', verdict: 'True' },
@@ -218,7 +218,7 @@ export const askingModernModelToReason: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do you do with the line at the end of the template? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Which branch of the flow your model sits on is something that you check, not something that the rows tell you.',
+    applyIntro: 'So what do you do with the line at the end of the template? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Which branch of the flow your model sits on is something that you check, not something that the research tells you.',
     apply: [
         { text: 'Leave out the chain-of-thought request for a model with explicit built-in reasoning, since on 2025-era reasoning models it added marginal or no accuracy and more time and tokens.', claimId: 'prompting-07', headline: 'Leave it out for a built-in reasoning model' },
         { text: 'Check whether your chat model already writes steps without being asked, since for ChatGPT in 2023 asking then stopped helping.', claimId: 'prompting-78', headline: 'Check whether your model already writes steps' },
