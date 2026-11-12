@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import AgileGameOver from './GameOver.vue';
-import AgileStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const agileQuizDefinition: QuizDefinition = {
   id: 'agile',
@@ -16,6 +16,16 @@ export const agileQuizDefinition: QuizDefinition = {
   answerCount: 4,
   // Six categories, each past ten questions since round 1 of E21. QUIZ-260.
   topicsPickable: true,
-  gameOverComponent: AgileGameOver,
-  statisticsComponent: AgileStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Agile & Team Practices Quiz',
+    ranks: [
+      { below: 2000, title: 'Sprint Team Member' },
+      { below: 2500, title: 'Scrum Master' },
+      { below: 3000, title: 'Senior Scrum Master' },
+      { below: 3500, title: 'Agile Coach' },
+      { below: 4000, title: 'Enterprise Agile Coach' },
+      { below: Infinity, title: '🏆 Agile Legend' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };

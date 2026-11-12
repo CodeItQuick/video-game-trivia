@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { StatisticsData } from '../statistics-types';
-import { getPerformanceFillClass, getPerformanceChipClass, difficultyLabel } from '../statistics-types';
+import type { StatisticsData } from '../quizzes/statistics-types';
+import { getPerformanceFillClass, getPerformanceChipClass, difficultyLabel } from '../quizzes/statistics-types';
 
 defineProps<{
   stats: StatisticsData;

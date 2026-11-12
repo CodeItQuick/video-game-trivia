@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import observabilityGameOver from './GameOver.vue';
-import observabilityStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const observabilityQuizDefinition: QuizDefinition = {
   id: 'observability',
@@ -16,6 +16,16 @@ export const observabilityQuizDefinition: QuizDefinition = {
   topicsPickable: true,
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: observabilityGameOver,
-  statisticsComponent: observabilityStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Observability Quiz',
+    ranks: [
+      { below: 2000, title: 'Log Reader' },
+      { below: 2500, title: 'On-Call Developer' },
+      { below: 3000, title: 'Service Owner' },
+      { below: 3500, title: 'Site Reliability Engineer' },
+      { below: 4000, title: 'Principal SRE' },
+      { below: Infinity, title: '🏆 Incident Whisperer' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };

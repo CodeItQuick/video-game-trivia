@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import vibeCodingGameOver from './GameOver.vue';
-import vibeCodingStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const vibeCodingQuizDefinition: QuizDefinition = {
   id: 'vibe-coding',
@@ -14,6 +14,16 @@ export const vibeCodingQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: vibeCodingGameOver,
-  statisticsComponent: vibeCodingStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Vibe Coding Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring Vibe Coder' },
+      { below: 2500, title: 'Junior Vibe Coder' },
+      { below: 3000, title: 'Mid-level Vibe Coder' },
+      { below: 3500, title: 'Senior Vibe Coder' },
+      { below: 4000, title: 'Staff Vibe Coder' },
+      { below: Infinity, title: '🏆 Vibe Architect' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };

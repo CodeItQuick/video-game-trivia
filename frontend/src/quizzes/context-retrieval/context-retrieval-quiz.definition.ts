@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import contextRetrievalGameOver from './GameOver.vue';
-import contextRetrievalStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const contextRetrievalQuizDefinition: QuizDefinition = {
   id: 'context-retrieval',
@@ -13,7 +13,17 @@ export const contextRetrievalQuizDefinition: QuizDefinition = {
   questionerType: 'context-retrieval',
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: contextRetrievalGameOver,
-  statisticsComponent: contextRetrievalStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Context & Retrieval Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring Retrieval Engineer' },
+      { below: 2500, title: 'Junior Retrieval Engineer' },
+      { below: 3000, title: 'Mid-level Retrieval Engineer' },
+      { below: 3500, title: 'Senior Retrieval Engineer' },
+      { below: 4000, title: 'Staff Retrieval Engineer' },
+      { below: Infinity, title: '🏆 Context Architect' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
   topicsPickable: true,
 };

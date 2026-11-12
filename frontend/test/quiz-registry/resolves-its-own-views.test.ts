@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { Component } from 'vue';
 import { quizDefinitionFor, quizRegistry, type QuizDefinition } from '../../src/quiz-registry/quiz-registry';
+import TieredStatistics from '../../src/components/TieredStatistics.vue';
 
 // Each quiz folder holds one definition beside its own GameOver.vue and
 // Statistics.vue. The folder is found by the definition's id, because the id
@@ -32,15 +33,35 @@ describe('every quiz resolves its own views', () => {
   });
 
   for (const quiz of quizRegistry) {
+    // QUIZ-717: a folder with no Statistics.vue of its own uses the shared panel.
+    const ownStatistics = views[`${folderOf[quiz.id]}/Statistics.vue`];
+    const statistics = ownStatistics === undefined
+      ? { name: 'the shared statistics panel', component: TieredStatistics }
+      : { name: 'its own statistics panel', component: ownStatistics };
+
     it(`finds ${quiz.id} by its own questionerType, not the fallback`, () => {
       expect(quizDefinitionFor(quiz.questionerType).id).toBe(quiz.id);
     });
 
-    it(`gives ${quiz.id} both result views, so neither renders the wrong one`, () => {
-      expect(quiz.gameOverComponent).toBe(views[`${folderOf[quiz.id]}/GameOver.vue`]);
-      expect(quiz.statisticsComponent).toBe(views[`${folderOf[quiz.id]}/Statistics.vue`]);
+    // QUIZ-718: a folder with no GameOver.vue builds its screen from data in
+    // its definition, which the uniqueness test below covers.
+    const ownGameOver = views[`${folderOf[quiz.id]}/GameOver.vue`];
+    if (ownGameOver !== undefined) {
+      it(`gives ${quiz.id} its own results screen`, () => {
+        expect(quiz.gameOverComponent).toBe(ownGameOver);
+      });
+    }
+
+    it(`gives ${quiz.id} ${statistics.name}`, () => {
+      expect(quiz.statisticsComponent).toBe(statistics.component);
     });
   }
+
+  it('gives no two quizzes the same results screen', () => {
+    const screens = quizRegistry.map(quiz => quiz.gameOverComponent);
+
+    expect(new Set(screens).size).toBe(quizRegistry.length);
+  });
 
   it('falls back to the developer quiz only for a type nothing claims', () => {
     // The fallback itself is correct behaviour and stays. What must not happen

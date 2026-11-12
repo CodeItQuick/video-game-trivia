@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import FrontendGameOver from './GameOver.vue';
-import FrontendStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const frontendQuizDefinition: QuizDefinition = {
   id: 'frontend',
@@ -14,6 +14,16 @@ export const frontendQuizDefinition: QuizDefinition = {
   questionerType: 'frontend',
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: FrontendGameOver,
-  statisticsComponent: FrontendStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Frontend Specialisation Quiz',
+    ranks: [
+      { below: 2000, title: 'HTML Tinkerer' },
+      { below: 2500, title: 'UI Developer' },
+      { below: 3000, title: 'Frontend Developer' },
+      { below: 3500, title: 'Senior Frontend Engineer' },
+      { below: 4000, title: 'Lead Frontend Engineer' },
+      { below: Infinity, title: '🏆 Frontend Legend' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };

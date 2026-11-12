@@ -1,15 +1,15 @@
 import type { Component } from 'vue';
 
-import AgileGameOver from '../../src/quizzes/agile/GameOver.vue';
-import CodeQualityGameOver from '../../src/quizzes/code-quality/GameOver.vue';
+import { agileQuizDefinition } from '../../src/quizzes/agile/agile-quiz.definition';
+import { codeQualityQuizDefinition } from '../../src/quizzes/code-quality/code-quality-quiz.definition';
 import DeveloperGameOver from '../../src/quizzes/developer/GameOver.vue';
-import DevopsGameOver from '../../src/quizzes/devops/GameOver.vue';
+import { devopsQuizDefinition } from '../../src/quizzes/devops/devops-quiz.definition';
 import FolkloreGameOver from '../../src/quizzes/folklore/GameOver.vue';
 import GradeTheClaimGameOver from '../../src/quizzes/grade-the-claim/GameOver.vue';
-import FrontendGameOver from '../../src/quizzes/frontend-specialisation/GameOver.vue';
-import SecurityGameOver from '../../src/quizzes/security/GameOver.vue';
-import SoftwareTestingGameOver from '../../src/quizzes/software-testing/GameOver.vue';
-import SystemDesignGameOver from '../../src/quizzes/system-design/GameOver.vue';
+import { frontendQuizDefinition } from '../../src/quizzes/frontend-specialisation/frontend-quiz.definition';
+import { securityQuizDefinition } from '../../src/quizzes/security/security-quiz.definition';
+import { softwareTestingQuizDefinition } from '../../src/quizzes/software-testing/software-testing-quiz.definition';
+import { systemDesignQuizDefinition } from '../../src/quizzes/system-design/system-design-quiz.definition';
 
 import LeadershipGameOver from '../../src/quizzes/leadership/GameOver.vue';
 import MbtiGameOver from '../../src/quizzes/mbti/GameOver.vue';
@@ -38,7 +38,7 @@ export const LOWEST_MMR = 0;
 export const rankedGameOvers: RankedGameOver[] = [
   {
     id: 'agile',
-    component: AgileGameOver,
+    component: agileQuizDefinition.gameOverComponent,
     intro: 'You completed the Agile & Team Practices Quiz by answering 10 questions!',
     bands: [
       { below: 2000, rank: 'Sprint Team Member' },
@@ -51,7 +51,7 @@ export const rankedGameOvers: RankedGameOver[] = [
   },
   {
     id: 'code-quality',
-    component: CodeQualityGameOver,
+    component: codeQualityQuizDefinition.gameOverComponent,
     intro: 'You completed the Code Quality & Clean Code Quiz by answering 10 questions!',
     bands: [
       { below: 2000, rank: 'Code Reviewer' },
@@ -79,7 +79,7 @@ export const rankedGameOvers: RankedGameOver[] = [
   },
   {
     id: 'devops',
-    component: DevopsGameOver,
+    component: devopsQuizDefinition.gameOverComponent,
     intro: 'You completed the DevOps & Cloud Quiz by answering 10 questions!',
     bands: [
       { below: 2000, rank: 'On-Call Rookie' },
@@ -104,7 +104,7 @@ export const rankedGameOvers: RankedGameOver[] = [
   },
   {
     id: 'frontend-specialisation',
-    component: FrontendGameOver,
+    component: frontendQuizDefinition.gameOverComponent,
     intro: 'You completed the Frontend Specialisation Quiz by answering 10 questions!',
     bands: [
       { below: 2000, rank: 'HTML Tinkerer' },
@@ -129,7 +129,7 @@ export const rankedGameOvers: RankedGameOver[] = [
   },
   {
     id: 'security',
-    component: SecurityGameOver,
+    component: securityQuizDefinition.gameOverComponent,
     intro: 'You completed the Security Awareness Quiz by answering 10 questions!',
     bands: [
       { below: 2000, rank: 'Script Kiddie' },
@@ -142,7 +142,7 @@ export const rankedGameOvers: RankedGameOver[] = [
   },
   {
     id: 'software-testing',
-    component: SoftwareTestingGameOver,
+    component: softwareTestingQuizDefinition.gameOverComponent,
     intro: 'You completed the Software Testing Practices Quiz by answering 10 questions!',
     bands: [
       { below: 2000, rank: 'Junior Tester' },
@@ -154,7 +154,7 @@ export const rankedGameOvers: RankedGameOver[] = [
   },
   {
     id: 'system-design',
-    component: SystemDesignGameOver,
+    component: systemDesignQuizDefinition.gameOverComponent,
     intro: 'You completed the System Design Quiz by answering 10 questions!',
     bands: [
       { below: 2000, rank: 'Systems Novice' },

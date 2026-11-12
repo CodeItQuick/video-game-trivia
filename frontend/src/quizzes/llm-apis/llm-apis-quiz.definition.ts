@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import lLMApisGameOver from './GameOver.vue';
-import lLMApisStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const lLMApisQuizDefinition: QuizDefinition = {
   id: 'llm-apis',
@@ -14,6 +14,16 @@ export const lLMApisQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: lLMApisGameOver,
-  statisticsComponent: lLMApisStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Building on LLM APIs Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring LLM Integrator' },
+      { below: 2500, title: 'Junior LLM Integrator' },
+      { below: 3000, title: 'Mid-level LLM Integrator' },
+      { below: 3500, title: 'Senior LLM Integrator' },
+      { below: 4000, title: 'Staff LLM Integrator' },
+      { below: Infinity, title: '🏆 Platform Builder' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };

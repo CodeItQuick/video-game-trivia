@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import concurrencyGameOver from './GameOver.vue';
-import concurrencyStatistics from './Statistics.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
+import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const concurrencyQuizDefinition: QuizDefinition = {
   id: 'concurrency',
@@ -13,6 +13,16 @@ export const concurrencyQuizDefinition: QuizDefinition = {
   questionerType: 'concurrency',
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: concurrencyGameOver,
-  statisticsComponent: concurrencyStatistics,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Concurrency Quiz',
+    ranks: [
+      { below: 2000, title: 'Single Threaded' },
+      { below: 2500, title: 'Application Developer' },
+      { below: 3000, title: 'Concurrent Developer' },
+      { below: 3500, title: 'Systems Engineer' },
+      { below: 4000, title: 'Principal Systems Engineer' },
+      { below: Infinity, title: '🏆 Race Condition Seer' },
+    ],
+  }),
+  statisticsComponent: TieredStatistics,
 };
