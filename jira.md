@@ -26965,7 +26965,7 @@ link stays. The groups and their order do not change, because
 
 ## E46 — Lesson Progress
 
-**E46 is complete, 2026-11-12.** A lesson card says "Started" or "✓ Completed", the track card counts completed lessons, the next-lesson link passes over completed lessons, and a guest's progress follows them onto an account. Migration 010 is written but not applied: run `npm run migrate -- 010` in `server/` before the next deploy, then `npm run check:schema`.
+**E46 is complete, 2026-11-12.** A lesson card says "Started" or "✓ Completed", the track card counts completed lessons, the next-lesson link passes over completed lessons, and a guest's progress follows them onto an account. Migration 010 is applied to the database in `server/.env`, and the store SQL was checked there. A deploy to any other database needs `npm run migrate -- 010` first.
 
 Filed on 2026-11-12. The user asked for a clear view of which lessons a player
 completed and which the player did not open yet. Today the app records nothing
@@ -27033,7 +27033,7 @@ the player's own list, so a forged flag harms nobody.
 
 ### QUIZ-659 · Keep lesson progress in Postgres
 **Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
-**Shipped:** `75a9616c`. `server/migrations/010_lesson_progress.sql`, `PostgresLessonProgress`, and a `lesson_progress` entry in `schema-check.js`. `createLessonProgress` warns that progress is in memory when `DATABASE_URL` is not set. **The migration is not applied to any database.** Run `npm run migrate -- 010` in `server/` before the next deploy. The restart and keep-the-first-stamp criteria were checked only through `COALESCE` in the SQL, not against a live database.
+**Shipped:** `75a9616c`. `server/migrations/010_lesson_progress.sql`, `PostgresLessonProgress`, and a `lesson_progress` entry in `schema-check.js`. `createLessonProgress` warns that progress is in memory when `DATABASE_URL` is not set. On 2026-11-12, before the migration, `npm run check:schema` named the four `lesson_progress` columns and `010_lesson_progress.sql` and exited 1. With approval, `npm run migrate -- 010` applied it to the database in `server/.env`, and `check:schema` then passed. A script ran the real store through the Neon driver with `e46-verify-` player ids: a new store instance read back a completion and a start, and a second completion kept both first stamps. The script deleted its rows.
 **Discovered by:** the user, on 2026-11-12, with QUIZ-658. Progress in memory
 is lost at every deploy, so a player's completions would vanish without an
 error.
@@ -27093,7 +27093,7 @@ words.
 
 ### QUIZ-661 · Move a guest's lesson progress onto the account at sign-in
 **Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
-**Shipped:** `c35e1e25`. `reassign` on both stores, called from `/api/claim`. In Postgres one `INSERT ... SELECT ... ON CONFLICT` keeps the earlier of each stamp with `LEAST`, then deletes the guest rows. The in-memory merge is tested. The Postgres merge was not run against a live database. Server 357/357.
+**Shipped:** `c35e1e25`. `reassign` on both stores, called from `/api/claim`. In Postgres one `INSERT ... SELECT ... ON CONFLICT` keeps the earlier of each stamp with `LEAST`, then deletes the guest rows. The in-memory merge is tested. On 2026-11-12 the same script ran the Postgres merge against the database in `server/.env`: the account kept the guest's earlier stamps on a lesson both held, gained the guest's other lessons, and the guest had no rows left. `forget` then removed the account rows. Server 357/357.
 **Discovered by:** the user, on 2026-11-12. A guest reads lessons, then signs
 in, and the account must not start with an empty lesson list. `/api/claim`
 already moves the other four stores.
