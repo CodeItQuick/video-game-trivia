@@ -119,7 +119,7 @@ describe('LessonList', () => {
     const wrapper = await mountList();
 
     expect(wrapper.findAll('.lesson-group').map(group => [group.find('.lesson-group-title').text(), group.findAll('.lesson-list-title').map(title => title.text())]))
-      .toEqual([['Chain of Thought', ['How an agent chooses a tool']], ['Personas & Tone', ['Another lesson']]]);
+      .toEqual([['Chain of thought', ['How an agent chooses a tool']], ['Personas & tone', ['Another lesson']]]);
   });
 
   it('scrolls to the group the address names after the hash', async () => {
@@ -133,7 +133,7 @@ describe('LessonList', () => {
 
     await mountList();
 
-    expect(scrollIntoView.mock.contexts.map(heading => (heading as Element).textContent)).toEqual(['Personas & Tone']);
+    expect(scrollIntoView.mock.contexts.map(heading => (heading as Element).textContent)).toEqual(['Personas & tone']);
   });
 
   // QUIZ-658. In words on the card, and on no other card.

@@ -69,7 +69,8 @@ const scrollToLinkedGroup = async () => {
   }
   if (!wanted) return;
   await nextTick();
-  const heading = [...(root.value?.querySelectorAll('.lesson-group-title') ?? [])].find(h => h.textContent?.trim() === wanted);
+  // The data attribute holds the bank category as sent, because the heading shows it in sentence case. QUIZ-689.
+  const heading = [...(root.value?.querySelectorAll<HTMLElement>('.lesson-group-title') ?? [])].find(h => h.dataset.group === wanted);
   heading?.scrollIntoView?.();
 };
 
@@ -105,6 +106,10 @@ const nextUp = computed(() => listing.value?.lessons.find(lesson => lesson.statu
 const anyRead = computed(() => listing.value?.lessons.some(lesson => Boolean(lesson.status)) ?? false);
 const completedCount = computed(() => listing.value?.lessons.filter(lesson => lesson.status === 'completed').length ?? 0);
 // QUIZ-687. The count is of the quiz questions that cite the lesson's claims, not the length of the lesson.
+// QUIZ-689. A group title is a bank category in title case, which the quiz tags
+// and the results-screen link also use, so only the heading changes case.
+// ponytail: lowers every later letter; an acronym in a category would need a list.
+const sentenceCase = (title: string) => title.charAt(0) + title.slice(1).toLowerCase();
 const questionLabel = (count: number) => (count === 1 ? 'Backs 1 quiz question' : `Backs ${count} quiz questions`);
 const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId}` : '/');
 </script>
@@ -144,7 +149,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
         <!-- QUIZ-685. A flex gap does not collapse, so the groups sit 32 px apart, twice the gap between cards. -->
         <div class="lesson-groups flex flex-col gap-8 mt-6">
         <div v-for="section in sections" :key="section.title ?? ''" class="lesson-group">
-          <h2 v-if="section.title" class="lesson-group-title font-heading text-(length:--type-lg) leading-snug font-bold mb-3 scroll-mt-24">{{ section.title }}</h2>
+          <h2 v-if="section.title" :data-group="section.title" class="lesson-group-title font-heading text-(length:--type-lg) leading-snug font-bold mb-3 scroll-mt-24">{{ sentenceCase(section.title) }}</h2>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- QUIZ-679. A card of its own: 16 px sides, so the text column is 311 px at 375 px.
                  The title link stretches over the card, so a click anywhere opens the lesson. -->
