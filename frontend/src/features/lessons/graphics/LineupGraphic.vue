@@ -73,9 +73,9 @@ const place = (bin: number) => {
         :class="{ 'hidden sm:block': !inBin(binIndex).length }"
       >
         <p class="text-sm font-semibold mb-1 sm:hidden">{{ bin }}</p>
-        <div v-for="card in inBin(binIndex)" :key="card.label" class="lineup-placed text-sm mb-2 border-l-4 pl-2" :class="card.bin === binIndex ? 'border-sage' : 'border-rose'">
+        <div v-for="card in inBin(binIndex)" :key="card.label" class="lineup-placed text-sm mb-2 border-l-4 pl-2" :class="card.bin === binIndex ? 'border-correct' : 'border-incorrect'">
           <p class="font-semibold">{{ card.label }}</p>
-          <p v-if="card.bin !== binIndex" class="lineup-belongs text-rose">Belongs in: {{ graphic.bins[card.bin] }}</p>
+          <p v-if="card.bin !== binIndex" class="lineup-belongs text-incorrect">Belongs in: {{ graphic.bins[card.bin] }}</p>
           <p class="lineup-result">{{ card.result }}</p>
         </div>
       </section>
