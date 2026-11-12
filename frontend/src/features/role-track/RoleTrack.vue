@@ -139,7 +139,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
 import TopicPicker from '../../components/TopicPicker.vue';
@@ -218,6 +218,7 @@ const load = async () => {
     );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     track.value = await response.json();
+    document.title = `${track.value!.label} · ${SITE_TITLE}`;
   } catch {
     error.value = 'Failed to load the track.';
   } finally {
@@ -226,6 +227,15 @@ const load = async () => {
 };
 
 onMounted(load);
+
+/**
+ * QUIZ-671. The title in `index.html`. A track names itself in the tab, so two
+ * open tracks differ there, and every other screen gets the plain title back.
+ */
+const SITE_TITLE = 'Developer Quizzes';
+onUnmounted(() => {
+  document.title = SITE_TITLE;
+});
 
 const labelFor = (id: string): string =>
   track.value?.branches.find(branch => branch.id === id)?.label ?? id;

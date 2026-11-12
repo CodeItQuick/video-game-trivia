@@ -307,6 +307,23 @@ describe('RoleTrack', () => {
     expect(wrapper.find('.track-score__of').text()).toBe('/ 100 progress on the role');
   });
 
+  // QUIZ-671. Two open tracks looked the same in the tab bar.
+  it('names the track in the browser tab', async () => {
+    mockFetchJson(TRACK);
+    await mountTrack();
+
+    expect(document.title).toBe('Backend Developer · Developer Quizzes');
+  });
+
+  it('gives the plain title back when the track closes', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    wrapper.unmount();
+
+    expect(document.title).toBe('Developer Quizzes');
+  });
+
   // QUIZ-152. Complete is said in words, so it does not depend on the reader
   // separating one border colour from another.
   it('says a finished branch is complete, in words', async () => {
