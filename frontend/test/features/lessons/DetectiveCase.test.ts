@@ -17,6 +17,13 @@ const DETECTIVE: Detective = {
 };
 
 describe('DetectiveCase', () => {
+  // QUIZ-684. jsdom has no layout, so the test pins the class that stops the stretch.
+  it('keeps each clue at its own height in the grid', () => {
+    const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
+
+    expect(wrapper.find('.detective-clues').classes()).toContain('items-start');
+  });
+
   // QUIZ-704.
   it('announces the verdict from one live region', async () => {
     const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });

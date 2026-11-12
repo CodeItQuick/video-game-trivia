@@ -36,7 +36,7 @@ const suspectClass = (suspect: number) => {
     <p class="detective-brief mb-4">{{ detective.case }}</p>
 
     <p class="text-sm font-semibold uppercase tracking-wide mb-2">Clues</p>
-    <div class="grid gap-2 sm:grid-cols-2 mb-4">
+    <div class="detective-clues grid gap-2 sm:grid-cols-2 items-start mb-4">
       <button
         v-for="(clue, index) in detective.clues"
         :key="clue.label"

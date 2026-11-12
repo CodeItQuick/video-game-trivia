@@ -15,6 +15,13 @@ const mountBadges = (badges: { claimId: string; label: string }[]) =>
   mount(EvidenceBadges, { props: { badges, claims: CLAIMS } });
 
 describe('EvidenceBadges', () => {
+  // QUIZ-684. jsdom has no layout, so the test pins the class that stops the stretch.
+  it('keeps each badge at its own height in the grid', () => {
+    const wrapper = mount(EvidenceBadges, { props: { badges: [], claims: [] } });
+
+    expect(wrapper.find('.evidence-badges').classes()).toContain('items-start');
+  });
+
   it('shows the grade, the label and the first source of each badge', () => {
     const wrapper = mountBadges([{ claimId: 'p-1', label: 'Paraphrase gap' }]);
 
