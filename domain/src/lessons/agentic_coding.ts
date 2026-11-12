@@ -2201,7 +2201,7 @@ export const whoCatchesMisalignment: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we do with the catch that lands on us? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them hands the catch back to the agent, because no row shows an agent that resolves most misalignment itself.',
+    applyIntro: 'So what do we do with the catch that lands on us? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them hands the catch back to the agent, because no finding shows an agent that resolves most misalignment itself.',
     apply: [
         { text: 'Expect to resolve most visible misalignment with a coding agent yourself, through explicit correction.', claimId: 'agentic_coding-48', headline: 'Expect to resolve misalignment yourself' },
         { text: 'Expect to push back on agent output often, and do not assume that all agent-produced code reaches your commits.', claimId: 'agentic_coding-97', headline: 'Expect to push back often' },
