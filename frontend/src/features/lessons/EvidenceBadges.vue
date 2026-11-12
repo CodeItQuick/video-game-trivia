@@ -30,7 +30,7 @@ const rows = computed(() => props.badges.flatMap(badge => {
           </span>
         </summary>
         <p class="badge-boundary text-sm px-3 pb-3">
-          {{ row.claim.boundary || 'The studies set no limit on this grade.' }}
+          {{ row.claim.boundary || 'No limit is recorded for this grade.' }}
         </p>
       </details>
     </li>

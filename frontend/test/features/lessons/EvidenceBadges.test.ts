@@ -36,7 +36,7 @@ describe('EvidenceBadges', () => {
 
     expect(wrapper.findAll('details .badge-boundary').map(boundary => boundary.text())).toEqual([
       'Measured on ChatGPT and six open models.',
-      'The studies set no limit on this grade.',
+      'No limit is recorded for this grade.',
     ]);
     expect(wrapper.findAll('.evidence-badge')[1]!.findAll('.badge-source')).toHaveLength(0);
   });
