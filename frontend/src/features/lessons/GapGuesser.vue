@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { GapGuesser } from './lesson-types';
 
 const props = defineProps<{ guesser: GapGuesser }>();
@@ -9,6 +9,12 @@ const emit = defineEmits<{ finished: [done: boolean] }>();
 // 100 inside the answer, and 0 a quarter of the slider range away, so a small range scores as hard as a large one.
 // On a range of 0 to 100 that is 4 points for each unit. QUIZ-604.
 const ZERO_SCORE_SHARE_OF_RANGE = 0.25;
+
+const slider = useTemplateRef<HTMLInputElement>('slider');
+const nextButton = useTemplateRef<HTMLButtonElement>('nextButton');
+const finalResult = useTemplateRef<HTMLElement>('finalResult');
+// QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
+const focus = (target: () => HTMLElement | null | undefined) => void nextTick(() => target()?.focus());
 
 const roundIndex = ref(0);
 const round = computed(() => props.guesser.rounds[roundIndex.value]!);
@@ -32,16 +38,19 @@ const lastRound = computed(() => roundIndex.value === props.guesser.rounds.lengt
 const lock = () => {
   locked.value = true;
   total.value += score.value;
+  focus(() => nextButton.value);
 };
 
 const next = () => {
   if (lastRound.value) {
     finished.value = true;
+    focus(() => finalResult.value);
     return;
   }
   roundIndex.value++;
   guess.value = Math.round((round.value.min + round.value.max) / 2);
   locked.value = false;
+  focus(() => slider.value);
 };
 </script>
 
@@ -59,6 +68,7 @@ const next = () => {
       <label class="block mb-3">
         <span class="gap-guess text-3xl font-bold text-primary">{{ guess }}{{ round.unit }}</span>
         <input
+          ref="slider"
           v-model.number="guess"
           type="range"
           class="gap-slider block w-full mt-2 accent-sage"
@@ -82,13 +92,13 @@ const next = () => {
           Answer: {{ answer }}{{ round.unit }}. You scored {{ score }}.
         </p>
         <p class="gap-reveal text-sm mb-3">{{ round.reveal }}</p>
-        <button type="button" class="gap-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
+        <button ref="nextButton" type="button" class="gap-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
           {{ lastRound ? 'See your total' : 'Next round' }}
         </button>
       </div>
     </template>
 
-    <p v-else class="gap-final font-semibold">
+    <p v-else ref="finalResult" class="gap-final font-semibold" tabindex="-1">
       You scored {{ total }} of {{ guesser.rounds.length * 100 }}.
     </p>
   </section>

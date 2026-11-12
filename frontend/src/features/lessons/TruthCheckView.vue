@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { TruthCheck, Verdict } from './lesson-types';
 
 // Every statement shows at once, unlike the stepped game and deck. A pick
@@ -16,13 +16,18 @@ const STAMP: Record<Verdict, string> = {
 };
 const RULE: Record<Verdict, string> = { True: 'border-sage', False: 'border-rose', Partly: 'border-amber' };
 
+const list = useTemplateRef<HTMLElement>('list');
+
 const picks = ref<(Verdict | null)[]>(props.checks.map(() => null));
 const right = computed(() => picks.value.filter((pick, index) => pick === props.checks[index]!.verdict).length);
 const judged = computed(() => picks.value.filter(pick => pick !== null).length);
 watch(judged, count => emit('finished', count === props.checks.length), { immediate: true });
 
 const pick = (index: number, verdict: Verdict) => {
-  if (picks.value[index] === null) picks.value[index] = verdict;
+  if (picks.value[index] !== null) return;
+  picks.value[index] = verdict;
+  // QUIZ-701. The verdict buttons go, so the focus moves to the result that replaces them.
+  void nextTick(() => list.value?.children[index]?.querySelector<HTMLElement>('.truth-result')?.focus());
 };
 
 const dotClass = (index: number) => {
@@ -42,7 +47,7 @@ const dotClass = (index: number) => {
       <span v-if="judged" class="truth-tally text-sm ml-auto">{{ right }} of {{ judged }} right</span>
     </div>
 
-    <ol class="space-y-4">
+    <ol ref="list" class="space-y-4">
       <li v-for="(check, index) in checks" :key="check.statement" class="truth-item border-l-4 pl-4" :class="picks[index] ? RULE[check.verdict] : 'border-border'">
         <div class="flex items-start gap-3">
           <p class="truth-statement font-heading text-lg flex-1">“{{ check.statement }}”</p>
@@ -64,7 +69,7 @@ const dotClass = (index: number) => {
           </button>
         </div>
         <template v-else>
-          <p class="truth-result text-sm mt-1" role="status">
+          <p class="truth-result text-sm mt-1" role="status" tabindex="-1">
             {{ picks[index] === check.verdict ? 'You called it.' : `You said ${picks[index]}.` }}
           </p>
           <p class="truth-paragraph mt-2">{{ paragraphs[index] }}</p>

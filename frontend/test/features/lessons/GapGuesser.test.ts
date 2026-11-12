@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import GapGuesser from '../../../src/features/lessons/GapGuesser.vue';
 import type { GapGuesser as Guesser } from '../../../src/features/lessons/lesson-types';
 
@@ -63,6 +63,25 @@ describe('GapGuesser', () => {
     await wrapper.find('.gap-next').trigger('click');
 
     expect(wrapper.emitted('finished')).toEqual([[false], [true]]);
+  });
+
+  // QUIZ-701.
+  it('moves the focus to the next control, then to the slider, then to the total', async () => {
+    const wrapper = mount(GapGuesser, { props: { guesser: GUESSER }, attachTo: document.body });
+    const focused = () => document.activeElement?.className.split(' ')[0];
+
+    await guessAndLock(wrapper, 45);
+    await flushPromises();
+    expect(focused()).toBe('gap-next');
+    await wrapper.find('.gap-next').trigger('click');
+    await flushPromises();
+    expect(focused()).toBe('gap-slider');
+    await guessAndLock(wrapper, 45);
+    await wrapper.find('.gap-next').trigger('click');
+    await flushPromises();
+
+    expect(focused()).toBe('gap-final');
+    wrapper.unmount();
   });
 
   it('steps the slider as finely as a decimal answer, and rounds the score', async () => {

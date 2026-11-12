@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { Game } from './lesson-types';
 
 const props = defineProps<{ game: Game }>();
@@ -12,6 +12,12 @@ const score = ref(0);
 const finished = ref(false);
 watch(finished, done => emit('finished', done), { immediate: true });
 
+const optionButtons = useTemplateRef<HTMLButtonElement[]>('optionButtons');
+const nextButton = useTemplateRef<HTMLButtonElement>('nextButton');
+const finalResult = useTemplateRef<HTMLElement>('finalResult');
+// QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
+const focus = (target: () => HTMLElement | null | undefined) => void nextTick(() => target()?.focus());
+
 const round = computed(() => props.game.rounds[roundIndex.value]!);
 const winner = computed(() => (round.value.options[0].value > round.value.options[1].value ? 0 : 1));
 const gap = computed(() => Math.abs(round.value.options[0].value - round.value.options[1].value));
@@ -21,15 +27,18 @@ const pick = (option: number) => {
   if (picked.value !== null) return;
   picked.value = option;
   if (option === winner.value) score.value++;
+  focus(() => nextButton.value);
 };
 
 const next = () => {
   if (lastRound.value) {
     finished.value = true;
+    focus(() => finalResult.value);
     return;
   }
   roundIndex.value++;
   picked.value = null;
+  focus(() => optionButtons.value?.[0]);
 };
 
 const optionClass = (option: number) => {
@@ -53,6 +62,7 @@ const optionClass = (option: number) => {
       <p class="font-semibold mb-3">{{ game.question }}</p>
       <button
         v-for="(option, index) in round.options"
+        ref="optionButtons"
         :key="option.text"
         type="button"
         class="game-option block w-full text-left px-3 py-2 mb-2 rounded border"
@@ -66,13 +76,13 @@ const optionClass = (option: number) => {
       <p v-if="picked !== null" class="game-result mb-3" role="status">
         {{ picked === winner ? 'Correct.' : 'Not this time.' }} Gap: {{ gap }} points.
       </p>
-      <button v-if="picked !== null" type="button" class="game-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
+      <button v-if="picked !== null" ref="nextButton" type="button" class="game-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
         {{ lastRound ? 'See the finding' : 'Next round' }}
       </button>
     </template>
 
     <template v-else>
-      <p class="game-final font-semibold mb-2">You scored {{ score }} of {{ game.rounds.length }}.</p>
+      <p ref="finalResult" class="game-final font-semibold mb-2" tabindex="-1">You scored {{ score }} of {{ game.rounds.length }}.</p>
       <p class="game-finding">{{ game.finding }}</p>
     </template>
 

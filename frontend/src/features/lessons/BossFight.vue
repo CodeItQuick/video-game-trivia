@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { BossQuestion } from './lesson-types';
 
 // The bank questions of the lesson's claims, one at a time. A right answer
@@ -9,6 +9,10 @@ const props = defineProps<{ questions: BossQuestion[] }>();
 const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const HEARTS = 3;
+
+const fight = useTemplateRef<HTMLElement>('fight');
+// QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
+const focus = (selector: string) => void nextTick(() => fight.value?.querySelector<HTMLElement>(selector)?.focus());
 
 const index = ref(0);
 const picked = ref<number | null>(null);
@@ -28,11 +32,13 @@ const pick = (option: number) => {
   picked.value = option;
   if (option === question.value.answer) hits.value++;
   else hearts.value--;
+  focus('.boss-next, .boss-lost .boss-retry');
 };
 
 const next = () => {
   index.value++;
   picked.value = null;
+  focus('.boss-option, .boss-won');
 };
 
 const retry = () => {
@@ -40,6 +46,7 @@ const retry = () => {
   picked.value = null;
   hits.value = 0;
   hearts.value = HEARTS;
+  focus('.boss-option');
 };
 
 const optionClass = (option: number) => {
@@ -50,7 +57,7 @@ const optionClass = (option: number) => {
 </script>
 
 <template>
-  <div class="boss-fight rounded border-2 border-text-primary p-4">
+  <div ref="fight" class="boss-fight rounded border-2 border-text-primary p-4">
     <div class="flex items-center gap-3 mb-4">
       <span class="boss-hearts text-rose text-lg tracking-widest" :aria-label="`${hearts} of ${HEARTS} hearts`">
         <span v-for="heart in HEARTS" :key="heart" :class="{ 'opacity-25': heart > hearts }">♥</span>
@@ -91,7 +98,7 @@ const optionClass = (option: number) => {
       </template>
     </template>
 
-    <div v-else-if="won" class="boss-won" role="status">
+    <div v-else-if="won" class="boss-won" role="status" tabindex="-1">
       <p class="font-semibold text-lg">{{ bossLeft === 0 ? 'Boss defeated.' : 'You survived.' }}</p>
       <p>
         You landed {{ hits }} of {{ questions.length }} hits with {{ hearts }} {{ hearts === 1 ? 'heart' : 'hearts' }} left.

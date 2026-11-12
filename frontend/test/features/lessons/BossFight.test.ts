@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import BossFight from '../../../src/features/lessons/BossFight.vue';
 import type { BossQuestion } from '../../../src/features/lessons/lesson-types';
 
@@ -93,6 +93,27 @@ describe('BossFight', () => {
     await wrapper.find('.boss-retry').trigger('click');
 
     expect(wrapper.emitted('finished')).toEqual([[false], [true], [false]]);
+  });
+
+  // QUIZ-701.
+  it('moves the focus to the next control after each action', async () => {
+    const wrapper = mount(BossFight, { props: { questions: [question(1), question(2)] }, attachTo: document.body });
+    const focused = () => document.activeElement?.className.split(' ')[0];
+
+    await answer(wrapper, 0);
+    await flushPromises();
+    expect(focused()).toBe('boss-next');
+    await wrapper.find('.boss-next').trigger('click');
+    await flushPromises();
+    expect(focused()).toBe('boss-option');
+    await answerAndGoOn(wrapper, 1);
+    await flushPromises();
+    expect(focused()).toBe('boss-won');
+    await wrapper.find('.boss-retry').trigger('click');
+    await flushPromises();
+
+    expect(focused()).toBe('boss-option');
+    wrapper.unmount();
   });
 
   it('ends the fight at zero hearts, and starts it again on retry', async () => {

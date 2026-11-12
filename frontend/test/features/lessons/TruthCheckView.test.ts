@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import TruthCheckView from '../../../src/features/lessons/TruthCheckView.vue';
 import type { TruthCheck } from '../../../src/features/lessons/lesson-types';
 
@@ -22,6 +22,17 @@ describe('TruthCheckView', () => {
     await choose(wrapper, 1, 'True');
 
     expect(wrapper.emitted('finished')).toEqual([[false], [false], [true]]);
+  });
+
+  // QUIZ-701.
+  it('moves the focus to the result that replaces the verdict buttons', async () => {
+    const wrapper = mount(TruthCheckView, { props: { checks: CHECKS, paragraphs: PARAGRAPHS }, attachTo: document.body });
+
+    await choose(wrapper, 1, 'True');
+    await flushPromises();
+
+    expect(document.activeElement).toBe(wrapper.findAll('.truth-item')[1]!.find('.truth-result').element);
+    wrapper.unmount();
   });
 
   it('shows every statement at once, with no paragraph and no stamp', () => {

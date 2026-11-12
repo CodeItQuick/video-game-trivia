@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import ShipItGame from '../../../src/features/lessons/ShipItGame.vue';
 import type { ShipIt } from '../../../src/features/lessons/lesson-types';
 
@@ -40,6 +40,21 @@ describe('ShipItGame', () => {
     await optionNamed(wrapper, 'Run a few wordings.').trigger('click');
 
     expect(wrapper.emitted('finished')).toEqual([[false], [true]]);
+  });
+
+  // QUIZ-701.
+  it('moves the focus to the feedback of a wrong pick, then to the result', async () => {
+    const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT }, attachTo: document.body });
+    const focused = () => document.activeElement?.className.split(' ')[0];
+
+    await optionNamed(wrapper, 'Ship it now.').trigger('click');
+    await flushPromises();
+    expect(focused()).toBe('ship-it-feedback');
+    await optionNamed(wrapper, 'Run a few wordings.').trigger('click');
+    await flushPromises();
+
+    expect(focused()).toBe('ship-it-result');
+    wrapper.unmount();
   });
 
   it('ships on the option with no claim and says that no study tested it', async () => {

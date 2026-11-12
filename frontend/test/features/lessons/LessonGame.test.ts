@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import LessonGame from '../../../src/features/lessons/LessonGame.vue';
 import type { Game } from '../../../src/features/lessons/lesson-types';
 
@@ -67,6 +67,25 @@ describe('LessonGame', () => {
     await wrapper.find('.game-next').trigger('click');
 
     expect(wrapper.emitted('finished')).toEqual([[false], [true]]);
+  });
+
+  // QUIZ-701.
+  it('moves the focus to the next control, then to the final score', async () => {
+    const wrapper = mount(LessonGame, { props: { game: GAME }, attachTo: document.body });
+    const focused = () => document.activeElement?.className.split(' ')[0];
+
+    await options(wrapper)[1]!.trigger('click');
+    await flushPromises();
+    expect(focused()).toBe('game-next');
+    await wrapper.find('.game-next').trigger('click');
+    await flushPromises();
+    expect(focused()).toBe('game-option');
+    await options(wrapper)[0]!.trigger('click');
+    await wrapper.find('.game-next').trigger('click');
+    await flushPromises();
+
+    expect(focused()).toBe('game-final');
+    wrapper.unmount();
   });
 
   it('labels illustrative values, and only those', () => {

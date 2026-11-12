@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { ShipIt, ShipItOption } from './lesson-types';
 
 const props = defineProps<{ shipIt: ShipIt }>();
@@ -8,6 +8,8 @@ const emit = defineEmits<{ finished: [done: boolean] }>();
 
 // Sorted, so the answer does not sit in one fixed place. QUIZ-606.
 const options = computed(() => [...props.shipIt.options].sort((a, b) => a.text.localeCompare(b.text)));
+const list = useTemplateRef<HTMLElement>('list');
+const result = useTemplateRef<HTMLElement>('result');
 const ruledOut = ref<string[]>([]);
 const shipped = ref(false);
 watch(shipped, done => emit('finished', done), { immediate: true });
@@ -18,6 +20,9 @@ const pick = (option: ShipItOption) => {
   if (shipped.value || ruledOut.value.includes(option.text)) return;
   if (isAnswer(option)) shipped.value = true;
   else ruledOut.value.push(option.text);
+  // QUIZ-701. A picked option is disabled and loses the focus, so the focus moves to what the pick revealed.
+  const item = options.value.indexOf(option);
+  void nextTick(() => (shipped.value ? result.value : list.value?.children[item]?.querySelector<HTMLElement>('.ship-it-feedback'))?.focus());
 };
 
 const showsFeedback = (option: ShipItOption) =>
@@ -29,7 +34,7 @@ const showsFeedback = (option: ShipItOption) =>
     <h2 class="text-xl font-semibold mb-2">{{ shipIt.heading }}</h2>
     <p class="ship-it-scenario mb-4">{{ shipIt.scenario }}</p>
 
-    <ul class="space-y-2">
+    <ul ref="list" class="space-y-2">
       <li v-for="option in options" :key="option.text">
         <button
           type="button"
@@ -44,11 +49,11 @@ const showsFeedback = (option: ShipItOption) =>
         >
           {{ option.text }}
         </button>
-        <p v-if="showsFeedback(option)" class="ship-it-feedback text-sm mt-1 pl-4">{{ option.feedback }}</p>
+        <p v-if="showsFeedback(option)" class="ship-it-feedback text-sm mt-1 pl-4" tabindex="-1">{{ option.feedback }}</p>
       </li>
     </ul>
 
-    <div v-if="shipped" class="ship-it-result mt-4" role="status">
+    <div v-if="shipped" ref="result" class="ship-it-result mt-4" role="status" tabindex="-1">
       <p class="font-semibold">Shipped, after {{ ruledOut.length }} wrong {{ ruledOut.length === 1 ? 'call' : 'calls' }}.</p>
       <p class="text-sm italic">Our conclusion from the findings above. No study tested it directly.</p>
     </div>
