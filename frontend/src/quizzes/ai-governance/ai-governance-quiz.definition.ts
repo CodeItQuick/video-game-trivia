@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import aIGovernanceGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const aIGovernanceQuizDefinition: QuizDefinition = {
@@ -14,6 +14,16 @@ export const aIGovernanceQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: aIGovernanceGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Responsible AI Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring AI Steward' },
+      { below: 2500, title: 'Junior AI Steward' },
+      { below: 3000, title: 'Mid-level AI Steward' },
+      { below: 3500, title: 'Senior AI Steward' },
+      { below: 4000, title: 'Staff AI Steward' },
+      { below: Infinity, title: '🏆 Responsible AI Lead' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };

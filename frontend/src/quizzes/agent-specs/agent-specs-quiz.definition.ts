@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import agentSpecsGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const agentSpecsQuizDefinition: QuizDefinition = {
@@ -14,6 +14,16 @@ export const agentSpecsQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: agentSpecsGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Agent Specs & Planning Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring Agent Planner' },
+      { below: 2500, title: 'Junior Agent Planner' },
+      { below: 3000, title: 'Mid-level Agent Planner' },
+      { below: 3500, title: 'Senior Agent Planner' },
+      { below: 4000, title: 'Staff Agent Planner' },
+      { below: Infinity, title: '🏆 Agent Program Lead' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };

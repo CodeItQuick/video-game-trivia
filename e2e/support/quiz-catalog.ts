@@ -46,8 +46,14 @@ const numericField = (source: string, name: string): number | undefined => {
 const decodeEntities = (text: string): string =>
     text.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'");
 
-/** The static "You completed the ..." line, as rendered. */
-function gameOverSentenceOf(dir: string): string | undefined {
+/**
+ * The static "You completed the ..." line, as rendered. QUIZ-718: a quiz on the
+ * shared results screen names itself in its definition, and the screen adds the rest.
+ */
+function gameOverSentenceOf(dir: string, definition: string): string | undefined {
+    const quizName = field(definition, 'quizName');
+    if (quizName) return `You completed the ${quizName} by answering 10 questions!`;
+
     const path = join(QUIZZES_DIR, dir, 'GameOver.vue');
     const found = readFileSync(path, 'utf8').match(/>(You completed[^<]*)</);
     return found ? decodeEntities(found[1]).trim() : undefined;
@@ -69,7 +75,7 @@ export function loadQuizzes(): Quiz[] {
         const questionerType = field(source, 'questionerType');
         const totalQuestions = numericField(source, 'totalQuestions');
         const answerCount = numericField(source, 'answerCount');
-        const gameOverSentence = gameOverSentenceOf(dir.name);
+        const gameOverSentence = gameOverSentenceOf(dir.name, source);
 
         if (!id || !label || !questionerType || !totalQuestions || !answerCount || !gameOverSentence) {
             throw new Error(

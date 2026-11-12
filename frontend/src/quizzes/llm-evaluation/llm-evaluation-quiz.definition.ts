@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import lLMEvaluationGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const lLMEvaluationQuizDefinition: QuizDefinition = {
@@ -14,6 +14,16 @@ export const lLMEvaluationQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: lLMEvaluationGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Evaluating LLM Output Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring Eval Engineer' },
+      { below: 2500, title: 'Junior Eval Engineer' },
+      { below: 3000, title: 'Mid-level Eval Engineer' },
+      { below: 3500, title: 'Senior Eval Engineer' },
+      { below: 4000, title: 'Staff Eval Engineer' },
+      { below: Infinity, title: '🏆 Eval Architect' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };

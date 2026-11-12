@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import lLMFundamentalsGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const lLMFundamentalsQuizDefinition: QuizDefinition = {
@@ -14,6 +14,16 @@ export const lLMFundamentalsQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: lLMFundamentalsGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'How LLMs Work Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring LLM Practitioner' },
+      { below: 2500, title: 'Junior LLM Practitioner' },
+      { below: 3000, title: 'Mid-level LLM Practitioner' },
+      { below: 3500, title: 'Senior LLM Practitioner' },
+      { below: 4000, title: 'Staff LLM Practitioner' },
+      { below: Infinity, title: '🏆 Model Whisperer' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };

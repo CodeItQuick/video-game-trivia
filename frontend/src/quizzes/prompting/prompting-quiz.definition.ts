@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import promptingGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const promptingQuizDefinition: QuizDefinition = {
@@ -14,6 +14,16 @@ export const promptingQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: promptingGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Prompting Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring Prompt Writer' },
+      { below: 2500, title: 'Junior Prompt Writer' },
+      { below: 3000, title: 'Mid-level Prompt Writer' },
+      { below: 3500, title: 'Senior Prompt Writer' },
+      { below: 4000, title: 'Staff Prompt Writer' },
+      { below: Infinity, title: '🏆 Prompt Craftsperson' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };

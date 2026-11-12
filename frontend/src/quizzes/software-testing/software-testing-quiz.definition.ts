@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import SoftwareTestingGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import SoftwareTestingStatistics from './Statistics.vue';
 
 export const softwareTestingQuizDefinition: QuizDefinition = {
@@ -16,6 +16,15 @@ export const softwareTestingQuizDefinition: QuizDefinition = {
   answerCount: 4,
   // QUIZ-159. The first bank grouped into six categories.
   topicsPickable: true,
-  gameOverComponent: SoftwareTestingGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Software Testing Practices Quiz',
+    ranks: [
+      { below: 2000, title: 'Junior Tester' },
+      { below: 2500, title: 'QA Engineer' },
+      { below: 3000, title: 'Senior Test Engineer' },
+      { below: 4000, title: 'Staff Test Engineer' },
+      { below: Infinity, title: '🏆 Testing Legend' },
+    ],
+  }),
   statisticsComponent: SoftwareTestingStatistics,
 };

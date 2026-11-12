@@ -61,7 +61,7 @@ of extending `TieredQuestioner`, re-exports its banks through an
 
 ```
 frontend/src/quizzes/<topic>/<topic>-quiz.definition.ts
-frontend/src/quizzes/<topic>/GameOver.vue
+frontend/src/quizzes/<topic>/GameOver.vue               only if not tiered; see The views
 frontend/src/quizzes/<topic>/Statistics.vue             only if not tiered; see The views
 frontend/src/quiz-registry/quiz-registry.ts             import + array entry
 frontend/test/features/game-over/Statistics.test.ts     questionerType union
@@ -97,7 +97,7 @@ share a category vocabulary needs the same file.
 
 ```ts
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import TopicGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const topicQuizDefinition: QuizDefinition = {
@@ -113,7 +113,13 @@ export const topicQuizDefinition: QuizDefinition = {
   autoAdvance: false,
   answerCount: 4,
   estimatedMinutes: 3,         // optional; overrides the derived estimate
-  gameOverComponent: TopicGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Topic Quiz',    // "You completed the Topic Quiz by answering 10 questions!"
+    ranks: [                   // a rank shows while the final MMR is under `below`
+      { below: 2000, title: 'Topic Beginner' },
+      { below: Infinity, title: '🏆 Topic Legend' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };
 ```
@@ -129,9 +135,10 @@ by.
 
 Both are presentational and receive results as props. A tiered quiz uses the
 shared `frontend/src/components/TieredStatistics.vue` and writes no
-`Statistics.vue` (QUIZ-717). Only a quiz whose panel differs, such as
-`leadership/`, `mbti/` or `work-style/`, keeps its own. Copy `GameOver.vue` from
-the nearest existing quiz.
+`Statistics.vue` (QUIZ-717). It also builds its results screen with
+`rankedGameOver` and writes no `GameOver.vue` (QUIZ-718). Only a quiz whose
+screen or panel differs, such as `leadership/`, `mbti/` or `work-style/`, keeps
+its own file.
 
 Import every stat type from `frontend/src/quizzes/statistics-types.ts`. It owns
 `TagPerformance`, `DifficultyStats`, `CategoryPerformance`, `StatisticsData` and

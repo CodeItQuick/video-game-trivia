@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import aIWorkflowGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const aIWorkflowQuizDefinition: QuizDefinition = {
@@ -14,6 +14,16 @@ export const aIWorkflowQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: aIWorkflowGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'AI-Assisted Workflow Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring AI Pair Programmer' },
+      { below: 2500, title: 'Junior AI Pair Programmer' },
+      { below: 3000, title: 'Mid-level AI Pair Programmer' },
+      { below: 3500, title: 'Senior AI Pair Programmer' },
+      { below: 4000, title: 'Staff AI Pair Programmer' },
+      { below: Infinity, title: '🏆 Workflow Architect' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };

@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import aICodeReviewGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const aICodeReviewQuizDefinition: QuizDefinition = {
@@ -14,6 +14,16 @@ export const aICodeReviewQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: aICodeReviewGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Reviewing AI-Generated Code Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring AI Code Reviewer' },
+      { below: 2500, title: 'Junior AI Code Reviewer' },
+      { below: 3000, title: 'Mid-level AI Code Reviewer' },
+      { below: 3500, title: 'Senior AI Code Reviewer' },
+      { below: 4000, title: 'Staff AI Code Reviewer' },
+      { below: Infinity, title: '🏆 Gatekeeper' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };

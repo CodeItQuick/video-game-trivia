@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import agenticCodingGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const agenticCodingQuizDefinition: QuizDefinition = {
@@ -14,6 +14,16 @@ export const agenticCodingQuizDefinition: QuizDefinition = {
   answerStyle: 'multiple-choice',
   answerCount: 4,
   topicsPickable: true,
-  gameOverComponent: agenticCodingGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Agents & Tool Use Quiz',
+    ranks: [
+      { below: 2000, title: 'Aspiring Agent Builder' },
+      { below: 2500, title: 'Junior Agent Builder' },
+      { below: 3000, title: 'Mid-level Agent Builder' },
+      { below: 3500, title: 'Senior Agent Builder' },
+      { below: 4000, title: 'Staff Agent Builder' },
+      { below: Infinity, title: '🏆 Agent Architect' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };

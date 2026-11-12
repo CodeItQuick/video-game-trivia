@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import SystemDesignGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const systemDesignQuizDefinition: QuizDefinition = {
@@ -17,6 +17,16 @@ export const systemDesignQuizDefinition: QuizDefinition = {
   topicsPickable: true,
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: SystemDesignGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'System Design Quiz',
+    ranks: [
+      { below: 2000, title: 'Systems Novice' },
+      { below: 2500, title: 'Solutions Architect' },
+      { below: 3000, title: 'Principal Architect' },
+      { below: 3500, title: 'Staff Architect' },
+      { below: 4000, title: 'Distinguished Architect' },
+      { below: Infinity, title: '🏆 Systems Legend' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };

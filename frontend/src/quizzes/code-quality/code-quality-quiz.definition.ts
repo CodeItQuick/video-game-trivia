@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import CodeQualityGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const codeQualityQuizDefinition: QuizDefinition = {
@@ -17,6 +17,15 @@ export const codeQualityQuizDefinition: QuizDefinition = {
   topicsPickable: true,
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: CodeQualityGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Code Quality & Clean Code Quiz',
+    ranks: [
+      { below: 2000, title: 'Code Reviewer' },
+      { below: 2500, title: 'Clean Coder' },
+      { below: 3000, title: 'Software Craftsperson' },
+      { below: 4000, title: 'Principal Engineer' },
+      { below: Infinity, title: '🏆 Clean Code Legend' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
 };

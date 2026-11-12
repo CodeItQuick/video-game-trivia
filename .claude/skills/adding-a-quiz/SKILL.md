@@ -107,6 +107,9 @@ files through to the built `server/src/domain/dist/` output.
 **Done:** QUIZ-717 drew the 25 identical statistics panels from
 `frontend/src/components/TieredStatistics.vue`. A new tiered quiz points its
 `statisticsComponent` at that file and writes no `Statistics.vue` of its own.
+QUIZ-718 did the same for the results screen: a tiered quiz sets
+`gameOverComponent: rankedGameOver({ quizName, ranks })` from
+`frontend/src/components/ranked-game-over.ts` and writes no `GameOver.vue`.
 
 ## Invariants
 

@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import SecurityGameOver from './GameOver.vue';
+import { rankedGameOver } from '../../components/ranked-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 export const securityQuizDefinition: QuizDefinition = {
@@ -14,7 +14,17 @@ export const securityQuizDefinition: QuizDefinition = {
   questionerType: 'security',
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: SecurityGameOver,
+  gameOverComponent: rankedGameOver({
+    quizName: 'Security Awareness Quiz',
+    ranks: [
+      { below: 2000, title: 'Script Kiddie' },
+      { below: 2500, title: 'Security Analyst' },
+      { below: 3000, title: 'Penetration Tester' },
+      { below: 3500, title: 'Security Engineer' },
+      { below: 4000, title: 'Red Team Lead' },
+      { below: Infinity, title: '🏆 CISO Legend' },
+    ],
+  }),
   statisticsComponent: TieredStatistics,
   topicsPickable: true,
 };
