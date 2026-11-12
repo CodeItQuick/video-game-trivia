@@ -318,12 +318,6 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   padding-bottom: 64px;
 }
 
-/* The AppButton ring on the error banner's Try again and Dismiss buttons. */
-.error-dismiss:focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 2px;
-}
-
 /* ── Header ── */
 .track-header {
   display: flex;

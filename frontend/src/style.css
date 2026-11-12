@@ -107,6 +107,12 @@ body {
   background-color: var(--color-error-action-hover);
 }
 
+/* The AppButton ring, on every error banner's Try again and Dismiss buttons. */
+.error-dismiss:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
 /* Motion is opt-in. The lobby spinner runs infinite, which is the case that
    actually hurts, so the guard is global rather than per component. Anything
    that needs to survive the freeze must carry a static cue of its own. */
