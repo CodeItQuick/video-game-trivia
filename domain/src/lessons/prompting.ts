@@ -1151,7 +1151,7 @@ export const whatSensitivityDoesToScore: Lesson = {
         apply: 'Reading a score with care',
         close: 'Boss fight',
     },
-    idea: 'Suppose that a leaderboard puts one model above another, and you pick the winner. That score came from one prompt, written one way and scored one way. What happens to the ranking if someone rewords the prompt and keeps its meaning? This lesson looks at what prompt sensitivity does to a score, and at how the scoring method can understate or overstate that sensitivity. The rows run from a 2023 evaluation of 20 models to nine 2026 models from five families.',
+    idea: 'Suppose that a leaderboard puts one model above another, and you pick the winner. That score came from one prompt, written one way and scored one way. What happens to the ranking if someone rewords the prompt and keeps its meaning? This lesson looks at what prompt sensitivity does to a score, and at how the scoring method can understate or overstate that sensitivity. The research runs from a 2023 evaluation of 20 models to nine 2026 models from five families.',
     show: {
         illustrative: false,
         alt: 'On open models in 2024, template changes moved a model most on multiple choice, and paraphrasing moved it most on open-ended generation. Across nine 2026 models, exact match understated measured prompt sensitivity on multiple choice, and token-F1 overstated it on open-ended tasks.',
@@ -1165,7 +1165,7 @@ export const whatSensitivityDoesToScore: Lesson = {
         },
     },
     why: [
-        'Start with the score itself. In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model: different instruction templates led to very different absolute and relative performance. The ledger grades this strong, on three sources that include 6.5 million instances across 20 models and 39 tasks in 2023. A 2025 method-of-moments evaluation also found substantial sensitivity in GPT-4o and Claude 3.7 Sonnet.',
+        'Start with the score itself. In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model: different instruction templates led to very different absolute and relative performance. Our review grades this strong, on three sources that include 6.5 million instances across 20 models and 39 tasks in 2023. A 2025 method-of-moments evaluation also found substantial sensitivity in GPT-4o and Claude 3.7 Sonnet.',
         'How far can a ranking move? In a 2026 study on GPT-5, Claude Opus 4.5, Llama 3.1, Llama 3.3 and Qwen3, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. In that study, they also accounted for up to half of the performance variance of a given model, and degradation reached 12 percent. The study ran one evaluation pipeline across those open-weight and commercial models.',
         'Which kind of change moves a model most? In the 2024 sensitivity index study on open models, the answer depended on the task. Template changes moved the model most on multiple choice. Paraphrasing moved it most on open-ended generation.',
         'Now look at the scoring. Across nine 2026 models from five families and 43,200 prompt-response-judge triples, heuristic scoring distorted measured prompt sensitivity in a direction set by the task format. In that work, token-F1 overstated the sensitivity on open-ended tasks, and exact match understated it on multiple choice. Task format predicted the direction more strongly than model family or scale.',
@@ -1248,7 +1248,7 @@ export const whatSensitivityDoesToScore: Lesson = {
         culprit: 3,
         solution: 'The answers left the requested format. The model and the data did not change, the failed answers were right, and exact-match scoring silently failed on them.',
     },
-    applyIntro: 'So what do you do with a score that came from one prompt? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So what do you do with a score that came from one prompt? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         {
             text: 'Do not expect a single-prompt benchmark score to be a reliable measure of a model, since different instruction templates led to very different absolute and relative performance in work from 2023 to 2026.',
