@@ -75,6 +75,43 @@ describe('InMemoryLessonProgress', () => {
     });
 });
 
+/** QUIZ-661. A guest's lessons follow them onto the account at sign-in. */
+describe('reassigning lesson progress', () => {
+    it('moves the completed and started lessons of the guest onto the account', async () => {
+        const store = new InMemoryLessonProgress();
+        await store.markCompleted('guid-1', 'tool-selection');
+        await store.markStarted('guid-1', 'why-agents-fail');
+
+        await store.reassign('guid-1', 'auth0|account-1');
+
+        expect(await store.statusesFor('auth0|account-1', ['tool-selection', 'why-agents-fail']))
+            .toEqual({ 'tool-selection': 'completed', 'why-agents-fail': 'started' });
+    });
+
+    it('leaves no lesson behind on the guest', async () => {
+        const store = new InMemoryLessonProgress();
+        await store.markCompleted('guid-1', 'tool-selection');
+
+        await store.reassign('guid-1', 'auth0|account-1');
+
+        expect(await store.statusesFor('guid-1', ['tool-selection'])).toEqual({ 'tool-selection': null });
+    });
+
+    it('keeps a lesson completed when the account had only started it', async () => {
+        const store = new InMemoryLessonProgress();
+        await store.markStarted('auth0|account-1', 'tool-selection');
+        await store.markCompleted('guid-1', 'tool-selection');
+
+        await store.reassign('guid-1', 'auth0|account-1');
+
+        expect(await store.statusesFor('auth0|account-1', ['tool-selection'])).toEqual({ 'tool-selection': 'completed' });
+    });
+
+    it('does not fail in Postgres when the database cannot be reached', async () => {
+        await expect(progressWithoutADatabase().reassign('guid-1', 'auth0|account-1')).resolves.toBe(undefined);
+    });
+});
+
 /** QUIZ-659. The durable store, against a database that is never there. */
 describe('PostgresLessonProgress', () => {
     it('keeps the lesson working when the start write fails', async () => {

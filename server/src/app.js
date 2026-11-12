@@ -430,6 +430,8 @@ fastify.post('/api/claim', async function (request, reply) {
         // account with everything else they earned anonymously.
         progress.reassign(browser, account),
         results.reassign(browser, account),
+        // QUIZ-661. The lessons a guest read follow them onto the account.
+        lessonProgress.reassign(browser, account),
     ]);
 
     reply.send({ claimed: true });

@@ -45,6 +45,20 @@ class InMemoryLessonProgress {
             }
         }
     }
+
+    /**
+     * Moves a browser's lessons onto an account. QUIZ-661. Memory holds no
+     * stamps, so a lesson both have read is simply read.
+     */
+    async reassign(fromPlayerId, toPlayerId) {
+        for (const set of [this.#started, this.#completed]) {
+            for (const key of [...set]) {
+                if (!key.startsWith(`${fromPlayerId} `)) continue;
+                set.add(this.#key(toPlayerId, key.slice(fromPlayerId.length + 1)));
+                set.delete(key);
+            }
+        }
+    }
 }
 
 /**
@@ -117,6 +131,28 @@ class PostgresLessonProgress {
             await this.#sql`DELETE FROM lesson_progress WHERE player_id = ${playerId}`;
         } catch (error) {
             this.#logger.error(`[lessons] forget failed: ${error.message}`);
+        }
+    }
+
+    /**
+     * Moves a browser's lessons onto an account. QUIZ-661. Where both hold a
+     * row, the account keeps the earlier of each stamp: LEAST ignores a null,
+     * so a lesson only one of them completed stays completed.
+     */
+    async reassign(fromPlayerId, toPlayerId) {
+        await this.#fallback.reassign(fromPlayerId, toPlayerId);
+        try {
+            await this.#sql`
+                INSERT INTO lesson_progress (player_id, lesson_id, started_at, completed_at)
+                SELECT ${toPlayerId}, lesson_id, started_at, completed_at
+                FROM lesson_progress WHERE player_id = ${fromPlayerId}
+                ON CONFLICT (player_id, lesson_id) DO UPDATE
+                    SET started_at = LEAST(lesson_progress.started_at, EXCLUDED.started_at),
+                        completed_at = LEAST(lesson_progress.completed_at, EXCLUDED.completed_at)
+            `;
+            await this.#sql`DELETE FROM lesson_progress WHERE player_id = ${fromPlayerId}`;
+        } catch (error) {
+            this.#logger.error(`[lessons] reassign failed: ${error.message}`);
         }
     }
 }
