@@ -27381,9 +27381,13 @@ leaves the step before the last round and never sees the finding. The
 `GapGuesser.vue:82` and `BossFight.vue:85`.
 
 **Acceptance Criteria:**
-- In every state of every game, exactly one filled button shows
-- While a game is not finished, the filled button continues the game
+- In every state of every game, one filled button shows at most
+- While a game is not finished, a filled button continues the game
 - The page "Next →" is the filled button only after the game shows its finding
+
+The first two criteria changed on 2026-11-12, after the interface review of
+wave 1. Before the learner picks, a game shows only outlined options and an
+outlined page "Next →". A filled option button is the wrong fix.
 
 ---
 
@@ -28117,7 +28121,14 @@ Other screens move when somebody changes them.
 **Acceptance Criteria:**
 - `AppButton` renders each variant with the states in the design document
 - Each variant shows a focus ring that measures 3:1 against its background
-- The track page and the lesson pages use `AppButton` for every button
+- The track page and the step navigation of the lesson pages use `AppButton`
+  for every button
+- The error banner buttons keep the `.error-dismiss` class, and the answer
+  buttons inside the lesson games are out of scope
+
+The third criterion changed on 2026-11-12, after the interface review of wave
+1. The games session owned the game components in wave 1. QUIZ-707 and
+QUIZ-712 change the game buttons in wave 2.
 - The existing tests for those pages pass without a change to what they
   assert
 
