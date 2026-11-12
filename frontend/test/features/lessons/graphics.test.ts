@@ -99,6 +99,11 @@ describe('barChartConfig', () => {
     expect(options.indexAxis).toBe('y');
   });
 
+  it('draws the bars at their final length on the first frame', () => {
+    const { options } = barChartConfig(BARS, COLORS);
+    expect(options.animation).toBe(false);
+  });
+
   it('wraps a long label into lines of at most 15 characters', () => {
     expect(wrapLabel('Inherited SWE-Bench Pro tests')).toEqual(['Inherited', 'SWE-Bench Pro', 'tests']);
   });

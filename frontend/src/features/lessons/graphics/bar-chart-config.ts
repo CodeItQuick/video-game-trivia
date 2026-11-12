@@ -26,6 +26,8 @@ export function barChartConfig(graphic: Extract<Graphic, { kind: 'bars' }>, colo
       indexAxis: 'y' as const,
       responsive: true,
       maintainAspectRatio: false,
+      // QUIZ-710. Chart.js grows the bars from zero in JavaScript, past the reduced-motion guard in style.css.
+      animation: false as const,
       scales: {
         x: { min: 0, ticks: { color: colors.text }, title: { display: true, text: graphic.unit, color: colors.text } },
         y: { ticks: { color: colors.text, autoSkip: false } },
