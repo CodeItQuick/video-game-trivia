@@ -9,7 +9,7 @@ const props = defineProps<{
   area: string;
 }>();
 
-type Summary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null; status: 'completed' | null };
+type Summary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null; status: 'completed' | 'started' | null };
 type Listing = { lessons: Summary[]; branchId: string | null; trackId: string | null };
 
 const listing = ref<Listing | null>(null);
@@ -101,8 +101,9 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
                     <span aria-hidden="true"> · </span>
                     <span class="lesson-list-minutes">{{ lesson.minutes }} min read</span>
                   </p>
-                  <!-- QUIZ-658. Said in words, so the colour is not the message. -->
+                  <!-- QUIZ-658, QUIZ-660. Said in words, so the colour is not the message. -->
                   <p v-if="lesson.status === 'completed'" class="lesson-status lesson-status--completed text-sm font-semibold mt-2 text-sage-hover">✓ Completed</p>
+                  <p v-else-if="lesson.status === 'started'" class="lesson-status lesson-status--started text-sm mt-2">Started</p>
                 </template>
               </SimpleCard>
             </li>

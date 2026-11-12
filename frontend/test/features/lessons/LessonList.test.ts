@@ -118,6 +118,15 @@ describe('LessonList', () => {
     expect(wrapper.find('.lesson-status').text()).toBe('✓ Completed');
   });
 
+  // QUIZ-660.
+  it('says Started on a lesson opened and not finished', async () => {
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'started' }] });
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('.lesson-status').text()).toBe('Started');
+  });
+
   it('names the player when it asks for the list', async () => {
     localStorage.setItem('quiz.playerId', 'reader-guid');
     mockFetchJson(LISTING);

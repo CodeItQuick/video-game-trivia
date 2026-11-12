@@ -1,37 +1,48 @@
 const { neon } = require('@neondatabase/serverless');
 
 /**
- * Which lessons a player has completed. QUIZ-658.
+ * Which lessons a player has started and completed. QUIZ-658, QUIZ-660.
  *
  * Keyed like every other store here: by the browser GUID, or by the Auth0
  * subject once there is an account. It holds no wording of a lesson, only its
  * id, so a reworded lesson keeps its readers.
  *
- * Completion is never cleared. The lesson is reading, not a test, so a player
- * who reached the last step page has read it whatever the boss fight said.
+ * A lesson is started when the player opens any step page, and completed when
+ * they reach the last one. Neither is ever cleared. The lesson is reading, not
+ * a test, so a player who reached the last step page has read it whatever the
+ * boss fight said.
  */
 class InMemoryLessonProgress {
+    #started = new Set();
     #completed = new Set();
 
     #key(playerId, lessonId) {
         return `${playerId} ${lessonId}`;
     }
 
+    async markStarted(playerId, lessonId) {
+        this.#started.add(this.#key(playerId, lessonId));
+    }
+
     async markCompleted(playerId, lessonId) {
+        this.#started.add(this.#key(playerId, lessonId));
         this.#completed.add(this.#key(playerId, lessonId));
     }
 
-    /** 'completed' or null for each lesson id, in one read. */
+    /** 'completed', 'started' or null for each lesson id, in one read. Completed wins. */
     async statusesFor(playerId, lessonIds) {
-        return Object.fromEntries(lessonIds.map(id => [
-            id,
-            this.#completed.has(this.#key(playerId, id)) ? 'completed' : null,
-        ]));
+        return Object.fromEntries(lessonIds.map(id => {
+            const key = this.#key(playerId, id);
+            if (this.#completed.has(key)) return [id, 'completed'];
+            return [id, this.#started.has(key) ? 'started' : null];
+        }));
     }
 
     async forget(playerId) {
-        for (const key of [...this.#completed]) {
-            if (key.startsWith(`${playerId} `)) this.#completed.delete(key);
+        for (const set of [this.#started, this.#completed]) {
+            for (const key of [...set]) {
+                if (key.startsWith(`${playerId} `)) set.delete(key);
+            }
         }
     }
 }
@@ -51,15 +62,31 @@ class PostgresLessonProgress {
         this.#logger = logger ?? console;
     }
 
-    /** Sets the completion stamp once. A later call never moves it. */
+    /** Sets the start stamp once. A later visit never moves it. QUIZ-660. */
+    async markStarted(playerId, lessonId) {
+        await this.#fallback.markStarted(playerId, lessonId);
+        try {
+            await this.#sql`
+                INSERT INTO lesson_progress (player_id, lesson_id, started_at)
+                VALUES (${playerId}, ${lessonId}, now())
+                ON CONFLICT (player_id, lesson_id) DO UPDATE
+                    SET started_at = COALESCE(lesson_progress.started_at, now())
+            `;
+        } catch (error) {
+            this.#logger.error(`[lessons] start write fell back to memory: ${error.message}`);
+        }
+    }
+
+    /** Sets the completion stamp once, and the start stamp if it is missing. */
     async markCompleted(playerId, lessonId) {
         await this.#fallback.markCompleted(playerId, lessonId);
         try {
             await this.#sql`
-                INSERT INTO lesson_progress (player_id, lesson_id, completed_at)
-                VALUES (${playerId}, ${lessonId}, now())
+                INSERT INTO lesson_progress (player_id, lesson_id, started_at, completed_at)
+                VALUES (${playerId}, ${lessonId}, now(), now())
                 ON CONFLICT (player_id, lesson_id) DO UPDATE
-                    SET completed_at = COALESCE(lesson_progress.completed_at, now())
+                    SET started_at = COALESCE(lesson_progress.started_at, now()),
+                        completed_at = COALESCE(lesson_progress.completed_at, now())
             `;
         } catch (error) {
             this.#logger.error(`[lessons] completion write fell back to memory: ${error.message}`);
@@ -71,10 +98,13 @@ class PostgresLessonProgress {
         if (lessonIds.length === 0) return {};
         try {
             const rows = await this.#sql`
-                SELECT lesson_id FROM lesson_progress
-                WHERE player_id = ${playerId} AND lesson_id = ANY(${lessonIds}) AND completed_at IS NOT NULL
+                SELECT lesson_id, completed_at FROM lesson_progress
+                WHERE player_id = ${playerId} AND lesson_id = ANY(${lessonIds})
             `;
-            return { ...none, ...Object.fromEntries(rows.map(row => [row.lesson_id, 'completed'])) };
+            return {
+                ...none,
+                ...Object.fromEntries(rows.map(row => [row.lesson_id, row.completed_at === null ? 'started' : 'completed'])),
+            };
         } catch (error) {
             this.#logger.error(`[lessons] read answered nothing: ${error.message}`);
             return none;

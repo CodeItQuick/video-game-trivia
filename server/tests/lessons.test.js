@@ -108,10 +108,22 @@ describe('lesson progress', () => {
         expect(await statusOf('tool-selection', 'reader-1')).toBe('completed');
     });
 
-    it('marks nothing for a step page that is not the last', async () => {
+    // QUIZ-660.
+    it('shows a lesson as started when a step page before the last loads', async () => {
         await complete('tool-selection', 'reader-2', false);
 
-        expect(await statusOf('tool-selection', 'reader-2')).toBe(null);
+        expect(await statusOf('tool-selection', 'reader-2')).toBe('started');
+    });
+
+    it('shows a started lesson that is then completed as completed', async () => {
+        await complete('tool-selection', 'reader-6', false);
+        await complete('tool-selection', 'reader-6');
+
+        expect(await statusOf('tool-selection', 'reader-6')).toBe('completed');
+    });
+
+    it('shows an unopened lesson as neither', async () => {
+        expect(await statusOf('tool-selection', 'reader-7')).toBe(null);
     });
 
     it('keeps the completions of one player off the list of another', async () => {

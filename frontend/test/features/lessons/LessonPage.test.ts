@@ -241,12 +241,13 @@ describe('LessonPage', () => {
       .toEqual([[`${HOST}/api/lessons/tool-selection/progress`, 'POST', '{"completed":true}']]);
   });
 
-  it('records nothing on a step page before the last', async () => {
+  // QUIZ-660.
+  it('records the lesson as started on a step page before the last', async () => {
     mockFetchJson({ ...LESSON, game: GAME });
 
     await mountLesson(7);
 
-    expect(progressPosts()).toEqual([]);
+    expect(progressPosts().map(([, init]) => init?.body)).toEqual(['{"completed":false}']);
   });
 
   it('shows the first step for a step past the end', async () => {

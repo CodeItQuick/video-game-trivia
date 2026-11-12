@@ -37,7 +37,7 @@ const load = async () => {
     }
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     lesson.value = await response.json();
-    if (stepIndex.value === steps.value.length - 1) void recordCompleted();
+    void recordProgress(stepIndex.value === steps.value.length - 1);
   } catch {
     error.value = 'Failed to load the lesson.';
   } finally {
@@ -48,17 +48,17 @@ const load = async () => {
 const session = useAuthSession();
 
 /**
- * QUIZ-658. Reaching the last step page completes the lesson for this player.
- * A failed write is not worth a banner: the lesson itself still works, and the
- * list only shows one card unmarked.
+ * QUIZ-658, QUIZ-660. Any step page starts the lesson for this player, and the
+ * last one completes it. A failed write is not worth a banner: the lesson
+ * itself still works, and the list only shows one card unmarked.
  */
-const recordCompleted = async () => {
+const recordProgress = async (completed: boolean) => {
   try {
     const token = await session.token();
     await fetch(`${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}/progress?player_id=${playerId()}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify({ completed: true }),
+      body: JSON.stringify({ completed }),
     });
   } catch {
     // Nothing to tell the reader. See above.

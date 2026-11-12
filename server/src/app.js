@@ -645,8 +645,9 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
     reply.send({ ...buildLessonView(lesson, citationsByStem, roleTracks), ...bossFight, nextLesson });
 })
 /**
- * QUIZ-658. Records that a player reached the last step page of a lesson. The
- * flag is trusted: it changes only this player's own list.
+ * QUIZ-658, QUIZ-660. Records that a player opened a step page of a lesson,
+ * and with `completed` that it was the last one. The flag is trusted: it
+ * changes only this player's own list.
  */
 fastify.post('/api/lessons/:id/progress', async function (request, reply) {
     const lesson = allLessons.find(candidate => candidate.id === request.params.id);
@@ -659,8 +660,10 @@ fastify.post('/api/lessons/:id/progress', async function (request, reply) {
         reply.code(401).send({ error: 'Invalid token' });
         return;
     }
-    if (identity.playerId && request.body?.completed === true) {
-        await lessonProgress.markCompleted(identity.playerId, lesson.id);
+    if (identity.playerId) {
+        await (request.body?.completed === true
+            ? lessonProgress.markCompleted(identity.playerId, lesson.id)
+            : lessonProgress.markStarted(identity.playerId, lesson.id));
     }
     reply.send({ recorded: Boolean(identity.playerId) });
 })

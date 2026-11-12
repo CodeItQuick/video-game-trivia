@@ -27,6 +27,34 @@ describe('InMemoryLessonProgress', () => {
             .toEqual({ 'tool-selection': 'completed', 'why-agents-fail': null });
     });
 
+    // QUIZ-660.
+    it('answers started for a lesson opened and not finished', async () => {
+        const store = new InMemoryLessonProgress();
+
+        await store.markStarted('player-1', 'tool-selection');
+
+        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual({ 'tool-selection': 'started' });
+    });
+
+    it('answers completed, not started, once a started lesson is completed', async () => {
+        const store = new InMemoryLessonProgress();
+
+        await store.markStarted('player-1', 'tool-selection');
+        await store.markCompleted('player-1', 'tool-selection');
+        await store.markStarted('player-1', 'tool-selection');
+
+        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual({ 'tool-selection': 'completed' });
+    });
+
+    it('forgets a started lesson too', async () => {
+        const store = new InMemoryLessonProgress();
+        await store.markStarted('player-1', 'tool-selection');
+
+        await store.forget('player-1');
+
+        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual({ 'tool-selection': null });
+    });
+
     it('keeps one player out of another player', async () => {
         const store = new InMemoryLessonProgress();
 
@@ -49,6 +77,10 @@ describe('InMemoryLessonProgress', () => {
 
 /** QUIZ-659. The durable store, against a database that is never there. */
 describe('PostgresLessonProgress', () => {
+    it('keeps the lesson working when the start write fails', async () => {
+        await expect(progressWithoutADatabase().markStarted('player-1', 'tool-selection')).resolves.toBe(undefined);
+    });
+
     it('keeps the lesson working when the completion write fails', async () => {
         await expect(progressWithoutADatabase().markCompleted('player-1', 'tool-selection')).resolves.toBe(undefined);
     });
