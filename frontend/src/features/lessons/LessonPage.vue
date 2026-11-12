@@ -269,3 +269,25 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
     </template>
   </article>
 </template>
+
+<!-- QUIZ-683. On a phone the step buttons sit in one bar at the foot of the
+     screen, so Next is in the same place on every step, with no scroll. The
+     bar clears the safe area, and the page leaves room for it. -->
+<style scoped>
+@media (max-width: 639px) {
+  .lesson-page {
+    padding-bottom: 88px;
+  }
+
+  .lesson-steps {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+}
+</style>
