@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import type { Detective } from './lesson-types';
+import { answerLabel } from './answer-label';
 
 const props = defineProps<{ detective: Detective }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
@@ -60,10 +61,10 @@ const suspectClass = (suspect: number) => {
       type="button"
       class="detective-suspect block w-full text-left px-3 py-2 mb-2 rounded border"
       :class="suspectClass(index)"
-      :aria-pressed="accused === index"
       @click="accuse(index)"
     >
       {{ suspect }}
+      <span v-if="answerLabel(index, accused, detective.culprit)" class="detective-answer-label block text-sm">{{ answerLabel(index, accused, detective.culprit) }}</span>
     </button>
 
     <div v-if="accused !== null" class="detective-verdict mt-3">

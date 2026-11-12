@@ -71,6 +71,6 @@ describe('DetectiveCase', () => {
     await wrapper.findAll('.detective-suspect')[1]!.trigger('click');
 
     expect(wrapper.find('.detective-verdict p').text()).toBe('Wrong. The culprit is “The new wording”.');
-    expect(wrapper.findAll('.detective-suspect').map(suspect => suspect.attributes('aria-pressed'))).toEqual(['true', 'false']);
+    expect(wrapper.findAll('.detective-answer-label').map(label => label.text())).toEqual(['Your answer', 'Correct answer']);
   });
 });
