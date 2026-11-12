@@ -2525,6 +2525,26 @@ code.
 
 ---
 
+### QUIZ-723 · A citation test in the domain suite fails on some runs
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the end-of-wave checks of E48 and E49 wave 1 on
+2026-11-12. `getLastQuestionDetails() carries citations for a researched bank`
+in `domain/tests/game.test.ts` failed once in a full `npm test`. It passed
+alone, and the full domain suite then passed three times (674/674). Wave 1 did
+not change `game.ts` or that test.
+
+The test calls `askUntilCited` (`domain/tests/support/games.ts`) for up to 200
+asks. 7 of the 10 `senior_tester` questions carry a citation, so 200 random
+asks with no cited question is not the likely cause. Find what makes an ask
+return no citations.
+
+**Acceptance Criteria:**
+- The cause is named
+- The test controls the draw, with a spy on `Math.random` or a fixed question
+  order, and passes on 50 runs in a row
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -27326,14 +27346,28 @@ session owns and the steps at the end of a wave, is in
 | 1 | Lesson copy | QUIZ-680, QUIZ-689 |
 | 1 | Quiz panels | QUIZ-717, QUIZ-718 |
 | 1 | Navigation | QUIZ-696 |
-| 2 | Lesson flow | QUIZ-674 to QUIZ-679, QUIZ-681 to QUIZ-683, QUIZ-685, QUIZ-687, QUIZ-691, QUIZ-705, QUIZ-706, QUIZ-709, then QUIZ-694, QUIZ-693, QUIZ-692 |
+| 2 | Lesson flow | QUIZ-673, QUIZ-674 to QUIZ-679, QUIZ-681 to QUIZ-683, QUIZ-685, QUIZ-687, QUIZ-691, QUIZ-705, QUIZ-706, QUIZ-709, then QUIZ-694, QUIZ-693, QUIZ-692, and the rest of QUIZ-689 and QUIZ-695 |
 | 2 | Lesson visuals | QUIZ-697 to QUIZ-700, QUIZ-707, QUIZ-708, QUIZ-712, QUIZ-710, QUIZ-711, QUIZ-713 |
 | 2 | Tier colors | QUIZ-716 |
+| 2 | Lesson copy | The rest of QUIZ-690 |
 | 3 | Palette sweep | QUIZ-720 |
 
 A ticket that uses a token names its Foundation ticket in **Depends on**.
 QUIZ-721 runs in wave 1, so that no session adds a hard-coded value. Its
 baseline then falls as each wave lands.
+
+**Wave 1 result, 2026-11-12.** Six branches merged into `fill-out-epics`.
+QUIZ-673 stopped, because it needs `LessonPage.vue`, and moved to wave 2. Three
+tickets are partly done:
+
+- QUIZ-689: the group titles on the lesson list stay in title case, because a
+  `.vue` file matches on them.
+- QUIZ-690: the lesson text in `domain/src/lessons` still says "ledger" or
+  "rows" in about 46 places.
+- QUIZ-695: the step counter in `LessonPage.vue` has no tabular figures.
+
+Every other wave 1 ticket that changed a `.vue` file waits for an
+`interface-review` of its diff.
 
 ### QUIZ-672 · Keep the learner in a game until the game ends
 **Type:** Bug | **Priority:** P2
@@ -27466,7 +27500,8 @@ last line under 60 px wide.
 ---
 
 ### QUIZ-680 · Write card openings that do not depend on the lesson before
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `bc16dd1c`, merged in wave 1. Four Prompting lessons open with a sentence that names no other lesson. The lesson check, domain 674/674 and server 359/359 pass.
 **Discovered by:** the review of the pages before the passes on 2026-11-12. A
 card shows the first sentence of the lesson as its opening. Some of these
 sentences refer to the lesson before, for example "The last three lessons
@@ -28129,7 +28164,8 @@ down as the tickets land.
 ---
 
 ### QUIZ-722 · Add color tokens for text, answers and evidence grades
-**Type:** Refactoring | **Priority:** P2
+**Type:** Refactoring | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `8e8280f8`, merged in wave 1. `style.css` defines the sage and rose text tokens, `--color-correct`, `--color-incorrect` and one token for each evidence grade, each with its measured ratio. `docs/design-system.md` lists them. No `.vue` file changed.
 **Discovered by:** the design system audit on 2026-11-12, read against the
 `better-colors` pass in E48. QUIZ-697, QUIZ-698 and QUIZ-700 each need a color
 that no token holds. If each ticket defines its own value in a game component,
@@ -28823,7 +28859,7 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-677 | Give every lesson page a way back to the list                                                                                 | E48 Prompting Lessons UX                     | P2 | No        |
 | QUIZ-678 | Lead the lesson list with one Continue button                                                                                 | E48 Prompting Lessons UX                     | P2 | No        |
 | QUIZ-679 | Make the lesson card easy to scan                                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-680 | Write card openings that do not depend on the lesson before                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-680 | Write card openings that do not depend on the lesson before                                                                   | E48 Prompting Lessons UX                     | P3 | Yes       |
 | QUIZ-681 | Lead the last step with the next lesson                                                                                       | E48 Prompting Lessons UX                     | P2 | No        |
 | QUIZ-682 | Make the step heading the main heading of a step                                                                              | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-683 | Keep the step buttons in one place on a phone                                                                                 | E48 Prompting Lessons UX                     | P3 | No        |
@@ -28865,4 +28901,5 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-719 | Add a button component with a visible focus style                                                                             | E49 Design System                            | P2 | No        |
 | QUIZ-720 | Replace the remaining default palette and hex colors with tokens                                                              | E49 Design System                            | P3 | No        |
 | QUIZ-721 | Stop new hard-coded design values with a ratchet check                                                                        | E49 Design System                            | P2 | No        |
-| QUIZ-722 | Add color tokens for text, answers and evidence grades                                                                        | E49 Design System                            | P2 | No        |
+| QUIZ-722 | Add color tokens for text, answers and evidence grades                                                                        | E49 Design System                            | P2 | Yes       |
+| QUIZ-723 | A citation test in the domain suite fails on some runs                                                                        | E2 Tech Debt                                 | P3 | No        |
