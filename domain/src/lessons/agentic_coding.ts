@@ -2624,7 +2624,7 @@ export const whatOrchestrationCosts: Lesson = {
             },
         ],
     },
-    applyIntro: 'So where do we look before we add another box to the diagram? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names a best architecture, because no row names one.',
+    applyIntro: 'So where do we look before we add another box to the diagram? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names a best architecture, because no finding names one.',
     apply: [
         { text: 'Compare more than one communication topology on your fixed model before you settle on a framework architecture.', claimId: 'agentic_coding-77', headline: 'Compare communication topologies on your model' },
         { text: 'Compare a parallel multi-agent setup against one agent on wall time, since parallel systems often ran slower.', claimId: 'agentic_coding-117', headline: 'Compare parallel agents with one agent on wall time' },
