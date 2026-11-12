@@ -96,6 +96,8 @@ const seen = reactive(new Set<string>());
 watch(stepKey, key => key && seen.add(key), { immediate: true });
 watch(stepKey, key => key && rememberStep(props.lessonId, stepIndex.value + 1));
 const mounted = (key: string) => seen.has(key);
+const GAME_STEPS = ['game', 'gapGuesser', 'detective', 'shipIt'];
+const onGameStep = computed(() => GAME_STEPS.includes(stepKey.value ?? ''));
 // QUIZ-672. Null on a step with no game. While its game is not finished, the game holds the filled button.
 const finishedByStep = reactive<Record<string, boolean>>({});
 const gameFinished = computed(() => (stepKey.value ? finishedByStep[stepKey.value] ?? null : null));
@@ -144,20 +146,22 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
     <template v-else>
       <!-- QUIZ-677. Every step has a way out to the list of its branch. -->
       <a :href="`?lessons=${lesson.area}`" class="lesson-list-link inline-block text-(length:--type-sm) text-sage underline mb-2">All lessons</a>
-      <h1 ref="pageTop" tabindex="-1" class="text-(length:--type-xl) leading-snug font-semibold mb-4 focus:outline-none">{{ lesson.title }}</h1>
-      <p class="lesson-step-count text-(length:--type-sm) font-semibold uppercase tracking-wide mb-4">
+      <!-- QUIZ-682. The step heading is the main heading. The lesson title and the
+           counter sit above it, small, and the counter is not styled as a content label. -->
+      <p class="lesson-title font-semibold">{{ lesson.title }}</p>
+      <p ref="pageTop" tabindex="-1" class="lesson-step-count text-(length:--type-sm) text-text-secondary tabular-nums mb-2 focus:outline-none">
         Step {{ stepIndex + 1 }} of {{ steps.length }}
       </p>
+      <!-- A game draws its own heading, so a game step has none here. -->
+      <h1 v-if="!onGameStep" class="lesson-step-heading text-(length:--type-xl) leading-snug font-semibold mb-4">{{ steps[stepIndex]?.title }}</h1>
 
       <section v-if="mounted('idea')" v-show="visible('idea')" class="lesson-idea mb-6">
-        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.idea }}</h2>
         <p>{{ lesson.idea }}</p>
       </section>
 
       <LessonGame v-if="lesson.game && mounted('game')" v-show="visible('game')" :game="lesson.game" @finished="finishedByStep.game = $event" />
 
       <section v-if="mounted('show')" v-show="visible('show')" class="lesson-show mb-6">
-        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.show }}</h2>
         <p v-if="lesson.show.illustrative" class="text-(length:--type-sm) font-semibold uppercase tracking-wide">Example</p>
         <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" @finished="finishedByStep.show = $event" />
       </section>
@@ -165,7 +169,6 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
       <GapGuesser v-if="lesson.gapGuesser && mounted('gapGuesser')" v-show="visible('gapGuesser')" :guesser="lesson.gapGuesser" @finished="finishedByStep.gapGuesser = $event" />
 
       <section v-if="mounted('why')" v-show="visible('why')" class="lesson-why mb-6 space-y-3">
-        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.why }}</h2>
         <TruthCheckView v-if="lesson.truthCheck" :checks="lesson.truthCheck" :paragraphs="lesson.why" @finished="finishedByStep.why = $event" />
         <template v-else>
           <p v-for="paragraph in lesson.why" :key="paragraph">{{ paragraph }}</p>
@@ -173,7 +176,6 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
       </section>
 
       <section v-if="mounted('evidence')" v-show="visible('evidence')" class="lesson-evidence mb-6 space-y-3">
-        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.evidence }}</h2>
         <EvidenceBadges v-if="lesson.evidenceBadges" :badges="lesson.evidenceBadges" :claims="lesson.claims" />
         <div v-for="item in lesson.evidence" :key="item.text" class="space-y-3">
           <p>{{ item.text }}</p>
@@ -184,12 +186,10 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
       <DetectiveCase v-if="lesson.detective && mounted('detective')" v-show="visible('detective')" :detective="lesson.detective" @finished="finishedByStep.detective = $event" />
 
       <section v-if="lesson.myth && mounted('myth')" v-show="visible('myth')" class="lesson-myth mb-6">
-        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.myth.heading }}</h2>
         <p>{{ lesson.myth.text }}</p>
       </section>
 
       <section v-if="mounted('apply')" v-show="visible('apply')" class="lesson-apply mb-6">
-        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.apply }}</h2>
         <p class="mb-3">{{ lesson.applyIntro }}</p>
         <ul class="space-y-3 list-disc pl-5">
           <li v-for="step in gradedSteps" :key="step.text" :class="{ 'list-none -ml-5': step.headline }">
@@ -210,7 +210,6 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
       <ShipItGame v-if="lesson.shipIt && mounted('shipIt')" v-show="visible('shipIt')" :ship-it="lesson.shipIt" @finished="finishedByStep.shipIt = $event" />
 
       <section v-if="mounted('close')" v-show="visible('close')" class="lesson-close mb-6">
-        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">{{ lesson.headings.close }}</h2>
         <template v-if="lesson.bossFight">
           <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="finishedByStep.close = $event" />
           <p class="lesson-not-covered text-(length:--type-sm) mt-3">
@@ -235,7 +234,6 @@ onUnmounted(() => window.removeEventListener('popstate', onPopState));
       </div>
 
       <section class="lesson-sources mb-4">
-        <h2 class="text-(length:--type-lg) leading-snug font-semibold mb-2">Sources</h2>
         <div v-for="claim in lesson.claims" :key="claim.claimId" class="mt-4">
           <div class="flex items-center gap-2 mb-1">
             <span class="px-2 py-0.5 rounded text-(length:--type-xs) font-bold" :class="gradeClass(claim.grade)">

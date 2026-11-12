@@ -134,8 +134,18 @@ describe('LessonPage', () => {
 
     const wrapper = await mountLesson(5);
 
-    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['The Myth of the Everything Agent']);
+    expect(wrapper.findAll('h1').map(heading => heading.text())).toEqual(['The Myth of the Everything Agent']);
     expect(wrapper.find('.lesson-step-count').text()).toBe('Step 5 of 8');
+  });
+
+  // QUIZ-682. One main heading: the step's. The lesson title sits above it as a line.
+  it('makes the step heading the one h1 and shows the lesson title above it', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountLesson(1);
+
+    expect(wrapper.findAll('h1').map(heading => heading.text())).toEqual(['The Problem']);
+    expect(wrapper.find('.lesson-title').text()).toBe('How an agent chooses a tool');
   });
 
   it('shows the game as its own step after the idea', async () => {
@@ -238,7 +248,7 @@ describe('LessonPage', () => {
 
     expect(first.findAll('.lesson-step-back')).toHaveLength(0);
     expect(last.findAll('.lesson-step-next')).toHaveLength(0);
-    expect(last.findAll('h2').map(heading => heading.text())).toEqual(['Sources']);
+    expect(last.findAll('h1').map(heading => heading.text())).toEqual(['Sources']);
   });
 
   // QUIZ-657. Eight steps with a game: the last is Sources.
@@ -258,7 +268,8 @@ describe('LessonPage', () => {
 
     const wrapper = await mountLesson(8);
 
-    expect(wrapper.findAll('.lesson-next-lesson, .lesson-sources h2').map(element => element.text())).toEqual(['Next lesson: What a tool returns →', 'Sources']);
+    expect(wrapper.findAll('.lesson-next-lesson, .lesson-sources p').map(element => element.text()))
+      .toEqual(['Next lesson: What a tool returns →', 'Tool selection degrades as the set of visible tools grows']);
     expect(wrapper.findAll('a').map(link => link.text()).filter(text => /^(← )?Back/.test(text))).toEqual(['← Back']);
   });
 
@@ -343,7 +354,7 @@ describe('LessonPage', () => {
     const wrapper = await mountLesson(40);
 
     expect(wrapper.find('.lesson-step-count').text()).toBe('Step 1 of 8');
-    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['The Problem']);
+    expect(wrapper.findAll('h1').map(heading => heading.text())).toEqual(['The Problem']);
   });
 
   it('shows a lesson with no game as step pages too', async () => {
@@ -351,7 +362,7 @@ describe('LessonPage', () => {
 
     const wrapper = await mountLesson(3);
 
-    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Why It Happens']);
+    expect(wrapper.findAll('h1').map(heading => heading.text())).toEqual(['Why It Happens']);
     expect(wrapper.find('.lesson-step-count').text()).toBe('Step 3 of 7');
   });
 
