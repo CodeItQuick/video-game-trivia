@@ -27152,6 +27152,126 @@ lesson is completed, it is null.
 
 ---
 
+## E47 — Track Page Polish
+
+Filed on 2026-11-12. A design critique of the AI-Assisted Developer track page,
+signed out with no progress, at 800 px and at 375 px, found eleven problems.
+The notes are in `docs/notes/2026-11-12-track-page-design-critique.md`. E45
+already decided two of them. QUIZ-655 chose a left-to-right order with no
+visible number, and QUIZ-656 keeps the role test as the start until the player
+has a rating. The critique found no new evidence against either decision, so
+neither has a ticket here. The rest are QUIZ-664 to QUIZ-671. Each ticket
+ships alone.
+
+`RoleTrack.vue` draws every track, so each change also reaches the Backend
+Developer page. The tickets accept that.
+
+### QUIZ-664 · Keep a card the same when its neighbour opens topics
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the design critique on 2026-11-12. With "Pick topics" open
+on How LLMs Work, the Prompting card next to it stretched to the same height.
+Its "Lessons" link and start button dropped to the bottom of the card and left
+an empty area of about 120 px. QUIZ-654 put the picker under the start button,
+and the row of `.track-list` stretches every card in it to the tallest card.
+
+**Acceptance Criteria:**
+- With topics open on one card, the action row of the card next to it stays
+  in the same place
+- The cards in a row still read as one row when every list is closed
+
+---
+
+### QUIZ-665 · Keep the navigation on one line on a phone
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the design critique on 2026-11-12. At 375 px each navigation
+label wraps: "Backend Developer" and "AI-Assisted Developer" take two lines,
+and "Log in" breaks after "Log". The header is about 120 px high on an 812 px
+screen.
+
+**Acceptance Criteria:**
+- At 375 px, no navigation label wraps
+- At 375 px, the header is 64 px high or less
+- The current track stays marked as current
+
+---
+
+### QUIZ-666 · Say what the track score counts
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the design critique on 2026-11-12. The track header shows
+"0 / 100" next to "0 of 12 branches complete". Nothing on the page says what
+the 100 counts, so a new player cannot read the number.
+
+**Acceptance Criteria:**
+- The score carries a label, or a line next to it says what it counts
+- A screen reader reads the score and its label as one statement
+
+---
+
+### QUIZ-667 · Give every branch card the same action row
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the design critique on 2026-11-12. Two of the twelve cards,
+Prompting and Agents & Tool Use, show a "Lessons" link in the action row. The
+link takes width from the start button, so the start buttons have two widths
+across the grid. The link is also 20 px high, under the 24 px of WCAG 2.5.8.
+
+**Acceptance Criteria:**
+- The start button has the same width on every card
+- The "Lessons" link keeps its place before the start button in reading order
+- The "Lessons" link has a hit area of 24 px or more
+
+---
+
+### QUIZ-668 · Hide "Not started" on a branch the player never played
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the design critique on 2026-11-12. With no progress, all
+twelve cards show the same "Not started" chip, at 11.5 px. It repeats one fact
+twelve times and adds a row to every card.
+
+**Acceptance Criteria:**
+- A branch with no sitting shows no rating chip
+- A branch with a sitting shows its rating chip as now
+- A rating chip is 12 px or larger
+
+---
+
+### QUIZ-669 · Lead each branch description with its subject
+**Type:** Content | **Priority:** P3
+**Discovered by:** the design critique on 2026-11-12. All twelve descriptions
+start with "Measures whether you know" or "Measures whether your". The part that
+tells the branches apart starts after the fourth or fifth word, so a reader who
+scans the grid reads the same words twelve times.
+
+**Acceptance Criteria:**
+- No two descriptions start with the same four words
+- The page says once, above the list, what a branch measures
+
+---
+
+### QUIZ-670 · Label the question count on a topic chip
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the design critique on 2026-11-12. An open topic list shows
+chips such as "Hallucination & Fabrication 67". The number has no label, so a
+player cannot tell a count of questions from a score.
+
+**Acceptance Criteria:**
+- Each chip says or exposes "67 questions", not a bare number
+- A screen reader reads the label with the count
+
+---
+
+### QUIZ-671 · Name the track in the browser tab
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the design critique on 2026-11-12. Every page has the title
+"Developer Quizzes" from `frontend/index.html`, so two open tracks look the same
+in the tab bar and in the browser history.
+
+**Acceptance Criteria:**
+- A track page has the track name in its title, for example
+  "AI-Assisted Developer · Developer Quizzes"
+- Other pages keep the current title
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -27802,3 +27922,11 @@ lesson is completed, it is null.
 | QUIZ-661 | Move a guest's lesson progress onto the account at sign-in                                                                    | E46 Lesson Progress                          | P2 | Yes       |
 | QUIZ-662 | Show how many lessons a branch has completed on its track card                                                                | E46 Lesson Progress                          | P3 | Yes       |
 | QUIZ-663 | Lead a completed lesson to the first lesson not yet completed                                                                 | E46 Lesson Progress                          | P3 | Yes       |
+| QUIZ-664 | Keep a card the same when its neighbour opens topics                                                                          | E47 Track Page Polish                        | P2 | No        |
+| QUIZ-665 | Keep the navigation on one line on a phone                                                                                    | E47 Track Page Polish                        | P2 | No        |
+| QUIZ-666 | Say what the track score counts                                                                                               | E47 Track Page Polish                        | P3 | No        |
+| QUIZ-667 | Give every branch card the same action row                                                                                    | E47 Track Page Polish                        | P3 | No        |
+| QUIZ-668 | Hide "Not started" on a branch the player never played                                                                        | E47 Track Page Polish                        | P3 | No        |
+| QUIZ-669 | Lead each branch description with its subject                                                                                 | E47 Track Page Polish                        | P3 | No        |
+| QUIZ-670 | Label the question count on a topic chip                                                                                      | E47 Track Page Polish                        | P3 | No        |
+| QUIZ-671 | Name the track in the browser tab                                                                                             | E47 Track Page Polish                        | P3 | No        |
