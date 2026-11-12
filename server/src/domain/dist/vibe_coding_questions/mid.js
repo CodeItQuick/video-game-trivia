@@ -529,5 +529,203 @@ const midQuestions = [
         tags: ['Prototype to Production', 'Evidence Type'],
         explanation: 'Practitioner accounts in a 2025 grey literature review and a multivocal review of 47 sources describe vibe-coded results as fast but flawed, with reliability and maintainability concerns. That is self-report, not measurement. Benchmarks and audits supply the measured side.'
     },
+    {
+        setup: 'A 2026 survey of 162 vibe coders found that motives differ between non-developers, novices and professionals.',
+        question: 'What drew the novices to vibe coding most?',
+        a: 'Work deadlines',
+        b: 'Saving money',
+        c: 'Learning, experimenting',
+        e: 'Job security',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Novice Motives'],
+        explanation: 'Non-developers come to vibe coding for accessibility, novices for learning and experimentation, and professionals use it most in work contexts. A 2025 review of 518 first-hand accounts named speed and accessibility as the main motives overall.'
+    },
+    {
+        setup: 'A preregistered 2026 study found that CS achievement predicted how well 100 students performed at vibe coding.',
+        question: 'Which other skill also predicted their performance?',
+        a: 'Typing speed',
+        b: 'Gaming experience',
+        c: 'Writing skill',
+        e: 'Music training',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Writing Skill'],
+        explanation: 'Both writing skill and computer-science achievement predicted vibe coding performance, and CS achievement stayed significant after controlling for general cognitive skills. A 2025 case study found that debugging demanded a foundation in programming concepts.'
+    },
+    {
+        setup: 'A 2026 dataset of almost 18,000 coding agent sessions found that agent use is bimodal.',
+        question: 'Which population of developers does that dataset cover?',
+        a: 'Enterprise teams',
+        b: 'Student coders',
+        c: 'Open-source developers',
+        e: 'Non-programmers',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Sample Scope'],
+        explanation: 'In 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it. About 85 percent of the sessions used Claude Code, and the data covers open-source developers only.'
+    },
+    {
+        setup: 'Screen reader programmers used GitHub Copilot and other AI code assistants in 2025 studies.',
+        question: 'Which new barrier did the assistant bring them?',
+        a: 'Higher pricing',
+        b: 'Fewer languages',
+        c: 'Suggestion overload',
+        e: 'Weaker hardware',
+        mmr: 200,
+        tags: ['Builders & Skills', 'Suggestion Flood'],
+        explanation: 'Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers. They struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues.'
+    },
+    {
+        setup: 'Agent-built backends failed more checks as structural rules piled up in a 2026 study of eight web frameworks.',
+        question: 'What was the leading cause of those failures?',
+        a: 'Styling defects',
+        b: 'Network outages',
+        c: 'Data-layer defects',
+        e: 'Logging gaps',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Root Cause'],
+        explanation: 'As structural requirements accumulate, agent-built backends fail more. Assertion pass rates fell about 27 points on average from baseline to fully specified tasks, and data-layer defects were the leading cause. The study covered 100 tasks across eight web frameworks.'
+    },
+    {
+        setup: 'In 2026, frontier agents built large systems from precise specifications in SWE-AGI and MirrorCode.',
+        question: 'How long could one attempt run?',
+        a: 'A few seconds',
+        b: 'About an hour',
+        c: 'Nearly three weeks',
+        e: 'One minute',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Attempt Budgets'],
+        explanation: 'Given a precise authoritative specification, the best 2026 agent solved 19 of 22 standards-driven tasks and reimplemented programs from behavior alone at 56 percent. Budgets were large, up to 19 days for one attempt, so these results came from large budgets.'
+    },
+    {
+        setup: 'In 2026, GameXpert-Bench had coding agents build 97 games across 11 genres and verify how they behaved.',
+        question: 'Which part did the agents handle best?',
+        a: 'Game rules',
+        b: 'Ending conditions',
+        c: 'Playable foundations',
+        e: 'Runtime verification',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Playable Foundations'],
+        explanation: 'Coding agents built playable foundations better than they verified runtime behavior. Across benchmarks, whether a generated game executes runs well ahead of whether it meets the specification, and game rules and ending conditions are the hardest parts.'
+    },
+    {
+        setup: 'A 2026 study had GPT models build spreadsheet models from small problem statements and the Wall task.',
+        question: 'What did the generated spreadsheet models show?',
+        a: 'Identical results',
+        b: 'Expert quality',
+        c: 'Inconsistent results',
+        e: 'Perfect formulas',
+        mmr: 200,
+        tags: ['Whole-App Generation', 'Spreadsheet Consistency'],
+        explanation: 'The 2026 study found the generated spreadsheet models inconsistent. Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations.'
+    },
+    {
+        setup: 'Step-wise traces and helper columns made errors in AI-generated data analysis easier to find in four small studies.',
+        question: 'What kind of tools did those studies test?',
+        a: 'Commercial builders',
+        b: 'Production apps',
+        c: 'Research prototypes',
+        e: 'Mobile stores',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Research Tools'],
+        explanation: 'Breaking AI-generated data analysis into visible steps, helper columns and visual traces made errors easier to find than a chat reply with raw code. The four studies from 2023 to 2025 were small and used research prototypes, not commercial builders.'
+    },
+    {
+        setup: 'In 2025, web pages generated by ChatGPT and Claude were evaluated for accessibility against WCAG 2.1.',
+        question: 'Which check found the semantic structure barriers?',
+        a: 'Syntax checkers',
+        b: 'Unit tests',
+        c: 'Expert review',
+        e: 'Build logs',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Expert Review'],
+        explanation: 'A generated interface can pass automated accessibility checks and still fail screen reader users. In the 2025 evaluation, expert review found semantic structure barriers that persisted. A 2026 analysis of 300 generated UIs found 541 semantic violations that syntactic checkers cannot see.'
+    },
+    {
+        setup: 'In 2026, vision-language models tried to find annotated bugs in 102 AI-generated web applications.',
+        question: 'How did the models do at finding the bugs?',
+        a: 'All did well',
+        b: 'Most did well',
+        c: 'All did poorly',
+        e: 'One did well',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Vision Models'],
+        explanation: 'Every vision-language model tested performed poorly at finding the annotated bugs, and an agent tester on 120 websites filed bug reports that were 85 percent false positives. Handing the check of a generated web app to an AI testing agent is not yet reliable.'
+    },
+    {
+        setup: 'In 2026, audits examined web apps that vibe coding systems had delivered.',
+        question: 'How often did the deliveries have unresponsive controls?',
+        a: 'About 10 percent',
+        b: 'About 30 percent',
+        c: 'About 90 percent',
+        e: 'Under 1 percent',
+        mmr: 200,
+        tags: ['Checking Unread Code', 'Unresponsive Controls'],
+        explanation: 'A generated web app can look right and still fail in behavior. Audited deliveries had unresponsive controls about 90 percent of the time, 13 of 14 systems scored lower on behavior than on visual match, and every app in a four-app study held a silent failure.'
+    },
+    {
+        setup: 'Two studies of CS1 students compared error message styles on six debugging tasks each.',
+        question: 'What affected reruns and failures more than message style?',
+        a: 'The font size',
+        b: 'Screen size',
+        c: 'The task itself',
+        e: 'Time of day',
+        mmr: 200,
+        tags: ['Iteration & Repair', 'Task Effect'],
+        explanation: 'Error help shaped like an expert explanation speeds novice repair where a stock LLM explanation does not. In both studies, though, the task itself affected reruns and failures more than the message style did.'
+    },
+    {
+        setup: 'In a 2026 experience report, coding agents worked on one large project over 283 sessions.',
+        question: 'Where did the agents lose their coherence?',
+        a: 'Within one reply',
+        b: 'First session only',
+        c: 'Across separate sessions',
+        e: 'Nowhere at all',
+        mmr: 200,
+        tags: ['Iteration & Repair', 'Lost Coherence'],
+        explanation: 'In one 108,000-line build, agents lost coherence across sessions until project knowledge was written down. As a project grows, builders manage the model context on purpose: they start new sessions to refresh context and keep plans in persistent files.'
+    },
+    {
+        setup: 'In 2025, engineering students received generated MATLAB code that contained bugs.',
+        question: 'How well did they find and fix the bugs?',
+        a: 'Easily, every time',
+        b: 'Better than experts',
+        c: 'Mostly could not',
+        e: 'Faster than usual',
+        mmr: 200,
+        tags: ['Iteration & Repair', 'MATLAB Bugs'],
+        explanation: 'The 2025 engineering students could not find and fix the bugs in generated MATLAB code. Novices given a task the AI cannot solve outright fall into a loop of submitting the wrong code and asking the AI to fix it, instead of diagnosing the fault.'
+    },
+    {
+        setup: 'A 2026 review of 47 sources mapped vibe coding evidence from prototypes to safety-critical production use.',
+        question: 'What does the map of the review describe?',
+        a: 'Measured failure rates',
+        b: 'Vendor market share',
+        c: 'Where evidence exists',
+        e: 'Model rankings',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Evidence Map'],
+        explanation: 'The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use. The review describes where evidence exists, not a measured failure rate.'
+    },
+    {
+        setup: 'A product manager wants the team\'s vibe-coded prototype to become the production app.',
+        question: 'How often do product teams make that move?',
+        a: 'Very often',
+        b: 'Routinely',
+        c: 'Only rarely',
+        e: 'Each release',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Team Handoff'],
+        explanation: 'Product teams use vibe coding for early front-end prototypes and rarely for production. Integration with backends, APIs and deployment pipelines is the main bottleneck after the minimum viable product. A working demo is not close to production ready.'
+    },
+    {
+        setup: 'In 2026, 20 professional developers built websites with LLMs, and the sites were tested for accessibility.',
+        question: 'What did the professionals produce?',
+        a: 'Fully compliant sites',
+        b: 'Mostly compliant sites',
+        c: 'Consistent structural failures',
+        e: 'Unfinished sites',
+        mmr: 200,
+        tags: ['Prototype to Production', 'Professional Sites'],
+        explanation: 'Websites built from prompts mostly ship with accessibility failures. The LLM-built sites of 20 professional developers in 2026 had consistent structural failures, and 84 percent of ChatGPT-built sites from 88 developers had violations in 2024.'
+    },
 ];
 exports.default = midQuestions;

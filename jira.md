@@ -22927,8 +22927,56 @@ guard, and the floor ratchets.
 ---
 
 ### QUIZ-471 · Grow the Vibe Coding bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-470
+
+**Shipped:** 2026-11-12. **72 questions appended, 18 a tier, taking the bank
+from 184 to 256.** The floor is ratcheted from 36 to 51. Domain 643 and
+server 331 passing, the domain build is clean and the domain linter reports 0
+errors.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | junior | mid | senior | staff | total |
+|---|---|---|---|---|---|
+| Builders & Skills | 13 | 13 | 13 | 12 | 51 |
+| Whole-App Generation | 13 | 13 | 12 | 14 | 52 |
+| Checking Unread Code | 12 | 13 | 13 | 13 | 51 |
+| Iteration & Repair | 13 | 13 | 13 | 12 | 51 |
+| Prototype to Production | 13 | 12 | 13 | 13 | 51 |
+
+**Zero empty cells of 20, floor 51, tier spread 1.00x.** Each cell took about
+a third of its remaining gap to 20. Whole-App staff took 2 and Whole-App
+junior took 5. Each of the 15 Builders claims at two questions now keys a
+third. 14 of the 19 Whole-App claims key a third, and `-16`, `-17`, `-41`,
+`-42` and `-96` stay at two. In the three 16-claim lines, every claim at two
+keys a third, and nine claims key a fourth: `-06`, `-19`, `-21`, `-24`,
+`-25`, `-33`, `-08`, `-10` and `-31`. Each new question asks a facet that the
+earlier questions on its claim do not. Of the 84 keyable claims, 5 key two
+questions, 70 key three and 9 key four, and `claim-usage.mjs` reports zero at
+the ceiling in every line. The 16-claim lines sit at three or four a claim.
+**8 new questions record a folklore distractor:** `-05`, `-11`, `-20`, `-26`,
+`-28`, `-34`, `-64` and `-66`.
+
+**The scripts ran the round.** The scratch builder flagged 11 drafts before the
+append: 2 options over three words, 1 stem over 10 words, 5 long `c` options
+and 3 `c` openings. All were fixed in the draft. The first gate run after the
+append flagged one pair that may ask the same thing: junior `#20` and senior
+`#56`, both on `-53`, asked about confidence in the check. The tree was
+reverted, senior `#56` now asks which population the survey describes, and
+the round was appended again from a clean tree. QUIZ-296 did not fire.
+`level-answers.mjs` was not needed. Length, short form, friction, parallelism
+and stems read 0 on all 256 questions, and no file holds an em or en dash.
+The hand read changed eight things before the final append. Mid `#53` asked
+what the agents did "better than verify runtime behavior", which did not
+parse, and now asks which part the agents handled best. Mid `#50` and mid
+`#58` named details that their rows do not hold (study length, auditors
+clicking), and mid `#56` said the pages were checked "in two ways". Junior
+`#61` worded the recovered failures loosely. Mid `#52` called the budgets a
+ceiling, which the row does not say. Two possessives were restored, in mid
+`#63` and senior `#53`. Entry diff **72 added, 0 changed, 0 removed**.
+
+The round found one defect in an earlier question, filed as QUIZ-652.
 **Discovered by:** planning E36 on 2026-11-01.
 
 About 72 appended, to about 256. The criteria of QUIZ-468 apply, less the
@@ -22955,6 +23003,24 @@ To exactly 400, 100 a tier. The floor ratchets. `NOW.md` and the E36 row
 in the epics table record the completion date. The E36 header gains a
 completion paragraph with the final questions a claim and the line nearest
 its ceiling, which is where the next pass on this bank starts.
+
+---
+
+### QUIZ-652 · Rekey the MirrorCode question in the Vibe Coding senior tier
+**Type:** Bug | **Priority:** P2
+**Discovered by:** QUIZ-471 on 2026-11-12, reading the questions on `-63`
+before writing a new one.
+
+`domain/src/vibe_coding_questions/senior.ts` `#34` asks how much of the
+MirrorCode work the best agent solved and keys `c: 'Almost none'`. Its own
+explanation and the `-63` row say 56 percent, which is `b: 'About half'`. A
+player who knows the evidence is marked wrong. The fix edits an existing key,
+so it needs its own diff, and the citation entry diff will read 1 changed.
+
+**Acceptance Criteria:**
+- Senior `#34` keys an answer that `-63` supports, with `c` still the key
+- The citation entry diff reads 0 added, 1 changed, 0 removed
+- Domain and server tests pass
 
 ---
 
@@ -26184,7 +26250,7 @@ It may share a cause with QUIZ-592.
 | QUIZ-468 | Grow the Vibe Coding bank, round 1 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-469 | Offer the Vibe Coding topics in the picker                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-470 | Grow the Vibe Coding bank, round 2 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
-| QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
+| QUIZ-471 | Grow the Vibe Coding bank, round 3 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-472 | Grow the Vibe Coding bank, round 4 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-473 | Grow the Vibe Coding bank, round 5 of five                                                                                    | E36 Vibe Coding Bank Depth                   | P2 | No        |
 | QUIZ-474 | Group the Agent Specs & Planning bank into categories                                                                         | E37 Agent Specs & Planning Bank Depth        | P2 | No        |
@@ -26348,3 +26414,4 @@ It may share a cause with QUIZ-592.
 | QUIZ-632 | The statistics dialog looks like another product                                                                              | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-650 | The game citation test still fails one full domain run in three                                                               | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
 | QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-652 | Rekey the MirrorCode question in the Vibe Coding senior tier                                                                  | E36 Vibe Coding Bank Depth                   | P2 | No        |

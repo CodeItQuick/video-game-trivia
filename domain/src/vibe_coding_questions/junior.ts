@@ -528,6 +528,204 @@ const juniorQuestions = [
         tags: ['Prototype to Production', 'Human Baseline'],
         explanation: 'With deployment abstracted away, GPT-4o built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans. An existing LLM app platform reached 14.55 percent on the same prompts. This is one 2025 study.'
     },
+    {
+        setup: 'Qualitative studies of 2025 found that some vibe coders rely on the AI almost entirely and never inspect its code.',
+        question: 'What did the other builders do with the code?',
+        a: 'Never opened it',
+        b: 'Deleted it unused',
+        c: 'Read and adapted',
+        e: 'Rewrote it entirely',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Reading Builders'],
+        explanation: 'Vibe coding is a spectrum of practice, not one practice. Some builders rely on the AI almost entirely without inspecting code, and others read and adapt what it generates. The evidence is three qualitative studies of 2025 sessions, videos, interviews and forum posts.'
+    },
+    {
+        setup: 'At a large 2025 hackathon, women used generative AI less than men for coding, prototyping and API integration.',
+        question: 'For which use was the gap smallest or reversed?',
+        a: 'Writing code',
+        b: 'API integration',
+        c: 'Idea brainstorming',
+        e: 'Building prototypes',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Gender Gap'],
+        explanation: 'Generative AI has not evened out who does the technical building. Women used it less than men for coding, prototyping and API integration, and the gap was minimal or reversed for brainstorming and market research. The data is self-reported use, not build outcomes.'
+    },
+    {
+        setup: 'Studies from 2024 to 2026 compared students who understood how language models work with students who did not.',
+        question: 'How did the students with the best understanding use them?',
+        a: 'Most casually',
+        b: 'Most hastily',
+        c: 'Most deliberately',
+        e: 'Most randomly',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Understanding Models'],
+        explanation: 'Knowing how the models work predicted success where general AI familiarity did not. The students who best understood the models used them most deliberately and scored highest. The evidence is three small studies, one of them a preprint.'
+    },
+    {
+        setup: 'In a four-week 2025 hackathon, team structure decided which student teams succeeded with generative AI.',
+        question: 'Which other team factor mattered for success?',
+        a: 'Laptop speed',
+        b: 'AI access',
+        c: 'Clear communication',
+        e: 'Prize money',
+        mmr: 100,
+        tags: ['Builders & Skills', 'Team Communication'],
+        explanation: 'Hackathon success depended on team structure and communication, not on computational expertise, and in 2026 team experiments strong teamwork beat access to AI. How the team works decides the result more than technical skill or AI access. These are teams, not solo builders.'
+    },
+    {
+        setup: 'Four independent 2026 benchmarks asked frontier models to build whole working applications from specifications.',
+        question: 'What did they find about whole-app reliability?',
+        a: 'Near perfect',
+        b: 'Already solved',
+        c: 'Still unreliable',
+        e: 'Always fails',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Spec Reliability'],
+        explanation: 'Building a whole working application from a specification remains unreliable for frontier models. The best of 16 models reached about 62 percent of held-out workflows, and project-level acceptance ran from about 27 to 55 percent. The best results are well above zero and well below reliable.'
+    },
+    {
+        setup: 'A 2026 benchmark linked self-testing during generation with whether 16 frontier models built working web apps.',
+        question: 'What kind of link did the benchmark measure?',
+        a: 'Proven cause',
+        b: 'Unrelated measures',
+        c: 'Strong correlation',
+        e: 'Weak correlation',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Correlation Only'],
+        explanation: 'Self-testing during generation correlated with end-to-end accuracy at about 0.72 across 16 frontier models, a strong correlation. The finding is correlational, not proof of cause. RepoZero independently names self-verification through generated tests as the critical direction.'
+    },
+    {
+        setup: 'In 2026, ViBench had nine models keep extending apps that they themselves had generated earlier.',
+        question: 'How did complete failure rates move in that setting?',
+        a: 'Fell sharply',
+        b: 'Held steady',
+        c: 'Rose sharply',
+        e: 'Fell slightly',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Vibe-on-Vibe'],
+        explanation: 'Errors compound when a model extends code it generated itself. Seven of nine models degraded in the Vibe-on-Vibe setting, and complete failure rates rose sharply. The models included Claude Opus 4.6 and GPT-5.2, on 105 artifacts.'
+    },
+    {
+        setup: 'In 2026, ViBench tested open-weight models and frontier models on building whole apps on the first try.',
+        question: 'How did the open-weight models score first time?',
+        a: 'Over 90 percent',
+        b: 'About 50 percent',
+        c: 'Under 12 percent',
+        e: 'About 75 percent',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Open-Weight Models'],
+        explanation: 'The model tier decides much of a whole-app outcome. On ViBench no open-weight model passed 12 percent first time, and across 13 frontier models whole-repository pass rates ran from about 12 to 68 percent. In 2025, paid models built far more requested functions than free ones.'
+    },
+    {
+        setup: 'In 2025, AppForge had 12 LLMs build 101 Android apps and tested whether each app worked.',
+        question: 'What share did the best model get right?',
+        a: 'About 90 percent',
+        b: 'About 60 percent',
+        c: 'About 20 percent',
+        e: 'Under 1 percent',
+        mmr: 100,
+        tags: ['Whole-App Generation', 'Android Builds'],
+        explanation: 'The best of 12 LLMs, GPT-5, made under a fifth of the 101 Android apps functionally correct. A successful build hides whether a generated mobile app works: OpenHarmony apps built in nearly every task while only about half completed it.'
+    },
+    {
+        setup: 'Two 2026 benchmarks judged whether generated web apps work, using several different evaluators on the same apps.',
+        question: 'What did the verdict of working depend on?',
+        a: 'Page count',
+        b: 'File size',
+        c: 'Evaluator choice',
+        e: 'Color theme',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Who Judges'],
+        explanation: 'Whether a generated app counts as working depends on who checks. Pairwise step-level agreement between evaluators ranged from about a third to over 90 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts.'
+    },
+    {
+        setup: 'Developers chatted with Cursor and GitHub Copilot inside their editors and committed those sessions to public repositories.',
+        question: 'Who did they rely on to understand the code?',
+        a: 'Teammates',
+        b: 'Official docs',
+        c: 'AI assistant',
+        e: 'Code comments',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Understanding Help'],
+        explanation: 'In 11,579 committed IDE chat sessions from 899 developers, they delegated diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves. A 2025 grey literature review also found checks delegated back to the AI.'
+    },
+    {
+        setup: 'In 2026, eight LLMs wrote input scripts for LAMMPS, a molecular dynamics simulator.',
+        question: 'How often did the scripts pass the simulator parser?',
+        a: 'About 10 percent',
+        b: 'About 50 percent',
+        c: 'About 90 percent',
+        e: 'Under 1 percent',
+        mmr: 100,
+        tags: ['Checking Unread Code', 'Parser Pass Rate'],
+        explanation: 'The scripts passed the parser about 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct. Generated code that runs can still be scientifically wrong. This is domain-specific scientific code.'
+    },
+    {
+        setup: 'Introductory students met runnable bugs in generated code, and many of them edited the code directly.',
+        question: 'How did editing directly affect their next attempt?',
+        a: 'Failed more often',
+        b: 'Made no difference',
+        c: 'Succeeded more often',
+        e: 'Crashed the app',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Next Attempt'],
+        explanation: 'Learners who meet a runnable bug in generated code tend to edit the code directly and succeed more often on the next attempt. A wrong program caused by the prompt leads them to refine the prompt instead. The data is 2,636 sessions from 917 students in 2026.'
+    },
+    {
+        setup: 'In 2026, traces of GitHub Copilot, Claude Code and Codex timed every agent turn in real sessions.',
+        question: 'How fast did the agent turns usually complete?',
+        a: 'After many hours',
+        b: 'After several days',
+        c: 'Fairly quickly',
+        e: 'After a week',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Agent Turns'],
+        explanation: 'In 2026 agent workloads the long waits sit at the user. Agent turns complete quickly, and the gaps between turns are user idle periods of minutes. This bounds a 2025 finding about waiting for the model in streamed chat sessions.'
+    },
+    {
+        setup: 'On small exercises in 2022 and 2023, reworded requests recovered most first-attempt failures of Copilot and ChatGPT.',
+        question: 'Who wrote the rewording and feedback in these studies?',
+        a: 'Novice students',
+        b: 'The model itself',
+        c: 'The researchers',
+        e: 'Course tutors',
+        mmr: 100,
+        tags: ['Iteration & Repair', 'Who Reworded'],
+        explanation: 'Copilot solved about half of 166 CS1 problems first time and 60 percent of the rest after rewording, and ChatGPT reached about 97 percent of 184 bioinformatics exercises within seven attempts. The researchers, not novices, wrote the feedback. The gain holds for small exercises, not whole apps.'
+    },
+    {
+        setup: 'Generated service apps passed all their functional tests in 2025 and 2026 studies, and then ran for two days.',
+        question: 'What problem did those functional tests miss?',
+        a: 'Missing pages',
+        b: 'Syntax errors',
+        c: 'Memory growth',
+        e: 'Broken builds',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Missed by Tests'],
+        explanation: 'Generated service applications that pass their functional tests degrade under sustained load: memory grew steadily in most 48- to 50-hour runs. The 2026 study found the same aging in human-written code, so the finding is that functional tests miss it.'
+    },
+    {
+        setup: 'FDE-Bench in 2026 scored how often models resolved real deployment tasks for containers and clusters.',
+        question: 'How many deployment tasks did the models resolve?',
+        a: 'Almost none',
+        b: 'Every one',
+        c: 'Over half',
+        e: 'About 5 percent',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Container Deployment'],
+        explanation: 'Seven models resolved about 53 to 75 percent of 136 Docker, Compose and Kubernetes tasks, with service readiness the largest failure stage. In 2025, six LLMs produced deployable infrastructure templates on the first attempt only about a quarter of the time. Deployment configuration is a weak step in going live.'
+    },
+    {
+        setup: 'In 2026, researchers asked ChatGPT, Sabiá and GitHub Copilot to make generated Android screens accessible.',
+        question: 'What did those explicit requests often do?',
+        a: 'Fixed everything',
+        b: 'Changed nothing',
+        c: 'Added problems',
+        e: 'Removed screens',
+        mmr: 100,
+        tags: ['Prototype to Production', 'Explicit Requests'],
+        explanation: 'Generated native Android screens carry accessibility faults, and the 2026 paper found that explicit requests for accessibility often added problems. Jetpack Compose screens were more accessible than other layout methods. This agrees with the finding that asking for accessibility in the prompt does not make a site accessible.'
+    },
 ];
 
 export default juniorQuestions;

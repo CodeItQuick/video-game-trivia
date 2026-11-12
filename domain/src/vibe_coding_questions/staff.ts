@@ -525,6 +525,204 @@ const staffQuestions = [
         tags: ['Prototype to Production', 'Self-Evaluated Builds'],
         explanation: 'Domain experts built an omics analysis platform in under 10 minutes and four prompts, and a clinical inventory app met all eight requirements in about 13 hours. These 2026 case reports were written and evaluated by the builders, are narrow in scope, and say nothing about long-term upkeep.'
     },
+    {
+        setup: 'A 2025 interview study asked professional developers how they divide work with coding agents.',
+        question: 'How did it place the developers?',
+        a: 'Separate fixed camps',
+        b: 'Uniform shared style',
+        c: 'Along a continuum',
+        e: 'By job title',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Delegation Continuum'],
+        explanation: 'A 2025 interview study placed developers on a continuum from delegation to co-creation. Experienced professional developers mostly keep control of design and implementation, and use their expertise to steer the agent.'
+    },
+    {
+        setup: 'A manager hires non-programmers to build with ChatGPT and expects the tool to break the work down for them.',
+        question: 'What blocked learners without programming knowledge?',
+        a: 'Nothing at all',
+        b: 'Model rate limits',
+        c: 'Framing usable requests',
+        e: 'Choosing a tool',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Task Framing'],
+        explanation: 'Learners without programming knowledge could not turn a task into requests the model could act on, and a computational thinking score predicted who could develop software with ChatGPT. Technical expertise, not AI familiarity or communication skill, predicted success in 2025.'
+    },
+    {
+        setup: 'A 2025 log study read 2,376 ChatGPT interactions from 120 students for signs of reflection and evaluation.',
+        question: 'How common were reflection and evaluation?',
+        a: 'Very common',
+        b: 'Always present',
+        c: 'Quite rare',
+        e: 'Fairly typical',
+        mmr: 400,
+        tags: ['Builders & Skills', 'Rare Reflection'],
+        explanation: 'Reflection and evaluation were rare in the 2,376 interactions. Planning before prompting marks the students who succeed with an AI coding assistant, and struggling students used it reactively for answers.'
+    },
+    {
+        setup: 'In 2026, agents and six app builder platforms built websites that had to store and process data.',
+        question: 'What did fancy visual effects tend to hide?',
+        a: 'Faster loading',
+        b: 'Full test coverage',
+        c: 'Absent data storage',
+        e: 'Extra features',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'Visual Effects'],
+        explanation: 'Agents asked to build a website tend to generate the frontend only, and fancy visual effects mask missing data processing and storage. FullStack-Bench tests frontend, backend and database separately to expose the gap.'
+    },
+    {
+        setup: 'In 2026, three coding agents generated 300 apps in Python, JavaScript and Java, then ran them in clean environments.',
+        question: 'Which language ran out of the box least often?',
+        a: 'Python apps',
+        b: 'JavaScript apps',
+        c: 'Java apps',
+        e: 'Equal everywhere',
+        mmr: 400,
+        tags: ['Whole-App Generation', 'Language Gap'],
+        explanation: 'About two thirds of artifacts ran out of the box, and half of the failures were missing dependencies and configuration rather than faulty code. Java ran at about 44 percent, the lowest of the three languages.'
+    },
+    {
+        setup: 'A lead plans review gates that assume vibe coders read and edit the generated code.',
+        question: 'How often do vibe coders analyze or edit it?',
+        a: 'Each session',
+        b: 'Very often',
+        c: 'Only rarely',
+        e: 'Each commit',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Code Engagement'],
+        explanation: 'Vibe coders mostly verify by running the app. Quality assurance is often skipped, outputs are kept unmodified or checks are delegated back to the AI, and builders rarely analyze or edit the code. A 2025 hackathon also observed limited engagement with engineering practice.'
+    },
+    {
+        setup: 'A clinician-built app passed all 78 automated cases, and then an independent review examined the test suite.',
+        question: 'What in the suite did the review correct?',
+        a: 'Nothing at all',
+        b: 'Test names',
+        c: 'Expected results',
+        e: 'Runner settings',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Wrong Expectations'],
+        explanation: 'Independent review corrected 17 expected results and found a privacy breach, although all 78 automated cases had passed and usability scored 92. The most consequential defects in deployed AI-built tools are silent: plausible but wrong outputs, and here wrong expectations in the tests themselves.'
+    },
+    {
+        setup: 'Analysts checked AI-generated data analyses in 2024 without having written the code.',
+        question: 'Which artifacts did they inspect along the way?',
+        a: 'Commit histories',
+        b: 'Server logs',
+        c: 'Intermediate tables',
+        e: 'License files',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Intermediate Tables'],
+        explanation: 'People checking an AI-generated data analysis check the data as much as the code. They compare results with values they already know and inspect intermediate tables, and experienced analysts plan their checks systematically.'
+    },
+    {
+        setup: 'Non-programmers chose between candidate SQL programs by comparing their outputs on chosen inputs in 2022.',
+        question: 'How often did their picks match expert annotators?',
+        a: 'Every time',
+        b: 'One in ten',
+        c: 'Three in four',
+        e: 'Half the time',
+        mmr: 400,
+        tags: ['Checking Unread Code', 'Expert Agreement'],
+        explanation: 'Checking behavior on concrete inputs lets people judge programs they cannot read. Non-programmers matched expert annotators at 75 percent accuracy, and in 2025 visual tests generated from prompt constraints improved issue detection in data-wrangling scripts.'
+    },
+    {
+        setup: 'In 2024, 120 beginning coders kept extending failing prompts to a code model across a whole study.',
+        question: 'How did their prompting change over the study?',
+        a: 'Steadily improved',
+        b: 'Improved quickly',
+        c: 'Stayed flat',
+        e: 'Became perfect',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Flat Learning'],
+        explanation: 'Beginners kept extending a failing prompt even when a fresh one would have worked better, and their prompting did not improve during the study. Students whose prompts failed clarified their intent instead of tracing the code or the failing tests.'
+    },
+    {
+        setup: 'A team plans its prompt budget for a vibe coding project mostly around new features.',
+        question: 'What share of student prompts on Replit were debugging?',
+        a: 'About 5 percent',
+        b: 'About 25 percent',
+        c: 'About 60 percent',
+        e: 'Nearly all',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Repair Share'],
+        explanation: 'Most prompting in a vibe coding session is repair: 61 percent of the prompts of students on Replit were debugging requests. In IDE chat sessions, modification and debugging persisted across consecutive turns once the opening turns had framed the task.'
+    },
+    {
+        setup: 'In 2025, 355 introductory students switched between prompting an AI and editing code by hand.',
+        question: 'What role did most of their manual edits play?',
+        a: 'Full rewrites',
+        b: 'New features',
+        c: 'Last-mile repairs',
+        e: 'Style cleanup',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'Last-Mile Edits'],
+        explanation: 'Builders move from prompting to manual editing as tasks get harder, and most of those edits are short last-mile repairs, often a single line. A 2025 framework analysis names the decision of when to edit by hand as a core vibe coding skill.'
+    },
+    {
+        setup: 'Unhelpful ChatGPT responses raised the odds of abandoning a complex web task by a factor of 11.',
+        question: 'What limits how far that finding reaches?',
+        a: 'Thousands of trials',
+        b: 'Many replications',
+        c: 'Single small study',
+        e: 'Vendor data',
+        mmr: 400,
+        tags: ['Iteration & Repair', 'One Study'],
+        explanation: 'Persistent unhelpful responses drive builders to give up: 17 of 26 participants abandoned ChatGPT in a complex web task. The evidence is one 2024 study with the ChatGPT of that year, so the size of the effect for current tools is unknown.'
+    },
+    {
+        setup: 'In 2026, some learners building with Cursor had to explain each AI change before accepting it.',
+        question: 'What did that gate do to maintenance failures without AI?',
+        a: 'Doubled failures',
+        b: 'Changed nothing',
+        c: 'Halved failures',
+        e: 'Ended failures',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Explanation Gate'],
+        explanation: 'During an AI blackout, 77 percent of free builders failed a maintenance task, against 39 percent with an explanation gate. Code quality with the AI available was about equal. The tasks were short, not months of upkeep.'
+    },
+    {
+        setup: 'A team reports that taking vibe-coded software toward production shifted effort to stating left-out constraints.',
+        question: 'How strong is the evidence behind that finding?',
+        a: 'Large survey',
+        b: 'Randomized trial',
+        c: 'Single-team report',
+        e: 'Vendor benchmark',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Evidence Strength'],
+        explanation: 'Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints such as tenant isolation, background processing and integration. The evidence is a 2026 experience report from one team on two systems, with 2025 product team interviews.'
+    },
+    {
+        setup: 'In 2025, builders asked ChatGPT and Claude for accessible sites, and violation counts fell.',
+        question: 'Which kind of barrier persisted anyway?',
+        a: 'Nothing remained',
+        b: 'Spelling errors',
+        c: 'Semantic barriers',
+        e: 'Slow loading',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Persistent Barriers'],
+        explanation: 'Asking for accessibility in the prompt does not make a generated site accessible. With ChatGPT and Claude it reduced violations, but semantic barriers persisted, and across five AI design tools it did not improve compliance.'
+    },
+    {
+        setup: 'Vibe coders describe their apps as fast to build but flawed in reliability and maintainability.',
+        question: 'What do these builders say motivates them?',
+        a: 'Code quality',
+        b: 'Long-term upkeep',
+        c: 'Build speed',
+        e: 'Security gains',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Speed Motive'],
+        explanation: 'Vibe coders themselves mostly judge the result fast but flawed. Motivated by speed, they report reliability and maintainability concerns about what they built. This is self-report from practitioner accounts, not measurement.'
+    },
+    {
+        setup: 'Surveys and interviews from 2025 and 2026 found non-technical vibe coders stalled at deployment and maintenance.',
+        question: 'Which development setting does that evidence cover?',
+        a: 'Local IDEs only',
+        b: 'Mainframe terminals',
+        c: 'Cloud coding environments',
+        e: 'Spreadsheet macros',
+        mmr: 400,
+        tags: ['Prototype to Production', 'Study Setting'],
+        explanation: 'Non-technical users can build high-fidelity throw-away prototypes, but deployment and long-term maintenance stay dependent on technical expertise. The evidence covers cloud development environments of 2025 to 2026.'
+    },
 ];
 
 export default staffQuestions;

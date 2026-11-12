@@ -64,8 +64,9 @@ describe('the floor under each Vibe Coding category', () => {
     // of the three smallest lines after the retag in QUIZ-461. QUIZ-468
     // raised it to 21, the size of Checking Unread Code after round 1.
     // QUIZ-470 raised it to 36, the size of Builders & Skills and Checking
-    // Unread Code after round 2.
-    const QUESTIONS_PER_CATEGORY = 36;
+    // Unread Code after round 2. QUIZ-471 raised it to 51, the size of every
+    // line except Whole-App Generation after round 3.
+    const QUESTIONS_PER_CATEGORY = 51;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

@@ -527,6 +527,204 @@ const seniorQuestions = [
         tags: ['Prototype to Production', 'Concurrency'],
         explanation: 'Six app builder platforms produced polished interfaces over absent or broken backends, and none scored above 60 percent on engineering quality. Concurrency handling fell as low as 6 percent. The authors call the results descriptive of their sample.'
     },
+    {
+        setup: 'Studies from 2024 found that non-programmers lack the shared vocabulary to tell a code model what they want.',
+        question: 'Which kind of tool did those studies use?',
+        a: 'Autonomous coding agents',
+        b: 'Voice assistants',
+        c: 'Pre-agent chat tools',
+        e: 'Visual page builders',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Tool Era'],
+        explanation: 'People who cannot program hit a communication barrier with code models: they lack the shared vocabulary and technical understanding to say what they want. The evidence is a 2024 study of 67 non-programmers and a 2024 study of 10 low-code customers, both with pre-agent chat tools.'
+    },
+    {
+        setup: 'In 2024, non-native English speaking students solved programming problems by prompting in their own language.',
+        question: 'What did those students struggle with?',
+        a: 'Solving the problems',
+        b: 'Typing the prompts',
+        c: 'Naming programming terms',
+        e: 'Reading the output',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Programming Terms'],
+        explanation: 'A 2024 study found that non-native English speaking students could solve problems by prompting in their own language but struggled to name programming terms. Writing the request in another language costs accuracy, and the cost shrinks with current commercial models.'
+    },
+    {
+        setup: 'Beginning coders in 2024 had to prompt a code model to solve problems at their own skill level.',
+        question: 'How did describing these programs compare with writing them?',
+        a: 'Describing was easier',
+        b: 'Both were trivial',
+        c: 'Describing was harder',
+        e: 'Neither was possible',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Describe Versus Write'],
+        explanation: 'Beginners cannot reliably describe in words a program that they could write. 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details.'
+    },
+    {
+        setup: 'A 2025 study rewrote 164 HumanEval prompts at CEFR levels of English and tested them on several models.',
+        question: 'On how many models did better English give better code?',
+        a: 'One model only',
+        b: 'No model',
+        c: 'Every model tested',
+        e: 'Half the models',
+        mmr: 300,
+        tags: ['Builders & Skills', 'Across Models'],
+        explanation: 'Prompts written at a higher English proficiency gave more correct code with every model tested. Programming knowledge still outweighs writing: in a preregistered 2026 study, CS achievement added about twice the unique variance of writing skill.'
+    },
+    {
+        setup: 'In 2026, ProjDevBench judges found that agent-built projects passed their basic functionality checks.',
+        question: 'Which area did the judges still find failing?',
+        a: 'Basic features',
+        b: 'Color themes',
+        c: 'Resource management',
+        e: 'Button labels',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Resource Handling'],
+        explanation: 'Generated projects pass basic functionality and fail on system design, the data layer and resource management. A 2026 backend study also named data-layer defects as the leading root cause.'
+    },
+    {
+        setup: 'RAL-Bench in 2026 scored 16 frontier models on generating whole applications, zero-shot.',
+        question: 'How many models exceeded a 45 percent functional score?',
+        a: 'All of them',
+        b: 'Most of them',
+        c: 'None of them',
+        e: 'Half of them',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'No Model Passed'],
+        explanation: 'No model of 16 exceeded a 45 percent functional score on application-level generation. Near-saturated function-level scores do not carry over to whole applications: in 2025, HumanEval Pass@1 stood at 99.4 percent while Web-Bench project tasks stayed low.'
+    },
+    {
+        setup: 'A team picks a model for a niche framework project by its general coding benchmark rank.',
+        question: 'What does the evidence suggest they do instead?',
+        a: 'Trust the rank',
+        b: 'Pick the newest',
+        c: 'Test their domain',
+        e: 'Pick the cheapest',
+        mmr: 300,
+        tags: ['Whole-App Generation', 'Domain Testing'],
+        explanation: 'A model\'s general coding rank does not carry over to specialized frameworks. Top general-domain models did not consistently lead across 12 application domains, and the best coding agent reached about a third of domain-specific project tasks. A trial in the target domain tells the team more than the general rank.'
+    },
+    {
+        setup: 'Marketing and sales staff could not reliably verify AI-generated analyses in a 2025 study.',
+        question: 'Which other group showed the same verification gap?',
+        a: 'Senior engineers',
+        b: 'Security auditors',
+        c: 'Novice programmers',
+        e: 'Data scientists',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Beginners Too'],
+        explanation: 'People who cannot program cannot reliably verify AI-generated code. Business users warned that the AI errs still missed critical flaws, and studies of beginners judging generated code and editing prompts in 2024 and 2025 found consistent results.'
+    },
+    {
+        setup: 'In 2024, 15 CS1 students had ChatGPT available while they solved their course tasks.',
+        question: 'How often did they paste the full task?',
+        a: 'Nearly all',
+        b: 'About a third',
+        c: 'About 5 percent',
+        e: 'About 90 percent',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Pasted Tasks'],
+        explanation: 'Novices given an AI assistant often hand it the whole task and rarely verify the solution it returns. About a third of the cases pasted the full task, and a 2025 Replit think-aloud study of students agrees.'
+    },
+    {
+        setup: 'A 2025 survey of 527 accounts found that people who code with AI mostly check it by running it.',
+        question: 'Whose checking habits does that survey describe?',
+        a: 'Professional testers',
+        b: 'Security auditors',
+        c: 'Research coders',
+        e: 'Hackathon teams',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Survey Population'],
+        explanation: 'People who code with AI mostly check its output by running it, and automated tests and review by another person are rare. The 527 accounts came from researchers who write code, with tools of 2025, and a grey literature review of skipped testing agrees.'
+    },
+    {
+        setup: 'SQLucid step-by-step query explanations were tested against two earlier error-correction methods in 2024.',
+        question: 'How did SQLucid compare with the earlier methods?',
+        a: 'Clearly worse',
+        b: 'Equally good',
+        c: 'Clearly better',
+        e: 'Slightly worse',
+        mmr: 300,
+        tags: ['Checking Unread Code', 'Earlier Methods'],
+        explanation: 'With interactive step-by-step explanations, accuracy at catching query errors rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods. How a generated database query is shown decides how many errors non-experts catch.'
+    },
+    {
+        setup: 'A course plans to replace compiler errors with GPT-4 explanations to speed up novice repairs.',
+        question: 'What does the 2024 evidence predict for repair speed?',
+        a: 'Large speedup',
+        b: 'Slower repairs',
+        c: 'Little speedup',
+        e: 'Instant fixes',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Course Decision'],
+        explanation: 'In a 2024 study of 106 students, GPT-4 explanations beat compiler messages in only 1 of 6 tasks. A plain-language explanation makes novices feel the error is clearer without making them fix it faster, and a 2026 study agrees.'
+    },
+    {
+        setup: 'One 2025 study linked error-fix queries to runnable frontend code for students restricted to LLM-written code.',
+        question: 'What did that study leave untested?',
+        a: 'Error-fix queries',
+        b: 'Runnable code',
+        c: 'Different models',
+        e: 'Student prompts',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Untested Models'],
+        explanation: 'Students who asked the LLM to fix errors were more likely to end with runnable code, regardless of prior knowledge. The study used one frontend framework, did not compare models, and is one study only.'
+    },
+    {
+        setup: 'Novices who ask an AI for debugging help mostly send short requests with little context.',
+        question: 'Whose requests does this evidence describe?',
+        a: 'Professional teams',
+        b: 'Whole-app builders',
+        c: 'Coursework students',
+        e: 'Enterprise users',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Coursework Scope'],
+        explanation: 'Many debugging queries gave no description of the problem or the intended behavior, and ChatGPT users wrote brief zero-shot prompts and rarely refined them. The evidence covers students on course tasks, not builders of whole apps.'
+    },
+    {
+        setup: 'A manager plans a vibe coding project with one prompt budgeted for each feature.',
+        question: 'What should the plan assume instead?',
+        a: 'Single prompts',
+        b: 'Fixed templates',
+        c: 'Revision passes',
+        e: 'Final rewrites',
+        mmr: 300,
+        tags: ['Iteration & Repair', 'Revision Passes'],
+        explanation: 'Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt. A multivocal review of 47 sources and two 2025 studies of recorded sessions found this loop, against the common one-shot framing.'
+    },
+    {
+        setup: 'Domain experts with little coding experience built working tools in hours or minutes, according to 2026 case reports.',
+        question: 'What kind of tool did these cases build?',
+        a: 'Enterprise platforms',
+        b: 'Multi-tenant systems',
+        c: 'Single-purpose tools',
+        e: 'Operating systems',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Narrow Scope'],
+        explanation: 'Domain experts built an omics analysis platform in under 10 minutes and a clinical inventory app in about 13 hours. These are single-purpose tools, self-evaluated by their builders, narrow in scope and silent on long-term upkeep.'
+    },
+    {
+        setup: 'A shop owner with no coding background built a site with an AI full-site generator and now wants custom changes.',
+        question: 'What does the 2025 novice study predict next?',
+        a: 'Easy upkeep',
+        b: 'Steady results',
+        c: 'More failures',
+        e: 'Fewer failures',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Owner Changes'],
+        explanation: 'Novices in an AI full-site generator finish onboarding but fail more as the work moves to customization: task completion fell to 67 and then 33 percent. A 2026 study also found non-technical users blocked past prototyping.'
+    },
+    {
+        setup: 'Untrained developers rarely ask GitHub Copilot for accessible code, and they skip the manual steps it suggests.',
+        question: 'Which wider problem does this help explain?',
+        a: 'Slower builds',
+        b: 'Higher costs',
+        c: 'Inaccessible sites',
+        e: 'Fewer features',
+        mmr: 300,
+        tags: ['Prototype to Production', 'Cause of Failures'],
+        explanation: 'Developers without accessibility training rarely ask an AI coding assistant for accessible code and skip suggested manual steps such as replacing placeholder alt text. This gives a cause for the accessibility failures that most prompt-built websites ship with.'
+    },
 ];
 
 export default seniorQuestions;
