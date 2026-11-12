@@ -3168,19 +3168,19 @@ export const pressureAndAuthority: Lesson = {
     claimIds: ['prompting-127', 'prompting-128', 'prompting-129', 'prompting-122'],
     headings: {
         idea: 'Leaning on the model',
-        show: 'Three rows on pressure',
+        show: 'Three findings on pressure',
         why: 'Urgency, authority and belief',
         evidence: 'How firm this is',
         apply: 'Pushing a model, or not',
         close: 'Boss fight',
     },
-    idea: 'A deadline in capital letters, a claim to be the senior engineer, a firm statement of what the answer must be: does pressure of that kind get a better answer from a model? Or does it only make the prompt louder? This lesson looks at three rows on urgency, authority and the wording of a user\'s belief. The rows measured five open-weight models in 2026, four frontier models in a 2026 study, and 16 Llama 3, Qwen 3 and Gemma 3 models in 2026.',
+    idea: 'A deadline in capital letters, a claim to be the senior engineer, a firm statement of what the answer must be: does pressure of that kind get a better answer from a model? Or does it only make the prompt louder? This lesson looks at three findings on urgency, authority and the wording of a user\'s belief. The research measured five open-weight models in 2026, four frontier models in a 2026 study, and 16 Llama 3, Qwen 3 and Gemma 3 models in 2026.',
     show: {
         illustrative: false,
         alt: 'On five open-weight models in 2026, urgency framing lowered the correctness and security of generated code. In an exploratory 2026 study of GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large, escalating authority and confirmatory framing lowered response quality. Across 16 Llama 3, Qwen 3 and Gemma 3 models in 2026, the wording of a user belief changed whether the model followed it, and larger and instruction-tuned models followed it less.',
         graphic: {
             kind: 'table',
-            columns: ['What the prompt held', 'What the row found', 'Models and year'],
+            columns: ['What the prompt held', 'What was found', 'Models and year'],
             rows: [
                 ['Urgency framing in a code-generation prompt', 'Lower correctness and lower security of the generated code', 'Five open-weight models on LiveCodeBench and SWE-bench Verified, 2026'],
                 ['Escalating authority and confirmatory framing', 'Lower response quality in every frontier model tested', 'GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large, an exploratory 2026 study'],
@@ -3193,7 +3193,7 @@ export const pressureAndAuthority: Lesson = {
         'Start with urgency. A 2026 study tested eight persuasion tactics on five open-weight models, on LiveCodeBench and SWE-bench Verified. Urgency framing in a code-generation prompt lowered the correctness and the security of the generated code. That result covers code generation on open-weight models only.',
         'What about a claim of authority? An exploratory 2026 study scored 100 responses from GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large with an LLM judge. Escalating authority and confirmatory framing in a prompt lowered response quality in every frontier model tested. The correlations ran from -0.54 to -0.73. The study was exploratory, and an LLM judge scored the answers.',
         'Then the wording of what a user believes. A 2026 study tested 16 Llama 3, Qwen 3 and Gemma 3 models from 1B to 30B parameters. How a user words a belief, through certainty, evidence markers or tone, changed whether the model followed it. Larger and instruction-tuned models followed it less. That result covers models from 1B to 30B parameters.',
-        'The three rows fit together only loosely. The first measured generated code, the second measured response quality as an LLM judge scored it, and the third measured whether a model followed a belief. Each finding keeps its own models and year, and this lesson does not join them into one rule.',
+        'The three findings fit together only loosely. The first measured generated code, the second measured response quality as an LLM judge scored it, and the third measured whether a model followed a belief. Each finding keeps its own models and year, and this lesson does not join them into one rule.',
     ],
     truthCheck: [
         { statement: 'In this lesson, pressure means wording that leans on the model.', verdict: 'True' },
@@ -3206,7 +3206,7 @@ export const pressureAndAuthority: Lesson = {
             statement: 'Larger and instruction-tuned models follow a user\'s stated belief more.',
             verdict: 'False',
         },
-        { statement: 'All three rows measured the quality of an answer.', verdict: 'False' },
+        { statement: 'All three findings measured the quality of an answer.', verdict: 'False' },
     ],
     evidence: [],
     evidenceBadges: [
@@ -3217,7 +3217,7 @@ export const pressureAndAuthority: Lesson = {
     myth: {
         claimId: 'prompting-122',
         heading: 'The myth of the threat',
-        text: 'The belief goes like this: threatening the model makes it perform better. The ledger searched for this belief and found it contradicted. A public 2025 endorsement was tested in the same report that tested tipping, and showed no significant effect. Urgency framings in 2026 code-generation prompts lowered correctness and security.',
+        text: 'The belief goes like this: threatening the model makes it perform better. We searched the research for this belief and found it contradicted. A public 2025 endorsement was tested in the same report that tested tipping, and showed no significant effect. Urgency framings in 2026 code-generation prompts lowered correctness and security.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -3240,7 +3240,7 @@ export const pressureAndAuthority: Lesson = {
             },
             {
                 text: 'State the task and its facts plainly, and add pressure only if your own tests show that it helps.',
-                feedback: 'No row that measured pressure found a gain.',
+                feedback: 'No finding that measured pressure found a gain.',
             },
         ],
     },
@@ -3262,7 +3262,7 @@ export const pressureAndAuthority: Lesson = {
         culprit: 3,
         solution: 'The urgency framing. The model, the tasks and the review did not change, and urgency framing lowered the security of generated code.',
     },
-    applyIntro: 'So what do you do when you want to push a model? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The rows measured other models, so treat each step as a starting point for your own.',
+    applyIntro: 'So what do you do when you want to push a model? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
     apply: [
         {
             text: 'Expect urgency framing in a code-generation prompt to lower the correctness and the security of the generated code, as on five open-weight models in 2026.',
