@@ -337,10 +337,10 @@ export const whatInsideChainMatters: Lesson = {
                 claimId: 'prompting-06',
                 feedback: 'Planning gains appeared only with a prompt specific to the problem class, and decayed past the size in the examples.',
             },
-            { text: 'Test the prompt on the 7B model as well as the 70B model.', feedback: 'The rows name small models as the place where accuracy fell.' },
+            { text: 'Test the prompt on the 7B model as well as the 70B model.', feedback: 'The findings name small models as the place where accuracy fell.' },
         ],
     },
-    applyIntro: 'So what goes into the chain that you show a model? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The steps keep to what each row measured, so treat each one as a starting point for your own model.',
+    applyIntro: 'So what goes into the chain that you show a model? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The steps keep to what the research measured, so treat each one as a starting point for your own model.',
     apply: [
         { text: 'Keep each step of an exemplar relevant to the query and in the correct order, since those mattered more than whether the steps were correct on text-davinci-002 in 2022.', claimId: 'prompting-05', headline: 'Keep exemplar steps relevant and in order' },
         { text: 'Check a chain that a small model continues for arithmetic errors, since one such error cost small models 50 to 60 percent accuracy in 2026.', claimId: 'prompting-83', headline: 'Check a small model\'s chain for arithmetic errors' },
