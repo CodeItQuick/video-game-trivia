@@ -9,7 +9,7 @@ defineProps<{ graphic: Extract<Graphic, { kind: 'table' }> }>();
     <table class="w-full text-left">
       <thead>
         <tr>
-          <th v-for="column in graphic.columns" :key="column" scope="col" class="p-2 border-b border-border align-top">{{ column }}</th>
+          <th v-for="column in graphic.columns" :key="column" scope="col" class="p-2 border-b border-border align-top font-semibold">{{ column }}</th>
         </tr>
       </thead>
       <tbody>

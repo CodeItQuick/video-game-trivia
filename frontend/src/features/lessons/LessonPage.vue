@@ -284,7 +284,7 @@ onUnmounted(() => {
       <section class="lesson-sources mb-4">
         <div v-for="claim in lesson.claims" :key="claim.claimId" class="mt-4">
           <div class="flex items-center gap-2 mb-1">
-            <span class="px-2 py-0.5 rounded text-(length:--type-xs) font-bold" :class="gradeClass(claim.grade)">
+            <span class="px-2 py-0.5 rounded text-(length:--type-xs) font-semibold" :class="gradeClass(claim.grade)">
               {{ claim.grade }}
             </span>
             <span v-if="claim.grade === 'contested'" class="text-(length:--type-sm) font-semibold">The evidence disagrees</span>
