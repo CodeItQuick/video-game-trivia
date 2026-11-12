@@ -79,6 +79,16 @@ names that meaning.
 | `--color-sage-hover` | `#3A6357` | Hover on sage, and sage-colored text. Plain sage text measures 4.35:1 on the page (QUIZ-632). |
 | `--color-rose` | `#C4756A` | A fill only. As text it measures 3.13:1. |
 | `--color-amber` | `#8A6116` | The "Partly" verdict of a truth check. About 4.8:1 on `--color-bg`. |
+| `--color-sage-text` | `#3A6357` | Sage-colored text. The same value as `--color-sage-hover`. 6.15:1 on `--color-bg`, 6.77:1 on `--color-surface`. |
+| `--color-rose-text` | `#A2554B` | Rose-colored text. 4.85:1 and 5.33:1. |
+| `--color-correct` | `#2E6B3F` | A right answer. It is not the link color. 5.80:1 and 6.38:1. |
+| `--color-incorrect` | `#A4402F` | A wrong answer. 5.69:1 and 6.26:1. |
+| `--color-grade-strong` | `#245E86` | The "strong" evidence grade. 6.32:1 and 6.95:1. |
+| `--color-grade-moderate` | `#4A4FA0` | The "moderate" evidence grade. 6.55:1 and 7.20:1. |
+| `--color-grade-contested` | `#8A6116` | The "contested" evidence grade. The amber value. 5.02:1 and 5.52:1. |
+| `--color-grade-folklore` | `#7A4A7E` | The "folklore" evidence grade. 6.14:1 and 6.76:1. |
+| `--color-grade-unsupported` | `#626875` | The "unsupported" evidence grade. 5.08:1 and 5.59:1. |
+| `--color-grade-retired` | `#626875` | The "retired" evidence grade. It shares the unsupported value. |
 | `--color-text-primary` | `#1E2328` | Body text and headings |
 | `--color-text-secondary` | `#626875` | Supporting text. It measures 4.5:1 or more on `--color-bg`. |
 | `--color-error-*` | 5 values | The error banner only |
