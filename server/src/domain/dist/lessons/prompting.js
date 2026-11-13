@@ -3041,33 +3041,45 @@ exports.pressureAndAuthority = {
                 ['Escalating authority and confirmatory framing', 'Lower response quality in every frontier model tested', 'GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large, an exploratory 2026 study'],
                 ['A user belief worded with certainty, evidence markers or tone', 'Changed whether the model followed it, and larger and instruction-tuned models followed it less', '16 Llama 3, Qwen 3 and Gemma 3 models from 1B to 30B parameters, 2026'],
             ],
+            // QUIZ-734. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-127', 'prompting-128', 'prompting-129'],
         },
     },
-    why: [
-        'Pressure here means wording that leans on the model: urgency, a claim of authority, or a firm statement of what the user already believes. The last lesson looked at emotion, tips and threats. This lesson looks at pressure of this kind, in three 2026 studies.',
-        'Start with urgency. A 2026 study tested eight persuasion tactics on five open-weight models, on LiveCodeBench and SWE-bench Verified. Urgency framing in a code-generation prompt lowered the correctness and the security of the generated code. That result covers code generation on open-weight models only.',
-        'What about a claim of authority? An exploratory 2026 study scored 100 responses from GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large with an LLM judge. Escalating authority and confirmatory framing in a prompt lowered response quality in every frontier model tested. The correlations ran from -0.54 to -0.73. The study was exploratory, and an LLM judge scored the answers.',
-        'Then the wording of what a user believes. A 2026 study tested 16 Llama 3, Qwen 3 and Gemma 3 models from 1B to 30B parameters. How a user words a belief, through certainty, evidence markers or tone, changed whether the model followed it. Larger and instruction-tuned models followed it less. That result covers models from 1B to 30B parameters.',
-        'The three findings fit together only loosely. The first measured generated code, the second measured response quality as an LLM judge scored it, and the third measured whether a model followed a belief. Each finding keeps its own models and year, and this lesson does not join them into one rule.',
-    ],
-    truthCheck: [
-        { statement: 'In this lesson, pressure means wording that leans on the model.', verdict: 'True' },
-        { statement: 'Urgency framing raised the correctness of generated code.', verdict: 'False' },
-        {
-            statement: 'Escalating authority and confirmatory framing lowered response quality in every frontier model tested.',
-            verdict: 'True',
-        },
-        {
-            statement: 'Larger and instruction-tuned models follow a user\'s stated belief more.',
-            verdict: 'False',
-        },
-        { statement: 'All three findings measured the quality of an answer.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-127', label: 'Urgency in code-generation prompts' },
-        { claimId: 'prompting-128', label: 'Escalating authority and confirmatory framing' },
-        { claimId: 'prompting-129', label: 'How a user words a belief' },
+    // QUIZ-734. One page for each finding, from urgency to the wording of a belief. The lesson has no gap guesser
+    // and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Urgency in a code prompt',
+            text: 'Does urgency get you better code? A 2026 study tested eight persuasion tactics on five open-weight models, on LiveCodeBench and SWE-bench Verified. Urgency framing in a code-generation prompt lowered the correctness and the security of the generated code. That result covers code generation on open-weight models only.',
+            claimId: 'prompting-127',
+            aside: {
+                heading: 'What pressure means here',
+                text: 'Pressure here means wording that leans on the model: urgency, a claim of authority, or a firm statement of what the user already believes. The last lesson looked at emotion, tips and threats. This lesson looks at pressure of this kind, in three 2026 studies.',
+            },
+            check: { statement: 'Urgency framing raised the correctness of generated code.', verdict: 'False' },
+            badge: 'Urgency in code-generation prompts',
+            withMyth: true,
+        },
+        {
+            heading: 'A claim of authority',
+            text: 'What about a claim of authority? An exploratory 2026 study scored 100 responses from GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large with an LLM judge. Escalating authority and confirmatory framing in a prompt lowered response quality in every frontier model tested. The correlations ran from -0.54 to -0.73. The study was exploratory, and an LLM judge scored the answers.',
+            claimId: 'prompting-128',
+            check: { statement: 'Escalating authority and confirmatory framing lowered response quality in every frontier model tested.', verdict: 'True' },
+            badge: 'Escalating authority and confirmatory framing',
+        },
+        {
+            heading: 'How a user words a belief',
+            text: 'Does the way a user words a belief matter? A 2026 study tested 16 Llama 3, Qwen 3 and Gemma 3 models from 1B to 30B parameters. How a user words a belief, through certainty, evidence markers or tone, changed whether the model followed it. Larger and instruction-tuned models followed it less. That result covers models from 1B to 30B parameters.',
+            claimId: 'prompting-129',
+            aside: {
+                heading: 'Three separate measures',
+                text: 'The three findings fit together only loosely. The first measured generated code, the second measured response quality as an LLM judge scored it, and the third measured whether a model followed a belief. Each finding keeps its own models and year, and this lesson does not join them into one rule.',
+            },
+            check: { statement: 'Larger and instruction-tuned models follow a user\'s stated belief more.', verdict: 'False' },
+            badge: 'How a user words a belief',
+        },
     ],
     myth: {
         claimId: 'prompting-122',
@@ -3077,21 +3089,23 @@ exports.pressureAndAuthority = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your code assistant gives weak answers. A teammate wants to add "I am the principal engineer, and the answer is X. Confirm it." What do you do?',
+        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add it. Authority gets a better answer.',
                 claimId: 'prompting-128',
-                feedback: 'Escalating authority and confirmatory framing lowered response quality in every frontier model tested.',
+                feedback: 'The finding "A claim of authority" rules this out.',
             },
             {
                 text: 'Add "This is urgent" as well.',
                 claimId: 'prompting-127',
-                feedback: 'Urgency framing lowered the correctness and the security of generated code.',
+                feedback: 'The finding "Urgency in a code prompt" rules this out.',
             },
             {
                 text: 'State the belief with full certainty, since a larger model follows a confident user.',
                 claimId: 'prompting-129',
-                feedback: 'Larger and instruction-tuned models followed a stated belief less.',
+                feedback: 'The finding "How a user words a belief" rules this out.',
             },
             {
                 text: 'State the task and its facts plainly, and add pressure only if your own tests show that it helps.',
@@ -3117,34 +3131,12 @@ exports.pressureAndAuthority = {
         culprit: 3,
         solution: 'The urgency framing. The model, the tasks and the review did not change, and urgency framing lowered the security of generated code.',
     },
-    applyIntro: 'So what do you do when you want to push a model? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect urgency framing in a code-generation prompt to lower the correctness and the security of the generated code, as on five open-weight models in 2026.',
-            claimId: 'prompting-127',
-            headline: 'Expect urgency to lower code correctness',
-        },
-        {
-            text: 'Expect escalating authority and confirmatory framing to lower response quality, as in every frontier model tested in an exploratory 2026 study.',
-            claimId: 'prompting-128',
-            headline: 'Expect authority and confirmatory framing to lower quality',
-        },
-        {
-            text: 'Expect the way a user words a belief, through certainty, evidence markers or tone, to change whether the model follows it, as across 16 Llama 3, Qwen 3 and Gemma 3 models in 2026.',
-            claimId: 'prompting-129',
-            headline: 'Expect belief wording to change whether it is followed',
-        },
-        {
-            text: 'Expect larger and instruction-tuned models to follow such a belief less, as in that 2026 study.',
-            claimId: 'prompting-129',
-            headline: 'Expect larger models to follow a belief less',
-        },
-        { text: 'State the task and its facts plainly, and add pressure only if your own tests show that it helps.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover when chain of thought helps.',
         seeLessonId: 'when-chain-of-thought-helps',
     },
+    // QUIZ-734. No guess game, so the findings follow the idea. The table recaps the three findings.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.lostAcrossTurns = {
     id: 'lost-across-turns',

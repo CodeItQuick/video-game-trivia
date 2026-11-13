@@ -46,8 +46,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'how-many-rules-a-prompt-holds',
     'specific-is-not-the-same-as-long',
     'prompts-for-code',
-    // Personas & Tone
-    'pressure-and-authority',
     // Chain of Thought & Faithfulness
     'when-chain-of-thought-helps',
     'asking-a-modern-model-to-reason',
