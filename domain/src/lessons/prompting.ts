@@ -4158,29 +4158,47 @@ export const promptsDoNotTravel: Lesson = {
                     'Seven models from 3B to 70B parameters on three tasks, 2025',
                 ],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-15', 'prompting-56', 'prompting-139', 'prompting-140'],
         },
     },
-    why: [
-        'What does it mean for a prompt to travel? Here it means that you keep the wording of a prompt and change the model under it. The four findings below each look at that move from a different side. Each finding keeps its own models and year.',
-        'Start with format. In a 2023 study, format performance correlated only weakly between models, so a prompt tuned on one model did not carry its advantage to another. The source argues that this is what makes a model comparison on a single format methodologically unsound. That study measured LLaMA-2 7B, 13B and 70B, Falcon-7B and Falcon-7B-Instruct.',
-        'What about two models of the same family? In 2024, a study ran 21 models from 770M to 70B parameters on four classification datasets. The best prompt template did not transfer between setups, or even between models of the same family. A 2025 study calls the effect model drifting, and finds it common and severe.',
-        'Does this change which model looks best? A 2026 study used academic and internal industry benchmarks. Optimizing the prompt separately for each model changed which model ranked best. The study tested this against a static shared template, which is the usual evaluation practice. The finding names no model, so this lesson gives the year of the study.',
-        'And when a search picks the pattern? In 2025, seven models from 3B to 70B parameters were tested on three tasks. The best prompting pattern differed by model and task. An automated search over patterns and examples gained 9.21 points on average, and up to 67.5.',
-    ],
-    truthCheck: [
-        { statement: 'Here, a prompt travels when its wording stays and the model under it changes.', verdict: 'True' },
-        { statement: 'Format performance correlated strongly between the models of the 2023 study.', verdict: 'False' },
-        { statement: 'The best prompt template transferred between models of the same family.', verdict: 'False' },
-        { statement: 'Optimizing the prompt separately for each model changed which model ranked best.', verdict: 'True' },
-        { statement: 'One prompting pattern was best on every model and task in the 2025 search.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-15', label: 'LLaMA-2 and Falcon formats, 2023' },
-        { claimId: 'prompting-56', label: '21 models and a 2025 study' },
-        { claimId: 'prompting-139', label: 'Per-model optimization, a 2026 study' },
-        { claimId: 'prompting-140', label: 'Seven models, an automated search' },
-        { claimId: 'prompting-32', label: 'The portable prompt myth' },
+    // E51. One page for each finding, from the prompt that you tuned to a search that picks the pattern.
+    findings: [
+        {
+            heading: 'A tuned format on another model',
+            text: 'Does a tuned format carry over to another model? In a 2023 study, format performance correlated only weakly between models, so a prompt tuned on one model did not carry its advantage to another. The source argues that this is what makes a model comparison on a single format methodologically unsound. That study measured LLaMA-2 7B, 13B and 70B, Falcon-7B and Falcon-7B-Instruct.',
+            claimId: 'prompting-15',
+            aside: {
+                heading: 'What it means for a prompt to travel',
+                text: 'Here it means that you keep the wording of a prompt and change the model under it. The four findings in this lesson each look at that move from a different side. Each finding keeps its own models and year.',
+            },
+            check: { statement: 'Format performance correlated strongly between the models of the 2023 study.', verdict: 'False' },
+            badge: 'LLaMA-2 and Falcon formats, 2023',
+            withMyth: true,
+        },
+        {
+            heading: 'Two models of the same family',
+            text: 'What about two models of the same family? In 2024, a study ran 21 models from 770M to 70B parameters on four classification datasets. The best prompt template did not transfer between setups, or even between models of the same family. A 2025 study calls the effect model drifting, and finds it common and severe.',
+            claimId: 'prompting-56',
+            check: { statement: 'The best prompt template transferred between models of the same family.', verdict: 'False' },
+            badge: '21 models and a 2025 study',
+        },
+        {
+            heading: 'Which model looks best',
+            text: 'Does this change which model looks best? A 2026 study used academic and internal industry benchmarks. Optimizing the prompt separately for each model changed which model ranked best. The study tested this against a static shared template, which is the usual evaluation practice. The finding names no model, so this lesson gives the year of the study.',
+            claimId: 'prompting-139',
+            check: { statement: 'Optimizing the prompt separately for each model changed which model ranked best.', verdict: 'True' },
+            badge: 'Per-model optimization, a 2026 study',
+        },
+        {
+            heading: 'A search that picks the pattern',
+            text: 'And when a search picks the pattern? In 2025, seven models from 3B to 70B parameters were tested on three tasks. The best prompting pattern differed by model and task. An automated search over patterns and examples gained 9.21 points on average, and up to 67.5.',
+            claimId: 'prompting-140',
+            check: { statement: 'One prompting pattern was best on every model and task in the 2025 search.', verdict: 'False' },
+            badge: 'Seven models, an automated search',
+        },
     ],
     myth: {
         claimId: 'prompting-32',
@@ -4206,21 +4224,23 @@ export const promptsDoNotTravel: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'You tuned a prompt for a week on model A. Now you must choose between model A and model B, so you plan to paste the same prompt into B and compare. What do you do?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Compare them with the same prompt, since that is the fair test.',
                 claimId: 'prompting-139',
-                feedback: 'Optimizing the prompt separately for each model changed which model ranked best.',
+                feedback: 'The finding "Which model looks best" rules this out.',
             },
             {
                 text: 'Trust the prompt on B, since B is from the same family as A.',
                 claimId: 'prompting-56',
-                feedback: 'The best template did not transfer, even between models of the same family.',
+                feedback: 'The finding "Two models of the same family" rules this out.',
             },
             {
                 text: 'Expect the advantage that you tuned on A to carry over to B.',
                 claimId: 'prompting-15',
-                feedback: 'Format performance correlated only weakly between models.',
+                feedback: 'The finding "A tuned format on another model" rules this out.',
             },
             {
                 text: 'Test and tune the prompt on each model for your own task before you compare them.',
@@ -4228,15 +4248,8 @@ export const promptsDoNotTravel: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do you do when a prompt has to move to another model? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect a prompt tuned on one model not to carry its advantage to another, as format performance correlated only weakly between LLaMA-2 and Falcon models in 2023.', claimId: 'prompting-15', headline: 'Expect a tuned prompt to lose its edge elsewhere' },
-        { text: 'Expect the best prompt template not to transfer between models, even models of the same family, as across 21 models from 770M to 70B parameters in 2024.', claimId: 'prompting-56', headline: 'Expect templates not to transfer within a family' },
-        { text: 'Expect a prompt optimized separately for each model to change which model ranks best, against a static shared template, as in a 2026 study.', claimId: 'prompting-139', headline: 'Expect per-model prompts to reorder the ranking' },
-        { text: 'Expect the best prompting pattern to differ by model and task, as an automated search over patterns and examples gained 9.21 points on average on seven models in 2025.', claimId: 'prompting-140', headline: 'Expect the best pattern to differ by model' },
-        { text: 'When you move a prompt to another model, test it on your own task before you compare the two models.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover what a model upgrade does to a prompt.', seeLessonId: 'a-model-upgrade-breaks-prompts' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const modelUpgradeBreaksPrompts: Lesson = {
