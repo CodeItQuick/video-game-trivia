@@ -14,7 +14,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'tool-returns-and-server-claims',
     'agent-loop-cost',
     // Context Files & Memory
-    'rules-fade-inside-a-session',
     'what-agent-memory-keeps',
     'how-agents-use-skills',
     // Delegation & Oversight

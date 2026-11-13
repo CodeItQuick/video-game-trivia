@@ -1710,7 +1710,7 @@ exports.rulesFadeInSession = {
         apply: 'Keeping a rule alive',
         close: 'Boss fight',
     },
-    idea: 'Have you ever watched an agent follow your conventions for the first few functions of a session, and then found code at the end that ignores them? This lesson looks at what happens to a rule inside one session. Inside one agent session, compliance with a context-file convention falls as the agent writes more code. The structure of the context file produced no detectable effect on instruction adherence. A remembered correction is not a followed one either, while a correction compiled into a runtime check cut violations sharply.',
+    idea: 'Have you ever watched an agent follow your conventions for the first few functions of a session, and then found code at the end that ignores them? This lesson looks at what happens to a rule inside one session. We start with the rule itself, then look at the shape of the file that holds it, and end with a correction kept in memory.',
     show: {
         illustrative: false,
         alt: 'A correction kept by a memory system was still violated in 57.5 percent of applicable preference checks. A correction compiled into a runtime check cut violations sharply.',
@@ -1732,23 +1732,35 @@ exports.rulesFadeInSession = {
             highlight: 'check',
         },
     },
-    why: [
-        'Start with the fall itself. Inside one agent session, compliance with a context-file convention falls as the agent writes more code, at about 5.6 percent lower odds per generated function. That was 1,650 Claude Code sessions in 2026, mainly with Sonnet 4.6 and with an Opus 4.6 check, on two TypeScript codebases. Two limits come with the result. The researchers found it during analysis rather than specifying it in advance, and the fall was non-monotonic.',
-        'So is the shape of the file to blame? The same factorial study varied the structure of the context file: its size, the position of an instruction, the file architecture and contradictions in adjacent files. None of these produced a detectable effect on instruction adherence. For size and for contradictions, the null results have affirmative Bayes factors. For position and architecture, the study only failed to reject the null.',
-        'Then there is memory. A remembered correction is not a followed one: with a memory system in place, 57.5 percent of applicable preference checks were still violated. Corrections compiled into runtime checks cut violations sharply. The study also ran coding-agent tasks on ClawArena, where held-out violations fell from 100.0 to 37.6 percent. That was one 2026 study with Mem0 memory and simulated users, on tasks from anonymized real-user friction cases.',
-        'Put the three findings side by side, and notice what they do not say. No finding gives a cause for the fall in compliance. The memory result is about remembered corrections, not about conventions in a context file. So the title of this lesson names what happened, and the findings leave the reason open.',
-    ],
-    truthCheck: [
-        { statement: 'Compliance with a context-file convention fell as the agent wrote more code in one session.', verdict: 'True' },
-        { statement: 'Changing the size of the context file changed instruction adherence.', verdict: 'False' },
-        { statement: 'A memory system kept the corrections, and the agent then followed them.', verdict: 'Partly' },
-        { statement: 'The findings explain why compliance falls inside a session.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-14', label: 'Compliance against code written' },
-        { claimId: 'agentic_coding-15', label: 'Structure of the context file' },
-        { claimId: 'agentic_coding-125', label: 'Remembered against compiled corrections' },
+    // E51. One page for each finding, from the fall itself to the file that holds the rule to a correction in memory.
+    findings: [
+        {
+            heading: 'The fall inside one session',
+            text: 'Does a rule hold for the whole session? Inside one agent session, compliance with a context-file convention falls as the agent writes more code, at about 5.6 percent lower odds per generated function. That was 1,650 Claude Code sessions in 2026, mainly with Sonnet 4.6 and with an Opus 4.6 check, on two TypeScript codebases. Two limits come with the result. The researchers found it during analysis rather than specifying it in advance, and the fall was non-monotonic.',
+            claimId: 'agentic_coding-14',
+            check: { statement: 'Compliance with a context-file convention fell as the agent wrote more code in one session.', verdict: 'True' },
+            badge: 'Compliance against code written',
+        },
+        {
+            heading: 'The shape of the file',
+            text: 'So is the shape of the file to blame? The same factorial study varied the structure of the context file: its size, the position of an instruction, the file architecture and contradictions in adjacent files. None of these produced a detectable effect on instruction adherence. For size and for contradictions, the null results have affirmative Bayes factors. For position and architecture, the study only failed to reject the null.',
+            claimId: 'agentic_coding-15',
+            check: { statement: 'Changing the size of the context file changed instruction adherence.', verdict: 'False' },
+            badge: 'Structure of the context file',
+        },
+        {
+            heading: 'A correction kept in memory',
+            text: 'What about a correction that a memory system keeps? A remembered correction is not a followed one: with a memory system in place, 57.5 percent of applicable preference checks were still violated. Corrections compiled into runtime checks cut violations sharply. The study also ran coding-agent tasks on ClawArena, where held-out violations fell from 100.0 to 37.6 percent. That was one 2026 study with Mem0 memory and simulated users, on tasks from anonymized real-user friction cases.',
+            claimId: 'agentic_coding-125',
+            aside: {
+                heading: 'What the findings leave open',
+                text: 'Put the three findings side by side, and notice what they do not say. No finding gives a cause for the fall in compliance. The memory result is about remembered corrections, not about conventions in a context file. So the title of this lesson names what happened, and the findings leave the reason open.',
+            },
+            check: { statement: 'A memory system kept the corrections, and the agent then followed them.', verdict: 'Partly' },
+            badge: 'Remembered against compiled corrections',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1756,30 +1768,34 @@ exports.rulesFadeInSession = {
             {
                 question: 'For each function the agent generated, how much lower were the odds of following a context-file convention?',
                 min: 0, max: 20, low: 5.6, high: 5.6, unit: '%', claimId: 'agentic_coding-14',
-                reveal: 'About 5.6 percent lower odds per function, in a pattern found during analysis.',
+                // E51. The finding page says that the pattern was found during analysis.
+                reveal: 'About 5.6 percent lower odds per function.',
             },
             {
                 question: 'With a memory system in place, what share of applicable preference checks were still violated?',
                 min: 0, max: 100, low: 57.5, high: 57.5, unit: '%', claimId: 'agentic_coding-125',
-                reveal: '57.5 percent, while corrections compiled into runtime checks cut violations sharply.',
+                // E51. The finding page gives the runtime checks.
+                reveal: '57.5 percent of the applicable checks.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent follows the house conventions early in a session and drifts late. What do you ship?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'A shorter context file, with the convention moved to the top.', claimId: 'agentic_coding-15',
-                feedback: 'Size and instruction position produced no detectable effect on instruction adherence.',
+                feedback: 'The finding "The shape of the file" rules this out.',
             },
             {
                 text: "The correction, saved in the agent's memory system.", claimId: 'agentic_coding-125',
-                feedback: 'With a memory system in place, 57.5 percent of applicable preference checks were still violated.',
+                feedback: 'The finding "A correction kept in memory" rules this out.',
             },
             {
                 text: 'Nothing, since a convention that held early holds to the end.', claimId: 'agentic_coding-14',
-                feedback: 'Compliance fell as the agent wrote more code, at about 5.6 percent lower odds per generated function.',
+                feedback: 'The finding "The fall inside one session" rules this out.',
             },
             {
                 text: 'A review of late-session code against your conventions as close as the review of early code.',
@@ -1787,17 +1803,11 @@ exports.rulesFadeInSession = {
             },
         ],
     },
-    applyIntro: 'So what do we do about a rule that fades? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a rule that holds to the end of a session, because no finding gives one.',
-    apply: [
-        { text: 'Expect compliance with a context-file convention to fall as an agent writes more code in one session.', claimId: 'agentic_coding-14', headline: 'Expect compliance to fall over a session' },
-        { text: 'Do not count on a change to the size, instruction position or architecture of a context file to raise instruction adherence.', claimId: 'agentic_coding-15', headline: 'Do not count on restructuring the file' },
-        { text: 'Compile a correction that matters into a runtime check, rather than relying on a memory system to keep it.', claimId: 'agentic_coding-125', headline: 'Compile a correction into a runtime check' },
-        { text: 'Review the code from late in a long session against your conventions as closely as the code from early on.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover why compliance falls, or what agent memory keeps in general.',
         seeLessonId: 'what-agent-memory-keeps',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.agentMemoryKeeps = {
     id: 'what-agent-memory-keeps',
