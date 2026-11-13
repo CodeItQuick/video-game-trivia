@@ -27765,7 +27765,8 @@ use DM Sans.
 ---
 
 ### QUIZ-695 · Keep numbers still while they change
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `86104ed9` (wave 1) gives the counters, the scores and the gap guess `tabular-nums`, and boxes the guess in `ch`. `fbcf9ca0` adds the step counter. `364befee` loads Plus Jakarta Sans with the digits only, and `.tabular-nums` in `style.css` puts it before DM Sans. At 40 px, "111111" and "888888" both measure 144 px at 400, 600 and 700. The user accepted the interface review on 2026-11-13, with its LOW finding: the digit font loads with `display=swap`, so a number can change width once on the first visit.
 **Discovered by:** the `better-typography` pass on 2026-11-12. The 30 px guess
 in the gap guesser (`GapGuesser.vue:57`) moves left and right as the slider
 moves. The round counters, the scores and the step counter do the same.
@@ -28966,7 +28967,7 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-692 | Stop the browser from making a false bold                                                                                     | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-693 | Keep the lesson text to about 70 characters a line                                                                            | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-694 | Set the lesson headings in the heading font                                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-695 | Keep numbers still while they change                                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-695 | Keep numbers still while they change                                                                                          | E48 Prompting Lessons UX                     | P3 | Yes       |
 | QUIZ-696 | Keep the navigation readable when the system uses dark mode                                                                   | E48 Prompting Lessons UX                     | P2 | Yes        |
 | QUIZ-697 | Make sage and rose text readable on the page background                                                                       | E48 Prompting Lessons UX                     | P2 | No        |
 | QUIZ-698 | Mark the correct answer with its own color and words                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
