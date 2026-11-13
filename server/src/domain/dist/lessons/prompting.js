@@ -804,17 +804,19 @@ exports.howMuchFormatMovesModel = {
     idea: 'Suppose that you wrote a prompt that works, and then someone converts it to Markdown or wraps the data in JSON. Nothing in the meaning changed. So does the model care? This lesson looks at how far a change of format moves the output when the content stays the same. The research runs from LLaMA-2-13B and ChatGPT-era models to a 2026 study of five models.',
     show: {
         illustrative: false,
-        alt: 'Plausible formats were up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. Plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation in 2024, and GPT-4 was more robust. In one 2026 study of five models, Markdown did not beat plain text, prose or tables. On ChatGPT-era models in 2024, a trailing space could flip an answer and a request for XML output changed labels drastically. On LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024, a larger model, more examples or instruction tuning did not make format sensitivity go away.',
+        alt: 'Plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation in 2024, and GPT-4 was more robust. On ChatGPT-era models in 2024, a trailing space could flip an answer and a request for XML output changed labels drastically. Plausible formats were up to 76 accuracy points apart on LLaMA-2-13B in a few-shot setting, near the worst case. In one 2026 study of five models, Markdown did not beat plain text, prose or tables. On LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024, a larger model, more examples or instruction tuning did not make format sensitivity go away.',
         graphic: {
             kind: 'table',
             columns: ['Format change', 'Result', 'Models and year'],
+            // QUIZ-729. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Plausible formats that keep the meaning', 'Up to 76 accuracy points apart', 'LLaMA-2-13B, few-shot, near the worst case'],
                 ['Plain text, Markdown, JSON or YAML for the same content', 'Up to 40 percent on code translation for GPT-3.5-turbo, and GPT-4 was more robust', 'OpenAI GPT models, 2024'],
-                ['Markdown against plain text, prose or tables', 'No reliable advantage, one 35B model preferred plain text, and Markdown cost 22 to 37 percent more tokens', 'Five models, one 2026 study'],
                 ['A trailing space, or a request for XML output', 'A trailing space could flip an answer, and XML output changed labels drastically', 'ChatGPT-era models on text classification, 2024'],
+                ['Plausible formats that keep the meaning', 'Up to 76 accuracy points apart', 'LLaMA-2-13B, few-shot, near the worst case'],
+                ['Markdown against plain text, prose or tables', 'No reliable advantage, one 35B model preferred plain text, and Markdown cost 22 to 37 percent more tokens', 'Five models, one 2026 study'],
                 ['A larger model, more few-shot examples or instruction tuning', 'Format sensitivity did not go away', 'LLaMA-2, Falcon, Llama 3, Mistral and OLMo, 2023 and 2024'],
             ],
+            claimIds: ['prompting-154', 'prompting-155', 'prompting-13', 'prompting-36', 'prompting-14'],
         },
     },
     why: [],

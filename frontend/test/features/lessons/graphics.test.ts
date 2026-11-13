@@ -83,6 +83,17 @@ describe('TableGraphic', () => {
     expect(wrapper.findAll('td').map(cell => cell.text())).toEqual(['grep', 'search', 'cat', 'read']);
     expect(wrapper.classes()).toContain('overflow-x-auto');
   });
+
+  // QUIZ-729.
+  it('puts the badge of each row under its first cell, and none on a row with no badge', () => {
+    const graphic = { kind: 'table' as const, columns: ['Tool', 'Job'], rows: [['grep', 'search'], ['cat', 'read']] };
+    const rowBadges = [{ label: 'Search tools', grade: 'strong' as const }, null];
+
+    const wrapper = mount(TableGraphic, { props: { graphic, rowBadges } });
+
+    expect(wrapper.findAll('tr').map(row => row.findAll('.table-badge span').map(part => part.text())))
+      .toEqual([[], ['strong', 'Search tools'], []]);
+  });
 });
 
 describe('barChartConfig', () => {

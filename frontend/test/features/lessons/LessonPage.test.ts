@@ -560,6 +560,16 @@ describe('LessonPage findings', () => {
     expect(wrapper.find('.finding-guess').text()).toBe('You guessed 70 points. Up to 76 points.');
   });
 
+  // QUIZ-729. The second row names a claim that no finding states, so it has no badge.
+  it('puts the badge of each finding on the table row of its claim', async () => {
+    const show = { ...LESSON.show, graphic: { kind: 'table', columns: ['a'], rows: [['b'], ['c']], claimIds: ['agentic_coding-26', 'agentic_coding-31'] } };
+    mockFetchJson({ ...FINDINGS_LESSON, show });
+
+    const wrapper = await mountLesson(4);
+
+    expect(wrapper.findAll('.lesson-show .table-badge span').map(part => part.text())).toEqual(['strong', 'First badge']);
+  });
+
   it('shows the figure alone on a finding page opened with no guess', async () => {
     mockFetchJson(GUESS_LESSON);
 

@@ -113,6 +113,16 @@ const guessLine = (claimId: string) => {
   const guess = guesses[claimId];
   return guess === undefined ? round.reveal : `You guessed ${guess}${round.unit}. ${round.reveal}`;
 };
+// QUIZ-729. A table row that names a claim carries the badge of the finding on that claim.
+const rowBadges = computed(() => {
+  const graphic = lesson.value?.show.graphic;
+  if (graphic?.kind !== 'table' || !graphic.claimIds) return undefined;
+  return graphic.claimIds.map(claimId => {
+    const label = lesson.value?.findings?.find(finding => finding.claimId === claimId)?.badge;
+    const grade = lesson.value?.claims.find(claim => claim.claimId === claimId)?.grade;
+    return label && grade ? { label, grade } : null;
+  });
+});
 const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.trackId}` : '/'));
 
 // QUIZ-603, QUIZ-620. A lesson shows one step at a time. A step out of range shows the first.
@@ -217,7 +227,7 @@ onUnmounted(() => {
 
       <section v-if="mounted('show')" v-show="visible('show')" class="lesson-show mb-6">
         <p v-if="lesson.show.illustrative" class="text-(length:--type-sm) font-semibold uppercase tracking-wide">Example</p>
-        <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" @finished="finishedByStep.show = $event" />
+        <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" :row-badges="rowBadges" @finished="finishedByStep.show = $event" />
       </section>
 
       <GapGuesser

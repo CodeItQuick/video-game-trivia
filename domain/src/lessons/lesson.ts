@@ -7,7 +7,8 @@ export type Graphic =
     | { kind: 'bars'; claimId: string; unit: string; bars: { label: string; value: number }[]; note?: string }
     | { kind: 'flow'; nodes: { id: string; label: string }[]; edges: { from: string; to: string; label?: string }[]; highlight?: string }
     | { kind: 'toggle'; prompt: string; states: { label: string; items: { name: string; mark?: 'warn' | 'good' }[]; caption: string }[] }
-    | { kind: 'table'; columns: string[]; rows: string[][] }
+    /** `claimIds` names the claim of each row, so the row carries its badge. QUIZ-729. */
+    | { kind: 'table'; columns: string[]; rows: string[][]; claimIds?: string[] }
     /** The reader sorts each card into a bin, then sees its result. `bin` indexes `bins`. QUIZ-601. */
     | { kind: 'lineup'; prompt: string; bins: string[]; cards: { label: string; bin: number; result: string }[] };
 

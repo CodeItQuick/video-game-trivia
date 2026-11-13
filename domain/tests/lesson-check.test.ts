@@ -242,6 +242,20 @@ describe('lessonProblems with no apply page', () => {
     });
 });
 
+// QUIZ-729.
+describe('lessonProblems table row claims', () => {
+    const table = (claimIds: string[]) => ({ ...valid, show: { ...valid.show, graphic: { kind: 'table' as const, columns: ['x'], rows: [['y'], ['z']], claimIds } } });
+
+    it('accepts one claim of the lesson for each row', () => {
+        expect(lessonProblems([table(['a-1', 'a-2'])], citations)).toEqual([]);
+    });
+
+    it('reports a row claim count that is not the row count, and a claim that is not in claimIds', () => {
+        expect(lessonProblems([table(['a-4'])], citations))
+            .toEqual(['valid: a-4 is used but not in claimIds', 'valid: table has 1 row claims for 2 rows']);
+    });
+});
+
 describe('lessonProblems lineup', () => {
     const lineup = (cards: { label: string; bin: number; result: string }[]) =>
         ({ ...valid, show: { ...valid.show, graphic: { kind: 'lineup' as const, prompt: 'Sort.', bins: ['Up', 'Down'], cards } } });

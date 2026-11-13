@@ -104,6 +104,7 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
         }
         const used = [
             ...graphicsOf(lesson).flatMap(g => (g.kind === 'bars' ? [g.claimId] : [])),
+            ...graphicsOf(lesson).flatMap(g => (g.kind === 'table' ? g.claimIds ?? [] : [])),
             ...(lesson.myth ? [lesson.myth.claimId] : []),
             ...(lesson.game ? [lesson.game.claimId] : []),
             ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
@@ -154,6 +155,13 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
                 if (words > MAX_BADGE_WORDS)
                     problems.push(`${id}: badge label "${firstWords(label)}" has ${words} words`);
             }
+        }
+        // One claim for each table row. QUIZ-729.
+        for (const graphic of graphicsOf(lesson)) {
+            if (graphic.kind !== 'table' || !graphic.claimIds)
+                continue;
+            if (graphic.claimIds.length !== graphic.rows.length)
+                problems.push(`${id}: table has ${graphic.claimIds.length} row claims for ${graphic.rows.length} rows`);
         }
         for (const graphic of graphicsOf(lesson)) {
             if (graphic.kind !== 'lineup')

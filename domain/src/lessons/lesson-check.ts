@@ -110,6 +110,7 @@ export function lessonProblems(
 
         const used = [
             ...graphicsOf(lesson).flatMap(g => (g.kind === 'bars' ? [g.claimId] : [])),
+            ...graphicsOf(lesson).flatMap(g => (g.kind === 'table' ? g.claimIds ?? [] : [])),
             ...(lesson.myth ? [lesson.myth.claimId] : []),
             ...(lesson.game ? [lesson.game.claimId] : []),
             ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
@@ -155,6 +156,12 @@ export function lessonProblems(
                 const words = wordCount([label]);
                 if (words > MAX_BADGE_WORDS) problems.push(`${id}: badge label "${firstWords(label)}" has ${words} words`);
             }
+        }
+
+        // One claim for each table row. QUIZ-729.
+        for (const graphic of graphicsOf(lesson)) {
+            if (graphic.kind !== 'table' || !graphic.claimIds) continue;
+            if (graphic.claimIds.length !== graphic.rows.length) problems.push(`${id}: table has ${graphic.claimIds.length} row claims for ${graphic.rows.length} rows`);
         }
 
         for (const graphic of graphicsOf(lesson)) {
