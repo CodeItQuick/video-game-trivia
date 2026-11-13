@@ -2146,7 +2146,7 @@ export const whoCatchesMisalignment: Lesson = {
         apply: 'Owning the catch',
         close: 'Boss fight',
     },
-    idea: 'When a coding agent goes off course, who notices and puts it right? It is pleasant to picture an agent that spots its own drift, but the session data points somewhere else. Most visible misalignment between a developer and a coding agent is resolved by the developer: 91.49 percent of resolutions needed explicit user correction. In real coding-agent sessions, users push back on agent output in half of all turns. This lesson looks at that oversight work, and at how developers organize it.',
+    idea: 'When a coding agent goes off course, who notices and puts it right? It is pleasant to picture an agent that spots its own drift, but the session data points somewhere else. This lesson looks at that oversight work, and at how developers organize it.',
     show: {
         illustrative: false,
         alt: '91.49 percent of resolutions of misalignment needed explicit user correction. Users pushed back in half of all turns, and 59 percent of agent-produced code survived into user commits. Developers oversaw agents before, during and after a run, and experienced developers supervised them as a staged loop.',
@@ -2159,28 +2159,50 @@ export const whoCatchesMisalignment: Lesson = {
                 ['Interviews', '17 experienced developers, 2026', 'Oversight before, during and after a run'],
                 ['Workflow observations', '19 developers, applied to Reddit discussions, 2026', 'Supervision as a staged loop'],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-48', 'agentic_coding-97', 'agentic_coding-82', 'agentic_coding-111'],
         },
     },
-    why: [
-        'Start with who resolves the problem. Most visible misalignment between a developer and a coding agent is resolved by the developer: 91.49 percent of resolutions needed explicit user correction. That was 20,574 sessions from 1,639 repositories, across IDE and CLI agents, in 2026. The same study found that 90.50 percent of episodes cost effort and trust rather than irreversible damage.',
-        'How often does the developer step in? In real coding-agent sessions, users push back on agent output in half of all turns, and 59 percent of agent-produced code survives into user commits. That was almost 18,000 open-source sessions in SWE-chat, in 2026.',
-        'When do developers oversee the agent? Developers oversee coding agents before, during and after a run: interviews found a priori control, co-planning, real-time monitoring and post hoc review. The same interviews found that developers used passing tests as a guarantee of correctness. That was 17 experienced developers in 2026, in an interview study that describes what they do. It does not test whether passing tests meant correct code.',
-        'How do experienced developers carry the load? Experienced developers supervise coding agents as a staged loop. They manage its load with more effort in planning, supervision delegated to other agents and recurring guidance turned into reusable assets. That comes from observations and workflow diagrams from 19 developers, applied to public Reddit discussions, in 2026. Like the interviews, it describes what developers do, not what works best.',
-        'Put the four findings side by side, and notice what they do not say. All four describe or count what developers did with their agents. None of them compares close oversight with light oversight, so none of them tells us how much oversight is enough.',
-    ],
-    truthCheck: [
-        { statement: 'Most visible misalignment with a coding agent is resolved by the agent itself.', verdict: 'False' },
-        { statement: 'Users push back in half of all turns, and all agent-produced code survives into commits.', verdict: 'Partly' },
-        { statement: 'Developers oversee coding agents at one point only, the review after a run.', verdict: 'False' },
-        { statement: 'Experienced developers turn recurring guidance to an agent into reusable assets.', verdict: 'True' },
-        { statement: 'These studies show how much oversight of an agent is enough.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-48', label: 'Who resolves visible misalignment' },
-        { claimId: 'agentic_coding-97', label: 'Pushback in SWE-chat sessions' },
-        { claimId: 'agentic_coding-82', label: 'Oversight before, during and after' },
-        { claimId: 'agentic_coding-111', label: 'Supervision as a staged loop' },
+    // E51. One page for each finding: who resolves the problem, how often, when, and how experienced developers carry it.
+    findings: [
+        {
+            heading: 'Who resolves the problem',
+            text: 'Who resolves the problem when the agent goes off course? Most visible misalignment between a developer and a coding agent is resolved by the developer: 91.49 percent of resolutions needed explicit user correction. That was 20,574 sessions from 1,639 repositories, across IDE and CLI agents, in 2026.',
+            claimId: 'agentic_coding-48',
+            aside: {
+                heading: 'What the episodes cost',
+                text: 'The same study found that 90.50 percent of episodes cost effort and trust rather than irreversible damage.',
+            },
+            check: { statement: 'Most visible misalignment with a coding agent is resolved by the agent itself.', verdict: 'False' },
+            badge: 'Who resolves visible misalignment',
+        },
+        {
+            heading: 'How often the developer steps in',
+            text: 'How often does the developer step in? In real coding-agent sessions, users push back on agent output in half of all turns, and 59 percent of agent-produced code survives into user commits. That was almost 18,000 open-source sessions in SWE-chat, in 2026.',
+            claimId: 'agentic_coding-97',
+            check: { statement: 'Users push back in half of all turns, and all agent-produced code survives into commits.', verdict: 'Partly' },
+            badge: 'Pushback in SWE-chat sessions',
+        },
+        {
+            heading: 'When developers oversee the agent',
+            text: 'When do developers oversee the agent? Developers oversee coding agents before, during and after a run: interviews found a priori control, co-planning, real-time monitoring and post hoc review. The same interviews found that developers used passing tests as a guarantee of correctness. That was 17 experienced developers in 2026, in an interview study that describes what they do. It does not test whether passing tests meant correct code.',
+            claimId: 'agentic_coding-82',
+            check: { statement: 'Developers oversee coding agents at one point only, the review after a run.', verdict: 'False' },
+            badge: 'Oversight before, during and after',
+        },
+        {
+            heading: 'How experienced developers carry the load',
+            text: 'How do experienced developers carry the load? Experienced developers supervise coding agents as a staged loop. They manage its load with more effort in planning, supervision delegated to other agents and recurring guidance turned into reusable assets. That comes from observations and workflow diagrams from 19 developers, applied to public Reddit discussions, in 2026. Like the interviews, it describes what developers do, not what works best.',
+            claimId: 'agentic_coding-111',
+            aside: {
+                heading: 'What the four findings do not say',
+                text: 'Put the four findings side by side, and notice what they do not say. All four describe or count what developers did with their agents. None of them compares close oversight with light oversight, so none of them tells us how much oversight is enough.',
+            },
+            check: { statement: 'Experienced developers turn recurring guidance to an agent into reusable assets.', verdict: 'True' },
+            badge: 'Supervision as a staged loop',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2193,29 +2215,31 @@ export const whoCatchesMisalignment: Lesson = {
             {
                 question: 'In real coding-agent sessions, what share of agent-produced code survived into user commits?',
                 min: 0, max: 100, low: 59, high: 59, unit: '%', claimId: 'agentic_coding-97',
-                reveal: '59 percent, and users pushed back on agent output in half of all turns.',
+                reveal: '59 percent, over almost 18,000 sessions.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team adopts a coding agent next month. Who keeps it on course, and how?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'The agent, since it notices and fixes its own drift.', claimId: 'agentic_coding-48',
-                feedback: '91.49 percent of resolutions of visible misalignment needed explicit user correction.',
+                feedback: 'The finding "Who resolves the problem" rules this out.',
             },
             {
                 text: 'Nobody in particular, since agent code goes straight into commits.', claimId: 'agentic_coding-97',
-                feedback: 'Users pushed back in half of all turns, and 59 percent of agent-produced code survived into user commits.',
+                feedback: 'The finding "How often the developer steps in" rules this out.',
             },
             {
                 text: 'One review after each run, and nothing before or during it.', claimId: 'agentic_coding-82',
-                feedback: 'The developers interviewed oversaw agents before, during and after a run.',
+                feedback: 'The finding "When developers oversee the agent" rules this out.',
             },
             {
                 text: 'The same guidance, typed afresh each time it comes up.', claimId: 'agentic_coding-111',
-                feedback: 'Experienced developers turned recurring guidance into reusable assets.',
+                feedback: 'The finding "How experienced developers carry the load" rules this out.',
             },
             {
                 text: 'You, with a note of each correction that you give the agent, so that the repeated ones show.',
@@ -2223,18 +2247,11 @@ export const whoCatchesMisalignment: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we do with the catch that lands on us? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them hands the catch back to the agent, because no finding shows an agent that resolves most misalignment itself.',
-    apply: [
-        { text: 'Expect to resolve most visible misalignment with a coding agent yourself, through explicit correction.', claimId: 'agentic_coding-48', headline: 'Expect to resolve misalignment yourself' },
-        { text: 'Expect to push back on agent output often, and do not assume that all agent-produced code reaches your commits.', claimId: 'agentic_coding-97', headline: 'Expect to push back often' },
-        { text: 'Check that your oversight covers the stages that developers described: before, during and after a run.', claimId: 'agentic_coding-82', headline: 'Oversee before, during and after, as developers did' },
-        { text: 'Turn recurring guidance to an agent into reusable assets, as experienced developers did.', claimId: 'agentic_coding-111', headline: 'Turn guidance into assets, as experienced developers did' },
-        { text: 'Keep a note of each correction that you give an agent, so that the repeated ones show.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to check a plan before a run or how to recover a run that drifted, because other lessons cover those.',
         seeLessonId: 'checking-a-plan-and-stepping-in',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const checkingPlanSteppingIn: Lesson = {

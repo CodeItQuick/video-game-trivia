@@ -18,7 +18,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'how-agents-use-skills',
 
     // Delegation & Oversight
-    'who-catches-the-misalignment',
     'checking-a-plan-and-stepping-in',
     'recovering-a-run-that-drifted',
 
