@@ -28582,6 +28582,213 @@ asides on the how-large and best-format steps.
 
 ---
 
+## E51 — All Lessons In The Build Order
+
+Filed on 2026-11-13. E50 put `how-much-format-moves-a-model` in the build
+order: a hook, a guess before any figure, one finding a page with its own
+check, asides for tangents, the table as a recap, and a ship-it payoff. The
+other 60 lessons still give the answer before the question.
+`node .claude/skills/writing-a-lesson/scripts/lessons-not-by-build.mjs`
+printed `60 of 61 lessons are not in the build order` on 2026-11-13.
+
+`writing-a-lesson` now writes the build order, under "Write every lesson in the
+build order (E50)". That section is the mechanism: each ticket below runs it on
+one lesson group, in the group's reading order from
+`domain/src/lessons/groups.ts`. A group is one ticket because the user reads a
+batch before it ships, and a group is the unit that the lesson list shows.
+
+Two cases have no worked example yet, and the skill holds a rule for each that
+no run has tested. 10 lessons have no `shipIt`, so no hook. 17 lessons have no
+`gapGuesser` and no `game`, so no predict page. QUIZ-731 goes first because its
+group holds two lessons with no guess game, so it tests one of the rules before
+the other groups depend on it.
+
+**Acceptance criteria for each group ticket:**
+- `lessons-not-by-build.mjs` lists no lesson of the group
+- Each lesson has `findings` and an `order`, and no `why`, `truthCheck`,
+  `evidenceBadges` or `apply`
+- No page before a guess game shows the figure that it asks for
+- Each sentence was read against its ledger row (skill step 5), and no
+  sentence states more than the original lesson did
+- The domain, frontend and server tests pass, and the builds pass
+- Each lesson was looked at in the browser at desktop width and at 375 px
+- The user read the batch before the ticket is marked done (skill step 8)
+
+### QUIZ-731 · Put the Prompt Format & Wording lessons in the build order
+**Type:** Content | **Priority:** P2
+**Discovered by:** E50 on 2026-11-13. The first lesson of this group is in the
+build order, and the next four are not.
+
+Convert `same-request-different-words`, `what-sensitivity-does-to-a-score`,
+`making-a-prompt-less-fragile` and `wording-and-structure-that-help`.
+`what-sensitivity-does-to-a-score` and `making-a-prompt-less-fragile` have no
+guess game, so they are the first run of the no-predict-page rule. Log the
+result, and change the rule in `writing-a-lesson` if the run contradicts it.
+`same-request-different-words` has the roulette `game`, which goes after the
+idea page.
+
+---
+
+### QUIZ-732 · Fail the build on a new lesson that is not in the build order
+**Type:** Feature | **Priority:** P3
+**Discovered by:** E51 on 2026-11-13. `writing-a-lesson` now writes the build
+order, but the build accepts the old format. A new lesson in the old format
+adds one more lesson to convert.
+
+Add a list of the lesson ids that are not converted yet to
+`domain/src/lessons/lesson-check.ts`. The check fails a lesson with no
+`findings` or no `order` whose id is not on the list. It also fails a listed id
+that is converted, so the list only shrinks.
+
+**Acceptance Criteria:**
+- The build fails a new lesson in the old format, with a message that names
+  the build order section of `writing-a-lesson`
+- The build fails a listed lesson that has `findings` and `order`
+- The list holds exactly the ids that `lessons-not-by-build.mjs` prints
+
+---
+
+### QUIZ-733 · Put the Instructions & Examples lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-731
+
+Convert `choosing-few-shot-examples`, `what-examples-teach`,
+`how-many-examples`, `how-many-rules-a-prompt-holds`,
+`specific-is-not-the-same-as-long` and `prompts-for-code`. Four of them have no
+guess game.
+
+---
+
+### QUIZ-734 · Put the Personas & Tone lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-731
+
+Convert `what-an-expert-persona-does`, `when-a-persona-hurts`,
+`persona-wording-and-simulated-people`, `politeness-and-tone`,
+`emotion-tips-and-threats` and `pressure-and-authority`. Four of them have no
+guess game.
+
+---
+
+### QUIZ-735 · Put the Chain of Thought & Faithfulness lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-731
+
+Convert `when-chain-of-thought-helps`, `asking-a-modern-model-to-reason`,
+`what-inside-a-chain-matters`, `sampling-many-chains`,
+`is-the-stated-reason-the-real-reason`, `can-training-make-reasoning-faithful`
+and `reading-a-models-reasoning`. `reading-a-models-reasoning` has no ship-it
+game, so it is the first run of the no-hook rule. Log the result, and change
+the rule in `writing-a-lesson` if the run contradicts it.
+
+---
+
+### QUIZ-736 · Put the Multi-Turn & Long Runs lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-735
+
+Convert `lost-across-turns`, `instructions-fade-over-turns`,
+`feedback-topics-and-stale-requirements`, `agent-drift-over-long-runs` and
+`retrieval-handoffs-and-branches`. Two of them have no ship-it game, and one
+has no guess game.
+
+---
+
+### QUIZ-737 · Put the Technique Choice & Portability lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-735
+
+Convert `prompting-techniques-age`, `prompts-do-not-travel-between-models`,
+`a-model-upgrade-breaks-prompts`, `prompting-or-fine-tuning`,
+`machine-written-prompts` and `what-makes-someone-good-at-prompting`. Three of
+them have no ship-it game, and one has no guess game.
+
+---
+
+### QUIZ-738 · Put the Agent Loops & Tools lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-731
+
+Convert `what-drives-agent-result`, `why-agents-fail`, `tool-selection`,
+`tool-returns-and-server-claims` and `agent-loop-cost`. `tool-selection` keeps
+its `close`, because its bank gives fewer than three boss questions.
+`what-drives-agent-result` has no guess game.
+
+---
+
+### QUIZ-739 · Put the Context Files & Memory lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-735
+
+Convert `what-a-rule-file-does`, `rules-fade-inside-a-session`,
+`what-agent-memory-keeps` and `how-agents-use-skills`. Two of them have no
+ship-it game.
+
+---
+
+### QUIZ-740 · Put the Delegation & Oversight lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-735
+
+Convert `step-by-step-or-all-at-once`, `later-turn-breaks`,
+`who-catches-the-misalignment`, `checking-a-plan-and-stepping-in` and
+`recovering-a-run-that-drifted`. Two of them have no guess game, and one has no
+ship-it game.
+
+---
+
+### QUIZ-741 · Put the Verification & Benchmarks lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-731
+
+Convert `what-a-benchmark-score-hides`, `auditing-an-agent-benchmark`,
+`how-agents-game-their-verifier` and `when-an-agent-says-it-is-done`.
+`how-agents-game-their-verifier` has no guess game.
+
+---
+
+### QUIZ-742 · Put the Guardrails & Permissions lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-735
+
+Convert `how-often-agents-act-unsafely`, `enforce-it-do-not-ask-for-it`,
+`monitors-confinement-and-their-cost` and `what-an-approval-covers`.
+`what-an-approval-covers` has no ship-it game.
+
+---
+
+### QUIZ-743 · Put the Multi-Agent Coordination lessons in the build order
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-731
+
+Convert `group-of-agents`, `when-a-team-of-agents-helps`,
+`parallel-agents-in-one-repository` and `what-orchestration-costs`.
+
+---
+
+### QUIZ-744 · Delete the old lesson format
+**Type:** Refactoring | **Priority:** P3
+**Depends on:** QUIZ-731, QUIZ-733, QUIZ-734, QUIZ-735, QUIZ-736, QUIZ-737,
+QUIZ-738, QUIZ-739, QUIZ-740, QUIZ-741, QUIZ-742, QUIZ-743
+**Discovered by:** E51 on 2026-11-13. While any lesson is in the old format,
+`Lesson`, `lesson-check.ts`, `lessonSteps` and `LessonPage.vue` carry both
+formats.
+
+When `lessons-not-by-build.mjs` prints 0, delete `why`, `truthCheck`,
+`evidenceBadges`, `apply` and `applyIntro` from `Lesson`, and make `findings`
+and `order` required. Delete the default order and the old pages from the
+frontend. Delete the old-format section and its script from
+`writing-a-lesson`, and the QUIZ-732 list.
+
+**Acceptance Criteria:**
+- No file in `domain/src` or `frontend/src` names `truthCheck`,
+  `evidenceBadges` or `applyIntro`
+- Every lesson renders the same pages in the same order as before the delete,
+  which a test asserts
+- `writing-a-lesson` describes one format
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -29299,3 +29506,17 @@ asides on the how-large and best-format steps.
 | QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | Yes       |
 | QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
 | QUIZ-730 | Add an aside for a tangent on a finding step                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
+| QUIZ-731 | Put the Prompt Format & Wording lessons in the build order                                                                    | E51 All Lessons In The Build Order           | P2 | No        |
+| QUIZ-732 | Fail the build on a new lesson that is not in the build order                                                                 | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-733 | Put the Instructions & Examples lessons in the build order                                                                    | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-734 | Put the Personas & Tone lessons in the build order                                                                            | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-735 | Put the Chain of Thought & Faithfulness lessons in the build order                                                            | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-736 | Put the Multi-Turn & Long Runs lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-737 | Put the Technique Choice & Portability lessons in the build order                                                             | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-738 | Put the Agent Loops & Tools lessons in the build order                                                                        | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-739 | Put the Context Files & Memory lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-740 | Put the Delegation & Oversight lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-741 | Put the Verification & Benchmarks lessons in the build order                                                                  | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-742 | Put the Guardrails & Permissions lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-743 | Put the Multi-Agent Coordination lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-744 | Delete the old lesson format                                                                                                  | E51 All Lessons In The Build Order           | P3 | No        |
