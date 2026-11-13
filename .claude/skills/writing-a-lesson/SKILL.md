@@ -283,7 +283,9 @@ the run contradicts them.
 
 A `why` paragraph with no claim, such as a paragraph on what the findings
 share, has no finding. Put it in the `aside` of the finding that it follows
-(log entry 335).
+(log entry 335). A paragraph with no claim that comes before the first
+finding, such as the definition of a term, goes in the `aside` of the first
+finding (log entry 343).
 
 Set `order` on the lesson: `['idea', 'gapGuesser', 'findings', 'show',
 'shipIt', 'close', 'sources']`, with `game` after `idea` and `detective` after
