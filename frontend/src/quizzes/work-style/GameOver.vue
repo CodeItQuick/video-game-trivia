@@ -14,10 +14,10 @@ const error = ref<string | null>(null);
 const hasProfile = computed(() => factors.value.length > 0);
 
 const barClass = (score: number): string => {
-  if (score >= 75) return 'bg-[#68d391]';
-  if (score >= 55) return 'bg-[#63b3ed]';
-  if (score >= 45) return 'bg-[#f6ad55]';
-  return 'bg-[#fc8181]';
+  if (score >= 75) return 'bg-sage';
+  if (score >= 55) return 'bg-grade-strong';
+  if (score >= 45) return 'bg-amber';
+  return 'bg-rose-text';
 };
 
 const fetchProfile = async () => {
@@ -56,7 +56,7 @@ onMounted(fetchProfile);
 
     <div
       v-else
-      class="my-8 p-8 bg-gradient-to-br from-teal-500/20 to-cyan-500/20 rounded-lg border-2 border-teal-500/30"
+      class="my-8 p-8 bg-surface rounded-xl border border-border"
     >
       <p class="text-base text-text-secondary mb-2">Your strongest factor:</p>
       <p class="text-4xl font-bold my-4 text-sage">{{ topFactor || '...' }}</p>
@@ -67,7 +67,7 @@ onMounted(fetchProfile);
             <span class="text-sm text-text-secondary">{{ factor.label }}</span>
             <span class="text-sm text-text-secondary">{{ factor.score }} — {{ describeFactorBand(factor.score) }}</span>
           </div>
-          <div class="w-full h-2 bg-gray-700 rounded">
+          <div class="w-full h-2 bg-border rounded">
             <div
               class="h-2 rounded transition-all"
               :class="barClass(factor.score)"
