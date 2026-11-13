@@ -2711,27 +2711,45 @@ exports.teamOfAgentsHelps = {
             note: 'Best automated method, logs from 127 multi-agent systems, 2025.',
         },
     },
-    why: [
-        'Start with the agent that you already have. The stronger the single agent, the less multi-agent coordination helps. Single-agent baseline performance was the most robust predictor, and past a capability threshold more agents rarely improved results. That was 260 configurations over six benchmarks, five architectures and three LLM families in 2026, with prompts, tools and compute held constant. The threshold predicted the effect in 94 percent of the SWE-bench Verified and Terminal-Bench validation configurations.',
-        'What happens when the team follows a waterfall process? A waterfall process split across role agents reorganized class-level code generation rather than improving it. Functional correctness fell 37.8 percent for GPT-4o-mini and 39.8 percent for DeepSeek-Chat, while the code was cleaner. Semantic and validation errors grew while missing code fell. The third model, Claude-3.5-Haiku, rose 9.5 percent on the same 100 ClassEval tasks in 2025.',
-        "Handoffs between agents are the next part. A coding agent that takes over another agent's half-done task does far less work when the handoff carries context. Context-bearing handoffs cut median agent events by 20 to 59 percent and prompt tokens by 42 to 63 percent. That was 724 takeover runs per successor model over 181 handoff points, with three successor models, in 2026. Effects on the solved rate were smaller and model-dependent.",
-        'Then there is the lead model that manages the team. A lead model that manages subagents is limited more by how it grants privileges than by what it perceives. No model exceeded 50 percent workspace-permission precision. API cost varied over 100 times while scores varied under 4 times. That was one 2026 study of twelve models on 41 multi-turn scenarios with a fixed subagent pool.',
-        'Last, what happens when a team fails? Finding which agent and which step caused a multi-agent failure is hard. The best automated method identified the agent 53.5 percent of the time and the step 14.2 percent, on logs from 127 multi-agent systems in 2025. OpenAI o1 and DeepSeek R1 did not reach practical usability.',
-    ],
-    truthCheck: [
-        { statement: 'The stronger the single agent, the more a team of agents helps.', verdict: 'False' },
-        { statement: 'A waterfall split across role agents lowered functional correctness.', verdict: 'Partly' },
-        { statement: 'Handoffs that carry context cut the work of the agent that takes over.', verdict: 'True' },
-        { statement: 'Lead models grant privileges to their subagents with high precision.', verdict: 'False' },
-        { statement: 'Automated methods find the step behind a multi-agent failure most of the time.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-99', label: 'Single-agent strength and coordination gains' },
-        { claimId: 'agentic_coding-100', label: 'Waterfall across role agents' },
-        { claimId: 'agentic_coding-108', label: 'Handoffs with and without context' },
-        { claimId: 'agentic_coding-118', label: 'Privileges granted by a lead model' },
-        { claimId: 'agentic_coding-24', label: 'Tracing a multi-agent failure' },
+    // QUIZ-743. One page for each finding, from the reader's own agent to a team that fails.
+    findings: [
+        {
+            heading: 'The agent you already have',
+            text: 'Does a team help the agent that you already have? The stronger the single agent, the less multi-agent coordination helps. Single-agent baseline performance was the most robust predictor, and past a capability threshold more agents rarely improved results. That was 260 configurations over six benchmarks, five architectures and three LLM families in 2026, with prompts, tools and compute held constant. The threshold predicted the effect in 94 percent of the SWE-bench Verified and Terminal-Bench validation configurations.',
+            claimId: 'agentic_coding-99',
+            check: { statement: 'The stronger the single agent, the more a team of agents helps.', verdict: 'False' },
+            badge: 'Single-agent strength and coordination gains',
+        },
+        {
+            heading: 'A waterfall across role agents',
+            text: 'What happens when the team follows a waterfall process? A waterfall process split across role agents reorganized class-level code generation rather than improving it. Functional correctness fell 37.8 percent for GPT-4o-mini and 39.8 percent for DeepSeek-Chat, while the code was cleaner. Semantic and validation errors grew while missing code fell. The third model, Claude-3.5-Haiku, rose 9.5 percent on the same 100 ClassEval tasks in 2025.',
+            claimId: 'agentic_coding-100',
+            check: { statement: 'A waterfall split across role agents lowered functional correctness.', verdict: 'Partly' },
+            badge: 'Waterfall across role agents',
+        },
+        {
+            heading: 'A handoff with context',
+            text: "What does a handoff between agents need to carry? A coding agent that takes over another agent's half-done task does far less work when the handoff carries context. Context-bearing handoffs cut median agent events by 20 to 59 percent and prompt tokens by 42 to 63 percent. That was 724 takeover runs per successor model over 181 handoff points, with three successor models, in 2026. Effects on the solved rate were smaller and model-dependent.",
+            claimId: 'agentic_coding-108',
+            check: { statement: 'Handoffs that carry context cut the work of the agent that takes over.', verdict: 'True' },
+            badge: 'Handoffs with and without context',
+        },
+        {
+            heading: 'The lead model',
+            text: 'What limits the lead model that manages the team? A lead model that manages subagents is limited more by how it grants privileges than by what it perceives. No model exceeded 50 percent workspace-permission precision. API cost varied over 100 times while scores varied under 4 times. That was one 2026 study of twelve models on 41 multi-turn scenarios with a fixed subagent pool.',
+            claimId: 'agentic_coding-118',
+            check: { statement: 'Lead models grant privileges to their subagents with high precision.', verdict: 'False' },
+            badge: 'Privileges granted by a lead model',
+        },
+        {
+            heading: 'When a team fails',
+            text: 'Last, what happens when a team fails? Finding which agent and which step caused a multi-agent failure is hard. The best automated method identified the agent 53.5 percent of the time and the step 14.2 percent, on logs from 127 multi-agent systems in 2025. OpenAI o1 and DeepSeek R1 did not reach practical usability.',
+            claimId: 'agentic_coding-24',
+            check: { statement: 'Automated methods find the step behind a multi-agent failure most of the time.', verdict: 'False' },
+            badge: 'Tracing a multi-agent failure',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2756,26 +2774,28 @@ exports.teamOfAgentsHelps = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team is about to run a team of coding agents in place of one agent. What do you set up first?',
+        // QUIZ-743. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add as many agents as the budget allows, because more agents help.', claimId: 'agentic_coding-99',
-                feedback: 'The stronger the single agent, the less coordination helped, and past a capability threshold more agents rarely improved results.',
+                feedback: 'The finding "The agent you already have" rules this out.',
             },
             {
                 text: 'Split the process as a waterfall across role agents.', claimId: 'agentic_coding-100',
-                feedback: 'Functional correctness fell 37.8 percent for GPT-4o-mini and 39.8 percent for DeepSeek-Chat, while the code was cleaner.',
+                feedback: 'The finding "A waterfall across role agents" rules this out.',
             },
             {
                 text: 'Hand off half-done tasks with no context, to save tokens.', claimId: 'agentic_coding-108',
-                feedback: 'Context-bearing handoffs cut the prompt tokens of the next agent by 42 to 63 percent.',
+                feedback: 'The finding "A handoff with context" rules this out.',
             },
             {
                 text: 'Let the lead model grant its subagents their privileges unchecked.', claimId: 'agentic_coding-118',
-                feedback: 'No model exceeded 50 percent workspace-permission precision.',
+                feedback: 'The finding "The lead model" rules this out.',
             },
             {
                 text: 'Count on an automated tool to find the step behind any failure.', claimId: 'agentic_coding-24',
-                feedback: 'The best automated method identified the step 14.2 percent of the time.',
+                feedback: 'The finding "When a team fails" rules this out.',
             },
             {
                 text: 'Log which agent took each step, so that you can trace a failure back by hand.',
@@ -2783,17 +2803,11 @@ exports.teamOfAgentsHelps = {
             },
         ],
     },
-    applyIntro: 'So should your agent get teammates? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents a team needs, because no finding gives a number.',
-    apply: [
-        { text: 'Measure your single agent before you add more agents, since the stronger it is, the less multi-agent coordination helps.', claimId: 'agentic_coding-99', headline: 'Measure your single agent first' },
-        { text: 'Check functional correctness, not only how clean the code is, when you split a process across role agents.', claimId: 'agentic_coding-100', headline: 'Check functional correctness, not only clean code' },
-        { text: "Pass context in the handoff when one coding agent takes over another agent's half-done task.", claimId: 'agentic_coding-108', headline: 'Pass context in the handoff' },
-        { text: 'Check how a lead model grants privileges to its subagents, not only what it perceives.', claimId: 'agentic_coding-118', headline: 'Check how a lead model grants privileges' },
-        { text: 'Do not rely on an automated method alone to find the step that caused a multi-agent failure, since the best one found it 14.2 percent of the time.', claimId: 'agentic_coding-24', headline: 'Do not rely on automated failure tracing alone' },
-        { text: 'Log which agent took each step, so that you can trace a failure back by hand.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how a group of agents compares with one agent at equal computation.',
         seeLessonId: 'group-of-agents',
     },
+    // QUIZ-743. The guess comes before any page that shows 37.8, 42 to 63 or 14.2. The bars draw the last finding,
+    // so they follow the findings as its recap.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
