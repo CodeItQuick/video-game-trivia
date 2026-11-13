@@ -27391,8 +27391,8 @@ The user accepted the review findings of every other wave 1 ticket that changed 
 **Wave 2 result, 2026-11-13.** Four branches merged into `fill-out-epics`
 with no conflict. QUIZ-695, QUIZ-700 and QUIZ-710 are done. QUIZ-716 is stale
 after QUIZ-632, and its ticket says why. QUIZ-690 stays open for two evidence
-badge boundaries. Every other wave 2 ticket changed a `.vue` file and waits
-for an `interface-review` of its diff.
+badge boundaries. The user accepted the review findings of every other wave 2 ticket on
+2026-11-13, so those tickets are done.
 
 ### QUIZ-672 · Keep the learner in a game until the game ends
 **Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
@@ -27418,7 +27418,8 @@ outlined page "Next →". A filled option button is the wrong fix.
 ---
 
 ### QUIZ-673 · Change lesson steps without a page load
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `ux-heuristics` pass on 2026-11-12. Each step link is an
 `<a href>`, so each step is a full page load. The game state lives in refs
 (`BossFight.vue:151-154`), so Back and then Next resets a boss fight to its
@@ -27436,7 +27437,8 @@ on step 4 while the lesson loaded again.
 ---
 
 ### QUIZ-674 · Mark a lesson complete when the learner finishes its last game
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `ux-heuristics` pass on 2026-11-12. The app records a
 completed lesson only when the Sources step loads (`LessonPage.vue:47`,
 `lesson-steps.ts:19`). A learner who finishes the boss fight and leaves stays
@@ -27455,7 +27457,8 @@ result.
 ---
 
 ### QUIZ-675 · Open a started lesson at the step where the learner stopped
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `ux-heuristics` pass on 2026-11-12. The card link has no
 step (`LessonList.vue:97`), and the progress write sends only `completed`
 (`LessonPage.vue:66`). A learner who stopped on step 6 starts again on step 1.
@@ -27469,7 +27472,8 @@ step (`LessonList.vue:97`), and the progress write sends only `completed`
 ---
 
 ### QUIZ-676 · Close the branch after its last lesson
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `ux-heuristics` pass on 2026-11-12. For the last lesson,
 `what-makes-someone-good-at-prompting`, the API returns lesson 1 as
 `nextLesson`. The learner gets no sign that the branch is finished, and the
@@ -27485,7 +27489,8 @@ step (`LessonList.vue:97`), and the progress write sends only `completed`
 ---
 
 ### QUIZ-677 · Give every lesson page a way back to the list
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the review of the pages before the passes, and the
 `ux-heuristics` and `better-writing` passes on 2026-11-12. A lesson step has no
 link to the list or the track until the last step. "Lesson not found" links to
@@ -27504,7 +27509,8 @@ back at the bottom, under 35 cards.
 ---
 
 ### QUIZ-678 · Lead the lesson list with one Continue button
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the review of the pages before the passes, and the `sleak`
 pass on 2026-11-12. The list is 7127 px high at 375 px. All 35 card titles have
 the same sage accent, and nothing says where to start. The heading says
@@ -27523,7 +27529,8 @@ the same sage accent, and nothing says where to start. The heading says
 ---
 
 ### QUIZ-679 · Make the lesson card easy to scan
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `sleak`, `better-layout` and `better-typography` passes
 on 2026-11-12. The card title and the opening are both 16 px. A completed card
 looks the same as a card not read. The card has 32 px of side padding, so the
@@ -27559,7 +27566,8 @@ card, the reader does not know which lessons those are.
 ---
 
 ### QUIZ-681 · Lead the last step with the next lesson
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `sleak`, `better-layout` and `better-writing` passes on
 2026-11-12. Step 10 starts with six source claims. At 375 px, "Next lesson"
 starts at 1739 px. The step has three links that start with "Back": "← Back",
@@ -27578,7 +27586,8 @@ starts at 1739 px. The step has three links that start with "Back": "← Back",
 ---
 
 ### QUIZ-682 · Make the step heading the main heading of a step
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `sleak` and `better-typography` passes on 2026-11-12.
 The 24 px lesson title repeats at the top of all ten steps and takes two lines
 on a phone. The 20 px step heading starts 195 px down. The counter "STEP 1 OF
@@ -27595,7 +27604,8 @@ labels.
 ---
 
 ### QUIZ-683 · Keep the step buttons in one place on a phone
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `better-layout` pass on 2026-11-12. At 375 px, the top
 of the Next button moves between 479 px and 1789 px from step to step. It is
 under the 812 px fold on six of the ten steps.
@@ -27624,7 +27634,8 @@ QUIZ-664 is the same defect on the track page.
 ---
 
 ### QUIZ-685 · Separate the lesson groups on the list
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `better-layout` pass on 2026-11-12. The gap between two
 cards is 16 px and the gap between two groups is 24 px, because the margins
 collapse. The six groups read as one list of 35 cards.
@@ -27652,7 +27663,8 @@ stays empty.
 ---
 
 ### QUIZ-687 · Say what the question count on a lesson counts
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `better-writing` pass on 2026-11-12. The card and the
 last step show "17 questions" for `how-much-format-moves-a-model`
 (`LessonList.vue:100`, `LessonPage.vue:209`). The number counts the quiz
@@ -27688,7 +27700,8 @@ correct answer. A clue says "Tap to open" on a pointer device.
 ---
 
 ### QUIZ-689 · Use sentence case for every lesson heading
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `better-writing` pass on 2026-11-12. The step headings
 from the API use title case ("Same Content, New Clothes", "Boss Fight"). The
 lesson titles, "So what do you do?" and "Sources" use sentence case.
@@ -27721,7 +27734,8 @@ lesson copy session did not own. The ticket stays open until that edit lands.
 ---
 
 ### QUIZ-691 · Name the lesson that "Read that lesson" opens
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `better-writing` and `better-accessibility` passes on
 2026-11-12. "Read that lesson" (`LessonPage.vue:176`) does not say where it
 goes, and it makes no sense out of context. For the format lesson, it opens the
@@ -27736,7 +27750,8 @@ same lesson as "Next lesson".
 ---
 
 ### QUIZ-692 · Stop the browser from making a false bold
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Depends on:** QUIZ-714
 **Discovered by:** the `better-typography` pass on 2026-11-12.
 `frontend/index.html:11` loads DM Sans at 400, 500 and 600 only. Weight 700 is
@@ -27752,7 +27767,8 @@ bold.
 ---
 
 ### QUIZ-693 · Keep the lesson text to about 70 characters a line
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Depends on:** QUIZ-714
 **Discovered by:** the `better-typography` pass on 2026-11-12. The lesson is
 768 px wide (`LessonPage.vue:91`), so paragraphs run 84 to 99 characters a
@@ -27769,7 +27785,8 @@ cells sit in the middle of their row.
 ---
 
 ### QUIZ-694 · Set the lesson headings in the heading font
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Depends on:** QUIZ-714
 **Discovered by:** the `better-typography` pass on 2026-11-12. The lesson pages
 load Libre Baskerville (`--font-heading`) but use it only on the truth
@@ -27828,7 +27845,8 @@ only on the lessons.
 ---
 
 ### QUIZ-697 · Make sage and rose text readable on the page background
-**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Note:** Built on `claude/w2-lesson-visuals-4f3677` in `f7c5f327` and `763e3040`. The game components, the graphics and the folklore link use `--color-sage-text` and `--color-rose-text`. The answer text moved to the answer tokens in QUIZ-698. Not done: the links in `LessonPage.vue` and `LessonList.vue` still use `text-sage`, and the Lesson flow session owns those files. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-722
 **Discovered by:** the `better-colors` and `better-accessibility` passes on
@@ -27845,7 +27863,8 @@ the games use these steps.
 ---
 
 ### QUIZ-698 · Mark the correct answer with its own color and words
-**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Note:** Built on `claude/w2-lesson-visuals-4f3677` in `4090d66d`, `95d58e99`, `57050f6e`, `494c623f`, `d6481b34`, `9dc0ffb5`, `1250c38a` and `ff1e7523`. Every game marks answers with `--color-correct` and `--color-incorrect`. The lesson game, boss fight and detective case say "Your answer" and "Correct answer" (`answer-label.ts`) and have no `aria-pressed`. The boss hearts are ink, not rose. The ship-it game has no label, because a learner picks until the answer ships: its ruled-out options keep their strike-through and feedback. `95d58e99` left two truth check assertions on the old classes for one commit, and `ff1e7523` fixed them. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-722
 **Discovered by:** the `better-colors` and `better-accessibility` passes on
@@ -27864,7 +27883,8 @@ are left in the boss fight are rose, which also means "incorrect".
 ---
 
 ### QUIZ-699 · Keep amber for answers that are partly true
-**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Note:** Built on `claude/w2-lesson-visuals-4f3677` in `93439ca9`. The detective case has no amber. Amber stays only on the "Partly" verdict and the contested grade. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Discovered by:** the `better-colors` pass on 2026-11-12. The detective frame
 and its clue labels are amber (`DetectiveCase.vue:28`, `:42`). Amber also means
@@ -27949,7 +27969,8 @@ statement. The feedback for a wrong pick in the ship-it game
 ---
 
 ### QUIZ-705 · Name the lesson and the step in the browser tab
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `better-accessibility` pass on 2026-11-12. The title is
 "Developer Quizzes" on every step and on the list. A screen reader announces
 the title after each page load, so it gives no clue to the new step. QUIZ-671
@@ -27965,7 +27986,8 @@ did the same for the track page in `RoleTrack.vue`.
 ---
 
 ### QUIZ-706 · Label the step navigation and the source links
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `better-accessibility` pass on 2026-11-12. The page has
 two `nav` landmarks with no name. The source links open a new tab and do not
 say so (`LessonPage.vue:195-200`).
@@ -27979,7 +28001,8 @@ say so (`LessonPage.vue:195-200`).
 ---
 
 ### QUIZ-707 · Give every game panel the same frame
-**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Note:** Built on `claude/w2-lesson-visuals-4f3677` in `c864d064`, `bb9275ab` and `9da4de02`. Seven game panels share a 1 px `--color-border` border, `--corner-lg` and the surface background, the truth check and the lineup included. The options take `--corner-md`, the next step down in `docs/design-system.md`, not the panel corner less its 16 px inset, which is below zero. Not done: the boss fight heading and the takeaway box are in `LessonPage.vue`, which the Lesson flow session owns. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-715
 **Discovered by:** the `better-ui`, `sleak` and `better-colors` passes on
@@ -27997,7 +28020,8 @@ the other games show it inside. Panels and options both use a 4 px radius.
 ---
 
 ### QUIZ-708 · Use one warm hover color on the game options
-**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Note:** Built on `claude/w2-lesson-visuals-4f3677` in `4fbc02b0` and `92cfc01f`. Every game option, clue, lineup card and bin hovers to `--color-bg`, which shows on the white panel from QUIZ-707. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Discovered by:** the `better-colors` and `better-ui` passes on 2026-11-12.
 Three games use `hover:bg-gray-50`, a cool gray that measures 1.05:1 on the
@@ -28010,7 +28034,8 @@ warm page, so the hover is almost invisible. Two games use `hover:bg-surface`.
 ---
 
 ### QUIZ-709 · Show a panel while a lesson loads or is not found
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Discovered by:** the `better-ui` pass on 2026-11-12. The list and the lesson
 show a plain "Loading…" line (`LessonList.vue:79`, `LessonPage.vue:92`).
 "Lesson not found" uses `class="card"`, and no stylesheet defines that class,
@@ -28041,7 +28066,8 @@ for less motion still sees it.
 ---
 
 ### QUIZ-711 · Fade each new game round in place
-**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Note:** Built on `claude/w2-lesson-visuals-4f3677` in `c697576f`, `45df5ea1`, `f787db1a`, `17a9a45e`, `f0c8d1c6`, `98e3b74e`, `6d0a7070` and `d9179df0`. The question fade rules moved from `GamePlay.vue` to `style.css`. `RoundFade.vue` wraps them with `mode="out-in"`, makes the leaving round inert, and lets the game move the focus again when the new round enters. In the browser, two quick presses of Enter on "Next round" moved one round, and the focus landed on the first option. Motion review: `review-animations` is not available to a session, so the diff was read against the `improve-animations` rules, with no finding. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-715
 **Discovered by:** the motion pass on 2026-11-12. "Next round" replaces the
@@ -28059,7 +28085,8 @@ quiz already fades its questions with `<Transition name="question">`
 ---
 
 ### QUIZ-712 · Give the lesson buttons press feedback
-**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Note:** Built on `claude/w2-lesson-visuals-4f3677` in `4e2ce570`, `c463718d`, `e30c9dc1` and `fc644773`. A `.press-feedback` rule in `style.css` eases color changes over `--duration-fast` and scales a pressed game button to 0.97 only without reduced motion. The motion review asked for `--ease-out` on the scale (`fc644773`). Not done: the step buttons are `AppButton`, which this session does not own. Its transition is 200 ms and it has no press scale. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-719
 **Discovered by:** the `better-ui` pass and the motion pass on 2026-11-12. The
@@ -28075,7 +28102,8 @@ this feedback.
 ---
 
 ### QUIZ-713 · Show a boss hit and a verdict stamp with a short motion
-**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in wave 2. The user accepted the review findings on 2026-11-13, in place of an `interface-review`. The wave 2 notes on this ticket name the commits.
 **Note:** Built on `claude/w2-lesson-visuals-4f3677` in `8906512a`, `3f2e9d78` and `07432a53`. A lost heart fades over `--duration-base`, and the verdict stamp scales in from 1.25 over 200 ms. With reduced motion the heart fades over 120 ms, and the stamp fades in over 120 ms with no scale. Motion review against the `improve-animations` rules: no finding. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 **Depends on:** QUIZ-715
 **Discovered by:** the motion pass on 2026-11-12. A lost heart and a boss bar
@@ -28997,47 +29025,47 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-670 | Label the question count on a topic chip                                                                                      | E47 Track Page Polish                        | P3 | Yes        |
 | QUIZ-671 | Name the track in the browser tab                                                                                             | E47 Track Page Polish                        | P3 | Yes        |
 | QUIZ-672 | Keep the learner in a game until the game ends                                                                                | E48 Prompting Lessons UX                     | P2 | Yes        |
-| QUIZ-673 | Change lesson steps without a page load                                                                                       | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-674 | Mark a lesson complete when the learner finishes its last game                                                                | E48 Prompting Lessons UX                     | P2 | No        |
-| QUIZ-675 | Open a started lesson at the step where the learner stopped                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-676 | Close the branch after its last lesson                                                                                        | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-677 | Give every lesson page a way back to the list                                                                                 | E48 Prompting Lessons UX                     | P2 | No        |
-| QUIZ-678 | Lead the lesson list with one Continue button                                                                                 | E48 Prompting Lessons UX                     | P2 | No        |
-| QUIZ-679 | Make the lesson card easy to scan                                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-673 | Change lesson steps without a page load                                                                                       | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-674 | Mark a lesson complete when the learner finishes its last game                                                                | E48 Prompting Lessons UX                     | P2 | Yes        |
+| QUIZ-675 | Open a started lesson at the step where the learner stopped                                                                   | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-676 | Close the branch after its last lesson                                                                                        | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-677 | Give every lesson page a way back to the list                                                                                 | E48 Prompting Lessons UX                     | P2 | Yes        |
+| QUIZ-678 | Lead the lesson list with one Continue button                                                                                 | E48 Prompting Lessons UX                     | P2 | Yes        |
+| QUIZ-679 | Make the lesson card easy to scan                                                                                             | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-680 | Write card openings that do not depend on the lesson before                                                                   | E48 Prompting Lessons UX                     | P3 | Yes       |
-| QUIZ-681 | Lead the last step with the next lesson                                                                                       | E48 Prompting Lessons UX                     | P2 | No        |
-| QUIZ-682 | Make the step heading the main heading of a step                                                                              | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-683 | Keep the step buttons in one place on a phone                                                                                 | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-681 | Lead the last step with the next lesson                                                                                       | E48 Prompting Lessons UX                     | P2 | Yes        |
+| QUIZ-682 | Make the step heading the main heading of a step                                                                              | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-683 | Keep the step buttons in one place on a phone                                                                                 | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-684 | Keep a closed evidence badge the same when its neighbour opens                                                                | E48 Prompting Lessons UX                     | P3 | Yes        |
-| QUIZ-685 | Separate the lesson groups on the list                                                                                        | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-685 | Separate the lesson groups on the list                                                                                        | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-686 | Keep the lineup bins in view while the learner sorts                                                                          | E48 Prompting Lessons UX                     | P3 | Yes        |
-| QUIZ-687 | Say what the question count on a lesson counts                                                                                | E48 Prompting Lessons UX                     | P2 | No        |
+| QUIZ-687 | Say what the question count on a lesson counts                                                                                | E48 Prompting Lessons UX                     | P2 | Yes        |
 | QUIZ-688 | Use one label for each game action                                                                                            | E48 Prompting Lessons UX                     | P3 | Yes        |
-| QUIZ-689 | Use sentence case for every lesson heading                                                                                    | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-689 | Use sentence case for every lesson heading                                                                                    | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-690 | Remove ledger words from the lesson steps                                                                                     | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-691 | Name the lesson that "Read that lesson" opens                                                                                 | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-692 | Stop the browser from making a false bold                                                                                     | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-693 | Keep the lesson text to about 70 characters a line                                                                            | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-694 | Set the lesson headings in the heading font                                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-691 | Name the lesson that "Read that lesson" opens                                                                                 | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-692 | Stop the browser from making a false bold                                                                                     | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-693 | Keep the lesson text to about 70 characters a line                                                                            | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-694 | Set the lesson headings in the heading font                                                                                   | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-695 | Keep numbers still while they change                                                                                          | E48 Prompting Lessons UX                     | P3 | Yes       |
 | QUIZ-696 | Keep the navigation readable when the system uses dark mode                                                                   | E48 Prompting Lessons UX                     | P2 | Yes        |
-| QUIZ-697 | Make sage and rose text readable on the page background                                                                       | E48 Prompting Lessons UX                     | P2 | No        |
-| QUIZ-698 | Mark the correct answer with its own color and words                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-699 | Keep amber for answers that are partly true                                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-697 | Make sage and rose text readable on the page background                                                                       | E48 Prompting Lessons UX                     | P2 | Yes        |
+| QUIZ-698 | Mark the correct answer with its own color and words                                                                          | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-699 | Keep amber for answers that are partly true                                                                                   | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-700 | Give the evidence grades their own badge colors                                                                               | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-701 | Keep the keyboard focus in the game after each action                                                                         | E48 Prompting Lessons UX                     | P2 | Yes        |
 | QUIZ-702 | Say the unit of the gap guesser value                                                                                         | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-703 | Let a screen reader hear the boss hearts and bar                                                                              | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-704 | Announce each game result from one stable live region                                                                         | E48 Prompting Lessons UX                     | P3 | Yes        |
-| QUIZ-705 | Name the lesson and the step in the browser tab                                                                               | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-706 | Label the step navigation and the source links                                                                                | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-707 | Give every game panel the same frame                                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-708 | Use one warm hover color on the game options                                                                                  | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-709 | Show a panel while a lesson loads or is not found                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-705 | Name the lesson and the step in the browser tab                                                                               | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-706 | Label the step navigation and the source links                                                                                | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-707 | Give every game panel the same frame                                                                                          | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-708 | Use one warm hover color on the game options                                                                                  | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-709 | Show a panel while a lesson loads or is not found                                                                             | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-710 | Stop the bar charts from growing on load                                                                                      | E48 Prompting Lessons UX                     | P2 | Yes        |
-| QUIZ-711 | Fade each new game round in place                                                                                             | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-712 | Give the lesson buttons press feedback                                                                                        | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-713 | Show a boss hit and a verdict stamp with a short motion                                                                       | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-711 | Fade each new game round in place                                                                                             | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-712 | Give the lesson buttons press feedback                                                                                        | E48 Prompting Lessons UX                     | P3 | Yes        |
+| QUIZ-713 | Show a boss hit and a verdict stamp with a short motion                                                                       | E48 Prompting Lessons UX                     | P3 | Yes        |
 | QUIZ-714 | Add a type scale and use it on the shared screens                                                                             | E49 Design System                            | P2 | Yes        |
 | QUIZ-715 | Add radius, shadow and duration tokens                                                                                        | E49 Design System                            | P3 | Yes        |
 | QUIZ-716 | Name the difficulty tier colors as tokens                                                                                     | E49 Design System                            | P2 | No        |
