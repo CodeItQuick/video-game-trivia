@@ -74,11 +74,12 @@ body {
   color: var(--color-text-primary);
 }
 
-/* QUIZ-695. DM Sans has no tabular figures. index.html loads DM Mono with the
-   digits only, so a digit takes DM Mono and every other letter falls back to DM Sans.
-   ponytail: DM Mono stops at 500, so a bold number is synthesized bold. */
+/* QUIZ-695. DM Sans has no tabular figures. index.html loads Plus Jakarta Sans
+   with the digits only, so a digit takes it and every other letter falls back to
+   DM Sans. Its digits are geometric like DM Sans, with a plain zero, and it has
+   a real 600 and 700. */
 .tabular-nums {
-  font-family: 'DM Mono', var(--font-body);
+  font-family: 'Plus Jakarta Sans', var(--font-body);
 }
 
 /* ── Error banner ──
