@@ -2607,7 +2607,7 @@ exports.whatOrchestrationCosts = {
         apply: 'Paying only for what helps',
         close: 'Boss fight',
     },
-    idea: 'When an agent setup gets slow or expensive, where do you look first? The model is the obvious suspect, since it is the part with the price tag attached. This lesson looks at the part around the model instead: the orchestration that splits the work across agents, passes their messages and collects their results. With the model held fixed, the architecture of a multi-agent framework changes its results sharply. With the model held constant, a different orchestration harness cut cost per task by 41 percent at equal completion quality.',
+    idea: 'When an agent setup gets slow or expensive, where do you look first? The model is the obvious suspect, since it is the part with the price tag attached. This lesson looks at the part around the model instead: the orchestration that splits the work across agents, passes their messages and collects their results. With the model held fixed, the architecture of a multi-agent framework changes its results sharply. With the model held constant, a different orchestration harness cut cost per task at equal completion quality.',
     show: {
         illustrative: false,
         alt: 'A mismatched communication topology dropped coordination success from above 90 to below 30 percent. Parallel multi-agent systems often ran slower than one agent. Self-critique tools for each sub-agent made results up to 3.4 times worse at 1.8 to 2.7 times the tokens. A different harness cut cost per task by 41 percent and tokens by 38 percent at equal completion quality.',
@@ -2620,28 +2620,47 @@ exports.whatOrchestrationCosts = {
                 ['Self-critique and self-improvement tools for each sub-agent in a hierarchy', 'Worse than the hierarchy alone, up to 3.4 times worse, at 1.8 to 2.7 times the tokens'],
                 ['A different orchestration harness, with the model held constant', '41 percent lower cost per task and 38 percent fewer tokens, at equal completion quality'],
             ],
+            // QUIZ-743. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-77', 'agentic_coding-117', 'agentic_coding-119', 'agentic_coding-120'],
         },
     },
-    why: [
-        'Start with the architecture itself. Nine multi-agent frameworks ran on one fixed language model in MAFBench, in 2026. A mismatched communication topology dropped coordination success from above 90 to below 30 percent. Orchestration also raised latency more than 60 times, and schema-constrained planning interfaces cost up to 32 points through formatting failures. The abstract does not name the model, so we cannot say which model generation this covers.',
-        "Why would more workers run slower? Parallel agents carry costs that a serial agent avoids. Workers re-explore context that the orchestrator already holds, and their outputs must be reconciled, so parallel multi-agent systems often ran slower than one agent. That cost decomposition is the authors' own, from one 2026 study. Their author-built system, which forked workers from the orchestrator's session, reached 2.6 times the wall-time speed of Claude Code.",
-        'The third finding is about what each sub-agent carries. Self-critique and self-improvement tools given to each sub-agent in a hierarchy made results worse than the hierarchy alone, for every model family. Results were up to 3.4 times worse, at 1.8 to 2.7 times the tokens. That was six models from five families over 3,475 episodes in the CybORG CAGE-2 cyber-defense environment, in 2026, and not coding. In that study, programmatic state tracking gave the largest return per token.',
-        'The last finding is about the harness as a whole. With the model held constant, a different orchestration harness cut cost per task by 41 percent and tokens by 38 percent at equal completion quality, and every model got cheaper. That was 22 locked tasks on six models, including Claude Sonnet 4.6 and Gemini 3.1, in 2026. It was an industry study of its own harness against a conventional loop. Quality gains tracked the baseline strength of each model.',
-        'Put the four findings side by side, and notice what they leave out. Each one comes from its own setup: nine frameworks on one model, an author-built system, a cyber-defense environment and an industry harness. None of them gives a price for orchestration in your own setup. So this lesson does not add their numbers together or rank the four choices.',
-    ],
-    truthCheck: [
-        { statement: 'With the model held fixed, the framework architecture barely changes results.', verdict: 'False' },
-        { statement: 'Parallel agents finish faster than one agent.', verdict: 'Partly' },
-        { statement: 'Self-critique tools for each sub-agent made a hierarchy worse for every model family.', verdict: 'True' },
-        { statement: 'A different harness cut cost per task with the model held constant.', verdict: 'True' },
-        { statement: 'These four findings give a price for orchestration in your own setup.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-77', label: 'Framework architecture with the model fixed' },
-        { claimId: 'agentic_coding-117', label: 'Costs of parallel agents' },
-        { claimId: 'agentic_coding-119', label: 'Self-critique tools for each sub-agent' },
-        { claimId: 'agentic_coding-120', label: 'Orchestration harness with the model constant' },
+    // QUIZ-743. One page for each finding, from the framework that the reader runs to the harness around it. The
+    // paragraph on what the four findings leave out has no claim, so it is the aside of the last finding.
+    findings: [
+        {
+            heading: 'The framework on a fixed model',
+            text: 'Does the framework matter when the model stays the same? Nine multi-agent frameworks ran on one fixed language model in MAFBench, in 2026. A mismatched communication topology dropped coordination success from above 90 to below 30 percent. Orchestration also raised latency more than 60 times, and schema-constrained planning interfaces cost up to 32 points through formatting failures. The abstract does not name the model, so we cannot say which model generation this covers.',
+            claimId: 'agentic_coding-77',
+            check: { statement: 'With the model held fixed, the framework architecture barely changes results.', verdict: 'False' },
+            badge: 'Framework architecture with the model fixed',
+        },
+        {
+            heading: 'More workers, more time',
+            text: "Why would more workers run slower? Parallel agents carry costs that a serial agent avoids. Workers re-explore context that the orchestrator already holds, and their outputs must be reconciled, so parallel multi-agent systems often ran slower than one agent. That cost decomposition is the authors' own, from one 2026 study. Their author-built system, which forked workers from the orchestrator's session, reached 2.6 times the wall-time speed of Claude Code.",
+            claimId: 'agentic_coding-117',
+            check: { statement: 'Parallel agents finish faster than one agent.', verdict: 'Partly' },
+            badge: 'Costs of parallel agents',
+        },
+        {
+            heading: 'Self-critique for each sub-agent',
+            text: 'Does each sub-agent do better with tools to critique itself? Self-critique and self-improvement tools given to each sub-agent in a hierarchy made results worse than the hierarchy alone, for every model family. Results were up to 3.4 times worse, at 1.8 to 2.7 times the tokens. That was six models from five families over 3,475 episodes in the CybORG CAGE-2 cyber-defense environment, in 2026, and not coding. In that study, programmatic state tracking gave the largest return per token.',
+            claimId: 'agentic_coding-119',
+            check: { statement: 'Self-critique tools for each sub-agent made a hierarchy worse for every model family.', verdict: 'True' },
+            badge: 'Self-critique tools for each sub-agent',
+        },
+        {
+            heading: 'The harness as a whole',
+            text: 'And the harness as a whole? With the model held constant, a different orchestration harness cut cost per task by 41 percent and tokens by 38 percent at equal completion quality, and every model got cheaper. That was 22 locked tasks on six models, including Claude Sonnet 4.6 and Gemini 3.1, in 2026. It was an industry study of its own harness against a conventional loop. Quality gains tracked the baseline strength of each model.',
+            claimId: 'agentic_coding-120',
+            check: { statement: 'A different harness cut cost per task with the model held constant.', verdict: 'True' },
+            badge: 'Orchestration harness with the model constant',
+            aside: {
+                heading: 'Four setups, no price',
+                text: 'Put the four findings side by side, and notice what they leave out. Each one comes from its own setup: nine frameworks on one model, an author-built system, a cyber-defense environment and an industry harness. None of them gives a price for orchestration in your own setup. So this lesson does not add their numbers together or rank the four choices.',
+            },
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2666,22 +2685,24 @@ exports.whatOrchestrationCosts = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your multi-agent setup is slow and expensive, and the team wants to fix it. What do you do first?',
+        // QUIZ-743. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Leave the framework alone, because architecture matters little with the model fixed.', claimId: 'agentic_coding-77',
-                feedback: 'With the model held fixed, a mismatched topology dropped coordination success from above 90 to below 30 percent.',
+                feedback: 'The finding "The framework on a fixed model" rules this out.',
             },
             {
                 text: 'Add more parallel workers to speed it up.', claimId: 'agentic_coding-117',
-                feedback: 'Parallel multi-agent systems often ran slower than one agent.',
+                feedback: 'The finding "More workers, more time" rules this out.',
             },
             {
                 text: 'Give each sub-agent self-critique tools.', claimId: 'agentic_coding-119',
-                feedback: 'In a cyber-defense environment, not coding, self-critique tools for each sub-agent made results up to 3.4 times worse at 1.8 to 2.7 times the tokens.',
+                feedback: 'The finding "Self-critique for each sub-agent" rules this out.',
             },
             {
                 text: 'Change the model, because only the model sets the cost.', claimId: 'agentic_coding-120',
-                feedback: 'With the model held constant, a different harness cut cost per task by 41 percent at equal completion quality.',
+                feedback: 'The finding "The harness as a whole" rules this out.',
             },
             {
                 text: 'Record the cost and the result of each run for each orchestration setup that you try.',
@@ -2689,18 +2710,13 @@ exports.whatOrchestrationCosts = {
             },
         ],
     },
-    applyIntro: 'So where do we look before we add another box to the diagram? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names a best architecture, because no finding names one.',
-    apply: [
-        { text: 'Compare more than one communication topology on your fixed model before you settle on a framework architecture.', claimId: 'agentic_coding-77', headline: 'Compare communication topologies on your model' },
-        { text: 'Compare a parallel multi-agent setup against one agent on wall time, since parallel systems often ran slower.', claimId: 'agentic_coding-117', headline: 'Compare parallel agents with one agent on wall time' },
-        { text: 'Measure results and tokens before you give each sub-agent in a hierarchy self-critique or self-improvement tools.', claimId: 'agentic_coding-119', headline: 'Measure before you add self-critique tools' },
-        { text: 'Compare orchestration harnesses on cost per task and tokens, with the model held constant.', claimId: 'agentic_coding-120', headline: 'Compare harnesses with the model held constant' },
-        { text: 'Record the cost and the result of each run for each orchestration setup that you try.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover when a team of agents helps.',
         seeLessonId: 'when-a-team-of-agents-helps',
     },
+    // QUIZ-743. The guess comes before any page that shows 30, 1.8 to 2.7 or 41, so the idea no longer gives the
+    // 41 percent. Each finding has its own page, and the ship-it page answers the scenario of the idea page.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.teamOfAgentsHelps = {
     id: 'when-a-team-of-agents-helps',

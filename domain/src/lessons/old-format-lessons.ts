@@ -29,9 +29,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'monitors-confinement-and-their-cost',
     'what-an-approval-covers',
 
-    // Multi-Agent Coordination
-    'what-orchestration-costs',
-
     // Instructions & Examples
     'choosing-few-shot-examples',
     'what-examples-teach',

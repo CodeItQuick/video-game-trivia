@@ -28,8 +28,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'enforce-it-do-not-ask-for-it',
     'monitors-confinement-and-their-cost',
     'what-an-approval-covers',
-    // Multi-Agent Coordination
-    'what-orchestration-costs',
     // Instructions & Examples
     'choosing-few-shot-examples',
     'what-examples-teach',
