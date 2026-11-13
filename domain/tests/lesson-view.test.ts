@@ -149,9 +149,9 @@ describe('nextLessonOf', () => {
         expect(nextLessonOf([first, second], second, groups)).toEqual({ id: 'first', title: 'First' });
     });
 
-    // QUIZ-663 changed this: an earlier lesson not completed is still ahead.
-    it('leads the last lesson of an area nowhere once every earlier lesson is completed', () => {
-        expect(nextLessonOf([first, second], first, groups, new Set(['second']))).toBe(null);
+    // QUIZ-676. The last lesson ends the branch, so it does not go back to the first.
+    it('leads the last lesson of an area nowhere', () => {
+        expect(nextLessonOf([first, second], first, groups)).toBe(null);
     });
 
     it('leads a lesson no group lists nowhere', () => {
@@ -160,25 +160,6 @@ describe('nextLessonOf', () => {
 
     it('follows allLessons order in an area with no groups', () => {
         expect(nextLessonOf([first, second], first, [])).toEqual({ id: 'second', title: 'Second' });
-    });
-
-    // QUIZ-663. One group of three, read first to third.
-    describe('with lessons the player completed', () => {
-        const third = { ...toolSelection, id: 'third', title: 'Third' };
-        const inOrder = [{ title: 'Only', lessonIds: ['first', 'second', 'third'] }];
-        const lessons = [first, second, third];
-
-        it('passes over a completed next lesson', () => {
-            expect(nextLessonOf(lessons, first, inOrder, new Set(['second']))).toEqual({ id: 'third', title: 'Third' });
-        });
-
-        it('goes back to the earliest lesson not completed when every later one is', () => {
-            expect(nextLessonOf(lessons, third, inOrder, new Set(['second']))).toEqual({ id: 'first', title: 'First' });
-        });
-
-        it('leads nowhere when every other lesson is completed', () => {
-            expect(nextLessonOf(lessons, second, inOrder, new Set(['first', 'third']))).toBe(null);
-        });
     });
 
     it('crosses from Prompt Format & Wording to Instructions & Examples on real data', () => {

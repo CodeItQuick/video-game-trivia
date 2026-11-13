@@ -20,3 +20,27 @@ export function lessonSteps(lesson: LessonView): LessonStep[] {
   ];
   return steps.filter((step): step is LessonStep => step !== false);
 }
+
+/**
+ * QUIZ-675. The step where this browser left each lesson, so a card opens a
+ * started lesson there. The server stores only started and completed, so a
+ * second device opens on step 1. Storage that throws reads as step 1.
+ */
+const storageKey = (lessonId: string) => `quiz.lessonStep.${lessonId}`;
+
+export function rememberStep(lessonId: string, step: number): void {
+  try {
+    localStorage.setItem(storageKey(lessonId), String(step));
+  } catch {
+    // Private mode or full storage. The card opens on step 1.
+  }
+}
+
+export function rememberedStep(lessonId: string): number {
+  try {
+    const step = Number(localStorage.getItem(storageKey(lessonId)));
+    return Number.isInteger(step) && step >= 1 ? step : 1;
+  } catch {
+    return 1;
+  }
+}

@@ -74,6 +74,14 @@ body {
   color: var(--color-text-primary);
 }
 
+/* QUIZ-695. DM Sans has no tabular figures. index.html loads Plus Jakarta Sans
+   with the digits only, so a digit takes it and every other letter falls back to
+   DM Sans. Its digits are geometric like DM Sans, with a plain zero, and it has
+   a real 600 and 700. */
+.tabular-nums {
+  font-family: 'Plus Jakarta Sans', var(--font-body);
+}
+
 /* ── Error banner ──
    One banner for every screen. The dismiss takes --corner-sm inside the
    banner's --corner-md, so the two curves stay concentric. */

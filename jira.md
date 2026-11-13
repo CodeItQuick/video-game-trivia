@@ -2543,6 +2543,18 @@ return no citations.
 - The test controls the draw, with a spy on `Math.random` or a fixed question
   order, and passes on 50 runs in a row
 
+**Wave 2 note, 2026-11-12:** the lesson flow session saw three more tests fail
+once and pass on the next run. That session changed no domain or server code.
+Other sessions ran builds on the same machine at the same time.
+
+- `domain/tests/game.test.ts`: "plays a three-player game through GameRunner
+  and logs a score". The domain suite then passed twice (674/674).
+- `server/tests/auth.test.js`: "refuses a bad token on /api/ rather than
+  serving the anonymous path".
+- `server/tests/session-continuity.test.js`: "asks a question against an
+  instance that never made the session". The server suite then passed
+  (359/359).
+
 ---
 
 ## E3 — Question Banks
@@ -27152,8 +27164,9 @@ completed one, and "Lessons" before that.
 ---
 
 ### QUIZ-663 · Lead a completed lesson to the first lesson not yet completed
-**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `23839111`. `nextLessonOf` takes the completed ids, passes over them, and goes back to the earliest lesson not completed. `/api/lessons/:id` reads them for the token or `player_id`, and reads anonymously on a bad token. The last lesson of an area now leads back to the first unread lesson, so two QUIZ-657 tests changed to that rule. A browser check led `what-drives-agent-result` past the completed `why-agents-fail`. Domain 674/674, server 359/359.
+**Type:** Feature | **Priority:** P3 | **Status:** ⏭️ Skipped
+**Skipped 2026-11-13.** The user ruled this ticket not valid and chose QUIZ-676: the last lesson ends the branch. `8f34905f` reverted the behavior on the wave 2 branch. Reopen if players report that a completed lesson leads them into lessons they already finished.
+**Was shipped:** `23839111`. `nextLessonOf` takes the completed ids, passes over them, and goes back to the earliest lesson not completed. `/api/lessons/:id` reads them for the token or `player_id`, and reads anonymously on a bad token. The last lesson of an area now leads back to the first unread lesson, so two QUIZ-657 tests changed to that rule. A browser check led `what-drives-agent-result` past the completed `why-agents-fail`. Domain 674/674, server 359/359.
 **Discovered by:** the user, on 2026-11-12. QUIZ-657 leads each lesson to the
 next one in the reading order. A player who returns after a break and opens a
 lesson they finished long ago is then led into lessons they also finished.
@@ -27406,6 +27419,8 @@ on step 4 while the lesson loaded again.
 - The URL still carries `&step=N`, and the browser Back button goes to the
   step before
 
+**Wave 2 note, 2026-11-12:** `d2dc43d0`. The step buttons push a history entry and show the step in place, and a step that was shown stays mounted. In the browser, the ten steps of the format lesson showed no load, and a boss fight kept its round and hearts across Next and Back. `BossFight.vue` needed no change. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-674 · Mark a lesson complete when the learner finishes its last game
@@ -27423,6 +27438,8 @@ result.
 - A learner who leaves through "Read that lesson" sees "Completed" on the card
   of the lesson that they left
 
+**Wave 2 note, 2026-11-12:** `e7721116`. The end of the boss fight and a click on "Read that lesson" record the lesson as completed, with a keepalive write. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-675 · Open a started lesson at the step where the learner stopped
@@ -27434,6 +27451,8 @@ step (`LessonList.vue:97`), and the progress write sends only `completed`
 **Acceptance Criteria:**
 - A learner who leaves a lesson on step 6 opens it again on step 6 from its card
 - A completed lesson opens on step 1
+
+**Wave 2 note, 2026-11-12:** `dc1e9c12`. Assumption: the step is kept in `localStorage`, because the server stores only started and completed, and the server is not in this session. A second device opens on step 1. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 
 ---
 
@@ -27448,6 +27467,8 @@ step (`LessonList.vue:97`), and the progress write sends only `completed`
 - The last step of the last lesson in a branch shows no "Next lesson" button
 - That step says that the branch is finished, and its filled button goes back
   to the track
+
+**Wave 2 note, 2026-11-13:** The user ruled QUIZ-663 not valid. `8f34905f` makes `nextLessonOf` return null for the last lesson and stops the server reading completions for it. `f4033088` shows "You finished the last lesson in this branch." and makes "Go to the track" the filled button. A browser check at 375 px showed both on step 10 of `what-makes-someone-good-at-prompting`. `domain/src/lessons/lesson-view.ts` is in the Lesson copy session's files, so check it at the merge. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 
 ---
 
@@ -27466,6 +27487,8 @@ back at the bottom, under 35 cards.
 - Each error message says what to do next, and the page has a control for it
 - The list has a link back to the track above its first group
 
+**Wave 2 note, 2026-11-12:** `831a2fab`. Every step has an "All lessons" link at its top. "Lesson not found" links to the Backend Developer track. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-678 · Lead the lesson list with one Continue button
@@ -27482,6 +27505,8 @@ the same sage accent, and nothing says where to start. The heading says
 - A line under the heading says how many lessons the learner completed, for
   example "4 of 35 completed"
 - The list has no other filled button
+
+**Wave 2 note, 2026-11-12:** `68141591`. The list API sends no branch name, so the list reads it from `/api/track`. If that read fails, the heading says "Lessons". Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 
 ---
 
@@ -27501,6 +27526,8 @@ last line under 60 px wide.
 - The meta lines of the cards in one row are at the same height
 - A click anywhere on the card opens the lesson
 - At 1024 px, no card opening ends on a last line under 60 px wide
+
+**Wave 2 note, 2026-11-12:** `436b3f2d`, `df2bdc45`, `c3c2037a`. In the browser: the text column is 311 px at 375 px, the meta lines of each row align at 1024 px, and no opening or title ends on a last line under 60 px at 1024 px. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 
 ---
 
@@ -27534,6 +27561,8 @@ starts at 1739 px. The step has three links that start with "Back": "← Back",
 - At 375 px, every gap between the step controls is 12 px or more, and
   "← Back" stays on one line
 
+**Wave 2 note, 2026-11-12:** `779f36c2`. In the browser at 375 x 812, "Next lesson" starts at 217 px, and "← Back" is the only link that starts with Back. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-682 · Make the step heading the main heading of a step
@@ -27549,6 +27578,8 @@ labels.
 - The page has one `h1`
 - The step counter has a style different from the content labels
 
+**Wave 2 note, 2026-11-12:** `fbcf9ca0`. Partly done. The step heading is the one `h1` on a step that is not a game. A game step (the game, the gap guesser, the detective case, ship it) has no `h1`, because each game draws its own `h2` and the game components are in the Lesson visuals session. The rest needs a change there: a game takes its heading level from the page, or drops its heading. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-683 · Keep the step buttons in one place on a phone
@@ -27561,6 +27592,8 @@ under the 812 px fold on six of the ten steps.
 - At 375 x 812, the Next button is at the same place on all ten steps, with no
   scroll
 - The buttons clear the safe area at the bottom of the screen
+
+**Wave 2 note, 2026-11-12:** `bc9903c2`. In the browser at 375 x 812, Next starts at 754 px on all nine steps that have it. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 
 ---
 
@@ -27586,6 +27619,8 @@ collapse. The six groups read as one list of 35 cards.
 
 **Acceptance Criteria:**
 - The gap between two groups is 32 px or more
+
+**Wave 2 note, 2026-11-12:** `974e16e7`. In the browser at 1024 px, the gap between two groups is 32 px. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 
 ---
 
@@ -27618,6 +27653,8 @@ kind of bare count on the track page.
   or the count is removed
 - A screen reader reads the label with the count
 
+**Wave 2 note, 2026-11-12:** `5508a0c5`. The label says "Backs 17 quiz questions". Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-688 · Use one label for each game action
@@ -27647,6 +27684,8 @@ lesson titles, "So what do you do?" and "Sources" use sentence case.
 **Acceptance Criteria:**
 - Every `h1`, `h2` and `h3` on the list and the steps is in sentence case
 
+**Wave 2 note, 2026-11-12:** `cab85594`. The group titles on the list show in sentence case. The bank category stays as sent in a data attribute, which the link from the results screen matches. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-690 · Remove ledger words from the lesson steps
@@ -27672,6 +27711,8 @@ same lesson as "Next lesson".
 - The link text contains the title of the lesson that it opens
 - The link does not show when it opens the same lesson as "Next lesson"
 
+**Wave 2 note, 2026-11-12:** `d7c2578e`. The lesson API sends only the id, so the page reads the title from the list of the area. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-692 · Stop the browser from making a false bold
@@ -27685,6 +27726,8 @@ bold.
 
 **Acceptance Criteria:**
 - No DM Sans text computes a weight of 700 unless DM Sans 700 is loaded
+
+**Wave 2 note, 2026-11-12:** `3a36bcea`. Partly done. `LessonPage.vue` and `TableGraphic.vue` use no DM Sans 700. In the browser, `GapGuesser.vue` (the guess) and `EvidenceBadges.vue` (the grade) still compute 700. The Lesson visuals session owns those files. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 
 ---
 
@@ -27701,6 +27744,8 @@ cells sit in the middle of their row.
 - At 1280 px, no paragraph or list item is longer than 75 characters a line
 - In each table row, the text of every cell starts at the same height
 
+**Wave 2 note, 2026-11-12:** `b5370370`. In the browser at 1280 px, the longest line on the ten steps of the format lesson is 75 characters. The cap is `34em`, because `62ch` held 88 characters: the zero of DM Sans is wide. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-694 · Set the lesson headings in the heading font
@@ -27715,10 +27760,13 @@ use DM Sans.
 - The `h1` and `h2` of the list and the steps compute a family that starts with
   "Libre Baskerville"
 
+**Wave 2 note, 2026-11-12:** `2c2b3f2c`. Partly done. The `h1` of the list and the steps and the group `h2` compute Libre Baskerville. The `h2` of each game is in a game component, which the Lesson visuals session owns. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-695 · Keep numbers still while they change
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `86104ed9` (wave 1) gives the counters, the scores and the gap guess `tabular-nums`, and boxes the guess in `ch`. `fbcf9ca0` adds the step counter. `364befee` loads Plus Jakarta Sans with the digits only, and `.tabular-nums` in `style.css` puts it before DM Sans. At 40 px, "111111" and "888888" both measure 144 px at 400, 600 and 700. The user accepted the interface review on 2026-11-13, with its LOW finding: the digit font loads with `display=swap`, so a number can change width once on the first visit.
 **Discovered by:** the `better-typography` pass on 2026-11-12. The 30 px guess
 in the gap guesser (`GapGuesser.vue:57`) moves left and right as the slider
 moves. The round counters, the scores and the step counter do the same.
@@ -27734,6 +27782,12 @@ has no tabular figures. In the browser at 40 px, "111111" measures 74.89 px and
 "888888" measures 145.92 px, with or without `tabular-nums`. The second
 criterion is not met until the counters use a font with tabular figures. The
 guess box in `ch` meets the first criterion.
+
+**Wave 2 note, 2026-11-12:** The step counter carries `tabular-nums` (`fbcf9ca0`). The second criterion stays open: DM Sans, as `index.html` loads it, has no tabular figures, and the font is the user's decision.
+
+**Wave 2 note, 2026-11-13:** The user chose DM Mono, in `b35c5229`. `index.html` loads it with the ten digits only, and `.tabular-nums` in `style.css` puts it before DM Sans, so only the digits change font. In the browser at 40 px, "111111" and "888888" both measure 144 px at 400 and at 700, against 74.89 px and 145.92 px before. Letters in the same element measure the same as before. DM Mono stops at 500, so a bold number is synthesized bold. Both criteria are met in code. Waits for `interface-review` of the wave 1 and wave 2 diffs (`.claude/rules/interface-review.md`).
+
+**Interface review, 2026-11-13:** Approve, with two MEDIUM findings on DM Mono: a slashed zero and a serifed 1 inside DM Sans text, and a synthesized bold, because DM Mono stops at 500. The user chose to try another font. Of nine fonts loaded with `text=0123456789`, eight kept their tabular figures. Plus Jakarta Sans is closest to DM Sans, with a plain zero and a real 600 and 700. `364befee` loads it in place of DM Mono. At 40 px, "111111" and "888888" measure 144 px at 400, 600 and 700, and letters measure the same as before. The LOW finding stays: the digit font loads with `display=swap`, so a number can change width once on the first visit. Waits for the user to accept the review, or for a second `interface-review` run.
 
 ---
 
@@ -27882,6 +27936,8 @@ did the same for the track page in `RoleTrack.vue`.
   Developer Quizzes"
 - The list has the branch name in its title
 
+**Wave 2 note, 2026-11-12:** `45afa85f`. The site title moved into `frontend/src/page-title.ts`. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-706 · Label the step navigation and the source links
@@ -27893,6 +27949,8 @@ say so (`LessonPage.vue:195-200`).
 **Acceptance Criteria:**
 - Each `nav` landmark on a lesson page has its own name
 - Each source link tells a screen reader that it opens a new tab
+
+**Wave 2 note, 2026-11-12:** `16b6e602`. Partly done. The step `nav` is named "Lesson steps", and each source link says that it opens a new tab. The site `nav` in `Navbar.vue` has no name, and this session does not own that file. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 
 ---
 
@@ -27936,6 +27994,8 @@ so it has no style.
 - The loading state has the height of the content that replaces it, so the
   page does not jump
 - "Lesson not found" shows in the same frame as the other panels
+
+**Wave 2 note, 2026-11-12:** `31497415`. Assumption: the placeholder bars copy the line heights of the content. Their total height was not measured against a loaded page. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 
 ---
 
@@ -28875,7 +28935,7 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-660 | Show a lesson that was opened but not finished as Started                                                                     | E46 Lesson Progress                          | P3 | Yes       |
 | QUIZ-661 | Move a guest's lesson progress onto the account at sign-in                                                                    | E46 Lesson Progress                          | P2 | Yes       |
 | QUIZ-662 | Show how many lessons a branch has completed on its track card                                                                | E46 Lesson Progress                          | P3 | Yes       |
-| QUIZ-663 | Lead a completed lesson to the first lesson not yet completed                                                                 | E46 Lesson Progress                          | P3 | Yes       |
+| QUIZ-663 | Lead a completed lesson to the first lesson not yet completed                                                                 | E46 Lesson Progress                          | P3 | Skipped   |
 | QUIZ-664 | Keep a card the same when its neighbour opens topics                                                                          | E47 Track Page Polish                        | P2 | Yes        |
 | QUIZ-665 | Keep the navigation on one line on a phone                                                                                    | E47 Track Page Polish                        | P2 | Yes        |
 | QUIZ-666 | Say what the track score counts                                                                                               | E47 Track Page Polish                        | P3 | Yes        |
@@ -28907,7 +28967,7 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-692 | Stop the browser from making a false bold                                                                                     | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-693 | Keep the lesson text to about 70 characters a line                                                                            | E48 Prompting Lessons UX                     | P3 | No        |
 | QUIZ-694 | Set the lesson headings in the heading font                                                                                   | E48 Prompting Lessons UX                     | P3 | No        |
-| QUIZ-695 | Keep numbers still while they change                                                                                          | E48 Prompting Lessons UX                     | P3 | No        |
+| QUIZ-695 | Keep numbers still while they change                                                                                          | E48 Prompting Lessons UX                     | P3 | Yes       |
 | QUIZ-696 | Keep the navigation readable when the system uses dark mode                                                                   | E48 Prompting Lessons UX                     | P2 | Yes        |
 | QUIZ-697 | Make sage and rose text readable on the page background                                                                       | E48 Prompting Lessons UX                     | P2 | No        |
 | QUIZ-698 | Mark the correct answer with its own color and words                                                                          | E48 Prompting Lessons UX                     | P3 | No        |

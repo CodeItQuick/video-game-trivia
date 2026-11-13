@@ -9,12 +9,13 @@ defineProps<{ graphic: Extract<Graphic, { kind: 'table' }> }>();
     <table class="w-full text-left">
       <thead>
         <tr>
-          <th v-for="column in graphic.columns" :key="column" scope="col" class="p-2 border-b border-border">{{ column }}</th>
+          <th v-for="column in graphic.columns" :key="column" scope="col" class="p-2 border-b border-border align-top font-semibold">{{ column }}</th>
         </tr>
       </thead>
       <tbody>
         <tr v-for="(row, r) in graphic.rows" :key="r">
-          <td v-for="(cell, c) in row" :key="c" class="p-2 border-b border-border">{{ cell }}</td>
+          <!-- QUIZ-693. Each cell starts at the top of its row, so short cells line up with long ones. -->
+          <td v-for="(cell, c) in row" :key="c" class="p-2 border-b border-border align-top">{{ cell }}</td>
         </tr>
       </tbody>
     </table>
