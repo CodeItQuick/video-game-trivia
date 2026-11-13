@@ -28807,6 +28807,269 @@ frontend. Delete the old-format section and its script from
 
 ---
 
+## E52 — Evaluating LLM Output Lessons
+
+Filed on 2026-11-13, after E51 put every lesson in the build order. The user
+asked for lessons for the Evaluating LLM Output bank.
+
+**The measure.** `claims-without-lesson.mjs llm_evaluation` lists 108 claims,
+and the area has no lesson. Three claims stay out. `-20` and `-22` duplicate
+`llm_fundamentals-08` and `-57` under ADR 0003, and key no new question. `-98`
+grades the finding of `prompting-164` and `-167`, which the lesson
+`a-model-upgrade-breaks-prompts` already teaches. That leaves 105 claims in 24
+lessons, four for each of the six categories, in 8 batches of three. `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`
+holds the lessons, the claims, the myths, the games of each lesson, the reading
+order and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the model generation or year of its row.
+Sixteen rows name no model, and the plan lists them. The user reads each batch
+before its ticket is marked done (`writing-a-lesson`, step 8).
+
+**Open decisions.** Which ledger keeps the `-98` finding, and whether `-20`,
+`-22` and the folklore row `-42` stay out for good. Until the user decides,
+all three stay out. Lesson 12 then holds two claims, and QUIZ-748 can merge it
+into lesson 9.
+
+**Value:** an Evaluating LLM Output player can read a lesson before a sitting,
+and each question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-745 · Write the judge position and surface bias lessons
+**Type:** Content | **Priority:** P2
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 1 Order, template and baseline, 2 Surface over substance, and 3 What a judge knows about the author of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/llm_evaluation.ts`,
+wire it into `domain/src/lessons/index.ts`, add an `llm_evaluation` entry to
+`domain/src/lessons/groups.ts` built from `LLM_EVALUATION_CATEGORIES`, and set
+the per-area count literal in `server/tests/role-track.test.js`. Check that
+`areaOf` of the Evaluating LLM Output branch gives `llm_evaluation`, so that
+the branch lists its lessons.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the judge position and surface bias lessons`
+
+---
+
+### QUIZ-746 · Write the judge fix and judge validation lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-745
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 4 Fixes for judge bias, 5 A judge or an overlap metric, and 6 A judge against human labels of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the judge fix and judge validation lessons`
+
+---
+
+### QUIZ-747 · Write the judge agreement and run variance lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-746
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 7 Can a judge grade correctness, 8 When judges agree with each other, and 9 Same input, different result of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the judge agreement and run variance lessons`
+
+---
+
+### QUIZ-748 · Write the pass rate and model ranking lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-747
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 10 What a pass rate counts, 11 How to rank close models, and 12 The model changes under its name of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+Lesson 12 holds two claims while `-98` stays out. Merge it into lesson 9 if it cannot carry two games, and log the merge.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the pass rate and model ranking lessons`
+
+---
+
+### QUIZ-749 · Write the contamination lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-748
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 13 How test items leak into training, 14 What contamination does to a score, and 15 How to detect a leak in a trained model of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the contamination lessons`
+
+---
+
+### QUIZ-750 · Write the fresh item and benchmark validity lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-749
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 16 Fresh and rewritten test items, 17 What a benchmark measures, and 18 What a reported gap says of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the fresh item and benchmark validity lessons`
+
+---
+
+### QUIZ-751 · Write the answer key, arena and practice lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-750
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 19 Errors in the answer key, 20 Arena leaderboards, and 21 How teams evaluate today of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the answer key, arena and practice lessons`
+
+---
+
+### QUIZ-752 · Write the eval set construction lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-751
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 22 Criteria and reference labels, 23 Where the items come from, and 24 How many items, and how sure of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the eval set construction lessons`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -29538,3 +29801,11 @@ frontend. Delete the old-format section and its script from
 | QUIZ-742 | Put the Guardrails & Permissions lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | Yes       |
 | QUIZ-743 | Put the Multi-Agent Coordination lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | Yes       |
 | QUIZ-744 | Delete the old lesson format                                                                                                  | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-745 | Write the judge position and surface bias lessons                                                                             | E52 Evaluating LLM Output Lessons            | P2 | No        |
+| QUIZ-746 | Write the judge fix and judge validation lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | No        |
+| QUIZ-747 | Write the judge agreement and run variance lessons                                                                            | E52 Evaluating LLM Output Lessons            | P3 | No        |
+| QUIZ-748 | Write the pass rate and model ranking lessons                                                                                 | E52 Evaluating LLM Output Lessons            | P3 | No        |
+| QUIZ-749 | Write the contamination lessons                                                                                               | E52 Evaluating LLM Output Lessons            | P3 | No        |
+| QUIZ-750 | Write the fresh item and benchmark validity lessons                                                                           | E52 Evaluating LLM Output Lessons            | P3 | No        |
+| QUIZ-751 | Write the answer key, arena and practice lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | No        |
+| QUIZ-752 | Write the eval set construction lessons                                                                                       | E52 Evaluating LLM Output Lessons            | P3 | No        |
