@@ -10,11 +10,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'what-agent-memory-keeps',
     'how-agents-use-skills',
 
-    // Verification & Benchmarks
-    'what-a-benchmark-score-hides',
-    'auditing-an-agent-benchmark',
-    'how-agents-game-their-verifier',
-    'when-an-agent-says-it-is-done',
 
     // Guardrails & Permissions
     'how-often-agents-act-unsafely',
