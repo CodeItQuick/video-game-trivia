@@ -218,6 +218,19 @@ onUnmounted(() => {
         </template>
       </section>
 
+      <!-- QUIZ-726. One page for each finding: its paragraph, the myth it answers, its check, then its badge. -->
+      <template v-for="(finding, index) in lesson.findings ?? []" :key="finding.claimId">
+        <section v-if="mounted(`findings:${index}`)" v-show="visible(`findings:${index}`)" class="lesson-finding mb-6 space-y-4">
+          <p class="finding-text">{{ finding.text }}</p>
+          <div v-if="finding.withMyth && lesson.myth" class="finding-myth rounded border-2 border-border-control p-4">
+            <h2 class="font-semibold mb-2">{{ lesson.myth.heading }}</h2>
+            <p>{{ lesson.myth.text }}</p>
+          </div>
+          <TruthCheckView :checks="[finding.check]" @finished="finishedByStep[`findings:${index}`] = $event" />
+          <EvidenceBadges :badges="[{ claimId: finding.claimId, label: finding.badge }]" :claims="lesson.claims" />
+        </section>
+      </template>
+
       <section v-if="mounted('evidence')" v-show="visible('evidence')" class="lesson-evidence mb-6 space-y-3">
         <EvidenceBadges v-if="lesson.evidenceBadges" :badges="lesson.evidenceBadges" :claims="lesson.claims" />
         <div v-for="item in lesson.evidence" :key="item.text" class="space-y-3">

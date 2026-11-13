@@ -476,3 +476,51 @@ describe('LessonPage', () => {
     expect(wrapper.text()).not.toContain('An agent reads every tool');
   });
 });
+
+// QUIZ-726. One page for each finding, in the order the lesson sets.
+describe('LessonPage findings', () => {
+  const finding = (heading: string, text: string) => ({
+    heading, text, claimId: 'agentic_coding-26', check: { statement: `${heading}?`, verdict: 'True' }, badge: `${heading} badge`,
+  });
+  const FINDINGS_LESSON = {
+    ...LESSON,
+    why: [],
+    myth: { claimId: 'agentic_coding-31', heading: 'The Myth of the Everything Agent', text: 'A myth.' },
+    findings: [finding('First', 'The first finding.'), { ...finding('Second', 'The second finding.'), withMyth: true }],
+    order: ['idea', 'findings', 'show', 'apply', 'close', 'sources'],
+  };
+
+  it('shows a finding page with its paragraph, one check and one badge', async () => {
+    mockFetchJson(FINDINGS_LESSON);
+
+    const wrapper = await mountLesson(2);
+
+    expect(wrapper.findAll('h1').map(heading => heading.text())).toEqual(['First']);
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 2 of 7');
+    expect(wrapper.find('.finding-text').text()).toBe('The first finding.');
+    expect(wrapper.findAll('.truth-statement').map(statement => statement.text())).toEqual(['“First?”']);
+    expect(wrapper.findAll('.badge-label').map(label => label.text())).toEqual(['First badge']);
+    expect(wrapper.findAll('.finding-myth')).toHaveLength(0);
+  });
+
+  it('shows the myth on the finding that carries it, and no myth page', async () => {
+    mockFetchJson(FINDINGS_LESSON);
+
+    const wrapper = await mountLesson(3);
+
+    expect(wrapper.findAll('.finding-myth h2, .finding-myth p').map(part => part.text())).toEqual(['The Myth of the Everything Agent', 'A myth.']);
+    expect(wrapper.findAll('.lesson-myth')).toHaveLength(0);
+  });
+
+  it('keeps the page Next secondary until the reader judges the statement', async () => {
+    mockFetchJson(FINDINGS_LESSON);
+    const wrapper = await mountLesson(2);
+    expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--secondary');
+
+    await wrapper.find('.truth-choice').trigger('click');
+
+    expect(wrapper.find('.truth-result').text()).toBe('Right. The statement is true.');
+    expect(wrapper.findAll('.truth-paragraph')).toHaveLength(0);
+    expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--primary');
+  });
+});

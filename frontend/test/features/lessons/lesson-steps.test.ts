@@ -18,6 +18,8 @@ describe('lessonSteps', () => {
   it('follows the order of a lesson that sets one', () => {
     const lesson = allLessons.find(candidate => candidate.id === ORDERED_LESSON)!;
 
-    expect(stepKeys(lesson)).toEqual(['idea', 'gapGuesser', 'why', 'myth', 'show', 'evidence', 'apply', 'shipIt', 'close', 'sources']);
+    expect(stepKeys(lesson)).toEqual([
+      'idea', 'gapGuesser', 'findings:0', 'findings:1', 'findings:2', 'findings:3', 'findings:4', 'show', 'apply', 'shipIt', 'close', 'sources',
+    ]);
   });
 });

@@ -817,36 +817,46 @@ exports.howMuchFormatMovesModel = {
             ],
         },
     },
-    why: [
-        'Start with the size of the effect. Model output is highly sensitive to meaning-preserving changes in prompt format, and three independent lines of work, published in 2023 and 2024, reach that result. The largest figure is a difference of up to 76 accuracy points across plausible formats, on LLaMA-2-13B in a few-shot setting. Our review notes that this figure is near the worst case rather than typical, so do not read 76 points as the usual swing.',
-        'How small can the change be? On ChatGPT-era models doing text classification in 2024, a change as small as a trailing space could flip a model\'s answer. In the same work, asking for XML output changed labels drastically. Both are changes to form, and the next finding asks the same question about the form of a whole prompt.',
-        'Does the form of a whole prompt matter? In 2024, the same content written as plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation, while GPT-4 was more robust. That work covered OpenAI GPT models on reasoning, code generation and translation. Our review notes that it agrees with the 2026 result below: no format wins everywhere.',
-        'So is there a best format? In one 2026 study, no prompt format gave a reliable advantage. Across five models, Markdown did not beat plain text, prose or tables, and one 35B model preferred plain text. Markdown also cost 22 to 37 percent more tokens than plain text in that study.',
-        'Does a better model make the problem go away? Format sensitivity did not go away with a larger model, with more few-shot examples, or with instruction tuning. That was measured on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024. Larger models were somewhat more robust, but the effect did not vanish.',
-    ],
-    truthCheck: [
-        {
-            statement: 'A change of format alone, with the meaning kept, can move accuracy by tens of points.',
-            verdict: 'True',
-        },
-        { statement: 'A trailing space is too small a change to flip a model\'s answer.', verdict: 'False' },
-        {
-            statement: 'GPT-3.5-turbo and GPT-4 were equally robust to a change of prompt format.',
-            verdict: 'False',
-        },
-        {
-            statement: 'Across five models, Markdown gave a reliable advantage over plain text.',
-            verdict: 'False',
-        },
-        { statement: 'A larger model is less sensitive to the format of a prompt.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-13', label: 'Format sensitivity, up to 76 points' },
-        { claimId: 'prompting-155', label: 'A trailing space and XML output' },
-        { claimId: 'prompting-154', label: 'Four formats on GPT-3.5-turbo' },
-        { claimId: 'prompting-36', label: 'Markdown against plain text' },
-        { claimId: 'prompting-14', label: 'Larger models and instruction tuning' },
+    // QUIZ-726. One page for each finding, from the reader's own case to the limits of a fix.
+    findings: [
+        {
+            heading: 'Your prompt in a new format',
+            text: 'What happens when your own prompt changes format? In 2024, the same content written as plain text, Markdown, JSON or YAML moved GPT-3.5-turbo by up to 40 percent on code translation, while GPT-4 was more robust. That work covered OpenAI GPT models on reasoning, code generation and translation. Our review notes that it agrees with a 2026 result later in this lesson: no format wins everywhere.',
+            claimId: 'prompting-154',
+            check: { statement: 'GPT-3.5-turbo and GPT-4 were equally robust to a change of prompt format.', verdict: 'False' },
+            badge: 'Four formats on GPT-3.5-turbo',
+        },
+        {
+            heading: 'How small a change can matter',
+            text: 'How small can the change be? On ChatGPT-era models doing text classification in 2024, a change as small as a trailing space could flip a model\'s answer. In the same work, asking for XML output changed labels drastically. Both are changes to form, and the next finding asks how far a change of form can move a model.',
+            claimId: 'prompting-155',
+            check: { statement: 'A trailing space is too small a change to flip a model\'s answer.', verdict: 'False' },
+            badge: 'A trailing space and XML output',
+        },
+        {
+            heading: 'How large the swing can be',
+            text: 'How large can the swing be? Model output is highly sensitive to meaning-preserving changes in prompt format, and three independent lines of work, published in 2023 and 2024, reach that result. The largest figure is a difference of up to 76 accuracy points across plausible formats, on LLaMA-2-13B in a few-shot setting. Our review notes that this figure is near the worst case rather than typical, so do not read 76 points as the usual swing.',
+            claimId: 'prompting-13',
+            check: { statement: 'A change of format alone, with the meaning kept, can move accuracy by tens of points.', verdict: 'True' },
+            badge: 'Format sensitivity, up to 76 points',
+        },
+        {
+            heading: 'Is there a best format?',
+            text: 'So is there a best format? In one 2026 study, no prompt format gave a reliable advantage. Across five models, Markdown did not beat plain text, prose or tables, and one 35B model preferred plain text. Markdown also cost 22 to 37 percent more tokens than plain text in that study.',
+            claimId: 'prompting-36',
+            check: { statement: 'Across five models, Markdown gave a reliable advantage over plain text.', verdict: 'False' },
+            badge: 'Markdown against plain text',
+            withMyth: true,
+        },
+        {
+            heading: 'Does a bigger model fix it?',
+            text: 'Does a better model make the problem go away? Format sensitivity did not go away with a larger model, with more few-shot examples, or with instruction tuning. That was measured on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024. Larger models were somewhat more robust, but the effect did not vanish.',
+            claimId: 'prompting-14',
+            check: { statement: 'A larger model is less sensitive to the format of a prompt.', verdict: 'Partly' },
+            badge: 'Larger models and instruction tuning',
+        },
     ],
     myth: {
         claimId: 'prompting-170',
@@ -941,8 +951,8 @@ exports.howMuchFormatMovesModel = {
         notCovered: 'This lesson does not cover a change of wording with the format held fixed.',
         seeLessonId: 'same-request-different-words',
     },
-    // QUIZ-725. The guess comes before any page that shows 76 or 40, and the myth follows the finding that it answers.
-    order: ['idea', 'gapGuesser', 'why', 'myth', 'show', 'evidence', 'apply', 'shipIt', 'close', 'sources'],
+    // QUIZ-725, QUIZ-726. The guess comes before any page that shows 76 or 40, and each finding has its own page.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'shipIt', 'close', 'sources'],
 };
 exports.sameRequestDifferentWords = {
     id: 'same-request-different-words',

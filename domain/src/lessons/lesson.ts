@@ -59,8 +59,14 @@ export type ShipIt = { heading: string; scenario: string; options: { text: strin
 /** A statement the reader judges before its `why` paragraph opens. One for each paragraph, in order. QUIZ-599. */
 export type TruthCheck = { statement: string; verdict: 'True' | 'False' | 'Partly' };
 
-/** The key of a lesson page. QUIZ-725. */
-export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'why' | 'evidence' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
+/**
+ * One finding on its own page: its paragraph, one statement to judge, and its badge. `withMyth` puts
+ * the lesson's myth on this page. QUIZ-726.
+ */
+export type Finding = { heading: string; text: string; claimId: string; check: TruthCheck; badge: string; withMyth?: boolean };
+
+/** The key of a lesson page. `findings` stands for one page for each finding. QUIZ-725, QUIZ-726. */
+export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'why' | 'findings' | 'evidence' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
 export type Lesson = {
     id: string;
@@ -76,6 +82,8 @@ export type Lesson = {
     evidence: { graphic?: Graphic; alt?: string; text: string }[];
     /** In place of `evidence`: a short label for each claim. The page adds its grade, source and boundary. QUIZ-602. */
     evidenceBadges?: { claimId: string; label: string }[];
+    /** In place of `why`, `truthCheck` and `evidenceBadges`: one page for each finding. QUIZ-726. */
+    findings?: Finding[];
     myth?: { claimId: string; heading: string; text: string };
     game?: Game;
     gapGuesser?: GapGuesser;

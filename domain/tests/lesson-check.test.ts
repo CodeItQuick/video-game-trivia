@@ -191,6 +191,46 @@ describe('lessonProblems order', () => {
     });
 });
 
+// QUIZ-726.
+describe('lessonProblems findings', () => {
+    const finding = { heading: 'F', text: paragraph, claimId: 'a-1', check: { statement: 'S', verdict: 'True' as const }, badge: 'B' };
+    const withFindings = (findings: Lesson['findings'], order?: Lesson['order']) =>
+        ({ ...valid, why: [], truthCheck: undefined, evidenceBadges: undefined, findings, order });
+
+    it('accepts findings in place of the why paragraphs, the truth check and the badges', () => {
+        expect(lessonProblems([withFindings([finding, { ...finding, claimId: 'a-2', withMyth: true }])], citations)).toEqual([]);
+    });
+
+    it('reports findings next to why paragraphs', () => {
+        expect(lessonProblems([{ ...withFindings([finding]), why: [paragraph] }], citations))
+            .toEqual(['valid: has both findings and why, truth check or evidence badges']);
+    });
+
+    it('applies the sentence rule and the claim check of a why paragraph to a finding', () => {
+        expect(lessonProblems([withFindings([{ ...finding, text: sentence, claimId: 'a-4' }])], citations))
+            .toEqual(['valid: a-4 is used but not in claimIds', `valid: 1 sentences, outside 3 to 5, in "word word word word word word"`]);
+    });
+
+    it('reports a long statement and a long badge on a finding', () => {
+        const long = 'one two three four five six seven eight nine';
+
+        expect(lessonProblems([withFindings([{ ...finding, check: { statement: `${long} ${long} ${long}`, verdict: 'True' }, badge: long }])], citations))
+            .toEqual(['valid: statement "one two three four five six" has 27 words', 'valid: badge label "one two three four five six" has 9 words']);
+    });
+
+    it('reports a finding that shows a myth the lesson does not have', () => {
+        const lesson = { ...withFindings([{ ...finding, withMyth: true }]), claimIds: ['a-1', 'a-2'], myth: undefined };
+
+        expect(lessonProblems([lesson], citations)).toEqual(['valid: a finding shows a myth that the lesson does not have']);
+    });
+
+    it('takes the findings and a myth on a finding as pages of the order', () => {
+        const order = ['idea', 'game', 'findings', 'show', 'apply', 'shipIt', 'close', 'sources'] as const;
+
+        expect(lessonProblems([withFindings([{ ...finding, withMyth: true }], [...order])], citations)).toEqual([]);
+    });
+});
+
 describe('lessonProblems lineup', () => {
     const lineup = (cards: { label: string; bin: number; result: string }[]) =>
         ({ ...valid, show: { ...valid.show, graphic: { kind: 'lineup' as const, prompt: 'Sort.', bins: ['Up', 'Down'], cards } } });

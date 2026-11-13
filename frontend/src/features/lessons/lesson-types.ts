@@ -74,7 +74,9 @@ export type LessonClaim = {
 // Claim id to the lessons that teach it. From /api/lesson-index.
 export type LessonIndex = Record<string, { id: string; title: string }[]>;
 
-export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'why' | 'evidence' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
+export type Finding = { heading: string; text: string; claimId: string; check: TruthCheck; badge: string; withMyth?: boolean };
+
+export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'why' | 'findings' | 'evidence' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
 export type LessonView = {
   id: string;
@@ -88,6 +90,8 @@ export type LessonView = {
   truthCheck?: TruthCheck[];
   evidence: { graphic?: Graphic; alt?: string; text: string }[];
   evidenceBadges?: { claimId: string; label: string }[];
+  // In place of why, truthCheck and evidenceBadges: one page for each finding. QUIZ-726.
+  findings?: Finding[];
   myth?: { claimId: string; heading: string; text: string };
   game?: Game;
   gapGuesser?: GapGuesser;

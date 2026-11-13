@@ -4,7 +4,8 @@ import type { TruthCheck, Verdict } from './lesson-types';
 
 // Every statement shows at once, unlike the stepped game and deck. A pick
 // stamps the verdict and opens the paragraph that explains it. QUIZ-599.
-const props = defineProps<{ checks: TruthCheck[]; paragraphs: string[] }>();
+// QUIZ-726. A finding page shows its paragraph above the check, so it passes no paragraphs.
+const props = defineProps<{ checks: TruthCheck[]; paragraphs?: string[] }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
 const emit = defineEmits<{ finished: [done: boolean] }>();
 
@@ -37,7 +38,8 @@ const pick = (index: number, verdict: Verdict) => {
   // Named by its number, so two results in the same words still change the region.
   announcement.value = `Statement ${index + 1}: ${resultText(index)}`;
   // QUIZ-701. The verdict buttons go, so the focus moves to the paragraph that explains the verdict.
-  void nextTick(() => list.value?.children[index]?.querySelector<HTMLElement>('.truth-paragraph')?.focus());
+  const target = props.paragraphs ? '.truth-paragraph' : '.truth-result';
+  void nextTick(() => list.value?.children[index]?.querySelector<HTMLElement>(target)?.focus());
 };
 
 const dotClass = (index: number) => {
@@ -72,7 +74,7 @@ const dotClass = (index: number) => {
         <div v-if="!picks[index]" class="grid">
           <div class="truth-placeholder invisible [grid-area:1/1]" aria-hidden="true">
             <p class="text-sm mt-1">&nbsp;</p>
-            <p class="mt-2">{{ paragraphs[index] }}</p>
+            <p v-if="paragraphs" class="mt-2">{{ paragraphs[index] }}</p>
           </div>
           <div class="flex items-start gap-2 mt-2 [grid-area:1/1]">
           <button
@@ -87,8 +89,8 @@ const dotClass = (index: number) => {
           </div>
         </div>
         <template v-else>
-          <p class="truth-result text-sm mt-1">{{ resultText(index) }}</p>
-          <p class="truth-paragraph mt-2" tabindex="-1">{{ paragraphs[index] }}</p>
+          <p class="truth-result text-sm mt-1" tabindex="-1">{{ resultText(index) }}</p>
+          <p v-if="paragraphs" class="truth-paragraph mt-2" tabindex="-1">{{ paragraphs[index] }}</p>
         </template>
       </li>
     </ol>

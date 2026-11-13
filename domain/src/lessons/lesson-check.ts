@@ -32,20 +32,26 @@ function gameLessonProblems(lesson: Lesson): string[] {
     const picked = pickedGames(lesson).length;
     const graded = lesson.apply.filter(step => step.claimId);
     return [
-        ...(lesson.truthCheck ? [] : [`${id}: game lesson has no truth check`]),
-        ...(lesson.evidenceBadges ? [] : [`${id}: game lesson has no evidence badges`]),
+        // Each finding carries its own statement and badge. QUIZ-726.
+        ...(lesson.truthCheck || lesson.findings ? [] : [`${id}: game lesson has no truth check`]),
+        ...(lesson.evidenceBadges || lesson.findings ? [] : [`${id}: game lesson has no evidence badges`]),
         ...(graded.every(step => step.headline) ? [] : [`${id}: game lesson has graded apply steps without headlines`]),
         ...(lesson.apply.some(step => !step.claimId) ? [] : [`${id}: game lesson has no takeaway step`]),
         ...(picked >= MIN_PICKED_GAMES ? [] : [`${id}: game lesson has ${picked} picked games, not ${MIN_PICKED_GAMES} or more`]),
     ];
 }
 
-/** The pages a lesson has, in the default order. `lessonSteps` in the frontend builds the same list. QUIZ-725. */
+/**
+ * The pages a lesson has, in the default order. `lessonSteps` in the frontend builds the same list. QUIZ-725.
+ * Findings take the place of the why and evidence pages, and a finding can carry the myth. QUIZ-726.
+ */
 export function stepKeysOf(lesson: Lesson): StepKey[] {
+    const findings = Boolean(lesson.findings);
+    const mythOnFinding = Boolean(lesson.findings?.some(finding => finding.withMyth));
     const keys: (StepKey | false)[] = [
-        'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser', 'why', 'evidence',
-        Boolean(lesson.detective) && 'detective', Boolean(lesson.myth) && 'myth', 'apply', Boolean(lesson.shipIt) && 'shipIt',
-        'close', 'sources',
+        'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
+        findings ? 'findings' : 'why', !findings && 'evidence', Boolean(lesson.detective) && 'detective',
+        Boolean(lesson.myth) && !mythOnFinding && 'myth', 'apply', Boolean(lesson.shipIt) && 'shipIt', 'close', 'sources',
     ];
     return keys.filter((key): key is StepKey => key !== false);
 }
@@ -108,6 +114,7 @@ export function lessonProblems(
             ...(lesson.detective?.clues ?? []).flatMap(clue => (clue.claimId ? [clue.claimId] : [])),
             ...(lesson.shipIt?.options ?? []).flatMap(option => (option.claimId ? [option.claimId] : [])),
             ...(lesson.evidenceBadges ?? []).map(badge => badge.claimId),
+            ...(lesson.findings ?? []).map(finding => finding.claimId),
             ...lesson.apply.flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
         for (const claimId of new Set(used)) {
@@ -194,6 +201,8 @@ export function lessonProblems(
         }
 
 
+        if (lesson.findings) problems.push(...findingProblems(lesson));
+
         // One statement for each why paragraph, short enough to judge at a glance. QUIZ-599.
         if (lesson.truthCheck) {
             if (lesson.truthCheck.length !== lesson.why.length) {
@@ -213,6 +222,20 @@ export function lessonProblems(
     });
 
     return [...problems, ...groupProblems(lessons, groups)];
+}
+
+/** A lesson has findings or the why paragraphs with their check and badges. Each finding keeps the limits of those. QUIZ-726. */
+function findingProblems(lesson: Lesson): string[] {
+    const { id } = lesson;
+    const findings = lesson.findings ?? [];
+    const statementWords = findings.map(({ check }) => [check.statement, wordCount([check.statement])] as const);
+    const badgeWords = findings.map(({ badge }) => [badge, wordCount([badge])] as const);
+    return [
+        ...(lesson.why.length || lesson.truthCheck || lesson.evidenceBadges ? [`${id}: has both findings and why, truth check or evidence badges`] : []),
+        ...(findings.some(finding => finding.withMyth) && !lesson.myth ? [`${id}: a finding shows a myth that the lesson does not have`] : []),
+        ...statementWords.filter(([, words]) => words > MAX_STATEMENT_WORDS).map(([text, words]) => `${id}: statement "${firstWords(text)}" has ${words} words`),
+        ...badgeWords.filter(([, words]) => words > MAX_BADGE_WORDS).map(([text, words]) => `${id}: badge label "${firstWords(text)}" has ${words} words`),
+    ];
 }
 
 /** Three rounds, no tie, and a value that is not illustrative is in the claim text, as a bars value is. QUIZ-595. */
