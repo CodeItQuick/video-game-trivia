@@ -104,6 +104,15 @@ const questionLabel = computed(() =>
 // A step with no claim is the conclusion the graded steps lead to. QUIZ-597.
 const gradedSteps = computed(() => lesson.value?.apply?.filter(step => step.claimId) ?? []);
 const takeaways = computed(() => lesson.value?.apply?.filter(step => !step.claimId) ?? []);
+// QUIZ-728. The gap guesser keeps its answer for the finding page of the same claim, and that page shows the guess.
+const findingClaimIds = computed(() => lesson.value?.findings?.map(finding => finding.claimId) ?? []);
+const guesses = reactive<Record<string, number>>({});
+const gapRoundFor = (claimId: string) => lesson.value?.gapGuesser?.rounds.find(round => round.claimId === claimId);
+const guessLine = (claimId: string) => {
+  const round = gapRoundFor(claimId)!;
+  const guess = guesses[claimId];
+  return guess === undefined ? round.reveal : `You guessed ${guess}${round.unit}. ${round.reveal}`;
+};
 const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.trackId}` : '/'));
 
 // QUIZ-603, QUIZ-620. A lesson shows one step at a time. A step out of range shows the first.
@@ -211,7 +220,14 @@ onUnmounted(() => {
         <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" @finished="finishedByStep.show = $event" />
       </section>
 
-      <GapGuesser v-if="lesson.gapGuesser && mounted('gapGuesser')" v-show="visible('gapGuesser')" :guesser="lesson.gapGuesser" @finished="finishedByStep.gapGuesser = $event" />
+      <GapGuesser
+        v-if="lesson.gapGuesser && mounted('gapGuesser')"
+        v-show="visible('gapGuesser')"
+        :guesser="lesson.gapGuesser"
+        :deferred-claim-ids="findingClaimIds"
+        @finished="finishedByStep.gapGuesser = $event"
+        @guessed="(claimId, value) => (guesses[claimId] = value)"
+      />
 
       <section v-if="mounted('why')" v-show="visible('why')" class="lesson-why mb-6 space-y-3">
         <TruthCheckView v-if="lesson.truthCheck" :checks="lesson.truthCheck" :paragraphs="lesson.why" @finished="finishedByStep.why = $event" />
@@ -224,6 +240,7 @@ onUnmounted(() => {
       <template v-for="(finding, index) in lesson.findings ?? []" :key="finding.claimId">
         <section v-if="mounted(`findings:${index}`)" v-show="visible(`findings:${index}`)" class="lesson-finding mb-6 space-y-4">
           <p class="finding-text">{{ finding.text }}</p>
+          <p v-if="gapRoundFor(finding.claimId)" class="finding-guess font-semibold border-l-4 border-sage pl-4">{{ guessLine(finding.claimId) }}</p>
           <div v-if="finding.withMyth && lesson.myth" class="finding-myth rounded border-2 border-border-control p-4">
             <h2 class="font-semibold mb-2">{{ lesson.myth.heading }}</h2>
             <p>{{ lesson.myth.text }}</p>

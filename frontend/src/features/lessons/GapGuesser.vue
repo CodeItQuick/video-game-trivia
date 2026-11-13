@@ -3,9 +3,10 @@ import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue';
 import type { GapGuesser } from './lesson-types';
 import RoundFade from './RoundFade.vue';
 
-const props = defineProps<{ guesser: GapGuesser }>();
+// QUIZ-728. A round whose claim a later finding page states keeps its answer for that page.
+const props = defineProps<{ guesser: GapGuesser; deferredClaimIds?: string[] }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
-const emit = defineEmits<{ finished: [done: boolean] }>();
+const emit = defineEmits<{ finished: [done: boolean]; guessed: [claimId: string, guess: number] }>();
 
 // 100 inside the answer, and 0 a quarter of the slider range away, so a small range scores as hard as a large one.
 // On a range of 0 to 100 that is 4 points for each unit. QUIZ-604.
@@ -47,13 +48,18 @@ const answer = computed(() =>
   round.value.low === round.value.high ? `${round.value.low}` : `${round.value.low} to ${round.value.high}`
 );
 const lastRound = computed(() => roundIndex.value === props.guesser.rounds.length - 1);
-const resultText = computed(() => `Answer: ${answer.value}${round.value.unit}. Score: ${score.value} of 100.`);
+const deferred = computed(() => Boolean(props.deferredClaimIds?.includes(round.value.claimId)));
+const allDeferred = computed(() => props.guesser.rounds.every(each => props.deferredClaimIds?.includes(each.claimId)));
+const resultText = computed(() => (deferred.value
+  ? `Locked in: ${guess.value}${round.value.unit}. The answer comes on the page that covers it.`
+  : `Answer: ${answer.value}${round.value.unit}. Score: ${score.value} of 100.`));
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
 const announcement = computed(() => (locked.value ? resultText.value : ''));
 
 const lock = () => {
   locked.value = true;
-  total.value += score.value;
+  if (deferred.value) emit('guessed', round.value.claimId, guess.value);
+  else total.value += score.value;
   focus(() => nextButton.value);
 };
 
@@ -68,6 +74,15 @@ const next = () => {
   locked.value = false;
   focus(() => slider.value);
 };
+
+// QUIZ-728. With every answer kept for later, the reader can go back and guess again. A new guess replaces the old one.
+const guessAgain = () => {
+  roundIndex.value = 0;
+  guess.value = Math.round((round.value.min + round.value.max) / 2);
+  locked.value = false;
+  finished.value = false;
+  focus(() => slider.value);
+};
 </script>
 
 <template>
@@ -77,7 +92,7 @@ const next = () => {
     <div class="flex justify-between text-sm mb-3 tabular-nums">
       <span v-if="!finished" class="gap-round">Round {{ roundIndex + 1 }} of {{ guesser.rounds.length }}</span>
       <span v-else>Done</span>
-      <span class="gap-total">Score: {{ total }} of {{ guesser.rounds.length * 100 }}</span>
+      <span v-if="!allDeferred" class="gap-total">Score: {{ total }} of {{ guesser.rounds.length * 100 }}</span>
     </div>
 
     <RoundFade @entered="refocus">
@@ -108,14 +123,21 @@ const next = () => {
         Lock it in
       </button>
       <div v-else>
-        <p class="gap-answer font-semibold" :class="distance === 0 ? 'text-correct' : 'text-incorrect'">{{ resultText }}</p>
-        <p class="gap-reveal text-sm mb-3">{{ round.reveal }}</p>
+        <p v-if="deferred" class="gap-answer font-semibold mb-3">{{ resultText }}</p>
+        <template v-else>
+          <p class="gap-answer font-semibold" :class="distance === 0 ? 'text-correct' : 'text-incorrect'">{{ resultText }}</p>
+          <p class="gap-reveal text-sm mb-3">{{ round.reveal }}</p>
+        </template>
         <button ref="nextButton" type="button" class="gap-next press-feedback px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
           {{ lastRound ? 'See the result' : 'Next round' }}
         </button>
       </div>
     </div>
 
+    <div v-else-if="allDeferred" key="final-deferred">
+      <p ref="finalResult" class="gap-final font-semibold mb-3" tabindex="-1">Your guesses are locked in. Each answer comes on the page that covers it.</p>
+      <button type="button" class="gap-again press-feedback px-6 py-2.5 rounded-md border border-border-control hover:bg-bg" @click="guessAgain">Guess again</button>
+    </div>
     <p v-else key="final" ref="finalResult" class="gap-final font-semibold" tabindex="-1">
       Score: {{ total }} of {{ guesser.rounds.length * 100 }}.
     </p>

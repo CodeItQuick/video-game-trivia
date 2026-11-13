@@ -135,3 +135,34 @@ describe('GapGuesser', () => {
     expect(wrapper.find('.gap-answer').text()).toBe('Answer: 0.613 points. Score: 60 of 100.');
   });
 });
+
+// QUIZ-728. A round whose claim a finding page states keeps its answer for that page.
+describe('GapGuesser with answers kept for the finding pages', () => {
+  const DEFERRED = ['prompting-108', 'prompting-109'];
+  const mountDeferred = () => mount(GapGuesser, { props: { guesser: GUESSER, deferredClaimIds: DEFERRED } });
+
+  it('locks a guess in without the answer or a score, and reports the guess', async () => {
+    const wrapper = mountDeferred();
+
+    await guessAndLock(wrapper, 20);
+
+    expect(wrapper.find('.gap-answer').text()).toBe('Locked in: 20 points. The answer comes on the page that covers it.');
+    expect(wrapper.findAll('.gap-reveal, .gap-total')).toHaveLength(0);
+    expect(wrapper.emitted('guessed')).toEqual([['prompting-108', 20]]);
+  });
+
+  it('lets the reader guess again after the last round, and reports the new guess', async () => {
+    const wrapper = mountDeferred();
+    await guessAndLock(wrapper, 20);
+    await wrapper.find('.gap-next').trigger('click');
+    await guessAndLock(wrapper, 30);
+    await wrapper.find('.gap-next').trigger('click');
+    await flushPromises();
+
+    await wrapper.find('.gap-again').trigger('click');
+    await flushPromises();
+    await guessAndLock(wrapper, 60);
+
+    expect(wrapper.emitted('guessed')).toEqual([['prompting-108', 20], ['prompting-109', 30], ['prompting-108', 60]]);
+  });
+});

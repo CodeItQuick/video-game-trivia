@@ -523,6 +523,50 @@ describe('LessonPage findings', () => {
     expect(wrapper.findAll('.truth-paragraph')).toHaveLength(0);
     expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--primary');
   });
+
+  // QUIZ-728. The gap guesser comes before the findings, and its round names the claim of the first finding.
+  const GUESS_LESSON = {
+    ...FINDINGS_LESSON,
+    gapGuesser: { heading: 'Gap Guesser', rounds: [{ question: 'Q', min: 0, max: 100, low: 76, high: 76, unit: ' points', claimId: 'agentic_coding-26', reveal: 'Up to 76 points.' }] },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
+  };
+  const guessOnStepTwo = async (wrapper: Awaited<ReturnType<typeof mountLesson>>, guess: number) => {
+    await wrapper.find('.gap-slider').setValue(guess);
+    await wrapper.find('.gap-lock').trigger('click');
+  };
+
+  it('shows the guess of the reader beside the figure on the finding page of its claim', async () => {
+    mockFetchJson(GUESS_LESSON);
+    const wrapper = await mountLesson(2);
+    await guessOnStepTwo(wrapper, 20);
+
+    await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
+
+    expect(wrapper.find('.finding-guess').text()).toBe('You guessed 20 points. Up to 76 points.');
+  });
+
+  it('shows the new guess after the reader goes back and guesses again', async () => {
+    mockFetchJson(GUESS_LESSON);
+    const wrapper = await mountLesson(2);
+    await guessOnStepTwo(wrapper, 20);
+    await wrapper.find('.gap-next').trigger('click');
+    await flushPromises();
+
+    await wrapper.find('.gap-again').trigger('click');
+    await flushPromises();
+    await guessOnStepTwo(wrapper, 70);
+    await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
+
+    expect(wrapper.find('.finding-guess').text()).toBe('You guessed 70 points. Up to 76 points.');
+  });
+
+  it('shows the figure alone on a finding page opened with no guess', async () => {
+    mockFetchJson(GUESS_LESSON);
+
+    const wrapper = await mountLesson(3);
+
+    expect(wrapper.find('.finding-guess').text()).toBe('Up to 76 points.');
+  });
 });
 
 // QUIZ-727. A lesson with a ship-it hook and no apply page.
