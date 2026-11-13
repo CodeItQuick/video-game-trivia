@@ -7,16 +7,6 @@ exports.OLD_FORMAT_LESSON_IDS = void 0;
  * is converted, so the list only shrinks. QUIZ-732. QUIZ-744 deletes the list when it is empty.
  */
 exports.OLD_FORMAT_LESSON_IDS = [
-    // Context Files & Memory
-    'what-a-rule-file-does',
-    'rules-fade-inside-a-session',
-    'what-agent-memory-keeps',
-    'how-agents-use-skills',
-    // Guardrails & Permissions
-    'how-often-agents-act-unsafely',
-    'enforce-it-do-not-ask-for-it',
-    'monitors-confinement-and-their-cost',
-    'what-an-approval-covers',
     // Instructions & Examples
     'choosing-few-shot-examples',
     'what-examples-teach',

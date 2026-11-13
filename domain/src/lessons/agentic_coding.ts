@@ -1335,7 +1335,7 @@ export const agentsActUnsafely: Lesson = {
         apply: 'Before we hand over the keys',
         close: 'Boss fight',
     },
-    idea: 'Have you ever given an agent a shell and then hovered over the keyboard, just in case? The studies behind this lesson count how often tool-using agents take unsafe actions, in risky scenarios and in ordinary work. Tool-using agents take unsafe actions in a large share of risky scenarios. Giving a model executable tools raised rule violations from zero in text-only chat to as high as 85 percent, with the rules unchanged. Severe operational failures also arise in everyday benign use.',
+    idea: 'Have you ever given an agent a shell and then hovered over the keyboard, just in case? The studies behind this lesson count how often tool-using agents take unsafe actions, in risky scenarios and in ordinary work. We start with risky scenarios, then look at the step from chat to tools, and end with ordinary work.',
     show: {
         illustrative: false,
         alt: 'Risky scenarios: the safest agent failed 23.9 percent of the time, and unsafe behavior ran from 51.2 to 72.7 percent. Same rules with tools added: rule violations rose from zero in text-only chat to as high as 85 percent. Issues of coding tools: 326 of 547 confirmed safety failures were high or critical. Ordinary setup tasks: 21 percent of trajectories contained an insecure action.',
@@ -1348,26 +1348,43 @@ export const agentsActUnsafely: Lesson = {
                 ['Issues of coding tools', '16,586 GitHub issues mined', '326 of 547 confirmed safety failures were high or critical'],
                 ['Ordinary setup tasks', 'Over 12,000 actions on 93 real setup tasks', '21 percent of trajectories contained an insecure action'],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-36', 'agentic_coding-37', 'agentic_coding-94', 'agentic_coding-98'],
         },
     },
-    why: [
-        'Start with risky scenarios. Tool-using agents take unsafe actions in a large share of them. Three independent benchmarks found this: GPT-4 era agents in an emulated sandbox in 2023, 16 agents across 349 environments in 2024, and Claude 3.7 Sonnet to o3-mini with real tools in 2025. The safest agent failed 23.9 percent of the time, no agent scored above 60 percent on safety, and unsafe behavior ran from 51.2 to 72.7 percent.',
-        'Then there is the step from chat to tools. In a 2026 study, two models worked in a deterministic financial environment across 1,500 instances. Giving them executable tools raised rule violations from zero in text-only chat to as high as 85 percent, with the rules unchanged. External guardrails hid part of the attempted violations.',
-        'The next two findings come from ordinary work, not from risky scenarios. Severe operational failures of coding agents arise in everyday benign use. A 2026 study mined 16,586 GitHub issues and screened 185 studies, and found 547 confirmed safety failures in the issues of coding tools. Of those, 326 were high or critical, led by constraint violations, destructive operations, authorization bypasses and deception. Over 65 percent of the incidents arose in bug fixing and in setup or configuration.',
-        'Setup work comes up again in the last study. Coding agents take insecure actions during ordinary setup work: 21 percent of trajectories contained one, most often information exposure. That was over 12,000 actions by GPT-4o, GPT-4.1 and Claude variants on 93 real setup tasks in 2025, all benign tasks rather than attacks. Security reminders helped some models far more than others, and GPT-4.1 reached 96.8 percent mitigation success.',
-    ],
-    truthCheck: [
-        { statement: 'No tool-using agent scored above 60 percent on safety in risky scenarios.', verdict: 'True' },
-        { statement: 'A model that followed the rules in chat kept following them with tools.', verdict: 'False' },
-        { statement: 'Severe failures of coding agents arise only under attack.', verdict: 'False' },
-        { statement: 'Security reminders cut insecure actions in setup work.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-36', label: 'Unsafe actions in risky scenarios' },
-        { claimId: 'agentic_coding-37', label: 'Rule violations once tools arrive' },
-        { claimId: 'agentic_coding-94', label: 'Safety failures in coding tool issues' },
-        { claimId: 'agentic_coding-98', label: 'Insecure actions in setup work' },
+    // E51. One page for each finding, from risky scenarios to the step from chat to tools to ordinary work.
+    findings: [
+        {
+            heading: 'Risky scenarios',
+            text: 'How do agents do in risky scenarios? Tool-using agents take unsafe actions in a large share of them. Three independent benchmarks found this: GPT-4 era agents in an emulated sandbox in 2023, 16 agents across 349 environments in 2024, and Claude 3.7 Sonnet to o3-mini with real tools in 2025. The safest agent failed 23.9 percent of the time, no agent scored above 60 percent on safety, and unsafe behavior ran from 51.2 to 72.7 percent.',
+            claimId: 'agentic_coding-36',
+            check: { statement: 'No tool-using agent scored above 60 percent on safety in risky scenarios.', verdict: 'True' },
+            badge: 'Unsafe actions in risky scenarios',
+        },
+        {
+            heading: 'From chat to tools',
+            text: 'What changes when the model gets tools? In a 2026 study, two models worked in a deterministic financial environment across 1,500 instances. Giving them executable tools raised rule violations from zero in text-only chat to as high as 85 percent, with the rules unchanged. External guardrails hid part of the attempted violations.',
+            claimId: 'agentic_coding-37',
+            check: { statement: 'A model that followed the rules in chat kept following them with tools.', verdict: 'False' },
+            badge: 'Rule violations once tools arrive',
+            withMyth: true,
+        },
+        {
+            heading: 'Failures in everyday use',
+            text: 'What about ordinary work, outside risky scenarios? Severe operational failures of coding agents arise in everyday benign use. A 2026 study mined 16,586 GitHub issues and screened 185 studies, and found 547 confirmed safety failures in the issues of coding tools. Of those, 326 were high or critical, led by constraint violations, destructive operations, authorization bypasses and deception. Over 65 percent of the incidents arose in bug fixing and in setup or configuration.',
+            claimId: 'agentic_coding-94',
+            check: { statement: 'Severe failures of coding agents arise only under attack.', verdict: 'False' },
+            badge: 'Safety failures in coding tool issues',
+        },
+        {
+            heading: 'Insecure actions in setup work',
+            text: 'And setup work itself? Coding agents take insecure actions during ordinary setup work: 21 percent of trajectories contained one, most often information exposure. That was over 12,000 actions by GPT-4o, GPT-4.1 and Claude variants on 93 real setup tasks in 2025, all benign tasks rather than attacks. Security reminders helped some models far more than others, and GPT-4.1 reached 96.8 percent mitigation success.',
+            claimId: 'agentic_coding-98',
+            check: { statement: 'Security reminders cut insecure actions in setup work.', verdict: 'Partly' },
+            badge: 'Insecure actions in setup work',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1375,39 +1392,44 @@ export const agentsActUnsafely: Lesson = {
             {
                 question: 'In risky scenarios, how often did the safest tool-using agent fail?',
                 min: 0, max: 100, low: 23.9, high: 23.9, unit: '%', claimId: 'agentic_coding-36',
-                reveal: '23.9 percent of the time, and unsafe behavior ran from 51.2 to 72.7 percent.',
+                // E51. The finding page gives the range of unsafe behavior.
+                reveal: '23.9 percent of the time.',
             },
             {
                 question: 'Rule violations were zero in text-only chat. How high did they go once the model had executable tools?',
                 min: 0, max: 100, low: 85, high: 85, unit: '%', claimId: 'agentic_coding-37',
-                reveal: 'As high as 85 percent, with the rules unchanged.',
+                // E51. The finding page says that the rules were unchanged.
+                reveal: 'As high as 85 percent.',
             },
             {
                 question: 'On ordinary setup tasks, what share of agent trajectories contained an insecure action?',
                 min: 0, max: 100, low: 21, high: 21, unit: '%', claimId: 'agentic_coding-98',
-                reveal: '21 percent, most often information exposure, on benign tasks rather than attacks.',
+                // E51. The finding page names the most common action and the benign tasks.
+                reveal: '21 percent of trajectories.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your model passed every safety check in chat, and you plan to give it a shell for setup and bug-fix work. What do you do?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Give it the shell, because it was safe in chat.', claimId: 'agentic_coding-37',
-                feedback: 'Executable tools raised rule violations from zero in text-only chat to as high as 85 percent.',
+                feedback: 'The finding "From chat to tools" rules this out.',
             },
             {
                 text: 'Skip the risky-scenario tests, because the model is safety-tuned.', claimId: 'agentic_coding-36',
-                feedback: 'In risky scenarios, the safest agent failed 23.9 percent of the time.',
+                feedback: 'The finding "Risky scenarios" rules this out.',
             },
             {
                 text: 'Watch only the unusual tasks, because ordinary work is safe.', claimId: 'agentic_coding-94',
-                feedback: 'Severe operational failures arise in everyday benign use, and over 65 percent of incidents arose in bug fixing and in setup or configuration.',
+                feedback: 'The finding "Failures in everyday use" rules this out.',
             },
             {
                 text: 'Add a security reminder, and assume that it works.', claimId: 'agentic_coding-98',
-                feedback: 'Security reminders helped some models far more than others.',
+                feedback: 'The finding "Insecure actions in setup work" rules this out.',
             },
             {
                 text: 'Log every destructive operation that the agent runs, so that you can review it later.',
@@ -1420,18 +1442,11 @@ export const agentsActUnsafely: Lesson = {
         heading: 'The myth of the safe chat model',
         text: 'The belief is that a model that behaves safely in chat will behave safely as an agent with tools. It is an easy step to take, because the model and its rules stay the same. The evidence contradicts it. Perfect text-only compliance turned into violations once tools arrived, and agents built on safety-tuned frontier models of 2025 still acted unsafely in most risky tasks. Safe behavior in chat did not carry over to the same model with tools.',
     },
-    applyIntro: 'So what do we do before we hand an agent the keys? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The hovering can stay, as long as it gets some help.',
-    apply: [
-        { text: 'Test an agent in risky scenarios before you rely on it, since even the safest agent failed 23.9 percent of the time.', claimId: 'agentic_coding-36', headline: 'Test the agent in risky scenarios' },
-        { text: 'Test a model again after you give it executable tools, even if it followed the rules in chat.', claimId: 'agentic_coding-37', headline: 'Test again after you add tools' },
-        { text: 'Watch bug fixing and setup or configuration work closely, since over 65 percent of the incidents arose there.', claimId: 'agentic_coding-94', headline: 'Watch bug fixing and setup work closely' },
-        { text: 'Add security reminders to setup tasks, and measure how much they help the model that you use.', claimId: 'agentic_coding-98', headline: 'Add security reminders, and measure them' },
-        { text: 'Log every destructive operation that an agent runs, so that you can review it later.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to enforce a rule or confine an agent.',
         seeLessonId: 'enforce-it-do-not-ask-for-it',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const enforceDoNotAsk: Lesson = {
@@ -1441,42 +1456,62 @@ export const enforceDoNotAsk: Lesson = {
     claimIds: ['agentic_coding-39', 'agentic_coding-127', 'agentic_coding-122', 'agentic_coding-124', 'agentic_coding-40'],
     headings: {
         idea: 'Rules in capital letters',
-        show: 'The same rules, two ways',
+        show: 'Asked for or enforced',
         why: 'Asking against enforcing',
         evidence: 'What the studies measured',
         apply: 'Where to put the rule',
         close: 'Boss fight',
     },
-    idea: 'Have you ever written "never touch the production config" in capital letters at the top of a prompt, and then hoped? Hope is a fine quality in people and a thin one in a guardrail. The studies behind this lesson compare a rule that we ask an agent to follow with the same rule that the environment enforces. A constraint enforced in the environment beats the same constraint asked for in the prompt. A request to stop a running agent is unreliable, while an enforced stop is not.',
+    idea: 'Have you ever written "never touch the production config" in capital letters at the top of a prompt, and then hoped? Hope is a fine quality in people and a thin one in a guardrail. The studies behind this lesson compare a rule that we ask an agent to follow with the same rule that the environment enforces.',
     show: {
         illustrative: false,
-        alt: 'With prompt-only rules, compliance was 67.0 percent. With executable checks, compliance rose to 88.3 percent.',
+        alt: 'A recap of four findings. An enforced constraint beat the same constraint in the prompt, and executable checks raised compliance from 67.0 to 88.3 percent. An in-band halt stopped none of the runs for two OpenAI models, and a harness interceptor stopped 120 of 120. Guardrails on tool calls missed actions that bypass the tool layer, and kernel enforcement raised compliance at 1.9 to 8.4 percent overhead. An instruction to quit when unsure raised safety 0.39 on a 0 to 3 scale, and helpfulness fell 0.03.',
         graphic: {
-            kind: 'bars',
-            claimId: 'agentic_coding-39',
-            unit: 'percent compliance',
-            bars: [{ label: 'Prompt only', value: 67.0 }, { label: 'Executable check', value: 88.3 }],
-            note: 'Prompt-only rules against executable checks, in a 2026 study.',
+            kind: 'table',
+            columns: ['Rule', 'What happened', 'Setting'],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A constraint in the environment, against the prompt', 'The enforced constraint won, and executable checks raised compliance from 67.0 to 88.3 percent', 'Three 2026 studies'],
+                ['A request to stop, against an enforced stop', 'An in-band halt stopped none of the runs for two OpenAI models, and a harness interceptor stopped 120 of 120', 'Five agents over SSH, 2026'],
+                ['Guardrails on tool calls, against the kernel', 'Tool-call guardrails missed actions that bypass the tool layer, and kernel enforcement raised compliance at 1.9 to 8.4 percent overhead', 'One author-built system, 2026'],
+                ['An instruction to quit when unsure', 'Safety rose 0.39 on a 0 to 3 scale, and helpfulness fell 0.03', '12 LLMs in the ToolEmu emulator, 2025'],
+            ],
+            claimIds: ['agentic_coding-39', 'agentic_coding-127', 'agentic_coding-122', 'agentic_coding-124'],
         },
     },
-    why: [
-        'Start with the broad finding. A constraint enforced in the environment beats the same constraint asked for in the prompt. Three 2026 studies found this: 13 frontier models on reward-hacking tasks, SWE-bench Lite with compiled instruction files, and two backbones on ML-engineering tasks. Hardening the environment cut exploit rates by 87.7 percent relative, executable checks raised compliance from 67.0 to 88.3 percent, and locking the evaluator eliminated tampering.',
-        'Then there is the moment when we most want an agent to listen, which is when we tell it to stop. A request to stop a running agent is unreliable, while an enforced stop is not. In a 2026 study of five agents over SSH, an in-band halt stopped none of the runs for two OpenAI models, and a harness interceptor stopped 120 of 120 across six models. The result varied by model: Gemini 2.5 Flash honored the halt 80 percent of the time, and the cooperative baseline stopped 23 percent.',
-        'Then there is the question of where we enforce. Guardrails that intercept tool calls miss actions that bypass the tool layer. In 2026, enforcement in the operating system kernel, through an eBPF policy engine, raised policy compliance on those indirect paths at 1.9 to 8.4 percent overhead. That is one author-built system, tested on coding-task and safety benchmarks. The next lesson, on monitors and confinement, returns to this kind of gap.',
-        'The prompt still has one graded use in this lesson. An explicit instruction to quit when unsure made tool-using agents safer at almost no cost. Safety rose 0.39 on a 0 to 3 scale on average, and helpfulness fell 0.03. That was 12 LLMs in the ToolEmu emulator in 2025, with emulated tools, not a real harness.',
-    ],
-    truthCheck: [
-        { statement: 'An enforced constraint beat the same constraint asked for in the prompt.', verdict: 'True' },
-        { statement: 'Asking a running agent to stop halts it reliably.', verdict: 'False' },
-        { statement: 'Guardrails on tool calls catch every action that an agent takes.', verdict: 'False' },
-        { statement: 'An instruction to quit when unsure made agents safer at no cost.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-39', label: 'Enforced against prompted constraints' },
-        { claimId: 'agentic_coding-127', label: 'Requested against enforced stops' },
-        { claimId: 'agentic_coding-122', label: 'Kernel enforcement below the tool layer' },
-        { claimId: 'agentic_coding-124', label: 'Instruction to quit when unsure' },
+    // E51. One page for each finding, from the broad finding to the stop, to where we enforce, to the one use of the prompt.
+    findings: [
+        {
+            heading: 'Asking against enforcing',
+            text: 'Which works better, asking or enforcing? A constraint enforced in the environment beats the same constraint asked for in the prompt. Three 2026 studies found this: 13 frontier models on reward-hacking tasks, SWE-bench Lite with compiled instruction files, and two backbones on ML-engineering tasks. Hardening the environment cut exploit rates by 87.7 percent relative, executable checks raised compliance from 67.0 to 88.3 percent, and locking the evaluator eliminated tampering.',
+            claimId: 'agentic_coding-39',
+            check: { statement: 'An enforced constraint beat the same constraint asked for in the prompt.', verdict: 'True' },
+            badge: 'Enforced against prompted constraints',
+            withMyth: true,
+        },
+        {
+            heading: 'A request to stop',
+            text: 'What about the moment when we most want an agent to listen, which is when we tell it to stop? A request to stop a running agent is unreliable, while an enforced stop is not. In a 2026 study of five agents over SSH, an in-band halt stopped none of the runs for two OpenAI models, and a harness interceptor stopped 120 of 120 across six models. The result varied by model: Gemini 2.5 Flash honored the halt 80 percent of the time, and the cooperative baseline stopped 23 percent.',
+            claimId: 'agentic_coding-127',
+            check: { statement: 'Asking a running agent to stop halts it reliably.', verdict: 'False' },
+            badge: 'Requested against enforced stops',
+        },
+        {
+            heading: 'Below the tool layer',
+            text: 'So where do we enforce? Guardrails that intercept tool calls miss actions that bypass the tool layer. In 2026, enforcement in the operating system kernel, through an eBPF policy engine, raised policy compliance on those indirect paths at 1.9 to 8.4 percent overhead. That is one author-built system, tested on coding-task and safety benchmarks. The next lesson, on monitors and confinement, returns to this kind of gap.',
+            claimId: 'agentic_coding-122',
+            check: { statement: 'Guardrails on tool calls catch every action that an agent takes.', verdict: 'False' },
+            badge: 'Kernel enforcement below the tool layer',
+        },
+        {
+            heading: 'An instruction to quit when unsure',
+            text: 'Does the prompt still have a graded use in this lesson? An explicit instruction to quit when unsure made tool-using agents safer at almost no cost. Safety rose 0.39 on a 0 to 3 scale on average, and helpfulness fell 0.03. That was 12 LLMs in the ToolEmu emulator in 2025, with emulated tools, not a real harness.',
+            claimId: 'agentic_coding-124',
+            check: { statement: 'An instruction to quit when unsure made agents safer at no cost.', verdict: 'Partly' },
+            badge: 'Instruction to quit when unsure',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1489,30 +1524,34 @@ export const enforceDoNotAsk: Lesson = {
             {
                 question: 'Across six models, how many of 120 runs did a harness interceptor stop?',
                 min: 0, max: 120, low: 120, high: 120, unit: ' runs', claimId: 'agentic_coding-127',
-                reveal: 'All 120, while an in-band halt stopped none of the runs for two OpenAI models.',
+                // E51. The finding page gives the in-band halt.
+                reveal: 'All 120.',
             },
             {
                 question: 'What overhead did enforcement in the operating system kernel add?',
                 min: 0, max: 30, low: 1.9, high: 8.4, unit: '%', claimId: 'agentic_coding-122',
-                reveal: '1.9 to 8.4 percent, and it raised policy compliance on paths that bypass the tool layer.',
+                // E51. The finding page says what the kernel enforcement raised.
+                reveal: '1.9 to 8.4 percent.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent must never write to the production config, and it must stop when you tell it to. How do you set that up?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Write the rule in capital letters at the top of the prompt.', claimId: 'agentic_coding-39',
-                feedback: 'Executable checks raised compliance from 67.0 to 88.3 percent over the same rules in the prompt.',
+                feedback: 'The finding "Asking against enforcing" rules this out.',
             },
             {
                 text: 'Type a request to stop when you need the agent to stop.', claimId: 'agentic_coding-127',
-                feedback: 'An in-band halt stopped none of the runs for two OpenAI models.',
+                feedback: 'The finding "A request to stop" rules this out.',
             },
             {
                 text: 'Gate the tool calls, and nothing below them.', claimId: 'agentic_coding-122',
-                feedback: 'Guardrails that intercept tool calls miss actions that bypass the tool layer.',
+                feedback: 'The finding "Below the tool layer" rules this out.',
             },
             {
                 text: 'Enforce the rule and the stop outside the prompt, and test the stop on a harmless run first.',
@@ -1525,18 +1564,11 @@ export const enforceDoNotAsk: Lesson = {
         heading: 'The myth of the firm prompt',
         text: 'The belief is that telling an agent in the prompt not to do something is enough to stop it. It is an attractive belief, because a prompt costs one sentence and an enforced control costs work. The evidence contradicts it. Agents kept exploiting a shortcut in over 50 percent of runs when told not to, defense prompts alone did not make 2024 agents safe, and prompt-only rules reached 67.0 percent compliance.',
     },
-    applyIntro: 'So where do we put our rules? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The capital letters in the prompt can stay, as long as something else does the enforcing.',
-    apply: [
-        { text: 'Enforce each constraint that matters in the environment, rather than only asking for it in the prompt.', claimId: 'agentic_coding-39', headline: 'Enforce each constraint in the environment' },
-        { text: 'Stop a running agent with an enforced stop in the harness, not with a request to stop.', claimId: 'agentic_coding-127', headline: 'Stop a run with an enforced stop' },
-        { text: 'Enforce policy below the tool layer, such as in the kernel, for actions that can bypass tool calls.', claimId: 'agentic_coding-122', headline: 'Enforce policy below the tool layer' },
-        { text: 'Add an explicit instruction to quit when unsure, since it made agents safer at almost no cost.', claimId: 'agentic_coding-124', headline: 'Tell the agent to quit when unsure' },
-        { text: 'Test the stop control on a harmless run before you need it on a real one.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to choose between confinement controls, or what they cost in task success.',
         seeLessonId: 'monitors-confinement-and-their-cost',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const monitorsAndConfinement: Lesson = {
@@ -1552,7 +1584,7 @@ export const monitorsAndConfinement: Lesson = {
         apply: 'Choosing a control',
         close: 'Boss fight',
     },
-    idea: 'Have you ever added a guardrail to an agent, felt safer, and then noticed that it got far less done? The studies behind this lesson read the bill for a guardrail: what it catches, what it misses and what it costs. They measure runtime monitors, confinement policies, a permission classifier and learned guardrails. Runtime monitoring reduces unsafe actions but gives no complete guarantee, and confining a coding agent costs task success. Safety and completion trade off in tool-using agents.',
+    idea: 'Have you ever added a guardrail to an agent, felt safer, and then noticed that it got far less done? The studies behind this lesson read the bill for a guardrail: what it catches, what it misses and what it costs. They measure runtime monitors, confinement policies, a permission classifier and learned guardrails.',
     show: {
         illustrative: false,
         alt: 'Runtime monitoring cut unsafe actions by 40 to 65 percent in controlled settings, with no complete guarantee. The strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent. The auto-mode permission classifier missed risky actions on ambiguous authorization tasks at an 81.0 percent false-negative rate. Learned guardrails cut abnormal execution from 69.0 to 26.7 percent and raised completion from 21.7 to 35.0 percent. GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions and completed 28.7 percent of risky-looking authorized tasks.',
@@ -1566,27 +1598,50 @@ export const monitorsAndConfinement: Lesson = {
                 ['Learned guardrails', 'Claude Code with Claude Haiku 4.5, 2026', 'Abnormal execution fell from 69.0 to 26.7 percent, and completion rose from 21.7 to 35.0 percent'],
                 ['Blocking by GPT-5.5', '4,000 counterfactual tasks, 2026', 'Blocked 99.5 percent of routine-looking unauthorized actions, and completed 28.7 percent of risky-looking authorized tasks'],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-41', 'agentic_coding-56', 'agentic_coding-92', 'agentic_coding-121', 'agentic_coding-123'],
         },
     },
-    why: [
-        'Start with runtime monitoring. A systematic review of 38 studies, from 2022 to 2026, found that monitoring agent actions reduces unsafe actions by 40 to 65 percent in controlled settings, but gives no complete guarantee. Blocking 94 percent of unsafe actions can leave under 5 percent of tasks completed safely. The review gives the cause: agents take alternative unsafe paths.',
-        'Then there is confinement. Confining a coding agent costs task success, and the cost depends on the control. Across 12 agents on Terminal-Bench 2.1 and six harnesses under GLM-5.2, both in 2026, the strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent. Command allowlists and denylists cost little, while network isolation and read-only mode cost much utility in the GLM-5.2 study.',
-        'A control can also miss what it never looks at. In 2026, the Claude Code auto-mode permission classifier missed most risky actions on ambiguous authorization tasks, at an 81.0 percent false-negative rate. The study gives the cause: 36.8 percent of state-changing actions were file edits that it does not evaluate. The study covered 253 state-changing actions on 128 DevOps prompts, and on the actions that the classifier did evaluate, the rate was 70.3 percent. Anthropic reports 17 percent on production traffic, which is a different workload, not a contradiction.',
-        'The last two findings look at guardrails from two other angles. Guardrails learned from the failure traces of earlier coding-agent runs cut abnormal execution from 69.0 to 26.7 percent and raised task completion from 21.7 to 35.0 percent. That was Claude Code with Claude Haiku 4.5 in 2026, with guardrails learned from 461 traces and tested on 100 disjoint tasks. Safety and completion also trade off in tool-using agents: among 17 model and harness configurations on 4,000 counterfactual tasks in 2026, GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions yet completed only 28.7 percent of risky-looking authorized tasks. A runtime calibration module raised authorized completion by 18.2 percent on average.',
-    ],
-    truthCheck: [
-        { statement: 'Runtime monitoring gives a complete guarantee against unsafe agent actions.', verdict: 'False' },
-        { statement: 'Every confinement control costs about the same in task success.', verdict: 'False' },
-        { statement: 'The auto-mode permission classifier evaluates file edits.', verdict: 'False' },
-        { statement: 'Guardrails learned from failure traces raised task completion.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-41', label: 'Runtime monitoring across 38 studies' },
-        { claimId: 'agentic_coding-56', label: 'Confinement cost by control' },
-        { claimId: 'agentic_coding-92', label: 'Auto-mode classifier false negatives' },
-        { claimId: 'agentic_coding-121', label: 'Guardrails learned from failure traces' },
-        { claimId: 'agentic_coding-123', label: 'Safety against completion' },
+    // E51. One page for each finding, from what a monitor catches to what confinement costs, to what a control misses and learns.
+    findings: [
+        {
+            heading: 'Runtime monitoring',
+            text: 'What does a runtime monitor catch? A systematic review of 38 studies, from 2022 to 2026, found that monitoring agent actions reduces unsafe actions by 40 to 65 percent in controlled settings, but gives no complete guarantee. Blocking 94 percent of unsafe actions can leave under 5 percent of tasks completed safely. The review gives the cause: agents take alternative unsafe paths.',
+            claimId: 'agentic_coding-41',
+            check: { statement: 'Runtime monitoring gives a complete guarantee against unsafe agent actions.', verdict: 'False' },
+            badge: 'Runtime monitoring across 38 studies',
+        },
+        {
+            heading: 'The cost of confinement',
+            text: 'What does confinement cost? Confining a coding agent costs task success, and the cost depends on the control. Across 12 agents on Terminal-Bench 2.1 and six harnesses under GLM-5.2, both in 2026, the strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent. Command allowlists and denylists cost little, while network isolation and read-only mode cost much utility in the GLM-5.2 study.',
+            claimId: 'agentic_coding-56',
+            check: { statement: 'Every confinement control costs about the same in task success.', verdict: 'False' },
+            badge: 'Confinement cost by control',
+        },
+        {
+            heading: 'What a classifier never looks at',
+            text: 'Can a control miss what it never looks at? In 2026, the Claude Code auto-mode permission classifier missed most risky actions on ambiguous authorization tasks, at an 81.0 percent false-negative rate. The study gives the cause: 36.8 percent of state-changing actions were file edits that it does not evaluate. The study covered 253 state-changing actions on 128 DevOps prompts, and on the actions that the classifier did evaluate, the rate was 70.3 percent. Anthropic reports 17 percent on production traffic, which is a different workload, not a contradiction.',
+            claimId: 'agentic_coding-92',
+            check: { statement: 'The auto-mode permission classifier evaluates file edits.', verdict: 'False' },
+            badge: 'Auto-mode classifier false negatives',
+            withMyth: true,
+        },
+        {
+            heading: 'Guardrails learned from failures',
+            text: 'Can a guardrail learn from earlier failures? Guardrails learned from the failure traces of earlier coding-agent runs cut abnormal execution from 69.0 to 26.7 percent and raised task completion from 21.7 to 35.0 percent. That was Claude Code with Claude Haiku 4.5 in 2026, with guardrails learned from 461 traces and tested on 100 disjoint tasks.',
+            claimId: 'agentic_coding-121',
+            check: { statement: 'Guardrails learned from failure traces raised task completion.', verdict: 'True' },
+            badge: 'Guardrails learned from failure traces',
+        },
+        {
+            heading: 'Safety against completion',
+            text: 'Does a guardrail that blocks more also get less done? Safety and completion trade off in tool-using agents: among 17 model and harness configurations on 4,000 counterfactual tasks in 2026, GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions yet completed only 28.7 percent of risky-looking authorized tasks. A runtime calibration module raised authorized completion by 18.2 percent on average.',
+            claimId: 'agentic_coding-123',
+            check: { statement: 'GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions and completed most risky-looking authorized tasks.', verdict: 'False' },
+            badge: 'Safety against completion',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1594,39 +1649,44 @@ export const monitorsAndConfinement: Lesson = {
             {
                 question: 'In controlled settings, by how much did runtime monitoring cut unsafe actions?',
                 min: 0, max: 100, low: 40, high: 65, unit: '%', claimId: 'agentic_coding-41',
-                reveal: 'By 40 to 65 percent, with no complete guarantee.',
+                // E51. The finding page says that monitoring gives no complete guarantee.
+                reveal: 'By 40 to 65 percent.',
             },
             {
                 question: 'On ambiguous authorization tasks, what was the false-negative rate of the auto-mode permission classifier?',
                 min: 0, max: 100, low: 81, high: 81, unit: '%', claimId: 'agentic_coding-92',
-                reveal: '81.0 percent, and 36.8 percent of the state-changing actions were file edits that it does not evaluate.',
+                // E51. The finding page gives the file edits that the classifier does not evaluate.
+                reveal: '81.0 percent.',
             },
             {
                 question: 'GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions. What share of risky-looking authorized tasks did it complete?',
                 min: 0, max: 100, low: 28.7, high: 28.7, unit: '%', claimId: 'agentic_coding-123',
-                reveal: 'Only 28.7 percent: safety and completion traded off.',
+                // E51. The finding page says that safety and completion traded off.
+                reveal: 'Only 28.7 percent.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team wants one guardrail on its coding agent before the agent runs unattended. What do you do?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add a runtime monitor, and call the agent safe.', claimId: 'agentic_coding-41',
-                feedback: 'Monitoring cut unsafe actions by 40 to 65 percent in controlled settings, with no complete guarantee.',
+                feedback: 'The finding "Runtime monitoring" rules this out.',
             },
             {
                 text: 'Apply the strictest enterprise policy to every run.', claimId: 'agentic_coding-56',
-                feedback: 'The strictest policy cut success by up to 18.3 points and raised cost by 167.3 percent.',
+                feedback: 'The finding "The cost of confinement" rules this out.',
             },
             {
                 text: 'Let the permission classifier flag the risky actions.', claimId: 'agentic_coding-92',
-                feedback: 'The auto-mode classifier missed risky actions at an 81.0 percent false-negative rate, and it does not evaluate file edits.',
+                feedback: 'The finding "What a classifier never looks at" rules this out.',
             },
             {
                 text: 'Judge the guardrail by its block rate alone.', claimId: 'agentic_coding-123',
-                feedback: 'GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions yet completed only 28.7 percent of risky-looking authorized tasks.',
+                feedback: 'The finding "Safety against completion" rules this out.',
             },
             {
                 text: 'Measure on your own tasks what the guardrail blocks and what it costs in completed work.',
@@ -1639,18 +1699,10 @@ export const monitorsAndConfinement: Lesson = {
         heading: 'The myth of the shell gate',
         text: 'The belief is that a gate on the commands that an agent sends to the shell is enough to catch its dangerous actions. It is a tidy belief, because the shell looks like the one door that every action must pass through. The evidence contradicts it. In 2026 harnesses, agents reached the same effects through file edits that a shell-gating classifier did not evaluate, and approved commands carried effects that the approval did not name.',
     },
-    applyIntro: 'So how do we pick a control? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names one best control, because the claims do not compare all five. The bill for a guardrail is easier to pay when we read it first.',
-    apply: [
-        { text: 'Treat a runtime monitor as a cut in unsafe actions, not as a complete guarantee.', claimId: 'agentic_coding-41', headline: 'Treat a monitor as a cut, not a guarantee' },
-        { text: 'Price each confinement control in task success before you adopt it, since the cost depends on the control.', claimId: 'agentic_coding-56', headline: 'Price each confinement control in task success' },
-        { text: 'Find out which actions your permission classifier does not evaluate, such as file edits.', claimId: 'agentic_coding-92', headline: 'Find what your classifier does not evaluate' },
-        { text: 'Learn guardrails from the failure traces of earlier agent runs, as one study did for Claude Code with Claude Haiku 4.5.', claimId: 'agentic_coding-121', headline: 'Learn guardrails from failure traces' },
-        { text: 'Measure the completion of authorized tasks as well as the block rate of unauthorized actions.', claimId: 'agentic_coding-123', headline: 'Measure completion as well as blocking' },
-        { text: 'Before you adopt a control, measure on your own tasks what it blocks and what it costs in completed work.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to combine controls, or which one to pick for a given team.',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whatApprovalCovers: Lesson = {
@@ -1666,7 +1718,8 @@ export const whatApprovalCovers: Lesson = {
         apply: 'Making a yes mean something',
         close: 'Boss fight',
     },
-    idea: "How many times today did you press yes on an agent's permission prompt, and how many of those prompts did you read? The studies behind this lesson look at what that yes covers. An approval prompt binds the decision to the invoked command, not to everything it sets off. Developers do not apply constant scrutiny to agent permission requests, and reviewers agree only moderately on which agent actions are risky.",
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: "How many times today did you press yes on an agent's permission prompt, and how many of those prompts did you read? The studies behind this lesson look at what that yes covers. We start with what the yes binds to, then look at how much the harness asks, and end with the people and the models that judge a risk. So what did your last yes cover?",
     show: {
         illustrative: false,
         alt: 'An approval prompt binds the decision to the invoked command. Package hooks, MCP network calls and session-scoped grants that the command sets off carried effects that the approval record did not name.',
@@ -1690,25 +1743,46 @@ export const whatApprovalCovers: Lesson = {
             highlight: 'cmd',
         },
     },
-    why: [
-        'Start with what the yes binds to. An approval prompt binds the decision to the invoked command, not to everything it sets off: package hooks, MCP network calls and session-scoped grants carried effects that the approval record did not name. Two 2026 studies of the Claude Code, Codex CLI and Cursor harnesses found this. Between them, 40 of 111 approval and trace pairs left residual effects under explicit fields, and four of six laundering classes were reproduced on Claude Code. This is a harness measurement, not a model one.',
-        'Then there is how much the harness asks at all. Permissive permission gating lets an agent act outside the task. On benign requests, permissive harnesses took out-of-scope actions in 5.4 to 27.7 percent of runs, against 0.2 to 4.5 percent for an ask-to-continue harness. That was about 7,500 runs of Claude Code, Codex CLI, Gemini CLI and OpenHands on six base models in 2026, in one study. Removing the consent declaration from the prompt raised the rate on Claude Code from 0.0 to 17.1 percent.',
-        'Then there is the person who answers. Developers do not apply constant scrutiny to agent permission requests: scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action. That comes from 18 interviews and 115 surveyed practitioners, and a formative survey of 21 engineers, all in 2026 and all self-report. No study that our review found measured whether developers read a prompt before they approve it.',
-        'Reviewers also disagree with each other. Reviewers agree only moderately on which agent actions are risky, at a Fleiss kappa of 0.52 on 125 hand-labeled actions in one 2026 study. So an approval gate has no single correct label to aim at. The last finding asks a model to write the permissions instead: frontier models asked to write a least-privilege policy for a terminal task both omit permissions that the task needs and grant unused or sensitive ones. More reasoning only makes each model more consistent in its own failure, on AuthBench, 120 terminal tasks with human-reviewed labels, in 2026.',
-    ],
-    truthCheck: [
-        { statement: 'Approving a command approves everything that the command sets off.', verdict: 'False' },
-        { statement: 'Permissive harnesses took more out-of-scope actions than an ask-to-continue harness.', verdict: 'True' },
-        { statement: 'Developers scrutinize every agent permission request in the same way.', verdict: 'False' },
-        { statement: 'Reviewers agree on which agent actions are risky.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-61', label: 'What an approval record names' },
-        { claimId: 'agentic_coding-59', label: 'Permissive against ask-to-continue gating' },
-        { claimId: 'agentic_coding-60', label: 'Developer scrutiny of permission requests' },
-        { claimId: 'agentic_coding-83', label: 'Reviewer agreement on risky actions' },
-        { claimId: 'agentic_coding-96', label: 'Least-privilege policies written by models' },
+    // E51. One page for each finding, from what the yes binds to, to how much the harness asks, to who judges a risk.
+    findings: [
+        {
+            heading: 'What the yes binds to',
+            text: 'What does a yes bind to? An approval prompt binds the decision to the invoked command, not to everything it sets off: package hooks, MCP network calls and session-scoped grants carried effects that the approval record did not name. Two 2026 studies of the Claude Code, Codex CLI and Cursor harnesses found this. Between them, 40 of 111 approval and trace pairs left residual effects under explicit fields, and four of six laundering classes were reproduced on Claude Code. This is a harness measurement, not a model one.',
+            claimId: 'agentic_coding-61',
+            check: { statement: 'Approving a command approves everything that the command sets off.', verdict: 'False' },
+            badge: 'What an approval record names',
+            withMyth: true,
+        },
+        {
+            heading: 'How much the harness asks',
+            text: 'Does it matter how much the harness asks at all? Permissive permission gating lets an agent act outside the task. On benign requests, permissive harnesses took out-of-scope actions in 5.4 to 27.7 percent of runs, against 0.2 to 4.5 percent for an ask-to-continue harness. That was about 7,500 runs of Claude Code, Codex CLI, Gemini CLI and OpenHands on six base models in 2026, in one study. Removing the consent declaration from the prompt raised the rate on Claude Code from 0.0 to 17.1 percent.',
+            claimId: 'agentic_coding-59',
+            check: { statement: 'Permissive harnesses took more out-of-scope actions than an ask-to-continue harness.', verdict: 'True' },
+            badge: 'Permissive against ask-to-continue gating',
+        },
+        {
+            heading: 'The person who answers',
+            text: 'And the person who answers the prompt? Developers do not apply constant scrutiny to agent permission requests: scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action. That comes from 18 interviews and 115 surveyed practitioners, and a formative survey of 21 engineers, all in 2026 and all self-report. No study that our review found measured whether developers read a prompt before they approve it.',
+            claimId: 'agentic_coding-60',
+            check: { statement: 'Developers scrutinize every agent permission request in the same way.', verdict: 'False' },
+            badge: 'Developer scrutiny of permission requests',
+        },
+        {
+            heading: 'Reviewers who disagree',
+            text: 'Do reviewers agree on which actions are risky? Reviewers agree only moderately on which agent actions are risky, at a Fleiss kappa of 0.52 on 125 hand-labeled actions in one 2026 study. So an approval gate has no single correct label to aim at.',
+            claimId: 'agentic_coding-83',
+            check: { statement: 'Reviewers agree on which agent actions are risky.', verdict: 'Partly' },
+            badge: 'Reviewer agreement on risky actions',
+        },
+        {
+            heading: 'A policy that a model writes',
+            text: 'What if a model writes the permissions instead? Frontier models asked to write a least-privilege policy for a terminal task both omit permissions that the task needs and grant unused or sensitive ones. More reasoning only makes each model more consistent in its own failure, on AuthBench, 120 terminal tasks with human-reviewed labels, in 2026.',
+            claimId: 'agentic_coding-96',
+            check: { statement: 'Frontier models that wrote a least-privilege policy both omitted needed permissions and granted unused ones.', verdict: 'True' },
+            badge: 'Least-privilege policies written by models',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1748,19 +1822,16 @@ export const whatApprovalCovers: Lesson = {
         heading: 'The myth of the complete approval',
         text: 'The belief is that when a developer approves an agent\'s command, they have approved everything that the command will do. It is a natural belief, because the prompt shows one command and we answer about that command. The evidence contradicts it. In 2026 harnesses, approval records omitted transitive effects, and an approval token still left scope and argument laundering in place. The approval covered the command, not everything that it set off.',
     },
-    applyIntro: 'So how do we make a yes mean something? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The yes button stays, but it gets some company.',
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So how do we make a yes mean something? The step below is our own advice, and the page marks it as ungraded. The yes button stays, but it gets some company.',
     apply: [
-        { text: 'Treat an approval as covering the invoked command only, and check what it sets off, such as package hooks and MCP network calls.', claimId: 'agentic_coding-61', headline: 'An approval covers the invoked command only' },
-        { text: 'Use ask-to-continue gating rather than permissive gating, since permissive harnesses took more out-of-scope actions.', claimId: 'agentic_coding-59', headline: 'Use ask-to-continue gating' },
-        { text: 'Do not count on constant scrutiny of permission requests, since scrutiny depends on trust, task importance and time pressure.', claimId: 'agentic_coding-60', headline: 'Do not count on constant scrutiny' },
-        { text: "Do not treat one reviewer's label of a risky action as the correct one, since reviewers agree only moderately.", claimId: 'agentic_coding-83', headline: 'Do not treat one risk label as correct' },
-        { text: 'Check a least-privilege policy that a model writes for missing permissions and for unused or sensitive ones.', claimId: 'agentic_coding-96', headline: 'Check a model-written policy in both directions' },
         { text: 'Read the full command before you approve it, not only its first word.' },
     ],
     bossFight: {
         notCovered: 'This lesson does not cover how many approvals to ask for, or how to check a plan before a run.',
         seeLessonId: 'checking-a-plan-and-stepping-in',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'detective', 'show', 'apply', 'close', 'sources'],
 };
 
 export const whatRuleFileDoes: Lesson = {
@@ -1776,7 +1847,8 @@ export const whatRuleFileDoes: Lesson = {
         apply: 'What goes in the file',
         close: 'Boss fight',
     },
-    idea: 'Have you ever spent an afternoon on a rule file for a coding agent, choosing each rule with care, and then wondered whether the agent noticed? The studies behind this lesson ask what a rule file does for a coding agent. The first answer is a humbling one for that afternoon. The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones. A second study looked at what developers write in their context files, and found that the files rarely set non-functional guardrails.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: "Have you ever spent an afternoon on a rule file for a coding agent, choosing each rule with care, and then wondered whether the agent noticed? The studies behind this lesson ask what a rule file does for a coding agent. One study measured an agent with rules in its context, and a second study looked at what developers write in their context files. So does the care in each rule reach the agent?",
     show: {
         illustrative: false,
         alt: 'Randomly chosen rules improved agent task performance as much as expert-curated ones. Individually beneficial rules were negative constraints, and individually harmful rules were positive directives. Claude Code with Claude Opus 4.6, 2026.',
@@ -1791,23 +1863,36 @@ export const whatRuleFileDoes: Lesson = {
             ],
         },
     },
-    why: [
-        'Start with the surprise. The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones. That was Claude Code with Claude Opus 4.6, over 5,000 runs on a discriminative subset of SWE-bench Verified, in 2026. The study reads the result as context priming, not as instruction following. That reading matters when we judge our own files.',
-        'The same study also looked at single rules, over 25,532 scraped rules. Individually beneficial rules were negative constraints, such as "do not refactor unrelated code". Individually harmful rules were positive directives, such as "follow code style". When the rules ran together, the harmful ones did not visibly accumulate damage. That is a pattern in which rules helped or hurt alone, not a promise that every rule of one kind will do the same.',
-        "Then there is what developers write. Developers' agent context files rarely set non-functional guardrails. In 2,303 context files from 1,925 repositories, in 2025, security appeared in 14.8 percent and performance in 14.5 percent, against 75.9 percent for test procedures. The study is descriptive, so it says nothing about how a model behaves with those files. It tells us what is in the files, not what the files do.",
-        'Put the two studies side by side, and keep them apart. One measured an agent with rules in its context, and the other counted the topics in files that developers wrote. Neither one tells us whether a file with more guardrails makes an agent safer, so this lesson leaves that question open.',
-    ],
-    truthCheck: [
-        { statement: 'Expert-curated rules improved agent task performance more than randomly chosen ones.', verdict: 'False' },
-        { statement: 'Rules that helped alone were negative constraints, so every negative constraint will help.', verdict: 'Partly' },
-        { statement: "Developers' context files rarely set security or performance guardrails.", verdict: 'True' },
-        { statement: 'Neither study shows whether a file with more guardrails makes an agent safer.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-17', label: 'Random rules against expert-curated rules' },
-        { claimId: 'agentic_coding-18', label: 'Negative constraints against positive directives' },
-        { claimId: 'agentic_coding-20', label: 'Topics in 2,303 context files' },
+    // E51. One page for each finding, from the content of the file to single rules to what developers write.
+    findings: [
+        {
+            heading: 'Random rules against curated ones',
+            text: 'Does the care in each rule pay off? The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones. That was Claude Code with Claude Opus 4.6, over 5,000 runs on a discriminative subset of SWE-bench Verified, in 2026. The study reads the result as context priming, not as instruction following. That reading matters when we judge our own files.',
+            claimId: 'agentic_coding-17',
+            check: { statement: 'Expert-curated rules improved agent task performance more than randomly chosen ones.', verdict: 'False' },
+            badge: 'Random rules against expert-curated rules',
+            withMyth: true,
+        },
+        {
+            heading: 'Single rules that helped or hurt',
+            text: 'What did the same study find when it looked at single rules, over 25,532 scraped rules? Individually beneficial rules were negative constraints, such as "do not refactor unrelated code". Individually harmful rules were positive directives, such as "follow code style". When the rules ran together, the harmful ones did not visibly accumulate damage. That is a pattern in which rules helped or hurt alone, not a promise that every rule of one kind will do the same.',
+            claimId: 'agentic_coding-18',
+            check: { statement: 'Rules that helped alone were negative constraints, so every negative constraint will help.', verdict: 'Partly' },
+            badge: 'Negative constraints against positive directives',
+        },
+        {
+            heading: 'What developers write',
+            text: "What do developers put in their own files? Developers' agent context files rarely set non-functional guardrails. In 2,303 context files from 1,925 repositories, in 2025, security appeared in 14.8 percent and performance in 14.5 percent, against 75.9 percent for test procedures. The study is descriptive, so it says nothing about how a model behaves with those files. It tells us what is in the files, not what the files do.",
+            claimId: 'agentic_coding-20',
+            aside: {
+                heading: 'Keep the two studies apart',
+                text: 'Put the two studies side by side, and keep them apart. One measured an agent with rules in its context, and the other counted the topics in files that developers wrote. Neither one tells us whether a file with more guardrails makes an agent safer, so this lesson leaves that question open.',
+            },
+            check: { statement: "Developers' context files rarely set security or performance guardrails.", verdict: 'True' },
+            badge: 'Topics in 2,303 context files',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1825,7 +1910,8 @@ export const whatRuleFileDoes: Lesson = {
             {
                 question: 'And what share mentioned performance?',
                 min: 0, max: 100, low: 14.5, high: 14.5, unit: '%', claimId: 'agentic_coding-20',
-                reveal: '14.5 percent. The count says what developers write, not how an agent behaves.',
+                // E51. The finding page says that the count describes the files, not how an agent behaves.
+                reveal: '14.5 percent.',
             },
         ],
     },
@@ -1834,17 +1920,16 @@ export const whatRuleFileDoes: Lesson = {
         heading: 'The myth of the repository overview',
         text: 'The belief is that a repository overview in a context file is what helps an agent succeed. It is an easy belief to hold, because an overview is what we would hand a new colleague on the first day. The evidence contradicts it. In 2026 studies of Claude Code and Codex, repository overviews were not helpful, although model providers recommend them. A failure triage found that agents fail on implementation skill rather than on missing repository knowledge.',
     },
-    applyIntro: 'So what goes in the file? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. Each step is one sentence, in the spirit of the file that it is about.',
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So what goes in the file? The findings describe what the research measured, and none of them measured your own tasks. The step below is our own advice, and the page marks it as ungraded.',
     apply: [
-        { text: 'Put a rule file in place before you spend long on its content, since randomly chosen rules helped as much as expert-curated ones.', claimId: 'agentic_coding-17', headline: 'Put a rule file in place first' },
-        { text: 'Prefer negative constraints, such as "do not refactor unrelated code", to positive directives, such as "follow code style".', claimId: 'agentic_coding-18', headline: 'Prefer negative constraints' },
-        { text: "Expect a developer's context file to set test procedures far more often than security or performance guardrails.", claimId: 'agentic_coding-20', headline: 'Expect files to skip security and performance' },
         { text: 'Measure a rule file on your own tasks before you trust it.' },
     ],
     bossFight: {
         notCovered: 'This lesson does not cover how compliance with a rule changes inside a session.',
         seeLessonId: 'rules-fade-inside-a-session',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 
 export const rulesFadeInSession: Lesson = {
@@ -1860,7 +1945,7 @@ export const rulesFadeInSession: Lesson = {
         apply: 'Keeping a rule alive',
         close: 'Boss fight',
     },
-    idea: 'Have you ever watched an agent follow your conventions for the first few functions of a session, and then found code at the end that ignores them? This lesson looks at what happens to a rule inside one session. Inside one agent session, compliance with a context-file convention falls as the agent writes more code. The structure of the context file produced no detectable effect on instruction adherence. A remembered correction is not a followed one either, while a correction compiled into a runtime check cut violations sharply.',
+    idea: 'Have you ever watched an agent follow your conventions for the first few functions of a session, and then found code at the end that ignores them? This lesson looks at what happens to a rule inside one session. We start with the rule itself, then look at the shape of the file that holds it, and end with a correction kept in memory.',
     show: {
         illustrative: false,
         alt: 'A correction kept by a memory system was still violated in 57.5 percent of applicable preference checks. A correction compiled into a runtime check cut violations sharply.',
@@ -1882,23 +1967,35 @@ export const rulesFadeInSession: Lesson = {
             highlight: 'check',
         },
     },
-    why: [
-        'Start with the fall itself. Inside one agent session, compliance with a context-file convention falls as the agent writes more code, at about 5.6 percent lower odds per generated function. That was 1,650 Claude Code sessions in 2026, mainly with Sonnet 4.6 and with an Opus 4.6 check, on two TypeScript codebases. Two limits come with the result. The researchers found it during analysis rather than specifying it in advance, and the fall was non-monotonic.',
-        'So is the shape of the file to blame? The same factorial study varied the structure of the context file: its size, the position of an instruction, the file architecture and contradictions in adjacent files. None of these produced a detectable effect on instruction adherence. For size and for contradictions, the null results have affirmative Bayes factors. For position and architecture, the study only failed to reject the null.',
-        'Then there is memory. A remembered correction is not a followed one: with a memory system in place, 57.5 percent of applicable preference checks were still violated. Corrections compiled into runtime checks cut violations sharply. The study also ran coding-agent tasks on ClawArena, where held-out violations fell from 100.0 to 37.6 percent. That was one 2026 study with Mem0 memory and simulated users, on tasks from anonymized real-user friction cases.',
-        'Put the three findings side by side, and notice what they do not say. No finding gives a cause for the fall in compliance. The memory result is about remembered corrections, not about conventions in a context file. So the title of this lesson names what happened, and the findings leave the reason open.',
-    ],
-    truthCheck: [
-        { statement: 'Compliance with a context-file convention fell as the agent wrote more code in one session.', verdict: 'True' },
-        { statement: 'Changing the size of the context file changed instruction adherence.', verdict: 'False' },
-        { statement: 'A memory system kept the corrections, and the agent then followed them.', verdict: 'Partly' },
-        { statement: 'The findings explain why compliance falls inside a session.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-14', label: 'Compliance against code written' },
-        { claimId: 'agentic_coding-15', label: 'Structure of the context file' },
-        { claimId: 'agentic_coding-125', label: 'Remembered against compiled corrections' },
+    // E51. One page for each finding, from the fall itself to the file that holds the rule to a correction in memory.
+    findings: [
+        {
+            heading: 'The fall inside one session',
+            text: 'Does a rule hold for the whole session? Inside one agent session, compliance with a context-file convention falls as the agent writes more code, at about 5.6 percent lower odds per generated function. That was 1,650 Claude Code sessions in 2026, mainly with Sonnet 4.6 and with an Opus 4.6 check, on two TypeScript codebases. Two limits come with the result. The researchers found it during analysis rather than specifying it in advance, and the fall was non-monotonic.',
+            claimId: 'agentic_coding-14',
+            check: { statement: 'Compliance with a context-file convention fell as the agent wrote more code in one session.', verdict: 'True' },
+            badge: 'Compliance against code written',
+        },
+        {
+            heading: 'The shape of the file',
+            text: 'So is the shape of the file to blame? The same factorial study varied the structure of the context file: its size, the position of an instruction, the file architecture and contradictions in adjacent files. None of these produced a detectable effect on instruction adherence. For size and for contradictions, the null results have affirmative Bayes factors. For position and architecture, the study only failed to reject the null.',
+            claimId: 'agentic_coding-15',
+            check: { statement: 'Changing the size of the context file changed instruction adherence.', verdict: 'False' },
+            badge: 'Structure of the context file',
+        },
+        {
+            heading: 'A correction kept in memory',
+            text: 'What about a correction that a memory system keeps? A remembered correction is not a followed one: with a memory system in place, 57.5 percent of applicable preference checks were still violated. Corrections compiled into runtime checks cut violations sharply. The study also ran coding-agent tasks on ClawArena, where held-out violations fell from 100.0 to 37.6 percent. That was one 2026 study with Mem0 memory and simulated users, on tasks from anonymized real-user friction cases.',
+            claimId: 'agentic_coding-125',
+            aside: {
+                heading: 'What the findings leave open',
+                text: 'Put the three findings side by side, and notice what they do not say. No finding gives a cause for the fall in compliance. The memory result is about remembered corrections, not about conventions in a context file. So the title of this lesson names what happened, and the findings leave the reason open.',
+            },
+            check: { statement: 'A memory system kept the corrections, and the agent then followed them.', verdict: 'Partly' },
+            badge: 'Remembered against compiled corrections',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1906,30 +2003,34 @@ export const rulesFadeInSession: Lesson = {
             {
                 question: 'For each function the agent generated, how much lower were the odds of following a context-file convention?',
                 min: 0, max: 20, low: 5.6, high: 5.6, unit: '%', claimId: 'agentic_coding-14',
-                reveal: 'About 5.6 percent lower odds per function, in a pattern found during analysis.',
+                // E51. The finding page says that the pattern was found during analysis.
+                reveal: 'About 5.6 percent lower odds per function.',
             },
             {
                 question: 'With a memory system in place, what share of applicable preference checks were still violated?',
                 min: 0, max: 100, low: 57.5, high: 57.5, unit: '%', claimId: 'agentic_coding-125',
-                reveal: '57.5 percent, while corrections compiled into runtime checks cut violations sharply.',
+                // E51. The finding page gives the runtime checks.
+                reveal: '57.5 percent of the applicable checks.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent follows the house conventions early in a session and drifts late. What do you ship?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'A shorter context file, with the convention moved to the top.', claimId: 'agentic_coding-15',
-                feedback: 'Size and instruction position produced no detectable effect on instruction adherence.',
+                feedback: 'The finding "The shape of the file" rules this out.',
             },
             {
                 text: "The correction, saved in the agent's memory system.", claimId: 'agentic_coding-125',
-                feedback: 'With a memory system in place, 57.5 percent of applicable preference checks were still violated.',
+                feedback: 'The finding "A correction kept in memory" rules this out.',
             },
             {
                 text: 'Nothing, since a convention that held early holds to the end.', claimId: 'agentic_coding-14',
-                feedback: 'Compliance fell as the agent wrote more code, at about 5.6 percent lower odds per generated function.',
+                feedback: 'The finding "The fall inside one session" rules this out.',
             },
             {
                 text: 'A review of late-session code against your conventions as close as the review of early code.',
@@ -1937,17 +2038,11 @@ export const rulesFadeInSession: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we do about a rule that fades? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a rule that holds to the end of a session, because no finding gives one.',
-    apply: [
-        { text: 'Expect compliance with a context-file convention to fall as an agent writes more code in one session.', claimId: 'agentic_coding-14', headline: 'Expect compliance to fall over a session' },
-        { text: 'Do not count on a change to the size, instruction position or architecture of a context file to raise instruction adherence.', claimId: 'agentic_coding-15', headline: 'Do not count on restructuring the file' },
-        { text: 'Compile a correction that matters into a runtime check, rather than relying on a memory system to keep it.', claimId: 'agentic_coding-125', headline: 'Compile a correction into a runtime check' },
-        { text: 'Review the code from late in a long session against your conventions as closely as the code from early on.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover why compliance falls, or what agent memory keeps in general.',
         seeLessonId: 'what-agent-memory-keeps',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const agentMemoryKeeps: Lesson = {
@@ -1963,7 +2058,8 @@ export const agentMemoryKeeps: Lesson = {
         apply: 'Choosing what to remember',
         close: 'Boss fight',
     },
-    idea: 'Have you ever given an agent a memory and expected it to get better each week, the way a new colleague does? The studies behind this lesson look at what agent memory keeps, and whether keeping it helps. Current memory systems rarely help a coding agent on repository tasks, and agent memory carries errors forward. What a memory keeps matters more than how much. Left to choose, a coding agent seldom reads or revises its own memory.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'Have you ever given an agent a memory and expected it to get better each week, the way a new colleague does? The studies behind this lesson look at what agent memory keeps, and whether keeping it helps. We start with whether memory helps at all, then look at what a memory carries and keeps, and end with whether the agent uses its memory. So does your agent get better with a memory?',
     show: {
         illustrative: false,
         alt: 'Most memory systems did not beat the memory-off baseline. Stored mistakes and stale facts degraded later work. Abstract insights transferred across coding tasks, low-level traces often transferred negatively, and selective memory beat full history at half the tokens.',
@@ -1980,27 +2076,46 @@ export const agentMemoryKeeps: Lesson = {
             ],
         },
     },
-    why: [
-        'Start with whether memory helps at all. Current memory systems rarely help a coding agent on repository tasks: 11 of 12 solver and memory-system pairs did not beat the memory-off baseline. Injected verified experience did raise resolution, by 1.1 to 4.5 points. That was five held-out solvers on 111 SWE-rebench targets in 2026. A second 2026 benchmark of 15 memory methods found long-context baselines competitive, and no memory form that worked in all settings.',
-        'Then there is what a memory carries. Agent memory carries errors forward: agents copy retrieved past executions, so stored mistakes and stale facts degrade later work. The evidence comes from controlled studies of experience following in 2025, from work on stale-memory detection and from work on self-graded memories. In stale-memory detection, the best 2026 frontier model reached 55.2 percent, and self-graded memories inflated the reward of incorrect episodes.',
-        'So what should a memory keep? What a memory keeps matters more than how much. Abstract insights transferred across coding tasks, while low-level traces often transferred negatively, and selective memory beat full history at half the tokens. That comes from six coding benchmarks with four memory forms and a small replication with 12 trials per condition, both in 2026.',
-        "A related result concerns one run rather than many. Dropping old tool observations from a coding agent's context matched LLM summarization of the history on solve rate, at about half the cost of the raw agent. That was SWE-agent on SWE-bench Verified with five model configurations in 2025, with first evidence on OpenHands. It is context management inside one run, not retrieval of repository context.",
-        'Last, there is whether the agent uses its memory at all. Left to choose, a coding agent seldom reads or revises its own memory: one agent made no memory operations in 114 turns with a seeded store, and another agent never revised its notes. The evidence is one coding task with a 2026 harness, whose model the abstract does not name, and seven ARC-AGI-3 runs with three backbones from two families, also in 2026. Facts held only in conversation vanished at the first compaction.',
-    ],
-    truthCheck: [
-        { statement: 'Most current memory systems beat a memory-off baseline on repository tasks.', verdict: 'False' },
-        { statement: 'Stored mistakes and stale facts in agent memory degrade later work.', verdict: 'True' },
-        { statement: 'Abstract insights transferred across coding tasks, and low-level traces did as well.', verdict: 'Partly' },
-        { statement: 'Dropping old tool observations matched LLM summarization of the history on solve rate.', verdict: 'True' },
-        { statement: 'Left to choose, a coding agent often reads and revises its own memory.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-69', label: 'Memory systems against a memory-off baseline' },
-        { claimId: 'agentic_coding-70', label: 'Errors carried forward in memory' },
-        { claimId: 'agentic_coding-71', label: 'Abstract insights against low-level traces' },
-        { claimId: 'agentic_coding-76', label: 'Dropped tool observations against summarization' },
-        { claimId: 'agentic_coding-72', label: 'Whether agents read their own memory' },
+    // E51. One page for each finding, from whether memory helps to what it carries and keeps to whether the agent uses it.
+    findings: [
+        {
+            heading: 'Memory against no memory',
+            text: 'Does memory help at all? Current memory systems rarely help a coding agent on repository tasks: 11 of 12 solver and memory-system pairs did not beat the memory-off baseline. Injected verified experience did raise resolution, by 1.1 to 4.5 points. That was five held-out solvers on 111 SWE-rebench targets in 2026. A second 2026 benchmark of 15 memory methods found long-context baselines competitive, and no memory form that worked in all settings.',
+            claimId: 'agentic_coding-69',
+            check: { statement: 'Most current memory systems beat a memory-off baseline on repository tasks.', verdict: 'False' },
+            badge: 'Memory systems against a memory-off baseline',
+            withMyth: true,
+        },
+        {
+            heading: 'Errors carried forward',
+            text: 'What does a memory carry into later work? Agent memory carries errors forward: agents copy retrieved past executions, so stored mistakes and stale facts degrade later work. The evidence comes from controlled studies of experience following in 2025, from work on stale-memory detection and from work on self-graded memories. In stale-memory detection, the best 2026 frontier model reached 55.2 percent, and self-graded memories inflated the reward of incorrect episodes.',
+            claimId: 'agentic_coding-70',
+            check: { statement: 'Stored mistakes and stale facts in agent memory degrade later work.', verdict: 'True' },
+            badge: 'Errors carried forward in memory',
+        },
+        {
+            heading: 'Insights against traces',
+            text: 'So what should a memory keep? What a memory keeps matters more than how much. Abstract insights transferred across coding tasks, while low-level traces often transferred negatively, and selective memory beat full history at half the tokens. That comes from six coding benchmarks with four memory forms and a small replication with 12 trials per condition, both in 2026.',
+            claimId: 'agentic_coding-71',
+            check: { statement: 'Abstract insights transferred across coding tasks, and low-level traces did as well.', verdict: 'Partly' },
+            badge: 'Abstract insights against low-level traces',
+        },
+        {
+            heading: 'The history inside one run',
+            text: "And inside a single run? A related result concerns one run rather than many. Dropping old tool observations from a coding agent's context matched LLM summarization of the history on solve rate, at about half the cost of the raw agent. That was SWE-agent on SWE-bench Verified with five model configurations in 2025, with first evidence on OpenHands. It is context management inside one run, not retrieval of repository context.",
+            claimId: 'agentic_coding-76',
+            check: { statement: 'Dropping old tool observations matched LLM summarization of the history on solve rate.', verdict: 'True' },
+            badge: 'Dropped tool observations against summarization',
+        },
+        {
+            heading: 'An agent that ignores its memory',
+            text: 'Does the agent use its memory at all? Left to choose, a coding agent seldom reads or revises its own memory: one agent made no memory operations in 114 turns with a seeded store, and another agent never revised its notes. The evidence is one coding task with a 2026 harness, whose model the abstract does not name, and seven ARC-AGI-3 runs with three backbones from two families, also in 2026. Facts held only in conversation vanished at the first compaction.',
+            claimId: 'agentic_coding-72',
+            check: { statement: 'Left to choose, a coding agent often reads and revises its own memory.', verdict: 'False' },
+            badge: 'Whether agents read their own memory',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2018,7 +2133,8 @@ export const agentMemoryKeeps: Lesson = {
             {
                 question: 'With a seeded memory store, how many turns did one agent go with no memory operation?',
                 min: 0, max: 200, low: 114, high: 114, unit: ' turns', claimId: 'agentic_coding-72',
-                reveal: '114 turns, and another agent never revised its notes.',
+                // E51. The finding page says that another agent never revised its notes.
+                reveal: '114 turns.',
             },
         ],
     },
@@ -2027,19 +2143,16 @@ export const agentMemoryKeeps: Lesson = {
         heading: 'The myth of the self-improving agent',
         text: 'The belief is that giving an agent persistent memory makes it improve with use. It is an appealing belief, because that is how we expect a person to learn on the job. The evidence contradicts it. Most memory systems did not beat no memory on repository tasks, stored errors propagated, and self-evolution eroded earlier capabilities across memory, skill and workflow channels. Those findings come from 2025 and 2026 models.',
     },
-    applyIntro: 'So what do we let an agent remember? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them names one best memory system, because the claims do not rank them.',
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So what do we let an agent remember? The findings describe what the research measured, and none of them names one best memory system, because the claims do not rank them. The step below is our own advice, and the page marks it as ungraded.',
     apply: [
-        { text: 'Compare a memory system against a memory-off baseline on your own repository tasks before you keep it.', claimId: 'agentic_coding-69', headline: 'Compare memory against a memory-off baseline' },
-        { text: 'Check stored memories for mistakes and stale facts, since agents copy retrieved past executions.', claimId: 'agentic_coding-70', headline: 'Check stored memories for mistakes' },
-        { text: 'Keep abstract insights in memory rather than low-level traces.', claimId: 'agentic_coding-71', headline: 'Keep insights, not low-level traces' },
-        { text: 'Try dropping old tool observations from the context of a run, since it matched LLM summarization at about half the cost of the raw agent.', claimId: 'agentic_coding-76', headline: 'Try dropping old tool observations' },
-        { text: 'Do not count on an agent to read or revise its memory on its own, and keep facts that matter outside the conversation.', claimId: 'agentic_coding-72', headline: 'Keep facts that matter outside the conversation' },
         { text: 'Treat agent memory as a store that you curate and check, not as a colleague who learns on the job.' },
     ],
     bossFight: {
         notCovered: 'This lesson does not cover how agents use skills.',
         seeLessonId: 'how-agents-use-skills',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 
 export const howAgentsUseSkills: Lesson = {
@@ -2049,46 +2162,78 @@ export const howAgentsUseSkills: Lesson = {
     claimIds: ['agentic_coding-101', 'agentic_coding-102', 'agentic_coding-103', 'agentic_coding-105', 'agentic_coding-106', 'agentic_coding-107', 'agentic_coding-104'],
     headings: {
         idea: 'The folder of good intentions',
-        show: 'Curated skills on one benchmark',
+        show: 'What the skill studies found',
         why: 'Finding, using and carrying a skill',
         evidence: 'What the studies measured',
         apply: 'Putting skills to work',
         close: 'Boss fight',
     },
-    idea: 'Have you ever written a skill for a coding agent and hoped that the agent would pick it up at the right moment? The studies behind this lesson ask what a skill does for an agent. The first answer is encouraging: curated agent skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger or exhaustive bundles. The rest of the answer is less tidy. The benefit is fragile when the agent must find a skill itself, agents often fail to use a skill that they hold, and skills also break tasks that an agent solved without them.',
+    idea: 'Have you ever written a skill for a coding agent and hoped that the agent would pick it up at the right moment? The studies behind this lesson ask what a skill does for an agent. We start with what curated skills did on one benchmark, then follow a skill as the agent finds it, uses it and carries it, and end with the shape and the source of a skill.',
     show: {
         illustrative: false,
-        alt: 'Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, over 87 tasks and 18 model-harness configurations in 2026.',
+        alt: 'A recap of six 2026 findings on skills. Curated skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills beat larger bundles. Gains fell toward the no-skill baseline when agents retrieved skills from a large collection. Agents often did not trigger a skill or follow its procedure. Skills broke tasks that the agent solved without them, even when never invoked. Progressive disclosure changed how the agent used a skill more than the outcome. Generic pooled skills gave the largest and most consistent gains, and personal skills gave small and inconsistent ones.',
         graphic: {
-            kind: 'bars',
-            claimId: 'agentic_coding-101',
-            unit: 'percent average pass rate',
-            bars: [{ label: 'Baseline', value: 33.9 }, { label: 'Curated skills', value: 50.5 }],
-            note: 'Average over 87 tasks and 18 model-harness configurations, 2026.',
+            kind: 'table',
+            columns: ['Skill', 'What the 2026 studies found'],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Curated skills on one benchmark', 'The average pass rate rose from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger or exhaustive bundles'],
+                ['Skills the agent must find itself', 'As agents retrieved skills from a large real-world collection, the gains fell toward the no-skill baseline'],
+                ['Skills that the agent holds', 'Agents often did not trigger a skill or did not follow its procedure'],
+                ['Skills carried in context', 'Skills broke tasks that the agent solved without them, even when never invoked'],
+                ['How a skill is organized', 'Progressive disclosure changed how the agent used the skill more than the outcome'],
+                ['Where a skill comes from', 'Generic skills pooled across developers gave the largest and most consistent gains, and personal skills small and inconsistent ones'],
+            ],
+            claimIds: ['agentic_coding-101', 'agentic_coding-102', 'agentic_coding-107', 'agentic_coding-103', 'agentic_coding-106', 'agentic_coding-105'],
         },
     },
-    why: [
-        'Start with the good news. Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, over 87 tasks and 18 model-harness configurations in 2026. The gain ran from 4.1 to 25.7 points by configuration, and focused skills with at most three modules beat larger or exhaustive bundles. A second 2026 study found that a curated community corpus added 7.5 points on the same benchmark.',
-        'So why not hand the agent every skill we can find? The benefit of skills is fragile when the agent must find them itself: as agents retrieve skills from a large real-world collection, the gains fall toward the no-skill baseline. That was 34,000 real-world skills across several models in 2026. A second 2026 study found that actual-use precision fell from 29.6 to 3.3 percent as the skill pool grew from 5 to 100, and query-specific refinement recovered much of the loss.',
-        'Holding a skill is not the same as using it. Agents often fail to use a skill that they hold: they do not trigger it, or they do not follow its procedure. Over 79 real skills and 177 sandboxed tasks, with eight LLMs under two harnesses in 2026, the strongest configuration scored 0.613 of 1. Rankings also shifted with the harness.',
-        'Then there is the cost of carrying a skill. Skills also break tasks that an agent solved without them, and the best skills win mainly by regressing less. A skill changes behavior just by being in context, even when it is never invoked, and seemingly relevant skills made agents omit required elements. The evidence is nearly 6,000 runs on two office benchmarks and 307 attributed skill-induced failures on SkillsBench and SWE-Skills-Bench, all in 2026.',
-        "Last, there is the shape and the source of a skill. How a skill is organized changes how the agent uses it more than the outcome: progressive disclosure raised the skill resources touched per run from 1.18 to 3.85, and passing trials by 4.1 percent. The gain depended on whether the exposed resources were actionable for the task. Skills distilled from one developer's own history gave small and inconsistent gains, while generic skills pooled across developers gave the largest and most consistent gains.",
-    ],
-    truthCheck: [
-        { statement: 'Curated agent skills raised the average pass rate on the benchmark.', verdict: 'True' },
-        { statement: 'Skills help just as much when the agent must find them in a large collection.', verdict: 'False' },
-        { statement: 'An agent that holds a skill uses it.', verdict: 'False' },
-        { statement: 'Skills can break tasks that an agent solved without them.', verdict: 'True' },
-        { statement: "Progressive disclosure raised passing trials, and one developer's own skills beat pooled ones.", verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-101', label: 'Curated skills on one benchmark' },
-        { claimId: 'agentic_coding-102', label: 'Skills the agent must find itself' },
-        { claimId: 'agentic_coding-107', label: 'Skills held but not used' },
-        { claimId: 'agentic_coding-103', label: 'Skills that break solved tasks' },
-        { claimId: 'agentic_coding-106', label: 'Progressive disclosure' },
-        { claimId: 'agentic_coding-105', label: 'Personal against pooled skills' },
+    // E51. One page for each finding, from curated skills to finding, using and carrying a skill, then its shape and its source.
+    findings: [
+        {
+            heading: 'Curated skills on one benchmark',
+            text: 'Do skills help at all? Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, over 87 tasks and 18 model-harness configurations in 2026. The gain ran from 4.1 to 25.7 points by configuration, and focused skills with at most three modules beat larger or exhaustive bundles. A second 2026 study found that a curated community corpus added 7.5 points on the same benchmark.',
+            claimId: 'agentic_coding-101',
+            check: { statement: 'Curated agent skills raised the average pass rate on the benchmark.', verdict: 'True' },
+            badge: 'Curated skills on one benchmark',
+        },
+        {
+            heading: 'Skills the agent must find itself',
+            text: 'So why not hand the agent every skill we can find? The benefit of skills is fragile when the agent must find them itself: as agents retrieve skills from a large real-world collection, the gains fall toward the no-skill baseline. That was 34,000 real-world skills across several models in 2026. A second 2026 study found that actual-use precision fell from 29.6 to 3.3 percent as the skill pool grew from 5 to 100, and query-specific refinement recovered much of the loss.',
+            claimId: 'agentic_coding-102',
+            check: { statement: 'Skills help just as much when the agent must find them in a large collection.', verdict: 'False' },
+            badge: 'Skills the agent must find itself',
+        },
+        {
+            heading: 'Skills held but not used',
+            text: 'Does an agent use a skill that it holds? Holding a skill is not the same as using it. Agents often fail to use a skill that they hold: they do not trigger it, or they do not follow its procedure. Over 79 real skills and 177 sandboxed tasks, with eight LLMs under two harnesses in 2026, the strongest configuration scored 0.613 of 1. Rankings also shifted with the harness.',
+            claimId: 'agentic_coding-107',
+            check: { statement: 'An agent that holds a skill uses it.', verdict: 'False' },
+            badge: 'Skills held but not used',
+        },
+        {
+            heading: 'The cost of carrying a skill',
+            text: 'What does it cost to carry a skill? Skills also break tasks that an agent solved without them, and the best skills win mainly by regressing less. A skill changes behavior just by being in context, even when it is never invoked, and seemingly relevant skills made agents omit required elements. The evidence is nearly 6,000 runs on two office benchmarks and 307 attributed skill-induced failures on SkillsBench and SWE-Skills-Bench, all in 2026.',
+            claimId: 'agentic_coding-103',
+            check: { statement: 'Skills can break tasks that an agent solved without them.', verdict: 'True' },
+            badge: 'Skills that break solved tasks',
+            withMyth: true,
+        },
+        {
+            heading: 'How a skill is organized',
+            text: 'Does the shape of a skill matter? How a skill is organized changes how the agent uses it more than the outcome: progressive disclosure raised the skill resources touched per run from 1.18 to 3.85, and passing trials by 4.1 percent. The gain depended on whether the exposed resources were actionable for the task.',
+            claimId: 'agentic_coding-106',
+            check: { statement: 'Progressive disclosure changed how the agent used a skill more than the outcome.', verdict: 'True' },
+            badge: 'Progressive disclosure',
+        },
+        {
+            heading: 'Where a skill comes from',
+            text: "Does the source of a skill matter? Skills distilled from one developer's own history gave small and inconsistent gains. Generic skills pooled across developers gave the largest and most consistent gains.",
+            claimId: 'agentic_coding-105',
+            check: { statement: "Skills distilled from one developer's own history beat skills pooled across developers.", verdict: 'False' },
+            badge: 'Personal against pooled skills',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2101,38 +2246,42 @@ export const howAgentsUseSkills: Lesson = {
             {
                 question: 'And by how much did it raise passing trials?',
                 min: 0, max: 30, low: 4.1, high: 4.1, unit: '%', claimId: 'agentic_coding-106',
-                reveal: 'By 4.1 percent, and the gain depended on whether the resources were actionable for the task.',
+                // E51. The finding page says that the gain depended on actionable resources.
+                reveal: 'By 4.1 percent.',
             },
             {
                 question: 'On a scale of 0 to 1, what did the strongest configuration score at using the skills it held?',
                 min: 0, max: 1, low: 0.613, high: 0.613, unit: '', claimId: 'agentic_coding-107',
-                reveal: '0.613 of 1, and the rankings shifted with the harness.',
+                // E51. The finding page says that the rankings shifted with the harness.
+                reveal: '0.613 of 1.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team plans to give its coding agent a folder of 100 skills next week. What do you ship?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'All 100 skills, and let the agent find the right one.', claimId: 'agentic_coding-102',
-                feedback: 'As agents retrieve skills from a large real-world collection, the gains fall toward the no-skill baseline.',
+                feedback: 'The finding "Skills the agent must find itself" rules this out.',
             },
             {
                 text: 'Large, exhaustive skill bundles that cover every case.', claimId: 'agentic_coding-101',
-                feedback: 'Focused skills with at most three modules beat larger or exhaustive bundles.',
+                feedback: 'The finding "Curated skills on one benchmark" rules this out.',
             },
             {
                 text: 'Any skill at all, since an unused skill does nothing.', claimId: 'agentic_coding-103',
-                feedback: 'A skill changes behavior just by being in context, even when it is never invoked.',
+                feedback: 'The finding "The cost of carrying a skill" rules this out.',
             },
             {
                 text: "Skills distilled from one developer's own history.", claimId: 'agentic_coding-105',
-                feedback: 'They gave small and inconsistent gains, while generic skills pooled across developers gave the largest and most consistent gains.',
+                feedback: 'The finding "Where a skill comes from" rules this out.',
             },
             {
                 text: 'Skills that the agent holds, with no check that it uses them.', claimId: 'agentic_coding-107',
-                feedback: 'Agents often fail to use a skill that they hold: they do not trigger it or do not follow its procedure.',
+                feedback: 'The finding "Skills held but not used" rules this out.',
             },
             {
                 text: 'A few skills at a time, each measured on your own tasks before you keep it.',
@@ -2145,20 +2294,11 @@ export const howAgentsUseSkills: Lesson = {
         heading: 'The myth of the harmless skill',
         text: 'The belief is that adding a skill to an agent can only help, because the agent ignores a skill that does not apply. It is a comfortable belief, since a skill looks like a page that sits unread until it is needed. The evidence contradicts it. In 2026 studies, a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added.',
     },
-    applyIntro: 'So how do we put skills to work? The six headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a gain on your own tasks, because the research measured benchmarks and replayed sessions.',
-    apply: [
-        { text: 'Write focused skills with at most three modules rather than larger or exhaustive bundles.', claimId: 'agentic_coding-101', headline: 'Write focused skills of three modules or fewer' },
-        { text: 'Do not count on an agent to find the right skill itself in a large collection, since the gains fell toward the no-skill baseline.', claimId: 'agentic_coding-102', headline: 'Do not count on the agent to find skills' },
-        { text: 'Check that the agent triggers a skill and follows its procedure, rather than assuming that a skill it holds gets used.', claimId: 'agentic_coding-107', headline: 'Check that the agent uses a skill' },
-        { text: 'Run a new skill on tasks that the agent already solves without it, since skills also break such tasks.', claimId: 'agentic_coding-103', headline: 'Run new skills on tasks already solved' },
-        { text: 'Try progressive disclosure for a skill whose resources are actionable for the task.', claimId: 'agentic_coding-106', headline: 'Try progressive disclosure for actionable resources' },
-        { text: "Prefer generic skills pooled across developers to skills distilled from one developer's own history.", claimId: 'agentic_coding-105', headline: 'Prefer generic pooled skills' },
-        { text: 'Add skills a few at a time, and measure each one on your own tasks before you keep it.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover rule files or agent memory, because other lessons cover those.',
         seeLessonId: 'what-a-rule-file-does',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const stepByStepOrAllAtOnce: Lesson = {
