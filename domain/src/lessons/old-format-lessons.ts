@@ -17,13 +17,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'what-agent-memory-keeps',
     'how-agents-use-skills',
 
-    // Delegation & Oversight
-    'step-by-step-or-all-at-once',
-    'later-turn-breaks',
-    'who-catches-the-misalignment',
-    'checking-a-plan-and-stepping-in',
-    'recovering-a-run-that-drifted',
-
     // Verification & Benchmarks
     'what-a-benchmark-score-hides',
     'auditing-an-agent-benchmark',

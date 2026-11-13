@@ -138,7 +138,8 @@ exports.laterTurnBreaks = {
         apply: 'Putting the safety net in place',
         close: 'Boss fight',
     },
-    idea: 'You ask a model to add a feature, and it does. Then you ask for one more change, and somewhere along the way the first feature quietly stops working. If that sounds familiar, the study behind this lesson suggests that you are not alone. A later turn of a coding conversation can break behavior that an earlier turn had correct. The good news is from the same study: rerunning the earlier tests on each new change, with a rollback on failure, was the only strategy that improved final-turn quality on every model.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'You ask a model to add a feature, and it does. Then you ask for one more change, and somewhere along the way the first feature quietly stops working. If that sounds familiar, the study behind this lesson suggests that you are not alone. A later turn of a coding conversation can break behavior that an earlier turn had correct. So how often does that happen, and what keeps the earlier work safe?',
     show: {
         illustrative: false,
         alt: 'A new requirement leads to a code change. The tests of the earlier turns run on that change. A pass keeps the change, and a failure rolls it back.',
@@ -160,20 +161,28 @@ exports.laterTurnBreaks = {
             highlight: 'tests',
         },
     },
-    why: [
-        'In the study behind this lesson, the requirements grew with each turn. Every new turn asked for something on top of what was already there. Cross-turn conflict was the main class of failure. The study names that class, and this lesson does not add a cause of its own.',
-        'This is where tests earn their keep. A test from an earlier turn records behavior that was correct at that turn. It does not care what the new requirement says, or how the model went about the change. It only checks that the old behavior still holds. If the test fails on the new change, the rollback removes that change.',
-        'The flow above shows the strategy in one picture. Read it from top to bottom, and follow the arrow that matches the test result. A new requirement comes in, the model changes the code, and the tests of the earlier turns run on that change. A pass keeps the change, and a failure rolls it back. The lesson does not show a retry step.',
-    ],
-    truthCheck: [
-        { statement: 'In the study, cross-turn conflict was the main class of failure.', verdict: 'True' },
-        { statement: 'A test from an earlier turn checks what the new requirement asks for.', verdict: 'False' },
-        { statement: 'The strategy reruns the earlier tests and retries the change when they fail.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-12', label: 'Earlier behavior lost over eight turns' },
-        { claimId: 'agentic_coding-13', label: 'Rerun earlier tests, roll back on failure' },
+    // E51. One page for each finding: first how a later turn breaks the earlier work, then the strategy that protects it.
+    findings: [
+        {
+            heading: 'How often the earlier work breaks',
+            text: 'How often does a later turn break the earlier work? Over eight turns of growing requirements, 43 to 73 percent of tasks lost behavior that an earlier turn had correct. In that study, every new turn asked for something on top of what was already there. Cross-turn conflict was the main class of failure. The study names that class, and this lesson does not add a cause of its own.',
+            claimId: 'agentic_coding-12',
+            check: { statement: 'In the study, cross-turn conflict was the main class of failure.', verdict: 'True' },
+            badge: 'Earlier behavior lost over eight turns',
+        },
+        {
+            heading: 'Rerunning the earlier tests',
+            text: 'So what keeps the earlier work safe? The same study found that rerunning the earlier turns\' tests on each new change, with a rollback on failure, was the only strategy that improved final-turn quality on every model. A test from an earlier turn records behavior that was correct at that turn. It does not care what the new requirement says, or how the model went about the change. If the test fails on the new change, the rollback removes that change.',
+            claimId: 'agentic_coding-13',
+            aside: {
+                heading: 'Reading the flow',
+                text: 'The flow at the end of this lesson shows the strategy in one picture. A pass keeps the change, and a failure rolls it back. The lesson does not show a retry step.',
+            },
+            check: { statement: 'The strategy reruns the earlier tests and retries the change when they fail.', verdict: 'Partly' },
+            badge: 'Rerun earlier tests, roll back on failure',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -202,16 +211,15 @@ exports.laterTurnBreaks = {
         culprit: 3,
         solution: 'A cross-turn conflict. The model and the data did not change, the test failed only after the new change, and cross-turn conflict was the main failure class in the study.',
     },
-    applyIntro: 'Most of this is a habit, not a new tool. The three headlines below are the strategy from the study, split into the parts that you actually do, and each opens to its full step. The box after them is our own conclusion from that strategy. Think of it as a cheap way to learn which requirements keep fighting each other.',
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So how do we put the safety net in place? Most of this is a habit, not a new tool: keep the tests from each earlier turn, rerun them on each new change, and roll back a change that fails them. The step below is our own conclusion from that strategy, and the page marks it as ungraded. Think of it as a cheap way to learn which requirements keep fighting each other.',
     apply: [
-        { text: 'Keep the tests from each earlier turn.', claimId: 'agentic_coding-13', headline: 'Keep the tests from each turn' },
-        { text: 'Rerun those tests on each new change.', claimId: 'agentic_coding-13', headline: 'Rerun them on each change' },
-        { text: 'Roll back a change that fails them.', claimId: 'agentic_coding-13', headline: 'Roll back a failing change' },
         { text: 'Log each rollback, and read which requirement caused it.' },
     ],
     bossFight: {
         notCovered: 'This lesson does not cover agents with tools, long-lived repositories, or which model to pick.',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'detective', 'show', 'apply', 'close', 'sources'],
 };
 exports.groupOfAgents = {
     id: 'group-of-agents',
@@ -2007,7 +2015,7 @@ exports.stepByStepOrAllAtOnce = {
         apply: 'Working with the agent',
         close: 'Boss fight',
     },
-    idea: 'Have you ever written one long prompt for a coding agent, gone for a coffee, and come back hoping for a finished feature? This lesson asks whether we get more from an agent by handing it the whole task or by working with it step by step. The studies favor staying in the loop. Developers who worked with an agent incrementally resolved more issues, and human plan injection and guidance improved long-horizon agents far more than self-correction did.',
+    idea: 'Have you ever written one long prompt for a coding agent, gone for a coffee, and come back hoping for a finished feature? This lesson asks whether we get more from an agent by handing it the whole task or by working with it step by step. The studies behind it ran from 19 developers on real issues in 2025 to replayed user sessions with frontier agents of 2026.',
     show: {
         illustrative: false,
         alt: "Incremental collaborators resolved more issues than one-shot delegation, human guidance beat self-correction on long-horizon tasks, and step-by-step participation in a spreadsheet agent's decisions surfaced errors that a final review would have missed. Coding agents completed tasks and reduced effort against a copilot, and stronger agents reached higher success with fewer corrective turns.",
@@ -2024,27 +2032,46 @@ exports.stepByStepOrAllAtOnce = {
             ],
         },
     },
-    why: [
-        'Start with the main result. Staying in the loop beats one-shot delegation: developers who worked with an agent incrementally resolved more issues. That was 19 developers on 33 real issues with an in-IDE agent, in 2025. On 20 long-horizon CLI tasks with 2026 agents, human plan injection and guidance improved the agents far more than self-correction did.',
-        "Work on a spreadsheet agent gives a closer view of the step-by-step way of work. Taking part in an agent's decisions step by step surfaced errors that a review of the finished output would have missed. That was a spreadsheet agent in 2026, with a within-subjects study of 16 users and a formative study of 8. It is not a coding agent, and the sample is small.",
-        'None of this says that an agent is weak on its own. In a controlled study, coding agents completed tasks that copilot users might not have and reduced effort. The same study found that users struggled to understand what the agent was doing. That was participants who regularly used copilots, with one leading agent and one copilot, in 2025.',
-        'Then there is the strength of the agent. In replayed real user sessions, stronger coding agents reached higher final success while they needed fewer corrective turns from the user. That was 109 repository tasks curated from 11,260 recorded sessions, with frontier agents of 2026. The user in that study was simulated, not a live developer.',
-        'Last, there is how common this work is. An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026, and agent-assisted commits are larger than human-only commits. That was measured from agent traces in commits and pull requests, over 128,018 projects. It is a lower bound, since untraced use is invisible.',
-    ],
-    truthCheck: [
-        { statement: 'Developers who worked with an agent incrementally resolved more issues than one-shot delegation did.', verdict: 'True' },
-        { statement: 'Step-by-step participation surfaced missed errors, in a study of a coding agent.', verdict: 'Partly' },
-        { statement: 'Users of a coding agent understood clearly what the agent was doing.', verdict: 'False' },
-        { statement: 'Stronger coding agents needed more corrective turns from the user.', verdict: 'False' },
-        { statement: 'An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-47', label: 'Incremental work against one-shot delegation' },
-        { claimId: 'agentic_coding-85', label: 'Step-by-step participation, a spreadsheet agent' },
-        { claimId: 'agentic_coding-49', label: 'Coding agents against copilots' },
-        { claimId: 'agentic_coding-109', label: 'Stronger agents in replayed sessions' },
-        { claimId: 'agentic_coding-51', label: 'Coding-agent adoption on GitHub' },
+    // E51. One page for each finding, from the reader's handoff to closer participation, then to the agent itself.
+    findings: [
+        {
+            heading: 'Handing off or staying in the loop',
+            text: 'So which way of work gets more done? Staying in the loop beats one-shot delegation: developers who worked with an agent incrementally resolved more issues. That was 19 developers on 33 real issues with an in-IDE agent, in 2025. On 20 long-horizon CLI tasks with 2026 agents, human plan injection and guidance improved the agents far more than self-correction did.',
+            claimId: 'agentic_coding-47',
+            check: { statement: 'Developers who worked with an agent incrementally resolved more issues than one-shot delegation did.', verdict: 'True' },
+            badge: 'Incremental work against one-shot delegation',
+            withMyth: true,
+        },
+        {
+            heading: 'Taking part in each decision',
+            text: "What does a closer look at each step catch? Taking part in an agent's decisions step by step surfaced errors that a review of the finished output would have missed. That was a spreadsheet agent in 2026, with a within-subjects study of 16 users and a formative study of 8. It is not a coding agent, and the sample is small.",
+            claimId: 'agentic_coding-85',
+            check: { statement: 'Step-by-step participation surfaced missed errors, in a study of a coding agent.', verdict: 'Partly' },
+            badge: 'Step-by-step participation, a spreadsheet agent',
+        },
+        {
+            heading: 'What the agent does on its own',
+            text: 'Is an agent weak on its own, then? None of this says so. In a controlled study, coding agents completed tasks that copilot users might not have and reduced effort. The same study found that users struggled to understand what the agent was doing. That was participants who regularly used copilots, with one leading agent and one copilot, in 2025.',
+            claimId: 'agentic_coding-49',
+            check: { statement: 'Users of a coding agent understood clearly what the agent was doing.', verdict: 'False' },
+            badge: 'Coding agents against copilots',
+        },
+        {
+            heading: 'A stronger agent',
+            text: 'And what does a stronger agent change? In replayed real user sessions, stronger coding agents reached higher final success while they needed fewer corrective turns from the user. That was 109 repository tasks curated from 11,260 recorded sessions, with frontier agents of 2026. The user in that study was simulated, not a live developer.',
+            claimId: 'agentic_coding-109',
+            check: { statement: 'Stronger coding agents needed more corrective turns from the user.', verdict: 'False' },
+            badge: 'Stronger agents in replayed sessions',
+        },
+        {
+            heading: 'How common this work is',
+            text: 'How common is coding-agent work already? An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026, and agent-assisted commits are larger than human-only commits. That was measured from agent traces in commits and pull requests, over 128,018 projects. It is a lower bound, since untraced use is invisible.',
+            claimId: 'agentic_coding-51',
+            check: { statement: 'An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026.', verdict: 'True' },
+            badge: 'Coding-agent adoption on GitHub',
+        },
     ],
     myth: {
         claimId: 'agentic_coding-50',
@@ -2054,22 +2081,24 @@ exports.stepByStepOrAllAtOnce = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'You have a real issue to fix with a coding agent this afternoon. How do you work?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Write one long prompt, hand off the whole task, and come back later.', claimId: 'agentic_coding-47',
-                feedback: 'Developers who worked with an agent incrementally resolved more issues.',
+                feedback: 'The finding "Handing off or staying in the loop" rules this out.',
             },
             {
                 text: 'Let the agent correct itself on the long task, with no guidance from you.', claimId: 'agentic_coding-47',
-                feedback: 'Human plan injection and guidance improved long-horizon agents far more than self-correction did.',
+                feedback: 'The finding "Handing off or staying in the loop" rules this out.',
             },
             {
                 text: 'Stay out of its decisions, and review only the finished output.', claimId: 'agentic_coding-85',
-                feedback: 'With a spreadsheet agent, taking part step by step surfaced errors that a review of the finished output would have missed.',
+                feedback: 'The finding "Taking part in each decision" rules this out.',
             },
             {
                 text: 'Merge the result without a close look, since the agent saved you effort.', claimId: 'agentic_coding-49',
-                feedback: 'Users struggled to understand what the agent was doing, even as it reduced their effort.',
+                feedback: 'The finding "What the agent does on its own" rules this out.',
             },
             {
                 text: 'Work step by step, and review a large agent commit in parts, as you would review a large human one.',
@@ -2077,19 +2106,12 @@ exports.stepByStepOrAllAtOnce = {
             },
         ],
     },
-    applyIntro: 'So how do we work with the agent? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says how often to check in, because no finding gives a rate.',
-    apply: [
-        { text: 'Work with an agent incrementally on a real issue rather than delegating the whole task in one shot.', claimId: 'agentic_coding-47', headline: 'Work with the agent incrementally' },
-        { text: "Take part in an agent's decisions step by step, since with a spreadsheet agent that surfaced errors that a review of the finished output would have missed.", claimId: 'agentic_coding-85', headline: 'Take part in its decisions step by step' },
-        { text: 'Expect to struggle to understand what a coding agent is doing, even as it reduces your effort.', claimId: 'agentic_coding-49', headline: 'Expect it to be hard to follow' },
-        { text: 'Expect a stronger coding agent to need fewer corrective turns from you while it reaches higher success.', claimId: 'agentic_coding-109', headline: 'Expect stronger agents to need fewer corrections' },
-        { text: 'Expect agent-assisted commits to be larger than human-only commits.', claimId: 'agentic_coding-51', headline: 'Expect larger agent-assisted commits' },
-        { text: 'Review a large agent commit in parts, as you would review a large human one.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to check a plan before a run or how to step in during one, because another lesson covers those.',
         seeLessonId: 'checking-a-plan-and-stepping-in',
     },
+    // E51. No guess game, so no predict page: the hook is the only question before the findings.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.whoCatchesMisalignment = {
     id: 'who-catches-the-misalignment',
@@ -2104,7 +2126,7 @@ exports.whoCatchesMisalignment = {
         apply: 'Owning the catch',
         close: 'Boss fight',
     },
-    idea: 'When a coding agent goes off course, who notices and puts it right? It is pleasant to picture an agent that spots its own drift, but the session data points somewhere else. Most visible misalignment between a developer and a coding agent is resolved by the developer: 91.49 percent of resolutions needed explicit user correction. In real coding-agent sessions, users push back on agent output in half of all turns. This lesson looks at that oversight work, and at how developers organize it.',
+    idea: 'When a coding agent goes off course, who notices and puts it right? It is pleasant to picture an agent that spots its own drift, but the session data points somewhere else. This lesson looks at that oversight work, and at how developers organize it.',
     show: {
         illustrative: false,
         alt: '91.49 percent of resolutions of misalignment needed explicit user correction. Users pushed back in half of all turns, and 59 percent of agent-produced code survived into user commits. Developers oversaw agents before, during and after a run, and experienced developers supervised them as a staged loop.',
@@ -2117,28 +2139,50 @@ exports.whoCatchesMisalignment = {
                 ['Interviews', '17 experienced developers, 2026', 'Oversight before, during and after a run'],
                 ['Workflow observations', '19 developers, applied to Reddit discussions, 2026', 'Supervision as a staged loop'],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-48', 'agentic_coding-97', 'agentic_coding-82', 'agentic_coding-111'],
         },
     },
-    why: [
-        'Start with who resolves the problem. Most visible misalignment between a developer and a coding agent is resolved by the developer: 91.49 percent of resolutions needed explicit user correction. That was 20,574 sessions from 1,639 repositories, across IDE and CLI agents, in 2026. The same study found that 90.50 percent of episodes cost effort and trust rather than irreversible damage.',
-        'How often does the developer step in? In real coding-agent sessions, users push back on agent output in half of all turns, and 59 percent of agent-produced code survives into user commits. That was almost 18,000 open-source sessions in SWE-chat, in 2026.',
-        'When do developers oversee the agent? Developers oversee coding agents before, during and after a run: interviews found a priori control, co-planning, real-time monitoring and post hoc review. The same interviews found that developers used passing tests as a guarantee of correctness. That was 17 experienced developers in 2026, in an interview study that describes what they do. It does not test whether passing tests meant correct code.',
-        'How do experienced developers carry the load? Experienced developers supervise coding agents as a staged loop. They manage its load with more effort in planning, supervision delegated to other agents and recurring guidance turned into reusable assets. That comes from observations and workflow diagrams from 19 developers, applied to public Reddit discussions, in 2026. Like the interviews, it describes what developers do, not what works best.',
-        'Put the four findings side by side, and notice what they do not say. All four describe or count what developers did with their agents. None of them compares close oversight with light oversight, so none of them tells us how much oversight is enough.',
-    ],
-    truthCheck: [
-        { statement: 'Most visible misalignment with a coding agent is resolved by the agent itself.', verdict: 'False' },
-        { statement: 'Users push back in half of all turns, and all agent-produced code survives into commits.', verdict: 'Partly' },
-        { statement: 'Developers oversee coding agents at one point only, the review after a run.', verdict: 'False' },
-        { statement: 'Experienced developers turn recurring guidance to an agent into reusable assets.', verdict: 'True' },
-        { statement: 'These studies show how much oversight of an agent is enough.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-48', label: 'Who resolves visible misalignment' },
-        { claimId: 'agentic_coding-97', label: 'Pushback in SWE-chat sessions' },
-        { claimId: 'agentic_coding-82', label: 'Oversight before, during and after' },
-        { claimId: 'agentic_coding-111', label: 'Supervision as a staged loop' },
+    // E51. One page for each finding: who resolves the problem, how often, when, and how experienced developers carry it.
+    findings: [
+        {
+            heading: 'Who resolves the problem',
+            text: 'Who resolves the problem when the agent goes off course? Most visible misalignment between a developer and a coding agent is resolved by the developer: 91.49 percent of resolutions needed explicit user correction. That was 20,574 sessions from 1,639 repositories, across IDE and CLI agents, in 2026.',
+            claimId: 'agentic_coding-48',
+            aside: {
+                heading: 'What the episodes cost',
+                text: 'The same study found that 90.50 percent of episodes cost effort and trust rather than irreversible damage.',
+            },
+            check: { statement: 'Most visible misalignment with a coding agent is resolved by the agent itself.', verdict: 'False' },
+            badge: 'Who resolves visible misalignment',
+        },
+        {
+            heading: 'How often the developer steps in',
+            text: 'How often does the developer step in? In real coding-agent sessions, users push back on agent output in half of all turns, and 59 percent of agent-produced code survives into user commits. That was almost 18,000 open-source sessions in SWE-chat, in 2026.',
+            claimId: 'agentic_coding-97',
+            check: { statement: 'Users push back in half of all turns, and all agent-produced code survives into commits.', verdict: 'Partly' },
+            badge: 'Pushback in SWE-chat sessions',
+        },
+        {
+            heading: 'When developers oversee the agent',
+            text: 'When do developers oversee the agent? Developers oversee coding agents before, during and after a run: interviews found a priori control, co-planning, real-time monitoring and post hoc review. The same interviews found that developers used passing tests as a guarantee of correctness. That was 17 experienced developers in 2026, in an interview study that describes what they do. It does not test whether passing tests meant correct code.',
+            claimId: 'agentic_coding-82',
+            check: { statement: 'Developers oversee coding agents at one point only, the review after a run.', verdict: 'False' },
+            badge: 'Oversight before, during and after',
+        },
+        {
+            heading: 'How experienced developers carry the load',
+            text: 'How do experienced developers carry the load? Experienced developers supervise coding agents as a staged loop. They manage its load with more effort in planning, supervision delegated to other agents and recurring guidance turned into reusable assets. That comes from observations and workflow diagrams from 19 developers, applied to public Reddit discussions, in 2026. Like the interviews, it describes what developers do, not what works best.',
+            claimId: 'agentic_coding-111',
+            aside: {
+                heading: 'What the four findings do not say',
+                text: 'Put the four findings side by side, and notice what they do not say. All four describe or count what developers did with their agents. None of them compares close oversight with light oversight, so none of them tells us how much oversight is enough.',
+            },
+            check: { statement: 'Experienced developers turn recurring guidance to an agent into reusable assets.', verdict: 'True' },
+            badge: 'Supervision as a staged loop',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2151,29 +2195,31 @@ exports.whoCatchesMisalignment = {
             {
                 question: 'In real coding-agent sessions, what share of agent-produced code survived into user commits?',
                 min: 0, max: 100, low: 59, high: 59, unit: '%', claimId: 'agentic_coding-97',
-                reveal: '59 percent, and users pushed back on agent output in half of all turns.',
+                reveal: '59 percent, over almost 18,000 sessions.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team adopts a coding agent next month. Who keeps it on course, and how?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'The agent, since it notices and fixes its own drift.', claimId: 'agentic_coding-48',
-                feedback: '91.49 percent of resolutions of visible misalignment needed explicit user correction.',
+                feedback: 'The finding "Who resolves the problem" rules this out.',
             },
             {
                 text: 'Nobody in particular, since agent code goes straight into commits.', claimId: 'agentic_coding-97',
-                feedback: 'Users pushed back in half of all turns, and 59 percent of agent-produced code survived into user commits.',
+                feedback: 'The finding "How often the developer steps in" rules this out.',
             },
             {
                 text: 'One review after each run, and nothing before or during it.', claimId: 'agentic_coding-82',
-                feedback: 'The developers interviewed oversaw agents before, during and after a run.',
+                feedback: 'The finding "When developers oversee the agent" rules this out.',
             },
             {
                 text: 'The same guidance, typed afresh each time it comes up.', claimId: 'agentic_coding-111',
-                feedback: 'Experienced developers turned recurring guidance into reusable assets.',
+                feedback: 'The finding "How experienced developers carry the load" rules this out.',
             },
             {
                 text: 'You, with a note of each correction that you give the agent, so that the repeated ones show.',
@@ -2181,18 +2227,11 @@ exports.whoCatchesMisalignment = {
             },
         ],
     },
-    applyIntro: 'So what do we do with the catch that lands on us? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them hands the catch back to the agent, because no finding shows an agent that resolves most misalignment itself.',
-    apply: [
-        { text: 'Expect to resolve most visible misalignment with a coding agent yourself, through explicit correction.', claimId: 'agentic_coding-48', headline: 'Expect to resolve misalignment yourself' },
-        { text: 'Expect to push back on agent output often, and do not assume that all agent-produced code reaches your commits.', claimId: 'agentic_coding-97', headline: 'Expect to push back often' },
-        { text: 'Check that your oversight covers the stages that developers described: before, during and after a run.', claimId: 'agentic_coding-82', headline: 'Oversee before, during and after, as developers did' },
-        { text: 'Turn recurring guidance to an agent into reusable assets, as experienced developers did.', claimId: 'agentic_coding-111', headline: 'Turn guidance into assets, as experienced developers did' },
-        { text: 'Keep a note of each correction that you give an agent, so that the repeated ones show.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to check a plan before a run or how to recover a run that drifted, because other lessons cover those.',
         seeLessonId: 'checking-a-plan-and-stepping-in',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.checkingPlanSteppingIn = {
     id: 'checking-a-plan-and-stepping-in',
@@ -2207,7 +2246,7 @@ exports.checkingPlanSteppingIn = {
         apply: 'Checking and stepping in',
         close: 'Boss fight',
     },
-    idea: "Have you ever read an agent's plan, nodded along, and clicked approve before the kettle boiled? This lesson asks what that approval does, and what happens when we try to step in once the run starts. The studies behind it look closely at that nod. Users of a plan-then-execute agent trusted plausible but flawed plans, and the agent did well only with a high-quality plan and the user involved in the execution. With a computer-use agent, the oversight strategy changed how many problematic actions users met but not their ability to intervene.",
+    idea: "Have you ever read an agent's plan, nodded along, and clicked approve before the kettle boiled? This lesson asks what that approval does, and what happens when we try to step in once the run starts. The studies behind it look closely at that nod.",
     show: {
         illustrative: false,
         alt: 'Users of a plan-then-execute agent trusted plausible but flawed plans. The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene. When one person supervised several AI agents that depend on one another, less severe errors were masked and workload rose.',
@@ -2219,27 +2258,44 @@ exports.checkingPlanSteppingIn = {
                 ['Computer-use agent', '48 participants, 192 live web sessions, 2026', 'The oversight strategy changed how many problematic actions users met, not their ability to intervene'],
                 ['Several dependent AI agents', '80 participants, a decision task, 2026', 'Less severe errors were masked, and workload rose'],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-79', 'agentic_coding-80', 'agentic_coding-86'],
         },
     },
-    why: [
-        "Start with the plan. Users of a plan-then-execute agent trusted plausible but flawed plans. The agent did well only with a high-quality plan and the user involved in the execution. That was 248 participants on six daily-assistant tasks of different risk, in 2025, with a model that the abstract does not name. The plan was the agent's own, not a specification that the user wrote.",
-        'So in that study, a good plan alone was not enough. What about stepping in once the run starts? The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene, because control returned too early or too late. That was 48 participants in 192 live web sessions, in 2026.',
-        'The same study found two more things. Users judged whether an action was correct, not whether it was safe. Upfront plan approval also reduced scrutiny at run time. It is one study, and our review notes that.',
-        'Then there is the case of one person and many agents. When one person supervises several AI agents that depend on one another, less severe errors are masked and workload rises. That was a mixed-methods study with 80 participants and AI teammates in a decision task, in 2026. Perceptions of the agents followed the limited sensitivity of users to error severity, not their understanding of the agents.',
-        'Notice where these studies were run. The plan study used daily-assistant tasks, the oversight study used live web sessions, and the third study used a decision task. None of the three watched a coding agent, so this lesson does not say that the same results hold for one.',
-    ],
-    truthCheck: [
-        { statement: 'Users of a plan-then-execute agent spotted plausible but flawed plans.', verdict: 'False' },
-        { statement: "A change of oversight strategy improved users' ability to intervene.", verdict: 'False' },
-        { statement: 'Users judged whether an action was correct, not whether it was safe.', verdict: 'True' },
-        { statement: 'Supervising several dependent AI agents masked less severe errors and lowered workload.', verdict: 'Partly' },
-        { statement: 'These three studies show that the results hold for coding agents.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-79', label: 'Trust in plausible but flawed plans' },
-        { claimId: 'agentic_coding-80', label: 'Oversight strategy for a computer-use agent' },
-        { claimId: 'agentic_coding-86', label: 'One person, several dependent agents' },
+    // E51. One page for each finding, in run order: the plan before the run, stepping in during it, then many agents at once.
+    findings: [
+        {
+            heading: 'The plan you approve',
+            text: "What does your approval of a plan do? Users of a plan-then-execute agent trusted plausible but flawed plans. The agent did well only with a high-quality plan and the user involved in the execution. That was 248 participants on six daily-assistant tasks of different risk, in 2025, with a model that the abstract does not name. The plan was the agent's own, not a specification that the user wrote.",
+            claimId: 'agentic_coding-79',
+            check: { statement: 'Users of a plan-then-execute agent spotted plausible but flawed plans.', verdict: 'False' },
+            badge: 'Trust in plausible but flawed plans',
+            withMyth: true,
+        },
+        {
+            heading: 'Stepping in during the run',
+            text: 'What about stepping in once the run starts? The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene, because control returned too early or too late. That was 48 participants in 192 live web sessions, in 2026.',
+            claimId: 'agentic_coding-80',
+            aside: {
+                heading: 'Two more results from the same study',
+                text: 'Users judged whether an action was correct, not whether it was safe. Upfront plan approval also reduced scrutiny at run time. It is one study, and our review notes that.',
+            },
+            check: { statement: "A change of oversight strategy improved users' ability to intervene.", verdict: 'False' },
+            badge: 'Oversight strategy for a computer-use agent',
+        },
+        {
+            heading: 'One person and many agents',
+            text: 'And what if one person watches many agents? When one person supervises several AI agents that depend on one another, less severe errors are masked and workload rises. That was a mixed-methods study with 80 participants and AI teammates in a decision task, in 2026. Perceptions of the agents followed the limited sensitivity of users to error severity, not their understanding of the agents.',
+            claimId: 'agentic_coding-86',
+            aside: {
+                heading: 'Where these studies were run',
+                text: 'The plan study used daily-assistant tasks, the oversight study used live web sessions, and the third study used a decision task. None of the three watched a coding agent, so this lesson does not say that the same results hold for one.',
+            },
+            check: { statement: 'Supervising several dependent AI agents masked less severe errors and lowered workload.', verdict: 'Partly' },
+            badge: 'One person, several dependent agents',
+        },
     ],
     detective: {
         heading: 'Detective case',
@@ -2260,18 +2316,20 @@ exports.checkingPlanSteppingIn = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'An agent proposes a plan for a risky change, and you are about to approve it. What do you ship?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Approve the plan, since it reads well, and leave the run alone.', claimId: 'agentic_coding-79',
-                feedback: 'Users trusted plausible but flawed plans, and the agent did well only with a high-quality plan and the user involved in the execution.',
+                feedback: 'The finding "The plan you approve" rules this out.',
             },
             {
                 text: 'A new oversight strategy, so that you can intervene better.', claimId: 'agentic_coding-80',
-                feedback: 'The oversight strategy changed how many problematic actions users met, not their ability to intervene.',
+                feedback: 'The finding "Stepping in during the run" rules this out.',
             },
             {
                 text: 'Several dependent agents at once, all supervised by you.', claimId: 'agentic_coding-86',
-                feedback: 'When one person supervised several dependent AI agents, less severe errors were masked and workload rose.',
+                feedback: 'The finding "One person and many agents" rules this out.',
             },
             {
                 text: 'Ask of each agent action whether it is safe, not only whether it is correct.',
@@ -2284,18 +2342,12 @@ exports.checkingPlanSteppingIn = {
         heading: 'The myth of the approved plan',
         text: "The belief is that approving an agent's plan before the run keeps the run safe. It is a tidy belief, because one approval feels like one decision made well. The evidence contradicts it. Plans left unlisted safeguards open, upfront approval reduced scrutiny at run time, and users trusted plausible but flawed plans, with 2025 and 2026 agents.",
     },
-    applyIntro: 'So how do we check a plan and step in? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says when to take back control, because no finding gives a right moment.',
-    apply: [
-        { text: 'Do not take a plausible plan for a sound one, since users trusted plausible but flawed plans.', claimId: 'agentic_coding-79', headline: 'Do not take a plausible plan for sound' },
-        { text: 'Stay involved in the execution after you approve a plan, since the agent did well only with a high-quality plan and the user involved in the execution.', claimId: 'agentic_coding-79', headline: 'Stay involved after you approve' },
-        { text: 'Expect a change of oversight strategy to change how many problematic actions you meet, not your ability to intervene.', claimId: 'agentic_coding-80', headline: 'Expect a strategy to change exposure, not intervention' },
-        { text: 'Expect less severe errors to be masked and your workload to rise when you supervise several agents that depend on one another.', claimId: 'agentic_coding-86', headline: 'Expect masked errors with several dependent agents' },
-        { text: 'Ask of each agent action whether it is safe, not only whether it is correct.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to recover a run that drifted, because another lesson covers that.',
         seeLessonId: 'recovering-a-run-that-drifted',
     },
+    // E51. No guess game, so no predict page: the hook is the only question before the findings.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.recoveringDriftedRun = {
     id: 'recovering-a-run-that-drifted',
@@ -2304,45 +2356,62 @@ exports.recoveringDriftedRun = {
     claimIds: ['agentic_coding-57', 'agentic_coding-68', 'agentic_coding-95'],
     headings: {
         idea: 'The run that wandered off',
-        show: 'Chat history against checkpoints',
+        show: 'Drift, restart and undo',
         why: 'Drift, restart and undo',
         evidence: 'What the studies measured',
         apply: 'Getting a run back',
         close: 'Boss fight',
     },
-    idea: 'Have you ever watched an agent take one odd step, then another, and wondered how to get back to where it all went wrong? This lesson asks how a run drifts and what it takes to recover it. The studies behind it give three answers. Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path. Recovery needs a checkpoint of the environment, not only of the conversation, and staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.',
+    idea: 'Have you ever watched an agent take one odd step, then another, and wondered how to get back to where it all went wrong? This lesson asks how a run drifts and what it takes to recover it. The studies behind it give three answers.',
     show: {
         illustrative: false,
-        alt: 'Recovery of an agent run from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints.',
+        alt: 'Agent failures on solvable tasks grew as the run drifted, and a monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points. Recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints. Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.',
         graphic: {
-            kind: 'bars',
-            claimId: 'agentic_coding-57',
-            unit: 'percent of cases correct',
-            bars: [{ label: 'Chat history', value: 8 }, { label: 'Env checkpoints', value: 100 }],
-            note: '2026-generation agents on shell and code-repair workloads.',
+            kind: 'table',
+            columns: ['Study', 'Setting', 'Finding'],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Drift on solvable tasks', '22 frontier models on 108 tool-use tasks, 2026', 'Failures grew as the run drifted, and a monitor that restarted drifting runs raised their success by 8.8 points'],
+                ['Chat history against environment checkpoints', 'Shell and code-repair workloads, 2026', 'Recovery was correct in 8 percent of cases from chat history alone, against 100 percent with environment checkpoints'],
+                ['Staged changes and snapshots', 'YoloFS, an author-built system, 2026', 'Agents corrected their own mistakes on 8 of 11 tasks with hidden side effects'],
+            ],
+            claimIds: ['agentic_coding-68', 'agentic_coding-57', 'agentic_coding-95'],
         },
     },
-    why: [
-        'Start with how a run goes wrong. Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path. Each off-path call raised the chance of the next by 22.7 points. That was 22 frontier models of 2026 on 108 tool-use tasks, with three runs each.',
-        'So what helps a run that has started to drift? A monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points. The finding does not say how that monitor spotted the drift, so this lesson does not say either.',
-        "Could a person do the monitor's job by eye? Where a human would intervene is itself unreliable: three trained annotators on SWE-bench Verified traces agreed only slightly above chance, in 2026. That does not say that people cannot help a run. It says that trained annotators did not agree on where a human would intervene.",
-        'Then there is the recovery itself. Recovering an agent run needs a checkpoint of the environment, not only of the conversation: recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints. That was 2026-generation agents on shell and code-repair workloads, with models not named in the abstracts. Over 75 percent of turns changed no recovery-relevant state. A second 2026 study found that aligned context and environment checkpoints raised task success across several models and harnesses.',
-        'The last finding is about the files themselves. Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects. They also needed fewer user interactions than the baseline at equal success on 112 routine tasks. That was YoloFS, an author-built system from 2026, built after a study of 290 public reports of filesystem misuse across 13 agent frameworks.',
-        'Put the three findings together, and notice what they leave out. None of them compares a restart with a rollback, and none says how far back a checkpoint must go. So this lesson does not rank the ways to recover a run.',
-    ],
-    truthCheck: [
-        { statement: 'Agent failures on solvable tasks grow gradually as the run drifts from the solution path.', verdict: 'True' },
-        { statement: 'A monitor that restarted drifting runs at mid-trajectory lowered their success.', verdict: 'False' },
-        { statement: 'Trained annotators agreed well on where a human would intervene in a run.', verdict: 'False' },
-        { statement: 'Recovery from chat history alone worked about as well as environment checkpoints.', verdict: 'False' },
-        { statement: 'Staged changes and snapshots let agents correct mistakes on 8 of 11 tasks, but needed more user interactions.', verdict: 'Partly' },
-        { statement: 'These findings rank a restart against a rollback.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-68', label: 'Drift on solvable tasks' },
-        { claimId: 'agentic_coding-57', label: 'Chat history against environment checkpoints' },
-        { claimId: 'agentic_coding-95', label: 'Staged changes and snapshots, YoloFS' },
+    // E51. One page for each finding: how a run drifts, how to get it back, then the files themselves.
+    findings: [
+        {
+            heading: 'How a run drifts',
+            text: 'How does a run go wrong? Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path, and each off-path call raised the chance of the next by 22.7 points. That was 22 frontier models of 2026 on 108 tool-use tasks, with three runs each. A monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points. The finding does not say how that monitor spotted the drift, so this lesson does not say either.',
+            claimId: 'agentic_coding-68',
+            aside: {
+                heading: 'Where a person would step in',
+                text: "Could a person do the monitor's job by eye? Where a human would intervene is itself unreliable: three trained annotators on SWE-bench Verified traces agreed only slightly above chance, in 2026. That does not say that people cannot help a run. It says that trained annotators did not agree on where a human would intervene.",
+            },
+            check: { statement: 'Agent failures on solvable tasks grow gradually as the run drifts from the solution path.', verdict: 'True' },
+            badge: 'Drift on solvable tasks',
+        },
+        {
+            heading: 'Chat history or checkpoints',
+            text: 'So what does it take to get a drifted run back? Recovering an agent run needs a checkpoint of the environment, not only of the conversation: recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints. That was 2026-generation agents on shell and code-repair workloads, with models not named in the abstracts. A second 2026 study found that aligned context and environment checkpoints raised task success across several models and harnesses.',
+            claimId: 'agentic_coding-57',
+            aside: { heading: 'Most turns change nothing', text: 'Over 75 percent of turns changed no recovery-relevant state.' },
+            check: { statement: 'Recovery from chat history alone worked about as well as environment checkpoints.', verdict: 'False' },
+            badge: 'Chat history against environment checkpoints',
+        },
+        {
+            heading: 'Staged changes and snapshots',
+            text: 'What about the files themselves? Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects. They also needed fewer user interactions than the baseline at equal success on 112 routine tasks. That was YoloFS, an author-built system from 2026, built after a study of 290 public reports of filesystem misuse across 13 agent frameworks.',
+            claimId: 'agentic_coding-95',
+            aside: {
+                heading: 'What the findings leave out',
+                text: 'Put the three findings together, and notice what they leave out. None of them compares a restart with a rollback, and none says how far back a checkpoint must go. So this lesson does not rank the ways to recover a run.',
+            },
+            check: { statement: 'Staged changes and snapshots let agents correct mistakes on 8 of 11 tasks, but needed more user interactions.', verdict: 'Partly' },
+            badge: 'Staged changes and snapshots, YoloFS',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2362,18 +2431,20 @@ exports.recoveringDriftedRun = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent ran for an hour, drifted, and changed files along the way. How do you set up the next run?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Save the chat history, and recover from it if the run drifts.', claimId: 'agentic_coding-57',
-                feedback: 'Recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints.',
+                feedback: 'The finding "Chat history or checkpoints" rules this out.',
             },
             {
                 text: 'Let a drifting run go on, since it may find its way back.', claimId: 'agentic_coding-68',
-                feedback: 'Failures grew gradually as the run drifted, and a monitor that restarted drifting runs raised their success by 8.8 points.',
+                feedback: 'The finding "How a run drifts" rules this out.',
             },
             {
                 text: 'Let the agent write straight to the files, with no snapshots.', claimId: 'agentic_coding-95',
-                feedback: 'Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.',
+                feedback: 'The finding "Staged changes and snapshots" rules this out.',
             },
             {
                 text: 'Note which files and services the agent can change, so that you know what a checkpoint must cover.',
@@ -2381,18 +2452,11 @@ exports.recoveringDriftedRun = {
             },
         ],
     },
-    applyIntro: 'So how do we get a run back? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them names a point at which to step in, because the annotators did not agree on one.',
-    apply: [
-        { text: 'Take checkpoints of the environment, not only of the conversation, when you plan to recover an agent run.', claimId: 'agentic_coding-57', headline: 'Checkpoint the environment, not only the chat' },
-        { text: 'Watch for a run that drifts from the solution path, since failures on tasks the agent can solve grow gradually with that drift.', claimId: 'agentic_coding-68', headline: 'Watch for drift from the solution path' },
-        { text: 'Try a monitor that restarts drifting runs at mid-trajectory, since one raised their success by 8.8 points.', claimId: 'agentic_coding-68', headline: 'Try a monitor that restarts drifting runs' },
-        { text: 'Give an agent staged file changes and state snapshots, which let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.', claimId: 'agentic_coding-95', headline: 'Give the agent staged changes and snapshots' },
-        { text: 'Before a long run, note which files and services the agent can change, so that you know what a checkpoint must cover.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to check a plan before a run, because another lesson covers that.',
         seeLessonId: 'checking-a-plan-and-stepping-in',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.parallelAgentsOneRepo = {
     id: 'parallel-agents-in-one-repository',
