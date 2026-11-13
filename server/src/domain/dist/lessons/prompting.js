@@ -3653,61 +3653,73 @@ exports.feedbackTopicsStaleRequirements = {
             ],
         },
     },
-    why: [
-        'Start with a correction. Say you tell the model that an answer is wrong, and it changes the answer. Numerous 2024 models were tested on question answering, translation and email writing. As a conversation grew, a model gradually forgot the user\'s corrective feedback and rolled back to its own earlier answer. Prompts that recall and repeat the feedback helped.',
-        'What if you change your mind? In 2026, eight models were tested on dialogues that carried superseded or withdrawn requirements. Mean task score fell from 0.476 to 0.384. Tracking the active requirements explicitly closed only part of that gap, and even the true final state did not recover single-turn performance.',
-        'Does a model\'s own past output pull at it too? In eight agentic environments in 2026, a model in a long multi-turn run copied its own earlier responses as if they were few-shot examples. The copying grew with the context length. It was measured through attention to earlier responses. The finding names no model, so this lesson gives the year.',
-        'Then a change of topic. Five leading 2026 models were tested on topic switches. After a switch, the earlier topic kept leaking into the next answer, mostly in style, and most strongly in the first 100 to 200 tokens of that answer. A prompt-level "reset" instruction was unreliable, and often made it worse.',
-        'Is it all bad news? Over a 200-turn chaotic conversation in 2025, a GPT-4 variant and DeepSeek kept key facts and instructions better than expected. They still often skipped parts of multi-part instructions. The finding draws its line between retrieval of a stated fact and compliance with a detailed instruction.',
-    ],
-    truthCheck: [
-        { statement: 'As a conversation grew, models kept the user\'s corrective feedback in force.', verdict: 'False' },
-        { statement: 'Tracking the active requirements explicitly closes the gap that stale requirements open.', verdict: 'Partly' },
-        { statement: 'In a long run, a model copied its own earlier responses like few-shot examples.', verdict: 'True' },
-        { statement: 'A prompt-level "reset" instruction reliably stops an old topic leaking into the next answer.', verdict: 'False' },
-        { statement: 'Over 200 turns, two models kept key facts better than expected.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-159', label: 'Feedback across numerous 2024 models' },
-        { claimId: 'prompting-101', label: 'Stale requirements, eight 2026 models' },
-        { claimId: 'prompting-106', label: 'Self-copying in eight agentic environments' },
-        { claimId: 'prompting-163', label: 'Topic switches, five 2026 models' },
-        { claimId: 'prompting-162', label: 'A 200-turn test, 2025' },
+    // E51. One page for each finding, from your own correction to what held up over 200 turns.
+    findings: [
+        {
+            heading: 'A correction',
+            text: 'What happens to a correction? Say you tell the model that an answer is wrong, and it changes the answer. Numerous 2024 models were tested on question answering, translation and email writing. As a conversation grew, a model gradually forgot the user\'s corrective feedback and rolled back to its own earlier answer. Prompts that recall and repeat the feedback helped.',
+            claimId: 'prompting-159',
+            check: { statement: 'As a conversation grew, models kept the user\'s corrective feedback in force.', verdict: 'False' },
+            badge: 'Feedback across numerous 2024 models',
+        },
+        {
+            heading: 'A requirement you withdrew',
+            text: 'What if you change your mind? In 2026, eight models were tested on dialogues that carried superseded or withdrawn requirements. Mean task score fell from 0.476 to 0.384. Tracking the active requirements explicitly closed only part of that gap, and even the true final state did not recover single-turn performance.',
+            claimId: 'prompting-101',
+            check: { statement: 'Tracking the active requirements explicitly closes the gap that stale requirements open.', verdict: 'Partly' },
+            badge: 'Stale requirements, eight 2026 models',
+        },
+        {
+            heading: 'The model\'s own earlier answers',
+            text: 'Does a model\'s own past output pull at it too? In eight agentic environments in 2026, a model in a long multi-turn run copied its own earlier responses as if they were few-shot examples. The copying grew with the context length. It was measured through attention to earlier responses. The finding names no model, so this lesson gives the year.',
+            claimId: 'prompting-106',
+            check: { statement: 'In a long run, a model copied its own earlier responses like few-shot examples.', verdict: 'True' },
+            badge: 'Self-copying in eight agentic environments',
+        },
+        {
+            heading: 'A change of topic',
+            text: 'What happens after a change of topic? Five leading 2026 models were tested on topic switches. After a switch, the earlier topic kept leaking into the next answer, mostly in style, and most strongly in the first 100 to 200 tokens of that answer. A prompt-level "reset" instruction was unreliable, and often made it worse.',
+            claimId: 'prompting-163',
+            check: { statement: 'A prompt-level "reset" instruction reliably stops an old topic leaking into the next answer.', verdict: 'False' },
+            badge: 'Topic switches, five 2026 models',
+        },
+        {
+            heading: 'What held up',
+            text: 'Is it all bad news? Over a 200-turn chaotic conversation in 2025, a GPT-4 variant and DeepSeek kept key facts and instructions better than expected. They still often skipped parts of multi-part instructions. The finding draws its line between retrieval of a stated fact and compliance with a detailed instruction.',
+            claimId: 'prompting-162',
+            check: { statement: 'Over 200 turns, two models kept key facts better than expected.', verdict: 'True' },
+            badge: 'A 200-turn test, 2025',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'Forty turns into a chat about a pricing page, you told the model to drop the discount banner, then moved on to the FAQ. The FAQ draft mentions the banner. What do you do?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Type "Forget everything above and reset."',
                 claimId: 'prompting-163',
-                feedback: 'A prompt-level "reset" instruction was unreliable and often made the leak worse.',
+                feedback: 'The finding "A change of topic" rules this out.',
             },
             {
                 text: 'Keep a list of the active requirements in the chat, and expect it to fix the problem fully.',
                 claimId: 'prompting-101',
-                feedback: 'Tracking the active requirements explicitly closed only part of the gap.',
+                feedback: 'The finding "A requirement you withdrew" rules this out.',
             },
             {
                 text: 'Correct it once and trust that the correction holds.',
                 claimId: 'prompting-159',
-                feedback: 'As a conversation grew, models gradually forgot corrective feedback and rolled back to their earlier answer.',
+                feedback: 'The finding "A correction" rules this out.',
             },
             { text: 'Start a new conversation with the current requirements written out.', feedback: 'A new conversation holds only what you write into it.' },
         ],
     },
-    applyIntro: 'So how do you steer a long conversation? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Recall and repeat your corrective feedback as a conversation grows, as such prompts helped numerous 2024 models that rolled back to their earlier answers.', claimId: 'prompting-159', headline: 'Recall and repeat your corrective feedback' },
-        { text: 'Track the active requirements explicitly when you supersede or withdraw one, and expect that to close only part of the gap, as on eight models in 2026.', claimId: 'prompting-101', headline: 'Track active requirements, and expect a partial fix' },
-        { text: 'Expect a model in a long multi-turn run to copy its own earlier responses as if they were few-shot examples, more so as the context grows, as in eight agentic environments in 2026.', claimId: 'prompting-106', headline: 'Expect a model to copy its own answers' },
-        { text: 'Expect an earlier topic to leak into the next answer after a topic switch, as on five leading 2026 models.', claimId: 'prompting-163', headline: 'Expect an old topic to leak' },
-        { text: 'Expect a prompt-level "reset" instruction to be unreliable and often to make that leak worse, as on those five models.', claimId: 'prompting-163', headline: 'Expect a reset instruction to be unreliable' },
-        { text: 'Expect a model to keep key facts over a long conversation and still often skip parts of a multi-part instruction, as a GPT-4 variant and DeepSeek did over 200 turns in 2025.', claimId: 'prompting-162', headline: 'Expect facts to hold and instruction parts to slip' },
-        { text: 'Start a new conversation when you change the topic or drop a requirement.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover how agents drift over long runs.', seeLessonId: 'agent-drift-over-long-runs' },
+    // E51. No guess game, so no predict page: the hook is the only question before the findings.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.agentDriftLongRuns = {
     id: 'agent-drift-over-long-runs',
