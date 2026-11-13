@@ -76,6 +76,9 @@ exports.lessonGroups = {
         ]),
         evaluationGroup(repeatability, [
             'same-input-different-result',
+            'what-a-pass-rate-counts',
+            'how-to-rank-close-models',
+            'the-model-changes-under-its-name',
         ]),
         evaluationGroup(contamination, []),
         evaluationGroup(benchmarkValidity, [
