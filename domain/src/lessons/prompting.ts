@@ -1812,16 +1812,17 @@ export const howManyExamples: Lesson = {
             kind: 'lineup',
             prompt: 'Sort each finding. Did more examples give a gain, or no gain or no clear trend?',
             bins: ['Gained', 'No gain or no clear trend'],
+            // QUIZ-733. The recap after the findings, with its cards in the finding order.
             cards: [
+                {
+                    label: 'A full set of correct examples, against one, on chain-of-thought tasks',
+                    bin: 1,
+                    result: 'One correct example can beat the full set, and more correct examples can lower accuracy. 2023 models.',
+                },
                 {
                     label: 'Hundreds or thousands of examples, on Gemini-class frontier models',
                     bin: 0,
                     result: 'Beat a few, with significant gains across tasks, and approached fine-tuning. 2024.',
-                },
-                {
-                    label: 'More examples, on translation and reasoning',
-                    bin: 1,
-                    result: 'No clear trend, while classification and summarization gained. 12 long-context models, 2024.',
                 },
                 {
                     label: 'Thousands of examples, on tasks with many labels',
@@ -1829,44 +1830,66 @@ export const howManyExamples: Lesson = {
                     result: 'Performance kept rising, and order mattered less. Several long-context models, 2024.',
                 },
                 {
-                    label: 'A full set of correct examples, against one, on chain-of-thought tasks',
-                    bin: 1,
-                    result: 'One correct example can beat the full set, and more correct examples can lower accuracy. 2023 models.',
-                },
-                {
                     label: 'Up to about 2,000 examples, on Llama 3.2-Vision',
                     bin: 1,
                     result: 'It did not benefit, while GPT-4o and Gemini 1.5 Pro kept improving. 14 multimodal datasets, 2024.',
                 },
+                {
+                    label: 'More examples, on translation and reasoning',
+                    bin: 1,
+                    result: 'No clear trend, while classification and summarization gained. 12 long-context models, 2024.',
+                },
             ],
         },
     },
-    why: [
-        'Start at the small end. In a 2025 Monte Carlo study on open models that varied the number, the order and the choice of examples together, rules of thumb for how many examples to use did not generalize. Whether one example beat none depended on which example it was. On chain-of-thought tasks, a study on 2023 models, published in two versions, found that one correct example can beat a full set of examples. In that study, adding more correct examples can lower accuracy.',
-        'Now the large end. With long context windows, hundreds or thousands of examples beat a few on Gemini-class frontier models in 2024. Many-shot prompting gave significant gains across tasks, overrode pretraining biases and approached fine-tuning. The cost rose linearly with the examples, and frontier models benefited to different degrees.',
-        'What changes at that scale? On several long-context models in 2024, with thousands of examples, performance kept rising on tasks with many labels. The order of the examples mattered less, and grouping examples with the same label hurt. In that work, retrieval of examples won at short lengths and lost its edge as the examples grew. The lesson on choosing few-shot examples covers the choice and the order of a few.',
-        'Does every model and every task gain? In 2024, on 14 multimodal datasets, GPT-4o and Gemini 1.5 Pro kept improving with up to about 2,000 examples, while Llama 3.2-Vision, an open multimodal model, did not benefit. That result covers multimodal datasets only. On 12 long-context models in 2024, whether more examples helped depended on the task. Classification and summarization gained, while translation and reasoning showed no clear trend.',
-    ],
-    truthCheck: [
-        { statement: 'A rule of thumb for the number of examples holds across tasks.', verdict: 'False' },
-        {
-            statement: 'With a long context, hundreds or thousands of examples can beat a few.',
-            verdict: 'True',
-        },
-        {
-            statement: 'With thousands of examples, order matters less and grouping examples by label helps.',
-            verdict: 'Partly',
-        },
-        { statement: 'Every model and every task gains from more examples.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-96', label: 'Rules of thumb for example counts' },
-        { claimId: 'prompting-141', label: 'One correct example against a set' },
-        { claimId: 'prompting-97', label: 'Many-shot prompting on Gemini-class models' },
-        { claimId: 'prompting-144', label: 'Thousands of examples in long context' },
-        { claimId: 'prompting-145', label: 'Up to 2,000 multimodal examples' },
-        { claimId: 'prompting-157', label: 'The task decides whether more helps' },
+    // QUIZ-733. One page for each finding, from the small end of the count to the large end, then to the models
+    // and tasks that do not gain. The lesson has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'A rule of thumb for the count',
+            text: 'Is there a right number of examples? In a 2025 Monte Carlo study on open models that varied the number, the order and the choice of examples together, rules of thumb for how many examples to use did not generalize. Whether one example beat none depended on which example it was.',
+            claimId: 'prompting-96',
+            check: { statement: 'A rule of thumb for the number of examples holds across tasks.', verdict: 'False' },
+            badge: 'Rules of thumb for example counts',
+        },
+        {
+            heading: 'One example against a full set',
+            text: 'Can one example beat a full set? On chain-of-thought tasks, a study on 2023 models, published in two versions, found that one correct example can beat a full set of examples. In that study, adding more correct examples can lower accuracy.',
+            claimId: 'prompting-141',
+            check: { statement: 'One correct example can beat a full set of examples.', verdict: 'True' },
+            badge: 'One correct example against a set',
+            withMyth: true,
+        },
+        {
+            heading: 'Hundreds or thousands of examples',
+            text: 'What about the large end? With long context windows, hundreds or thousands of examples beat a few on Gemini-class frontier models in 2024. Many-shot prompting gave significant gains across tasks, overrode pretraining biases and approached fine-tuning. The cost rose linearly with the examples, and frontier models benefited to different degrees.',
+            claimId: 'prompting-97',
+            check: { statement: 'With a long context, hundreds or thousands of examples can beat a few.', verdict: 'True' },
+            badge: 'Many-shot prompting on Gemini-class models',
+        },
+        {
+            heading: 'What changes at that scale',
+            text: 'What changes at that scale? On several long-context models in 2024, with thousands of examples, performance kept rising on tasks with many labels. The order of the examples mattered less, and grouping examples with the same label hurt. In that work, retrieval of examples won at short lengths and lost its edge as the examples grew. The lesson on choosing few-shot examples covers the choice and the order of a few.',
+            claimId: 'prompting-144',
+            check: { statement: 'With thousands of examples, order matters less and grouping examples by label helps.', verdict: 'Partly' },
+            badge: 'Thousands of examples in long context',
+        },
+        {
+            heading: 'Does every model gain?',
+            text: 'Does every model gain? In 2024, on 14 multimodal datasets, GPT-4o and Gemini 1.5 Pro kept improving with up to about 2,000 examples, while Llama 3.2-Vision, an open multimodal model, did not benefit. That result covers multimodal datasets only.',
+            claimId: 'prompting-145',
+            check: { statement: 'Every multimodal model tested kept improving with up to about 2,000 examples.', verdict: 'False' },
+            badge: 'Up to 2,000 multimodal examples',
+        },
+        {
+            heading: 'Does every task gain?',
+            text: 'Does every task gain? On 12 long-context models in 2024, whether more examples helped depended on the task. Classification and summarization gained, while translation and reasoning showed no clear trend.',
+            claimId: 'prompting-157',
+            check: { statement: 'Every task gains from more examples.', verdict: 'False' },
+            badge: 'The task decides whether more helps',
+        },
     ],
     myth: {
         claimId: 'prompting-125',
@@ -1876,21 +1899,23 @@ export const howManyExamples: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your prompt has three examples. A teammate says that ten is the right number for every task. What do you do?',
+        // QUIZ-733. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Use ten. The rule of thumb holds.',
                 claimId: 'prompting-96',
-                feedback: 'Rules of thumb for the number of examples did not generalize in a 2025 study on open models.',
+                feedback: 'The finding "A rule of thumb for the count" rules this out.',
             },
             {
                 text: 'Use as many as fit, since more examples help every task.',
                 claimId: 'prompting-157',
-                feedback: 'Classification and summarization gained, while translation and reasoning showed no clear trend.',
+                feedback: 'The finding "Does every task gain?" rules this out.',
             },
             {
                 text: 'Add more correct examples. Correct ones cannot hurt.',
                 claimId: 'prompting-141',
-                feedback: 'One correct example can beat a full set, and adding more correct examples can lower accuracy.',
+                feedback: 'The finding "One example against a full set" rules this out.',
             },
             {
                 text: 'Measure your own task at a few counts, such as one, a handful and many.',
@@ -1898,44 +1923,13 @@ export const howManyExamples: Lesson = {
             },
         ],
     },
-    applyIntro: 'So how many examples do you use? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect a rule of thumb for the number of examples not to generalize, as whether one example beat none depended on which example in a 2025 study on open models.',
-            claimId: 'prompting-96',
-            headline: 'Do not trust a rule of thumb for the count',
-        },
-        {
-            text: 'Expect that one correct example can beat a full set of examples, and that more correct examples can lower accuracy, as on chain-of-thought tasks with 2023 models.',
-            claimId: 'prompting-141',
-            headline: 'Know that one example can beat a full set',
-        },
-        {
-            text: 'With a long context window, expect hundreds or thousands of examples to beat a few at a cost that rises linearly, as on Gemini-class frontier models in 2024.',
-            claimId: 'prompting-97',
-            headline: 'Expect many-shot gains, at a linear cost',
-        },
-        {
-            text: 'With thousands of examples, expect order to matter less and grouping same-label examples to hurt, as on several long-context models in 2024.',
-            claimId: 'prompting-144',
-            headline: 'Expect order to matter less at thousands',
-        },
-        {
-            text: 'Expect models to differ in whether they keep improving with more examples, as GPT-4o and Gemini 1.5 Pro did up to about 2,000 examples in 2024 and Llama 3.2-Vision did not.',
-            claimId: 'prompting-145',
-            headline: 'Expect models to differ as examples grow',
-        },
-        {
-            text: 'Expect the task to decide whether more examples help, as classification and summarization gained and translation and reasoning showed no clear trend on 12 long-context models in 2024.',
-            claimId: 'prompting-157',
-            headline: 'Expect the task to decide',
-        },
-        { text: 'Measure your own task at a few counts, such as one, a handful and many, before you settle on one.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how many rules a prompt holds.',
         seeLessonId: 'how-many-rules-a-prompt-holds',
     },
+    // QUIZ-733. No guess game and no detective, so the findings follow the idea, and the myth sits on the finding
+    // that its boundary names.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const howManyRulesPromptHolds: Lesson = {
