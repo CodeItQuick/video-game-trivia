@@ -14,7 +14,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'tool-returns-and-server-claims',
     'agent-loop-cost',
     // Context Files & Memory
-    'what-a-rule-file-does',
     'rules-fade-inside-a-session',
     'what-agent-memory-keeps',
     'how-agents-use-skills',

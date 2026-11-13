@@ -1613,7 +1613,8 @@ exports.whatRuleFileDoes = {
         apply: 'What goes in the file',
         close: 'Boss fight',
     },
-    idea: 'Have you ever spent an afternoon on a rule file for a coding agent, choosing each rule with care, and then wondered whether the agent noticed? The studies behind this lesson ask what a rule file does for a coding agent. The first answer is a humbling one for that afternoon. The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones. A second study looked at what developers write in their context files, and found that the files rarely set non-functional guardrails.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: "Have you ever spent an afternoon on a rule file for a coding agent, choosing each rule with care, and then wondered whether the agent noticed? The studies behind this lesson ask what a rule file does for a coding agent. One study measured an agent with rules in its context, and a second study looked at what developers write in their context files. So does the care in each rule reach the agent?",
     show: {
         illustrative: false,
         alt: 'Randomly chosen rules improved agent task performance as much as expert-curated ones. Individually beneficial rules were negative constraints, and individually harmful rules were positive directives. Claude Code with Claude Opus 4.6, 2026.',
@@ -1628,23 +1629,36 @@ exports.whatRuleFileDoes = {
             ],
         },
     },
-    why: [
-        'Start with the surprise. The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones. That was Claude Code with Claude Opus 4.6, over 5,000 runs on a discriminative subset of SWE-bench Verified, in 2026. The study reads the result as context priming, not as instruction following. That reading matters when we judge our own files.',
-        'The same study also looked at single rules, over 25,532 scraped rules. Individually beneficial rules were negative constraints, such as "do not refactor unrelated code". Individually harmful rules were positive directives, such as "follow code style". When the rules ran together, the harmful ones did not visibly accumulate damage. That is a pattern in which rules helped or hurt alone, not a promise that every rule of one kind will do the same.',
-        "Then there is what developers write. Developers' agent context files rarely set non-functional guardrails. In 2,303 context files from 1,925 repositories, in 2025, security appeared in 14.8 percent and performance in 14.5 percent, against 75.9 percent for test procedures. The study is descriptive, so it says nothing about how a model behaves with those files. It tells us what is in the files, not what the files do.",
-        'Put the two studies side by side, and keep them apart. One measured an agent with rules in its context, and the other counted the topics in files that developers wrote. Neither one tells us whether a file with more guardrails makes an agent safer, so this lesson leaves that question open.',
-    ],
-    truthCheck: [
-        { statement: 'Expert-curated rules improved agent task performance more than randomly chosen ones.', verdict: 'False' },
-        { statement: 'Rules that helped alone were negative constraints, so every negative constraint will help.', verdict: 'Partly' },
-        { statement: "Developers' context files rarely set security or performance guardrails.", verdict: 'True' },
-        { statement: 'Neither study shows whether a file with more guardrails makes an agent safer.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-17', label: 'Random rules against expert-curated rules' },
-        { claimId: 'agentic_coding-18', label: 'Negative constraints against positive directives' },
-        { claimId: 'agentic_coding-20', label: 'Topics in 2,303 context files' },
+    // E51. One page for each finding, from the content of the file to single rules to what developers write.
+    findings: [
+        {
+            heading: 'Random rules against curated ones',
+            text: 'Does the care in each rule pay off? The content of a rule file matters less than its presence: randomly chosen rules improved agent task performance as much as expert-curated ones. That was Claude Code with Claude Opus 4.6, over 5,000 runs on a discriminative subset of SWE-bench Verified, in 2026. The study reads the result as context priming, not as instruction following. That reading matters when we judge our own files.',
+            claimId: 'agentic_coding-17',
+            check: { statement: 'Expert-curated rules improved agent task performance more than randomly chosen ones.', verdict: 'False' },
+            badge: 'Random rules against expert-curated rules',
+            withMyth: true,
+        },
+        {
+            heading: 'Single rules that helped or hurt',
+            text: 'What did the same study find when it looked at single rules, over 25,532 scraped rules? Individually beneficial rules were negative constraints, such as "do not refactor unrelated code". Individually harmful rules were positive directives, such as "follow code style". When the rules ran together, the harmful ones did not visibly accumulate damage. That is a pattern in which rules helped or hurt alone, not a promise that every rule of one kind will do the same.',
+            claimId: 'agentic_coding-18',
+            check: { statement: 'Rules that helped alone were negative constraints, so every negative constraint will help.', verdict: 'Partly' },
+            badge: 'Negative constraints against positive directives',
+        },
+        {
+            heading: 'What developers write',
+            text: "What do developers put in their own files? Developers' agent context files rarely set non-functional guardrails. In 2,303 context files from 1,925 repositories, in 2025, security appeared in 14.8 percent and performance in 14.5 percent, against 75.9 percent for test procedures. The study is descriptive, so it says nothing about how a model behaves with those files. It tells us what is in the files, not what the files do.",
+            claimId: 'agentic_coding-20',
+            aside: {
+                heading: 'Keep the two studies apart',
+                text: 'Put the two studies side by side, and keep them apart. One measured an agent with rules in its context, and the other counted the topics in files that developers wrote. Neither one tells us whether a file with more guardrails makes an agent safer, so this lesson leaves that question open.',
+            },
+            check: { statement: "Developers' context files rarely set security or performance guardrails.", verdict: 'True' },
+            badge: 'Topics in 2,303 context files',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1662,7 +1676,8 @@ exports.whatRuleFileDoes = {
             {
                 question: 'And what share mentioned performance?',
                 min: 0, max: 100, low: 14.5, high: 14.5, unit: '%', claimId: 'agentic_coding-20',
-                reveal: '14.5 percent. The count says what developers write, not how an agent behaves.',
+                // E51. The finding page says that the count describes the files, not how an agent behaves.
+                reveal: '14.5 percent.',
             },
         ],
     },
@@ -1671,17 +1686,16 @@ exports.whatRuleFileDoes = {
         heading: 'The myth of the repository overview',
         text: 'The belief is that a repository overview in a context file is what helps an agent succeed. It is an easy belief to hold, because an overview is what we would hand a new colleague on the first day. The evidence contradicts it. In 2026 studies of Claude Code and Codex, repository overviews were not helpful, although model providers recommend them. A failure triage found that agents fail on implementation skill rather than on missing repository knowledge.',
     },
-    applyIntro: 'So what goes in the file? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. Each step is one sentence, in the spirit of the file that it is about.',
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So what goes in the file? The findings describe what the research measured, and none of them measured your own tasks. The step below is our own advice, and the page marks it as ungraded.',
     apply: [
-        { text: 'Put a rule file in place before you spend long on its content, since randomly chosen rules helped as much as expert-curated ones.', claimId: 'agentic_coding-17', headline: 'Put a rule file in place first' },
-        { text: 'Prefer negative constraints, such as "do not refactor unrelated code", to positive directives, such as "follow code style".', claimId: 'agentic_coding-18', headline: 'Prefer negative constraints' },
-        { text: "Expect a developer's context file to set test procedures far more often than security or performance guardrails.", claimId: 'agentic_coding-20', headline: 'Expect files to skip security and performance' },
         { text: 'Measure a rule file on your own tasks before you trust it.' },
     ],
     bossFight: {
         notCovered: 'This lesson does not cover how compliance with a rule changes inside a session.',
         seeLessonId: 'rules-fade-inside-a-session',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 exports.rulesFadeInSession = {
     id: 'rules-fade-inside-a-session',
