@@ -268,15 +268,21 @@ rules:
   rules it out ("The finding "Is there a best format?" rules this out.") and
   does not restate the figure.
 
-Two cases have no worked example yet. Decided on 2026-11-13, before any run:
+Two cases need their own rule. Decided on 2026-11-13, and run in QUIZ-731 and QUIZ-735:
 
 - A lesson with no `shipIt` (10 of 61) gets one only if each finding rules out
   one choice. If not, the idea page ends on the reader's question, and the
-  lesson has no hook page.
+  lesson has no hook page. Keep `apply` with only the ungraded takeaway step,
+  and an `applyIntro`, and put `apply` after `show`. With no `shipIt` and no
+  takeaway step, the build prints `<id>: game lesson has no takeaway step`.
+  `reading-a-models-reasoning` is the worked example (QUIZ-735). Its findings
+  split across two scenarios, a trace shown to users and a monitor, and two
+  findings rule out the same choice, so it got no ship-it.
 - A lesson with no `gapGuesser` and no `game` (17 of 61) has no predict page.
   Do not add a guesser in the conversion, even for a claim that gives a number:
   a new game is new content, not a reorder. The hook is then the only question
   before the findings. QUIZ-731 ran this on two lessons (log entry 333).
+  `asking-a-modern-model-to-reason` is a worked example (QUIZ-735).
 
 Log the first run of each case in the decision log, and change these rules if
 the run contradicts them.

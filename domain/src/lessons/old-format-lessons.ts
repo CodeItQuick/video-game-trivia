@@ -58,15 +58,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'emotion-tips-and-threats',
     'pressure-and-authority',
 
-    // Chain of Thought & Faithfulness
-    'when-chain-of-thought-helps',
-    'asking-a-modern-model-to-reason',
-    'what-inside-a-chain-matters',
-    'sampling-many-chains',
-    'is-the-stated-reason-the-real-reason',
-    'can-training-make-reasoning-faithful',
-    'reading-a-models-reasoning',
-
     // Multi-Turn & Long Runs
     'lost-across-turns',
     'instructions-fade-over-turns',
