@@ -28312,6 +28312,24 @@ need it.
 - No `.vue` file has a `dark:` class
 - Each changed text color measures 4.5:1 or more on its background
 
+**Built on 2026-11-13, in wave 3. Waits for `interface-review`.** Branch
+`claude/w3-palette-sweep-fe4ee1`, `6055eb11` to `5159f8e5`. `check:tokens`
+reports 0 hex colors and 87 palette classes. All 87 are in the unread
+`buttonColor` field of the `.ts` quiz definitions, which QUIZ-724 deletes. No
+`.vue` file holds a palette class, a hex value or a `dark:` class. No new token
+was needed. The rank tiers map to `--color-incorrect`, `--color-rose-text` and
+`--color-amber`. The `isDark` props go, because nobody passed them. Ratios, on
+`--color-surface` unless named:
+
+- Rank names: incorrect 6.26:1, rose text 5.33:1, amber 5.52:1
+- Review labels on 10% answer tints: correct 5.52:1, amber 4.82:1, incorrect
+  5.40:1. The tints drop from 20%, where `text-sage` measured 4.14:1
+- Navbar, modals, cards and forms: text secondary 5.59:1, text primary 15.83:1,
+  sage text 6.77:1, error text 6.47:1
+- Profile cards on `--color-bg`: text secondary 5.08:1, text primary 14.40:1.
+  White on sage 4.79:1, on sage hover 6.77:1
+- Leadership chips: amber on `bg-amber/10`, 4.82:1
+
 ---
 
 ### QUIZ-721 · Stop new hard-coded design values with a ratchet check
