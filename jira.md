@@ -27164,8 +27164,9 @@ completed one, and "Lessons" before that.
 ---
 
 ### QUIZ-663 · Lead a completed lesson to the first lesson not yet completed
-**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** `23839111`. `nextLessonOf` takes the completed ids, passes over them, and goes back to the earliest lesson not completed. `/api/lessons/:id` reads them for the token or `player_id`, and reads anonymously on a bad token. The last lesson of an area now leads back to the first unread lesson, so two QUIZ-657 tests changed to that rule. A browser check led `what-drives-agent-result` past the completed `why-agents-fail`. Domain 674/674, server 359/359.
+**Type:** Feature | **Priority:** P3 | **Status:** ⏭️ Skipped
+**Skipped 2026-11-13.** The user ruled this ticket not valid and chose QUIZ-676: the last lesson ends the branch. `8f34905f` reverted the behavior on the wave 2 branch. Reopen if players report that a completed lesson leads them into lessons they already finished.
+**Was shipped:** `23839111`. `nextLessonOf` takes the completed ids, passes over them, and goes back to the earliest lesson not completed. `/api/lessons/:id` reads them for the token or `player_id`, and reads anonymously on a bad token. The last lesson of an area now leads back to the first unread lesson, so two QUIZ-657 tests changed to that rule. A browser check led `what-drives-agent-result` past the completed `why-agents-fail`. Domain 674/674, server 359/359.
 **Discovered by:** the user, on 2026-11-12. QUIZ-657 leads each lesson to the
 next one in the reading order. A player who returns after a break and opens a
 lesson they finished long ago is then led into lessons they also finished.
@@ -27467,7 +27468,7 @@ step (`LessonList.vue:97`), and the progress write sends only `completed`
 - That step says that the branch is finished, and its filled button goes back
   to the track
 
-**Wave 2 note, 2026-11-12:** Stopped. The server picks `nextLesson` with `nextLessonOf` in `domain/src/lessons/lesson-view.ts`, and the Lesson copy session owns `domain/src/lessons/` in wave 2. Also, QUIZ-663 makes the last lesson lead to the first lesson not completed on purpose. Decision for the user: does the last lesson end the branch, or lead to an unread lesson earlier in the order? Move this ticket to wave 3.
+**Wave 2 note, 2026-11-13:** The user ruled QUIZ-663 not valid. `8f34905f` makes `nextLessonOf` return null for the last lesson and stops the server reading completions for it. `f4033088` shows "You finished the last lesson in this branch." and makes "Go to the track" the filled button. A browser check at 375 px showed both on step 10 of `what-makes-someone-good-at-prompting`. `domain/src/lessons/lesson-view.ts` is in the Lesson copy session's files, so check it at the merge. Waits for `interface-review` of its diff (`.claude/rules/interface-review.md`).
 
 ---
 
@@ -28929,7 +28930,7 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-660 | Show a lesson that was opened but not finished as Started                                                                     | E46 Lesson Progress                          | P3 | Yes       |
 | QUIZ-661 | Move a guest's lesson progress onto the account at sign-in                                                                    | E46 Lesson Progress                          | P2 | Yes       |
 | QUIZ-662 | Show how many lessons a branch has completed on its track card                                                                | E46 Lesson Progress                          | P3 | Yes       |
-| QUIZ-663 | Lead a completed lesson to the first lesson not yet completed                                                                 | E46 Lesson Progress                          | P3 | Yes       |
+| QUIZ-663 | Lead a completed lesson to the first lesson not yet completed                                                                 | E46 Lesson Progress                          | P3 | Skipped   |
 | QUIZ-664 | Keep a card the same when its neighbour opens topics                                                                          | E47 Track Page Polish                        | P2 | Yes        |
 | QUIZ-665 | Keep the navigation on one line on a phone                                                                                    | E47 Track Page Polish                        | P2 | Yes        |
 | QUIZ-666 | Say what the track score counts                                                                                               | E47 Track Page Polish                        | P3 | Yes        |
