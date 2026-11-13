@@ -271,9 +271,11 @@ onUnmounted(() => {
           :href="`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`"
           class="lesson-next-lesson"
         >Next lesson: {{ lesson.nextLesson.title }} →</AppButton>
-        <a :href="backHref" class="text-sage underline lesson-back">
+        <!-- QUIZ-676. The last lesson ends the branch, so the way back is the filled button. -->
+        <p v-if="!lesson.nextLesson" class="lesson-branch-finished">You finished the last lesson in this branch.</p>
+        <component :is="lesson.nextLesson ? 'a' : AppButton" :href="backHref" class="lesson-back" :class="{ 'text-sage underline': lesson.nextLesson }">
           {{ lesson.trackId ? 'Go to the track' : 'Go to the start' }}
-        </a>
+        </component>
       </div>
 
       <section class="lesson-sources mb-4">

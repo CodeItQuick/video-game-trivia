@@ -291,13 +291,25 @@ describe('LessonPage', () => {
     expect(wrapper.findAll('.lesson-next-lesson')).toHaveLength(0);
   });
 
-  it('shows no next-lesson link on the last lesson of an area', async () => {
+  // QUIZ-676. The last lesson ends the branch, and the filled button goes back to the track.
+  it('says the branch is finished on the last lesson of an area', async () => {
     mockFetchJson({ ...LESSON, game: GAME, nextLesson: null });
 
     const wrapper = await mountLesson(8);
 
     expect(wrapper.findAll('.lesson-next-lesson')).toHaveLength(0);
+    expect(wrapper.find('.lesson-branch-finished').text()).toBe('You finished the last lesson in this branch.');
+    expect(wrapper.find('.lesson-back').classes()).toContain('app-button--primary');
     expect(wrapper.find('.lesson-back').text()).toBe('Go to the track');
+  });
+
+  it('keeps the way back a text link while a next lesson follows', async () => {
+    mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
+
+    const wrapper = await mountLesson(8);
+
+    expect(wrapper.findAll('.lesson-branch-finished')).toHaveLength(0);
+    expect(wrapper.find('.lesson-back').classes()).toEqual(['lesson-back', 'text-sage', 'underline']);
   });
 
   // QUIZ-658. Eight steps with a game: the last is Sources.
