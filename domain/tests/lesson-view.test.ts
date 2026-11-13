@@ -62,7 +62,7 @@ describe('lessonSummaries', () => {
                 title: 'How an agent chooses a tool',
                 questionCount: 1,
                 opening: 'Have you ever opened a kitchen drawer to grab one spatula and found seven of them?',
-                minutes: 3,
+                minutes: 2,
                 group: 'Agent Loops & Tools',
             }]);
         expect(lessonSummaries([toolSelection], 'prompting', citationsByStem)).toEqual([]);
