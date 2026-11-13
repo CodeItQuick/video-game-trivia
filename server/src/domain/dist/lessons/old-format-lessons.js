@@ -19,7 +19,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'what-agent-memory-keeps',
     'how-agents-use-skills',
     // Delegation & Oversight
-    'checking-a-plan-and-stepping-in',
     'recovering-a-run-that-drifted',
     // Verification & Benchmarks
     'what-a-benchmark-score-hides',
