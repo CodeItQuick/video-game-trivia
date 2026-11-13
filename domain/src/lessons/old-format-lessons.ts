@@ -51,7 +51,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'prompts-for-code',
 
     // Personas & Tone
-    'when-a-persona-hurts',
     'persona-wording-and-simulated-people',
     'politeness-and-tone',
     'emotion-tips-and-threats',

@@ -47,7 +47,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'specific-is-not-the-same-as-long',
     'prompts-for-code',
     // Personas & Tone
-    'when-a-persona-hurts',
     'persona-wording-and-simulated-people',
     'politeness-and-tone',
     'emotion-tips-and-threats',
