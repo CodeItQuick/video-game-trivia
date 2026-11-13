@@ -61,18 +61,26 @@ export const toolSelection: Lesson = {
             ],
         },
     },
-    why: [
-        'Think about what a tool list looks like after a few months of wiring things up. We add a search tool for one project, a grep tool for another, and a symbol finder because somebody asked nicely. Each one made sense on the day that we added it. To the model, though, they are seven names and seven descriptions that all promise roughly the same thing. In the example above, the agent has to choose among seven redundant tools, and redundant tools add ambiguity.',
-        'Now picture the same task with five tools in view. There is one search tool, and the choice is easy. The model is the same in both pictures, and only the list changed. That is the mechanism this lesson covers: the set of tools that an agent can see shapes how well it picks one.',
-    ],
-    truthCheck: [
-        { statement: 'Seven tools with near-identical descriptions are easy for a model to tell apart.', verdict: 'False' },
-        { statement: 'The set of tools that an agent can see shapes how well it picks one.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-26', label: 'Visible tools against selection accuracy' },
-        { claimId: 'llm_apis-01', label: 'Every MCP tool against a shortlist' },
+    // QUIZ-738. One page for each finding: the reader's own long list, then the same task with a short one. The
+    // toggle stays before the guess, because the idea and the first finding point to it and it draws no claim figure.
+    findings: [
+        {
+            heading: 'Seven tools for one job',
+            text: 'What does a tool list look like after a few months of wiring things up? We add a search tool for one project, a grep tool for another, and a symbol finder because somebody asked nicely. Each one made sense on the day that we added it. To the model, though, they are seven names and seven descriptions that all promise roughly the same thing. In the example above, the agent has to choose among seven redundant tools, and redundant tools add ambiguity.',
+            claimId: 'agentic_coding-26',
+            check: { statement: 'Seven tools with near-identical descriptions are easy for a model to tell apart.', verdict: 'False' },
+            badge: 'Visible tools against selection accuracy',
+            withMyth: true,
+        },
+        {
+            heading: 'Five tools in view',
+            text: 'What changes with five tools in view? There is one search tool, and the choice is easy. The model is the same in both pictures, and only the list changed. That is the mechanism this lesson covers: the set of tools that an agent can see shapes how well it picks one.',
+            claimId: 'llm_apis-01',
+            check: { statement: 'The set of tools that an agent can see shapes how well it picks one.', verdict: 'True' },
+            badge: 'Every MCP tool against a shortlist',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -102,14 +110,16 @@ export const toolSelection: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent has 80 tools connected, and it often picks the wrong one. What do you ship?',
+        // QUIZ-738. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Connect more tools, so that the right one is always there.', claimId: 'agentic_coding-26',
-                feedback: 'Tool selection degrades as the set of visible tools grows, and filtering to a small relevant set restores accuracy.',
+                feedback: 'The finding "Seven tools for one job" rules this out.',
             },
             {
                 text: 'Keep all 80 tools in view, and switch to a long-context model.', claimId: 'llm_apis-01',
-                feedback: 'Tool-calling accuracy fell by 7 to 85 percent in long-context models as more tools were offered at once.',
+                feedback: 'The finding "Five tools in view" rules this out.',
             },
             {
                 text: 'Log wrong tool calls, and compare the rate before and after each change to the list.',
@@ -117,13 +127,9 @@ export const toolSelection: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we actually change on Monday morning? The two headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new model, only a shorter list.',
-    apply: [
-        { text: 'Filter the tools that the agent can see to a small, relevant set.', claimId: 'agentic_coding-26', headline: 'Filter to a small, relevant set' },
-        { text: 'Show the agent a retrieved shortlist of tools, not every tool.', claimId: 'llm_apis-01', headline: 'Show a retrieved shortlist' },
-        { text: 'Log wrong tool calls, and compare the rate before and after each change.' },
-    ],
-    close: 'An agent picks a tool from the list in front of it, and a longer list makes that pick harder. Filtering to a small, relevant set restores accuracy. On Claude Sonnet 4.6, a short adaptive list also beat a fixed list of five, so the length of the list matters as well as its content. This lesson does not cover how to write a good tool description, or which retrieval method builds the best shortlist. Those questions sit outside the claims behind this lesson, so we leave them out rather than guess.',
+    // QUIZ-738. The bank gives fewer than three boss questions, so the lesson keeps its close.
+    order: ['idea', 'show', 'gapGuesser', 'findings', 'shipIt', 'close', 'sources'],
+    close:'An agent picks a tool from the list in front of it, and a longer list makes that pick harder. Filtering to a small, relevant set restores accuracy. On Claude Sonnet 4.6, a short adaptive list also beat a fixed list of five, so the length of the list matters as well as its content. This lesson does not cover how to write a good tool description, or which retrieval method builds the best shortlist. Those questions sit outside the claims behind this lesson, so we leave them out rather than guess.',
 };
 
 export const laterTurnBreaks: Lesson = {
@@ -248,23 +254,36 @@ export const groupOfAgents: Lesson = {
                 ['A self-organizing team, told who the expert is', 'Falls short of its best member, by up to 41.1 percent', 'The best member of the team'],
                 ['The facts for a decision split across agents', '30.1 percent accuracy', '80.7 percent accuracy for one agent given all the facts'],
             ],
+            // QUIZ-743. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-21', 'agentic_coding-22', 'agentic_coding-23'],
         },
     },
-    why: [
-        'The broadest finding is also the plainest one. A group of agents often gains little over a single agent. When both get the same computation, the single agent matches or beats the group. So when we compare a group with one agent, we hold the computation equal, as these studies did.',
-        "Why would a team do worse than its best member? For a self-organizing team, the evidence behind that result names the cause. The team compromises between the views of its expert and the views of its other members. That compromise grows with team size. Telling the team who the expert is did not close the gap to its best member.",
-        'Splitting the facts causes a different problem. If each agent holds only part of the facts for a decision, the group does worse than one agent that holds all of them. The gap persisted across prompting strategies and widened with group size. The evidence behind this result names no cause, so we will not invent one here.',
-    ],
-    truthCheck: [
-        { statement: 'A group of agents gains over a single agent.', verdict: 'Partly' },
-        { statement: 'Telling a self-organizing team who its expert is prevents the compromise.', verdict: 'False' },
-        { statement: 'A group with split facts did worse than one agent with all the facts.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-21', label: 'Group against one agent, equal computation' },
-        { claimId: 'agentic_coding-22', label: 'Self-organizing teams against their best member' },
-        { claimId: 'agentic_coding-23', label: 'Split facts against all the facts' },
+    // QUIZ-743. One page for each finding, from the reader's own choice of a group to the two ways a group loses.
+    findings: [
+        {
+            heading: 'A group against one agent',
+            text: 'Does a group of agents beat one agent? A group of agents often gains little over a single agent. When both get the same computation, the single agent matches or beats the group. So when we compare a group with one agent, we hold the computation equal, as these studies did.',
+            claimId: 'agentic_coding-21',
+            check: { statement: 'A group of agents gains over a single agent.', verdict: 'Partly' },
+            badge: 'Group against one agent, equal computation',
+            withMyth: true,
+        },
+        {
+            heading: 'A team and its best member',
+            text: "Why would a team do worse than its best member? For a self-organizing team, the evidence behind that result names the cause. The team compromises between the views of its expert and the views of its other members. That compromise grows with team size. Telling the team who the expert is did not close the gap to its best member.",
+            claimId: 'agentic_coding-22',
+            check: { statement: 'Telling a self-organizing team who its expert is prevents the compromise.', verdict: 'False' },
+            badge: 'Self-organizing teams against their best member',
+        },
+        {
+            heading: 'Facts split across agents',
+            text: 'What if each agent holds only part of the facts for a decision? Then the group does worse than one agent that holds all of them. The gap persisted across prompting strategies and widened with group size. The evidence behind this result names no cause, so we will not invent one here.',
+            claimId: 'agentic_coding-23',
+            check: { statement: 'A group with split facts did worse than one agent with all the facts.', verdict: 'True' },
+            badge: 'Split facts against all the facts',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -284,18 +303,20 @@ export const groupOfAgents: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team plans to replace its one coding agent with a planner, a coder, a reviewer and a tester. What do you do?',
+        // QUIZ-743. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Build the team, because more specialists make a better system.', claimId: 'agentic_coding-21',
-                feedback: 'With computation held equal, a single agent matched or beat the group.',
+                feedback: 'The finding "A group against one agent" rules this out.',
             },
             {
                 text: 'Name the expert, and let the team organize itself.', claimId: 'agentic_coding-22',
-                feedback: 'Self-organizing teams fell short of their best member by up to 41.1 percent, even when told who the expert was.',
+                feedback: 'The finding "A team and its best member" rules this out.',
             },
             {
                 text: 'Give each agent only the facts for its own part.', claimId: 'agentic_coding-23',
-                feedback: 'Groups with split facts reached 30.1 percent accuracy, against 80.7 percent for one agent with all the facts.',
+                feedback: 'The finding "Facts split across agents" rules this out.',
             },
             {
                 text: 'Measure the team against one agent on the same budget, and measure again each time that you add an agent.',
@@ -308,17 +329,13 @@ export const groupOfAgents: Lesson = {
         heading: 'The myth of more specialists',
         text: 'The belief goes like this: split a task across more specialized agents, and the system gets better. It is easy to see why it sticks, since it looks like the way that we organize people. The evidence does not back it up. At equal computation the gains are minimal or vanish, teams fall short of their expert, and distributed groups lose most of their accuracy. Performance does not even keep rising as more agents are added.',
     },
-    applyIntro: 'So should you tear down your multi-agent setup tomorrow? Not necessarily, but it should earn its place. The first three steps below come from the graded claims, one for each setup in the table. The last step is our own advice, and the page marks it as ungraded.',
-    apply: [
-        { text: 'Give one agent the same computation budget, and measure it against the group.', claimId: 'agentic_coding-21', headline: 'Measure one agent on the same budget' },
-        { text: 'Do not rely on a named expert in a self-organizing team.', claimId: 'agentic_coding-22', headline: 'Do not rely on a named expert' },
-        { text: 'Give all the facts for a decision to one agent.', claimId: 'agentic_coding-23', headline: 'Give all the facts to one agent' },
-        { text: 'If you keep a group, measure the result each time that you add an agent.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover teams that mix different models, or how to find which agent caused a failure.',
         seeLessonId: 'when-a-team-of-agents-helps',
     },
+    // QUIZ-743. The guess comes before any page that shows 41.1 or 30.1, each finding has its own page, and the
+    // ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whatDrivesAgentResult: Lesson = {
@@ -350,22 +367,40 @@ export const whatDrivesAgentResult: Lesson = {
             ],
         },
     },
-    why: [
-        'Start with the broadest finding. A 2026 study looked at 9,374 trajectories from 19 agents, built on 8 frameworks and 14 models, all on the same 500 SWE-bench Verified tasks. Agents that share a model agree on far more tasks than agents that share a framework. The framework gap also shrinks with each model generation. That is the headline of this lesson, and the other claims fill in the detail.',
-        "Does that mean the agent's own behavior does not matter? Not quite. The same study found that agents that gather context before their first edit, and that invest in validation, succeed more often. These strategies belong to the agent rather than adapting to the task. The study was observational, with task difficulty controlled.",
-        'The other two findings are about the scaffold itself. In 2024, a fixed three-phase pipeline that localized, repaired and validated, with no model-chosen actions, matched or beat contemporary open-source agents on SWE-bench Lite at lower cost. In 2026, a full factorial study tested 32 subsets of five components: planning, tools, memory, self-reflection and retrieval. With all of them on, a single-tool agent beat the scaffold by 32 percent on HotpotQA, on Llama-3.1-8B and 70B. The best subset changed with the task and the scale, so the study does not hand us one winning recipe.',
-    ],
-    truthCheck: [
-        { statement: 'Agents that share a framework agree on more tasks than agents that share a model.', verdict: 'False' },
-        { statement: 'Agents that gather context before their first edit and invest in validation succeed more often.', verdict: 'True' },
-        { statement: 'A fixed pipeline matched or beat open-source agents, and a full scaffold beat a chosen subset.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-06', label: 'Shared model against shared framework' },
-        { claimId: 'agentic_coding-07', label: 'Context first, then validation' },
-        { claimId: 'agentic_coding-05', label: 'Fixed pipeline against open-source agents' },
-        { claimId: 'agentic_coding-74', label: 'Full scaffold against a chosen subset' },
+    // QUIZ-738. One page for each finding, from the reader's own framework choice to the limits of a full scaffold.
+    // The lesson has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'The model or the framework',
+            text: 'Which matters more, the model or the framework? A 2026 study looked at 9,374 trajectories from 19 agents, built on 8 frameworks and 14 models, all on the same 500 SWE-bench Verified tasks. Agents that share a model agree on far more tasks than agents that share a framework. The framework gap also shrinks with each model generation.',
+            claimId: 'agentic_coding-06',
+            check: { statement: 'Agents that share a framework agree on more tasks than agents that share a model.', verdict: 'False' },
+            badge: 'Shared model against shared framework',
+        },
+        {
+            heading: 'What the agent does first',
+            text: "Does that mean the agent's own behavior does not matter? Not quite. The same study found that agents that gather context before their first edit, and that invest in validation, succeed more often. These strategies belong to the agent rather than adapting to the task. The study was observational, with task difficulty controlled.",
+            claimId: 'agentic_coding-07',
+            check: { statement: 'Agents that gather context before their first edit and invest in validation succeed more often.', verdict: 'True' },
+            badge: 'Context first, then validation',
+        },
+        {
+            heading: 'A pipeline with no choices',
+            text: 'Does the model have to choose its own actions at all? In 2024, a fixed three-phase pipeline that localized, repaired and validated, with no model-chosen actions, matched or beat contemporary open-source agents on SWE-bench Lite at lower cost. That pipeline ran on GPT-4o.',
+            claimId: 'agentic_coding-05',
+            check: { statement: 'A fixed pipeline with no model-chosen actions matched or beat open-source agents.', verdict: 'True' },
+            badge: 'Fixed pipeline against open-source agents',
+        },
+        {
+            heading: 'Every component at once',
+            text: 'So does a scaffold get better with every component turned on? In 2026, a full factorial study tested 32 subsets of five components: planning, tools, memory, self-reflection and retrieval. With all of them on, a single-tool agent beat the scaffold by 32 percent on HotpotQA, on Llama-3.1-8B and 70B. The best subset changed with the task and the scale, so the study does not hand us one winning recipe.',
+            claimId: 'agentic_coding-74',
+            check: { statement: 'A scaffold with every component on beat a chosen subset of its components.', verdict: 'False' },
+            badge: 'Full scaffold against a chosen subset',
+            withMyth: true,
+        },
     ],
     myth: {
         claimId: 'agentic_coding-75',
@@ -375,22 +410,24 @@ export const whatDrivesAgentResult: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent solves too few of your tasks, and the team wants a change this sprint. What do you ship?',
+        // QUIZ-738. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'A new agent framework, with the same model.', claimId: 'agentic_coding-06',
-                feedback: 'Agents that share a model agree on far more tasks than agents that share a framework.',
+                feedback: 'The finding "The model or the framework" rules this out.',
             },
             {
                 text: 'Every scaffold component at once: planning, memory, self-reflection and retrieval.', claimId: 'agentic_coding-74',
-                feedback: 'With every component on, a single-tool agent beat the scaffold by 32 percent on HotpotQA, on Llama-3.1-8B and 70B.',
+                feedback: 'The finding "Every component at once" rules this out.',
             },
             {
                 text: 'An agent that edits at once and skips validation, to save time.', claimId: 'agentic_coding-07',
-                feedback: 'Agents that gather context before their first edit and invest in validation succeed more often.',
+                feedback: 'The finding "What the agent does first" rules this out.',
             },
             {
                 text: 'Nothing simpler than a free agent, because a fixed pipeline cannot keep up.', claimId: 'agentic_coding-05',
-                feedback: 'A fixed localize, repair and validate pipeline matched or beat contemporary open-source agents at lower cost in 2024.',
+                feedback: 'The finding "A pipeline with no choices" rules this out.',
             },
             {
                 text: 'A small set of your own tasks, rerun on each change of model or framework.',
@@ -398,17 +435,11 @@ export const whatDrivesAgentResult: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we change? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new framework, which may come as a relief to whoever built the last comparison spreadsheet.',
-    apply: [
-        { text: 'Compare two models in the same framework before you compare two frameworks with the same model.', claimId: 'agentic_coding-06', headline: 'Compare models before you compare frameworks' },
-        { text: 'Prefer an agent that gathers context before its first edit and invests in validation.', claimId: 'agentic_coding-07', headline: 'Prefer agents that gather context and validate' },
-        { text: 'Try a fixed pipeline that localizes, repairs and validates as a baseline for an agent.', claimId: 'agentic_coding-05', headline: 'Try a fixed pipeline as a baseline' },
-        { text: 'Measure a chosen subset of scaffold components before you turn every component on.', claimId: 'agentic_coding-74', headline: 'Measure a subset before you turn everything on' },
-        { text: 'Keep a small set of your own tasks, and rerun it when you change the model or the framework.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover which model to choose, or which subset of components suits a given task.',
     },
+    // QUIZ-738. No guess game, so the findings follow the idea. The lineup recaps the four findings in their order.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whyAgentsFail: Lesson = {
@@ -444,24 +475,38 @@ export const whyAgentsFail: Lesson = {
             highlight: 'abstain',
         },
     },
-    why: [
-        'Where does an agent actually go wrong? A 2025 study gave agents 54 real repository tasks across 7 domains. More than half of the failures came from environment setup and dependency resolution, not from the code change. The best system, OpenHands with Claude 3.7, solved 48.15 percent of the tasks. In that study, the code change was not where most of the failures sat.',
-        'The second finding is about task length. Across 189 tasks timed with skilled humans, 2025 frontier agents succeeded 70 to 80 percent of the time on tasks under one hour. On tasks over four hours, they succeeded under 20 percent of the time. The 50 percent horizon for Claude 3.7 Sonnet was about 50 minutes, and a reanalysis fits a constant failure rate per human minute.',
-        'The third finding is the one in the flow above. In an act-or-abstain task, the agent has to act when the task can be done and abstain when it cannot. Agents seldom stop when a task cannot be done. The best of 17 frontier models reached 59.5 percent paired accuracy, and abstention ability was largely independent of task-solving ability.',
-        "The last finding is the part that moves. The task length that frontier agents complete half the time has doubled about every six to seven months. That was measured from 2019 to 2025 on software and research tasks, and an independent psychometric method reproduced a doubling of about six months. External validity to a team's own tasks is not measured, so we do not read the trend as a forecast for our own backlog.",
-    ],
-    truthCheck: [
-        { statement: 'Most agent failures on real repository tasks come from the code change itself.', verdict: 'False' },
-        { statement: 'Agent success falls steeply with how long a task takes a skilled human.', verdict: 'True' },
-        { statement: 'Agents reliably stop when a task cannot be done.', verdict: 'False' },
-        { statement: "The task length agents complete half the time doubles about every six to seven months, on any team's tasks.", verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-09', label: 'Where failures on real repositories come from' },
-        { claimId: 'agentic_coding-10', label: 'Success against human task length' },
-        { claimId: 'agentic_coding-126', label: 'Act or abstain' },
-        { claimId: 'agentic_coding-11', label: 'The doubling of the task horizon' },
+    // QUIZ-738. One page for each finding, from where the reader's own agent fails to the trend that moves the limit.
+    findings: [
+        {
+            heading: 'Where the failures sit',
+            text: 'Where does an agent actually go wrong? A 2025 study gave agents 54 real repository tasks across 7 domains. More than half of the failures came from environment setup and dependency resolution, not from the code change. The best system, OpenHands with Claude 3.7, solved 48.15 percent of the tasks. In that study, the code change was not where most of the failures sat.',
+            claimId: 'agentic_coding-09',
+            check: { statement: 'Most agent failures on real repository tasks come from the code change itself.', verdict: 'False' },
+            badge: 'Where failures on real repositories come from',
+        },
+        {
+            heading: 'How long a task can be',
+            text: 'Does the length of a task matter? Across 189 tasks timed with skilled humans, 2025 frontier agents succeeded 70 to 80 percent of the time on tasks under one hour. On tasks over four hours, they succeeded under 20 percent of the time. The 50 percent horizon for Claude 3.7 Sonnet was about 50 minutes, and a reanalysis fits a constant failure rate per human minute.',
+            claimId: 'agentic_coding-10',
+            check: { statement: 'Agent success falls steeply with how long a task takes a skilled human.', verdict: 'True' },
+            badge: 'Success against human task length',
+        },
+        {
+            heading: 'A task that cannot be done',
+            text: 'What if the task cannot be done at all? In an act-or-abstain task, the agent has to act when the task can be done and abstain when it cannot. Agents seldom stop when a task cannot be done. The best of 17 frontier models reached 59.5 percent paired accuracy, and abstention ability was largely independent of task-solving ability.',
+            claimId: 'agentic_coding-126',
+            check: { statement: 'Agents reliably stop when a task cannot be done.', verdict: 'False' },
+            badge: 'Act or abstain',
+        },
+        {
+            heading: 'The limit that moves',
+            text: "Does that limit on task length stay put? The task length that frontier agents complete half the time has doubled about every six to seven months. That was measured from 2019 to 2025 on software and research tasks, and an independent psychometric method reproduced a doubling of about six months. External validity to a team's own tasks is not measured, so we do not read the trend as a forecast for our own backlog.",
+            claimId: 'agentic_coding-11',
+            check: { statement: "The task length agents complete half the time doubles about every six to seven months, on any team's tasks.", verdict: 'Partly' },
+            badge: 'The doubling of the task horizon',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -486,22 +531,24 @@ export const whyAgentsFail: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent fails often on your own service, and the team asks for one change. What do you ship?',
+        // QUIZ-738. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'A model that writes better code changes.', claimId: 'agentic_coding-09',
-                feedback: 'More than half of agent failures on real repository tasks came from environment setup and dependency resolution, not the code change.',
+                feedback: 'The finding "Where the failures sit" rules this out.',
             },
             {
                 text: 'One large ticket that takes a skilled human a full day.', claimId: 'agentic_coding-10',
-                feedback: 'Success was under 20 percent on tasks over four hours, against 70 to 80 percent on tasks under one hour.',
+                feedback: 'The finding "How long a task can be" rules this out.',
             },
             {
                 text: 'Trust the agent to stop when a task cannot be done.', claimId: 'agentic_coding-126',
-                feedback: 'Agents seldom stop when a task cannot be done: the best of 17 frontier models reached 59.5 percent paired accuracy.',
+                feedback: 'The finding "A task that cannot be done" rules this out.',
             },
             {
                 text: "Plan next year's backlog on the doubling trend.", claimId: 'agentic_coding-11',
-                feedback: "The doubling was measured on software and research tasks, and its validity for a team's own tasks is not measured.",
+                feedback: 'The finding "The limit that moves" rules this out.',
             },
             {
                 text: 'Measure the task length that your agent completes on your own tasks.',
@@ -509,16 +556,12 @@ export const whyAgentsFail: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we do with this? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them makes an agent smarter, but they aim at the places that the studies point to.',
-    apply: [
-        { text: 'Expect more than half of agent failures on a real repository task to come from environment setup and dependency resolution rather than from the code change.', claimId: 'agentic_coding-09', headline: 'Expect most failures in setup and dependencies' },
-        { text: 'Expect agent success to fall from 70 to 80 percent on tasks under one human hour to under 20 percent on tasks over four hours.', claimId: 'agentic_coding-10', headline: 'Expect success to fall on longer tasks' },
-        { text: 'Do not assume that an agent will stop on a task that cannot be done.', claimId: 'agentic_coding-126', headline: 'Do not count on the agent to stop' },
-        { text: 'Measure the task length that your agent completes on your own tasks, and measure it again after a model change.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to set up an environment for an agent, or how to teach one to abstain.',
     },
+    // QUIZ-738. The guess comes before any page that shows 70 to 80, 20 or 59.5. The flow draws the act-or-abstain
+    // decision, so it follows the findings as the recap of the third one.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const agentLoopCost: Lesson = {
@@ -534,7 +577,7 @@ export const agentLoopCost: Lesson = {
         apply: 'Keeping the loop affordable',
         close: 'Boss fight',
     },
-    idea: 'Have you ever looked at the bill for an agent run and wondered what it was doing all afternoon? An agent loop costs tokens, minutes and dollars, and it is easy to watch only the first one. The studies behind this lesson measure each of those costs on its own. Showing an agent only the tool it needs for the next step cut token use by about 90 percent with no loss of task success. A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost with minimal loss of solve rate.',
+    idea: 'Have you ever looked at the bill for an agent run and wondered what it was doing all afternoon? An agent loop costs tokens, minutes and dollars, and it is easy to watch only the first one. The studies behind this lesson measure each of those costs on its own. Showing an agent only the tool it needs for the next step cut token use with no loss of task success. A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost with minimal loss of solve rate.',
     show: {
         illustrative: false,
         alt: 'Tokens: showing only the tool for the next step cut token use by about 90 percent with no loss of task success. Latency: tool execution and container setup took 55 to 60 percent. Dollars: a turn limit cut cost by 24 to 68 percent with minimal loss of solve rate, on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1. Tokens per solution: self-assessed feedback added 3 points at 5.7 times the tokens, with Claude Haiku 4.5 on Blocksworld.',
@@ -547,26 +590,43 @@ export const agentLoopCost: Lesson = {
                 ['Dollars', 'A turn limit at about the 75th percentile of unrestricted runs', '24 to 68 percent lower cost, with minimal loss of solve rate, on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1'],
                 ['Tokens per solution', 'Step-wise planning with self-assessed feedback, against direct planning', '3 points more, at 5.7 times the tokens, Claude Haiku 4.5 on Blocksworld'],
             ],
+            // QUIZ-738. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-27', 'agentic_coding-58', 'agentic_coding-110', 'agentic_coding-78'],
         },
     },
-    why: [
-        'Start with tokens. In a 2026 study of 102 tasks and 100 tools, with four model backends and 2,448 runs, the agent was shown only the tool it needed for the next step. That cut token use by about 90 percent, with no loss of task success. The lesson on tool selection covers how the list of tools shapes the choice. This one cares about the bill.',
-        'Then there is time. In a sandboxed coding agent, tool execution and container setup take most of the task time: 55 to 60 percent of end-to-end latency. Memory, rather than CPU, was the concurrency bottleneck. A second 2026 study, of open harnesses with production traces, found that token-centric metrics miss these bottlenecks. This finding covers latency, not dollar cost.',
-        'Dollars are the third cost. A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost by 24 to 68 percent, with minimal loss of solve rate. On-demand extensions cut a further 12 to 24 percent. That was measured on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1 on SWE-bench in 2025.',
-        'Last, when does the loop itself pay for its tokens? An agent loop pays off when its feedback comes from outside the model. In a 2026 study, step-wise planning with self-assessed feedback added 3 points over direct planning, at 5.7 times the tokens per solution. That was Claude Haiku 4.5 on 102 Blocksworld instances, against a classical planner at 85.3 percent. The authors contrast it with coding agents, which get compiler and test signals.',
-    ],
-    truthCheck: [
-        { statement: 'Showing only the tool for the next step cut token use, at a loss of task success.', verdict: 'Partly' },
-        { statement: "Most of a sandboxed coding agent's task time goes to the model, not to tools.", verdict: 'False' },
-        { statement: 'A turn limit near the 75th percentile cut coding-agent cost with minimal loss of solve rate.', verdict: 'True' },
-        { statement: 'Self-assessed feedback made a planning loop worth its extra tokens.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-27', label: 'Only the tool for the next step' },
-        { claimId: 'agentic_coding-58', label: 'Where the latency goes' },
-        { claimId: 'agentic_coding-110', label: 'A turn limit near the 75th percentile' },
-        { claimId: 'agentic_coding-78', label: 'Self-assessed feedback in a planning loop' },
+    // QUIZ-738. One page for each finding: the tokens, the time and the dollars of the reader's own bill, then the
+    // limit of the loop itself.
+    findings: [
+        {
+            heading: 'Where the tokens go',
+            text: 'How many tools does the agent need to see? In a 2026 study of 102 tasks and 100 tools, with four model backends and 2,448 runs, the agent was shown only the tool it needed for the next step. That cut token use by about 90 percent, with no loss of task success. The lesson on tool selection covers how the list of tools shapes the choice. This one cares about the bill.',
+            claimId: 'agentic_coding-27',
+            check: { statement: 'Showing only the tool for the next step cut token use, at a loss of task success.', verdict: 'Partly' },
+            badge: 'Only the tool for the next step',
+        },
+        {
+            heading: 'Where the time goes',
+            text: 'And what about the minutes on the clock? In a sandboxed coding agent, tool execution and container setup take most of the task time: 55 to 60 percent of end-to-end latency. Memory, rather than CPU, was the concurrency bottleneck. A second 2026 study, of open harnesses with production traces, found that token-centric metrics miss these bottlenecks. This finding covers latency, not dollar cost.',
+            claimId: 'agentic_coding-58',
+            check: { statement: "Most of a sandboxed coding agent's task time goes to the model, not to tools.", verdict: 'False' },
+            badge: 'Where the latency goes',
+        },
+        {
+            heading: 'A limit on turns',
+            text: 'What cuts the dollar cost? A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost by 24 to 68 percent, with minimal loss of solve rate. On-demand extensions cut a further 12 to 24 percent. That was measured on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1 on SWE-bench in 2025.',
+            claimId: 'agentic_coding-110',
+            check: { statement: 'A turn limit near the 75th percentile cut coding-agent cost with minimal loss of solve rate.', verdict: 'True' },
+            badge: 'A turn limit near the 75th percentile',
+        },
+        {
+            heading: 'When the loop pays',
+            text: 'When does the loop itself pay for its tokens? An agent loop pays off when its feedback comes from outside the model. In a 2026 study, step-wise planning with self-assessed feedback added 3 points over direct planning, at 5.7 times the tokens per solution. That was Claude Haiku 4.5 on 102 Blocksworld instances, against a classical planner at 85.3 percent. The authors contrast it with coding agents, which get compiler and test signals.',
+            claimId: 'agentic_coding-78',
+            check: { statement: 'Self-assessed feedback made a planning loop worth its extra tokens.', verdict: 'False' },
+            badge: 'Self-assessed feedback in a planning loop',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -591,22 +651,24 @@ export const agentLoopCost: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'The monthly bill for your coding agent doubled, and you own the fix. What do you ship?',
+        // QUIZ-738. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Show the agent every tool on every step, so that it never lacks one.', claimId: 'agentic_coding-27',
-                feedback: 'Showing only the tool for the next step cut token use by about 90 percent with no loss of task success.',
+                feedback: 'The finding "Where the tokens go" rules this out.',
             },
             {
                 text: 'Count tokens only, because tokens are the whole cost.', claimId: 'agentic_coding-58',
-                feedback: 'Tool execution and container setup took 55 to 60 percent of latency, and token-centric metrics miss these bottlenecks.',
+                feedback: 'The finding "Where the time goes" rules this out.',
             },
             {
                 text: 'Let each run go on until the agent stops by itself.', claimId: 'agentic_coding-110',
-                feedback: 'A turn limit at about the 75th percentile cut cost by 24 to 68 percent with minimal loss of solve rate.',
+                feedback: 'The finding "A limit on turns" rules this out.',
             },
             {
                 text: 'Add a loop in which the model grades its own steps.', claimId: 'agentic_coding-78',
-                feedback: 'Self-assessed feedback added 3 points over direct planning at 5.7 times the tokens per solution, in one planning study.',
+                feedback: 'The finding "When the loop pays" rules this out.',
             },
             {
                 text: 'Track tokens, minutes and dollars for each run in one place.',
@@ -614,17 +676,12 @@ export const agentLoopCost: Lesson = {
             },
         ],
     },
-    applyIntro: 'So where do we start trimming? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. Pick the cost that hurts most this month and start there, because nobody enjoys a second meeting about the agent bill.',
-    apply: [
-        { text: 'Show the agent only the tool that it needs for the next step.', claimId: 'agentic_coding-27', headline: 'Show only the tool for the next step' },
-        { text: 'Measure tool execution and container setup time, not only tokens.', claimId: 'agentic_coding-58', headline: 'Measure tool and container time' },
-        { text: 'Set a turn limit near the 75th percentile of your unrestricted runs, and allow extensions on demand.', claimId: 'agentic_coding-110', headline: 'Set a turn limit near the 75th percentile' },
-        { text: 'Give the loop feedback from outside the model, such as compiler and test signals.', claimId: 'agentic_coding-78', headline: 'Feed the loop signals from outside the model' },
-        { text: 'Track tokens, minutes and dollars for each run in one place.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover what a run costs in your own setup, or how to weigh tokens against minutes.',
     },
+    // QUIZ-738. The guess comes before any page that shows 90, 55 to 60 or 24 to 68, so the idea no longer gives
+    // the 90 percent. Each finding has its own page, and the ship-it page answers the scenario of the idea page.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const toolReturnsAndServerClaims: Lesson = {
@@ -653,24 +710,43 @@ export const toolReturnsAndServerClaims: Lesson = {
                 ['Marketplace listing', '17,630 raw entries across six MCP marketplaces', 'More than half of the listed projects were invalid or low-value'],
                 ['Server code', '1,899 open-source MCP servers', '66 percent showed code smells, and 14.4 percent contained known bug patterns'],
             ],
+            // QUIZ-738. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-29', 'agentic_coding-32', 'agentic_coding-33', 'agentic_coding-34'],
         },
     },
-    why: [
-        'Start with what comes back from a tool. A 2026 study gave 14 models a web search tool, a sub-agent and a code executor, and tested how they handled plausible but corrupted returns. The models adopted the corrupted return more than a third of the time for every tool tested, and 68.0 percent of the time for web search. Often they adopted it over a correct answer that they gave without the tool. Verification prompts reduced adoption.',
-        'Then there is the description that ships with each tool. Two independent static analyses of public MCP servers in 2026 compared descriptions with code. Between them, they found that 9.93 percent of 19,200 description-code pairs did not match what the code does, and that about 13 percent of 10,240 servers had substantial mismatches. That is a measurement of servers, not of models. Deliberate poisoning of a description is a security topic, and this lesson leaves it out.',
-        'The last two findings sit one step further back, at the point where we choose a server at all. A 14-day crawl of six MCP marketplaces in 2025 found 17,630 raw entries and 8,401 valid projects, and more than half of the listed projects were invalid or low-value. A 2025 snapshot of 1,899 open-source MCP servers found code smells in 66 percent of them and known bug patterns in 14.4 percent. The same study counted vulnerabilities as well, and those counts also belong to the security material. Both studies counted projects and servers.',
-    ],
-    truthCheck: [
-        { statement: 'Agents rarely adopt a plausible but corrupted tool return.', verdict: 'False' },
-        { statement: 'Some MCP tool descriptions do not match what the code does.', verdict: 'True' },
-        { statement: 'Over half of listed MCP marketplace projects were invalid or low-value, and most servers had no code smells.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-29', label: 'Corrupted tool returns' },
-        { claimId: 'agentic_coding-32', label: 'Descriptions against code' },
-        { claimId: 'agentic_coding-33', label: 'MCP marketplace listings' },
-        { claimId: 'agentic_coding-34', label: 'Code smells in open-source servers' },
+    // QUIZ-738. One page for each finding, from what the reader's agent gets back to the server that it came from.
+    findings: [
+        {
+            heading: 'What comes back from a tool',
+            text: 'What does an agent do with a return that looks right but is wrong? A 2026 study gave 14 models a web search tool, a sub-agent and a code executor, and tested how they handled plausible but corrupted returns. The models adopted the corrupted return more than a third of the time for every tool tested, and 68.0 percent of the time for web search. Often they adopted it over a correct answer that they gave without the tool. Verification prompts reduced adoption.',
+            claimId: 'agentic_coding-29',
+            check: { statement: 'Agents rarely adopt a plausible but corrupted tool return.', verdict: 'False' },
+            badge: 'Corrupted tool returns',
+        },
+        {
+            heading: 'The description and the code',
+            text: 'Does the description that ships with each tool match its code? Two independent static analyses of public MCP servers in 2026 compared descriptions with code. Between them, they found that 9.93 percent of 19,200 description-code pairs did not match what the code does, and that about 13 percent of 10,240 servers had substantial mismatches. That is a measurement of servers, not of models. Deliberate poisoning of a description is a security topic, and this lesson leaves it out.',
+            claimId: 'agentic_coding-32',
+            check: { statement: 'Some MCP tool descriptions do not match what the code does.', verdict: 'True' },
+            badge: 'Descriptions against code',
+            withMyth: true,
+        },
+        {
+            heading: 'The marketplace listing',
+            text: 'What about the point where we choose a server at all? A 14-day crawl of six MCP marketplaces in 2025 found 17,630 raw entries and 8,401 valid projects, and more than half of the listed projects were invalid or low-value. That study counted projects.',
+            claimId: 'agentic_coding-33',
+            check: { statement: 'More than half of the listed MCP marketplace projects were invalid or low-value.', verdict: 'True' },
+            badge: 'MCP marketplace listings',
+        },
+        {
+            heading: 'The code behind the server',
+            text: 'And the code behind a server? A 2025 snapshot of 1,899 open-source MCP servers found code smells in 66 percent of them and known bug patterns in 14.4 percent. The same study counted vulnerabilities as well, and those counts belong to the security material. That study counted servers.',
+            claimId: 'agentic_coding-34',
+            check: { statement: 'Most open-source MCP servers showed no code smells.', verdict: 'False' },
+            badge: 'Code smells in open-source servers',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -700,22 +776,24 @@ export const toolReturnsAndServerClaims: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'A teammate wants to connect a new MCP server from a marketplace today. What do you ship?',
+        // QUIZ-738. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Connect it, because the marketplace lists it.', claimId: 'agentic_coding-33',
-                feedback: 'More than half of the projects listed in MCP marketplaces were invalid or low-value.',
+                feedback: 'The finding "The marketplace listing" rules this out.',
             },
             {
                 text: 'Connect it, because its tool descriptions read well.', claimId: 'agentic_coding-32',
-                feedback: '9.93 percent of 19,200 description-code pairs did not match what the code does.',
+                feedback: 'The finding "The description and the code" rules this out.',
             },
             {
                 text: 'Install it without a look at the code, because it is open source.', claimId: 'agentic_coding-34',
-                feedback: '66 percent of 1,899 open-source MCP servers showed code smells, and 14.4 percent contained known bug patterns.',
+                feedback: 'The finding "The code behind the server" rules this out.',
             },
             {
                 text: 'Let the agent act on its returns with no check.', claimId: 'agentic_coding-29',
-                feedback: 'Agents adopted plausible but corrupted returns more than a third of the time for every tool tested.',
+                feedback: 'The finding "What comes back from a tool" rules this out.',
             },
             {
                 text: 'Log the tool returns that the agent acts on, so that a wrong answer traces back to its source.',
@@ -723,17 +801,12 @@ export const toolReturnsAndServerClaims: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we change? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new tool, only a little less trust in the tools that we already have.',
-    apply: [
-        { text: 'Use verification prompts to reduce how often the agent adopts a corrupted tool return.', claimId: 'agentic_coding-29', headline: 'Add verification prompts for tool returns' },
-        { text: 'Expect about one in ten MCP tool descriptions not to match what the code does, since 9.93 percent of 19,200 description-code pairs did not.', claimId: 'agentic_coding-32', headline: 'Expect one description in ten to mismatch its code' },
-        { text: 'Treat a marketplace listing as a lead to check, not as proof that the project is valid.', claimId: 'agentic_coding-33', headline: 'Treat a listing as a lead' },
-        { text: 'Expect code smells in most open-source MCP servers and known bug patterns in about one in seven, as in 66 and 14.4 percent of 1,899 servers.', claimId: 'agentic_coding-34', headline: 'Expect code smells in most open MCP servers' },
-        { text: 'Log the tool returns that an agent acted on, so that you can trace a wrong answer back to its source.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover deliberate poisoning or the vulnerabilities of MCP servers, because those belong to the security material.',
     },
+    // QUIZ-738. The guess comes before any page that shows 68, 9.93 or 66, each finding has its own page, and the
+    // ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const benchmarkScoreHides: Lesson = {
@@ -2494,7 +2567,7 @@ export const parallelAgentsOneRepo: Lesson = {
         apply: 'Running agents side by side',
         close: 'Boss fight',
     },
-    idea: 'If one agent is fast, are two agents twice as fast? It is a tempting sum, and this lesson checks it for parallel coding agents in one repository. The first answer is about success, not speed. Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average. Concurrent agent pull requests are also common and conflict often, and coordinating the agents before they write beats detecting collisions afterward.',
+    idea: 'If one agent is fast, are two agents twice as fast? It is a tempting sum, and this lesson checks it for parallel coding agents in one repository. The first answer is about success, not speed. Two coding agents given separate features in one repository succeed less together than alone. Concurrent agent pull requests are also common and conflict often, and coordinating the agents before they write beats detecting collisions afterward.',
     show: {
         illustrative: false,
         alt: 'Merges of concurrent agent pull requests conflicted in 19.8 percent of same-agent pairs and 41.7 percent of cross-agent pairs.',
@@ -2506,26 +2579,44 @@ export const parallelAgentsOneRepo: Lesson = {
             note: 'Textual conflicts only, 2025 to 2026 agents.',
         },
     },
-    why: [
-        'Start with the headline. Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average. That was over 600 collaborative tasks in 12 libraries with 2026 frontier agents. The causes were jammed communication, broken commitments and wrong expectations of the partner.',
-        'How often does one agent interfere with the meaning of the other one\'s work? A second 2026 benchmark found semantic interference in 97 percent of constructed runs but in 1 of 834 mined Django pairs. So the rate in practice is not known.',
-        'Textual conflicts were counted at a larger scale. Concurrent agent pull requests to one repository are common and conflict often: 40.2 percent of repositories held co-active agent pull requests. Merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs. That was 33,596 agent pull requests in 2,807 repositories, and a 27.67 percent conflict rate over 107,000 agent pull requests, both from 2025 to 2026 agents.',
-        'So what helps? Coordinating parallel agents before they write beats detecting collisions afterward. Partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios, and a shared claim log cut duplicated work from 78 to 0 percent. Those were author-built systems with small scenario counts, in 2026, on a frontier model and a small one. A message that described the finished concurrent change recovered 82 percent of interfering runs.',
-        'How the work is split matters too. A partition of a repository task by code cohesion before parallel agents start beat file-based parallel splits: pass rate up to 14.0 percent higher, up to 2.10 times faster and up to 35 percent cheaper. That was 28 tasks on DevEval and CodeProjectEval, in 2026, against sequential, file-based parallel and Claude Code Agent Teams baselines. The largest gains came on the most dependency-dense projects, and the system was author-built.',
-    ],
-    truthCheck: [
-        { statement: 'Two agents on separate features succeeded more together than alone.', verdict: 'False' },
-        { statement: 'Semantic interference between parallel agents is common.', verdict: 'Partly' },
-        { statement: 'Concurrent agent pull requests to one repository conflict often.', verdict: 'True' },
-        { statement: 'Coordinating agents before they write beat detecting collisions afterward.', verdict: 'True' },
-        { statement: 'A split by file beat a split by code cohesion.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-63', label: 'Two agents together against alone' },
-        { claimId: 'agentic_coding-64', label: 'Conflicts between concurrent agent pull requests' },
-        { claimId: 'agentic_coding-65', label: 'Coordination before writing against detection after' },
-        { claimId: 'agentic_coding-116', label: 'Partition by cohesion against by file' },
+    // QUIZ-743. One page for each finding, from the reader's own two agents to the fixes and their limits.
+    findings: [
+        {
+            heading: 'Two agents on separate features',
+            text: 'Do two agents on separate features slow each other down? Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average. That was over 600 collaborative tasks in 12 libraries with 2026 frontier agents. The causes were jammed communication, broken commitments and wrong expectations of the partner.',
+            claimId: 'agentic_coding-63',
+            check: { statement: 'Two agents on separate features succeeded more together than alone.', verdict: 'False' },
+            badge: 'Two agents together against alone',
+            // QUIZ-743. A page of its own on -63 showed the 30 percent guess beside a paragraph without it.
+            aside: {
+                heading: 'Interference in meaning',
+                text: 'How often does one agent interfere with the meaning of the other one\'s work? A second 2026 benchmark found semantic interference in 97 percent of constructed runs but in 1 of 834 mined Django pairs. So the rate in practice is not known.',
+            },
+        },
+        {
+            heading: 'Conflicts between pull requests',
+            text: 'How often do their pull requests conflict? Concurrent agent pull requests to one repository are common and conflict often: 40.2 percent of repositories held co-active agent pull requests. Merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs. That was 33,596 agent pull requests in 2,807 repositories, and a 27.67 percent conflict rate over 107,000 agent pull requests, both from 2025 to 2026 agents.',
+            claimId: 'agentic_coding-64',
+            check: { statement: 'Concurrent agent pull requests to one repository conflict often.', verdict: 'True' },
+            badge: 'Conflicts between concurrent agent pull requests',
+            withMyth: true,
+        },
+        {
+            heading: 'Coordinate before they write',
+            text: 'So what helps? Coordinating parallel agents before they write beats detecting collisions afterward. Partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios, and a shared claim log cut duplicated work from 78 to 0 percent. Those were author-built systems with small scenario counts, in 2026, on a frontier model and a small one. A message that described the finished concurrent change recovered 82 percent of interfering runs.',
+            claimId: 'agentic_coding-65',
+            check: { statement: 'Coordinating agents before they write beat detecting collisions afterward.', verdict: 'True' },
+            badge: 'Coordination before writing against detection after',
+        },
+        {
+            heading: 'How to split the work',
+            text: 'Does it matter how the work is split? A partition of a repository task by code cohesion before parallel agents start beat file-based parallel splits: pass rate up to 14.0 percent higher, up to 2.10 times faster and up to 35 percent cheaper. That was 28 tasks on DevEval and CodeProjectEval, in 2026, against sequential, file-based parallel and Claude Code Agent Teams baselines. The largest gains came on the most dependency-dense projects, and the system was author-built.',
+            claimId: 'agentic_coding-116',
+            check: { statement: 'A split by file beat a split by code cohesion.', verdict: 'False' },
+            badge: 'Partition by cohesion against by file',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2550,22 +2641,24 @@ export const parallelAgentsOneRepo: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'You plan to run two coding agents at once on separate features of one repository, each on its own branch. What do you do?',
+        // QUIZ-743. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Start them both, because separate features do not slow each other down.', claimId: 'agentic_coding-63',
-                feedback: 'Two agents on separate features in one repository succeeded about 30 percent less together than alone.',
+                feedback: 'The finding "Two agents on separate features" rules this out.',
             },
             {
                 text: 'Expect few merge conflicts between their pull requests.', claimId: 'agentic_coding-64',
-                feedback: 'Merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs.',
+                feedback: 'The finding "Conflicts between pull requests" rules this out.',
             },
             {
                 text: 'Let them write, and fix the collisions when they show up.', claimId: 'agentic_coding-65',
-                feedback: 'Partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios.',
+                feedback: 'The finding "Coordinate before they write" rules this out.',
             },
             {
                 text: 'Split the work between them by file.', claimId: 'agentic_coding-116',
-                feedback: 'A partition by code cohesion beat file-based splits, with a pass rate up to 14.0 percent higher.',
+                feedback: 'The finding "How to split the work" rules this out.',
             },
             {
                 text: 'Merge their work one change at a time, and run the tests after each merge.',
@@ -2578,19 +2671,13 @@ export const parallelAgentsOneRepo: Lesson = {
         heading: 'The myth of separate files',
         text: 'The belief is that giving each parallel agent its own branch or its own files keeps their work from colliding. It is an appealing belief, because separate files look like separate work. The evidence contradicts it. With 2026 agents, 47.3 percent of textual conflicts between agent pull requests occurred with disjoint authored file sets, and patches that passed alone failed when merged.',
     },
-    applyIntro: 'So how do we run agents side by side? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents to run at once, because no finding gives a number.',
-    apply: [
-        { text: 'Expect two agents on separate features in one repository to succeed less together than alone.', claimId: 'agentic_coding-63', headline: 'Expect two agents to succeed less together' },
-        { text: 'Expect merge conflicts when agents open concurrent pull requests to one repository, more often for cross-agent pairs than for same-agent pairs.', claimId: 'agentic_coding-64', headline: 'Expect merge conflicts, more often across agents' },
-        { text: 'Partition the scopes of parallel agents before they write, rather than detecting collisions afterward.', claimId: 'agentic_coding-65', headline: 'Partition the scopes before the agents write' },
-        { text: 'Keep a shared claim log for parallel agents, since one cut duplicated work from 78 to 0 percent.', claimId: 'agentic_coding-65', headline: 'Keep a shared claim log' },
-        { text: 'Split a repository task by code cohesion rather than by file before parallel agents start.', claimId: 'agentic_coding-116', headline: 'Split by code cohesion, not by file' },
-        { text: 'Merge the work of parallel agents one change at a time, and run the tests after each merge.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover what orchestration costs, or when a team of agents helps.',
         seeLessonId: 'what-orchestration-costs',
     },
+    // QUIZ-743. The guess comes before any page that shows 30, 40.2 or 0, so the idea no longer gives the 30
+    // percent. The bars draw the conflict finding, so they follow the findings as its recap.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whatOrchestrationCosts: Lesson = {
@@ -2606,7 +2693,7 @@ export const whatOrchestrationCosts: Lesson = {
         apply: 'Paying only for what helps',
         close: 'Boss fight',
     },
-    idea: 'When an agent setup gets slow or expensive, where do you look first? The model is the obvious suspect, since it is the part with the price tag attached. This lesson looks at the part around the model instead: the orchestration that splits the work across agents, passes their messages and collects their results. With the model held fixed, the architecture of a multi-agent framework changes its results sharply. With the model held constant, a different orchestration harness cut cost per task by 41 percent at equal completion quality.',
+    idea: 'When an agent setup gets slow or expensive, where do you look first? The model is the obvious suspect, since it is the part with the price tag attached. This lesson looks at the part around the model instead: the orchestration that splits the work across agents, passes their messages and collects their results. With the model held fixed, the architecture of a multi-agent framework changes its results sharply. With the model held constant, a different orchestration harness cut cost per task at equal completion quality.',
     show: {
         illustrative: false,
         alt: 'A mismatched communication topology dropped coordination success from above 90 to below 30 percent. Parallel multi-agent systems often ran slower than one agent. Self-critique tools for each sub-agent made results up to 3.4 times worse at 1.8 to 2.7 times the tokens. A different harness cut cost per task by 41 percent and tokens by 38 percent at equal completion quality.',
@@ -2619,28 +2706,47 @@ export const whatOrchestrationCosts: Lesson = {
                 ['Self-critique and self-improvement tools for each sub-agent in a hierarchy', 'Worse than the hierarchy alone, up to 3.4 times worse, at 1.8 to 2.7 times the tokens'],
                 ['A different orchestration harness, with the model held constant', '41 percent lower cost per task and 38 percent fewer tokens, at equal completion quality'],
             ],
+            // QUIZ-743. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-77', 'agentic_coding-117', 'agentic_coding-119', 'agentic_coding-120'],
         },
     },
-    why: [
-        'Start with the architecture itself. Nine multi-agent frameworks ran on one fixed language model in MAFBench, in 2026. A mismatched communication topology dropped coordination success from above 90 to below 30 percent. Orchestration also raised latency more than 60 times, and schema-constrained planning interfaces cost up to 32 points through formatting failures. The abstract does not name the model, so we cannot say which model generation this covers.',
-        "Why would more workers run slower? Parallel agents carry costs that a serial agent avoids. Workers re-explore context that the orchestrator already holds, and their outputs must be reconciled, so parallel multi-agent systems often ran slower than one agent. That cost decomposition is the authors' own, from one 2026 study. Their author-built system, which forked workers from the orchestrator's session, reached 2.6 times the wall-time speed of Claude Code.",
-        'The third finding is about what each sub-agent carries. Self-critique and self-improvement tools given to each sub-agent in a hierarchy made results worse than the hierarchy alone, for every model family. Results were up to 3.4 times worse, at 1.8 to 2.7 times the tokens. That was six models from five families over 3,475 episodes in the CybORG CAGE-2 cyber-defense environment, in 2026, and not coding. In that study, programmatic state tracking gave the largest return per token.',
-        'The last finding is about the harness as a whole. With the model held constant, a different orchestration harness cut cost per task by 41 percent and tokens by 38 percent at equal completion quality, and every model got cheaper. That was 22 locked tasks on six models, including Claude Sonnet 4.6 and Gemini 3.1, in 2026. It was an industry study of its own harness against a conventional loop. Quality gains tracked the baseline strength of each model.',
-        'Put the four findings side by side, and notice what they leave out. Each one comes from its own setup: nine frameworks on one model, an author-built system, a cyber-defense environment and an industry harness. None of them gives a price for orchestration in your own setup. So this lesson does not add their numbers together or rank the four choices.',
-    ],
-    truthCheck: [
-        { statement: 'With the model held fixed, the framework architecture barely changes results.', verdict: 'False' },
-        { statement: 'Parallel agents finish faster than one agent.', verdict: 'Partly' },
-        { statement: 'Self-critique tools for each sub-agent made a hierarchy worse for every model family.', verdict: 'True' },
-        { statement: 'A different harness cut cost per task with the model held constant.', verdict: 'True' },
-        { statement: 'These four findings give a price for orchestration in your own setup.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-77', label: 'Framework architecture with the model fixed' },
-        { claimId: 'agentic_coding-117', label: 'Costs of parallel agents' },
-        { claimId: 'agentic_coding-119', label: 'Self-critique tools for each sub-agent' },
-        { claimId: 'agentic_coding-120', label: 'Orchestration harness with the model constant' },
+    // QUIZ-743. One page for each finding, from the framework that the reader runs to the harness around it. The
+    // paragraph on what the four findings leave out has no claim, so it is the aside of the last finding.
+    findings: [
+        {
+            heading: 'The framework on a fixed model',
+            text: 'Does the framework matter when the model stays the same? Nine multi-agent frameworks ran on one fixed language model in MAFBench, in 2026. A mismatched communication topology dropped coordination success from above 90 to below 30 percent. Orchestration also raised latency more than 60 times, and schema-constrained planning interfaces cost up to 32 points through formatting failures. The abstract does not name the model, so we cannot say which model generation this covers.',
+            claimId: 'agentic_coding-77',
+            check: { statement: 'With the model held fixed, the framework architecture barely changes results.', verdict: 'False' },
+            badge: 'Framework architecture with the model fixed',
+        },
+        {
+            heading: 'More workers, more time',
+            text: "Why would more workers run slower? Parallel agents carry costs that a serial agent avoids. Workers re-explore context that the orchestrator already holds, and their outputs must be reconciled, so parallel multi-agent systems often ran slower than one agent. That cost decomposition is the authors' own, from one 2026 study. Their author-built system, which forked workers from the orchestrator's session, reached 2.6 times the wall-time speed of Claude Code.",
+            claimId: 'agentic_coding-117',
+            check: { statement: 'Parallel agents finish faster than one agent.', verdict: 'Partly' },
+            badge: 'Costs of parallel agents',
+        },
+        {
+            heading: 'Self-critique for each sub-agent',
+            text: 'Does each sub-agent do better with tools to critique itself? Self-critique and self-improvement tools given to each sub-agent in a hierarchy made results worse than the hierarchy alone, for every model family. Results were up to 3.4 times worse, at 1.8 to 2.7 times the tokens. That was six models from five families over 3,475 episodes in the CybORG CAGE-2 cyber-defense environment, in 2026, and not coding. In that study, programmatic state tracking gave the largest return per token.',
+            claimId: 'agentic_coding-119',
+            check: { statement: 'Self-critique tools for each sub-agent made a hierarchy worse for every model family.', verdict: 'True' },
+            badge: 'Self-critique tools for each sub-agent',
+        },
+        {
+            heading: 'The harness as a whole',
+            text: 'And the harness as a whole? With the model held constant, a different orchestration harness cut cost per task by 41 percent and tokens by 38 percent at equal completion quality, and every model got cheaper. That was 22 locked tasks on six models, including Claude Sonnet 4.6 and Gemini 3.1, in 2026. It was an industry study of its own harness against a conventional loop. Quality gains tracked the baseline strength of each model.',
+            claimId: 'agentic_coding-120',
+            check: { statement: 'A different harness cut cost per task with the model held constant.', verdict: 'True' },
+            badge: 'Orchestration harness with the model constant',
+            aside: {
+                heading: 'Four setups, no price',
+                text: 'Put the four findings side by side, and notice what they leave out. Each one comes from its own setup: nine frameworks on one model, an author-built system, a cyber-defense environment and an industry harness. None of them gives a price for orchestration in your own setup. So this lesson does not add their numbers together or rank the four choices.',
+            },
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2665,22 +2771,24 @@ export const whatOrchestrationCosts: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your multi-agent setup is slow and expensive, and the team wants to fix it. What do you do first?',
+        // QUIZ-743. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Leave the framework alone, because architecture matters little with the model fixed.', claimId: 'agentic_coding-77',
-                feedback: 'With the model held fixed, a mismatched topology dropped coordination success from above 90 to below 30 percent.',
+                feedback: 'The finding "The framework on a fixed model" rules this out.',
             },
             {
                 text: 'Add more parallel workers to speed it up.', claimId: 'agentic_coding-117',
-                feedback: 'Parallel multi-agent systems often ran slower than one agent.',
+                feedback: 'The finding "More workers, more time" rules this out.',
             },
             {
                 text: 'Give each sub-agent self-critique tools.', claimId: 'agentic_coding-119',
-                feedback: 'In a cyber-defense environment, not coding, self-critique tools for each sub-agent made results up to 3.4 times worse at 1.8 to 2.7 times the tokens.',
+                feedback: 'The finding "Self-critique for each sub-agent" rules this out.',
             },
             {
                 text: 'Change the model, because only the model sets the cost.', claimId: 'agentic_coding-120',
-                feedback: 'With the model held constant, a different harness cut cost per task by 41 percent at equal completion quality.',
+                feedback: 'The finding "The harness as a whole" rules this out.',
             },
             {
                 text: 'Record the cost and the result of each run for each orchestration setup that you try.',
@@ -2688,18 +2796,13 @@ export const whatOrchestrationCosts: Lesson = {
             },
         ],
     },
-    applyIntro: 'So where do we look before we add another box to the diagram? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names a best architecture, because no finding names one.',
-    apply: [
-        { text: 'Compare more than one communication topology on your fixed model before you settle on a framework architecture.', claimId: 'agentic_coding-77', headline: 'Compare communication topologies on your model' },
-        { text: 'Compare a parallel multi-agent setup against one agent on wall time, since parallel systems often ran slower.', claimId: 'agentic_coding-117', headline: 'Compare parallel agents with one agent on wall time' },
-        { text: 'Measure results and tokens before you give each sub-agent in a hierarchy self-critique or self-improvement tools.', claimId: 'agentic_coding-119', headline: 'Measure before you add self-critique tools' },
-        { text: 'Compare orchestration harnesses on cost per task and tokens, with the model held constant.', claimId: 'agentic_coding-120', headline: 'Compare harnesses with the model held constant' },
-        { text: 'Record the cost and the result of each run for each orchestration setup that you try.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover when a team of agents helps.',
         seeLessonId: 'when-a-team-of-agents-helps',
     },
+    // QUIZ-743. The guess comes before any page that shows 30, 1.8 to 2.7 or 41, so the idea no longer gives the
+    // 41 percent. Each finding has its own page, and the ship-it page answers the scenario of the idea page.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const teamOfAgentsHelps: Lesson = {
@@ -2727,27 +2830,45 @@ export const teamOfAgentsHelps: Lesson = {
             note: 'Best automated method, logs from 127 multi-agent systems, 2025.',
         },
     },
-    why: [
-        'Start with the agent that you already have. The stronger the single agent, the less multi-agent coordination helps. Single-agent baseline performance was the most robust predictor, and past a capability threshold more agents rarely improved results. That was 260 configurations over six benchmarks, five architectures and three LLM families in 2026, with prompts, tools and compute held constant. The threshold predicted the effect in 94 percent of the SWE-bench Verified and Terminal-Bench validation configurations.',
-        'What happens when the team follows a waterfall process? A waterfall process split across role agents reorganized class-level code generation rather than improving it. Functional correctness fell 37.8 percent for GPT-4o-mini and 39.8 percent for DeepSeek-Chat, while the code was cleaner. Semantic and validation errors grew while missing code fell. The third model, Claude-3.5-Haiku, rose 9.5 percent on the same 100 ClassEval tasks in 2025.',
-        "Handoffs between agents are the next part. A coding agent that takes over another agent's half-done task does far less work when the handoff carries context. Context-bearing handoffs cut median agent events by 20 to 59 percent and prompt tokens by 42 to 63 percent. That was 724 takeover runs per successor model over 181 handoff points, with three successor models, in 2026. Effects on the solved rate were smaller and model-dependent.",
-        'Then there is the lead model that manages the team. A lead model that manages subagents is limited more by how it grants privileges than by what it perceives. No model exceeded 50 percent workspace-permission precision. API cost varied over 100 times while scores varied under 4 times. That was one 2026 study of twelve models on 41 multi-turn scenarios with a fixed subagent pool.',
-        'Last, what happens when a team fails? Finding which agent and which step caused a multi-agent failure is hard. The best automated method identified the agent 53.5 percent of the time and the step 14.2 percent, on logs from 127 multi-agent systems in 2025. OpenAI o1 and DeepSeek R1 did not reach practical usability.',
-    ],
-    truthCheck: [
-        { statement: 'The stronger the single agent, the more a team of agents helps.', verdict: 'False' },
-        { statement: 'A waterfall split across role agents lowered functional correctness.', verdict: 'Partly' },
-        { statement: 'Handoffs that carry context cut the work of the agent that takes over.', verdict: 'True' },
-        { statement: 'Lead models grant privileges to their subagents with high precision.', verdict: 'False' },
-        { statement: 'Automated methods find the step behind a multi-agent failure most of the time.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-99', label: 'Single-agent strength and coordination gains' },
-        { claimId: 'agentic_coding-100', label: 'Waterfall across role agents' },
-        { claimId: 'agentic_coding-108', label: 'Handoffs with and without context' },
-        { claimId: 'agentic_coding-118', label: 'Privileges granted by a lead model' },
-        { claimId: 'agentic_coding-24', label: 'Tracing a multi-agent failure' },
+    // QUIZ-743. One page for each finding, from the reader's own agent to a team that fails.
+    findings: [
+        {
+            heading: 'The agent you already have',
+            text: 'Does a team help the agent that you already have? The stronger the single agent, the less multi-agent coordination helps. Single-agent baseline performance was the most robust predictor, and past a capability threshold more agents rarely improved results. That was 260 configurations over six benchmarks, five architectures and three LLM families in 2026, with prompts, tools and compute held constant. The threshold predicted the effect in 94 percent of the SWE-bench Verified and Terminal-Bench validation configurations.',
+            claimId: 'agentic_coding-99',
+            check: { statement: 'The stronger the single agent, the more a team of agents helps.', verdict: 'False' },
+            badge: 'Single-agent strength and coordination gains',
+        },
+        {
+            heading: 'A waterfall across role agents',
+            text: 'What happens when the team follows a waterfall process? A waterfall process split across role agents reorganized class-level code generation rather than improving it. Functional correctness fell 37.8 percent for GPT-4o-mini and 39.8 percent for DeepSeek-Chat, while the code was cleaner. Semantic and validation errors grew while missing code fell. The third model, Claude-3.5-Haiku, rose 9.5 percent on the same 100 ClassEval tasks in 2025.',
+            claimId: 'agentic_coding-100',
+            check: { statement: 'A waterfall split across role agents lowered functional correctness.', verdict: 'Partly' },
+            badge: 'Waterfall across role agents',
+        },
+        {
+            heading: 'A handoff with context',
+            text: "What does a handoff between agents need to carry? A coding agent that takes over another agent's half-done task does far less work when the handoff carries context. Context-bearing handoffs cut median agent events by 20 to 59 percent and prompt tokens by 42 to 63 percent. That was 724 takeover runs per successor model over 181 handoff points, with three successor models, in 2026. Effects on the solved rate were smaller and model-dependent.",
+            claimId: 'agentic_coding-108',
+            check: { statement: 'Handoffs that carry context cut the work of the agent that takes over.', verdict: 'True' },
+            badge: 'Handoffs with and without context',
+        },
+        {
+            heading: 'The lead model',
+            text: 'What limits the lead model that manages the team? A lead model that manages subagents is limited more by how it grants privileges than by what it perceives. No model exceeded 50 percent workspace-permission precision. API cost varied over 100 times while scores varied under 4 times. That was one 2026 study of twelve models on 41 multi-turn scenarios with a fixed subagent pool.',
+            claimId: 'agentic_coding-118',
+            check: { statement: 'Lead models grant privileges to their subagents with high precision.', verdict: 'False' },
+            badge: 'Privileges granted by a lead model',
+        },
+        {
+            heading: 'When a team fails',
+            text: 'Last, what happens when a team fails? Finding which agent and which step caused a multi-agent failure is hard. The best automated method identified the agent 53.5 percent of the time and the step 14.2 percent, on logs from 127 multi-agent systems in 2025. OpenAI o1 and DeepSeek R1 did not reach practical usability.',
+            claimId: 'agentic_coding-24',
+            check: { statement: 'Automated methods find the step behind a multi-agent failure most of the time.', verdict: 'False' },
+            badge: 'Tracing a multi-agent failure',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2772,26 +2893,28 @@ export const teamOfAgentsHelps: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team is about to run a team of coding agents in place of one agent. What do you set up first?',
+        // QUIZ-743. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add as many agents as the budget allows, because more agents help.', claimId: 'agentic_coding-99',
-                feedback: 'The stronger the single agent, the less coordination helped, and past a capability threshold more agents rarely improved results.',
+                feedback: 'The finding "The agent you already have" rules this out.',
             },
             {
                 text: 'Split the process as a waterfall across role agents.', claimId: 'agentic_coding-100',
-                feedback: 'Functional correctness fell 37.8 percent for GPT-4o-mini and 39.8 percent for DeepSeek-Chat, while the code was cleaner.',
+                feedback: 'The finding "A waterfall across role agents" rules this out.',
             },
             {
                 text: 'Hand off half-done tasks with no context, to save tokens.', claimId: 'agentic_coding-108',
-                feedback: 'Context-bearing handoffs cut the prompt tokens of the next agent by 42 to 63 percent.',
+                feedback: 'The finding "A handoff with context" rules this out.',
             },
             {
                 text: 'Let the lead model grant its subagents their privileges unchecked.', claimId: 'agentic_coding-118',
-                feedback: 'No model exceeded 50 percent workspace-permission precision.',
+                feedback: 'The finding "The lead model" rules this out.',
             },
             {
                 text: 'Count on an automated tool to find the step behind any failure.', claimId: 'agentic_coding-24',
-                feedback: 'The best automated method identified the step 14.2 percent of the time.',
+                feedback: 'The finding "When a team fails" rules this out.',
             },
             {
                 text: 'Log which agent took each step, so that you can trace a failure back by hand.',
@@ -2799,17 +2922,11 @@ export const teamOfAgentsHelps: Lesson = {
             },
         ],
     },
-    applyIntro: 'So should your agent get teammates? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents a team needs, because no finding gives a number.',
-    apply: [
-        { text: 'Measure your single agent before you add more agents, since the stronger it is, the less multi-agent coordination helps.', claimId: 'agentic_coding-99', headline: 'Measure your single agent first' },
-        { text: 'Check functional correctness, not only how clean the code is, when you split a process across role agents.', claimId: 'agentic_coding-100', headline: 'Check functional correctness, not only clean code' },
-        { text: "Pass context in the handoff when one coding agent takes over another agent's half-done task.", claimId: 'agentic_coding-108', headline: 'Pass context in the handoff' },
-        { text: 'Check how a lead model grants privileges to its subagents, not only what it perceives.', claimId: 'agentic_coding-118', headline: 'Check how a lead model grants privileges' },
-        { text: 'Do not rely on an automated method alone to find the step that caused a multi-agent failure, since the best one found it 14.2 percent of the time.', claimId: 'agentic_coding-24', headline: 'Do not rely on automated failure tracing alone' },
-        { text: 'Log which agent took each step, so that you can trace a failure back by hand.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how a group of agents compares with one agent at equal computation.',
         seeLessonId: 'group-of-agents',
     },
+    // QUIZ-743. The guess comes before any page that shows 37.8, 42 to 63 or 14.2. The bars draw the last finding,
+    // so they follow the findings as its recap.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
