@@ -28768,7 +28768,8 @@ Convert `group-of-agents`, `when-a-team-of-agents-helps`,
 ---
 
 ### QUIZ-744 · Delete the old lesson format
-**Type:** Refactoring | **Priority:** P3
+**Type:** Refactoring | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `c65ef4f4`, `450a558e`, `bfcddf91`, `50e2e87c` and `7ab57751`. The old format is gone from `Lesson`, `LessonView`, the checks, `lessonSteps`, `LessonPage.vue` and `writing-a-lesson`, and `findings` and `order` are required. Deviation: `apply` and `applyIntro` stay, because a lesson with no `shipIt` keeps its takeaway there (QUIZ-735). The 61 lessons show the same 625 pages as before, which a snapshot test holds. `interface-review` of `89e3083e..7ab57751` on 2026-11-13: Approve, no actionable findings.
 **Depends on:** QUIZ-731, QUIZ-733, QUIZ-734, QUIZ-735, QUIZ-736, QUIZ-737,
 QUIZ-738, QUIZ-739, QUIZ-740, QUIZ-741, QUIZ-742, QUIZ-743
 **Discovered by:** E51 on 2026-11-13. While any lesson is in the old format,
@@ -29520,4 +29521,4 @@ frontend. Delete the old-format section and its script from
 | QUIZ-741 | Put the Verification & Benchmarks lessons in the build order                                                                  | E51 All Lessons In The Build Order           | P3 | No        |
 | QUIZ-742 | Put the Guardrails & Permissions lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | No        |
 | QUIZ-743 | Put the Multi-Agent Coordination lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-744 | Delete the old lesson format                                                                                                  | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-744 | Delete the old lesson format                                                                                                  | E51 All Lessons In The Build Order           | P3 | Yes       |
