@@ -36,17 +36,4 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'politeness-and-tone',
     'emotion-tips-and-threats',
     'pressure-and-authority',
-    // Multi-Turn & Long Runs
-    'lost-across-turns',
-    'instructions-fade-over-turns',
-    'feedback-topics-and-stale-requirements',
-    'agent-drift-over-long-runs',
-    'retrieval-handoffs-and-branches',
-    // Technique Choice & Portability
-    'prompting-techniques-age',
-    'prompts-do-not-travel-between-models',
-    'a-model-upgrade-breaks-prompts',
-    'prompting-or-fine-tuning',
-    'machine-written-prompts',
-    'what-makes-someone-good-at-prompting',
 ];

@@ -3375,28 +3375,54 @@ exports.lostAcrossTurns = {
             highlight: 'merge',
         },
     },
-    why: [
-        'Start with the size of the problem. Three independent benchmarks found that models perform significantly worse when the same task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt. The largest of them found an average 39 percent drop across six generation tasks, for every top open and closed model tested in 2025. That drop came mostly from a rise in unreliability rather than a loss of aptitude.',
-        'What does a model do in such a conversation? The same 2025 study ran over 200,000 simulated conversations. When a model made a wrong assumption early in a conversation, it relied on that assumption and rarely recovered. Models also attempted final solutions too early.',
-        'What does multi-turn performance depend on? A benchmark tested ten 2024 models on 1,170 multi-turn queries, each with a matched single-turn version. Multi-turn performance depended most on how far back the relevant content sat, and on whether an early error propagated. That finding and the 2025 finding on early assumptions measured different models, and each keeps its own year.',
-        'Do frontier models escape this? A 2025 benchmark found that frontier models that score near perfect on earlier multi-turn benchmarks score below 50 percent on a realistic one. The best, Claude 3.5 Sonnet of June 2024, reached 41.4 percent. An LLM judge scored that benchmark with instance-level rubrics, in fair agreement with human raters.',
-        'Is there a repair? Three independent methods from 2025 and 2026 studies found that consolidating a multi-turn conversation into one explicit prompt recovers much of the multi-turn loss. One method triggers the consolidation by entropy, and gave a 56.6 percent average gain. Another condenses the conversation in the background, across 13 models. The third uses a mediator that rewrites user turns into explicit instructions.',
-    ],
-    truthCheck: [
-        { statement: 'A task split over several underspecified turns scores about as well as one full prompt.', verdict: 'False' },
-        { statement: 'A model that makes a wrong assumption early usually corrects it later.', verdict: 'False' },
-        { statement: 'Multi-turn performance depends most on how far back content sits and whether an early error spreads.', verdict: 'True' },
-        { statement: 'Frontier models near perfect on older multi-turn benchmarks stayed above 50 percent on a realistic one.', verdict: 'False' },
-        { statement: 'Consolidating a conversation into one explicit prompt recovers much of the multi-turn loss.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-58', label: 'Three benchmarks of the multi-turn drop' },
-        { claimId: 'prompting-59', label: 'Early assumptions, one 2025 study' },
-        { claimId: 'prompting-104', label: 'Ten 2024 models, 1,170 queries' },
-        { claimId: 'prompting-61', label: 'A realistic 2025 benchmark' },
-        { claimId: 'prompting-100', label: 'Three consolidation methods, 2025 and 2026' },
-        { claimId: 'prompting-62', label: 'The capable model myth' },
+    // E51. One page for each finding, from the reader's own split task to the repair.
+    findings: [
+        {
+            heading: 'A task split over turns',
+            text: 'What happens when your task arrives over several turns? Three independent benchmarks found that models perform significantly worse when the same task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt. The largest of them found an average 39 percent drop across six generation tasks, for every top open and closed model tested in 2025. That drop came mostly from a rise in unreliability rather than a loss of aptitude.',
+            claimId: 'prompting-58',
+            check: { statement: 'A task split over several underspecified turns scores about as well as one full prompt.', verdict: 'False' },
+            badge: 'Three benchmarks of the multi-turn drop',
+            withMyth: true,
+        },
+        {
+            heading: 'An early wrong assumption',
+            text: 'What does a model do in such a conversation? The same 2025 study ran over 200,000 simulated conversations. When a model made a wrong assumption early in a conversation, it relied on that assumption and rarely recovered. Models also attempted final solutions too early.',
+            claimId: 'prompting-59',
+            check: { statement: 'A model that makes a wrong assumption early usually corrects it later.', verdict: 'False' },
+            badge: 'Early assumptions, one 2025 study',
+        },
+        {
+            heading: 'What multi-turn performance depends on',
+            text: 'What does multi-turn performance depend on? A benchmark tested ten 2024 models on 1,170 multi-turn queries, each with a matched single-turn version. Multi-turn performance depended most on how far back the relevant content sat, and on whether an early error propagated.',
+            claimId: 'prompting-104',
+            aside: {
+                heading: 'Two studies, two years',
+                text: 'That finding and the 2025 finding on early assumptions measured different models, and each keeps its own year.',
+            },
+            check: { statement: 'Multi-turn performance depends most on how far back content sits and whether an early error spreads.', verdict: 'True' },
+            badge: 'Ten 2024 models, 1,170 queries',
+        },
+        {
+            heading: 'Frontier models on a realistic benchmark',
+            text: 'Do frontier models escape this? A 2025 benchmark found that frontier models that score near perfect on earlier multi-turn benchmarks score below 50 percent on a realistic one. The best, Claude 3.5 Sonnet of June 2024, reached 41.4 percent.',
+            claimId: 'prompting-61',
+            aside: {
+                heading: 'How the benchmark was scored',
+                text: 'An LLM judge scored that benchmark with instance-level rubrics, in fair agreement with human raters.',
+            },
+            check: { statement: 'Frontier models near perfect on older multi-turn benchmarks stayed above 50 percent on a realistic one.', verdict: 'False' },
+            badge: 'A realistic 2025 benchmark',
+        },
+        {
+            heading: 'One explicit prompt',
+            text: 'Is there a repair? Three independent methods from 2025 and 2026 studies found that consolidating a multi-turn conversation into one explicit prompt recovers much of the multi-turn loss. One method triggers the consolidation by entropy, and gave a 56.6 percent average gain. Another condenses the conversation in the background, across 13 models. The third uses a mediator that rewrites user turns into explicit instructions.',
+            claimId: 'prompting-100',
+            check: { statement: 'Consolidating a conversation into one explicit prompt recovers much of the multi-turn loss.', verdict: 'True' },
+            badge: 'Three consolidation methods, 2025 and 2026',
+        },
     ],
     myth: {
         claimId: 'prompting-62',
@@ -3414,28 +3440,31 @@ exports.lostAcrossTurns = {
                 high: 41.4,
                 unit: '%',
                 claimId: 'prompting-61',
-                reveal: '41.4 percent, in a 2025 benchmark. Models that scored near perfect on earlier multi-turn benchmarks stayed below 50 percent.',
+                // E51. The finding page on -61 states the 50 percent line, so the reveal gives the figure alone.
+                reveal: '41.4 percent, in a 2025 benchmark.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'A user built up a report request over twelve chat turns, and the model\'s draft misses half of it. What do you do?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Keep adding turns until the model gets there.',
                 claimId: 'prompting-59',
-                feedback: 'A model that made a wrong assumption early relied on it and rarely recovered.',
+                feedback: 'The finding "An early wrong assumption" rules this out.',
             },
             {
                 text: 'Trust the chat, since the model does well on one full prompt.',
                 claimId: 'prompting-58',
-                feedback: 'Models performed significantly worse when the task arrived over several turns than in one fully specified prompt.',
+                feedback: 'The finding "A task split over turns" rules this out.',
             },
             {
                 text: 'Move to a frontier model that tops the older multi-turn benchmarks.',
                 claimId: 'prompting-61',
-                feedback: 'Frontier models near perfect on earlier benchmarks scored below 50 percent on a realistic one.',
+                feedback: 'The finding "Frontier models on a realistic benchmark" rules this out.',
             },
             {
                 text: 'Write the whole request into one explicit prompt and start again.',
@@ -3443,16 +3472,8 @@ exports.lostAcrossTurns = {
             },
         ],
     },
-    applyIntro: 'So what do you do when a task comes together over several turns? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect a model to perform significantly worse when a task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt, as the largest of three benchmarks found for every top model tested in 2025.', claimId: 'prompting-58', headline: 'Expect a task split over turns to score worse' },
-        { text: 'Expect a model that makes a wrong assumption early in a conversation to rely on it and rarely recover, as in a 2025 study of over 200,000 simulated conversations.', claimId: 'prompting-59', headline: 'Expect an early wrong assumption to stick' },
-        { text: 'Expect multi-turn performance to depend most on how far back the relevant content sits and on whether an early error propagates, as on ten 2024 models.', claimId: 'prompting-104', headline: 'Expect distance and early errors to matter most' },
-        { text: 'Expect frontier models that score near perfect on earlier multi-turn benchmarks to score below 50 percent on a realistic one, as in a 2025 benchmark.', claimId: 'prompting-61', headline: 'Expect frontier models below 50 percent here' },
-        { text: 'Consolidate a multi-turn conversation into one explicit prompt, as that recovered much of the multi-turn loss in three 2025 and 2026 methods.', claimId: 'prompting-100', headline: 'Consolidate the conversation into one prompt' },
-        { text: 'If you already know the whole task, write all of it in your first message.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover how instructions fade over turns.', seeLessonId: 'instructions-fade-over-turns' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.instructionsFadeOverTurns = {
     id: 'instructions-fade-over-turns',
@@ -3467,7 +3488,8 @@ exports.instructionsFadeOverTurns = {
         apply: 'Keeping an instruction in force',
         close: 'Boss fight',
     },
-    idea: 'You set a rule in the first message, or in the system prompt, and the model follows it. Ten turns later, does it still? This lesson looks at five findings on what happens to an instruction as a conversation goes on. The research measured 14 models including o1-preview in 2024, LLaMA2-chat-70B and GPT-3.5 in 2024, a 2026 benchmark on current assistants, 12 models in 2026, and studies of reminders from 2025 and 2026. Another lesson, in the agentic coding area, looks at how a context-file rule fades inside one agent session.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'You set a rule in the first message, or in the system prompt, and the model follows it. This lesson looks at five findings on what happens to an instruction as a conversation goes on. The research measured 14 models including o1-preview in 2024, LLaMA2-chat-70B and GPT-3.5 in 2024, a 2026 benchmark on current assistants, 12 models in 2026, and studies of reminders from 2025 and 2026. Another lesson, in the agentic coding area, looks at how a context-file rule fades inside one agent session. So ten turns later, does the model still follow your rule?',
     show: {
         illustrative: false,
         alt: 'On o1-preview in 2024, instruction-following accuracy dropped from 0.877 at the first turn to 0.707 at the third.',
@@ -3479,27 +3501,45 @@ exports.instructionsFadeOverTurns = {
             note: 'o1-preview, one of 14 models tested in 2024 across eight languages.',
         },
     },
-    why: [
-        'Start with a reasoning model. A 2024 benchmark tested 14 models across eight languages over several turns. Instruction-following accuracy fell with each additional turn, even for a reasoning model: o1-preview dropped from 0.877 at the first turn to 0.707 at the third. Non-Latin scripts had higher error rates.',
-        'How fast does a system-prompt instruction drift? A 2024 study measured it on LLaMA2-chat-70B and GPT-3.5, in self-chats between two instructed chatbots. A system-prompt instruction drifted within eight rounds of conversation. The authors trace the drift to attention decaying over long exchanges.',
-        'What about several constraints at once? A 2026 benchmark built its constraints from real conversations, and tested current assistants. Constraint-following accuracy fell as a conversation grew: by more than 11 percent for one constraint, and by more than 40 percent for several at once. Constraints added or replaced in the middle of a conversation cost more than 9 percent. The finding names no model, so this lesson gives the year of the benchmark.',
-        'Do all instructions fade alike? A 2026 study ran 4,416 trials across 12 models from 8 providers. Prohibitions in a system prompt decayed over turns while requirements held. In the reported case, Mistral Large 3, compliance with "never do X" fell from 73 percent at turn 5 to 33 percent at turn 16. Re-injecting the constraints before the decay restored compliance.',
-        'Can a reminder help? A 2025 study on open-weight models found that simple reminders reliably reduced divergence. Two 2025 and 2026 studies kept global instructions in a dedicated prefix, and that improved instruction adherence on 1.7B to 7B models. Our review draws one finding from these studies: re-stating persistent instructions during a conversation reduces drift from the user\'s goal.',
-    ],
-    truthCheck: [
-        { statement: 'Instruction-following accuracy held steady across turns for the reasoning model o1-preview.', verdict: 'False' },
-        { statement: 'A system-prompt instruction drifted within eight rounds of conversation.', verdict: 'True' },
-        { statement: 'Several constraints at once lost more accuracy than one as the conversation grew.', verdict: 'True' },
-        { statement: 'Prohibitions and requirements in a system prompt decayed at the same rate.', verdict: 'False' },
-        { statement: 'Re-stating persistent instructions during a conversation reduced drift from the user\'s goal.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-60', label: '14 models in eight languages, 2024' },
-        { claimId: 'prompting-158', label: 'Self-chats on two 2024 models' },
-        { claimId: 'prompting-160', label: 'A 2026 constraint benchmark' },
-        { claimId: 'prompting-161', label: '12 models from 8 providers, 2026' },
-        { claimId: 'prompting-99', label: 'Reminders and prefixes, 2025 and 2026' },
+    // E51. One page for each finding, from a rule in your own prompt to the reminder that holds it.
+    findings: [
+        {
+            heading: 'A rule over a few turns',
+            text: 'Does a rule hold as the turns go on? A 2024 benchmark tested 14 models across eight languages over several turns. Instruction-following accuracy fell with each additional turn, even for a reasoning model: o1-preview dropped from 0.877 at the first turn to 0.707 at the third. Non-Latin scripts had higher error rates.',
+            claimId: 'prompting-60',
+            check: { statement: 'Instruction-following accuracy held steady across turns for the reasoning model o1-preview.', verdict: 'False' },
+            badge: '14 models in eight languages, 2024',
+        },
+        {
+            heading: 'A system-prompt instruction',
+            text: 'How fast does a system-prompt instruction drift? A 2024 study measured it on LLaMA2-chat-70B and GPT-3.5, in self-chats between two instructed chatbots. A system-prompt instruction drifted within eight rounds of conversation. The authors trace the drift to attention decaying over long exchanges.',
+            claimId: 'prompting-158',
+            check: { statement: 'A system-prompt instruction drifted within eight rounds of conversation.', verdict: 'True' },
+            badge: 'Self-chats on two 2024 models',
+        },
+        {
+            heading: 'Several constraints at once',
+            text: 'What about several constraints at once? A 2026 benchmark built its constraints from real conversations, and tested current assistants. Constraint-following accuracy fell as a conversation grew: by more than 11 percent for one constraint, and by more than 40 percent for several at once. Constraints added or replaced in the middle of a conversation cost more than 9 percent. The finding names no model, so this lesson gives the year of the benchmark.',
+            claimId: 'prompting-160',
+            check: { statement: 'Several constraints at once lost more accuracy than one as the conversation grew.', verdict: 'True' },
+            badge: 'A 2026 constraint benchmark',
+        },
+        {
+            heading: 'Prohibitions and requirements',
+            text: 'Do all instructions fade alike? A 2026 study ran 4,416 trials across 12 models from 8 providers. Prohibitions in a system prompt decayed over turns while requirements held. In the reported case, Mistral Large 3, compliance with "never do X" fell from 73 percent at turn 5 to 33 percent at turn 16. Re-injecting the constraints before the decay restored compliance.',
+            claimId: 'prompting-161',
+            check: { statement: 'Prohibitions and requirements in a system prompt decayed at the same rate.', verdict: 'False' },
+            badge: '12 models from 8 providers, 2026',
+        },
+        {
+            heading: 'A reminder',
+            text: 'Can a reminder help? A 2025 study on open-weight models found that simple reminders reliably reduced divergence. Two 2025 and 2026 studies kept global instructions in a dedicated prefix, and that improved instruction adherence on 1.7B to 7B models. Our review draws one finding from these studies: re-stating persistent instructions during a conversation reduces drift from the user\'s goal.',
+            claimId: 'prompting-99',
+            check: { statement: 'Re-stating persistent instructions during a conversation reduced drift from the user\'s goal.', verdict: 'True' },
+            badge: 'Reminders and prefixes, 2025 and 2026',
+        },
     ],
     detective: {
         heading: 'Detective case',
@@ -3535,7 +3575,8 @@ exports.instructionsFadeOverTurns = {
                 high: 33,
                 unit: '%',
                 claimId: 'prompting-161',
-                reveal: '33 percent, for Mistral Large 3 in a 2026 study of 12 models. Re-injecting the constraints before the decay restored compliance.',
+                // E51. The finding page on -161 states the re-injection, so the reveal gives the figure alone.
+                reveal: '33 percent, for Mistral Large 3 in a 2026 study of 12 models.',
             },
             {
                 question: 'As a conversation grew, by more than how much did accuracy fall with one constraint?',
@@ -3559,16 +3600,11 @@ exports.instructionsFadeOverTurns = {
             },
         ],
     },
-    applyIntro: 'So how do you keep an instruction in force? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect instruction-following accuracy to fall with each additional turn, even for a reasoning model, as o1-preview dropped from 0.877 at the first turn to 0.707 at the third in 2024.', claimId: 'prompting-60', headline: 'Expect accuracy to fall with each turn' },
-        { text: 'Expect a system-prompt instruction to drift within eight rounds of conversation, as on LLaMA2-chat-70B and GPT-3.5 in 2024.', claimId: 'prompting-158', headline: 'Expect drift within eight rounds' },
-        { text: 'Expect constraint-following accuracy to fall as a conversation grows, by more than 11 percent for one constraint and by more than 40 percent for several, as in a 2026 benchmark.', claimId: 'prompting-160', headline: 'Expect several constraints to fall further' },
-        { text: 'Re-inject the constraints of a system prompt before they decay, as that restored compliance in a 2026 study of 12 models.', claimId: 'prompting-161', headline: 'Re-inject constraints before they decay' },
-        { text: 'Re-state persistent instructions during a conversation to reduce drift from the user\'s goal, as simple reminders did on open-weight models in a 2025 study.', claimId: 'prompting-99', headline: 'Re-state persistent instructions' },
-        { text: 'Every few turns, check the answers of a long conversation against its first instructions.' },
-    ],
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So how do you keep an instruction in force? The findings describe what the research measured, and the research measured other models. The step below is our own advice, and the page marks it as ungraded.',
+    apply: [{ text: 'Every few turns, check the answers of a long conversation against its first instructions.' }],
     bossFight: { notCovered: 'This lesson does not cover feedback, topic switches and stale requirements.', seeLessonId: 'feedback-topics-and-stale-requirements' },
+    order: ['idea', 'gapGuesser', 'findings', 'detective', 'show', 'apply', 'close', 'sources'],
 };
 exports.feedbackTopicsStaleRequirements = {
     id: 'feedback-topics-and-stale-requirements',
@@ -3617,61 +3653,73 @@ exports.feedbackTopicsStaleRequirements = {
             ],
         },
     },
-    why: [
-        'Start with a correction. Say you tell the model that an answer is wrong, and it changes the answer. Numerous 2024 models were tested on question answering, translation and email writing. As a conversation grew, a model gradually forgot the user\'s corrective feedback and rolled back to its own earlier answer. Prompts that recall and repeat the feedback helped.',
-        'What if you change your mind? In 2026, eight models were tested on dialogues that carried superseded or withdrawn requirements. Mean task score fell from 0.476 to 0.384. Tracking the active requirements explicitly closed only part of that gap, and even the true final state did not recover single-turn performance.',
-        'Does a model\'s own past output pull at it too? In eight agentic environments in 2026, a model in a long multi-turn run copied its own earlier responses as if they were few-shot examples. The copying grew with the context length. It was measured through attention to earlier responses. The finding names no model, so this lesson gives the year.',
-        'Then a change of topic. Five leading 2026 models were tested on topic switches. After a switch, the earlier topic kept leaking into the next answer, mostly in style, and most strongly in the first 100 to 200 tokens of that answer. A prompt-level "reset" instruction was unreliable, and often made it worse.',
-        'Is it all bad news? Over a 200-turn chaotic conversation in 2025, a GPT-4 variant and DeepSeek kept key facts and instructions better than expected. They still often skipped parts of multi-part instructions. The finding draws its line between retrieval of a stated fact and compliance with a detailed instruction.',
-    ],
-    truthCheck: [
-        { statement: 'As a conversation grew, models kept the user\'s corrective feedback in force.', verdict: 'False' },
-        { statement: 'Tracking the active requirements explicitly closes the gap that stale requirements open.', verdict: 'Partly' },
-        { statement: 'In a long run, a model copied its own earlier responses like few-shot examples.', verdict: 'True' },
-        { statement: 'A prompt-level "reset" instruction reliably stops an old topic leaking into the next answer.', verdict: 'False' },
-        { statement: 'Over 200 turns, two models kept key facts better than expected.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-159', label: 'Feedback across numerous 2024 models' },
-        { claimId: 'prompting-101', label: 'Stale requirements, eight 2026 models' },
-        { claimId: 'prompting-106', label: 'Self-copying in eight agentic environments' },
-        { claimId: 'prompting-163', label: 'Topic switches, five 2026 models' },
-        { claimId: 'prompting-162', label: 'A 200-turn test, 2025' },
+    // E51. One page for each finding, from your own correction to what held up over 200 turns.
+    findings: [
+        {
+            heading: 'A correction',
+            text: 'What happens to a correction? Say you tell the model that an answer is wrong, and it changes the answer. Numerous 2024 models were tested on question answering, translation and email writing. As a conversation grew, a model gradually forgot the user\'s corrective feedback and rolled back to its own earlier answer. Prompts that recall and repeat the feedback helped.',
+            claimId: 'prompting-159',
+            check: { statement: 'As a conversation grew, models kept the user\'s corrective feedback in force.', verdict: 'False' },
+            badge: 'Feedback across numerous 2024 models',
+        },
+        {
+            heading: 'A requirement you withdrew',
+            text: 'What if you change your mind? In 2026, eight models were tested on dialogues that carried superseded or withdrawn requirements. Mean task score fell from 0.476 to 0.384. Tracking the active requirements explicitly closed only part of that gap, and even the true final state did not recover single-turn performance.',
+            claimId: 'prompting-101',
+            check: { statement: 'Tracking the active requirements explicitly closes the gap that stale requirements open.', verdict: 'Partly' },
+            badge: 'Stale requirements, eight 2026 models',
+        },
+        {
+            heading: 'The model\'s own earlier answers',
+            text: 'Does a model\'s own past output pull at it too? In eight agentic environments in 2026, a model in a long multi-turn run copied its own earlier responses as if they were few-shot examples. The copying grew with the context length. It was measured through attention to earlier responses. The finding names no model, so this lesson gives the year.',
+            claimId: 'prompting-106',
+            check: { statement: 'In a long run, a model copied its own earlier responses like few-shot examples.', verdict: 'True' },
+            badge: 'Self-copying in eight agentic environments',
+        },
+        {
+            heading: 'A change of topic',
+            text: 'What happens after a change of topic? Five leading 2026 models were tested on topic switches. After a switch, the earlier topic kept leaking into the next answer, mostly in style, and most strongly in the first 100 to 200 tokens of that answer. A prompt-level "reset" instruction was unreliable, and often made it worse.',
+            claimId: 'prompting-163',
+            check: { statement: 'A prompt-level "reset" instruction reliably stops an old topic leaking into the next answer.', verdict: 'False' },
+            badge: 'Topic switches, five 2026 models',
+        },
+        {
+            heading: 'What held up',
+            text: 'Is it all bad news? Over a 200-turn chaotic conversation in 2025, a GPT-4 variant and DeepSeek kept key facts and instructions better than expected. They still often skipped parts of multi-part instructions. The finding draws its line between retrieval of a stated fact and compliance with a detailed instruction.',
+            claimId: 'prompting-162',
+            check: { statement: 'Over 200 turns, two models kept key facts better than expected.', verdict: 'True' },
+            badge: 'A 200-turn test, 2025',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'Forty turns into a chat about a pricing page, you told the model to drop the discount banner, then moved on to the FAQ. The FAQ draft mentions the banner. What do you do?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Type "Forget everything above and reset."',
                 claimId: 'prompting-163',
-                feedback: 'A prompt-level "reset" instruction was unreliable and often made the leak worse.',
+                feedback: 'The finding "A change of topic" rules this out.',
             },
             {
                 text: 'Keep a list of the active requirements in the chat, and expect it to fix the problem fully.',
                 claimId: 'prompting-101',
-                feedback: 'Tracking the active requirements explicitly closed only part of the gap.',
+                feedback: 'The finding "A requirement you withdrew" rules this out.',
             },
             {
                 text: 'Correct it once and trust that the correction holds.',
                 claimId: 'prompting-159',
-                feedback: 'As a conversation grew, models gradually forgot corrective feedback and rolled back to their earlier answer.',
+                feedback: 'The finding "A correction" rules this out.',
             },
             { text: 'Start a new conversation with the current requirements written out.', feedback: 'A new conversation holds only what you write into it.' },
         ],
     },
-    applyIntro: 'So how do you steer a long conversation? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Recall and repeat your corrective feedback as a conversation grows, as such prompts helped numerous 2024 models that rolled back to their earlier answers.', claimId: 'prompting-159', headline: 'Recall and repeat your corrective feedback' },
-        { text: 'Track the active requirements explicitly when you supersede or withdraw one, and expect that to close only part of the gap, as on eight models in 2026.', claimId: 'prompting-101', headline: 'Track active requirements, and expect a partial fix' },
-        { text: 'Expect a model in a long multi-turn run to copy its own earlier responses as if they were few-shot examples, more so as the context grows, as in eight agentic environments in 2026.', claimId: 'prompting-106', headline: 'Expect a model to copy its own answers' },
-        { text: 'Expect an earlier topic to leak into the next answer after a topic switch, as on five leading 2026 models.', claimId: 'prompting-163', headline: 'Expect an old topic to leak' },
-        { text: 'Expect a prompt-level "reset" instruction to be unreliable and often to make that leak worse, as on those five models.', claimId: 'prompting-163', headline: 'Expect a reset instruction to be unreliable' },
-        { text: 'Expect a model to keep key facts over a long conversation and still often skip parts of a multi-part instruction, as a GPT-4 variant and DeepSeek did over 200 turns in 2025.', claimId: 'prompting-162', headline: 'Expect facts to hold and instruction parts to slip' },
-        { text: 'Start a new conversation when you change the topic or drop a requirement.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover how agents drift over long runs.', seeLessonId: 'agent-drift-over-long-runs' },
+    // E51. No guess game, so no predict page: the hook is the only question before the findings.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.agentDriftLongRuns = {
     id: 'agent-drift-over-long-runs',
@@ -3708,28 +3756,46 @@ exports.agentDriftLongRuns = {
             highlight: 'mut',
         },
     },
-    why: [
-        'Start with the count of steps. A 2026 study ran nine models from 1.2B to 671B parameters, including three deployed proprietary systems, over 10,664 trajectories. Agent task success decayed geometrically with the number of dependent steps. On a tool-use loop, every model tested fell from near-perfect success to near zero within sixteen steps. Per-step reliability rose with scale, but it saturated well below 1.',
-        'Does a smaller context window help? The same 2026 study bounded the context window of an agent. That steepened the long-horizon decay instead of easing it. The finding gives the reason: the decay follows step count rather than context length.',
-        'Which steps matter most? In τ-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models, agent failures concentrated in environment-mutating steps. Each additional deviation in a mutating action cut the odds of success by up to 92 percent on Airline and 96 percent on Retail. Deviations in read-only steps had little effect.',
-        'Does one wrong turn lead to another? In 2026, 22 frontier models were run on 108 tool-use tasks, three runs each. Agent drift was self-reinforcing: each tool call off the usual solution path raised the probability that the next call was also off the path by 22.7 percentage points. The gap only opened after the first half of the trajectory.',
-        'And the wider picture? A 2026 synthesis of 27 benchmark, taxonomy and audit papers from 2023 to 2026 found that agent failures compound nonlinearly with task length. Strong sub-task performance does not reliably become end-to-end success. Added scaffolding does not consistently improve reliability.',
-    ],
-    truthCheck: [
-        { statement: 'Every model tested fell to near-zero success within sixteen steps of a tool-use loop.', verdict: 'True' },
-        { statement: 'Bounding an agent\'s context window eased its long-horizon decay.', verdict: 'False' },
-        { statement: 'Deviations in read-only steps hurt success as much as deviations in mutating steps.', verdict: 'False' },
-        { statement: 'A tool call off the usual path made the next off-path call more likely.', verdict: 'True' },
-        { statement: 'Added scaffolding consistently improved agent reliability.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-64', label: 'Nine models, 10,664 trajectories, 2026' },
-        { claimId: 'prompting-65', label: 'Bounded context, the same study' },
-        { claimId: 'prompting-67', label: 'τ-Bench and SWE-Bench Verified traces' },
-        { claimId: 'prompting-68', label: '22 frontier models, 108 tasks' },
-        { claimId: 'prompting-69', label: 'A synthesis of 27 papers' },
-        { claimId: 'prompting-70', label: 'The reliable step myth' },
+    // E51. One page for each finding, from the count of steps in your own run to the wider picture.
+    findings: [
+        {
+            heading: 'The count of steps',
+            text: 'What happens as the count of steps grows? A 2026 study ran nine models from 1.2B to 671B parameters, including three deployed proprietary systems, over 10,664 trajectories. Agent task success decayed geometrically with the number of dependent steps. On a tool-use loop, every model tested fell from near-perfect success to near zero within sixteen steps. Per-step reliability rose with scale, but it saturated well below 1.',
+            claimId: 'prompting-64',
+            check: { statement: 'Every model tested fell to near-zero success within sixteen steps of a tool-use loop.', verdict: 'True' },
+            badge: 'Nine models, 10,664 trajectories, 2026',
+            withMyth: true,
+        },
+        {
+            heading: 'A smaller context window',
+            text: 'Does a smaller context window help? The same 2026 study bounded the context window of an agent. That steepened the long-horizon decay instead of easing it. The finding gives the reason: the decay follows step count rather than context length.',
+            claimId: 'prompting-65',
+            check: { statement: 'Bounding an agent\'s context window eased its long-horizon decay.', verdict: 'False' },
+            badge: 'Bounded context, the same study',
+        },
+        {
+            heading: 'Steps that change the environment',
+            text: 'Which steps matter most? In τ-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models, agent failures concentrated in environment-mutating steps. Each additional deviation in a mutating action cut the odds of success by up to 92 percent on Airline and 96 percent on Retail. Deviations in read-only steps had little effect.',
+            claimId: 'prompting-67',
+            check: { statement: 'Deviations in read-only steps hurt success as much as deviations in mutating steps.', verdict: 'False' },
+            badge: 'τ-Bench and SWE-Bench Verified traces',
+        },
+        {
+            heading: 'One wrong turn after another',
+            text: 'Does one wrong turn lead to another? In 2026, 22 frontier models were run on 108 tool-use tasks, three runs each. Agent drift was self-reinforcing: each tool call off the usual solution path raised the probability that the next call was also off the path by 22.7 percentage points. The gap only opened after the first half of the trajectory.',
+            claimId: 'prompting-68',
+            check: { statement: 'A tool call off the usual path made the next off-path call more likely.', verdict: 'True' },
+            badge: '22 frontier models, 108 tasks',
+        },
+        {
+            heading: 'The wider picture',
+            text: 'And the wider picture? A 2026 synthesis of 27 benchmark, taxonomy and audit papers from 2023 to 2026 found that agent failures compound nonlinearly with task length. Strong sub-task performance does not reliably become end-to-end success. Added scaffolding does not consistently improve reliability.',
+            claimId: 'prompting-69',
+            check: { statement: 'Added scaffolding consistently improved agent reliability.', verdict: 'False' },
+            badge: 'A synthesis of 27 papers',
+        },
     ],
     myth: {
         claimId: 'prompting-70',
@@ -3754,22 +3820,24 @@ exports.agentDriftLongRuns = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent must run a 30-step job that edits customer records. It passed every single step in testing. How do you ship it?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Ship it as one run, since it passes each step.',
                 claimId: 'prompting-64',
-                feedback: 'Success decayed geometrically with the number of dependent steps, to near zero within sixteen steps.',
+                feedback: 'The finding "The count of steps" rules this out.',
             },
             {
                 text: 'Shrink its context window to keep it focused.',
                 claimId: 'prompting-65',
-                feedback: 'Bounding the context window steepened the long-horizon decay instead of easing it.',
+                feedback: 'The finding "A smaller context window" rules this out.',
             },
-            { text: 'Add more scaffolding around it.', claimId: 'prompting-69', feedback: 'Added scaffolding did not consistently improve reliability.' },
+            { text: 'Add more scaffolding around it.', claimId: 'prompting-69', feedback: 'The finding "The wider picture" rules this out.' },
             {
                 text: 'Review only the steps that read records, which are most of the run.',
                 claimId: 'prompting-67',
-                feedback: 'Failures concentrated in steps that change the environment, and read-only deviations had little effect.',
+                feedback: 'The finding "Steps that change the environment" rules this out.',
             },
             {
                 text: 'Split the job into shorter runs, and review each step that changes the records.',
@@ -3777,16 +3845,8 @@ exports.agentDriftLongRuns = {
             },
         ],
     },
-    applyIntro: 'So what do you plan for when an agent faces a long run? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect agent task success to decay geometrically with the number of dependent steps, as every model tested fell from near-perfect success to near zero within sixteen steps on a tool-use loop in a 2026 study.', claimId: 'prompting-64', headline: 'Expect success to decay with each dependent step' },
-        { text: 'Expect a bounded context window to steepen long-horizon decay instead of easing it, as in that 2026 study of nine models.', claimId: 'prompting-65', headline: 'Expect a bounded context to steepen decay' },
-        { text: 'Expect agent failures to concentrate in environment-mutating steps rather than read-only steps, as in τ-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models.', claimId: 'prompting-67', headline: 'Expect failures in mutating steps' },
-        { text: 'Expect a tool call off the usual solution path to raise the probability that the next call is also off it, by 22.7 percentage points across 22 frontier models in 2026.', claimId: 'prompting-68', headline: 'Expect one off-path call to invite another' },
-        { text: 'Do not expect added scaffolding to improve reliability consistently, as a 2026 synthesis of 27 papers found.', claimId: 'prompting-69', headline: 'Do not count on scaffolding for reliability' },
-        { text: 'Split a long agent task into shorter runs, and review each step that changes the environment.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover retrieval, model handoffs and branches in a conversation.', seeLessonId: 'retrieval-handoffs-and-branches' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.retrievalHandoffsBranches = {
     id: 'retrieval-handoffs-and-branches',
@@ -3801,7 +3861,8 @@ exports.retrievalHandoffsBranches = {
         apply: 'Shaping a long conversation',
         close: 'Boss fight',
     },
-    idea: 'A long conversation is not always one model reading one growing thread. It can pull in retrieved documents at each turn, pass from one model to another, or wander off into an exploration and come back. Do those moves change the answers you get? This lesson looks at three findings on them, from ten LLM assistants in 2026, GPT-5-class and other 2026 models, and a 2025 controlled experiment. One finding describes a cost, one a shift that went either way, and one a structure that helped.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'A long conversation is not always one model reading one growing thread. It can pull in retrieved documents at each turn, pass from one model to another, or wander off into an exploration and come back. This lesson looks at three findings on them, from ten LLM assistants in 2026, GPT-5-class and other 2026 models, and a 2025 controlled experiment. One finding describes a cost, one a shift that went either way, and one a structure that helped. So do those moves change the answers you get?',
     show: {
         illustrative: false,
         alt: 'Sort three moves in a conversation by what they did. Multi-turn retrieval hurt performance and reliability across ten assistants in 2026. A model handoff went either way on GPT-5-class and other 2026 models. Branching to isolate an exploration helped in a 2025 controlled experiment.',
@@ -3828,25 +3889,39 @@ exports.retrievalHandoffsBranches = {
             ],
         },
     },
-    why: [
-        'Why put these three findings together? Each one looks at a conversation that is more than one model reading one growing thread. Retrieval adds documents at each turn, a handoff changes the model, and a branch splits the thread. The research measured different models, so each finding keeps its own models and year.',
-        'Start with retrieval. Ten LLM assistants with eight retrieval systems were run over 1.5 million simulated conversations in 2026. In multi-turn retrieval-augmented use, performance fell by up to 21 percent relative, and unreliability rose by 47 percent. The finding names two failure modes. Either rephrasing distorts the retrieval query, or retrieval succeeds and the model fails to combine evidence across turns.',
-        'What happens when you change the model halfway? GPT-5-class and other 2026 models were tested on CoQA and Multi-IF. Switching the model in the middle of a conversation shifted the outcome by as much as a model tier: one handoff moved strict success by -8 to +13 points. Some models degraded under any foreign history, and others improved.',
-        'What does a branch mean here? You leave the main thread where it is, and explore a side question in a separate branch of the conversation. The main thread does not carry that exploration with it. That is the structure the finding compares with one long linear thread.',
-        'Does the branch help? A 2025 controlled experiment covered 30 software engineering scenarios. Branching a conversation to isolate an exploration gave better answers than one long linear thread, and cut the context by 58 percent. The gain concentrated in complex scenarios with distant explorations.',
-    ],
-    truthCheck: [
-        { statement: 'Retrieval, a handoff and a branch each make a conversation more than one growing thread.', verdict: 'True' },
-        { statement: 'Multi-turn retrieval made the assistants more reliable.', verdict: 'False' },
-        { statement: 'Switching the model in the middle of a conversation always lowered strict success.', verdict: 'False' },
-        { statement: 'In a branch, the main thread does not carry the side exploration.', verdict: 'True' },
-        { statement: 'Branching to isolate an exploration gave better answers and a smaller context.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-63', label: 'Ten assistants, 1.5 million conversations' },
-        { claimId: 'prompting-102', label: 'Handoffs on CoQA and Multi-IF' },
-        { claimId: 'prompting-105', label: 'One 2025 controlled experiment' },
+    // E51. One page for each finding, in the order of the three moves: retrieve, hand off, branch.
+    findings: [
+        {
+            heading: 'Retrieval over several turns',
+            text: 'What does retrieval over several turns cost? Ten LLM assistants with eight retrieval systems were run over 1.5 million simulated conversations in 2026. In multi-turn retrieval-augmented use, performance fell by up to 21 percent relative, and unreliability rose by 47 percent. The finding names two failure modes. Either rephrasing distorts the retrieval query, or retrieval succeeds and the model fails to combine evidence across turns.',
+            claimId: 'prompting-63',
+            aside: {
+                heading: 'Why these three findings go together',
+                text: 'Each one looks at a conversation that is more than one model reading one growing thread. Retrieval adds documents at each turn, a handoff changes the model, and a branch splits the thread. The research measured different models, so each finding keeps its own models and year.',
+            },
+            check: { statement: 'Multi-turn retrieval made the assistants more reliable.', verdict: 'False' },
+            badge: 'Ten assistants, 1.5 million conversations',
+        },
+        {
+            heading: 'A model handoff',
+            text: 'What happens when you change the model halfway? GPT-5-class and other 2026 models were tested on CoQA and Multi-IF. Switching the model in the middle of a conversation shifted the outcome by as much as a model tier: one handoff moved strict success by -8 to +13 points. Some models degraded under any foreign history, and others improved.',
+            claimId: 'prompting-102',
+            aside: {
+                heading: 'What a branch means',
+                text: 'You leave the main thread where it is, and explore a side question in a separate branch of the conversation. The main thread does not carry that exploration with it. That is the structure the next finding compares with one long linear thread.',
+            },
+            check: { statement: 'Switching the model in the middle of a conversation always lowered strict success.', verdict: 'False' },
+            badge: 'Handoffs on CoQA and Multi-IF',
+        },
+        {
+            heading: 'A branch',
+            text: 'Does a branch help? A 2025 controlled experiment covered 30 software engineering scenarios. Branching a conversation to isolate an exploration gave better answers than one long linear thread, and cut the context by 58 percent. The gain concentrated in complex scenarios with distant explorations.',
+            claimId: 'prompting-105',
+            check: { statement: 'Branching to isolate an exploration gave better answers and a smaller context.', verdict: 'True' },
+            badge: 'One 2025 controlled experiment',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -3883,15 +3958,11 @@ exports.retrievalHandoffsBranches = {
             },
         ],
     },
-    applyIntro: 'So what do you do with a conversation that retrieves, changes hands or explores? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect performance to fall by up to 21 percent relative, and unreliability to rise by 47 percent, in multi-turn retrieval-augmented use, as across ten LLM assistants in 2026.', claimId: 'prompting-63', headline: 'Expect retrieval over turns to cost performance' },
-        { text: 'Expect such a failure to come either from rephrasing that distorts the retrieval query or from a model that fails to combine evidence across turns, as across those ten assistants.', claimId: 'prompting-63', headline: 'Expect query distortion or a failure to combine' },
-        { text: 'Expect a switch of model in the middle of a conversation to shift the outcome by as much as a model tier, with one handoff moving strict success by -8 to +13 points on GPT-5-class and other 2026 models.', claimId: 'prompting-102', headline: 'Expect a handoff to shift results up to a tier' },
-        { text: 'Branch a conversation to isolate an exploration, as that gave better answers than one long linear thread and cut the context by 58 percent in a 2025 controlled experiment.', claimId: 'prompting-105', headline: 'Branch to isolate an exploration' },
-        { text: 'Test a model handoff on your own conversations before you rely on it.' },
-    ],
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So what do you do with a conversation that retrieves, changes hands or explores? The findings describe what the research measured, and the research measured other models. The step below is our own advice, and the page marks it as ungraded.',
+    apply: [{ text: 'Test a model handoff on your own conversations before you rely on it.' }],
     bossFight: { notCovered: 'This lesson does not cover how prompting techniques age across models.', seeLessonId: 'prompting-techniques-age' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 exports.promptingTechniquesAge = {
     id: 'prompting-techniques-age',
@@ -3936,53 +4007,75 @@ exports.promptingTechniquesAge = {
             ],
         },
     },
-    why: [
-        'What does it mean for a technique to age? Here it means that a technique keeps its wording while the models under it change. Some findings below compare the same techniques on earlier and later models, and others compare techniques across tasks or models. Each finding keeps its own models and year.',
-        'Start with software engineering. A 2024 study tested prompting techniques developed for earlier models on five software engineering tasks. On advanced models, those techniques gave reduced or negative benefit, and simple zero-shot prompting was sometimes better. Techniques that supply execution feedback or precise task guidance did keep their benefit. The models were GPT-4o and the reasoning model o1.',
-        'Do the classic techniques replicate? In 2024, double-checked subsets of reasoning benchmarks were run on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3. Chain of thought, emotional prompts, expert prompts and re-reading showed no significant difference on nearly every test. The finding\'s claim is that well-known prompting techniques often fail to replicate on newer models. The authors name the methodological weaknesses in the original studies.',
-        'Do all models age alike? A 2026 partial replication covered GPT-3.5-Turbo and GPT-4o, Qwen2 and Qwen2.5 7B, and Mistral-7B and Mistral-Large, on function-level code generation. Structured prompting gave the newer GPT models little or negative gain. Qwen models kept benefiting from few-shot examples. So prompting techniques age differently by model family.',
-        'Is there one best technique, then? Three independent evaluations in 2024 and 2025 covered 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks. No prompting technique was best across tasks and models. The effective choice varied with the dataset, the model and the task type. The models ran from GPT-3.5 and Llama 2 to DeepSeek-V3 and o3-mini.',
-        'And on a hard judgment task? In 2025, 38 prompts were tested on forecasting with Claude 3.5 Sonnet, Claude 3.5 Haiku, GPT-4o and Llama 3.1 405B, plus o1 and o1-mini. Most prompt variants gave negligible gains, and some popular strategies lowered accuracy. Prompting the model to reason in a Bayesian way hurt most.',
-    ],
-    truthCheck: [
-        { statement: 'Here, a technique ages when its wording stays and the models under it change.', verdict: 'True' },
-        { statement: 'Techniques built for earlier models kept their benefit on GPT-4o and o1.', verdict: 'Partly' },
-        { statement: 'Chain of thought, emotional, expert and re-reading prompts replicated well on newer models.', verdict: 'False' },
-        { statement: 'Prompting techniques age the same way in every model family.', verdict: 'False' },
-        { statement: 'The effective technique varied with the dataset, the model and the task type.', verdict: 'True' },
-        { statement: 'On forecasting, most prompt variants gave large gains.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-09', label: 'GPT-4o and o1 on five tasks' },
-        { claimId: 'prompting-118', label: 'A 2024 replication on five models' },
-        { claimId: 'prompting-165', label: 'A 2026 partial replication' },
-        { claimId: 'prompting-10', label: 'Three evaluations, 14 techniques' },
-        { claimId: 'prompting-191', label: '38 forecasting prompts, 2025' },
+    // E51. One page for each finding, from the trick in your own template to a hard judgment task.
+    findings: [
+        {
+            heading: 'Old techniques on advanced models',
+            text: 'Does a technique built for earlier models still help an advanced one? A 2024 study tested prompting techniques developed for earlier models on five software engineering tasks. On advanced models, those techniques gave reduced or negative benefit, and simple zero-shot prompting was sometimes better. Techniques that supply execution feedback or precise task guidance did keep their benefit. The models were GPT-4o and the reasoning model o1.',
+            claimId: 'prompting-09',
+            aside: {
+                heading: 'What it means for a technique to age',
+                text: 'Here it means that a technique keeps its wording while the models under it change. Some findings in this lesson compare the same techniques on earlier and later models, and others compare techniques across tasks or models. Each finding keeps its own models and year.',
+            },
+            check: { statement: 'Techniques built for earlier models kept their benefit on GPT-4o and o1.', verdict: 'Partly' },
+            badge: 'GPT-4o and o1 on five tasks',
+        },
+        {
+            heading: 'The classic techniques',
+            text: 'Do the classic techniques replicate? In 2024, double-checked subsets of reasoning benchmarks were run on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3. Chain of thought, emotional prompts, expert prompts and re-reading showed no significant difference on nearly every test. The finding\'s claim is that well-known prompting techniques often fail to replicate on newer models. The authors name the methodological weaknesses in the original studies.',
+            claimId: 'prompting-118',
+            check: { statement: 'Chain of thought, emotional, expert and re-reading prompts replicated well on newer models.', verdict: 'False' },
+            badge: 'A 2024 replication on five models',
+        },
+        {
+            heading: 'Model families',
+            text: 'Do all models age alike? A 2026 partial replication covered GPT-3.5-Turbo and GPT-4o, Qwen2 and Qwen2.5 7B, and Mistral-7B and Mistral-Large, on function-level code generation. Structured prompting gave the newer GPT models little or negative gain. Qwen models kept benefiting from few-shot examples. So prompting techniques age differently by model family.',
+            claimId: 'prompting-165',
+            check: { statement: 'Prompting techniques age the same way in every model family.', verdict: 'False' },
+            badge: 'A 2026 partial replication',
+        },
+        {
+            heading: 'One best technique',
+            text: 'Is there one best technique, then? Three independent evaluations in 2024 and 2025 covered 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks. No prompting technique was best across tasks and models. The effective choice varied with the dataset, the model and the task type. The models ran from GPT-3.5 and Llama 2 to DeepSeek-V3 and o3-mini.',
+            claimId: 'prompting-10',
+            check: { statement: 'The effective technique varied with the dataset, the model and the task type.', verdict: 'True' },
+            badge: 'Three evaluations, 14 techniques',
+        },
+        {
+            heading: 'A hard judgment task',
+            text: 'And on a hard judgment task? In 2025, 38 prompts were tested on forecasting with Claude 3.5 Sonnet, Claude 3.5 Haiku, GPT-4o and Llama 3.1 405B, plus o1 and o1-mini. Most prompt variants gave negligible gains, and some popular strategies lowered accuracy. Prompting the model to reason in a Bayesian way hurt most.',
+            claimId: 'prompting-191',
+            check: { statement: 'On forecasting, most prompt variants gave large gains.', verdict: 'False' },
+            badge: '38 forecasting prompts, 2025',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'You are moving a two-year-old template, full of tricks, to a new model. A teammate wants to keep every trick, because each one once helped. What do you ship?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Keep every trick, since each one worked before.',
                 claimId: 'prompting-09',
-                feedback: 'Techniques developed for earlier models can give reduced or negative benefit on advanced models.',
+                feedback: 'The finding "Old techniques on advanced models" rules this out.',
             },
             {
                 text: 'Keep the emotional and expert prompts, which are proven.',
                 claimId: 'prompting-118',
-                feedback: 'They showed no significant difference on nearly every test on newer models.',
+                feedback: 'The finding "The classic techniques" rules this out.',
             },
             {
                 text: 'Replace them all with the one technique that is best everywhere.',
                 claimId: 'prompting-10',
-                feedback: 'No prompting technique was best across tasks and models.',
+                feedback: 'The finding "One best technique" rules this out.',
             },
             {
                 text: 'Assume that every model family responds to the tricks the same way.',
                 claimId: 'prompting-165',
-                feedback: 'Structured prompting gave newer GPT models little or negative gain, while Qwen models kept benefiting from few-shot examples.',
+                feedback: 'The finding "Model families" rules this out.',
             },
             {
                 text: 'Test each technique in the template against a plain zero-shot prompt on your own task.',
@@ -3990,16 +4083,9 @@ exports.promptingTechniquesAge = {
             },
         ],
     },
-    applyIntro: 'So what do you do with a technique that you have used for a while? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect a prompting technique developed for earlier models to give reduced or negative benefit on an advanced model, and simple zero-shot prompting to be sometimes better, as on five software engineering tasks with GPT-4o and o1 in 2024.', claimId: 'prompting-09', headline: 'Expect old techniques to fade on advanced models' },
-        { text: 'Expect chain of thought, emotional prompts, expert prompts and re-reading often to show no significant difference on a newer model, as on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3 in 2024.', claimId: 'prompting-118', headline: 'Expect classic tricks to often show no difference' },
-        { text: 'Expect a technique to age differently by model family, as structured prompting gave newer GPT models little or negative gain while Qwen models kept benefiting from few-shot examples in 2026.', claimId: 'prompting-165', headline: 'Expect each model family to age differently' },
-        { text: 'Expect the effective technique to vary with the dataset, the model and the task type, as in three evaluations on models from GPT-3.5 to o3-mini in 2024 and 2025.', claimId: 'prompting-10', headline: 'Expect the best technique to vary' },
-        { text: 'Expect most prompt variants to give negligible gains on a hard judgment task such as forecasting, and some popular strategies to lower accuracy, as on Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025.', claimId: 'prompting-191', headline: 'Expect most variants to give negligible gains on forecasting' },
-        { text: 'When you change models, test each technique in your template against a plain zero-shot prompt on your own task.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover how one prompt carries from one model to another.', seeLessonId: 'prompts-do-not-travel-between-models' },
+    // E51. No guess game, so no predict page: the hook is the only question before the findings.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.promptsDoNotTravel = {
     id: 'prompts-do-not-travel-between-models',
@@ -4043,29 +4129,47 @@ exports.promptsDoNotTravel = {
                     'Seven models from 3B to 70B parameters on three tasks, 2025',
                 ],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-15', 'prompting-56', 'prompting-139', 'prompting-140'],
         },
     },
-    why: [
-        'What does it mean for a prompt to travel? Here it means that you keep the wording of a prompt and change the model under it. The four findings below each look at that move from a different side. Each finding keeps its own models and year.',
-        'Start with format. In a 2023 study, format performance correlated only weakly between models, so a prompt tuned on one model did not carry its advantage to another. The source argues that this is what makes a model comparison on a single format methodologically unsound. That study measured LLaMA-2 7B, 13B and 70B, Falcon-7B and Falcon-7B-Instruct.',
-        'What about two models of the same family? In 2024, a study ran 21 models from 770M to 70B parameters on four classification datasets. The best prompt template did not transfer between setups, or even between models of the same family. A 2025 study calls the effect model drifting, and finds it common and severe.',
-        'Does this change which model looks best? A 2026 study used academic and internal industry benchmarks. Optimizing the prompt separately for each model changed which model ranked best. The study tested this against a static shared template, which is the usual evaluation practice. The finding names no model, so this lesson gives the year of the study.',
-        'And when a search picks the pattern? In 2025, seven models from 3B to 70B parameters were tested on three tasks. The best prompting pattern differed by model and task. An automated search over patterns and examples gained 9.21 points on average, and up to 67.5.',
-    ],
-    truthCheck: [
-        { statement: 'Here, a prompt travels when its wording stays and the model under it changes.', verdict: 'True' },
-        { statement: 'Format performance correlated strongly between the models of the 2023 study.', verdict: 'False' },
-        { statement: 'The best prompt template transferred between models of the same family.', verdict: 'False' },
-        { statement: 'Optimizing the prompt separately for each model changed which model ranked best.', verdict: 'True' },
-        { statement: 'One prompting pattern was best on every model and task in the 2025 search.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-15', label: 'LLaMA-2 and Falcon formats, 2023' },
-        { claimId: 'prompting-56', label: '21 models and a 2025 study' },
-        { claimId: 'prompting-139', label: 'Per-model optimization, a 2026 study' },
-        { claimId: 'prompting-140', label: 'Seven models, an automated search' },
-        { claimId: 'prompting-32', label: 'The portable prompt myth' },
+    // E51. One page for each finding, from the prompt that you tuned to a search that picks the pattern.
+    findings: [
+        {
+            heading: 'A tuned format on another model',
+            text: 'Does a tuned format carry over to another model? In a 2023 study, format performance correlated only weakly between models, so a prompt tuned on one model did not carry its advantage to another. The source argues that this is what makes a model comparison on a single format methodologically unsound. That study measured LLaMA-2 7B, 13B and 70B, Falcon-7B and Falcon-7B-Instruct.',
+            claimId: 'prompting-15',
+            aside: {
+                heading: 'What it means for a prompt to travel',
+                text: 'Here it means that you keep the wording of a prompt and change the model under it. The four findings in this lesson each look at that move from a different side. Each finding keeps its own models and year.',
+            },
+            check: { statement: 'Format performance correlated strongly between the models of the 2023 study.', verdict: 'False' },
+            badge: 'LLaMA-2 and Falcon formats, 2023',
+            withMyth: true,
+        },
+        {
+            heading: 'Two models of the same family',
+            text: 'What about two models of the same family? In 2024, a study ran 21 models from 770M to 70B parameters on four classification datasets. The best prompt template did not transfer between setups, or even between models of the same family. A 2025 study calls the effect model drifting, and finds it common and severe.',
+            claimId: 'prompting-56',
+            check: { statement: 'The best prompt template transferred between models of the same family.', verdict: 'False' },
+            badge: '21 models and a 2025 study',
+        },
+        {
+            heading: 'Which model looks best',
+            text: 'Does this change which model looks best? A 2026 study used academic and internal industry benchmarks. Optimizing the prompt separately for each model changed which model ranked best. The study tested this against a static shared template, which is the usual evaluation practice. The finding names no model, so this lesson gives the year of the study.',
+            claimId: 'prompting-139',
+            check: { statement: 'Optimizing the prompt separately for each model changed which model ranked best.', verdict: 'True' },
+            badge: 'Per-model optimization, a 2026 study',
+        },
+        {
+            heading: 'A search that picks the pattern',
+            text: 'And when a search picks the pattern? In 2025, seven models from 3B to 70B parameters were tested on three tasks. The best prompting pattern differed by model and task. An automated search over patterns and examples gained 9.21 points on average, and up to 67.5.',
+            claimId: 'prompting-140',
+            check: { statement: 'One prompting pattern was best on every model and task in the 2025 search.', verdict: 'False' },
+            badge: 'Seven models, an automated search',
+        },
     ],
     myth: {
         claimId: 'prompting-32',
@@ -4091,21 +4195,23 @@ exports.promptsDoNotTravel = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'You tuned a prompt for a week on model A. Now you must choose between model A and model B, so you plan to paste the same prompt into B and compare. What do you do?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Compare them with the same prompt, since that is the fair test.',
                 claimId: 'prompting-139',
-                feedback: 'Optimizing the prompt separately for each model changed which model ranked best.',
+                feedback: 'The finding "Which model looks best" rules this out.',
             },
             {
                 text: 'Trust the prompt on B, since B is from the same family as A.',
                 claimId: 'prompting-56',
-                feedback: 'The best template did not transfer, even between models of the same family.',
+                feedback: 'The finding "Two models of the same family" rules this out.',
             },
             {
                 text: 'Expect the advantage that you tuned on A to carry over to B.',
                 claimId: 'prompting-15',
-                feedback: 'Format performance correlated only weakly between models.',
+                feedback: 'The finding "A tuned format on another model" rules this out.',
             },
             {
                 text: 'Test and tune the prompt on each model for your own task before you compare them.',
@@ -4113,15 +4219,8 @@ exports.promptsDoNotTravel = {
             },
         ],
     },
-    applyIntro: 'So what do you do when a prompt has to move to another model? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect a prompt tuned on one model not to carry its advantage to another, as format performance correlated only weakly between LLaMA-2 and Falcon models in 2023.', claimId: 'prompting-15', headline: 'Expect a tuned prompt to lose its edge elsewhere' },
-        { text: 'Expect the best prompt template not to transfer between models, even models of the same family, as across 21 models from 770M to 70B parameters in 2024.', claimId: 'prompting-56', headline: 'Expect templates not to transfer within a family' },
-        { text: 'Expect a prompt optimized separately for each model to change which model ranks best, against a static shared template, as in a 2026 study.', claimId: 'prompting-139', headline: 'Expect per-model prompts to reorder the ranking' },
-        { text: 'Expect the best prompting pattern to differ by model and task, as an automated search over patterns and examples gained 9.21 points on average on seven models in 2025.', claimId: 'prompting-140', headline: 'Expect the best pattern to differ by model' },
-        { text: 'When you move a prompt to another model, test it on your own task before you compare the two models.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover what a model upgrade does to a prompt.', seeLessonId: 'a-model-upgrade-breaks-prompts' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.modelUpgradeBreaksPrompts = {
     id: 'a-model-upgrade-breaks-prompts',
@@ -4136,7 +4235,8 @@ exports.modelUpgradeBreaksPrompts = {
         apply: 'Getting through an upgrade',
         close: 'Boss fight',
     },
-    idea: 'Say your provider ships a new version of your model, and the new version scores higher overall. You switch, and a few requests that used to work now come back wrong. Is that bad luck, or is it part of what an upgrade does? This lesson looks at four findings on prompts and model upgrades, from Llama, GPT, Gemini and Qwen versions in 2024 and 2026, case studies from 2023 and 2025, CodeLlama, DeepSeek-Coder and GPT-4o in 2025, and a 2024 user study. The previous lesson moved a prompt to a different model, and this one moves it to a newer version of the same model.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'Say your provider ships a new version of your model, and the new version scores higher overall. You switch, and a few requests that used to work now come back wrong. This lesson looks at four findings on prompts and model upgrades, from Llama, GPT, Gemini and Qwen versions in 2024 and 2026, case studies from 2023 and 2025, CodeLlama, DeepSeek-Coder and GPT-4o in 2025, and a 2024 user study. The previous lesson moved a prompt to a different model, and this one moves it to a newer version of the same model. So is that bad luck, or is it part of what an upgrade does?',
     show: {
         illustrative: false,
         alt: 'A model upgrade that gained 7.3 points in aggregate still broke items that used to work: up to 8.3 percent of items reliably regressed.',
@@ -4154,27 +4254,43 @@ exports.modelUpgradeBreaksPrompts = {
             highlight: 'items',
         },
     },
-    why: [
-        'What counts as an upgrade here? It is a newer version of a model that you already use, such as Llama 1 to Llama 2, or one GPT version to the next. The prompt stays the same, and the model under it changes. Each finding below keeps the models and the year of its own finding.',
-        'Start with the score. A model upgrade that raises the aggregate score still breaks items that used to work. The finding gives an upgrade that gained 7.3 points, on which up to 8.3 percent of items reliably regressed. Four independent studies back the finding: Llama 1 to Llama 2 in 2024, the GPT-5.4 to GPT-5.6 sequence in 2026, six update pairs across three task families in 2026, and fixed judging prompts across Gemini, GPT, Qwen and Llama versions in 2026.',
-        'What about an update that you did not choose? Silent updates to a hosted model can make a working prompt worse. A structured migration of the prompt can recover the lost reliability. The finding rests on a 2023 case study on toxicity detection over evolving APIs, and a 2025 enterprise case study across successive GPT upgrades. The finding names no model for the 2023 case study, so this lesson gives its year.',
-        'Does generated code break too? In 2025, update scenarios for CodeLlama, DeepSeek-Coder and GPT-4o showed that upgrading a model brings its own regressions in generated code. GPT-4o handled missing imports up to 50 percent worse than GPT-3.5-turbo. Correctness, performance and error handling were the most regression-prone areas.',
-        'So how do you catch the breaks? A 2024 user study looked at a regression-testing tool for model migration. Testing a prompt against the old and new model side by side found about twice as many migration errors as checking outputs by hand. The finding names no model, so this lesson gives the year of the study.',
-    ],
-    truthCheck: [
-        { statement: 'Here, an upgrade is a newer version of a model that you already use.', verdict: 'True' },
-        { statement: 'An upgrade that raises the aggregate score breaks no item that used to work.', verdict: 'False' },
-        { statement: 'A silent update to a hosted model can make a working prompt worse.', verdict: 'True' },
-        { statement: 'GPT-4o handled missing imports better than GPT-3.5-turbo.', verdict: 'False' },
-        { statement: 'Side-by-side testing found about twice as many migration errors as checking outputs by hand.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-164', label: 'Four studies of item regressions' },
-        { claimId: 'prompting-166', label: 'Two case studies, 2023 and 2025' },
-        { claimId: 'prompting-167', label: 'Code regressions in 2025 updates' },
-        { claimId: 'prompting-168', label: 'A 2024 user study of a tool' },
-        { claimId: 'prompting-169', label: 'The free upgrade myth' },
+    // E51. One page for each finding, from the score of your own upgrade to the test that catches the breaks.
+    findings: [
+        {
+            heading: 'A higher score',
+            text: 'Does a higher score mean that nothing broke? A model upgrade that raises the aggregate score still breaks items that used to work. The finding gives an upgrade that gained 7.3 points, on which up to 8.3 percent of items reliably regressed. Four independent studies back the finding: Llama 1 to Llama 2 in 2024, the GPT-5.4 to GPT-5.6 sequence in 2026, six update pairs across three task families in 2026, and fixed judging prompts across Gemini, GPT, Qwen and Llama versions in 2026.',
+            claimId: 'prompting-164',
+            aside: {
+                heading: 'What counts as an upgrade',
+                text: 'It is a newer version of a model that you already use, such as Llama 1 to Llama 2, or one GPT version to the next. The prompt stays the same, and the model under it changes. Each finding in this lesson keeps the models and the year of its own finding.',
+            },
+            check: { statement: 'An upgrade that raises the aggregate score breaks no item that used to work.', verdict: 'False' },
+            badge: 'Four studies of item regressions',
+            withMyth: true,
+        },
+        {
+            heading: 'An update that you did not choose',
+            text: 'What about an update that you did not choose? Silent updates to a hosted model can make a working prompt worse. A structured migration of the prompt can recover the lost reliability. The finding rests on a 2023 case study on toxicity detection over evolving APIs, and a 2025 enterprise case study across successive GPT upgrades. The finding names no model for the 2023 case study, so this lesson gives its year.',
+            claimId: 'prompting-166',
+            check: { statement: 'A silent update to a hosted model can make a working prompt worse.', verdict: 'True' },
+            badge: 'Two case studies, 2023 and 2025',
+        },
+        {
+            heading: 'Generated code',
+            text: 'Does generated code break too? In 2025, update scenarios for CodeLlama, DeepSeek-Coder and GPT-4o showed that upgrading a model brings its own regressions in generated code. GPT-4o handled missing imports up to 50 percent worse than GPT-3.5-turbo. Correctness, performance and error handling were the most regression-prone areas.',
+            claimId: 'prompting-167',
+            check: { statement: 'GPT-4o handled missing imports better than GPT-3.5-turbo.', verdict: 'False' },
+            badge: 'Code regressions in 2025 updates',
+        },
+        {
+            heading: 'Catching the breaks',
+            text: 'So how do you catch the breaks? A 2024 user study looked at a regression-testing tool for model migration. Testing a prompt against the old and new model side by side found about twice as many migration errors as checking outputs by hand. The finding names no model, so this lesson gives the year of the study.',
+            claimId: 'prompting-168',
+            check: { statement: 'Side-by-side testing found about twice as many migration errors as checking outputs by hand.', verdict: 'True' },
+            badge: 'A 2024 user study of a tool',
+        },
     ],
     myth: {
         claimId: 'prompting-169',
@@ -4211,19 +4327,16 @@ exports.modelUpgradeBreaksPrompts = {
                 high: 50,
                 unit: '%',
                 claimId: 'prompting-167',
-                reveal: 'Up to 50 percent worse. Correctness, performance and error handling were the most regression-prone areas.',
+                // E51. The finding page on -167 names the regression-prone areas, so the reveal gives the figure alone.
+                reveal: 'Up to 50 percent worse.',
             },
         ],
     },
-    applyIntro: 'So what do you do when the model under your prompt gets an upgrade? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect a model upgrade that raises the aggregate score to still break items that used to work, as four independent studies from 2024 and 2026 found.', claimId: 'prompting-164', headline: 'Expect an upgrade to break some items' },
-        { text: 'If a silent update to a hosted model makes a working prompt worse, migrate the prompt in a structured way, as case studies from 2023 and 2025 found that this can recover the lost reliability.', claimId: 'prompting-166', headline: 'Migrate a prompt after a silent update' },
-        { text: 'Expect a model upgrade to bring its own regressions in generated code, most in correctness, performance and error handling, as in update scenarios for CodeLlama, DeepSeek-Coder and GPT-4o in 2025.', claimId: 'prompting-167', headline: 'Expect regressions in generated code' },
-        { text: 'Test a prompt against the old and new model side by side, as that found about twice as many migration errors as checking outputs by hand in a 2024 user study.', claimId: 'prompting-168', headline: 'Test the old and new model side by side' },
-        { text: 'Keep a fixed set of your own requests, and compare each one on the old and new model, not only the total.' },
-    ],
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So what do you do when the model under your prompt gets an upgrade? The findings describe what the research measured, and the research measured other models. The step below is our own advice, and the page marks it as ungraded.',
+    apply: [{ text: 'Keep a fixed set of your own requests, and compare each one on the old and new model, not only the total.' }],
     bossFight: { notCovered: 'This lesson does not cover the choice between prompting and fine-tuning.', seeLessonId: 'prompting-or-fine-tuning' },
+    order: ['idea', 'gapGuesser', 'findings', 'detective', 'show', 'apply', 'close', 'sources'],
 };
 exports.promptingOrFineTuning = {
     id: 'prompting-or-fine-tuning',
@@ -4238,7 +4351,8 @@ exports.promptingOrFineTuning = {
         apply: 'Choosing between them',
         close: 'Boss fight',
     },
-    idea: 'Your prompt gets most answers right, and the rest will not budge however you word it. One voice says to fine-tune a model, and another says that a better prompt on a bigger model will get there. Which voice is right? This lesson looks at five findings that set prompting against fine-tuning, or used both, on T0-based models in 2022, GPT-4 in a study published in 2023, Yi-34B in 2024, GPT-4o and Claude Sonnet 4.5 in 2025 and 2026, and Gemma 3 and MedGemma in 2026. The findings do not all point the same way, so each one keeps its own task, models and year.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'Your prompt gets most answers right, and the rest will not budge however you word it. One voice says to fine-tune a model, and another says that a better prompt on a bigger model will get there. This lesson looks at five findings that set prompting against fine-tuning, or used both, on T0-based models in 2022, GPT-4 in a study published in 2023, Yi-34B in 2024, GPT-4o and Claude Sonnet 4.5 in 2025 and 2026, and Gemma 3 and MedGemma in 2026. The findings do not all point the same way, so each one keeps its own task, models and year. So which voice is right?',
     show: {
         illustrative: false,
         alt: 'Sort six comparisons by which side came out ahead. Fine-tuning matched or won on code generation, on structured outputs and classification, and on unseen tasks with a few examples. Prompting won on comment generation and on medical benchmarks with Yi-34B. Medical fine-tuning paired with self-consistency gained more than fine-tuning alone.',
@@ -4268,29 +4382,49 @@ exports.promptingOrFineTuning = {
             ],
         },
     },
-    why: [
-        'What do the two words mean here? Prompting changes only the input that a model reads, and fine-tuning changes the model itself with more training. Four findings below set one against the other, and one finding uses both at once. Each finding keeps the task, the models and the year of its own finding.',
-        'Start with software engineering. A study published in 2023 put the best-prompted GPT-4 against 18 fine-tuned models on three software engineering tasks. For code generation, the best fine-tuned model beat it by 16.6 to 28.3 BLEU points. For comment generation the result reversed, so the direction is task-dependent. The finding names GPT-4 but no year, so this lesson gives the year that the study was published.',
-        'What about structured output? For structured, domain-specific outputs and fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model at far lower cost. On low-code JSON workflows in 2025, a fine-tuned small model beat prompted GPT-4o by 10 percent. In 2026, fine-tuned BERT-family encoders matched GPT-4o and Claude Sonnet 4.5 prompting at one to two orders of magnitude lower cost.',
-        'Does prompting ever come out ahead? In 2024, an open 34B model, Yi-34B, used few-shot examples, chain of thought and self-consistency on medical benchmarks. That careful prompting alone set the open-model state of the art, at 72.6 percent on MedQA, against open models that had been fine-tuned for medicine. The finding says that this result shows that the GPT-4 comparison and the structured-output comparison above turn on the task.',
-        'And on unseen tasks with only a few examples? In 2022, T0-based models were tested on unseen tasks, including the RAFT benchmark. Few-shot parameter-efficient fine-tuning beat few-shot in-context learning on accuracy, at a much lower inference cost. That result covers T0-based models only.',
-        'Do you have to pick one? On Gemma 3 and MedGemma models from 1B to 27B in 2026, techniques combined. Medical fine-tuning gained 4.6 points alone, and 15.7 points when paired with self-consistency. With good context, forcing reasoning past about 128 to 256 tokens lowered accuracy by 7 to 13 points.',
-    ],
-    truthCheck: [
-        { statement: 'Prompting changes the model itself, and fine-tuning changes only the input it reads.', verdict: 'False' },
-        { statement: 'The best fine-tuned model beat the best-prompted GPT-4 on every software engineering task.', verdict: 'Partly' },
-        { statement: 'For fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model.', verdict: 'True' },
-        { statement: 'Careful prompting alone never beats models fine-tuned for the domain.', verdict: 'False' },
-        { statement: 'Few-shot parameter-efficient fine-tuning beat few-shot in-context learning on T0-based models.', verdict: 'True' },
-        { statement: 'Medical fine-tuning gained more when paired with self-consistency than alone.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-11', label: 'GPT-4 against 18 fine-tuned models' },
-        { claimId: 'prompting-188', label: 'Structured outputs and classification' },
-        { claimId: 'prompting-189', label: 'Yi-34B on medical benchmarks' },
-        { claimId: 'prompting-190', label: 'T0-based models, 2022' },
-        { claimId: 'prompting-192', label: 'Gemma 3 and MedGemma, 2026' },
+    // E51. One page for each finding, from a prompted frontier model to the two techniques used together.
+    findings: [
+        {
+            heading: 'A prompted GPT-4 on code',
+            text: 'Can a well-prompted frontier model beat fine-tuned ones? A study published in 2023 put the best-prompted GPT-4 against 18 fine-tuned models on three software engineering tasks. For code generation, the best fine-tuned model beat it by 16.6 to 28.3 BLEU points. For comment generation the result reversed, so the direction is task-dependent. The finding names GPT-4 but no year, so this lesson gives the year that the study was published.',
+            claimId: 'prompting-11',
+            aside: {
+                heading: 'What the two words mean',
+                text: 'Prompting changes only the input that a model reads, and fine-tuning changes the model itself with more training. Four findings in this lesson set one against the other, and one finding uses both at once. Each finding keeps the task, the models and the year of its own finding.',
+            },
+            check: { statement: 'The best fine-tuned model beat the best-prompted GPT-4 on every software engineering task.', verdict: 'Partly' },
+            badge: 'GPT-4 against 18 fine-tuned models',
+        },
+        {
+            heading: 'Structured output',
+            text: 'What about structured output? For structured, domain-specific outputs and fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model at far lower cost. On low-code JSON workflows in 2025, a fine-tuned small model beat prompted GPT-4o by 10 percent. In 2026, fine-tuned BERT-family encoders matched GPT-4o and Claude Sonnet 4.5 prompting at one to two orders of magnitude lower cost.',
+            claimId: 'prompting-188',
+            check: { statement: 'For fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model.', verdict: 'True' },
+            badge: 'Structured outputs and classification',
+        },
+        {
+            heading: 'Careful prompting on Yi-34B',
+            text: 'Does prompting ever come out ahead? In 2024, an open 34B model, Yi-34B, used few-shot examples, chain of thought and self-consistency on medical benchmarks. That careful prompting alone set the open-model state of the art, at 72.6 percent on MedQA, against open models that had been fine-tuned for medicine. The finding says that this result shows that the GPT-4 comparison and the structured-output comparison above turn on the task.',
+            claimId: 'prompting-189',
+            check: { statement: 'Careful prompting alone never beats models fine-tuned for the domain.', verdict: 'False' },
+            badge: 'Yi-34B on medical benchmarks',
+        },
+        {
+            heading: 'Unseen tasks with a few examples',
+            text: 'And on unseen tasks with only a few examples? In 2022, T0-based models were tested on unseen tasks, including the RAFT benchmark. Few-shot parameter-efficient fine-tuning beat few-shot in-context learning on accuracy, at a much lower inference cost. That result covers T0-based models only.',
+            claimId: 'prompting-190',
+            check: { statement: 'Few-shot parameter-efficient fine-tuning beat few-shot in-context learning on T0-based models.', verdict: 'True' },
+            badge: 'T0-based models, 2022',
+        },
+        {
+            heading: 'Both at once',
+            text: 'Do you have to pick one? On Gemma 3 and MedGemma models from 1B to 27B in 2026, techniques combined. Medical fine-tuning gained 4.6 points alone, and 15.7 points when paired with self-consistency. With good context, forcing reasoning past about 128 to 256 tokens lowered accuracy by 7 to 13 points.',
+            claimId: 'prompting-192',
+            check: { statement: 'Medical fine-tuning gained more when paired with self-consistency than alone.', verdict: 'True' },
+            badge: 'Gemma 3 and MedGemma, 2026',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -4303,7 +4437,8 @@ exports.promptingOrFineTuning = {
                 high: 28.3,
                 unit: ' BLEU points',
                 claimId: 'prompting-11',
-                reveal: 'By 16.6 to 28.3 BLEU points. For comment generation the result reversed.',
+                // E51. The finding pages state the reversal and the combination, so each reveal gives the figure alone.
+                reveal: 'By 16.6 to 28.3 BLEU points.',
             },
             {
                 question: 'How many points did medical fine-tuning gain alone?',
@@ -4323,20 +4458,15 @@ exports.promptingOrFineTuning = {
                 high: 15.7,
                 unit: ' points',
                 claimId: 'prompting-192',
-                reveal: '15.7 points. The two techniques combined.',
+                reveal: '15.7 points.',
             },
         ],
     },
-    applyIntro: 'So which do you reach for when a prompt stops improving? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models and tasks, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Do not expect prompting a frontier model to reliably beat fine-tuning a smaller model, as the best fine-tuned model beat the best-prompted GPT-4 on code generation in a study published in 2023, while comment generation reversed.', claimId: 'prompting-11', headline: 'Do not expect prompting to reliably win' },
-        { text: 'For structured, domain-specific outputs or fixed-label classification, expect a fine-tuned small model to match or beat a prompted frontier model at far lower cost, as against GPT-4o in 2025 and GPT-4o and Claude Sonnet 4.5 in 2026.', claimId: 'prompting-188', headline: 'Expect a fine-tuned small model to match or win' },
-        { text: 'Expect that careful prompting alone can beat fine-tuned models, as few-shot examples, chain of thought and self-consistency on Yi-34B did on medical benchmarks in 2024.', claimId: 'prompting-189', headline: 'Expect careful prompting to win sometimes' },
-        { text: 'Expect few-shot parameter-efficient fine-tuning to beat few-shot in-context learning on accuracy at a much lower inference cost, as on T0-based models in 2022.', claimId: 'prompting-190', headline: 'Expect few-shot fine-tuning to beat in-context learning' },
-        { text: 'Expect that techniques can combine, as medical fine-tuning gained 4.6 points alone and 15.7 points with self-consistency on Gemma 3 and MedGemma models in 2026.', claimId: 'prompting-192', headline: 'Expect techniques to combine' },
-        { text: 'Before you fine-tune, compare a tuned prompt and a fine-tuned model on a sample of your own task.' },
-    ],
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So which do you reach for when a prompt stops improving? The findings describe what the research measured, and the research measured other models and tasks. The step below is our own advice, and the page marks it as ungraded.',
+    apply: [{ text: 'Before you fine-tune, compare a tuned prompt and a fine-tuned model on a sample of your own task.' }],
     bossFight: { notCovered: 'This lesson does not cover prompts that a machine writes.', seeLessonId: 'machine-written-prompts' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 exports.machineWrittenPrompts = {
     id: 'machine-written-prompts',
@@ -4351,7 +4481,8 @@ exports.machineWrittenPrompts = {
         apply: 'Before you hand over the pen',
         close: 'Boss fight',
     },
-    idea: 'Say you have spent an afternoon rewording one prompt by hand, and the answers are still only fair. A thought creeps in: could a machine do this rewording for you, and could it do it better? That is a fair question to ask before you spend a second afternoon. This lesson looks at four findings that set prompts written by a machine against prompts written by people, from 2022 models, GPT-3.5 and Alpaca in 2023, GatorTron clinical models in 2023, three 7B to 70B models in 2024, and five model configurations in 2026. The previous lesson set prompting against fine-tuning, and this one asks who writes the prompt.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'Say you have spent an afternoon rewording one prompt by hand, and the answers are still only fair. This lesson looks at four findings that set prompts written by a machine against prompts written by people, from 2022 models, GPT-3.5 and Alpaca in 2023, GatorTron clinical models in 2023, three 7B to 70B models in 2024, and five model configurations in 2026. The previous lesson set prompting against fine-tuning, and this one asks who writes the prompt. So before you spend a second afternoon, ask: could a machine do this rewording for you, and could it do it better?',
     show: {
         illustrative: false,
         alt: 'Sort four comparisons of machine-written and human-written prompts. Model-generated instructions on 2022 models matched or beat human-written ones on 19 of 24 tasks, and automatically optimized prompts can beat human-engineered ones. On linguistic tasks in 2026, optimized and expert-written prompts were mostly not significantly different. Soft vector prompts beat written ones on GatorTron clinical models in 2023, but a frozen model needed billions of parameters to compete.',
@@ -4383,26 +4514,42 @@ exports.machineWrittenPrompts = {
             ],
         },
     },
-    why: [
-        'What counts as a machine-written prompt here? In each of these findings, a model or an optimizer produces the prompt, and no person writes it. Three findings compare that prompt with one that people wrote. The fourth finding compares prompts that the machine learned as soft vectors with prompts that people wrote. Each finding keeps its own models and year.',
-        'Start with the earliest finding. On 2022 models and classic NLP tasks, a language model generated and selected its own instructions. Those instructions matched or beat human-written ones on 19 of 24 tasks. The finding says that the handcrafting is automatable, not that the prompt stops mattering. The finding names no model, only the year of its models.',
-        'Can an optimizer beat a prompt that a person engineered? The finding says that automatically optimized prompts can beat human-engineered ones, by up to 25 percent on BIG-Bench Hard. The winning prompts often look eccentric or ungrammatical. The finding rests on GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer. The gibberish prompts of that optimizer still transferred.',
-        'Does the machine always win? In 2026, five model configurations were tested on translation, terminology insertion and quality assessment. On these linguistic tasks, optimized prompts and expert-written prompts were mostly not significantly different. Which one won depended on the task and the model. The optimizer used labeled data, and the experts did not.',
-        'What about a prompt that the machine learns as soft vectors? In 2023, GatorTron clinical models of up to 8.9B parameters were tested on concept and relation extraction. Prompts learned by the machine as soft vectors beat prompts written by people. But a frozen model needed billions of parameters to compete.',
-    ],
-    truthCheck: [
-        { statement: 'In these findings, a model or an optimizer writes the prompt, not a person.', verdict: 'True' },
-        { statement: 'Model-generated instructions matched or beat human-written ones on most of 24 tasks.', verdict: 'True' },
-        { statement: 'The winning optimized prompts always read as clean, grammatical English.', verdict: 'False' },
-        { statement: 'On linguistic tasks, optimized prompts clearly beat expert-written prompts.', verdict: 'False' },
-        { statement: 'Soft vector prompts beat written prompts on a frozen model of any size.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-12', label: '2022 models on classic NLP tasks' },
-        { claimId: 'prompting-137', label: 'Optimizers from 2022 to 2024' },
-        { claimId: 'prompting-138', label: 'Five configurations on linguistic tasks' },
-        { claimId: 'prompting-193', label: 'GatorTron clinical models, 2023' },
+    // E51. One page for each finding, from the earliest finding to the condition on a soft prompt.
+    findings: [
+        {
+            heading: 'Instructions that a model wrote',
+            text: 'Can a model write its own instructions? On 2022 models and classic NLP tasks, a language model generated and selected its own instructions. Those instructions matched or beat human-written ones on 19 of 24 tasks. The finding says that the handcrafting is automatable, not that the prompt stops mattering. The finding names no model, only the year of its models.',
+            claimId: 'prompting-12',
+            aside: {
+                heading: 'What counts as a machine-written prompt',
+                text: 'In each of these findings, a model or an optimizer produces the prompt, and no person writes it. Three findings compare that prompt with one that people wrote. The fourth finding compares prompts that the machine learned as soft vectors with prompts that people wrote. Each finding keeps its own models and year.',
+            },
+            check: { statement: 'Model-generated instructions matched or beat human-written ones on most of 24 tasks.', verdict: 'True' },
+            badge: '2022 models on classic NLP tasks',
+        },
+        {
+            heading: 'An optimizer against a person',
+            text: 'Can an optimizer beat a prompt that a person engineered? The finding says that automatically optimized prompts can beat human-engineered ones, by up to 25 percent on BIG-Bench Hard. The winning prompts often look eccentric or ungrammatical. The finding rests on GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer. The gibberish prompts of that optimizer still transferred.',
+            claimId: 'prompting-137',
+            check: { statement: 'The winning optimized prompts always read as clean, grammatical English.', verdict: 'False' },
+            badge: 'Optimizers from 2022 to 2024',
+        },
+        {
+            heading: 'Linguistic tasks',
+            text: 'Does the machine always win? In 2026, five model configurations were tested on translation, terminology insertion and quality assessment. On these linguistic tasks, optimized prompts and expert-written prompts were mostly not significantly different. Which one won depended on the task and the model. The optimizer used labeled data, and the experts did not.',
+            claimId: 'prompting-138',
+            check: { statement: 'On linguistic tasks, optimized prompts clearly beat expert-written prompts.', verdict: 'False' },
+            badge: 'Five configurations on linguistic tasks',
+        },
+        {
+            heading: 'Soft vector prompts',
+            text: 'What about a prompt that the machine learns as soft vectors? In 2023, GatorTron clinical models of up to 8.9B parameters were tested on concept and relation extraction. Prompts learned by the machine as soft vectors beat prompts written by people. But a frozen model needed billions of parameters to compete.',
+            claimId: 'prompting-193',
+            check: { statement: 'Soft vector prompts beat written prompts on a frozen model of any size.', verdict: 'Partly' },
+            badge: 'GatorTron clinical models, 2023',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -4425,19 +4572,16 @@ exports.machineWrittenPrompts = {
                 high: 25,
                 unit: '%',
                 claimId: 'prompting-137',
-                reveal: 'By up to 25 percent, and the winning prompts often looked eccentric or ungrammatical.',
+                // E51. The finding page on -137 says that the winning prompts look odd, so the reveal gives the figure alone.
+                reveal: 'By up to 25 percent.',
             },
         ],
     },
-    applyIntro: 'So should you let a machine write your prompts? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models and tasks, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect that a language model can generate and select its own instructions, as 2022 models matched or beat human-written ones on 19 of 24 classic NLP tasks.', claimId: 'prompting-12', headline: 'Expect a model to write usable instructions' },
-        { text: 'Expect that automatically optimized prompts can beat human-engineered ones, and that the winning prompts often look eccentric or ungrammatical, as on GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer.', claimId: 'prompting-137', headline: 'Expect winning optimized prompts to often look odd' },
-        { text: 'On linguistic tasks, expect optimized and expert-written prompts to be mostly not significantly different, and expect which one wins to depend on the task and the model, as on five model configurations in 2026.', claimId: 'prompting-138', headline: 'Expect mostly no difference on linguistic tasks' },
-        { text: 'Expect prompts learned by the machine as soft vectors to beat prompts written by people, but expect a frozen model to need billions of parameters to compete, as on GatorTron clinical models in 2023.', claimId: 'prompting-193', headline: 'Expect soft prompts to need a large model' },
-        { text: 'Before you swap a hand-written prompt for a machine-written one, compare the two on a held-out sample of your own task.' },
-    ],
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So should you let a machine write your prompts? The findings describe what the research measured, and the research measured other models and tasks. The step below is our own advice, and the page marks it as ungraded.',
+    apply: [{ text: 'Before you swap a hand-written prompt for a machine-written one, compare the two on a held-out sample of your own task.' }],
     bossFight: { notCovered: 'This lesson does not cover what makes a person good at prompting.', seeLessonId: 'what-makes-someone-good-at-prompting' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 exports.goodAtPrompting = {
     id: 'what-makes-someone-good-at-prompting',
@@ -4491,33 +4635,57 @@ exports.goodAtPrompting = {
                     'Medical domain, 2022 to 2024',
                 ],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-132', 'prompting-133', 'prompting-134', 'prompting-135', 'prompting-136', 'prompting-29'],
         },
     },
-    why: [
-        'Start with training. In a 2024 randomized experiment with 30 novices, training people to write clear, complete requirements improved their prompts far more than training them in prompting tricks. The gains were 20 percent against 1 percent, and automatic prompt optimization did not close that gap. Requirement quality tracked output quality.',
-        'What about the parts of a prompt? In a 2025 study on several models and psychological constructs, a systematic search over definitions, instructions and examples improved agreement with human coders much more than personas, chain of thought or explanations did. The search used a held-out training split, which is the method and not a trick.',
-        'Does skill show up in the answers? Among students using ChatGPT in 2024, prompting skill predicted output quality: people who wrote better-structured prompts got better answers. AI literacy partly predicted the skill. That result covers students using ChatGPT only.',
-        'Does writing many prompts give you a feel for the model? In interviews with 20 prompt developers in 2024, across several models, developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond. A 2023 study of non-experts with GPT-3 found that they overgeneralized from single successes. The finding names no model for the 2024 interviews, so this lesson gives their year.',
-        'And prompts inside software? In 1,262 prompt changes in 243 GitHub repositories in 2024, prompts were managed ad hoc. Only 21.9 percent of prompt changes were explained in a commit message, and prompts were rarely reused. The changes also introduced logical inconsistencies. The finding also rests on a 2025 survey of 74 software professionals, and it names no model.',
-        'What about the studies behind the advice? The finding says that the prompting literature frequently lacks a baseline. In a review of 114 papers from 2022 to 2024, 61 percent of prompt-design studies reported no comparison against a non-prompt approach. The review covers the medical domain only. The finding is a statement about the evidence base, and it names no model.',
-    ],
-    truthCheck: [
-        { statement: 'Training in prompting tricks improved novices\' prompts more than training in clear requirements.', verdict: 'False' },
-        { statement: 'A systematic search over definitions, instructions and examples beat personas and chain of thought.', verdict: 'True' },
-        { statement: 'Among students using ChatGPT, better-structured prompts got better answers.', verdict: 'True' },
-        { statement: 'Developers who wrote dozens of prompts formed a reliable mental model of the model.', verdict: 'False' },
-        { statement: 'Most prompt changes in the GitHub repositories were explained in a commit message.', verdict: 'False' },
-        { statement: 'Many medical prompt-design studies report no comparison against a non-prompt approach.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-132', label: 'A randomized experiment with 30 novices' },
-        { claimId: 'prompting-133', label: 'Systematic search, a 2025 study' },
-        { claimId: 'prompting-134', label: 'Students using ChatGPT, 2024' },
-        { claimId: 'prompting-135', label: 'Interviews with 20 prompt developers' },
-        { claimId: 'prompting-136', label: '1,262 prompt changes, 243 repositories' },
-        { claimId: 'prompting-29', label: 'A review of 114 medical papers' },
-        { claimId: 'prompting-123', label: 'The prompt trick myth' },
+    // E51. One page for each finding, from what to train people in to the studies behind the advice.
+    findings: [
+        {
+            heading: 'Requirements or tricks',
+            text: 'What should you train people in? In a 2024 randomized experiment with 30 novices, training people to write clear, complete requirements improved their prompts far more than training them in prompting tricks. The gains were 20 percent against 1 percent, and automatic prompt optimization did not close that gap. Requirement quality tracked output quality.',
+            claimId: 'prompting-132',
+            check: { statement: 'Training in prompting tricks improved novices\' prompts more than training in clear requirements.', verdict: 'False' },
+            badge: 'A randomized experiment with 30 novices',
+            withMyth: true,
+        },
+        {
+            heading: 'The parts of a prompt',
+            text: 'What about the parts of a prompt? In a 2025 study on several models and psychological constructs, a systematic search over definitions, instructions and examples improved agreement with human coders much more than personas, chain of thought or explanations did. The search used a held-out training split, which is the method and not a trick.',
+            claimId: 'prompting-133',
+            check: { statement: 'A systematic search over definitions, instructions and examples beat personas and chain of thought.', verdict: 'True' },
+            badge: 'Systematic search, a 2025 study',
+        },
+        {
+            heading: 'Skill in the answers',
+            text: 'Does skill show up in the answers? Among students using ChatGPT in 2024, prompting skill predicted output quality: people who wrote better-structured prompts got better answers. AI literacy partly predicted the skill. That result covers students using ChatGPT only.',
+            claimId: 'prompting-134',
+            check: { statement: 'Among students using ChatGPT, better-structured prompts got better answers.', verdict: 'True' },
+            badge: 'Students using ChatGPT, 2024',
+        },
+        {
+            heading: 'Writing many prompts',
+            text: 'Does writing many prompts give you a feel for the model? In interviews with 20 prompt developers in 2024, across several models, developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond. A 2023 study of non-experts with GPT-3 found that they overgeneralized from single successes. The finding names no model for the 2024 interviews, so this lesson gives their year.',
+            claimId: 'prompting-135',
+            check: { statement: 'Developers who wrote dozens of prompts formed a reliable mental model of the model.', verdict: 'False' },
+            badge: 'Interviews with 20 prompt developers',
+        },
+        {
+            heading: 'Prompts inside software',
+            text: 'And prompts inside software? In 1,262 prompt changes in 243 GitHub repositories in 2024, prompts were managed ad hoc. Only 21.9 percent of prompt changes were explained in a commit message, and prompts were rarely reused. The changes also introduced logical inconsistencies. The finding also rests on a 2025 survey of 74 software professionals, and it names no model.',
+            claimId: 'prompting-136',
+            check: { statement: 'Most prompt changes in the GitHub repositories were explained in a commit message.', verdict: 'False' },
+            badge: '1,262 prompt changes, 243 repositories',
+        },
+        {
+            heading: 'The studies behind the advice',
+            text: 'What about the studies behind the advice? The finding says that the prompting literature frequently lacks a baseline. In a review of 114 papers from 2022 to 2024, 61 percent of prompt-design studies reported no comparison against a non-prompt approach. The review covers the medical domain only. The finding is a statement about the evidence base, and it names no model.',
+            claimId: 'prompting-29',
+            check: { statement: 'Many medical prompt-design studies report no comparison against a non-prompt approach.', verdict: 'True' },
+            badge: 'A review of 114 medical papers',
+        },
     ],
     myth: {
         claimId: 'prompting-123',
@@ -4535,7 +4703,8 @@ exports.goodAtPrompting = {
                 high: 21.9,
                 unit: '%',
                 claimId: 'prompting-136',
-                reveal: 'Only 21.9 percent, in 2024, and prompts were rarely reused.',
+                // E51. The finding page on -136 says that prompts were rarely reused, so the reveal gives the figure alone.
+                reveal: 'Only 21.9 percent, in 2024.',
             },
             {
                 question: 'In a review of 114 medical papers, what share of prompt-design studies reported no comparison against a non-prompt approach?',
@@ -4552,21 +4721,23 @@ exports.goodAtPrompting = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team wants to get better at prompting, and the budget covers one training course. Which course do you pick?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'A course on prompt tricks such as role-play and "think step by step".',
                 claimId: 'prompting-132',
-                feedback: 'Training in clear, complete requirements improved prompts far more than training in tricks.',
+                feedback: 'The finding "Requirements or tricks" rules this out.',
             },
             {
                 text: 'Have the team use personas and chain of thought in their prompts.',
                 claimId: 'prompting-133',
-                feedback: 'A systematic search over definitions, instructions and examples improved agreement much more than personas or chain of thought.',
+                feedback: 'The finding "The parts of a prompt" rules this out.',
             },
             {
                 text: 'No course, because people learn the model by writing many prompts.',
                 claimId: 'prompting-135',
-                feedback: 'Developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond.',
+                feedback: 'The finding "Writing many prompts" rules this out.',
             },
             {
                 text: 'A course on writing clear, complete requirements, checked on your own team\'s tasks.',
@@ -4574,15 +4745,6 @@ exports.goodAtPrompting = {
             },
         ],
     },
-    applyIntro: 'So how do you get better at prompting? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other people and models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Train people to write clear, complete requirements rather than prompting tricks, as that gave 20 percent gains against 1 percent in a 2024 randomized experiment with 30 novices.', claimId: 'prompting-132', headline: 'Train people in requirements, not tricks' },
-        { text: 'Search systematically over definitions, instructions and examples, as that improved agreement with human coders much more than personas, chain of thought or explanations in a 2025 study on several models.', claimId: 'prompting-133', headline: 'Search over definitions, instructions and examples' },
-        { text: 'Expect better-structured prompts to get better answers, as prompting skill predicted output quality among students using ChatGPT in 2024.', claimId: 'prompting-134', headline: 'Expect structure to pay off' },
-        { text: 'Expect developers who have written dozens of prompts to still struggle to form a reliable mental model of how the model will respond, as in interviews with 20 prompt developers in 2024.', claimId: 'prompting-135', headline: 'Expect experience to leave you guessing' },
-        { text: 'Expect prompts inside software to be managed ad hoc, as only 21.9 percent of 1,262 prompt changes in 243 GitHub repositories in 2024 were explained in a commit message.', claimId: 'prompting-136', headline: 'Expect prompts in code to be ad hoc' },
-        { text: 'Expect prompt-design studies to frequently report no comparison against a non-prompt approach, as 61 percent did in a review of 114 medical-domain papers from 2022 to 2024.', claimId: 'prompting-29', headline: 'Expect many studies to lack a baseline' },
-        { text: 'When you change a prompt in your code, say why in the commit message.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover how much an AI assistant speeds up a developer.' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
