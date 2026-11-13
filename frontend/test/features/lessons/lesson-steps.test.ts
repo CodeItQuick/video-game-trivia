@@ -9,9 +9,9 @@ const stepKeys = (lesson: (typeof allLessons)[number]) => lessonSteps(lesson as 
 
 describe('lessonSteps', () => {
   it('keeps the steps and their order for every lesson that sets no order', () => {
-    const others = allLessons.filter(lesson => lesson.id !== ORDERED_LESSON);
+    const others = allLessons.filter(lesson => !lesson.order);
 
-    expect(others).toHaveLength(60);
+    expect(others).toHaveLength(56);
     expect(Object.fromEntries(others.map(lesson => [lesson.id, stepKeys(lesson)]))).toMatchSnapshot();
   });
 
