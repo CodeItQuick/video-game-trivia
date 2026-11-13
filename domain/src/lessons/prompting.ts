@@ -3888,7 +3888,8 @@ export const retrievalHandoffsBranches: Lesson = {
         apply: 'Shaping a long conversation',
         close: 'Boss fight',
     },
-    idea: 'A long conversation is not always one model reading one growing thread. It can pull in retrieved documents at each turn, pass from one model to another, or wander off into an exploration and come back. Do those moves change the answers you get? This lesson looks at three findings on them, from ten LLM assistants in 2026, GPT-5-class and other 2026 models, and a 2025 controlled experiment. One finding describes a cost, one a shift that went either way, and one a structure that helped.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'A long conversation is not always one model reading one growing thread. It can pull in retrieved documents at each turn, pass from one model to another, or wander off into an exploration and come back. This lesson looks at three findings on them, from ten LLM assistants in 2026, GPT-5-class and other 2026 models, and a 2025 controlled experiment. One finding describes a cost, one a shift that went either way, and one a structure that helped. So do those moves change the answers you get?',
     show: {
         illustrative: false,
         alt: 'Sort three moves in a conversation by what they did. Multi-turn retrieval hurt performance and reliability across ten assistants in 2026. A model handoff went either way on GPT-5-class and other 2026 models. Branching to isolate an exploration helped in a 2025 controlled experiment.',
@@ -3915,25 +3916,39 @@ export const retrievalHandoffsBranches: Lesson = {
             ],
         },
     },
-    why: [
-        'Why put these three findings together? Each one looks at a conversation that is more than one model reading one growing thread. Retrieval adds documents at each turn, a handoff changes the model, and a branch splits the thread. The research measured different models, so each finding keeps its own models and year.',
-        'Start with retrieval. Ten LLM assistants with eight retrieval systems were run over 1.5 million simulated conversations in 2026. In multi-turn retrieval-augmented use, performance fell by up to 21 percent relative, and unreliability rose by 47 percent. The finding names two failure modes. Either rephrasing distorts the retrieval query, or retrieval succeeds and the model fails to combine evidence across turns.',
-        'What happens when you change the model halfway? GPT-5-class and other 2026 models were tested on CoQA and Multi-IF. Switching the model in the middle of a conversation shifted the outcome by as much as a model tier: one handoff moved strict success by -8 to +13 points. Some models degraded under any foreign history, and others improved.',
-        'What does a branch mean here? You leave the main thread where it is, and explore a side question in a separate branch of the conversation. The main thread does not carry that exploration with it. That is the structure the finding compares with one long linear thread.',
-        'Does the branch help? A 2025 controlled experiment covered 30 software engineering scenarios. Branching a conversation to isolate an exploration gave better answers than one long linear thread, and cut the context by 58 percent. The gain concentrated in complex scenarios with distant explorations.',
-    ],
-    truthCheck: [
-        { statement: 'Retrieval, a handoff and a branch each make a conversation more than one growing thread.', verdict: 'True' },
-        { statement: 'Multi-turn retrieval made the assistants more reliable.', verdict: 'False' },
-        { statement: 'Switching the model in the middle of a conversation always lowered strict success.', verdict: 'False' },
-        { statement: 'In a branch, the main thread does not carry the side exploration.', verdict: 'True' },
-        { statement: 'Branching to isolate an exploration gave better answers and a smaller context.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-63', label: 'Ten assistants, 1.5 million conversations' },
-        { claimId: 'prompting-102', label: 'Handoffs on CoQA and Multi-IF' },
-        { claimId: 'prompting-105', label: 'One 2025 controlled experiment' },
+    // E51. One page for each finding, in the order of the three moves: retrieve, hand off, branch.
+    findings: [
+        {
+            heading: 'Retrieval over several turns',
+            text: 'What does retrieval over several turns cost? Ten LLM assistants with eight retrieval systems were run over 1.5 million simulated conversations in 2026. In multi-turn retrieval-augmented use, performance fell by up to 21 percent relative, and unreliability rose by 47 percent. The finding names two failure modes. Either rephrasing distorts the retrieval query, or retrieval succeeds and the model fails to combine evidence across turns.',
+            claimId: 'prompting-63',
+            aside: {
+                heading: 'Why these three findings go together',
+                text: 'Each one looks at a conversation that is more than one model reading one growing thread. Retrieval adds documents at each turn, a handoff changes the model, and a branch splits the thread. The research measured different models, so each finding keeps its own models and year.',
+            },
+            check: { statement: 'Multi-turn retrieval made the assistants more reliable.', verdict: 'False' },
+            badge: 'Ten assistants, 1.5 million conversations',
+        },
+        {
+            heading: 'A model handoff',
+            text: 'What happens when you change the model halfway? GPT-5-class and other 2026 models were tested on CoQA and Multi-IF. Switching the model in the middle of a conversation shifted the outcome by as much as a model tier: one handoff moved strict success by -8 to +13 points. Some models degraded under any foreign history, and others improved.',
+            claimId: 'prompting-102',
+            aside: {
+                heading: 'What a branch means',
+                text: 'You leave the main thread where it is, and explore a side question in a separate branch of the conversation. The main thread does not carry that exploration with it. That is the structure the next finding compares with one long linear thread.',
+            },
+            check: { statement: 'Switching the model in the middle of a conversation always lowered strict success.', verdict: 'False' },
+            badge: 'Handoffs on CoQA and Multi-IF',
+        },
+        {
+            heading: 'A branch',
+            text: 'Does a branch help? A 2025 controlled experiment covered 30 software engineering scenarios. Branching a conversation to isolate an exploration gave better answers than one long linear thread, and cut the context by 58 percent. The gain concentrated in complex scenarios with distant explorations.',
+            claimId: 'prompting-105',
+            check: { statement: 'Branching to isolate an exploration gave better answers and a smaller context.', verdict: 'True' },
+            badge: 'One 2025 controlled experiment',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -3970,15 +3985,11 @@ export const retrievalHandoffsBranches: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do you do with a conversation that retrieves, changes hands or explores? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect performance to fall by up to 21 percent relative, and unreliability to rise by 47 percent, in multi-turn retrieval-augmented use, as across ten LLM assistants in 2026.', claimId: 'prompting-63', headline: 'Expect retrieval over turns to cost performance' },
-        { text: 'Expect such a failure to come either from rephrasing that distorts the retrieval query or from a model that fails to combine evidence across turns, as across those ten assistants.', claimId: 'prompting-63', headline: 'Expect query distortion or a failure to combine' },
-        { text: 'Expect a switch of model in the middle of a conversation to shift the outcome by as much as a model tier, with one handoff moving strict success by -8 to +13 points on GPT-5-class and other 2026 models.', claimId: 'prompting-102', headline: 'Expect a handoff to shift results up to a tier' },
-        { text: 'Branch a conversation to isolate an exploration, as that gave better answers than one long linear thread and cut the context by 58 percent in a 2025 controlled experiment.', claimId: 'prompting-105', headline: 'Branch to isolate an exploration' },
-        { text: 'Test a model handoff on your own conversations before you rely on it.' },
-    ],
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So what do you do with a conversation that retrieves, changes hands or explores? The findings describe what the research measured, and the research measured other models. The step below is our own advice, and the page marks it as ungraded.',
+    apply: [{ text: 'Test a model handoff on your own conversations before you rely on it.' }],
     bossFight: { notCovered: 'This lesson does not cover how prompting techniques age across models.', seeLessonId: 'prompting-techniques-age' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 
 export const promptingTechniquesAge: Lesson = {

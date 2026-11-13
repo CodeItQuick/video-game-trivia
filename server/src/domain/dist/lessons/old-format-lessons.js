@@ -53,8 +53,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'politeness-and-tone',
     'emotion-tips-and-threats',
     'pressure-and-authority',
-    // Multi-Turn & Long Runs
-    'retrieval-handoffs-and-branches',
     // Technique Choice & Portability
     'prompting-techniques-age',
     'prompts-do-not-travel-between-models',
