@@ -28446,7 +28446,8 @@ out to other lessons is not in this epic. Reopen that question when this
 lesson is read end to end and the order holds.
 
 ### QUIZ-725 · Let a lesson set its own step order
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `e1abd49d`. `Lesson.order` sets the step order, `lessonSteps` follows it, and the domain build rejects an order that names a missing step or leaves one out. The lesson puts the gap guesser before the table and the myth after the why step. A snapshot test in `frontend/test/features/lessons/lesson-steps.test.ts` keeps the steps of the other 60 lessons.
 **Discovered by:** the Comeau comparison on 2026-11-13. On
 `how-much-format-moves-a-model` the gap guesser asks for 76 and 40 one step
 after the table shows both, so the guess teaches nothing. `lessonSteps` has no
@@ -29287,7 +29288,7 @@ asides on the how-large and best-format steps.
 | QUIZ-722 | Add color tokens for text, answers and evidence grades                                                                        | E49 Design System                            | P2 | Yes       |
 | QUIZ-723 | A citation test in the domain suite fails on some runs                                                                        | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-724 | Delete the unread `buttonColor` field from the quiz definitions                                                               | E49 Design System                            | P3 | No        |
-| QUIZ-725 | Let a lesson set its own step order                                                                                           | E50 Lesson Order By Build                    | P2 | No        |
+| QUIZ-725 | Let a lesson set its own step order                                                                                           | E50 Lesson Order By Build                    | P2 | Yes       |
 | QUIZ-726 | Give each finding its own step with its own check                                                                             | E50 Lesson Order By Build                    | P2 | No        |
 | QUIZ-727 | Open the lesson on the ship-it scenario and close on its answer                                                               | E50 Lesson Order By Build                    | P2 | No        |
 | QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | No        |
