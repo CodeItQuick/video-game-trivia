@@ -61,18 +61,26 @@ export const toolSelection: Lesson = {
             ],
         },
     },
-    why: [
-        'Think about what a tool list looks like after a few months of wiring things up. We add a search tool for one project, a grep tool for another, and a symbol finder because somebody asked nicely. Each one made sense on the day that we added it. To the model, though, they are seven names and seven descriptions that all promise roughly the same thing. In the example above, the agent has to choose among seven redundant tools, and redundant tools add ambiguity.',
-        'Now picture the same task with five tools in view. There is one search tool, and the choice is easy. The model is the same in both pictures, and only the list changed. That is the mechanism this lesson covers: the set of tools that an agent can see shapes how well it picks one.',
-    ],
-    truthCheck: [
-        { statement: 'Seven tools with near-identical descriptions are easy for a model to tell apart.', verdict: 'False' },
-        { statement: 'The set of tools that an agent can see shapes how well it picks one.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-26', label: 'Visible tools against selection accuracy' },
-        { claimId: 'llm_apis-01', label: 'Every MCP tool against a shortlist' },
+    // QUIZ-738. One page for each finding: the reader's own long list, then the same task with a short one. The
+    // toggle stays before the guess, because the idea and the first finding point to it and it draws no claim figure.
+    findings: [
+        {
+            heading: 'Seven tools for one job',
+            text: 'What does a tool list look like after a few months of wiring things up? We add a search tool for one project, a grep tool for another, and a symbol finder because somebody asked nicely. Each one made sense on the day that we added it. To the model, though, they are seven names and seven descriptions that all promise roughly the same thing. In the example above, the agent has to choose among seven redundant tools, and redundant tools add ambiguity.',
+            claimId: 'agentic_coding-26',
+            check: { statement: 'Seven tools with near-identical descriptions are easy for a model to tell apart.', verdict: 'False' },
+            badge: 'Visible tools against selection accuracy',
+            withMyth: true,
+        },
+        {
+            heading: 'Five tools in view',
+            text: 'What changes with five tools in view? There is one search tool, and the choice is easy. The model is the same in both pictures, and only the list changed. That is the mechanism this lesson covers: the set of tools that an agent can see shapes how well it picks one.',
+            claimId: 'llm_apis-01',
+            check: { statement: 'The set of tools that an agent can see shapes how well it picks one.', verdict: 'True' },
+            badge: 'Every MCP tool against a shortlist',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -102,14 +110,16 @@ export const toolSelection: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent has 80 tools connected, and it often picks the wrong one. What do you ship?',
+        // QUIZ-738. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Connect more tools, so that the right one is always there.', claimId: 'agentic_coding-26',
-                feedback: 'Tool selection degrades as the set of visible tools grows, and filtering to a small relevant set restores accuracy.',
+                feedback: 'The finding "Seven tools for one job" rules this out.',
             },
             {
                 text: 'Keep all 80 tools in view, and switch to a long-context model.', claimId: 'llm_apis-01',
-                feedback: 'Tool-calling accuracy fell by 7 to 85 percent in long-context models as more tools were offered at once.',
+                feedback: 'The finding "Five tools in view" rules this out.',
             },
             {
                 text: 'Log wrong tool calls, and compare the rate before and after each change to the list.',
@@ -117,13 +127,9 @@ export const toolSelection: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we actually change on Monday morning? The two headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new model, only a shorter list.',
-    apply: [
-        { text: 'Filter the tools that the agent can see to a small, relevant set.', claimId: 'agentic_coding-26', headline: 'Filter to a small, relevant set' },
-        { text: 'Show the agent a retrieved shortlist of tools, not every tool.', claimId: 'llm_apis-01', headline: 'Show a retrieved shortlist' },
-        { text: 'Log wrong tool calls, and compare the rate before and after each change.' },
-    ],
-    close: 'An agent picks a tool from the list in front of it, and a longer list makes that pick harder. Filtering to a small, relevant set restores accuracy. On Claude Sonnet 4.6, a short adaptive list also beat a fixed list of five, so the length of the list matters as well as its content. This lesson does not cover how to write a good tool description, or which retrieval method builds the best shortlist. Those questions sit outside the claims behind this lesson, so we leave them out rather than guess.',
+    // QUIZ-738. The bank gives fewer than three boss questions, so the lesson keeps its close.
+    order: ['idea', 'show', 'gapGuesser', 'findings', 'shipIt', 'close', 'sources'],
+    close:'An agent picks a tool from the list in front of it, and a longer list makes that pick harder. Filtering to a small, relevant set restores accuracy. On Claude Sonnet 4.6, a short adaptive list also beat a fixed list of five, so the length of the list matters as well as its content. This lesson does not cover how to write a good tool description, or which retrieval method builds the best shortlist. Those questions sit outside the claims behind this lesson, so we leave them out rather than guess.',
 };
 
 export const laterTurnBreaks: Lesson = {
