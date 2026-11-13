@@ -1554,57 +1554,71 @@ export const choosingFewShotExamples: Lesson = {
                 ['A learned selection policy', 'Gave 5.8 percent on GPT-2 and less on larger GPT-3 models', 'GPT-2 and GPT-3, 2022'],
                 ['Examples for code tasks', 'The choice, order and number all changed results a great deal', 'A 2023 study that does not name its models'],
             ],
+            // QUIZ-733. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-95', 'prompting-94', 'prompting-93', 'prompting-98', 'prompting-146'],
         },
     },
-    why: [
-        'Start with which examples go in. In a 2023 study of open models on SuperGLUE tasks, which examples went into a few-shot prompt mattered a great deal. The most helpful and the least helpful examples differed by up to 16.3 points. The same study quantified a recency bias, where the last example weighs most.',
-        'So how do you choose them? Choosing few-shot examples that are similar to the test input beat choosing them at random, and our review grades this strong. The finding rests on GPT and OPT models across 24 tasks in 2023, and on BM25 retrieval of examples that beat random choice on instruction-tuned models in 2023. A 2024 study found that the best choice depends on the data and the model.',
-        'Now the order. In four independent lines of work from 2021 to 2025, few-shot accuracy depended on the order of the examples. On some tasks, reordering the same examples moved accuracy from near chance to near state of the art. The work covers GPT-2 and GPT-3 in 2021, open models in 2024, and several models in 2025, where choosing the order gained 6 to 10.5 points. In that work, causal decoder models were more order-sensitive than prefix models.',
-        'Does a careful choice pay off on every model? In 2022, the gain from carefully selected examples shrank as the models grew. A learned selection policy gave 5.8 percent on GPT-2 and less on larger GPT-3 models. That work predates instruction tuning, so our review takes the direction as the finding and not the size.',
-        'What about code? In a 2023 study of code summarization, bug fixing and program synthesis, the choice, the order and the number of examples all changed results a great deal. Well-built examples beat simple ones by 9.9 percent BLEU-4 or more. The finding does not name the models, because the abstract of the study does not, so this lesson gives the year.',
-    ],
-    truthCheck: [
-        { statement: 'Which examples go into a few-shot prompt barely changes the score.', verdict: 'False' },
-        { statement: 'Examples similar to the test input beat examples chosen at random.', verdict: 'True' },
-        {
-            statement: 'Reordering the same examples can move accuracy from near chance to near state of the art.',
-            verdict: 'True',
-        },
-        {
-            statement: 'The gain from a careful choice of examples grows with the size of the model.',
-            verdict: 'False',
-        },
-        {
-            statement: 'For code tasks, the choice of examples matters, but their order does not.',
-            verdict: 'Partly',
-        },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-95', label: 'Most against least helpful examples' },
-        { claimId: 'prompting-94', label: 'Similar against random examples' },
-        { claimId: 'prompting-93', label: 'The order of the examples' },
-        { claimId: 'prompting-98', label: 'Selection gains and model size' },
-        { claimId: 'prompting-146', label: 'Examples for code tasks' },
+    // QUIZ-733. One page for each finding, from the reader's own examples to the limits of a careful choice. The
+    // lesson has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Which examples go in',
+            text: 'Does it matter which examples you put in? In a 2023 study of open models on SuperGLUE tasks, which examples went into a few-shot prompt mattered a great deal. The most helpful and the least helpful examples differed by up to 16.3 points. The same study quantified a recency bias, where the last example weighs most.',
+            claimId: 'prompting-95',
+            check: { statement: 'Which examples go into a few-shot prompt barely changes the score.', verdict: 'False' },
+            badge: 'Most against least helpful examples',
+        },
+        {
+            heading: 'Similar or random examples',
+            text: 'So how do you choose them? Choosing few-shot examples that are similar to the test input beat choosing them at random, and our review grades this strong. The finding rests on GPT and OPT models across 24 tasks in 2023, and on BM25 retrieval of examples that beat random choice on instruction-tuned models in 2023. A 2024 study found that the best choice depends on the data and the model.',
+            claimId: 'prompting-94',
+            check: { statement: 'Examples similar to the test input beat examples chosen at random.', verdict: 'True' },
+            badge: 'Similar against random examples',
+        },
+        {
+            heading: 'The order of the same examples',
+            text: 'Does the order of the same examples matter? In four independent lines of work from 2021 to 2025, few-shot accuracy depended on the order of the examples. On some tasks, reordering the same examples moved accuracy from near chance to near state of the art. The work covers GPT-2 and GPT-3 in 2021, open models in 2024, and several models in 2025, where choosing the order gained 6 to 10.5 points. In that work, causal decoder models were more order-sensitive than prefix models.',
+            claimId: 'prompting-93',
+            check: { statement: 'Reordering the same examples can move accuracy from near chance to near state of the art.', verdict: 'True' },
+            badge: 'The order of the examples',
+        },
+        {
+            heading: 'Does a careful choice pay off everywhere?',
+            text: 'Does a careful choice pay off on every model? In 2022, the gain from carefully selected examples shrank as the models grew. A learned selection policy gave 5.8 percent on GPT-2 and less on larger GPT-3 models. That work predates instruction tuning, so our review takes the direction as the finding and not the size.',
+            claimId: 'prompting-98',
+            check: { statement: 'The gain from a careful choice of examples grows with the size of the model.', verdict: 'False' },
+            badge: 'Selection gains and model size',
+        },
+        {
+            heading: 'Examples for code tasks',
+            text: 'What about code? In a 2023 study of code summarization, bug fixing and program synthesis, the choice, the order and the number of examples all changed results a great deal. Well-built examples beat simple ones by 9.9 percent BLEU-4 or more. The finding does not name the models, because the abstract of the study does not, so this lesson gives the year.',
+            claimId: 'prompting-146',
+            check: { statement: 'For code tasks, the choice of examples matters, but their order does not.', verdict: 'Partly' },
+            badge: 'Examples for code tasks',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'You must add five examples to a classification prompt for a large model. Which plan do you ship?',
+        // QUIZ-733. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Pick five examples at random. Any five will do.',
                 claimId: 'prompting-94',
-                feedback: 'Examples similar to the test input beat examples chosen at random.',
+                feedback: 'The finding "Similar or random examples" rules this out.',
             },
             {
                 text: 'Pick five similar examples, in any order. The order does not matter.',
                 claimId: 'prompting-93',
-                feedback: 'Reordering the same examples moved accuracy from near chance to near state of the art on some tasks.',
+                feedback: 'The finding "The order of the same examples" rules this out.',
             },
             {
                 text: 'Train a selection policy, which gains most on a large model.',
                 claimId: 'prompting-98',
-                feedback: 'The gain from careful selection shrank as models grew, from GPT-2 to larger GPT-3 models.',
+                feedback: 'The finding "Does a careful choice pay off everywhere?" rules this out.',
             },
             {
                 text: 'Keep the examples and their order in the prompt file, so that a change to either shows up in review.',
@@ -1634,44 +1648,13 @@ export const choosingFewShotExamples: Lesson = {
         culprit: 3,
         solution: 'The order of the examples. The model, the data and the examples did not change, and the order alone can move accuracy a long way.',
     },
-    applyIntro: 'So how do you pick and order your examples? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Choose few-shot examples that are similar to the test input rather than at random, which won on GPT, OPT and instruction-tuned models in 2023.',
-            claimId: 'prompting-94',
-            headline: 'Choose examples similar to the input',
-        },
-        {
-            text: 'Expect the choice of examples to matter a great deal, as the most and least helpful differed by up to 16.3 points on 2023 open models.',
-            claimId: 'prompting-95',
-            headline: 'Expect the choice to matter a great deal',
-        },
-        {
-            text: 'Expect the last example to weigh most, as a recency bias did in that 2023 study.',
-            claimId: 'prompting-95',
-            headline: 'Expect the last example to weigh most',
-        },
-        {
-            text: 'Choose the order of your examples with care, since choosing the order gained 6 to 10.5 points on several models in 2025.',
-            claimId: 'prompting-93',
-            headline: 'Choose the order with care',
-        },
-        {
-            text: 'Expect a smaller gain from careful selection on a larger model, as the gain shrank from GPT-2 to larger GPT-3 models in 2022.',
-            claimId: 'prompting-98',
-            headline: 'Expect a smaller selection gain on larger models',
-        },
-        {
-            text: 'For a code task, expect the choice, order and number of examples to change results a great deal, as in a 2023 study of code summarization, bug fixing and program synthesis.',
-            claimId: 'prompting-146',
-            headline: 'Expect code tasks to be sensitive too',
-        },
-        { text: 'Keep your examples and their order in the prompt file, so that a change to either one shows up in review.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover what the examples teach a model.',
         seeLessonId: 'what-examples-teach',
     },
+    // QUIZ-733. No guess game, so the findings follow the idea, and the ship-it page answers the scenario that the
+    // idea page poses.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whatExamplesTeach: Lesson = {
