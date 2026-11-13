@@ -28809,6 +28809,8 @@ frontend. Delete the old-format section and its script from
 
 ## E52 — Evaluating LLM Output Lessons
 
+**E52 is complete, 2026-11-13.** Evaluating LLM Output has 24 lessons in six groups, in the reading order of the plan. `-20`, `-22` and `-98` have no lesson. The user waived the read of the batches.
+
 Filed on 2026-11-13, after E51 put every lesson in the build order. The user
 asked for lessons for the Evaluating LLM Output bank.
 
@@ -28839,7 +28841,8 @@ and each question on a lesson claim links to its lesson.
 ---
 
 ### QUIZ-745 · Write the judge position and surface bias lessons
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** merged in `549f8f27`, and ordered in `66ef71d5`. The setup is in `ff31f412` and `ef88011a`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
 **Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
 
 Lessons 1 Order, template and baseline, 2 Surface over substance, and 3 What a judge knows about the author of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
@@ -28873,7 +28876,8 @@ the branch lists its lessons.
 ---
 
 ### QUIZ-746 · Write the judge fix and judge validation lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `6b0cadf3`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
 **Depends on:** QUIZ-745
 **Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
 
@@ -28901,7 +28905,8 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 ---
 
 ### QUIZ-747 · Write the judge agreement and run variance lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `f2a65393`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
 **Depends on:** QUIZ-746
 **Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
 
@@ -28929,7 +28934,8 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 ---
 
 ### QUIZ-748 · Write the pass rate and model ranking lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `f2ca4ada`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
 **Depends on:** QUIZ-747
 **Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
 
@@ -28959,7 +28965,8 @@ Lesson 12 holds two claims while `-98` stays out. Merge it into lesson 9 if it c
 ---
 
 ### QUIZ-749 · Write the contamination lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `5acd5755`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
 **Depends on:** QUIZ-748
 **Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
 
@@ -28987,7 +28994,8 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 ---
 
 ### QUIZ-750 · Write the fresh item and benchmark validity lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `b9bc01d3`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
 **Depends on:** QUIZ-749
 **Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
 
@@ -29015,7 +29023,8 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 ---
 
 ### QUIZ-751 · Write the answer key, arena and practice lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `466cc794`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
 **Depends on:** QUIZ-750
 **Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
 
@@ -29043,7 +29052,8 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 ---
 
 ### QUIZ-752 · Write the eval set construction lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `d61a88dd`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
 **Depends on:** QUIZ-751
 **Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
 
@@ -29801,11 +29811,11 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 | QUIZ-742 | Put the Guardrails & Permissions lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | Yes       |
 | QUIZ-743 | Put the Multi-Agent Coordination lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | Yes       |
 | QUIZ-744 | Delete the old lesson format                                                                                                  | E51 All Lessons In The Build Order           | P3 | Yes       |
-| QUIZ-745 | Write the judge position and surface bias lessons                                                                             | E52 Evaluating LLM Output Lessons            | P2 | No        |
-| QUIZ-746 | Write the judge fix and judge validation lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | No        |
-| QUIZ-747 | Write the judge agreement and run variance lessons                                                                            | E52 Evaluating LLM Output Lessons            | P3 | No        |
-| QUIZ-748 | Write the pass rate and model ranking lessons                                                                                 | E52 Evaluating LLM Output Lessons            | P3 | No        |
-| QUIZ-749 | Write the contamination lessons                                                                                               | E52 Evaluating LLM Output Lessons            | P3 | No        |
-| QUIZ-750 | Write the fresh item and benchmark validity lessons                                                                           | E52 Evaluating LLM Output Lessons            | P3 | No        |
-| QUIZ-751 | Write the answer key, arena and practice lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | No        |
-| QUIZ-752 | Write the eval set construction lessons                                                                                       | E52 Evaluating LLM Output Lessons            | P3 | No        |
+| QUIZ-745 | Write the judge position and surface bias lessons                                                                             | E52 Evaluating LLM Output Lessons            | P2 | Yes       |
+| QUIZ-746 | Write the judge fix and judge validation lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-747 | Write the judge agreement and run variance lessons                                                                            | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-748 | Write the pass rate and model ranking lessons                                                                                 | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-749 | Write the contamination lessons                                                                                               | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-750 | Write the fresh item and benchmark validity lessons                                                                           | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-751 | Write the answer key, arena and practice lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-752 | Write the eval set construction lessons                                                                                       | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
