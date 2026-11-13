@@ -139,7 +139,8 @@ export const laterTurnBreaks: Lesson = {
         apply: 'Putting the safety net in place',
         close: 'Boss fight',
     },
-    idea: 'You ask a model to add a feature, and it does. Then you ask for one more change, and somewhere along the way the first feature quietly stops working. If that sounds familiar, the study behind this lesson suggests that you are not alone. A later turn of a coding conversation can break behavior that an earlier turn had correct. The good news is from the same study: rerunning the earlier tests on each new change, with a rollback on failure, was the only strategy that improved final-turn quality on every model.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'You ask a model to add a feature, and it does. Then you ask for one more change, and somewhere along the way the first feature quietly stops working. If that sounds familiar, the study behind this lesson suggests that you are not alone. A later turn of a coding conversation can break behavior that an earlier turn had correct. So how often does that happen, and what keeps the earlier work safe?',
     show: {
         illustrative: false,
         alt: 'A new requirement leads to a code change. The tests of the earlier turns run on that change. A pass keeps the change, and a failure rolls it back.',
@@ -161,20 +162,28 @@ export const laterTurnBreaks: Lesson = {
             highlight: 'tests',
         },
     },
-    why: [
-        'In the study behind this lesson, the requirements grew with each turn. Every new turn asked for something on top of what was already there. Cross-turn conflict was the main class of failure. The study names that class, and this lesson does not add a cause of its own.',
-        'This is where tests earn their keep. A test from an earlier turn records behavior that was correct at that turn. It does not care what the new requirement says, or how the model went about the change. It only checks that the old behavior still holds. If the test fails on the new change, the rollback removes that change.',
-        'The flow above shows the strategy in one picture. Read it from top to bottom, and follow the arrow that matches the test result. A new requirement comes in, the model changes the code, and the tests of the earlier turns run on that change. A pass keeps the change, and a failure rolls it back. The lesson does not show a retry step.',
-    ],
-    truthCheck: [
-        { statement: 'In the study, cross-turn conflict was the main class of failure.', verdict: 'True' },
-        { statement: 'A test from an earlier turn checks what the new requirement asks for.', verdict: 'False' },
-        { statement: 'The strategy reruns the earlier tests and retries the change when they fail.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-12', label: 'Earlier behavior lost over eight turns' },
-        { claimId: 'agentic_coding-13', label: 'Rerun earlier tests, roll back on failure' },
+    // E51. One page for each finding: first how a later turn breaks the earlier work, then the strategy that protects it.
+    findings: [
+        {
+            heading: 'How often the earlier work breaks',
+            text: 'How often does a later turn break the earlier work? Over eight turns of growing requirements, 43 to 73 percent of tasks lost behavior that an earlier turn had correct. In that study, every new turn asked for something on top of what was already there. Cross-turn conflict was the main class of failure. The study names that class, and this lesson does not add a cause of its own.',
+            claimId: 'agentic_coding-12',
+            check: { statement: 'In the study, cross-turn conflict was the main class of failure.', verdict: 'True' },
+            badge: 'Earlier behavior lost over eight turns',
+        },
+        {
+            heading: 'Rerunning the earlier tests',
+            text: 'So what keeps the earlier work safe? The same study found that rerunning the earlier turns\' tests on each new change, with a rollback on failure, was the only strategy that improved final-turn quality on every model. A test from an earlier turn records behavior that was correct at that turn. It does not care what the new requirement says, or how the model went about the change. If the test fails on the new change, the rollback removes that change.',
+            claimId: 'agentic_coding-13',
+            aside: {
+                heading: 'Reading the flow',
+                text: 'The flow at the end of this lesson shows the strategy in one picture. A pass keeps the change, and a failure rolls it back. The lesson does not show a retry step.',
+            },
+            check: { statement: 'The strategy reruns the earlier tests and retries the change when they fail.', verdict: 'Partly' },
+            badge: 'Rerun earlier tests, roll back on failure',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -203,16 +212,15 @@ export const laterTurnBreaks: Lesson = {
         culprit: 3,
         solution: 'A cross-turn conflict. The model and the data did not change, the test failed only after the new change, and cross-turn conflict was the main failure class in the study.',
     },
-    applyIntro: 'Most of this is a habit, not a new tool. The three headlines below are the strategy from the study, split into the parts that you actually do, and each opens to its full step. The box after them is our own conclusion from that strategy. Think of it as a cheap way to learn which requirements keep fighting each other.',
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So how do we put the safety net in place? Most of this is a habit, not a new tool: keep the tests from each earlier turn, rerun them on each new change, and roll back a change that fails them. The step below is our own conclusion from that strategy, and the page marks it as ungraded. Think of it as a cheap way to learn which requirements keep fighting each other.',
     apply: [
-        { text: 'Keep the tests from each earlier turn.', claimId: 'agentic_coding-13', headline: 'Keep the tests from each turn' },
-        { text: 'Rerun those tests on each new change.', claimId: 'agentic_coding-13', headline: 'Rerun them on each change' },
-        { text: 'Roll back a change that fails them.', claimId: 'agentic_coding-13', headline: 'Roll back a failing change' },
         { text: 'Log each rollback, and read which requirement caused it.' },
     ],
     bossFight: {
         notCovered: 'This lesson does not cover agents with tools, long-lived repositories, or which model to pick.',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'detective', 'show', 'apply', 'close', 'sources'],
 };
 
 export const groupOfAgents: Lesson = {

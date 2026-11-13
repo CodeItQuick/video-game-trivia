@@ -20,7 +20,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'how-agents-use-skills',
     // Delegation & Oversight
     'step-by-step-or-all-at-once',
-    'later-turn-breaks',
     'who-catches-the-misalignment',
     'checking-a-plan-and-stepping-in',
     'recovering-a-run-that-drifted',
