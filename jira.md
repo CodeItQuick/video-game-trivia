@@ -28499,7 +28499,8 @@ myth on the best-format step.
 ---
 
 ### QUIZ-727 · Open the lesson on the ship-it scenario and close on its answer
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `150fdf1c`. `ShipIt.hook` poses the scenario with no options on the idea page, and the ship-it page recalls it above the options. `apply` and `applyIntro` are optional, and the lesson has no apply page. Each wrong ship-it call names the finding that rules it out and does not restate it. The gap guesser still showed 76 and 40 on its own page until QUIZ-728 moved the answer to the finding pages.
 **Discovered by:** the Comeau comparison on 2026-11-13. The idea step asks
 whether a format change matters, and the ship-it game asks the same question
 on step 8. The reader does not connect the two, and the apply list between
@@ -29291,7 +29292,7 @@ asides on the how-large and best-format steps.
 | QUIZ-724 | Delete the unread `buttonColor` field from the quiz definitions                                                               | E49 Design System                            | P3 | No        |
 | QUIZ-725 | Let a lesson set its own step order                                                                                           | E50 Lesson Order By Build                    | P2 | Yes       |
 | QUIZ-726 | Give each finding its own step with its own check                                                                             | E50 Lesson Order By Build                    | P2 | Yes       |
-| QUIZ-727 | Open the lesson on the ship-it scenario and close on its answer                                                               | E50 Lesson Order By Build                    | P2 | No        |
+| QUIZ-727 | Open the lesson on the ship-it scenario and close on its answer                                                               | E50 Lesson Order By Build                    | P2 | Yes       |
 | QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | No        |
 | QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | No        |
 | QUIZ-730 | Add an aside for a tangent on a finding step                                                                                  | E50 Lesson Order By Build                    | P3 | No        |
