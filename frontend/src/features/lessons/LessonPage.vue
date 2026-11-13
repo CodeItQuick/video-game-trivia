@@ -36,12 +36,7 @@ const load = async () => {
   error.value = null;
   notFound.value = false;
   try {
-    // QUIZ-663. Identified, so the next-lesson link passes over what this player completed.
-    const token = await session.token();
-    const response = await fetch(
-      `${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}?player_id=${playerId()}`,
-      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
-    );
+    const response = await fetch(`${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}`);
     if (response.status === 404) {
       notFound.value = true;
       return;

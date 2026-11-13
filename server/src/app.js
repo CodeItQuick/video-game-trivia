@@ -639,9 +639,7 @@ fastify.get('/api/lesson-index', async function (request, reply) {
 })
 /**
  * QUIZ-539. A lesson with its claims, grades and sources, and how many
- * questions the claims key. QUIZ-663: a player id or token only steers the
- * next-lesson link past lessons already completed. A bad token reads the
- * lesson anonymously rather than refusing it.
+ * questions the claims key.
  */
 fastify.get('/api/lessons/:id', async function (request, reply) {
     const lesson = allLessons.find(candidate => candidate.id === request.params.id);
@@ -653,13 +651,8 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
     const bossFight = lesson.bossFight
         ? { questions: bossQuestions(lesson, citationsByStem, lessonBanks[lesson.area] ?? []) }
         : {};
-    // QUIZ-657, QUIZ-663. The next lesson in the reading order this player has
-    // not completed, or null.
-    const identity = await resolvePlayer(request, tokens);
-    const areaIds = allLessons.filter(candidate => candidate.area === lesson.area).map(candidate => candidate.id);
-    const statuses = identity.playerId ? await lessonProgress.statusesFor(identity.playerId, areaIds) : {};
-    const completed = new Set(areaIds.filter(id => statuses[id] === 'completed'));
-    const nextLesson = nextLessonOf(allLessons, lesson, undefined, completed);
+    // QUIZ-657, QUIZ-676. The next lesson in the reading order, or null for the last.
+    const nextLesson = nextLessonOf(allLessons, lesson);
     reply.send({ ...buildLessonView(lesson, citationsByStem, roleTracks), ...bossFight, nextLesson });
 })
 /**
