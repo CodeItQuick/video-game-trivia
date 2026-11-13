@@ -12,7 +12,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'agent-loop-cost',
 
     // Context Files & Memory
-    'what-agent-memory-keeps',
     'how-agents-use-skills',
 
     // Delegation & Oversight

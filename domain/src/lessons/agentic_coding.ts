@@ -1839,7 +1839,8 @@ export const agentMemoryKeeps: Lesson = {
         apply: 'Choosing what to remember',
         close: 'Boss fight',
     },
-    idea: 'Have you ever given an agent a memory and expected it to get better each week, the way a new colleague does? The studies behind this lesson look at what agent memory keeps, and whether keeping it helps. Current memory systems rarely help a coding agent on repository tasks, and agent memory carries errors forward. What a memory keeps matters more than how much. Left to choose, a coding agent seldom reads or revises its own memory.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'Have you ever given an agent a memory and expected it to get better each week, the way a new colleague does? The studies behind this lesson look at what agent memory keeps, and whether keeping it helps. We start with whether memory helps at all, then look at what a memory carries and keeps, and end with whether the agent uses its memory. So does your agent get better with a memory?',
     show: {
         illustrative: false,
         alt: 'Most memory systems did not beat the memory-off baseline. Stored mistakes and stale facts degraded later work. Abstract insights transferred across coding tasks, low-level traces often transferred negatively, and selective memory beat full history at half the tokens.',
@@ -1856,27 +1857,46 @@ export const agentMemoryKeeps: Lesson = {
             ],
         },
     },
-    why: [
-        'Start with whether memory helps at all. Current memory systems rarely help a coding agent on repository tasks: 11 of 12 solver and memory-system pairs did not beat the memory-off baseline. Injected verified experience did raise resolution, by 1.1 to 4.5 points. That was five held-out solvers on 111 SWE-rebench targets in 2026. A second 2026 benchmark of 15 memory methods found long-context baselines competitive, and no memory form that worked in all settings.',
-        'Then there is what a memory carries. Agent memory carries errors forward: agents copy retrieved past executions, so stored mistakes and stale facts degrade later work. The evidence comes from controlled studies of experience following in 2025, from work on stale-memory detection and from work on self-graded memories. In stale-memory detection, the best 2026 frontier model reached 55.2 percent, and self-graded memories inflated the reward of incorrect episodes.',
-        'So what should a memory keep? What a memory keeps matters more than how much. Abstract insights transferred across coding tasks, while low-level traces often transferred negatively, and selective memory beat full history at half the tokens. That comes from six coding benchmarks with four memory forms and a small replication with 12 trials per condition, both in 2026.',
-        "A related result concerns one run rather than many. Dropping old tool observations from a coding agent's context matched LLM summarization of the history on solve rate, at about half the cost of the raw agent. That was SWE-agent on SWE-bench Verified with five model configurations in 2025, with first evidence on OpenHands. It is context management inside one run, not retrieval of repository context.",
-        'Last, there is whether the agent uses its memory at all. Left to choose, a coding agent seldom reads or revises its own memory: one agent made no memory operations in 114 turns with a seeded store, and another agent never revised its notes. The evidence is one coding task with a 2026 harness, whose model the abstract does not name, and seven ARC-AGI-3 runs with three backbones from two families, also in 2026. Facts held only in conversation vanished at the first compaction.',
-    ],
-    truthCheck: [
-        { statement: 'Most current memory systems beat a memory-off baseline on repository tasks.', verdict: 'False' },
-        { statement: 'Stored mistakes and stale facts in agent memory degrade later work.', verdict: 'True' },
-        { statement: 'Abstract insights transferred across coding tasks, and low-level traces did as well.', verdict: 'Partly' },
-        { statement: 'Dropping old tool observations matched LLM summarization of the history on solve rate.', verdict: 'True' },
-        { statement: 'Left to choose, a coding agent often reads and revises its own memory.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-69', label: 'Memory systems against a memory-off baseline' },
-        { claimId: 'agentic_coding-70', label: 'Errors carried forward in memory' },
-        { claimId: 'agentic_coding-71', label: 'Abstract insights against low-level traces' },
-        { claimId: 'agentic_coding-76', label: 'Dropped tool observations against summarization' },
-        { claimId: 'agentic_coding-72', label: 'Whether agents read their own memory' },
+    // E51. One page for each finding, from whether memory helps to what it carries and keeps to whether the agent uses it.
+    findings: [
+        {
+            heading: 'Memory against no memory',
+            text: 'Does memory help at all? Current memory systems rarely help a coding agent on repository tasks: 11 of 12 solver and memory-system pairs did not beat the memory-off baseline. Injected verified experience did raise resolution, by 1.1 to 4.5 points. That was five held-out solvers on 111 SWE-rebench targets in 2026. A second 2026 benchmark of 15 memory methods found long-context baselines competitive, and no memory form that worked in all settings.',
+            claimId: 'agentic_coding-69',
+            check: { statement: 'Most current memory systems beat a memory-off baseline on repository tasks.', verdict: 'False' },
+            badge: 'Memory systems against a memory-off baseline',
+            withMyth: true,
+        },
+        {
+            heading: 'Errors carried forward',
+            text: 'What does a memory carry into later work? Agent memory carries errors forward: agents copy retrieved past executions, so stored mistakes and stale facts degrade later work. The evidence comes from controlled studies of experience following in 2025, from work on stale-memory detection and from work on self-graded memories. In stale-memory detection, the best 2026 frontier model reached 55.2 percent, and self-graded memories inflated the reward of incorrect episodes.',
+            claimId: 'agentic_coding-70',
+            check: { statement: 'Stored mistakes and stale facts in agent memory degrade later work.', verdict: 'True' },
+            badge: 'Errors carried forward in memory',
+        },
+        {
+            heading: 'Insights against traces',
+            text: 'So what should a memory keep? What a memory keeps matters more than how much. Abstract insights transferred across coding tasks, while low-level traces often transferred negatively, and selective memory beat full history at half the tokens. That comes from six coding benchmarks with four memory forms and a small replication with 12 trials per condition, both in 2026.',
+            claimId: 'agentic_coding-71',
+            check: { statement: 'Abstract insights transferred across coding tasks, and low-level traces did as well.', verdict: 'Partly' },
+            badge: 'Abstract insights against low-level traces',
+        },
+        {
+            heading: 'The history inside one run',
+            text: "And inside a single run? A related result concerns one run rather than many. Dropping old tool observations from a coding agent's context matched LLM summarization of the history on solve rate, at about half the cost of the raw agent. That was SWE-agent on SWE-bench Verified with five model configurations in 2025, with first evidence on OpenHands. It is context management inside one run, not retrieval of repository context.",
+            claimId: 'agentic_coding-76',
+            check: { statement: 'Dropping old tool observations matched LLM summarization of the history on solve rate.', verdict: 'True' },
+            badge: 'Dropped tool observations against summarization',
+        },
+        {
+            heading: 'An agent that ignores its memory',
+            text: 'Does the agent use its memory at all? Left to choose, a coding agent seldom reads or revises its own memory: one agent made no memory operations in 114 turns with a seeded store, and another agent never revised its notes. The evidence is one coding task with a 2026 harness, whose model the abstract does not name, and seven ARC-AGI-3 runs with three backbones from two families, also in 2026. Facts held only in conversation vanished at the first compaction.',
+            claimId: 'agentic_coding-72',
+            check: { statement: 'Left to choose, a coding agent often reads and revises its own memory.', verdict: 'False' },
+            badge: 'Whether agents read their own memory',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1894,7 +1914,8 @@ export const agentMemoryKeeps: Lesson = {
             {
                 question: 'With a seeded memory store, how many turns did one agent go with no memory operation?',
                 min: 0, max: 200, low: 114, high: 114, unit: ' turns', claimId: 'agentic_coding-72',
-                reveal: '114 turns, and another agent never revised its notes.',
+                // E51. The finding page says that another agent never revised its notes.
+                reveal: '114 turns.',
             },
         ],
     },
@@ -1903,19 +1924,16 @@ export const agentMemoryKeeps: Lesson = {
         heading: 'The myth of the self-improving agent',
         text: 'The belief is that giving an agent persistent memory makes it improve with use. It is an appealing belief, because that is how we expect a person to learn on the job. The evidence contradicts it. Most memory systems did not beat no memory on repository tasks, stored errors propagated, and self-evolution eroded earlier capabilities across memory, skill and workflow channels. Those findings come from 2025 and 2026 models.',
     },
-    applyIntro: 'So what do we let an agent remember? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them names one best memory system, because the claims do not rank them.',
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So what do we let an agent remember? The findings describe what the research measured, and none of them names one best memory system, because the claims do not rank them. The step below is our own advice, and the page marks it as ungraded.',
     apply: [
-        { text: 'Compare a memory system against a memory-off baseline on your own repository tasks before you keep it.', claimId: 'agentic_coding-69', headline: 'Compare memory against a memory-off baseline' },
-        { text: 'Check stored memories for mistakes and stale facts, since agents copy retrieved past executions.', claimId: 'agentic_coding-70', headline: 'Check stored memories for mistakes' },
-        { text: 'Keep abstract insights in memory rather than low-level traces.', claimId: 'agentic_coding-71', headline: 'Keep insights, not low-level traces' },
-        { text: 'Try dropping old tool observations from the context of a run, since it matched LLM summarization at about half the cost of the raw agent.', claimId: 'agentic_coding-76', headline: 'Try dropping old tool observations' },
-        { text: 'Do not count on an agent to read or revise its memory on its own, and keep facts that matter outside the conversation.', claimId: 'agentic_coding-72', headline: 'Keep facts that matter outside the conversation' },
         { text: 'Treat agent memory as a store that you curate and check, not as a colleague who learns on the job.' },
     ],
     bossFight: {
         notCovered: 'This lesson does not cover how agents use skills.',
         seeLessonId: 'how-agents-use-skills',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 
 export const howAgentsUseSkills: Lesson = {
