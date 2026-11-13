@@ -503,6 +503,17 @@ describe('LessonPage findings', () => {
     expect(wrapper.findAll('.finding-myth')).toHaveLength(0);
   });
 
+  // QUIZ-730.
+  it('shows an aside after the paragraph and before the check', async () => {
+    const findings = [{ ...FINDINGS_LESSON.findings[0], aside: { heading: 'A Tangent', text: 'Off the main line.' } }, FINDINGS_LESSON.findings[1]];
+    mockFetchJson({ ...FINDINGS_LESSON, findings });
+
+    const wrapper = await mountLesson(2);
+
+    expect(wrapper.findAll('.lesson-finding > *').map(part => part.classes()[0])).toEqual(['finding-text', 'finding-aside', 'truth-check', 'evidence-badges']);
+    expect(wrapper.findAll('.finding-aside h2, .finding-aside p').map(part => part.text())).toEqual(['A Tangent', 'Off the main line.']);
+  });
+
   it('shows the myth on the finding that carries it, and no myth page', async () => {
     mockFetchJson(FINDINGS_LESSON);
 

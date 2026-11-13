@@ -75,7 +75,16 @@ export type LessonClaim = {
 // Claim id to the lessons that teach it. From /api/lesson-index.
 export type LessonIndex = Record<string, { id: string; title: string }[]>;
 
-export type Finding = { heading: string; text: string; claimId: string; check: TruthCheck; badge: string; withMyth?: boolean };
+// QUIZ-730. `aside` holds a tangent in a box after the paragraph and before the check.
+export type Finding = {
+  heading: string;
+  text: string;
+  claimId: string;
+  check: TruthCheck;
+  badge: string;
+  withMyth?: boolean;
+  aside?: { heading: string; text: string };
+};
 
 export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'why' | 'findings' | 'evidence' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 

@@ -224,6 +224,19 @@ describe('lessonProblems findings', () => {
         expect(lessonProblems([lesson], citations)).toEqual(['valid: a finding shows a myth that the lesson does not have']);
     });
 
+    // QUIZ-730. The lesson with one finding has 604 words, and an aside of 8 sentences adds 320.
+    it('counts the words of an aside toward the limit', () => {
+        const aside = { heading: 'A', text: Array(8).fill(sentence).join(' ') };
+
+        expect(lessonProblems([withFindings([{ ...finding, aside }])], citations).slice(0, 1)).toEqual(['valid: 924 words, over 900']);
+    });
+
+    it('reports an aside of more than 5 sentences', () => {
+        const aside = { heading: 'A', text: Array(6).fill('Short.').join(' ') };
+
+        expect(lessonProblems([withFindings([{ ...finding, aside }])], citations)).toEqual(['valid: aside "Short. Short. Short. Short. Short. Short." has 6 sentences, over 5']);
+    });
+
     it('takes the findings and a myth on a finding as pages of the order', () => {
         const order = ['idea', 'game', 'findings', 'show', 'apply', 'shipIt', 'close', 'sources'] as const;
 

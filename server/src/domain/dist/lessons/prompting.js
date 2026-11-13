@@ -839,15 +839,20 @@ exports.howMuchFormatMovesModel = {
         },
         {
             heading: 'How large the swing can be',
-            text: 'How large can the swing be? Model output is highly sensitive to meaning-preserving changes in prompt format, and three independent lines of work, published in 2023 and 2024, reach that result. The largest figure is a difference of up to 76 accuracy points across plausible formats, on LLaMA-2-13B in a few-shot setting. Our review notes that this figure is near the worst case rather than typical, so do not read 76 points as the usual swing.',
+            text: 'How large can the swing be? Model output is highly sensitive to meaning-preserving changes in prompt format, and three independent lines of work, published in 2023 and 2024, reach that result. The largest figure is a difference of up to 76 accuracy points across plausible formats, on LLaMA-2-13B in a few-shot setting.',
             claimId: 'prompting-13',
+            aside: {
+                heading: 'Near the worst case',
+                text: 'Our review notes that this figure is near the worst case rather than typical, so do not read 76 points as the usual swing.',
+            },
             check: { statement: 'A change of format alone, with the meaning kept, can move accuracy by tens of points.', verdict: 'True' },
             badge: 'Format sensitivity, up to 76 points',
         },
         {
             heading: 'Is there a best format?',
-            text: 'So is there a best format? In one 2026 study, no prompt format gave a reliable advantage. Across five models, Markdown did not beat plain text, prose or tables, and one 35B model preferred plain text. Markdown also cost 22 to 37 percent more tokens than plain text in that study.',
+            text: 'So is there a best format? In one 2026 study, no prompt format gave a reliable advantage. Across five models, Markdown did not beat plain text, prose or tables, and one 35B model preferred plain text.',
             claimId: 'prompting-36',
+            aside: { heading: 'The token cost', text: 'In that study, Markdown cost 22 to 37 percent more tokens than plain text.' },
             check: { statement: 'Across five models, Markdown gave a reliable advantage over plain text.', verdict: 'False' },
             badge: 'Markdown against plain text',
             withMyth: true,
@@ -908,7 +913,8 @@ exports.howMuchFormatMovesModel = {
                 high: 76,
                 unit: ' points',
                 claimId: 'prompting-13',
-                reveal: 'Up to 76 points, in a few-shot setting near the worst case.',
+                // QUIZ-730. The aside on the how-large page says that 76 is near the worst case.
+                reveal: 'Up to 76 points, in a few-shot setting.',
             },
             {
                 question: 'How far did the format of the same content move GPT-3.5-turbo on code translation?',

@@ -246,11 +246,15 @@ onUnmounted(() => {
         </template>
       </section>
 
-      <!-- QUIZ-726. One page for each finding: its paragraph, the myth it answers, its check, then its badge. -->
+      <!-- QUIZ-726, QUIZ-730. One page for each finding: its paragraph, an aside, the myth it answers, its check, then its badge. -->
       <template v-for="(finding, index) in lesson.findings ?? []" :key="finding.claimId">
         <section v-if="mounted(`findings:${index}`)" v-show="visible(`findings:${index}`)" class="lesson-finding mb-6 space-y-4">
           <p class="finding-text">{{ finding.text }}</p>
           <p v-if="gapRoundFor(finding.claimId)" class="finding-guess font-semibold border-l-4 border-sage pl-4">{{ guessLine(finding.claimId) }}</p>
+          <aside v-if="finding.aside" class="finding-aside rounded bg-surface border border-border p-4 text-(length:--type-sm)">
+            <h2 class="font-semibold mb-1">{{ finding.aside.heading }}</h2>
+            <p>{{ finding.aside.text }}</p>
+          </aside>
           <div v-if="finding.withMyth && lesson.myth" class="finding-myth rounded border-2 border-border-control p-4">
             <h2 class="font-semibold mb-2">{{ lesson.myth.heading }}</h2>
             <p>{{ lesson.myth.text }}</p>

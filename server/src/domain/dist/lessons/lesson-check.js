@@ -244,6 +244,9 @@ function findingProblems(lesson) {
         ...(findings.some(finding => finding.withMyth) && !lesson.myth ? [`${id}: a finding shows a myth that the lesson does not have`] : []),
         ...statementWords.filter(([, words]) => words > MAX_STATEMENT_WORDS).map(([text, words]) => `${id}: statement "${firstWords(text)}" has ${words} words`),
         ...badgeWords.filter(([, words]) => words > MAX_BADGE_WORDS).map(([text, words]) => `${id}: badge label "${firstWords(text)}" has ${words} words`),
+        // An aside counts toward the word limit, and it is short: at most as many sentences as a paragraph. QUIZ-730.
+        ...(0, lesson_text_js_1.asidesOf)(lesson).filter(text => (0, lesson_text_js_1.sentenceCount)(text) > MAX_SENTENCES)
+            .map(text => `${id}: aside "${firstWords(text)}" has ${(0, lesson_text_js_1.sentenceCount)(text)} sentences, over ${MAX_SENTENCES}`),
     ];
 }
 /** Three rounds, no tie, and a value that is not illustrative is in the claim text, as a bars value is. QUIZ-595. */

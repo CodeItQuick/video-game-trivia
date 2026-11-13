@@ -1,7 +1,7 @@
 import type { Game, GapGuesser, Graphic, Lesson, StepKey } from './lesson.js';
 import { claimsById, type Citations } from './lesson-view.js';
 import { lessonGroups, type LessonGroup } from './groups.js';
-import { lessonWordCount, paragraphsOf, sentenceCount, wordCount } from './lesson-text.js';
+import { asidesOf, lessonWordCount, paragraphsOf, sentenceCount, wordCount } from './lesson-text.js';
 
 export { sentenceCount };
 
@@ -245,6 +245,9 @@ function findingProblems(lesson: Lesson): string[] {
         ...(findings.some(finding => finding.withMyth) && !lesson.myth ? [`${id}: a finding shows a myth that the lesson does not have`] : []),
         ...statementWords.filter(([, words]) => words > MAX_STATEMENT_WORDS).map(([text, words]) => `${id}: statement "${firstWords(text)}" has ${words} words`),
         ...badgeWords.filter(([, words]) => words > MAX_BADGE_WORDS).map(([text, words]) => `${id}: badge label "${firstWords(text)}" has ${words} words`),
+        // An aside counts toward the word limit, and it is short: at most as many sentences as a paragraph. QUIZ-730.
+        ...asidesOf(lesson).filter(text => sentenceCount(text) > MAX_SENTENCES)
+            .map(text => `${id}: aside "${firstWords(text)}" has ${sentenceCount(text)} sentences, over ${MAX_SENTENCES}`),
     ];
 }
 

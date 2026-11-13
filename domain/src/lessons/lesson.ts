@@ -68,9 +68,17 @@ export type TruthCheck = { statement: string; verdict: 'True' | 'False' | 'Partl
 
 /**
  * One finding on its own page: its paragraph, one statement to judge, and its badge. `withMyth` puts
- * the lesson's myth on this page. QUIZ-726.
+ * the lesson's myth on this page. QUIZ-726. `aside` holds a tangent in a box after the paragraph. QUIZ-730.
  */
-export type Finding = { heading: string; text: string; claimId: string; check: TruthCheck; badge: string; withMyth?: boolean };
+export type Finding = {
+    heading: string;
+    text: string;
+    claimId: string;
+    check: TruthCheck;
+    badge: string;
+    withMyth?: boolean;
+    aside?: { heading: string; text: string };
+};
 
 /** The key of a lesson page. `findings` stands for one page for each finding. QUIZ-725, QUIZ-726. */
 export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'why' | 'findings' | 'evidence' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
