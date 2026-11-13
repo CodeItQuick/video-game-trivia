@@ -11,7 +11,7 @@ describe('lessonSteps', () => {
   it('keeps the steps and their order for every lesson that sets no order', () => {
     const others = allLessons.filter(lesson => !lesson.order);
 
-    expect(others).toHaveLength(49);
+    expect(others).toHaveLength(44);
     expect(Object.fromEntries(others.map(lesson => [lesson.id, stepKeys(lesson)]))).toMatchSnapshot();
   });
 
