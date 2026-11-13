@@ -83,8 +83,8 @@ const getButtonAlignmentClass = () => {
 </script>
 
 <template>
-  <section :class="['max-w-4xl p-6 mx-auto rounded-xl border border-border shadow-sm', isDark ? 'bg-gray-800' : 'bg-white']">
-    <h2 :class="['text-lg font-semibold capitalize font-heading', isDark ? 'text-white' : 'text-gray-700']">
+  <section class="max-w-4xl p-6 mx-auto rounded-xl border border-border shadow-sm bg-surface">
+    <h2 class="text-lg font-semibold capitalize font-heading text-text-primary">
       {{ title }}
     </h2>
 
@@ -92,11 +92,11 @@ const getButtonAlignmentClass = () => {
       <div :class="['grid gap-6 mt-4', getGridClass()]">
         <div v-for="field in fields" :key="field.id">
           <label
-            :class="['block', isDark ? 'text-gray-200' : 'text-gray-700']"
+            class="block text-text-primary"
             :for="field.id"
           >
             {{ field.label }}
-            <span v-if="field.required" class="text-red-500">*</span>
+            <span v-if="field.required" class="text-error-text">*</span>
           </label>
 
           <!-- Text inputs -->
