@@ -18,8 +18,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'rules-fade-inside-a-session',
     'what-agent-memory-keeps',
     'how-agents-use-skills',
-    // Delegation & Oversight
-    'recovering-a-run-that-drifted',
     // Verification & Benchmarks
     'what-a-benchmark-score-hides',
     'auditing-an-agent-benchmark',

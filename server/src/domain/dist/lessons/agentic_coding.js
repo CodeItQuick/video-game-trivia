@@ -2356,45 +2356,62 @@ exports.recoveringDriftedRun = {
     claimIds: ['agentic_coding-57', 'agentic_coding-68', 'agentic_coding-95'],
     headings: {
         idea: 'The run that wandered off',
-        show: 'Chat history against checkpoints',
+        show: 'Drift, restart and undo',
         why: 'Drift, restart and undo',
         evidence: 'What the studies measured',
         apply: 'Getting a run back',
         close: 'Boss fight',
     },
-    idea: 'Have you ever watched an agent take one odd step, then another, and wondered how to get back to where it all went wrong? This lesson asks how a run drifts and what it takes to recover it. The studies behind it give three answers. Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path. Recovery needs a checkpoint of the environment, not only of the conversation, and staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.',
+    idea: 'Have you ever watched an agent take one odd step, then another, and wondered how to get back to where it all went wrong? This lesson asks how a run drifts and what it takes to recover it. The studies behind it give three answers.',
     show: {
         illustrative: false,
-        alt: 'Recovery of an agent run from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints.',
+        alt: 'Agent failures on solvable tasks grew as the run drifted, and a monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points. Recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints. Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.',
         graphic: {
-            kind: 'bars',
-            claimId: 'agentic_coding-57',
-            unit: 'percent of cases correct',
-            bars: [{ label: 'Chat history', value: 8 }, { label: 'Env checkpoints', value: 100 }],
-            note: '2026-generation agents on shell and code-repair workloads.',
+            kind: 'table',
+            columns: ['Study', 'Setting', 'Finding'],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Drift on solvable tasks', '22 frontier models on 108 tool-use tasks, 2026', 'Failures grew as the run drifted, and a monitor that restarted drifting runs raised their success by 8.8 points'],
+                ['Chat history against environment checkpoints', 'Shell and code-repair workloads, 2026', 'Recovery was correct in 8 percent of cases from chat history alone, against 100 percent with environment checkpoints'],
+                ['Staged changes and snapshots', 'YoloFS, an author-built system, 2026', 'Agents corrected their own mistakes on 8 of 11 tasks with hidden side effects'],
+            ],
+            claimIds: ['agentic_coding-68', 'agentic_coding-57', 'agentic_coding-95'],
         },
     },
-    why: [
-        'Start with how a run goes wrong. Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path. Each off-path call raised the chance of the next by 22.7 points. That was 22 frontier models of 2026 on 108 tool-use tasks, with three runs each.',
-        'So what helps a run that has started to drift? A monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points. The finding does not say how that monitor spotted the drift, so this lesson does not say either.',
-        "Could a person do the monitor's job by eye? Where a human would intervene is itself unreliable: three trained annotators on SWE-bench Verified traces agreed only slightly above chance, in 2026. That does not say that people cannot help a run. It says that trained annotators did not agree on where a human would intervene.",
-        'Then there is the recovery itself. Recovering an agent run needs a checkpoint of the environment, not only of the conversation: recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints. That was 2026-generation agents on shell and code-repair workloads, with models not named in the abstracts. Over 75 percent of turns changed no recovery-relevant state. A second 2026 study found that aligned context and environment checkpoints raised task success across several models and harnesses.',
-        'The last finding is about the files themselves. Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects. They also needed fewer user interactions than the baseline at equal success on 112 routine tasks. That was YoloFS, an author-built system from 2026, built after a study of 290 public reports of filesystem misuse across 13 agent frameworks.',
-        'Put the three findings together, and notice what they leave out. None of them compares a restart with a rollback, and none says how far back a checkpoint must go. So this lesson does not rank the ways to recover a run.',
-    ],
-    truthCheck: [
-        { statement: 'Agent failures on solvable tasks grow gradually as the run drifts from the solution path.', verdict: 'True' },
-        { statement: 'A monitor that restarted drifting runs at mid-trajectory lowered their success.', verdict: 'False' },
-        { statement: 'Trained annotators agreed well on where a human would intervene in a run.', verdict: 'False' },
-        { statement: 'Recovery from chat history alone worked about as well as environment checkpoints.', verdict: 'False' },
-        { statement: 'Staged changes and snapshots let agents correct mistakes on 8 of 11 tasks, but needed more user interactions.', verdict: 'Partly' },
-        { statement: 'These findings rank a restart against a rollback.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-68', label: 'Drift on solvable tasks' },
-        { claimId: 'agentic_coding-57', label: 'Chat history against environment checkpoints' },
-        { claimId: 'agentic_coding-95', label: 'Staged changes and snapshots, YoloFS' },
+    // E51. One page for each finding: how a run drifts, how to get it back, then the files themselves.
+    findings: [
+        {
+            heading: 'How a run drifts',
+            text: 'How does a run go wrong? Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path, and each off-path call raised the chance of the next by 22.7 points. That was 22 frontier models of 2026 on 108 tool-use tasks, with three runs each. A monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points. The finding does not say how that monitor spotted the drift, so this lesson does not say either.',
+            claimId: 'agentic_coding-68',
+            aside: {
+                heading: 'Where a person would step in',
+                text: "Could a person do the monitor's job by eye? Where a human would intervene is itself unreliable: three trained annotators on SWE-bench Verified traces agreed only slightly above chance, in 2026. That does not say that people cannot help a run. It says that trained annotators did not agree on where a human would intervene.",
+            },
+            check: { statement: 'Agent failures on solvable tasks grow gradually as the run drifts from the solution path.', verdict: 'True' },
+            badge: 'Drift on solvable tasks',
+        },
+        {
+            heading: 'Chat history or checkpoints',
+            text: 'So what does it take to get a drifted run back? Recovering an agent run needs a checkpoint of the environment, not only of the conversation: recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints. That was 2026-generation agents on shell and code-repair workloads, with models not named in the abstracts. A second 2026 study found that aligned context and environment checkpoints raised task success across several models and harnesses.',
+            claimId: 'agentic_coding-57',
+            aside: { heading: 'Most turns change nothing', text: 'Over 75 percent of turns changed no recovery-relevant state.' },
+            check: { statement: 'Recovery from chat history alone worked about as well as environment checkpoints.', verdict: 'False' },
+            badge: 'Chat history against environment checkpoints',
+        },
+        {
+            heading: 'Staged changes and snapshots',
+            text: 'What about the files themselves? Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects. They also needed fewer user interactions than the baseline at equal success on 112 routine tasks. That was YoloFS, an author-built system from 2026, built after a study of 290 public reports of filesystem misuse across 13 agent frameworks.',
+            claimId: 'agentic_coding-95',
+            aside: {
+                heading: 'What the findings leave out',
+                text: 'Put the three findings together, and notice what they leave out. None of them compares a restart with a rollback, and none says how far back a checkpoint must go. So this lesson does not rank the ways to recover a run.',
+            },
+            check: { statement: 'Staged changes and snapshots let agents correct mistakes on 8 of 11 tasks, but needed more user interactions.', verdict: 'Partly' },
+            badge: 'Staged changes and snapshots, YoloFS',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2414,18 +2431,20 @@ exports.recoveringDriftedRun = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent ran for an hour, drifted, and changed files along the way. How do you set up the next run?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Save the chat history, and recover from it if the run drifts.', claimId: 'agentic_coding-57',
-                feedback: 'Recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints.',
+                feedback: 'The finding "Chat history or checkpoints" rules this out.',
             },
             {
                 text: 'Let a drifting run go on, since it may find its way back.', claimId: 'agentic_coding-68',
-                feedback: 'Failures grew gradually as the run drifted, and a monitor that restarted drifting runs raised their success by 8.8 points.',
+                feedback: 'The finding "How a run drifts" rules this out.',
             },
             {
                 text: 'Let the agent write straight to the files, with no snapshots.', claimId: 'agentic_coding-95',
-                feedback: 'Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.',
+                feedback: 'The finding "Staged changes and snapshots" rules this out.',
             },
             {
                 text: 'Note which files and services the agent can change, so that you know what a checkpoint must cover.',
@@ -2433,18 +2452,11 @@ exports.recoveringDriftedRun = {
             },
         ],
     },
-    applyIntro: 'So how do we get a run back? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them names a point at which to step in, because the annotators did not agree on one.',
-    apply: [
-        { text: 'Take checkpoints of the environment, not only of the conversation, when you plan to recover an agent run.', claimId: 'agentic_coding-57', headline: 'Checkpoint the environment, not only the chat' },
-        { text: 'Watch for a run that drifts from the solution path, since failures on tasks the agent can solve grow gradually with that drift.', claimId: 'agentic_coding-68', headline: 'Watch for drift from the solution path' },
-        { text: 'Try a monitor that restarts drifting runs at mid-trajectory, since one raised their success by 8.8 points.', claimId: 'agentic_coding-68', headline: 'Try a monitor that restarts drifting runs' },
-        { text: 'Give an agent staged file changes and state snapshots, which let agents correct their own mistakes on 8 of 11 tasks with hidden side effects.', claimId: 'agentic_coding-95', headline: 'Give the agent staged changes and snapshots' },
-        { text: 'Before a long run, note which files and services the agent can change, so that you know what a checkpoint must cover.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to check a plan before a run, because another lesson covers that.',
         seeLessonId: 'checking-a-plan-and-stepping-in',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.parallelAgentsOneRepo = {
     id: 'parallel-agents-in-one-repository',
