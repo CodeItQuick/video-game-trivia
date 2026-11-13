@@ -66,16 +66,16 @@ exports.lessonGroups = {
     ],
     llm_evaluation: [
         evaluationGroup(judgeBias, [
-            'fixes-for-judge-bias',
             'order-template-and-baseline',
             'surface-over-substance',
             'what-a-judge-knows-about-the-author',
+            'fixes-for-judge-bias',
         ]),
         evaluationGroup(judgeValidation, [
-            'can-a-judge-grade-correctness',
-            'when-judges-agree-with-each-other',
             'a-judge-or-an-overlap-metric',
             'a-judge-against-human-labels',
+            'can-a-judge-grade-correctness',
+            'when-judges-agree-with-each-other',
         ]),
         evaluationGroup(repeatability, [
             'same-input-different-result',
@@ -87,15 +87,13 @@ exports.lessonGroups = {
             'how-test-items-leak-into-training',
             'what-contamination-does-to-a-score',
             'how-to-detect-a-leak-in-a-trained-model',
-        ]),
-        evaluationGroup(benchmarkValidity, [
-            'errors-in-the-answer-key',
-            'arena-leaderboards',
             'fresh-and-rewritten-test-items',
         ]),
         evaluationGroup(benchmarkValidity, [
             'what-a-benchmark-measures',
             'what-a-reported-gap-says',
+            'errors-in-the-answer-key',
+            'arena-leaderboards',
         ]),
         evaluationGroup(buildingEvalSets, [
             'how-teams-evaluate-today',

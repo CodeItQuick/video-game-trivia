@@ -9,6 +9,7 @@ import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_quest
  * The Prompting order and its reasons are in
  * `docs/notes/2026-11-08-prompting-lesson-plan.md`, "The reading order" (QUIZ-585), and
  * the Agents & Tool Use order in `docs/notes/2026-11-08-agentic-coding-lesson-plan.md` (QUIZ-588).
+ * The Evaluating LLM Output order is in `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md` (E52).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -78,16 +79,16 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     ],
     llm_evaluation: [
         evaluationGroup(judgeBias, [
-            'fixes-for-judge-bias',
             'order-template-and-baseline',
             'surface-over-substance',
             'what-a-judge-knows-about-the-author',
+            'fixes-for-judge-bias',
         ]),
         evaluationGroup(judgeValidation, [
-            'can-a-judge-grade-correctness',
-            'when-judges-agree-with-each-other',
             'a-judge-or-an-overlap-metric',
             'a-judge-against-human-labels',
+            'can-a-judge-grade-correctness',
+            'when-judges-agree-with-each-other',
         ]),
         evaluationGroup(repeatability, [
             'same-input-different-result',
@@ -99,15 +100,13 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'how-test-items-leak-into-training',
             'what-contamination-does-to-a-score',
             'how-to-detect-a-leak-in-a-trained-model',
-        ]),
-        evaluationGroup(benchmarkValidity, [
-            'errors-in-the-answer-key',
-            'arena-leaderboards',
             'fresh-and-rewritten-test-items',
         ]),
         evaluationGroup(benchmarkValidity, [
             'what-a-benchmark-measures',
             'what-a-reported-gap-says',
+            'errors-in-the-answer-key',
+            'arena-leaderboards',
         ]),
         evaluationGroup(buildingEvalSets, [
             'how-teams-evaluate-today',
