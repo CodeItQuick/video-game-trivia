@@ -27704,6 +27704,14 @@ the ledger or its rows.
 **Acceptance Criteria:**
 - The words "ledger" and "rows" do not show on any step
 
+**Wave 2 note, 2026-11-12.** The lesson text in `domain/src/lessons` no
+longer says "ledger" or "row". It says "findings", "research" or "our review"
+in their place. Two evidence badges still show the words, because the page
+shows the boundary from the ledger behind a badge. The boundary of
+`prompting-29` says "a ledger", and the boundary of `prompting-180` says "This
+row". The fix is an edit in `docs/research/practice/prompting.md`, which the
+lesson copy session did not own. The ticket stays open until that edit lands.
+
 ---
 
 ### QUIZ-691 · Name the lesson that "Read that lesson" opens
