@@ -34,11 +34,9 @@ const valid: Lesson = {
     area: 'a',
     title: 'Valid',
     claimIds: ['a-1', 'a-2', 'a-3'],
-    headings: { idea: 'I', show: 'S', why: 'W', evidence: 'E', apply: 'A', close: 'C' },
+    headings: { idea: 'I', show: 'S', apply: 'A', close: 'C' },
     idea: paragraph,
     show: { illustrative: true, alt: 'alt', graphic: { kind: 'table', columns: ['x'], rows: [['y']] } },
-    why: [],
-    evidence: [],
     findings: [finding],
     myth: { claimId: 'a-3', heading: 'M', text: paragraph },
     game: { heading: 'G', question: 'Q', unit: '%', finding: 'F', claimId: 'a-1', illustrative: true, rounds: gameRounds },
@@ -418,7 +416,7 @@ describe('sentenceCount', () => {
 
 describe('claimsWithoutLesson', () => {
     it('lists strong and moderate keyed claims of the area that no lesson holds', () => {
-        const lesson = { ...valid, claimIds: ['a-2'], myth: undefined, apply: [], evidence: [] };
+        const lesson = { ...valid, claimIds: ['a-2'], myth: undefined, apply: [] };
 
         expect(claimsWithoutLesson([lesson], citations, 'a')).toEqual(['a-1']);
     });

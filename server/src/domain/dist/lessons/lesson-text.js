@@ -39,7 +39,7 @@ function sentenceCount(paragraph) {
 function paragraphsOf(lesson) {
     return [
         lesson.idea,
-        ...(lesson.findings ?? []).map(finding => finding.text),
+        ...lesson.findings.map(finding => finding.text),
         ...(lesson.myth ? [lesson.myth.text] : []),
         ...(lesson.applyIntro === undefined ? [] : [lesson.applyIntro]),
         ...(lesson.close ? [lesson.close] : []),
@@ -47,7 +47,7 @@ function paragraphsOf(lesson) {
 }
 /** The text of each aside on a finding. A box, so it is not a paragraph of 3 to 5 sentences. QUIZ-730. */
 function asidesOf(lesson) {
-    return (lesson.findings ?? []).flatMap(finding => (finding.aside ? [finding.aside.text] : []));
+    return lesson.findings.flatMap(finding => (finding.aside ? [finding.aside.text] : []));
 }
 /** The words that the length rule counts: the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. */
 function lessonWordCount(lesson) {

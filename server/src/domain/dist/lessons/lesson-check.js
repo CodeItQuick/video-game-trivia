@@ -43,7 +43,7 @@ function gameLessonProblems(lesson) {
 }
 /** The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726. */
 function stepKeysOf(lesson) {
-    const mythOnFinding = Boolean(lesson.findings?.some(finding => finding.withMyth));
+    const mythOnFinding = lesson.findings.some(finding => finding.withMyth);
     const keys = [
         'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
         'findings', Boolean(lesson.detective) && 'detective',
@@ -53,12 +53,10 @@ function stepKeysOf(lesson) {
 }
 /** An order names each page of the lesson once, and no page that the lesson does not have. QUIZ-725. */
 function orderProblems(lesson) {
-    if (!lesson.order)
-        return [];
     const keys = stepKeysOf(lesson);
     return [
         ...lesson.order.filter(key => !keys.includes(key)).map(key => `${lesson.id}: order names ${key}, which the lesson does not have`),
-        ...keys.filter(key => !lesson.order?.includes(key)).map(key => `${lesson.id}: order leaves out ${key}`),
+        ...keys.filter(key => !lesson.order.includes(key)).map(key => `${lesson.id}: order leaves out ${key}`),
         ...keys.filter(key => lesson.order.filter(named => named === key).length > 1).map(key => `${lesson.id}: order names ${key} twice`),
     ];
 }
@@ -103,7 +101,7 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
             ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
             ...(lesson.detective?.clues ?? []).flatMap(clue => (clue.claimId ? [clue.claimId] : [])),
             ...(lesson.shipIt?.options ?? []).flatMap(option => (option.claimId ? [option.claimId] : [])),
-            ...(lesson.findings ?? []).map(finding => finding.claimId),
+            ...lesson.findings.map(finding => finding.claimId),
             ...(lesson.apply ?? []).flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
         for (const claimId of new Set(used)) {
@@ -206,7 +204,7 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
 /** Each finding has a short statement to judge at a glance and a short badge. QUIZ-599, QUIZ-602, QUIZ-726. */
 function findingProblems(lesson) {
     const { id } = lesson;
-    const findings = lesson.findings ?? [];
+    const { findings } = lesson;
     const statementWords = findings.map(({ check }) => [check.statement, (0, lesson_text_js_1.wordCount)([check.statement])]);
     const badgeWords = findings.map(({ badge }) => [badge, (0, lesson_text_js_1.wordCount)([badge])]);
     return [

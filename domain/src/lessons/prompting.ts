@@ -8,8 +8,6 @@ export const whenChainOfThoughtHelps: Lesson = {
     headings: {
         idea: 'The advice on the sticky note',
         show: 'Where the gain went',
-        why: 'Following the gain across tasks',
-        evidence: 'How firm this is',
         apply: 'Using it on purpose',
         close: 'Boss fight',
     },
@@ -32,8 +30,6 @@ export const whenChainOfThoughtHelps: Lesson = {
             claimIds: ['prompting-01', 'prompting-82', 'prompting-02', 'prompting-80', 'prompting-03', 'prompting-04'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the original result to the tasks where the gain turns negative.
     findings: [
         {
@@ -150,8 +146,6 @@ export const askingModernModelToReason: Lesson = {
     headings: {
         idea: 'A model that already thinks',
         show: 'The question to ask first',
-        why: 'What changed between generations',
-        evidence: 'How firm this is',
         apply: 'Prompting the model you have',
         close: 'Boss fight',
     },
@@ -173,8 +167,6 @@ export const askingModernModelToReason: Lesson = {
             highlight: 'ask',
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the 2023 gain to each kind of model that you can move the line to.
     findings: [
         {
@@ -273,8 +265,6 @@ export const whatInsideChainMatters: Lesson = {
     headings: {
         idea: 'Do the steps have to be right?',
         show: 'What changed inside the chain',
-        why: 'Relevance, errors and specific prompts',
-        evidence: 'How firm this is',
         apply: 'Writing the chain you show',
         close: 'Boss fight',
     },
@@ -295,8 +285,6 @@ export const whatInsideChainMatters: Lesson = {
             claimIds: ['prompting-05', 'prompting-83', 'prompting-81', 'prompting-06'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the mistake in the reader's own example to how far a chain carries.
     findings: [
         {
@@ -406,8 +394,6 @@ export const samplingManyChains: Lesson = {
     headings: {
         idea: 'One answer or many',
         show: 'What the extra paths bought',
-        why: 'From 2022 models to Gemini 2.5',
-        evidence: 'How firm this is',
         apply: 'Sampling on purpose',
         close: 'Boss fight',
     },
@@ -427,8 +413,6 @@ export const samplingManyChains: Lesson = {
             claimIds: ['prompting-08', 'prompting-186', 'prompting-187'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from what the extra calls bought to what it costs to keep it.
     findings: [
         {
@@ -524,8 +508,6 @@ export const statedReasonRealReason: Lesson = {
     headings: {
         idea: 'The reason on the page',
         show: 'What each study found',
-        why: 'Hints, biases and missing factors',
-        evidence: 'How firm this is',
         apply: 'Reading a stated reason',
         close: 'Boss fight',
     },
@@ -547,8 +529,6 @@ export const statedReasonRealReason: Lesson = {
             claimIds: ['prompting-47', 'prompting-48', 'prompting-182', 'prompting-49', 'prompting-184'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the explanation on the page to whether a bigger model fixes it.
     findings: [
         {
@@ -673,8 +653,6 @@ export const canTrainingMakeFaithful: Lesson = {
     headings: {
         idea: 'Training for the truth',
         show: 'What each approach did',
-        why: 'Four routes to a faithful chain',
-        evidence: 'How firm this is',
         apply: 'Getting reasoning you can check',
         close: 'Boss fight',
     },
@@ -695,8 +673,6 @@ export const canTrainingMakeFaithful: Lesson = {
             claimIds: ['prompting-50', 'prompting-179', 'prompting-152', 'prompting-183'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the training routes to the design that is faithful by construction.
     findings: [
         {
@@ -786,8 +762,6 @@ export const readingModelReasoning: Lesson = {
     headings: {
         idea: 'The trace on your screen',
         show: 'An instruction to the chain and to the answer',
-        why: 'Three uses for a trace',
-        evidence: 'How firm this is',
         apply: 'Reading a trace on purpose',
         close: 'Boss fight',
     },
@@ -830,8 +804,6 @@ export const readingModelReasoning: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, in the order of the three uses: read the trace, instruct it, monitor it.
     findings: [
         {
@@ -918,8 +890,6 @@ export const howMuchFormatMovesModel: Lesson = {
     headings: {
         idea: 'Same content, new clothes',
         show: 'What each format change did',
-        why: 'Small changes, large swings',
-        evidence: 'How firm this is',
         apply: 'Treating format as a variable',
         close: 'Boss fight',
     },
@@ -941,8 +911,6 @@ export const howMuchFormatMovesModel: Lesson = {
             claimIds: ['prompting-154', 'prompting-155', 'prompting-13', 'prompting-36', 'prompting-14'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-726. One page for each finding, from the reader's own case to the limits of a fix.
     findings: [
         {
@@ -1067,8 +1035,6 @@ export const sameRequestDifferentWords: Lesson = {
     headings: {
         idea: 'Ask it another way',
         show: 'Where the wording gap stood',
-        why: 'Paraphrases, scale and training',
-        evidence: 'How firm this is',
         apply: 'Living with wording sensitivity',
         close: 'Boss fight',
     },
@@ -1090,8 +1056,6 @@ export const sameRequestDifferentWords: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-731. One page for each finding, from the reader's own case to the limits of each fix.
     findings: [
         {
@@ -1254,8 +1218,6 @@ export const whatSensitivityDoesToScore: Lesson = {
     headings: {
         idea: 'One prompt, one number',
         show: 'Task format sets the pattern',
-        why: 'Rankings, changes and scoring',
-        evidence: 'How firm this is',
         apply: 'Reading a score with care',
         close: 'Boss fight',
     },
@@ -1272,8 +1234,6 @@ export const whatSensitivityDoesToScore: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-731. One page for each finding, from the reader's own score to the limits of the scoring. The lesson
     // has no gap guesser and no roulette, so it has no predict page.
     findings: [
@@ -1387,8 +1347,6 @@ export const makingPromptLessFragile: Lesson = {
     headings: {
         idea: 'From measuring to mending',
         show: 'Two ways to treat an option bias',
-        why: 'Three methods that use many forms',
-        evidence: 'How firm this is',
         apply: 'Spreading the prompt out',
         close: 'Boss fight',
     },
@@ -1414,8 +1372,6 @@ export const makingPromptLessFragile: Lesson = {
             highlight: 'avg',
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-731. One page for each finding, from the reader's own biased prompt to the methods that spread it out.
     // The lesson has no gap guesser and no roulette, so it has no predict page.
     findings: [
@@ -1518,8 +1474,6 @@ export const wordingStructureThatHelp: Lesson = {
     headings: {
         idea: 'The other side of sensitivity',
         show: 'What each change did',
-        why: 'Wording, structure and constraints',
-        evidence: 'How firm this is',
         apply: 'Changing a prompt on purpose',
         close: 'Boss fight',
     },
@@ -1541,8 +1495,6 @@ export const wordingStructureThatHelp: Lesson = {
             claimIds: ['prompting-112', 'prompting-171', 'prompting-172', 'prompting-172', 'prompting-173'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-731. One page for each finding, from a change of words to constraints that combine.
     findings: [
         {
@@ -1651,8 +1603,6 @@ export const choosingFewShotExamples: Lesson = {
     headings: {
         idea: 'Which examples, in which order',
         show: 'What each choice changed',
-        why: 'Choice, order and model size',
-        evidence: 'How firm this is',
         apply: 'Picking your examples',
         close: 'Boss fight',
     },
@@ -1674,8 +1624,6 @@ export const choosingFewShotExamples: Lesson = {
             claimIds: ['prompting-95', 'prompting-94', 'prompting-93', 'prompting-98', 'prompting-146'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-733. One page for each finding, from the reader's own examples to the limits of a careful choice. The
     // lesson has no gap guesser and no roulette, so it has no predict page.
     findings: [
@@ -1781,8 +1729,6 @@ export const whatExamplesTeach: Lesson = {
     headings: {
         idea: 'What is an example for?',
         show: 'Two things an example can do',
-        why: 'Labels, tasks and mappings',
-        evidence: 'How firm this is',
         apply: 'Writing examples with this in mind',
         close: 'Boss fight',
     },
@@ -1808,8 +1754,6 @@ export const whatExamplesTeach: Lesson = {
             highlight: 'rec',
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-733. One page for each finding, from the labels of the reader's own examples to what one example does.
     // The lesson has no gap guesser and no roulette, so it has no predict page.
     findings: [
@@ -1915,8 +1859,6 @@ export const howManyExamples: Lesson = {
     headings: {
         idea: 'One, five or five thousand',
         show: 'What more examples did',
-        why: 'Few, many and very many',
-        evidence: 'How firm this is',
         apply: 'Setting the count',
         close: 'Boss fight',
     },
@@ -1958,8 +1900,6 @@ export const howManyExamples: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-733. One page for each finding, from the small end of the count to the large end, then to the models
     // and tasks that do not gain. The lesson has no gap guesser and no roulette, so it has no predict page.
     findings: [
@@ -2056,8 +1996,6 @@ export const howManyRulesPromptHolds: Lesson = {
     headings: {
         idea: 'One rule too many',
         show: 'What happened as rules stacked',
-        why: 'Count, conflict and phrasing',
-        evidence: 'How firm this is',
         apply: 'Writing a prompt with many rules',
         close: 'Boss fight',
     },
@@ -2078,8 +2016,6 @@ export const howManyRulesPromptHolds: Lesson = {
             claimIds: ['prompting-35', 'prompting-174', 'prompting-175', 'prompting-176'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-733. One page for each finding, from the reader's own long list of rules to the ways of writing
     // instructions that helped.
     findings: [
@@ -2189,8 +2125,6 @@ export const specificNotSameAsLong: Lesson = {
     headings: {
         idea: 'More words, better answer?',
         show: 'Length and specificity, finding by finding',
-        why: 'Padding, detail and compression',
-        evidence: 'How firm this is',
         apply: 'Making a prompt specific',
         close: 'Boss fight',
     },
@@ -2212,8 +2146,6 @@ export const specificNotSameAsLong: Lesson = {
             claimIds: ['prompting-34', 'prompting-37', 'prompting-38', 'prompting-149', 'prompting-178'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-733. One page for each finding, from the reader's own longer prompt to the limits of a statement of
     // intent. The lesson has no gap guesser and no roulette, so it has no predict page.
     findings: [
@@ -2328,8 +2260,6 @@ export const promptsForCode: Lesson = {
     headings: {
         idea: 'A prompt that asks for code',
         show: 'What went into the prompt',
-        why: 'Tests, specifications and habits',
-        evidence: 'How firm this is',
         apply: 'Writing your next code prompt',
         close: 'Boss fight',
     },
@@ -2349,8 +2279,6 @@ export const promptsForCode: Lesson = {
             claimIds: ['prompting-30', 'prompting-147', 'prompting-148'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-733. One page for each finding, from what goes in the reader's own code prompt to whether developers
     // write it that way unaided.
     findings: [
@@ -2436,8 +2364,6 @@ export const whatExpertPersonaDoes: Lesson = {
     headings: {
         idea: 'You are a world-class expert',
         show: 'What the persona changed, finding by finding',
-        why: 'Capability, accuracy and detail',
-        evidence: 'How firm this is',
         apply: 'Using the persona line',
         close: 'Boss fight',
     },
@@ -2479,8 +2405,6 @@ export const whatExpertPersonaDoes: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-734. One page for each finding, from the reader's own persona line to where a persona helped more.
     // The lesson has no gap guesser and no roulette, so it has no predict page.
     findings: [
@@ -2566,8 +2490,6 @@ export const whenPersonaHurts: Lesson = {
     headings: {
         idea: 'A persona with a cost',
         show: 'Where the task type splits',
-        why: 'Details, task type and role-play',
-        evidence: 'How firm this is',
         apply: 'Keeping a persona from costing you',
         close: 'Boss fight',
     },
@@ -2593,8 +2515,6 @@ export const whenPersonaHurts: Lesson = {
             highlight: 'disc',
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-734. One page for each finding, from the reader's own persona details to the finding that points the
     // other way.
     findings: [
@@ -2710,8 +2630,6 @@ export const personaWordingSimulatedPeople: Lesson = {
     headings: {
         idea: 'Asking the model to be someone',
         show: 'Three findings on personas of people',
-        why: 'Change, simulation and wording',
-        evidence: 'How firm this is',
         apply: 'Writing a persona of a person',
         close: 'Boss fight',
     },
@@ -2731,8 +2649,6 @@ export const personaWordingSimulatedPeople: Lesson = {
             claimIds: ['prompting-88', 'prompting-91', 'prompting-92'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-734. One page for each finding, from how much a persona moves a model to how its wording portrays a group.
     findings: [
         {
@@ -2841,8 +2757,6 @@ export const politenessAndTone: Lesson = {
     headings: {
         idea: 'Saying please to a model',
         show: 'Three findings on tone',
-        why: 'Accuracy, direction and style',
-        evidence: 'How firm this is',
         apply: 'Choosing a tone',
         close: 'Boss fight',
     },
@@ -2862,8 +2776,6 @@ export const politenessAndTone: Lesson = {
             claimIds: ['prompting-43', 'prompting-44', 'prompting-130'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-734. One page for each finding, from whether tone moves accuracy to what polite wording changes. The
     // lesson has no gap guesser and no roulette, so it has no predict page.
     findings: [
@@ -2969,8 +2881,6 @@ export const emotionTipsThreats: Lesson = {
     headings: {
         idea: 'Bribes, warnings and feelings',
         show: 'Five findings on emotion, tips and threats',
-        why: 'What emotional framing changed',
-        evidence: 'How firm this is',
         apply: 'Using emotion in a prompt',
         close: 'Boss fight',
     },
@@ -3012,8 +2922,6 @@ export const emotionTipsThreats: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-734. One page for each finding, from kind words to tips and threats. The lesson has no gap guesser and
     // no roulette, so it has no predict page.
     findings: [
@@ -3106,8 +3014,6 @@ export const pressureAndAuthority: Lesson = {
     headings: {
         idea: 'Leaning on the model',
         show: 'Three findings on pressure',
-        why: 'Urgency, authority and belief',
-        evidence: 'How firm this is',
         apply: 'Pushing a model, or not',
         close: 'Boss fight',
     },
@@ -3127,8 +3033,6 @@ export const pressureAndAuthority: Lesson = {
             claimIds: ['prompting-127', 'prompting-128', 'prompting-129'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-734. One page for each finding, from urgency to the wording of a belief. The lesson has no gap guesser
     // and no roulette, so it has no predict page.
     findings: [
@@ -3229,8 +3133,6 @@ export const lostAcrossTurns: Lesson = {
     headings: {
         idea: 'One task, many messages',
         show: 'Where the turns go wrong',
-        why: 'What happens across the turns',
-        evidence: 'How firm this is',
         apply: 'Giving a model the whole task',
         close: 'Boss fight',
     },
@@ -3256,8 +3158,6 @@ export const lostAcrossTurns: Lesson = {
             highlight: 'merge',
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the reader's own split task to the repair.
     findings: [
         {
@@ -3365,8 +3265,6 @@ export const instructionsFadeOverTurns: Lesson = {
     headings: {
         idea: 'The rule you set at the start',
         show: 'Accuracy by turn',
-        why: 'How an instruction fades',
-        evidence: 'How firm this is',
         apply: 'Keeping an instruction in force',
         close: 'Boss fight',
     },
@@ -3383,8 +3281,6 @@ export const instructionsFadeOverTurns: Lesson = {
             note: 'o1-preview, one of 14 models tested in 2024 across eight languages.',
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from a rule in your own prompt to the reminder that holds it.
     findings: [
         {
@@ -3497,8 +3393,6 @@ export const feedbackTopicsStaleRequirements: Lesson = {
     headings: {
         idea: 'What a conversation carries forward',
         show: 'Five findings on what carries over',
-        why: 'Feedback, old answers and old topics',
-        evidence: 'How firm this is',
         apply: 'Steering a long conversation',
         close: 'Boss fight',
     },
@@ -3536,8 +3430,6 @@ export const feedbackTopicsStaleRequirements: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from your own correction to what held up over 200 turns.
     findings: [
         {
@@ -3613,8 +3505,6 @@ export const agentDriftLongRuns: Lesson = {
     headings: {
         idea: 'Step sixteen of a good run',
         show: 'Where a deviation costs most',
-        why: 'How a long run wears down',
-        evidence: 'How firm this is',
         apply: 'Planning for a long run',
         close: 'Boss fight',
     },
@@ -3640,8 +3530,6 @@ export const agentDriftLongRuns: Lesson = {
             highlight: 'mut',
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the count of steps in your own run to the wider picture.
     findings: [
         {
@@ -3741,8 +3629,6 @@ export const retrievalHandoffsBranches: Lesson = {
     headings: {
         idea: 'More than one growing thread',
         show: 'Three moves in a conversation',
-        why: 'Retrieval, handoffs and branches',
-        evidence: 'How firm this is',
         apply: 'Shaping a long conversation',
         close: 'Boss fight',
     },
@@ -3774,8 +3660,6 @@ export const retrievalHandoffsBranches: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, in the order of the three moves: retrieve, hand off, branch.
     findings: [
         {
@@ -3858,8 +3742,6 @@ export const promptingTechniquesAge: Lesson = {
     headings: {
         idea: 'The trick in your template',
         show: 'Five findings on aging techniques',
-        why: 'What happens to a technique',
-        evidence: 'How firm this is',
         apply: 'Keeping a technique honest',
         close: 'Boss fight',
     },
@@ -3893,8 +3775,6 @@ export const promptingTechniquesAge: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the trick in your own template to a hard judgment task.
     findings: [
         {
@@ -3982,8 +3862,6 @@ export const promptsDoNotTravel: Lesson = {
     headings: {
         idea: 'The prompt you tuned last week',
         show: 'Four findings on moving a prompt',
-        why: 'What happens when a prompt moves',
-        evidence: 'How firm this is',
         apply: 'Moving a prompt to another model',
         close: 'Boss fight',
     },
@@ -4020,8 +3898,6 @@ export const promptsDoNotTravel: Lesson = {
             claimIds: ['prompting-15', 'prompting-56', 'prompting-139', 'prompting-140'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the prompt that you tuned to a search that picks the pattern.
     findings: [
         {
@@ -4118,8 +3994,6 @@ export const modelUpgradeBreaksPrompts: Lesson = {
     headings: {
         idea: 'The upgrade that scored higher',
         show: 'What an aggregate score hides',
-        why: 'What an upgrade does to a prompt',
-        evidence: 'How firm this is',
         apply: 'Getting through an upgrade',
         close: 'Boss fight',
     },
@@ -4142,8 +4016,6 @@ export const modelUpgradeBreaksPrompts: Lesson = {
             highlight: 'items',
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the score of your own upgrade to the test that catches the breaks.
     findings: [
         {
@@ -4235,8 +4107,6 @@ export const promptingOrFineTuning: Lesson = {
     headings: {
         idea: 'Train it or ask it better',
         show: 'Five findings, five setups',
-        why: 'What was compared',
-        evidence: 'How firm this is',
         apply: 'Choosing between them',
         close: 'Boss fight',
     },
@@ -4271,8 +4141,6 @@ export const promptingOrFineTuning: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from a prompted frontier model to the two techniques used together.
     findings: [
         {
@@ -4366,8 +4234,6 @@ export const machineWrittenPrompts: Lesson = {
     headings: {
         idea: 'Let the machine write it',
         show: 'Four findings on who writes the prompt',
-        why: 'What was compared',
-        evidence: 'How firm this is',
         apply: 'Before you hand over the pen',
         close: 'Boss fight',
     },
@@ -4404,8 +4270,6 @@ export const machineWrittenPrompts: Lesson = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the earliest finding to the condition on a soft prompt.
     findings: [
         {
@@ -4482,8 +4346,6 @@ export const goodAtPrompting: Lesson = {
     headings: {
         idea: 'Two people, one model',
         show: 'Six findings on the people who write prompts',
-        why: 'What was found',
-        evidence: 'How firm this is',
         apply: 'Getting better at it',
         close: 'Boss fight',
     },
@@ -4530,8 +4392,6 @@ export const goodAtPrompting: Lesson = {
             claimIds: ['prompting-132', 'prompting-133', 'prompting-134', 'prompting-135', 'prompting-136', 'prompting-29'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from what to train people in to the studies behind the advice.
     findings: [
         {

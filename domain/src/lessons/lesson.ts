@@ -63,7 +63,7 @@ export type ShipIt = {
     hook?: boolean;
 };
 
-/** A statement the reader judges before its `why` paragraph opens. One for each paragraph, in order. QUIZ-599. */
+/** A statement the reader judges on a finding page. QUIZ-599, QUIZ-726. */
 export type TruthCheck = { statement: string; verdict: 'True' | 'False' | 'Partly' };
 
 /**
@@ -81,7 +81,7 @@ export type Finding = {
 };
 
 /** The key of a lesson page. `findings` stands for one page for each finding. QUIZ-725, QUIZ-726. */
-export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'why' | 'findings' | 'evidence' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
+export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
 export type Lesson = {
     id: string;
@@ -89,22 +89,20 @@ export type Lesson = {
     title: string;
     claimIds: string[];
     /** The heading of each section, in page order. The myth heading sits on `myth`, so a myth always has one. QUIZ-550. */
-    headings: { idea: string; show: string; why: string; evidence: string; apply: string; close: string };
+    headings: { idea: string; show: string; apply: string; close: string };
     idea: string;
     show: { graphic: Graphic; alt: string; illustrative: boolean };
-    why: string[];
-    truthCheck?: TruthCheck[];
-    evidence: { graphic?: Graphic; alt?: string; text: string }[];
-    /** In place of `evidence`: a short label for each claim. The page adds its grade, source and boundary. QUIZ-602. */
-    evidenceBadges?: { claimId: string; label: string }[];
-    /** In place of `why`, `truthCheck` and `evidenceBadges`: one page for each finding. QUIZ-726. */
-    findings?: Finding[];
+    /** One page for each finding. QUIZ-726. */
+    findings: Finding[];
     myth?: { claimId: string; heading: string; text: string };
     game?: Game;
     gapGuesser?: GapGuesser;
     detective?: Detective;
     shipIt?: ShipIt;
-    /** The paragraph above the `apply` steps. A lesson with no apply page has neither. QUIZ-727. */
+    /**
+     * The paragraph above the `apply` steps. A lesson with no apply page has neither. QUIZ-727. A lesson
+     * with no `shipIt` keeps an apply page with only its takeaway step, because a lesson needs one. QUIZ-735.
+     */
     applyIntro?: string;
     /** `headline` is the step in 10 words or fewer; the page shows the text behind it. QUIZ-596, QUIZ-599. */
     apply?: { text: string; claimId?: string; headline?: string }[];
@@ -115,6 +113,6 @@ export type Lesson = {
      * lesson does not cover, with a link when another lesson covers it. QUIZ-600.
      */
     bossFight?: { notCovered: string; seeLessonId?: string };
-    /** The page order, in place of the default order. It names each page of the lesson once. QUIZ-725. */
-    order?: StepKey[];
+    /** The page order. It names each page of the lesson once. QUIZ-725. */
+    order: StepKey[];
 };

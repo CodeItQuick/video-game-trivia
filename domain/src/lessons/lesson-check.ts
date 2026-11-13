@@ -42,7 +42,7 @@ function gameLessonProblems(lesson: Lesson): string[] {
 
 /** The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726. */
 export function stepKeysOf(lesson: Lesson): StepKey[] {
-    const mythOnFinding = Boolean(lesson.findings?.some(finding => finding.withMyth));
+    const mythOnFinding = lesson.findings.some(finding => finding.withMyth);
     const keys: (StepKey | false)[] = [
         'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
         'findings', Boolean(lesson.detective) && 'detective',
@@ -53,12 +53,11 @@ export function stepKeysOf(lesson: Lesson): StepKey[] {
 
 /** An order names each page of the lesson once, and no page that the lesson does not have. QUIZ-725. */
 function orderProblems(lesson: Lesson): string[] {
-    if (!lesson.order) return [];
     const keys = stepKeysOf(lesson);
     return [
         ...lesson.order.filter(key => !keys.includes(key)).map(key => `${lesson.id}: order names ${key}, which the lesson does not have`),
-        ...keys.filter(key => !lesson.order?.includes(key)).map(key => `${lesson.id}: order leaves out ${key}`),
-        ...keys.filter(key => lesson.order!.filter(named => named === key).length > 1).map(key => `${lesson.id}: order names ${key} twice`),
+        ...keys.filter(key => !lesson.order.includes(key)).map(key => `${lesson.id}: order leaves out ${key}`),
+        ...keys.filter(key => lesson.order.filter(named => named === key).length > 1).map(key => `${lesson.id}: order names ${key} twice`),
     ];
 }
 
@@ -109,7 +108,7 @@ export function lessonProblems(
             ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
             ...(lesson.detective?.clues ?? []).flatMap(clue => (clue.claimId ? [clue.claimId] : [])),
             ...(lesson.shipIt?.options ?? []).flatMap(option => (option.claimId ? [option.claimId] : [])),
-            ...(lesson.findings ?? []).map(finding => finding.claimId),
+            ...lesson.findings.map(finding => finding.claimId),
             ...(lesson.apply ?? []).flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
         for (const claimId of new Set(used)) {
@@ -208,7 +207,7 @@ export function lessonProblems(
 /** Each finding has a short statement to judge at a glance and a short badge. QUIZ-599, QUIZ-602, QUIZ-726. */
 function findingProblems(lesson: Lesson): string[] {
     const { id } = lesson;
-    const findings = lesson.findings ?? [];
+    const { findings } = lesson;
     const statementWords = findings.map(({ check }) => [check.statement, wordCount([check.statement])] as const);
     const badgeWords = findings.map(({ badge }) => [badge, wordCount([badge])] as const);
     return [

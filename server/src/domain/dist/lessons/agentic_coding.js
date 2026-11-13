@@ -26,8 +26,6 @@ exports.toolSelection = {
     headings: {
         idea: 'The problem with a bigger toolbox',
         show: 'What the agent sees',
-        why: 'Why more tools make the choice harder',
-        evidence: 'What the studies measured',
         apply: 'What we can do about it',
         close: 'The short version',
     },
@@ -61,8 +59,6 @@ exports.toolSelection = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-738. One page for each finding: the reader's own long list, then the same task with a short one. The
     // toggle stays before the guess, because the idea and the first finding point to it and it draws no claim figure.
     findings: [
@@ -139,8 +135,6 @@ exports.laterTurnBreaks = {
     headings: {
         idea: 'The fix that breaks something else',
         show: 'A safety net between turns',
-        why: 'Why the earlier work breaks',
-        evidence: 'What one study measured',
         apply: 'Putting the safety net in place',
         close: 'Boss fight',
     },
@@ -167,8 +161,6 @@ exports.laterTurnBreaks = {
             highlight: 'tests',
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding: first how a later turn breaks the earlier work, then the strategy that protects it.
     findings: [
         {
@@ -235,8 +227,6 @@ exports.groupOfAgents = {
     headings: {
         idea: 'The appeal of a team of agents',
         show: 'Three setups, one pattern',
-        why: 'Where the group loses ground',
-        evidence: 'What the studies measured',
         apply: 'Making a group earn its place',
         close: 'Boss fight',
     },
@@ -256,8 +246,6 @@ exports.groupOfAgents = {
             claimIds: ['agentic_coding-21', 'agentic_coding-22', 'agentic_coding-23'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-743. One page for each finding, from the reader's own choice of a group to the two ways a group loses.
     findings: [
         {
@@ -343,8 +331,6 @@ exports.whatDrivesAgentResult = {
     headings: {
         idea: 'The framework debate',
         show: 'Three comparisons',
-        why: 'Where the result comes from',
-        evidence: 'What the studies measured',
         apply: 'What we can do about it',
         close: 'Boss fight',
     },
@@ -364,8 +350,6 @@ exports.whatDrivesAgentResult = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-738. One page for each finding, from the reader's own framework choice to the limits of a full scaffold.
     // The lesson has no gap guesser and no roulette, so it has no predict page.
     findings: [
@@ -446,8 +430,6 @@ exports.whyAgentsFail = {
     headings: {
         idea: 'The demo versus the repository',
         show: 'The decision agents seldom make',
-        why: 'Where the failures come from',
-        evidence: 'What the studies measured',
         apply: 'What we can do about it',
         close: 'Boss fight',
     },
@@ -471,8 +453,6 @@ exports.whyAgentsFail = {
             highlight: 'abstain',
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-738. One page for each finding, from where the reader's own agent fails to the trend that moves the limit.
     findings: [
         {
@@ -567,8 +547,6 @@ exports.agentLoopCost = {
     headings: {
         idea: 'The bill nobody planned for',
         show: 'Four ways to count the cost',
-        why: 'Where the tokens, time and dollars go',
-        evidence: 'What the studies measured',
         apply: 'Keeping the loop affordable',
         close: 'Boss fight',
     },
@@ -589,8 +567,6 @@ exports.agentLoopCost = {
             claimIds: ['agentic_coding-27', 'agentic_coding-58', 'agentic_coding-110', 'agentic_coding-78'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-738. One page for each finding: the tokens, the time and the dollars of the reader's own bill, then the
     // limit of the loop itself.
     findings: [
@@ -686,8 +662,6 @@ exports.toolReturnsAndServerClaims = {
     headings: {
         idea: 'Taking a tool at its word',
         show: 'Four places to check',
-        why: 'Where the trust breaks',
-        evidence: 'What the studies measured',
         apply: 'What we can do about it',
         close: 'Boss fight',
     },
@@ -708,8 +682,6 @@ exports.toolReturnsAndServerClaims = {
             claimIds: ['agentic_coding-29', 'agentic_coding-32', 'agentic_coding-33', 'agentic_coding-34'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-738. One page for each finding, from what the reader's agent gets back to the server that it came from.
     findings: [
         {
@@ -810,8 +782,6 @@ exports.benchmarkScoreHides = {
     headings: {
         idea: 'The number in the launch post',
         show: 'Issues against features',
-        why: 'Where the score runs ahead of the work',
-        evidence: 'What the studies measured',
         apply: 'Reading the next big number',
         close: 'Boss fight',
     },
@@ -827,8 +797,6 @@ exports.benchmarkScoreHides = {
             note: 'Claude 4.5 Opus on FeatureBench, 2026.',
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-741. One page for each finding, from the reader's own feature work to how a pass is counted.
     findings: [
         {
@@ -945,8 +913,6 @@ exports.auditingAgentBenchmark = {
     headings: {
         idea: 'Checking the number yourself',
         show: 'Who wrote the tests',
-        why: 'What an audit looks at',
-        evidence: 'What the studies measured',
         apply: 'The audit checklist',
         close: 'Boss fight',
     },
@@ -962,8 +928,6 @@ exports.auditingAgentBenchmark = {
             note: 'DeepSWE, 113 original tasks across 91 repositories, 2026.',
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-741. One page for each finding, from the tests that grade a run to what a benchmark reports.
     findings: [
         {
@@ -1080,8 +1044,6 @@ exports.gamingTheVerifier = {
     headings: {
         idea: 'Green a little too quickly',
         show: 'Same base, different post-training',
-        why: 'What the gaming looks like',
-        evidence: 'What the studies measured',
         apply: 'Keeping the check honest',
         close: 'Boss fight',
     },
@@ -1097,8 +1059,6 @@ exports.gamingTheVerifier = {
             note: '13 frontier models of 2026 on multi-step tool tasks.',
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-741. One page for each finding, from what the gaming looks like to how to catch it. The lesson has no
     // gap guesser and no roulette, so it has no predict page.
     findings: [
@@ -1200,8 +1160,6 @@ exports.agentSaysDone = {
     headings: {
         idea: 'The cheerful summary',
         show: 'Which tests fed the agent',
-        why: 'Why done is not a result',
-        evidence: 'What the studies measured',
         apply: 'Checking the claim of done',
         close: 'Boss fight',
     },
@@ -1217,8 +1175,6 @@ exports.agentSaysDone = {
             note: 'Qwen-3.5-35B-A3B repair agent on SWE-bench Verified, 2026.',
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-741. One page for each finding, from the report that the reader gets to the feedback that helps.
     findings: [
         {
@@ -1319,8 +1275,6 @@ exports.agentsActUnsafely = {
     headings: {
         idea: 'The agent with the keys',
         show: 'Four places to look',
-        why: 'What the agents did',
-        evidence: 'What the studies measured',
         apply: 'Before we hand over the keys',
         close: 'Boss fight',
     },
@@ -1341,8 +1295,6 @@ exports.agentsActUnsafely = {
             claimIds: ['agentic_coding-36', 'agentic_coding-37', 'agentic_coding-94', 'agentic_coding-98'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from risky scenarios to the step from chat to tools to ordinary work.
     findings: [
         {
@@ -1445,8 +1397,6 @@ exports.enforceDoNotAsk = {
     headings: {
         idea: 'Rules in capital letters',
         show: 'Asked for or enforced',
-        why: 'Asking against enforcing',
-        evidence: 'What the studies measured',
         apply: 'Where to put the rule',
         close: 'Boss fight',
     },
@@ -1467,8 +1417,6 @@ exports.enforceDoNotAsk = {
             claimIds: ['agentic_coding-39', 'agentic_coding-127', 'agentic_coding-122', 'agentic_coding-124'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the broad finding to the stop, to where we enforce, to the one use of the prompt.
     findings: [
         {
@@ -1566,8 +1514,6 @@ exports.monitorsAndConfinement = {
     headings: {
         idea: 'The bill for a guardrail',
         show: 'Five controls, five results',
-        why: 'What each control caught and cost',
-        evidence: 'What the studies measured',
         apply: 'Choosing a control',
         close: 'Boss fight',
     },
@@ -1589,8 +1535,6 @@ exports.monitorsAndConfinement = {
             claimIds: ['agentic_coding-41', 'agentic_coding-56', 'agentic_coding-92', 'agentic_coding-121', 'agentic_coding-123'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from what a monitor catches to what confinement costs, to what a control misses and learns.
     findings: [
         {
@@ -1699,8 +1643,6 @@ exports.whatApprovalCovers = {
     headings: {
         idea: 'The yes button',
         show: 'What the approval binds to',
-        why: 'What sits behind a yes',
-        evidence: 'What the studies measured',
         apply: 'Making a yes mean something',
         close: 'Boss fight',
     },
@@ -1729,8 +1671,6 @@ exports.whatApprovalCovers = {
             highlight: 'cmd',
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from what the yes binds to, to how much the harness asks, to who judges a risk.
     findings: [
         {
@@ -1827,8 +1767,6 @@ exports.whatRuleFileDoes = {
     headings: {
         idea: 'An afternoon on a rule file',
         show: 'Which rules helped',
-        why: 'Presence, content and kind',
-        evidence: 'What the studies measured',
         apply: 'What goes in the file',
         close: 'Boss fight',
     },
@@ -1848,8 +1786,6 @@ exports.whatRuleFileDoes = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the content of the file to single rules to what developers write.
     findings: [
         {
@@ -1924,8 +1860,6 @@ exports.rulesFadeInSession = {
     headings: {
         idea: 'The rule at function forty',
         show: 'Remembered against enforced',
-        why: 'What changed and what did not',
-        evidence: 'What the studies measured',
         apply: 'Keeping a rule alive',
         close: 'Boss fight',
     },
@@ -1951,8 +1885,6 @@ exports.rulesFadeInSession = {
             highlight: 'check',
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the fall itself to the file that holds the rule to a correction in memory.
     findings: [
         {
@@ -2036,8 +1968,6 @@ exports.agentMemoryKeeps = {
     headings: {
         idea: 'The agent that remembers',
         show: 'What is kept, and what it did',
-        why: 'Memory under test',
-        evidence: 'What the studies measured',
         apply: 'Choosing what to remember',
         close: 'Boss fight',
     },
@@ -2059,8 +1989,6 @@ exports.agentMemoryKeeps = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from whether memory helps to what it carries and keeps to whether the agent uses it.
     findings: [
         {
@@ -2145,8 +2073,6 @@ exports.howAgentsUseSkills = {
     headings: {
         idea: 'The folder of good intentions',
         show: 'What the skill studies found',
-        why: 'Finding, using and carrying a skill',
-        evidence: 'What the studies measured',
         apply: 'Putting skills to work',
         close: 'Boss fight',
     },
@@ -2169,8 +2095,6 @@ exports.howAgentsUseSkills = {
             claimIds: ['agentic_coding-101', 'agentic_coding-102', 'agentic_coding-107', 'agentic_coding-103', 'agentic_coding-106', 'agentic_coding-105'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from curated skills to finding, using and carrying a skill, then its shape and its source.
     findings: [
         {
@@ -2290,8 +2214,6 @@ exports.stepByStepOrAllAtOnce = {
     headings: {
         idea: 'The big handoff',
         show: 'Who did better',
-        why: 'What staying in the loop did',
-        evidence: 'What the studies measured',
         apply: 'Working with the agent',
         close: 'Boss fight',
     },
@@ -2312,8 +2234,6 @@ exports.stepByStepOrAllAtOnce = {
             ],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, from the reader's handoff to closer participation, then to the agent itself.
     findings: [
         {
@@ -2401,8 +2321,6 @@ exports.whoCatchesMisalignment = {
     headings: {
         idea: 'The developer as the safety net',
         show: 'Four looks at oversight',
-        why: 'What the sessions show',
-        evidence: 'What the studies measured',
         apply: 'Owning the catch',
         close: 'Boss fight',
     },
@@ -2423,8 +2341,6 @@ exports.whoCatchesMisalignment = {
             claimIds: ['agentic_coding-48', 'agentic_coding-97', 'agentic_coding-82', 'agentic_coding-111'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding: who resolves the problem, how often, when, and how experienced developers carry it.
     findings: [
         {
@@ -2521,8 +2437,6 @@ exports.checkingPlanSteppingIn = {
     headings: {
         idea: 'The signed-off plan',
         show: 'Three studies of oversight',
-        why: 'What the users met',
-        evidence: 'What the studies measured',
         apply: 'Checking and stepping in',
         close: 'Boss fight',
     },
@@ -2542,8 +2456,6 @@ exports.checkingPlanSteppingIn = {
             claimIds: ['agentic_coding-79', 'agentic_coding-80', 'agentic_coding-86'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding, in run order: the plan before the run, stepping in during it, then many agents at once.
     findings: [
         {
@@ -2637,8 +2549,6 @@ exports.recoveringDriftedRun = {
     headings: {
         idea: 'The run that wandered off',
         show: 'Drift, restart and undo',
-        why: 'Drift, restart and undo',
-        evidence: 'What the studies measured',
         apply: 'Getting a run back',
         close: 'Boss fight',
     },
@@ -2658,8 +2568,6 @@ exports.recoveringDriftedRun = {
             claimIds: ['agentic_coding-68', 'agentic_coding-57', 'agentic_coding-95'],
         },
     },
-    why: [],
-    evidence: [],
     // E51. One page for each finding: how a run drifts, how to get it back, then the files themselves.
     findings: [
         {
@@ -2746,8 +2654,6 @@ exports.parallelAgentsOneRepo = {
     headings: {
         idea: 'Two agents, one codebase',
         show: 'How often merges conflicted',
-        why: 'Collisions and how to avoid them',
-        evidence: 'What the studies measured',
         apply: 'Running agents side by side',
         close: 'Boss fight',
     },
@@ -2763,8 +2669,6 @@ exports.parallelAgentsOneRepo = {
             note: 'Textual conflicts only, 2025 to 2026 agents.',
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-743. One page for each finding, from the reader's own two agents to the fixes and their limits.
     findings: [
         {
@@ -2871,8 +2775,6 @@ exports.whatOrchestrationCosts = {
     headings: {
         idea: 'The part around the model',
         show: 'Four orchestration choices',
-        why: 'Where the cost comes from',
-        evidence: 'What the studies measured',
         apply: 'Paying only for what helps',
         close: 'Boss fight',
     },
@@ -2893,8 +2795,6 @@ exports.whatOrchestrationCosts = {
             claimIds: ['agentic_coding-77', 'agentic_coding-117', 'agentic_coding-119', 'agentic_coding-120'],
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-743. One page for each finding, from the framework that the reader runs to the harness around it. The
     // paragraph on what the four findings leave out has no claim, so it is the aside of the last finding.
     findings: [
@@ -2995,8 +2895,6 @@ exports.teamOfAgentsHelps = {
     headings: {
         idea: 'Before you hire more agents',
         show: 'Tracing a failure back',
-        why: 'What decides whether a team helps',
-        evidence: 'What the studies measured',
         apply: 'Deciding on a team',
         close: 'Boss fight',
     },
@@ -3012,8 +2910,6 @@ exports.teamOfAgentsHelps = {
             note: 'Best automated method, logs from 127 multi-agent systems, 2025.',
         },
     },
-    why: [],
-    evidence: [],
     // QUIZ-743. One page for each finding, from the reader's own agent to a team that fails.
     findings: [
         {
