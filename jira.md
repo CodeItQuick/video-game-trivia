@@ -27388,6 +27388,12 @@ tickets are partly done:
 The user accepted the review findings of every other wave 1 ticket that changed a
 `.vue` file on 2026-11-12, so those tickets are done.
 
+**Wave 2 result, 2026-11-13.** Four branches merged into `fill-out-epics`
+with no conflict. QUIZ-695, QUIZ-700 and QUIZ-710 are done. QUIZ-716 is stale
+after QUIZ-632, and its ticket says why. QUIZ-690 stays open for two evidence
+badge boundaries. Every other wave 2 ticket changed a `.vue` file and waits
+for an `interface-review` of its diff.
+
 ### QUIZ-672 · Keep the learner in a game until the game ends
 **Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Shipped:** `ae2fd2be`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. A game step shows one filled button at most, and the page button stays secondary until the game ends.
