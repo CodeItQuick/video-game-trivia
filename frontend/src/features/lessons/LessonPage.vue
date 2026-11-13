@@ -316,7 +316,7 @@ onUnmounted(() => {
   </article>
 </template>
 
-<!-- QUIZ-683. On a phone the step buttons sit in one bar at the foot of the
+<!-- QUIZ-683. Below 1024 px the step buttons sit in one bar at the foot of the
      screen, so Next is in the same place on every step, with no scroll. The
      bar clears the safe area, and the page leaves room for it. -->
 <style scoped>
@@ -327,7 +327,26 @@ onUnmounted(() => {
   max-width: 34em;
 }
 
-@media (max-width: 639px) {
+/* On a wide screen the step buttons sit at the middle of the screen, one on
+   each side of the page, so they do not move as a step grows or shrinks.
+   Below 1024 px the gutters are too narrow, so the foot bar holds them. */
+@media (min-width: 1024px) {
+  .lesson-steps {
+    position: fixed;
+    top: 50%;
+    inset-inline: 0;
+    max-width: calc(48rem + 15rem);
+    margin: 0 auto;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .lesson-steps > * {
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 1023px) {
   .lesson-page {
     padding-bottom: 88px;
   }
