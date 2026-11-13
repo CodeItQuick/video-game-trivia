@@ -11,9 +11,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'tool-returns-and-server-claims',
     'agent-loop-cost',
 
-    // Context Files & Memory
-    'how-agents-use-skills',
-
     // Delegation & Oversight
     'step-by-step-or-all-at-once',
     'later-turn-breaks',

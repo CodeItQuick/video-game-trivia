@@ -13,8 +13,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'tool-selection',
     'tool-returns-and-server-claims',
     'agent-loop-cost',
-    // Context Files & Memory
-    'how-agents-use-skills',
     // Delegation & Oversight
     'step-by-step-or-all-at-once',
     'later-turn-breaks',

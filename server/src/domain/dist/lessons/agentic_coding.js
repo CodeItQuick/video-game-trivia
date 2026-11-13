@@ -1925,46 +1925,78 @@ exports.howAgentsUseSkills = {
     claimIds: ['agentic_coding-101', 'agentic_coding-102', 'agentic_coding-103', 'agentic_coding-105', 'agentic_coding-106', 'agentic_coding-107', 'agentic_coding-104'],
     headings: {
         idea: 'The folder of good intentions',
-        show: 'Curated skills on one benchmark',
+        show: 'What the skill studies found',
         why: 'Finding, using and carrying a skill',
         evidence: 'What the studies measured',
         apply: 'Putting skills to work',
         close: 'Boss fight',
     },
-    idea: 'Have you ever written a skill for a coding agent and hoped that the agent would pick it up at the right moment? The studies behind this lesson ask what a skill does for an agent. The first answer is encouraging: curated agent skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger or exhaustive bundles. The rest of the answer is less tidy. The benefit is fragile when the agent must find a skill itself, agents often fail to use a skill that they hold, and skills also break tasks that an agent solved without them.',
+    idea: 'Have you ever written a skill for a coding agent and hoped that the agent would pick it up at the right moment? The studies behind this lesson ask what a skill does for an agent. We start with what curated skills did on one benchmark, then follow a skill as the agent finds it, uses it and carries it, and end with the shape and the source of a skill.',
     show: {
         illustrative: false,
-        alt: 'Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, over 87 tasks and 18 model-harness configurations in 2026.',
+        alt: 'A recap of six 2026 findings on skills. Curated skills raised the average pass rate from 33.9 to 50.5 percent, and focused skills beat larger bundles. Gains fell toward the no-skill baseline when agents retrieved skills from a large collection. Agents often did not trigger a skill or follow its procedure. Skills broke tasks that the agent solved without them, even when never invoked. Progressive disclosure changed how the agent used a skill more than the outcome. Generic pooled skills gave the largest and most consistent gains, and personal skills gave small and inconsistent ones.',
         graphic: {
-            kind: 'bars',
-            claimId: 'agentic_coding-101',
-            unit: 'percent average pass rate',
-            bars: [{ label: 'Baseline', value: 33.9 }, { label: 'Curated skills', value: 50.5 }],
-            note: 'Average over 87 tasks and 18 model-harness configurations, 2026.',
+            kind: 'table',
+            columns: ['Skill', 'What the 2026 studies found'],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Curated skills on one benchmark', 'The average pass rate rose from 33.9 to 50.5 percent, and focused skills with at most three modules beat larger or exhaustive bundles'],
+                ['Skills the agent must find itself', 'As agents retrieved skills from a large real-world collection, the gains fell toward the no-skill baseline'],
+                ['Skills that the agent holds', 'Agents often did not trigger a skill or did not follow its procedure'],
+                ['Skills carried in context', 'Skills broke tasks that the agent solved without them, even when never invoked'],
+                ['How a skill is organized', 'Progressive disclosure changed how the agent used the skill more than the outcome'],
+                ['Where a skill comes from', 'Generic skills pooled across developers gave the largest and most consistent gains, and personal skills small and inconsistent ones'],
+            ],
+            claimIds: ['agentic_coding-101', 'agentic_coding-102', 'agentic_coding-107', 'agentic_coding-103', 'agentic_coding-106', 'agentic_coding-105'],
         },
     },
-    why: [
-        'Start with the good news. Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, over 87 tasks and 18 model-harness configurations in 2026. The gain ran from 4.1 to 25.7 points by configuration, and focused skills with at most three modules beat larger or exhaustive bundles. A second 2026 study found that a curated community corpus added 7.5 points on the same benchmark.',
-        'So why not hand the agent every skill we can find? The benefit of skills is fragile when the agent must find them itself: as agents retrieve skills from a large real-world collection, the gains fall toward the no-skill baseline. That was 34,000 real-world skills across several models in 2026. A second 2026 study found that actual-use precision fell from 29.6 to 3.3 percent as the skill pool grew from 5 to 100, and query-specific refinement recovered much of the loss.',
-        'Holding a skill is not the same as using it. Agents often fail to use a skill that they hold: they do not trigger it, or they do not follow its procedure. Over 79 real skills and 177 sandboxed tasks, with eight LLMs under two harnesses in 2026, the strongest configuration scored 0.613 of 1. Rankings also shifted with the harness.',
-        'Then there is the cost of carrying a skill. Skills also break tasks that an agent solved without them, and the best skills win mainly by regressing less. A skill changes behavior just by being in context, even when it is never invoked, and seemingly relevant skills made agents omit required elements. The evidence is nearly 6,000 runs on two office benchmarks and 307 attributed skill-induced failures on SkillsBench and SWE-Skills-Bench, all in 2026.',
-        "Last, there is the shape and the source of a skill. How a skill is organized changes how the agent uses it more than the outcome: progressive disclosure raised the skill resources touched per run from 1.18 to 3.85, and passing trials by 4.1 percent. The gain depended on whether the exposed resources were actionable for the task. Skills distilled from one developer's own history gave small and inconsistent gains, while generic skills pooled across developers gave the largest and most consistent gains.",
-    ],
-    truthCheck: [
-        { statement: 'Curated agent skills raised the average pass rate on the benchmark.', verdict: 'True' },
-        { statement: 'Skills help just as much when the agent must find them in a large collection.', verdict: 'False' },
-        { statement: 'An agent that holds a skill uses it.', verdict: 'False' },
-        { statement: 'Skills can break tasks that an agent solved without them.', verdict: 'True' },
-        { statement: "Progressive disclosure raised passing trials, and one developer's own skills beat pooled ones.", verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-101', label: 'Curated skills on one benchmark' },
-        { claimId: 'agentic_coding-102', label: 'Skills the agent must find itself' },
-        { claimId: 'agentic_coding-107', label: 'Skills held but not used' },
-        { claimId: 'agentic_coding-103', label: 'Skills that break solved tasks' },
-        { claimId: 'agentic_coding-106', label: 'Progressive disclosure' },
-        { claimId: 'agentic_coding-105', label: 'Personal against pooled skills' },
+    // E51. One page for each finding, from curated skills to finding, using and carrying a skill, then its shape and its source.
+    findings: [
+        {
+            heading: 'Curated skills on one benchmark',
+            text: 'Do skills help at all? Curated agent skills raised the average pass rate from 33.9 to 50.5 percent, over 87 tasks and 18 model-harness configurations in 2026. The gain ran from 4.1 to 25.7 points by configuration, and focused skills with at most three modules beat larger or exhaustive bundles. A second 2026 study found that a curated community corpus added 7.5 points on the same benchmark.',
+            claimId: 'agentic_coding-101',
+            check: { statement: 'Curated agent skills raised the average pass rate on the benchmark.', verdict: 'True' },
+            badge: 'Curated skills on one benchmark',
+        },
+        {
+            heading: 'Skills the agent must find itself',
+            text: 'So why not hand the agent every skill we can find? The benefit of skills is fragile when the agent must find them itself: as agents retrieve skills from a large real-world collection, the gains fall toward the no-skill baseline. That was 34,000 real-world skills across several models in 2026. A second 2026 study found that actual-use precision fell from 29.6 to 3.3 percent as the skill pool grew from 5 to 100, and query-specific refinement recovered much of the loss.',
+            claimId: 'agentic_coding-102',
+            check: { statement: 'Skills help just as much when the agent must find them in a large collection.', verdict: 'False' },
+            badge: 'Skills the agent must find itself',
+        },
+        {
+            heading: 'Skills held but not used',
+            text: 'Does an agent use a skill that it holds? Holding a skill is not the same as using it. Agents often fail to use a skill that they hold: they do not trigger it, or they do not follow its procedure. Over 79 real skills and 177 sandboxed tasks, with eight LLMs under two harnesses in 2026, the strongest configuration scored 0.613 of 1. Rankings also shifted with the harness.',
+            claimId: 'agentic_coding-107',
+            check: { statement: 'An agent that holds a skill uses it.', verdict: 'False' },
+            badge: 'Skills held but not used',
+        },
+        {
+            heading: 'The cost of carrying a skill',
+            text: 'What does it cost to carry a skill? Skills also break tasks that an agent solved without them, and the best skills win mainly by regressing less. A skill changes behavior just by being in context, even when it is never invoked, and seemingly relevant skills made agents omit required elements. The evidence is nearly 6,000 runs on two office benchmarks and 307 attributed skill-induced failures on SkillsBench and SWE-Skills-Bench, all in 2026.',
+            claimId: 'agentic_coding-103',
+            check: { statement: 'Skills can break tasks that an agent solved without them.', verdict: 'True' },
+            badge: 'Skills that break solved tasks',
+            withMyth: true,
+        },
+        {
+            heading: 'How a skill is organized',
+            text: 'Does the shape of a skill matter? How a skill is organized changes how the agent uses it more than the outcome: progressive disclosure raised the skill resources touched per run from 1.18 to 3.85, and passing trials by 4.1 percent. The gain depended on whether the exposed resources were actionable for the task.',
+            claimId: 'agentic_coding-106',
+            check: { statement: 'Progressive disclosure changed how the agent used a skill more than the outcome.', verdict: 'True' },
+            badge: 'Progressive disclosure',
+        },
+        {
+            heading: 'Where a skill comes from',
+            text: "Does the source of a skill matter? Skills distilled from one developer's own history gave small and inconsistent gains. Generic skills pooled across developers gave the largest and most consistent gains.",
+            claimId: 'agentic_coding-105',
+            check: { statement: "Skills distilled from one developer's own history beat skills pooled across developers.", verdict: 'False' },
+            badge: 'Personal against pooled skills',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1977,38 +2009,42 @@ exports.howAgentsUseSkills = {
             {
                 question: 'And by how much did it raise passing trials?',
                 min: 0, max: 30, low: 4.1, high: 4.1, unit: '%', claimId: 'agentic_coding-106',
-                reveal: 'By 4.1 percent, and the gain depended on whether the resources were actionable for the task.',
+                // E51. The finding page says that the gain depended on actionable resources.
+                reveal: 'By 4.1 percent.',
             },
             {
                 question: 'On a scale of 0 to 1, what did the strongest configuration score at using the skills it held?',
                 min: 0, max: 1, low: 0.613, high: 0.613, unit: '', claimId: 'agentic_coding-107',
-                reveal: '0.613 of 1, and the rankings shifted with the harness.',
+                // E51. The finding page says that the rankings shifted with the harness.
+                reveal: '0.613 of 1.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team plans to give its coding agent a folder of 100 skills next week. What do you ship?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'All 100 skills, and let the agent find the right one.', claimId: 'agentic_coding-102',
-                feedback: 'As agents retrieve skills from a large real-world collection, the gains fall toward the no-skill baseline.',
+                feedback: 'The finding "Skills the agent must find itself" rules this out.',
             },
             {
                 text: 'Large, exhaustive skill bundles that cover every case.', claimId: 'agentic_coding-101',
-                feedback: 'Focused skills with at most three modules beat larger or exhaustive bundles.',
+                feedback: 'The finding "Curated skills on one benchmark" rules this out.',
             },
             {
                 text: 'Any skill at all, since an unused skill does nothing.', claimId: 'agentic_coding-103',
-                feedback: 'A skill changes behavior just by being in context, even when it is never invoked.',
+                feedback: 'The finding "The cost of carrying a skill" rules this out.',
             },
             {
                 text: "Skills distilled from one developer's own history.", claimId: 'agentic_coding-105',
-                feedback: 'They gave small and inconsistent gains, while generic skills pooled across developers gave the largest and most consistent gains.',
+                feedback: 'The finding "Where a skill comes from" rules this out.',
             },
             {
                 text: 'Skills that the agent holds, with no check that it uses them.', claimId: 'agentic_coding-107',
-                feedback: 'Agents often fail to use a skill that they hold: they do not trigger it or do not follow its procedure.',
+                feedback: 'The finding "Skills held but not used" rules this out.',
             },
             {
                 text: 'A few skills at a time, each measured on your own tasks before you keep it.',
@@ -2021,20 +2057,11 @@ exports.howAgentsUseSkills = {
         heading: 'The myth of the harmless skill',
         text: 'The belief is that adding a skill to an agent can only help, because the agent ignores a skill that does not apply. It is a comfortable belief, since a skill looks like a page that sits unread until it is needed. The evidence contradicts it. In 2026 studies, a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added.',
     },
-    applyIntro: 'So how do we put skills to work? The six headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a gain on your own tasks, because the research measured benchmarks and replayed sessions.',
-    apply: [
-        { text: 'Write focused skills with at most three modules rather than larger or exhaustive bundles.', claimId: 'agentic_coding-101', headline: 'Write focused skills of three modules or fewer' },
-        { text: 'Do not count on an agent to find the right skill itself in a large collection, since the gains fell toward the no-skill baseline.', claimId: 'agentic_coding-102', headline: 'Do not count on the agent to find skills' },
-        { text: 'Check that the agent triggers a skill and follows its procedure, rather than assuming that a skill it holds gets used.', claimId: 'agentic_coding-107', headline: 'Check that the agent uses a skill' },
-        { text: 'Run a new skill on tasks that the agent already solves without it, since skills also break such tasks.', claimId: 'agentic_coding-103', headline: 'Run new skills on tasks already solved' },
-        { text: 'Try progressive disclosure for a skill whose resources are actionable for the task.', claimId: 'agentic_coding-106', headline: 'Try progressive disclosure for actionable resources' },
-        { text: "Prefer generic skills pooled across developers to skills distilled from one developer's own history.", claimId: 'agentic_coding-105', headline: 'Prefer generic pooled skills' },
-        { text: 'Add skills a few at a time, and measure each one on your own tasks before you keep it.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover rule files or agent memory, because other lessons cover those.',
         seeLessonId: 'what-a-rule-file-does',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.stepByStepOrAllAtOnce = {
     id: 'step-by-step-or-all-at-once',
