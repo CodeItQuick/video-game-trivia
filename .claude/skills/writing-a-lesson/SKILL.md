@@ -84,8 +84,8 @@ Check with `node scripts/check-lessons.mjs`. The domain build runs it last, so
   text or graphics (log entry 31). The floor of 600 went away with QUIZ-620,
   because the games carry the teaching.
 - **Every lesson has the core and two picked games (QUIZ-607, QUIZ-620).** It
-  needs a truth check, evidence badges, headlines on its graded apply steps, a
-  takeaway step, a boss fight, and two of these: a roulette, a lineup, a gap
+  needs findings, each with a check and a badge, headlines on its graded apply
+  steps, a takeaway step, a boss fight, and two of these: a roulette, a lineup, a gap
   guesser, a detective case, and ship it. The build prints
   `<id>: game lesson has ...` for each missing part.
 - **Each prose paragraph has 3 to 5 sentences.** A paragraph of one or two
@@ -93,6 +93,9 @@ Check with `node scripts/check-lessons.mjs`. The domain build runs it last, so
   `sentenceCount` in `domain/src/lessons/lesson-check.ts` states the sentence rule.
 - **Each `apply` step is one sentence.** A step of two sentences is a paragraph in
   a list (log entry 48).
+- **The `order` names each page of the lesson once.** The page shows its steps
+  in that order and in no other. `orderProblems` prints
+  `<id>: order leaves out <page>` and `<id>: order names <page>, ...`.
 - **Each claim in `claimIds` is in a ledger.** The build prints
   `<id>: unknown claim <claimId>`. The page gets each source and grade from the
   claim, so an unknown id shows nothing.
@@ -198,7 +201,7 @@ rules from the log:
   (log entries 148 and 156).
 - If the ledger requires a model generation and a row names none, date the
   finding by the year that its source was published ("a study published in
-  2024"), never as "a 2024 model". Say in the evidence paragraph that the row
+  2024"), never as "a 2024 model". Say in the finding paragraph that the row
   names no model, and file the row as a ledger defect (log entry 164). If the
   boundary gives a study year but no model, or counts the models without names,
   give that year as the study year ("a 2025 study") (log entry 182). If the
@@ -248,10 +251,9 @@ rules:
   every page that shows its figure. A gap guesser round whose claim a finding
   states shows the guess on that finding page (QUIZ-728). So write its `reveal`
   without the caveat that the finding's aside carries.
-- **One finding a page.** Use `findings` in place of `why`, `truthCheck`,
-  `evidenceBadges` and `apply`. Set `why: []` and `evidence: []`, and leave out
-  `apply` and `applyIntro`. Each finding has a heading, one paragraph, its
-  `claimId`, one `check` and a `badge`.
+- **One finding a page.** Put each finding in `findings`, with a heading, one
+  paragraph, its `claimId`, one `check` and a `badge`. Leave out `apply` and
+  `applyIntro`, except in a lesson with no `shipIt` (below).
 - **Order the findings by build, not by size.** Start with the reader's own
   case, then go from the smallest change to the largest effect, then to the
   limits of a fix. Open each paragraph with the reader's question ("How small
@@ -287,10 +289,10 @@ Two cases need their own rule. Decided on 2026-11-13, and run in QUIZ-731 and QU
 Log the first run of each case in the decision log, and change these rules if
 the run contradicts them.
 
-A `why` paragraph with no claim, such as a paragraph on what the findings
-share, has no finding. Put it in the `aside` of the finding that it follows
-(log entry 335). The same holds for a second `why` paragraph on a claim that a
-gap guesser round asks about. A second finding on that claim shows the guess
+A paragraph with no claim, such as a paragraph on what the findings share, has
+no finding. Put it in the `aside` of the finding that it follows (log entry
+335). The same holds for a second paragraph on a claim that a gap guesser round
+asks about. A second finding on that claim shows the guess
 again, beside a paragraph that does not state the figure. Put the paragraph in
 the aside of the first finding (log entry 349). A paragraph with no claim
 that comes before the first finding, such as the definition of a term, goes
@@ -302,19 +304,8 @@ Set `order` on the lesson: `['idea', 'gapGuesser', 'findings', 'show',
 `domain/src/lessons/lesson-check.ts` fails an order that leaves out a page or
 names a page that the lesson does not have.
 
-When you convert a lesson, delete its id from `OLD_FORMAT_LESSON_IDS` in
-`domain/src/lessons/old-format-lessons.ts`. The build fails a converted lesson
-that is still on the list, and a lesson off the list in the old format
-(QUIZ-732).
+**The core (QUIZ-607).** Give each lesson these parts besides its findings:
 
-The rules below this point describe the old format. They still apply to a
-lesson that the E51 rollout has not converted. Count those lessons with
-`node .claude/skills/writing-a-lesson/scripts/lessons-not-by-build.mjs`.
-
-**The old format (QUIZ-607).** Give each lesson this core:
-
-- a `truthCheck`, one statement for each `why` paragraph
-- `evidenceBadges` in place of the evidence paragraphs, with `evidence: []`
 - a `headline` on each graded apply step, and one ungraded takeaway step
 - a `bossFight` in place of `close`, with `headings.close` set to "Boss Fight"
 
@@ -328,10 +319,8 @@ Then pick at least two games from the claims of the lesson:
 | A cause that other facts rule in, such as a score drop | `detective` |
 | One action that the findings leave standing | `shipIt` |
 
-The pages run in this order: idea, roulette, show, gap guesser, why, evidence,
-detective, myth, apply, ship it, boss fight, sources. A lesson has no word
-floor, so cut a paragraph that only repeats a game. Keep the 3-to-5-sentence
-rule on each paragraph that stays. If the bank gives fewer than three boss
+A lesson has no word floor, so cut a paragraph that only repeats a game. Keep
+the 3-to-5-sentence rule on each paragraph that stays. If the bank gives fewer than three boss
 questions, keep `close`: `domain/tests/boss-fight.test.ts` fails a game lesson
 with a close whose bank can fill a boss fight. `tool-selection` is that case.
 
@@ -343,19 +332,11 @@ the idea. `same-request-different-words` is the worked example. Set
 from the claim row, as you write an apply step. A skill for games alone is
 deferred until three lessons carry one.
 
-A lesson can carry an optional `truthCheck` (QUIZ-599): one `{ statement,
-verdict }` for each `why` paragraph, in order, with a verdict of `True`, `False`
-or `Partly`. The page shows every statement at once and opens a paragraph only
-after the reader judges its statement. Write each statement in 20 words or fewer
-from the claim that its paragraph states, and mix the verdicts. Do not repeat
-that quiz in the apply section: QUIZ-596 to QUIZ-598 put scenario cards there
-too, and the reader met each claim twice, so QUIZ-599 deleted them.
-
 An apply step can carry an optional `headline` of 10 words or fewer. The page
 shows the headline, and the full step opens under it. Give a headline to every
 graded step, and never to the ungraded step, which is the takeaway. The check
-fails a long headline, a long statement, a statement count that is not the
-paragraph count, and a graded step with no headline.
+fails a long headline, a long statement or badge on a finding, and a graded
+step with no headline.
 `same-request-different-words` is the worked example.
 
 Use a `lineup` graphic in place of a table when each row is a finding with a
@@ -365,13 +346,6 @@ against general-purpose ones". Choose bins that each row states, never one line
 from worst to best across rows from different studies: that line is a ranking
 no study measured. The check fails a card with no such bin and a bin with no
 card.
-
-A lesson can carry `evidenceBadges` in place of its `evidence` paragraphs
-(QUIZ-602): one `{ claimId, label }` for each claim, with a label of 8 words or
-fewer. The page adds the grade, the first source and, behind each badge, the
-boundary from the ledger. Use badges when the evidence paragraph only restates
-the claims with their grades. Keep a paragraph when it says something no row
-holds, such as why two findings disagree. Set `evidence: []` with badges.
 
 A lesson can carry a `bossFight` in place of `close` (QUIZ-600). The server
 sends up to five bank questions whose citation keys a claim of the lesson, and
