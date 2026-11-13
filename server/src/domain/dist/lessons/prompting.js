@@ -14,45 +14,72 @@ exports.whenChainOfThoughtHelps = {
         apply: 'Using it on purpose',
         close: 'Boss fight',
     },
-    idea: 'The advice fits on a sticky note: ask the model to think step by step, and the answer gets better. So does it, and on which tasks? Chain-of-thought prompting supplies worked intermediate steps as exemplars, and the first result came from 2022-era models at 540B parameters. Later studies asked where that gain goes. We start with the original result and end with the tasks where chain of thought cost accuracy.',
+    idea: 'The advice fits on a sticky note: ask the model to think step by step, and the answer gets better. So does it, and on which tasks? Later studies asked where the gain from the first result goes. We start with the original result and end with the tasks where chain of thought cost accuracy.',
     show: {
         illustrative: false,
-        alt: 'Chain of thought gained 54 to 68 points on GSM8K and MATH but 0 to 4.6 points on MMLU and ARC for three models in 2026. It was almost exactly as accurate as a direct answer on MMLU questions with no equals sign, turned flat scaling curves into emergent gains on the hardest BIG-Bench tasks for 2022 models, and cut accuracy by up to 36.3 points where deliberation makes humans worse.',
+        alt: 'Chain of thought improved reasoning in sufficiently large 2022 models at 540B parameters, and on the hardest BIG-Bench tasks it let PaLM and Codex beat the average human rater on 10 to 17 of 23 tasks. Across 14 models in 2024 the benefit concentrated on mathematics and logic. In 2026 it gained 54 to 68 points on GSM8K and MATH but 0 to 4.6 points on MMLU and ARC for three models. It was almost exactly as accurate as a direct answer on MMLU questions with no equals sign, and it cut accuracy by up to 36.3 points on o1-preview where deliberation makes humans worse.',
         graphic: {
             kind: 'table',
             columns: ['Task', 'What chain of thought did', 'Models and year'],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Multi-step mathematics, GSM8K and MATH', '+54 to +68 points', 'Qwen-2.5 7B and 32B, Llama-3.1-8B, 2026'],
-                ['Shallow knowledge questions, MMLU and ARC', '0 to +4.6 points', 'Qwen-2.5 7B and 32B, Llama-3.1-8B, 2026'],
+                ['Arithmetic, commonsense and symbolic reasoning', 'Improved in sufficiently large models', 'Models at 540B parameters, 2022'],
+                ['The hardest BIG-Bench tasks', 'Flat scaling curves became emergent gains, and models beat the average human rater on 10 to 17 of 23 tasks', 'PaLM and Codex, 2022'],
+                ['Mathematics and logic against other task types', 'The benefit concentrated on mathematics and logic', '14 models from Llama 2 7B to GPT-4o, Gemini 1.5 Pro and Claude 3.5 Sonnet, 2024'],
+                ['Multi-step mathematics against shallow knowledge questions', '+54 to +68 points on GSM8K and MATH, 0 to +4.6 points on MMLU and ARC', 'Qwen-2.5 7B and 32B, Llama-3.1-8B, 2026'],
                 ['MMLU questions with no equals sign', 'Almost exactly as accurate as answering directly', 'Models from Llama 2 7B to GPT-4o and Claude 3.5 Sonnet, 2024'],
-                ['The hardest BIG-Bench tasks', 'Flat scaling curves became emergent gains', 'PaLM and Codex, 2022'],
-                ['Tasks where deliberation makes humans worse', 'Accuracy fell, by up to 36.3 points on one model', 'o1-preview, GPT-4o, Claude, Gemini and Llama models, 2024'],
+                ['Tasks where deliberation makes humans worse', 'Accuracy fell, by up to 36.3 points on o1-preview', 'o1-preview, GPT-4o, Claude, Gemini and Llama models, 2024'],
             ],
+            claimIds: ['prompting-01', 'prompting-82', 'prompting-02', 'prompting-80', 'prompting-03', 'prompting-04'],
         },
     },
-    why: [
-        'Start with the original result. Chain-of-thought prompting improved arithmetic, commonsense and symbolic reasoning in sufficiently large models, and the 2022 result was on models at 540B parameters. The effect is real and replicated. Its size does not transfer to later models, and another lesson covers that.',
-        'On the hardest BIG-Bench tasks, chain of thought turned flat scaling curves into emergent gains for PaLM and Codex in 2022. It let those 2022 models beat the average human rater on 10 to 17 of 23 tasks. This is the same model-size boundary as the original result, measured on a different task suite.',
-        'Then the question turned to where the gain goes. A 2024 meta-analysis over 100 papers plus 20 datasets across 14 models, from Llama 2 7B to GPT-4o, Gemini 1.5 Pro and Claude 3.5 Sonnet, found that the benefit concentrates on mathematics and logic, with much smaller gains on other task types. Our review calls it the best-supported qualifier on the original result. A pre-registered 2026 study on Qwen-2.5 7B and 32B and Llama-3.1-8B found that the gain tracks how many serial steps a task needs. It measured +54 to +68 points on GSM8K and MATH, and 0 to +4.6 points on MMLU and ARC.',
-        'Why would a knowledge test barely move? Within the same meta-analysis, on MMLU, answering directly was almost exactly as accurate as chain of thought unless the question or the response contained an equals sign. The equals sign is a proxy for symbolic execution, not a rule about prompting. Read with the 2026 result, the gain was large on multi-step mathematics and close to zero on shallow knowledge questions.',
-        'The gain can also turn negative. Chain of thought reduced accuracy on tasks where deliberation makes humans worse, by up to 36.3 points absolute on o1-preview. The 2024 study drew six tasks from cognitive psychology and also tested GPT-4o, Claude, Gemini and Llama models. Three showed a clear drop and the rest were mixed, so the effect is task-shaped rather than general.',
-    ],
-    truthCheck: [
-        { statement: 'Chain of thought improved reasoning in sufficiently large 2022 models.', verdict: 'True' },
-        { statement: 'On the hardest BIG-Bench tasks, chain of thought left the 2022 scaling curves flat.', verdict: 'False' },
-        { statement: 'The gain from chain of thought is about the same on every type of task.', verdict: 'False' },
-        { statement: 'On MMLU, a direct answer matched chain of thought unless an equals sign appeared.', verdict: 'True' },
-        { statement: 'Chain of thought cut accuracy on every task where deliberation makes humans worse.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-01', label: 'The original 2022 result' },
-        { claimId: 'prompting-82', label: 'The hardest BIG-Bench tasks' },
-        { claimId: 'prompting-02', label: 'A meta-analysis of 14 models' },
-        { claimId: 'prompting-80', label: 'Serial steps, a pre-registered 2026 study' },
-        { claimId: 'prompting-03', label: 'MMLU and the equals sign' },
-        { claimId: 'prompting-04', label: 'Tasks where deliberation hurts humans' },
-        { claimId: 'prompting-33', label: 'The step-by-step myth' },
+    // E51. One page for each finding, from the original result to the tasks where the gain turns negative.
+    findings: [
+        {
+            heading: 'The original result',
+            text: 'Where did the advice come from? Chain-of-thought prompting supplies worked intermediate steps as exemplars, and it improved arithmetic, commonsense and symbolic reasoning in sufficiently large models. The 2022 result was on models at 540B parameters. The effect is real and replicated, but its size does not transfer to later models, and another lesson covers that.',
+            claimId: 'prompting-01',
+            check: { statement: 'Chain of thought improved reasoning in sufficiently large 2022 models.', verdict: 'True' },
+            badge: 'The original 2022 result',
+        },
+        {
+            heading: 'The hardest BIG-Bench tasks',
+            text: 'How far did the original gain reach? On the hardest BIG-Bench tasks, chain of thought turned flat scaling curves into emergent gains for PaLM and Codex in 2022. It let those 2022 models beat the average human rater on 10 to 17 of 23 tasks. This is the same model-size boundary as the original result, measured on a different task suite.',
+            claimId: 'prompting-82',
+            check: { statement: 'On the hardest BIG-Bench tasks, chain of thought left the 2022 scaling curves flat.', verdict: 'False' },
+            badge: 'The hardest BIG-Bench tasks',
+        },
+        {
+            heading: 'Where the gain goes',
+            text: 'Does the gain hold on every type of task? A 2024 meta-analysis over 100 papers plus 20 datasets across 14 models, from Llama 2 7B to GPT-4o, Gemini 1.5 Pro and Claude 3.5 Sonnet, found that the benefit concentrates on mathematics and logic. Other task types showed much smaller gains. Our review calls it the best-supported qualifier on the original result.',
+            claimId: 'prompting-02',
+            check: { statement: 'The gain from chain of thought is about the same on every type of task.', verdict: 'False' },
+            badge: 'A meta-analysis of 14 models',
+            withMyth: true,
+        },
+        {
+            heading: 'How many steps the task needs',
+            text: 'So what makes a task gain? A pre-registered 2026 study on Qwen-2.5 7B and 32B and Llama-3.1-8B found that the gain tracks how many serial steps a task needs. It measured +54 to +68 points on GSM8K and MATH, and 0 to +4.6 points on MMLU and ARC. That agrees with the meta-analysis in the last finding.',
+            claimId: 'prompting-80',
+            check: { statement: 'In a 2026 study, chain of thought gained far more on GSM8K and MATH than on MMLU.', verdict: 'True' },
+            badge: 'Serial steps, a pre-registered 2026 study',
+        },
+        {
+            heading: 'Why a knowledge test barely moves',
+            text: 'Why would a knowledge test barely move? Within the 2024 meta-analysis, on MMLU, answering directly was almost exactly as accurate as chain of thought unless the question or the response contained an equals sign. The equals sign is a proxy for symbolic execution, not a rule about prompting.',
+            claimId: 'prompting-03',
+            check: { statement: 'On MMLU, a direct answer matched chain of thought unless an equals sign appeared.', verdict: 'True' },
+            badge: 'MMLU and the equals sign',
+        },
+        {
+            heading: 'When the gain turns negative',
+            text: 'Can the gain turn negative? Chain of thought reduced accuracy on tasks where deliberation makes humans worse, by up to 36.3 points absolute on o1-preview. The 2024 study drew six tasks from cognitive psychology and also tested GPT-4o, Claude, Gemini and Llama models. Three showed a clear drop and the rest were mixed, so the effect is task-shaped rather than general.',
+            claimId: 'prompting-04',
+            check: { statement: 'Chain of thought cut accuracy on every task where deliberation makes humans worse.', verdict: 'Partly' },
+            badge: 'Tasks where deliberation hurts humans',
+        },
     ],
     myth: {
         claimId: 'prompting-33',
@@ -80,28 +107,31 @@ exports.whenChainOfThoughtHelps = {
                 high: 36.3,
                 unit: ' points',
                 claimId: 'prompting-04',
-                reveal: 'Up to 36.3 points absolute, on o1-preview in 2024. Three of the six tasks showed a clear drop.',
+                // E51. The finding page says that three of the six tasks showed a clear drop.
+                reveal: 'Up to 36.3 points absolute, on o1-preview in 2024.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your product runs three prompts: a math tutor, a trivia bot and a task where people do worse when they think it over. A teammate wants to add "think step by step" to all three. What do you ship?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add it to all three. It helps on any task.',
                 claimId: 'prompting-02',
-                feedback: 'The benefit concentrates on mathematics and logic, with much smaller gains on other task types.',
+                feedback: 'The finding "Where the gain goes" rules this out.',
             },
             {
                 text: 'Add it to the trivia bot for a big gain.',
                 claimId: 'prompting-80',
-                feedback: 'The gain was close to zero on shallow knowledge questions, and large on multi-step mathematics.',
+                feedback: 'The finding "How many steps the task needs" rules this out.',
             },
             {
                 text: 'Add it to the task where people do worse when they think it over.',
                 claimId: 'prompting-04',
-                feedback: 'On such tasks chain of thought reduced accuracy, by up to 36.3 points on one model.',
+                feedback: 'The finding "When the gain turns negative" rules this out.',
             },
             {
                 text: 'Run each prompt with and without the request, and keep the version that scores better on your model.',
@@ -109,14 +139,8 @@ exports.whenChainOfThoughtHelps = {
             },
         ],
     },
-    applyIntro: 'So when do you reach for it? The first three steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of the steps says how large the gain will be on your model, because the research measured other models.',
-    apply: [
-        { text: 'Expect the largest chain-of-thought gains on mathematics and logic, and much smaller gains on other task types, as the 2024 meta-analysis of 14 models up to GPT-4o and Claude 3.5 Sonnet found.', claimId: 'prompting-02', headline: 'Expect the biggest gains on mathematics and logic' },
-        { text: 'Use chain of thought where a task needs many serial steps, and expect a gain close to zero on shallow knowledge questions, as the 2026 study on Qwen-2.5 and Llama-3.1 found.', claimId: 'prompting-80', headline: 'Use it where a task needs serial steps' },
-        { text: 'Do not assume that chain of thought helps on tasks where deliberation makes humans worse, since it reduced accuracy on some of them for o1-preview, GPT-4o and other models in 2024.', claimId: 'prompting-04', headline: 'Do not assume it helps where deliberation hurts' },
-        { text: 'Run your own task with and without the step-by-step request, and keep the version that scores better on your model.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover what changes when a model already reasons without being asked.', seeLessonId: 'asking-a-modern-model-to-reason' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.askingModernModelToReason = {
     id: 'asking-a-modern-model-to-reason',
