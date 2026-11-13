@@ -524,3 +524,31 @@ describe('LessonPage findings', () => {
     expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--primary');
   });
 });
+
+// QUIZ-727. A lesson with a ship-it hook and no apply page.
+describe('LessonPage ship-it hook', () => {
+  const HOOK_LESSON = {
+    ...LESSON,
+    apply: undefined,
+    applyIntro: undefined,
+    shipIt: { heading: 'Ship It', scenario: 'The prompt changed.', options: [{ text: 'Run it.', feedback: 'F' }], hook: true },
+  };
+
+  it('poses the ship-it scenario on the idea page, with no options', async () => {
+    mockFetchJson(HOOK_LESSON);
+
+    const wrapper = await mountLesson(1);
+
+    expect(wrapper.find('.lesson-idea .ship-it-scenario').text()).toBe('The prompt changed.');
+    expect(wrapper.findAll('.lesson-idea .ship-it-option')).toHaveLength(0);
+  });
+
+  it('shows no apply page', async () => {
+    mockFetchJson(HOOK_LESSON);
+
+    const wrapper = await mountLesson(5);
+
+    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Ship It']);
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 5 of 7');
+  });
+});

@@ -872,26 +872,28 @@ export const howMuchFormatMovesModel: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'A teammate wants to convert every prompt of your team to Markdown, because Markdown works best. What do you do?',
+        // QUIZ-727. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Convert them all. Markdown is the best format.',
                 claimId: 'prompting-36',
-                feedback: 'Across five models in a 2026 study, Markdown did not beat plain text, prose or tables, and it cost 22 to 37 percent more tokens.',
+                feedback: 'The finding "Is there a best format?" rules this out.',
             },
             {
                 text: 'Convert them. A change of format with the same meaning cannot move the output much.',
                 claimId: 'prompting-13',
-                feedback: 'Plausible formats were up to 76 accuracy points apart on LLaMA-2-13B, near the worst case.',
+                feedback: 'The finding "How large the swing can be" rules this out.',
             },
             {
                 text: 'Convert them. Small details such as spacing do not matter.',
                 claimId: 'prompting-155',
-                feedback: 'A trailing space could flip the answer of ChatGPT-era models.',
+                feedback: 'The finding "How small a change can matter" rules this out.',
             },
             {
                 text: 'Convert them, and move to a larger model that ignores format.',
                 claimId: 'prompting-14',
-                feedback: 'Format sensitivity did not go away with a larger model, more examples or instruction tuning.',
+                feedback: 'The finding "Does a bigger model fix it?" rules this out.',
             },
             {
                 text: 'Run both formats on a fixed set of your own inputs and compare the results.',
@@ -924,41 +926,13 @@ export const howMuchFormatMovesModel: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do you do with a prompt whose format can move the result? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect a meaning-preserving change of format to move the output, by as much as 76 accuracy points on LLaMA-2-13B in a few-shot setting, which was near the worst case.',
-            claimId: 'prompting-13',
-            headline: 'Expect a format change to move the output',
-        },
-        {
-            text: 'Expect that a change as small as a trailing space can flip an answer, and that a request for XML output can change labels drastically, as on ChatGPT-era models in 2024.',
-            claimId: 'prompting-155',
-            headline: 'Expect even a trailing space to matter',
-        },
-        {
-            text: 'Expect the same content in plain text, Markdown, JSON or YAML to score differently, as it moved GPT-3.5-turbo by up to 40 percent on code translation in 2024 while GPT-4 was more robust.',
-            claimId: 'prompting-154',
-            headline: 'Expect four formats to score differently',
-        },
-        {
-            text: 'Do not expect Markdown to beat plain text, prose or tables, since it did not across five models in a 2026 study, where it cost 22 to 37 percent more tokens than plain text.',
-            claimId: 'prompting-36',
-            headline: 'Do not expect Markdown to win',
-        },
-        {
-            text: 'Do not expect a larger model, more few-shot examples or instruction tuning to make format sensitivity go away, as on LLaMA-2, Falcon, Llama 3, Mistral and OLMo models in 2023 and 2024.',
-            claimId: 'prompting-14',
-            headline: 'Do not expect a larger model to fix it',
-        },
-        { text: 'Before you change the format of a working prompt, run both formats on a fixed set of your own inputs and compare the results.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover a change of wording with the format held fixed.',
         seeLessonId: 'same-request-different-words',
     },
-    // QUIZ-725, QUIZ-726. The guess comes before any page that shows 76 or 40, and each finding has its own page.
-    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'shipIt', 'close', 'sources'],
+    // QUIZ-725 to QUIZ-727. The guess comes before any page that shows 76 or 40, each finding has its own page,
+    // and the ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const sameRequestDifferentWords: Lesson = {

@@ -15,7 +15,7 @@ export function lessonSteps(lesson: LessonView): LessonStep[] {
     ...(findings ?? [{ key: 'why', title: lesson.headings.why }, { key: 'evidence', title: lesson.headings.evidence }]),
     Boolean(lesson.detective) && { key: 'detective', title: lesson.detective?.heading ?? '' },
     Boolean(lesson.myth) && !mythOnFinding && { key: 'myth', title: lesson.myth?.heading ?? '' },
-    { key: 'apply', title: lesson.headings.apply },
+    Boolean(lesson.apply) && { key: 'apply', title: lesson.headings.apply },
     Boolean(lesson.shipIt) && { key: 'shipIt', title: lesson.shipIt?.heading ?? '' },
     { key: 'close', title: lesson.headings.close },
     { key: 'sources', title: 'Sources' },

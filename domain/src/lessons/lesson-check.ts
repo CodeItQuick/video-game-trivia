@@ -30,13 +30,15 @@ export function pickedGames(lesson: Lesson): string[] {
 function gameLessonProblems(lesson: Lesson): string[] {
     const { id } = lesson;
     const picked = pickedGames(lesson).length;
-    const graded = lesson.apply.filter(step => step.claimId);
+    const apply = lesson.apply ?? [];
+    const graded = apply.filter(step => step.claimId);
     return [
         // Each finding carries its own statement and badge. QUIZ-726.
         ...(lesson.truthCheck || lesson.findings ? [] : [`${id}: game lesson has no truth check`]),
         ...(lesson.evidenceBadges || lesson.findings ? [] : [`${id}: game lesson has no evidence badges`]),
         ...(graded.every(step => step.headline) ? [] : [`${id}: game lesson has graded apply steps without headlines`]),
-        ...(lesson.apply.some(step => !step.claimId) ? [] : [`${id}: game lesson has no takeaway step`]),
+        // With no apply page, the ship-it answer is the takeaway. QUIZ-727.
+        ...(apply.some(step => !step.claimId) || (!lesson.apply && lesson.shipIt) ? [] : [`${id}: game lesson has no takeaway step`]),
         ...(picked >= MIN_PICKED_GAMES ? [] : [`${id}: game lesson has ${picked} picked games, not ${MIN_PICKED_GAMES} or more`]),
     ];
 }
@@ -51,7 +53,7 @@ export function stepKeysOf(lesson: Lesson): StepKey[] {
     const keys: (StepKey | false)[] = [
         'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
         findings ? 'findings' : 'why', !findings && 'evidence', Boolean(lesson.detective) && 'detective',
-        Boolean(lesson.myth) && !mythOnFinding && 'myth', 'apply', Boolean(lesson.shipIt) && 'shipIt', 'close', 'sources',
+        Boolean(lesson.myth) && !mythOnFinding && 'myth', Boolean(lesson.apply) && 'apply', Boolean(lesson.shipIt) && 'shipIt', 'close', 'sources',
     ];
     return keys.filter((key): key is StepKey => key !== false);
 }
@@ -115,7 +117,7 @@ export function lessonProblems(
             ...(lesson.shipIt?.options ?? []).flatMap(option => (option.claimId ? [option.claimId] : [])),
             ...(lesson.evidenceBadges ?? []).map(badge => badge.claimId),
             ...(lesson.findings ?? []).map(finding => finding.claimId),
-            ...lesson.apply.flatMap(step => (step.claimId ? [step.claimId] : [])),
+            ...(lesson.apply ?? []).flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
         for (const claimId of new Set(used)) {
             if (!lesson.claimIds.includes(claimId)) problems.push(`${id}: ${claimId} is used but not in claimIds`);
@@ -180,6 +182,7 @@ export function lessonProblems(
             problems.push(`${id}: ${words} words, over ${MAX_WORDS}`);
         }
 
+        if (Boolean(lesson.apply) !== (lesson.applyIntro !== undefined)) problems.push(`${id}: needs both or neither of apply and applyIntro`);
         if (Boolean(lesson.close) === Boolean(lesson.bossFight)) problems.push(`${id}: needs exactly one of close and bossFight`);
         const seeLessonId = lesson.bossFight?.seeLessonId;
         if (seeLessonId && !lessons.some(other => other.id === seeLessonId)) problems.push(`${id}: unknown lesson ${seeLessonId}`);
@@ -191,7 +194,7 @@ export function lessonProblems(
             }
         }
 
-        for (const step of lesson.apply) {
+        for (const step of lesson.apply ?? []) {
             const sentences = sentenceCount(step.text);
             if (sentences !== 1) problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
             const headlineWords = wordCount([step.headline ?? '']);

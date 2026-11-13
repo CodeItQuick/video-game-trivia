@@ -54,7 +54,13 @@ export type Detective = {
  * The reader picks how to ship. Exactly one option has no claim: the takeaway, which no study
  * tested. Every other option names the claim that refutes it. QUIZ-606.
  */
-export type ShipIt = { heading: string; scenario: string; options: { text: string; claimId?: string; feedback: string }[] };
+export type ShipIt = {
+    heading: string;
+    scenario: string;
+    options: { text: string; claimId?: string; feedback: string }[];
+    /** The idea page poses the scenario with no options, and the ship-it page recalls it. QUIZ-727. */
+    hook?: boolean;
+};
 
 /** A statement the reader judges before its `why` paragraph opens. One for each paragraph, in order. QUIZ-599. */
 export type TruthCheck = { statement: string; verdict: 'True' | 'False' | 'Partly' };
@@ -89,10 +95,10 @@ export type Lesson = {
     gapGuesser?: GapGuesser;
     detective?: Detective;
     shipIt?: ShipIt;
-    /** The paragraph above the `apply` steps. */
-    applyIntro: string;
+    /** The paragraph above the `apply` steps. A lesson with no apply page has neither. QUIZ-727. */
+    applyIntro?: string;
     /** `headline` is the step in 10 words or fewer; the page shows the text behind it. QUIZ-596, QUIZ-599. */
-    apply: { text: string; claimId?: string; headline?: string }[];
+    apply?: { text: string; claimId?: string; headline?: string }[];
     /** The closing paragraph: the idea in sum, and what the lesson does not cover. A lesson has this or `bossFight`. */
     close?: string;
     /**

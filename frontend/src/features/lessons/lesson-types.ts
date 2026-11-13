@@ -46,7 +46,8 @@ export type Detective = {
 
 export type ShipItOption = { text: string; claimId?: string; feedback: string };
 
-export type ShipIt = { heading: string; scenario: string; options: ShipItOption[] };
+// QUIZ-727. With hook, the idea page poses the scenario and the ship-it page recalls it.
+export type ShipIt = { heading: string; scenario: string; options: ShipItOption[]; hook?: boolean };
 
 export type ApplyStep = { text: string; claimId?: string; headline?: string };
 
@@ -97,8 +98,9 @@ export type LessonView = {
   gapGuesser?: GapGuesser;
   detective?: Detective;
   shipIt?: ShipIt;
-  applyIntro: string;
-  apply: ApplyStep[];
+  // A lesson with no apply page has neither. QUIZ-727.
+  applyIntro?: string;
+  apply?: ApplyStep[];
   close?: string;
   bossFight?: { notCovered: string; seeLessonId?: string };
   // The page order, in place of the default order. QUIZ-725.

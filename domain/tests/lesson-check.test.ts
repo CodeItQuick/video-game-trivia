@@ -231,6 +231,17 @@ describe('lessonProblems findings', () => {
     });
 });
 
+// QUIZ-727.
+describe('lessonProblems with no apply page', () => {
+    it('takes the ship-it answer as the takeaway of a lesson with no apply page', () => {
+        expect(lessonProblems([{ ...valid, apply: undefined, applyIntro: undefined }], citations)).toEqual([]);
+    });
+
+    it('reports apply steps with no paragraph above them', () => {
+        expect(lessonProblems([{ ...valid, applyIntro: undefined }], citations)).toEqual(['valid: needs both or neither of apply and applyIntro']);
+    });
+});
+
 describe('lessonProblems lineup', () => {
     const lineup = (cards: { label: string; bin: number; result: string }[]) =>
         ({ ...valid, show: { ...valid.show, graphic: { kind: 'lineup' as const, prompt: 'Sort.', bins: ['Up', 'Down'], cards } } });

@@ -102,8 +102,8 @@ const questionLabel = computed(() =>
   lesson.value?.questionCount === 1 ? 'Backs 1 quiz question' : `Backs ${lesson.value?.questionCount} quiz questions`
 );
 // A step with no claim is the conclusion the graded steps lead to. QUIZ-597.
-const gradedSteps = computed(() => lesson.value?.apply.filter(step => step.claimId) ?? []);
-const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimId) ?? []);
+const gradedSteps = computed(() => lesson.value?.apply?.filter(step => step.claimId) ?? []);
+const takeaways = computed(() => lesson.value?.apply?.filter(step => !step.claimId) ?? []);
 const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.trackId}` : '/'));
 
 // QUIZ-603, QUIZ-620. A lesson shows one step at a time. A step out of range shows the first.
@@ -200,6 +200,8 @@ onUnmounted(() => {
 
       <section v-if="mounted('idea')" v-show="visible('idea')" class="lesson-idea mb-6">
         <p>{{ lesson.idea }}</p>
+        <!-- QUIZ-727. The ship-it scenario opens the lesson, and the ship-it page answers it. -->
+        <ShipItGame v-if="lesson.shipIt?.hook" :ship-it="lesson.shipIt" part="scenario" class="mt-6" />
       </section>
 
       <LessonGame v-if="lesson.game && mounted('game')" v-show="visible('game')" :game="lesson.game" @finished="finishedByStep.game = $event" />
@@ -263,7 +265,7 @@ onUnmounted(() => {
         </div>
       </section>
 
-      <ShipItGame v-if="lesson.shipIt && mounted('shipIt')" v-show="visible('shipIt')" :ship-it="lesson.shipIt" @finished="finishedByStep.shipIt = $event" />
+      <ShipItGame v-if="lesson.shipIt && mounted('shipIt')" v-show="visible('shipIt')" :ship-it="lesson.shipIt" :part="lesson.shipIt.hook ? 'payoff' : undefined" @finished="finishedByStep.shipIt = $event" />
 
       <section v-if="mounted('close')" v-show="visible('close')" class="lesson-close mb-6">
         <template v-if="lesson.bossFight">

@@ -2,7 +2,8 @@
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { ShipIt, ShipItOption } from './lesson-types';
 
-const props = defineProps<{ shipIt: ShipIt }>();
+// QUIZ-727. `scenario` poses the question alone, to open a lesson. `payoff` recalls it above the options.
+const props = defineProps<{ shipIt: ShipIt; part?: 'scenario' | 'payoff' }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
 const emit = defineEmits<{ finished: [done: boolean] }>();
 
@@ -37,9 +38,11 @@ const showsFeedback = (option: ShipItOption) =>
   <section class="ship-it mb-6 rounded-(--corner-lg) border border-border bg-surface p-4">
     <h2 class="text-xl font-semibold mb-2">{{ shipIt.heading }}</h2>
     <p class="ship-it-announcement sr-only" role="status">{{ announcement }}</p>
+    <p v-if="part === 'payoff'" class="ship-it-recall text-sm font-semibold uppercase tracking-wide">Back to the question from the start</p>
     <p class="ship-it-scenario mb-4">{{ shipIt.scenario }}</p>
+    <p v-if="part === 'scenario'" class="ship-it-hold">Hold your answer. The lesson comes back to this question at the end.</p>
 
-    <ul ref="list" class="space-y-2">
+    <ul v-else ref="list" class="space-y-2">
       <li v-for="option in options" :key="option.text">
         <button
           type="button"
@@ -58,7 +61,7 @@ const showsFeedback = (option: ShipItOption) =>
       </li>
     </ul>
 
-    <div v-if="shipped" class="ship-it-result mt-4">
+    <div v-if="shipped && part !== 'scenario'" class="ship-it-result mt-4">
       <p class="font-semibold">{{ resultText }}</p>
       <p class="text-sm italic">Our conclusion from the findings above. No study tested it directly.</p>
     </div>

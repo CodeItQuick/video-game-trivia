@@ -42,13 +42,13 @@ function paragraphsOf(lesson) {
         ...(lesson.findings ?? []).map(finding => finding.text),
         ...lesson.evidence.map(e => e.text),
         ...(lesson.myth ? [lesson.myth.text] : []),
-        lesson.applyIntro,
+        ...(lesson.applyIntro === undefined ? [] : [lesson.applyIntro]),
         ...(lesson.close ? [lesson.close] : []),
     ];
 }
 /** The words that the length rule counts: the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. */
 function lessonWordCount(lesson) {
-    return wordCount([...paragraphsOf(lesson), ...lesson.apply.map(step => step.text)]);
+    return wordCount([...paragraphsOf(lesson), ...(lesson.apply ?? []).map(step => step.text)]);
 }
 function readMinutes(lesson) {
     return Math.ceil(lessonWordCount(lesson) / WORDS_PER_MINUTE);

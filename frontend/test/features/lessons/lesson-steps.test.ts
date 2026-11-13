@@ -19,7 +19,7 @@ describe('lessonSteps', () => {
     const lesson = allLessons.find(candidate => candidate.id === ORDERED_LESSON)!;
 
     expect(stepKeys(lesson)).toEqual([
-      'idea', 'gapGuesser', 'findings:0', 'findings:1', 'findings:2', 'findings:3', 'findings:4', 'show', 'apply', 'shipIt', 'close', 'sources',
+      'idea', 'gapGuesser', 'findings:0', 'findings:1', 'findings:2', 'findings:3', 'findings:4', 'show', 'shipIt', 'close', 'sources',
     ]);
   });
 });
