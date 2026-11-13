@@ -1958,51 +1958,72 @@ export const howManyRulesPromptHolds: Lesson = {
                 ['A complex task split into simpler ones, or its steps itemized', 'Improved few-shot performance by 12.5 percent', 'GPT-3-series models, 2021'],
                 ['A fixed, task-agnostic instruction prefix', 'Improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones', 'Several base and instruction-tuned models, 2023'],
             ],
+            // QUIZ-733. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-35', 'prompting-174', 'prompting-175', 'prompting-176'],
         },
     },
-    why: [
-        'Start with the count. In one controlled study of five 2026 models on a synthetic, contamination-free corpus, the number of simultaneous rules in a system prompt grew from 10 to 160. The rate of fully compliant responses fell to zero by 80 rules, for every model, format and placement tested. Placement mattered at least as much as format, and the direction of the placement effect was model-specific.',
-        'What happens at a smaller count? In 2026, Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash were given up to 20 stacked constraints in one prompt. Compliance fell non-linearly, from about 96 percent to as low as 20 percent. The finding gives the reason: some instructions cannot be satisfied together. In that study, a one-call rewrite of the stacked prompt helped weaker models by up to 11 points.',
-        'So how do you phrase an instruction? In 2021, on GPT-3-series models across 12 tasks, reframing an instruction improved few-shot performance by 12.5 percent. The reframing split a complex task into simpler ones or itemized its steps. Reframed instructions also cut the number of examples needed.',
-        'A second change adds a fixed prefix in front of the task. A 2023 study of several base and instruction-tuned models found that a fixed, task-agnostic instruction prefix improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones. The finding does not name the models, so this lesson gives the year of the study. The 2021 and 2023 results come from earlier models than the 2026 studies, so each finding here keeps its own year.',
-    ],
-    truthCheck: [
-        { statement: 'Full compliance fell to zero by 80 rules for every model tested.', verdict: 'True' },
-        { statement: 'Compliance falls in a straight line as you stack instructions.', verdict: 'False' },
-        {
-            statement: 'Splitting a complex task into simpler ones improved few-shot performance.',
-            verdict: 'True',
-        },
-        {
-            statement: 'A fixed instruction prefix helped instruction-tuned models more than base models.',
-            verdict: 'False',
-        },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-35', label: '10 to 160 rules in a prompt' },
-        { claimId: 'prompting-174', label: 'Up to 20 stacked constraints' },
-        { claimId: 'prompting-175', label: 'Reframed instructions on GPT-3-series models' },
-        { claimId: 'prompting-176', label: 'A fixed, task-agnostic instruction prefix' },
+    // QUIZ-733. One page for each finding, from the reader's own long list of rules to the ways of writing
+    // instructions that helped.
+    findings: [
+        {
+            heading: 'Stacking rules up to 160',
+            text: 'How many rules can one system prompt hold? In one controlled study of five 2026 models on a synthetic, contamination-free corpus, the number of simultaneous rules in a system prompt grew from 10 to 160. The rate of fully compliant responses fell to zero by 80 rules, for every model, format and placement tested.',
+            claimId: 'prompting-35',
+            aside: {
+                heading: 'Placement and format',
+                text: 'Placement mattered at least as much as format, and the direction of the placement effect was model-specific.',
+            },
+            check: { statement: 'Full compliance fell to zero by 80 rules for every model tested.', verdict: 'True' },
+            badge: '10 to 160 rules in a prompt',
+        },
+        {
+            heading: 'Up to 20 stacked constraints',
+            text: 'What happens at a smaller count? In 2026, Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash were given up to 20 stacked constraints in one prompt. Compliance fell non-linearly, from about 96 percent to as low as 20 percent. The finding gives the reason: some instructions cannot be satisfied together. In that study, a one-call rewrite of the stacked prompt helped weaker models by up to 11 points.',
+            claimId: 'prompting-174',
+            check: { statement: 'Compliance falls in a straight line as you stack instructions.', verdict: 'False' },
+            badge: 'Up to 20 stacked constraints',
+        },
+        {
+            heading: 'Splitting a complex instruction',
+            text: 'So how do you phrase an instruction? In 2021, on GPT-3-series models across 12 tasks, reframing an instruction improved few-shot performance by 12.5 percent. The reframing split a complex task into simpler ones or itemized its steps. Reframed instructions also cut the number of examples needed.',
+            claimId: 'prompting-175',
+            check: { statement: 'Splitting a complex task into simpler ones improved few-shot performance.', verdict: 'True' },
+            badge: 'Reframed instructions on GPT-3-series models',
+        },
+        {
+            heading: 'A fixed instruction prefix',
+            text: 'What about a fixed prefix in front of the task? A 2023 study of several base and instruction-tuned models found that a fixed, task-agnostic instruction prefix improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones. The finding does not name the models, so this lesson gives the year of the study.',
+            claimId: 'prompting-176',
+            aside: {
+                heading: 'Earlier models',
+                text: 'The 2021 and 2023 results come from earlier models than the 2026 studies, so each finding here keeps its own year.',
+            },
+            check: { statement: 'A fixed instruction prefix helped instruction-tuned models more than base models.', verdict: 'False' },
+            badge: 'A fixed, task-agnostic instruction prefix',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your system prompt holds 90 rules, and the model breaks some of them. A teammate wants to add ten more to cover the gaps. What do you do?',
+        // QUIZ-733. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add the ten rules. More rules cover more cases.',
                 claimId: 'prompting-35',
-                feedback: 'Fully compliant responses fell to zero by 80 rules, for every model, format and placement tested.',
+                feedback: 'The finding "Stacking rules up to 160" rules this out.',
             },
             {
                 text: 'Add them. Each rule costs only a little compliance, at a steady rate.',
                 claimId: 'prompting-174',
-                feedback: 'Compliance fell non-linearly, from about 96 percent to as low as 20 percent, because some instructions cannot be satisfied together.',
+                feedback: 'The finding "Up to 20 stacked constraints" rules this out.',
             },
             {
                 text: 'Fold the new rules into one long compound instruction.',
                 claimId: 'prompting-175',
-                feedback: 'Splitting a complex task into simpler ones or itemizing its steps improved few-shot performance by 12.5 percent.',
+                feedback: 'The finding "Splitting a complex instruction" rules this out.',
             },
             {
                 text: 'Keep a list of the rules, and test the ones you depend on after each new rule goes in.',
@@ -2035,44 +2056,13 @@ export const howManyRulesPromptHolds: Lesson = {
             },
         ],
     },
-    applyIntro: 'So how do you write a prompt that holds many rules? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect full compliance to fall as the rules in a system prompt grow, as it fell to zero by 80 rules for every model, format and placement in a 2026 study of five models.',
-            claimId: 'prompting-35',
-            headline: 'Expect compliance to fall as rules grow',
-        },
-        {
-            text: 'Expect the placement of your rules to matter at least as much as their format, in a direction that was model-specific in that 2026 study.',
-            claimId: 'prompting-35',
-            headline: 'Expect placement to matter as much as format',
-        },
-        {
-            text: 'Expect compliance to fall non-linearly as you stack instructions, from about 96 percent to as low as 20 percent, as on Claude Sonnet 4.6, GPT-5-mini and Gemini 2.5 Flash in 2026.',
-            claimId: 'prompting-174',
-            headline: 'Expect a non-linear fall as constraints stack',
-        },
-        {
-            text: 'With a weaker model, try a one-call rewrite of the stacked prompt, which helped weaker models by up to 11 points in that 2026 study.',
-            claimId: 'prompting-174',
-            headline: 'Try a one-call rewrite on a weaker model',
-        },
-        {
-            text: 'Reframe a complex instruction by splitting the task into simpler ones or itemizing its steps, which improved few-shot performance by 12.5 percent on GPT-3-series models in 2021.',
-            claimId: 'prompting-175',
-            headline: 'Split or itemize a complex instruction',
-        },
-        {
-            text: 'Try a fixed, task-agnostic instruction prefix, which improved instruction following by 34.58 percent for base models and 12.26 percent for instruction-tuned ones in a 2023 study.',
-            claimId: 'prompting-176',
-            headline: 'Try a fixed instruction prefix',
-        },
-        { text: 'Keep a list of the rules in your system prompt, and test the ones you depend on after each new rule goes in.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover whether a longer prompt is a better one.',
         seeLessonId: 'specific-is-not-the-same-as-long',
     },
+    // QUIZ-733. The guess comes before any page that shows 80 or 20, each finding has its own page, and the
+    // ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const specificNotSameAsLong: Lesson = {

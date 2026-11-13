@@ -43,7 +43,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'what-orchestration-costs',
 
     // Instructions & Examples
-    'how-many-rules-a-prompt-holds',
     'specific-is-not-the-same-as-long',
     'prompts-for-code',
 
