@@ -2077,33 +2077,51 @@ exports.specificNotSameAsLong = {
                 ['The problem reworded in your own words, or split into several questions', 'More accurate answers than the problem pasted in unchanged', 'Students using ChatGPT, 2024'],
                 ['A structured statement of intent', 'Helps most on ambiguous tasks, and can hurt on clear ones', 'DeepSeek-V3, Qwen-Max and Kimi, 2026'],
             ],
+            // QUIZ-733. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-34', 'prompting-37', 'prompting-38', 'prompting-149', 'prompting-178'],
         },
     },
-    why: [
-        'Start with length on its own. One controlled study on 2024-era models padded a reasoning question with irrelevant text, with the same sample at several lengths, padding types and positions. Accuracy degraded at input lengths far shorter than the model\'s technical maximum. The trend appeared in every version of the dataset. That result covers irrelevant padding only.',
-        'Now specificity. On 30 novel reasoning tasks in 2025, a more specific prompt improved the reasoning accuracy of GPT-4 and o3-mini. It did so more for smaller models and for procedural tasks. Our review notes that specificity is not length.',
-        'Can a shorter prompt do better? A 2025 study tested six compression methods across 13 datasets. Moderate compression of a long prompt can improve performance on a long-context benchmark, and compression hurts long contexts more than short ones. The improvement is on LongBench only. The finding names no model, so this lesson gives the year of the study.',
-        'What about how you put the problem to the model? In 2024, students using ChatGPT on embedded-systems problems got more accurate answers when they reworded a problem in their own words, or split it into several questions, than when they pasted it in unchanged. The effect sizes were 0.94 and 0.69. In 2026, on DeepSeek-V3, Qwen-Max and Kimi across 60 tasks judged by an LLM, a structured statement of intent helped most on ambiguous tasks and can hurt on clear ones. Gains were large in business analysis and reversed in travel planning.',
-    ],
-    truthCheck: [
-        {
-            statement: 'Irrelevant padding hurts reasoning only near the model\'s maximum input length.',
-            verdict: 'False',
-        },
-        {
-            statement: 'A more specific prompt improved reasoning accuracy on GPT-4 and o3-mini.',
-            verdict: 'True',
-        },
-        { statement: 'Compressing a long prompt always lowers performance.', verdict: 'False' },
-        { statement: 'A structured statement of intent helps on every kind of task.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-34', label: 'Irrelevant padding and reasoning accuracy' },
-        { claimId: 'prompting-37', label: 'Specific prompts on GPT-4 and o3-mini' },
-        { claimId: 'prompting-38', label: 'Moderate compression on LongBench' },
-        { claimId: 'prompting-149', label: 'Students rewording problems for ChatGPT' },
-        { claimId: 'prompting-178', label: 'A structured statement of intent' },
+    // QUIZ-733. One page for each finding, from the reader's own longer prompt to the limits of a statement of
+    // intent. The lesson has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Length on its own',
+            text: 'Does more text make a better prompt? One controlled study on 2024-era models padded a reasoning question with irrelevant text, with the same sample at several lengths, padding types and positions. Accuracy degraded at input lengths far shorter than the model\'s technical maximum. The trend appeared in every version of the dataset. That result covers irrelevant padding only.',
+            claimId: 'prompting-34',
+            check: { statement: 'Irrelevant padding hurts reasoning only near the model\'s maximum input length.', verdict: 'False' },
+            badge: 'Irrelevant padding and reasoning accuracy',
+            withMyth: true,
+        },
+        {
+            heading: 'A more specific prompt',
+            text: 'What about a more specific prompt? On 30 novel reasoning tasks in 2025, a more specific prompt improved the reasoning accuracy of GPT-4 and o3-mini. It did so more for smaller models and for procedural tasks. Our review notes that specificity is not length.',
+            claimId: 'prompting-37',
+            check: { statement: 'A more specific prompt improved reasoning accuracy on GPT-4 and o3-mini.', verdict: 'True' },
+            badge: 'Specific prompts on GPT-4 and o3-mini',
+        },
+        {
+            heading: 'A shorter, compressed prompt',
+            text: 'Can a shorter prompt do better? A 2025 study tested six compression methods across 13 datasets. Moderate compression of a long prompt can improve performance on a long-context benchmark, and compression hurts long contexts more than short ones. The improvement is on LongBench only. The finding names no model, so this lesson gives the year of the study.',
+            claimId: 'prompting-38',
+            check: { statement: 'Compressing a long prompt always lowers performance.', verdict: 'False' },
+            badge: 'Moderate compression on LongBench',
+        },
+        {
+            heading: 'Rewording the problem',
+            text: 'What about how you put the problem to the model? In 2024, students using ChatGPT on embedded-systems problems got more accurate answers when they reworded a problem in their own words, or split it into several questions, than when they pasted it in unchanged. The effect sizes were 0.94 and 0.69.',
+            claimId: 'prompting-149',
+            check: { statement: 'Students who reworded a problem got more accurate answers from ChatGPT.', verdict: 'True' },
+            badge: 'Students rewording problems for ChatGPT',
+        },
+        {
+            heading: 'A statement of intent',
+            text: 'Does a statement of what you intend help? In 2026, on DeepSeek-V3, Qwen-Max and Kimi across 60 tasks judged by an LLM, a structured statement of intent helped most on ambiguous tasks and can hurt on clear ones. Gains were large in business analysis and reversed in travel planning.',
+            claimId: 'prompting-178',
+            check: { statement: 'A structured statement of intent helps on every kind of task.', verdict: 'False' },
+            badge: 'A structured statement of intent',
+        },
     ],
     myth: {
         claimId: 'prompting-77',
@@ -2113,21 +2131,23 @@ exports.specificNotSameAsLong = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'An answer came back weak, and a teammate wants to double the prompt with more background and caveats. What do you do?',
+        // QUIZ-733. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Double it. More context always helps.',
                 claimId: 'prompting-34',
-                feedback: 'Irrelevant padding degraded reasoning accuracy at input lengths far shorter than the technical maximum.',
+                feedback: 'The finding "Length on its own" rules this out.',
             },
             {
                 text: 'Add a statement of intent to every prompt, clear or not.',
                 claimId: 'prompting-178',
-                feedback: 'A structured statement of intent helped most on ambiguous tasks and can hurt on clear ones.',
+                feedback: 'The finding "A statement of intent" rules this out.',
             },
             {
                 text: 'Paste the problem in unchanged, with the background on top.',
                 claimId: 'prompting-149',
-                feedback: 'Rewording a problem, or splitting it into several questions, got more accurate answers than pasting it in unchanged.',
+                feedback: 'The finding "Rewording the problem" rules this out.',
             },
             {
                 text: 'Ask which question each new paragraph answers for the model, and cut it if it answers none.',
@@ -2161,44 +2181,12 @@ exports.specificNotSameAsLong = {
         culprit: 3,
         solution: 'The irrelevant padding. The model and the questions did not change, the input is far below the limit, and irrelevant text degrades accuracy well before that limit.',
     },
-    applyIntro: 'So how do you make a prompt specific without making it long? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect irrelevant text padded onto a reasoning question to degrade accuracy at input lengths far shorter than the model\'s technical maximum, as on 2024-era models.',
-            claimId: 'prompting-34',
-            headline: 'Expect irrelevant padding to hurt early',
-        },
-        {
-            text: 'Make a reasoning prompt more specific, which improved accuracy on GPT-4 and o3-mini in 2025, more so for smaller models and procedural tasks.',
-            claimId: 'prompting-37',
-            headline: 'Make a reasoning prompt more specific',
-        },
-        {
-            text: 'For a long prompt, try moderate compression, which can improve performance on LongBench, as in a 2025 study.',
-            claimId: 'prompting-38',
-            headline: 'Try moderate compression on a long prompt',
-        },
-        {
-            text: 'Expect compression to hurt long contexts more than short ones, as in that 2025 study.',
-            claimId: 'prompting-38',
-            headline: 'Expect compression to hurt long contexts more',
-        },
-        {
-            text: 'Reword a problem in your own words, or split it into several questions, rather than pasting it in unchanged, as students using ChatGPT in 2024 got more accurate answers that way.',
-            claimId: 'prompting-149',
-            headline: 'Reword or split a problem',
-        },
-        {
-            text: 'Add a structured statement of intent for an ambiguous task, and expect that it can hurt on a clear one, as on DeepSeek-V3, Qwen-Max and Kimi in 2026.',
-            claimId: 'prompting-178',
-            headline: 'Add a statement of intent for ambiguous tasks',
-        },
-        { text: 'Before you add a paragraph to a prompt, ask which question it answers for the model, and cut it if it answers none.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to write a prompt for code.',
         seeLessonId: 'prompts-for-code',
     },
+    // QUIZ-733. No guess game, so the findings follow the idea, and the myth sits on the finding about length.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.promptsForCode = {
     id: 'prompts-for-code',
