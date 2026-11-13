@@ -35,8 +35,8 @@ const hasWhy = computed(() =>
       class="text-xl font-bold mb-3"
       :class="{
         'text-sage': isCorrect,
-        'text-orange-700': isPartialAnswer,
-        'text-red-700': !isCorrect && !isPartialAnswer
+        'text-amber': isPartialAnswer,
+        'text-incorrect': !isCorrect && !isPartialAnswer
       }"
     >
       {{ heading }}{{ isPartialAnswer ? ' - Partial Credit' : '' }}
@@ -50,8 +50,8 @@ const hasWhy = computed(() =>
       <div
         v-if="hasWhy"
         :class="whyAfterAnswers
-          ? 'order-2 mt-4 pt-4 border-t border-gray-400/40'
-          : 'order-1 mb-4 pb-4 border-b border-gray-400/40'"
+          ? 'order-2 mt-4 pt-4 border-t border-border'
+          : 'order-1 mb-4 pb-4 border-b border-border'"
       >
         <details v-if="collapsibleWhy">
           <summary class="font-bold cursor-pointer select-none">Why</summary>
@@ -80,10 +80,10 @@ const hasWhy = computed(() =>
           <span v-if="index === review.correctAnswerIndex" class="text-correct font-bold">
             &#10003; Correct{{ index === review.userAnswerIndex ? ' - Your Answer' : '' }}
           </span>
-          <span v-else-if="index === review.userAnswerIndex && isPartialAnswer" class="text-orange-700 font-bold">
+          <span v-else-if="index === review.userAnswerIndex && isPartialAnswer" class="text-amber font-bold">
             &#8776; Your Answer ({{ Math.round((review.partialCredit ?? 0) * 100) }}%)
           </span>
-          <span v-else-if="index === review.userAnswerIndex" class="text-red-700 font-bold">&#10007; Your Answer</span>
+          <span v-else-if="index === review.userAnswerIndex" class="text-incorrect font-bold">&#10007; Your Answer</span>
         </div>
       </div>
     </div>
