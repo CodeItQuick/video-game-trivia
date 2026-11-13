@@ -28563,7 +28563,8 @@ on its table row, and delete the separate evidence step.
 ---
 
 ### QUIZ-730 · Add an aside for a tangent on a finding step
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `f5255265`. A finding can carry an `aside`, shown in a box after the paragraph and before the check. An aside counts toward the 900-word limit and has at most five sentences. The how-large page holds the worst-case note and the best-format page holds the token cost, each in an aside.
 **Discovered by:** the Comeau comparison on 2026-11-13. Comeau parks
 tangents in boxes so that the main line does not stop. Two facts in this
 lesson are tangents: that 76 points is near the worst case and not typical,
@@ -29297,4 +29298,4 @@ asides on the how-large and best-format steps.
 | QUIZ-727 | Open the lesson on the ship-it scenario and close on its answer                                                               | E50 Lesson Order By Build                    | P2 | Yes       |
 | QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | Yes       |
 | QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
-| QUIZ-730 | Add an aside for a tangent on a finding step                                                                                  | E50 Lesson Order By Build                    | P3 | No        |
+| QUIZ-730 | Add an aside for a tangent on a finding step                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
