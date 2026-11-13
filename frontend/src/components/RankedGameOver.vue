@@ -22,9 +22,9 @@ const rankName = computed(() => props.ranks.find(rank => props.finalMmr < rank.b
       <p
         class="text-2xl font-bold mt-2"
         :class="{
-          'text-red-700': finalMmr < 2000,
-          'text-orange-700': finalMmr >= 2000 && finalMmr < 2500,
-          'text-amber-700': finalMmr >= 2500 && finalMmr < 3000,
+          'text-incorrect': finalMmr < 2000,
+          'text-rose-text': finalMmr >= 2000 && finalMmr < 2500,
+          'text-amber': finalMmr >= 2500 && finalMmr < 3000,
           'text-sage': finalMmr >= 3000 && finalMmr < 4000,
           'text-rose': finalMmr >= 4000
         }"
