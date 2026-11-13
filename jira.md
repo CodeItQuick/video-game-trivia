@@ -28471,7 +28471,8 @@ myth, show, evidence, apply, ship it, close, sources.
 ---
 
 ### QUIZ-726 · Give each finding its own step with its own check
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `a0eb34a6`. `Lesson.findings` gives each finding its own page with its paragraph, one true-or-false item and one badge. A finding with `withMyth` carries the myth. The domain build applies the sentence, word and claim checks of `why` to each finding. The lesson has five finding pages in the target order.
 **Discovered by:** the Comeau comparison on 2026-11-13. The five why
 paragraphs share one step, and the true-or-false check runs after all five.
 Comeau puts the demo next to the idea that it tests. The why paragraphs also
@@ -29289,7 +29290,7 @@ asides on the how-large and best-format steps.
 | QUIZ-723 | A citation test in the domain suite fails on some runs                                                                        | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-724 | Delete the unread `buttonColor` field from the quiz definitions                                                               | E49 Design System                            | P3 | No        |
 | QUIZ-725 | Let a lesson set its own step order                                                                                           | E50 Lesson Order By Build                    | P2 | Yes       |
-| QUIZ-726 | Give each finding its own step with its own check                                                                             | E50 Lesson Order By Build                    | P2 | No        |
+| QUIZ-726 | Give each finding its own step with its own check                                                                             | E50 Lesson Order By Build                    | P2 | Yes       |
 | QUIZ-727 | Open the lesson on the ship-it scenario and close on its answer                                                               | E50 Lesson Order By Build                    | P2 | No        |
 | QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | No        |
 | QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | No        |
