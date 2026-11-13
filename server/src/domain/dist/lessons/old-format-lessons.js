@@ -54,7 +54,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'emotion-tips-and-threats',
     'pressure-and-authority',
     // Technique Choice & Portability
-    'prompting-or-fine-tuning',
     'machine-written-prompts',
     'what-makes-someone-good-at-prompting',
 ];

@@ -4351,7 +4351,8 @@ exports.promptingOrFineTuning = {
         apply: 'Choosing between them',
         close: 'Boss fight',
     },
-    idea: 'Your prompt gets most answers right, and the rest will not budge however you word it. One voice says to fine-tune a model, and another says that a better prompt on a bigger model will get there. Which voice is right? This lesson looks at five findings that set prompting against fine-tuning, or used both, on T0-based models in 2022, GPT-4 in a study published in 2023, Yi-34B in 2024, GPT-4o and Claude Sonnet 4.5 in 2025 and 2026, and Gemma 3 and MedGemma in 2026. The findings do not all point the same way, so each one keeps its own task, models and year.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'Your prompt gets most answers right, and the rest will not budge however you word it. One voice says to fine-tune a model, and another says that a better prompt on a bigger model will get there. This lesson looks at five findings that set prompting against fine-tuning, or used both, on T0-based models in 2022, GPT-4 in a study published in 2023, Yi-34B in 2024, GPT-4o and Claude Sonnet 4.5 in 2025 and 2026, and Gemma 3 and MedGemma in 2026. The findings do not all point the same way, so each one keeps its own task, models and year. So which voice is right?',
     show: {
         illustrative: false,
         alt: 'Sort six comparisons by which side came out ahead. Fine-tuning matched or won on code generation, on structured outputs and classification, and on unseen tasks with a few examples. Prompting won on comment generation and on medical benchmarks with Yi-34B. Medical fine-tuning paired with self-consistency gained more than fine-tuning alone.',
@@ -4381,29 +4382,49 @@ exports.promptingOrFineTuning = {
             ],
         },
     },
-    why: [
-        'What do the two words mean here? Prompting changes only the input that a model reads, and fine-tuning changes the model itself with more training. Four findings below set one against the other, and one finding uses both at once. Each finding keeps the task, the models and the year of its own finding.',
-        'Start with software engineering. A study published in 2023 put the best-prompted GPT-4 against 18 fine-tuned models on three software engineering tasks. For code generation, the best fine-tuned model beat it by 16.6 to 28.3 BLEU points. For comment generation the result reversed, so the direction is task-dependent. The finding names GPT-4 but no year, so this lesson gives the year that the study was published.',
-        'What about structured output? For structured, domain-specific outputs and fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model at far lower cost. On low-code JSON workflows in 2025, a fine-tuned small model beat prompted GPT-4o by 10 percent. In 2026, fine-tuned BERT-family encoders matched GPT-4o and Claude Sonnet 4.5 prompting at one to two orders of magnitude lower cost.',
-        'Does prompting ever come out ahead? In 2024, an open 34B model, Yi-34B, used few-shot examples, chain of thought and self-consistency on medical benchmarks. That careful prompting alone set the open-model state of the art, at 72.6 percent on MedQA, against open models that had been fine-tuned for medicine. The finding says that this result shows that the GPT-4 comparison and the structured-output comparison above turn on the task.',
-        'And on unseen tasks with only a few examples? In 2022, T0-based models were tested on unseen tasks, including the RAFT benchmark. Few-shot parameter-efficient fine-tuning beat few-shot in-context learning on accuracy, at a much lower inference cost. That result covers T0-based models only.',
-        'Do you have to pick one? On Gemma 3 and MedGemma models from 1B to 27B in 2026, techniques combined. Medical fine-tuning gained 4.6 points alone, and 15.7 points when paired with self-consistency. With good context, forcing reasoning past about 128 to 256 tokens lowered accuracy by 7 to 13 points.',
-    ],
-    truthCheck: [
-        { statement: 'Prompting changes the model itself, and fine-tuning changes only the input it reads.', verdict: 'False' },
-        { statement: 'The best fine-tuned model beat the best-prompted GPT-4 on every software engineering task.', verdict: 'Partly' },
-        { statement: 'For fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model.', verdict: 'True' },
-        { statement: 'Careful prompting alone never beats models fine-tuned for the domain.', verdict: 'False' },
-        { statement: 'Few-shot parameter-efficient fine-tuning beat few-shot in-context learning on T0-based models.', verdict: 'True' },
-        { statement: 'Medical fine-tuning gained more when paired with self-consistency than alone.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-11', label: 'GPT-4 against 18 fine-tuned models' },
-        { claimId: 'prompting-188', label: 'Structured outputs and classification' },
-        { claimId: 'prompting-189', label: 'Yi-34B on medical benchmarks' },
-        { claimId: 'prompting-190', label: 'T0-based models, 2022' },
-        { claimId: 'prompting-192', label: 'Gemma 3 and MedGemma, 2026' },
+    // E51. One page for each finding, from a prompted frontier model to the two techniques used together.
+    findings: [
+        {
+            heading: 'A prompted GPT-4 on code',
+            text: 'Can a well-prompted frontier model beat fine-tuned ones? A study published in 2023 put the best-prompted GPT-4 against 18 fine-tuned models on three software engineering tasks. For code generation, the best fine-tuned model beat it by 16.6 to 28.3 BLEU points. For comment generation the result reversed, so the direction is task-dependent. The finding names GPT-4 but no year, so this lesson gives the year that the study was published.',
+            claimId: 'prompting-11',
+            aside: {
+                heading: 'What the two words mean',
+                text: 'Prompting changes only the input that a model reads, and fine-tuning changes the model itself with more training. Four findings in this lesson set one against the other, and one finding uses both at once. Each finding keeps the task, the models and the year of its own finding.',
+            },
+            check: { statement: 'The best fine-tuned model beat the best-prompted GPT-4 on every software engineering task.', verdict: 'Partly' },
+            badge: 'GPT-4 against 18 fine-tuned models',
+        },
+        {
+            heading: 'Structured output',
+            text: 'What about structured output? For structured, domain-specific outputs and fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model at far lower cost. On low-code JSON workflows in 2025, a fine-tuned small model beat prompted GPT-4o by 10 percent. In 2026, fine-tuned BERT-family encoders matched GPT-4o and Claude Sonnet 4.5 prompting at one to two orders of magnitude lower cost.',
+            claimId: 'prompting-188',
+            check: { statement: 'For fixed-label classification, a fine-tuned small model matched or beat a prompted frontier model.', verdict: 'True' },
+            badge: 'Structured outputs and classification',
+        },
+        {
+            heading: 'Careful prompting on Yi-34B',
+            text: 'Does prompting ever come out ahead? In 2024, an open 34B model, Yi-34B, used few-shot examples, chain of thought and self-consistency on medical benchmarks. That careful prompting alone set the open-model state of the art, at 72.6 percent on MedQA, against open models that had been fine-tuned for medicine. The finding says that this result shows that the GPT-4 comparison and the structured-output comparison above turn on the task.',
+            claimId: 'prompting-189',
+            check: { statement: 'Careful prompting alone never beats models fine-tuned for the domain.', verdict: 'False' },
+            badge: 'Yi-34B on medical benchmarks',
+        },
+        {
+            heading: 'Unseen tasks with a few examples',
+            text: 'And on unseen tasks with only a few examples? In 2022, T0-based models were tested on unseen tasks, including the RAFT benchmark. Few-shot parameter-efficient fine-tuning beat few-shot in-context learning on accuracy, at a much lower inference cost. That result covers T0-based models only.',
+            claimId: 'prompting-190',
+            check: { statement: 'Few-shot parameter-efficient fine-tuning beat few-shot in-context learning on T0-based models.', verdict: 'True' },
+            badge: 'T0-based models, 2022',
+        },
+        {
+            heading: 'Both at once',
+            text: 'Do you have to pick one? On Gemma 3 and MedGemma models from 1B to 27B in 2026, techniques combined. Medical fine-tuning gained 4.6 points alone, and 15.7 points when paired with self-consistency. With good context, forcing reasoning past about 128 to 256 tokens lowered accuracy by 7 to 13 points.',
+            claimId: 'prompting-192',
+            check: { statement: 'Medical fine-tuning gained more when paired with self-consistency than alone.', verdict: 'True' },
+            badge: 'Gemma 3 and MedGemma, 2026',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -4416,7 +4437,8 @@ exports.promptingOrFineTuning = {
                 high: 28.3,
                 unit: ' BLEU points',
                 claimId: 'prompting-11',
-                reveal: 'By 16.6 to 28.3 BLEU points. For comment generation the result reversed.',
+                // E51. The finding pages state the reversal and the combination, so each reveal gives the figure alone.
+                reveal: 'By 16.6 to 28.3 BLEU points.',
             },
             {
                 question: 'How many points did medical fine-tuning gain alone?',
@@ -4436,20 +4458,15 @@ exports.promptingOrFineTuning = {
                 high: 15.7,
                 unit: ' points',
                 claimId: 'prompting-192',
-                reveal: '15.7 points. The two techniques combined.',
+                reveal: '15.7 points.',
             },
         ],
     },
-    applyIntro: 'So which do you reach for when a prompt stops improving? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models and tasks, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Do not expect prompting a frontier model to reliably beat fine-tuning a smaller model, as the best fine-tuned model beat the best-prompted GPT-4 on code generation in a study published in 2023, while comment generation reversed.', claimId: 'prompting-11', headline: 'Do not expect prompting to reliably win' },
-        { text: 'For structured, domain-specific outputs or fixed-label classification, expect a fine-tuned small model to match or beat a prompted frontier model at far lower cost, as against GPT-4o in 2025 and GPT-4o and Claude Sonnet 4.5 in 2026.', claimId: 'prompting-188', headline: 'Expect a fine-tuned small model to match or win' },
-        { text: 'Expect that careful prompting alone can beat fine-tuned models, as few-shot examples, chain of thought and self-consistency on Yi-34B did on medical benchmarks in 2024.', claimId: 'prompting-189', headline: 'Expect careful prompting to win sometimes' },
-        { text: 'Expect few-shot parameter-efficient fine-tuning to beat few-shot in-context learning on accuracy at a much lower inference cost, as on T0-based models in 2022.', claimId: 'prompting-190', headline: 'Expect few-shot fine-tuning to beat in-context learning' },
-        { text: 'Expect that techniques can combine, as medical fine-tuning gained 4.6 points alone and 15.7 points with self-consistency on Gemma 3 and MedGemma models in 2026.', claimId: 'prompting-192', headline: 'Expect techniques to combine' },
-        { text: 'Before you fine-tune, compare a tuned prompt and a fine-tuned model on a sample of your own task.' },
-    ],
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So which do you reach for when a prompt stops improving? The findings describe what the research measured, and the research measured other models and tasks. The step below is our own advice, and the page marks it as ungraded.',
+    apply: [{ text: 'Before you fine-tune, compare a tuned prompt and a fine-tuned model on a sample of your own task.' }],
     bossFight: { notCovered: 'This lesson does not cover prompts that a machine writes.', seeLessonId: 'machine-written-prompts' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 exports.machineWrittenPrompts = {
     id: 'machine-written-prompts',
