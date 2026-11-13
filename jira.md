@@ -28544,7 +28544,8 @@ longer reveals the answer itself.
 ---
 
 ### QUIZ-729 · Move the table to a recap after the findings
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `ad07d573`. A table graphic names the claim of each row in `claimIds`, and each row carries the badge of the finding on that claim. The table, headed What each format change did, follows the five findings in their order and comes before the ship-it page. The lesson has no evidence page since QUIZ-726.
 **Discovered by:** the Comeau comparison on 2026-11-13. The table on step 2
 states all five findings before the reader meets them. After the findings,
 the same table is a recap that the reader can now read.
@@ -29295,5 +29296,5 @@ asides on the how-large and best-format steps.
 | QUIZ-726 | Give each finding its own step with its own check                                                                             | E50 Lesson Order By Build                    | P2 | Yes       |
 | QUIZ-727 | Open the lesson on the ship-it scenario and close on its answer                                                               | E50 Lesson Order By Build                    | P2 | Yes       |
 | QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | Yes       |
-| QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | No        |
+| QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
 | QUIZ-730 | Add an aside for a tangent on a finding step                                                                                  | E50 Lesson Order By Build                    | P3 | No        |
