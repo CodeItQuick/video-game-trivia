@@ -246,23 +246,36 @@ export const groupOfAgents: Lesson = {
                 ['A self-organizing team, told who the expert is', 'Falls short of its best member, by up to 41.1 percent', 'The best member of the team'],
                 ['The facts for a decision split across agents', '30.1 percent accuracy', '80.7 percent accuracy for one agent given all the facts'],
             ],
+            // QUIZ-743. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-21', 'agentic_coding-22', 'agentic_coding-23'],
         },
     },
-    why: [
-        'The broadest finding is also the plainest one. A group of agents often gains little over a single agent. When both get the same computation, the single agent matches or beats the group. So when we compare a group with one agent, we hold the computation equal, as these studies did.',
-        "Why would a team do worse than its best member? For a self-organizing team, the evidence behind that result names the cause. The team compromises between the views of its expert and the views of its other members. That compromise grows with team size. Telling the team who the expert is did not close the gap to its best member.",
-        'Splitting the facts causes a different problem. If each agent holds only part of the facts for a decision, the group does worse than one agent that holds all of them. The gap persisted across prompting strategies and widened with group size. The evidence behind this result names no cause, so we will not invent one here.',
-    ],
-    truthCheck: [
-        { statement: 'A group of agents gains over a single agent.', verdict: 'Partly' },
-        { statement: 'Telling a self-organizing team who its expert is prevents the compromise.', verdict: 'False' },
-        { statement: 'A group with split facts did worse than one agent with all the facts.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-21', label: 'Group against one agent, equal computation' },
-        { claimId: 'agentic_coding-22', label: 'Self-organizing teams against their best member' },
-        { claimId: 'agentic_coding-23', label: 'Split facts against all the facts' },
+    // QUIZ-743. One page for each finding, from the reader's own choice of a group to the two ways a group loses.
+    findings: [
+        {
+            heading: 'A group against one agent',
+            text: 'Does a group of agents beat one agent? A group of agents often gains little over a single agent. When both get the same computation, the single agent matches or beats the group. So when we compare a group with one agent, we hold the computation equal, as these studies did.',
+            claimId: 'agentic_coding-21',
+            check: { statement: 'A group of agents gains over a single agent.', verdict: 'Partly' },
+            badge: 'Group against one agent, equal computation',
+            withMyth: true,
+        },
+        {
+            heading: 'A team and its best member',
+            text: "Why would a team do worse than its best member? For a self-organizing team, the evidence behind that result names the cause. The team compromises between the views of its expert and the views of its other members. That compromise grows with team size. Telling the team who the expert is did not close the gap to its best member.",
+            claimId: 'agentic_coding-22',
+            check: { statement: 'Telling a self-organizing team who its expert is prevents the compromise.', verdict: 'False' },
+            badge: 'Self-organizing teams against their best member',
+        },
+        {
+            heading: 'Facts split across agents',
+            text: 'What if each agent holds only part of the facts for a decision? Then the group does worse than one agent that holds all of them. The gap persisted across prompting strategies and widened with group size. The evidence behind this result names no cause, so we will not invent one here.',
+            claimId: 'agentic_coding-23',
+            check: { statement: 'A group with split facts did worse than one agent with all the facts.', verdict: 'True' },
+            badge: 'Split facts against all the facts',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -282,18 +295,20 @@ export const groupOfAgents: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team plans to replace its one coding agent with a planner, a coder, a reviewer and a tester. What do you do?',
+        // QUIZ-743. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Build the team, because more specialists make a better system.', claimId: 'agentic_coding-21',
-                feedback: 'With computation held equal, a single agent matched or beat the group.',
+                feedback: 'The finding "A group against one agent" rules this out.',
             },
             {
                 text: 'Name the expert, and let the team organize itself.', claimId: 'agentic_coding-22',
-                feedback: 'Self-organizing teams fell short of their best member by up to 41.1 percent, even when told who the expert was.',
+                feedback: 'The finding "A team and its best member" rules this out.',
             },
             {
                 text: 'Give each agent only the facts for its own part.', claimId: 'agentic_coding-23',
-                feedback: 'Groups with split facts reached 30.1 percent accuracy, against 80.7 percent for one agent with all the facts.',
+                feedback: 'The finding "Facts split across agents" rules this out.',
             },
             {
                 text: 'Measure the team against one agent on the same budget, and measure again each time that you add an agent.',
@@ -306,17 +321,13 @@ export const groupOfAgents: Lesson = {
         heading: 'The myth of more specialists',
         text: 'The belief goes like this: split a task across more specialized agents, and the system gets better. It is easy to see why it sticks, since it looks like the way that we organize people. The evidence does not back it up. At equal computation the gains are minimal or vanish, teams fall short of their expert, and distributed groups lose most of their accuracy. Performance does not even keep rising as more agents are added.',
     },
-    applyIntro: 'So should you tear down your multi-agent setup tomorrow? Not necessarily, but it should earn its place. The first three steps below come from the graded claims, one for each setup in the table. The last step is our own advice, and the page marks it as ungraded.',
-    apply: [
-        { text: 'Give one agent the same computation budget, and measure it against the group.', claimId: 'agentic_coding-21', headline: 'Measure one agent on the same budget' },
-        { text: 'Do not rely on a named expert in a self-organizing team.', claimId: 'agentic_coding-22', headline: 'Do not rely on a named expert' },
-        { text: 'Give all the facts for a decision to one agent.', claimId: 'agentic_coding-23', headline: 'Give all the facts to one agent' },
-        { text: 'If you keep a group, measure the result each time that you add an agent.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover teams that mix different models, or how to find which agent caused a failure.',
         seeLessonId: 'when-a-team-of-agents-helps',
     },
+    // QUIZ-743. The guess comes before any page that shows 41.1 or 30.1, each finding has its own page, and the
+    // ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whatDrivesAgentResult: Lesson = {
