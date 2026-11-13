@@ -4007,53 +4007,75 @@ exports.promptingTechniquesAge = {
             ],
         },
     },
-    why: [
-        'What does it mean for a technique to age? Here it means that a technique keeps its wording while the models under it change. Some findings below compare the same techniques on earlier and later models, and others compare techniques across tasks or models. Each finding keeps its own models and year.',
-        'Start with software engineering. A 2024 study tested prompting techniques developed for earlier models on five software engineering tasks. On advanced models, those techniques gave reduced or negative benefit, and simple zero-shot prompting was sometimes better. Techniques that supply execution feedback or precise task guidance did keep their benefit. The models were GPT-4o and the reasoning model o1.',
-        'Do the classic techniques replicate? In 2024, double-checked subsets of reasoning benchmarks were run on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3. Chain of thought, emotional prompts, expert prompts and re-reading showed no significant difference on nearly every test. The finding\'s claim is that well-known prompting techniques often fail to replicate on newer models. The authors name the methodological weaknesses in the original studies.',
-        'Do all models age alike? A 2026 partial replication covered GPT-3.5-Turbo and GPT-4o, Qwen2 and Qwen2.5 7B, and Mistral-7B and Mistral-Large, on function-level code generation. Structured prompting gave the newer GPT models little or negative gain. Qwen models kept benefiting from few-shot examples. So prompting techniques age differently by model family.',
-        'Is there one best technique, then? Three independent evaluations in 2024 and 2025 covered 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks. No prompting technique was best across tasks and models. The effective choice varied with the dataset, the model and the task type. The models ran from GPT-3.5 and Llama 2 to DeepSeek-V3 and o3-mini.',
-        'And on a hard judgment task? In 2025, 38 prompts were tested on forecasting with Claude 3.5 Sonnet, Claude 3.5 Haiku, GPT-4o and Llama 3.1 405B, plus o1 and o1-mini. Most prompt variants gave negligible gains, and some popular strategies lowered accuracy. Prompting the model to reason in a Bayesian way hurt most.',
-    ],
-    truthCheck: [
-        { statement: 'Here, a technique ages when its wording stays and the models under it change.', verdict: 'True' },
-        { statement: 'Techniques built for earlier models kept their benefit on GPT-4o and o1.', verdict: 'Partly' },
-        { statement: 'Chain of thought, emotional, expert and re-reading prompts replicated well on newer models.', verdict: 'False' },
-        { statement: 'Prompting techniques age the same way in every model family.', verdict: 'False' },
-        { statement: 'The effective technique varied with the dataset, the model and the task type.', verdict: 'True' },
-        { statement: 'On forecasting, most prompt variants gave large gains.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-09', label: 'GPT-4o and o1 on five tasks' },
-        { claimId: 'prompting-118', label: 'A 2024 replication on five models' },
-        { claimId: 'prompting-165', label: 'A 2026 partial replication' },
-        { claimId: 'prompting-10', label: 'Three evaluations, 14 techniques' },
-        { claimId: 'prompting-191', label: '38 forecasting prompts, 2025' },
+    // E51. One page for each finding, from the trick in your own template to a hard judgment task.
+    findings: [
+        {
+            heading: 'Old techniques on advanced models',
+            text: 'Does a technique built for earlier models still help an advanced one? A 2024 study tested prompting techniques developed for earlier models on five software engineering tasks. On advanced models, those techniques gave reduced or negative benefit, and simple zero-shot prompting was sometimes better. Techniques that supply execution feedback or precise task guidance did keep their benefit. The models were GPT-4o and the reasoning model o1.',
+            claimId: 'prompting-09',
+            aside: {
+                heading: 'What it means for a technique to age',
+                text: 'Here it means that a technique keeps its wording while the models under it change. Some findings in this lesson compare the same techniques on earlier and later models, and others compare techniques across tasks or models. Each finding keeps its own models and year.',
+            },
+            check: { statement: 'Techniques built for earlier models kept their benefit on GPT-4o and o1.', verdict: 'Partly' },
+            badge: 'GPT-4o and o1 on five tasks',
+        },
+        {
+            heading: 'The classic techniques',
+            text: 'Do the classic techniques replicate? In 2024, double-checked subsets of reasoning benchmarks were run on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3. Chain of thought, emotional prompts, expert prompts and re-reading showed no significant difference on nearly every test. The finding\'s claim is that well-known prompting techniques often fail to replicate on newer models. The authors name the methodological weaknesses in the original studies.',
+            claimId: 'prompting-118',
+            check: { statement: 'Chain of thought, emotional, expert and re-reading prompts replicated well on newer models.', verdict: 'False' },
+            badge: 'A 2024 replication on five models',
+        },
+        {
+            heading: 'Model families',
+            text: 'Do all models age alike? A 2026 partial replication covered GPT-3.5-Turbo and GPT-4o, Qwen2 and Qwen2.5 7B, and Mistral-7B and Mistral-Large, on function-level code generation. Structured prompting gave the newer GPT models little or negative gain. Qwen models kept benefiting from few-shot examples. So prompting techniques age differently by model family.',
+            claimId: 'prompting-165',
+            check: { statement: 'Prompting techniques age the same way in every model family.', verdict: 'False' },
+            badge: 'A 2026 partial replication',
+        },
+        {
+            heading: 'One best technique',
+            text: 'Is there one best technique, then? Three independent evaluations in 2024 and 2025 covered 14 techniques, 10 software engineering tasks, 5 clinical tasks and 6 general benchmarks. No prompting technique was best across tasks and models. The effective choice varied with the dataset, the model and the task type. The models ran from GPT-3.5 and Llama 2 to DeepSeek-V3 and o3-mini.',
+            claimId: 'prompting-10',
+            check: { statement: 'The effective technique varied with the dataset, the model and the task type.', verdict: 'True' },
+            badge: 'Three evaluations, 14 techniques',
+        },
+        {
+            heading: 'A hard judgment task',
+            text: 'And on a hard judgment task? In 2025, 38 prompts were tested on forecasting with Claude 3.5 Sonnet, Claude 3.5 Haiku, GPT-4o and Llama 3.1 405B, plus o1 and o1-mini. Most prompt variants gave negligible gains, and some popular strategies lowered accuracy. Prompting the model to reason in a Bayesian way hurt most.',
+            claimId: 'prompting-191',
+            check: { statement: 'On forecasting, most prompt variants gave large gains.', verdict: 'False' },
+            badge: '38 forecasting prompts, 2025',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'You are moving a two-year-old template, full of tricks, to a new model. A teammate wants to keep every trick, because each one once helped. What do you ship?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Keep every trick, since each one worked before.',
                 claimId: 'prompting-09',
-                feedback: 'Techniques developed for earlier models can give reduced or negative benefit on advanced models.',
+                feedback: 'The finding "Old techniques on advanced models" rules this out.',
             },
             {
                 text: 'Keep the emotional and expert prompts, which are proven.',
                 claimId: 'prompting-118',
-                feedback: 'They showed no significant difference on nearly every test on newer models.',
+                feedback: 'The finding "The classic techniques" rules this out.',
             },
             {
                 text: 'Replace them all with the one technique that is best everywhere.',
                 claimId: 'prompting-10',
-                feedback: 'No prompting technique was best across tasks and models.',
+                feedback: 'The finding "One best technique" rules this out.',
             },
             {
                 text: 'Assume that every model family responds to the tricks the same way.',
                 claimId: 'prompting-165',
-                feedback: 'Structured prompting gave newer GPT models little or negative gain, while Qwen models kept benefiting from few-shot examples.',
+                feedback: 'The finding "Model families" rules this out.',
             },
             {
                 text: 'Test each technique in the template against a plain zero-shot prompt on your own task.',
@@ -4061,16 +4083,9 @@ exports.promptingTechniquesAge = {
             },
         ],
     },
-    applyIntro: 'So what do you do with a technique that you have used for a while? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect a prompting technique developed for earlier models to give reduced or negative benefit on an advanced model, and simple zero-shot prompting to be sometimes better, as on five software engineering tasks with GPT-4o and o1 in 2024.', claimId: 'prompting-09', headline: 'Expect old techniques to fade on advanced models' },
-        { text: 'Expect chain of thought, emotional prompts, expert prompts and re-reading often to show no significant difference on a newer model, as on GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus and Llama 3 in 2024.', claimId: 'prompting-118', headline: 'Expect classic tricks to often show no difference' },
-        { text: 'Expect a technique to age differently by model family, as structured prompting gave newer GPT models little or negative gain while Qwen models kept benefiting from few-shot examples in 2026.', claimId: 'prompting-165', headline: 'Expect each model family to age differently' },
-        { text: 'Expect the effective technique to vary with the dataset, the model and the task type, as in three evaluations on models from GPT-3.5 to o3-mini in 2024 and 2025.', claimId: 'prompting-10', headline: 'Expect the best technique to vary' },
-        { text: 'Expect most prompt variants to give negligible gains on a hard judgment task such as forecasting, and some popular strategies to lower accuracy, as on Claude 3.5, GPT-4o, Llama 3.1 and o1 models in 2025.', claimId: 'prompting-191', headline: 'Expect most variants to give negligible gains on forecasting' },
-        { text: 'When you change models, test each technique in your template against a plain zero-shot prompt on your own task.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover how one prompt carries from one model to another.', seeLessonId: 'prompts-do-not-travel-between-models' },
+    // E51. No guess game, so no predict page: the hook is the only question before the findings.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.promptsDoNotTravel = {
     id: 'prompts-do-not-travel-between-models',

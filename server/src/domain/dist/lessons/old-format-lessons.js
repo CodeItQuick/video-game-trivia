@@ -54,7 +54,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'emotion-tips-and-threats',
     'pressure-and-authority',
     // Technique Choice & Portability
-    'prompting-techniques-age',
     'prompts-do-not-travel-between-models',
     'a-model-upgrade-breaks-prompts',
     'prompting-or-fine-tuning',
