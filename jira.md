@@ -27394,6 +27394,11 @@ after QUIZ-632, and its ticket says why. QUIZ-690 stays open for two evidence
 badge boundaries. The user accepted the review findings of every other wave 2 ticket on
 2026-11-13, so those tickets are done.
 
+**Wave 3 result, 2026-11-13.** The palette sweep merged into
+`fill-out-epics`. No `.vue` file has a hex value, a palette class or a
+`dark:` class, and 87 palette classes remain in `.ts` files. QUIZ-720 waits
+for an `interface-review` of its diff.
+
 ### QUIZ-672 · Keep the learner in a game until the game ends
 **Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Shipped:** `ae2fd2be`, merged in wave 1. The user accepted the review findings on 2026-11-12, in place of an `interface-review`. A game step shows one filled button at most, and the page button stays secondary until the game ends.
