@@ -233,8 +233,63 @@ rate, gives an "Expect ..." step, never an action that the row does not name
 "choosing the order gained 6 to 10.5 points", can give an action step with its
 figure and model (log entries 227 and 228).
 
-**Write every lesson as a game (QUIZ-607).** The reader plays the lesson one
-page at a time, with Back and Next. Give each lesson this core:
+**Write every lesson in the build order (E50).** The old order gave the answer
+before the question: the `show` table stated every finding on step 2, a gap
+guesser then asked for a number that the table had shown, and each finding
+appeared three times (table, `why`, `apply`). The comparison with Josh Comeau's
+*A Friendly Introduction to SVG* is in
+`docs/notes/2026-11-13-comeau-lesson-ordering.md`.
+`how-much-format-moves-a-model` is the worked example. Write a lesson to these
+rules:
+
+- **Hook first.** Give `shipIt` the field `hook: true`. The idea page then poses
+  the scenario with no options, and the ship-it page near the end answers it.
+- **Predict before any number.** A `gapGuesser` or a roulette `game` comes before
+  every page that shows its figure. A gap guesser round whose claim a finding
+  states shows the guess on that finding page (QUIZ-728). So write its `reveal`
+  without the caveat that the finding's aside carries.
+- **One finding a page.** Use `findings` in place of `why`, `truthCheck`,
+  `evidenceBadges` and `apply`. Set `why: []` and `evidence: []`, and leave out
+  `apply` and `applyIntro`. Each finding has a heading, one paragraph, its
+  `claimId`, one `check` and a `badge`.
+- **Order the findings by build, not by size.** Start with the reader's own
+  case, then go from the smallest change to the largest effect, then to the
+  limits of a fix. Open each paragraph with the reader's question ("How small
+  can the change be?").
+- **Put the myth on its finding.** Set `withMyth: true` on the finding whose
+  question the myth answers.
+- **Put a tangent in an aside.** A caveat that the paragraph reads whole
+  without, such as "near the worst case" or a token cost, goes in `aside`. An
+  aside counts toward the 900 words and has at most five sentences.
+- **The table is the recap.** Put `show` after the findings, with its rows in
+  the finding order. Give the table `claimIds`, one for each row, so that each
+  row carries its badge.
+- **Ship-it feedback points back.** Each wrong option names the finding that
+  rules it out ("The finding "Is there a best format?" rules this out.") and
+  does not restate the figure.
+
+Two cases have no worked example yet. Decided on 2026-11-13, before any run:
+
+- A lesson with no `shipIt` (10 of 61) gets one only if each finding rules out
+  one choice. If not, the idea page ends on the reader's question, and the
+  lesson has no hook page.
+- A lesson with no `gapGuesser` and no `game` (17 of 61) has no predict page.
+  Do not add a guesser for a claim that gives no number.
+
+Log the first run of each case in the decision log, and change these rules if
+the run contradicts them.
+
+Set `order` on the lesson: `['idea', 'gapGuesser', 'findings', 'show',
+'shipIt', 'close', 'sources']`, with `game` after `idea` and `detective` after
+`findings` when the lesson has them. `orderProblems` in
+`domain/src/lessons/lesson-check.ts` fails an order that leaves out a page or
+names a page that the lesson does not have.
+
+The rules below this point describe the old format. They still apply to a
+lesson that the E51 rollout has not converted. Count those lessons with
+`node .claude/skills/writing-a-lesson/scripts/lessons-not-by-build.mjs`.
+
+**The old format (QUIZ-607).** Give each lesson this core:
 
 - a `truthCheck`, one statement for each `why` paragraph
 - `evidenceBadges` in place of the evidence paragraphs, with `evidence: []`
@@ -387,6 +442,12 @@ with the built output. A lesson batch takes `! C`.
 
 ## Common Mistakes
 
+- **A figure on screen before the reader guesses it.** The old order showed 76
+  and 40 in the `show` table one page before the gap guesser asked for them
+  (E50). Check each page before the guesser for its figures.
+- **A finding stated three times.** The table, the `why` paragraph and the
+  `apply` step each restated the same claim. In the build order, a finding has
+  its page and one table row, and nothing else.
 - **A sentence that states more than its row.** The longer text of QUIZ-550 made
   this easier, and the reviewer found 13 places. The build passes such a sentence,
   so only step 5 finds it.
