@@ -2503,7 +2503,7 @@ export const parallelAgentsOneRepo: Lesson = {
         apply: 'Running agents side by side',
         close: 'Boss fight',
     },
-    idea: 'If one agent is fast, are two agents twice as fast? It is a tempting sum, and this lesson checks it for parallel coding agents in one repository. The first answer is about success, not speed. Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average. Concurrent agent pull requests are also common and conflict often, and coordinating the agents before they write beats detecting collisions afterward.',
+    idea: 'If one agent is fast, are two agents twice as fast? It is a tempting sum, and this lesson checks it for parallel coding agents in one repository. The first answer is about success, not speed. Two coding agents given separate features in one repository succeed less together than alone. Concurrent agent pull requests are also common and conflict often, and coordinating the agents before they write beats detecting collisions afterward.',
     show: {
         illustrative: false,
         alt: 'Merges of concurrent agent pull requests conflicted in 19.8 percent of same-agent pairs and 41.7 percent of cross-agent pairs.',
@@ -2515,26 +2515,46 @@ export const parallelAgentsOneRepo: Lesson = {
             note: 'Textual conflicts only, 2025 to 2026 agents.',
         },
     },
-    why: [
-        'Start with the headline. Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average. That was over 600 collaborative tasks in 12 libraries with 2026 frontier agents. The causes were jammed communication, broken commitments and wrong expectations of the partner.',
-        'How often does one agent interfere with the meaning of the other one\'s work? A second 2026 benchmark found semantic interference in 97 percent of constructed runs but in 1 of 834 mined Django pairs. So the rate in practice is not known.',
-        'Textual conflicts were counted at a larger scale. Concurrent agent pull requests to one repository are common and conflict often: 40.2 percent of repositories held co-active agent pull requests. Merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs. That was 33,596 agent pull requests in 2,807 repositories, and a 27.67 percent conflict rate over 107,000 agent pull requests, both from 2025 to 2026 agents.',
-        'So what helps? Coordinating parallel agents before they write beats detecting collisions afterward. Partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios, and a shared claim log cut duplicated work from 78 to 0 percent. Those were author-built systems with small scenario counts, in 2026, on a frontier model and a small one. A message that described the finished concurrent change recovered 82 percent of interfering runs.',
-        'How the work is split matters too. A partition of a repository task by code cohesion before parallel agents start beat file-based parallel splits: pass rate up to 14.0 percent higher, up to 2.10 times faster and up to 35 percent cheaper. That was 28 tasks on DevEval and CodeProjectEval, in 2026, against sequential, file-based parallel and Claude Code Agent Teams baselines. The largest gains came on the most dependency-dense projects, and the system was author-built.',
-    ],
-    truthCheck: [
-        { statement: 'Two agents on separate features succeeded more together than alone.', verdict: 'False' },
-        { statement: 'Semantic interference between parallel agents is common.', verdict: 'Partly' },
-        { statement: 'Concurrent agent pull requests to one repository conflict often.', verdict: 'True' },
-        { statement: 'Coordinating agents before they write beat detecting collisions afterward.', verdict: 'True' },
-        { statement: 'A split by file beat a split by code cohesion.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-63', label: 'Two agents together against alone' },
-        { claimId: 'agentic_coding-64', label: 'Conflicts between concurrent agent pull requests' },
-        { claimId: 'agentic_coding-65', label: 'Coordination before writing against detection after' },
-        { claimId: 'agentic_coding-116', label: 'Partition by cohesion against by file' },
+    // QUIZ-743. One page for each finding, from the reader's own two agents to the fixes and their limits.
+    findings: [
+        {
+            heading: 'Two agents on separate features',
+            text: 'Do two agents on separate features slow each other down? Two coding agents given separate features in one repository succeed less together than alone, about 30 percent less on average. That was over 600 collaborative tasks in 12 libraries with 2026 frontier agents. The causes were jammed communication, broken commitments and wrong expectations of the partner.',
+            claimId: 'agentic_coding-63',
+            check: { statement: 'Two agents on separate features succeeded more together than alone.', verdict: 'False' },
+            badge: 'Two agents together against alone',
+        },
+        {
+            heading: 'Interference in meaning',
+            text: 'How often does one agent interfere with the meaning of the other one\'s work? A second 2026 benchmark found semantic interference in 97 percent of constructed runs but in 1 of 834 mined Django pairs. So the rate in practice is not known.',
+            claimId: 'agentic_coding-63',
+            check: { statement: 'Semantic interference between parallel agents is common.', verdict: 'Partly' },
+            badge: 'Semantic interference, constructed against mined',
+        },
+        {
+            heading: 'Conflicts between pull requests',
+            text: 'How often do their pull requests conflict? Concurrent agent pull requests to one repository are common and conflict often: 40.2 percent of repositories held co-active agent pull requests. Merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs. That was 33,596 agent pull requests in 2,807 repositories, and a 27.67 percent conflict rate over 107,000 agent pull requests, both from 2025 to 2026 agents.',
+            claimId: 'agentic_coding-64',
+            check: { statement: 'Concurrent agent pull requests to one repository conflict often.', verdict: 'True' },
+            badge: 'Conflicts between concurrent agent pull requests',
+            withMyth: true,
+        },
+        {
+            heading: 'Coordinate before they write',
+            text: 'So what helps? Coordinating parallel agents before they write beats detecting collisions afterward. Partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios, and a shared claim log cut duplicated work from 78 to 0 percent. Those were author-built systems with small scenario counts, in 2026, on a frontier model and a small one. A message that described the finished concurrent change recovered 82 percent of interfering runs.',
+            claimId: 'agentic_coding-65',
+            check: { statement: 'Coordinating agents before they write beat detecting collisions afterward.', verdict: 'True' },
+            badge: 'Coordination before writing against detection after',
+        },
+        {
+            heading: 'How to split the work',
+            text: 'Does it matter how the work is split? A partition of a repository task by code cohesion before parallel agents start beat file-based parallel splits: pass rate up to 14.0 percent higher, up to 2.10 times faster and up to 35 percent cheaper. That was 28 tasks on DevEval and CodeProjectEval, in 2026, against sequential, file-based parallel and Claude Code Agent Teams baselines. The largest gains came on the most dependency-dense projects, and the system was author-built.',
+            claimId: 'agentic_coding-116',
+            check: { statement: 'A split by file beat a split by code cohesion.', verdict: 'False' },
+            badge: 'Partition by cohesion against by file',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -2559,22 +2579,24 @@ export const parallelAgentsOneRepo: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'You plan to run two coding agents at once on separate features of one repository, each on its own branch. What do you do?',
+        // QUIZ-743. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Start them both, because separate features do not slow each other down.', claimId: 'agentic_coding-63',
-                feedback: 'Two agents on separate features in one repository succeeded about 30 percent less together than alone.',
+                feedback: 'The finding "Two agents on separate features" rules this out.',
             },
             {
                 text: 'Expect few merge conflicts between their pull requests.', claimId: 'agentic_coding-64',
-                feedback: 'Merges conflicted in 19.8 percent of same-agent and 41.7 percent of cross-agent pairs.',
+                feedback: 'The finding "Conflicts between pull requests" rules this out.',
             },
             {
                 text: 'Let them write, and fix the collisions when they show up.', claimId: 'agentic_coding-65',
-                feedback: 'Partitioning scopes up front took clean integration from 1 of 9 to 9 of 9 scenarios.',
+                feedback: 'The finding "Coordinate before they write" rules this out.',
             },
             {
                 text: 'Split the work between them by file.', claimId: 'agentic_coding-116',
-                feedback: 'A partition by code cohesion beat file-based splits, with a pass rate up to 14.0 percent higher.',
+                feedback: 'The finding "How to split the work" rules this out.',
             },
             {
                 text: 'Merge their work one change at a time, and run the tests after each merge.',
@@ -2587,19 +2609,13 @@ export const parallelAgentsOneRepo: Lesson = {
         heading: 'The myth of separate files',
         text: 'The belief is that giving each parallel agent its own branch or its own files keeps their work from colliding. It is an appealing belief, because separate files look like separate work. The evidence contradicts it. With 2026 agents, 47.3 percent of textual conflicts between agent pull requests occurred with disjoint authored file sets, and patches that passed alone failed when merged.',
     },
-    applyIntro: 'So how do we run agents side by side? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents to run at once, because no finding gives a number.',
-    apply: [
-        { text: 'Expect two agents on separate features in one repository to succeed less together than alone.', claimId: 'agentic_coding-63', headline: 'Expect two agents to succeed less together' },
-        { text: 'Expect merge conflicts when agents open concurrent pull requests to one repository, more often for cross-agent pairs than for same-agent pairs.', claimId: 'agentic_coding-64', headline: 'Expect merge conflicts, more often across agents' },
-        { text: 'Partition the scopes of parallel agents before they write, rather than detecting collisions afterward.', claimId: 'agentic_coding-65', headline: 'Partition the scopes before the agents write' },
-        { text: 'Keep a shared claim log for parallel agents, since one cut duplicated work from 78 to 0 percent.', claimId: 'agentic_coding-65', headline: 'Keep a shared claim log' },
-        { text: 'Split a repository task by code cohesion rather than by file before parallel agents start.', claimId: 'agentic_coding-116', headline: 'Split by code cohesion, not by file' },
-        { text: 'Merge the work of parallel agents one change at a time, and run the tests after each merge.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover what orchestration costs, or when a team of agents helps.',
         seeLessonId: 'what-orchestration-costs',
     },
+    // QUIZ-743. The guess comes before any page that shows 30, 40.2 or 0, so the idea no longer gives the 30
+    // percent. The bars draw the conflict finding, so they follow the findings as its recap.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whatOrchestrationCosts: Lesson = {

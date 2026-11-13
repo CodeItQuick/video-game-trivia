@@ -30,7 +30,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'what-an-approval-covers',
 
     // Multi-Agent Coordination
-    'parallel-agents-in-one-repository',
     'what-orchestration-costs',
 
     // Instructions & Examples
