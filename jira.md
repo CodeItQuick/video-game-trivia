@@ -28407,6 +28407,175 @@ the values to tokens, because nothing renders them.
 
 ---
 
+## E50 — Lesson Order By Build
+
+Filed on 2026-11-13. A comparison with Josh Comeau's *A Friendly Introduction
+to SVG* (`docs/notes/2026-11-13-comeau-lesson-ordering.md`) found that a lesson
+gives its answer before its question. `lessonSteps` in
+`frontend/src/features/lessons/lesson-steps.ts` builds one fixed order for all
+61 lessons: idea, show, gap guesser, why, evidence, myth, apply, ship it, close,
+sources. On `how-much-format-moves-a-model` that order has four defects:
+
+- Step 2 shows all five findings in a table before any finding is explained.
+- The gap guesser on step 3 asks for 76 and 40 after the table showed both.
+- Each finding appears three times: in the table, the why paragraphs and the
+  apply steps.
+- The idea step opens on a Markdown conversion, and the ship-it game asks the
+  same question eight steps later, with no link between the two.
+
+Comeau shows a demo before he names the idea, builds from the familiar to the
+new, puts each idea in its own section, keeps tangents in asides, and ends on
+what he did not cover. The target order for this lesson is:
+
+1. Hook: the ship-it scenario, with no answer yet.
+2. Predict: the gap guesser, with no number on screen.
+3. Your case: four formats on GPT-3.5-turbo (`prompting-154`).
+4. How small: a trailing space (`prompting-155`).
+5. How large: up to 76 points, against the guess (`prompting-13`).
+6. Is there a best format: the 2026 study and the myth (`prompting-36`,
+   `prompting-170`).
+7. Does a bigger model fix it (`prompting-14`).
+8. Recap: the table, with a badge on each row.
+9. Payoff: the ship-it options.
+10. Boss fight, what is not covered, and sources.
+
+The epic changes this one lesson only. Every new field is optional, so the
+other 60 lessons keep the current order and the domain build keeps passing.
+Each ticket ships a lesson that reads better than before it. Rolling the order
+out to other lessons is not in this epic. Reopen that question when this
+lesson is read end to end and the order holds.
+
+### QUIZ-725 · Let a lesson set its own step order
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the Comeau comparison on 2026-11-13. On
+`how-much-format-moves-a-model` the gap guesser asks for 76 and 40 one step
+after the table shows both, so the guess teaches nothing. `lessonSteps` has no
+way for one lesson to differ.
+
+Add an optional `order` to `Lesson` in `domain/src/lessons/lesson.ts`: a list
+of step keys. When a lesson has it, `lessonSteps` uses it. When a lesson does
+not, `lessonSteps` keeps the current order. `lesson-check.ts` rejects an
+`order` that names a step the lesson does not have, or that leaves out one it
+does. Give `how-much-format-moves-a-model` the order: idea, gap guesser, why,
+myth, show, evidence, apply, ship it, close, sources.
+
+**Acceptance Criteria:**
+- On `how-much-format-moves-a-model`, the gap guesser comes before any step
+  that shows 76 or 40
+- The myth step comes directly after the why step
+- Every other lesson has the same steps in the same order as before, which a
+  test over all 61 lessons asserts
+- The domain build fails on an `order` that names a missing step
+
+---
+
+### QUIZ-726 · Give each finding its own step with its own check
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the Comeau comparison on 2026-11-13. The five why
+paragraphs share one step, and the true-or-false check runs after all five.
+Comeau puts the demo next to the idea that it tests. The why paragraphs also
+run 76 points, trailing space, whole format, best format, bigger model, so the
+reader's own case comes third.
+**Depends on:** QUIZ-725
+
+Add an optional `findings` to `Lesson`: a list, each with a heading, a
+paragraph, a `claimId`, one true-or-false item and a badge label. Each finding
+renders as one step, with its paragraph, then its check, then its badge. A
+lesson has `findings` or `why`, `truthCheck` and `evidenceBadges`, not both.
+Rewrite the five why paragraphs of this lesson as five findings in the target
+order: your case, how small, how large, best format, bigger model. Put the
+myth on the best-format step.
+
+**Acceptance Criteria:**
+- The lesson shows five finding steps in the target order, each with one
+  true-or-false item and one evidence badge
+- Each paragraph opens on the reader's question, as Comeau's sections do, and
+  names the claim that it states
+- The myth shows on the same step as the best-format finding
+- The domain build applies the word and claim checks of `why` to each finding
+
+---
+
+### QUIZ-727 · Open the lesson on the ship-it scenario and close on its answer
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the Comeau comparison on 2026-11-13. The idea step asks
+whether a format change matters, and the ship-it game asks the same question
+on step 8. The reader does not connect the two, and the apply list between
+them restates the findings a third time.
+**Depends on:** QUIZ-726
+
+Let `ShipItGame.vue` render in two parts: the scenario alone on the first
+step, and the options on the payoff step, with a line that recalls the
+scenario. Delete the `apply` list and `applyIntro` from this lesson. The ship-it
+option "Run both formats on a fixed set of your own inputs" carries the one
+step that the apply list added.
+
+**Acceptance Criteria:**
+- Step 1 shows the ship-it scenario and no options
+- The payoff step shows the options and the scenario text again
+- The lesson has no apply step, and no finding appears in more than two steps
+  (its finding step and the recap)
+
+---
+
+### QUIZ-728 · Show the reader's guess on the finding that answers it
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the Comeau comparison on 2026-11-13. Comeau lets the
+reader act, then names what happened. The gap guesser reveals 76 on its own
+step, so the how-large finding three steps later does not know the guess.
+**Depends on:** QUIZ-726
+
+Keep the guess from each gap guesser round in the page state. On the finding
+step whose `claimId` matches the round, show the guess beside the figure, for
+example "You guessed 20. The study found up to 76." The gap guesser step no
+longer reveals the answer itself.
+
+**Acceptance Criteria:**
+- The how-large step shows the reader's guess and 76
+- The your-case step shows the reader's guess and 40
+- A reader who goes back and changes a guess sees the new guess
+- A reader who opens a finding step by its link without a guess sees the
+  figure alone
+
+---
+
+### QUIZ-729 · Move the table to a recap after the findings
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the Comeau comparison on 2026-11-13. The table on step 2
+states all five findings before the reader meets them. After the findings,
+the same table is a recap that the reader can now read.
+**Depends on:** QUIZ-726
+
+Put the `show` step after the last finding in this lesson's `order`, and give
+it the heading "What each format change did". Put the badge of each finding
+on its table row, and delete the separate evidence step.
+
+**Acceptance Criteria:**
+- The table step comes after the five findings and before the payoff
+- Each table row carries the badge of its claim
+- The lesson has no separate evidence step
+
+---
+
+### QUIZ-730 · Add an aside for a tangent on a finding step
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the Comeau comparison on 2026-11-13. Comeau parks
+tangents in boxes so that the main line does not stop. Two facts in this
+lesson are tangents: that 76 points is near the worst case and not typical,
+and that Markdown cost 22 to 37 percent more tokens.
+**Depends on:** QUIZ-726
+
+Add an optional `aside` to a finding: a heading and a short paragraph, shown
+in a box after the paragraph and before the check. Move the two tangents into
+asides on the how-large and best-format steps.
+
+**Acceptance Criteria:**
+- The how-large and best-format steps each show one aside
+- The finding paragraph reads whole without its aside
+- An aside passes the same word check as a finding paragraph
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -29118,3 +29287,9 @@ the values to tokens, because nothing renders them.
 | QUIZ-722 | Add color tokens for text, answers and evidence grades                                                                        | E49 Design System                            | P2 | Yes       |
 | QUIZ-723 | A citation test in the domain suite fails on some runs                                                                        | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-724 | Delete the unread `buttonColor` field from the quiz definitions                                                               | E49 Design System                            | P3 | No        |
+| QUIZ-725 | Let a lesson set its own step order                                                                                           | E50 Lesson Order By Build                    | P2 | No        |
+| QUIZ-726 | Give each finding its own step with its own check                                                                             | E50 Lesson Order By Build                    | P2 | No        |
+| QUIZ-727 | Open the lesson on the ship-it scenario and close on its answer                                                               | E50 Lesson Order By Build                    | P2 | No        |
+| QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | No        |
+| QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | No        |
+| QUIZ-730 | Add an aside for a tangent on a finding step                                                                                  | E50 Lesson Order By Build                    | P3 | No        |
