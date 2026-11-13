@@ -19,7 +19,7 @@ withDefaults(defineProps<Props>(), {
   description: '',
   date: '',
   category: '',
-  categoryColor: 'bg-gray-600 hover:bg-gray-500',
+  categoryColor: 'bg-text-secondary hover:bg-text-primary',
   readMoreUrl: '#',
   authorName: '',
   authorAvatar: '',
@@ -58,19 +58,19 @@ const handleAuthorClick = (event: Event) => {
 </script>
 
 <template>
-  <div :class="['max-w-2xl px-8 py-4 rounded-lg shadow-md', isDark ? 'bg-gray-800' : 'bg-white']">
+  <div class="max-w-2xl px-8 py-4 rounded-lg shadow-md bg-surface">
     <!-- Header with date and category -->
     <div v-if="showHeader && (date || category)" class="flex items-center justify-between">
       <span
         v-if="date"
-        :class="['text-sm font-light', isDark ? 'text-gray-400' : 'text-gray-600']"
+        class="text-sm font-light text-text-secondary"
       >
         {{ date }}
       </span>
       <a
         v-if="category"
         :class="[
-          'px-3 py-1 text-sm font-bold text-gray-100 transition-colors duration-300 transform rounded cursor-pointer',
+          'px-3 py-1 text-sm font-bold text-white transition-colors duration-300 transform rounded cursor-pointer',
           categoryColor
         ]"
         tabindex="0"
