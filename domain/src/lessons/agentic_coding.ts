@@ -342,22 +342,40 @@ export const whatDrivesAgentResult: Lesson = {
             ],
         },
     },
-    why: [
-        'Start with the broadest finding. A 2026 study looked at 9,374 trajectories from 19 agents, built on 8 frameworks and 14 models, all on the same 500 SWE-bench Verified tasks. Agents that share a model agree on far more tasks than agents that share a framework. The framework gap also shrinks with each model generation. That is the headline of this lesson, and the other claims fill in the detail.',
-        "Does that mean the agent's own behavior does not matter? Not quite. The same study found that agents that gather context before their first edit, and that invest in validation, succeed more often. These strategies belong to the agent rather than adapting to the task. The study was observational, with task difficulty controlled.",
-        'The other two findings are about the scaffold itself. In 2024, a fixed three-phase pipeline that localized, repaired and validated, with no model-chosen actions, matched or beat contemporary open-source agents on SWE-bench Lite at lower cost. In 2026, a full factorial study tested 32 subsets of five components: planning, tools, memory, self-reflection and retrieval. With all of them on, a single-tool agent beat the scaffold by 32 percent on HotpotQA, on Llama-3.1-8B and 70B. The best subset changed with the task and the scale, so the study does not hand us one winning recipe.',
-    ],
-    truthCheck: [
-        { statement: 'Agents that share a framework agree on more tasks than agents that share a model.', verdict: 'False' },
-        { statement: 'Agents that gather context before their first edit and invest in validation succeed more often.', verdict: 'True' },
-        { statement: 'A fixed pipeline matched or beat open-source agents, and a full scaffold beat a chosen subset.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-06', label: 'Shared model against shared framework' },
-        { claimId: 'agentic_coding-07', label: 'Context first, then validation' },
-        { claimId: 'agentic_coding-05', label: 'Fixed pipeline against open-source agents' },
-        { claimId: 'agentic_coding-74', label: 'Full scaffold against a chosen subset' },
+    // QUIZ-738. One page for each finding, from the reader's own framework choice to the limits of a full scaffold.
+    // The lesson has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'The model or the framework',
+            text: 'Which matters more, the model or the framework? A 2026 study looked at 9,374 trajectories from 19 agents, built on 8 frameworks and 14 models, all on the same 500 SWE-bench Verified tasks. Agents that share a model agree on far more tasks than agents that share a framework. The framework gap also shrinks with each model generation.',
+            claimId: 'agentic_coding-06',
+            check: { statement: 'Agents that share a framework agree on more tasks than agents that share a model.', verdict: 'False' },
+            badge: 'Shared model against shared framework',
+        },
+        {
+            heading: 'What the agent does first',
+            text: "Does that mean the agent's own behavior does not matter? Not quite. The same study found that agents that gather context before their first edit, and that invest in validation, succeed more often. These strategies belong to the agent rather than adapting to the task. The study was observational, with task difficulty controlled.",
+            claimId: 'agentic_coding-07',
+            check: { statement: 'Agents that gather context before their first edit and invest in validation succeed more often.', verdict: 'True' },
+            badge: 'Context first, then validation',
+        },
+        {
+            heading: 'A pipeline with no choices',
+            text: 'Does the model have to choose its own actions at all? In 2024, a fixed three-phase pipeline that localized, repaired and validated, with no model-chosen actions, matched or beat contemporary open-source agents on SWE-bench Lite at lower cost. That pipeline ran on GPT-4o.',
+            claimId: 'agentic_coding-05',
+            check: { statement: 'A fixed pipeline with no model-chosen actions matched or beat open-source agents.', verdict: 'True' },
+            badge: 'Fixed pipeline against open-source agents',
+        },
+        {
+            heading: 'Every component at once',
+            text: 'So does a scaffold get better with every component turned on? In 2026, a full factorial study tested 32 subsets of five components: planning, tools, memory, self-reflection and retrieval. With all of them on, a single-tool agent beat the scaffold by 32 percent on HotpotQA, on Llama-3.1-8B and 70B. The best subset changed with the task and the scale, so the study does not hand us one winning recipe.',
+            claimId: 'agentic_coding-74',
+            check: { statement: 'A scaffold with every component on beat a chosen subset of its components.', verdict: 'False' },
+            badge: 'Full scaffold against a chosen subset',
+            withMyth: true,
+        },
     ],
     myth: {
         claimId: 'agentic_coding-75',
@@ -367,22 +385,24 @@ export const whatDrivesAgentResult: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent solves too few of your tasks, and the team wants a change this sprint. What do you ship?',
+        // QUIZ-738. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'A new agent framework, with the same model.', claimId: 'agentic_coding-06',
-                feedback: 'Agents that share a model agree on far more tasks than agents that share a framework.',
+                feedback: 'The finding "The model or the framework" rules this out.',
             },
             {
                 text: 'Every scaffold component at once: planning, memory, self-reflection and retrieval.', claimId: 'agentic_coding-74',
-                feedback: 'With every component on, a single-tool agent beat the scaffold by 32 percent on HotpotQA, on Llama-3.1-8B and 70B.',
+                feedback: 'The finding "Every component at once" rules this out.',
             },
             {
                 text: 'An agent that edits at once and skips validation, to save time.', claimId: 'agentic_coding-07',
-                feedback: 'Agents that gather context before their first edit and invest in validation succeed more often.',
+                feedback: 'The finding "What the agent does first" rules this out.',
             },
             {
                 text: 'Nothing simpler than a free agent, because a fixed pipeline cannot keep up.', claimId: 'agentic_coding-05',
-                feedback: 'A fixed localize, repair and validate pipeline matched or beat contemporary open-source agents at lower cost in 2024.',
+                feedback: 'The finding "A pipeline with no choices" rules this out.',
             },
             {
                 text: 'A small set of your own tasks, rerun on each change of model or framework.',
@@ -390,17 +410,11 @@ export const whatDrivesAgentResult: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we change? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new framework, which may come as a relief to whoever built the last comparison spreadsheet.',
-    apply: [
-        { text: 'Compare two models in the same framework before you compare two frameworks with the same model.', claimId: 'agentic_coding-06', headline: 'Compare models before you compare frameworks' },
-        { text: 'Prefer an agent that gathers context before its first edit and invests in validation.', claimId: 'agentic_coding-07', headline: 'Prefer agents that gather context and validate' },
-        { text: 'Try a fixed pipeline that localizes, repairs and validates as a baseline for an agent.', claimId: 'agentic_coding-05', headline: 'Try a fixed pipeline as a baseline' },
-        { text: 'Measure a chosen subset of scaffold components before you turn every component on.', claimId: 'agentic_coding-74', headline: 'Measure a subset before you turn everything on' },
-        { text: 'Keep a small set of your own tasks, and rerun it when you change the model or the framework.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover which model to choose, or which subset of components suits a given task.',
     },
+    // QUIZ-738. No guess game, so the findings follow the idea. The lineup recaps the four findings in their order.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whyAgentsFail: Lesson = {

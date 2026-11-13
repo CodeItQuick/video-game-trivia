@@ -5,7 +5,6 @@
  */
 export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     // Agent Loops & Tools
-    'what-drives-agent-result',
     'why-agents-fail',
     'tool-selection',
     'tool-returns-and-server-claims',
