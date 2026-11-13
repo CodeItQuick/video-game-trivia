@@ -80,8 +80,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         evaluationGroup(judgeBias, [
         ]),
         evaluationGroup(judgeValidation, [
+            'can-a-judge-grade-correctness',
+            'when-judges-agree-with-each-other',
         ]),
         evaluationGroup(repeatability, [
+            'same-input-different-result',
         ]),
         evaluationGroup(contamination, [
         ]),
