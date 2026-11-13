@@ -28366,6 +28366,24 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 
 ---
 
+### QUIZ-724 · Delete the unread `buttonColor` field from the quiz definitions
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the QUIZ-720 palette sweep on 2026-11-13. After the sweep,
+`check:tokens` still counts 87 palette classes, and all 87 are in
+`buttonColor` in the 29 `*-quiz.definition.ts` files, for example
+`'bg-green-600 hover:bg-green-700 focus:bg-green-700'`. `QuizDefinition`
+declares the field in `quiz-registry.ts`, but no `.vue` or `.ts` file reads
+it. The ratchet cannot reach 0 palette classes while the field exists.
+
+Delete the field from `QuizDefinition` and from each definition. Do not map
+the values to tokens, because nothing renders them.
+
+**Acceptance Criteria:**
+- No file in `frontend/src` names `buttonColor`
+- `check:tokens` reports 0 palette classes, and the baseline is lowered
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -29076,3 +29094,4 @@ QUIZ-697, QUIZ-698 and QUIZ-700 apply them.
 | QUIZ-721 | Stop new hard-coded design values with a ratchet check                                                                        | E49 Design System                            | P2 | Yes        |
 | QUIZ-722 | Add color tokens for text, answers and evidence grades                                                                        | E49 Design System                            | P2 | Yes       |
 | QUIZ-723 | A citation test in the domain suite fails on some runs                                                                        | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-724 | Delete the unread `buttonColor` field from the quiz definitions                                                               | E49 Design System                            | P3 | No        |
