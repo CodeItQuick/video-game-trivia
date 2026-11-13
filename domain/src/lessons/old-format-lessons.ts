@@ -42,12 +42,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'parallel-agents-in-one-repository',
     'what-orchestration-costs',
 
-    // Prompt Format & Wording
-    'same-request-different-words',
-    'what-sensitivity-does-to-a-score',
-    'making-a-prompt-less-fragile',
-    'wording-and-structure-that-help',
-
     // Instructions & Examples
     'choosing-few-shot-examples',
     'what-examples-teach',

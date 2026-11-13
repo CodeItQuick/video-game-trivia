@@ -274,10 +274,16 @@ Two cases have no worked example yet. Decided on 2026-11-13, before any run:
   one choice. If not, the idea page ends on the reader's question, and the
   lesson has no hook page.
 - A lesson with no `gapGuesser` and no `game` (17 of 61) has no predict page.
-  Do not add a guesser for a claim that gives no number.
+  Do not add a guesser in the conversion, even for a claim that gives a number:
+  a new game is new content, not a reorder. The hook is then the only question
+  before the findings. QUIZ-731 ran this on two lessons (log entry 333).
 
 Log the first run of each case in the decision log, and change these rules if
 the run contradicts them.
+
+A `why` paragraph with no claim, such as a paragraph on what the findings
+share, has no finding. Put it in the `aside` of the finding that it follows
+(log entry 335).
 
 Set `order` on the lesson: `['idea', 'gapGuesser', 'findings', 'show',
 'shipIt', 'close', 'sources']`, with `game` after `idea` and `detective` after
