@@ -67,7 +67,11 @@ exports.lessonGroups = {
     llm_evaluation: [
         evaluationGroup(judgeBias, []),
         evaluationGroup(judgeValidation, []),
-        evaluationGroup(repeatability, []),
+        evaluationGroup(repeatability, [
+            'what-a-pass-rate-counts',
+            'how-to-rank-close-models',
+            'the-model-changes-under-its-name',
+        ]),
         evaluationGroup(contamination, []),
         evaluationGroup(benchmarkValidity, []),
         evaluationGroup(buildingEvalSets, []),
