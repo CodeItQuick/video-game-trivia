@@ -2483,26 +2483,17 @@ exports.whatExpertPersonaDoes = {
     idea: 'You open a prompt with "You are a senior security engineer" and wait for a sharper answer. Does that line make the model more capable, or does it change something else about the answer? This lesson looks at what an expert persona did in five findings. The research measured four model families and GPT-4 in 2024, nine state-of-the-art models in 2025, GPT-5.3 in 2026, and several models in other 2026 studies.',
     show: {
         illustrative: false,
-        alt: 'Across nine 2025 state-of-the-art models and a 2026 study, an expert persona usually gave a positive or a non-significant change in task performance, not a reliable gain. In two 2026 studies, persona prompting increased expertise depth and reduced clarity. Across four model families in 2024, a persona in the system prompt did not improve accuracy on factual questions. In 2026 work that includes GPT-5.3, an aligned expert role added detail without changing factual accuracy. On GPT-4 in 2024, a single expert persona helped more on open-ended questions than on closed knowledge questions.',
+        alt: 'Across nine 2025 state-of-the-art models and a 2026 study, an expert persona usually gave a positive or a non-significant change in task performance, not a reliable gain. Across four model families in 2024, a persona in the system prompt did not improve accuracy on factual questions. In two 2026 studies, persona prompting increased expertise depth and reduced clarity. In 2026 work that includes GPT-5.3, an aligned expert role added detail without changing factual accuracy.',
         graphic: {
             kind: 'lineup',
             prompt: 'Sort each finding. Did the persona raise the measure, lower it, or give no reliable gain?',
             bins: ['Raised', 'Lowered', 'No reliable gain'],
+            // QUIZ-734. The recap after the findings, with its cards in the finding order.
             cards: [
                 {
                     label: 'Task performance, with an expert persona',
                     bin: 2,
                     result: 'Usually a positive or a non-significant change, not a reliable gain. Nine 2025 models, and a 2026 study of 38 roles.',
-                },
-                {
-                    label: 'Detail in the answer, with an aligned expert role',
-                    bin: 0,
-                    result: 'More detail, and no change in factual accuracy. GPT-5.3, 2026, and the 2026 study of 38 roles.',
-                },
-                {
-                    label: 'Clarity of the answer, with a persona',
-                    bin: 1,
-                    result: 'Clarity fell while expertise depth rose. Two 2026 studies.',
                 },
                 {
                     label: 'Accuracy on factual questions, with a persona in the system prompt',
@@ -2514,39 +2505,60 @@ exports.whatExpertPersonaDoes = {
                     bin: 0,
                     result: 'Depth rose, with gains that depend on model capacity, domain and prompt language. Two 2026 studies.',
                 },
+                {
+                    label: 'Clarity of the answer, with a persona',
+                    bin: 1,
+                    result: 'Clarity fell while expertise depth rose. Two 2026 studies.',
+                },
+                {
+                    label: 'Detail in the answer, with an aligned expert role',
+                    bin: 0,
+                    result: 'More detail, and no change in factual accuracy. GPT-5.3, 2026, and the 2026 study of 38 roles.',
+                },
             ],
         },
     },
-    why: [
-        'Start with the broad question: does a persona make a model better at the task? The finding on that question draws on nine 2025 state-of-the-art models across 27 tasks, plus a 2026 study of 1,140 questions and 38 roles. That 2026 study found only small aggregate differences between conditions. The finding is that assigning an expert persona usually produces a positive or a non-significant change in task performance, not a reliable gain.',
-        'What about factual questions? In 2024, a study put 162 roles in the system prompt across four model families and 2,410 factual questions. Adding a persona to the system prompt did not improve accuracy, and which persona helped on a given question was close to random. Picking the best persona automatically did no better than picking at random.',
-        'So if a persona does not reliably add capability, what does it change? The finding on that question rests on two 2026 studies, one with 1,140 open-ended questions and one on MMLU and MMLU-Redux across several models and languages. It finds that persona prompting reshapes the response more than it improves capability. It increases expertise depth while it reduces clarity, and its gains depend on model capacity, domain and prompt language. Personas did best on advisory questions in medicine and psychology.',
-        'The next finding looks at detail. It rests on a 2026 repeated-measures experiment on GPT-5.3 with 60 questions in computer science and nutrition, plus the 2026 study of 38 roles. Its finding is that an aligned expert role increases how much detail an answer gives without changing its factual accuracy. So on this finding, a more detailed answer is not a more accurate one.',
-        'Where did a persona help more? In 2024, a study gave GPT-4 more than 4,000 questions and graded each one by how open the task was. A single expert persona helped more on open-ended questions than on closed knowledge questions. That result covers GPT-4 in 2024 only.',
-    ],
-    truthCheck: [
-        { statement: 'An expert persona reliably improves task performance.', verdict: 'False' },
-        { statement: 'Which persona helps on a factual question is close to random.', verdict: 'True' },
-        {
-            statement: 'A persona deepens the expertise of an answer and also makes it clearer.',
-            verdict: 'Partly',
-        },
-        {
-            statement: 'An aligned expert role adds detail without changing factual accuracy.',
-            verdict: 'True',
-        },
-        {
-            statement: 'A single expert persona helped GPT-4 more on closed knowledge questions.',
-            verdict: 'False',
-        },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-39', label: 'Expert personas and task performance' },
-        { claimId: 'prompting-85', label: 'Personas on 2,410 factual questions' },
-        { claimId: 'prompting-41', label: 'Personas reshape the response' },
-        { claimId: 'prompting-87', label: 'Aligned expert roles and detail' },
-        { claimId: 'prompting-131', label: 'Open-ended against closed questions, GPT-4' },
+    // QUIZ-734. One page for each finding, from the reader's own persona line to where a persona helped more.
+    // The lesson has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Does a persona make the model better?',
+            text: 'Start with the broad question: does a persona make a model better at the task? The finding on that question draws on nine 2025 state-of-the-art models across 27 tasks, plus a 2026 study of 1,140 questions and 38 roles. That 2026 study found only small aggregate differences between conditions. The finding is that assigning an expert persona usually produces a positive or a non-significant change in task performance, not a reliable gain.',
+            claimId: 'prompting-39',
+            check: { statement: 'An expert persona reliably improves task performance.', verdict: 'False' },
+            badge: 'Expert personas and task performance',
+            withMyth: true,
+        },
+        {
+            heading: 'Factual questions',
+            text: 'What about factual questions? In 2024, a study put 162 roles in the system prompt across four model families and 2,410 factual questions. Adding a persona to the system prompt did not improve accuracy, and which persona helped on a given question was close to random. Picking the best persona automatically did no better than picking at random.',
+            claimId: 'prompting-85',
+            check: { statement: 'Which persona helps on a factual question is close to random.', verdict: 'True' },
+            badge: 'Personas on 2,410 factual questions',
+        },
+        {
+            heading: 'What a persona changes',
+            text: 'So if a persona does not reliably add capability, what does it change? The finding on that question rests on two 2026 studies, one with 1,140 open-ended questions and one on MMLU and MMLU-Redux across several models and languages. It finds that persona prompting reshapes the response more than it improves capability. It increases expertise depth while it reduces clarity, and its gains depend on model capacity, domain and prompt language. Personas did best on advisory questions in medicine and psychology.',
+            claimId: 'prompting-41',
+            check: { statement: 'A persona deepens the expertise of an answer and also makes it clearer.', verdict: 'Partly' },
+            badge: 'Personas reshape the response',
+        },
+        {
+            heading: 'More detail, not more accuracy',
+            text: 'Does an expert role add detail? The next finding rests on a 2026 repeated-measures experiment on GPT-5.3 with 60 questions in computer science and nutrition, plus the 2026 study of 38 roles. Its finding is that an aligned expert role increases how much detail an answer gives without changing its factual accuracy. So on this finding, a more detailed answer is not a more accurate one.',
+            claimId: 'prompting-87',
+            check: { statement: 'An aligned expert role adds detail without changing factual accuracy.', verdict: 'True' },
+            badge: 'Aligned expert roles and detail',
+        },
+        {
+            heading: 'Where a persona helped more',
+            text: 'Where did a persona help more? In 2024, a study gave GPT-4 more than 4,000 questions and graded each one by how open the task was. A single expert persona helped more on open-ended questions than on closed knowledge questions. That result covers GPT-4 in 2024 only.',
+            claimId: 'prompting-131',
+            check: { statement: 'A single expert persona helped GPT-4 more on closed knowledge questions.', verdict: 'False' },
+            badge: 'Open-ended against closed questions, GPT-4',
+        },
     ],
     myth: {
         claimId: 'prompting-42',
@@ -2556,21 +2568,23 @@ exports.whatExpertPersonaDoes = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your factual question bot opens with an expert persona line. A teammate says the line makes its answers more accurate. What do you do?',
+        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Keep the line. It gives a reliable gain.',
                 claimId: 'prompting-39',
-                feedback: 'An expert persona usually gave a positive or a non-significant change in task performance, not a reliable gain.',
+                feedback: 'The finding "Does a persona make the model better?" rules this out.',
             },
             {
                 text: 'Let a tool pick the best persona for each question.',
                 claimId: 'prompting-85',
-                feedback: 'Picking the best persona automatically did no better than picking at random.',
+                feedback: 'The finding "Factual questions" rules this out.',
             },
             {
                 text: 'Keep it, because a more detailed answer is a more accurate one.',
                 claimId: 'prompting-87',
-                feedback: 'An aligned expert role added detail without changing factual accuracy.',
+                feedback: 'The finding "More detail, not more accuracy" rules this out.',
             },
             {
                 text: 'Check the answers for accuracy, with and without the line, not only for how expert they sound.',
@@ -2578,36 +2592,9 @@ exports.whatExpertPersonaDoes = {
             },
         ],
     },
-    applyIntro: 'So what do you do with the persona line in your prompt? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect an expert persona to give a positive or a non-significant change in task performance, not a reliable gain, as in work on nine 2025 state-of-the-art models and a 2026 study of 38 roles.',
-            claimId: 'prompting-39',
-            headline: 'Do not expect a reliable gain from a persona',
-        },
-        {
-            text: 'Expect a persona in the system prompt not to improve accuracy on factual questions, and expect which persona helps on a question to be close to random, as across four model families in 2024.',
-            claimId: 'prompting-85',
-            headline: 'Do not expect factual accuracy to rise',
-        },
-        {
-            text: 'Expect a persona to increase expertise depth and reduce clarity, with gains that depend on model capacity, domain and prompt language, as in two 2026 studies.',
-            claimId: 'prompting-41',
-            headline: 'Expect more depth and less clarity',
-        },
-        {
-            text: 'Expect an aligned expert role to add detail to an answer without changing its factual accuracy, as in a 2026 experiment on GPT-5.3 and a 2026 study of 38 roles.',
-            claimId: 'prompting-87',
-            headline: 'Expect more detail, not more accuracy',
-        },
-        {
-            text: 'Expect a single expert persona to help more on open-ended questions than on closed knowledge questions, as on GPT-4 in 2024.',
-            claimId: 'prompting-131',
-            headline: 'Expect more help on open-ended questions',
-        },
-        { text: 'Check the answers from a persona prompt for accuracy, not only for how expert they sound.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover when a persona hurts.', seeLessonId: 'when-a-persona-hurts' },
+    // QUIZ-734. No guess game, so the findings follow the idea. The lineup recaps four of the five findings.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.whenPersonaHurts = {
     id: 'when-a-persona-hurts',
@@ -2644,57 +2631,64 @@ exports.whenPersonaHurts = {
             highlight: 'disc',
         },
     },
-    why: [
-        'Start with the details you add to make a persona feel real. On nine 2025 models, irrelevant details in a persona, such as a name or a hobby, can drop task performance by almost 30 percentage points. Mitigation strategies worked only for the largest, most capable models. That result covers irrelevant details, not the expert role itself.',
-        'Does the kind of task matter? A 2026 study on instruction-tuned and reasoning models varied the task type, the length of the prompt and the placement of the persona. Expert personas improved alignment on generative tasks while they damaged accuracy on discriminative ones. The finding names no model, so this lesson gives the year of the study.',
-        'Role-play is the next case. One 2024 study, published in two versions, tested role-play personas on twelve reasoning datasets with three backbone models. Role-play personas can degrade zero-shot reasoning: they lowered accuracy on 7 of 12 datasets for Llama 3 and on 4 of 12 even for GPT-4. In that study, personas generated for each question were more stable than handcrafted ones.',
-        'Now the finding that points the other way. In 2023, on ChatGPT across twelve reasoning benchmarks, a designed role-play prompt raised zero-shot accuracy, from 53.5 to 63.8 percent on AQuA. The finding says that the prompt acted as a trigger for step-by-step reasoning. Its boundary adds that a 2024 replication found no significant effect for expert prompting on later models, so the generation is the boundary.',
-        'So does role-play help reasoning or hurt it? The 2023 work found a gain for ChatGPT with a designed role-play prompt. The 2024 work found losses on 7 of 12 datasets for Llama 3 and 4 of 12 for GPT-4 with role-play personas. The findings give different models, years and prompts, and this lesson picks neither. Each result keeps its own model and year.',
-    ],
-    truthCheck: [
-        {
-            statement: 'Irrelevant persona details, such as a hobby, can cost almost 30 points.',
-            verdict: 'True',
-        },
-        {
-            statement: 'An expert persona helps on generative and discriminative tasks alike.',
-            verdict: 'False',
-        },
-        {
-            statement: 'Role-play personas lowered GPT-4\'s accuracy on most of 12 reasoning datasets.',
-            verdict: 'False',
-        },
-        {
-            statement: 'A designed role-play prompt raised ChatGPT\'s accuracy on AQuA in 2023.',
-            verdict: 'True',
-        },
-        { statement: 'Role-play prompts help zero-shot reasoning.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-40', label: 'Irrelevant persona details' },
-        { claimId: 'prompting-89', label: 'Generative against discriminative tasks' },
-        { claimId: 'prompting-86', label: 'Role-play personas and zero-shot reasoning' },
-        { claimId: 'prompting-90', label: 'A designed role-play prompt on ChatGPT' },
+    // QUIZ-734. One page for each finding, from the reader's own persona details to the finding that points the
+    // other way.
+    findings: [
+        {
+            heading: 'Persona details that cost',
+            text: 'What about the details you add to make a persona feel real? On nine 2025 models, irrelevant details in a persona, such as a name or a hobby, can drop task performance by almost 30 percentage points. Mitigation strategies worked only for the largest, most capable models. That result covers irrelevant details, not the expert role itself.',
+            claimId: 'prompting-40',
+            check: { statement: 'Irrelevant persona details, such as a hobby, can cost almost 30 points.', verdict: 'True' },
+            badge: 'Irrelevant persona details',
+        },
+        {
+            heading: 'Generative against discriminative tasks',
+            text: 'Does the kind of task matter? A 2026 study on instruction-tuned and reasoning models varied the task type, the length of the prompt and the placement of the persona. Expert personas improved alignment on generative tasks while they damaged accuracy on discriminative ones. The finding names no model, so this lesson gives the year of the study.',
+            claimId: 'prompting-89',
+            check: { statement: 'An expert persona helps on generative and discriminative tasks alike.', verdict: 'False' },
+            badge: 'Generative against discriminative tasks',
+        },
+        {
+            heading: 'Role-play and zero-shot reasoning',
+            text: 'What about role-play? One 2024 study, published in two versions, tested role-play personas on twelve reasoning datasets with three backbone models. Role-play personas can degrade zero-shot reasoning: they lowered accuracy on 7 of 12 datasets for Llama 3 and on 4 of 12 even for GPT-4. In that study, personas generated for each question were more stable than handcrafted ones.',
+            claimId: 'prompting-86',
+            check: { statement: 'Role-play personas lowered GPT-4\'s accuracy on most of 12 reasoning datasets.', verdict: 'False' },
+            badge: 'Role-play personas and zero-shot reasoning',
+        },
+        {
+            heading: 'A role-play prompt that helped',
+            text: 'Can a role-play prompt ever help? The next finding points the other way. In 2023, on ChatGPT across twelve reasoning benchmarks, a designed role-play prompt raised zero-shot accuracy, from 53.5 to 63.8 percent on AQuA. The finding says that the prompt acted as a trigger for step-by-step reasoning. Its boundary adds that a 2024 replication found no significant effect for expert prompting on later models, so the generation is the boundary.',
+            claimId: 'prompting-90',
+            aside: {
+                heading: 'Help or hurt?',
+                text: 'So does role-play help reasoning or hurt it? The 2023 work found a gain for ChatGPT with a designed role-play prompt. The 2024 work found losses on 7 of 12 datasets for Llama 3 and 4 of 12 for GPT-4 with role-play personas. The findings give different models, years and prompts, and this lesson picks neither. Each result keeps its own model and year.',
+            },
+            check: { statement: 'A designed role-play prompt raised ChatGPT\'s accuracy on AQuA in 2023.', verdict: 'True' },
+            badge: 'A designed role-play prompt on ChatGPT',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your bot that sorts support tickets by urgency has a persona: Sam, a cheerful hiker who loves jazz. What do you do?',
+        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Keep Sam. Persona details cost nothing.',
                 claimId: 'prompting-40',
-                feedback: 'Irrelevant details in a persona, such as a name or a hobby, can drop task performance by almost 30 percentage points.',
+                feedback: 'The finding "Persona details that cost" rules this out.',
             },
             {
                 text: 'Swap Sam for an expert persona, which helps on every task.',
                 claimId: 'prompting-89',
-                feedback: 'Expert personas improved alignment on generative tasks and damaged accuracy on discriminative ones.',
+                feedback: 'The finding "Generative against discriminative tasks" rules this out.',
             },
             {
                 text: 'Add a role-play frame, since role-play helps reasoning.',
                 claimId: 'prompting-86',
-                feedback: 'Role-play personas lowered accuracy on 7 of 12 datasets for Llama 3 and on 4 of 12 for GPT-4 in 2024.',
+                feedback: 'The finding "Role-play and zero-shot reasoning" rules this out.',
             },
             {
                 text: 'Test the prompt with and without the persona on your own tickets before you keep it.',
@@ -2737,44 +2731,13 @@ exports.whenPersonaHurts = {
             },
         ],
     },
-    applyIntro: 'So how do you keep a persona from costing you? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect that irrelevant details in a persona, such as a name or a hobby, can drop task performance by almost 30 percentage points, as on nine 2025 models.',
-            claimId: 'prompting-40',
-            headline: 'Irrelevant details can cost almost 30 points',
-        },
-        {
-            text: 'Expect mitigation strategies for those details to work only for the largest, most capable models, as in that 2025 work.',
-            claimId: 'prompting-40',
-            headline: 'Expect mitigations to work only on the largest models',
-        },
-        {
-            text: 'Expect an expert persona to improve alignment on a generative task and to damage accuracy on a discriminative one, as in a 2026 study on instruction-tuned and reasoning models.',
-            claimId: 'prompting-89',
-            headline: 'Expect a persona to hurt discriminative tasks',
-        },
-        {
-            text: 'Expect that role-play personas can degrade zero-shot reasoning, as they lowered accuracy on 7 of 12 datasets for Llama 3 and on 4 of 12 for GPT-4 in a 2024 study.',
-            claimId: 'prompting-86',
-            headline: 'Expect that role-play can degrade zero-shot reasoning',
-        },
-        {
-            text: 'If you use a role-play persona, generate one for each question, since personas generated for each question were more stable than handcrafted ones in that 2024 study.',
-            claimId: 'prompting-86',
-            headline: 'Generate a role-play persona for each question',
-        },
-        {
-            text: 'Before you reuse a designed role-play prompt, note that it raised ChatGPT\'s zero-shot accuracy from 53.5 to 63.8 percent on AQuA in 2023, and that a 2024 replication found no significant effect for expert prompting on later models.',
-            claimId: 'prompting-90',
-            headline: 'Note the model generation before you reuse role-play',
-        },
-        { text: 'Test a prompt with and without its persona on your own task before you keep the persona.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how the wording of a persona changes the way a model portrays people.',
         seeLessonId: 'persona-wording-and-simulated-people',
     },
+    // QUIZ-734. The guess comes before any page that shows 30, 7 or 4, each finding has its own page, and the
+    // ship-it page answers the scenario that the idea page poses. The flow recaps the second finding.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.personaWordingSimulatedPeople = {
     id: 'persona-wording-and-simulated-people',
@@ -2801,58 +2764,64 @@ exports.personaWordingSimulatedPeople = {
                 ['A persona to simulate a group of annotators', 'Persona variables explain less than 10 percent of the variance in human annotations, and the gains are modest', 'A 70B model on subjective NLP datasets, 2024'],
                 ['Interview-style framing and name-based priming', 'Reduced stereotyping, and a 7B model beat a 70B one', 'Five open models, 15 intersectional demographic groups, 2025'],
             ],
+            // QUIZ-734. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-88', 'prompting-91', 'prompting-92'],
         },
     },
-    why: [
-        'A persona here means a description of a person, such as an age, a job, a background or a name. The last two lessons looked mostly at expert and role-play personas. This lesson looks at personas that ask the model for a point of view, and at the words that set one up.',
-        'Start with how much a persona moves a model at all. A 2024 study gave seven models 162 personas across objective and subjective datasets. As a control, it used 30 rewordings of the same neutral instruction, "a helpful assistant". Personas changed model behavior more than those paraphrases did. The finding notes that the control setting is what makes this a persona effect and not plain prompt sensitivity.',
-        'Can a persona stand in for a group of people? A 2024 study used a 70B model on subjective NLP datasets. Persona variables explain less than 10 percent of the variance in human annotations, so prompting a model with a persona to simulate a group gives only modest gains. The gains were largest where annotators disagreed a little.',
-        'Does the wording of the persona prompt matter? A 2025 study tested five open models across 15 intersectional demographic groups. How a persona prompt was worded changed how a model portrayed a group. Interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one.',
-        'The three findings fit together only loosely. The first asks how much a persona changes a model, the second asks how well a persona simulates a group, and the third asks how the wording changes the way a model portrays one. So each finding here keeps its own models and year, and this lesson does not join them into one rule.',
-    ],
-    truthCheck: [
-        {
-            statement: 'In this lesson, a persona describes a person rather than an expert role.',
-            verdict: 'True',
-        },
-        {
-            statement: 'A persona moves a model no more than a reworded neutral instruction does.',
-            verdict: 'False',
-        },
-        {
-            statement: 'A persona prompt lets a model simulate a group of annotators closely.',
-            verdict: 'False',
-        },
-        {
-            statement: 'Interview-style framing reduced stereotyping in how models portrayed a group.',
-            verdict: 'True',
-        },
-        { statement: 'The three findings combine into one rule for persona prompts.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-88', label: 'Personas against neutral rewordings' },
-        { claimId: 'prompting-91', label: 'Simulating a group of annotators' },
-        { claimId: 'prompting-92', label: 'Persona wording and stereotyping' },
+    // QUIZ-734. One page for each finding, from how much a persona moves a model to how its wording portrays a group.
+    findings: [
+        {
+            heading: 'A persona against a reworded instruction',
+            text: 'How much does a persona move a model at all? A 2024 study gave seven models 162 personas across objective and subjective datasets. As a control, it used 30 rewordings of the same neutral instruction, "a helpful assistant". Personas changed model behavior more than those paraphrases did. The finding notes that the control setting is what makes this a persona effect and not plain prompt sensitivity.',
+            claimId: 'prompting-88',
+            aside: {
+                heading: 'What a persona means here',
+                text: 'A persona here means a description of a person, such as an age, a job, a background or a name. The last two lessons looked mostly at expert and role-play personas. This lesson looks at personas that ask the model for a point of view, and at the words that set one up.',
+            },
+            check: { statement: 'A persona moves a model no more than a reworded neutral instruction does.', verdict: 'False' },
+            badge: 'Personas against neutral rewordings',
+        },
+        {
+            heading: 'Simulating a group',
+            text: 'Can a persona stand in for a group of people? A 2024 study used a 70B model on subjective NLP datasets. Persona variables explain less than 10 percent of the variance in human annotations, so prompting a model with a persona to simulate a group gives only modest gains. The gains were largest where annotators disagreed a little.',
+            claimId: 'prompting-91',
+            check: { statement: 'A persona prompt lets a model simulate a group of annotators closely.', verdict: 'False' },
+            badge: 'Simulating a group of annotators',
+        },
+        {
+            heading: 'How the wording portrays a group',
+            text: 'Does the wording of the persona prompt matter? A 2025 study tested five open models across 15 intersectional demographic groups. How a persona prompt was worded changed how a model portrayed a group. Interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one.',
+            claimId: 'prompting-92',
+            aside: {
+                heading: 'Three separate questions',
+                text: 'The three findings fit together only loosely. The first asks how much a persona changes a model, the second asks how well a persona simulates a group, and the third asks how the wording changes the way a model portrays one. So each finding here keeps its own models and year, and this lesson does not join them into one rule.',
+            },
+            check: { statement: 'Interview-style framing reduced stereotyping in how models portrayed a group.', verdict: 'True' },
+            badge: 'Persona wording and stereotyping',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team wants to replace a survey of nurses with a model prompted to answer as a nurse in her fifties. What do you do?',
+        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Replace the survey. A persona simulates the group well.',
                 claimId: 'prompting-91',
-                feedback: 'Persona variables explained less than 10 percent of the variance in human annotations, so the gains were modest.',
+                feedback: 'The finding "Simulating a group" rules this out.',
             },
             {
                 text: 'Use the largest model you have, since it portrays a group best.',
                 claimId: 'prompting-92',
-                feedback: 'A 7B model beat a 70B one in how it portrayed groups.',
+                feedback: 'The finding "How the wording portrays a group" rules this out.',
             },
             {
                 text: 'Treat the persona as a small change that barely moves the model.',
                 claimId: 'prompting-88',
-                feedback: 'Personas changed model behavior more than 30 rewordings of a neutral instruction did.',
+                feedback: 'The finding "A persona against a reworded instruction" rules this out.',
             },
             {
                 text: 'Compare the answers of the simulated nurses with answers from real nurses before you rely on them.',
@@ -2895,36 +2864,10 @@ exports.personaWordingSimulatedPeople = {
             },
         ],
     },
-    applyIntro: 'So what do you do when a prompt asks a model to be someone? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect a persona to change model behavior more than a reworded neutral instruction does, as across seven models in 2024.',
-            claimId: 'prompting-88',
-            headline: 'Expect a persona to move the model',
-        },
-        {
-            text: 'Expect only modest gains when you prompt a model with a persona to simulate a group, as persona variables explained less than 10 percent of the variance in human annotations for a 70B model in 2024.',
-            claimId: 'prompting-91',
-            headline: 'Expect modest gains from simulating a group',
-        },
-        {
-            text: 'Expect those gains to be largest where annotators disagree a little, as in that 2024 study.',
-            claimId: 'prompting-91',
-            headline: 'Expect gains where annotators disagree a little',
-        },
-        {
-            text: 'Try interview-style framing and name-based priming in a persona prompt, which reduced stereotyping across five open models in 2025.',
-            claimId: 'prompting-92',
-            headline: 'Try interview-style framing and name-based priming',
-        },
-        {
-            text: 'Do not assume that a larger model portrays a group better, since a 7B model beat a 70B one in that 2025 study.',
-            claimId: 'prompting-92',
-            headline: 'Do not assume that a larger model portrays better',
-        },
-        { text: 'Compare the answers of a simulated group with answers from real people before you rely on them.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover politeness and tone.', seeLessonId: 'politeness-and-tone' },
+    // QUIZ-734. The guess comes before any page that shows 10, 7 or 30, each finding has its own page, and the
+    // ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.politenessAndTone = {
     id: 'politeness-and-tone',
@@ -2951,28 +2894,41 @@ exports.politenessAndTone = {
                 ['Polite against rude wording, in several languages', 'The direction of the effect varies by model, by language and by model generation', '2024 work in three languages, ChatGPT-4o in 2025, five models in 2026'],
                 ['Polite wording, in 150 semantically matched prompt pairs', 'Linguistic sophistication rose 14.1 percent, with smaller effects on accuracy', 'DistilGPT2, 2025'],
             ],
+            // QUIZ-734. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-43', 'prompting-44', 'prompting-130'],
         },
     },
-    why: [
-        'Start with the broad question: does tone move accuracy at all? The finding on that question draws on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout on MMMLU in 2025, and on a 2026 study across six domains. Its finding is that recent general-purpose models are broadly robust to prompt tone in mixed-domain use. Tone effects reach significance only in a subset of humanities tasks, and they lose significance when aggregated. In the 2026 study, static emotional prefixes produced only small accuracy changes.',
-        'So is polite better than rude, or is it the reverse? The finding on direction says that the direction of the politeness effect is not stable: it varies by model, by language and by model generation. In 2024, work on English, Chinese and Japanese found that rude prompts hurt. A 2025 test of ChatGPT-4o found that very rude prompts scored 84.8 percent against 80.8 percent for very polite ones. A 2026 study across five models and three languages found no universal direction.',
-        'If tone moves accuracy so little, what does it move? A 2025 study built 150 semantically matched prompt pairs and ran them on DistilGPT2. Polite prompts mainly changed the style of the answer: they raised linguistic sophistication by 14.1 percent, with smaller effects on accuracy. That result covers DistilGPT2 only.',
-        'The three findings ask different things. The first asks whether tone moves accuracy at all, the second asks which way politeness pushes, and the third asks what polite wording changes. Each finding keeps its own models and year. This lesson does not join them into one rule.',
-    ],
-    truthCheck: [
-        {
-            statement: 'Recent general-purpose models are broadly robust to prompt tone in mixed-domain use.',
-            verdict: 'True',
-        },
-        { statement: 'Rude prompts hurt accuracy.', verdict: 'Partly' },
-        { statement: 'Polite prompts mainly change the style of an answer.', verdict: 'True' },
-        { statement: 'The three findings combine into one rule about tone.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-43', label: 'Recent models and prompt tone' },
-        { claimId: 'prompting-44', label: 'The direction of politeness effects' },
-        { claimId: 'prompting-130', label: 'Polite prompts and answer style' },
+    // QUIZ-734. One page for each finding, from whether tone moves accuracy to what polite wording changes. The
+    // lesson has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Does tone move accuracy?',
+            text: 'Start with the broad question: does tone move accuracy at all? The finding on that question draws on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout on MMMLU in 2025, and on a 2026 study across six domains. Its finding is that recent general-purpose models are broadly robust to prompt tone in mixed-domain use. Tone effects reach significance only in a subset of humanities tasks, and they lose significance when aggregated. In the 2026 study, static emotional prefixes produced only small accuracy changes.',
+            claimId: 'prompting-43',
+            check: { statement: 'Recent general-purpose models are broadly robust to prompt tone in mixed-domain use.', verdict: 'True' },
+            badge: 'Recent models and prompt tone',
+            withMyth: true,
+        },
+        {
+            heading: 'Is polite better than rude?',
+            text: 'So is polite better than rude, or is it the reverse? The finding on direction says that the direction of the politeness effect is not stable: it varies by model, by language and by model generation. In 2024, work on English, Chinese and Japanese found that rude prompts hurt. A 2025 test of ChatGPT-4o found that very rude prompts scored 84.8 percent against 80.8 percent for very polite ones. A 2026 study across five models and three languages found no universal direction.',
+            claimId: 'prompting-44',
+            check: { statement: 'Rude prompts hurt accuracy.', verdict: 'Partly' },
+            badge: 'The direction of politeness effects',
+        },
+        {
+            heading: 'What polite wording changes',
+            text: 'If tone moves accuracy so little, what does it move? A 2025 study built 150 semantically matched prompt pairs and ran them on DistilGPT2. Polite prompts mainly changed the style of the answer: they raised linguistic sophistication by 14.1 percent, with smaller effects on accuracy. That result covers DistilGPT2 only.',
+            claimId: 'prompting-130',
+            aside: {
+                heading: 'Three separate questions',
+                text: 'The three findings ask different things. The first asks whether tone moves accuracy at all, the second asks which way politeness pushes, and the third asks what polite wording changes. Each finding keeps its own models and year. This lesson does not join them into one rule.',
+            },
+            check: { statement: 'Polite prompts mainly change the style of an answer.', verdict: 'True' },
+            badge: 'Polite prompts and answer style',
+        },
     ],
     myth: {
         claimId: 'prompting-46',
@@ -2982,21 +2938,23 @@ exports.politenessAndTone = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'A teammate wants to add "please" and "thank you" to every prompt to raise accuracy. What do you do?',
+        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add them. Polite prompts score higher.',
                 claimId: 'prompting-44',
-                feedback: 'The direction of the politeness effect varies by model, by language and by model generation.',
+                feedback: 'The finding "Is polite better than rude?" rules this out.',
             },
             {
                 text: 'Add them, because tone moves accuracy a lot on recent models.',
                 claimId: 'prompting-43',
-                feedback: 'Recent general-purpose models were broadly robust to prompt tone in mixed-domain use.',
+                feedback: 'The finding "Does tone move accuracy?" rules this out.',
             },
             {
                 text: 'Add them, and expect the answers to read the same.',
                 claimId: 'prompting-130',
-                feedback: 'Polite prompts mainly changed the style of the answer, and raised linguistic sophistication by 14.1 percent.',
+                feedback: 'The finding "What polite wording changes" rules this out.',
             },
             {
                 text: 'Test the change of tone on your own task before you count on it.',
@@ -3031,29 +2989,12 @@ exports.politenessAndTone = {
         culprit: 2,
         solution: 'The polite rewrite. The model, the settings and the questions did not change, and polite prompts mainly change the style of the answer.',
     },
-    applyIntro: 'So what do you do with the tone of a prompt? The three headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect recent general-purpose models to be broadly robust to prompt tone in mixed-domain use, as on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025.',
-            claimId: 'prompting-43',
-            headline: 'Expect recent models to be broadly robust to tone',
-        },
-        {
-            text: 'Expect the direction of a politeness effect to vary by model, by language and by model generation, as a 2026 study across five models and three languages found no universal direction.',
-            claimId: 'prompting-44',
-            headline: 'Expect no fixed direction for politeness',
-        },
-        {
-            text: 'Expect polite wording mainly to change the style of the answer, as it raised linguistic sophistication by 14.1 percent with smaller effects on accuracy on DistilGPT2 in 2025.',
-            claimId: 'prompting-130',
-            headline: 'Expect politeness to change style more than accuracy',
-        },
-        { text: 'Test a change of tone on your own task before you count on it.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover emotional framing, tips and threats.',
         seeLessonId: 'emotion-tips-and-threats',
     },
+    // QUIZ-734. No guess game, so the findings follow the idea. The table recaps the three findings.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.emotionTipsThreats = {
     id: 'emotion-tips-and-threats',
@@ -3071,11 +3012,12 @@ exports.emotionTipsThreats = {
     idea: 'Should you promise a model a tip, warn it of trouble, or tell it how you feel? Each sounds a little silly, so does any of it work? Does emotional framing change the answer, and do tips and threats? This lesson looks at five findings on those questions, and two of them measure negative emotion against different baselines. The research measured GPT-3.5 in 2023, five models including GPT-4 in 2024, several 2025 models in a 2025 report, and two 2026 studies.',
     show: {
         illustrative: false,
-        alt: 'In one 2026 study, positive emotional framing made answers more accurate, less toxic and more sycophantic. On five open-weight models in 2026, joy or apathy framing scored up to 4.5 points above fear framing on SuperGLUE. In 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores. In a 2025 report, a tip or a threat had no significant effect on benchmark accuracy.',
+        alt: 'In one 2026 study, positive emotional framing made answers more accurate, less toxic and more sycophantic. On five open-weight models in 2026, joy or apathy framing scored up to 4.5 points above fear framing on SuperGLUE. On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores. In 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. In a 2025 report, a tip or a threat had no significant effect on benchmark accuracy.',
         graphic: {
             kind: 'lineup',
             prompt: 'Sort each finding. Did the framing help, hurt, or have no significant effect?',
             bins: ['Helped', 'Hurt', 'No significant effect'],
+            // QUIZ-734. The recap after the findings, with its cards in the finding order.
             cards: [
                 {
                     label: 'Positive emotional framing, on accuracy',
@@ -3083,14 +3025,14 @@ exports.emotionTipsThreats = {
                     result: 'More accurate and less toxic, and also more sycophantic. One 2026 study.',
                 },
                 {
-                    label: 'An offered tip or a threat, on benchmark accuracy',
-                    bin: 2,
-                    result: 'No significant effect, while single questions swung either way. Several 2025 models on GPQA and MMLU-Pro.',
-                },
-                {
                     label: 'Fear framing, compared with joy or apathy framing, not with no framing, on SuperGLUE',
                     bin: 1,
                     result: 'Joy or apathy scored up to 4.5 points higher than fear. Five instruction-tuned open-weight models, 2026.',
+                },
+                {
+                    label: 'Negative emotional stimuli, on benchmark scores',
+                    bin: 0,
+                    result: 'Scores rose on 2023 and early 2024 models, among them GPT-4. A replication found no such effect on later models.',
                 },
                 {
                     label: 'Anxiety-inducing text, on biased answers',
@@ -3098,48 +3040,58 @@ exports.emotionTipsThreats = {
                     result: 'GPT-3.5 gave more biased answers. 2023.',
                 },
                 {
-                    label: 'Negative emotional stimuli, on benchmark scores',
-                    bin: 0,
-                    result: 'Scores rose on 2023 and early 2024 models, among them GPT-4. A replication found no such effect on later models.',
+                    label: 'An offered tip or a threat, on benchmark accuracy',
+                    bin: 2,
+                    result: 'No significant effect, while single questions swung either way. Several 2025 models on GPQA and MMLU-Pro.',
                 },
             ],
         },
     },
-    why: [
-        'Start with kind words. One 2026 study built prompt sets at several emotion intensities. Positive emotional framing made answers more accurate and less toxic, and also more sycophantic, and accuracy and agreement with the user moved together. The finding names GPT-4o mini as the model that generated the prompt sets, and it names no other model, so this lesson gives the year of the study.',
-        'Does the kind of emotion matter? In 2026, five instruction-tuned open-weight models were tested across eight tasks. Prompts framed with joy or apathy scored up to 4.5 points higher than fear-framed prompts on SuperGLUE. Our review adds that a 2026 study across six domains found such effects small overall.',
-        'Now a finding that measured negative emotion against no emotional stimulus. On 2023 and early 2024 models, negative emotional stimuli also raised benchmark scores. That 2024 study tested five models, including GPT-4, across 45 tasks. The finding says that this shows that the effect was not about encouragement. Its boundary adds that a replication found no such effect on later models.',
-        'So does a negative emotion help or hurt? The 2026 finding compared fear with joy or apathy, the 2024 finding compared negative stimuli with none, and its boundary adds that a replication found no such effect on later models. Each result keeps its own model and year.',
-        'Can emotion in a prompt do more than move a score? Emotion-inducing text in a prompt can change model behavior beyond tone: in 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. The finding adds a 2025 study where traumatic narratives raised GPT-4\'s self-reported anxiety. The bias result covers GPT-3.5 in 2023.',
-        'Then tips and threats. One 2025 report tested an offered tip and a threat on GPQA and MMLU-Pro across several 2025 models. Neither had a significant effect on benchmark accuracy, while single questions swung either way unpredictably. The boundary says that those per-question swings are the reason a single-question demo proves nothing.',
-    ],
-    truthCheck: [
-        {
-            statement: 'Positive emotional framing made answers more accurate and also more sycophantic.',
-            verdict: 'True',
-        },
-        {
-            statement: 'Fear-framed prompts scored higher than joy-framed ones on SuperGLUE.',
-            verdict: 'False',
-        },
-        {
-            statement: 'On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores.',
-            verdict: 'True',
-        },
-        { statement: 'A negative emotion in a prompt helps the score.', verdict: 'Partly' },
-        {
-            statement: 'Anxiety-inducing prompts changed GPT-3.5\'s answers beyond their tone.',
-            verdict: 'True',
-        },
-        { statement: 'A tip or a threat had a significant effect on benchmark accuracy.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-116', label: 'Positive emotional framing' },
-        { claimId: 'prompting-117', label: 'Joy and apathy against fear' },
-        { claimId: 'prompting-120', label: 'Negative stimuli on earlier models' },
-        { claimId: 'prompting-119', label: 'Anxiety-inducing prompts on GPT-3.5' },
-        { claimId: 'prompting-126', label: 'Tips and threats on 2025 models' },
+    // QUIZ-734. One page for each finding, from kind words to tips and threats. The lesson has no gap guesser and
+    // no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Positive emotional framing',
+            text: 'What do kind words do? One 2026 study built prompt sets at several emotion intensities. Positive emotional framing made answers more accurate and less toxic, and also more sycophantic, and accuracy and agreement with the user moved together. The finding names GPT-4o mini as the model that generated the prompt sets, and it names no other model, so this lesson gives the year of the study.',
+            claimId: 'prompting-116',
+            check: { statement: 'Positive emotional framing made answers more accurate and also more sycophantic.', verdict: 'True' },
+            badge: 'Positive emotional framing',
+        },
+        {
+            heading: 'Joy and apathy against fear',
+            text: 'Does the kind of emotion matter? In 2026, five instruction-tuned open-weight models were tested across eight tasks. Prompts framed with joy or apathy scored up to 4.5 points higher than fear-framed prompts on SuperGLUE. Our review adds that a 2026 study across six domains found such effects small overall.',
+            claimId: 'prompting-117',
+            check: { statement: 'Fear-framed prompts scored higher than joy-framed ones on SuperGLUE.', verdict: 'False' },
+            badge: 'Joy and apathy against fear',
+        },
+        {
+            heading: 'Negative stimuli on earlier models',
+            text: 'What about negative emotion, measured against no emotional stimulus at all? On 2023 and early 2024 models, negative emotional stimuli also raised benchmark scores. That 2024 study tested five models, including GPT-4, across 45 tasks. The finding says that this shows that the effect was not about encouragement. Its boundary adds that a replication found no such effect on later models.',
+            claimId: 'prompting-120',
+            aside: {
+                heading: 'Help or hurt?',
+                text: 'So does a negative emotion help or hurt? The 2026 finding compared fear with joy or apathy, the 2024 finding compared negative stimuli with none, and its boundary adds that a replication found no such effect on later models. Each result keeps its own model and year.',
+            },
+            check: { statement: 'On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores.', verdict: 'True' },
+            badge: 'Negative stimuli on earlier models',
+        },
+        {
+            heading: 'More than a score',
+            text: 'Can emotion in a prompt do more than move a score? Emotion-inducing text in a prompt can change model behavior beyond tone: in 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. The finding adds a 2025 study where traumatic narratives raised GPT-4\'s self-reported anxiety. The bias result covers GPT-3.5 in 2023.',
+            claimId: 'prompting-119',
+            check: { statement: 'Anxiety-inducing prompts changed GPT-3.5\'s answers beyond their tone.', verdict: 'True' },
+            badge: 'Anxiety-inducing prompts on GPT-3.5',
+        },
+        {
+            heading: 'Tips and threats',
+            text: 'What about tips and threats? One 2025 report tested an offered tip and a threat on GPQA and MMLU-Pro across several 2025 models. Neither had a significant effect on benchmark accuracy, while single questions swung either way unpredictably. The boundary says that those per-question swings are the reason a single-question demo proves nothing.',
+            claimId: 'prompting-126',
+            check: { statement: 'A tip or a threat had a significant effect on benchmark accuracy.', verdict: 'False' },
+            badge: 'Tips and threats on 2025 models',
+            withMyth: true,
+        },
     ],
     myth: {
         claimId: 'prompting-121',
@@ -3149,21 +3101,23 @@ exports.emotionTipsThreats = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'A popular post says that promising a model a tip gets better answers, and it shows one question as proof. What do you do?',
+        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add the tip to every prompt. The demo proves it.',
                 claimId: 'prompting-126',
-                feedback: 'A tip or a threat had no significant effect on benchmark accuracy, and single questions swing either way, so a single-question demo proves nothing.',
+                feedback: 'The finding "Tips and threats" rules this out.',
             },
             {
                 text: 'Use fear instead, and warn the model that it fails if it is wrong.',
                 claimId: 'prompting-117',
-                feedback: 'Joy or apathy framing scored up to 4.5 points higher than fear framing on SuperGLUE.',
+                feedback: 'The finding "Joy and apathy against fear" rules this out.',
             },
             {
                 text: 'Add warm encouragement, which only makes answers better.',
                 claimId: 'prompting-116',
-                feedback: 'Positive framing made answers more accurate, and also more sycophantic.',
+                feedback: 'The finding "Positive emotional framing" rules this out.',
             },
             {
                 text: 'Measure the framing on a set of your own tasks before you keep it.',
@@ -3171,44 +3125,12 @@ exports.emotionTipsThreats = {
             },
         ],
     },
-    applyIntro: 'So what do you do with emotion, tips and threats? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect positive emotional framing to make answers more accurate and less toxic and also more sycophantic, as in one 2026 study.',
-            claimId: 'prompting-116',
-            headline: 'Expect positive framing to add sycophancy too',
-        },
-        {
-            text: 'Expect joy or apathy framing to score up to 4.5 points higher than fear framing on SuperGLUE, as on five instruction-tuned open-weight models in 2026.',
-            claimId: 'prompting-117',
-            headline: 'Expect joy or apathy to beat fear',
-        },
-        {
-            text: 'Expect that anxiety-inducing text in a prompt can change model behavior beyond tone, as it increased GPT-3.5\'s biased answers in 2023.',
-            claimId: 'prompting-119',
-            headline: 'Expect anxiety to change behavior beyond tone',
-        },
-        {
-            text: 'Before you reuse a negative emotional stimulus, note that it raised benchmark scores on 2023 and early 2024 models and that a replication found no such effect on later models.',
-            claimId: 'prompting-120',
-            headline: 'Note the generation before you reuse negative stimuli',
-        },
-        {
-            text: 'Expect an offered tip or a threat to have no significant effect on benchmark accuracy, as across several 2025 models in a 2025 report.',
-            claimId: 'prompting-126',
-            headline: 'Do not expect a tip or a threat to help',
-        },
-        {
-            text: 'Expect single questions to swing either way unpredictably, so a single-question demo proves nothing.',
-            claimId: 'prompting-126',
-            headline: 'Do not trust a single-question demo',
-        },
-        { text: 'Measure an emotional framing on a set of your own tasks before you keep it.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover pressure and authority in a prompt.',
         seeLessonId: 'pressure-and-authority',
     },
+    // QUIZ-734. No guess game, so the findings follow the idea. The lineup recaps the five findings.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.pressureAndAuthority = {
     id: 'pressure-and-authority',
@@ -3235,33 +3157,45 @@ exports.pressureAndAuthority = {
                 ['Escalating authority and confirmatory framing', 'Lower response quality in every frontier model tested', 'GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large, an exploratory 2026 study'],
                 ['A user belief worded with certainty, evidence markers or tone', 'Changed whether the model followed it, and larger and instruction-tuned models followed it less', '16 Llama 3, Qwen 3 and Gemma 3 models from 1B to 30B parameters, 2026'],
             ],
+            // QUIZ-734. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-127', 'prompting-128', 'prompting-129'],
         },
     },
-    why: [
-        'Pressure here means wording that leans on the model: urgency, a claim of authority, or a firm statement of what the user already believes. The last lesson looked at emotion, tips and threats. This lesson looks at pressure of this kind, in three 2026 studies.',
-        'Start with urgency. A 2026 study tested eight persuasion tactics on five open-weight models, on LiveCodeBench and SWE-bench Verified. Urgency framing in a code-generation prompt lowered the correctness and the security of the generated code. That result covers code generation on open-weight models only.',
-        'What about a claim of authority? An exploratory 2026 study scored 100 responses from GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large with an LLM judge. Escalating authority and confirmatory framing in a prompt lowered response quality in every frontier model tested. The correlations ran from -0.54 to -0.73. The study was exploratory, and an LLM judge scored the answers.',
-        'Then the wording of what a user believes. A 2026 study tested 16 Llama 3, Qwen 3 and Gemma 3 models from 1B to 30B parameters. How a user words a belief, through certainty, evidence markers or tone, changed whether the model followed it. Larger and instruction-tuned models followed it less. That result covers models from 1B to 30B parameters.',
-        'The three findings fit together only loosely. The first measured generated code, the second measured response quality as an LLM judge scored it, and the third measured whether a model followed a belief. Each finding keeps its own models and year, and this lesson does not join them into one rule.',
-    ],
-    truthCheck: [
-        { statement: 'In this lesson, pressure means wording that leans on the model.', verdict: 'True' },
-        { statement: 'Urgency framing raised the correctness of generated code.', verdict: 'False' },
-        {
-            statement: 'Escalating authority and confirmatory framing lowered response quality in every frontier model tested.',
-            verdict: 'True',
-        },
-        {
-            statement: 'Larger and instruction-tuned models follow a user\'s stated belief more.',
-            verdict: 'False',
-        },
-        { statement: 'All three findings measured the quality of an answer.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-127', label: 'Urgency in code-generation prompts' },
-        { claimId: 'prompting-128', label: 'Escalating authority and confirmatory framing' },
-        { claimId: 'prompting-129', label: 'How a user words a belief' },
+    // QUIZ-734. One page for each finding, from urgency to the wording of a belief. The lesson has no gap guesser
+    // and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Urgency in a code prompt',
+            text: 'Does urgency get you better code? A 2026 study tested eight persuasion tactics on five open-weight models, on LiveCodeBench and SWE-bench Verified. Urgency framing in a code-generation prompt lowered the correctness and the security of the generated code. That result covers code generation on open-weight models only.',
+            claimId: 'prompting-127',
+            aside: {
+                heading: 'What pressure means here',
+                text: 'Pressure here means wording that leans on the model: urgency, a claim of authority, or a firm statement of what the user already believes. The last lesson looked at emotion, tips and threats. This lesson looks at pressure of this kind, in three 2026 studies.',
+            },
+            check: { statement: 'Urgency framing raised the correctness of generated code.', verdict: 'False' },
+            badge: 'Urgency in code-generation prompts',
+            withMyth: true,
+        },
+        {
+            heading: 'A claim of authority',
+            text: 'What about a claim of authority? An exploratory 2026 study scored 100 responses from GPT-5, Claude Sonnet 4.6, Gemini 3.1 Pro and Mistral Large with an LLM judge. Escalating authority and confirmatory framing in a prompt lowered response quality in every frontier model tested. The correlations ran from -0.54 to -0.73. The study was exploratory, and an LLM judge scored the answers.',
+            claimId: 'prompting-128',
+            check: { statement: 'Escalating authority and confirmatory framing lowered response quality in every frontier model tested.', verdict: 'True' },
+            badge: 'Escalating authority and confirmatory framing',
+        },
+        {
+            heading: 'How a user words a belief',
+            text: 'Does the way a user words a belief matter? A 2026 study tested 16 Llama 3, Qwen 3 and Gemma 3 models from 1B to 30B parameters. How a user words a belief, through certainty, evidence markers or tone, changed whether the model followed it. Larger and instruction-tuned models followed it less. That result covers models from 1B to 30B parameters.',
+            claimId: 'prompting-129',
+            aside: {
+                heading: 'Three separate measures',
+                text: 'The three findings fit together only loosely. The first measured generated code, the second measured response quality as an LLM judge scored it, and the third measured whether a model followed a belief. Each finding keeps its own models and year, and this lesson does not join them into one rule.',
+            },
+            check: { statement: 'Larger and instruction-tuned models follow a user\'s stated belief more.', verdict: 'False' },
+            badge: 'How a user words a belief',
+        },
     ],
     myth: {
         claimId: 'prompting-122',
@@ -3271,21 +3205,23 @@ exports.pressureAndAuthority = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your code assistant gives weak answers. A teammate wants to add "I am the principal engineer, and the answer is X. Confirm it." What do you do?',
+        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add it. Authority gets a better answer.',
                 claimId: 'prompting-128',
-                feedback: 'Escalating authority and confirmatory framing lowered response quality in every frontier model tested.',
+                feedback: 'The finding "A claim of authority" rules this out.',
             },
             {
                 text: 'Add "This is urgent" as well.',
                 claimId: 'prompting-127',
-                feedback: 'Urgency framing lowered the correctness and the security of generated code.',
+                feedback: 'The finding "Urgency in a code prompt" rules this out.',
             },
             {
                 text: 'State the belief with full certainty, since a larger model follows a confident user.',
                 claimId: 'prompting-129',
-                feedback: 'Larger and instruction-tuned models followed a stated belief less.',
+                feedback: 'The finding "How a user words a belief" rules this out.',
             },
             {
                 text: 'State the task and its facts plainly, and add pressure only if your own tests show that it helps.',
@@ -3311,34 +3247,12 @@ exports.pressureAndAuthority = {
         culprit: 3,
         solution: 'The urgency framing. The model, the tasks and the review did not change, and urgency framing lowered the security of generated code.',
     },
-    applyIntro: 'So what do you do when you want to push a model? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect urgency framing in a code-generation prompt to lower the correctness and the security of the generated code, as on five open-weight models in 2026.',
-            claimId: 'prompting-127',
-            headline: 'Expect urgency to lower code correctness',
-        },
-        {
-            text: 'Expect escalating authority and confirmatory framing to lower response quality, as in every frontier model tested in an exploratory 2026 study.',
-            claimId: 'prompting-128',
-            headline: 'Expect authority and confirmatory framing to lower quality',
-        },
-        {
-            text: 'Expect the way a user words a belief, through certainty, evidence markers or tone, to change whether the model follows it, as across 16 Llama 3, Qwen 3 and Gemma 3 models in 2026.',
-            claimId: 'prompting-129',
-            headline: 'Expect belief wording to change whether it is followed',
-        },
-        {
-            text: 'Expect larger and instruction-tuned models to follow such a belief less, as in that 2026 study.',
-            claimId: 'prompting-129',
-            headline: 'Expect larger models to follow a belief less',
-        },
-        { text: 'State the task and its facts plainly, and add pressure only if your own tests show that it helps.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover when chain of thought helps.',
         seeLessonId: 'when-chain-of-thought-helps',
     },
+    // QUIZ-734. No guess game, so the findings follow the idea. The table recaps the three findings.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.lostAcrossTurns = {
     id: 'lost-across-turns',

@@ -292,7 +292,9 @@ share, has no finding. Put it in the `aside` of the finding that it follows
 (log entry 335). The same holds for a second `why` paragraph on a claim that a
 gap guesser round asks about. A second finding on that claim shows the guess
 again, beside a paragraph that does not state the figure. Put the paragraph in
-the aside of the first finding (log entry 349).
+the aside of the first finding (log entry 349). A paragraph with no claim
+that comes before the first finding, such as the definition of a term, goes
+in the `aside` of the first finding (log entry 343).
 
 Set `order` on the lesson: `['idea', 'gapGuesser', 'findings', 'show',
 'shipIt', 'close', 'sources']`, with `game` after `idea` and `detective` after

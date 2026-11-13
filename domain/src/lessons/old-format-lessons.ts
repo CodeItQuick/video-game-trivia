@@ -15,11 +15,4 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'specific-is-not-the-same-as-long',
     'prompts-for-code',
 
-    // Personas & Tone
-    'what-an-expert-persona-does',
-    'when-a-persona-hurts',
-    'persona-wording-and-simulated-people',
-    'politeness-and-tone',
-    'emotion-tips-and-threats',
-    'pressure-and-authority',
 ];
