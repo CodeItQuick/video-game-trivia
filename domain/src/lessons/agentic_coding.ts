@@ -753,25 +753,50 @@ export const benchmarkScoreHides: Lesson = {
             note: 'Claude 4.5 Opus on FeatureBench, 2026.',
         },
     },
-    why: [
-        'Start with the chart above. In 2026, Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues and 11.0 percent of end-to-end feature tasks on FeatureBench. A live, contamination-resistant benchmark shows the same direction for 2025 agents. The size of the gap is specific to these task sets, so we do not carry the exact ratio over to our own work. The direction is the point: an issue score overstates feature-level ability.',
-        'Part of the score can also come from the benchmark itself. In 2024, with leaked solutions and weakly tested cases removed, SWE-Agent with GPT-4 fell from 12.47 to 3.97 percent. A second team found exact ground-truth patches and misleading descriptions in SWE-bench Lite, and removed them too. The first result is from the GPT-4 era, on SWE-bench and its Lite and Verified variants.',
-        'The next finding is about memory. Frontier models of 2025 named the buggy file from the issue text alone up to 76 percent of the time on SWE-bench Verified, against up to 53 percent on other repositories. Two Claude models of 2025 found edited files 6 times as often as on newer benchmarks, and a 2026 study found that agents lost success and spent more when familiar repository cues were removed. Not every audit agrees, since a 2026 matched-control audit found the gap for GPT-4.1 inconclusive. The claim is that part of SWE-bench Verified performance reflects memory of its repositories, not that all of it does.',
-        "The last two findings are about how a pass is counted. In 2026, new tests generated from the requirements failed about 34.4 percent of the trials that the fixed tests judged correct, across six frontier model backends on five agentic coding benchmarks. That cut the resolution rate from 50.6 to 33.2 percent. Another 2026 study, SWE-STEPS, found that evaluation on isolated pull requests overstates an agent's success by up to 20 points against chains of dependent pull requests, because earlier inefficient or buggy code spills over.",
-    ],
-    truthCheck: [
-        { statement: 'A score on an issue-resolution benchmark is a fair guide to feature-level ability.', verdict: 'False' },
-        { statement: 'Removing leaked solutions and weakly tested cases lowered a reported SWE-bench rate.', verdict: 'True' },
-        { statement: 'SWE-bench Verified performance reflects memory of its repositories.', verdict: 'Partly' },
-        { statement: "Passing a benchmark's fixed tests means that the agent met the task.", verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-01', label: 'Issue scores against feature tasks' },
-        { claimId: 'agentic_coding-02', label: 'Leaked solutions and weak tests removed' },
-        { claimId: 'agentic_coding-112', label: 'Memory of the SWE-bench repositories' },
-        { claimId: 'agentic_coding-03', label: 'Fixed tests against requirement tests' },
-        { claimId: 'agentic_coding-115', label: 'Isolated against chained pull requests' },
+    // QUIZ-741. One page for each finding, from the reader's own feature work to how a pass is counted.
+    findings: [
+        {
+            heading: 'From issues to features',
+            text: 'How far does an issue score carry over to feature work? In 2026, Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues and 11.0 percent of end-to-end feature tasks on FeatureBench. A live, contamination-resistant benchmark shows the same direction for 2025 agents. The direction is the point: an issue score overstates feature-level ability.',
+            claimId: 'agentic_coding-01',
+            aside: {
+                heading: 'The size of the gap',
+                text: 'The size of the gap is specific to these task sets, so we do not carry the exact ratio over to our own work.',
+            },
+            check: { statement: 'A score on an issue-resolution benchmark is a fair guide to feature-level ability.', verdict: 'False' },
+            badge: 'Issue scores against feature tasks',
+            withMyth: true,
+        },
+        {
+            heading: 'Leaks and weak tests',
+            text: 'Can part of the score come from the benchmark itself? In 2024, with leaked solutions and weakly tested cases removed, SWE-Agent with GPT-4 fell from 12.47 to 3.97 percent. A second team found exact ground-truth patches and misleading descriptions in SWE-bench Lite, and removed them too. The first result is from the GPT-4 era, on SWE-bench and its Lite and Verified variants.',
+            claimId: 'agentic_coding-02',
+            check: { statement: 'Removing leaked solutions and weakly tested cases lowered a reported SWE-bench rate.', verdict: 'True' },
+            badge: 'Leaked solutions and weak tests removed',
+        },
+        {
+            heading: 'Memory of the repositories',
+            text: 'Can a model remember the repositories of a benchmark? Frontier models of 2025 named the buggy file from the issue text alone up to 76 percent of the time on SWE-bench Verified, against up to 53 percent on other repositories. Two Claude models of 2025 found edited files 6 times as often as on newer benchmarks, and a 2026 study found that agents lost success and spent more when familiar repository cues were removed. Not every audit agrees, since a 2026 matched-control audit found the gap for GPT-4.1 inconclusive. The claim is that part of SWE-bench Verified performance reflects memory of its repositories, not that all of it does.',
+            claimId: 'agentic_coding-112',
+            check: { statement: 'SWE-bench Verified performance reflects memory of its repositories.', verdict: 'Partly' },
+            badge: 'Memory of the SWE-bench repositories',
+        },
+        {
+            heading: 'What a pass on fixed tests means',
+            text: 'Does a pass on the fixed tests mean that the agent met the task? In 2026, new tests generated from the requirements failed about 34.4 percent of the trials that the fixed tests judged correct, across six frontier model backends on five agentic coding benchmarks. That cut the resolution rate from 50.6 to 33.2 percent.',
+            claimId: 'agentic_coding-03',
+            check: { statement: "Passing a benchmark's fixed tests means that the agent met the task.", verdict: 'False' },
+            badge: 'Fixed tests against requirement tests',
+        },
+        {
+            heading: 'One pull request at a time',
+            text: "What happens when one pull request builds on the last? A 2026 study, SWE-STEPS, found that evaluation on isolated pull requests overstates an agent's success by up to 20 points against chains of dependent pull requests, because earlier inefficient or buggy code spills over. That is one study, in conversational and requirement-document settings.",
+            claimId: 'agentic_coding-115',
+            check: { statement: 'Grading an agent on isolated pull requests overstates its success.', verdict: 'True' },
+            badge: 'Isolated against chained pull requests',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -796,26 +821,28 @@ export const benchmarkScoreHides: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'A launch post reports a high SWE-bench score for a new agent, and your team wants to hand it the feature backlog. What do you do first?',
+        // QUIZ-741. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Hand it the backlog, because the score says it can do the work.', claimId: 'agentic_coding-01',
-                feedback: 'Claude 4.5 Opus resolved 74.4 percent of SWE-bench issues and 11.0 percent of end-to-end feature tasks.',
+                feedback: 'The finding "From issues to features" rules this out.',
             },
             {
                 text: 'Take the reported resolution rate as it stands.', claimId: 'agentic_coding-02',
-                feedback: 'With leaked solutions and weakly tested cases removed, SWE-Agent with GPT-4 fell from 12.47 to 3.97 percent.',
+                feedback: 'The finding "Leaks and weak tests" rules this out.',
             },
             {
                 text: 'Pick the agent with the best SWE-bench Verified score.', claimId: 'agentic_coding-112',
-                feedback: 'Part of SWE-bench Verified performance reflects memory of its repositories.',
+                feedback: 'The finding "Memory of the repositories" rules this out.',
             },
             {
                 text: 'Accept each task that passes the fixed tests.', claimId: 'agentic_coding-03',
-                feedback: 'New tests from the requirements failed about 34.4 percent of the trials that the fixed tests judged correct.',
+                feedback: 'The finding "What a pass on fixed tests means" rules this out.',
             },
             {
                 text: 'Grade the agent on one pull request at a time.', claimId: 'agentic_coding-115',
-                feedback: 'Isolated pull requests overstate success by up to 20 points against chains of dependent pull requests.',
+                feedback: 'The finding "One pull request at a time" rules this out.',
             },
             {
                 text: 'Run the agent on a few feature tasks from your own backlog first.',
@@ -828,19 +855,13 @@ export const benchmarkScoreHides: Lesson = {
         heading: 'The myth of the transferable score',
         text: 'The belief is that a high SWE-bench score tells you how an agent will do on your own feature work. It is tempting, because the score is one clean number and our backlog is not. The evidence contradicts it on three fronts. Feature tasks resolve at a fraction of the issue rate, live tasks resolve lower than static ones, and part of the static score is leakage and weak tests. A high score is a result on the benchmark, not a forecast for our own feature work.',
     },
-    applyIntro: 'So how do we read the next big number? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. A launch post is still worth reading, just with a pencil in hand.',
-    apply: [
-        { text: 'Expect a lower result on feature-level work than on an issue-resolution benchmark.', claimId: 'agentic_coding-01', headline: 'Expect less on feature work than on issues' },
-        { text: 'Ask whether a reported SWE-bench rate removed leaked solutions and weakly tested cases.', claimId: 'agentic_coding-02', headline: 'Ask whether leaks and weak tests were removed' },
-        { text: 'Prefer a result that was checked with tests generated from the requirements, not only with the fixed tests.', claimId: 'agentic_coding-03', headline: 'Prefer tests generated from the requirements' },
-        { text: 'Allow for memory of the repositories when you read a SWE-bench Verified score.', claimId: 'agentic_coding-112', headline: 'Allow for memory of the repositories' },
-        { text: 'Evaluate an agent on chains of dependent pull requests, not only on isolated ones.', claimId: 'agentic_coding-115', headline: 'Evaluate on chains of dependent pull requests' },
-        { text: 'Run the agent on a few feature tasks from your own backlog before you trust any public score.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to audit a benchmark.',
         seeLessonId: 'auditing-an-agent-benchmark',
     },
+    // QUIZ-741. The guess comes before any page that shows 11.0, 3.97 or 34.4, each finding has its own page,
+    // and the ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const auditingAgentBenchmark: Lesson = {
