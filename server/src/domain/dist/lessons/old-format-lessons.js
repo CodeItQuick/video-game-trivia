@@ -6,12 +6,4 @@ exports.OLD_FORMAT_LESSON_IDS = void 0;
  * format, and a lesson off it must have `findings` and an `order`. Delete the ids of a group when the group
  * is converted, so the list only shrinks. QUIZ-732. QUIZ-744 deletes the list when it is empty.
  */
-exports.OLD_FORMAT_LESSON_IDS = [
-    // Instructions & Examples
-    'choosing-few-shot-examples',
-    'what-examples-teach',
-    'how-many-examples',
-    'how-many-rules-a-prompt-holds',
-    'specific-is-not-the-same-as-long',
-    'prompts-for-code',
-];
+exports.OLD_FORMAT_LESSON_IDS = [];
