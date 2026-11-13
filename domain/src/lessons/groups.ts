@@ -78,8 +78,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     ],
     llm_evaluation: [
         evaluationGroup(judgeBias, [
+            'fixes-for-judge-bias',
         ]),
         evaluationGroup(judgeValidation, [
+            'a-judge-or-an-overlap-metric',
+            'a-judge-against-human-labels',
         ]),
         evaluationGroup(repeatability, [
         ]),
