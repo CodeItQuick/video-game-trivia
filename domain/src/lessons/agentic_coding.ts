@@ -2525,13 +2525,11 @@ export const parallelAgentsOneRepo: Lesson = {
             claimId: 'agentic_coding-63',
             check: { statement: 'Two agents on separate features succeeded more together than alone.', verdict: 'False' },
             badge: 'Two agents together against alone',
-        },
-        {
-            heading: 'Interference in meaning',
-            text: 'How often does one agent interfere with the meaning of the other one\'s work? A second 2026 benchmark found semantic interference in 97 percent of constructed runs but in 1 of 834 mined Django pairs. So the rate in practice is not known.',
-            claimId: 'agentic_coding-63',
-            check: { statement: 'Semantic interference between parallel agents is common.', verdict: 'Partly' },
-            badge: 'Semantic interference, constructed against mined',
+            // QUIZ-743. A page of its own on -63 showed the 30 percent guess beside a paragraph without it.
+            aside: {
+                heading: 'Interference in meaning',
+                text: 'How often does one agent interfere with the meaning of the other one\'s work? A second 2026 benchmark found semantic interference in 97 percent of constructed runs but in 1 of 834 mined Django pairs. So the rate in practice is not known.',
+            },
         },
         {
             heading: 'Conflicts between pull requests',
