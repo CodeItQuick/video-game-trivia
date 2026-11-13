@@ -1680,43 +1680,64 @@ exports.whatExamplesTeach = {
             highlight: 'rec',
         },
     },
-    why: [
-        'Start with the labels. In 2022, on 12 models including GPT-3, on classification and multiple choice, the correctness of the labels in few-shot examples mattered little. Random labels barely hurt. The label space, the input distribution and the format drove the gain.',
-        'So what is an example doing? A 2023 study of the GPT-3, LLaMA and OPT families on classification datasets found that few-shot examples work in two ways. Recognizing the task did not improve with more examples or with model size. Learning a new mapping did. The flow above shows the two routes.',
-        'Can you skip the examples altogether? On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. The finding gives the reason: the examples located a known task more than they taught a new one. Our review notes that the later 2023 work measured those two effects separately.',
-        'Does that mean you can drop the examples? A 2024 study measured Llama 2, Llama 3, Mistral and OLMo models with a log-likelihood sensitivity index. Adding even one few-shot exemplar almost always reduced prompt sensitivity substantially, though it did not remove it. The GPT-3 result from 2021 measured accuracy and this result measured prompt sensitivity, and no finding tests the two against each other. This lesson states both and does not pick one.',
-    ],
-    truthCheck: [
-        { statement: 'Few-shot examples with random labels barely hurt the result.', verdict: 'True' },
-        { statement: 'More examples help a model recognize which task you mean.', verdict: 'False' },
-        { statement: 'A well-written zero-shot prompt can beat a few-shot prompt.', verdict: 'True' },
-        { statement: 'Adding one example removes a model\'s sensitivity to the prompt.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-142', label: 'Random labels in examples' },
-        { claimId: 'prompting-143', label: 'Task recognition against new mappings' },
-        { claimId: 'prompting-150', label: 'Zero-shot against few-shot on GPT-3' },
-        { claimId: 'prompting-17', label: 'One exemplar and prompt sensitivity' },
+    // QUIZ-733. One page for each finding, from the labels of the reader's own examples to what one example does.
+    // The lesson has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Do the labels have to be right?',
+            text: 'Do the labels in your examples have to be right? In 2022, on 12 models including GPT-3, on classification and multiple choice, the correctness of the labels in few-shot examples mattered little. Random labels barely hurt. The label space, the input distribution and the format drove the gain.',
+            claimId: 'prompting-142',
+            check: { statement: 'Few-shot examples with random labels barely hurt the result.', verdict: 'True' },
+            badge: 'Random labels in examples',
+        },
+        {
+            heading: 'Two ways an example works',
+            text: 'So what is an example doing? A 2023 study of the GPT-3, LLaMA and OPT families on classification datasets found that few-shot examples work in two ways. Recognizing the task did not improve with more examples or with model size. Learning a new mapping did.',
+            claimId: 'prompting-143',
+            check: { statement: 'More examples help a model recognize which task you mean.', verdict: 'False' },
+            badge: 'Task recognition against new mappings',
+        },
+        {
+            heading: 'Zero-shot against few-shot',
+            text: 'Can you skip the examples altogether? On GPT-3 in 2021, a well-written zero-shot prompt can beat a few-shot prompt. The finding gives the reason: the examples located a known task more than they taught a new one. Our review notes that the later 2023 work measured those two effects separately.',
+            claimId: 'prompting-150',
+            check: { statement: 'A well-written zero-shot prompt can beat a few-shot prompt.', verdict: 'True' },
+            badge: 'Zero-shot against few-shot on GPT-3',
+        },
+        {
+            heading: 'What one example does',
+            text: 'Does that mean you can drop the examples? A 2024 study measured Llama 2, Llama 3, Mistral and OLMo models with a log-likelihood sensitivity index. Adding even one few-shot exemplar almost always reduced prompt sensitivity substantially, though it did not remove it.',
+            claimId: 'prompting-17',
+            aside: {
+                heading: 'Two results, two measures',
+                text: 'The GPT-3 result from 2021 measured accuracy and this result measured prompt sensitivity, and no finding tests the two against each other. This lesson states both and does not pick one.',
+            },
+            check: { statement: 'Adding one example removes a model\'s sensitivity to the prompt.', verdict: 'False' },
+            badge: 'One exemplar and prompt sensitivity',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your few-shot classifier has ten examples, and a reviewer found that two of their labels are wrong. What do you do?',
+        // QUIZ-733. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Rewrite all ten examples, because label errors wreck the gain.',
                 claimId: 'prompting-142',
-                feedback: 'Random labels barely hurt, while the label space, the input distribution and the format drove the gain.',
+                feedback: 'The finding "Do the labels have to be right?" rules this out.',
             },
             {
                 text: 'Add 40 more examples, so that the model recognizes the task better.',
                 claimId: 'prompting-143',
-                feedback: 'Recognizing the task did not improve with more examples or with model size.',
+                feedback: 'The finding "Two ways an example works" rules this out.',
             },
             {
                 text: 'Drop all the examples, since they only add noise.',
                 claimId: 'prompting-17',
-                feedback: 'Even one exemplar almost always reduced prompt sensitivity substantially.',
+                feedback: 'The finding "What one example does" rules this out.',
             },
             {
                 text: 'Fix the two labels, and measure the score and its spread across rewordings, with and without the examples.',
@@ -1753,31 +1774,9 @@ exports.whatExamplesTeach = {
         culprit: 3,
         solution: 'Label correctness matters little. The data and the grader did not change, the model did react to the format of the examples, and correct labels were not what drove the gain.',
     },
-    applyIntro: 'So how do you write examples with this in mind? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect the label space, the input distribution and the format of your examples to drive the gain more than the correctness of each label, as on 12 models including GPT-3 in 2022.',
-            claimId: 'prompting-142',
-            headline: 'Expect format and inputs to matter more than label correctness',
-        },
-        {
-            text: 'Expect more examples or a larger model to help a model learn a new mapping but not recognize a task, as in the GPT-3, LLaMA and OPT families in 2023.',
-            claimId: 'prompting-143',
-            headline: 'Expect more examples to help mappings, not recognition',
-        },
-        {
-            text: 'Try a well-written zero-shot prompt as well, since one can beat a few-shot prompt, as on GPT-3 in 2021.',
-            claimId: 'prompting-150',
-            headline: 'Try a well-written zero-shot prompt too',
-        },
-        {
-            text: 'Expect adding even one few-shot exemplar to almost always reduce prompt sensitivity substantially but not remove it, as on Llama 2, Llama 3, Mistral and OLMo models in 2024.',
-            claimId: 'prompting-17',
-            headline: 'Expect one example to reduce sensitivity',
-        },
-        { text: 'If you compare a zero-shot prompt with a few-shot one, measure both the score and how much the score moves across rewordings.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover how many examples to use.', seeLessonId: 'how-many-examples' },
+    // QUIZ-733. No guess game, so the findings follow the idea. The flow recaps the two routes of the second finding.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.howManyExamples = {
     id: 'how-many-examples',

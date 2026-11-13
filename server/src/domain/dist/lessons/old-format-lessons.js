@@ -40,7 +40,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'parallel-agents-in-one-repository',
     'what-orchestration-costs',
     // Instructions & Examples
-    'what-examples-teach',
     'how-many-examples',
     'how-many-rules-a-prompt-holds',
     'specific-is-not-the-same-as-long',
