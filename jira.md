@@ -27784,6 +27784,8 @@ guess box in `ch` meets the first criterion.
 
 **Wave 2 note, 2026-11-12:** The step counter carries `tabular-nums` (`fbcf9ca0`). The second criterion stays open: DM Sans, as `index.html` loads it, has no tabular figures, and the font is the user's decision.
 
+**Wave 2 note, 2026-11-13:** The user chose DM Mono, in `b35c5229`. `index.html` loads it with the ten digits only, and `.tabular-nums` in `style.css` puts it before DM Sans, so only the digits change font. In the browser at 40 px, "111111" and "888888" both measure 144 px at 400 and at 700, against 74.89 px and 145.92 px before. Letters in the same element measure the same as before. DM Mono stops at 500, so a bold number is synthesized bold. Both criteria are met in code. Waits for `interface-review` of the wave 1 and wave 2 diffs (`.claude/rules/interface-review.md`).
+
 ---
 
 ### QUIZ-696 · Keep the navigation readable when the system uses dark mode
