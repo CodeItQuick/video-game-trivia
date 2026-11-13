@@ -70,6 +70,10 @@ exports.lessonGroups = {
         evaluationGroup(repeatability, []),
         evaluationGroup(contamination, []),
         evaluationGroup(benchmarkValidity, []),
-        evaluationGroup(buildingEvalSets, []),
+        evaluationGroup(buildingEvalSets, [
+            'criteria-and-reference-labels',
+            'where-the-items-come-from',
+            'how-many-items-and-how-sure',
+        ]),
     ],
 };
