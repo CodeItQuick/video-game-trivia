@@ -2648,58 +2648,64 @@ exports.personaWordingSimulatedPeople = {
                 ['A persona to simulate a group of annotators', 'Persona variables explain less than 10 percent of the variance in human annotations, and the gains are modest', 'A 70B model on subjective NLP datasets, 2024'],
                 ['Interview-style framing and name-based priming', 'Reduced stereotyping, and a 7B model beat a 70B one', 'Five open models, 15 intersectional demographic groups, 2025'],
             ],
+            // QUIZ-734. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-88', 'prompting-91', 'prompting-92'],
         },
     },
-    why: [
-        'A persona here means a description of a person, such as an age, a job, a background or a name. The last two lessons looked mostly at expert and role-play personas. This lesson looks at personas that ask the model for a point of view, and at the words that set one up.',
-        'Start with how much a persona moves a model at all. A 2024 study gave seven models 162 personas across objective and subjective datasets. As a control, it used 30 rewordings of the same neutral instruction, "a helpful assistant". Personas changed model behavior more than those paraphrases did. The finding notes that the control setting is what makes this a persona effect and not plain prompt sensitivity.',
-        'Can a persona stand in for a group of people? A 2024 study used a 70B model on subjective NLP datasets. Persona variables explain less than 10 percent of the variance in human annotations, so prompting a model with a persona to simulate a group gives only modest gains. The gains were largest where annotators disagreed a little.',
-        'Does the wording of the persona prompt matter? A 2025 study tested five open models across 15 intersectional demographic groups. How a persona prompt was worded changed how a model portrayed a group. Interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one.',
-        'The three findings fit together only loosely. The first asks how much a persona changes a model, the second asks how well a persona simulates a group, and the third asks how the wording changes the way a model portrays one. So each finding here keeps its own models and year, and this lesson does not join them into one rule.',
-    ],
-    truthCheck: [
-        {
-            statement: 'In this lesson, a persona describes a person rather than an expert role.',
-            verdict: 'True',
-        },
-        {
-            statement: 'A persona moves a model no more than a reworded neutral instruction does.',
-            verdict: 'False',
-        },
-        {
-            statement: 'A persona prompt lets a model simulate a group of annotators closely.',
-            verdict: 'False',
-        },
-        {
-            statement: 'Interview-style framing reduced stereotyping in how models portrayed a group.',
-            verdict: 'True',
-        },
-        { statement: 'The three findings combine into one rule for persona prompts.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-88', label: 'Personas against neutral rewordings' },
-        { claimId: 'prompting-91', label: 'Simulating a group of annotators' },
-        { claimId: 'prompting-92', label: 'Persona wording and stereotyping' },
+    // QUIZ-734. One page for each finding, from how much a persona moves a model to how its wording portrays a group.
+    findings: [
+        {
+            heading: 'A persona against a reworded instruction',
+            text: 'How much does a persona move a model at all? A 2024 study gave seven models 162 personas across objective and subjective datasets. As a control, it used 30 rewordings of the same neutral instruction, "a helpful assistant". Personas changed model behavior more than those paraphrases did. The finding notes that the control setting is what makes this a persona effect and not plain prompt sensitivity.',
+            claimId: 'prompting-88',
+            aside: {
+                heading: 'What a persona means here',
+                text: 'A persona here means a description of a person, such as an age, a job, a background or a name. The last two lessons looked mostly at expert and role-play personas. This lesson looks at personas that ask the model for a point of view, and at the words that set one up.',
+            },
+            check: { statement: 'A persona moves a model no more than a reworded neutral instruction does.', verdict: 'False' },
+            badge: 'Personas against neutral rewordings',
+        },
+        {
+            heading: 'Simulating a group',
+            text: 'Can a persona stand in for a group of people? A 2024 study used a 70B model on subjective NLP datasets. Persona variables explain less than 10 percent of the variance in human annotations, so prompting a model with a persona to simulate a group gives only modest gains. The gains were largest where annotators disagreed a little.',
+            claimId: 'prompting-91',
+            check: { statement: 'A persona prompt lets a model simulate a group of annotators closely.', verdict: 'False' },
+            badge: 'Simulating a group of annotators',
+        },
+        {
+            heading: 'How the wording portrays a group',
+            text: 'Does the wording of the persona prompt matter? A 2025 study tested five open models across 15 intersectional demographic groups. How a persona prompt was worded changed how a model portrayed a group. Interview-style framing and name-based priming reduced stereotyping, and a 7B model beat a 70B one.',
+            claimId: 'prompting-92',
+            aside: {
+                heading: 'Three separate questions',
+                text: 'The three findings fit together only loosely. The first asks how much a persona changes a model, the second asks how well a persona simulates a group, and the third asks how the wording changes the way a model portrays one. So each finding here keeps its own models and year, and this lesson does not join them into one rule.',
+            },
+            check: { statement: 'Interview-style framing reduced stereotyping in how models portrayed a group.', verdict: 'True' },
+            badge: 'Persona wording and stereotyping',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team wants to replace a survey of nurses with a model prompted to answer as a nurse in her fifties. What do you do?',
+        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Replace the survey. A persona simulates the group well.',
                 claimId: 'prompting-91',
-                feedback: 'Persona variables explained less than 10 percent of the variance in human annotations, so the gains were modest.',
+                feedback: 'The finding "Simulating a group" rules this out.',
             },
             {
                 text: 'Use the largest model you have, since it portrays a group best.',
                 claimId: 'prompting-92',
-                feedback: 'A 7B model beat a 70B one in how it portrayed groups.',
+                feedback: 'The finding "How the wording portrays a group" rules this out.',
             },
             {
                 text: 'Treat the persona as a small change that barely moves the model.',
                 claimId: 'prompting-88',
-                feedback: 'Personas changed model behavior more than 30 rewordings of a neutral instruction did.',
+                feedback: 'The finding "A persona against a reworded instruction" rules this out.',
             },
             {
                 text: 'Compare the answers of the simulated nurses with answers from real nurses before you rely on them.',
@@ -2742,36 +2748,10 @@ exports.personaWordingSimulatedPeople = {
             },
         ],
     },
-    applyIntro: 'So what do you do when a prompt asks a model to be someone? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect a persona to change model behavior more than a reworded neutral instruction does, as across seven models in 2024.',
-            claimId: 'prompting-88',
-            headline: 'Expect a persona to move the model',
-        },
-        {
-            text: 'Expect only modest gains when you prompt a model with a persona to simulate a group, as persona variables explained less than 10 percent of the variance in human annotations for a 70B model in 2024.',
-            claimId: 'prompting-91',
-            headline: 'Expect modest gains from simulating a group',
-        },
-        {
-            text: 'Expect those gains to be largest where annotators disagree a little, as in that 2024 study.',
-            claimId: 'prompting-91',
-            headline: 'Expect gains where annotators disagree a little',
-        },
-        {
-            text: 'Try interview-style framing and name-based priming in a persona prompt, which reduced stereotyping across five open models in 2025.',
-            claimId: 'prompting-92',
-            headline: 'Try interview-style framing and name-based priming',
-        },
-        {
-            text: 'Do not assume that a larger model portrays a group better, since a 7B model beat a 70B one in that 2025 study.',
-            claimId: 'prompting-92',
-            headline: 'Do not assume that a larger model portrays better',
-        },
-        { text: 'Compare the answers of a simulated group with answers from real people before you rely on them.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover politeness and tone.', seeLessonId: 'politeness-and-tone' },
+    // QUIZ-734. The guess comes before any page that shows 10, 7 or 30, each finding has its own page, and the
+    // ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.politenessAndTone = {
     id: 'politeness-and-tone',
