@@ -2798,28 +2798,41 @@ export const politenessAndTone: Lesson = {
                 ['Polite against rude wording, in several languages', 'The direction of the effect varies by model, by language and by model generation', '2024 work in three languages, ChatGPT-4o in 2025, five models in 2026'],
                 ['Polite wording, in 150 semantically matched prompt pairs', 'Linguistic sophistication rose 14.1 percent, with smaller effects on accuracy', 'DistilGPT2, 2025'],
             ],
+            // QUIZ-734. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-43', 'prompting-44', 'prompting-130'],
         },
     },
-    why: [
-        'Start with the broad question: does tone move accuracy at all? The finding on that question draws on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout on MMMLU in 2025, and on a 2026 study across six domains. Its finding is that recent general-purpose models are broadly robust to prompt tone in mixed-domain use. Tone effects reach significance only in a subset of humanities tasks, and they lose significance when aggregated. In the 2026 study, static emotional prefixes produced only small accuracy changes.',
-        'So is polite better than rude, or is it the reverse? The finding on direction says that the direction of the politeness effect is not stable: it varies by model, by language and by model generation. In 2024, work on English, Chinese and Japanese found that rude prompts hurt. A 2025 test of ChatGPT-4o found that very rude prompts scored 84.8 percent against 80.8 percent for very polite ones. A 2026 study across five models and three languages found no universal direction.',
-        'If tone moves accuracy so little, what does it move? A 2025 study built 150 semantically matched prompt pairs and ran them on DistilGPT2. Polite prompts mainly changed the style of the answer: they raised linguistic sophistication by 14.1 percent, with smaller effects on accuracy. That result covers DistilGPT2 only.',
-        'The three findings ask different things. The first asks whether tone moves accuracy at all, the second asks which way politeness pushes, and the third asks what polite wording changes. Each finding keeps its own models and year. This lesson does not join them into one rule.',
-    ],
-    truthCheck: [
-        {
-            statement: 'Recent general-purpose models are broadly robust to prompt tone in mixed-domain use.',
-            verdict: 'True',
-        },
-        { statement: 'Rude prompts hurt accuracy.', verdict: 'Partly' },
-        { statement: 'Polite prompts mainly change the style of an answer.', verdict: 'True' },
-        { statement: 'The three findings combine into one rule about tone.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-43', label: 'Recent models and prompt tone' },
-        { claimId: 'prompting-44', label: 'The direction of politeness effects' },
-        { claimId: 'prompting-130', label: 'Polite prompts and answer style' },
+    // QUIZ-734. One page for each finding, from whether tone moves accuracy to what polite wording changes. The
+    // lesson has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Does tone move accuracy?',
+            text: 'Start with the broad question: does tone move accuracy at all? The finding on that question draws on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout on MMMLU in 2025, and on a 2026 study across six domains. Its finding is that recent general-purpose models are broadly robust to prompt tone in mixed-domain use. Tone effects reach significance only in a subset of humanities tasks, and they lose significance when aggregated. In the 2026 study, static emotional prefixes produced only small accuracy changes.',
+            claimId: 'prompting-43',
+            check: { statement: 'Recent general-purpose models are broadly robust to prompt tone in mixed-domain use.', verdict: 'True' },
+            badge: 'Recent models and prompt tone',
+            withMyth: true,
+        },
+        {
+            heading: 'Is polite better than rude?',
+            text: 'So is polite better than rude, or is it the reverse? The finding on direction says that the direction of the politeness effect is not stable: it varies by model, by language and by model generation. In 2024, work on English, Chinese and Japanese found that rude prompts hurt. A 2025 test of ChatGPT-4o found that very rude prompts scored 84.8 percent against 80.8 percent for very polite ones. A 2026 study across five models and three languages found no universal direction.',
+            claimId: 'prompting-44',
+            check: { statement: 'Rude prompts hurt accuracy.', verdict: 'Partly' },
+            badge: 'The direction of politeness effects',
+        },
+        {
+            heading: 'What polite wording changes',
+            text: 'If tone moves accuracy so little, what does it move? A 2025 study built 150 semantically matched prompt pairs and ran them on DistilGPT2. Polite prompts mainly changed the style of the answer: they raised linguistic sophistication by 14.1 percent, with smaller effects on accuracy. That result covers DistilGPT2 only.',
+            claimId: 'prompting-130',
+            aside: {
+                heading: 'Three separate questions',
+                text: 'The three findings ask different things. The first asks whether tone moves accuracy at all, the second asks which way politeness pushes, and the third asks what polite wording changes. Each finding keeps its own models and year. This lesson does not join them into one rule.',
+            },
+            check: { statement: 'Polite prompts mainly change the style of an answer.', verdict: 'True' },
+            badge: 'Polite prompts and answer style',
+        },
     ],
     myth: {
         claimId: 'prompting-46',
@@ -2829,21 +2842,23 @@ export const politenessAndTone: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'A teammate wants to add "please" and "thank you" to every prompt to raise accuracy. What do you do?',
+        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add them. Polite prompts score higher.',
                 claimId: 'prompting-44',
-                feedback: 'The direction of the politeness effect varies by model, by language and by model generation.',
+                feedback: 'The finding "Is polite better than rude?" rules this out.',
             },
             {
                 text: 'Add them, because tone moves accuracy a lot on recent models.',
                 claimId: 'prompting-43',
-                feedback: 'Recent general-purpose models were broadly robust to prompt tone in mixed-domain use.',
+                feedback: 'The finding "Does tone move accuracy?" rules this out.',
             },
             {
                 text: 'Add them, and expect the answers to read the same.',
                 claimId: 'prompting-130',
-                feedback: 'Polite prompts mainly changed the style of the answer, and raised linguistic sophistication by 14.1 percent.',
+                feedback: 'The finding "What polite wording changes" rules this out.',
             },
             {
                 text: 'Test the change of tone on your own task before you count on it.',
@@ -2878,29 +2893,12 @@ export const politenessAndTone: Lesson = {
         culprit: 2,
         solution: 'The polite rewrite. The model, the settings and the questions did not change, and polite prompts mainly change the style of the answer.',
     },
-    applyIntro: 'So what do you do with the tone of a prompt? The three headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect recent general-purpose models to be broadly robust to prompt tone in mixed-domain use, as on GPT-4o mini, Gemini 2.0 Flash and Llama 4 Scout in 2025.',
-            claimId: 'prompting-43',
-            headline: 'Expect recent models to be broadly robust to tone',
-        },
-        {
-            text: 'Expect the direction of a politeness effect to vary by model, by language and by model generation, as a 2026 study across five models and three languages found no universal direction.',
-            claimId: 'prompting-44',
-            headline: 'Expect no fixed direction for politeness',
-        },
-        {
-            text: 'Expect polite wording mainly to change the style of the answer, as it raised linguistic sophistication by 14.1 percent with smaller effects on accuracy on DistilGPT2 in 2025.',
-            claimId: 'prompting-130',
-            headline: 'Expect politeness to change style more than accuracy',
-        },
-        { text: 'Test a change of tone on your own task before you count on it.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover emotional framing, tips and threats.',
         seeLessonId: 'emotion-tips-and-threats',
     },
+    // QUIZ-734. No guess game, so the findings follow the idea. The table recaps the three findings.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const emotionTipsThreats: Lesson = {
