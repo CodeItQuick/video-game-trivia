@@ -68,7 +68,13 @@ const dotClass = (index: number) => {
             :class="STAMP[check.verdict]"
           >{{ check.verdict }}</span>
         </div>
-        <div v-if="!picks[index]" class="flex gap-2 mt-2">
+        <!-- A hidden copy of the reveal shares the cell with the buttons, so the item keeps its height when a pick opens the paragraph. -->
+        <div v-if="!picks[index]" class="grid">
+          <div class="truth-placeholder invisible [grid-area:1/1]" aria-hidden="true">
+            <p class="text-sm mt-1">&nbsp;</p>
+            <p class="mt-2">{{ paragraphs[index] }}</p>
+          </div>
+          <div class="flex items-start gap-2 mt-2 [grid-area:1/1]">
           <button
             v-for="verdict in VERDICTS"
             :key="verdict"
@@ -78,6 +84,7 @@ const dotClass = (index: number) => {
           >
             {{ verdict }}
           </button>
+          </div>
         </div>
         <template v-else>
           <p class="truth-result text-sm mt-1">{{ resultText(index) }}</p>
