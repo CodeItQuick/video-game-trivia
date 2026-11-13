@@ -74,6 +74,13 @@ body {
   color: var(--color-text-primary);
 }
 
+/* QUIZ-695. DM Sans has no tabular figures. index.html loads DM Mono with the
+   digits only, so a digit takes DM Mono and every other letter falls back to DM Sans.
+   ponytail: DM Mono stops at 500, so a bold number is synthesized bold. */
+.tabular-nums {
+  font-family: 'DM Mono', var(--font-body);
+}
+
 /* ── Error banner ──
    One banner for every screen. The dismiss takes --corner-sm inside the
    banner's --corner-md, so the two curves stay concentric. */
