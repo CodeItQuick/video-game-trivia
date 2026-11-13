@@ -89,8 +89,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         evaluationGroup(contamination, [
         ]),
         evaluationGroup(benchmarkValidity, [
+            'errors-in-the-answer-key',
+            'arena-leaderboards',
         ]),
         evaluationGroup(buildingEvalSets, [
+            'how-teams-evaluate-today',
         ]),
     ],
 };
