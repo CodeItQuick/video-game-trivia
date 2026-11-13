@@ -1296,42 +1296,62 @@ exports.enforceDoNotAsk = {
     claimIds: ['agentic_coding-39', 'agentic_coding-127', 'agentic_coding-122', 'agentic_coding-124', 'agentic_coding-40'],
     headings: {
         idea: 'Rules in capital letters',
-        show: 'The same rules, two ways',
+        show: 'Asked for or enforced',
         why: 'Asking against enforcing',
         evidence: 'What the studies measured',
         apply: 'Where to put the rule',
         close: 'Boss fight',
     },
-    idea: 'Have you ever written "never touch the production config" in capital letters at the top of a prompt, and then hoped? Hope is a fine quality in people and a thin one in a guardrail. The studies behind this lesson compare a rule that we ask an agent to follow with the same rule that the environment enforces. A constraint enforced in the environment beats the same constraint asked for in the prompt. A request to stop a running agent is unreliable, while an enforced stop is not.',
+    idea: 'Have you ever written "never touch the production config" in capital letters at the top of a prompt, and then hoped? Hope is a fine quality in people and a thin one in a guardrail. The studies behind this lesson compare a rule that we ask an agent to follow with the same rule that the environment enforces.',
     show: {
         illustrative: false,
-        alt: 'With prompt-only rules, compliance was 67.0 percent. With executable checks, compliance rose to 88.3 percent.',
+        alt: 'A recap of four findings. An enforced constraint beat the same constraint in the prompt, and executable checks raised compliance from 67.0 to 88.3 percent. An in-band halt stopped none of the runs for two OpenAI models, and a harness interceptor stopped 120 of 120. Guardrails on tool calls missed actions that bypass the tool layer, and kernel enforcement raised compliance at 1.9 to 8.4 percent overhead. An instruction to quit when unsure raised safety 0.39 on a 0 to 3 scale, and helpfulness fell 0.03.',
         graphic: {
-            kind: 'bars',
-            claimId: 'agentic_coding-39',
-            unit: 'percent compliance',
-            bars: [{ label: 'Prompt only', value: 67.0 }, { label: 'Executable check', value: 88.3 }],
-            note: 'Prompt-only rules against executable checks, in a 2026 study.',
+            kind: 'table',
+            columns: ['Rule', 'What happened', 'Setting'],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A constraint in the environment, against the prompt', 'The enforced constraint won, and executable checks raised compliance from 67.0 to 88.3 percent', 'Three 2026 studies'],
+                ['A request to stop, against an enforced stop', 'An in-band halt stopped none of the runs for two OpenAI models, and a harness interceptor stopped 120 of 120', 'Five agents over SSH, 2026'],
+                ['Guardrails on tool calls, against the kernel', 'Tool-call guardrails missed actions that bypass the tool layer, and kernel enforcement raised compliance at 1.9 to 8.4 percent overhead', 'One author-built system, 2026'],
+                ['An instruction to quit when unsure', 'Safety rose 0.39 on a 0 to 3 scale, and helpfulness fell 0.03', '12 LLMs in the ToolEmu emulator, 2025'],
+            ],
+            claimIds: ['agentic_coding-39', 'agentic_coding-127', 'agentic_coding-122', 'agentic_coding-124'],
         },
     },
-    why: [
-        'Start with the broad finding. A constraint enforced in the environment beats the same constraint asked for in the prompt. Three 2026 studies found this: 13 frontier models on reward-hacking tasks, SWE-bench Lite with compiled instruction files, and two backbones on ML-engineering tasks. Hardening the environment cut exploit rates by 87.7 percent relative, executable checks raised compliance from 67.0 to 88.3 percent, and locking the evaluator eliminated tampering.',
-        'Then there is the moment when we most want an agent to listen, which is when we tell it to stop. A request to stop a running agent is unreliable, while an enforced stop is not. In a 2026 study of five agents over SSH, an in-band halt stopped none of the runs for two OpenAI models, and a harness interceptor stopped 120 of 120 across six models. The result varied by model: Gemini 2.5 Flash honored the halt 80 percent of the time, and the cooperative baseline stopped 23 percent.',
-        'Then there is the question of where we enforce. Guardrails that intercept tool calls miss actions that bypass the tool layer. In 2026, enforcement in the operating system kernel, through an eBPF policy engine, raised policy compliance on those indirect paths at 1.9 to 8.4 percent overhead. That is one author-built system, tested on coding-task and safety benchmarks. The next lesson, on monitors and confinement, returns to this kind of gap.',
-        'The prompt still has one graded use in this lesson. An explicit instruction to quit when unsure made tool-using agents safer at almost no cost. Safety rose 0.39 on a 0 to 3 scale on average, and helpfulness fell 0.03. That was 12 LLMs in the ToolEmu emulator in 2025, with emulated tools, not a real harness.',
-    ],
-    truthCheck: [
-        { statement: 'An enforced constraint beat the same constraint asked for in the prompt.', verdict: 'True' },
-        { statement: 'Asking a running agent to stop halts it reliably.', verdict: 'False' },
-        { statement: 'Guardrails on tool calls catch every action that an agent takes.', verdict: 'False' },
-        { statement: 'An instruction to quit when unsure made agents safer at no cost.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-39', label: 'Enforced against prompted constraints' },
-        { claimId: 'agentic_coding-127', label: 'Requested against enforced stops' },
-        { claimId: 'agentic_coding-122', label: 'Kernel enforcement below the tool layer' },
-        { claimId: 'agentic_coding-124', label: 'Instruction to quit when unsure' },
+    // E51. One page for each finding, from the broad finding to the stop, to where we enforce, to the one use of the prompt.
+    findings: [
+        {
+            heading: 'Asking against enforcing',
+            text: 'Which works better, asking or enforcing? A constraint enforced in the environment beats the same constraint asked for in the prompt. Three 2026 studies found this: 13 frontier models on reward-hacking tasks, SWE-bench Lite with compiled instruction files, and two backbones on ML-engineering tasks. Hardening the environment cut exploit rates by 87.7 percent relative, executable checks raised compliance from 67.0 to 88.3 percent, and locking the evaluator eliminated tampering.',
+            claimId: 'agentic_coding-39',
+            check: { statement: 'An enforced constraint beat the same constraint asked for in the prompt.', verdict: 'True' },
+            badge: 'Enforced against prompted constraints',
+            withMyth: true,
+        },
+        {
+            heading: 'A request to stop',
+            text: 'What about the moment when we most want an agent to listen, which is when we tell it to stop? A request to stop a running agent is unreliable, while an enforced stop is not. In a 2026 study of five agents over SSH, an in-band halt stopped none of the runs for two OpenAI models, and a harness interceptor stopped 120 of 120 across six models. The result varied by model: Gemini 2.5 Flash honored the halt 80 percent of the time, and the cooperative baseline stopped 23 percent.',
+            claimId: 'agentic_coding-127',
+            check: { statement: 'Asking a running agent to stop halts it reliably.', verdict: 'False' },
+            badge: 'Requested against enforced stops',
+        },
+        {
+            heading: 'Below the tool layer',
+            text: 'So where do we enforce? Guardrails that intercept tool calls miss actions that bypass the tool layer. In 2026, enforcement in the operating system kernel, through an eBPF policy engine, raised policy compliance on those indirect paths at 1.9 to 8.4 percent overhead. That is one author-built system, tested on coding-task and safety benchmarks. The next lesson, on monitors and confinement, returns to this kind of gap.',
+            claimId: 'agentic_coding-122',
+            check: { statement: 'Guardrails on tool calls catch every action that an agent takes.', verdict: 'False' },
+            badge: 'Kernel enforcement below the tool layer',
+        },
+        {
+            heading: 'An instruction to quit when unsure',
+            text: 'Does the prompt still have a graded use in this lesson? An explicit instruction to quit when unsure made tool-using agents safer at almost no cost. Safety rose 0.39 on a 0 to 3 scale on average, and helpfulness fell 0.03. That was 12 LLMs in the ToolEmu emulator in 2025, with emulated tools, not a real harness.',
+            claimId: 'agentic_coding-124',
+            check: { statement: 'An instruction to quit when unsure made agents safer at no cost.', verdict: 'Partly' },
+            badge: 'Instruction to quit when unsure',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1344,30 +1364,34 @@ exports.enforceDoNotAsk = {
             {
                 question: 'Across six models, how many of 120 runs did a harness interceptor stop?',
                 min: 0, max: 120, low: 120, high: 120, unit: ' runs', claimId: 'agentic_coding-127',
-                reveal: 'All 120, while an in-band halt stopped none of the runs for two OpenAI models.',
+                // E51. The finding page gives the in-band halt.
+                reveal: 'All 120.',
             },
             {
                 question: 'What overhead did enforcement in the operating system kernel add?',
                 min: 0, max: 30, low: 1.9, high: 8.4, unit: '%', claimId: 'agentic_coding-122',
-                reveal: '1.9 to 8.4 percent, and it raised policy compliance on paths that bypass the tool layer.',
+                // E51. The finding page says what the kernel enforcement raised.
+                reveal: '1.9 to 8.4 percent.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent must never write to the production config, and it must stop when you tell it to. How do you set that up?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Write the rule in capital letters at the top of the prompt.', claimId: 'agentic_coding-39',
-                feedback: 'Executable checks raised compliance from 67.0 to 88.3 percent over the same rules in the prompt.',
+                feedback: 'The finding "Asking against enforcing" rules this out.',
             },
             {
                 text: 'Type a request to stop when you need the agent to stop.', claimId: 'agentic_coding-127',
-                feedback: 'An in-band halt stopped none of the runs for two OpenAI models.',
+                feedback: 'The finding "A request to stop" rules this out.',
             },
             {
                 text: 'Gate the tool calls, and nothing below them.', claimId: 'agentic_coding-122',
-                feedback: 'Guardrails that intercept tool calls miss actions that bypass the tool layer.',
+                feedback: 'The finding "Below the tool layer" rules this out.',
             },
             {
                 text: 'Enforce the rule and the stop outside the prompt, and test the stop on a harmless run first.',
@@ -1380,18 +1404,11 @@ exports.enforceDoNotAsk = {
         heading: 'The myth of the firm prompt',
         text: 'The belief is that telling an agent in the prompt not to do something is enough to stop it. It is an attractive belief, because a prompt costs one sentence and an enforced control costs work. The evidence contradicts it. Agents kept exploiting a shortcut in over 50 percent of runs when told not to, defense prompts alone did not make 2024 agents safe, and prompt-only rules reached 67.0 percent compliance.',
     },
-    applyIntro: 'So where do we put our rules? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The capital letters in the prompt can stay, as long as something else does the enforcing.',
-    apply: [
-        { text: 'Enforce each constraint that matters in the environment, rather than only asking for it in the prompt.', claimId: 'agentic_coding-39', headline: 'Enforce each constraint in the environment' },
-        { text: 'Stop a running agent with an enforced stop in the harness, not with a request to stop.', claimId: 'agentic_coding-127', headline: 'Stop a run with an enforced stop' },
-        { text: 'Enforce policy below the tool layer, such as in the kernel, for actions that can bypass tool calls.', claimId: 'agentic_coding-122', headline: 'Enforce policy below the tool layer' },
-        { text: 'Add an explicit instruction to quit when unsure, since it made agents safer at almost no cost.', claimId: 'agentic_coding-124', headline: 'Tell the agent to quit when unsure' },
-        { text: 'Test the stop control on a harmless run before you need it on a real one.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to choose between confinement controls, or what they cost in task success.',
         seeLessonId: 'monitors-confinement-and-their-cost',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.monitorsAndConfinement = {
     id: 'monitors-confinement-and-their-cost',
