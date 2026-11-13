@@ -28409,6 +28409,8 @@ the values to tokens, because nothing renders them.
 
 ## E50 — Lesson Order By Build
 
+**E50 is complete, 2026-11-13.** `how-much-format-moves-a-model` opens on a hook, asks for a guess before any figure, gives each finding its own page with a check and an aside, ends on a recap table and the ship-it answer.
+
 Filed on 2026-11-13. A comparison with Josh Comeau's *A Friendly Introduction
 to SVG* (`docs/notes/2026-11-13-comeau-lesson-ordering.md`) found that a lesson
 gives its answer before its question. `lessonSteps` in
@@ -28584,6 +28586,8 @@ asides on the how-large and best-format steps.
 
 ## E51 — All Lessons In The Build Order
 
+**E51 is complete, 2026-11-13.** All 61 lessons are in the build order, the old format is deleted, and `writing-a-lesson` describes one format. The user waived the read of the twelve group batches.
+
 Filed on 2026-11-13. E50 put `how-much-format-moves-a-model` in the build
 order: a hook, a guess before any figure, one finding a page with its own
 check, asides for tangents, the table as a recap, and a ship-it payoff. The
@@ -28615,7 +28619,8 @@ the other groups depend on it.
 - The user read the batch before the ticket is marked done (skill step 8)
 
 ### QUIZ-731 · Put the Prompt Format & Wording lessons in the build order
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** merged in `9d0cae6d`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Discovered by:** E50 on 2026-11-13. The first lesson of this group is in the
 build order, and the next four are not.
 
@@ -28650,7 +28655,8 @@ that is converted, so the list only shrinks.
 ---
 
 ### QUIZ-733 · Put the Instructions & Examples lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `89e3083e`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-731
 
 Convert `choosing-few-shot-examples`, `what-examples-teach`,
@@ -28661,7 +28667,8 @@ guess game.
 ---
 
 ### QUIZ-734 · Put the Personas & Tone lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `915af450`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-731
 
 Convert `what-an-expert-persona-does`, `when-a-persona-hurts`,
@@ -28672,7 +28679,8 @@ guess game.
 ---
 
 ### QUIZ-735 · Put the Chain of Thought & Faithfulness lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `e69ffdff`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-731
 
 Convert `when-chain-of-thought-helps`, `asking-a-modern-model-to-reason`,
@@ -28685,7 +28693,8 @@ the rule in `writing-a-lesson` if the run contradicts it.
 ---
 
 ### QUIZ-736 · Put the Multi-Turn & Long Runs lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `95e83e18`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-735
 
 Convert `lost-across-turns`, `instructions-fade-over-turns`,
@@ -28696,7 +28705,8 @@ has no guess game.
 ---
 
 ### QUIZ-737 · Put the Technique Choice & Portability lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `95e83e18`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-735
 
 Convert `prompting-techniques-age`, `prompts-do-not-travel-between-models`,
@@ -28707,7 +28717,8 @@ them have no ship-it game, and one has no guess game.
 ---
 
 ### QUIZ-738 · Put the Agent Loops & Tools lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `028020a3`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-731
 
 Convert `what-drives-agent-result`, `why-agents-fail`, `tool-selection`,
@@ -28718,7 +28729,8 @@ its `close`, because its bank gives fewer than three boss questions.
 ---
 
 ### QUIZ-739 · Put the Context Files & Memory lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `396d446d`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-735
 
 Convert `what-a-rule-file-does`, `rules-fade-inside-a-session`,
@@ -28728,7 +28740,8 @@ ship-it game.
 ---
 
 ### QUIZ-740 · Put the Delegation & Oversight lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `d25cd997`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-735
 
 Convert `step-by-step-or-all-at-once`, `later-turn-breaks`,
@@ -28739,7 +28752,8 @@ ship-it game.
 ---
 
 ### QUIZ-741 · Put the Verification & Benchmarks lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `013edefb`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-731
 
 Convert `what-a-benchmark-score-hides`, `auditing-an-agent-benchmark`,
@@ -28749,7 +28763,8 @@ Convert `what-a-benchmark-score-hides`, `auditing-an-agent-benchmark`,
 ---
 
 ### QUIZ-742 · Put the Guardrails & Permissions lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `396d446d`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-735
 
 Convert `how-often-agents-act-unsafely`, `enforce-it-do-not-ask-for-it`,
@@ -28759,7 +28774,8 @@ Convert `how-often-agents-act-unsafely`, `enforce-it-do-not-ask-for-it`,
 ---
 
 ### QUIZ-743 · Put the Multi-Agent Coordination lessons in the build order
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `028020a3`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
 **Depends on:** QUIZ-731
 
 Convert `group-of-agents`, `when-a-team-of-agents-helps`,
@@ -29508,17 +29524,17 @@ frontend. Delete the old-format section and its script from
 | QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | Yes       |
 | QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
 | QUIZ-730 | Add an aside for a tangent on a finding step                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
-| QUIZ-731 | Put the Prompt Format & Wording lessons in the build order                                                                    | E51 All Lessons In The Build Order           | P2 | No        |
+| QUIZ-731 | Put the Prompt Format & Wording lessons in the build order                                                                    | E51 All Lessons In The Build Order           | P2 | Yes       |
 | QUIZ-732 | Fail the build on a new lesson that is not in the build order                                                                 | E51 All Lessons In The Build Order           | P3 | Yes       |
-| QUIZ-733 | Put the Instructions & Examples lessons in the build order                                                                    | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-734 | Put the Personas & Tone lessons in the build order                                                                            | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-735 | Put the Chain of Thought & Faithfulness lessons in the build order                                                            | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-736 | Put the Multi-Turn & Long Runs lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-737 | Put the Technique Choice & Portability lessons in the build order                                                             | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-738 | Put the Agent Loops & Tools lessons in the build order                                                                        | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-739 | Put the Context Files & Memory lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-740 | Put the Delegation & Oversight lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-741 | Put the Verification & Benchmarks lessons in the build order                                                                  | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-742 | Put the Guardrails & Permissions lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | No        |
-| QUIZ-743 | Put the Multi-Agent Coordination lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-733 | Put the Instructions & Examples lessons in the build order                                                                    | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-734 | Put the Personas & Tone lessons in the build order                                                                            | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-735 | Put the Chain of Thought & Faithfulness lessons in the build order                                                            | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-736 | Put the Multi-Turn & Long Runs lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-737 | Put the Technique Choice & Portability lessons in the build order                                                             | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-738 | Put the Agent Loops & Tools lessons in the build order                                                                        | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-739 | Put the Context Files & Memory lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-740 | Put the Delegation & Oversight lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-741 | Put the Verification & Benchmarks lessons in the build order                                                                  | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-742 | Put the Guardrails & Permissions lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-743 | Put the Multi-Agent Coordination lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | Yes       |
 | QUIZ-744 | Delete the old lesson format                                                                                                  | E51 All Lessons In The Build Order           | P3 | Yes       |
