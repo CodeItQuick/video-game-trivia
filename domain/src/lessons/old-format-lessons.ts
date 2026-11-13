@@ -25,7 +25,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'when-an-agent-says-it-is-done',
 
     // Guardrails & Permissions
-    'how-often-agents-act-unsafely',
     'enforce-it-do-not-ask-for-it',
     'monitors-confinement-and-their-cost',
     'what-an-approval-covers',

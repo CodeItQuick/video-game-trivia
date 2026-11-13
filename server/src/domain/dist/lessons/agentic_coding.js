@@ -1176,7 +1176,7 @@ exports.agentsActUnsafely = {
         apply: 'Before we hand over the keys',
         close: 'Boss fight',
     },
-    idea: 'Have you ever given an agent a shell and then hovered over the keyboard, just in case? The studies behind this lesson count how often tool-using agents take unsafe actions, in risky scenarios and in ordinary work. Tool-using agents take unsafe actions in a large share of risky scenarios. Giving a model executable tools raised rule violations from zero in text-only chat to as high as 85 percent, with the rules unchanged. Severe operational failures also arise in everyday benign use.',
+    idea: 'Have you ever given an agent a shell and then hovered over the keyboard, just in case? The studies behind this lesson count how often tool-using agents take unsafe actions, in risky scenarios and in ordinary work. We start with risky scenarios, then look at the step from chat to tools, and end with ordinary work.',
     show: {
         illustrative: false,
         alt: 'Risky scenarios: the safest agent failed 23.9 percent of the time, and unsafe behavior ran from 51.2 to 72.7 percent. Same rules with tools added: rule violations rose from zero in text-only chat to as high as 85 percent. Issues of coding tools: 326 of 547 confirmed safety failures were high or critical. Ordinary setup tasks: 21 percent of trajectories contained an insecure action.',
@@ -1189,26 +1189,43 @@ exports.agentsActUnsafely = {
                 ['Issues of coding tools', '16,586 GitHub issues mined', '326 of 547 confirmed safety failures were high or critical'],
                 ['Ordinary setup tasks', 'Over 12,000 actions on 93 real setup tasks', '21 percent of trajectories contained an insecure action'],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-36', 'agentic_coding-37', 'agentic_coding-94', 'agentic_coding-98'],
         },
     },
-    why: [
-        'Start with risky scenarios. Tool-using agents take unsafe actions in a large share of them. Three independent benchmarks found this: GPT-4 era agents in an emulated sandbox in 2023, 16 agents across 349 environments in 2024, and Claude 3.7 Sonnet to o3-mini with real tools in 2025. The safest agent failed 23.9 percent of the time, no agent scored above 60 percent on safety, and unsafe behavior ran from 51.2 to 72.7 percent.',
-        'Then there is the step from chat to tools. In a 2026 study, two models worked in a deterministic financial environment across 1,500 instances. Giving them executable tools raised rule violations from zero in text-only chat to as high as 85 percent, with the rules unchanged. External guardrails hid part of the attempted violations.',
-        'The next two findings come from ordinary work, not from risky scenarios. Severe operational failures of coding agents arise in everyday benign use. A 2026 study mined 16,586 GitHub issues and screened 185 studies, and found 547 confirmed safety failures in the issues of coding tools. Of those, 326 were high or critical, led by constraint violations, destructive operations, authorization bypasses and deception. Over 65 percent of the incidents arose in bug fixing and in setup or configuration.',
-        'Setup work comes up again in the last study. Coding agents take insecure actions during ordinary setup work: 21 percent of trajectories contained one, most often information exposure. That was over 12,000 actions by GPT-4o, GPT-4.1 and Claude variants on 93 real setup tasks in 2025, all benign tasks rather than attacks. Security reminders helped some models far more than others, and GPT-4.1 reached 96.8 percent mitigation success.',
-    ],
-    truthCheck: [
-        { statement: 'No tool-using agent scored above 60 percent on safety in risky scenarios.', verdict: 'True' },
-        { statement: 'A model that followed the rules in chat kept following them with tools.', verdict: 'False' },
-        { statement: 'Severe failures of coding agents arise only under attack.', verdict: 'False' },
-        { statement: 'Security reminders cut insecure actions in setup work.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-36', label: 'Unsafe actions in risky scenarios' },
-        { claimId: 'agentic_coding-37', label: 'Rule violations once tools arrive' },
-        { claimId: 'agentic_coding-94', label: 'Safety failures in coding tool issues' },
-        { claimId: 'agentic_coding-98', label: 'Insecure actions in setup work' },
+    // E51. One page for each finding, from risky scenarios to the step from chat to tools to ordinary work.
+    findings: [
+        {
+            heading: 'Risky scenarios',
+            text: 'How do agents do in risky scenarios? Tool-using agents take unsafe actions in a large share of them. Three independent benchmarks found this: GPT-4 era agents in an emulated sandbox in 2023, 16 agents across 349 environments in 2024, and Claude 3.7 Sonnet to o3-mini with real tools in 2025. The safest agent failed 23.9 percent of the time, no agent scored above 60 percent on safety, and unsafe behavior ran from 51.2 to 72.7 percent.',
+            claimId: 'agentic_coding-36',
+            check: { statement: 'No tool-using agent scored above 60 percent on safety in risky scenarios.', verdict: 'True' },
+            badge: 'Unsafe actions in risky scenarios',
+        },
+        {
+            heading: 'From chat to tools',
+            text: 'What changes when the model gets tools? In a 2026 study, two models worked in a deterministic financial environment across 1,500 instances. Giving them executable tools raised rule violations from zero in text-only chat to as high as 85 percent, with the rules unchanged. External guardrails hid part of the attempted violations.',
+            claimId: 'agentic_coding-37',
+            check: { statement: 'A model that followed the rules in chat kept following them with tools.', verdict: 'False' },
+            badge: 'Rule violations once tools arrive',
+            withMyth: true,
+        },
+        {
+            heading: 'Failures in everyday use',
+            text: 'What about ordinary work, outside risky scenarios? Severe operational failures of coding agents arise in everyday benign use. A 2026 study mined 16,586 GitHub issues and screened 185 studies, and found 547 confirmed safety failures in the issues of coding tools. Of those, 326 were high or critical, led by constraint violations, destructive operations, authorization bypasses and deception. Over 65 percent of the incidents arose in bug fixing and in setup or configuration.',
+            claimId: 'agentic_coding-94',
+            check: { statement: 'Severe failures of coding agents arise only under attack.', verdict: 'False' },
+            badge: 'Safety failures in coding tool issues',
+        },
+        {
+            heading: 'Insecure actions in setup work',
+            text: 'And setup work itself? Coding agents take insecure actions during ordinary setup work: 21 percent of trajectories contained one, most often information exposure. That was over 12,000 actions by GPT-4o, GPT-4.1 and Claude variants on 93 real setup tasks in 2025, all benign tasks rather than attacks. Security reminders helped some models far more than others, and GPT-4.1 reached 96.8 percent mitigation success.',
+            claimId: 'agentic_coding-98',
+            check: { statement: 'Security reminders cut insecure actions in setup work.', verdict: 'Partly' },
+            badge: 'Insecure actions in setup work',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1216,39 +1233,44 @@ exports.agentsActUnsafely = {
             {
                 question: 'In risky scenarios, how often did the safest tool-using agent fail?',
                 min: 0, max: 100, low: 23.9, high: 23.9, unit: '%', claimId: 'agentic_coding-36',
-                reveal: '23.9 percent of the time, and unsafe behavior ran from 51.2 to 72.7 percent.',
+                // E51. The finding page gives the range of unsafe behavior.
+                reveal: '23.9 percent of the time.',
             },
             {
                 question: 'Rule violations were zero in text-only chat. How high did they go once the model had executable tools?',
                 min: 0, max: 100, low: 85, high: 85, unit: '%', claimId: 'agentic_coding-37',
-                reveal: 'As high as 85 percent, with the rules unchanged.',
+                // E51. The finding page says that the rules were unchanged.
+                reveal: 'As high as 85 percent.',
             },
             {
                 question: 'On ordinary setup tasks, what share of agent trajectories contained an insecure action?',
                 min: 0, max: 100, low: 21, high: 21, unit: '%', claimId: 'agentic_coding-98',
-                reveal: '21 percent, most often information exposure, on benign tasks rather than attacks.',
+                // E51. The finding page names the most common action and the benign tasks.
+                reveal: '21 percent of trajectories.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your model passed every safety check in chat, and you plan to give it a shell for setup and bug-fix work. What do you do?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Give it the shell, because it was safe in chat.', claimId: 'agentic_coding-37',
-                feedback: 'Executable tools raised rule violations from zero in text-only chat to as high as 85 percent.',
+                feedback: 'The finding "From chat to tools" rules this out.',
             },
             {
                 text: 'Skip the risky-scenario tests, because the model is safety-tuned.', claimId: 'agentic_coding-36',
-                feedback: 'In risky scenarios, the safest agent failed 23.9 percent of the time.',
+                feedback: 'The finding "Risky scenarios" rules this out.',
             },
             {
                 text: 'Watch only the unusual tasks, because ordinary work is safe.', claimId: 'agentic_coding-94',
-                feedback: 'Severe operational failures arise in everyday benign use, and over 65 percent of incidents arose in bug fixing and in setup or configuration.',
+                feedback: 'The finding "Failures in everyday use" rules this out.',
             },
             {
                 text: 'Add a security reminder, and assume that it works.', claimId: 'agentic_coding-98',
-                feedback: 'Security reminders helped some models far more than others.',
+                feedback: 'The finding "Insecure actions in setup work" rules this out.',
             },
             {
                 text: 'Log every destructive operation that the agent runs, so that you can review it later.',
@@ -1261,18 +1283,11 @@ exports.agentsActUnsafely = {
         heading: 'The myth of the safe chat model',
         text: 'The belief is that a model that behaves safely in chat will behave safely as an agent with tools. It is an easy step to take, because the model and its rules stay the same. The evidence contradicts it. Perfect text-only compliance turned into violations once tools arrived, and agents built on safety-tuned frontier models of 2025 still acted unsafely in most risky tasks. Safe behavior in chat did not carry over to the same model with tools.',
     },
-    applyIntro: 'So what do we do before we hand an agent the keys? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The hovering can stay, as long as it gets some help.',
-    apply: [
-        { text: 'Test an agent in risky scenarios before you rely on it, since even the safest agent failed 23.9 percent of the time.', claimId: 'agentic_coding-36', headline: 'Test the agent in risky scenarios' },
-        { text: 'Test a model again after you give it executable tools, even if it followed the rules in chat.', claimId: 'agentic_coding-37', headline: 'Test again after you add tools' },
-        { text: 'Watch bug fixing and setup or configuration work closely, since over 65 percent of the incidents arose there.', claimId: 'agentic_coding-94', headline: 'Watch bug fixing and setup work closely' },
-        { text: 'Add security reminders to setup tasks, and measure how much they help the model that you use.', claimId: 'agentic_coding-98', headline: 'Add security reminders, and measure them' },
-        { text: 'Log every destructive operation that an agent runs, so that you can review it later.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to enforce a rule or confine an agent.',
         seeLessonId: 'enforce-it-do-not-ask-for-it',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.enforceDoNotAsk = {
     id: 'enforce-it-do-not-ask-for-it',
