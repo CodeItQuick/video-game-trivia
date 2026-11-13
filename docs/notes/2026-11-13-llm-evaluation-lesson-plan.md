@@ -47,8 +47,8 @@ needs two values. "Ship" is a ship-it with `hook: true`.
 | 1 | Judge Bias & Mitigation | Order, template and baseline | -04, -65, -64, -85 | | Gap (-85), Ship |
 | 2 | Judge Bias & Mitigation | Surface over substance | -06, -07, -08, -82, -84 | -83 | Gap (-06), lineup (-07), Ship |
 | 3 | Judge Bias & Mitigation | What a judge knows about the author | -05, -66, -67 | | Ship, detective |
-| 4 | Judge Bias & Mitigation | Fixes for judge bias | -13, -14, -19, -68, -69 | -47 | Roulette (-14), Ship |
-| 5 | Judge Validation | A judge or an overlap metric | -15, -106, -107, -108 | -110 | Roulette (-15), Ship |
+| 4 | Judge Bias & Mitigation | Fixes for judge bias | -13, -14, -19, -68, -69 | -47 | Gap (-14), Ship |
+| 5 | Judge Validation | A judge or an overlap metric | -15, -106, -107, -108 | -110 | Gap (-15), Ship |
 | 6 | Judge Validation | A judge against human labels | -02, -03, -125, -17, -16 | -43 | Gap (-03, -125), Ship |
 | 7 | Judge Validation | Can a judge grade correctness | -09, -10, -11, -12, -105 | -46 | Gap (-10, -105), Ship |
 | 8 | Judge Validation | When judges agree with each other | -70, -78, -81, -126, -63 | -79 | Gap (-78, -81), Ship |
@@ -66,7 +66,7 @@ needs two values. "Ship" is a ship-it with `hook: true`.
 | 20 | Benchmark Validity | Arena leaderboards | -58, -59, -60, -61, -62 | -94 | Gap (-58, -59), Ship |
 | 21 | Building Eval Sets | How teams evaluate today | -38, -39, -40, -109, -123 | | Gap (-40, -109), Ship |
 | 22 | Building Eval Sets | Criteria and reference labels | -74, -111, -124, -127, -128 | -97 | Gap (-127), Ship |
-| 23 | Building Eval Sets | Where the items come from | -75, -76, -77, -73, -41 | -95 | Gap (-73), Ship |
+| 23 | Building Eval Sets | Where the items come from | -75, -76, -77, -73, -41 | -95 | Detective, Ship |
 | 24 | Building Eval Sets | How many items, and how sure | -33, -55, -72, -112 | | Gap (-55), Ship |
 
 **Every lesson can carry a ship-it.** In each lesson, each finding rules out

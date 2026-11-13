@@ -136,11 +136,18 @@ name against the ledger file name before you conclude that the bank is done.
 The ledger is `docs/research/practice/<area>.md`. The script lists only `strong`
 and `moderate` claims with a `key` role, so it removes claims that key no question.
 
-If the area has no lesson yet, the first batch adds three things: a new
+If the area has no lesson yet, the first batch adds four things: a new
 `domain/src/lessons/<area>.ts` with `area: '<area>'` on each lesson, its import
-and entries in `domain/src/lessons/index.ts`, and the per-area count literal in
-`server/tests/role-track.test.js`. Check that `areaOf` of the branch id gives the
-area, so that the branch lists its lessons (log entry 161).
+and entries in `domain/src/lessons/index.ts`, the four banks of the area in
+`lessonBanks` in `domain/src/lessons/boss-fight.ts`, and the per-area count
+literal in `server/tests/role-track.test.js`. Without the `lessonBanks` entry,
+each boss fight of the area finds no question (log entry E52-1). Check that
+`areaOf` of the branch id gives the area, so that the branch lists its lessons
+(log entry 161).
+
+If batches of one area run in parallel, add the area in its own commit first.
+Give each batch its own marked section of the area file. Each batch starts its
+decision log entries with its ticket id, not a number (log entry E52-3).
 
 ### 2. Choose one mechanism for each lesson
 
@@ -319,6 +326,11 @@ Then pick at least two games from the claims of the lesson:
 | A cause that other facts rule in, such as a score drop | `detective` |
 | One action that the findings leave standing | `shipIt` |
 
+If the plan names a game that the claim text cannot carry, pick another game
+from this table, and change the plan table to match. For example, a roulette
+needs two values in each of three rounds, and a gap guesser value must be in
+the claim text (log entry E52-2).
+
 A lesson has no word floor, so cut a paragraph that only repeats a game. Keep
 the 3-to-5-sentence rule on each paragraph that stays. If the bank gives fewer than three boss
 questions, keep `close`: `domain/tests/boss-fight.test.ts` fails a game lesson
@@ -390,6 +402,11 @@ next extraction uses it as evidence.
 ```bash
 cd domain && npm run build
 ```
+
+If the build says that `practice-citations.ts` or `folklore-claims.ts` is stale
+on a Windows checkout, run `node scripts/generate-citations.mjs` from the root.
+If git then shows no content change, commit neither file. The cause is CRLF
+line ends (log entries 341 and E52-4).
 
 Update the test literals that count lessons, and change nothing else in those
 tests (log entry 23). In `9cb5535` these were the files:
