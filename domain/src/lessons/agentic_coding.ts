@@ -889,25 +889,51 @@ export const auditingAgentBenchmark: Lesson = {
             note: 'DeepSWE, 113 original tasks across 91 repositories, 2026.',
         },
     },
-    why: [
-        'Start with the tests, as in the chart above. In a 2026 study with DeepSWE, 113 original tasks across 91 repositories, an independent judge disagreed with the inherited SWE-Bench Pro tests on 32.4 percent of graded runs. For hand-written verifiers, the judge disagreed on 1.4 percent. The inherited tests can fail a correct alternative or pass an incomplete one. It is one study, but it gives us a concrete question to ask of any benchmark: who wrote the tests?',
-        'Next comes the ranking. Across 22 benchmarks from the Holistic Agent Leaderboard and the Harbor Index in 2026, leaderboards ranked fixed model-and-scaffold systems reliably, at 0.935 to 0.994. They ranked the underlying models far less reliably, at 0.148 to 0.841, and the choice of scaffold could change which model wins. More tasks of the same kind improved model ranking by at most 0.097. So a leaderboard ranks systems reliably, and it ranks the models under them far less reliably.',
-        "Then there is the number of runs. In 2026, 8,000 runs of four models on HotpotQA and 1,000 SWE-bench runs showed that repeated runs expose an agent's uncertainty. Tasks where the repeated runs took at most two distinct paths were 82 to 87 percent accurate, against 41 to 65 percent for tasks with four or more. Single-run evaluation misranked models 29.3 percent of the time.",
-        'The last two findings are about logs and reports. A 2026 study ran about 900 branching rollouts on live SWE-bench agent trajectories, and found that a replay of logged trajectories mispredicts what a model swap does. The swap rewrote 61 to 94 percent of the later actions, and only 3 percent of replayed states stayed valid. Determinism at temperature 0 depended on the serving configuration. Separately, a 2026 mapping review of 259 primary studies found that none of 17 verified agent benchmarks reported joint control of contamination, nondeterminism and run cost, and none reported a complete record of run cost.',
-    ],
-    truthCheck: [
-        { statement: 'Tests inherited from a merged fix grade agent solutions as well as hand-written verifiers.', verdict: 'False' },
-        { statement: 'An agent leaderboard gives a reliable ranking.', verdict: 'Partly' },
-        { statement: "Repeated runs of a task expose an agent's uncertainty.", verdict: 'True' },
-        { statement: 'A replay of logged trajectories predicts what a model swap does.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-114', label: 'Inherited tests against hand-written verifiers' },
-        { claimId: 'agentic_coding-87', label: 'System rankings against model rankings' },
-        { claimId: 'agentic_coding-88', label: 'Repeated runs and distinct paths' },
-        { claimId: 'agentic_coding-90', label: 'Replayed trajectories after a model swap' },
-        { claimId: 'agentic_coding-91', label: 'Joint control in 17 benchmarks' },
+    // QUIZ-741. One page for each finding, from the tests that grade a run to what a benchmark reports.
+    findings: [
+        {
+            heading: 'Inherited tests',
+            text: 'Who wrote the tests that grade the agent? In a 2026 study with DeepSWE, 113 original tasks across 91 repositories, an independent judge disagreed with the inherited SWE-Bench Pro tests on 32.4 percent of graded runs. For hand-written verifiers, the judge disagreed on 1.4 percent. The inherited tests can fail a correct alternative or pass an incomplete one.',
+            claimId: 'agentic_coding-114',
+            aside: {
+                heading: 'One study',
+                text: 'It is one study, but it gives us a concrete question to ask of any benchmark: who wrote the tests?',
+            },
+            check: { statement: 'Tests inherited from a merged fix grade agent solutions as well as hand-written verifiers.', verdict: 'False' },
+            badge: 'Inherited tests against hand-written verifiers',
+        },
+        {
+            heading: 'Systems against models',
+            text: 'What does a leaderboard rank? Across 22 benchmarks from the Holistic Agent Leaderboard and the Harbor Index in 2026, leaderboards ranked fixed model-and-scaffold systems reliably, at 0.935 to 0.994. They ranked the underlying models far less reliably, at 0.148 to 0.841, and the choice of scaffold could change which model wins. More tasks of the same kind improved model ranking by at most 0.097. So a leaderboard ranks systems reliably, and it ranks the models under them far less reliably.',
+            claimId: 'agentic_coding-87',
+            check: { statement: 'An agent leaderboard gives a reliable ranking.', verdict: 'Partly' },
+            badge: 'System rankings against model rankings',
+            withMyth: true,
+        },
+        {
+            heading: 'What one run hides',
+            text: "What does a single run hide? In 2026, 8,000 runs of four models on HotpotQA and 1,000 SWE-bench runs showed that repeated runs expose an agent's uncertainty. Tasks where the repeated runs took at most two distinct paths were 82 to 87 percent accurate, against 41 to 65 percent for tasks with four or more. Single-run evaluation misranked models 29.3 percent of the time.",
+            claimId: 'agentic_coding-88',
+            check: { statement: "Repeated runs of a task expose an agent's uncertainty.", verdict: 'True' },
+            badge: 'Repeated runs and distinct paths',
+        },
+        {
+            heading: 'Replaying a model swap',
+            text: 'Can you test a model swap on the logs of old runs? A 2026 study ran about 900 branching rollouts on live SWE-bench agent trajectories, and found that a replay of logged trajectories mispredicts what a model swap does. The swap rewrote 61 to 94 percent of the later actions, and only 3 percent of replayed states stayed valid.',
+            claimId: 'agentic_coding-90',
+            aside: { heading: 'Temperature 0', text: 'Determinism at temperature 0 depended on the serving configuration.' },
+            check: { statement: 'A replay of logged trajectories predicts what a model swap does.', verdict: 'False' },
+            badge: 'Replayed trajectories after a model swap',
+        },
+        {
+            heading: 'What a benchmark reports',
+            text: 'Does the benchmark report what it controlled? A 2026 mapping review of 259 primary studies found that none of 17 verified agent benchmarks reported joint control of contamination, nondeterminism and run cost, and none reported a complete record of run cost. The review checked those 17 benchmarks by hand, in one matrix.',
+            claimId: 'agentic_coding-91',
+            check: { statement: 'None of 17 verified agent benchmarks reported a complete record of run cost.', verdict: 'True' },
+            badge: 'Joint control in 17 benchmarks',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -932,26 +958,28 @@ export const auditingAgentBenchmark: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team must choose the model for its coding agent, and a leaderboard puts one model on top. What do you do?',
+        // QUIZ-741. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Choose the model at the top of the leaderboard.', claimId: 'agentic_coding-87',
-                feedback: 'Leaderboards rank model-and-scaffold systems reliably, and the choice of scaffold can change which model wins.',
+                feedback: 'The finding "Systems against models" rules this out.',
             },
             {
                 text: 'Run each candidate once on your tasks, and compare.', claimId: 'agentic_coding-88',
-                feedback: 'Single-run evaluation misranked models 29.3 percent of the time.',
+                feedback: 'The finding "What one run hides" rules this out.',
             },
             {
                 text: 'Replay your logged trajectories with each candidate.', claimId: 'agentic_coding-90',
-                feedback: 'A replay of logged trajectories mispredicts what a model swap does: a swap rewrote 61 to 94 percent of the later actions.',
+                feedback: 'The finding "Replaying a model swap" rules this out.',
             },
             {
                 text: "Trust the benchmark's tests to grade each run.", claimId: 'agentic_coding-114',
-                feedback: 'An independent judge disagreed with the inherited SWE-Bench Pro tests on 32.4 percent of graded runs.',
+                feedback: 'The finding "Inherited tests" rules this out.',
             },
             {
                 text: 'Assume that the benchmark controlled contamination, nondeterminism and run cost.', claimId: 'agentic_coding-91',
-                feedback: 'None of 17 verified agent benchmarks reported joint control of the three.',
+                feedback: 'The finding "What a benchmark reports" rules this out.',
             },
             {
                 text: 'Run each candidate several times in your own scaffold, and record the model, the scaffold and the runs with each score.',
@@ -964,18 +992,12 @@ export const auditingAgentBenchmark: Lesson = {
         heading: 'The myth of the leaderboard winner',
         text: 'The belief is that a higher score on an agent leaderboard means a better underlying model. It is a natural shortcut, because we usually choose a model, not a scaffold. The evidence contradicts it. Model rankings were far less reliable than system rankings and changed with the scaffold, and single runs misranked agents. A leaderboard score belongs to a system and a run, not to a model alone.',
     },
-    applyIntro: 'So what goes on the audit checklist? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Nobody needs to audit every benchmark, but the one that decides a purchase deserves an hour.',
-    apply: [
-        { text: 'Ask who wrote the tests, and prefer hand-written verifiers over tests inherited from a merged fix.', claimId: 'agentic_coding-114', headline: 'Ask who wrote the tests' },
-        { text: 'Read a leaderboard as a ranking of model-and-scaffold systems, not of models.', claimId: 'agentic_coding-87', headline: 'Read a leaderboard as a ranking of systems' },
-        { text: 'Run each task more than once, and look at how many distinct paths the runs take.', claimId: 'agentic_coding-88', headline: 'Run each task more than once' },
-        { text: 'Test a model swap with live runs, not with a replay of logged trajectories.', claimId: 'agentic_coding-90', headline: 'Test a model swap with live runs' },
-        { text: 'Check whether a benchmark reports contamination, nondeterminism and run cost together.', claimId: 'agentic_coding-91', headline: 'Check for contamination, nondeterminism and run cost' },
-        { text: 'Write down the model, the scaffold and the number of runs next to every score that you report.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to build a benchmark from scratch, or how many runs are enough.',
     },
+    // QUIZ-741. The guess comes before any page that shows 32.4, 82 to 87 or 61 to 94, each finding has its own
+    // page, and the ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const gamingTheVerifier: Lesson = {
