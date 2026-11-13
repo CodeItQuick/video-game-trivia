@@ -9,7 +9,6 @@ interface Props {
   authorName?: string;
   authorAvatar?: string;
   authorUrl?: string;
-  isDark?: boolean;
   showReadMore?: boolean;
   showHeader?: boolean;
 }
@@ -24,7 +23,6 @@ withDefaults(defineProps<Props>(), {
   authorName: '',
   authorAvatar: '',
   authorUrl: '#',
-  isDark: false,
   showReadMore: true,
   showHeader: true
 });
@@ -89,7 +87,7 @@ const handleAuthorClick = (event: Event) => {
           :href="readMoreUrl"
           :class="[
             'text-xl font-bold hover:underline',
-            isDark ? 'text-white hover:text-gray-200' : 'text-gray-700 hover:text-gray-600'
+            'text-text-primary hover:text-text-secondary'
           ]"
           tabindex="0"
           role="link"
@@ -99,7 +97,7 @@ const handleAuthorClick = (event: Event) => {
         </a>
         <p
           v-if="description"
-          :class="['mt-2', isDark ? 'text-gray-400' : 'text-gray-600']"
+          class="mt-2 text-text-secondary"
         >
           {{ description }}
         </p>
@@ -113,7 +111,7 @@ const handleAuthorClick = (event: Event) => {
         :href="readMoreUrl"
         :class="[
           'hover:underline',
-          isDark ? 'text-blue-400' : 'text-blue-600'
+          'text-sage-text'
         ]"
         tabindex="0"
         role="link"
@@ -134,7 +132,7 @@ const handleAuthorClick = (event: Event) => {
           :href="authorUrl"
           :class="[
             'font-bold cursor-pointer',
-            isDark ? 'text-gray-200' : 'text-gray-700'
+            'text-text-primary'
           ]"
           tabindex="0"
           role="link"
