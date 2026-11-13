@@ -57,7 +57,4 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'politeness-and-tone',
     'emotion-tips-and-threats',
     'pressure-and-authority',
-
-    // Technique Choice & Portability
-    'what-makes-someone-good-at-prompting',
 ];

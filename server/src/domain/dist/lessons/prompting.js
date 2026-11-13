@@ -4635,33 +4635,57 @@ exports.goodAtPrompting = {
                     'Medical domain, 2022 to 2024',
                 ],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-132', 'prompting-133', 'prompting-134', 'prompting-135', 'prompting-136', 'prompting-29'],
         },
     },
-    why: [
-        'Start with training. In a 2024 randomized experiment with 30 novices, training people to write clear, complete requirements improved their prompts far more than training them in prompting tricks. The gains were 20 percent against 1 percent, and automatic prompt optimization did not close that gap. Requirement quality tracked output quality.',
-        'What about the parts of a prompt? In a 2025 study on several models and psychological constructs, a systematic search over definitions, instructions and examples improved agreement with human coders much more than personas, chain of thought or explanations did. The search used a held-out training split, which is the method and not a trick.',
-        'Does skill show up in the answers? Among students using ChatGPT in 2024, prompting skill predicted output quality: people who wrote better-structured prompts got better answers. AI literacy partly predicted the skill. That result covers students using ChatGPT only.',
-        'Does writing many prompts give you a feel for the model? In interviews with 20 prompt developers in 2024, across several models, developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond. A 2023 study of non-experts with GPT-3 found that they overgeneralized from single successes. The finding names no model for the 2024 interviews, so this lesson gives their year.',
-        'And prompts inside software? In 1,262 prompt changes in 243 GitHub repositories in 2024, prompts were managed ad hoc. Only 21.9 percent of prompt changes were explained in a commit message, and prompts were rarely reused. The changes also introduced logical inconsistencies. The finding also rests on a 2025 survey of 74 software professionals, and it names no model.',
-        'What about the studies behind the advice? The finding says that the prompting literature frequently lacks a baseline. In a review of 114 papers from 2022 to 2024, 61 percent of prompt-design studies reported no comparison against a non-prompt approach. The review covers the medical domain only. The finding is a statement about the evidence base, and it names no model.',
-    ],
-    truthCheck: [
-        { statement: 'Training in prompting tricks improved novices\' prompts more than training in clear requirements.', verdict: 'False' },
-        { statement: 'A systematic search over definitions, instructions and examples beat personas and chain of thought.', verdict: 'True' },
-        { statement: 'Among students using ChatGPT, better-structured prompts got better answers.', verdict: 'True' },
-        { statement: 'Developers who wrote dozens of prompts formed a reliable mental model of the model.', verdict: 'False' },
-        { statement: 'Most prompt changes in the GitHub repositories were explained in a commit message.', verdict: 'False' },
-        { statement: 'Many medical prompt-design studies report no comparison against a non-prompt approach.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-132', label: 'A randomized experiment with 30 novices' },
-        { claimId: 'prompting-133', label: 'Systematic search, a 2025 study' },
-        { claimId: 'prompting-134', label: 'Students using ChatGPT, 2024' },
-        { claimId: 'prompting-135', label: 'Interviews with 20 prompt developers' },
-        { claimId: 'prompting-136', label: '1,262 prompt changes, 243 repositories' },
-        { claimId: 'prompting-29', label: 'A review of 114 medical papers' },
-        { claimId: 'prompting-123', label: 'The prompt trick myth' },
+    // E51. One page for each finding, from what to train people in to the studies behind the advice.
+    findings: [
+        {
+            heading: 'Requirements or tricks',
+            text: 'What should you train people in? In a 2024 randomized experiment with 30 novices, training people to write clear, complete requirements improved their prompts far more than training them in prompting tricks. The gains were 20 percent against 1 percent, and automatic prompt optimization did not close that gap. Requirement quality tracked output quality.',
+            claimId: 'prompting-132',
+            check: { statement: 'Training in prompting tricks improved novices\' prompts more than training in clear requirements.', verdict: 'False' },
+            badge: 'A randomized experiment with 30 novices',
+            withMyth: true,
+        },
+        {
+            heading: 'The parts of a prompt',
+            text: 'What about the parts of a prompt? In a 2025 study on several models and psychological constructs, a systematic search over definitions, instructions and examples improved agreement with human coders much more than personas, chain of thought or explanations did. The search used a held-out training split, which is the method and not a trick.',
+            claimId: 'prompting-133',
+            check: { statement: 'A systematic search over definitions, instructions and examples beat personas and chain of thought.', verdict: 'True' },
+            badge: 'Systematic search, a 2025 study',
+        },
+        {
+            heading: 'Skill in the answers',
+            text: 'Does skill show up in the answers? Among students using ChatGPT in 2024, prompting skill predicted output quality: people who wrote better-structured prompts got better answers. AI literacy partly predicted the skill. That result covers students using ChatGPT only.',
+            claimId: 'prompting-134',
+            check: { statement: 'Among students using ChatGPT, better-structured prompts got better answers.', verdict: 'True' },
+            badge: 'Students using ChatGPT, 2024',
+        },
+        {
+            heading: 'Writing many prompts',
+            text: 'Does writing many prompts give you a feel for the model? In interviews with 20 prompt developers in 2024, across several models, developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond. A 2023 study of non-experts with GPT-3 found that they overgeneralized from single successes. The finding names no model for the 2024 interviews, so this lesson gives their year.',
+            claimId: 'prompting-135',
+            check: { statement: 'Developers who wrote dozens of prompts formed a reliable mental model of the model.', verdict: 'False' },
+            badge: 'Interviews with 20 prompt developers',
+        },
+        {
+            heading: 'Prompts inside software',
+            text: 'And prompts inside software? In 1,262 prompt changes in 243 GitHub repositories in 2024, prompts were managed ad hoc. Only 21.9 percent of prompt changes were explained in a commit message, and prompts were rarely reused. The changes also introduced logical inconsistencies. The finding also rests on a 2025 survey of 74 software professionals, and it names no model.',
+            claimId: 'prompting-136',
+            check: { statement: 'Most prompt changes in the GitHub repositories were explained in a commit message.', verdict: 'False' },
+            badge: '1,262 prompt changes, 243 repositories',
+        },
+        {
+            heading: 'The studies behind the advice',
+            text: 'What about the studies behind the advice? The finding says that the prompting literature frequently lacks a baseline. In a review of 114 papers from 2022 to 2024, 61 percent of prompt-design studies reported no comparison against a non-prompt approach. The review covers the medical domain only. The finding is a statement about the evidence base, and it names no model.',
+            claimId: 'prompting-29',
+            check: { statement: 'Many medical prompt-design studies report no comparison against a non-prompt approach.', verdict: 'True' },
+            badge: 'A review of 114 medical papers',
+        },
     ],
     myth: {
         claimId: 'prompting-123',
@@ -4679,7 +4703,8 @@ exports.goodAtPrompting = {
                 high: 21.9,
                 unit: '%',
                 claimId: 'prompting-136',
-                reveal: 'Only 21.9 percent, in 2024, and prompts were rarely reused.',
+                // E51. The finding page on -136 says that prompts were rarely reused, so the reveal gives the figure alone.
+                reveal: 'Only 21.9 percent, in 2024.',
             },
             {
                 question: 'In a review of 114 medical papers, what share of prompt-design studies reported no comparison against a non-prompt approach?',
@@ -4696,21 +4721,23 @@ exports.goodAtPrompting = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team wants to get better at prompting, and the budget covers one training course. Which course do you pick?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'A course on prompt tricks such as role-play and "think step by step".',
                 claimId: 'prompting-132',
-                feedback: 'Training in clear, complete requirements improved prompts far more than training in tricks.',
+                feedback: 'The finding "Requirements or tricks" rules this out.',
             },
             {
                 text: 'Have the team use personas and chain of thought in their prompts.',
                 claimId: 'prompting-133',
-                feedback: 'A systematic search over definitions, instructions and examples improved agreement much more than personas or chain of thought.',
+                feedback: 'The finding "The parts of a prompt" rules this out.',
             },
             {
                 text: 'No course, because people learn the model by writing many prompts.',
                 claimId: 'prompting-135',
-                feedback: 'Developers who had written dozens of prompts still struggled to form a reliable mental model of how the model would respond.',
+                feedback: 'The finding "Writing many prompts" rules this out.',
             },
             {
                 text: 'A course on writing clear, complete requirements, checked on your own team\'s tasks.',
@@ -4718,15 +4745,6 @@ exports.goodAtPrompting = {
             },
         ],
     },
-    applyIntro: 'So how do you get better at prompting? The first six steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other people and models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Train people to write clear, complete requirements rather than prompting tricks, as that gave 20 percent gains against 1 percent in a 2024 randomized experiment with 30 novices.', claimId: 'prompting-132', headline: 'Train people in requirements, not tricks' },
-        { text: 'Search systematically over definitions, instructions and examples, as that improved agreement with human coders much more than personas, chain of thought or explanations in a 2025 study on several models.', claimId: 'prompting-133', headline: 'Search over definitions, instructions and examples' },
-        { text: 'Expect better-structured prompts to get better answers, as prompting skill predicted output quality among students using ChatGPT in 2024.', claimId: 'prompting-134', headline: 'Expect structure to pay off' },
-        { text: 'Expect developers who have written dozens of prompts to still struggle to form a reliable mental model of how the model will respond, as in interviews with 20 prompt developers in 2024.', claimId: 'prompting-135', headline: 'Expect experience to leave you guessing' },
-        { text: 'Expect prompts inside software to be managed ad hoc, as only 21.9 percent of 1,262 prompt changes in 243 GitHub repositories in 2024 were explained in a commit message.', claimId: 'prompting-136', headline: 'Expect prompts in code to be ad hoc' },
-        { text: 'Expect prompt-design studies to frequently report no comparison against a non-prompt approach, as 61 percent did in a review of 114 medical-domain papers from 2022 to 2024.', claimId: 'prompting-29', headline: 'Expect many studies to lack a baseline' },
-        { text: 'When you change a prompt in your code, say why in the commit message.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover how much an AI assistant speeds up a developer.' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
