@@ -28630,7 +28630,8 @@ idea page.
 ---
 
 ### QUIZ-732 · Fail the build on a new lesson that is not in the build order
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `oldFormatProblems` in `domain/src/lessons/lesson-check.ts` and the 60-id list in `domain/src/lessons/old-format-lessons.ts`, run by `scripts/check-lessons.mjs` in the domain build. Four tests in `domain/tests/lesson-check.test.ts`. The check runs beside `lessonProblems` and not inside it, because 64 `lessonProblems` tests build lessons in the old format.
 **Discovered by:** E51 on 2026-11-13. `writing-a-lesson` now writes the build
 order, but the build accepts the old format. A new lesson in the old format
 adds one more lesson to convert.
@@ -29507,7 +29508,7 @@ frontend. Delete the old-format section and its script from
 | QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
 | QUIZ-730 | Add an aside for a tangent on a finding step                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
 | QUIZ-731 | Put the Prompt Format & Wording lessons in the build order                                                                    | E51 All Lessons In The Build Order           | P2 | No        |
-| QUIZ-732 | Fail the build on a new lesson that is not in the build order                                                                 | E51 All Lessons In The Build Order           | P3 | No        |
+| QUIZ-732 | Fail the build on a new lesson that is not in the build order                                                                 | E51 All Lessons In The Build Order           | P3 | Yes       |
 | QUIZ-733 | Put the Instructions & Examples lessons in the build order                                                                    | E51 All Lessons In The Build Order           | P3 | No        |
 | QUIZ-734 | Put the Personas & Tone lessons in the build order                                                                            | E51 All Lessons In The Build Order           | P3 | No        |
 | QUIZ-735 | Put the Chain of Thought & Faithfulness lessons in the build order                                                            | E51 All Lessons In The Build Order           | P3 | No        |
