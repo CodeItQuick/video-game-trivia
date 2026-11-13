@@ -25,7 +25,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'how-agents-game-their-verifier',
     'when-an-agent-says-it-is-done',
     // Guardrails & Permissions
-    'monitors-confinement-and-their-cost',
     'what-an-approval-covers',
     // Multi-Agent Coordination
     'group-of-agents',

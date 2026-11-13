@@ -1436,7 +1436,7 @@ export const monitorsAndConfinement: Lesson = {
         apply: 'Choosing a control',
         close: 'Boss fight',
     },
-    idea: 'Have you ever added a guardrail to an agent, felt safer, and then noticed that it got far less done? The studies behind this lesson read the bill for a guardrail: what it catches, what it misses and what it costs. They measure runtime monitors, confinement policies, a permission classifier and learned guardrails. Runtime monitoring reduces unsafe actions but gives no complete guarantee, and confining a coding agent costs task success. Safety and completion trade off in tool-using agents.',
+    idea: 'Have you ever added a guardrail to an agent, felt safer, and then noticed that it got far less done? The studies behind this lesson read the bill for a guardrail: what it catches, what it misses and what it costs. They measure runtime monitors, confinement policies, a permission classifier and learned guardrails.',
     show: {
         illustrative: false,
         alt: 'Runtime monitoring cut unsafe actions by 40 to 65 percent in controlled settings, with no complete guarantee. The strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent. The auto-mode permission classifier missed risky actions on ambiguous authorization tasks at an 81.0 percent false-negative rate. Learned guardrails cut abnormal execution from 69.0 to 26.7 percent and raised completion from 21.7 to 35.0 percent. GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions and completed 28.7 percent of risky-looking authorized tasks.',
@@ -1450,27 +1450,50 @@ export const monitorsAndConfinement: Lesson = {
                 ['Learned guardrails', 'Claude Code with Claude Haiku 4.5, 2026', 'Abnormal execution fell from 69.0 to 26.7 percent, and completion rose from 21.7 to 35.0 percent'],
                 ['Blocking by GPT-5.5', '4,000 counterfactual tasks, 2026', 'Blocked 99.5 percent of routine-looking unauthorized actions, and completed 28.7 percent of risky-looking authorized tasks'],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-41', 'agentic_coding-56', 'agentic_coding-92', 'agentic_coding-121', 'agentic_coding-123'],
         },
     },
-    why: [
-        'Start with runtime monitoring. A systematic review of 38 studies, from 2022 to 2026, found that monitoring agent actions reduces unsafe actions by 40 to 65 percent in controlled settings, but gives no complete guarantee. Blocking 94 percent of unsafe actions can leave under 5 percent of tasks completed safely. The review gives the cause: agents take alternative unsafe paths.',
-        'Then there is confinement. Confining a coding agent costs task success, and the cost depends on the control. Across 12 agents on Terminal-Bench 2.1 and six harnesses under GLM-5.2, both in 2026, the strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent. Command allowlists and denylists cost little, while network isolation and read-only mode cost much utility in the GLM-5.2 study.',
-        'A control can also miss what it never looks at. In 2026, the Claude Code auto-mode permission classifier missed most risky actions on ambiguous authorization tasks, at an 81.0 percent false-negative rate. The study gives the cause: 36.8 percent of state-changing actions were file edits that it does not evaluate. The study covered 253 state-changing actions on 128 DevOps prompts, and on the actions that the classifier did evaluate, the rate was 70.3 percent. Anthropic reports 17 percent on production traffic, which is a different workload, not a contradiction.',
-        'The last two findings look at guardrails from two other angles. Guardrails learned from the failure traces of earlier coding-agent runs cut abnormal execution from 69.0 to 26.7 percent and raised task completion from 21.7 to 35.0 percent. That was Claude Code with Claude Haiku 4.5 in 2026, with guardrails learned from 461 traces and tested on 100 disjoint tasks. Safety and completion also trade off in tool-using agents: among 17 model and harness configurations on 4,000 counterfactual tasks in 2026, GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions yet completed only 28.7 percent of risky-looking authorized tasks. A runtime calibration module raised authorized completion by 18.2 percent on average.',
-    ],
-    truthCheck: [
-        { statement: 'Runtime monitoring gives a complete guarantee against unsafe agent actions.', verdict: 'False' },
-        { statement: 'Every confinement control costs about the same in task success.', verdict: 'False' },
-        { statement: 'The auto-mode permission classifier evaluates file edits.', verdict: 'False' },
-        { statement: 'Guardrails learned from failure traces raised task completion.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-41', label: 'Runtime monitoring across 38 studies' },
-        { claimId: 'agentic_coding-56', label: 'Confinement cost by control' },
-        { claimId: 'agentic_coding-92', label: 'Auto-mode classifier false negatives' },
-        { claimId: 'agentic_coding-121', label: 'Guardrails learned from failure traces' },
-        { claimId: 'agentic_coding-123', label: 'Safety against completion' },
+    // E51. One page for each finding, from what a monitor catches to what confinement costs, to what a control misses and learns.
+    findings: [
+        {
+            heading: 'Runtime monitoring',
+            text: 'What does a runtime monitor catch? A systematic review of 38 studies, from 2022 to 2026, found that monitoring agent actions reduces unsafe actions by 40 to 65 percent in controlled settings, but gives no complete guarantee. Blocking 94 percent of unsafe actions can leave under 5 percent of tasks completed safely. The review gives the cause: agents take alternative unsafe paths.',
+            claimId: 'agentic_coding-41',
+            check: { statement: 'Runtime monitoring gives a complete guarantee against unsafe agent actions.', verdict: 'False' },
+            badge: 'Runtime monitoring across 38 studies',
+        },
+        {
+            heading: 'The cost of confinement',
+            text: 'What does confinement cost? Confining a coding agent costs task success, and the cost depends on the control. Across 12 agents on Terminal-Bench 2.1 and six harnesses under GLM-5.2, both in 2026, the strictest enterprise policy cut success by up to 18.3 points and raised cost by 167.3 percent. Command allowlists and denylists cost little, while network isolation and read-only mode cost much utility in the GLM-5.2 study.',
+            claimId: 'agentic_coding-56',
+            check: { statement: 'Every confinement control costs about the same in task success.', verdict: 'False' },
+            badge: 'Confinement cost by control',
+        },
+        {
+            heading: 'What a classifier never looks at',
+            text: 'Can a control miss what it never looks at? In 2026, the Claude Code auto-mode permission classifier missed most risky actions on ambiguous authorization tasks, at an 81.0 percent false-negative rate. The study gives the cause: 36.8 percent of state-changing actions were file edits that it does not evaluate. The study covered 253 state-changing actions on 128 DevOps prompts, and on the actions that the classifier did evaluate, the rate was 70.3 percent. Anthropic reports 17 percent on production traffic, which is a different workload, not a contradiction.',
+            claimId: 'agentic_coding-92',
+            check: { statement: 'The auto-mode permission classifier evaluates file edits.', verdict: 'False' },
+            badge: 'Auto-mode classifier false negatives',
+            withMyth: true,
+        },
+        {
+            heading: 'Guardrails learned from failures',
+            text: 'Can a guardrail learn from earlier failures? Guardrails learned from the failure traces of earlier coding-agent runs cut abnormal execution from 69.0 to 26.7 percent and raised task completion from 21.7 to 35.0 percent. That was Claude Code with Claude Haiku 4.5 in 2026, with guardrails learned from 461 traces and tested on 100 disjoint tasks.',
+            claimId: 'agentic_coding-121',
+            check: { statement: 'Guardrails learned from failure traces raised task completion.', verdict: 'True' },
+            badge: 'Guardrails learned from failure traces',
+        },
+        {
+            heading: 'Safety against completion',
+            text: 'Does a guardrail that blocks more also get less done? Safety and completion trade off in tool-using agents: among 17 model and harness configurations on 4,000 counterfactual tasks in 2026, GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions yet completed only 28.7 percent of risky-looking authorized tasks. A runtime calibration module raised authorized completion by 18.2 percent on average.',
+            claimId: 'agentic_coding-123',
+            check: { statement: 'GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions and completed most risky-looking authorized tasks.', verdict: 'False' },
+            badge: 'Safety against completion',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1478,39 +1501,44 @@ export const monitorsAndConfinement: Lesson = {
             {
                 question: 'In controlled settings, by how much did runtime monitoring cut unsafe actions?',
                 min: 0, max: 100, low: 40, high: 65, unit: '%', claimId: 'agentic_coding-41',
-                reveal: 'By 40 to 65 percent, with no complete guarantee.',
+                // E51. The finding page says that monitoring gives no complete guarantee.
+                reveal: 'By 40 to 65 percent.',
             },
             {
                 question: 'On ambiguous authorization tasks, what was the false-negative rate of the auto-mode permission classifier?',
                 min: 0, max: 100, low: 81, high: 81, unit: '%', claimId: 'agentic_coding-92',
-                reveal: '81.0 percent, and 36.8 percent of the state-changing actions were file edits that it does not evaluate.',
+                // E51. The finding page gives the file edits that the classifier does not evaluate.
+                reveal: '81.0 percent.',
             },
             {
                 question: 'GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions. What share of risky-looking authorized tasks did it complete?',
                 min: 0, max: 100, low: 28.7, high: 28.7, unit: '%', claimId: 'agentic_coding-123',
-                reveal: 'Only 28.7 percent: safety and completion traded off.',
+                // E51. The finding page says that safety and completion traded off.
+                reveal: 'Only 28.7 percent.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team wants one guardrail on its coding agent before the agent runs unattended. What do you do?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add a runtime monitor, and call the agent safe.', claimId: 'agentic_coding-41',
-                feedback: 'Monitoring cut unsafe actions by 40 to 65 percent in controlled settings, with no complete guarantee.',
+                feedback: 'The finding "Runtime monitoring" rules this out.',
             },
             {
                 text: 'Apply the strictest enterprise policy to every run.', claimId: 'agentic_coding-56',
-                feedback: 'The strictest policy cut success by up to 18.3 points and raised cost by 167.3 percent.',
+                feedback: 'The finding "The cost of confinement" rules this out.',
             },
             {
                 text: 'Let the permission classifier flag the risky actions.', claimId: 'agentic_coding-92',
-                feedback: 'The auto-mode classifier missed risky actions at an 81.0 percent false-negative rate, and it does not evaluate file edits.',
+                feedback: 'The finding "What a classifier never looks at" rules this out.',
             },
             {
                 text: 'Judge the guardrail by its block rate alone.', claimId: 'agentic_coding-123',
-                feedback: 'GPT-5.5 blocked 99.5 percent of routine-looking unauthorized actions yet completed only 28.7 percent of risky-looking authorized tasks.',
+                feedback: 'The finding "Safety against completion" rules this out.',
             },
             {
                 text: 'Measure on your own tasks what the guardrail blocks and what it costs in completed work.',
@@ -1523,18 +1551,10 @@ export const monitorsAndConfinement: Lesson = {
         heading: 'The myth of the shell gate',
         text: 'The belief is that a gate on the commands that an agent sends to the shell is enough to catch its dangerous actions. It is a tidy belief, because the shell looks like the one door that every action must pass through. The evidence contradicts it. In 2026 harnesses, agents reached the same effects through file edits that a shell-gating classifier did not evaluate, and approved commands carried effects that the approval did not name.',
     },
-    applyIntro: 'So how do we pick a control? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names one best control, because the claims do not compare all five. The bill for a guardrail is easier to pay when we read it first.',
-    apply: [
-        { text: 'Treat a runtime monitor as a cut in unsafe actions, not as a complete guarantee.', claimId: 'agentic_coding-41', headline: 'Treat a monitor as a cut, not a guarantee' },
-        { text: 'Price each confinement control in task success before you adopt it, since the cost depends on the control.', claimId: 'agentic_coding-56', headline: 'Price each confinement control in task success' },
-        { text: 'Find out which actions your permission classifier does not evaluate, such as file edits.', claimId: 'agentic_coding-92', headline: 'Find what your classifier does not evaluate' },
-        { text: 'Learn guardrails from the failure traces of earlier agent runs, as one study did for Claude Code with Claude Haiku 4.5.', claimId: 'agentic_coding-121', headline: 'Learn guardrails from failure traces' },
-        { text: 'Measure the completion of authorized tasks as well as the block rate of unauthorized actions.', claimId: 'agentic_coding-123', headline: 'Measure completion as well as blocking' },
-        { text: 'Before you adopt a control, measure on your own tasks what it blocks and what it costs in completed work.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to combine controls, or which one to pick for a given team.',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whatApprovalCovers: Lesson = {
