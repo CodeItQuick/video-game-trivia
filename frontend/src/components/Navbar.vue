@@ -11,14 +11,12 @@ interface NavItem {
 interface Props {
   items: NavItem[];
   activeItem?: string;
-  isDark?: boolean;
   /** Where the API lives, so the account can be deleted. QUIZ-138. */
   hostAddress?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   activeItem: '',
-  isDark: false,
   hostAddress: ''
 });
 
@@ -53,8 +51,8 @@ const removeAccount = async () => {
 </script>
 
 <template>
-  <nav :class="['bg-surface border-b border-border', isDark ? 'dark' : '']">
-    <div class="container flex items-center justify-center flex-wrap gap-y-1 px-4 py-3 sm:p-6 mx-auto text-sm sm:text-base text-gray-600 capitalize">
+  <nav class="bg-surface border-b border-border">
+    <div class="container flex items-center justify-center flex-wrap gap-y-1 px-4 py-3 sm:p-6 mx-auto text-sm sm:text-base text-text-secondary capitalize">
       <button
         v-for="item in items"
         :key="item.id"
@@ -65,8 +63,8 @@ const removeAccount = async () => {
           'transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap',
           'border-b-2',
           activeItem === item.id
-            ? 'text-gray-800 border-sage'
-            : 'border-transparent hover:text-gray-800 hover:border-sage'
+            ? 'text-text-primary border-sage'
+            : 'border-transparent hover:text-text-primary hover:border-sage'
         ]"
       >
         <svg
@@ -82,7 +80,7 @@ const removeAccount = async () => {
       <template v-if="session.available">
         <span
           v-if="session.isAuthenticated.value"
-          class="mx-1 sm:mx-6 whitespace-nowrap text-gray-800"
+          class="mx-1 sm:mx-6 whitespace-nowrap text-text-primary"
           data-testid="account-name"
         >{{ session.name.value }}</span>
 
@@ -90,7 +88,7 @@ const removeAccount = async () => {
           v-if="session.isAuthenticated.value"
           type="button"
           id="delete-account"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap text-sm underline border-b-2 border-transparent hover:text-gray-800"
+          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap text-sm underline border-b-2 border-transparent hover:text-text-primary"
           @click="removeAccount"
         >
           Delete account
@@ -100,7 +98,7 @@ const removeAccount = async () => {
           v-if="session.isAuthenticated.value"
           type="button"
           id="log-out"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-gray-800 hover:border-sage"
+          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-text-primary hover:border-sage"
           @click="session.logOut()"
         >
           Log out
@@ -110,7 +108,7 @@ const removeAccount = async () => {
           v-else
           type="button"
           id="log-in"
-          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-gray-800 hover:border-sage"
+          class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-text-primary hover:border-sage"
           @click="session.logIn()"
         >
           Log in

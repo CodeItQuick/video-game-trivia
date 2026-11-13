@@ -93,19 +93,19 @@ const closeFromBackdrop = (event: MouseEvent) => {
     <div
       v-if="show"
       id="question-history-modal"
-      class="bg-[#FFFFFF] rounded-xl p-8 max-w-[800px] w-full max-h-[90vh] overflow-y-auto overscroll-contain relative shadow-[0_4px_20px_rgba(0,0,0,0.5)] text-[#1E2328] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-black/5 [&::-webkit-scrollbar-track]:rounded [&::-webkit-scrollbar-thumb]:bg-black/20 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb:hover]:bg-black/30"
+      class="bg-surface rounded-xl p-8 max-w-[800px] w-full max-h-[90vh] overflow-y-auto overscroll-contain relative shadow-[0_4px_20px_rgba(0,0,0,0.5)] text-text-primary [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-black/5 [&::-webkit-scrollbar-track]:rounded [&::-webkit-scrollbar-thumb]:bg-black/20 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb:hover]:bg-black/30"
       @click.stop
     >
       <button
         id="close-button"
-        class="absolute top-4 right-4 bg-black/5 hover:bg-black/10 border-none text-[#1E2328] text-2xl w-10 h-10 rounded-full cursor-pointer transition-colors duration-200"
+        class="absolute top-4 right-4 bg-black/5 hover:bg-black/10 border-none text-text-primary text-2xl w-10 h-10 rounded-full cursor-pointer transition-colors duration-200"
         aria-label="Close"
         @click="emit('close')"
       ><span aria-hidden="true">✕</span></button>
 
-      <h2 id="question-history-title" class="mt-0 mb-6 text-[#4A7C6B] text-2xl">📝 Your Answers</h2>
+      <h2 id="question-history-title" class="mt-0 mb-6 text-sage text-2xl">📝 Your Answers</h2>
 
-      <div v-if="loading" class="text-center p-8 text-[#6B7280]">Loading your answers...</div>
+      <div v-if="loading" class="text-center p-8 text-text-secondary">Loading your answers...</div>
 
       <div v-else-if="error" class="error-banner">
         <span>{{ error }}</span>
@@ -130,7 +130,7 @@ const closeFromBackdrop = (event: MouseEvent) => {
         />
       </div>
 
-      <div v-else class="text-center p-8 text-[#6B7280]">No answers to review.</div>
+      <div v-else class="text-center p-8 text-text-secondary">No answers to review.</div>
     </div>
   </dialog>
 </template>

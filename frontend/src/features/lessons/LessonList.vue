@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue';
-import SimpleCard from '../../components/SimpleCard.vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watchEffect } from 'vue';
+import AppButton from '../../components/AppButton.vue';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
+import { SITE_TITLE, pageTitle } from '../../page-title';
+import { rememberedStep } from './lesson-steps';
 
 const props = defineProps<{
   hostAddress: string;
@@ -30,10 +32,27 @@ const load = async () => {
     );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     listing.value = await response.json();
+    void loadBranchLabel();
   } catch {
-    error.value = 'Failed to load the lessons.';
+    error.value = 'The lessons did not load. Check your connection, then try again.';
   } finally {
     loading.value = false;
+  }
+};
+
+// QUIZ-678. The list API names the branch by id only, and the track holds its label.
+// Without it the heading says "Lessons", so a failed read is not worth a banner.
+const branchLabel = ref<string | null>(null);
+const loadBranchLabel = async () => {
+  const { branchId, trackId } = listing.value ?? {};
+  if (!branchId || !trackId) return;
+  try {
+    const response = await fetch(`${props.hostAddress}/api/track?track=${encodeURIComponent(trackId)}`);
+    if (!response.ok) return;
+    const track: { branches: { id: string; label: string }[] } = await response.json();
+    branchLabel.value = track.branches.find(branch => branch.id === branchId)?.label ?? null;
+  } catch {
+    // The heading stays "Lessons".
   }
 };
 
@@ -50,7 +69,8 @@ const scrollToLinkedGroup = async () => {
   }
   if (!wanted) return;
   await nextTick();
-  const heading = [...(root.value?.querySelectorAll('.lesson-group-title') ?? [])].find(h => h.textContent?.trim() === wanted);
+  // The data attribute holds the bank category as sent, because the heading shows it in sentence case. QUIZ-689.
+  const heading = [...(root.value?.querySelectorAll<HTMLElement>('.lesson-group-title') ?? [])].find(h => h.dataset.group === wanted);
   heading?.scrollIntoView?.();
 };
 
@@ -70,13 +90,43 @@ const sections = computed(() => {
   return result;
 });
 
-const questionLabel = (count: number) => (count === 1 ? '1 question' : `${count} questions`);
+// QUIZ-675. A started lesson opens where this browser left it, and a completed one on step 1.
+const lessonHref = (lesson: Summary) =>
+  lesson.status === 'started' && rememberedStep(lesson.id) > 1 ? `?lesson=${lesson.id}&step=${rememberedStep(lesson.id)}` : `?lesson=${lesson.id}`;
+// QUIZ-705. The tab names the branch once the track says what it is called.
+watchEffect(() => {
+  if (listing.value) document.title = pageTitle(branchLabel.value ? `${branchLabel.value} lessons` : 'Lessons');
+});
+onUnmounted(() => {
+  document.title = SITE_TITLE;
+});
+
+// QUIZ-678. One way in: the first lesson in reading order that this player has not completed.
+const nextUp = computed(() => listing.value?.lessons.find(lesson => lesson.status !== 'completed') ?? null);
+const anyRead = computed(() => listing.value?.lessons.some(lesson => Boolean(lesson.status)) ?? false);
+const completedCount = computed(() => listing.value?.lessons.filter(lesson => lesson.status === 'completed').length ?? 0);
+// QUIZ-687. The count is of the quiz questions that cite the lesson's claims, not the length of the lesson.
+// QUIZ-689. A group title is a bank category in title case, which the quiz tags
+// and the results-screen link also use, so only the heading changes case.
+// ponytail: lowers every later letter; an acronym in a category would need a list.
+const sentenceCase = (title: string) => title.charAt(0) + title.slice(1).toLowerCase();
+const questionLabel = (count: number) => (count === 1 ? 'Backs 1 quiz question' : `Backs ${count} quiz questions`);
 const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId}` : '/');
 </script>
 
 <template>
   <section ref="root" class="lesson-list max-w-3xl mx-auto">
-    <p v-if="loading">Loading the lessons…</p>
+    <!-- QUIZ-709. Bars and cards in the places of what replaces them, so the page does not jump. -->
+    <div v-if="loading" class="lesson-loading motion-safe:animate-pulse" role="status">
+      <span class="sr-only">Loading the lessons…</span>
+      <div class="h-5 w-32 rounded bg-border mb-2" />
+      <div class="h-9 w-1/2 rounded bg-border mb-1" />
+      <div class="h-5 w-36 rounded bg-border mb-4" />
+      <div class="h-11 w-72 max-w-full rounded-md bg-border" />
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+        <li v-for="card in 4" :key="card" class="h-48 rounded-lg bg-border" />
+      </ul>
+    </div>
 
     <div v-else-if="!listing" class="error-banner" role="alert">
       <span>{{ error }}</span>
@@ -84,35 +134,49 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
     </div>
 
     <template v-else>
-      <h1 class="text-(length:--type-xl) leading-snug font-semibold mb-4">Lessons</h1>
+      <!-- QUIZ-677. The way back sits above the first group, not under 35 cards. -->
+      <a :href="backHref()" class="text-sage underline lesson-back inline-block text-(length:--type-sm) mb-2">
+        {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
+      </a>
+      <!-- QUIZ-694. The heading font, as on the results screens. Libre Baskerville loads at 700. -->
+      <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-1">{{ branchLabel ? `${branchLabel} lessons` : 'Lessons' }}</h1>
       <p v-if="listing.lessons.length === 0" class="lesson-list-empty mb-4">No lessons yet</p>
       <template v-else>
+        <p class="lesson-list-completed text-(length:--type-sm) mb-4">{{ completedCount }} of {{ listing.lessons.length }} completed</p>
+        <AppButton v-if="nextUp" :href="lessonHref(nextUp)" class="lesson-list-continue mb-2">
+          {{ anyRead ? 'Continue' : 'Start' }}: {{ nextUp.title }} →
+        </AppButton>
+        <!-- QUIZ-685. A flex gap does not collapse, so the groups sit 32 px apart, twice the gap between cards. -->
+        <div class="lesson-groups flex flex-col gap-8 mt-6">
         <div v-for="section in sections" :key="section.title ?? ''" class="lesson-group">
-          <h2 v-if="section.title" class="lesson-group-title text-(length:--type-lg) leading-snug font-semibold mt-6 mb-3 scroll-mt-24">{{ section.title }}</h2>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-            <!-- QUIZ-581. The content slot, because the card's own title link calls preventDefault. -->
+          <h2 v-if="section.title" :data-group="section.title" class="lesson-group-title font-heading text-(length:--type-lg) leading-snug font-bold mb-3 scroll-mt-24">{{ sentenceCase(section.title) }}</h2>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- QUIZ-679. A card of its own: 16 px sides, so the text column is 311 px at 375 px.
+                 The title link stretches over the card, so a click anywhere opens the lesson. -->
             <li v-for="lesson in section.lessons" :key="lesson.id" class="lesson-card">
-              <SimpleCard :show-read-more="false" :show-header="false" class="h-full">
-                <template #content>
-                  <a :href="`?lesson=${lesson.id}`" class="text-sage underline font-semibold lesson-list-title">{{ lesson.title }}</a>
-                  <p class="lesson-list-opening mt-2">{{ lesson.opening }}</p>
-                  <p class="text-(length:--type-sm) mt-2">
+              <div
+                class="relative h-full flex flex-col px-4 py-4 rounded-lg"
+                :class="lesson.status === 'completed' ? 'lesson-card--completed bg-bg ring-1 ring-border' : 'bg-surface shadow-md'"
+              >
+                <a :href="lessonHref(lesson)" class="text-sage underline font-semibold text-(length:--type-lg) leading-snug text-pretty lesson-list-title after:absolute after:inset-0">{{ lesson.title }}</a>
+                <p class="lesson-list-opening mt-2 text-pretty" :class="{ 'text-text-secondary': lesson.status === 'completed' }">{{ lesson.opening }}</p>
+                <!-- The meta line is the last line of the card, so two cards in a row align it. -->
+                <div class="mt-auto pt-2 text-(length:--type-sm)">
+                  <!-- QUIZ-658, QUIZ-660. Said in words, so the colour is not the message. -->
+                  <p v-if="lesson.status === 'completed'" class="lesson-status lesson-status--completed font-semibold mb-2 text-sage-hover">✓ Completed</p>
+                  <p v-else-if="lesson.status === 'started'" class="lesson-status lesson-status--started mb-2">Started</p>
+                  <p>
                     <span class="lesson-list-count">{{ questionLabel(lesson.questionCount) }}</span>
                     <span aria-hidden="true"> · </span>
                     <span class="lesson-list-minutes">{{ lesson.minutes }} min read</span>
                   </p>
-                  <!-- QUIZ-658, QUIZ-660. Said in words, so the colour is not the message. -->
-                  <p v-if="lesson.status === 'completed'" class="lesson-status lesson-status--completed text-(length:--type-sm) font-semibold mt-2 text-sage-hover">✓ Completed</p>
-                  <p v-else-if="lesson.status === 'started'" class="lesson-status lesson-status--started text-(length:--type-sm) mt-2">Started</p>
-                </template>
-              </SimpleCard>
+                </div>
+              </div>
             </li>
           </ul>
         </div>
+        </div>
       </template>
-      <a :href="backHref()" class="text-sage underline lesson-back">
-        {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
-      </a>
     </template>
   </section>
 </template>

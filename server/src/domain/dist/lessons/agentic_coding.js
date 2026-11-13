@@ -1531,7 +1531,7 @@ exports.whatApprovalCovers = {
     why: [
         'Start with what the yes binds to. An approval prompt binds the decision to the invoked command, not to everything it sets off: package hooks, MCP network calls and session-scoped grants carried effects that the approval record did not name. Two 2026 studies of the Claude Code, Codex CLI and Cursor harnesses found this. Between them, 40 of 111 approval and trace pairs left residual effects under explicit fields, and four of six laundering classes were reproduced on Claude Code. This is a harness measurement, not a model one.',
         'Then there is how much the harness asks at all. Permissive permission gating lets an agent act outside the task. On benign requests, permissive harnesses took out-of-scope actions in 5.4 to 27.7 percent of runs, against 0.2 to 4.5 percent for an ask-to-continue harness. That was about 7,500 runs of Claude Code, Codex CLI, Gemini CLI and OpenHands on six base models in 2026, in one study. Removing the consent declaration from the prompt raised the rate on Claude Code from 0.0 to 17.1 percent.',
-        'Then there is the person who answers. Developers do not apply constant scrutiny to agent permission requests: scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action. That comes from 18 interviews and 115 surveyed practitioners, and a formative survey of 21 engineers, all in 2026 and all self-report. No study that the ledger found measured whether developers read a prompt before they approve it.',
+        'Then there is the person who answers. Developers do not apply constant scrutiny to agent permission requests: scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action. That comes from 18 interviews and 115 surveyed practitioners, and a formative survey of 21 engineers, all in 2026 and all self-report. No study that our review found measured whether developers read a prompt before they approve it.',
         'Reviewers also disagree with each other. Reviewers agree only moderately on which agent actions are risky, at a Fleiss kappa of 0.52 on 125 hand-labeled actions in one 2026 study. So an approval gate has no single correct label to aim at. The last finding asks a model to write the permissions instead: frontier models asked to write a least-privilege policy for a terminal task both omit permissions that the task needs and grant unused or sensitive ones. More reasoning only makes each model more consistent in its own failure, on AuthBench, 120 terminal tasks with human-reviewed labels, in 2026.',
     ],
     truthCheck: [
@@ -1722,13 +1722,13 @@ exports.rulesFadeInSession = {
         'Start with the fall itself. Inside one agent session, compliance with a context-file convention falls as the agent writes more code, at about 5.6 percent lower odds per generated function. That was 1,650 Claude Code sessions in 2026, mainly with Sonnet 4.6 and with an Opus 4.6 check, on two TypeScript codebases. Two limits come with the result. The researchers found it during analysis rather than specifying it in advance, and the fall was non-monotonic.',
         'So is the shape of the file to blame? The same factorial study varied the structure of the context file: its size, the position of an instruction, the file architecture and contradictions in adjacent files. None of these produced a detectable effect on instruction adherence. For size and for contradictions, the null results have affirmative Bayes factors. For position and architecture, the study only failed to reject the null.',
         'Then there is memory. A remembered correction is not a followed one: with a memory system in place, 57.5 percent of applicable preference checks were still violated. Corrections compiled into runtime checks cut violations sharply. The study also ran coding-agent tasks on ClawArena, where held-out violations fell from 100.0 to 37.6 percent. That was one 2026 study with Mem0 memory and simulated users, on tasks from anonymized real-user friction cases.',
-        'Put the three findings side by side, and notice what they do not say. No row gives a cause for the fall in compliance. The memory result is about remembered corrections, not about conventions in a context file. So the title of this lesson names what happened, and the rows leave the reason open.',
+        'Put the three findings side by side, and notice what they do not say. No finding gives a cause for the fall in compliance. The memory result is about remembered corrections, not about conventions in a context file. So the title of this lesson names what happened, and the findings leave the reason open.',
     ],
     truthCheck: [
         { statement: 'Compliance with a context-file convention fell as the agent wrote more code in one session.', verdict: 'True' },
         { statement: 'Changing the size of the context file changed instruction adherence.', verdict: 'False' },
         { statement: 'A memory system kept the corrections, and the agent then followed them.', verdict: 'Partly' },
-        { statement: 'The rows explain why compliance falls inside a session.', verdict: 'False' },
+        { statement: 'The findings explain why compliance falls inside a session.', verdict: 'False' },
     ],
     evidence: [],
     evidenceBadges: [
@@ -1773,7 +1773,7 @@ exports.rulesFadeInSession = {
             },
         ],
     },
-    applyIntro: 'So what do we do about a rule that fades? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a rule that holds to the end of a session, because no row gives one.',
+    applyIntro: 'So what do we do about a rule that fades? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a rule that holds to the end of a session, because no finding gives one.',
     apply: [
         { text: 'Expect compliance with a context-file convention to fall as an agent writes more code in one session.', claimId: 'agentic_coding-14', headline: 'Expect compliance to fall over a session' },
         { text: 'Do not count on a change to the size, instruction position or architecture of a context file to raise instruction adherence.', claimId: 'agentic_coding-15', headline: 'Do not count on restructuring the file' },
@@ -1979,7 +1979,7 @@ exports.howAgentsUseSkills = {
         heading: 'The myth of the harmless skill',
         text: 'The belief is that adding a skill to an agent can only help, because the agent ignores a skill that does not apply. It is a comfortable belief, since a skill looks like a page that sits unread until it is needed. The evidence contradicts it. In 2026 studies, a skill changed agent behavior while never invoked, seemingly relevant skills caused functional failures, and 16 of 84 benchmark tasks lost performance when skills were added.',
     },
-    applyIntro: 'So how do we put skills to work? The six headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a gain on your own tasks, because the rows measured benchmarks and replayed sessions.',
+    applyIntro: 'So how do we put skills to work? The six headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them promises a gain on your own tasks, because the research measured benchmarks and replayed sessions.',
     apply: [
         { text: 'Write focused skills with at most three modules rather than larger or exhaustive bundles.', claimId: 'agentic_coding-101', headline: 'Write focused skills of three modules or fewer' },
         { text: 'Do not count on an agent to find the right skill itself in a large collection, since the gains fell toward the no-skill baseline.', claimId: 'agentic_coding-102', headline: 'Do not count on the agent to find skills' },
@@ -2077,7 +2077,7 @@ exports.stepByStepOrAllAtOnce = {
             },
         ],
     },
-    applyIntro: 'So how do we work with the agent? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says how often to check in, because no row gives a rate.',
+    applyIntro: 'So how do we work with the agent? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says how often to check in, because no finding gives a rate.',
     apply: [
         { text: 'Work with an agent incrementally on a real issue rather than delegating the whole task in one shot.', claimId: 'agentic_coding-47', headline: 'Work with the agent incrementally' },
         { text: "Take part in an agent's decisions step by step, since with a spreadsheet agent that surfaced errors that a review of the finished output would have missed.", claimId: 'agentic_coding-85', headline: 'Take part in its decisions step by step' },
@@ -2181,7 +2181,7 @@ exports.whoCatchesMisalignment = {
             },
         ],
     },
-    applyIntro: 'So what do we do with the catch that lands on us? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them hands the catch back to the agent, because no row shows an agent that resolves most misalignment itself.',
+    applyIntro: 'So what do we do with the catch that lands on us? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them hands the catch back to the agent, because no finding shows an agent that resolves most misalignment itself.',
     apply: [
         { text: 'Expect to resolve most visible misalignment with a coding agent yourself, through explicit correction.', claimId: 'agentic_coding-48', headline: 'Expect to resolve misalignment yourself' },
         { text: 'Expect to push back on agent output often, and do not assume that all agent-produced code reaches your commits.', claimId: 'agentic_coding-97', headline: 'Expect to push back often' },
@@ -2224,7 +2224,7 @@ exports.checkingPlanSteppingIn = {
     why: [
         "Start with the plan. Users of a plan-then-execute agent trusted plausible but flawed plans. The agent did well only with a high-quality plan and the user involved in the execution. That was 248 participants on six daily-assistant tasks of different risk, in 2025, with a model that the abstract does not name. The plan was the agent's own, not a specification that the user wrote.",
         'So in that study, a good plan alone was not enough. What about stepping in once the run starts? The oversight strategy for a computer-use agent changed how many problematic actions users met but not their ability to intervene, because control returned too early or too late. That was 48 participants in 192 live web sessions, in 2026.',
-        'The same study found two more things. Users judged whether an action was correct, not whether it was safe. Upfront plan approval also reduced scrutiny at run time. It is one study, and the ledger notes that.',
+        'The same study found two more things. Users judged whether an action was correct, not whether it was safe. Upfront plan approval also reduced scrutiny at run time. It is one study, and our review notes that.',
         'Then there is the case of one person and many agents. When one person supervises several AI agents that depend on one another, less severe errors are masked and workload rises. That was a mixed-methods study with 80 participants and AI teammates in a decision task, in 2026. Perceptions of the agents followed the limited sensitivity of users to error severity, not their understanding of the agents.',
         'Notice where these studies were run. The plan study used daily-assistant tasks, the oversight study used live web sessions, and the third study used a decision task. None of the three watched a coding agent, so this lesson does not say that the same results hold for one.',
     ],
@@ -2284,7 +2284,7 @@ exports.checkingPlanSteppingIn = {
         heading: 'The myth of the approved plan',
         text: "The belief is that approving an agent's plan before the run keeps the run safe. It is a tidy belief, because one approval feels like one decision made well. The evidence contradicts it. Plans left unlisted safeguards open, upfront approval reduced scrutiny at run time, and users trusted plausible but flawed plans, with 2025 and 2026 agents.",
     },
-    applyIntro: 'So how do we check a plan and step in? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says when to take back control, because no row gives a right moment.',
+    applyIntro: 'So how do we check a plan and step in? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says when to take back control, because no finding gives a right moment.',
     apply: [
         { text: 'Do not take a plausible plan for a sound one, since users trusted plausible but flawed plans.', claimId: 'agentic_coding-79', headline: 'Do not take a plausible plan for sound' },
         { text: 'Stay involved in the execution after you approve a plan, since the agent did well only with a high-quality plan and the user involved in the execution.', claimId: 'agentic_coding-79', headline: 'Stay involved after you approve' },
@@ -2324,7 +2324,7 @@ exports.recoveringDriftedRun = {
     },
     why: [
         'Start with how a run goes wrong. Agent failures on tasks the agent can solve grow gradually as the trajectory drifts from the solution path. Each off-path call raised the chance of the next by 22.7 points. That was 22 frontier models of 2026 on 108 tool-use tasks, with three runs each.',
-        'So what helps a run that has started to drift? A monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points. The ledger row does not say how that monitor spotted the drift, so this lesson does not say either.',
+        'So what helps a run that has started to drift? A monitor that restarted drifting runs at mid-trajectory raised their success by 8.8 points. The finding does not say how that monitor spotted the drift, so this lesson does not say either.',
         "Could a person do the monitor's job by eye? Where a human would intervene is itself unreliable: three trained annotators on SWE-bench Verified traces agreed only slightly above chance, in 2026. That does not say that people cannot help a run. It says that trained annotators did not agree on where a human would intervene.",
         'Then there is the recovery itself. Recovering an agent run needs a checkpoint of the environment, not only of the conversation: recovery from chat history alone was correct in 8 percent of cases, against 100 percent with environment checkpoints. That was 2026-generation agents on shell and code-repair workloads, with models not named in the abstracts. Over 75 percent of turns changed no recovery-relevant state. A second 2026 study found that aligned context and environment checkpoints raised task success across several models and harnesses.',
         'The last finding is about the files themselves. Staged file changes and state snapshots let agents correct their own mistakes on 8 of 11 tasks with hidden side effects. They also needed fewer user interactions than the baseline at equal success on 112 routine tasks. That was YoloFS, an author-built system from 2026, built after a study of 290 public reports of filesystem misuse across 13 agent frameworks.',
@@ -2491,7 +2491,7 @@ exports.parallelAgentsOneRepo = {
         heading: 'The myth of separate files',
         text: 'The belief is that giving each parallel agent its own branch or its own files keeps their work from colliding. It is an appealing belief, because separate files look like separate work. The evidence contradicts it. With 2026 agents, 47.3 percent of textual conflicts between agent pull requests occurred with disjoint authored file sets, and patches that passed alone failed when merged.',
     },
-    applyIntro: 'So how do we run agents side by side? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents to run at once, because no row gives a number.',
+    applyIntro: 'So how do we run agents side by side? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents to run at once, because no finding gives a number.',
     apply: [
         { text: 'Expect two agents on separate features in one repository to succeed less together than alone.', claimId: 'agentic_coding-63', headline: 'Expect two agents to succeed less together' },
         { text: 'Expect merge conflicts when agents open concurrent pull requests to one repository, more often for cross-agent pairs than for same-agent pairs.', claimId: 'agentic_coding-64', headline: 'Expect merge conflicts, more often across agents' },
@@ -2600,7 +2600,7 @@ exports.whatOrchestrationCosts = {
             },
         ],
     },
-    applyIntro: 'So where do we look before we add another box to the diagram? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names a best architecture, because no row names one.',
+    applyIntro: 'So where do we look before we add another box to the diagram? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them names a best architecture, because no finding names one.',
     apply: [
         { text: 'Compare more than one communication topology on your fixed model before you settle on a framework architecture.', claimId: 'agentic_coding-77', headline: 'Compare communication topologies on your model' },
         { text: 'Compare a parallel multi-agent setup against one agent on wall time, since parallel systems often ran slower.', claimId: 'agentic_coding-117', headline: 'Compare parallel agents with one agent on wall time' },
@@ -2710,7 +2710,7 @@ exports.teamOfAgentsHelps = {
             },
         ],
     },
-    applyIntro: 'So should your agent get teammates? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents a team needs, because no row gives a number.',
+    applyIntro: 'So should your agent get teammates? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of them says how many agents a team needs, because no finding gives a number.',
     apply: [
         { text: 'Measure your single agent before you add more agents, since the stronger it is, the less multi-agent coordination helps.', claimId: 'agentic_coding-99', headline: 'Measure your single agent first' },
         { text: 'Check functional correctness, not only how clean the code is, when you split a process across role agents.', claimId: 'agentic_coding-100', headline: 'Check functional correctness, not only clean code' },

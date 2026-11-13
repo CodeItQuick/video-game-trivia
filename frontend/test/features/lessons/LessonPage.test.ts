@@ -1,11 +1,13 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
+import { flushPromises } from '@vue/test-utils';
 import LessonPage from '../../../src/features/lessons/LessonPage.vue';
 import { HOST } from '../../support/api';
-import { mockFetchJson, mockFetchStatus } from '../../support/fetch-stubs';
+import { mockFetchByPath, mockFetchHolding, mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  localStorage.clear();
 });
 
 const claim = (grade: string) => ({
@@ -110,6 +112,16 @@ describe('LessonPage', () => {
     expect(wrapper.findAll('.lesson-why > p')).toHaveLength(0);
   });
 
+  // QUIZ-706.
+  it('names the step navigation and says that a source opens a new tab', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountLesson(7);
+
+    expect(wrapper.find('nav').attributes('aria-label')).toBe('Lesson steps');
+    expect(wrapper.find('.lesson-sources li a').text()).toBe('A Study (opens in a new tab)');
+  });
+
   it('labels a contested claim as disagreement', async () => {
     mockFetchJson({ ...LESSON, claims: [claim('contested')] });
 
@@ -123,17 +135,8 @@ describe('LessonPage', () => {
 
     const wrapper = await mountLesson(7);
 
-    expect(wrapper.text()).toContain('1 question');
+    expect(wrapper.find('.lesson-questions').text()).toBe('Backs 1 quiz question');
     expect(wrapper.find('a.lesson-back').attributes('href')).toBe('?track=ai-assisted-developer');
-  });
-
-  it('links back to the lessons of its area', async () => {
-    mockFetchJson(LESSON);
-
-    const wrapper = await mountLesson(7);
-
-    expect(wrapper.find('a.lesson-list-back').text()).toBe('Back to the lessons');
-    expect(wrapper.find('a.lesson-list-back').attributes('href')).toBe('?lessons=agentic_coding');
   });
 
   it('shows the stored myth heading on the step after the evidence', async () => {
@@ -141,8 +144,18 @@ describe('LessonPage', () => {
 
     const wrapper = await mountLesson(5);
 
-    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['The Myth of the Everything Agent']);
+    expect(wrapper.findAll('h1').map(heading => heading.text())).toEqual(['The Myth of the Everything Agent']);
     expect(wrapper.find('.lesson-step-count').text()).toBe('Step 5 of 8');
+  });
+
+  // QUIZ-682. One main heading: the step's. The lesson title sits above it as a line.
+  it('makes the step heading the one h1 and shows the lesson title above it', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountLesson(1);
+
+    expect(wrapper.findAll('h1').map(heading => heading.text())).toEqual(['The Problem']);
+    expect(wrapper.find('.lesson-title').text()).toBe('How an agent chooses a tool');
   });
 
   it('shows the game as its own step after the idea', async () => {
@@ -203,6 +216,32 @@ describe('LessonPage', () => {
     expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--primary');
   });
 
+  // QUIZ-673. A step change is a history entry, not a page load, so the game keeps its state.
+  it('keeps a game answered when the learner goes Next and then Back', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+    const wrapper = await mountLesson(2);
+    await wrapper.find('.game-option').trigger('click');
+
+    await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
+    await wrapper.find('.lesson-step-back').trigger('click', { button: 0 });
+
+    expect(window.location.search).toBe('?lesson=tool-selection&step=2');
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 2 of 8');
+    expect(wrapper.findAll('.game-value').map(value => value.text())).toEqual(['(1%)', '(2%)']);
+    expect(vi.mocked(fetch).mock.calls.filter(([url]) => !String(url).includes('/progress'))).toHaveLength(1);
+  });
+
+  it('shows the step that the browser Back button returns to', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+    const wrapper = await mountLesson(2);
+
+    window.history.pushState(null, '', '?lesson=tool-selection&step=1');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    await flushPromises();
+
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 1 of 8');
+  });
+
   it('fills the page Next on a step with no game', async () => {
     mockFetchJson({ ...LESSON, game: GAME });
 
@@ -219,7 +258,7 @@ describe('LessonPage', () => {
 
     expect(first.findAll('.lesson-step-back')).toHaveLength(0);
     expect(last.findAll('.lesson-step-next')).toHaveLength(0);
-    expect(last.findAll('h2').map(heading => heading.text())).toEqual(['Sources']);
+    expect(last.findAll('h1').map(heading => heading.text())).toEqual(['Sources']);
   });
 
   // QUIZ-657. Eight steps with a game: the last is Sources.
@@ -233,6 +272,17 @@ describe('LessonPage', () => {
     expect(link.text()).toBe('Next lesson: What a tool returns →');
   });
 
+  // QUIZ-681. The way on before the sources, and only one link that starts with "Back".
+  it('puts the next-lesson button before the sources and says Back once', async () => {
+    mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
+
+    const wrapper = await mountLesson(8);
+
+    expect(wrapper.findAll('.lesson-next-lesson, .lesson-sources p').map(element => element.text()))
+      .toEqual(['Next lesson: What a tool returns →', 'Tool selection degrades as the set of visible tools grows']);
+    expect(wrapper.findAll('a').map(link => link.text()).filter(text => /^(← )?Back/.test(text))).toEqual(['← Back']);
+  });
+
   it('shows no next-lesson link before the last step', async () => {
     mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
 
@@ -241,13 +291,25 @@ describe('LessonPage', () => {
     expect(wrapper.findAll('.lesson-next-lesson')).toHaveLength(0);
   });
 
-  it('shows no next-lesson link on the last lesson of an area', async () => {
+  // QUIZ-676. The last lesson ends the branch, and the filled button goes back to the track.
+  it('says the branch is finished on the last lesson of an area', async () => {
     mockFetchJson({ ...LESSON, game: GAME, nextLesson: null });
 
     const wrapper = await mountLesson(8);
 
     expect(wrapper.findAll('.lesson-next-lesson')).toHaveLength(0);
-    expect(wrapper.find('.lesson-back').text()).toBe('Back to the track');
+    expect(wrapper.find('.lesson-branch-finished').text()).toBe('You finished the last lesson in this branch.');
+    expect(wrapper.find('.lesson-back').classes()).toContain('app-button--primary');
+    expect(wrapper.find('.lesson-back').text()).toBe('Go to the track');
+  });
+
+  it('keeps the way back a text link while a next lesson follows', async () => {
+    mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
+
+    const wrapper = await mountLesson(8);
+
+    expect(wrapper.findAll('.lesson-branch-finished')).toHaveLength(0);
+    expect(wrapper.find('.lesson-back').classes()).toEqual(['lesson-back', 'text-sage', 'underline']);
   });
 
   // QUIZ-658. Eight steps with a game: the last is Sources.
@@ -271,13 +333,67 @@ describe('LessonPage', () => {
     expect(progressPosts().map(([, init]) => init?.body)).toEqual(['{"completed":false}']);
   });
 
+  // QUIZ-674. Seven steps with no game: the close step is the sixth.
+  const BOSS_LESSON = {
+    ...LESSON,
+    close: undefined,
+    bossFight: { notCovered: 'This lesson does not cover memory.', seeLessonId: 'agent-memory' },
+    questions: [{ claimId: 'agentic_coding-26', setup: '', question: 'Which tool?', options: ['A', 'B'], answer: 0, explanation: '' }],
+  };
+
+  it('records the lesson as completed when the learner finishes the boss fight', async () => {
+    mockFetchJson(BOSS_LESSON);
+    const wrapper = await mountLesson(6);
+
+    await wrapper.find('.boss-option').trigger('click');
+    await wrapper.find('.boss-next').trigger('click');
+
+    expect(progressPosts().map(([, init]) => init?.body)).toEqual(['{"completed":false}', '{"completed":true}']);
+  });
+
+  // QUIZ-691. The list of the area holds the title.
+  it('names the lesson that the not-covered link opens', async () => {
+    mockFetchByPath({ '/api/lessons?area=': { lessons: [{ id: 'agent-memory', title: 'What agent memory keeps' }] } }, BOSS_LESSON);
+
+    const wrapper = await mountLesson(6);
+
+    expect(wrapper.find('.lesson-not-covered a').text()).toBe('Read “What agent memory keeps”');
+  });
+
+  it('shows no not-covered link when it opens the next lesson', async () => {
+    mockFetchJson({ ...BOSS_LESSON, nextLesson: { id: 'agent-memory', title: 'What agent memory keeps' } });
+
+    const wrapper = await mountLesson(6);
+
+    expect(wrapper.findAll('.lesson-not-covered a')).toHaveLength(0);
+  });
+
+  it('records the lesson as completed when the learner leaves through "Read that lesson"', async () => {
+    mockFetchJson(BOSS_LESSON);
+    const wrapper = await mountLesson(6);
+
+    await wrapper.find('.lesson-not-covered a').trigger('click');
+
+    expect(progressPosts().map(([, init]) => init?.body)).toEqual(['{"completed":false}', '{"completed":true}']);
+  });
+
+  // QUIZ-675. LessonList reads the step back from this key.
+  it('stores the step that the learner is on', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+    const wrapper = await mountLesson(2);
+
+    await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
+
+    expect(localStorage.getItem('quiz.lessonStep.tool-selection')).toBe('3');
+  });
+
   it('shows the first step for a step past the end', async () => {
     mockFetchJson({ ...LESSON, game: GAME });
 
     const wrapper = await mountLesson(40);
 
     expect(wrapper.find('.lesson-step-count').text()).toBe('Step 1 of 8');
-    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['The Problem']);
+    expect(wrapper.findAll('h1').map(heading => heading.text())).toEqual(['The Problem']);
   });
 
   it('shows a lesson with no game as step pages too', async () => {
@@ -285,7 +401,7 @@ describe('LessonPage', () => {
 
     const wrapper = await mountLesson(3);
 
-    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Why It Happens']);
+    expect(wrapper.findAll('h1').map(heading => heading.text())).toEqual(['Why It Happens']);
     expect(wrapper.find('.lesson-step-count').text()).toBe('Step 3 of 7');
   });
 
@@ -303,6 +419,52 @@ describe('LessonPage', () => {
     const wrapper = await mountLesson(6);
 
     expect(wrapper.find('.lesson-close p').text()).toBe('An agent picks from what it sees.');
+  });
+
+  // QUIZ-677.
+  it('links every step to the lessons of its area', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountLesson(3);
+
+    expect(wrapper.find('.lesson-list-link').attributes('href')).toBe('?lessons=agentic_coding');
+  });
+
+  it('links a lesson that is not found to the track the app opens on', async () => {
+    mockFetchStatus(404);
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.find('.lesson-not-found-track').attributes('href')).toBe('?track=backend-developer');
+  });
+
+  it('says what to do when the lesson does not load', async () => {
+    mockFetchRejected();
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.find('.error-banner span').text()).toBe('The lesson did not load. Check your connection, then try again.');
+    expect(wrapper.find('.error-dismiss').text()).toBe('Try again');
+  });
+
+  // QUIZ-705.
+  it('names the step and the lesson in the tab, and follows a step change', async () => {
+    mockFetchJson({ ...LESSON, game: GAME });
+    const wrapper = await mountLesson(2);
+
+    await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
+
+    expect(document.title).toBe('Step 3 of 8 · How an agent chooses a tool · Developer Quizzes');
+  });
+
+  // QUIZ-709.
+  it('shows placeholder bars, with a status for a screen reader, while the lesson loads', async () => {
+    mockFetchHolding([LESSON], 0);
+
+    const wrapper = await mountLesson();
+
+    expect(wrapper.find('.lesson-loading').attributes('role')).toBe('status');
+    expect(wrapper.find('.lesson-loading').text()).toBe('Loading the lesson…');
   });
 
   it('shows a not-found notice and no lesson content on a 404', async () => {

@@ -42,7 +42,7 @@ describe('LineupGraphic', () => {
 
     const placed = wrapper.findAll('.lineup-bin')[0]!.find('.lineup-placed');
     expect(placed.find('.lineup-result').text()).toBe('More stable, 2024.');
-    expect(placed.classes()).toContain('border-sage');
+    expect(placed.classes()).toContain('border-correct');
     expect(placed.findAll('.lineup-belongs')).toHaveLength(0);
     expect(wrapper.findAll('.lineup-card').map(card => card.text())).toEqual(['Clinical models']);
   });
@@ -53,7 +53,7 @@ describe('LineupGraphic', () => {
     await sort(wrapper, 'Clinical models', 0);
 
     const placed = wrapper.findAll('.lineup-bin')[0]!.find('.lineup-placed');
-    expect(placed.classes()).toContain('border-rose');
+    expect(placed.classes()).toContain('border-incorrect');
     expect(placed.find('.lineup-belongs').text()).toBe('Belongs in: More brittle');
   });
 

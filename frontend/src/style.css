@@ -74,6 +74,14 @@ body {
   color: var(--color-text-primary);
 }
 
+/* QUIZ-695. DM Sans has no tabular figures. index.html loads Plus Jakarta Sans
+   with the digits only, so a digit takes it and every other letter falls back to
+   DM Sans. Its digits are geometric like DM Sans, with a plain zero, and it has
+   a real 600 and 700. */
+.tabular-nums {
+  font-family: 'Plus Jakarta Sans', var(--font-body);
+}
+
 /* ── Error banner ──
    One banner for every screen. The dismiss takes --corner-sm inside the
    banner's --corner-md, so the two curves stay concentric. */
@@ -113,6 +121,28 @@ body {
   outline-offset: 2px;
 }
 
+/* ── Question and round fade ──
+   The quiz questions and the lesson game rounds (QUIZ-711) fade with
+   <Transition name="question" mode="out-in">. Opacity only, and the leave
+   is shorter than the enter, so the gap between two stays under a quarter
+   second in total. */
+.question-enter-active {
+  transition: opacity 160ms var(--ease-out);
+}
+
+/* The leaving block still holds the previous options. Without this its 80ms
+   would be a window where a click answers the new question against the old
+   visible text, which is the hazard QUIZ-053 exists for. */
+.question-leave-active {
+  transition: opacity 80ms var(--ease-out);
+  pointer-events: none;
+}
+
+.question-enter-from,
+.question-leave-to {
+  opacity: 0;
+}
+
 /* Motion is opt-in. The lobby spinner runs infinite, which is the case that
    actually hurts, so the guard is global rather than per component. Anything
    that needs to survive the freeze must carry a static cue of its own. */
@@ -127,13 +157,33 @@ body {
   }
 }
 
-/* The guard above is deliberately blunt. These two are opacity only, which is
+/* The guard above is deliberately blunt. These are opacity only, which is
    not what reduced motion protects against, so they stay — gentler, not gone. */
 @media (prefers-reduced-motion: reduce) {
   .question-enter-active,
-  .question-leave-active {
+  .question-leave-active,
+  .heart-fade {
     transition-duration: 120ms !important;
   }
+}
+
+/* QUIZ-713. A lost boss heart fades. Opacity only, so reduced motion keeps it. */
+.heart-fade { transition: opacity var(--duration-base) var(--ease-out); }
+
+/* QUIZ-713. The verdict stamp presses in from 1.25. Under reduced motion it only fades in. */
+@keyframes stamp-in { from { opacity: 0; scale: 1.25; } }
+@keyframes fade-in { from { opacity: 0; } }
+.stamp-in { animation: stamp-in var(--duration-base) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in { animation-name: fade-in; animation-duration: 120ms !important; }
+}
+
+/* QUIZ-712. The lesson game buttons ease their verdict colors, and scale on a press when motion is welcome. */
+.press-feedback {
+  transition: color var(--duration-fast), background-color var(--duration-fast), border-color var(--duration-fast), scale var(--duration-fast) var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .press-feedback:active:not(:disabled) { scale: 0.97; }
 }
 
 .sr-only {

@@ -79,7 +79,7 @@ const totalQuestions = ref(0);
 }
 
 .stat-card {
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 20px;
   text-align: center;
@@ -88,13 +88,13 @@ const totalQuestions = ref(0);
 .stat-card h3 {
   font-size: 1.2rem;
   margin-bottom: 10px;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .stat-card p {
   font-size: 2rem;
   font-weight: bold;
-  color: #333;
+  color: var(--color-text-primary);
 }
 
 .profile-actions {
@@ -106,13 +106,13 @@ const totalQuestions = ref(0);
   font-size: 1rem;
   border: none;
   border-radius: 4px;
-  background-color: #007bff;
+  background-color: var(--color-sage);
   color: white;
   cursor: pointer;
   transition: background-color 0.3s;
 }
 
 .profile-actions button:hover {
-  background-color: #0056b3;
+  background-color: var(--color-sage-hover);
 }
 </style>

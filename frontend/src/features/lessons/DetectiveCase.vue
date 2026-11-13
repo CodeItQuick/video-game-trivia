@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import type { Detective } from './lesson-types';
+import { answerLabel } from './answer-label';
 
 const props = defineProps<{ detective: Detective }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
@@ -25,14 +26,14 @@ const accuse = (suspect: number) => {
 };
 
 const suspectClass = (suspect: number) => {
-  if (accused.value === null) return 'border-border-control hover:bg-gray-50';
-  if (suspect === props.detective.culprit) return 'border-sage text-sage font-semibold';
-  return suspect === accused.value ? 'border-rose text-rose' : 'border-border-control';
+  if (accused.value === null) return 'border-border-control hover:bg-bg';
+  if (suspect === props.detective.culprit) return 'border-correct text-correct font-semibold';
+  return suspect === accused.value ? 'border-incorrect text-incorrect' : 'border-border-control';
 };
 </script>
 
 <template>
-  <section class="detective-case mb-6 rounded border-2 border-dashed border-amber p-4">
+  <section class="detective-case mb-6 rounded-(--corner-lg) border border-border bg-surface p-4">
     <h2 class="text-xl font-semibold mb-2">{{ detective.heading }}</h2>
     <p class="detective-announcement sr-only" role="status">{{ announcement }}</p>
     <p class="detective-brief mb-4">{{ detective.case }}</p>
@@ -43,11 +44,11 @@ const suspectClass = (suspect: number) => {
         v-for="(clue, index) in detective.clues"
         :key="clue.label"
         type="button"
-        class="detective-clue text-left rounded border border-border-control p-3"
+        class="detective-clue press-feedback text-left rounded-(--corner-md) border border-border-control p-3 hover:bg-bg"
         :aria-expanded="opened.includes(index)"
         @click="open(index)"
       >
-        <span class="block font-semibold text-amber">{{ clue.label }}</span>
+        <span class="block font-semibold">{{ clue.label }}</span>
         <span v-if="opened.includes(index)" class="detective-clue-text block text-sm mt-1">{{ clue.text }}</span>
         <span v-else class="block text-sm italic">Show the clue</span>
       </button>
@@ -58,12 +59,12 @@ const suspectClass = (suspect: number) => {
       v-for="(suspect, index) in detective.suspects"
       :key="suspect"
       type="button"
-      class="detective-suspect block w-full text-left px-3 py-2 mb-2 rounded border"
+      class="detective-suspect press-feedback block w-full text-left px-3 py-2 mb-2 rounded-(--corner-md) border"
       :class="suspectClass(index)"
-      :aria-pressed="accused === index"
       @click="accuse(index)"
     >
       {{ suspect }}
+      <span v-if="answerLabel(index, accused, detective.culprit)" class="detective-answer-label block text-sm">{{ answerLabel(index, accused, detective.culprit) }}</span>
     </button>
 
     <div v-if="accused !== null" class="detective-verdict mt-3">

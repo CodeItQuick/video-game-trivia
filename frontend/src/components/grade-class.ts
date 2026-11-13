@@ -4,10 +4,10 @@ import type { PracticeCitation } from './question-review-types';
 // use a separate range. 'contested' must look hedged: the ledger uses it for
 // claims where the evidence genuinely disagrees.
 export const gradeClass = (grade: PracticeCitation['grade']) => ({
-  strong: 'bg-sky-500/30 text-sky-900',
-  moderate: 'bg-indigo-500/30 text-indigo-900',
-  contested: 'bg-amber-500/30 text-amber-900',
-  folklore: 'bg-gray-500/30 text-gray-900',
-  unsupported: 'bg-gray-500/30 text-gray-900',
-  retired: 'bg-gray-500/30 text-gray-900',
+  strong: 'bg-surface border border-grade-strong text-grade-strong',
+  moderate: 'bg-surface border border-grade-moderate text-grade-moderate',
+  contested: 'bg-surface border border-grade-contested text-grade-contested',
+  folklore: 'bg-surface border border-grade-folklore text-grade-folklore',
+  unsupported: 'bg-surface border border-grade-unsupported text-grade-unsupported',
+  retired: 'bg-surface border border-grade-retired text-grade-retired',
 }[grade]);

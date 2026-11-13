@@ -86,19 +86,16 @@ export function readingOrder(
 
 /**
  * The lesson after this one in its area's reading order, or null for the last.
- * QUIZ-657. QUIZ-663: a lesson in `completed` is passed over, and with every
- * later lesson completed the path goes back to the earliest one that is not.
+ * QUIZ-657. QUIZ-676: the last lesson ends the branch, so it never wraps.
  */
 export function nextLessonOf(
     lessons: readonly Lesson[], lesson: Lesson, groups: readonly LessonGroup[] = lessonGroups[lesson.area] ?? [],
-    completed: ReadonlySet<string> = new Set(),
 ): { id: string; title: string } | null {
     const ordered = readingOrder(lessons, lesson.area, groups).map(placed => placed.lesson);
     const position = ordered.findIndex(candidate => candidate.id === lesson.id);
     // A lesson no group lists is off the path, so it leads nowhere.
     if (position === -1) return null;
-    const unread = (candidate: Lesson) => candidate.id !== lesson.id && !completed.has(candidate.id);
-    const next = ordered.slice(position + 1).find(unread) ?? ordered.slice(0, position).find(unread);
+    const next = ordered[position + 1];
     return next ? { id: next.id, title: next.title } : null;
 }
 
