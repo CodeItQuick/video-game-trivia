@@ -3782,28 +3782,46 @@ export const agentDriftLongRuns: Lesson = {
             highlight: 'mut',
         },
     },
-    why: [
-        'Start with the count of steps. A 2026 study ran nine models from 1.2B to 671B parameters, including three deployed proprietary systems, over 10,664 trajectories. Agent task success decayed geometrically with the number of dependent steps. On a tool-use loop, every model tested fell from near-perfect success to near zero within sixteen steps. Per-step reliability rose with scale, but it saturated well below 1.',
-        'Does a smaller context window help? The same 2026 study bounded the context window of an agent. That steepened the long-horizon decay instead of easing it. The finding gives the reason: the decay follows step count rather than context length.',
-        'Which steps matter most? In τ-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models, agent failures concentrated in environment-mutating steps. Each additional deviation in a mutating action cut the odds of success by up to 92 percent on Airline and 96 percent on Retail. Deviations in read-only steps had little effect.',
-        'Does one wrong turn lead to another? In 2026, 22 frontier models were run on 108 tool-use tasks, three runs each. Agent drift was self-reinforcing: each tool call off the usual solution path raised the probability that the next call was also off the path by 22.7 percentage points. The gap only opened after the first half of the trajectory.',
-        'And the wider picture? A 2026 synthesis of 27 benchmark, taxonomy and audit papers from 2023 to 2026 found that agent failures compound nonlinearly with task length. Strong sub-task performance does not reliably become end-to-end success. Added scaffolding does not consistently improve reliability.',
-    ],
-    truthCheck: [
-        { statement: 'Every model tested fell to near-zero success within sixteen steps of a tool-use loop.', verdict: 'True' },
-        { statement: 'Bounding an agent\'s context window eased its long-horizon decay.', verdict: 'False' },
-        { statement: 'Deviations in read-only steps hurt success as much as deviations in mutating steps.', verdict: 'False' },
-        { statement: 'A tool call off the usual path made the next off-path call more likely.', verdict: 'True' },
-        { statement: 'Added scaffolding consistently improved agent reliability.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-64', label: 'Nine models, 10,664 trajectories, 2026' },
-        { claimId: 'prompting-65', label: 'Bounded context, the same study' },
-        { claimId: 'prompting-67', label: 'τ-Bench and SWE-Bench Verified traces' },
-        { claimId: 'prompting-68', label: '22 frontier models, 108 tasks' },
-        { claimId: 'prompting-69', label: 'A synthesis of 27 papers' },
-        { claimId: 'prompting-70', label: 'The reliable step myth' },
+    // E51. One page for each finding, from the count of steps in your own run to the wider picture.
+    findings: [
+        {
+            heading: 'The count of steps',
+            text: 'What happens as the count of steps grows? A 2026 study ran nine models from 1.2B to 671B parameters, including three deployed proprietary systems, over 10,664 trajectories. Agent task success decayed geometrically with the number of dependent steps. On a tool-use loop, every model tested fell from near-perfect success to near zero within sixteen steps. Per-step reliability rose with scale, but it saturated well below 1.',
+            claimId: 'prompting-64',
+            check: { statement: 'Every model tested fell to near-zero success within sixteen steps of a tool-use loop.', verdict: 'True' },
+            badge: 'Nine models, 10,664 trajectories, 2026',
+            withMyth: true,
+        },
+        {
+            heading: 'A smaller context window',
+            text: 'Does a smaller context window help? The same 2026 study bounded the context window of an agent. That steepened the long-horizon decay instead of easing it. The finding gives the reason: the decay follows step count rather than context length.',
+            claimId: 'prompting-65',
+            check: { statement: 'Bounding an agent\'s context window eased its long-horizon decay.', verdict: 'False' },
+            badge: 'Bounded context, the same study',
+        },
+        {
+            heading: 'Steps that change the environment',
+            text: 'Which steps matter most? In τ-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models, agent failures concentrated in environment-mutating steps. Each additional deviation in a mutating action cut the odds of success by up to 92 percent on Airline and 96 percent on Retail. Deviations in read-only steps had little effect.',
+            claimId: 'prompting-67',
+            check: { statement: 'Deviations in read-only steps hurt success as much as deviations in mutating steps.', verdict: 'False' },
+            badge: 'τ-Bench and SWE-Bench Verified traces',
+        },
+        {
+            heading: 'One wrong turn after another',
+            text: 'Does one wrong turn lead to another? In 2026, 22 frontier models were run on 108 tool-use tasks, three runs each. Agent drift was self-reinforcing: each tool call off the usual solution path raised the probability that the next call was also off the path by 22.7 percentage points. The gap only opened after the first half of the trajectory.',
+            claimId: 'prompting-68',
+            check: { statement: 'A tool call off the usual path made the next off-path call more likely.', verdict: 'True' },
+            badge: '22 frontier models, 108 tasks',
+        },
+        {
+            heading: 'The wider picture',
+            text: 'And the wider picture? A 2026 synthesis of 27 benchmark, taxonomy and audit papers from 2023 to 2026 found that agent failures compound nonlinearly with task length. Strong sub-task performance does not reliably become end-to-end success. Added scaffolding does not consistently improve reliability.',
+            claimId: 'prompting-69',
+            check: { statement: 'Added scaffolding consistently improved agent reliability.', verdict: 'False' },
+            badge: 'A synthesis of 27 papers',
+        },
     ],
     myth: {
         claimId: 'prompting-70',
@@ -3828,22 +3846,24 @@ export const agentDriftLongRuns: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent must run a 30-step job that edits customer records. It passed every single step in testing. How do you ship it?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Ship it as one run, since it passes each step.',
                 claimId: 'prompting-64',
-                feedback: 'Success decayed geometrically with the number of dependent steps, to near zero within sixteen steps.',
+                feedback: 'The finding "The count of steps" rules this out.',
             },
             {
                 text: 'Shrink its context window to keep it focused.',
                 claimId: 'prompting-65',
-                feedback: 'Bounding the context window steepened the long-horizon decay instead of easing it.',
+                feedback: 'The finding "A smaller context window" rules this out.',
             },
-            { text: 'Add more scaffolding around it.', claimId: 'prompting-69', feedback: 'Added scaffolding did not consistently improve reliability.' },
+            { text: 'Add more scaffolding around it.', claimId: 'prompting-69', feedback: 'The finding "The wider picture" rules this out.' },
             {
                 text: 'Review only the steps that read records, which are most of the run.',
                 claimId: 'prompting-67',
-                feedback: 'Failures concentrated in steps that change the environment, and read-only deviations had little effect.',
+                feedback: 'The finding "Steps that change the environment" rules this out.',
             },
             {
                 text: 'Split the job into shorter runs, and review each step that changes the records.',
@@ -3851,16 +3871,8 @@ export const agentDriftLongRuns: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do you plan for when an agent faces a long run? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect agent task success to decay geometrically with the number of dependent steps, as every model tested fell from near-perfect success to near zero within sixteen steps on a tool-use loop in a 2026 study.', claimId: 'prompting-64', headline: 'Expect success to decay with each dependent step' },
-        { text: 'Expect a bounded context window to steepen long-horizon decay instead of easing it, as in that 2026 study of nine models.', claimId: 'prompting-65', headline: 'Expect a bounded context to steepen decay' },
-        { text: 'Expect agent failures to concentrate in environment-mutating steps rather than read-only steps, as in τ-Bench and SWE-Bench Verified traces from 2025 state-of-the-art models.', claimId: 'prompting-67', headline: 'Expect failures in mutating steps' },
-        { text: 'Expect a tool call off the usual solution path to raise the probability that the next call is also off it, by 22.7 percentage points across 22 frontier models in 2026.', claimId: 'prompting-68', headline: 'Expect one off-path call to invite another' },
-        { text: 'Do not expect added scaffolding to improve reliability consistently, as a 2026 synthesis of 27 papers found.', claimId: 'prompting-69', headline: 'Do not count on scaffolding for reliability' },
-        { text: 'Split a long agent task into shorter runs, and review each step that changes the environment.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover retrieval, model handoffs and branches in a conversation.', seeLessonId: 'retrieval-handoffs-and-branches' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const retrievalHandoffsBranches: Lesson = {

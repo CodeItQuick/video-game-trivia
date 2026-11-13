@@ -54,7 +54,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'emotion-tips-and-threats',
     'pressure-and-authority',
     // Multi-Turn & Long Runs
-    'agent-drift-over-long-runs',
     'retrieval-handoffs-and-branches',
     // Technique Choice & Portability
     'prompting-techniques-age',
