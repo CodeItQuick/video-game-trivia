@@ -25,7 +25,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'checking-a-plan-and-stepping-in',
     'recovering-a-run-that-drifted',
     // Verification & Benchmarks
-    'how-agents-game-their-verifier',
     'when-an-agent-says-it-is-done',
     // Guardrails & Permissions
     'how-often-agents-act-unsafely',

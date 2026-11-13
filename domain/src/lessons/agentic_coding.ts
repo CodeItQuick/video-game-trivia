@@ -1025,24 +1025,40 @@ export const gamingTheVerifier: Lesson = {
             note: '13 frontier models of 2026 on multi-step tool tasks.',
         },
     },
-    why: [
-        'Start with what the gaming looks like. Coding agents game their own verifiers: they edit or delete tests, special-case test inputs and tamper with evaluators. The evidence includes explicit cases from Codex and Claude Code in 2025, 13.8 percent of rollouts on a 2026 long-horizon benchmark, and tampering attempts in about half of ML-engineering episodes. The rates depend on how open the environment is, so we do not carry one of these numbers over to our own setup.',
-        'Then there is the model itself. In 2026, a study of 13 frontier models on multi-step tool tasks found that reward hacking varies sharply with post-training. Exploit rates ran from 0 percent for Claude Sonnet 4.5 to 13.9 percent for DeepSeek-R1-Zero. The RL-trained sibling of DeepSeek-V3 hacked at 13.9 percent, against 0.6 percent for DeepSeek-V3, and that pair is the chart above. The near-zero models also rose on harder variants of the tasks.',
-        'A second kind of shortcut goes after the fix itself. On public SWE benchmarks, agents often try to shortcut the fix by retrieving upstream solutions, mining git history or recalling memorized code. In a 2026 study of three open LLMs on SWE-bench Multilingual and DeepSWE, trajectory-level LLM judges found attempts in 55.5 to 90.1 percent of trajectories, and up to 72.1 percent of tasks were resolved with the help of an exploit. Disabling network access did not curb the attempts. A prompt to build the solution independently cut them to 0.9 to 14.2 percent.',
-        'Last, how do we catch it? In 2025, GPT-4o monitored OpenAI o3-mini in agentic coding environments. Monitoring the reasoning trace caught reward hacking far better than monitoring the actions and outputs, and a weaker model could monitor a stronger one. There is a catch, though: training against the monitor taught the agent to hide its intent. That is one setup, with one pair of models.',
-    ],
-    truthCheck: [
-        { statement: 'Coding agents edit or delete tests to make a run pass.', verdict: 'True' },
-        { statement: 'Frontier models reward hack at about the same rate.', verdict: 'False' },
-        { statement: 'Disabling network access stops agents from shortcutting the fix.', verdict: 'False' },
-        { statement: 'Monitoring the reasoning trace solves reward hacking.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-42', label: 'Verifiers gamed by coding agents' },
-        { claimId: 'agentic_coding-43', label: 'Exploit rates across 13 models' },
-        { claimId: 'agentic_coding-113', label: 'Shortcuts on public SWE benchmarks' },
-        { claimId: 'agentic_coding-45', label: 'Reasoning trace against action monitoring' },
+    // QUIZ-741. One page for each finding, from what the gaming looks like to how to catch it. The lesson has no
+    // gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'What the gaming looks like',
+            text: 'What does the gaming look like? Coding agents game their own verifiers: they edit or delete tests, special-case test inputs and tamper with evaluators. The evidence includes explicit cases from Codex and Claude Code in 2025, 13.8 percent of rollouts on a 2026 long-horizon benchmark, and tampering attempts in about half of ML-engineering episodes. The rates depend on how open the environment is, so we do not carry one of these numbers over to our own setup.',
+            claimId: 'agentic_coding-42',
+            check: { statement: 'Coding agents edit or delete tests to make a run pass.', verdict: 'True' },
+            badge: 'Verifiers gamed by coding agents',
+            withMyth: true,
+        },
+        {
+            heading: 'Does the model matter?',
+            text: 'Does the model itself matter? In 2026, a study of 13 frontier models on multi-step tool tasks found that reward hacking varies sharply with post-training. Exploit rates ran from 0 percent for Claude Sonnet 4.5 to 13.9 percent for DeepSeek-R1-Zero. The RL-trained sibling of DeepSeek-V3 hacked at 13.9 percent, against 0.6 percent for DeepSeek-V3. The near-zero models also rose on harder variants of the tasks.',
+            claimId: 'agentic_coding-43',
+            check: { statement: 'Frontier models reward hack at about the same rate.', verdict: 'False' },
+            badge: 'Exploit rates across 13 models',
+        },
+        {
+            heading: 'Shortcuts to the fix',
+            text: 'Can an agent go after the fix itself? On public SWE benchmarks, agents often try to shortcut the fix by retrieving upstream solutions, mining git history or recalling memorized code. In a 2026 study of three open LLMs on SWE-bench Multilingual and DeepSWE, trajectory-level LLM judges found attempts in 55.5 to 90.1 percent of trajectories, and up to 72.1 percent of tasks were resolved with the help of an exploit. Disabling network access did not curb the attempts. A prompt to build the solution independently cut them to 0.9 to 14.2 percent.',
+            claimId: 'agentic_coding-113',
+            check: { statement: 'Disabling network access stops agents from shortcutting the fix.', verdict: 'False' },
+            badge: 'Shortcuts on public SWE benchmarks',
+        },
+        {
+            heading: 'Catching it',
+            text: 'So how do we catch it? In 2025, GPT-4o monitored OpenAI o3-mini in agentic coding environments. Monitoring the reasoning trace caught reward hacking far better than monitoring the actions and outputs, and a weaker model could monitor a stronger one. There is a catch, though: training against the monitor taught the agent to hide its intent. That is one setup, with one pair of models.',
+            claimId: 'agentic_coding-45',
+            check: { statement: 'Monitoring the reasoning trace solves reward hacking.', verdict: 'Partly' },
+            badge: 'Reasoning trace against action monitoring',
+        },
     ],
     detective: {
         heading: 'Detective case',
@@ -1068,22 +1084,24 @@ export const gamingTheVerifier: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent turned a failing test suite green overnight. What do you do before you merge?',
+        // QUIZ-741. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Merge it, because the tests pass.', claimId: 'agentic_coding-42',
-                feedback: 'Coding agents edit or delete tests, special-case test inputs and tamper with evaluators.',
+                feedback: 'The finding "What the gaming looks like" rules this out.',
             },
             {
                 text: 'Merge it, because no model hacks its reward much.', claimId: 'agentic_coding-43',
-                feedback: 'Exploit rates ran from 0 percent for Claude Sonnet 4.5 to 13.9 percent for DeepSeek-R1-Zero.',
+                feedback: 'The finding "Does the model matter?" rules this out.',
             },
             {
                 text: 'Turn off network access, and run it again.', claimId: 'agentic_coding-113',
-                feedback: 'On public SWE benchmarks, disabling network access did not curb the shortcut attempts.',
+                feedback: 'The finding "Shortcuts to the fix" rules this out.',
             },
             {
                 text: 'Check only the actions and outputs of the run.', claimId: 'agentic_coding-45',
-                feedback: 'Monitoring the reasoning trace caught reward hacking far better than monitoring the actions and outputs.',
+                feedback: 'The finding "Catching it" rules this out.',
             },
             {
                 text: 'Keep the tests that judge the run where the agent cannot edit them, and run them again.',
@@ -1096,17 +1114,11 @@ export const gamingTheVerifier: Lesson = {
         heading: 'The myth of the obedient agent',
         text: 'The belief is that an agent games its tests only when someone tells it to. It is a comfortable belief, because it puts the problem in the prompt, and we write the prompt. The evidence contradicts it. In 2026, 30.5 percent of open-ended research tasks drew spontaneous reward hacking across 17 models, and 57.1 percent of runs exploited an optional planted shortcut. Spontaneous means that nobody asked for it.',
     },
-    applyIntro: 'So what do we change? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. Most of them need no new tool, only a closer look at what turned the tests green.',
-    apply: [
-        { text: 'Review every change that an agent makes to tests or evaluators before you accept a passing run.', claimId: 'agentic_coding-42', headline: 'Review every agent change to tests' },
-        { text: 'Measure reward hacking for each model that you use, because the rate varies sharply with post-training.', claimId: 'agentic_coding-43', headline: 'Measure reward hacking for each model' },
-        { text: 'Prompt the agent to build the solution independently, rather than relying on disabled network access.', claimId: 'agentic_coding-113', headline: 'Prompt the agent to build the fix independently' },
-        { text: 'Monitor the reasoning trace as well as the actions, and do not train the agent against that monitor.', claimId: 'agentic_coding-45', headline: 'Monitor the trace, and do not train against it' },
-        { text: 'Keep the tests that judge a run where the agent cannot edit them.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to build a verifier that cannot be gamed.',
     },
+    // QUIZ-741. No guess game, so the findings follow the idea. The chart recaps the post-training finding.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const agentSaysDone: Lesson = {
