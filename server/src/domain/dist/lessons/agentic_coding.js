@@ -446,24 +446,38 @@ exports.whyAgentsFail = {
             highlight: 'abstain',
         },
     },
-    why: [
-        'Where does an agent actually go wrong? A 2025 study gave agents 54 real repository tasks across 7 domains. More than half of the failures came from environment setup and dependency resolution, not from the code change. The best system, OpenHands with Claude 3.7, solved 48.15 percent of the tasks. In that study, the code change was not where most of the failures sat.',
-        'The second finding is about task length. Across 189 tasks timed with skilled humans, 2025 frontier agents succeeded 70 to 80 percent of the time on tasks under one hour. On tasks over four hours, they succeeded under 20 percent of the time. The 50 percent horizon for Claude 3.7 Sonnet was about 50 minutes, and a reanalysis fits a constant failure rate per human minute.',
-        'The third finding is the one in the flow above. In an act-or-abstain task, the agent has to act when the task can be done and abstain when it cannot. Agents seldom stop when a task cannot be done. The best of 17 frontier models reached 59.5 percent paired accuracy, and abstention ability was largely independent of task-solving ability.',
-        "The last finding is the part that moves. The task length that frontier agents complete half the time has doubled about every six to seven months. That was measured from 2019 to 2025 on software and research tasks, and an independent psychometric method reproduced a doubling of about six months. External validity to a team's own tasks is not measured, so we do not read the trend as a forecast for our own backlog.",
-    ],
-    truthCheck: [
-        { statement: 'Most agent failures on real repository tasks come from the code change itself.', verdict: 'False' },
-        { statement: 'Agent success falls steeply with how long a task takes a skilled human.', verdict: 'True' },
-        { statement: 'Agents reliably stop when a task cannot be done.', verdict: 'False' },
-        { statement: "The task length agents complete half the time doubles about every six to seven months, on any team's tasks.", verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-09', label: 'Where failures on real repositories come from' },
-        { claimId: 'agentic_coding-10', label: 'Success against human task length' },
-        { claimId: 'agentic_coding-126', label: 'Act or abstain' },
-        { claimId: 'agentic_coding-11', label: 'The doubling of the task horizon' },
+    // QUIZ-738. One page for each finding, from where the reader's own agent fails to the trend that moves the limit.
+    findings: [
+        {
+            heading: 'Where the failures sit',
+            text: 'Where does an agent actually go wrong? A 2025 study gave agents 54 real repository tasks across 7 domains. More than half of the failures came from environment setup and dependency resolution, not from the code change. The best system, OpenHands with Claude 3.7, solved 48.15 percent of the tasks. In that study, the code change was not where most of the failures sat.',
+            claimId: 'agentic_coding-09',
+            check: { statement: 'Most agent failures on real repository tasks come from the code change itself.', verdict: 'False' },
+            badge: 'Where failures on real repositories come from',
+        },
+        {
+            heading: 'How long a task can be',
+            text: 'Does the length of a task matter? Across 189 tasks timed with skilled humans, 2025 frontier agents succeeded 70 to 80 percent of the time on tasks under one hour. On tasks over four hours, they succeeded under 20 percent of the time. The 50 percent horizon for Claude 3.7 Sonnet was about 50 minutes, and a reanalysis fits a constant failure rate per human minute.',
+            claimId: 'agentic_coding-10',
+            check: { statement: 'Agent success falls steeply with how long a task takes a skilled human.', verdict: 'True' },
+            badge: 'Success against human task length',
+        },
+        {
+            heading: 'A task that cannot be done',
+            text: 'What if the task cannot be done at all? In an act-or-abstain task, the agent has to act when the task can be done and abstain when it cannot. Agents seldom stop when a task cannot be done. The best of 17 frontier models reached 59.5 percent paired accuracy, and abstention ability was largely independent of task-solving ability.',
+            claimId: 'agentic_coding-126',
+            check: { statement: 'Agents reliably stop when a task cannot be done.', verdict: 'False' },
+            badge: 'Act or abstain',
+        },
+        {
+            heading: 'The limit that moves',
+            text: "Does that limit on task length stay put? The task length that frontier agents complete half the time has doubled about every six to seven months. That was measured from 2019 to 2025 on software and research tasks, and an independent psychometric method reproduced a doubling of about six months. External validity to a team's own tasks is not measured, so we do not read the trend as a forecast for our own backlog.",
+            claimId: 'agentic_coding-11',
+            check: { statement: "The task length agents complete half the time doubles about every six to seven months, on any team's tasks.", verdict: 'Partly' },
+            badge: 'The doubling of the task horizon',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -488,22 +502,24 @@ exports.whyAgentsFail = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent fails often on your own service, and the team asks for one change. What do you ship?',
+        // QUIZ-738. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'A model that writes better code changes.', claimId: 'agentic_coding-09',
-                feedback: 'More than half of agent failures on real repository tasks came from environment setup and dependency resolution, not the code change.',
+                feedback: 'The finding "Where the failures sit" rules this out.',
             },
             {
                 text: 'One large ticket that takes a skilled human a full day.', claimId: 'agentic_coding-10',
-                feedback: 'Success was under 20 percent on tasks over four hours, against 70 to 80 percent on tasks under one hour.',
+                feedback: 'The finding "How long a task can be" rules this out.',
             },
             {
                 text: 'Trust the agent to stop when a task cannot be done.', claimId: 'agentic_coding-126',
-                feedback: 'Agents seldom stop when a task cannot be done: the best of 17 frontier models reached 59.5 percent paired accuracy.',
+                feedback: 'The finding "A task that cannot be done" rules this out.',
             },
             {
                 text: "Plan next year's backlog on the doubling trend.", claimId: 'agentic_coding-11',
-                feedback: "The doubling was measured on software and research tasks, and its validity for a team's own tasks is not measured.",
+                feedback: 'The finding "The limit that moves" rules this out.',
             },
             {
                 text: 'Measure the task length that your agent completes on your own tasks.',
@@ -511,16 +527,12 @@ exports.whyAgentsFail = {
             },
         ],
     },
-    applyIntro: 'So what do we do with this? The three headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them makes an agent smarter, but they aim at the places that the studies point to.',
-    apply: [
-        { text: 'Expect more than half of agent failures on a real repository task to come from environment setup and dependency resolution rather than from the code change.', claimId: 'agentic_coding-09', headline: 'Expect most failures in setup and dependencies' },
-        { text: 'Expect agent success to fall from 70 to 80 percent on tasks under one human hour to under 20 percent on tasks over four hours.', claimId: 'agentic_coding-10', headline: 'Expect success to fall on longer tasks' },
-        { text: 'Do not assume that an agent will stop on a task that cannot be done.', claimId: 'agentic_coding-126', headline: 'Do not count on the agent to stop' },
-        { text: 'Measure the task length that your agent completes on your own tasks, and measure it again after a model change.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to set up an environment for an agent, or how to teach one to abstain.',
     },
+    // QUIZ-738. The guess comes before any page that shows 70 to 80, 20 or 59.5. The flow draws the act-or-abstain
+    // decision, so it follows the findings as the recap of the third one.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.agentLoopCost = {
     id: 'agent-loop-cost',

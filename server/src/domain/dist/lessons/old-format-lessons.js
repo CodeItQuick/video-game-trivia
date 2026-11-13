@@ -8,7 +8,6 @@ exports.OLD_FORMAT_LESSON_IDS = void 0;
  */
 exports.OLD_FORMAT_LESSON_IDS = [
     // Agent Loops & Tools
-    'why-agents-fail',
     'tool-selection',
     'tool-returns-and-server-claims',
     'agent-loop-cost',
