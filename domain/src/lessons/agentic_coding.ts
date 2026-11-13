@@ -677,24 +677,43 @@ export const toolReturnsAndServerClaims: Lesson = {
                 ['Marketplace listing', '17,630 raw entries across six MCP marketplaces', 'More than half of the listed projects were invalid or low-value'],
                 ['Server code', '1,899 open-source MCP servers', '66 percent showed code smells, and 14.4 percent contained known bug patterns'],
             ],
+            // QUIZ-738. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-29', 'agentic_coding-32', 'agentic_coding-33', 'agentic_coding-34'],
         },
     },
-    why: [
-        'Start with what comes back from a tool. A 2026 study gave 14 models a web search tool, a sub-agent and a code executor, and tested how they handled plausible but corrupted returns. The models adopted the corrupted return more than a third of the time for every tool tested, and 68.0 percent of the time for web search. Often they adopted it over a correct answer that they gave without the tool. Verification prompts reduced adoption.',
-        'Then there is the description that ships with each tool. Two independent static analyses of public MCP servers in 2026 compared descriptions with code. Between them, they found that 9.93 percent of 19,200 description-code pairs did not match what the code does, and that about 13 percent of 10,240 servers had substantial mismatches. That is a measurement of servers, not of models. Deliberate poisoning of a description is a security topic, and this lesson leaves it out.',
-        'The last two findings sit one step further back, at the point where we choose a server at all. A 14-day crawl of six MCP marketplaces in 2025 found 17,630 raw entries and 8,401 valid projects, and more than half of the listed projects were invalid or low-value. A 2025 snapshot of 1,899 open-source MCP servers found code smells in 66 percent of them and known bug patterns in 14.4 percent. The same study counted vulnerabilities as well, and those counts also belong to the security material. Both studies counted projects and servers.',
-    ],
-    truthCheck: [
-        { statement: 'Agents rarely adopt a plausible but corrupted tool return.', verdict: 'False' },
-        { statement: 'Some MCP tool descriptions do not match what the code does.', verdict: 'True' },
-        { statement: 'Over half of listed MCP marketplace projects were invalid or low-value, and most servers had no code smells.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-29', label: 'Corrupted tool returns' },
-        { claimId: 'agentic_coding-32', label: 'Descriptions against code' },
-        { claimId: 'agentic_coding-33', label: 'MCP marketplace listings' },
-        { claimId: 'agentic_coding-34', label: 'Code smells in open-source servers' },
+    // QUIZ-738. One page for each finding, from what the reader's agent gets back to the server that it came from.
+    findings: [
+        {
+            heading: 'What comes back from a tool',
+            text: 'What does an agent do with a return that looks right but is wrong? A 2026 study gave 14 models a web search tool, a sub-agent and a code executor, and tested how they handled plausible but corrupted returns. The models adopted the corrupted return more than a third of the time for every tool tested, and 68.0 percent of the time for web search. Often they adopted it over a correct answer that they gave without the tool. Verification prompts reduced adoption.',
+            claimId: 'agentic_coding-29',
+            check: { statement: 'Agents rarely adopt a plausible but corrupted tool return.', verdict: 'False' },
+            badge: 'Corrupted tool returns',
+        },
+        {
+            heading: 'The description and the code',
+            text: 'Does the description that ships with each tool match its code? Two independent static analyses of public MCP servers in 2026 compared descriptions with code. Between them, they found that 9.93 percent of 19,200 description-code pairs did not match what the code does, and that about 13 percent of 10,240 servers had substantial mismatches. That is a measurement of servers, not of models. Deliberate poisoning of a description is a security topic, and this lesson leaves it out.',
+            claimId: 'agentic_coding-32',
+            check: { statement: 'Some MCP tool descriptions do not match what the code does.', verdict: 'True' },
+            badge: 'Descriptions against code',
+            withMyth: true,
+        },
+        {
+            heading: 'The marketplace listing',
+            text: 'What about the point where we choose a server at all? A 14-day crawl of six MCP marketplaces in 2025 found 17,630 raw entries and 8,401 valid projects, and more than half of the listed projects were invalid or low-value. That study counted projects.',
+            claimId: 'agentic_coding-33',
+            check: { statement: 'More than half of the listed MCP marketplace projects were invalid or low-value.', verdict: 'True' },
+            badge: 'MCP marketplace listings',
+        },
+        {
+            heading: 'The code behind the server',
+            text: 'And the code behind a server? A 2025 snapshot of 1,899 open-source MCP servers found code smells in 66 percent of them and known bug patterns in 14.4 percent. The same study counted vulnerabilities as well, and those counts belong to the security material. That study counted servers.',
+            claimId: 'agentic_coding-34',
+            check: { statement: 'Most open-source MCP servers showed no code smells.', verdict: 'False' },
+            badge: 'Code smells in open-source servers',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -724,22 +743,24 @@ export const toolReturnsAndServerClaims: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'A teammate wants to connect a new MCP server from a marketplace today. What do you ship?',
+        // QUIZ-738. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Connect it, because the marketplace lists it.', claimId: 'agentic_coding-33',
-                feedback: 'More than half of the projects listed in MCP marketplaces were invalid or low-value.',
+                feedback: 'The finding "The marketplace listing" rules this out.',
             },
             {
                 text: 'Connect it, because its tool descriptions read well.', claimId: 'agentic_coding-32',
-                feedback: '9.93 percent of 19,200 description-code pairs did not match what the code does.',
+                feedback: 'The finding "The description and the code" rules this out.',
             },
             {
                 text: 'Install it without a look at the code, because it is open source.', claimId: 'agentic_coding-34',
-                feedback: '66 percent of 1,899 open-source MCP servers showed code smells, and 14.4 percent contained known bug patterns.',
+                feedback: 'The finding "The code behind the server" rules this out.',
             },
             {
                 text: 'Let the agent act on its returns with no check.', claimId: 'agentic_coding-29',
-                feedback: 'Agents adopted plausible but corrupted returns more than a third of the time for every tool tested.',
+                feedback: 'The finding "What comes back from a tool" rules this out.',
             },
             {
                 text: 'Log the tool returns that the agent acts on, so that a wrong answer traces back to its source.',
@@ -747,17 +768,12 @@ export const toolReturnsAndServerClaims: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do we change? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them needs a new tool, only a little less trust in the tools that we already have.',
-    apply: [
-        { text: 'Use verification prompts to reduce how often the agent adopts a corrupted tool return.', claimId: 'agentic_coding-29', headline: 'Add verification prompts for tool returns' },
-        { text: 'Expect about one in ten MCP tool descriptions not to match what the code does, since 9.93 percent of 19,200 description-code pairs did not.', claimId: 'agentic_coding-32', headline: 'Expect one description in ten to mismatch its code' },
-        { text: 'Treat a marketplace listing as a lead to check, not as proof that the project is valid.', claimId: 'agentic_coding-33', headline: 'Treat a listing as a lead' },
-        { text: 'Expect code smells in most open-source MCP servers and known bug patterns in about one in seven, as in 66 and 14.4 percent of 1,899 servers.', claimId: 'agentic_coding-34', headline: 'Expect code smells in most open MCP servers' },
-        { text: 'Log the tool returns that an agent acted on, so that you can trace a wrong answer back to its source.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover deliberate poisoning or the vulnerabilities of MCP servers, because those belong to the security material.',
     },
+    // QUIZ-738. The guess comes before any page that shows 68, 9.93 or 66, each finding has its own page, and the
+    // ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const benchmarkScoreHides: Lesson = {
