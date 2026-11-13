@@ -1298,56 +1298,64 @@ export const makingPromptLessFragile: Lesson = {
             highlight: 'avg',
         },
     },
-    why: [
-        'Start with a prompt that lists options for the model to choose from. In five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025, the order and the labels of the options biased the answer. In those experiments, GPT-4 was not uniformly less biased than GPT-3.',
-        'What fixes it? One idea is to tell the model that the order was randomized. In those 2025 experiments, that did not help. In the same experiments, averaging over a full set of prompt variants did remove the bias, and the flow above shows both routes.',
-        'The second method works on the few-shot examples. The lesson on format showed how far a change of format alone can move a model. On several open models in 2025, mixing several formatting styles across the few-shot examples reduced sensitivity to the format of the prompt. It reduced style-induced brittleness and did not remove it.',
-        'The third method changes what you collect. In one 2025 study on black-box models, sampling answers across paraphrases of the prompt improved the calibration of a model\'s uncertainty without lowering accuracy. That study treats prompt sensitivity as a source of uncertainty instead of noise. Calibration here means how well the uncertainty that a model shows matches how often it is right.',
-        'Notice what the three methods share. None of them looks for one best prompt. Each one spreads the work over several forms: several formatting styles, several paraphrases, or a full set of variants. The findings report different results, though: less sensitivity to format, better calibration of uncertainty, and a removed bias.',
-    ],
-    truthCheck: [
-        {
-            statement: 'The order and the labels of options in a prompt can bias the answer.',
-            verdict: 'True',
-        },
-        { statement: 'Telling the model that the order was randomized removes that bias.', verdict: 'False' },
-        {
-            statement: 'Mixing formatting styles across few-shot examples removes format sensitivity.',
-            verdict: 'False',
-        },
-        {
-            statement: 'Sampling answers across paraphrases improved calibration but lowered accuracy.',
-            verdict: 'False',
-        },
-        {
-            statement: 'Each of the three methods spreads the work over several forms of the prompt.',
-            verdict: 'True',
-        },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-153', label: 'Option order and label bias' },
-        { claimId: 'prompting-113', label: 'Mixed formatting styles in examples' },
-        { claimId: 'prompting-115', label: 'Sampling across paraphrases' },
+    // QUIZ-731. One page for each finding, from the reader's own biased prompt to the methods that spread it out.
+    // The lesson has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Options in a list bias the answer',
+            text: 'Start with a prompt that lists options for the model to choose from. Does the order of those options matter? In five full-factorial experiments on GPT-3, GPT-4 and Llama 3.1 in 2025, the order and the labels of the options biased the answer. In those experiments, GPT-4 was not uniformly less biased than GPT-3.',
+            claimId: 'prompting-153',
+            check: { statement: 'The order and the labels of options in a prompt can bias the answer.', verdict: 'True' },
+            badge: 'Option order and label bias',
+        },
+        {
+            heading: 'What removes the bias',
+            text: 'What fixes it? One idea is to tell the model that the order was randomized. In those 2025 experiments, that did not help. In the same experiments, averaging over a full set of prompt variants did remove the bias.',
+            claimId: 'prompting-153',
+            check: { statement: 'Telling the model that the order was randomized removes that bias.', verdict: 'False' },
+            badge: 'A randomized-order note against averaging',
+        },
+        {
+            heading: 'Mixed styles in the examples',
+            text: 'The second method works on the few-shot examples. The lesson on format showed how far a change of format alone can move a model. On several open models in 2025, mixing several formatting styles across the few-shot examples reduced sensitivity to the format of the prompt. It reduced style-induced brittleness and did not remove it.',
+            claimId: 'prompting-113',
+            check: { statement: 'Mixing formatting styles across few-shot examples removes format sensitivity.', verdict: 'False' },
+            badge: 'Mixed formatting styles in examples',
+        },
+        {
+            heading: 'Sampling across paraphrases',
+            text: 'The third method changes what you collect. In one 2025 study on black-box models, sampling answers across paraphrases of the prompt improved the calibration of a model\'s uncertainty without lowering accuracy. That study treats prompt sensitivity as a source of uncertainty instead of noise. Calibration here means how well the uncertainty that a model shows matches how often it is right.',
+            claimId: 'prompting-115',
+            aside: {
+                heading: 'What the three methods share',
+                text: 'Notice what the three methods share. None of them looks for one best prompt. Each one spreads the work over several forms: several formatting styles, several paraphrases, or a full set of variants. The findings report different results, though: less sensitivity to format, better calibration of uncertainty, and a removed bias.',
+            },
+            check: { statement: 'Sampling answers across paraphrases improved calibration but lowered accuracy.', verdict: 'False' },
+            badge: 'Sampling across paraphrases',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your multiple-choice prompt picks the first option far more often than the answer key does. Which fix do you ship?',
+        // QUIZ-731. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add a line that says the order of the options was randomized.',
                 claimId: 'prompting-153',
-                feedback: 'In 2025 experiments on GPT-3, GPT-4 and Llama 3.1, that note did not help.',
+                feedback: 'The finding "What removes the bias" rules this out.',
             },
             {
                 text: 'Mix formatting styles in the few-shot examples, which removes all brittleness.',
                 claimId: 'prompting-113',
-                feedback: 'Mixed styles reduced sensitivity to format on several open models, but did not remove it.',
+                feedback: 'The finding "Mixed styles in the examples" rules this out.',
             },
             {
                 text: 'Ask once per question and trust the confidence that the model reports.',
                 claimId: 'prompting-115',
-                feedback: 'Sampling answers across paraphrases improved the calibration of a model\'s uncertainty in a 2025 study.',
+                feedback: 'The finding "Sampling across paraphrases" rules this out.',
             },
             {
                 text: 'Average the answers over a full set of option orders, and keep that set in a file.',
@@ -1378,34 +1386,12 @@ export const makingPromptLessFragile: Lesson = {
         culprit: 3,
         solution: 'The order and the labels of the options. The key and the model did not change, the skew held across runs, and option order and labels bias the answer.',
     },
-    applyIntro: 'So how do you make a prompt less fragile? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'If a prompt lists options, average over a full set of prompt variants, which removed the order and label bias on GPT-3, GPT-4 and Llama 3.1 in 2025.',
-            claimId: 'prompting-153',
-            headline: 'Average over a full set of variants',
-        },
-        {
-            text: 'Do not expect a note that the order was randomized to remove that bias, since it did not help in those 2025 experiments.',
-            claimId: 'prompting-153',
-            headline: 'Do not rely on a randomized-order note',
-        },
-        {
-            text: 'Mix several formatting styles across your few-shot examples, and expect this to reduce sensitivity to format but not remove it, as on several open models in 2025.',
-            claimId: 'prompting-113',
-            headline: 'Mix formatting styles in your examples',
-        },
-        {
-            text: 'Where you need a calibrated uncertainty, sample answers across paraphrases of the prompt, which improved calibration without lowering accuracy in one 2025 study on black-box models.',
-            claimId: 'prompting-115',
-            headline: 'Sample across paraphrases for calibration',
-        },
-        { text: 'Keep the variants that you average or sample over in a file, so that a later run uses the same set.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover which wording or structure raises a score.',
         seeLessonId: 'wording-and-structure-that-help',
     },
+    // QUIZ-731. No guess game, so the findings follow the idea. The flow recaps the two routes of the first two findings.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const wordingStructureThatHelp: Lesson = {
