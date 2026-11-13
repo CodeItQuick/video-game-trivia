@@ -65,7 +65,11 @@ exports.lessonGroups = {
         ]),
     ],
     llm_evaluation: [
-        evaluationGroup(judgeBias, []),
+        evaluationGroup(judgeBias, [
+            'order-template-and-baseline',
+            'surface-over-substance',
+            'what-a-judge-knows-about-the-author',
+        ]),
         evaluationGroup(judgeValidation, []),
         evaluationGroup(repeatability, []),
         evaluationGroup(contamination, []),
