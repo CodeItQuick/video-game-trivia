@@ -110,7 +110,7 @@ const getRankName = (mmr: number): string => {
 .keep-result__yes {
   padding: 0.75rem 1.5rem;
   font-weight: 600;
-  color: #fff;
+  color: white;
   background: var(--color-sage);
   border: none;
   border-radius: 0.75rem;

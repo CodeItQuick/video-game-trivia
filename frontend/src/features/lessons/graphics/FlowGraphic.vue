@@ -22,7 +22,7 @@ onMounted(async () => {
       themeCSS: `.edgeLabel, .edgeLabel p, .edgeLabel span { color: ${styles.getPropertyValue('--color-text-primary').trim()}; }`,
       themeVariables: {
         primaryColor: styles.getPropertyValue('--color-sage').trim(),
-        primaryTextColor: '#ffffff',
+        primaryTextColor: 'white',
         lineColor: styles.getPropertyValue('--color-text-secondary').trim(),
         // An edge label on the page color reads as a gap in the line, not a box on it.
         edgeLabelBackground: styles.getPropertyValue('--color-bg').trim(),
