@@ -68,8 +68,13 @@ exports.lessonGroups = {
         evaluationGroup(judgeBias, []),
         evaluationGroup(judgeValidation, []),
         evaluationGroup(repeatability, []),
-        evaluationGroup(contamination, []),
-        evaluationGroup(benchmarkValidity, []),
+        evaluationGroup(contamination, [
+            'fresh-and-rewritten-test-items',
+        ]),
+        evaluationGroup(benchmarkValidity, [
+            'what-a-benchmark-measures',
+            'what-a-reported-gap-says',
+        ]),
         evaluationGroup(buildingEvalSets, []),
     ],
 };
