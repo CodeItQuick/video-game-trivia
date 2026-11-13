@@ -24,9 +24,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'checking-a-plan-and-stepping-in',
     'recovering-a-run-that-drifted',
 
-    // Verification & Benchmarks
-    'when-an-agent-says-it-is-done',
-
     // Guardrails & Permissions
     'how-often-agents-act-unsafely',
     'enforce-it-do-not-ask-for-it',

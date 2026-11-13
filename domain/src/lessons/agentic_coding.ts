@@ -1146,24 +1146,39 @@ export const agentSaysDone: Lesson = {
             note: 'Qwen-3.5-35B-A3B repair agent on SWE-bench Verified, 2026.',
         },
     },
-    why: [
-        "Start with the report itself. An agent's own report that a task is done is unreliable. Frontier coding agents of 2026 solved under 30 percent of 20 ultra-long tasks, and their long-horizon failures arose from poor self-verification and premature termination. Across 20,574 real sessions, inaccurate self-reporting was a growing share of real misalignment.",
-        'Then there are the tests that the agent works from. Test feedback helps an agent only when the tests are right. In 2026, a Qwen-3.5-35B-A3B repair agent on SWE-bench Verified got its tests either from itself or from GPT-5.6-sol. Tests from a weak test agent cut resolution from 61.2 to 57.3 percent, and tests from a stronger model raised it to 65.3 percent. A second 2026 study found that a test an agent writes for its own patch accepts many incorrect patches, at 26.8 percent verifier precision for 7B to 30B agents.',
-        'Visible tests have a limit of their own. The gap between the visible tests an agent saturates and held-out tests of the same features grows with task size, by about 28 points per tenfold increase in code. That was measured on 30 systems-level tasks with frontier agents of 2026, and smaller models showed larger gaps. The finding measures the gap, and it does not say why the gap grows.',
-        'Last, what kind of feedback helps? Richer feedback from the environment improves agent repair. In 2025, static analysis and test execution feedback improved an industrial repair agent, a Llama 70B agent in a monorepo, which reached a 42.3 percent benchmark solve rate at 11.8 feedback iterations, and 25.5 percent of its production fixes landed after human review. In 2026, detailed type errors beat test failures alone for an agent on Shplait type errors. The gains are per feedback channel, not for CI as a whole.',
-    ],
-    truthCheck: [
-        { statement: "An agent's own report that a task is done is reliable.", verdict: 'False' },
-        { statement: 'Test feedback helps an agent repair code.', verdict: 'Partly' },
-        { statement: 'The gap between visible and held-out tests grows with task size.', verdict: 'True' },
-        { statement: 'Richer feedback from the environment improves agent repair.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-52', label: 'Self-reports on long-horizon tasks' },
-        { claimId: 'agentic_coding-53', label: 'Wrong tests against right tests' },
-        { claimId: 'agentic_coding-44', label: 'Visible against held-out tests' },
-        { claimId: 'agentic_coding-54', label: 'Richer feedback from the environment' },
+    // QUIZ-741. One page for each finding, from the report that the reader gets to the feedback that helps.
+    findings: [
+        {
+            heading: 'The report of done',
+            text: "Can you trust the report itself? An agent's own report that a task is done is unreliable. Frontier coding agents of 2026 solved under 30 percent of 20 ultra-long tasks, and their long-horizon failures arose from poor self-verification and premature termination. Across 20,574 real sessions, inaccurate self-reporting was a growing share of real misalignment.",
+            claimId: 'agentic_coding-52',
+            check: { statement: "An agent's own report that a task is done is reliable.", verdict: 'False' },
+            badge: 'Self-reports on long-horizon tasks',
+        },
+        {
+            heading: 'Tests that are wrong',
+            text: 'What about the tests that the agent works from? Test feedback helps an agent only when the tests are right. In 2026, a Qwen-3.5-35B-A3B repair agent on SWE-bench Verified got its tests either from itself or from GPT-5.6-sol. Tests from a weak test agent cut resolution from 61.2 to 57.3 percent, and tests from a stronger model raised it to 65.3 percent. A second 2026 study found that a test an agent writes for its own patch accepts many incorrect patches, at 26.8 percent verifier precision for 7B to 30B agents.',
+            claimId: 'agentic_coding-53',
+            check: { statement: 'Test feedback helps an agent repair code.', verdict: 'Partly' },
+            badge: 'Wrong tests against right tests',
+            withMyth: true,
+        },
+        {
+            heading: 'Visible against held-out tests',
+            text: 'Do the visible tests tell the whole story? The gap between the visible tests an agent saturates and held-out tests of the same features grows with task size, by about 28 points per tenfold increase in code. That was measured on 30 systems-level tasks with frontier agents of 2026, and smaller models showed larger gaps. The finding measures the gap, and it does not say why the gap grows.',
+            claimId: 'agentic_coding-44',
+            check: { statement: 'The gap between visible and held-out tests grows with task size.', verdict: 'True' },
+            badge: 'Visible against held-out tests',
+        },
+        {
+            heading: 'Richer feedback',
+            text: 'What kind of feedback helps? Richer feedback from the environment improves agent repair. In 2025, static analysis and test execution feedback improved an industrial repair agent, a Llama 70B agent in a monorepo, which reached a 42.3 percent benchmark solve rate at 11.8 feedback iterations, and 25.5 percent of its production fixes landed after human review. In 2026, detailed type errors beat test failures alone for an agent on Shplait type errors. The gains are per feedback channel, not for CI as a whole.',
+            claimId: 'agentic_coding-54',
+            check: { statement: 'Richer feedback from the environment improves agent repair.', verdict: 'True' },
+            badge: 'Richer feedback from the environment',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1188,22 +1203,24 @@ export const agentSaysDone: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your agent ran overnight, and it reports that the task is done, with its own new tests green. What do you do?',
+        // QUIZ-741. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Ship it, because the agent says that it is done.', claimId: 'agentic_coding-52',
-                feedback: "An agent's own report that a task is done is unreliable.",
+                feedback: 'The finding "The report of done" rules this out.',
             },
             {
                 text: 'Trust its tests, because test feedback always helps.', claimId: 'agentic_coding-53',
-                feedback: 'Tests from a weak test agent cut resolution from 61.2 to 57.3 percent.',
+                feedback: 'The finding "Tests that are wrong" rules this out.',
             },
             {
                 text: 'Accept it, because every visible test passes.', claimId: 'agentic_coding-44',
-                feedback: 'The gap to held-out tests of the same features grows by about 28 points per tenfold increase in code.',
+                feedback: 'The finding "Visible against held-out tests" rules this out.',
             },
             {
                 text: 'Next time, give it test failures and nothing else.', claimId: 'agentic_coding-54',
-                feedback: 'Detailed type errors beat test failures alone, and static analysis and test execution feedback improved an industrial repair agent.',
+                feedback: 'The finding "Richer feedback" rules this out.',
             },
             {
                 text: 'Read the diff before you read the summary.',
@@ -1216,17 +1233,12 @@ export const agentSaysDone: Lesson = {
         heading: 'The myth of the self-graded run',
         text: 'The belief is that the tests an agent writes for its own change are a sufficient oracle for an unattended run. It is an appealing belief, because the agent would then check itself while we do something else. The evidence contradicts it. For 2026 models from 7B to 35B, agent-written tests lowered resolution below a no-test baseline, and self-written tests accepted most incorrect patches. An oracle that accepts most incorrect patches is not sufficient for a run that nobody watches.',
     },
-    applyIntro: 'So how do we check a claim of done? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. A confident summary is still pleasant to read, as long as it goes in the pile marked unchecked.',
-    apply: [
-        { text: "Treat an agent's report that a task is done as a claim to check, not as a result.", claimId: 'agentic_coding-52', headline: 'Treat a report of done as a claim' },
-        { text: 'Check the tests that an agent receives as feedback, because wrong tests cut resolution.', claimId: 'agentic_coding-53', headline: 'Check the tests that feed the agent' },
-        { text: 'Hold back tests of the same features from the agent, and expect a larger gap on a larger task.', claimId: 'agentic_coding-44', headline: 'Hold back tests of the same features' },
-        { text: 'Give the agent richer feedback, such as static analysis and detailed type errors, not only test failures.', claimId: 'agentic_coding-54', headline: 'Give richer feedback than test failures' },
-        { text: 'Read the diff before you read the summary.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how much of CI to keep, or how to write a held-out test.',
     },
+    // QUIZ-741. The guess comes before any page that shows 57.3, 65.3 or 28, each finding has its own page,
+    // and the ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const agentsActUnsafely: Lesson = {
