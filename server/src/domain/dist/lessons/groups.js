@@ -69,7 +69,12 @@ exports.lessonGroups = {
         evaluationGroup(judgeValidation, []),
         evaluationGroup(repeatability, []),
         evaluationGroup(contamination, []),
-        evaluationGroup(benchmarkValidity, []),
-        evaluationGroup(buildingEvalSets, []),
+        evaluationGroup(benchmarkValidity, [
+            'errors-in-the-answer-key',
+            'arena-leaderboards',
+        ]),
+        evaluationGroup(buildingEvalSets, [
+            'how-teams-evaluate-today',
+        ]),
     ],
 };
