@@ -4481,7 +4481,8 @@ exports.machineWrittenPrompts = {
         apply: 'Before you hand over the pen',
         close: 'Boss fight',
     },
-    idea: 'Say you have spent an afternoon rewording one prompt by hand, and the answers are still only fair. A thought creeps in: could a machine do this rewording for you, and could it do it better? That is a fair question to ask before you spend a second afternoon. This lesson looks at four findings that set prompts written by a machine against prompts written by people, from 2022 models, GPT-3.5 and Alpaca in 2023, GatorTron clinical models in 2023, three 7B to 70B models in 2024, and five model configurations in 2026. The previous lesson set prompting against fine-tuning, and this one asks who writes the prompt.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'Say you have spent an afternoon rewording one prompt by hand, and the answers are still only fair. This lesson looks at four findings that set prompts written by a machine against prompts written by people, from 2022 models, GPT-3.5 and Alpaca in 2023, GatorTron clinical models in 2023, three 7B to 70B models in 2024, and five model configurations in 2026. The previous lesson set prompting against fine-tuning, and this one asks who writes the prompt. So before you spend a second afternoon, ask: could a machine do this rewording for you, and could it do it better?',
     show: {
         illustrative: false,
         alt: 'Sort four comparisons of machine-written and human-written prompts. Model-generated instructions on 2022 models matched or beat human-written ones on 19 of 24 tasks, and automatically optimized prompts can beat human-engineered ones. On linguistic tasks in 2026, optimized and expert-written prompts were mostly not significantly different. Soft vector prompts beat written ones on GatorTron clinical models in 2023, but a frozen model needed billions of parameters to compete.',
@@ -4513,26 +4514,42 @@ exports.machineWrittenPrompts = {
             ],
         },
     },
-    why: [
-        'What counts as a machine-written prompt here? In each of these findings, a model or an optimizer produces the prompt, and no person writes it. Three findings compare that prompt with one that people wrote. The fourth finding compares prompts that the machine learned as soft vectors with prompts that people wrote. Each finding keeps its own models and year.',
-        'Start with the earliest finding. On 2022 models and classic NLP tasks, a language model generated and selected its own instructions. Those instructions matched or beat human-written ones on 19 of 24 tasks. The finding says that the handcrafting is automatable, not that the prompt stops mattering. The finding names no model, only the year of its models.',
-        'Can an optimizer beat a prompt that a person engineered? The finding says that automatically optimized prompts can beat human-engineered ones, by up to 25 percent on BIG-Bench Hard. The winning prompts often look eccentric or ungrammatical. The finding rests on GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer. The gibberish prompts of that optimizer still transferred.',
-        'Does the machine always win? In 2026, five model configurations were tested on translation, terminology insertion and quality assessment. On these linguistic tasks, optimized prompts and expert-written prompts were mostly not significantly different. Which one won depended on the task and the model. The optimizer used labeled data, and the experts did not.',
-        'What about a prompt that the machine learns as soft vectors? In 2023, GatorTron clinical models of up to 8.9B parameters were tested on concept and relation extraction. Prompts learned by the machine as soft vectors beat prompts written by people. But a frozen model needed billions of parameters to compete.',
-    ],
-    truthCheck: [
-        { statement: 'In these findings, a model or an optimizer writes the prompt, not a person.', verdict: 'True' },
-        { statement: 'Model-generated instructions matched or beat human-written ones on most of 24 tasks.', verdict: 'True' },
-        { statement: 'The winning optimized prompts always read as clean, grammatical English.', verdict: 'False' },
-        { statement: 'On linguistic tasks, optimized prompts clearly beat expert-written prompts.', verdict: 'False' },
-        { statement: 'Soft vector prompts beat written prompts on a frozen model of any size.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-12', label: '2022 models on classic NLP tasks' },
-        { claimId: 'prompting-137', label: 'Optimizers from 2022 to 2024' },
-        { claimId: 'prompting-138', label: 'Five configurations on linguistic tasks' },
-        { claimId: 'prompting-193', label: 'GatorTron clinical models, 2023' },
+    // E51. One page for each finding, from the earliest finding to the condition on a soft prompt.
+    findings: [
+        {
+            heading: 'Instructions that a model wrote',
+            text: 'Can a model write its own instructions? On 2022 models and classic NLP tasks, a language model generated and selected its own instructions. Those instructions matched or beat human-written ones on 19 of 24 tasks. The finding says that the handcrafting is automatable, not that the prompt stops mattering. The finding names no model, only the year of its models.',
+            claimId: 'prompting-12',
+            aside: {
+                heading: 'What counts as a machine-written prompt',
+                text: 'In each of these findings, a model or an optimizer produces the prompt, and no person writes it. Three findings compare that prompt with one that people wrote. The fourth finding compares prompts that the machine learned as soft vectors with prompts that people wrote. Each finding keeps its own models and year.',
+            },
+            check: { statement: 'Model-generated instructions matched or beat human-written ones on most of 24 tasks.', verdict: 'True' },
+            badge: '2022 models on classic NLP tasks',
+        },
+        {
+            heading: 'An optimizer against a person',
+            text: 'Can an optimizer beat a prompt that a person engineered? The finding says that automatically optimized prompts can beat human-engineered ones, by up to 25 percent on BIG-Bench Hard. The winning prompts often look eccentric or ungrammatical. The finding rests on GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer. The gibberish prompts of that optimizer still transferred.',
+            claimId: 'prompting-137',
+            check: { statement: 'The winning optimized prompts always read as clean, grammatical English.', verdict: 'False' },
+            badge: 'Optimizers from 2022 to 2024',
+        },
+        {
+            heading: 'Linguistic tasks',
+            text: 'Does the machine always win? In 2026, five model configurations were tested on translation, terminology insertion and quality assessment. On these linguistic tasks, optimized prompts and expert-written prompts were mostly not significantly different. Which one won depended on the task and the model. The optimizer used labeled data, and the experts did not.',
+            claimId: 'prompting-138',
+            check: { statement: 'On linguistic tasks, optimized prompts clearly beat expert-written prompts.', verdict: 'False' },
+            badge: 'Five configurations on linguistic tasks',
+        },
+        {
+            heading: 'Soft vector prompts',
+            text: 'What about a prompt that the machine learns as soft vectors? In 2023, GatorTron clinical models of up to 8.9B parameters were tested on concept and relation extraction. Prompts learned by the machine as soft vectors beat prompts written by people. But a frozen model needed billions of parameters to compete.',
+            claimId: 'prompting-193',
+            check: { statement: 'Soft vector prompts beat written prompts on a frozen model of any size.', verdict: 'Partly' },
+            badge: 'GatorTron clinical models, 2023',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -4555,19 +4572,16 @@ exports.machineWrittenPrompts = {
                 high: 25,
                 unit: '%',
                 claimId: 'prompting-137',
-                reveal: 'By up to 25 percent, and the winning prompts often looked eccentric or ungrammatical.',
+                // E51. The finding page on -137 says that the winning prompts look odd, so the reveal gives the figure alone.
+                reveal: 'By up to 25 percent.',
             },
         ],
     },
-    applyIntro: 'So should you let a machine write your prompts? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models and tasks, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect that a language model can generate and select its own instructions, as 2022 models matched or beat human-written ones on 19 of 24 classic NLP tasks.', claimId: 'prompting-12', headline: 'Expect a model to write usable instructions' },
-        { text: 'Expect that automatically optimized prompts can beat human-engineered ones, and that the winning prompts often look eccentric or ungrammatical, as on GPT-3.5 and Alpaca in 2023, three 7B to 70B models in 2024, and a 2022 reinforcement-learning optimizer.', claimId: 'prompting-137', headline: 'Expect winning optimized prompts to often look odd' },
-        { text: 'On linguistic tasks, expect optimized and expert-written prompts to be mostly not significantly different, and expect which one wins to depend on the task and the model, as on five model configurations in 2026.', claimId: 'prompting-138', headline: 'Expect mostly no difference on linguistic tasks' },
-        { text: 'Expect prompts learned by the machine as soft vectors to beat prompts written by people, but expect a frozen model to need billions of parameters to compete, as on GatorTron clinical models in 2023.', claimId: 'prompting-193', headline: 'Expect soft prompts to need a large model' },
-        { text: 'Before you swap a hand-written prompt for a machine-written one, compare the two on a held-out sample of your own task.' },
-    ],
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So should you let a machine write your prompts? The findings describe what the research measured, and the research measured other models and tasks. The step below is our own advice, and the page marks it as ungraded.',
+    apply: [{ text: 'Before you swap a hand-written prompt for a machine-written one, compare the two on a held-out sample of your own task.' }],
     bossFight: { notCovered: 'This lesson does not cover what makes a person good at prompting.', seeLessonId: 'what-makes-someone-good-at-prompting' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 exports.goodAtPrompting = {
     id: 'what-makes-someone-good-at-prompting',
