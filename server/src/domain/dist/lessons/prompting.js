@@ -284,34 +284,49 @@ exports.whatInsideChainMatters = {
         graphic: {
             kind: 'table',
             columns: ['What changed in the chain', 'What happened', 'Models and year'],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Invalid reasoning steps in the exemplars', 'Kept 80 to 90 percent of the benefit', 'text-davinci-002, with PaLM and Flan-PaLM checks, 2022'],
-                ['An arithmetic error in a chain that the model continues', 'Small models lost 50 to 60 percent accuracy', '13 models spanning three orders of magnitude, 2026'],
-                ['Extra irrelevant steps in that chain', 'Cost 0 to 6 percent', '13 models spanning three orders of magnitude, 2026'],
-                ['Structured chain-of-thought prompts for code', 'Pass rates up 5 to 12 percent on average', 'Six models from 7B to 480B parameters, 2025'],
-                ['Chain of thought for code, by model size', 'HumanEval +23.2 points at 32B, -28.7 points at 7B', 'A 2026 study'],
+                ['An arithmetic error, or extra irrelevant steps, in a chain that the model continues', 'Small models lost 50 to 60 percent accuracy to the error, and irrelevant steps cost 0 to 6 percent', '13 models spanning three orders of magnitude, 2026'],
+                ['Chain-of-thought prompts for code', 'Structured prompts raised pass rates 5 to 12 percent on average, and HumanEval moved from +23.2 points at 32B to -28.7 points at 7B', 'Six models from 7B to 480B parameters, 2025, and a 2026 study'],
                 ['A planning prompt highly specific to the problem class', 'Gains appeared, then decayed past the size in the examples', 'GPT-4 and Claude 3 Opus, plus GPT-4-Turbo, 2024'],
             ],
+            claimIds: ['prompting-05', 'prompting-83', 'prompting-81', 'prompting-06'],
         },
     },
-    why: [
-        'Start with the mistake in step three. Chain of thought still works with invalid reasoning steps, retaining 80 to 90 percent of the benefit. Relevance to the query and correct ordering matter more than whether the steps are correct. That was one 2022 study across several benchmarks, on text-davinci-002 with checks on text-davinci-003, PaLM and Flan-PaLM. It undercuts the intuition that the exemplars teach a procedure.',
-        'A wrong exemplar is not the same as a wrong chain that the model must continue. Errors inside a chain of thought hurt small models far more than large ones. An arithmetic error in the chain cost small models 50 to 60 percent accuracy, while extra irrelevant steps cost 0 to 6 percent. That was 13 models spanning three orders of magnitude in 2026, on mathematical reasoning.',
-        'Code adds the question of how you ask for the chain. For code generation, structured chain-of-thought prompts raised pass rates by 5 to 12 percent on average, while a bare "think step by step" could lower them on small models. That was six models from 7B to 480B parameters in 2025. A 2026 study saw HumanEval move from +23.2 points at 32B to -28.7 points at 7B. Model capacity is the boundary.',
-        'Planning tests how far a chain carries. Gains from chain of thought in planning appear only when the prompt is highly specific to the problem class. They decay as the query grows past the size shown in the examples. The study used Blocksworld plus scalable variants of three commonly studied domains, on GPT-4 and Claude 3 Opus in 2024, with GPT-4-Turbo on the scalable domains.',
-    ],
-    truthCheck: [
-        { statement: 'A chain of thought with invalid steps loses almost all of its benefit.', verdict: 'False' },
-        { statement: 'An arithmetic error inside a chain hurt small models far more than large ones.', verdict: 'True' },
-        { statement: 'A bare "think step by step" raises code pass rates on every model size.', verdict: 'False' },
-        { statement: 'A planning prompt specific to the problem class gives gains that hold for larger queries.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-05', label: 'Invalid steps, one 2022 study' },
-        { claimId: 'prompting-83', label: 'Corrupted chains across 13 models' },
-        { claimId: 'prompting-81', label: 'Structured prompts for code' },
-        { claimId: 'prompting-06', label: 'Planning with specific prompts' },
+    // E51. One page for each finding, from the mistake in the reader's own example to how far a chain carries.
+    findings: [
+        {
+            heading: 'A mistake in step three',
+            text: 'Does a mistake in step three sink the chain? Chain of thought still works with invalid reasoning steps, retaining 80 to 90 percent of the benefit. Relevance to the query and correct ordering matter more than whether the steps are correct. That was one 2022 study across several benchmarks, on text-davinci-002 with checks on text-davinci-003, PaLM and Flan-PaLM. It undercuts the intuition that the exemplars teach a procedure.',
+            claimId: 'prompting-05',
+            check: { statement: 'A chain of thought with invalid steps loses almost all of its benefit.', verdict: 'False' },
+            badge: 'Invalid steps, one 2022 study',
+        },
+        {
+            heading: 'A wrong chain that the model continues',
+            text: 'What if the model must continue a wrong chain? That is not the same as a wrong exemplar. Errors inside a chain of thought hurt small models far more than large ones. An arithmetic error in the chain cost small models 50 to 60 percent accuracy, while extra irrelevant steps cost 0 to 6 percent. That was 13 models spanning three orders of magnitude in 2026, on mathematical reasoning.',
+            claimId: 'prompting-83',
+            check: { statement: 'An arithmetic error inside a chain hurt small models far more than large ones.', verdict: 'True' },
+            badge: 'Corrupted chains across 13 models',
+        },
+        {
+            heading: 'How you ask for a chain in code',
+            text: 'Does it matter how you ask for the chain? For code generation, structured chain-of-thought prompts raised pass rates by 5 to 12 percent on average, while a bare "think step by step" could lower them on small models. That was six models from 7B to 480B parameters in 2025. Model capacity is the boundary.',
+            claimId: 'prompting-81',
+            aside: { heading: 'HumanEval by model size', text: 'A 2026 study saw HumanEval move from +23.2 points at 32B to -28.7 points at 7B.' },
+            check: { statement: 'A bare "think step by step" raises code pass rates on every model size.', verdict: 'False' },
+            badge: 'Structured prompts for code',
+        },
+        {
+            heading: 'How far a planning chain carries',
+            text: 'How far does a chain carry? Gains from chain of thought in planning appear only when the prompt is highly specific to the problem class. They decay as the query grows past the size shown in the examples. The study used Blocksworld plus scalable variants of three commonly studied domains, on GPT-4 and Claude 3 Opus in 2024, with GPT-4-Turbo on the scalable domains.',
+            claimId: 'prompting-06',
+            check: { statement: 'A planning prompt specific to the problem class gives gains that hold for larger queries.', verdict: 'Partly' },
+            badge: 'Planning with specific prompts',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -334,7 +349,8 @@ exports.whatInsideChainMatters = {
                 high: 60,
                 unit: '%',
                 claimId: 'prompting-83',
-                reveal: 'Between 50 and 60 percent, across 13 models in 2026. Extra irrelevant steps cost 0 to 6 percent.',
+                // E51. The finding page gives the 0 to 6 percent that irrelevant steps cost.
+                reveal: 'Between 50 and 60 percent, across 13 models in 2026.',
             },
             {
                 question: 'By how much on average did structured chain-of-thought prompts raise code pass rates?',
@@ -351,39 +367,34 @@ exports.whatInsideChainMatters = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'You write worked examples for a prompt, and in a separate run a 7B model continues a chain of thought that it is given. Both also run on a 70B model. Where do you put your effort?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Make every step of the examples correct, since correct steps are what the model learns.',
                 claimId: 'prompting-05',
-                feedback: 'Invalid steps kept 80 to 90 percent of the benefit. Relevance and order mattered more than correctness.',
+                feedback: 'The finding "A mistake in step three" rules this out.',
             },
             {
                 text: 'Add a bare "think step by step" to a code prompt.',
                 claimId: 'prompting-81',
-                feedback: 'A bare request could lower pass rates on small models, while structured prompts raised them.',
+                feedback: 'The finding "How you ask for a chain in code" rules this out.',
             },
             {
                 text: 'Let an arithmetic slip stay in the chain that the model continues.',
                 claimId: 'prompting-83',
-                feedback: 'An arithmetic error in the chain cost small models 50 to 60 percent accuracy.',
+                feedback: 'The finding "A wrong chain that the model continues" rules this out.',
             },
             {
                 text: 'Use one general planning prompt for every problem size.',
                 claimId: 'prompting-06',
-                feedback: 'Planning gains appeared only with a prompt specific to the problem class, and decayed past the size in the examples.',
+                feedback: 'The finding "How far a planning chain carries" rules this out.',
             },
             { text: 'Test the prompt on the 7B model as well as the 70B model.', feedback: 'The findings name small models as the place where accuracy fell.' },
         ],
     },
-    applyIntro: 'So what goes into the chain that you show a model? The first four steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The steps keep to what the research measured, so treat each one as a starting point for your own model.',
-    apply: [
-        { text: 'Keep each step of an exemplar relevant to the query and in the correct order, since those mattered more than whether the steps were correct on text-davinci-002 in 2022.', claimId: 'prompting-05', headline: 'Keep exemplar steps relevant and in order' },
-        { text: 'Check a chain that a small model continues for arithmetic errors, since one such error cost small models 50 to 60 percent accuracy in 2026.', claimId: 'prompting-83', headline: 'Check a small model\'s chain for arithmetic errors' },
-        { text: 'Prefer a structured chain-of-thought prompt for code generation over a bare "think step by step", which could lower pass rates on small models in the 2025 and 2026 studies.', claimId: 'prompting-81', headline: 'Prefer a structured prompt for code' },
-        { text: 'Write a planning prompt that is specific to the problem class, and do not expect its gain to hold for queries larger than the examples, as a 2024 planning study on GPT-4, Claude 3 Opus and GPT-4-Turbo found.', claimId: 'prompting-06', headline: 'Expect planning gains to fade past the examples' },
-        { text: 'If you deploy more than one model size, test the prompt on the smallest one as well as the largest.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover whether the reasoning that a model states is its real reason.', seeLessonId: 'is-the-stated-reason-the-real-reason' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.samplingManyChains = {
     id: 'sampling-many-chains',
