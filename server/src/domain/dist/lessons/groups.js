@@ -67,6 +67,9 @@ exports.lessonGroups = {
     llm_evaluation: [
         evaluationGroup(judgeBias, [
             'fixes-for-judge-bias',
+            'order-template-and-baseline',
+            'surface-over-substance',
+            'what-a-judge-knows-about-the-author',
         ]),
         evaluationGroup(judgeValidation, [
             'can-a-judge-grade-correctness',
