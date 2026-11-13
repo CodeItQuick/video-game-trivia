@@ -59,6 +59,9 @@ export type ShipIt = { heading: string; scenario: string; options: { text: strin
 /** A statement the reader judges before its `why` paragraph opens. One for each paragraph, in order. QUIZ-599. */
 export type TruthCheck = { statement: string; verdict: 'True' | 'False' | 'Partly' };
 
+/** The key of a lesson page. QUIZ-725. */
+export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'why' | 'evidence' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
+
 export type Lesson = {
     id: string;
     area: string;
@@ -89,4 +92,6 @@ export type Lesson = {
      * lesson does not cover, with a link when another lesson covers it. QUIZ-600.
      */
     bossFight?: { notCovered: string; seeLessonId?: string };
+    /** The page order, in place of the default order. It names each page of the lesson once. QUIZ-725. */
+    order?: StepKey[];
 };

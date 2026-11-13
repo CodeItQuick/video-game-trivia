@@ -74,6 +74,8 @@ export type LessonClaim = {
 // Claim id to the lessons that teach it. From /api/lesson-index.
 export type LessonIndex = Record<string, { id: string; title: string }[]>;
 
+export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'why' | 'evidence' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
+
 export type LessonView = {
   id: string;
   area: string;
@@ -95,6 +97,8 @@ export type LessonView = {
   apply: ApplyStep[];
   close?: string;
   bossFight?: { notCovered: string; seeLessonId?: string };
+  // The page order, in place of the default order. QUIZ-725.
+  order?: StepKey[];
   // Sent with a lesson that has a boss fight. QUIZ-600.
   questions?: BossQuestion[];
   claims: LessonClaim[];

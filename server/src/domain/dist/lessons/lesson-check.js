@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.sentenceCount = void 0;
 exports.pickedGames = pickedGames;
+exports.stepKeysOf = stepKeysOf;
 exports.lessonProblems = lessonProblems;
 exports.claimsWithoutLesson = claimsWithoutLesson;
 const lesson_view_js_1 = require("./lesson-view.js");
@@ -38,6 +39,26 @@ function gameLessonProblems(lesson) {
         ...(graded.every(step => step.headline) ? [] : [`${id}: game lesson has graded apply steps without headlines`]),
         ...(lesson.apply.some(step => !step.claimId) ? [] : [`${id}: game lesson has no takeaway step`]),
         ...(picked >= MIN_PICKED_GAMES ? [] : [`${id}: game lesson has ${picked} picked games, not ${MIN_PICKED_GAMES} or more`]),
+    ];
+}
+/** The pages a lesson has, in the default order. `lessonSteps` in the frontend builds the same list. QUIZ-725. */
+function stepKeysOf(lesson) {
+    const keys = [
+        'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser', 'why', 'evidence',
+        Boolean(lesson.detective) && 'detective', Boolean(lesson.myth) && 'myth', 'apply', Boolean(lesson.shipIt) && 'shipIt',
+        'close', 'sources',
+    ];
+    return keys.filter((key) => key !== false);
+}
+/** An order names each page of the lesson once, and no page that the lesson does not have. QUIZ-725. */
+function orderProblems(lesson) {
+    if (!lesson.order)
+        return [];
+    const keys = stepKeysOf(lesson);
+    return [
+        ...lesson.order.filter(key => !keys.includes(key)).map(key => `${lesson.id}: order names ${key}, which the lesson does not have`),
+        ...keys.filter(key => !lesson.order?.includes(key)).map(key => `${lesson.id}: order leaves out ${key}`),
+        ...keys.filter(key => lesson.order.filter(named => named === key).length > 1).map(key => `${lesson.id}: order names ${key} twice`),
     ];
 }
 function stringsIn(value) {
@@ -145,6 +166,7 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
         }
         // Every lesson is a game lesson. QUIZ-607, QUIZ-620.
         problems.push(...gameLessonProblems(lesson));
+        problems.push(...orderProblems(lesson));
         const words = (0, lesson_text_js_1.lessonWordCount)(lesson);
         if (words > MAX_WORDS) {
             problems.push(`${id}: ${words} words, over ${MAX_WORDS}`);

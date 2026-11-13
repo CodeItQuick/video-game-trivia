@@ -947,6 +947,8 @@ export const howMuchFormatMovesModel: Lesson = {
         notCovered: 'This lesson does not cover a change of wording with the format held fixed.',
         seeLessonId: 'same-request-different-words',
     },
+    // QUIZ-725. The guess comes before any page that shows 76 or 40, and the myth follows the finding that it answers.
+    order: ['idea', 'gapGuesser', 'why', 'myth', 'show', 'evidence', 'apply', 'shipIt', 'close', 'sources'],
 };
 
 export const sameRequestDifferentWords: Lesson = {

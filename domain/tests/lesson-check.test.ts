@@ -169,6 +169,28 @@ describe('lessonProblems evidence badges', () => {
     });
 });
 
+// QUIZ-725.
+describe('lessonProblems order', () => {
+    it('accepts an order that names each page of the lesson once', () => {
+        const order = ['idea', 'game', 'why', 'myth', 'show', 'evidence', 'apply', 'shipIt', 'close', 'sources'] as const;
+
+        expect(lessonProblems([{ ...valid, order: [...order] }], citations)).toEqual([]);
+    });
+
+    it('reports a page that the lesson does not have, and a page that the order leaves out', () => {
+        const order = ['idea', 'gapGuesser', 'game', 'why', 'myth', 'show', 'evidence', 'apply', 'close', 'sources'] as const;
+
+        expect(lessonProblems([{ ...valid, order: [...order] }], citations))
+            .toEqual(['valid: order names gapGuesser, which the lesson does not have', 'valid: order leaves out shipIt']);
+    });
+
+    it('reports a page that the order names twice', () => {
+        const order = ['idea', 'game', 'show', 'why', 'evidence', 'myth', 'apply', 'shipIt', 'close', 'sources', 'idea'] as const;
+
+        expect(lessonProblems([{ ...valid, order: [...order] }], citations)).toEqual(['valid: order names idea twice']);
+    });
+});
+
 describe('lessonProblems lineup', () => {
     const lineup = (cards: { label: string; bin: number; result: string }[]) =>
         ({ ...valid, show: { ...valid.show, graphic: { kind: 'lineup' as const, prompt: 'Sort.', bins: ['Up', 'Down'], cards } } });
