@@ -11,14 +11,12 @@ interface NavItem {
 interface Props {
   items: NavItem[];
   activeItem?: string;
-  isDark?: boolean;
   /** Where the API lives, so the account can be deleted. QUIZ-138. */
   hostAddress?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   activeItem: '',
-  isDark: false,
   hostAddress: ''
 });
 
@@ -53,7 +51,7 @@ const removeAccount = async () => {
 </script>
 
 <template>
-  <nav :class="['bg-surface border-b border-border', isDark ? 'dark' : '']">
+  <nav class="bg-surface border-b border-border">
     <div class="container flex items-center justify-center flex-wrap gap-y-1 px-4 py-3 sm:p-6 mx-auto text-sm sm:text-base text-text-secondary capitalize">
       <button
         v-for="item in items"
