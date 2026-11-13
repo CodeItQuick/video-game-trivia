@@ -4,13 +4,11 @@ exports.sentenceCount = void 0;
 exports.pickedGames = pickedGames;
 exports.stepKeysOf = stepKeysOf;
 exports.lessonProblems = lessonProblems;
-exports.oldFormatProblems = oldFormatProblems;
 exports.claimsWithoutLesson = claimsWithoutLesson;
 const lesson_view_js_1 = require("./lesson-view.js");
 const groups_js_1 = require("./groups.js");
 const lesson_text_js_1 = require("./lesson-text.js");
 Object.defineProperty(exports, "sentenceCount", { enumerable: true, get: function () { return lesson_text_js_1.sentenceCount; } });
-const old_format_lessons_js_1 = require("./old-format-lessons.js");
 /** At most 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. Every lesson is a game, so it has no floor. QUIZ-620. */
 const MAX_WORDS = 900;
 const MIN_SENTENCES = 3;
@@ -37,25 +35,18 @@ function gameLessonProblems(lesson) {
     const apply = lesson.apply ?? [];
     const graded = apply.filter(step => step.claimId);
     return [
-        // Each finding carries its own statement and badge. QUIZ-726.
-        ...(lesson.truthCheck || lesson.findings ? [] : [`${id}: game lesson has no truth check`]),
-        ...(lesson.evidenceBadges || lesson.findings ? [] : [`${id}: game lesson has no evidence badges`]),
         ...(graded.every(step => step.headline) ? [] : [`${id}: game lesson has graded apply steps without headlines`]),
         // With no apply page, the ship-it answer is the takeaway. QUIZ-727.
         ...(apply.some(step => !step.claimId) || (!lesson.apply && lesson.shipIt) ? [] : [`${id}: game lesson has no takeaway step`]),
         ...(picked >= MIN_PICKED_GAMES ? [] : [`${id}: game lesson has ${picked} picked games, not ${MIN_PICKED_GAMES} or more`]),
     ];
 }
-/**
- * The pages a lesson has, in the default order. `lessonSteps` in the frontend builds the same list. QUIZ-725.
- * Findings take the place of the why and evidence pages, and a finding can carry the myth. QUIZ-726.
- */
+/** The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726. */
 function stepKeysOf(lesson) {
-    const findings = Boolean(lesson.findings);
     const mythOnFinding = Boolean(lesson.findings?.some(finding => finding.withMyth));
     const keys = [
         'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
-        findings ? 'findings' : 'why', !findings && 'evidence', Boolean(lesson.detective) && 'detective',
+        'findings', Boolean(lesson.detective) && 'detective',
         Boolean(lesson.myth) && !mythOnFinding && 'myth', Boolean(lesson.apply) && 'apply', Boolean(lesson.shipIt) && 'shipIt', 'close', 'sources',
     ];
     return keys.filter((key) => key !== false);
@@ -82,7 +73,7 @@ function firstWords(paragraph) {
     return paragraph.split(/\s+/).slice(0, 6).join(' ');
 }
 function graphicsOf(lesson) {
-    return [lesson.show.graphic, ...lesson.evidence.flatMap(e => (e.graphic ? [e.graphic] : []))];
+    return [lesson.show.graphic];
 }
 /** Every rule of the lesson design, as one message per breach. Empty means valid. */
 function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
@@ -112,7 +103,6 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
             ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
             ...(lesson.detective?.clues ?? []).flatMap(clue => (clue.claimId ? [clue.claimId] : [])),
             ...(lesson.shipIt?.options ?? []).flatMap(option => (option.claimId ? [option.claimId] : [])),
-            ...(lesson.evidenceBadges ?? []).map(badge => badge.claimId),
             ...(lesson.findings ?? []).map(finding => finding.claimId),
             ...(lesson.apply ?? []).flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
@@ -148,16 +138,6 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
         const answers = lesson.shipIt?.options.filter(option => !option.claimId).length;
         if (answers !== undefined && answers !== 1)
             problems.push(`${id}: ship it has ${answers} options with no claim, not 1`);
-        // Badges stand in for the evidence paragraphs, so a lesson has one or the other. QUIZ-602.
-        if (lesson.evidenceBadges) {
-            if (lesson.evidence.length > 0)
-                problems.push(`${id}: has both evidence badges and evidence paragraphs`);
-            for (const { label } of lesson.evidenceBadges) {
-                const words = (0, lesson_text_js_1.wordCount)([label]);
-                if (words > MAX_BADGE_WORDS)
-                    problems.push(`${id}: badge label "${firstWords(label)}" has ${words} words`);
-            }
-        }
         // One claim for each table row. QUIZ-729.
         for (const graphic of graphicsOf(lesson)) {
             if (graphic.kind !== 'table' || !graphic.claimIds)
@@ -212,19 +192,7 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
                 problems.push(`${id}: headline "${firstWords(step.headline ?? '')}" has ${headlineWords} words`);
             }
         }
-        if (lesson.findings)
-            problems.push(...findingProblems(lesson));
-        // One statement for each why paragraph, short enough to judge at a glance. QUIZ-599.
-        if (lesson.truthCheck) {
-            if (lesson.truthCheck.length !== lesson.why.length) {
-                problems.push(`${id}: ${lesson.truthCheck.length} truth check statements for ${lesson.why.length} why paragraphs`);
-            }
-            for (const { statement } of lesson.truthCheck) {
-                const words = (0, lesson_text_js_1.wordCount)([statement]);
-                if (words > MAX_STATEMENT_WORDS)
-                    problems.push(`${id}: statement "${firstWords(statement)}" has ${words} words`);
-            }
-        }
+        problems.push(...findingProblems(lesson));
         for (const claimId of lesson.claimIds) {
             if (byId.get(claimId)?.area !== lesson.area)
                 continue;
@@ -235,14 +203,13 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
     });
     return [...problems, ...groupProblems(lessons, groups)];
 }
-/** A lesson has findings or the why paragraphs with their check and badges. Each finding keeps the limits of those. QUIZ-726. */
+/** Each finding has a short statement to judge at a glance and a short badge. QUIZ-599, QUIZ-602, QUIZ-726. */
 function findingProblems(lesson) {
     const { id } = lesson;
     const findings = lesson.findings ?? [];
     const statementWords = findings.map(({ check }) => [check.statement, (0, lesson_text_js_1.wordCount)([check.statement])]);
     const badgeWords = findings.map(({ badge }) => [badge, (0, lesson_text_js_1.wordCount)([badge])]);
     return [
-        ...(lesson.why.length || lesson.truthCheck || lesson.evidenceBadges ? [`${id}: has both findings and why, truth check or evidence badges`] : []),
         ...(findings.some(finding => finding.withMyth) && !lesson.myth ? [`${id}: a finding shows a myth that the lesson does not have`] : []),
         ...statementWords.filter(([, words]) => words > MAX_STATEMENT_WORDS).map(([text, words]) => `${id}: statement "${firstWords(text)}" has ${words} words`),
         ...badgeWords.filter(([, words]) => words > MAX_BADGE_WORDS).map(([text, words]) => `${id}: badge label "${firstWords(text)}" has ${words} words`),
@@ -282,18 +249,6 @@ function gapGuesserProblems(id, guesser, byId) {
                 .filter(value => text !== undefined && !text.includes(String(value)))
                 .map(value => `${name}: value ${value} is not in the text of ${round.claimId}`),
         ];
-    });
-}
-/**
- * A new lesson is in the build order, and a listed lesson is not, so the list only shrinks. The build runs this
- * beside `lessonProblems`, whose tests build lessons in the old format. QUIZ-732.
- */
-function oldFormatProblems(lessons, oldIds = old_format_lessons_js_1.OLD_FORMAT_LESSON_IDS) {
-    return lessons.flatMap(lesson => {
-        const byBuild = Boolean(lesson.findings && lesson.order);
-        if (oldIds.includes(lesson.id))
-            return byBuild ? [`${lesson.id}: is in the build order, so delete it from OLD_FORMAT_LESSON_IDS`] : [];
-        return byBuild ? [] : [`${lesson.id}: not in the build order. See "Write every lesson in the build order" in writing-a-lesson`];
     });
 }
 /** A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584. */

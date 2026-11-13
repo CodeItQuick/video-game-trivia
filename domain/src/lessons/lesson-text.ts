@@ -37,9 +37,7 @@ export function sentenceCount(paragraph: string): number {
 export function paragraphsOf(lesson: Lesson): string[] {
     return [
         lesson.idea,
-        ...lesson.why,
         ...(lesson.findings ?? []).map(finding => finding.text),
-        ...lesson.evidence.map(e => e.text),
         ...(lesson.myth ? [lesson.myth.text] : []),
         ...(lesson.applyIntro === undefined ? [] : [lesson.applyIntro]),
         ...(lesson.close ? [lesson.close] : []),

@@ -1,9 +1,0 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.OLD_FORMAT_LESSON_IDS = void 0;
-/**
- * The lessons that are not in the build order yet, by lesson group. A lesson on this list may keep the old
- * format, and a lesson off it must have `findings` and an `order`. Delete the ids of a group when the group
- * is converted, so the list only shrinks. QUIZ-732. QUIZ-744 deletes the list when it is empty.
- */
-exports.OLD_FORMAT_LESSON_IDS = [];
