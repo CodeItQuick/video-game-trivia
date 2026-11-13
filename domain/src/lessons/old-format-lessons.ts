@@ -24,9 +24,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'how-agents-game-their-verifier',
     'when-an-agent-says-it-is-done',
 
-    // Guardrails & Permissions
-    'what-an-approval-covers',
-
     // Multi-Agent Coordination
     'group-of-agents',
     'when-a-team-of-agents-helps',

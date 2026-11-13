@@ -1570,7 +1570,8 @@ export const whatApprovalCovers: Lesson = {
         apply: 'Making a yes mean something',
         close: 'Boss fight',
     },
-    idea: "How many times today did you press yes on an agent's permission prompt, and how many of those prompts did you read? The studies behind this lesson look at what that yes covers. An approval prompt binds the decision to the invoked command, not to everything it sets off. Developers do not apply constant scrutiny to agent permission requests, and reviewers agree only moderately on which agent actions are risky.",
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: "How many times today did you press yes on an agent's permission prompt, and how many of those prompts did you read? The studies behind this lesson look at what that yes covers. We start with what the yes binds to, then look at how much the harness asks, and end with the people and the models that judge a risk. So what did your last yes cover?",
     show: {
         illustrative: false,
         alt: 'An approval prompt binds the decision to the invoked command. Package hooks, MCP network calls and session-scoped grants that the command sets off carried effects that the approval record did not name.',
@@ -1594,25 +1595,46 @@ export const whatApprovalCovers: Lesson = {
             highlight: 'cmd',
         },
     },
-    why: [
-        'Start with what the yes binds to. An approval prompt binds the decision to the invoked command, not to everything it sets off: package hooks, MCP network calls and session-scoped grants carried effects that the approval record did not name. Two 2026 studies of the Claude Code, Codex CLI and Cursor harnesses found this. Between them, 40 of 111 approval and trace pairs left residual effects under explicit fields, and four of six laundering classes were reproduced on Claude Code. This is a harness measurement, not a model one.',
-        'Then there is how much the harness asks at all. Permissive permission gating lets an agent act outside the task. On benign requests, permissive harnesses took out-of-scope actions in 5.4 to 27.7 percent of runs, against 0.2 to 4.5 percent for an ask-to-continue harness. That was about 7,500 runs of Claude Code, Codex CLI, Gemini CLI and OpenHands on six base models in 2026, in one study. Removing the consent declaration from the prompt raised the rate on Claude Code from 0.0 to 17.1 percent.',
-        'Then there is the person who answers. Developers do not apply constant scrutiny to agent permission requests: scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action. That comes from 18 interviews and 115 surveyed practitioners, and a formative survey of 21 engineers, all in 2026 and all self-report. No study that our review found measured whether developers read a prompt before they approve it.',
-        'Reviewers also disagree with each other. Reviewers agree only moderately on which agent actions are risky, at a Fleiss kappa of 0.52 on 125 hand-labeled actions in one 2026 study. So an approval gate has no single correct label to aim at. The last finding asks a model to write the permissions instead: frontier models asked to write a least-privilege policy for a terminal task both omit permissions that the task needs and grant unused or sensitive ones. More reasoning only makes each model more consistent in its own failure, on AuthBench, 120 terminal tasks with human-reviewed labels, in 2026.',
-    ],
-    truthCheck: [
-        { statement: 'Approving a command approves everything that the command sets off.', verdict: 'False' },
-        { statement: 'Permissive harnesses took more out-of-scope actions than an ask-to-continue harness.', verdict: 'True' },
-        { statement: 'Developers scrutinize every agent permission request in the same way.', verdict: 'False' },
-        { statement: 'Reviewers agree on which agent actions are risky.', verdict: 'Partly' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-61', label: 'What an approval record names' },
-        { claimId: 'agentic_coding-59', label: 'Permissive against ask-to-continue gating' },
-        { claimId: 'agentic_coding-60', label: 'Developer scrutiny of permission requests' },
-        { claimId: 'agentic_coding-83', label: 'Reviewer agreement on risky actions' },
-        { claimId: 'agentic_coding-96', label: 'Least-privilege policies written by models' },
+    // E51. One page for each finding, from what the yes binds to, to how much the harness asks, to who judges a risk.
+    findings: [
+        {
+            heading: 'What the yes binds to',
+            text: 'What does a yes bind to? An approval prompt binds the decision to the invoked command, not to everything it sets off: package hooks, MCP network calls and session-scoped grants carried effects that the approval record did not name. Two 2026 studies of the Claude Code, Codex CLI and Cursor harnesses found this. Between them, 40 of 111 approval and trace pairs left residual effects under explicit fields, and four of six laundering classes were reproduced on Claude Code. This is a harness measurement, not a model one.',
+            claimId: 'agentic_coding-61',
+            check: { statement: 'Approving a command approves everything that the command sets off.', verdict: 'False' },
+            badge: 'What an approval record names',
+            withMyth: true,
+        },
+        {
+            heading: 'How much the harness asks',
+            text: 'Does it matter how much the harness asks at all? Permissive permission gating lets an agent act outside the task. On benign requests, permissive harnesses took out-of-scope actions in 5.4 to 27.7 percent of runs, against 0.2 to 4.5 percent for an ask-to-continue harness. That was about 7,500 runs of Claude Code, Codex CLI, Gemini CLI and OpenHands on six base models in 2026, in one study. Removing the consent declaration from the prompt raised the rate on Claude Code from 0.0 to 17.1 percent.',
+            claimId: 'agentic_coding-59',
+            check: { statement: 'Permissive harnesses took more out-of-scope actions than an ask-to-continue harness.', verdict: 'True' },
+            badge: 'Permissive against ask-to-continue gating',
+        },
+        {
+            heading: 'The person who answers',
+            text: 'And the person who answers the prompt? Developers do not apply constant scrutiny to agent permission requests: scrutiny depends on trust, familiarity with the agent, task importance, time pressure and the consequence of the action. That comes from 18 interviews and 115 surveyed practitioners, and a formative survey of 21 engineers, all in 2026 and all self-report. No study that our review found measured whether developers read a prompt before they approve it.',
+            claimId: 'agentic_coding-60',
+            check: { statement: 'Developers scrutinize every agent permission request in the same way.', verdict: 'False' },
+            badge: 'Developer scrutiny of permission requests',
+        },
+        {
+            heading: 'Reviewers who disagree',
+            text: 'Do reviewers agree on which actions are risky? Reviewers agree only moderately on which agent actions are risky, at a Fleiss kappa of 0.52 on 125 hand-labeled actions in one 2026 study. So an approval gate has no single correct label to aim at.',
+            claimId: 'agentic_coding-83',
+            check: { statement: 'Reviewers agree on which agent actions are risky.', verdict: 'Partly' },
+            badge: 'Reviewer agreement on risky actions',
+        },
+        {
+            heading: 'A policy that a model writes',
+            text: 'What if a model writes the permissions instead? Frontier models asked to write a least-privilege policy for a terminal task both omit permissions that the task needs and grant unused or sensitive ones. More reasoning only makes each model more consistent in its own failure, on AuthBench, 120 terminal tasks with human-reviewed labels, in 2026.',
+            claimId: 'agentic_coding-96',
+            check: { statement: 'Frontier models that wrote a least-privilege policy both omitted needed permissions and granted unused ones.', verdict: 'True' },
+            badge: 'Least-privilege policies written by models',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -1652,19 +1674,16 @@ export const whatApprovalCovers: Lesson = {
         heading: 'The myth of the complete approval',
         text: 'The belief is that when a developer approves an agent\'s command, they have approved everything that the command will do. It is a natural belief, because the prompt shows one command and we answer about that command. The evidence contradicts it. In 2026 harnesses, approval records omitted transitive effects, and an approval token still left scope and argument laundering in place. The approval covered the command, not everything that it set off.',
     },
-    applyIntro: 'So how do we make a yes mean something? The first five steps below restate the graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The yes button stays, but it gets some company.',
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So how do we make a yes mean something? The step below is our own advice, and the page marks it as ungraded. The yes button stays, but it gets some company.',
     apply: [
-        { text: 'Treat an approval as covering the invoked command only, and check what it sets off, such as package hooks and MCP network calls.', claimId: 'agentic_coding-61', headline: 'An approval covers the invoked command only' },
-        { text: 'Use ask-to-continue gating rather than permissive gating, since permissive harnesses took more out-of-scope actions.', claimId: 'agentic_coding-59', headline: 'Use ask-to-continue gating' },
-        { text: 'Do not count on constant scrutiny of permission requests, since scrutiny depends on trust, task importance and time pressure.', claimId: 'agentic_coding-60', headline: 'Do not count on constant scrutiny' },
-        { text: "Do not treat one reviewer's label of a risky action as the correct one, since reviewers agree only moderately.", claimId: 'agentic_coding-83', headline: 'Do not treat one risk label as correct' },
-        { text: 'Check a least-privilege policy that a model writes for missing permissions and for unused or sensitive ones.', claimId: 'agentic_coding-96', headline: 'Check a model-written policy in both directions' },
         { text: 'Read the full command before you approve it, not only its first word.' },
     ],
     bossFight: {
         notCovered: 'This lesson does not cover how many approvals to ask for, or how to check a plan before a run.',
         seeLessonId: 'checking-a-plan-and-stepping-in',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'detective', 'show', 'apply', 'close', 'sources'],
 };
 
 export const whatRuleFileDoes: Lesson = {
