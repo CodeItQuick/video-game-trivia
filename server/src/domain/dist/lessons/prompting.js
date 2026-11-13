@@ -1411,51 +1411,71 @@ exports.wordingStructureThatHelp = {
                 ['Letting a model rewrite the prompt', 'Results got worse', 'GPT-4o on HumanEval variants, 2026'],
                 ['Format, persona and urgency constraints together', 'Can cut pass rates 3 to 12 points beyond what each predicts. The GPT-4o family showed it, and the GPT-4.1 family resisted it', 'Five OpenAI models, 2026'],
             ],
+            // QUIZ-731. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-112', 'prompting-171', 'prompting-172', 'prompting-172', 'prompting-173'],
         },
     },
-    why: [
-        'Start with wording. A 2024 study of five models across 120 tasks found that rewording a prompt in specific ways can raise task performance. Changing the vocabulary gave a 6.7 percent median gain on Mixtral 8x7B, and LLaMA 3 8B gained 5.5 percent. The study controlled prompt length and proximity to training data.',
-        'Can you tell in advance how well a wording will do? In 2026, on 9,000 controlled prompt variants and five open models, measurable linguistic features of a prompt predicted how well it would perform before it was run. The study explained about 40 percent of the variance in performance. In that work, lexical variety did not predict performance. The finding does not name the features, so this lesson does not either.',
-        'Now look at structure. In a 2025 study of contract question answering, how well the input was structured mattered more to some models than others. Well-structured legal text raised GPT-4.1 by about 20 points, while GPT-4o barely moved. Markdown input with a structure notice in the system prompt scored best on GPT-4.1.',
-        'What about a coding task? On five variants of HumanEval in 2026, over 8,200 executions, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable. In the same study, letting a model rewrite the prompt made results worse. The finding says "a little", and this lesson keeps that word.',
-        'Can constraints that each look harmless add up to harm? In 22,140 evaluations on five OpenAI models in 2026, format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts. The GPT-4o family showed the effect, and the GPT-4.1 family resisted it. In that study, o3-mini sometimes gained from structured output.',
-    ],
-    truthCheck: [
-        {
-            statement: 'Changing the vocabulary of a prompt raised task performance on Mixtral 8x7B.',
-            verdict: 'True',
-        },
-        { statement: 'A prompt with more lexical variety tends to perform better.', verdict: 'False' },
-        { statement: 'Well-structured input helps every model by about the same amount.', verdict: 'False' },
-        { statement: 'Reformatting a coding task as JSON helped GPT-4o\'s code a little.', verdict: 'True' },
-        { statement: 'Combined constraints cut pass rates on every OpenAI model tested.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-112', label: 'Vocabulary changes on five models' },
-        { claimId: 'prompting-156', label: 'Linguistic features predict performance' },
-        { claimId: 'prompting-171', label: 'Structured legal text on GPT-4.1' },
-        { claimId: 'prompting-172', label: 'JSON coding tasks on GPT-4o' },
-        { claimId: 'prompting-173', label: 'Format, persona and urgency together' },
+    // QUIZ-731. One page for each finding, from a change of words to constraints that combine.
+    findings: [
+        {
+            heading: 'Changing the words',
+            text: 'Can a change of wording raise a result? A 2024 study of five models across 120 tasks found that rewording a prompt in specific ways can raise task performance. Changing the vocabulary gave a 6.7 percent median gain on Mixtral 8x7B, and LLaMA 3 8B gained 5.5 percent. The study controlled prompt length and proximity to training data.',
+            claimId: 'prompting-112',
+            check: { statement: 'Changing the vocabulary of a prompt raised task performance on Mixtral 8x7B.', verdict: 'True' },
+            badge: 'Vocabulary changes on five models',
+        },
+        {
+            heading: 'Predicting a wording in advance',
+            text: 'Can you tell in advance how well a wording will do? In 2026, on 9,000 controlled prompt variants and five open models, measurable linguistic features of a prompt predicted how well it would perform before it was run. The study explained about 40 percent of the variance in performance. In that work, lexical variety did not predict performance. The finding does not name the features, so this lesson does not either.',
+            claimId: 'prompting-156',
+            check: { statement: 'A prompt with more lexical variety tends to perform better.', verdict: 'False' },
+            badge: 'Linguistic features predict performance',
+        },
+        {
+            heading: 'Does structure help every model?',
+            text: 'Does structure help every model the same? In a 2025 study of contract question answering, how well the input was structured mattered more to some models than others. Well-structured legal text raised GPT-4.1 by about 20 points, while GPT-4o barely moved.',
+            claimId: 'prompting-171',
+            aside: { heading: 'The best input on GPT-4.1', text: 'Markdown input with a structure notice in the system prompt scored best on GPT-4.1.' },
+            check: { statement: 'Well-structured input helps every model by about the same amount.', verdict: 'False' },
+            badge: 'Structured legal text on GPT-4.1',
+        },
+        {
+            heading: 'A coding task as JSON',
+            text: 'What about a coding task? On five variants of HumanEval in 2026, over 8,200 executions, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable. In the same study, letting a model rewrite the prompt made results worse. The finding says "a little", and this lesson keeps that word.',
+            claimId: 'prompting-172',
+            check: { statement: 'Reformatting a coding task as JSON helped GPT-4o\'s code a little.', verdict: 'True' },
+            badge: 'JSON coding tasks on GPT-4o',
+        },
+        {
+            heading: 'When harmless constraints combine',
+            text: 'Can constraints that each look harmless add up to harm? In 22,140 evaluations on five OpenAI models in 2026, format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts. The GPT-4o family showed the effect, and the GPT-4.1 family resisted it. In that study, o3-mini sometimes gained from structured output.',
+            claimId: 'prompting-173',
+            check: { statement: 'Combined constraints cut pass rates on every OpenAI model tested.', verdict: 'False' },
+            badge: 'Format, persona and urgency together',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your code-generation prompt works. A teammate adds a format rule, a persona and an urgent tone, and tested each one alone. What do you do?',
+        // QUIZ-731. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Ship all three. Each one passed its own test.',
                 claimId: 'prompting-173',
-                feedback: 'Constraints that are harmless alone can combine to cut pass rates 3 to 12 points beyond what each predicts.',
+                feedback: 'The finding "When harmless constraints combine" rules this out.',
             },
             {
                 text: 'Let the model rewrite the prompt to merge the three.',
                 claimId: 'prompting-172',
-                feedback: 'Letting a model rewrite the prompt made results worse on GPT-4o in 2026.',
+                feedback: 'The finding "A coding task as JSON" rules this out.',
             },
             {
                 text: 'Keep the change, because structure helps every model the same.',
                 claimId: 'prompting-171',
-                feedback: 'Well-structured legal text raised GPT-4.1 by about 20 points, while GPT-4o barely moved.',
+                feedback: 'The finding "Does structure help every model?" rules this out.',
             },
             {
                 text: 'Test the three constraints together with the ones already there before you ship.',
@@ -1488,44 +1508,13 @@ exports.wordingStructureThatHelp = {
             },
         ],
     },
-    applyIntro: 'So which changes do you try, and which do you watch? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Try changing the vocabulary of a prompt, which can raise task performance and gave a 6.7 percent median gain on Mixtral 8x7B in a 2024 study.',
-            claimId: 'prompting-112',
-            headline: 'Try a change of vocabulary',
-        },
-        {
-            text: 'Expect measurable linguistic features of a prompt, and not its lexical variety, to predict how well it will perform before it is run, as on five open models in 2026.',
-            claimId: 'prompting-156',
-            headline: 'Expect linguistic features, not variety, to predict',
-        },
-        {
-            text: 'Expect well-structured input to matter more to some models than others, as it raised GPT-4.1 by about 20 points on contract question answering in 2025 while GPT-4o barely moved.',
-            claimId: 'prompting-171',
-            headline: 'Expect structure to matter more to some models',
-        },
-        {
-            text: 'For a coding task on GPT-4o, try a JSON format, which made its code a little more efficient and stable in a 2026 study.',
-            claimId: 'prompting-172',
-            headline: 'Try JSON for a GPT-4o coding task',
-        },
-        {
-            text: 'Do not expect a prompt that a model rewrote to do better, since letting a model rewrite the prompt made results worse in that 2026 study.',
-            claimId: 'prompting-172',
-            headline: 'Do not expect a model rewrite to help',
-        },
-        {
-            text: 'Expect that format, persona and urgency constraints that are harmless alone can combine to cut code-generation pass rates 3 to 12 points beyond what each predicts, as on five OpenAI models in 2026.',
-            claimId: 'prompting-173',
-            headline: 'Harmless constraints can combine to cut pass rates',
-        },
-        { text: 'When you add a constraint to a working prompt, test it together with the constraints already there, not alone.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover few-shot examples.',
         seeLessonId: 'choosing-few-shot-examples',
     },
+    // QUIZ-731. The guess comes before any page that shows 20 or 3 to 12, each finding has its own page,
+    // and the ship-it page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.choosingFewShotExamples = {
     id: 'choosing-few-shot-examples',
