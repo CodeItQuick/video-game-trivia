@@ -47,7 +47,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'specific-is-not-the-same-as-long',
     'prompts-for-code',
     // Personas & Tone
-    'emotion-tips-and-threats',
     'pressure-and-authority',
     // Chain of Thought & Faithfulness
     'when-chain-of-thought-helps',

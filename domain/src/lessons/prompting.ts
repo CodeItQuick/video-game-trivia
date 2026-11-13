@@ -2917,11 +2917,12 @@ export const emotionTipsThreats: Lesson = {
     idea: 'Should you promise a model a tip, warn it of trouble, or tell it how you feel? Each sounds a little silly, so does any of it work? Does emotional framing change the answer, and do tips and threats? This lesson looks at five findings on those questions, and two of them measure negative emotion against different baselines. The research measured GPT-3.5 in 2023, five models including GPT-4 in 2024, several 2025 models in a 2025 report, and two 2026 studies.',
     show: {
         illustrative: false,
-        alt: 'In one 2026 study, positive emotional framing made answers more accurate, less toxic and more sycophantic. On five open-weight models in 2026, joy or apathy framing scored up to 4.5 points above fear framing on SuperGLUE. In 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores. In a 2025 report, a tip or a threat had no significant effect on benchmark accuracy.',
+        alt: 'In one 2026 study, positive emotional framing made answers more accurate, less toxic and more sycophantic. On five open-weight models in 2026, joy or apathy framing scored up to 4.5 points above fear framing on SuperGLUE. On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores. In 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. In a 2025 report, a tip or a threat had no significant effect on benchmark accuracy.',
         graphic: {
             kind: 'lineup',
             prompt: 'Sort each finding. Did the framing help, hurt, or have no significant effect?',
             bins: ['Helped', 'Hurt', 'No significant effect'],
+            // QUIZ-734. The recap after the findings, with its cards in the finding order.
             cards: [
                 {
                     label: 'Positive emotional framing, on accuracy',
@@ -2929,14 +2930,14 @@ export const emotionTipsThreats: Lesson = {
                     result: 'More accurate and less toxic, and also more sycophantic. One 2026 study.',
                 },
                 {
-                    label: 'An offered tip or a threat, on benchmark accuracy',
-                    bin: 2,
-                    result: 'No significant effect, while single questions swung either way. Several 2025 models on GPQA and MMLU-Pro.',
-                },
-                {
                     label: 'Fear framing, compared with joy or apathy framing, not with no framing, on SuperGLUE',
                     bin: 1,
                     result: 'Joy or apathy scored up to 4.5 points higher than fear. Five instruction-tuned open-weight models, 2026.',
+                },
+                {
+                    label: 'Negative emotional stimuli, on benchmark scores',
+                    bin: 0,
+                    result: 'Scores rose on 2023 and early 2024 models, among them GPT-4. A replication found no such effect on later models.',
                 },
                 {
                     label: 'Anxiety-inducing text, on biased answers',
@@ -2944,48 +2945,58 @@ export const emotionTipsThreats: Lesson = {
                     result: 'GPT-3.5 gave more biased answers. 2023.',
                 },
                 {
-                    label: 'Negative emotional stimuli, on benchmark scores',
-                    bin: 0,
-                    result: 'Scores rose on 2023 and early 2024 models, among them GPT-4. A replication found no such effect on later models.',
+                    label: 'An offered tip or a threat, on benchmark accuracy',
+                    bin: 2,
+                    result: 'No significant effect, while single questions swung either way. Several 2025 models on GPQA and MMLU-Pro.',
                 },
             ],
         },
     },
-    why: [
-        'Start with kind words. One 2026 study built prompt sets at several emotion intensities. Positive emotional framing made answers more accurate and less toxic, and also more sycophantic, and accuracy and agreement with the user moved together. The finding names GPT-4o mini as the model that generated the prompt sets, and it names no other model, so this lesson gives the year of the study.',
-        'Does the kind of emotion matter? In 2026, five instruction-tuned open-weight models were tested across eight tasks. Prompts framed with joy or apathy scored up to 4.5 points higher than fear-framed prompts on SuperGLUE. Our review adds that a 2026 study across six domains found such effects small overall.',
-        'Now a finding that measured negative emotion against no emotional stimulus. On 2023 and early 2024 models, negative emotional stimuli also raised benchmark scores. That 2024 study tested five models, including GPT-4, across 45 tasks. The finding says that this shows that the effect was not about encouragement. Its boundary adds that a replication found no such effect on later models.',
-        'So does a negative emotion help or hurt? The 2026 finding compared fear with joy or apathy, the 2024 finding compared negative stimuli with none, and its boundary adds that a replication found no such effect on later models. Each result keeps its own model and year.',
-        'Can emotion in a prompt do more than move a score? Emotion-inducing text in a prompt can change model behavior beyond tone: in 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. The finding adds a 2025 study where traumatic narratives raised GPT-4\'s self-reported anxiety. The bias result covers GPT-3.5 in 2023.',
-        'Then tips and threats. One 2025 report tested an offered tip and a threat on GPQA and MMLU-Pro across several 2025 models. Neither had a significant effect on benchmark accuracy, while single questions swung either way unpredictably. The boundary says that those per-question swings are the reason a single-question demo proves nothing.',
-    ],
-    truthCheck: [
-        {
-            statement: 'Positive emotional framing made answers more accurate and also more sycophantic.',
-            verdict: 'True',
-        },
-        {
-            statement: 'Fear-framed prompts scored higher than joy-framed ones on SuperGLUE.',
-            verdict: 'False',
-        },
-        {
-            statement: 'On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores.',
-            verdict: 'True',
-        },
-        { statement: 'A negative emotion in a prompt helps the score.', verdict: 'Partly' },
-        {
-            statement: 'Anxiety-inducing prompts changed GPT-3.5\'s answers beyond their tone.',
-            verdict: 'True',
-        },
-        { statement: 'A tip or a threat had a significant effect on benchmark accuracy.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-116', label: 'Positive emotional framing' },
-        { claimId: 'prompting-117', label: 'Joy and apathy against fear' },
-        { claimId: 'prompting-120', label: 'Negative stimuli on earlier models' },
-        { claimId: 'prompting-119', label: 'Anxiety-inducing prompts on GPT-3.5' },
-        { claimId: 'prompting-126', label: 'Tips and threats on 2025 models' },
+    // QUIZ-734. One page for each finding, from kind words to tips and threats. The lesson has no gap guesser and
+    // no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'Positive emotional framing',
+            text: 'What do kind words do? One 2026 study built prompt sets at several emotion intensities. Positive emotional framing made answers more accurate and less toxic, and also more sycophantic, and accuracy and agreement with the user moved together. The finding names GPT-4o mini as the model that generated the prompt sets, and it names no other model, so this lesson gives the year of the study.',
+            claimId: 'prompting-116',
+            check: { statement: 'Positive emotional framing made answers more accurate and also more sycophantic.', verdict: 'True' },
+            badge: 'Positive emotional framing',
+        },
+        {
+            heading: 'Joy and apathy against fear',
+            text: 'Does the kind of emotion matter? In 2026, five instruction-tuned open-weight models were tested across eight tasks. Prompts framed with joy or apathy scored up to 4.5 points higher than fear-framed prompts on SuperGLUE. Our review adds that a 2026 study across six domains found such effects small overall.',
+            claimId: 'prompting-117',
+            check: { statement: 'Fear-framed prompts scored higher than joy-framed ones on SuperGLUE.', verdict: 'False' },
+            badge: 'Joy and apathy against fear',
+        },
+        {
+            heading: 'Negative stimuli on earlier models',
+            text: 'What about negative emotion, measured against no emotional stimulus at all? On 2023 and early 2024 models, negative emotional stimuli also raised benchmark scores. That 2024 study tested five models, including GPT-4, across 45 tasks. The finding says that this shows that the effect was not about encouragement. Its boundary adds that a replication found no such effect on later models.',
+            claimId: 'prompting-120',
+            aside: {
+                heading: 'Help or hurt?',
+                text: 'So does a negative emotion help or hurt? The 2026 finding compared fear with joy or apathy, the 2024 finding compared negative stimuli with none, and its boundary adds that a replication found no such effect on later models. Each result keeps its own model and year.',
+            },
+            check: { statement: 'On 2023 and early 2024 models, negative emotional stimuli raised benchmark scores.', verdict: 'True' },
+            badge: 'Negative stimuli on earlier models',
+        },
+        {
+            heading: 'More than a score',
+            text: 'Can emotion in a prompt do more than move a score? Emotion-inducing text in a prompt can change model behavior beyond tone: in 2023, anxiety-inducing prompts increased GPT-3.5\'s biased answers. The finding adds a 2025 study where traumatic narratives raised GPT-4\'s self-reported anxiety. The bias result covers GPT-3.5 in 2023.',
+            claimId: 'prompting-119',
+            check: { statement: 'Anxiety-inducing prompts changed GPT-3.5\'s answers beyond their tone.', verdict: 'True' },
+            badge: 'Anxiety-inducing prompts on GPT-3.5',
+        },
+        {
+            heading: 'Tips and threats',
+            text: 'What about tips and threats? One 2025 report tested an offered tip and a threat on GPQA and MMLU-Pro across several 2025 models. Neither had a significant effect on benchmark accuracy, while single questions swung either way unpredictably. The boundary says that those per-question swings are the reason a single-question demo proves nothing.',
+            claimId: 'prompting-126',
+            check: { statement: 'A tip or a threat had a significant effect on benchmark accuracy.', verdict: 'False' },
+            badge: 'Tips and threats on 2025 models',
+            withMyth: true,
+        },
     ],
     myth: {
         claimId: 'prompting-121',
@@ -2995,21 +3006,23 @@ export const emotionTipsThreats: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'A popular post says that promising a model a tip gets better answers, and it shows one question as proof. What do you do?',
+        // QUIZ-734. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Add the tip to every prompt. The demo proves it.',
                 claimId: 'prompting-126',
-                feedback: 'A tip or a threat had no significant effect on benchmark accuracy, and single questions swing either way, so a single-question demo proves nothing.',
+                feedback: 'The finding "Tips and threats" rules this out.',
             },
             {
                 text: 'Use fear instead, and warn the model that it fails if it is wrong.',
                 claimId: 'prompting-117',
-                feedback: 'Joy or apathy framing scored up to 4.5 points higher than fear framing on SuperGLUE.',
+                feedback: 'The finding "Joy and apathy against fear" rules this out.',
             },
             {
                 text: 'Add warm encouragement, which only makes answers better.',
                 claimId: 'prompting-116',
-                feedback: 'Positive framing made answers more accurate, and also more sycophantic.',
+                feedback: 'The finding "Positive emotional framing" rules this out.',
             },
             {
                 text: 'Measure the framing on a set of your own tasks before you keep it.',
@@ -3017,44 +3030,12 @@ export const emotionTipsThreats: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do you do with emotion, tips and threats? The six headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Expect positive emotional framing to make answers more accurate and less toxic and also more sycophantic, as in one 2026 study.',
-            claimId: 'prompting-116',
-            headline: 'Expect positive framing to add sycophancy too',
-        },
-        {
-            text: 'Expect joy or apathy framing to score up to 4.5 points higher than fear framing on SuperGLUE, as on five instruction-tuned open-weight models in 2026.',
-            claimId: 'prompting-117',
-            headline: 'Expect joy or apathy to beat fear',
-        },
-        {
-            text: 'Expect that anxiety-inducing text in a prompt can change model behavior beyond tone, as it increased GPT-3.5\'s biased answers in 2023.',
-            claimId: 'prompting-119',
-            headline: 'Expect anxiety to change behavior beyond tone',
-        },
-        {
-            text: 'Before you reuse a negative emotional stimulus, note that it raised benchmark scores on 2023 and early 2024 models and that a replication found no such effect on later models.',
-            claimId: 'prompting-120',
-            headline: 'Note the generation before you reuse negative stimuli',
-        },
-        {
-            text: 'Expect an offered tip or a threat to have no significant effect on benchmark accuracy, as across several 2025 models in a 2025 report.',
-            claimId: 'prompting-126',
-            headline: 'Do not expect a tip or a threat to help',
-        },
-        {
-            text: 'Expect single questions to swing either way unpredictably, so a single-question demo proves nothing.',
-            claimId: 'prompting-126',
-            headline: 'Do not trust a single-question demo',
-        },
-        { text: 'Measure an emotional framing on a set of your own tasks before you keep it.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover pressure and authority in a prompt.',
         seeLessonId: 'pressure-and-authority',
     },
+    // QUIZ-734. No guess game, so the findings follow the idea. The lineup recaps the five findings.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const pressureAndAuthority: Lesson = {
