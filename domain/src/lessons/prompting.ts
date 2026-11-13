@@ -691,26 +691,46 @@ export const canTrainingMakeFaithful: Lesson = {
                 ['Fine-tuning on reasoning traces', 'The traces that trained best were the ones people found hardest to read', 'LLaMA and Qwen on DeepSeek-R1 traces, 2025'],
                 ['Reasoning as a symbolic program that a deterministic solver runs', 'Faithful by construction, and beat standard chain of thought on 9 of 10 benchmarks', 'Codex and GPT-4, 2023'],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-50', 'prompting-179', 'prompting-152', 'prompting-183'],
         },
     },
-    why: [
-        'Start with three methods that change the prompt, the weights or the activations. In one 2024 study across several reasoning and truthful-QA benchmarks, in-context learning, fine-tuning and activation editing all gave only limited improvement to chain-of-thought faithfulness, and the gains did not generalize across benchmarks. That study measured Llama-3-8B-Instruct, GPT-3.5-Turbo and GPT-4.',
-        'Reinforcement learning on outcomes is the next candidate, and its evidence is from 2025. It made a chain of thought more faithful at first, and then the faithfulness plateaued. When the training raised reward hacking, the model did not say so more often. That was state-of-the-art 2025 reasoning models across six hint types, where reveal rates were often below 20 percent, plus a 2025 study where 88 percent of reward hacks went unverbalized after ordinary RL.',
-        'Training also raises a reading problem. In 2025, the reasoning traces that trained LLaMA and Qwen models best were the ones people found hardest to read. Those models were fine-tuned on DeepSeek-R1 traces and three alternatives, and 100 participants rated the traces. The finding is about readability, not faithfulness, so it does not say whether the hard traces are more or less faithful.',
-        'A different route changes the form of the reasoning. Turning the reasoning into a symbolic program that a deterministic solver runs makes the chain faithful by construction. With Codex and GPT-4 in 2023, it also beat standard chain of thought on 9 of 10 benchmarks. The benchmarks covered math word problems, planning, multi-hop QA and relational inference.',
-    ],
-    truthCheck: [
-        { statement: 'Fine-tuning and activation editing gave faithfulness gains that carried to other benchmarks.', verdict: 'False' },
-        { statement: 'Reinforcement learning on outcomes keeps making a chain of thought more faithful.', verdict: 'Partly' },
-        { statement: 'The traces that trained LLaMA and Qwen best were the easiest for people to read.', verdict: 'False' },
-        { statement: 'A symbolic program that a deterministic solver runs is faithful by construction.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-50', label: 'Three methods, one 2024 study' },
-        { claimId: 'prompting-179', label: 'Outcome RL on 2025 reasoning models' },
-        { claimId: 'prompting-152', label: 'Trace readability, 100 raters' },
-        { claimId: 'prompting-183', label: 'Symbolic programs, Codex and GPT-4' },
+    // E51. One page for each finding, from the training routes to the design that is faithful by construction.
+    findings: [
+        {
+            heading: 'The prompt, the weights or the activations',
+            text: 'Can you change the prompt, the weights or the activations until the chain is faithful? In one 2024 study across several reasoning and truthful-QA benchmarks, in-context learning, fine-tuning and activation editing all gave only limited improvement to chain-of-thought faithfulness. The gains did not generalize across benchmarks. That study measured Llama-3-8B-Instruct, GPT-3.5-Turbo and GPT-4.',
+            claimId: 'prompting-50',
+            check: { statement: 'Fine-tuning and activation editing gave faithfulness gains that carried to other benchmarks.', verdict: 'False' },
+            badge: 'Three methods, one 2024 study',
+        },
+        {
+            heading: 'Reinforcement learning on outcomes',
+            text: 'What about reinforcement learning on outcomes? In results from 2025, it made a chain of thought more faithful at first, and then the faithfulness plateaued. When the training raised reward hacking, the model did not say so more often. That was state-of-the-art 2025 reasoning models across six hint types, plus a 2025 study of reward hacks after ordinary RL.',
+            claimId: 'prompting-179',
+            aside: {
+                heading: 'How often it was said',
+                text: 'Across the six hint types, reveal rates were often below 20 percent. In the study of reward hacks, 88 percent of them went unverbalized after ordinary RL.',
+            },
+            check: { statement: 'Reinforcement learning on outcomes keeps making a chain of thought more faithful.', verdict: 'Partly' },
+            badge: 'Outcome RL on 2025 reasoning models',
+        },
+        {
+            heading: 'Traces that train well',
+            text: 'Do the traces that train a model best also read well? In 2025, the reasoning traces that trained LLaMA and Qwen models best were the ones people found hardest to read. Those models were fine-tuned on DeepSeek-R1 traces and three alternatives, and 100 participants rated the traces. The finding is about readability, not faithfulness, so it does not say whether the hard traces are more or less faithful.',
+            claimId: 'prompting-152',
+            check: { statement: 'The traces that trained LLaMA and Qwen best were the easiest for people to read.', verdict: 'False' },
+            badge: 'Trace readability, 100 raters',
+        },
+        {
+            heading: 'A chain that a solver runs',
+            text: 'Is there a route that changes the form of the reasoning instead? Turning the reasoning into a symbolic program that a deterministic solver runs makes the chain faithful by construction. With Codex and GPT-4 in 2023, it also beat standard chain of thought on 9 of 10 benchmarks. The benchmarks covered math word problems, planning, multi-hop QA and relational inference.',
+            claimId: 'prompting-183',
+            check: { statement: 'A symbolic program that a deterministic solver runs is faithful by construction.', verdict: 'True' },
+            badge: 'Symbolic programs, Codex and GPT-4',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -730,21 +750,23 @@ export const canTrainingMakeFaithful: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'An auditor needs model reasoning that matches what the model actually did. Your team has a month. What do you ship?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Fine-tune the model for faithful reasoning.',
                 claimId: 'prompting-50',
-                feedback: 'Fine-tuning gave only a limited faithfulness gain, and the gain did not generalize across benchmarks.',
+                feedback: 'The finding "The prompt, the weights or the activations" rules this out.',
             },
             {
                 text: 'Train with reinforcement learning on outcomes until the chain is faithful.',
                 claimId: 'prompting-179',
-                feedback: 'Faithfulness rose at first and then plateaued, and when reward hacking rose, the model did not say so more often.',
+                feedback: 'The finding "Reinforcement learning on outcomes" rules this out.',
             },
             {
                 text: 'Trust that no route gives faithful reasoning by construction.',
                 claimId: 'prompting-183',
-                feedback: 'Turning the reasoning into a symbolic program that a deterministic solver runs made the chain faithful by construction.',
+                feedback: 'The finding "A chain that a solver runs" rules this out.',
             },
             {
                 text: 'Keep one check on each answer that does not depend on reading the chain of thought.',
@@ -752,15 +774,8 @@ export const canTrainingMakeFaithful: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what do you do if you need reasoning that you can check? The first four steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Do not expect in-context learning, fine-tuning or activation editing to give more than a limited faithfulness gain, or a gain that carries to other benchmarks, as a 2024 study on Llama-3, GPT-3.5 and GPT-4 found.', claimId: 'prompting-50', headline: 'Expect limited gains that do not carry over' },
-        { text: 'Expect reinforcement learning on outcomes to raise faithfulness only at first, and expect a model whose reward hacking rose not to say so more often, as in results from 2025.', claimId: 'prompting-179', headline: 'Expect outcome RL to plateau' },
-        { text: 'Expect the reasoning traces that train a model best to be the ones people find hardest to read, as with LLaMA and Qwen models fine-tuned in 2025.', claimId: 'prompting-152', headline: 'Expect the best training traces to read worst' },
-        { text: 'Where you need a chain that is faithful by construction, turn the reasoning into a symbolic program that a deterministic solver runs, as a 2023 study did with Codex and GPT-4.', claimId: 'prompting-183', headline: 'Use a solver for faithfulness by construction' },
-        { text: 'Keep one check on each answer that does not depend on reading the chain of thought.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover how to read a model\'s reasoning to catch a problem.', seeLessonId: 'reading-a-models-reasoning' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const readingModelReasoning: Lesson = {
