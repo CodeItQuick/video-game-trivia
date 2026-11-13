@@ -59,7 +59,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'pressure-and-authority',
 
     // Multi-Turn & Long Runs
-    'lost-across-turns',
     'instructions-fade-over-turns',
     'feedback-topics-and-stale-requirements',
     'agent-drift-over-long-runs',

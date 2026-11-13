@@ -3375,28 +3375,54 @@ exports.lostAcrossTurns = {
             highlight: 'merge',
         },
     },
-    why: [
-        'Start with the size of the problem. Three independent benchmarks found that models perform significantly worse when the same task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt. The largest of them found an average 39 percent drop across six generation tasks, for every top open and closed model tested in 2025. That drop came mostly from a rise in unreliability rather than a loss of aptitude.',
-        'What does a model do in such a conversation? The same 2025 study ran over 200,000 simulated conversations. When a model made a wrong assumption early in a conversation, it relied on that assumption and rarely recovered. Models also attempted final solutions too early.',
-        'What does multi-turn performance depend on? A benchmark tested ten 2024 models on 1,170 multi-turn queries, each with a matched single-turn version. Multi-turn performance depended most on how far back the relevant content sat, and on whether an early error propagated. That finding and the 2025 finding on early assumptions measured different models, and each keeps its own year.',
-        'Do frontier models escape this? A 2025 benchmark found that frontier models that score near perfect on earlier multi-turn benchmarks score below 50 percent on a realistic one. The best, Claude 3.5 Sonnet of June 2024, reached 41.4 percent. An LLM judge scored that benchmark with instance-level rubrics, in fair agreement with human raters.',
-        'Is there a repair? Three independent methods from 2025 and 2026 studies found that consolidating a multi-turn conversation into one explicit prompt recovers much of the multi-turn loss. One method triggers the consolidation by entropy, and gave a 56.6 percent average gain. Another condenses the conversation in the background, across 13 models. The third uses a mediator that rewrites user turns into explicit instructions.',
-    ],
-    truthCheck: [
-        { statement: 'A task split over several underspecified turns scores about as well as one full prompt.', verdict: 'False' },
-        { statement: 'A model that makes a wrong assumption early usually corrects it later.', verdict: 'False' },
-        { statement: 'Multi-turn performance depends most on how far back content sits and whether an early error spreads.', verdict: 'True' },
-        { statement: 'Frontier models near perfect on older multi-turn benchmarks stayed above 50 percent on a realistic one.', verdict: 'False' },
-        { statement: 'Consolidating a conversation into one explicit prompt recovers much of the multi-turn loss.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-58', label: 'Three benchmarks of the multi-turn drop' },
-        { claimId: 'prompting-59', label: 'Early assumptions, one 2025 study' },
-        { claimId: 'prompting-104', label: 'Ten 2024 models, 1,170 queries' },
-        { claimId: 'prompting-61', label: 'A realistic 2025 benchmark' },
-        { claimId: 'prompting-100', label: 'Three consolidation methods, 2025 and 2026' },
-        { claimId: 'prompting-62', label: 'The capable model myth' },
+    // E51. One page for each finding, from the reader's own split task to the repair.
+    findings: [
+        {
+            heading: 'A task split over turns',
+            text: 'What happens when your task arrives over several turns? Three independent benchmarks found that models perform significantly worse when the same task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt. The largest of them found an average 39 percent drop across six generation tasks, for every top open and closed model tested in 2025. That drop came mostly from a rise in unreliability rather than a loss of aptitude.',
+            claimId: 'prompting-58',
+            check: { statement: 'A task split over several underspecified turns scores about as well as one full prompt.', verdict: 'False' },
+            badge: 'Three benchmarks of the multi-turn drop',
+            withMyth: true,
+        },
+        {
+            heading: 'An early wrong assumption',
+            text: 'What does a model do in such a conversation? The same 2025 study ran over 200,000 simulated conversations. When a model made a wrong assumption early in a conversation, it relied on that assumption and rarely recovered. Models also attempted final solutions too early.',
+            claimId: 'prompting-59',
+            check: { statement: 'A model that makes a wrong assumption early usually corrects it later.', verdict: 'False' },
+            badge: 'Early assumptions, one 2025 study',
+        },
+        {
+            heading: 'What multi-turn performance depends on',
+            text: 'What does multi-turn performance depend on? A benchmark tested ten 2024 models on 1,170 multi-turn queries, each with a matched single-turn version. Multi-turn performance depended most on how far back the relevant content sat, and on whether an early error propagated.',
+            claimId: 'prompting-104',
+            aside: {
+                heading: 'Two studies, two years',
+                text: 'That finding and the 2025 finding on early assumptions measured different models, and each keeps its own year.',
+            },
+            check: { statement: 'Multi-turn performance depends most on how far back content sits and whether an early error spreads.', verdict: 'True' },
+            badge: 'Ten 2024 models, 1,170 queries',
+        },
+        {
+            heading: 'Frontier models on a realistic benchmark',
+            text: 'Do frontier models escape this? A 2025 benchmark found that frontier models that score near perfect on earlier multi-turn benchmarks score below 50 percent on a realistic one. The best, Claude 3.5 Sonnet of June 2024, reached 41.4 percent.',
+            claimId: 'prompting-61',
+            aside: {
+                heading: 'How the benchmark was scored',
+                text: 'An LLM judge scored that benchmark with instance-level rubrics, in fair agreement with human raters.',
+            },
+            check: { statement: 'Frontier models near perfect on older multi-turn benchmarks stayed above 50 percent on a realistic one.', verdict: 'False' },
+            badge: 'A realistic 2025 benchmark',
+        },
+        {
+            heading: 'One explicit prompt',
+            text: 'Is there a repair? Three independent methods from 2025 and 2026 studies found that consolidating a multi-turn conversation into one explicit prompt recovers much of the multi-turn loss. One method triggers the consolidation by entropy, and gave a 56.6 percent average gain. Another condenses the conversation in the background, across 13 models. The third uses a mediator that rewrites user turns into explicit instructions.',
+            claimId: 'prompting-100',
+            check: { statement: 'Consolidating a conversation into one explicit prompt recovers much of the multi-turn loss.', verdict: 'True' },
+            badge: 'Three consolidation methods, 2025 and 2026',
+        },
     ],
     myth: {
         claimId: 'prompting-62',
@@ -3414,28 +3440,31 @@ exports.lostAcrossTurns = {
                 high: 41.4,
                 unit: '%',
                 claimId: 'prompting-61',
-                reveal: '41.4 percent, in a 2025 benchmark. Models that scored near perfect on earlier multi-turn benchmarks stayed below 50 percent.',
+                // E51. The finding page on -61 states the 50 percent line, so the reveal gives the figure alone.
+                reveal: '41.4 percent, in a 2025 benchmark.',
             },
         ],
     },
     shipIt: {
         heading: 'Ship it',
         scenario: 'A user built up a report request over twelve chat turns, and the model\'s draft misses half of it. What do you do?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Keep adding turns until the model gets there.',
                 claimId: 'prompting-59',
-                feedback: 'A model that made a wrong assumption early relied on it and rarely recovered.',
+                feedback: 'The finding "An early wrong assumption" rules this out.',
             },
             {
                 text: 'Trust the chat, since the model does well on one full prompt.',
                 claimId: 'prompting-58',
-                feedback: 'Models performed significantly worse when the task arrived over several turns than in one fully specified prompt.',
+                feedback: 'The finding "A task split over turns" rules this out.',
             },
             {
                 text: 'Move to a frontier model that tops the older multi-turn benchmarks.',
                 claimId: 'prompting-61',
-                feedback: 'Frontier models near perfect on earlier benchmarks scored below 50 percent on a realistic one.',
+                feedback: 'The finding "Frontier models on a realistic benchmark" rules this out.',
             },
             {
                 text: 'Write the whole request into one explicit prompt and start again.',
@@ -3443,16 +3472,8 @@ exports.lostAcrossTurns = {
             },
         ],
     },
-    applyIntro: 'So what do you do when a task comes together over several turns? The first five steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect a model to perform significantly worse when a task arrives over several turns of an underspecified conversation than when it arrives in one fully specified prompt, as the largest of three benchmarks found for every top model tested in 2025.', claimId: 'prompting-58', headline: 'Expect a task split over turns to score worse' },
-        { text: 'Expect a model that makes a wrong assumption early in a conversation to rely on it and rarely recover, as in a 2025 study of over 200,000 simulated conversations.', claimId: 'prompting-59', headline: 'Expect an early wrong assumption to stick' },
-        { text: 'Expect multi-turn performance to depend most on how far back the relevant content sits and on whether an early error propagates, as on ten 2024 models.', claimId: 'prompting-104', headline: 'Expect distance and early errors to matter most' },
-        { text: 'Expect frontier models that score near perfect on earlier multi-turn benchmarks to score below 50 percent on a realistic one, as in a 2025 benchmark.', claimId: 'prompting-61', headline: 'Expect frontier models below 50 percent here' },
-        { text: 'Consolidate a multi-turn conversation into one explicit prompt, as that recovered much of the multi-turn loss in three 2025 and 2026 methods.', claimId: 'prompting-100', headline: 'Consolidate the conversation into one prompt' },
-        { text: 'If you already know the whole task, write all of it in your first message.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover how instructions fade over turns.', seeLessonId: 'instructions-fade-over-turns' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.instructionsFadeOverTurns = {
     id: 'instructions-fade-over-turns',
