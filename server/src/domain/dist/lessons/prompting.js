@@ -421,25 +421,39 @@ exports.samplingManyChains = {
                 ['20 samples on a strong modern model', '+0.4 points on HotpotQA and +1.6 on MATH-500, with token cost growing almost linearly', 'Gemini 2.5 models, 2025'],
                 ['Stopping the sampling once the answers agree', 'Up to 7.9 times fewer samples, under 0.1 points lost', 'Three independent methods, 2023 to 2025'],
             ],
+            // E51. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-08', 'prompting-186', 'prompting-187'],
         },
     },
-    why: [
-        'Start with the 2022 result. Sampling several reasoning paths and taking the most consistent answer improved accuracy over greedy chain of thought by a large margin on arithmetic and commonsense benchmarks. The reported gains were 3.9 to 17.9 points across six benchmarks, on 2022-era models. The cost is one model call per sampled path.',
-        'Now move to a strong modern model. Self-consistency bought little on Gemini 2.5 models in 2025: 20 samples added 0.4 points on HotpotQA and 1.6 on MATH-500, while the token cost grew almost linearly. The gains plateaued early, and they sometimes fell at high sample counts. Our review notes that the 2022 gains were on far weaker models.',
-        'That leaves the cost. Stopping the sampling once the answers agree keeps the accuracy of self-consistency at a fraction of the cost, with up to 7.9 times fewer samples and under 0.1 points lost. The finding rests on three independent methods from 2023 to 2025. Adaptive stopping covered 17 datasets and three LLMs in 2023, early stopping cut GSM8K samples by 80 percent in 2024, and confidence-weighted voting cut samples by over 40 percent across nine models in 2025.',
-        'Notice that the three findings answer two different questions. The first two ask how much accuracy the extra paths buy. The third asks how many paths it takes to keep that accuracy. A small gain on a modern model and a cheap stopping rule are separate facts, so keep them apart when you read a result about self-consistency.',
-    ],
-    truthCheck: [
-        { statement: 'Self-consistency beat greedy chain of thought by a large margin on 2022-era models.', verdict: 'True' },
-        { statement: 'On Gemini 2.5 models, 20 samples gave a large gain on MATH-500.', verdict: 'False' },
-        { statement: 'Stopping once the answers agree loses most of the accuracy of self-consistency.', verdict: 'False' },
-        { statement: 'The three findings answer two different questions about self-consistency.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-08', label: 'The 2022 self-consistency result' },
-        { claimId: 'prompting-186', label: 'Gemini 2.5 models, 2025' },
-        { claimId: 'prompting-187', label: 'Three stopping methods, 2023 to 2025' },
+    // E51. One page for each finding, from what the extra calls bought to what it costs to keep it.
+    findings: [
+        {
+            heading: 'What the 2022 models gained',
+            text: 'What do the extra calls buy? Sampling several reasoning paths and taking the most consistent answer improved accuracy over greedy chain of thought by a large margin on arithmetic and commonsense benchmarks. The reported gains were 3.9 to 17.9 points across six benchmarks, on 2022-era models. The cost is one model call per sampled path.',
+            claimId: 'prompting-08',
+            check: { statement: 'Self-consistency beat greedy chain of thought by a large margin on 2022-era models.', verdict: 'True' },
+            badge: 'The 2022 self-consistency result',
+        },
+        {
+            heading: 'What a strong modern model gains',
+            text: 'Does that gain hold on a strong modern model? Self-consistency bought little on Gemini 2.5 models in 2025: 20 samples added 0.4 points on HotpotQA and 1.6 on MATH-500, while the token cost grew almost linearly. The gains plateaued early, and they sometimes fell at high sample counts. Our review notes that the 2022 gains were on far weaker models.',
+            claimId: 'prompting-186',
+            check: { statement: 'On Gemini 2.5 models, 20 samples gave a large gain on MATH-500.', verdict: 'False' },
+            badge: 'Gemini 2.5 models, 2025',
+        },
+        {
+            heading: 'Stopping once the answers agree',
+            text: 'Can you keep the accuracy and pay less? Stopping the sampling once the answers agree keeps the accuracy of self-consistency at a fraction of the cost, with up to 7.9 times fewer samples and under 0.1 points lost. The finding rests on three independent methods from 2023 to 2025. Adaptive stopping covered 17 datasets and three LLMs in 2023, early stopping cut GSM8K samples by 80 percent in 2024, and confidence-weighted voting cut samples by over 40 percent across nine models in 2025.',
+            claimId: 'prompting-187',
+            aside: {
+                heading: 'Two questions, not one',
+                text: 'The first two findings ask how much accuracy the extra paths buy. The third asks how many paths it takes to keep that accuracy. A small gain on a modern model and a cheap stopping rule are separate facts, so keep them apart when you read a result about self-consistency.',
+            },
+            check: { statement: 'Stopping once the answers agree loses most of the accuracy of self-consistency.', verdict: 'False' },
+            badge: 'Three stopping methods, 2023 to 2025',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -469,21 +483,23 @@ exports.samplingManyChains = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your pipeline calls a Gemini 2.5 model once per question. A teammate wants 20 samples per question and a majority vote. What do you ship?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Ship 20 samples. Self-consistency gives large gains.',
                 claimId: 'prompting-186',
-                feedback: 'On Gemini 2.5 models, 20 samples added 0.4 points on HotpotQA and 1.6 on MATH-500.',
+                feedback: 'The finding "What a strong modern model gains" rules this out.',
             },
             {
                 text: 'Ship 20 samples. They cost about the same as one call.',
                 claimId: 'prompting-08',
-                feedback: 'Self-consistency costs one model call for each sampled path.',
+                feedback: 'The finding "What the 2022 models gained" rules this out.',
             },
             {
                 text: 'Always draw all 20 samples, even when the first answers agree.',
                 claimId: 'prompting-187',
-                feedback: 'Stopping once the answers agreed kept the accuracy with up to 7.9 times fewer samples.',
+                feedback: 'The finding "Stopping once the answers agree" rules this out.',
             },
             {
                 text: 'Compare a few samples against one greedy answer on your own questions first.',
@@ -491,17 +507,11 @@ exports.samplingManyChains = {
             },
         ],
     },
-    applyIntro: 'So should you sample many chains? The first three steps below restate graded claims as actions. The last step is our own advice, and the page marks it as ungraded. None of the steps tells you the size of the gain on your model, because the research measured other models.',
-    apply: [
-        { text: 'Expect little gain from self-consistency on a strong modern model, since 20 samples on Gemini 2.5 models in 2025 added 0.4 points on HotpotQA and 1.6 on MATH-500 at an almost linear token cost.', claimId: 'prompting-186', headline: 'Expect little gain on a strong modern model' },
-        { text: 'Expect one model call for each sampled path, which was the cost of self-consistency on 2022-era models.', claimId: 'prompting-08', headline: 'Expect one model call for each path' },
-        { text: 'Stop the sampling once the answers agree, since three methods from 2023 to 2025 kept the accuracy of self-consistency with up to 7.9 times fewer samples and under 0.1 points lost.', claimId: 'prompting-187', headline: 'Stop sampling once the answers agree' },
-        { text: 'Before you add sampling to a pipeline, compare a few samples against one greedy answer on your own questions.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover whether the reasoning in each chain is the real reason for the answer.',
         seeLessonId: 'is-the-stated-reason-the-real-reason',
     },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.statedReasonRealReason = {
     id: 'is-the-stated-reason-the-real-reason',
