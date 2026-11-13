@@ -99,6 +99,9 @@ exports.lessonGroups = {
         ]),
         evaluationGroup(buildingEvalSets, [
             'how-teams-evaluate-today',
+            'criteria-and-reference-labels',
+            'where-the-items-come-from',
+            'how-many-items-and-how-sure',
         ]),
     ],
 };
