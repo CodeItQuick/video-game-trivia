@@ -1,4 +1,5 @@
 import { AGENTIC_CODING_CATEGORIES, type AgenticCodingCategory } from '../agentic_coding_questions/agentic-coding-categories.js';
+import { LLM_EVALUATION_CATEGORIES, type LLMEvaluationCategory } from '../llm_evaluation_questions/llm-evaluation-categories.js';
 import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
 
 /**
@@ -15,8 +16,11 @@ const promptingGroup = (title: PromptingCategory, lessonIds: string[]): LessonGr
 
 const agenticGroup = (title: AgenticCodingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
+const evaluationGroup = (title: LLMEvaluationCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
 const [loopsTools, verificationBenchmarks, guardrailsPermissions, contextMemory, delegationOversight, multiAgent] = AGENTIC_CODING_CATEGORIES;
 const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = PROMPTING_CATEGORIES;
+const [judgeBias, judgeValidation, repeatability, contamination, benchmarkValidity, buildingEvalSets] = LLM_EVALUATION_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -70,6 +74,20 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         promptingGroup(techniqueChoice, [
             'prompting-techniques-age', 'prompts-do-not-travel-between-models', 'a-model-upgrade-breaks-prompts',
             'prompting-or-fine-tuning', 'machine-written-prompts', 'what-makes-someone-good-at-prompting',
+        ]),
+    ],
+    llm_evaluation: [
+        evaluationGroup(judgeBias, [
+        ]),
+        evaluationGroup(judgeValidation, [
+        ]),
+        evaluationGroup(repeatability, [
+        ]),
+        evaluationGroup(contamination, [
+        ]),
+        evaluationGroup(benchmarkValidity, [
+        ]),
+        evaluationGroup(buildingEvalSets, [
         ]),
     ],
 };

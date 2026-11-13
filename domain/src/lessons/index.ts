@@ -16,6 +16,10 @@ import {
     agentDriftLongRuns, retrievalHandoffsBranches, promptingTechniquesAge, promptsDoNotTravel,
     modelUpgradeBreaksPrompts, promptingOrFineTuning, machineWrittenPrompts, goodAtPrompting,
 } from './prompting.js';
+import {
+    quiz745Lessons, quiz746Lessons, quiz747Lessons, quiz748Lessons,
+    quiz749Lessons, quiz750Lessons, quiz751Lessons, quiz752Lessons,
+} from './llm_evaluation.js';
 
 export const allLessons: readonly Lesson[] = [
     toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
@@ -31,4 +35,6 @@ export const allLessons: readonly Lesson[] = [
     emotionTipsThreats, pressureAndAuthority, lostAcrossTurns, instructionsFadeOverTurns,
     feedbackTopicsStaleRequirements, agentDriftLongRuns, retrievalHandoffsBranches, promptingTechniquesAge,
     promptsDoNotTravel, modelUpgradeBreaksPrompts, promptingOrFineTuning, machineWrittenPrompts, goodAtPrompting,
+    ...quiz745Lessons, ...quiz746Lessons, ...quiz747Lessons, ...quiz748Lessons,
+    ...quiz749Lessons, ...quiz750Lessons, ...quiz751Lessons, ...quiz752Lessons,
 ];
