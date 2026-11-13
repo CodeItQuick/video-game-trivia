@@ -63,7 +63,7 @@ onMounted(fetchMBTIType);
       </button>
     </div>
 
-    <div v-else class="my-8 p-8 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg border-2 border-purple-500/30">
+    <div v-else class="my-8 p-8 bg-surface rounded-xl border border-border">
       <p class="text-base text-text-secondary mb-4">Your Personality Type:</p>
       <p class="text-6xl font-bold my-4 text-sage tracking-widest">{{ mbtiType || '...' }}</p>
       <p class="text-2xl font-bold mt-4 text-text-primary">

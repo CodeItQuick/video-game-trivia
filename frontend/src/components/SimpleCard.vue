@@ -9,7 +9,6 @@ interface Props {
   authorName?: string;
   authorAvatar?: string;
   authorUrl?: string;
-  isDark?: boolean;
   showReadMore?: boolean;
   showHeader?: boolean;
 }
@@ -19,12 +18,11 @@ withDefaults(defineProps<Props>(), {
   description: '',
   date: '',
   category: '',
-  categoryColor: 'bg-gray-600 hover:bg-gray-500',
+  categoryColor: 'bg-text-secondary hover:bg-text-primary',
   readMoreUrl: '#',
   authorName: '',
   authorAvatar: '',
   authorUrl: '#',
-  isDark: false,
   showReadMore: true,
   showHeader: true
 });
@@ -58,19 +56,19 @@ const handleAuthorClick = (event: Event) => {
 </script>
 
 <template>
-  <div :class="['max-w-2xl px-8 py-4 rounded-lg shadow-md', isDark ? 'bg-gray-800' : 'bg-white']">
+  <div class="max-w-2xl px-8 py-4 rounded-lg shadow-md bg-surface">
     <!-- Header with date and category -->
     <div v-if="showHeader && (date || category)" class="flex items-center justify-between">
       <span
         v-if="date"
-        :class="['text-sm font-light', isDark ? 'text-gray-400' : 'text-gray-600']"
+        class="text-sm font-light text-text-secondary"
       >
         {{ date }}
       </span>
       <a
         v-if="category"
         :class="[
-          'px-3 py-1 text-sm font-bold text-gray-100 transition-colors duration-300 transform rounded cursor-pointer',
+          'px-3 py-1 text-sm font-bold text-white transition-colors duration-300 transform rounded cursor-pointer',
           categoryColor
         ]"
         tabindex="0"
@@ -89,7 +87,7 @@ const handleAuthorClick = (event: Event) => {
           :href="readMoreUrl"
           :class="[
             'text-xl font-bold hover:underline',
-            isDark ? 'text-white hover:text-gray-200' : 'text-gray-700 hover:text-gray-600'
+            'text-text-primary hover:text-text-secondary'
           ]"
           tabindex="0"
           role="link"
@@ -99,7 +97,7 @@ const handleAuthorClick = (event: Event) => {
         </a>
         <p
           v-if="description"
-          :class="['mt-2', isDark ? 'text-gray-400' : 'text-gray-600']"
+          class="mt-2 text-text-secondary"
         >
           {{ description }}
         </p>
@@ -113,7 +111,7 @@ const handleAuthorClick = (event: Event) => {
         :href="readMoreUrl"
         :class="[
           'hover:underline',
-          isDark ? 'text-blue-400' : 'text-blue-600'
+          'text-sage-text'
         ]"
         tabindex="0"
         role="link"
@@ -134,7 +132,7 @@ const handleAuthorClick = (event: Event) => {
           :href="authorUrl"
           :class="[
             'font-bold cursor-pointer',
-            isDark ? 'text-gray-200' : 'text-gray-700'
+            'text-text-primary'
           ]"
           tabindex="0"
           role="link"

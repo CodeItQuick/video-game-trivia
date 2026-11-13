@@ -18,7 +18,6 @@ interface Props {
   submitButtonText?: string;
   cancelButtonText?: string;
   showCancelButton?: boolean;
-  isDark?: boolean;
   gridColumns?: 1 | 2 | 3;
   buttonAlignment?: 'left' | 'center' | 'right';
 }
@@ -27,7 +26,6 @@ const props = withDefaults(defineProps<Props>(), {
   submitButtonText: 'Save',
   cancelButtonText: 'Cancel',
   showCancelButton: false,
-  isDark: false,
   gridColumns: 2,
   buttonAlignment: 'right'
 });
@@ -83,8 +81,8 @@ const getButtonAlignmentClass = () => {
 </script>
 
 <template>
-  <section :class="['max-w-4xl p-6 mx-auto rounded-xl border border-border shadow-sm', isDark ? 'bg-gray-800' : 'bg-white']">
-    <h2 :class="['text-lg font-semibold capitalize font-heading', isDark ? 'text-white' : 'text-gray-700']">
+  <section class="max-w-4xl p-6 mx-auto rounded-xl border border-border shadow-sm bg-surface">
+    <h2 class="text-lg font-semibold capitalize font-heading text-text-primary">
       {{ title }}
     </h2>
 
@@ -92,11 +90,11 @@ const getButtonAlignmentClass = () => {
       <div :class="['grid gap-6 mt-4', getGridClass()]">
         <div v-for="field in fields" :key="field.id">
           <label
-            :class="['block', isDark ? 'text-gray-200' : 'text-gray-700']"
+            class="block text-text-primary"
             :for="field.id"
           >
             {{ field.label }}
-            <span v-if="field.required" class="text-red-500">*</span>
+            <span v-if="field.required" class="text-error-text">*</span>
           </label>
 
           <!-- Text inputs -->
@@ -111,9 +109,7 @@ const getButtonAlignmentClass = () => {
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
               'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
-              isDark
-                ? 'bg-gray-800 text-gray-300 border-gray-600 focus:border-sage'
-                : 'bg-white text-gray-700 border-gray-200'
+              'bg-surface text-text-primary border-border-control'
             ]"
           >
 
@@ -129,9 +125,7 @@ const getButtonAlignmentClass = () => {
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
               'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
-              isDark
-                ? 'bg-gray-800 text-gray-300 border-gray-600 focus:border-sage'
-                : 'bg-white text-gray-700 border-gray-200'
+              'bg-surface text-text-primary border-border-control'
             ]"
           />
 
@@ -145,9 +139,7 @@ const getButtonAlignmentClass = () => {
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
               'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
-              isDark
-                ? 'bg-gray-800 text-gray-300 border-gray-600 focus:border-sage'
-                : 'bg-white text-gray-700 border-gray-200'
+              'bg-surface text-text-primary border-border-control'
             ]"
           >
             <option value="">{{ field.placeholder || 'Select an option' }}</option>
