@@ -3,19 +3,24 @@ import { allLessons } from '../../../../domain/src/lessons/index';
 import { lessonSteps } from '../../../src/features/lessons/lesson-steps';
 import type { LessonView } from '../../../src/features/lessons/lesson-types';
 
-// QUIZ-725. The snapshot holds the step keys of every lesson from before a lesson could set its own order.
 const ORDERED_LESSON = 'how-much-format-moves-a-model';
 const stepKeys = (lesson: (typeof allLessons)[number]) => lessonSteps(lesson as unknown as LessonView).map(step => step.key);
+// `findings:0`, `findings:1` and so on are the pages of the one `findings` key.
+const pagesOf = (lesson: (typeof allLessons)[number]) => [...new Set(stepKeys(lesson).map(key => key.split(':')[0]))];
 
 describe('lessonSteps', () => {
-  it('keeps the steps and their order for every lesson that sets no order', () => {
-    const others = allLessons.filter(lesson => !lesson.order);
+  for (const lesson of allLessons) {
+    it(`follows the order of ${lesson.id}`, () => {
+      expect(pagesOf(lesson)).toEqual(lesson.order);
+    });
+  }
 
-    expect(others).toHaveLength(0);
-    expect(Object.fromEntries(others.map(lesson => [lesson.id, stepKeys(lesson)]))).toMatchSnapshot();
+  // QUIZ-744. The snapshot holds the step keys of every lesson from before the old format was deleted.
+  it('keeps the steps and their order of every lesson', () => {
+    expect(Object.fromEntries(allLessons.map(lesson => [lesson.id, stepKeys(lesson)]))).toMatchSnapshot();
   });
 
-  it('follows the order of a lesson that sets one', () => {
+  it('gives each finding its own page', () => {
     const lesson = allLessons.find(candidate => candidate.id === ORDERED_LESSON)!;
 
     expect(stepKeys(lesson)).toEqual([

@@ -86,34 +86,30 @@ export type Finding = {
   aside?: { heading: string; text: string };
 };
 
-export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'why' | 'findings' | 'evidence' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
+export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
 export type LessonView = {
   id: string;
   area: string;
   title: string;
   claimIds: string[];
-  headings: { idea: string; show: string; why: string; evidence: string; apply: string; close: string };
+  headings: { idea: string; show: string; apply: string; close: string };
   idea: string;
   show: { graphic: Graphic; alt: string; illustrative: boolean };
-  why: string[];
-  truthCheck?: TruthCheck[];
-  evidence: { graphic?: Graphic; alt?: string; text: string }[];
-  evidenceBadges?: { claimId: string; label: string }[];
-  // In place of why, truthCheck and evidenceBadges: one page for each finding. QUIZ-726.
-  findings?: Finding[];
+  // One page for each finding. QUIZ-726.
+  findings: Finding[];
   myth?: { claimId: string; heading: string; text: string };
   game?: Game;
   gapGuesser?: GapGuesser;
   detective?: Detective;
   shipIt?: ShipIt;
-  // A lesson with no apply page has neither. QUIZ-727.
+  // A lesson with no apply page has neither. QUIZ-727. With no shipIt, apply holds the takeaway step. QUIZ-735.
   applyIntro?: string;
   apply?: ApplyStep[];
   close?: string;
   bossFight?: { notCovered: string; seeLessonId?: string };
-  // The page order, in place of the default order. QUIZ-725.
-  order?: StepKey[];
+  // The page order. It names each page of the lesson once. QUIZ-725.
+  order: StepKey[];
   // Sent with a lesson that has a boss fight. QUIZ-600.
   questions?: BossQuestion[];
   claims: LessonClaim[];

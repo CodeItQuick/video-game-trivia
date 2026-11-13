@@ -7,9 +7,7 @@ const CHECKS: TruthCheck[] = [
   { statement: 'Two wordings can differ by 40 points.', verdict: 'True' },
   { statement: 'A larger model is stable.', verdict: 'Partly' },
 ];
-const PARAGRAPHS = ['The gap can reach 45 points.', 'Pockets of variability remain.'];
-
-const mountCheck = () => mount(TruthCheckView, { props: { checks: CHECKS, paragraphs: PARAGRAPHS } });
+const mountCheck = () => mount(TruthCheckView, { props: { checks: CHECKS } });
 const choose = (wrapper: ReturnType<typeof mount>, item: number, verdict: string) =>
   wrapper.findAll('.truth-item')[item]!.findAll('.truth-choice').find(choice => choice.text() === verdict)!.trigger('click');
 
@@ -25,13 +23,13 @@ describe('TruthCheckView', () => {
   });
 
   // QUIZ-701.
-  it('moves the focus to the paragraph that replaces the verdict buttons', async () => {
-    const wrapper = mount(TruthCheckView, { props: { checks: CHECKS, paragraphs: PARAGRAPHS }, attachTo: document.body });
+  it('moves the focus to the result that replaces the verdict buttons', async () => {
+    const wrapper = mount(TruthCheckView, { props: { checks: CHECKS }, attachTo: document.body });
 
     await choose(wrapper, 1, 'True');
     await flushPromises();
 
-    expect(document.activeElement).toBe(wrapper.findAll('.truth-item')[1]!.find('.truth-paragraph').element);
+    expect(document.activeElement).toBe(wrapper.findAll('.truth-item')[1]!.find('.truth-result').element);
     wrapper.unmount();
   });
 
@@ -49,19 +47,19 @@ describe('TruthCheckView', () => {
     expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
   });
 
-  it('shows every statement at once, with no paragraph and no stamp', () => {
+  it('shows every statement at once, with no result and no stamp', () => {
     const wrapper = mountCheck();
 
     expect(wrapper.findAll('.truth-statement').map(statement => statement.text())).toEqual([
       '“Two wordings can differ by 40 points.”',
       '“A larger model is stable.”',
     ]);
-    expect(wrapper.findAll('.truth-paragraph')).toHaveLength(0);
+    expect(wrapper.findAll('.truth-result')).toHaveLength(0);
     expect(wrapper.findAll('.truth-stamp')).toHaveLength(0);
     expect(wrapper.findAll('.truth-tally')).toHaveLength(0);
   });
 
-  it('stamps a right pick, opens its paragraph, and fills its dot', async () => {
+  it('stamps a right pick, shows its result, and fills its dot', async () => {
     const wrapper = mountCheck();
 
     await choose(wrapper, 0, 'True');
@@ -69,7 +67,6 @@ describe('TruthCheckView', () => {
     const item = wrapper.findAll('.truth-item')[0]!;
     expect(item.find('.truth-stamp').text()).toBe('True');
     expect(item.find('.truth-result').text()).toBe('Right. The statement is true.');
-    expect(item.find('.truth-paragraph').text()).toBe('The gap can reach 45 points.');
     expect(item.findAll('.truth-choice')).toHaveLength(0);
     expect(wrapper.findAll('.truth-dot')[0]!.classes()).toContain('bg-correct');
     expect(wrapper.find('.truth-tally').text()).toBe('Score: 1 of 2');

@@ -239,15 +239,8 @@ onUnmounted(() => {
         @guessed="(claimId, value) => (guesses[claimId] = value)"
       />
 
-      <section v-if="mounted('why')" v-show="visible('why')" class="lesson-why mb-6 space-y-3">
-        <TruthCheckView v-if="lesson.truthCheck" :checks="lesson.truthCheck" :paragraphs="lesson.why" @finished="finishedByStep.why = $event" />
-        <template v-else>
-          <p v-for="paragraph in lesson.why" :key="paragraph">{{ paragraph }}</p>
-        </template>
-      </section>
-
       <!-- QUIZ-726, QUIZ-730. One page for each finding: its paragraph, an aside, the myth it answers, its check, then its badge. -->
-      <template v-for="(finding, index) in lesson.findings ?? []" :key="finding.claimId">
+      <template v-for="(finding, index) in lesson.findings" :key="finding.claimId">
         <section v-if="mounted(`findings:${index}`)" v-show="visible(`findings:${index}`)" class="lesson-finding mb-6 space-y-4">
           <p class="finding-text">{{ finding.text }}</p>
           <p v-if="gapRoundFor(finding.claimId)" class="finding-guess font-semibold border-l-4 border-sage pl-4">{{ guessLine(finding.claimId) }}</p>
@@ -263,14 +256,6 @@ onUnmounted(() => {
           <EvidenceBadges :badges="[{ claimId: finding.claimId, label: finding.badge }]" :claims="lesson.claims" />
         </section>
       </template>
-
-      <section v-if="mounted('evidence')" v-show="visible('evidence')" class="lesson-evidence mb-6 space-y-3">
-        <EvidenceBadges v-if="lesson.evidenceBadges" :badges="lesson.evidenceBadges" :claims="lesson.claims" />
-        <div v-for="item in lesson.evidence" :key="item.text" class="space-y-3">
-          <p>{{ item.text }}</p>
-          <GraphicView v-if="item.graphic" :graphic="item.graphic" :alt="item.alt ?? ''" />
-        </div>
-      </section>
 
       <DetectiveCase v-if="lesson.detective && mounted('detective')" v-show="visible('detective')" :detective="lesson.detective" @finished="finishedByStep.detective = $event" />
 
