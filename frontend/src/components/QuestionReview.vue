@@ -69,15 +69,15 @@ const hasWhy = computed(() =>
           :key="index"
           class="p-3 rounded flex items-start gap-2"
           :class="{
-            'bg-green-500/20 border-2 border-green-500': index === review.correctAnswerIndex,
-            'bg-orange-500/20 border-2 border-orange-500': index === review.userAnswerIndex && index !== review.correctAnswerIndex && isPartialAnswer,
-            'bg-red-500/20 border-2 border-red-500': index === review.userAnswerIndex && index !== review.correctAnswerIndex && !isPartialAnswer,
+            'bg-correct/10 border-2 border-correct': index === review.correctAnswerIndex,
+            'bg-amber/10 border-2 border-amber': index === review.userAnswerIndex && index !== review.correctAnswerIndex && isPartialAnswer,
+            'bg-incorrect/10 border-2 border-incorrect': index === review.userAnswerIndex && index !== review.correctAnswerIndex && !isPartialAnswer,
             'bg-white/5': index !== review.correctAnswerIndex && index !== review.userAnswerIndex
           }"
         >
           <span class="font-semibold">{{ ['(a)', '(b)', '(c)', '(d)', '(e)', '(f)'][index] }}</span>
           <span class="flex-1">{{ answer }}</span>
-          <span v-if="index === review.correctAnswerIndex" class="text-sage font-bold">
+          <span v-if="index === review.correctAnswerIndex" class="text-correct font-bold">
             &#10003; Correct{{ index === review.userAnswerIndex ? ' - Your Answer' : '' }}
           </span>
           <span v-else-if="index === review.userAnswerIndex && isPartialAnswer" class="text-orange-700 font-bold">
