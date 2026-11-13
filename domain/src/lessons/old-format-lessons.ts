@@ -59,7 +59,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'pressure-and-authority',
 
     // Technique Choice & Portability
-    'a-model-upgrade-breaks-prompts',
     'prompting-or-fine-tuning',
     'machine-written-prompts',
     'what-makes-someone-good-at-prompting',

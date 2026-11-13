@@ -4265,7 +4265,8 @@ export const modelUpgradeBreaksPrompts: Lesson = {
         apply: 'Getting through an upgrade',
         close: 'Boss fight',
     },
-    idea: 'Say your provider ships a new version of your model, and the new version scores higher overall. You switch, and a few requests that used to work now come back wrong. Is that bad luck, or is it part of what an upgrade does? This lesson looks at four findings on prompts and model upgrades, from Llama, GPT, Gemini and Qwen versions in 2024 and 2026, case studies from 2023 and 2025, CodeLlama, DeepSeek-Coder and GPT-4o in 2025, and a 2024 user study. The previous lesson moved a prompt to a different model, and this one moves it to a newer version of the same model.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'Say your provider ships a new version of your model, and the new version scores higher overall. You switch, and a few requests that used to work now come back wrong. This lesson looks at four findings on prompts and model upgrades, from Llama, GPT, Gemini and Qwen versions in 2024 and 2026, case studies from 2023 and 2025, CodeLlama, DeepSeek-Coder and GPT-4o in 2025, and a 2024 user study. The previous lesson moved a prompt to a different model, and this one moves it to a newer version of the same model. So is that bad luck, or is it part of what an upgrade does?',
     show: {
         illustrative: false,
         alt: 'A model upgrade that gained 7.3 points in aggregate still broke items that used to work: up to 8.3 percent of items reliably regressed.',
@@ -4283,27 +4284,43 @@ export const modelUpgradeBreaksPrompts: Lesson = {
             highlight: 'items',
         },
     },
-    why: [
-        'What counts as an upgrade here? It is a newer version of a model that you already use, such as Llama 1 to Llama 2, or one GPT version to the next. The prompt stays the same, and the model under it changes. Each finding below keeps the models and the year of its own finding.',
-        'Start with the score. A model upgrade that raises the aggregate score still breaks items that used to work. The finding gives an upgrade that gained 7.3 points, on which up to 8.3 percent of items reliably regressed. Four independent studies back the finding: Llama 1 to Llama 2 in 2024, the GPT-5.4 to GPT-5.6 sequence in 2026, six update pairs across three task families in 2026, and fixed judging prompts across Gemini, GPT, Qwen and Llama versions in 2026.',
-        'What about an update that you did not choose? Silent updates to a hosted model can make a working prompt worse. A structured migration of the prompt can recover the lost reliability. The finding rests on a 2023 case study on toxicity detection over evolving APIs, and a 2025 enterprise case study across successive GPT upgrades. The finding names no model for the 2023 case study, so this lesson gives its year.',
-        'Does generated code break too? In 2025, update scenarios for CodeLlama, DeepSeek-Coder and GPT-4o showed that upgrading a model brings its own regressions in generated code. GPT-4o handled missing imports up to 50 percent worse than GPT-3.5-turbo. Correctness, performance and error handling were the most regression-prone areas.',
-        'So how do you catch the breaks? A 2024 user study looked at a regression-testing tool for model migration. Testing a prompt against the old and new model side by side found about twice as many migration errors as checking outputs by hand. The finding names no model, so this lesson gives the year of the study.',
-    ],
-    truthCheck: [
-        { statement: 'Here, an upgrade is a newer version of a model that you already use.', verdict: 'True' },
-        { statement: 'An upgrade that raises the aggregate score breaks no item that used to work.', verdict: 'False' },
-        { statement: 'A silent update to a hosted model can make a working prompt worse.', verdict: 'True' },
-        { statement: 'GPT-4o handled missing imports better than GPT-3.5-turbo.', verdict: 'False' },
-        { statement: 'Side-by-side testing found about twice as many migration errors as checking outputs by hand.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-164', label: 'Four studies of item regressions' },
-        { claimId: 'prompting-166', label: 'Two case studies, 2023 and 2025' },
-        { claimId: 'prompting-167', label: 'Code regressions in 2025 updates' },
-        { claimId: 'prompting-168', label: 'A 2024 user study of a tool' },
-        { claimId: 'prompting-169', label: 'The free upgrade myth' },
+    // E51. One page for each finding, from the score of your own upgrade to the test that catches the breaks.
+    findings: [
+        {
+            heading: 'A higher score',
+            text: 'Does a higher score mean that nothing broke? A model upgrade that raises the aggregate score still breaks items that used to work. The finding gives an upgrade that gained 7.3 points, on which up to 8.3 percent of items reliably regressed. Four independent studies back the finding: Llama 1 to Llama 2 in 2024, the GPT-5.4 to GPT-5.6 sequence in 2026, six update pairs across three task families in 2026, and fixed judging prompts across Gemini, GPT, Qwen and Llama versions in 2026.',
+            claimId: 'prompting-164',
+            aside: {
+                heading: 'What counts as an upgrade',
+                text: 'It is a newer version of a model that you already use, such as Llama 1 to Llama 2, or one GPT version to the next. The prompt stays the same, and the model under it changes. Each finding in this lesson keeps the models and the year of its own finding.',
+            },
+            check: { statement: 'An upgrade that raises the aggregate score breaks no item that used to work.', verdict: 'False' },
+            badge: 'Four studies of item regressions',
+            withMyth: true,
+        },
+        {
+            heading: 'An update that you did not choose',
+            text: 'What about an update that you did not choose? Silent updates to a hosted model can make a working prompt worse. A structured migration of the prompt can recover the lost reliability. The finding rests on a 2023 case study on toxicity detection over evolving APIs, and a 2025 enterprise case study across successive GPT upgrades. The finding names no model for the 2023 case study, so this lesson gives its year.',
+            claimId: 'prompting-166',
+            check: { statement: 'A silent update to a hosted model can make a working prompt worse.', verdict: 'True' },
+            badge: 'Two case studies, 2023 and 2025',
+        },
+        {
+            heading: 'Generated code',
+            text: 'Does generated code break too? In 2025, update scenarios for CodeLlama, DeepSeek-Coder and GPT-4o showed that upgrading a model brings its own regressions in generated code. GPT-4o handled missing imports up to 50 percent worse than GPT-3.5-turbo. Correctness, performance and error handling were the most regression-prone areas.',
+            claimId: 'prompting-167',
+            check: { statement: 'GPT-4o handled missing imports better than GPT-3.5-turbo.', verdict: 'False' },
+            badge: 'Code regressions in 2025 updates',
+        },
+        {
+            heading: 'Catching the breaks',
+            text: 'So how do you catch the breaks? A 2024 user study looked at a regression-testing tool for model migration. Testing a prompt against the old and new model side by side found about twice as many migration errors as checking outputs by hand. The finding names no model, so this lesson gives the year of the study.',
+            claimId: 'prompting-168',
+            check: { statement: 'Side-by-side testing found about twice as many migration errors as checking outputs by hand.', verdict: 'True' },
+            badge: 'A 2024 user study of a tool',
+        },
     ],
     myth: {
         claimId: 'prompting-169',
@@ -4340,19 +4357,16 @@ export const modelUpgradeBreaksPrompts: Lesson = {
                 high: 50,
                 unit: '%',
                 claimId: 'prompting-167',
-                reveal: 'Up to 50 percent worse. Correctness, performance and error handling were the most regression-prone areas.',
+                // E51. The finding page on -167 names the regression-prone areas, so the reveal gives the figure alone.
+                reveal: 'Up to 50 percent worse.',
             },
         ],
     },
-    applyIntro: 'So what do you do when the model under your prompt gets an upgrade? The first four steps below restate graded claims. The last step is our own advice, and the page marks it as ungraded. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        { text: 'Expect a model upgrade that raises the aggregate score to still break items that used to work, as four independent studies from 2024 and 2026 found.', claimId: 'prompting-164', headline: 'Expect an upgrade to break some items' },
-        { text: 'If a silent update to a hosted model makes a working prompt worse, migrate the prompt in a structured way, as case studies from 2023 and 2025 found that this can recover the lost reliability.', claimId: 'prompting-166', headline: 'Migrate a prompt after a silent update' },
-        { text: 'Expect a model upgrade to bring its own regressions in generated code, most in correctness, performance and error handling, as in update scenarios for CodeLlama, DeepSeek-Coder and GPT-4o in 2025.', claimId: 'prompting-167', headline: 'Expect regressions in generated code' },
-        { text: 'Test a prompt against the old and new model side by side, as that found about twice as many migration errors as checking outputs by hand in a 2024 user study.', claimId: 'prompting-168', headline: 'Test the old and new model side by side' },
-        { text: 'Keep a fixed set of your own requests, and compare each one on the old and new model, not only the total.' },
-    ],
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So what do you do when the model under your prompt gets an upgrade? The findings describe what the research measured, and the research measured other models. The step below is our own advice, and the page marks it as ungraded.',
+    apply: [{ text: 'Keep a fixed set of your own requests, and compare each one on the old and new model, not only the total.' }],
     bossFight: { notCovered: 'This lesson does not cover the choice between prompting and fine-tuning.', seeLessonId: 'prompting-or-fine-tuning' },
+    order: ['idea', 'gapGuesser', 'findings', 'detective', 'show', 'apply', 'close', 'sources'],
 };
 
 export const promptingOrFineTuning: Lesson = {
