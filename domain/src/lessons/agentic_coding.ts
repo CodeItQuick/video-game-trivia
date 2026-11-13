@@ -2034,7 +2034,7 @@ export const stepByStepOrAllAtOnce: Lesson = {
         apply: 'Working with the agent',
         close: 'Boss fight',
     },
-    idea: 'Have you ever written one long prompt for a coding agent, gone for a coffee, and come back hoping for a finished feature? This lesson asks whether we get more from an agent by handing it the whole task or by working with it step by step. The studies favor staying in the loop. Developers who worked with an agent incrementally resolved more issues, and human plan injection and guidance improved long-horizon agents far more than self-correction did.',
+    idea: 'Have you ever written one long prompt for a coding agent, gone for a coffee, and come back hoping for a finished feature? This lesson asks whether we get more from an agent by handing it the whole task or by working with it step by step. The studies behind it ran from 19 developers on real issues in 2025 to replayed user sessions with frontier agents of 2026.',
     show: {
         illustrative: false,
         alt: "Incremental collaborators resolved more issues than one-shot delegation, human guidance beat self-correction on long-horizon tasks, and step-by-step participation in a spreadsheet agent's decisions surfaced errors that a final review would have missed. Coding agents completed tasks and reduced effort against a copilot, and stronger agents reached higher success with fewer corrective turns.",
@@ -2051,27 +2051,46 @@ export const stepByStepOrAllAtOnce: Lesson = {
             ],
         },
     },
-    why: [
-        'Start with the main result. Staying in the loop beats one-shot delegation: developers who worked with an agent incrementally resolved more issues. That was 19 developers on 33 real issues with an in-IDE agent, in 2025. On 20 long-horizon CLI tasks with 2026 agents, human plan injection and guidance improved the agents far more than self-correction did.',
-        "Work on a spreadsheet agent gives a closer view of the step-by-step way of work. Taking part in an agent's decisions step by step surfaced errors that a review of the finished output would have missed. That was a spreadsheet agent in 2026, with a within-subjects study of 16 users and a formative study of 8. It is not a coding agent, and the sample is small.",
-        'None of this says that an agent is weak on its own. In a controlled study, coding agents completed tasks that copilot users might not have and reduced effort. The same study found that users struggled to understand what the agent was doing. That was participants who regularly used copilots, with one leading agent and one copilot, in 2025.',
-        'Then there is the strength of the agent. In replayed real user sessions, stronger coding agents reached higher final success while they needed fewer corrective turns from the user. That was 109 repository tasks curated from 11,260 recorded sessions, with frontier agents of 2026. The user in that study was simulated, not a live developer.',
-        'Last, there is how common this work is. An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026, and agent-assisted commits are larger than human-only commits. That was measured from agent traces in commits and pull requests, over 128,018 projects. It is a lower bound, since untraced use is invisible.',
-    ],
-    truthCheck: [
-        { statement: 'Developers who worked with an agent incrementally resolved more issues than one-shot delegation did.', verdict: 'True' },
-        { statement: 'Step-by-step participation surfaced missed errors, in a study of a coding agent.', verdict: 'Partly' },
-        { statement: 'Users of a coding agent understood clearly what the agent was doing.', verdict: 'False' },
-        { statement: 'Stronger coding agents needed more corrective turns from the user.', verdict: 'False' },
-        { statement: 'An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-47', label: 'Incremental work against one-shot delegation' },
-        { claimId: 'agentic_coding-85', label: 'Step-by-step participation, a spreadsheet agent' },
-        { claimId: 'agentic_coding-49', label: 'Coding agents against copilots' },
-        { claimId: 'agentic_coding-109', label: 'Stronger agents in replayed sessions' },
-        { claimId: 'agentic_coding-51', label: 'Coding-agent adoption on GitHub' },
+    // E51. One page for each finding, from the reader's handoff to closer participation, then to the agent itself.
+    findings: [
+        {
+            heading: 'Handing off or staying in the loop',
+            text: 'So which way of work gets more done? Staying in the loop beats one-shot delegation: developers who worked with an agent incrementally resolved more issues. That was 19 developers on 33 real issues with an in-IDE agent, in 2025. On 20 long-horizon CLI tasks with 2026 agents, human plan injection and guidance improved the agents far more than self-correction did.',
+            claimId: 'agentic_coding-47',
+            check: { statement: 'Developers who worked with an agent incrementally resolved more issues than one-shot delegation did.', verdict: 'True' },
+            badge: 'Incremental work against one-shot delegation',
+            withMyth: true,
+        },
+        {
+            heading: 'Taking part in each decision',
+            text: "What does a closer look at each step catch? Taking part in an agent's decisions step by step surfaced errors that a review of the finished output would have missed. That was a spreadsheet agent in 2026, with a within-subjects study of 16 users and a formative study of 8. It is not a coding agent, and the sample is small.",
+            claimId: 'agentic_coding-85',
+            check: { statement: 'Step-by-step participation surfaced missed errors, in a study of a coding agent.', verdict: 'Partly' },
+            badge: 'Step-by-step participation, a spreadsheet agent',
+        },
+        {
+            heading: 'What the agent does on its own',
+            text: 'Is an agent weak on its own, then? None of this says so. In a controlled study, coding agents completed tasks that copilot users might not have and reduced effort. The same study found that users struggled to understand what the agent was doing. That was participants who regularly used copilots, with one leading agent and one copilot, in 2025.',
+            claimId: 'agentic_coding-49',
+            check: { statement: 'Users of a coding agent understood clearly what the agent was doing.', verdict: 'False' },
+            badge: 'Coding agents against copilots',
+        },
+        {
+            heading: 'A stronger agent',
+            text: 'And what does a stronger agent change? In replayed real user sessions, stronger coding agents reached higher final success while they needed fewer corrective turns from the user. That was 109 repository tasks curated from 11,260 recorded sessions, with frontier agents of 2026. The user in that study was simulated, not a live developer.',
+            claimId: 'agentic_coding-109',
+            check: { statement: 'Stronger coding agents needed more corrective turns from the user.', verdict: 'False' },
+            badge: 'Stronger agents in replayed sessions',
+        },
+        {
+            heading: 'How common this work is',
+            text: 'How common is coding-agent work already? An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026, and agent-assisted commits are larger than human-only commits. That was measured from agent traces in commits and pull requests, over 128,018 projects. It is a lower bound, since untraced use is invisible.',
+            claimId: 'agentic_coding-51',
+            check: { statement: 'An estimated 22.20 to 28.66 percent of GitHub projects showed coding-agent adoption by February 2026.', verdict: 'True' },
+            badge: 'Coding-agent adoption on GitHub',
+        },
     ],
     myth: {
         claimId: 'agentic_coding-50',
@@ -2081,22 +2100,24 @@ export const stepByStepOrAllAtOnce: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'You have a real issue to fix with a coding agent this afternoon. How do you work?',
+        // E51. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Write one long prompt, hand off the whole task, and come back later.', claimId: 'agentic_coding-47',
-                feedback: 'Developers who worked with an agent incrementally resolved more issues.',
+                feedback: 'The finding "Handing off or staying in the loop" rules this out.',
             },
             {
                 text: 'Let the agent correct itself on the long task, with no guidance from you.', claimId: 'agentic_coding-47',
-                feedback: 'Human plan injection and guidance improved long-horizon agents far more than self-correction did.',
+                feedback: 'The finding "Handing off or staying in the loop" rules this out.',
             },
             {
                 text: 'Stay out of its decisions, and review only the finished output.', claimId: 'agentic_coding-85',
-                feedback: 'With a spreadsheet agent, taking part step by step surfaced errors that a review of the finished output would have missed.',
+                feedback: 'The finding "Taking part in each decision" rules this out.',
             },
             {
                 text: 'Merge the result without a close look, since the agent saved you effort.', claimId: 'agentic_coding-49',
-                feedback: 'Users struggled to understand what the agent was doing, even as it reduced their effort.',
+                feedback: 'The finding "What the agent does on its own" rules this out.',
             },
             {
                 text: 'Work step by step, and review a large agent commit in parts, as you would review a large human one.',
@@ -2104,19 +2125,12 @@ export const stepByStepOrAllAtOnce: Lesson = {
             },
         ],
     },
-    applyIntro: 'So how do we work with the agent? The five headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. None of them says how often to check in, because no finding gives a rate.',
-    apply: [
-        { text: 'Work with an agent incrementally on a real issue rather than delegating the whole task in one shot.', claimId: 'agentic_coding-47', headline: 'Work with the agent incrementally' },
-        { text: "Take part in an agent's decisions step by step, since with a spreadsheet agent that surfaced errors that a review of the finished output would have missed.", claimId: 'agentic_coding-85', headline: 'Take part in its decisions step by step' },
-        { text: 'Expect to struggle to understand what a coding agent is doing, even as it reduces your effort.', claimId: 'agentic_coding-49', headline: 'Expect it to be hard to follow' },
-        { text: 'Expect a stronger coding agent to need fewer corrective turns from you while it reaches higher success.', claimId: 'agentic_coding-109', headline: 'Expect stronger agents to need fewer corrections' },
-        { text: 'Expect agent-assisted commits to be larger than human-only commits.', claimId: 'agentic_coding-51', headline: 'Expect larger agent-assisted commits' },
-        { text: 'Review a large agent commit in parts, as you would review a large human one.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to check a plan before a run or how to step in during one, because another lesson covers those.',
         seeLessonId: 'checking-a-plan-and-stepping-in',
     },
+    // E51. No guess game, so no predict page: the hook is the only question before the findings.
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whoCatchesMisalignment: Lesson = {
