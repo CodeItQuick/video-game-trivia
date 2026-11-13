@@ -1446,7 +1446,7 @@ exports.wordingStructureThatHelp = {
             text: 'What about a coding task? On five variants of HumanEval in 2026, over 8,200 executions, reformatting a coding task as JSON made GPT-4o\'s code a little more efficient and stable. In the same study, letting a model rewrite the prompt made results worse. The finding says "a little", and this lesson keeps that word.',
             claimId: 'prompting-172',
             check: { statement: 'Reformatting a coding task as JSON helped GPT-4o\'s code a little.', verdict: 'True' },
-            badge: 'JSON coding tasks on GPT-4o',
+            badge: 'JSON and model rewrites on GPT-4o',
         },
         {
             heading: 'When harmless constraints combine',
