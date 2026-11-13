@@ -46,6 +46,15 @@ describe('LessonGame', () => {
     expect(wrapper.find('.game-score').text()).toBe('Score: 0 of 2');
   });
 
+  it('names the picked and the correct option in words, with no pressed state', async () => {
+    const wrapper = mount(LessonGame, { props: { game: GAME } });
+
+    await options(wrapper)[0]!.trigger('click');
+
+    expect(wrapper.findAll('.game-answer-label').map(label => label.text())).toEqual(['Your answer', 'Correct answer']);
+    expect(options(wrapper).map(option => option.attributes('aria-pressed'))).toEqual([undefined, undefined]);
+  });
+
   it('shows the finding and the final score after the last round', async () => {
     const wrapper = mount(LessonGame, { props: { game: GAME } });
 

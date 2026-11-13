@@ -193,24 +193,3 @@ askQuestion();
   </div>
 </template>
 
-<style scoped>
-/* Opacity only, and the leave is shorter than the enter so the gap between two
-   questions stays under a quarter second in total. */
-.question-enter-active {
-  transition: opacity 160ms var(--ease-out);
-}
-
-/* The leaving block still holds the previous question's options. Without this
-   its 80ms would be a window where a click answers the new question against
-   the old visible text, which is the hazard QUIZ-053 exists for. */
-.question-leave-active {
-  transition: opacity 80ms var(--ease-out);
-  pointer-events: none;
-}
-
-.question-enter-from,
-.question-leave-to {
-  opacity: 0;
-}
-</style>
-

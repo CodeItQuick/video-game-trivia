@@ -10,8 +10,8 @@ const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const VERDICTS: Verdict[] = ['True', 'False', 'Partly'];
 const STAMP: Record<Verdict, string> = {
-  True: 'border-sage text-sage',
-  False: 'border-rose text-rose',
+  True: 'border-sage text-sage-text',
+  False: 'border-rose text-rose-text',
   Partly: 'border-amber text-amber',
 };
 const RULE: Record<Verdict, string> = { True: 'border-sage', False: 'border-rose', Partly: 'border-amber' };
@@ -43,12 +43,12 @@ const pick = (index: number, verdict: Verdict) => {
 const dotClass = (index: number) => {
   const chosen = picks.value[index];
   if (chosen === null) return 'border-border-control';
-  return chosen === props.checks[index]!.verdict ? 'bg-sage border-sage' : 'bg-rose border-rose';
+  return chosen === props.checks[index]!.verdict ? 'bg-correct border-correct' : 'bg-incorrect border-incorrect';
 };
 </script>
 
 <template>
-  <div class="truth-check">
+  <div class="truth-check rounded-(--corner-lg) border border-border bg-surface p-4">
     <p class="truth-announcement sr-only" role="status">{{ announcement }}</p>
     <div class="flex items-center gap-3 mb-4">
       <span class="text-sm font-semibold uppercase tracking-wide">True or false?</span>
@@ -64,7 +64,7 @@ const dotClass = (index: number) => {
           <p class="truth-statement font-heading text-lg flex-1">“{{ check.statement }}”</p>
           <span
             v-if="picks[index]"
-            class="truth-stamp shrink-0 -rotate-6 border-2 rounded px-2 py-0.5 text-sm font-bold uppercase tracking-widest"
+            class="truth-stamp stamp-in shrink-0 -rotate-6 border-2 rounded px-2 py-0.5 text-sm font-bold uppercase tracking-widest"
             :class="STAMP[check.verdict]"
           >{{ check.verdict }}</span>
         </div>
@@ -73,7 +73,7 @@ const dotClass = (index: number) => {
             v-for="verdict in VERDICTS"
             :key="verdict"
             type="button"
-            class="truth-choice px-3 py-1 rounded-full border border-border-control text-sm hover:bg-surface"
+            class="truth-choice press-feedback px-3 py-1 rounded-full border border-border-control text-sm hover:bg-bg"
             @click="pick(index, verdict)"
           >
             {{ verdict }}

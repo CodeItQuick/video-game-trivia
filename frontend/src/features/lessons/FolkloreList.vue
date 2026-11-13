@@ -50,7 +50,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
           <p class="folklore-boundary text-sm">{{ item.boundary }}</p>
         </li>
       </ul>
-      <a :href="backHref()" class="text-sage underline folklore-back">
+      <a :href="backHref()" class="text-sage-text underline folklore-back">
         {{ listing.trackId ? 'Back to the track' : 'Go to the start' }}
       </a>
     </template>

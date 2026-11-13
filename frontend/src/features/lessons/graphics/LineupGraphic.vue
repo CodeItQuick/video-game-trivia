@@ -34,7 +34,7 @@ const place = (bin: number) => {
 </script>
 
 <template>
-  <div class="lineup-graphic">
+  <div class="lineup-graphic rounded-(--corner-lg) border border-border bg-surface p-4">
     <p class="lineup-announcement sr-only" role="status">{{ announcement }}</p>
     <p class="mb-3">{{ graphic.prompt }}</p>
 
@@ -42,8 +42,8 @@ const place = (bin: number) => {
       <li v-for="{ card, index } in waiting" :key="card.label">
         <button
           type="button"
-          class="lineup-card px-3 py-2 rounded border-2 text-left"
-          :class="selected === index ? 'border-sage bg-surface font-semibold' : 'border-border-control border-dashed'"
+          class="lineup-card press-feedback px-3 py-2 rounded border-2 text-left"
+          :class="selected === index ? 'border-sage bg-surface font-semibold' : 'border-border-control border-dashed hover:bg-bg'"
           :aria-pressed="selected === index"
           @click="selected = index"
         >
@@ -58,8 +58,8 @@ const place = (bin: number) => {
         v-for="(bin, binIndex) in graphic.bins"
         :key="bin"
         type="button"
-        class="lineup-bin-target rounded border border-border-control p-3 text-left font-semibold"
-        :class="selected !== null ? 'text-sage underline' : ''"
+        class="lineup-bin-target press-feedback rounded-(--corner-md) border border-border-control p-3 text-left font-semibold hover:bg-bg"
+        :class="selected !== null ? 'text-sage-text underline' : ''"
         @click="place(binIndex)"
       >
         {{ bin }}
@@ -73,9 +73,9 @@ const place = (bin: number) => {
         :class="{ 'hidden sm:block': !inBin(binIndex).length }"
       >
         <p class="text-sm font-semibold mb-1 sm:hidden">{{ bin }}</p>
-        <div v-for="card in inBin(binIndex)" :key="card.label" class="lineup-placed text-sm mb-2 border-l-4 pl-2" :class="card.bin === binIndex ? 'border-sage' : 'border-rose'">
+        <div v-for="card in inBin(binIndex)" :key="card.label" class="lineup-placed text-sm mb-2 border-l-4 pl-2" :class="card.bin === binIndex ? 'border-correct' : 'border-incorrect'">
           <p class="font-semibold">{{ card.label }}</p>
-          <p v-if="card.bin !== binIndex" class="lineup-belongs text-rose">Belongs in: {{ graphic.bins[card.bin] }}</p>
+          <p v-if="card.bin !== binIndex" class="lineup-belongs text-incorrect">Belongs in: {{ graphic.bins[card.bin] }}</p>
           <p class="lineup-result">{{ card.result }}</p>
         </div>
       </section>

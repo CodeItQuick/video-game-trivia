@@ -34,7 +34,7 @@ const showsFeedback = (option: ShipItOption) =>
 </script>
 
 <template>
-  <section class="ship-it mb-6 rounded border border-border-control p-4">
+  <section class="ship-it mb-6 rounded-(--corner-lg) border border-border bg-surface p-4">
     <h2 class="text-xl font-semibold mb-2">{{ shipIt.heading }}</h2>
     <p class="ship-it-announcement sr-only" role="status">{{ announcement }}</p>
     <p class="ship-it-scenario mb-4">{{ shipIt.scenario }}</p>
@@ -43,11 +43,11 @@ const showsFeedback = (option: ShipItOption) =>
       <li v-for="option in options" :key="option.text">
         <button
           type="button"
-          class="ship-it-option block w-full text-left px-3 py-2 rounded border-l-4"
+          class="ship-it-option press-feedback block w-full text-left px-3 py-2 rounded-(--corner-md) border-l-4"
           :class="{
-            'border-rose text-rose line-through': ruledOut.includes(option.text),
-            'border-sage text-sage font-semibold': shipped && isAnswer(option),
-            'border-border-control hover:bg-gray-50': !ruledOut.includes(option.text) && !(shipped && isAnswer(option)),
+            'border-incorrect text-incorrect line-through': ruledOut.includes(option.text),
+            'border-correct text-correct font-semibold': shipped && isAnswer(option),
+            'border-border-control hover:bg-bg': !ruledOut.includes(option.text) && !(shipped && isAnswer(option)),
           }"
           :disabled="shipped || ruledOut.includes(option.text)"
           @click="pick(option)"

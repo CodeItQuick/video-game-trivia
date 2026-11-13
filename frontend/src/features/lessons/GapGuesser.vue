@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue';
 import type { GapGuesser } from './lesson-types';
+import RoundFade from './RoundFade.vue';
 
 const props = defineProps<{ guesser: GapGuesser }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
@@ -14,7 +15,13 @@ const slider = useTemplateRef<HTMLInputElement>('slider');
 const nextButton = useTemplateRef<HTMLButtonElement>('nextButton');
 const finalResult = useTemplateRef<HTMLElement>('finalResult');
 // QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
-const focus = (target: () => HTMLElement | null | undefined) => void nextTick(() => target()?.focus());
+// QUIZ-711. A new round mounts after the old one fades out, so the focus moves again when it enters.
+let focusTarget: () => HTMLElement | null | undefined = () => null;
+const refocus = () => focusTarget()?.focus();
+const focus = (target: typeof focusTarget) => {
+  focusTarget = target;
+  void nextTick(refocus);
+};
 
 // QUIZ-702. The slider says its unit and is described by its question.
 const questionId = useId();
@@ -64,7 +71,7 @@ const next = () => {
 </script>
 
 <template>
-  <section class="gap-guesser mb-6 rounded border border-border-control p-4">
+  <section class="gap-guesser mb-6 rounded-(--corner-lg) border border-border bg-surface p-4">
     <h2 class="text-xl font-semibold mb-2">{{ guesser.heading }}</h2>
     <p class="gap-announcement sr-only" role="status">{{ announcement }}</p>
     <div class="flex justify-between text-sm mb-3 tabular-nums">
@@ -73,7 +80,8 @@ const next = () => {
       <span class="gap-total">Score: {{ total }} of {{ guesser.rounds.length * 100 }}</span>
     </div>
 
-    <template v-if="!finished">
+    <RoundFade @entered="refocus">
+    <div v-if="!finished" :key="roundIndex">
       <p :id="questionId" class="gap-question font-semibold mb-3">{{ round.question }}</p>
       <label class="block mb-3">
         <span class="gap-guess text-3xl font-bold text-primary tabular-nums"><span class="inline-block text-right" :style="{ minWidth: guessWidth }">{{ guess }}</span>{{ round.unit }}</span>
@@ -94,22 +102,23 @@ const next = () => {
       <button
         v-if="!locked"
         type="button"
-        class="gap-lock px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover"
+        class="gap-lock press-feedback px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover"
         @click="lock"
       >
         Lock it in
       </button>
       <div v-else>
-        <p class="gap-answer font-semibold" :class="distance === 0 ? 'text-sage' : 'text-rose'">{{ resultText }}</p>
+        <p class="gap-answer font-semibold" :class="distance === 0 ? 'text-correct' : 'text-incorrect'">{{ resultText }}</p>
         <p class="gap-reveal text-sm mb-3">{{ round.reveal }}</p>
-        <button ref="nextButton" type="button" class="gap-next px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
+        <button ref="nextButton" type="button" class="gap-next press-feedback px-6 py-2.5 rounded-md text-white bg-sage hover:bg-sage-hover" @click="next">
           {{ lastRound ? 'See the result' : 'Next round' }}
         </button>
       </div>
-    </template>
+    </div>
 
-    <p v-else ref="finalResult" class="gap-final font-semibold" tabindex="-1">
+    <p v-else key="final" ref="finalResult" class="gap-final font-semibold" tabindex="-1">
       Score: {{ total }} of {{ guesser.rounds.length * 100 }}.
     </p>
+    </RoundFade>
   </section>
 </template>
