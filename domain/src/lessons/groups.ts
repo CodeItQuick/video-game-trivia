@@ -84,6 +84,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         evaluationGroup(repeatability, [
         ]),
         evaluationGroup(contamination, [
+            'how-test-items-leak-into-training',
+            'what-contamination-does-to-a-score',
+            'how-to-detect-a-leak-in-a-trained-model',
         ]),
         evaluationGroup(benchmarkValidity, [
         ]),

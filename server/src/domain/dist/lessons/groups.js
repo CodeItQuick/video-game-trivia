@@ -68,7 +68,11 @@ exports.lessonGroups = {
         evaluationGroup(judgeBias, []),
         evaluationGroup(judgeValidation, []),
         evaluationGroup(repeatability, []),
-        evaluationGroup(contamination, []),
+        evaluationGroup(contamination, [
+            'how-test-items-leak-into-training',
+            'what-contamination-does-to-a-score',
+            'how-to-detect-a-leak-in-a-trained-model',
+        ]),
         evaluationGroup(benchmarkValidity, []),
         evaluationGroup(buildingEvalSets, []),
     ],
