@@ -2229,50 +2229,61 @@ export const promptsForCode: Lesson = {
                 ['Inputs and outputs, pre- and postconditions, examples, and resolved ambiguity', 'Code-generation prompts improved most', 'A 2026 test-driven refinement study, assessed with 50 practitioners'],
                 ['A prepared few-shot prompt, against the students\' own ad hoc prompts', 'Clearer documentation for the students', '20 professionals and 30 students with a ChatGPT-like tool, 2024'],
             ],
+            // QUIZ-733. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['prompting-30', 'prompting-147', 'prompting-148'],
         },
     },
-    why: [
-        'Start with test cases. A 2026 study put test cases in the prompt for eight models on three Python benchmarks: GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude 3.5 Haiku and Qwen Coder 3B to 32B. Code-generation accuracy improved in all 16 model and dataset combinations tested, by 6.09 percent on average. The result covers Python only. The mechanism proposed is specification clarification rather than the tests themselves.',
-        'What else goes in? A 2026 test-driven refinement study derived ten guidelines for code-generation prompts and assessed them with 50 practitioners. Code-generation prompts improved most when they specified inputs and outputs, pre- and postconditions and examples, and resolved ambiguity. The finding does not name a model, so this lesson gives the year of the study.',
-        'Do developers write prompts like that on their own? A 2024 study gave 20 professionals and 30 students a ChatGPT-like tool. Developers rarely applied prompt-engineering techniques unaided. For the students, a prepared few-shot prompt gave clearer documentation than their own ad hoc prompts.',
-        'The three findings fit together only loosely. Two of them ask what a code prompt contains, and the third asks whether developers apply prompt-engineering techniques unaided. None of them compares test cases with the ten guidelines, and only the test-case finding names the models that it tested. So this lesson keeps each finding to its own study and year.',
-    ],
-    truthCheck: [
-        {
-            statement: 'Test cases in the prompt improved code-generation accuracy in all 16 combinations tested.',
-            verdict: 'True',
-        },
-        {
-            statement: 'A code prompt improves most when it leaves room for the model to interpret it.',
-            verdict: 'False',
-        },
-        { statement: 'Developers often apply prompt-engineering techniques without help.', verdict: 'False' },
-        { statement: 'All three findings ask what a code prompt contains.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-30', label: 'Test cases in code prompts' },
-        { claimId: 'prompting-147', label: 'Ten guidelines for code prompts' },
-        { claimId: 'prompting-148', label: 'Developers prompting unaided' },
+    // QUIZ-733. One page for each finding, from what goes in the reader's own code prompt to whether developers
+    // write it that way unaided.
+    findings: [
+        {
+            heading: 'Test cases in the prompt',
+            text: 'Do test cases belong in the prompt? A 2026 study put test cases in the prompt for eight models on three Python benchmarks: GPT-4o, GPT-4o mini, Claude 3.5 Sonnet, Claude 3.5 Haiku and Qwen Coder 3B to 32B. Code-generation accuracy improved in all 16 model and dataset combinations tested, by 6.09 percent on average. The result covers Python only. The mechanism proposed is specification clarification rather than the tests themselves.',
+            claimId: 'prompting-30',
+            check: { statement: 'Test cases in the prompt improved code-generation accuracy in all 16 combinations tested.', verdict: 'True' },
+            badge: 'Test cases in code prompts',
+        },
+        {
+            heading: 'What else goes in',
+            text: 'What else goes in? A 2026 test-driven refinement study derived ten guidelines for code-generation prompts and assessed them with 50 practitioners. Code-generation prompts improved most when they specified inputs and outputs, pre- and postconditions and examples, and resolved ambiguity. The finding does not name a model, so this lesson gives the year of the study.',
+            claimId: 'prompting-147',
+            check: { statement: 'A code prompt improves most when it leaves room for the model to interpret it.', verdict: 'False' },
+            badge: 'Ten guidelines for code prompts',
+        },
+        {
+            heading: 'Do developers do this unaided?',
+            text: 'Do developers write prompts like that on their own? A 2024 study gave 20 professionals and 30 students a ChatGPT-like tool. Developers rarely applied prompt-engineering techniques unaided. For the students, a prepared few-shot prompt gave clearer documentation than their own ad hoc prompts.',
+            claimId: 'prompting-148',
+            aside: {
+                heading: 'How the three findings fit',
+                text: 'The three findings fit together only loosely. Two of them ask what a code prompt contains, and the third asks whether developers apply prompt-engineering techniques unaided. None of them compares test cases with the ten guidelines, and only the test-case finding names the models that it tested. So this lesson keeps each finding to its own study and year.',
+            },
+            check: { statement: 'Developers often apply prompt-engineering techniques without help.', verdict: 'False' },
+            badge: 'Developers prompting unaided',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'Your team asks a model for a parsing function with a one-line prompt. What do you ship as the team prompt?',
+        // QUIZ-733. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Keep the one-line prompt. The model knows what a parser does.',
                 claimId: 'prompting-147',
-                feedback: 'Prompts improved most when they specified inputs and outputs, pre- and postconditions and examples, and resolved ambiguity.',
+                feedback: 'The finding "What else goes in" rules this out.',
             },
             {
                 text: 'Leave out test cases, which only matter after the code exists.',
                 claimId: 'prompting-30',
-                feedback: 'Test cases in the prompt improved accuracy in all 16 combinations, by 6.09 percent on average.',
+                feedback: 'The finding "Test cases in the prompt" rules this out.',
             },
             {
                 text: 'Let each developer write their own prompt, since developers apply the techniques anyway.',
                 claimId: 'prompting-148',
-                feedback: 'Developers rarely applied prompt-engineering techniques unaided.',
+                feedback: 'The finding "Do developers do this unaided?" rules this out.',
             },
             {
                 text: 'Keep a prepared code prompt with test cases in the repository, and run those tests against the code that comes back.',
@@ -2295,31 +2306,10 @@ export const promptsForCode: Lesson = {
             },
         ],
     },
-    applyIntro: 'So what goes in your next prompt for code? The four headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models and other people, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Include test cases in a code-generation prompt, which improved accuracy in all 16 model and dataset combinations, by 6.09 percent on average, on Python benchmarks with GPT-4o, Claude 3.5 and Qwen Coder models in 2026.',
-            claimId: 'prompting-30',
-            headline: 'Include test cases in the prompt',
-        },
-        {
-            text: 'Specify inputs and outputs, pre- and postconditions and examples in a code-generation prompt, and resolve ambiguity, since prompts improved most with these in a 2026 test-driven refinement study.',
-            claimId: 'prompting-147',
-            headline: 'Specify inputs, outputs and conditions',
-        },
-        {
-            text: 'Expect developers to rarely apply prompt-engineering techniques unaided, as in a 2024 study of 20 professionals and 30 students.',
-            claimId: 'prompting-148',
-            headline: 'Expect developers to rarely apply techniques unaided',
-        },
-        {
-            text: 'Give students a prepared few-shot prompt, which gave them clearer documentation than their own ad hoc prompts in that 2024 study.',
-            claimId: 'prompting-148',
-            headline: 'Give students a prepared few-shot prompt',
-        },
-        { text: 'Keep a prepared code prompt with test cases in the repository, and run those tests against the code that comes back.' },
-    ],
     bossFight: { notCovered: 'This lesson does not cover agents that write code.' },
+    // QUIZ-733. The guess comes before any page that shows 16, each finding has its own page, and the ship-it
+    // page answers the scenario that the idea page poses.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whatExpertPersonaDoes: Lesson = {

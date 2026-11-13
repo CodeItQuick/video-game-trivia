@@ -42,9 +42,6 @@ export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
     'parallel-agents-in-one-repository',
     'what-orchestration-costs',
 
-    // Instructions & Examples
-    'prompts-for-code',
-
     // Personas & Tone
     'what-an-expert-persona-does',
     'when-a-persona-hurts',

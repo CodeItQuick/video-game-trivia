@@ -39,8 +39,6 @@ exports.OLD_FORMAT_LESSON_IDS = [
     'when-a-team-of-agents-helps',
     'parallel-agents-in-one-repository',
     'what-orchestration-costs',
-    // Instructions & Examples
-    'prompts-for-code',
     // Personas & Tone
     'what-an-expert-persona-does',
     'when-a-persona-hurts',
