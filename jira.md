@@ -27786,6 +27786,8 @@ guess box in `ch` meets the first criterion.
 
 **Wave 2 note, 2026-11-13:** The user chose DM Mono, in `b35c5229`. `index.html` loads it with the ten digits only, and `.tabular-nums` in `style.css` puts it before DM Sans, so only the digits change font. In the browser at 40 px, "111111" and "888888" both measure 144 px at 400 and at 700, against 74.89 px and 145.92 px before. Letters in the same element measure the same as before. DM Mono stops at 500, so a bold number is synthesized bold. Both criteria are met in code. Waits for `interface-review` of the wave 1 and wave 2 diffs (`.claude/rules/interface-review.md`).
 
+**Interface review, 2026-11-13:** Approve, with two MEDIUM findings on DM Mono: a slashed zero and a serifed 1 inside DM Sans text, and a synthesized bold, because DM Mono stops at 500. The user chose to try another font. Of nine fonts loaded with `text=0123456789`, eight kept their tabular figures. Plus Jakarta Sans is closest to DM Sans, with a plain zero and a real 600 and 700. `364befee` loads it in place of DM Mono. At 40 px, "111111" and "888888" measure 144 px at 400, 600 and 700, and letters measure the same as before. The LOW finding stays: the digit font loads with `display=swap`, so a number can change width once on the first visit. Waits for the user to accept the review, or for a second `interface-review` run.
+
 ---
 
 ### QUIZ-696 · Keep the navigation readable when the system uses dark mode
