@@ -14,7 +14,6 @@ interface Props {
   gap?: string;
   fullWidth?: boolean;
   selectedId?: string;
-  isDark?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -22,8 +21,7 @@ const props = withDefaults(defineProps<Props>(), {
   maxWidth: 'max-w-xs',
   gap: 'gap-y-5',
   fullWidth: true,
-  selectedId: '',
-  isDark: false
+  selectedId: ''
 });
 
 const emit = defineEmits<{
@@ -41,8 +39,8 @@ const getVariantClasses = (variant?: string) => {
   // arrives on hover and focus, where it marks the one being chosen.
   const variants = {
     primary: 'bg-surface text-text-primary border-border-control hover:border-sage hover:bg-sage/5',
-    secondary: 'bg-white text-gray-700 hover:bg-gray-100 border-gray-300 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-800',
-    danger: 'bg-red-600 text-white hover:bg-red-700 border-red-600',
+    secondary: 'bg-surface text-text-primary hover:bg-bg border-border-control',
+    danger: 'bg-error-action text-white hover:bg-error-action-hover border-error-action',
     success: 'bg-sage text-white hover:bg-sage-hover border-sage'
   };
   return variants[variant as keyof typeof variants] || variants.secondary;
