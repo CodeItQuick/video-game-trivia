@@ -28522,7 +28522,8 @@ step that the apply list added.
 ---
 
 ### QUIZ-728 · Show the reader's guess on the finding that answers it
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `0dad403c`. A gap guesser round whose claim a finding page states locks the guess in without its answer. The finding page shows the guess beside the figure, or the figure alone when the reader has no guess. A Guess again button after the last round replaces the old guesses.
 **Discovered by:** the Comeau comparison on 2026-11-13. Comeau lets the
 reader act, then names what happened. The gap guesser reveals 76 on its own
 step, so the how-large finding three steps later does not know the guess.
@@ -29293,6 +29294,6 @@ asides on the how-large and best-format steps.
 | QUIZ-725 | Let a lesson set its own step order                                                                                           | E50 Lesson Order By Build                    | P2 | Yes       |
 | QUIZ-726 | Give each finding its own step with its own check                                                                             | E50 Lesson Order By Build                    | P2 | Yes       |
 | QUIZ-727 | Open the lesson on the ship-it scenario and close on its answer                                                               | E50 Lesson Order By Build                    | P2 | Yes       |
-| QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | No        |
+| QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | Yes       |
 | QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | No        |
 | QUIZ-730 | Add an aside for a tangent on a finding step                                                                                  | E50 Lesson Order By Build                    | P3 | No        |
