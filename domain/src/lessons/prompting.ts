@@ -1156,52 +1156,67 @@ export const whatSensitivityDoesToScore: Lesson = {
             ],
         },
     },
-    why: [
-        'Start with the score itself. In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model: different instruction templates led to very different absolute and relative performance. Our review grades this strong, on three sources that include 6.5 million instances across 20 models and 39 tasks in 2023. A 2025 method-of-moments evaluation also found substantial sensitivity in GPT-4o and Claude 3.7 Sonnet.',
-        'How far can a ranking move? In a 2026 study on GPT-5, Claude Opus 4.5, Llama 3.1, Llama 3.3 and Qwen3, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. In that study, they also accounted for up to half of the performance variance of a given model, and degradation reached 12 percent. The study ran one evaluation pipeline across those open-weight and commercial models.',
-        'Which kind of change moves a model most? In the 2024 sensitivity index study on open models, the answer depended on the task. Template changes moved the model most on multiple choice. Paraphrasing moved it most on open-ended generation.',
-        'Now look at the scoring. Across nine 2026 models from five families and 43,200 prompt-response-judge triples, heuristic scoring distorted measured prompt sensitivity in a direction set by the task format. In that work, token-F1 overstated the sensitivity on open-ended tasks, and exact match understated it on multiple choice. Task format predicted the direction more strongly than model family or scale.',
-        'Exact match can fail in a second way. On five compact 2025 models, a content-preserving rewording of a closed-form prompt often pushed the model out of the requested answer format, so exact-match scoring silently failed. Across 900 prompts, about 78 percent of variant responses drifted out of the answer space. In that work, task structure predicted the drift more than the model did.',
-    ],
-    truthCheck: [
-        {
-            statement: 'A benchmark score from one prompt is a reliable measure of a model.',
-            verdict: 'False',
-        },
-        { statement: 'A rewording that keeps the meaning can change how models rank.', verdict: 'True' },
-        { statement: 'Paraphrasing moves a model most on every kind of task.', verdict: 'False' },
-        { statement: 'Exact match overstates prompt sensitivity on multiple choice.', verdict: 'False' },
-        {
-            statement: 'A reworded closed-form prompt can push answers out of the requested format.',
-            verdict: 'True',
-        },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-72', label: 'Single-prompt benchmark scores' },
-        { claimId: 'prompting-16', label: 'Perturbations and model rankings' },
-        { claimId: 'prompting-114', label: 'Template changes against paraphrasing' },
-        { claimId: 'prompting-71', label: 'Heuristic scoring and measured sensitivity' },
-        { claimId: 'prompting-111', label: 'Rewording and the answer format' },
+    // QUIZ-731. One page for each finding, from the reader's own score to the limits of the scoring. The lesson
+    // has no gap guesser and no roulette, so it has no predict page.
+    findings: [
+        {
+            heading: 'A score from one prompt',
+            text: 'Can one prompt give you a reliable score? In work from 2023 to 2026, a single-prompt benchmark score was not a reliable measure of a model: different instruction templates led to very different absolute and relative performance. Our review grades this strong, on three sources that include 6.5 million instances across 20 models and 39 tasks in 2023. A 2025 method-of-moments evaluation also found substantial sensitivity in GPT-4o and Claude 3.7 Sonnet.',
+            claimId: 'prompting-72',
+            check: { statement: 'A benchmark score from one prompt is a reliable measure of a model.', verdict: 'False' },
+            badge: 'Single-prompt benchmark scores',
+        },
+        {
+            heading: 'How far a ranking can move',
+            text: 'How far can a ranking move? In a 2026 study on GPT-5, Claude Opus 4.5, Llama 3.1, Llama 3.3 and Qwen3, semantics-preserving perturbations changed the relative ranking of models in 63 percent of cases. In that study, they also accounted for up to half of the performance variance of a given model, and degradation reached 12 percent. The study ran one evaluation pipeline across those open-weight and commercial models.',
+            claimId: 'prompting-16',
+            check: { statement: 'A rewording that keeps the meaning can change how models rank.', verdict: 'True' },
+            badge: 'Perturbations and model rankings',
+        },
+        {
+            heading: 'Which change moves a model most',
+            text: 'Which kind of change moves a model most? In the 2024 sensitivity index study on open models, the answer depended on the task. Template changes moved the model most on multiple choice. Paraphrasing moved it most on open-ended generation.',
+            claimId: 'prompting-114',
+            check: { statement: 'Paraphrasing moves a model most on every kind of task.', verdict: 'False' },
+            badge: 'Template changes against paraphrasing',
+        },
+        {
+            heading: 'How scoring distorts sensitivity',
+            text: 'Does the scoring method change what you measure? Across nine 2026 models from five families and 43,200 prompt-response-judge triples, heuristic scoring distorted measured prompt sensitivity in a direction set by the task format. In that work, token-F1 overstated the sensitivity on open-ended tasks, and exact match understated it on multiple choice. Task format predicted the direction more strongly than model family or scale.',
+            claimId: 'prompting-71',
+            check: { statement: 'Exact match overstates prompt sensitivity on multiple choice.', verdict: 'False' },
+            badge: 'Heuristic scoring and measured sensitivity',
+        },
+        {
+            heading: 'When exact match fails silently',
+            text: 'Can exact match fail in a second way? On five compact 2025 models, a content-preserving rewording of a closed-form prompt often pushed the model out of the requested answer format, so exact-match scoring silently failed. Across 900 prompts, about 78 percent of variant responses drifted out of the answer space. In that work, task structure predicted the drift more than the model did.',
+            claimId: 'prompting-111',
+            check: { statement: 'A reworded closed-form prompt can push answers out of the requested format.', verdict: 'True' },
+            badge: 'Rewording and the answer format',
+        },
     ],
     shipIt: {
         heading: 'Ship it',
         scenario: 'A leaderboard ranks model A above model B on one benchmark prompt. You must pick one for your product. What do you do?',
+        // QUIZ-731. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Pick model A. The leaderboard settles it.',
                 claimId: 'prompting-72',
-                feedback: 'Different instruction templates lead to very different absolute and relative performance, so one prompt is not a reliable measure.',
+                feedback: 'The finding "A score from one prompt" rules this out.',
             },
             {
                 text: 'Pick model A, because a reworded prompt keeps the same ranking.',
                 claimId: 'prompting-16',
-                feedback: 'Meaning-preserving changes reordered the models in 63 percent of cases in a 2026 study.',
+                feedback: 'The finding "How far a ranking can move" rules this out.',
             },
             {
                 text: 'Rescore the benchmark with exact match, which measures sensitivity fairly.',
                 claimId: 'prompting-71',
-                feedback: 'Exact match understated measured sensitivity on multiple choice, and token-F1 overstated it on open-ended tasks.',
+                feedback: 'The finding "How scoring distorts sensitivity" rules this out.',
             },
             {
                 text: 'Run both models on several wordings of your own prompt and compare the rankings.',
@@ -1240,39 +1255,12 @@ export const whatSensitivityDoesToScore: Lesson = {
         culprit: 3,
         solution: 'The answers left the requested format. The model and the data did not change, the failed answers were right, and exact-match scoring silently failed on them.',
     },
-    applyIntro: 'So what do you do with a score that came from one prompt? The five headlines below each restate a graded claim, and each opens to its full step. The box after them is our own conclusion from those claims. The research measured other models, so treat each step as a starting point for your own.',
-    apply: [
-        {
-            text: 'Do not expect a single-prompt benchmark score to be a reliable measure of a model, since different instruction templates led to very different absolute and relative performance in work from 2023 to 2026.',
-            claimId: 'prompting-72',
-            headline: 'Do not trust a single-prompt score',
-        },
-        {
-            text: 'Expect a semantics-preserving perturbation to change the relative ranking of models, as it did in 63 percent of cases in a 2026 study on GPT-5, Claude Opus 4.5, Llama and Qwen3 models.',
-            claimId: 'prompting-16',
-            headline: 'Expect rewording to reorder models in 63 percent of cases',
-        },
-        {
-            text: 'Expect template changes to move a model most on multiple choice and paraphrasing to move it most on open-ended generation, as on open models in 2024.',
-            claimId: 'prompting-114',
-            headline: 'Expect the task to set which change matters',
-        },
-        {
-            text: 'Expect exact match to understate measured prompt sensitivity on multiple choice and token-F1 to overstate it on open-ended tasks, as across nine 2026 models.',
-            claimId: 'prompting-71',
-            headline: 'Expect the scoring method to distort sensitivity',
-        },
-        {
-            text: 'Expect a content-preserving rewording of a closed-form prompt to often push the model out of the requested answer format, so that exact-match scoring silently fails, as for about 78 percent of variant responses on five compact 2025 models.',
-            claimId: 'prompting-111',
-            headline: 'Expect a rewording to often break exact match',
-        },
-        { text: 'Before you choose between two models on a score, run both on several wordings of your own prompt and compare the rankings.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover how to make a prompt less fragile.',
         seeLessonId: 'making-a-prompt-less-fragile',
     },
+    // QUIZ-731. No guess game, so the findings follow the idea. The table recaps the two findings that it draws.
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const makingPromptLessFragile: Lesson = {
