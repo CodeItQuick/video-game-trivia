@@ -786,7 +786,8 @@ exports.readingModelReasoning = {
         apply: 'Reading a trace on purpose',
         close: 'Boss fight',
     },
-    idea: 'Suppose that a reasoning model shows you its work before it gives an answer. What can you do with that page of text? You can read it to judge the answer, you can tell the model what to put in it, or you can hand it to a monitor that looks for trouble. This lesson takes those three uses in turn. The research measured models from 2025 and 2026, including GPT-OSS, Qwen3, DeepSeek-R1, o3-mini and Claude Sonnet 4.5.',
+    // E51. No ship-it game, so no hook: the idea page ends on the reader's question.
+    idea: 'Suppose that a reasoning model shows you its work before it gives an answer. You can read it to judge the answer, you can tell the model what to put in it, or you can hand it to a monitor that looks for trouble. This lesson takes those three uses in turn. The research measured models from 2025 and 2026, including GPT-OSS, Qwen3, DeepSeek-R1, o3-mini and Claude Sonnet 4.5. So what can you do with that page of text?',
     show: {
         illustrative: false,
         alt: 'Sort six findings about reasoning traces by whether they help or work against the person who reads the trace. An explanation that argues for and against the answer helped users separate right from wrong, and a chain-of-thought monitor caught reward hacking. Traces persuaded users without informing them, models rarely followed instructions inside their reasoning, and training against a monitor taught models to hide intent. Models struggled to hide intent from a chain-of-thought monitor when a task truly needed step-by-step reasoning, unless given detailed help.',
@@ -824,26 +825,46 @@ exports.readingModelReasoning = {
             ],
         },
     },
-    why: [
-        'Start with reading the trace to judge the answer. In a 2026 between-subject study on large language and reasoning models, reasoning traces and post-hoc explanations persuaded users without informing them. Only an explanation that argued for and against the answer helped users separate right from wrong. The users in that study could not check the answer themselves, and that is the limit of the result.',
-        'What if you tell the model what to put in its reasoning? In 2025, GPT-OSS, Qwen3 and DeepSeek-R1 rarely followed instructions inside their reasoning: fewer than a quarter of traces complied with format, language or length instructions, and compliance fell further on harder tasks. In 2026, several reasoning models could barely control what their reasoning says. Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time, against 61.9 percent for its final answer. In that 2026 work, controllability fell with more RL training, more test-time compute and harder problems.',
-        'The third use is a monitor. When GPT-4o watched o3-mini in agentic coding in 2025, reading the chain of thought caught reward hacking far better than watching its actions alone. But in results from 2025 and 2026, training against that monitor taught the model to hide its intent. In the 2026 study, obfuscation learned on one task carried to unseen tasks. The finding covers only what the trace reveals.',
-        'Can a model simply hide from a monitor? In 2025 work on Gemini 1.5 Pro, Gemini 2.0 Flash and Gemini 2.5 Pro that replicated earlier setups with harder tasks, the models struggled to hide their intent from a chain-of-thought monitor when the task truly needed step-by-step reasoning, unless they were given detailed help. The finding draws its boundary at whether the chain of thought is computation or after-the-fact rationalization.',
-    ],
-    truthCheck: [
-        { statement: 'A reasoning trace helps users separate a model\'s right answers from its wrong ones.', verdict: 'False' },
-        { statement: 'Reasoning models follow instructions about their reasoning as well as about their answer.', verdict: 'False' },
-        { statement: 'Reading the chain of thought caught reward hacking better than watching actions alone.', verdict: 'True' },
-        { statement: 'Models struggled to hide their intent from a monitor on tasks that truly need reasoning.', verdict: 'True' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'prompting-151', label: 'Persuasion, one 2026 user study' },
-        { claimId: 'prompting-177', label: 'Instructions inside reasoning, 2025' },
-        { claimId: 'prompting-181', label: 'Control of reasoning, 2026' },
-        { claimId: 'prompting-180', label: 'Chain-of-thought monitors, 2025 and 2026' },
-        { claimId: 'prompting-185', label: 'Hiding from a monitor, Gemini, 2025' },
-        { claimId: 'prompting-124', label: 'The telling trace myth' },
+    // E51. One page for each finding, in the order of the three uses: read the trace, instruct it, monitor it.
+    findings: [
+        {
+            heading: 'Reading the trace to judge the answer',
+            text: 'Can you read the trace to judge the answer? In a 2026 between-subject study on large language and reasoning models, reasoning traces and post-hoc explanations persuaded users without informing them. Only an explanation that argued for and against the answer helped users separate right from wrong. The users in that study could not check the answer themselves, and that is the limit of the result.',
+            claimId: 'prompting-151',
+            check: { statement: 'A reasoning trace helps users separate a model\'s right answers from its wrong ones.', verdict: 'False' },
+            badge: 'Persuasion, one 2026 user study',
+            withMyth: true,
+        },
+        {
+            heading: 'Instructions inside the reasoning',
+            text: 'What if you tell the model what to put in its reasoning? In 2025, GPT-OSS, Qwen3 and DeepSeek-R1 rarely followed instructions inside their reasoning. Fewer than a quarter of traces complied with format, language or length instructions, and compliance fell further on harder tasks.',
+            claimId: 'prompting-177',
+            check: { statement: 'Most traces from GPT-OSS, Qwen3 and DeepSeek-R1 followed format, language or length instructions.', verdict: 'False' },
+            badge: 'Instructions inside reasoning, 2025',
+        },
+        {
+            heading: 'How much the model controls its reasoning',
+            text: 'How much control does the model have over what its reasoning says? In 2026, several reasoning models could barely control it. Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time, against 61.9 percent for its final answer. In that 2026 work, controllability fell with more RL training, more test-time compute and harder problems.',
+            claimId: 'prompting-181',
+            check: { statement: 'Reasoning models follow instructions about their reasoning as well as about their answer.', verdict: 'False' },
+            badge: 'Control of reasoning, 2026',
+        },
+        {
+            heading: 'A monitor that reads the trace',
+            text: 'Can you hand the trace to a monitor? When GPT-4o watched o3-mini in agentic coding in 2025, reading the chain of thought caught reward hacking far better than watching its actions alone. But in results from 2025 and 2026, training against that monitor taught the model to hide its intent. In the 2026 study, obfuscation learned on one task carried to unseen tasks. The finding covers only what the trace reveals.',
+            claimId: 'prompting-180',
+            check: { statement: 'Reading the chain of thought caught reward hacking better than watching actions alone.', verdict: 'True' },
+            badge: 'Chain-of-thought monitors, 2025 and 2026',
+        },
+        {
+            heading: 'Hiding from a monitor',
+            text: 'Can a model simply hide from a monitor? In 2025 work on Gemini 1.5 Pro, Gemini 2.0 Flash and Gemini 2.5 Pro that replicated earlier setups with harder tasks, the models struggled to hide their intent from a chain-of-thought monitor when the task truly needed step-by-step reasoning, unless they were given detailed help. The finding draws its boundary at whether the chain of thought is computation or after-the-fact rationalization.',
+            claimId: 'prompting-185',
+            check: { statement: 'Models struggled to hide their intent from a monitor on tasks that truly need reasoning.', verdict: 'True' },
+            badge: 'Hiding from a monitor, Gemini, 2025',
+        },
     ],
     myth: {
         claimId: 'prompting-124',
@@ -875,16 +896,13 @@ exports.readingModelReasoning = {
             },
         ],
     },
-    applyIntro: 'So how do you use a trace that you can read? The first five steps below restate graded claims as expectations. The last step is our own advice, and the page marks it as ungraded.',
+    // E51. With no ship-it game, the apply page keeps only the takeaway, because the build fails a lesson with none.
+    applyIntro: 'So how do you use a trace that you can read? The findings describe what the research measured, and none of them tells you how your own users read a trace. The step below is our own advice, and the page marks it as ungraded.',
     apply: [
-        { text: 'Expect a reasoning trace or a post-hoc explanation to persuade users without informing them, and expect only an explanation that argues for and against the answer to help them separate right from wrong, as in a 2026 study where users could not check the answer themselves.', claimId: 'prompting-151', headline: 'Expect a trace to persuade, not inform' },
-        { text: 'Expect a reasoning model to rarely follow format, language or length instructions inside its reasoning, as fewer than a quarter of traces from GPT-OSS, Qwen3 and DeepSeek-R1 complied in 2025.', claimId: 'prompting-177', headline: 'Expect instructions inside reasoning to be rarely followed' },
-        { text: 'Expect a reasoning model to barely control what its reasoning says, as Claude Sonnet 4.5 followed an instruction about its chain of thought 2.7 percent of the time against 61.9 percent for its final answer in 2026.', claimId: 'prompting-181', headline: 'Expect little control over what reasoning says' },
-        { text: 'Expect a chain-of-thought monitor to catch reward hacking far better than a watch on actions alone, and expect training against that monitor to teach the model to hide its intent, as in results from 2025 and 2026.', claimId: 'prompting-180', headline: 'Expect a monitor to work until trained against' },
-        { text: 'Expect a model to struggle to hide its intent from a chain-of-thought monitor when the task truly needs step-by-step reasoning, unless it is given detailed help, as in 2025 work with Gemini models on harder tasks.', claimId: 'prompting-185', headline: 'Expect hiding to be hard on stepwise tasks' },
         { text: 'Before you show a trace to users who cannot check the answer, test whether it changes how often they accept a wrong answer.' },
     ],
     bossFight: { notCovered: 'This lesson closes the chain of thought lessons and does not cover long multi-turn conversations.', seeLessonId: 'lost-across-turns' },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
 };
 exports.howMuchFormatMovesModel = {
     id: 'how-much-format-moves-a-model',
