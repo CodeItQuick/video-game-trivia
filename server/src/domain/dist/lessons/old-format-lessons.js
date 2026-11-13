@@ -7,8 +7,6 @@ exports.OLD_FORMAT_LESSON_IDS = void 0;
  * is converted, so the list only shrinks. QUIZ-732. QUIZ-744 deletes the list when it is empty.
  */
 exports.OLD_FORMAT_LESSON_IDS = [
-    // Agent Loops & Tools
-    'agent-loop-cost',
     // Context Files & Memory
     'what-a-rule-file-does',
     'rules-fade-inside-a-session',

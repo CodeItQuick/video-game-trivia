@@ -4,9 +4,6 @@
  * is converted, so the list only shrinks. QUIZ-732. QUIZ-744 deletes the list when it is empty.
  */
 export const OLD_FORMAT_LESSON_IDS: readonly string[] = [
-    // Agent Loops & Tools
-    'agent-loop-cost',
-
     // Context Files & Memory
     'what-a-rule-file-does',
     'rules-fade-inside-a-session',

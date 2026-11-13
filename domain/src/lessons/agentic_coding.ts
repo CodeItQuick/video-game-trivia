@@ -558,7 +558,7 @@ export const agentLoopCost: Lesson = {
         apply: 'Keeping the loop affordable',
         close: 'Boss fight',
     },
-    idea: 'Have you ever looked at the bill for an agent run and wondered what it was doing all afternoon? An agent loop costs tokens, minutes and dollars, and it is easy to watch only the first one. The studies behind this lesson measure each of those costs on its own. Showing an agent only the tool it needs for the next step cut token use by about 90 percent with no loss of task success. A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost with minimal loss of solve rate.',
+    idea: 'Have you ever looked at the bill for an agent run and wondered what it was doing all afternoon? An agent loop costs tokens, minutes and dollars, and it is easy to watch only the first one. The studies behind this lesson measure each of those costs on its own. Showing an agent only the tool it needs for the next step cut token use with no loss of task success. A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost with minimal loss of solve rate.',
     show: {
         illustrative: false,
         alt: 'Tokens: showing only the tool for the next step cut token use by about 90 percent with no loss of task success. Latency: tool execution and container setup took 55 to 60 percent. Dollars: a turn limit cut cost by 24 to 68 percent with minimal loss of solve rate, on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1. Tokens per solution: self-assessed feedback added 3 points at 5.7 times the tokens, with Claude Haiku 4.5 on Blocksworld.',
@@ -571,26 +571,43 @@ export const agentLoopCost: Lesson = {
                 ['Dollars', 'A turn limit at about the 75th percentile of unrestricted runs', '24 to 68 percent lower cost, with minimal loss of solve rate, on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1'],
                 ['Tokens per solution', 'Step-wise planning with self-assessed feedback, against direct planning', '3 points more, at 5.7 times the tokens, Claude Haiku 4.5 on Blocksworld'],
             ],
+            // QUIZ-738. The recap after the findings, in their order, and each row carries the badge of its claim.
+            claimIds: ['agentic_coding-27', 'agentic_coding-58', 'agentic_coding-110', 'agentic_coding-78'],
         },
     },
-    why: [
-        'Start with tokens. In a 2026 study of 102 tasks and 100 tools, with four model backends and 2,448 runs, the agent was shown only the tool it needed for the next step. That cut token use by about 90 percent, with no loss of task success. The lesson on tool selection covers how the list of tools shapes the choice. This one cares about the bill.',
-        'Then there is time. In a sandboxed coding agent, tool execution and container setup take most of the task time: 55 to 60 percent of end-to-end latency. Memory, rather than CPU, was the concurrency bottleneck. A second 2026 study, of open harnesses with production traces, found that token-centric metrics miss these bottlenecks. This finding covers latency, not dollar cost.',
-        'Dollars are the third cost. A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost by 24 to 68 percent, with minimal loss of solve rate. On-demand extensions cut a further 12 to 24 percent. That was measured on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1 on SWE-bench in 2025.',
-        'Last, when does the loop itself pay for its tokens? An agent loop pays off when its feedback comes from outside the model. In a 2026 study, step-wise planning with self-assessed feedback added 3 points over direct planning, at 5.7 times the tokens per solution. That was Claude Haiku 4.5 on 102 Blocksworld instances, against a classical planner at 85.3 percent. The authors contrast it with coding agents, which get compiler and test signals.',
-    ],
-    truthCheck: [
-        { statement: 'Showing only the tool for the next step cut token use, at a loss of task success.', verdict: 'Partly' },
-        { statement: "Most of a sandboxed coding agent's task time goes to the model, not to tools.", verdict: 'False' },
-        { statement: 'A turn limit near the 75th percentile cut coding-agent cost with minimal loss of solve rate.', verdict: 'True' },
-        { statement: 'Self-assessed feedback made a planning loop worth its extra tokens.', verdict: 'False' },
-    ],
+    why: [],
     evidence: [],
-    evidenceBadges: [
-        { claimId: 'agentic_coding-27', label: 'Only the tool for the next step' },
-        { claimId: 'agentic_coding-58', label: 'Where the latency goes' },
-        { claimId: 'agentic_coding-110', label: 'A turn limit near the 75th percentile' },
-        { claimId: 'agentic_coding-78', label: 'Self-assessed feedback in a planning loop' },
+    // QUIZ-738. One page for each finding: the tokens, the time and the dollars of the reader's own bill, then the
+    // limit of the loop itself.
+    findings: [
+        {
+            heading: 'Where the tokens go',
+            text: 'How many tools does the agent need to see? In a 2026 study of 102 tasks and 100 tools, with four model backends and 2,448 runs, the agent was shown only the tool it needed for the next step. That cut token use by about 90 percent, with no loss of task success. The lesson on tool selection covers how the list of tools shapes the choice. This one cares about the bill.',
+            claimId: 'agentic_coding-27',
+            check: { statement: 'Showing only the tool for the next step cut token use, at a loss of task success.', verdict: 'Partly' },
+            badge: 'Only the tool for the next step',
+        },
+        {
+            heading: 'Where the time goes',
+            text: 'And what about the minutes on the clock? In a sandboxed coding agent, tool execution and container setup take most of the task time: 55 to 60 percent of end-to-end latency. Memory, rather than CPU, was the concurrency bottleneck. A second 2026 study, of open harnesses with production traces, found that token-centric metrics miss these bottlenecks. This finding covers latency, not dollar cost.',
+            claimId: 'agentic_coding-58',
+            check: { statement: "Most of a sandboxed coding agent's task time goes to the model, not to tools.", verdict: 'False' },
+            badge: 'Where the latency goes',
+        },
+        {
+            heading: 'A limit on turns',
+            text: 'What cuts the dollar cost? A turn limit at about the 75th percentile of unrestricted runs cut coding-agent cost by 24 to 68 percent, with minimal loss of solve rate. On-demand extensions cut a further 12 to 24 percent. That was measured on Claude 4 Sonnet, Gemini 2.5 Pro and GPT-4.1 on SWE-bench in 2025.',
+            claimId: 'agentic_coding-110',
+            check: { statement: 'A turn limit near the 75th percentile cut coding-agent cost with minimal loss of solve rate.', verdict: 'True' },
+            badge: 'A turn limit near the 75th percentile',
+        },
+        {
+            heading: 'When the loop pays',
+            text: 'When does the loop itself pay for its tokens? An agent loop pays off when its feedback comes from outside the model. In a 2026 study, step-wise planning with self-assessed feedback added 3 points over direct planning, at 5.7 times the tokens per solution. That was Claude Haiku 4.5 on 102 Blocksworld instances, against a classical planner at 85.3 percent. The authors contrast it with coding agents, which get compiler and test signals.',
+            claimId: 'agentic_coding-78',
+            check: { statement: 'Self-assessed feedback made a planning loop worth its extra tokens.', verdict: 'False' },
+            badge: 'Self-assessed feedback in a planning loop',
+        },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
@@ -615,22 +632,24 @@ export const agentLoopCost: Lesson = {
     shipIt: {
         heading: 'Ship it',
         scenario: 'The monthly bill for your coding agent doubled, and you own the fix. What do you ship?',
+        // QUIZ-738. The scenario opens the lesson, and each wrong call points back to the finding that refutes it.
+        hook: true,
         options: [
             {
                 text: 'Show the agent every tool on every step, so that it never lacks one.', claimId: 'agentic_coding-27',
-                feedback: 'Showing only the tool for the next step cut token use by about 90 percent with no loss of task success.',
+                feedback: 'The finding "Where the tokens go" rules this out.',
             },
             {
                 text: 'Count tokens only, because tokens are the whole cost.', claimId: 'agentic_coding-58',
-                feedback: 'Tool execution and container setup took 55 to 60 percent of latency, and token-centric metrics miss these bottlenecks.',
+                feedback: 'The finding "Where the time goes" rules this out.',
             },
             {
                 text: 'Let each run go on until the agent stops by itself.', claimId: 'agentic_coding-110',
-                feedback: 'A turn limit at about the 75th percentile cut cost by 24 to 68 percent with minimal loss of solve rate.',
+                feedback: 'The finding "A limit on turns" rules this out.',
             },
             {
                 text: 'Add a loop in which the model grades its own steps.', claimId: 'agentic_coding-78',
-                feedback: 'Self-assessed feedback added 3 points over direct planning at 5.7 times the tokens per solution, in one planning study.',
+                feedback: 'The finding "When the loop pays" rules this out.',
             },
             {
                 text: 'Track tokens, minutes and dollars for each run in one place.',
@@ -638,17 +657,12 @@ export const agentLoopCost: Lesson = {
             },
         ],
     },
-    applyIntro: 'So where do we start trimming? The four headlines below each restate a graded claim as an action, and each opens to its full step. The box after them is our own conclusion from those claims. Pick the cost that hurts most this month and start there, because nobody enjoys a second meeting about the agent bill.',
-    apply: [
-        { text: 'Show the agent only the tool that it needs for the next step.', claimId: 'agentic_coding-27', headline: 'Show only the tool for the next step' },
-        { text: 'Measure tool execution and container setup time, not only tokens.', claimId: 'agentic_coding-58', headline: 'Measure tool and container time' },
-        { text: 'Set a turn limit near the 75th percentile of your unrestricted runs, and allow extensions on demand.', claimId: 'agentic_coding-110', headline: 'Set a turn limit near the 75th percentile' },
-        { text: 'Give the loop feedback from outside the model, such as compiler and test signals.', claimId: 'agentic_coding-78', headline: 'Feed the loop signals from outside the model' },
-        { text: 'Track tokens, minutes and dollars for each run in one place.' },
-    ],
     bossFight: {
         notCovered: 'This lesson does not cover what a run costs in your own setup, or how to weigh tokens against minutes.',
     },
+    // QUIZ-738. The guess comes before any page that shows 90, 55 to 60 or 24 to 68, so the idea no longer gives
+    // the 90 percent. Each finding has its own page, and the ship-it page answers the scenario of the idea page.
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const toolReturnsAndServerClaims: Lesson = {
