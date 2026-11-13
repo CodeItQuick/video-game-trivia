@@ -46,7 +46,7 @@ onMounted(fetchLeadershipStyle);
       </button>
     </div>
 
-    <div v-else class="my-8 p-8 bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-lg border-2 border-amber-500/30">
+    <div v-else class="my-8 p-8 bg-surface rounded-xl border border-border">
       <p class="text-base text-text-secondary mb-4">Your Leadership Style:</p>
       <p class="text-6xl font-bold my-4 text-sage tracking-widest">{{ style || '...' }}</p>
       <p class="text-2xl font-bold mt-4 text-text-primary">{{ readableName }}</p>
@@ -55,7 +55,7 @@ onMounted(fetchLeadershipStyle);
         <span
           v-for="letter in letters"
           :key="letter"
-          class="px-3 py-1 text-sm rounded-full bg-amber-500/20 text-amber-200 border border-amber-500/30"
+          class="px-3 py-1 text-sm rounded-full bg-amber/10 text-amber border border-amber/30"
         >
           {{ letterLabel(letter) }}
         </span>
@@ -67,9 +67,9 @@ onMounted(fetchLeadershipStyle);
             <span>{{ dimension.negative.label }}</span>
             <span>{{ dimension.positive.label }}</span>
           </div>
-          <div class="relative h-2 rounded-full bg-gray-700">
+          <div class="relative h-2 rounded-full bg-border">
             <div
-              class="absolute top-1/2 h-4 w-1 -translate-y-1/2 rounded bg-amber-400"
+              class="absolute top-1/2 h-4 w-1 -translate-y-1/2 rounded bg-amber"
               :style="{ left: `${axisPosition(scores[dimension.key])}%` }"
             ></div>
           </div>
