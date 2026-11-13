@@ -65,10 +65,14 @@ exports.lessonGroups = {
         ]),
     ],
     llm_evaluation: [
-        evaluationGroup(judgeBias, []),
+        evaluationGroup(judgeBias, [
+            'fixes-for-judge-bias',
+        ]),
         evaluationGroup(judgeValidation, [
             'can-a-judge-grade-correctness',
             'when-judges-agree-with-each-other',
+            'a-judge-or-an-overlap-metric',
+            'a-judge-against-human-labels',
         ]),
         evaluationGroup(repeatability, [
             'same-input-different-result',
