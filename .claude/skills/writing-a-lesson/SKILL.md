@@ -283,7 +283,10 @@ the run contradicts them.
 
 A `why` paragraph with no claim, such as a paragraph on what the findings
 share, has no finding. Put it in the `aside` of the finding that it follows
-(log entry 335).
+(log entry 335). The same holds for a second `why` paragraph on a claim that a
+gap guesser round asks about. A second finding on that claim shows the guess
+again, beside a paragraph that does not state the figure. Put the paragraph in
+the aside of the first finding (log entry 349).
 
 Set `order` on the lesson: `['idea', 'gapGuesser', 'findings', 'show',
 'shipIt', 'close', 'sources']`, with `game` after `idea` and `detective` after
