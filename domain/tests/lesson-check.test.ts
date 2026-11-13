@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { claimsWithoutLesson, lessonProblems, sentenceCount } from '../src/lessons/lesson-check.js';
+import { claimsWithoutLesson, lessonProblems, oldFormatProblems, sentenceCount } from '../src/lessons/lesson-check.js';
 import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
@@ -487,5 +487,25 @@ describe('lessonProblems groups', () => {
 
     it('skips the groups of an area with no lesson in the list', () => {
         expect(lessonProblems([valid], citations, { elsewhere: [{ title: 'G', lessonIds: ['ghost'] }] })).toEqual([]);
+    });
+});
+
+describe('oldFormatProblems', () => {
+    const byBuild: Lesson = { ...valid, id: 'by-build', findings: [], order: ['idea'] };
+
+    it('reports a new lesson in the old format', () => {
+        expect(oldFormatProblems([valid], [])).toEqual(['valid: not in the build order. See "Write every lesson in the build order" in writing-a-lesson']);
+    });
+
+    it('reports a listed lesson that is in the build order', () => {
+        expect(oldFormatProblems([byBuild], ['by-build'])).toEqual(['by-build: is in the build order, so delete it from OLD_FORMAT_LESSON_IDS']);
+    });
+
+    it('passes a listed old lesson and a new lesson in the build order', () => {
+        expect(oldFormatProblems([valid, byBuild], ['valid'])).toEqual([]);
+    });
+
+    it('passes the shipped lessons against the shipped list', () => {
+        expect(oldFormatProblems(allLessons)).toEqual([]);
     });
 });

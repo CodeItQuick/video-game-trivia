@@ -2,6 +2,7 @@ import type { Game, GapGuesser, Graphic, Lesson, StepKey } from './lesson.js';
 import { claimsById, type Citations } from './lesson-view.js';
 import { lessonGroups, type LessonGroup } from './groups.js';
 import { asidesOf, lessonWordCount, paragraphsOf, sentenceCount, wordCount } from './lesson-text.js';
+import { OLD_FORMAT_LESSON_IDS } from './old-format-lessons.js';
 
 export { sentenceCount };
 
@@ -280,6 +281,18 @@ function gapGuesserProblems(id: string, guesser: GapGuesser, byId: ReturnType<ty
                 .filter(value => text !== undefined && !text.includes(String(value)))
                 .map(value => `${name}: value ${value} is not in the text of ${round.claimId}`),
         ];
+    });
+}
+
+/**
+ * A new lesson is in the build order, and a listed lesson is not, so the list only shrinks. The build runs this
+ * beside `lessonProblems`, whose tests build lessons in the old format. QUIZ-732.
+ */
+export function oldFormatProblems(lessons: readonly Lesson[], oldIds: readonly string[] = OLD_FORMAT_LESSON_IDS): string[] {
+    return lessons.flatMap(lesson => {
+        const byBuild = Boolean(lesson.findings && lesson.order);
+        if (oldIds.includes(lesson.id)) return byBuild ? [`${lesson.id}: is in the build order, so delete it from OLD_FORMAT_LESSON_IDS`] : [];
+        return byBuild ? [] : [`${lesson.id}: not in the build order. See "Write every lesson in the build order" in writing-a-lesson`];
     });
 }
 

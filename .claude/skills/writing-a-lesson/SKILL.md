@@ -285,6 +285,11 @@ Set `order` on the lesson: `['idea', 'gapGuesser', 'findings', 'show',
 `domain/src/lessons/lesson-check.ts` fails an order that leaves out a page or
 names a page that the lesson does not have.
 
+When you convert a lesson, delete its id from `OLD_FORMAT_LESSON_IDS` in
+`domain/src/lessons/old-format-lessons.ts`. The build fails a converted lesson
+that is still on the list, and a lesson off the list in the old format
+(QUIZ-732).
+
 The rules below this point describe the old format. They still apply to a
 lesson that the E51 rollout has not converted. Count those lessons with
 `node .claude/skills/writing-a-lesson/scripts/lessons-not-by-build.mjs`.

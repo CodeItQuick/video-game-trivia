@@ -4,11 +4,13 @@ exports.sentenceCount = void 0;
 exports.pickedGames = pickedGames;
 exports.stepKeysOf = stepKeysOf;
 exports.lessonProblems = lessonProblems;
+exports.oldFormatProblems = oldFormatProblems;
 exports.claimsWithoutLesson = claimsWithoutLesson;
 const lesson_view_js_1 = require("./lesson-view.js");
 const groups_js_1 = require("./groups.js");
 const lesson_text_js_1 = require("./lesson-text.js");
 Object.defineProperty(exports, "sentenceCount", { enumerable: true, get: function () { return lesson_text_js_1.sentenceCount; } });
+const old_format_lessons_js_1 = require("./old-format-lessons.js");
 /** At most 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. Every lesson is a game, so it has no floor. QUIZ-620. */
 const MAX_WORDS = 900;
 const MIN_SENTENCES = 3;
@@ -280,6 +282,18 @@ function gapGuesserProblems(id, guesser, byId) {
                 .filter(value => text !== undefined && !text.includes(String(value)))
                 .map(value => `${name}: value ${value} is not in the text of ${round.claimId}`),
         ];
+    });
+}
+/**
+ * A new lesson is in the build order, and a listed lesson is not, so the list only shrinks. The build runs this
+ * beside `lessonProblems`, whose tests build lessons in the old format. QUIZ-732.
+ */
+function oldFormatProblems(lessons, oldIds = old_format_lessons_js_1.OLD_FORMAT_LESSON_IDS) {
+    return lessons.flatMap(lesson => {
+        const byBuild = Boolean(lesson.findings && lesson.order);
+        if (oldIds.includes(lesson.id))
+            return byBuild ? [`${lesson.id}: is in the build order, so delete it from OLD_FORMAT_LESSON_IDS`] : [];
+        return byBuild ? [] : [`${lesson.id}: not in the build order. See "Write every lesson in the build order" in writing-a-lesson`];
     });
 }
 /** A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584. */

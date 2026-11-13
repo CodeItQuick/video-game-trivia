@@ -7,11 +7,11 @@ import path from 'node:path';
 
 const require = createRequire(import.meta.url);
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../server/src/domain/dist');
-const { lessonProblems, claimsWithoutLesson } = require(path.join(dist, 'lessons/lesson-check.js'));
+const { lessonProblems, oldFormatProblems, claimsWithoutLesson } = require(path.join(dist, 'lessons/lesson-check.js'));
 const { allLessons } = require(path.join(dist, 'lessons/index.js'));
 const { citationsByStem } = require(path.join(dist, 'generated/practice-citations.js'));
 
-const problems = lessonProblems(allLessons, citationsByStem);
+const problems = [...lessonProblems(allLessons, citationsByStem), ...oldFormatProblems(allLessons)];
 for (const problem of problems) console.error(problem);
 
 for (const area of new Set(allLessons.map(l => l.area))) {
