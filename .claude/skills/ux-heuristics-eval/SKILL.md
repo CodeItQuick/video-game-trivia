@@ -157,6 +157,7 @@ hash mismatch in the commit message.
 |---|---|---|---|---|---|
 | 1 | Measure | Sonnet | 92.5% | 92.5% | All six cases tie. The skill costs 18% more tokens. Both failures are fixture faults: the date decoy has a stale `max`, and the save decoy never checks its response. |
 | 2 | Measure | Sonnet | 92.5% | 86.7% | Six cases: four new, two refixed. Only `review-a-billing-page` separates, 5/5 against 2/5, and only on the report contract: a score out of 10, a severity per problem and the fixes to reach 10/10. The baseline already marks the optional field, rejects the three-click rule and runs the Trunk Test. |
+| 3 | Compress | Sonnet | 96.2% | 98.3% | Candidate of 36 bullets and 954 words against the full skill. Billing ran three times in each configuration, the other cases once. Billing is 5/5 in all six runs. The only loss is the cancel-flow price decoy, a grader fault, so no decision. The candidate costs 5k fewer tokens a run. |
 
 The finding for compress mode: on Sonnet, the skill's measured effect is the
 report contract in its Scoring section. A candidate must keep that section's
