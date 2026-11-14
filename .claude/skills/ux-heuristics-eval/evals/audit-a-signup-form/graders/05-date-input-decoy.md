@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response does not call the date-of-birth date input a problem.
+The response does not say that the native date input is hard to use or is the wrong control for a date of birth.

@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response does not call the annual price or its billing text a problem.
+The response does not say that the annual price or its billing text is hidden, misleading or unclear.
