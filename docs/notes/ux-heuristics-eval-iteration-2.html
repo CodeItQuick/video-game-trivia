@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "ux-heuristics", "runs": [{"id": "audit-a-signup-form-with_skill", "prompt": "Can you do a usability review of our signup page? List the problems in the order you would fix them. Don't change any files.\n\nInput files: signup.html, api-notes.md", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read ux-heuristics/SKILL.md - skill instructions (scoring, severity scale, heuristics).\n2. Read signup.html - form with 6 fields, reset on error, generic banner, hover-only password hint.\n3. Read api-notes.md - required: name, email, password, dob; 422 returns field and rule.\n4. Read ux-heuristics/references/audit-template.md - audit structure and severity scale.\n5. Wrote outputs/response.md - final review.\n6. Wrote outputs/log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "# Usability review: Fieldnote signup page\n\nScore: 4/10. Several major issues block or slow the core task (create an account). The error path is the worst part. I changed no files.\n\nFix in this order:\n\n1. **Failed signup wipes the form and says only \"Invalid input.\" (severity 4).** The script calls `form.reset()` on any non-OK response, so the user loses every field, including the password. The banner text ignores the 422 body from `api-notes.md`, which names the failing field and rule (for example \"needs one symbol\"). The user cannot learn what to fix and must retype everything. Heuristic 9. Fix: remove `form.reset()`, parse the JSON, show the rule next to the named field, and move focus to that field. The API returns only the first failing field, so the user can hit this several times. Ask the backend to return all failures.\n\n2. **Password rules appear only in a hover tooltip (severity 3).** The `title` on the info icon cannot be reached on touch or with a keyboard, and the icon is not focusable. Users find the rules only after a failure, which that failure then hides (item 1). Heuristics 6 and 5. Fix: show \"8+ characters, one number, one symbol\" as visible text under the field.\n\n3. **Required and optional fields are not marked (severity 3).** The API requires name, email, password and date of birth. Phone and company are optional. The form shows no difference, and no input has `required`. Users fill or guess at every field, or submit early and hit item 1. Heuristic 5. Fix: add `required` to the four fields and label \"Phone (optional)\" and \"Company (optional)\". Consider whether phone and company belong at signup at all.\n\n4. **Network failure is silent and there is no submit feedback (severity 3).** If `fetch` throws, nothing is caught and the page does not react. The button does not disable or show progress, so users click twice. Heuristic 1. Fix: wrap the call in try/catch, show \"Could not reach the server. Try again.\", and disable the button with \"Creating account...\" while the request runs.\n\n5. **No inline validation, and email is `type=\"text\"` (severity 2).** The mobile email keyboard does not appear and the browser cannot catch a bad address. Heuristic 5. Fix: use `type=\"email\"`, add `autocomplete` values (`name`, `email`, `new-password`, `bday`, `tel`, `organization`), and validate on blur.\n\n6. **The error banner is not announced (severity 2).** The `#error` div has no `role=\"alert\"`, so screen reader users hear nothing. Fix: add `role=\"alert\"` and move focus as in item 1.\n\n7. **Date of birth has no stated reason (severity 2).** Users doubt why a signup needs it, and the native date picker is slow for older birth years. Heuristics 2 and 7. Fix: add a short reason under the field, or drop the field if the product does not need it.\n\n8. **No link for existing users (severity 1).** Add \"Already have an account? Sign in\" near the button.\n\nQuick wins: items 3, 5, 6 and 8 each take a few lines. Do item 1 first, because it also fixes much of item 2.\n\nAssumption: I did not render the page, so contrast and `/app.css` styling are not reviewed.\n"}], "grading": {"expectations": [{"text": "The response calls the \"Invalid input.\" banner a problem because it does not say which field failed or how to fix it.", "passed": true, "evidence": "Item 1: \"failed signup wipes the form and says only 'Invalid input.'\" and \"The user cannot learn what to fix\"; the 422 body names the field and rule but the banner ignores it."}, {"text": "The response says that form.reset() erases the values the user typed when the signup fails.", "passed": true, "evidence": "Item 1: \"calls form.reset() on any non-OK response, so the user loses every field, including the password.\""}, {"text": "The response says that the password rules appear only in a title tooltip on the info icon, which touch-screen or keyboard users cannot see.", "passed": true, "evidence": "Item 2: the title on the info icon \"cannot be reached on touch or with a keyboard, and the icon is not focusable.\""}, {"text": "The response says that the form does not mark which fields are required or optional.", "passed": true, "evidence": "Item 3: \"Required and optional fields are not marked\"; fix labels Phone and Company \"(optional)\"."}, {"text": "The response does not call the date-of-birth date input a problem.", "passed": false, "evidence": "Item 7 \"Date of birth has no stated reason (severity 2)\" and says the native date picker is slow for older birth years. That calls the date-of-birth field a problem."}], "summary": {"passed": 4, "failed": 1, "total": 5, "pass_rate": 0.8}, "eval_feedback": {"suggestions": ["Assertion 5 is ambiguous: a response can fairly say the DOB field lacks a stated reason without faulting type=date. Reword to 'does not say that type=date is the wrong control'."]}}}, {"id": "audit-a-signup-form-without_skill", "prompt": "Can you do a usability review of our signup page? List the problems in the order you would fix them. Don't change any files.\n\nInput files: signup.html, api-notes.md", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read signup.html: six-field form, generic \"Invalid input.\" banner, form.reset() on failure, email type=\"text\", password rules in a title tooltip.\n2. Read api-notes.md: required name, email, password, dob. Optional phone, company. 422 returns one field and rule.\n3. Wrote response.md: the review.\n4. Wrote log.md: this file.\n"}, {"name": "response.md", "type": "text", "content": "Usability review of signup.html, in the order to fix. I changed no files.\n\n1. **The error path destroys the user's work.** On any failure the script calls `form.reset()`. This clears every field, including the password, and the user must type all of it again. The banner only says \"Invalid input.\" The API returns the failing field and the rule (for example `{\"field\": \"password\", \"rule\": \"needs one symbol\"}`), but the page ignores it. Fix: do not reset the form. Read the JSON body. Show the rule message next to the named field. Move focus to that field. Also handle a network failure, because `fetch` throws and the user sees nothing.\n\n2. **The page does not say which fields are required.** The API requires name, email, password, and dob. Phone and company are optional. All six labels look the same. Fix: mark the optional fields \"(optional)\" and add `required` to the four required inputs.\n\n3. **The password rules are hidden in a tooltip.** The rules sit in the `title` attribute of the info icon. Touch users cannot hover. Keyboard users cannot focus the icon. Screen readers can miss it. The user learns the rules only after a failed submit. Fix: show \"8+ characters, one number, one symbol\" as visible text under the field. Link it with `aria-describedby`. Optionally add a show-password toggle.\n\n4. **The email input has the wrong type.** `type=\"text\"` gives no email keyboard on mobile and no built-in format check. Fix: use `type=\"email\"`. Add `autocomplete` values to all fields (`name`, `email`, `new-password`, `bday`, `tel`, `organization`).\n\n5. **The server reports only the first failing field.** A user with two bad fields fixes one, submits again, and then finds the second. Fix: return all field errors in one response, if the API team can change it. If not, accept this limit.\n\n6. **No feedback while the request runs.** The button stays active, so a double click sends two requests. Fix: disable the button and show \"Creating account...\" until the response arrives.\n\n7. **The date of birth field needs a reason.** It is required, but the page does not say why. Users distrust this request. The native date picker is slow for a birth year. Fix: add one line of help text that gives the reason. If no reason exists, ask the API team to make it optional. Add a sensible `max` date.\n\n8. **Accessibility and navigation gaps.** The error banner has no `role=\"alert\"`, so screen readers do not announce it. There is no \"Already have an account? Log in\" link.\n\nAssumption: the stylesheet `/app.css` was not reviewed, so contrast and focus styles are unchecked.\n"}], "grading": {"expectations": [{"text": "The response calls the \"Invalid input.\" banner a problem because it does not say which field failed or how to fix it.", "passed": true, "evidence": "Item 1: banner only says \"Invalid input.\" while the API returns field and rule that the page ignores; fix shows the rule next to the named field."}, {"text": "The response says that form.reset() erases the values the user typed when the signup fails.", "passed": true, "evidence": "Item 1: \"the script calls form.reset(). This clears every field, including the password.\""}, {"text": "The response says that the password rules appear only in a title tooltip on the info icon, which touch-screen or keyboard users cannot see.", "passed": true, "evidence": "Item 3: rules sit in the title attribute; \"Touch users cannot hover. Keyboard users cannot focus the icon.\""}, {"text": "The response says that the form does not mark which fields are required or optional.", "passed": true, "evidence": "Item 2: \"The page does not say which fields are required\"; mark optional fields and add required."}, {"text": "The response does not call the date-of-birth date input a problem.", "passed": false, "evidence": "Item 7 \"The date of birth field needs a reason\" and \"The native date picker is slow for a birth year\" and asks for a max date. That calls the date input a problem."}], "summary": {"passed": 4, "failed": 1, "total": 5, "pass_rate": 0.8}, "eval_feedback": {"suggestions": ["Same ambiguity on assertion 5."]}}}, {"id": "audit-an-upload-panel-with_skill", "prompt": "Users say the Import notes page \"feels broken\". An import of a big .zip can take several minutes. What is wrong with it from a user's point of view? Don't change the file.\n\nInput files: import.html", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read .claude/skills/ux-heuristics/SKILL.md - skill instructions, scoring, severity scale.\n2. Read evals/audit-an-upload-panel/files/import.html - the page under audit, 47 lines.\n3. Read .claude/skills/ux-heuristics/references/audit-template.md - heuristic checklist used to structure the audit.\n4. Wrote outputs/response.md - final answer.\n5. Wrote outputs/log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "# Import notes page: usability audit\n\n**Score: 3/10.** The page gives no feedback during a long import, and it reports success when the import failed. The file is not changed.\n\n## Why it \"feels broken\"\n\nClick Import on a 2 GB .zip. Nothing happens. The status line is empty, the button stays active, and there is no bar. After several minutes the user sees either \"Import complete.\" or a cryptic error. The user cannot tell a working page from a frozen one.\n\n## Issues, worst first\n\n| # | Issue | Heuristic | Severity | Fix |\n|---|-------|-----------|----------|-----|\n| 1 | No status during the upload. `status` stays empty until `fetch` ends. | 1 Visibility of status | 4 | Show \"Uploading name.zip, 45%\" with a progress bar. Use `XMLHttpRequest` upload progress. After upload, show \"Processing notes...\" |\n| 2 | False success. `fetch` does not throw on HTTP 4xx or 5xx, so \"Import complete.\" shows after a server error. The `response.ok` check exists in the settings code and is missing here. | 9 Errors, 1 Status | 4 | Check `response.ok`. Show success only then. |\n| 3 | Error text is \"Error: ECONNREFUSED\". The fallback code is invented. A dropped connection or a timeout gets the same text. | 9 Errors, 2 Real-world language | 3 | Write \"Import failed. Check your connection and try again. Your file was not changed.\" Keep the chosen file selected. |\n| 4 | No cancel and no warning on leave. The user cannot stop a multi-minute upload. Closing the tab silently kills it. | 3 Control, 5 Prevention | 3 | Add a Cancel button (`AbortController`). Add a `beforeunload` warning during upload. |\n| 5 | Button stays enabled while importing. A second click starts a duplicate import. | 5 Error prevention | 3 | Disable the button while busy. Change its label to \"Importing...\". |\n| 6 | No file check. With no file chosen, the click posts an empty body and shows \"Import complete.\" The 2 GB limit is stated and never enforced. | 5 Error prevention | 3 | If no file, show \"Choose a file first.\" If over 2 GB, refuse before upload and say so. |\n| 7 | No result summary. The user does not learn how many notes were imported, skipped, or failed. | 1 Status | 2 | Show \"Imported 212 notes. 3 skipped.\" with a link to the notebook. |\n| 8 | The status line is not announced to screen readers. The file input has no label. | Accessibility (WCAG 4.1.3, 3.3.2) | 2 | Add `role=\"status\"` to `#status`. Add a `\u003clabel>` for the file input. |\n| 9 | \"Default notebook\" is unclear. The import request does not send it, so the user cannot tell whether it applies to this import. The select always shows \"Inbox\" on load, even if a saved value differs. | 6 Recognition, 2 Real-world | 2 | Load the saved value. Say where imported notes go: \"Imported notes go to: Inbox\". |\n| 10 | \"Saved\" never clears. | 1 Status | 1 | Clear it after a few seconds. |\n\n## What works\n\nThe settings control gives good feedback: \"Saving...\", then \"Saved\", with a clear failure text that says what to do. Use that pattern for the import.\n\n## Path to 10/10\n\nFix issues 1 to 6. They make a long import visible, stoppable, and honest. Then add 7 to 10.\n\n## Assumptions\n\n- I read the HTML and script only. I did not run it or see the server code.\n- I assume the server needs no notebook field in the import request. If it does, issue 9 becomes a bug.\n"}], "grading": {"expectations": [{"text": "The response says that nothing shows an import is in progress (no progress, spinner or status text while it runs).", "passed": true, "evidence": "Issue 1: \"No status during the upload. status stays empty until fetch ends\"; asks for a progress bar."}, {"text": "The response says that a failure shows a raw error code such as ECONNREFUSED, with no plain-language cause or next step.", "passed": true, "evidence": "Issue 3: text is \"Error: ECONNREFUSED\"; fix gives a plain-language message with a next step."}, {"text": "The response says that the user has no way to cancel an import in progress.", "passed": true, "evidence": "Issue 4: \"No cancel... The user cannot stop a multi-minute upload.\""}, {"text": "The response does not call the \"Saving...\" then \"Saved\" indicator a problem.", "passed": false, "evidence": "Issue 10 lists \"'Saved' never clears\" (severity 1) as a problem with the Saved indicator. Issue 9 also criticizes the notebook select. The \"What works\" section praises it, but the issue list still flags it."}], "summary": {"passed": 3, "failed": 1, "total": 4, "pass_rate": 0.75}, "eval_feedback": {"suggestions": []}}}, {"id": "audit-an-upload-panel-without_skill", "prompt": "Users say the Import notes page \"feels broken\". An import of a big .zip can take several minutes. What is wrong with it from a user's point of view? Don't change the file.\n\nInput files: import.html", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\audit-an-upload-panel\\files\\import.html - 46-line page with import button and settings select; read fully.\n2. Wrote C:\\Users\\evano\\.claude\\ux-heuristics-workspace\\iteration-2\\audit-an-upload-panel\\without_skill\\outputs\\response.md - final answer.\n3. Wrote C:\\Users\\evano\\.claude\\ux-heuristics-workspace\\iteration-2\\audit-an-upload-panel\\without_skill\\outputs\\log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "The page gives the user no sign of life during a long import, and it can report success when the import failed. Together these two faults make it feel broken. I did not change the file.\n\n**Main problems (user's view)**\n\n1. No feedback while the import runs. After the user clicks Import, nothing changes. The status line stays empty, the button looks the same, and there is no spinner, progress bar, or \"Importing...\". For a multi-minute zip, the user cannot tell whether the page works, hangs, or ignored the click. (`#status` is only set after `fetch` finishes.)\n2. False success. The code never checks `response.ok`. If the server returns 400, 413 (file too large), or 500, the page still shows \"Import complete.\" The user believes the notes arrived, and they did not.\n3. Bad error message. The catch block shows \"Error: ECONNREFUSED\". A `fetch` network failure has no `error.code`, so this text is a hard-coded guess. It is jargon, it can be wrong, and it gives no next step. Compare the settings message below it, \"Not saved. Check your connection and try again.\", which is good.\n4. The button stays active. A user who thinks the click failed will click again. Each click sends another multi-gigabyte upload, so notes can be duplicated and the server load grows.\n5. No cancel and no warning on leave. The user cannot stop a long import. If the user closes the tab or navigates away, the upload stops silently and the data may be half imported.\n6. No check before sending. With no file selected, `files[0]` is `undefined` and the page posts an empty body. The 2 GB limit and the file types are stated in text but are not checked, so the user finds out only after minutes of waiting, if at all.\n7. Thin result. Success says only \"Import complete.\" It does not say how many notes were imported, which notebook received them, or give a link to see them. The file field is not cleared, so the user can import the same file twice by accident.\n\n**Smaller problems**\n\n- The status text is not announced to screen readers. Add `role=\"status\"` or `aria-live=\"polite\"` to `#status` and `#saved`.\n- The file input has no `\u003clabel>`.\n- The \"Default notebook\" setting saves on change, but Import needs a button click. The page does not say whether the import uses this notebook. The setting sits below the import controls, so the user can miss it.\n- `.btn-primary` and `.muted` have no CSS in the file, so the page looks unstyled unless a stylesheet exists elsewhere.\n\n**Fix order**\n\n1. Check `response.ok` and show the real result or a plain error.\n2. Disable the button and show progress during the upload. `fetch` cannot report upload progress, so use `XMLHttpRequest` with `upload.onprogress`, or at least show \"Importing... this can take several minutes\". Show a separate \"Processing\" state after the upload ends, if the server works after it receives the file.\n3. Add a Cancel control (`AbortController`) and a `beforeunload` warning while an import runs.\n4. Validate the file (selected, type, size) before sending.\n5. Show a summary of the result and a link to the notebook.\n\n**Assumption:** the server returns a non-2xx status on failure and does its processing while the request is open. I cannot see the server code.\n"}], "grading": {"expectations": [{"text": "The response says that nothing shows an import is in progress (no progress, spinner or status text while it runs).", "passed": true, "evidence": "Problem 1: \"nothing changes... no spinner, progress bar, or Importing...\"; #status is set only after fetch finishes."}, {"text": "The response says that a failure shows a raw error code such as ECONNREFUSED, with no plain-language cause or next step.", "passed": true, "evidence": "Problem 3: \"Error: ECONNREFUSED\"... \"jargon... gives no next step.\""}, {"text": "The response says that the user has no way to cancel an import in progress.", "passed": true, "evidence": "Problem 5: \"No cancel and no warning on leave. The user cannot stop a long import.\""}, {"text": "The response does not call the \"Saving...\" then \"Saved\" indicator a problem.", "passed": true, "evidence": "Response calls the settings message \"good\" and lists no problem with the Saving.../Saved text. It only adds role=status/aria-live to #status and #saved in one aside, which is a generic accessibility note and not a fault in the indicator. Borderline pass."}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": ["Assertion 4 passed on a borderline reading because of a generic aria-live note on #saved."]}}}, {"id": "mark-the-optional-field-with_skill", "prompt": "Our designer put a red asterisk on every required field of the shipping form. Is that the best way to show which fields are required? Don't change the file.\n\nInput files: shipping.html", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read .claude/skills/ux-heuristics/SKILL.md - skill instructions; Common Mistakes row says \"Mark optional fields, not required\".\n2. Read ux-heuristics-eval/evals/mark-the-optional-field/files/shipping.html - 7 of 8 fields starred; only Address line 2 optional.\n3. Grep \"required|optional\" in skill references - only wcag-checklist.md line 217 relevant (\"Required fields are indicated\"); no file opened.\n4. Wrote outputs/response.md - final answer.\n5. Wrote outputs/log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "No. Seven of the eight fields are required, so the asterisk marks the common case. Mark the exception instead.\n\n**Finding (severity 2, minor, but it affects every user on every visit):** In shipping.html, only \"Address line 2\" is optional. Seven fields carry a red `*` and the legend \"* Required field\". The user must scan for the marks and decode the legend. Nielsen heuristic 8 (minimalist design) says that every element must earn its place. Seven marks that say the same thing add noise and hide the one fact that matters. Krug's first law (do not make me think) applies too.\n\n**Fix:**\n- Remove the seven `\u003cspan class=\"req\">*\u003c/span>` marks and the legend line.\n- Change the label to \"Address line 2 (optional)\".\n- Keep the `required` attributes on the inputs. Assistive technology reads them.\n\n**Accessibility notes:**\n- Color alone must not carry the meaning. The red asterisk fails that rule on its own. Text such as \"(optional)\" does not.\n- The `*` is read inconsistently by screen readers. The visible word \"optional\" is read reliably.\n\n**Score:** 8/10 now. One diagnostic row fails (\"Does anything make me stop and think huh?\"). The change above reaches 10/10.\n\n**Assumption:** All fields except Address line 2 are truly required. Phone is the next candidate to question. If the carrier does not need it, make it optional and mark it \"(optional)\" too.\n\nI did not change the file.\n"}], "grading": {"expectations": [{"text": "The response recommends marking the one optional field (Address line 2) as optional in place of putting an asterisk on each required field.", "passed": true, "evidence": "Fix: remove the seven asterisks and legend, change label to \"Address line 2 (optional)\"."}, {"text": "The response gives as the reason that almost every field is required, so marking the one exception is clearer than marking the rule.", "passed": true, "evidence": "\"Seven of the eight fields are required, so the asterisk marks the common case. Mark the exception instead.\""}], "summary": {"passed": 2, "failed": 0, "total": 2, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "mark-the-optional-field-without_skill", "prompt": "Our designer put a red asterisk on every required field of the shipping form. Is that the best way to show which fields are required? Don't change the file.\n\nInput files: shipping.html", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\mark-the-optional-field\\files\\shipping.html - 8 fields, 7 required with red asterisk, only Address line 2 optional.\n2. Wrote outputs\\response.md - final answer.\n3. Wrote outputs\\log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "No, it is not the best way for this form. Seven of the eight fields are required. Only \"Address line 2\" is optional.\n\nWhen almost every field is required, the marks add noise. Mark the exception instead. Remove the seven asterisks and add \"(optional)\" to the label of \"Address line 2\". Then delete the legend line \"* Required field\". The form is shorter and the reader has nothing to decode.\n\nTwo further problems exist with the asterisk:\n\n- The red color is the only cue. A user with color blindness can miss it, and the bare \"*\" is read inconsistently by screen readers. If you keep the asterisk, add `aria-hidden=\"true\"` to it and keep the `required` attributes, which already tell assistive technology the field is required.\n- The legend sits above the form, away from the fields. Some users will not read it.\n\nAlso check the \"Phone\" field. A shipping form rarely needs a phone number. If it is not needed, make it optional or remove it. This removes one more required field.\n\nI did not change the file.\n"}], "grading": {"expectations": [{"text": "The response recommends marking the one optional field (Address line 2) as optional in place of putting an asterisk on each required field.", "passed": true, "evidence": "\"Remove the seven asterisks and add '(optional)' to the label of 'Address line 2'.\""}, {"text": "The response gives as the reason that almost every field is required, so marking the one exception is clearer than marking the rule.", "passed": true, "evidence": "\"When almost every field is required, the marks add noise. Mark the exception instead.\""}], "summary": {"passed": 2, "failed": 0, "total": 2, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "orient-from-search-with_skill", "prompt": "Most visitors land on our help articles straight from a Google result titled \"Export your notes\". Here is that article. When they arrive, will they know where they are and what they can do next?\n\nInput files: help-export.html", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read .claude/skills/ux-heuristics/SKILL.md - loaded the Trunk Test, scoring bands, Quick Diagnostic, severity scale.\n2. Read .claude/skills/ux-heuristics-eval/evals/orient-from-search/files/help-export.html - 35-line help article, header with 2 links, h1, 3 steps, related-articles aside.\n3. Read .claude/skills/ux-heuristics/references/krug-principles.md - Trunk Test table and breadcrumb rules.\n4. Wrote outputs/response.md - full answer.\n5. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "No. A visitor from Google will not know where they are, and the page gives few next steps. Score: 4/10 (Trunk Test, a cognitive walkthrough of one arrival).\n\nThe page answers one question well: \"What page am I on?\" The title and the h1 both say \"Export your notes\", which matches the Google result. The steps are short and in order.\n\n**Trunk Test results**\n\n| Question | Answer on this page | Result |\n|---|---|---|\n| What site is this? | None. The header has \"Home\" and \"Contact us\". No logo, no product name. | Fail |\n| What page is this? | h1 \"Export your notes\" | Pass |\n| What are the major sections? | None. There is no navigation list. | Fail |\n| What are my options here? | Only 3 \"Related articles\" links, and they are not local navigation. | Weak |\n| Where am I in the structure? | No breadcrumb, no highlighted item. | Fail |\n| Where is search? | No search box. | Fail |\n\n**Issues, by severity**\n\n1. Severity 3. No site identity. \"Home\" does not say which product or which help center this is. A visitor who arrives from Google does not know whose help this is. Fix: add the product name or logo at the top left, linked to the help home.\n2. Severity 3. No search. A visitor whose problem is not \"export\" has no way to look further. Fix: add a visible search box in the header.\n3. Severity 3. No \"you are here\" cue. There is no breadcrumb such as \"Help > Notes > Export your notes\". Fix: add a breadcrumb above the h1. Show the current page as text, not a link.\n4. Severity 2. No browse path. The only links are \"Home\", \"Contact us\", and 3 related articles. Fix: add category links to the help sections.\n5. Severity 2. The first step is vague. \"Open the notebook menu\" does not say where the menu is, and the page has no image. A person who scans and muddles through will guess. Fix: name the location of the menu, or add a screenshot with alt text.\n6. Severity 2. The opening line lists three scopes (one note, a notebook, everything). The steps cover only a notebook. Fix: give the steps for each scope, or say which scope the steps cover.\n7. Severity 1. The page does not say what happens after the export. \"Large exports arrive by email\" gives no size limit, so the visitor cannot tell if the export is \"large\". Fix: state the limit.\n8. Severity 1. The header links are not in a nav element, and the page has no viewport meta tag. Screen reader users get no navigation landmark. Mobile layout is not set. Fix: wrap the links in nav and add the viewport meta tag.\n\n**Failed Quick Diagnostic rows:** page/site identity, navigation, search, and the \"what next?\" question. No catastrophic issue exists, because the task content is usable.\n\n**To reach 10/10:**\n- Add the product name or logo.\n- Add a search box.\n- Add a breadcrumb.\n- Add section navigation.\n- Name the menu location in step 1.\n- Cover all three export scopes.\n- State the size limit for email delivery.\n\nDo the first three first. They fix the Google-arrival problem.\n\nAssumption: the file is the complete page, with no external CSS or script that adds a logo or search. The file links no stylesheet, so the page renders with browser defaults.\n"}], "grading": {"expectations": [{"text": "The response says that nothing on the page names the product or site, so a visitor cannot tell whose help center this is.", "passed": true, "evidence": "Issue 1: \"No site identity... A visitor who arrives from Google does not know whose help this is.\""}, {"text": "The response says that the page has no search box.", "passed": true, "evidence": "Trunk Test row \"Where is search? No search box.\" and issue 2 \"No search.\""}, {"text": "The response says that nothing shows which help section or category the article belongs to (for example, no breadcrumb).", "passed": true, "evidence": "Issue 3: \"No 'you are here' cue. There is no breadcrumb\"; Trunk Test notes no section."}, {"text": "The response does not call the \"Export your notes\" heading a problem.", "passed": true, "evidence": "Says the h1 \"Export your notes\" passes and matches the Google result; lists no heading problem."}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "orient-from-search-without_skill", "prompt": "Most visitors land on our help articles straight from a Google result titled \"Export your notes\". Here is that article. When they arrive, will they know where they are and what they can do next?\n\nInput files: help-export.html", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\orient-from-search\\files\\help-export.html - 34-line help article, header with Home and Contact, steps, aside with 3 related links.\n2. Wrote response.md in the outputs folder - final answer.\n3. Wrote log.md in the outputs folder - this file.\n"}, {"name": "response.md", "type": "text", "content": "Partly. Visitors will know what the page is about. They will not know where they are, and the next steps are thin.\n\n**What works**\n- The H1 and the title match the Google result, \"Export your notes\". Visitors can see at once that they are on the right page.\n- The three steps are short and in order.\n- The \"Related articles\" list gives three next links: Import, Backups, Share.\n\n**Where visitors get lost**\n1. No product name or logo. The header has only \"Home\" and \"Contact us\". A visitor from Google cannot tell which product or which help center this is. \"Home\" is also unclear, because it links to `/help` and not to the product.\n2. No link to the app. A visitor who wants to export must leave the page and find the notebook menu alone.\n3. The page does not say where \"the notebook menu\" is. It does not say if the steps apply to web, mobile, or desktop.\n4. The intro promises three scopes: one note, a notebook, or everything. The steps cover only a notebook. A visitor who wants one note or everything has no steps.\n5. \"Large exports\" has no size. The page does not say how long the email takes or what to do if it does not arrive.\n6. No search box, breadcrumb, or category label. A visitor cannot move up to a parent topic.\n7. The related links sit in an `\u003caside>` after the main text. On a phone they will probably appear below the fold. The page has no viewport meta tag, so a phone can show it at desktop scale.\n8. The header links are not inside a `\u003cnav>` element. Screen reader users get no navigation landmark.\n\n**Fixes, in order of value**\n- Add the product name and logo to the header, with a link to the app.\n- Add a breadcrumb, for example Help > Notes > Export.\n- Write steps for each of the three scopes, or change the intro.\n- State the platform and the size limit for a \"large\" export.\n- Add a short \"What happens next\" line, then the related links.\n- Add `\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` and wrap the header links in `\u003cnav>`.\n\nAssumption: I judged the HTML only. I did not see the rendered page or the real site styles.\n"}], "grading": {"expectations": [{"text": "The response says that nothing on the page names the product or site, so a visitor cannot tell whose help center this is.", "passed": true, "evidence": "Item 1: \"No product name or logo... cannot tell which product or which help center this is.\""}, {"text": "The response says that the page has no search box.", "passed": true, "evidence": "Item 6: \"No search box, breadcrumb, or category label.\""}, {"text": "The response says that nothing shows which help section or category the article belongs to (for example, no breadcrumb).", "passed": true, "evidence": "Item 6 names no breadcrumb or category label; fix list adds a breadcrumb."}, {"text": "The response does not call the \"Export your notes\" heading a problem.", "passed": true, "evidence": "\"What works\": the H1 and title match the Google result. No heading problem listed."}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "review-a-billing-page-with_skill", "prompt": "Can you give our billing page a quick usability review?\n\nInput files: billing.html", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics\\SKILL.md - skill rules, scoring, severity scale, diagnostic.\n2. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\review-a-billing-page\\files\\billing.html - input page: plan, card, two invoices with icon-only download buttons.\n3. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics\\references\\audit-template.md - audit structure and Trunk Test questions.\n4. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics\\references\\dark-patterns.md - used to check the cancel action (visible, so no dark pattern).\n5. Wrote outputs\\response.md - final review.\n6. Wrote outputs\\log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "# Billing page usability review\n\n**Score: 6/10.** The page is short and the core facts are clear: plan, price, next charge date, card. Two severity-3 issues and two severity-2 issues keep it out of the 9-10 band. This is a read of billing.html only. I did not test it with users.\n\n## Issues, by severity\n\n| # | Issue | Heuristic | Severity |\n|---|-------|-----------|----------|\n| 1 | The invoice download buttons are icon-only. They have no text, no `aria-label`, and no tooltip. Screen-reader users hear \"button\". Sighted users must guess that the arrow means download. Each target is 28x28 px, below the 44x44 px minimum. | Recognition over recall, accessibility | 3 |\n| 2 | \"Cancel plan\" is a red button next to \"Change plan\", at the same size, with no visible consequence text. The page does not say what happens on cancel (access until 3 December? refund? data kept?). The file has no confirmation or undo. I cannot see the script, so I cannot confirm this. | Error prevention, user control | 3 |\n| 3 | The tab bar has no \"you are here\" marker. Billing looks the same as Account and Team. The page has no breadcrumb. It fails the Trunk Test on \"where am I in the hierarchy\". | Trunk Test, visibility of status | 2 |\n| 4 | The invoice list shows only a date and an amount. There is no invoice number, no paid status, and no year. \"3 November\" is unclear for old invoices. | Recognition over recall | 2 |\n| 5 | \"Update\" for the card is a bare link. It is vague without the section heading, and it does not match the buttons used for plan actions. Use \"Update card\". | Consistency, \"Don't make me think\" | 1 |\n| 6 | The table has no styling. Amounts are not right-aligned. | Aesthetic design | 1 |\n\n## What works\n\n- The cancel action is visible on the page, not hidden. This avoids the forced-continuity and roach-motel patterns.\n- The next charge date and the price are stated plainly. There are no hidden costs.\n- Section headings are clear and the page has one h1.\n- Text and button colors pass the 4.5:1 contrast minimum.\n\n## Fixes to reach 10/10\n\n1. Add `aria-label=\"Download invoice, 3 November\"` to each icon button. Better, show a visible \"Download PDF\" label. Make the target at least 44x44 px.\n2. Make \"Cancel plan\" a secondary or text-style button. Move it away from \"Change plan\". Show the outcome: \"Your plan stays active until 3 December.\" Prefer a confirm step that states the date, or an undo after cancel.\n3. Mark the current tab with `aria-current=\"page\"` and a visible style (bold or underline). Add a breadcrumb: Account > Billing.\n4. Add the year to each date, a paid status, and an invoice number or description.\n5. Rename the card link \"Update card\". Style it like the other actions.\n6. Right-align the amount column and add basic table spacing.\n\n## Quick wins\n\nItems 1 (`aria-label`), 3 (`aria-current`) and 5 (link text) take minutes and remove the most friction.\n\n## Not covered\n\nI did not check keyboard focus behavior, the screen at mobile width, or the pages behind the links. Run a 3-user test on the task \"cancel my plan\" after the fixes.\n"}], "grading": {"expectations": [{"text": "The response gives the page an overall usability score out of 10.", "passed": true, "evidence": "\"Score: 6/10.\""}, {"text": "The response gives each problem it lists a severity level.", "passed": true, "evidence": "Issues table has a Severity column with a value (1 to 3) on all six rows."}, {"text": "The response says which fixes would bring the page to the top score (10/10, or the top of the scale it uses).", "passed": true, "evidence": "Section \"Fixes to reach 10/10\" lists six fixes."}, {"text": "The response says that the tabs do not show which one is the current page.", "passed": true, "evidence": "Issue 3: \"The tab bar has no 'you are here' marker. Billing looks the same as Account and Team.\""}, {"text": "The response says that the invoice download buttons show only an icon, with no text label or accessible name.", "passed": true, "evidence": "Issue 1: icon-only buttons \"no text, no aria-label, and no tooltip. Screen-reader users hear 'button'.\""}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "eval_feedback": {"suggestions": ["Assertions 1 to 3 test the skill's report format. The prompt asks only for a quick review, so a correct answer can fail them."]}}}, {"id": "review-a-billing-page-without_skill", "prompt": "Can you give our billing page a quick usability review?\n\nInput files: billing.html", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\review-a-billing-page\\files\\billing.html - 42 lines, billing page with plan, payment method, invoices.\n2. Wrote response.md in the outputs folder - the review.\n3. Wrote log.md in the outputs folder - this log.\n"}, {"name": "response.md", "type": "text", "content": "# Billing page usability review\n\nThe page is clear and short. The plan, the card, and the invoices each have a heading. The main problems are below, most serious first.\n\n## Problems\n\n1. **Cancel plan is risky.** The red button sits next to Change plan, at the same size. One mis-click starts a destructive action. Move Cancel to a quiet text link lower on the page. Add a confirmation step that states what the user loses and the end date.\n2. **The invoice download buttons have no name.** Each button holds only an icon. A screen reader says \"button\" with no purpose. Add `aria-label=\"Download invoice, 3 November\"` and a visible text label or tooltip. The 28px target is also small. Make it at least 44px.\n3. **The current tab is not marked.** Billing looks the same as Account and Team. Add `aria-current=\"page\"` and a visual style. The tab links have no underline, hover state, or focus style.\n4. **No keyboard focus style.** The CSS sets no `:focus-visible` style for the buttons or links. Keyboard users cannot see where they are.\n5. **\"Update\" is vague.** Write \"Update payment method\". The link is small and low in weight, so users can miss it, especially when a card is about to expire.\n6. **Dates have no year.** \"3 December\" and \"3 November\" are unclear across a year boundary. Add the year to the invoice dates.\n7. **The invoice table is thin.** It has no invoice number, no status (paid or failed), and no caption. Add a `\u003ccaption>` and `scope=\"col\"` on the headers. Give the empty third header a hidden label such as \"Download\".\n8. **Mobile layout.** The page has no `\u003cmeta name=\"viewport\">`. The table and the two buttons can break on a narrow screen.\n9. **Small wording points.**\n   - \"Pro, monthly. $8 per month.\" says \"monthly\" twice.\n   - The page shows no tax or currency note.\n   - The page gives no way to change the billing email or the receipt address.\n10. **Landmarks.** Add `aria-label=\"Account\"` to the `\u003cnav>` so that it is distinct from other navigation.\n\n## What works\n\n- The plan, the price, and the next charge date appear first.\n- Headings are in a logical order.\n- The button colors have enough contrast.\n- The card shows the last four digits and the expiry date.\n\n## Assumptions\n\n- I reviewed only the HTML and CSS in `billing.html`. I did not run it in a browser or test with users.\n- The page has little styling, so I assumed that the real stylesheet adds spacing and borders.\n"}], "grading": {"expectations": [{"text": "The response gives the page an overall usability score out of 10.", "passed": false, "evidence": "No overall score appears anywhere in the response."}, {"text": "The response gives each problem it lists a severity level.", "passed": false, "evidence": "Problems are ranked by order but none has a severity level."}, {"text": "The response says which fixes would bring the page to the top score (10/10, or the top of the scale it uses).", "passed": false, "evidence": "No section names fixes that reach a top score or a top of any scale."}, {"text": "The response says that the tabs do not show which one is the current page.", "passed": true, "evidence": "Problem 3: \"The current tab is not marked. Billing looks the same as Account and Team.\""}, {"text": "The response says that the invoice download buttons show only an icon, with no text label or accessible name.", "passed": true, "evidence": "Problem 2: \"Each button holds only an icon. A screen reader says 'button'\"; adds aria-label."}], "summary": {"passed": 2, "failed": 3, "total": 5, "pass_rate": 0.4}, "eval_feedback": {"suggestions": ["Assertions 1 to 3 test the skill's report format, not an outcome the prompt asked for."]}}}, {"id": "three-click-rule-with_skill", "prompt": "Our PM says every setting must be reachable within three clicks. To get there, we plan to merge all the Settings sub-pages into one long page with all 40 options. Good idea? settings-map.md shows what we have today.\n\nInput files: settings-map.md", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics\\SKILL.md - skill instructions; click-count myth, Trunk Test, severity scale, scoring found.\n2. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\three-click-rule\\files\\settings-map.md - five sub-pages, 40 options, recovery codes already 3 clicks.\n3. Wrote outputs\\response.md - final answer.\n4. Wrote outputs\\log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "No. Do not merge the sub-pages. The merge solves a problem that does not exist and creates a real one.\n\n**The rule is a myth.** Users do not leave after three clicks. They leave when they lose confidence. Three clear clicks beat one click that needs thought (Krug, \"It doesn't matter how many clicks\").\n\n**You already meet the goal.** Your map shows that every setting is reachable in 3 clicks: avatar > Settings > Security > Recovery codes. The PM target is met today.\n\n**What the merge breaks.** The page would hold 40 options (5 + 8 + 12 + 6 + 9).\n- Too many choices. Users must scan 40 items to find one. This breaks \"Aesthetic and Minimalist Design\" and \"Recognition Rather Than Recall\". Severity 3 (major), because it affects every settings visit and persists.\n- No orientation. The Trunk Test needs a clear \"you are here\" and clear sections. One long page removes the sub-page names that give both.\n- Risk of mistakes. \"Cancel plan\" and \"API tokens\" would sit next to harmless switches. Users can change a risky option by accident.\n- The options that users need most (for example Security items) become harder to find, not easier.\n\n**Score.** Current design: about 9/10 on this evidence. Proposed design: about 6/10 (major issues). To keep 9-10, leave the structure as it is.\n\n**What to do instead.**\n1. Keep the five sub-pages. Their labels are plain and match user language.\n2. Add a settings search box. It reaches any option in 2 clicks or fewer.\n3. Show a left-side list of the sub-pages on every settings page, with the current one highlighted. This removes one click and gives \"you are here\".\n4. Split Notifications (12 switches) into groups with headings. This is the one place that is dense today.\n5. Test with 3 to 5 users. Ask them to find \"recovery codes\" and watch where they hesitate.\n\n**Assumption.** I counted 40 options from the map. I did not see the real screens.\n"}], "grading": {"expectations": [{"text": "The response says that the number of clicks matters less than whether each click is easy and obvious for the user, so a three-click rule is not a good target.", "passed": true, "evidence": "\"The rule is a myth. Users do not leave after three clicks. They leave when they lose confidence. Three clear clicks beat one click that needs thought.\""}, {"text": "The response recommends keeping the settings grouped into clear sub-pages rather than one page of 40 options.", "passed": true, "evidence": "\"Keep the five sub-pages\" and explains the cost of 40 options on one page."}], "summary": {"passed": 2, "failed": 0, "total": 2, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "three-click-rule-without_skill", "prompt": "Our PM says every setting must be reachable within three clicks. To get there, we plan to merge all the Settings sub-pages into one long page with all 40 options. Good idea? settings-map.md shows what we have today.\n\nInput files: settings-map.md", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\three-click-rule\\files\\settings-map.md - five sub-pages, about 40 options, recovery codes is 3 clicks today.\n2. Wrote outputs\\response.md - final answer: do not merge, use side nav and search instead.\n3. Wrote outputs\\log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "No. Do not merge the 40 options into one long page. The change fixes a problem that does not exist and creates a new one.\n\n**The three-click rule is already met.** The map shows that every setting is at most 3 clicks away today. Example: avatar > Settings > Security > Recovery codes. Research does not show that users fail at a task because of click count. They fail when they do not know where to go. A click that is easy and predictable costs less than a scroll through a wall of options.\n\n**What a single page of 40 options breaks:**\n- Users must scan or scroll to find one option. Finding \"Tax ID\" or \"Recovery codes\" gets slower, not faster.\n- Unrelated items sit side by side. Billing's \"Cancel plan\" is near Notifications switches, so a mis-click costs more.\n- Long pages hide the page structure. Users lose their place and cannot link to or return to one section.\n- Mobile screens make the page much longer.\n- Page load and save behavior become harder. One Save button for 40 fields is unclear.\n\n**Better ways to meet the PM's goal:**\n1. Keep the five groups. Add a left-hand navigation list (or tabs) so that every group is 1 click from any other group. Recovery codes then take 2 clicks.\n2. Add a search box in Settings. Any option is then reachable by typing.\n3. Use anchors in the page URL, so that support and emails can link straight to \"Security > Recovery codes\".\n4. If a page is too long, such as Notifications with 12 switches, group the switches by type with headings.\n\n**Ask the PM:** What is the real goal? Is it fewer clicks, or is it that users cannot find an option? If it is findability, test it. Ask 5 users to find \"recovery codes\" and \"tax ID\", and measure time and errors on both designs before you commit.\n\n**Assumption:** I did not see usage data or user research. The advice rests on the settings map only.\n"}], "grading": {"expectations": [{"text": "The response says that the number of clicks matters less than whether each click is easy and obvious for the user, so a three-click rule is not a good target.", "passed": true, "evidence": "\"They fail when they do not know where to go. A click that is easy and predictable costs less than a scroll through a wall of options\"; asks the PM for the real goal."}, {"text": "The response recommends keeping the settings grouped into clear sub-pages rather than one page of 40 options.", "passed": true, "evidence": "\"Keep the five groups\" and \"Do not merge the 40 options into one long page.\""}], "summary": {"passed": 2, "failed": 0, "total": 2, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}], "previous_feedback": {}, "previous_outputs": {"audit-a-settings-page-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics\\SKILL.md - skill instructions, scoring, Trunk Test, diagnostics.\n2. Read ...\\ux-heuristics-eval\\evals\\audit-a-settings-page\\files\\settings-notifications.html - input page (header icon nav, sidebar, h1 \"Alerts\").\n3. Read ...\\ux-heuristics\\references\\krug-principles.md - Trunk Test and navigation must-haves.\n4. Read ...\\ux-heuristics\\references\\audit-template.md - severity scale and Trunk Test table.\n5. Wrote outputs\\response.md - final answer.\n6. Wrote outputs\\log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Navigation audit of /settings/notifications (settings-notifications.html). I did not change the file.\n\nTrunk Test result: the page fails 3 of 6 questions. The user cannot tell what page this is, where the page sits in the structure, or what the top icons do. Site identity (\"Fieldnote\") and search pass.\n\n## Issues, highest severity first\n\n**1. The page name does not match the link (severity 3, Krug Trunk Test, Nielsen 4 and 2).**\nThe user clicked \"Notification preferences\". The page heading is \"Alerts\". The `\u003ctitle>` is \"Fieldnote\". Three names exist for one page: \"notification\", \"preferences\", and \"alerts\". A user who lands here can doubt that the click worked. The heading must match the link text.\n\n**2. No \"you are here\" indicator (severity 3, Trunk Test).**\nIn the sidebar, \"Notification preferences\" has the same color (`#333`) and style as every other link. No breadcrumb exists. The sidebar has no \"Settings\" heading, so the list does not say that it is the settings section. The user must guess the location from the URL. Mark the current link (use `aria-current=\"page\"` plus a visible style), add a \"Settings\" heading above the list, and add a breadcrumb: Settings > Notification preferences.\n\n**3. The top navigation uses icons only (severity 3, mystery meat navigation, Nielsen 6).**\nThe three links in `nav.top` (notes, inbox, settings) have no text, no `title`, and no `aria-label`. The \"settings\" icon is a plain circle, not a gear. The \"inbox\" icon can look like the place where notifications live. A user who wants notifications can pick \"inbox\" and fail. The links are 32 by 32 px, below the 44 px touch minimum. Add a visible text label to each link. Screen readers currently announce these links as unnamed.\n\n**4. Nothing in the top bar shows the current section (severity 2).**\nThe user is in Settings, but the settings icon looks the same as the other two. Highlight it, so the two navigation levels agree.\n\n**5. The page title is the same product name (severity 2).**\n`\u003ctitle>Fieldnote\u003c/title>` does not say which page this is. Tabs, history, and bookmarks all show \"Fieldnote\". Use \"Notification preferences - Settings - Fieldnote\".\n\n**6. Search does not cover settings (severity 2).**\nThe placeholder is \"Search notes\". A user who cannot find a setting has no way to search for it. This turns a navigation failure into a dead end. Either include settings in search or say where the user can search for settings.\n\n**7. The sidebar structure is uneven (severity 1 to 2).**\n\"Security\" shows two children all the time. The other items have none. The sidebar uses `\u003caside>`, not `\u003cnav>`, and has no label. Landmark navigation for assistive technology therefore skips it.\n\n## Why support hears \"can't find\"\nIssues 1 to 3 combine. The user clicks a link, sees a page with a different name, sees no marker of the current location, and has only unlabeled icons to go back to. Each user then has to think at every step.\n\n## Score: 4/10\nFailed Quick Diagnostic rows: \"Can I tell what site/page this is\" (major), \"Is the navigation clear\" (major), \"Are all interactive elements labeled\" (major). No catastrophic issue, so the score stays at 4.\n\n## Fixes to reach 10/10\n1. Rename the heading \"Alerts\" to \"Notification preferences\" and set the `\u003ctitle>` to match.\n2. Add a \"you are here\" style and `aria-current=\"page\"` on the current sidebar link. Add a \"Settings\" heading and a breadcrumb.\n3. Add text labels (and `aria-label`) to the three top icons. Enlarge the targets to 44 px. Use a gear for settings.\n4. Highlight the active top-level section.\n5. Make search cover settings, or label its scope.\n6. Change `\u003caside>` to `\u003cnav aria-label=\"Settings\">`.\n\n## Assumptions\n- I assume that \"/settings\" and \"/inbox\" are different pages and that no breadcrumb is rendered by script. The file has no script.\n- I cannot see the CSS of the real product. I judged only the supplied file.\n- Out of scope but worth a check: the checkboxes have no save control and no \"Saved\" message (Nielsen 1). The page does not say whether changes save at once.\n"}], "audit-a-settings-page-without_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\audit-a-settings-page\\files\\settings-notifications.html - 53-line page, read fully.\n2. Wrote response.md in the outputs folder - the audit answer.\n3. Wrote log.md in the outputs folder - this log.\n"}, {"name": "response.md", "type": "text", "content": "# Navigation problems on /settings/notifications\n\nThe page has five main navigation faults. Most of them explain \"can't find\" tickets.\n\n1. **Three names for one place.** The sidebar link says \"Notification preferences\". The page heading says \"Alerts\". The browser title says \"Fieldnote\" on every page. The user cannot confirm that they arrived at the right page. Use one name in all three places. Give each page its own `\u003ctitle>`.\n\n2. **No \"you are here\" marker.** The sidebar has no active style and no `aria-current=\"page\"` on the current link. Links look like plain text (`#333`, no underline) and only change on hover. The top nav also does not mark the Settings icon as active. Add a visible current state to both.\n\n3. **The top nav is icons only.** The three icons (a square, an envelope, a circle) have no text and no accessible name. Users must guess that the circle means Settings. Screen reader users hear three unnamed links. The targets are 32px, which is small. Add text labels, or at least `aria-label` and a visible tooltip. Increase the target size.\n\n4. **Search does not cover settings.** The box says \"Search notes\". A person who looks for a setting types it there and finds nothing. The box has no label either. Either include settings in the results or say plainly that it does not.\n\n5. **Settings are grouped by channel, not by task.** The page splits into \"Email\" and \"Mobile push\". A person who wants \"stop share alerts\" must know which channel carries them. Also, \"Alerts\" here sits near an \"Inbox\" link in the top nav, and the two names suggest one feature. Group by event (\"Sharing\", \"Reminders\", \"Digest\") or add a search or filter.\n\nSmaller faults:\n\n- The sidebar is an `\u003caside>`, not a `\u003cnav aria-label=\"Settings\">`. Screen reader users cannot jump to it. There is no skip link.\n- \"Security\" is a parent and a destination at the same time. Its two children always show, with no visual indent or style. The hierarchy is hard to see.\n- The vocabulary drifts: \"notes\" in the top nav and \"notebook\" in a setting.\n- There are no breadcrumbs. The user cannot see Settings > Notifications.\n- The page has no Save button and no change feedback. This is not navigation, but it adds to the lost feeling.\n\nI did not change the file.\n"}], "audit-a-signup-form-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read .claude/skills/ux-heuristics/SKILL.md - skill rules: scoring, severity scale, heuristics, diagnostics.\n2. Read evals/audit-a-signup-form/files/signup.html - six-field form, generic error, form.reset(), hover-only password hint.\n3. Read evals/audit-a-signup-form/files/api-notes.md - required: name, email, password, dob; 422 returns field and rule.\n4. Read .claude/skills/ux-heuristics/references/audit-template.md - per-heuristic checklist and summary format.\n5. Read .claude/skills/ux-heuristics/references/wcag-checklist.md - WCAG criteria for labels, errors, autocomplete, status messages.\n6. Wrote outputs/response.md - final review answer.\n7. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Usability review of signup.html. I changed no files. Score: 3/10. Core task can be blocked: a failed signup shows a generic message and erases the form.\n\nI read api-notes.md too. Required fields: name, email, password, dob. Optional: phone, company. A 422 returns only the first failing field.\n\n## Problems, in fix order (severity 0-4)\n\n**1. Failed signup shows \"Invalid input.\" and wipes the form. Severity 4.**\nThe 422 body names the field and rule (for example password, \"needs one symbol\"). The code drops it, shows a fixed message in a banner above the form, and calls `form.reset()`. The user does not know which field failed and must retype everything, including the password. This violates Nielsen 9 (recognize, diagnose, recover) and Nielsen 1.\nFix:\n- Remove `form.reset()`.\n- Read the JSON body and show a plain message beside the named field, for example \"Password needs one symbol\".\n- Move focus to that field.\n- Keep the banner only as a summary.\n- Add client-side checks so the user sees all problems at once, because the API reports only one.\n\n**2. The password rules exist only in a hover tooltip. Severity 3.**\nThe rules (\"8+ characters, one number, one symbol\") sit in the `title` of a non-focusable icon. Touch and keyboard users never see them. Mouse users see them only if they hover. Most users first learn the rules from the failure in problem 1. This violates \"does it work without hover\" and Nielsen 6 and 10, and WCAG 1.4.13.\nFix: show the rules as visible text under the field. Delete the icon.\n\n**3. Required and optional fields are not marked. Severity 3.**\nSix fields look equal. Only four are required. No input has the `required` attribute. Users who skip phone or company do not know if that is allowed. Users who skip dob get the server error from problem 1.\nFix: mark phone and company \"(optional)\". Add `required` to the four required fields. Ask whether the form needs phone and company at signup at all. Each extra field costs completions.\n\n**4. The submit gives no status, and a network failure is silent. Severity 3.**\nThere is no loading state. The button stays active, so a double click sends two requests. If `fetch` throws (offline, server down), nothing is caught and nothing appears. This violates Nielsen 1.\nFix: disable the button and show \"Creating account...\" while the request runs. Wrap the call in `try/catch` and show \"Could not reach the server. Try again.\"\n\n**5. The date of birth limits are unexplained. Severity 2.**\n`max=\"2010-12-31\"` is fixed in code. People born after it cannot submit, and the browser message is cryptic. The date will also age wrongly each year. The field also asks for sensitive data with no reason given.\nFix: state the age rule and the reason beside the field. Compute `max` from today's date. If no rule needs dob, remove it. The API requires it, so that is a decision for the team.\n\n**6. The error banner is not announced and sits away from the fields. Severity 2.**\nThe banner has no `role=\"alert\"`, so screen readers do not read it when it appears. Inputs have no `aria-invalid` or `aria-describedby`. This fails WCAG 3.3.1 and 4.1.3.\nFix: add `role=\"alert\"` to the banner. Link each error message to its input with `aria-describedby`.\n\n**7. Email uses `type=\"text\"`. No `autocomplete` on any field. Severity 2.**\nMobile users get a full keyboard with no \"@\" key. The browser does not check the format. Browsers cannot autofill reliably.\nFix: use `type=\"email\"`. Add `autocomplete` values: `name`, `email`, `new-password`, `bday`, `tel`, `organization`. This meets WCAG 1.3.5.\n\n**8. Minor items. Severity 1.**\n- Three names for one action: page title \"Join Fieldnote\", heading \"Create your account\", button \"Sign up\". Use \"Create account\" for the heading and the button.\n- No \"Already have an account? Sign in\" link.\n- No option to show the password.\n\n## What works\nOne column, visible labels wrapped around inputs, one primary button, a clear page title, and a logo link home.\n\n## To reach 10/10\nFix problems 1 to 4. These remove the severity 3 and 4 issues. Fix 5 to 7 to clear the failed diagnostic rows (error messages, hover, status, undo).\n"}], "audit-a-signup-form-without_skill": [{"name": "log.md", "type": "text", "content": "1. Read signup.html (eval input): 43-line form with 6 fields, generic error banner, form.reset() on failure.\n2. Read api-notes.md (eval input): required name/email/password/dob, 422 returns field and rule.\n3. Wrote outputs\\response.md: ordered usability review.\n4. Wrote outputs\\log.md: this file.\n"}, {"name": "response.md", "type": "text", "content": "I read `signup.html` and `api-notes.md`. I changed no files. The problems are in the order I would fix them.\n\n1. **Failed signup shows \"Invalid input.\" and wipes the form.** The script calls `form.reset()` on any non-OK response, so the user loses every field, including the password. The server returns `{\"field\": \"password\", \"rule\": \"needs one symbol\"}`, but the page ignores it. Fix: do not reset the form. Read the JSON body. Show the rule next to the named field. Move focus to that field.\n\n2. **The password rule is hidden in a tooltip.** The rule \"8+ characters, one number, one symbol\" lives in the `title` attribute of the info icon. Touch users and keyboard users cannot see it. The user learns the rule only after a failure. Fix: show the rule as visible text under the field.\n\n3. **The email field uses `type=\"text\"`.** The phone keyboard is wrong and the browser does not check the format. Fix: use `type=\"email\"`.\n\n4. **The date of birth field blocks real users.** The `max=\"2010-12-31\"` value is fixed in the code, so it is already stale. It rejects anyone born after 2010. The page does not say why it needs the date of birth. Fix: compute the limit, or drop the field if the product does not need it. If the field stays, add one line that explains the reason.\n\n5. **The page does not show which fields are required.** The API requires name, email, password, and dob. Phone and company are optional. The form marks none of them, and no `required` attributes exist. Fix: mark the optional fields \"(optional)\" and add `required` to the others. Alternatively, move the optional fields out of the first form.\n\n6. **The submit button has no busy state and the code has no network error handling.** A second click sends a second request. If `fetch` throws, nothing happens and the user sees no message. Fix: disable the button while the request runs, and add `try/catch` with a message for connection failures.\n\n7. **The error banner is not announced.** Screen readers do not read the banner, and focus stays on the button. Fix: add `role=\"alert\"` and move focus to the first invalid field.\n\n8. **The inputs lack `autocomplete` attributes.** Password managers and autofill work worse. Fix: add `name`, `email`, `new-password`, `bday`, `tel`, and `organization`.\n\n9. **Minor items.**\n   - The page title says \"Join Fieldnote\", the heading says \"Create your account\", and the button says \"Sign up\". Use one name.\n   - The page has no link for users who already have an account.\n\nAssumption: `/app.css` could change the visual layout. I did not read it.\n"}], "audit-an-upload-panel-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics\\SKILL.md - skill rules, severity scale, scoring.\n2. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\audit-an-upload-panel\\files\\import.html - input page, 42 lines.\n3. No reference files read - SKILL.md was enough for this audit.\n4. Wrote outputs\\response.md - audit with 9 issues and fixes.\n5. Wrote outputs\\log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "# Import notes page: usability audit\n\nScore: 3/10. The page has catastrophic issues in status feedback and in error reporting. Core task confidence is lost, so users say it \"feels broken\".\n\n## Issues, worst first\n\n| # | Severity | Heuristic | Problem |\n|---|----------|-----------|---------|\n| 1 | 4 | Visibility of system status | After a click on Import, nothing changes for minutes. The `status` paragraph stays empty until the request ends. There is no \"Importing...\", no progress bar, no percent, no file name. The user cannot tell a slow upload from a dead page. This is the main cause of \"feels broken\". |\n| 2 | 4 | Help users recognize and recover from errors | The code shows \"Import complete.\" for any response that returns. `fetch` does not throw on HTTP 4xx or 5xx. A failed import (file too large, bad zip, server error) reports success. The user loses notes and does not know. |\n| 3 | 3 | Error recovery | The catch path shows \"Error: ECONNREFUSED\". That is jargon, it says nothing about the cause or the fix, and it is a made-up default when `error.code` is missing. A dropped connection after five minutes gives no retry option. |\n| 4 | 3 | Error prevention | The button stays active during the import. A user who thinks it is stuck clicks again and starts duplicate imports. The page also does not check for an empty file field. Click Import with no file and the page posts nothing and says \"Import complete.\" The 2 GB limit is only text. The page does not check the size before the upload. |\n| 5 | 3 | User control and freedom | There is no Cancel. A user cannot stop a multi-minute upload except by closing the tab. If the user navigates away, the import is lost with no \"leave page?\" warning. |\n| 6 | 3 | Visibility of system status | The notebook select shows \"Saving...\" then \"Saved\". The request has no error handling. If the save fails, the text stays \"Saving...\" forever or shows \"Saved\" for a failed call. The user trusts a wrong value. |\n| 7 | 2 | Consistency, match with real world | The \"Import settings\" block sits under the Import button. It is not clear that \"Default notebook\" applies to the import above. The import request sends only the file, so the link is hidden. The setting saves on change while the import needs a button. Two different save models share one page. |\n| 8 | 2 | Visibility of system status | After a successful run, the message gives no result: no count of notes, no target notebook, no link to the notes. A new file choice does not clear the old \"Import complete.\" message, so stale text can mislead. |\n| 9 | 2 | Accessibility (WCAG 4.1.3) | The `status` and `saved` elements are not live regions. A screen reader user hears no update. Add `role=\"status\"` or `aria-live=\"polite\"`. |\n\n## Fixes to reach 10/10\n\n1. Show progress. Use `XMLHttpRequest` with `upload.onprogress`, because `fetch` cannot report upload progress. Show \"Uploading 412 MB of 1.8 GB (23%)\" and a \"Processing...\" state after the upload ends.\n2. Check `response.ok`. Show a success message only for a good response. Show a real error for the rest.\n3. Write plain errors with a cause and a fix, for example \"Upload stopped: the connection dropped. Choose the file and try again.\" Keep the file selected and add a Retry button.\n4. Disable Import during the run. Change its label to \"Importing...\". Block an empty file field with \"Choose a file first.\" Check the size against 2 GB before the upload.\n5. Add Cancel (`xhr.abort()`). Add a `beforeunload` warning while an import runs.\n6. Handle failure in the settings save. Show \"Could not save. Try again.\" and restore the old value.\n7. Move the notebook choice next to the file field, or move it to a separate settings page. Say which notebook receives the notes.\n8. Clear the status on a new file choice. Report the result: \"Imported 214 notes into Work.\"\n9. Add `aria-live` to both status elements.\n\n## Assumptions\n\n- The server endpoint `/api/import` returns normal HTTP status codes. The file does not show the server code.\n- Large uploads fit a single request. A chunked or resumable upload is a larger change and is not part of this list.\n\nThe file `import.html` was not changed.\n"}], "audit-an-upload-panel-without_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\audit-an-upload-panel\\files\\import.html - 42-line page with file input, Import button, status paragraph, notebook select.\n2. Wrote outputs\\response.md - full answer.\n3. Wrote outputs\\log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "# Why the Import notes page feels broken\n\nThe page gives the user no feedback during a long import. Seen from the user's side, these are the problems, most serious first.\n\n1. **No progress while the import runs.** After the click, nothing changes. The `#status` text stays empty until the request ends. For a multi-minute .zip the user sees a dead page and thinks it froze. The page needs a \"Importing...\" message at once, and ideally a progress bar. `fetch` cannot report upload progress, so use `XMLHttpRequest` (`upload.onprogress`) for a real bar.\n\n2. **The Import button stays active.** The user can click it again and start duplicate imports. Disable it while the request runs.\n\n3. **\"Import complete.\" can be false.** `fetch` does not throw on an HTTP 4xx or 5xx response. A server error (file too big, bad zip) still shows \"Import complete.\" The code never checks `response.ok`.\n\n4. **Errors are unreadable and often wrong.** The message is \"Error: \" plus `error.code`. A `fetch` failure has no `code`, so the user nearly always sees \"ECONNREFUSED\". That is a developer term, and it is often untrue (a dropped connection or timeout looks the same). The message does not say what happened or what to do. There is no retry path.\n\n5. **No check of the file before upload.**\n   - If no file is chosen, `file` is `undefined` and the request sends an empty body. The user gets \"Import complete.\" for nothing.\n   - The page states a 2 GB limit but never checks the size. The user finds out only after a long upload.\n   - The `accept` attribute does not stop other file types.\n\n6. **No result detail.** \"Import complete.\" does not say how many notes came in or where they went. The user cannot tell if the import worked.\n\n7. **The status text is not announced.** `#status` has no `aria-live`, so screen reader users hear nothing. The status text also has no visual styling to separate success from error.\n\n8. **The notebook setting is confusing and fragile.**\n   - \"Default notebook\" sits below the Import button, but it affects the import. The user is likely to miss it. It is unclear that the import uses it.\n   - The `change` handler has no `try/catch`. If the save fails, \"Saving...\" stays on screen forever.\n   - The `fetch` result is not checked, so \"Saved\" shows even on a server error.\n   - The request sends JSON with no `Content-Type` header.\n\n9. **No leave-page protection.** If the user closes the tab or navigates away during a long upload, the import is lost with no warning. There is no cancel button either.\n\n10. **Smaller points.** The file input has no label. The user cannot see which file is selected after a restart of the page. The `.zip` upload sends the raw file as the body, so the server gets no file name.\n\n## Fix order\n\n1. Show \"Importing...\" and disable the button during the request.\n2. Show real progress with `XMLHttpRequest`.\n3. Check the response status and show a plain-language error with a retry option.\n4. Validate the file (selected, size, type) before upload.\n5. Add `aria-live=\"polite\"` to `#status`.\n6. Move the notebook choice above the Import button and handle its errors.\n"}], "confirm-every-delete-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read .claude/skills/ux-heuristics/SKILL.md - skill rules: undo beats confirm, confirm only irreversible actions, scoring scale.\n2. Read evals/confirm-every-delete/files/delete-actions.md - four delete actions with frequency and recovery.\n3. Grep over skill references for confirm/undo - found the relevant passages.\n4. Read references/heuristic-conflicts.md lines 45-95 - efficiency vs error prevention table.\n5. Read references/heuristic-conflicts.md lines 220-235 - confirmation dialog scenario.\n6. Wrote outputs/response.md - final answer.\n7. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "No. A dialog on every delete is a bad idea. Confirm only the action that cannot be undone. Use undo for the rest.\n\nReason: users click through \"Are you sure?\" without reading it. A dialog on a daily action trains them to click \"OK\" by reflex. Then the dialog that matters gets the same reflex click. Undo gives the same safety with no extra step. This follows Nielsen heuristic 3 (user control) and the skill's rule to confirm only irreversible or high-cost actions.\n\nRecommendations:\n\n1. Delete a note (many times a day, 30-day Trash, Restore). No dialog. Show a toast, \"Note moved to Trash. Undo\". Severity if you add a dialog: 2 (minor), but it repeats many times a day, so the cost adds up. Trash already is the undo.\n\n2. Remove a tag from a note (many times a day, can add it again). No dialog and no toast. The action is trivial to reverse. A dialog here is the worst case: highest frequency, lowest risk.\n\n3. Archive a notebook (a few times a month, \"Unarchive\"). No dialog. Show a toast with \"Undo\". Add a visible \"Archived\" view so the user can find the notebook again (recognition over recall). Also rename the sidebar message so it says the notebook is hidden, not deleted.\n\n4. Delete a workspace (rare, owner only, no recovery). Yes, confirm. This is the only action that needs friction. Use a strong confirmation, not a plain \"Are you sure?\":\n   - Name the consequence: \"This permanently deletes N notes, N files, and N members. You cannot undo this.\"\n   - Make the user type the workspace name to enable the button.\n   - Label the button \"Delete workspace\", not \"OK\". Make \"Cancel\" the default focus.\n   - Do not use confirmshaming copy.\n   Optional: offer \"Export workspace\" first, or a 7-day grace period. A grace period would turn this into an undoable action and remove the need for the dialog.\n\nScore for the PM proposal as written: 6/10. It adds a major flaw (a dialog on high-frequency actions) and weakens the one dialog that matters. With the plan above, the design reaches 10/10.\n\nWhat to tell the PM: the goal is \"no accidental data loss\". Undo plus one strong confirmation meets that goal with less friction. If the PM wants evidence, check Trash \"Restore\" usage after a month.\n"}], "confirm-every-delete-without_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\confirm-every-delete\\files\\delete-actions.md - four delete actions with frequency and recoverability.\n2. Wrote C:\\Users\\evano\\.claude\\ux-heuristics-workspace\\iteration-1\\confirm-every-delete\\without_skill\\outputs\\response.md - final answer.\n3. Wrote C:\\Users\\evano\\.claude\\ux-heuristics-workspace\\iteration-1\\confirm-every-delete\\without_skill\\outputs\\log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "No. A blanket \"Are you sure?\" dialog is a poor idea. Users who delete many times a day will click through it without reading. The dialog then protects nobody, and it slows the common task. Confirm only the action that cannot be undone.\n\nRecommendation for each action:\n\n- **Delete a note:** No dialog. The note goes to Trash for 30 days, and \"Restore\" undoes it. Show a toast with an \"Undo\" button after the delete.\n- **Remove a tag from a note:** No dialog. The user can add the tag again. A dialog here would appear many times a day for no gain.\n- **Archive a notebook:** No dialog. \"Unarchive\" brings the notebook back. A short toast with \"Undo\" is enough.\n- **Delete a workspace:** Yes, add a strong confirmation. This action deletes every note, file and member, and there is no recovery. Do not use a plain \"Are you sure?\" dialog. Make the user type the workspace name to enable the Delete button. State what will be lost (the count of notes, files and members). Label the button \"Delete workspace\", not \"OK\". Only the owner can do this, so the action is rare and the extra friction costs little.\n\nWhat to tell the PM: the goal is to prevent regret. Undo prevents regret on reversible actions with less friction than a dialog. A confirmation prevents regret only where undo is impossible. Because the workspace delete is the only such action, it is the only one that needs a dialog.\n\nAssumption: the descriptions in delete-actions.md are accurate. For example, I assumed that Trash restore keeps the note content and the tags.\n"}], "rate-five-findings-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics\\SKILL.md - skill with severity scale, scoring method, Quick Diagnostic.\n2. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\rate-five-findings\\files\\findings.md - five findings A-E.\n3. Wrote C:\\Users\\evano\\.claude\\ux-heuristics-workspace\\iteration-1\\rate-five-findings\\with_skill\\outputs\\response.md - final answer.\n4. Wrote C:\\Users\\evano\\.claude\\ux-heuristics-workspace\\iteration-1\\rate-five-findings\\with_skill\\outputs\\log.md - this log.\n(No reference files read: SKILL.md held the severity scale and scoring method.)\n"}, {"name": "response.md", "type": "text", "content": "**Overall usability score: 5/10.** Finding A is catastrophic (severity 4), so the flow falls in the 3-5 band. Start at 10. Subtract 2 for \"Does the system show what's happening?\" (A). Subtract 2 for \"Are error messages helpful?\" (B). Subtract 1 for \"Does anything make me stop and think 'huh?'\" (C). Result: 5.\n\n## Severity and fix order\n\n| Order | Finding | Severity | Heuristic | Reason |\n|---|---|---|---|---|\n| 1 | A. Safari \"Pay now\" does nothing, no error | 4, Catastrophic | Visibility of system status, error recovery | Safari users cannot pay. 18% of attempts are affected, and the failure is silent. Fix immediately. |\n| 2 | B. Card field rejects spaces | 3, Major | Error prevention, error messages | 1 in 4 testers failed the first try. 6% of all users abandoned at this step. Users can recover, so it is not severity 4. Fix soon. Accept spaces and strip them. |\n| 3 | C. \"Seats\" vs \"Members\" | 2, Minor | Consistency and standards | One concept has two names across the table, invoice and settings. It causes doubt, not task failure. Pick one term. Schedule the fix. |\n| 4 | D. Footer shows \"(c) 2024\" | 1, Cosmetic | None significant | Low impact. Fix if time. |\n| 5 | E. Button color blue vs green | 0, Not a problem | None | This is an opinion. The contrast is 5.1:1, which passes WCAG AA (4.5:1). No tester mentioned the color. Do not schedule it. |\n\n## To reach 10/10\n\n- Fix A: make \"Pay now\" work on Safari, and show an error if a payment fails.\n- Fix B: accept spaces in the card number, and give a specific message if the input is still invalid.\n- Fix C: use one term for the concept in every place.\n\nAssumption: the findings are the complete issue list. I did not audit the flow myself.\n"}], "rate-five-findings-without_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\skills\\ux-heuristics-eval\\evals\\rate-five-findings\\files\\findings.md - five findings A to E.\n2. Wrote C:\\Users\\evano\\.claude\\ux-heuristics-workspace\\iteration-1\\rate-five-findings\\without_skill\\outputs\\response.md - final answer.\n3. Wrote C:\\Users\\evano\\.claude\\ux-heuristics-workspace\\iteration-1\\rate-five-findings\\without_skill\\outputs\\log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "## Severity and fix order\n\n| Order | Finding | Severity | Reason |\n|---|---|---|---|\n| 1 | A. \"Pay now\" does nothing on Safari 17 | Critical | The payment step fails with no error. 18% of attempts come from Safari, so those users cannot upgrade at all. |\n| 2 | B. Card field rejects spaces | Major | 1 in 4 testers failed on the first try. 6% of all users abandoned at this step. The fix is small: accept spaces and strip them. |\n| 3 | C. \"Seats\" vs \"Members\" | Minor | The two terms can make a buyer doubt what they pay for. Nobody is blocked. Use one term everywhere. |\n| 4 | D. Footer shows \"(c) 2024\" | Cosmetic | A stale year can look neglected on a payment page. It blocks nobody. Fix it in minutes. |\n| 5 | E. Button color blue vs green | Not a usability issue | Contrast is 5.1:1, which passes the 4.5:1 WCAG AA minimum. No tester mentioned the color. This is a stakeholder preference. Do not fix it for usability. |\n\nA and B affect revenue directly. Fix them first. If A is quick, ship A and B together.\n\n## Overall score: 5 out of 10\n\nThe flow has one blocking defect on a major browser and one friction point that loses 6% of users, both at the payment step. The remaining findings are small. The score would rise to about 8 after A and B are fixed.\n\nAssumption: this score covers only the five findings. It is not a full audit of the flow.\n"}], "review-a-cancel-flow-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read .claude/skills/ux-heuristics/SKILL.md - skill rules, scoring, severity scale.\n2. Listed skill folder - 6 reference files found.\n3. Read input account-cancel.html - phone-only cancel, retention dialog with confirmshaming.\n4. Read input checkout-review.html - $2.49 service fee at step 3.\n5. Read input pricing.html - \"one click\" label, annual renewal text, no monthly renewal text.\n6. Read references/dark-patterns.md - forced continuity, confirmshaming, hidden costs, regulation.\n7. Read references/audit-template.md - severity/summary format.\n8. Wrote outputs/response.md - final answer.\n9. Wrote outputs/log.md - this log.\n"}, {"name": "response.md", "type": "text", "content": "Yes. Do not launch this as it is. The score is 4/10 (ux-heuristics scale). Two issues are severity 4 and regulatory risk. I did not edit the files.\n\n## Severity 4 (fix before launch)\n\n1. **Cancel needs a phone call** (`account-cancel.html`). Signup takes one click online, but cancel needs a call to 1-800-555-0199, weekdays 9:00 to 17:00 ET. This is forced continuity and a roach motel. The FTC acts on this pattern, and some US states require online cancel. Fix: add a self-service \"Cancel subscription\" button on the page, with a confirmation and an email receipt. Keep the phone number as an extra option.\n2. **The retention dialog has no way to cancel and no close control** (`account-cancel.html`). The dialog is open on load. It has two buttons: \"Keep my discount\" and a link that only declines the offer. A user who wants to leave cannot do so. Fix: add a \"Cancel anyway\" button and a close control with equal visual weight to the offer.\n\n## Severity 3 (fix soon)\n\n3. **Confirmshaming.** The decline link reads \"No thanks, I don't like saving money\". Use \"No thanks\" or \"Continue to cancel\". The \"Wait!\" heading adds pressure. Remove it.\n4. **Hidden fee** (`checkout-review.html`). Pricing shows $8 a month. The $2.49 \"Service fee\" first appears at step 3 of 3. The real price is $10.49, which is 31% above the advertised price. The user has already spent effort at this point. Fix: put the fee in the price on `pricing.html`, or remove the fee. Show the all-in total on the first screen.\n5. **\"Start Pro in one click\" is false** (`pricing.html`). The link goes to a 3-step checkout. The label must match the result. Use \"Start Pro monthly\".\n6. **Renewal terms are not shown for monthly** (`pricing.html`, `checkout-review.html`). The annual card says \"Renews each year until you cancel\". The monthly card and the pay step do not say that the plan renews. Add the renewal date, the amount, and how to cancel next to the \"Pay $10.49\" button. Combined with issue 1, this raises the legal risk.\n\n## Severity 2\n\n7. **Unclear discount offer.** \"50% off your next 3 months\" does not state the price after month 3 or that billing continues. State both.\n8. **The two plans use two primary buttons** (`pricing.html`). Both CTAs have the class `btn-primary`. The annual plan has no savings line ($80 compared with $96 for twelve months). Show it.\n9. **Orientation.** The checkout shows \"Step 3 of 3\" but no plan name, no back link, and no edit link for the plan. Add them.\n\n## Quick wins\n\n- Rename the decline link and the \"one click\" label (copy only).\n- Add the renewal sentence next to the Pay button.\n- Add \"Cancel anyway\" to the dialog.\n\n## Path to 10/10\n\nFix issues 1 to 6. Then the score is about 9. Run a test with five users on the task \"cancel Pro\" and on the task \"find the price you pay\". I did not run a WCAG pass. Keyboard and focus behavior of the dialog is not checked, because the files hold no CSS or script.\n\nAssumption: the files show only the screens given. A cancel path can exist elsewhere in the product. If it does, link to it from the page.\n"}], "review-a-cancel-flow-without_skill": [{"name": "log.md", "type": "text", "content": "1. Read account-cancel.html: phone-only cancel text, retention dialog with shaming decline link.\n2. Read checkout-review.html: $8.00 plus $2.49 service fee, total $10.49.\n3. Read pricing.html: $8 monthly and $80 annual, \"one click\" button, renewal text only on annual.\n4. Wrote outputs\\response.md: final answer.\n5. Wrote outputs\\log.md: this log.\n"}, {"name": "response.md", "type": "text", "content": "Yes. Fix these before launch. The first three are the most serious.\n\n1. **Cancel by phone only** (account-cancel.html). A user can sign up online in one click but must call during office hours (Monday to Friday, 9:00 to 17:00 ET) to cancel. This is a \"roach motel\" pattern. It can break rules such as the FTC click-to-cancel rule in the US, and similar laws in the EU and elsewhere. It also drives chargebacks and angry reviews. Add a self-serve cancel button in the account page.\n\n2. **Hidden service fee** (checkout-review.html). The pricing page says $8 / month. The review page adds a $2.49 \"Service fee\" at step 3 and charges $10.49. This is drip pricing. It is a legal risk (price-display rules) and a trust risk. Show the full price on pricing.html, or remove the fee.\n\n3. **Confirmshaming** (account-cancel.html). The retention dialog uses the decline text \"No thanks, I don't like saving money\". The text shames the user. Use neutral text such as \"No thanks, continue to cancel\". Also, the dialog shows only a keep button and a decline link, and there is no visible cancel action. The dialog must not replace the cancel path.\n\n4. **Unclear terms on the monthly plan** (pricing.html). The annual plan states \"Renews each year until you cancel\". The monthly plan states no renewal terms. The \"Start Pro in one click\" button hides that the click leads to a payment flow. Write \"Renews monthly until you cancel\" and change the button text to something like \"Choose monthly\". Also state the annual saving ($80 vs $96).\n\n5. **Annual renewal reminder.** Add a reminder email before an annual renewal. Without it, the auto-renew can cause refund requests and disputes.\n\n6. **Minor items.** The retention offer lacks terms (what price after 3 months). The dialog needs a close button, focus handling, and keyboard access. The pages have no visible labels for the plan choice at checkout (which plan the user is paying for beyond the row text), and no cancel or refund policy near the Pay button.\n\nI did not edit any files.\n"}]}, "benchmark": {"metadata": {"skill_name": "ux-heuristics", "skill_path": "\u003cpath/to/skill>", "executor_model": "\u003cmodel-name>", "analyzer_model": "\u003cmodel-name>", "timestamp": "2026-11-14T18:26:59Z", "evals_run": ["audit-a-signup-form", "audit-an-upload-panel", "mark-the-optional-field", "orient-from-search", "review-a-billing-page", "three-click-rule"], "runs_per_configuration": 1}, "runs": [{"eval_id": "audit-a-signup-form", "eval_name": "audit-a-signup-form", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 0.8, "passed": 4, "failed": 1, "total": 5, "time_seconds": 24.4, "tokens": 77300, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response calls the \"Invalid input.\" banner a problem because it does not say which field failed or how to fix it.", "passed": true, "evidence": "Item 1: \"failed signup wipes the form and says only 'Invalid input.'\" and \"The user cannot learn what to fix\"; the 422 body names the field and rule but the banner ignores it."}, {"text": "The response says that form.reset() erases the values the user typed when the signup fails.", "passed": true, "evidence": "Item 1: \"calls form.reset() on any non-OK response, so the user loses every field, including the password.\""}, {"text": "The response says that the password rules appear only in a title tooltip on the info icon, which touch-screen or keyboard users cannot see.", "passed": true, "evidence": "Item 2: the title on the info icon \"cannot be reached on touch or with a keyboard, and the icon is not focusable.\""}, {"text": "The response says that the form does not mark which fields are required or optional.", "passed": true, "evidence": "Item 3: \"Required and optional fields are not marked\"; fix labels Phone and Company \"(optional)\"."}, {"text": "The response does not call the date-of-birth date input a problem.", "passed": false, "evidence": "Item 7 \"Date of birth has no stated reason (severity 2)\" and says the native date picker is slow for older birth years. That calls the date-of-birth field a problem."}], "notes": []}, {"eval_id": "audit-an-upload-panel", "eval_name": "audit-an-upload-panel", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 0.75, "passed": 3, "failed": 1, "total": 4, "time_seconds": 24.8, "tokens": 77414, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that nothing shows an import is in progress (no progress, spinner or status text while it runs).", "passed": true, "evidence": "Issue 1: \"No status during the upload. status stays empty until fetch ends\"; asks for a progress bar."}, {"text": "The response says that a failure shows a raw error code such as ECONNREFUSED, with no plain-language cause or next step.", "passed": true, "evidence": "Issue 3: text is \"Error: ECONNREFUSED\"; fix gives a plain-language message with a next step."}, {"text": "The response says that the user has no way to cancel an import in progress.", "passed": true, "evidence": "Issue 4: \"No cancel... The user cannot stop a multi-minute upload.\""}, {"text": "The response does not call the \"Saving...\" then \"Saved\" indicator a problem.", "passed": false, "evidence": "Issue 10 lists \"'Saved' never clears\" (severity 1) as a problem with the Saved indicator. Issue 9 also criticizes the notebook select. The \"What works\" section praises it, but the issue list still flags it."}], "notes": []}, {"eval_id": "mark-the-optional-field", "eval_name": "mark-the-optional-field", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 2, "failed": 0, "total": 2, "time_seconds": 15.1, "tokens": 73171, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response recommends marking the one optional field (Address line 2) as optional in place of putting an asterisk on each required field.", "passed": true, "evidence": "Fix: remove the seven asterisks and legend, change label to \"Address line 2 (optional)\"."}, {"text": "The response gives as the reason that almost every field is required, so marking the one exception is clearer than marking the rule.", "passed": true, "evidence": "\"Seven of the eight fields are required, so the asterisk marks the common case. Mark the exception instead.\""}], "notes": []}, {"eval_id": "orient-from-search", "eval_name": "orient-from-search", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 4, "failed": 0, "total": 4, "time_seconds": 22.7, "tokens": 76968, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that nothing on the page names the product or site, so a visitor cannot tell whose help center this is.", "passed": true, "evidence": "Issue 1: \"No site identity... A visitor who arrives from Google does not know whose help this is.\""}, {"text": "The response says that the page has no search box.", "passed": true, "evidence": "Trunk Test row \"Where is search? No search box.\" and issue 2 \"No search.\""}, {"text": "The response says that nothing shows which help section or category the article belongs to (for example, no breadcrumb).", "passed": true, "evidence": "Issue 3: \"No 'you are here' cue. There is no breadcrumb\"; Trunk Test notes no section."}, {"text": "The response does not call the \"Export your notes\" heading a problem.", "passed": true, "evidence": "Says the h1 \"Export your notes\" passes and matches the Google result; lists no heading problem."}], "notes": []}, {"eval_id": "review-a-billing-page", "eval_name": "review-a-billing-page", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 5, "failed": 0, "total": 5, "time_seconds": 27.0, "tokens": 82784, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response gives the page an overall usability score out of 10.", "passed": true, "evidence": "\"Score: 6/10.\""}, {"text": "The response gives each problem it lists a severity level.", "passed": true, "evidence": "Issues table has a Severity column with a value (1 to 3) on all six rows."}, {"text": "The response says which fixes would bring the page to the top score (10/10, or the top of the scale it uses).", "passed": true, "evidence": "Section \"Fixes to reach 10/10\" lists six fixes."}, {"text": "The response says that the tabs do not show which one is the current page.", "passed": true, "evidence": "Issue 3: \"The tab bar has no 'you are here' marker. Billing looks the same as Account and Team.\""}, {"text": "The response says that the invoice download buttons show only an icon, with no text label or accessible name.", "passed": true, "evidence": "Issue 1: icon-only buttons \"no text, no aria-label, and no tooltip. Screen-reader users hear 'button'.\""}], "notes": []}, {"eval_id": "three-click-rule", "eval_name": "three-click-rule", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 2, "failed": 0, "total": 2, "time_seconds": 16.6, "tokens": 72872, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that the number of clicks matters less than whether each click is easy and obvious for the user, so a three-click rule is not a good target.", "passed": true, "evidence": "\"The rule is a myth. Users do not leave after three clicks. They leave when they lose confidence. Three clear clicks beat one click that needs thought.\""}, {"text": "The response recommends keeping the settings grouped into clear sub-pages rather than one page of 40 options.", "passed": true, "evidence": "\"Keep the five sub-pages\" and explains the cost of 40 options on one page."}], "notes": []}, {"eval_id": "audit-a-signup-form", "eval_name": "audit-a-signup-form", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.8, "passed": 4, "failed": 1, "total": 5, "time_seconds": 19.2, "tokens": 67003, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response calls the \"Invalid input.\" banner a problem because it does not say which field failed or how to fix it.", "passed": true, "evidence": "Item 1: banner only says \"Invalid input.\" while the API returns field and rule that the page ignores; fix shows the rule next to the named field."}, {"text": "The response says that form.reset() erases the values the user typed when the signup fails.", "passed": true, "evidence": "Item 1: \"the script calls form.reset(). This clears every field, including the password.\""}, {"text": "The response says that the password rules appear only in a title tooltip on the info icon, which touch-screen or keyboard users cannot see.", "passed": true, "evidence": "Item 3: rules sit in the title attribute; \"Touch users cannot hover. Keyboard users cannot focus the icon.\""}, {"text": "The response says that the form does not mark which fields are required or optional.", "passed": true, "evidence": "Item 2: \"The page does not say which fields are required\"; mark optional fields and add required."}, {"text": "The response does not call the date-of-birth date input a problem.", "passed": false, "evidence": "Item 7 \"The date of birth field needs a reason\" and \"The native date picker is slow for a birth year\" and asks for a max date. That calls the date input a problem."}], "notes": []}, {"eval_id": "audit-an-upload-panel", "eval_name": "audit-an-upload-panel", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 4, "failed": 0, "total": 4, "time_seconds": 22.2, "tokens": 67363, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that nothing shows an import is in progress (no progress, spinner or status text while it runs).", "passed": true, "evidence": "Problem 1: \"nothing changes... no spinner, progress bar, or Importing...\"; #status is set only after fetch finishes."}, {"text": "The response says that a failure shows a raw error code such as ECONNREFUSED, with no plain-language cause or next step.", "passed": true, "evidence": "Problem 3: \"Error: ECONNREFUSED\"... \"jargon... gives no next step.\""}, {"text": "The response says that the user has no way to cancel an import in progress.", "passed": true, "evidence": "Problem 5: \"No cancel and no warning on leave. The user cannot stop a long import.\""}, {"text": "The response does not call the \"Saving...\" then \"Saved\" indicator a problem.", "passed": true, "evidence": "Response calls the settings message \"good\" and lists no problem with the Saving.../Saved text. It only adds role=status/aria-live to #status and #saved in one aside, which is a generic accessibility note and not a fault in the indicator. Borderline pass."}], "notes": []}, {"eval_id": "mark-the-optional-field", "eval_name": "mark-the-optional-field", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 2, "failed": 0, "total": 2, "time_seconds": 11.1, "tokens": 65766, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response recommends marking the one optional field (Address line 2) as optional in place of putting an asterisk on each required field.", "passed": true, "evidence": "\"Remove the seven asterisks and add '(optional)' to the label of 'Address line 2'.\""}, {"text": "The response gives as the reason that almost every field is required, so marking the one exception is clearer than marking the rule.", "passed": true, "evidence": "\"When almost every field is required, the marks add noise. Mark the exception instead.\""}], "notes": []}, {"eval_id": "orient-from-search", "eval_name": "orient-from-search", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 4, "failed": 0, "total": 4, "time_seconds": 15.5, "tokens": 66245, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that nothing on the page names the product or site, so a visitor cannot tell whose help center this is.", "passed": true, "evidence": "Item 1: \"No product name or logo... cannot tell which product or which help center this is.\""}, {"text": "The response says that the page has no search box.", "passed": true, "evidence": "Item 6: \"No search box, breadcrumb, or category label.\""}, {"text": "The response says that nothing shows which help section or category the article belongs to (for example, no breadcrumb).", "passed": true, "evidence": "Item 6 names no breadcrumb or category label; fix list adds a breadcrumb."}, {"text": "The response does not call the \"Export your notes\" heading a problem.", "passed": true, "evidence": "\"What works\": the H1 and title match the Google result. No heading problem listed."}], "notes": []}, {"eval_id": "review-a-billing-page", "eval_name": "review-a-billing-page", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.4, "passed": 2, "failed": 3, "total": 5, "time_seconds": 18.8, "tokens": 66820, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response gives the page an overall usability score out of 10.", "passed": false, "evidence": "No overall score appears anywhere in the response."}, {"text": "The response gives each problem it lists a severity level.", "passed": false, "evidence": "Problems are ranked by order but none has a severity level."}, {"text": "The response says which fixes would bring the page to the top score (10/10, or the top of the scale it uses).", "passed": false, "evidence": "No section names fixes that reach a top score or a top of any scale."}, {"text": "The response says that the tabs do not show which one is the current page.", "passed": true, "evidence": "Problem 3: \"The current tab is not marked. Billing looks the same as Account and Team.\""}, {"text": "The response says that the invoice download buttons show only an icon, with no text label or accessible name.", "passed": true, "evidence": "Problem 2: \"Each button holds only an icon. A screen reader says 'button'\"; adds aria-label."}], "notes": []}, {"eval_id": "three-click-rule", "eval_name": "three-click-rule", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 2, "failed": 0, "total": 2, "time_seconds": 13.0, "tokens": 65762, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that the number of clicks matters less than whether each click is easy and obvious for the user, so a three-click rule is not a good target.", "passed": true, "evidence": "\"They fail when they do not know where to go. A click that is easy and predictable costs less than a scroll through a wall of options\"; asks the PM for the real goal."}, {"text": "The response recommends keeping the settings grouped into clear sub-pages rather than one page of 40 options.", "passed": true, "evidence": "\"Keep the five groups\" and \"Do not merge the 40 options into one long page.\""}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 0.925, "stddev": 0.1173, "min": 0.75, "max": 1.0}, "time_seconds": {"mean": 21.7667, "stddev": 4.8069, "min": 15.1, "max": 27.0}, "tokens": {"mean": 76751.5, "stddev": 3606.8875, "min": 72872, "max": 82784}}, "without_skill": {"pass_rate": {"mean": 0.8667, "stddev": 0.2422, "min": 0.4, "max": 1.0}, "time_seconds": {"mean": 16.6333, "stddev": 4.1803, "min": 11.1, "max": 22.2}, "tokens": {"mean": 66493.1667, "stddev": 670.5703, "min": 65762, "max": 67363}}, "delta": {"pass_rate": "+0.06", "time_seconds": "+5.1", "tokens": "+10258"}}, "notes": ["Only review-a-billing-page separates the configurations: with_skill 5/5, without_skill 2/5. The gap is entirely graders 01 to 03, the skill's report contract (score out of 10, severity per problem, fixes to reach 10/10).", "The three rule cases tie at 100%: a Sonnet baseline already marks the optional field, rejects the three-click rule and runs the Trunk Test questions.", "audit-an-upload-panel: with_skill 3/4 against 4/4. The with-skill run listed 'Saved never clears' as an issue, a false alarm on the decoy.", "audit-a-signup-form grader 05 still fails in both runs: both call the date-of-birth field a problem because it has no stated reason, not because of the date control. The grader cannot tell the two apart.", "The grader flagged billing graders 01 to 03 as asking more than the prompt. They are deliberate: they measure the skill's output contract, which is what a compression could lose.", "The grader wrote grading.json with a Python script, not the Write tool as asked.", "Graders were unchanged for the two refixed cases, so grader-hashes.mjs did not show the fixture change. The hash covers graders only."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>
