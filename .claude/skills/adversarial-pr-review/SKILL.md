@@ -63,7 +63,9 @@ Resolve the diff in this order. Stop at the first match.
 1. The user names a target: a pull request, a branch, a range or an epic ID.
 2. An epic ID, for example `E36`. Find its merge commit with
    `git log --oneline --grep="Merge E36"`. If one exists, the scope is
-   `<merge>^1..<merge>^2`. If none exists, the scope is
+   `<merge>^1...<merge>^2`, with three dots. The three dots start the diff at
+   the merge base. Two dots compare against main at merge time, so the work of
+   epics that merged in between shows up as deletions. If none exists, the scope is
    `$(git merge-base main HEAD)..HEAD` plus uncommitted changes.
 3. No target. Use `$(git merge-base main HEAD)..HEAD` plus uncommitted changes.
 
@@ -72,7 +74,9 @@ for a target. Do not fall back to `HEAD~1`.
 
 Exclude these paths from the hunt, and name each exclusion in the report:
 
-- `server/src/domain/dist/**` and built frontend bundles. These are generated.
+- `server/src/domain/dist/**`, `domain/src/generated/**` and built frontend
+  bundles. These are generated. `npm run build` in `domain/` checks that the
+  citations file is up to date.
 - Lockfiles and snapshots.
 - `domain/src/*_questions/*.ts` and `domain/src/lessons/**`. Their keys and
   claims have their own reviews in `keying-a-bank-to-its-ledger` and
