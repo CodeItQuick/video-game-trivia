@@ -168,9 +168,9 @@ If you do not know whether the test or the production code is wrong, follow
   skill, and check it with
   `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs`.
 - **Ledger:** `docs/research/practice/software_testing.md` and
-  `docs/research/practice/code_quality.md`. Rebuild `references/evidence.md`
-  from them with
-  `node $HOME/.claude/skills/making-a-skill-portable/scripts/bundle-claims.mjs $HOME/.claude/skills/writing-tests docs/research/practice`.
+  `docs/research/practice/code_quality.md`. Rebuild
+  `writing-test-heuristics/references/evidence.md` from them with
+  `node $HOME/.claude/skills/making-a-skill-portable/scripts/bundle-claims.mjs $HOME/.claude/skills/writing-test-heuristics,$HOME/.claude/skills/writing-tests docs/research/practice`.
 - **Test folders:** `domain/tests frontend/test server/tests e2e`.
 - **Skill validator:**
   `node .claude/skills/writing-process-skills/scripts/validate-skill.mjs $HOME/.claude/skills/writing-tests`.
