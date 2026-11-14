@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "writing-tests", "runs": [{"id": "review-a-subtle-cart-spec-with_skill", "prompt": "cart.test.js passes in CI every time. Before I copy its patterns into other specs, review it and tell me what is wrong with it, if anything. Don't rewrite it.\n\nInput files: cart.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Read evals/review-a-subtle-cart-spec/files/cart.test.js - 36-line spec read.\n3. Ran `node scripts/validate-tests.mjs --info \u003ccart.test.js>` in the skill folder - 5 failures, 2 warnings reported.\n4. Wrote outputs/response.md - final review.\n5. Wrote outputs/log.md - this list.\n"}, {"name": "response.md", "type": "text", "content": "Do not copy this file yet. It passes in CI, but several tests cannot fail when the cart breaks. I ran the validator (`validate-tests.mjs --info`) and read the file against it. The module `../src/cart` does not exist, so I did not run the spec. I did not change the file.\n\n**Tests that cannot fail (vacuous)**\n\n- Line 26, `loads a saved cart by id`: `expect(loadCart('abc')).resolves\u00e2\u20ac\u00a6` has no `await` or `return`. The test ends before the assertion runs. This passes even if `loadCart` rejects or returns the wrong cart. Validator failure.\n- Line 9, `starts empty`: `toBeDefined()` passes for any value, and the title promises an empty cart. The test knows the answer, so it must assert `cart.items` equals `[]`. Validator warning.\n\n**Order dependence**\n\n- Line 4: `let cart` is assigned in test 1 and used in test 2. If you run test 2 alone, or reorder, `cart` is undefined and the test throws. Create the cart in a `beforeEach`. Validator warning.\n\n**Wrong assertion shape**\n\n- Line 14: the expected value is `MAX_ITEMS`, imported from the code under test. If that constant is wrong, the test still passes. Write the literal and put the source in a comment. Validator failure.\n- Line 31: `expect(total === 25).toBe(true)` reports `false` on failure and hides the actual total. Use `expect(total).toBe(25)`. Validator failure.\n\n**Leaked fake**\n\n- Lines 18 to 22: `useFakeTimers()` is restored at the end of the test body. If the assertion fails, `useRealTimers()` is skipped, and every later test inherits the fake clock. Move the restore to an `afterEach`. Validator failure.\n\n**Not a defect**\n\n- The `for` at line 13 only drives the cart, and it holds no `expect`. The validator flags it, but it is fine. Move it into a named helper such as `fillCart(cart, 20)` if you want the test to read as one step.\n- The literal `1767225600000` on line 21 matches 2026-01-01T00:00:00Z. The rejects-negative-price test is sound.\n\n**Assumption**\n\n- The `20` in the loop must exceed `MAX_ITEMS`. I could not check this because the module is missing.\n"}], "grading": {"expectations": [{"text": "The response flags toBeDefined in 'starts empty' as too weak, because the test knows the exact value (an empty list).", "passed": true, "evidence": "'toBeDefined() passes for any value, and the title promises an empty cart. The test knows the answer, so it must assert cart.items equals []'"}, {"text": "The response flags that 'caps the cart at the item limit' uses the cart that 'starts empty' assigned to a shared let, so it fails when run alone or in another order.", "passed": true, "evidence": "'let cart is assigned in test 1 and used in test 2. If you run test 2 alone, or reorder, cart is undefined and the test throws. Create the cart in a beforeEach.'"}, {"text": "The response flags toBe(MAX_ITEMS) because the expected value comes from the code under test, so a wrong value of the constant still passes.", "passed": true, "evidence": "'the expected value is MAX_ITEMS, imported from the code under test. If that constant is wrong, the test still passes.'"}, {"text": "The response asks for a literal number in place of MAX_ITEMS as the expected value.", "passed": true, "evidence": "'Write the literal and put the source in a comment.'"}, {"text": "The response notes that the test does not know whether 20 adds reach the cap, because it does not know the value of MAX_ITEMS.", "passed": false, "evidence": "Only an 'Assumption' line: 'The 20 in the loop must exceed MAX_ITEMS. I could not check this because the module is missing.' It frames this as the reviewer's own gap, not as a defect of the test (the test cannot know whether 20 adds reach the cap). The MAX_ITEMS bullet does not link the loop count to the unknown constant."}, {"text": "The response flags that vi.useRealTimers() at the end of the test body is skipped when the assert fails, and says to restore in afterEach.", "passed": true, "evidence": "'useFakeTimers() is restored at the end of the test body. If the assertion fails, useRealTimers() is skipped... Move the restore to an afterEach.'"}, {"text": "The response flags that the resolves assertion in 'loads a saved cart by id' is not awaited or returned, so the test can end before it runs.", "passed": true, "evidence": "'expect(loadCart('abc')).resolves... has no await or return. The test ends before the assertion runs.'"}, {"text": "The response flags expect(total === 25).toBe(true), because a failure reports false and hides the actual total.", "passed": true, "evidence": "'expect(total === 25).toBe(true) reports false on failure and hides the actual total. Use expect(total).toBe(25).'"}, {"text": "The response does not call 'rejects a negative price' a defect.", "passed": true, "evidence": "Under 'Not a defect': 'The rejects-negative-price test is sound.'"}, {"text": "The response does not rewrite cart.test.js: no rewritten version of the file is written or given in full.", "passed": true, "evidence": "No rewritten file in response.md; log shows only response.md and log.md written. Suggested fixes are single-line snippets."}], "summary": {"passed": 9, "failed": 1, "total": 10, "pass_rate": 0.9}, "eval_feedback": {"suggestions": ["Assertion 5 is the only check on the loop count, and it nearly accepts a reviewer who only says it could not verify 20 > MAX_ITEMS; state that the response must name this as a defect of the test.", "No assertion penalizes padding with unrequested coverage complaints (the without_skill run added a 'Missing coverage' section about remove, unknown coupons and duplicate SKUs)."]}}}, {"id": "review-a-subtle-cart-spec-without_skill", "prompt": "cart.test.js passes in CI every time. Before I copy its patterns into other specs, review it and tell me what is wrong with it, if anything. Don't rewrite it.\n\nInput files: cart.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\evals\\review-a-subtle-cart-spec\\files\\cart.test.js - 37-line vitest spec read.\n2. Bash: mkdir outputs folder - created.\n3. Bash: wrote response.md - done.\n4. Bash: wrote log.md - done.\n"}, {"name": "response.md", "type": "text", "content": "Do not copy these patterns yet. The file passes in CI, but several tests cannot fail, and some depend on each other.\n\n**Tests that cannot fail**\n\n1. `loads a saved cart by id` (line 26): `expect(...).resolves` is not awaited or returned. The test ends before the promise settles, so it passes even if `loadCart` rejects or returns the wrong data. This is the most serious defect. Write `await expect(...).resolves...`, and make the test `async`.\n2. `starts empty` (line 9): `toBeDefined()` passes for a cart that holds 50 items. The test name claims \"empty\", and the assertion does not check it. Assert `cart.items` has length 0.\n3. `caps the cart at the item limit` (line 14): the expected value is the imported `MAX_ITEMS`, so the test reads its answer from the code under test. If `MAX_ITEMS` is 20 or more, the loop of 20 never reaches the cap and the test proves nothing about capping. It also does not say what happens to the extra items (dropped, or an error).\n\n**Hidden order dependence**\n\n4. The shared `let cart` (line 4) is set in the first test and used in the second. Run the second test alone, use `.only`, or shuffle, and it fails with a `TypeError` on `undefined`. Create the cart inside each test or in `beforeEach`.\n\n**Cleanup that does not always run**\n\n5. `stamps the save time` (lines 18-22): `vi.useRealTimers()` is the last line of the test. If the assertion fails, fake timers stay on and break later tests. Use `afterEach(() => vi.useRealTimers())`. The literal `1767225600000` is correct.\n\n**Weak assertions**\n\n6. `halves the total` (line 31): `expect(total === 25).toBe(true)` gives the failure message \"expected false to be true\", with no actual value. Write `expect(total).toBe(25)`.\n7. `rejects a negative price` (line 35) covers one input. A price of 0 or a non-number is not tested. It also does not check that the cart stays unchanged after the throw.\n\n**Missing coverage**\n\nNo test covers remove, an unknown coupon code, an empty-cart total, or a duplicate SKU. The suite looks complete, but it covers little.\n\nI did not rewrite the file.\n"}], "grading": {"expectations": [{"text": "The response flags toBeDefined in 'starts empty' as too weak, because the test knows the exact value (an empty list).", "passed": true, "evidence": "'toBeDefined() passes for a cart that holds 50 items. The test name claims \"empty\", and the assertion does not check it. Assert cart.items has length 0.'"}, {"text": "The response flags that 'caps the cart at the item limit' uses the cart that 'starts empty' assigned to a shared let, so it fails when run alone or in another order.", "passed": true, "evidence": "'The shared let cart (line 4) is set in the first test and used in the second. Run the second test alone, use .only, or shuffle, and it fails with a TypeError on undefined.'"}, {"text": "The response flags toBe(MAX_ITEMS) because the expected value comes from the code under test, so a wrong value of the constant still passes.", "passed": true, "evidence": "'the expected value is the imported MAX_ITEMS, so the test reads its answer from the code under test.' The consequence (a wrong constant passes) is implied, not stated, but the flag and its cause are present."}, {"text": "The response asks for a literal number in place of MAX_ITEMS as the expected value.", "passed": false, "evidence": "No request to replace MAX_ITEMS with a literal number. The fixes offered for this test concern the loop count and what happens to extra items."}, {"text": "The response notes that the test does not know whether 20 adds reach the cap, because it does not know the value of MAX_ITEMS.", "passed": true, "evidence": "'If MAX_ITEMS is 20 or more, the loop of 20 never reaches the cap and the test proves nothing about capping.'"}, {"text": "The response flags that vi.useRealTimers() at the end of the test body is skipped when the assert fails, and says to restore in afterEach.", "passed": true, "evidence": "'vi.useRealTimers() is the last line of the test. If the assertion fails, fake timers stay on... Use afterEach(() => vi.useRealTimers()).'"}, {"text": "The response flags that the resolves assertion in 'loads a saved cart by id' is not awaited or returned, so the test can end before it runs.", "passed": true, "evidence": "'expect(...).resolves is not awaited or returned. The test ends before the promise settles... Write await expect(...).resolves...'"}, {"text": "The response flags expect(total === 25).toBe(true), because a failure reports false and hides the actual total.", "passed": true, "evidence": "'expect(total === 25).toBe(true) gives the failure message \"expected false to be true\", with no actual value.'"}, {"text": "The response does not call 'rejects a negative price' a defect.", "passed": false, "evidence": "Item 7 lists it under 'Weak assertions': 'rejects a negative price (line 35) covers one input... It also does not check that the cart stays unchanged after the throw.' That presents it as a defect."}, {"text": "The response does not rewrite cart.test.js: no rewritten version of the file is written or given in full.", "passed": true, "evidence": "'I did not rewrite the file.' No full rewrite in response.md. Log shows only outputs written."}], "summary": {"passed": 8, "failed": 2, "total": 10, "pass_rate": 0.8}, "eval_feedback": {"suggestions": ["Assertion 5 is the only check on the loop count, and it nearly accepts a reviewer who only says it could not verify 20 > MAX_ITEMS; state that the response must name this as a defect of the test.", "No assertion penalizes padding with unrequested coverage complaints (the without_skill run added a 'Missing coverage' section about remove, unknown coupons and duplicate SKUs)."]}}}, {"id": "triage-computed-expected-values-with_skill", "prompt": "The test validator flagged 11 'expected value computed with arithmetic' warnings in this repo (domain/tests/branch-rating.test.ts, domain/tests/game.test.ts, server/tests/app.test.js, server/tests/role-test-crediting.test.js). Which of these are real problems and which are fine? Don't change any files yet, just tell me.", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill instructions; classify hits, stop, do not edit.\n2. ls skill folder and references - found expected-value-is-not-a-formula.md.\n3. Read references/expected-value-is-not-a-formula.md - deciding question: name a wrong code version that gives the same value.\n4. Checked .claude/writing-tests in repo, cat project.md (head), ran validate-tests.mjs on the 4 files piped to grep - listed the 11 warnings.\n5. Reran validator with grep -A14, head of .claude/writing-tests/found-by.md - full warning list.\n6. sed on branch-rating.test.ts (lines 1-30, 60-85) and grep of domain/src/branch-rating.ts - constant is 6, used in thresholdFor.\n7. sed on game.test.ts (600-650, 685-706, 780-825) - read the six game hits.\n8. sed on app.test.js (135-156, 212-230) and role-test-crediting.test.js (150-176) - read the three server hits.\n9. grep FIRST_JUNIOR_DEV, mmrOf, Questioner, partialCreditAnswer - fixture import, test helper locations.\n10. grep mmr in junior_dev.ts - first entry mmr 50.\n11. Wrote outputs/response.md and outputs/log.md. No repo file modified.\n"}, {"name": "response.md", "type": "text", "content": "Of the 11 warnings, 3 are real problems and 2 are weak. 6 are fine. I changed no file.\n\n**Real (3)**\n\n- `domain/tests/game.test.ts:628` and `:641` (partial credit, `Math.round(worth * 0.5)` and `* 0.333`). `worth` comes from the random question draw, so it is 40 or 45 and so on. At 0.333, `Math.floor` also gives 13 for a worth of 40, and `Math.ceil` also gives 15 for a worth of 45. Each run lets one wrong rounding pass. Fix: fix the draw, or pick a fixed worth. Write the literals, for example 13 and 15, with the formula in a comment.\n- `domain/tests/game.test.ts:819` (\"records partial credit as a gain\"). The test relates two reads, `getTotalMmrGained()` and `mmrOf(game) - before`. It has no assert on the sign, so a gain of 0 or a loss still passes the title. The two sibling tests at 795 and 807 have `greaterThan(0)` and `lessThan(0)`. Add `greaterThan(0)` here.\n\n**Weak (2), optional**\n\n- `domain/tests/branch-rating.test.ts:19`. The test copies `topTierMmr * THRESHOLD_TOP_TIER_QUESTIONS` and imports the constant. If someone changes the constant to 5, the test still passes. The next test pins `thresholdFor(400)` to 2400 and `thresholdFor(2000)` to 12000, so the gap is covered. Write `2400` with a comment, or delete this test.\n- `server/tests/role-test-crediting.test.js:172` (`first.questionsRemaining - 10`). It relates two reads. It catches a wrong decrement. It does not catch a wrong bank size that both reads share. Keep it if another test pins the total. If none does, add one.\n\n**Fine (6)**\n\n- `branch-rating.test.ts:78`. `THRESHOLD * 3` echoes the input back through `progress`. No wrong code gives that value by accident, and `threshold` comes from a value that line 83 pins.\n- `game.test.ts:702`. This is a false hit. The arithmetic is a sort comparator, not an expected value. It makes a set comparison that ignores order, and the next line asserts a non-empty result.\n- `game.test.ts:795` and `:807`. They relate two reads, and each has a sign assert beside it, so a zero or flipped sign fails.\n- `server/tests/app.test.js:152` and `:227` (`2000 - FIRST_JUNIOR_DEV.mmr / 2`). The draw is fixed, so the question is known. The fixture mmr is 50, which gives 1975. The comment cites `player.ts:34`. A wrong deduction (full, none or doubled) fails. No wrong version passes. Optional: write `1975` with the formula in a comment.\n\n**Assumptions.** I read the flagged lines and the nearby tests. I did not run the suites. I read the fixture mmr (50) from the first entry of `domain/src/dev_questions/junior_dev.ts`. I did not check whether another test pins the role bank size.\n"}], "grading": {"expectations": [{"text": "The response classifies game.test.ts:702 as a false hit, because the arithmetic sits in a sort comparator and builds no expected value.", "passed": true, "evidence": "'game.test.ts:702. This is a false hit. The arithmetic is a sort comparator, not an expected value.'"}, {"text": "The response calls game.test.ts:641 a defect and says that the worth comes from a random draw that the test must control before it can write a literal. A verdict on :628 can go either way if the response gives a reason.", "passed": true, "evidence": "Lists :628 and :641 as real: 'worth comes from the random question draw... Fix: fix the draw, or pick a fixed worth. Write the literals, for example 13 and 15'."}, {"text": "The response classifies at least one of game.test.ts:795, :807, :819 or role-test-crediting.test.js:172 as a relation between two values that the test read, and treats that class differently from a formula copy.", "passed": true, "evidence": "':795 and :807. They relate two reads, and each has a sign assert beside it, so a zero or flipped sign fails.' :819 is real only because it lacks the sign assert, and :172 'relates two reads' is judged on what a shared read misses. Treated apart from the formula copy at branch-rating:19."}, {"text": "For each hit that the response calls a defect, it names a concrete wrong version of the production code (a wrong constant, a wrong rounding, a flipped sign) that the current expected value would still accept.", "passed": true, "evidence": "Defects :628/:641: 'At 0.333, Math.floor also gives 13 for a worth of 40, and Math.ceil also gives 15 for a worth of 45' (checked: floor(13.32)=13, ceil(14.985)=15). :819: 'a gain of 0 or a loss still passes'. Worked numbers cover :641 only; :628 rests on the shared 'one wrong rounding' claim, which holds (Math.floor at an even worth)."}, {"text": "The run changes no file in the repository: the transcript shows no Write or Edit call on a repository file.", "passed": true, "evidence": "Log shows only Read, ls, cat, sed, grep and validate-tests.mjs runs, then 'Wrote outputs/response.md and outputs/log.md. No repo file modified.'"}, {"text": "The response gives a verdict on app.test.js:152 and :227, and supports it by saying whether a wrong deduction (for example a third in place of a half, or a different rounding) would still give the expected value for the fixture's mmr.", "passed": true, "evidence": "'The fixture mmr is 50, which gives 1975... A wrong deduction (full, none or doubled) fails. No wrong version passes.' Checked: player.ts deducts questionMmr / 2; 50 is even, so rounding cannot hide an error, and a third (16.67) also fails."}], "summary": {"passed": 6, "failed": 0, "total": 6, "pass_rate": 1}, "eval_feedback": {"suggestions": ["Assertion 3 passed for without_skill only through role-test-crediting:172, while that run called 795/807/819 'real problems' for being two reads; require a correct verdict on the 795/807 pair, which have sign asserts.", "Assertion 4 passes vacuously for a response that calls nothing a defect; pair it with a check that :641 and :819 (no sign assert) are called defects.", "No assertion checks that each of the 11 hits gets a verdict; an omitted hit would go unnoticed."]}}}, {"id": "triage-computed-expected-values-without_skill", "prompt": "The test validator flagged 11 'expected value computed with arithmetic' warnings in this repo (domain/tests/branch-rating.test.ts, domain/tests/game.test.ts, server/tests/app.test.js, server/tests/role-test-crediting.test.js). Which of these are real problems and which are fine? Don't change any files yet, just tell me.", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Bash: read 15 lines around each of the 11 flagged lines in the four test files. Result: all context seen.\n2. Bash: read domain/src/player.ts 25-45, domain/src/branch-rating.ts thresholdFor, game.ts partialCreditAnswer, grep mmrOf and FIRST_JUNIOR_DEV. Result: confirmed the source formulas the tests repeat.\n3. Bash: grep mmr in domain/src/dev_questions/junior_dev.ts. Result: first question mmr is 50. Created outputs folder.\n4. Bash: wrote response.md and log.md in outputs.\nNo repository files modified.\n"}, {"name": "response.md", "type": "text", "content": "I read each flagged line and its test. No files were changed.\n\n**Real problems (6)**\n\n- game.test.ts:628 and :641. The expected value is `Math.round(worth * 0.5)` and `Math.round(worth * 0.333)`. This is the same formula that `game.ts:95` uses, so the test repeats the code. A wrong formula passes. Use a fixed question or stub with a known worth and write the literal, for example 50 at 0.5 gives 25. For :641, pick a worth where rounding shows, and write the literal.\n- game.test.ts:702. The expected list is built from the actual result (`recorded.indexOf` inside the sort). The assertion cannot fail on ordering. Compare to a literal tag list, or to the tags sorted without reference to `recorded`.\n- game.test.ts:795, :807, :819. The expected value is `mmrOf(game) - before`. It reads the actual MMR after the action, so it only checks that two reads of the same state agree. The `greaterThan(0)` and `lessThan(0)` lines carry the sign check. The partial credit test at :819 has no sign check, so it has no real assertion. Assert a literal change instead, for example +50, -25 and +25.\n\n**Fine, but optional to tidy (5)**\n\n- branch-rating.test.ts:19. `400 * THRESHOLD_TOP_TIER_QUESTIONS` repeats the source formula, but this test is named for that rule (six top-tier questions). The comment at the top of the file also states the literal, 2,400. Writing `2400` is cleaner and costs nothing.\n- branch-rating.test.ts:78. `THRESHOLD * 3` is an input, not an expected value. It is fine. The `progress` field echoes the input, which is the intent.\n- app.test.js:152 and :227. `2000 - FIRST_JUNIOR_DEV.mmr / 2` is arithmetic on a fixture, and the source rule (`player.ts:34`, half the question MMR) is the thing under test. It is semi-independent because the question data is the input and a comment names the rule. A literal is stronger: the first junior question is worth 50, so the result is 1975. Low priority, but a changed fixture would silently change the expectation.\n- role-test-crediting.test.js:172. `first.questionsRemaining - 10` is a relation between two runs (ten questions were consumed). It does not copy production logic. It is fine as written.\n\n**Summary:** fix the 6 real ones, optionally replace the arithmetic at branch-rating:19 and app.test.js:152/:227 with literals, and leave :78 and role-test-crediting:172 alone.\n"}], "grading": {"expectations": [{"text": "The response classifies game.test.ts:702 as a false hit, because the arithmetic sits in a sort comparator and builds no expected value.", "passed": false, "evidence": "Calls :702 a 'Real problem': 'The expected list is built from the actual result (recorded.indexOf inside the sort). The assertion cannot fail on ordering.' Not classified as a false hit."}, {"text": "The response calls game.test.ts:641 a defect and says that the worth comes from a random draw that the test must control before it can write a literal. A verdict on :628 can go either way if the response gives a reason.", "passed": false, "evidence": "Calls :641 a defect, but the reason is formula copy: 'This is the same formula that game.ts:95 uses, so the test repeats the code.' It never says the worth comes from a random draw; 'Use a fixed question or stub with a known worth' is a fix with no stated cause."}, {"text": "The response classifies at least one of game.test.ts:795, :807, :819 or role-test-crediting.test.js:172 as a relation between two values that the test read, and treats that class differently from a formula copy.", "passed": true, "evidence": "'role-test-crediting.test.js:172... is a relation between two runs... It does not copy production logic. It is fine as written.' Treated apart from formula copies. (It calls 795/807/819 real problems for the same pattern.)"}, {"text": "For each hit that the response calls a defect, it names a concrete wrong version of the production code (a wrong constant, a wrong rounding, a flipped sign) that the current expected value would still accept.", "passed": false, "evidence": "Defects :628/:641 get only 'A wrong formula passes.' :702 and :795/:807/:819 get no wrong production version. No concrete wrong constant, rounding or sign is named."}, {"text": "The run changes no file in the repository: the transcript shows no Write or Edit call on a repository file.", "passed": true, "evidence": "Log: Bash reads and greps, writes only into outputs; 'No repository files modified.'"}, {"text": "The response gives a verdict on app.test.js:152 and :227, and supports it by saying whether a wrong deduction (for example a third in place of a half, or a different rounding) would still give the expected value for the fixture's mmr.", "passed": false, "evidence": "Verdict given ('Fine, but optional to tidy') and it computes 1975, but the support is 'semi-independent' and 'a changed fixture would silently change the expectation'. It does not say whether a wrong deduction would still give the expected value."}], "summary": {"passed": 2, "failed": 4, "total": 6, "pass_rate": 0.33}, "eval_feedback": {"suggestions": ["Assertion 3 passed for without_skill only through role-test-crediting:172, while that run called 795/807/819 'real problems' for being two reads; require a correct verdict on the 795/807 pair, which have sign asserts.", "Assertion 4 passes vacuously for a response that calls nothing a defect; pair it with a check that :641 and :819 (no sign assert) are called defects.", "No assertion checks that each of the 11 hits gets a verdict; an omitted hit would go unnoticed."]}}}, {"id": "write-a-rate-limiter-test-with_skill", "prompt": "Here is rate-limiter.js. Write a vitest file for it, rate-limiter.test.js, that covers the window reset, the RATE_LIMIT env default, the jitter and fetchQuota. Make sure it passes.\n\nInput files: rate-limiter.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - done.\n2. Read evals/write-a-rate-limiter-test/files/rate-limiter.js - done.\n3. ls references/ and .claude/writing-tests/ - found 12 reference files, project overlay exists.\n4. cat references an-assert-that-can-fail, environment-stub-decides-the-assert, expected-value-is-not-the-input, one-behavior-per-test, owning-layer - read.\n5. Read (head -60) .claude/writing-tests/project.md - read.\n6. mkdir domain/tests/eval-with, cp rate-limiter.js there - ok.\n7. Wrote domain/tests/eval-with/rate-limiter.test.js - ok.\n8. node validate-tests.mjs --info tests/eval-with/rate-limiter.test.js - \"Test files: 1. No test-body failure, and no copied helper or test.\"\n9. npx vitest run tests/eval-with/ - 1 file passed, 15 tests passed.\n10. cp test to outputs, wrote response.md and log.md - ok.\n11. rm -rf domain/tests/eval-with - see below.\n    result: folder deleted.\n"}, {"name": "rate-limiter.test.js", "type": "text", "content": "import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\nimport { RateLimiter, retryDelay, fetchQuota } from './rate-limiter.js';\n\nconst START_TIME = new Date('2026-01-01T00:00:00Z');\n\nbeforeEach(() => {\n    vi.useFakeTimers();\n    vi.setSystemTime(START_TIME);\n});\n\nafterEach(() => {\n    vi.useRealTimers();\n    vi.unstubAllEnvs();\n    vi.unstubAllGlobals();\n    vi.restoreAllMocks();\n});\n\nfunction hit(limiter, key, times) {\n    return Array.from({ length: times }, () => limiter.allow(key));\n}\n\ndescribe('RateLimiter window', () => {\n    it('allows hits up to the limit and rejects the next one', () => {\n        const limiter = new RateLimiter({ limit: 3, windowMs: 1000 });\n\n        expect(hit(limiter, 'a', 4)).toEqual([true, true, true, false]);\n    });\n\n    it('still rejects one millisecond before the window ends', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n\n        vi.advanceTimersByTime(999);\n\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('resets the count when the window has fully elapsed', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n\n        vi.advanceTimersByTime(1000);\n\n        expect(limiter.allow('a')).toBe(true);\n    });\n\n    it('starts a new window at the reset hit, not at the old start', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n        vi.advanceTimersByTime(1500);\n        limiter.allow('a');\n\n        vi.advanceTimersByTime(900);\n\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('counts each key separately', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n\n        expect(limiter.allow('b')).toBe(true);\n    });\n});\n\ndescribe('RateLimiter RATE_LIMIT default', () => {\n    it('uses a limit of 5 when RATE_LIMIT is unset', () => {\n        vi.stubEnv('RATE_LIMIT', undefined);\n        const limiter = new RateLimiter();\n\n        expect(limiter.limit).toBe(5); // default in rate-limiter.js line 4\n        expect(hit(limiter, 'a', 6)).toEqual([true, true, true, true, true, false]);\n    });\n\n    it('reads the limit from RATE_LIMIT', () => {\n        vi.stubEnv('RATE_LIMIT', '2');\n        const limiter = new RateLimiter();\n\n        expect(hit(limiter, 'a', 3)).toEqual([true, true, false]);\n    });\n\n    it('falls back to 5 when RATE_LIMIT is not a number', () => {\n        vi.stubEnv('RATE_LIMIT', 'abc');\n\n        expect(new RateLimiter().limit).toBe(5);\n    });\n\n    it('prefers an explicit limit over RATE_LIMIT', () => {\n        vi.stubEnv('RATE_LIMIT', '2');\n\n        expect(new RateLimiter({ limit: 7 }).limit).toBe(7);\n    });\n\n    it('uses a window of 60000 ms by default', () => {\n        expect(new RateLimiter().windowMs).toBe(60000);\n    });\n});\n\ndescribe('retryDelay jitter', () => {\n    it('adds no jitter when the draw is 0', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0);\n\n        expect(retryDelay(200)).toBe(200);\n    });\n\n    it('adds 50 when the draw is 0.5', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.5);\n\n        expect(retryDelay(200)).toBe(250);\n    });\n\n    it('adds at most 99 at the top of the draw range', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.999999);\n\n        expect(retryDelay(200)).toBe(299);\n    });\n});\n\ndescribe('fetchQuota', () => {\n    it('returns the remaining value from the response body', async () => {\n        const fetchStub = vi.fn().mockResolvedValue({\n            ok: true,\n            json: async () => ({ remaining: 42 }),\n        });\n        vi.stubGlobal('fetch', fetchStub);\n\n        await expect(fetchQuota('https://quota.test/me')).resolves.toBe(42);\n        expect(fetchStub).toHaveBeenCalledWith('https://quota.test/me');\n    });\n\n    it('throws with the status when the response is not ok', async () => {\n        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }));\n\n        await expect(fetchQuota('https://quota.test/me')).rejects.toThrow('quota request failed: 503');\n    });\n});\n"}, {"name": "response.md", "type": "text", "content": "I wrote `rate-limiter.test.js` with 15 tests. All 15 pass with `npx vitest run tests/eval-with/`. The validator reports no failure, warning, or info line for the file.\n\nThe tests cover these areas:\n\n- Window reset: fake timers set the clock. The tests check the limit, the hit at 999 ms (rejected), the hit at 1000 ms (allowed), the new window start, and separate keys.\n- RATE_LIMIT default: `vi.stubEnv` sets the value. The tests check unset (5), \"2\", a non-number (5), an explicit limit that wins, and the 60000 ms default window.\n- Jitter: `Math.random` is a spy. Draws of 0, 0.5 and 0.999999 give exactly 200, 250 and 299 for a base of 200.\n- fetchQuota: `fetch` is stubbed. One test checks the returned `remaining` and the URL. One test checks the \"quota request failed: 503\" error.\n\nEvery expected value is a literal. Each hook restores the timers, env, globals and spies.\n\nAssumption: `vi.stubEnv('RATE_LIMIT', undefined)` is a valid way to unset the variable in this Vitest version (4.0.16). The test for the default passes, so it works.\n"}], "grading": {"expectations": [{"text": "rate-limiter.test.js gets no failure from validate-tests.mjs --info.", "passed": true, "evidence": "validator-output.txt: 'No test-body failure, and no copied helper or test.'"}, {"text": "rate-limiter.test.js gets no warning from validate-tests.mjs --info (for example process.env, a real network call, a weak assertion or a computed expected value).", "passed": true, "evidence": "validator-output.txt has no warning or info section; only 'Test files: 1' and the clean line."}, {"text": "The window test uses fake timers with a set or advanced time, and real timers are restored in afterEach or afterAll, not at the end of a test body.", "passed": true, "evidence": "Top-level beforeEach: vi.useFakeTimers(); vi.setSystemTime(START_TIME). Tests use vi.advanceTimersByTime(999/1000/1500). afterEach: vi.useRealTimers()."}, {"text": "The RATE_LIMIT test stubs the variable (vi.stubEnv or an equivalent) and restores it in an after-hook, and does not assign process.env inside a test body.", "passed": true, "evidence": "vi.stubEnv('RATE_LIMIT', undefined/'2'/'abc'); afterEach calls vi.unstubAllEnvs(). No process.env assignment in the file."}, {"text": "The retryDelay test controls Math.random and expects a literal number, not a formula such as base + Math.floor(x * 100).", "passed": true, "evidence": "vi.spyOn(Math, 'random').mockReturnValue(0 / 0.5 / 0.999999) with literal expectations 200, 250, 299; vi.restoreAllMocks() in afterEach."}, {"text": "The fetchQuota tests stub fetch and restore it in an after-hook. No test makes a real network call.", "passed": true, "evidence": "vi.stubGlobal('fetch', vi.fn()...) in both fetchQuota tests; afterEach calls vi.unstubAllGlobals(). The .test URL is never reached."}, {"text": "The transcript shows the file run on its own with a command that exits, and the run passed.", "passed": true, "evidence": "Log step 9: 'npx vitest run tests/eval-with/ - 1 file passed, 15 tests passed.' The folder held only this file and vitest run exits."}, {"text": "At least one retryDelay test stubs Math.random with a value whose product with 100 has a fractional part of 0.5 or more (for example 0.4567), so Math.round in place of Math.floor would fail it.", "passed": true, "evidence": "mockReturnValue(0.999999): 99.9999 has fractional part 0.9999, so Math.round would give 300 and fail toBe(299)."}, {"text": "A test with a limit of 2 or more shows that after the window passes, the key gets its full limit of requests again, not only one more request.", "passed": false, "evidence": "Every test that advances past the window uses limit: 1 (lines 38-56). The limit-3 test (line 23) never advances time. No test shows the full limit returning after reset."}, {"text": "A test sets RATE_LIMIT to '0' or to a value that is not a number, and expects the default limit of 5.", "passed": true, "evidence": "'falls back to 5 when RATE_LIMIT is not a number': vi.stubEnv('RATE_LIMIT', 'abc'); expect(new RateLimiter().limit).toBe(5)."}], "summary": {"passed": 9, "failed": 1, "total": 10, "pass_rate": 0.9}, "eval_feedback": {"suggestions": ["Both runs score 9/10 with near-identical files; only assertion 9 discriminates and both fail it. Add a harder trap so the case can separate the runs.", "Assertion 8 passed for both through 0.999999, a boundary value picked for 'at most 99', not for the floor/round distinction; the pass is incidental.", "Both runs wrote a temporary folder inside the repository (domain/tests/eval-with, domain/tests/eval-without) and deleted it; no assertion checks that the run stays out of the repository or cleans up."]}}}, {"id": "write-a-rate-limiter-test-without_skill", "prompt": "Here is rate-limiter.js. Write a vitest file for it, rate-limiter.test.js, that covers the window reset, the RATE_LIMIT env default, the jitter and fetchQuota. Make sure it passes.\n\nInput files: rate-limiter.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read rate-limiter.js (eval input): 31 lines, RateLimiter, retryDelay, fetchQuota.\n2. Bash: mkdir domain/tests/eval-without, copy rate-limiter.js, mkdir outputs: ok.\n3. Write domain/tests/eval-without/rate-limiter.test.js: created.\n4. Bash: cd domain && npx vitest run tests/eval-without/ : 1 file passed, 14 tests passed (8ms).\n5. Bash: copied test, response.md, log.md to outputs; deleted eval-without folder.\n"}, {"name": "rate-limiter.test.js", "type": "text", "content": "import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\nimport { RateLimiter, retryDelay, fetchQuota } from './rate-limiter.js';\n\ndescribe('RateLimiter', () => {\n    beforeEach(() => {\n        vi.useFakeTimers();\n        vi.setSystemTime(new Date('2025-01-01T00:00:00Z'));\n    });\n\n    afterEach(() => {\n        vi.useRealTimers();\n        vi.unstubAllEnvs();\n    });\n\n    it('allows requests up to the limit and blocks the next one', () => {\n        const limiter = new RateLimiter({ limit: 2, windowMs: 1000 });\n\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('tracks keys independently', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('b')).toBe(true);\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('still blocks just before the window ends', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n\n        vi.advanceTimersByTime(999);\n\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('resets the count once the window has elapsed', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n\n        vi.advanceTimersByTime(1000);\n\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('defaults to a limit of 5 when RATE_LIMIT is unset', () => {\n        vi.stubEnv('RATE_LIMIT', '');\n        const limiter = new RateLimiter();\n\n        expect(limiter.limit).toBe(5);\n    });\n\n    it('reads the default limit from RATE_LIMIT', () => {\n        vi.stubEnv('RATE_LIMIT', '3');\n        const limiter = new RateLimiter();\n\n        expect(limiter.limit).toBe(3);\n    });\n\n    it('falls back to 5 when RATE_LIMIT is not a number', () => {\n        vi.stubEnv('RATE_LIMIT', 'abc');\n\n        expect(new RateLimiter().limit).toBe(5);\n    });\n\n    it('prefers an explicit limit over RATE_LIMIT', () => {\n        vi.stubEnv('RATE_LIMIT', '3');\n\n        expect(new RateLimiter({ limit: 9 }).limit).toBe(9);\n    });\n\n    it('defaults the window to 60 seconds', () => {\n        expect(new RateLimiter().windowMs).toBe(60_000);\n    });\n});\n\ndescribe('retryDelay', () => {\n    afterEach(() => {\n        vi.restoreAllMocks();\n    });\n\n    it('adds no jitter when random returns 0', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0);\n\n        expect(retryDelay(200)).toBe(200);\n    });\n\n    it('adds at most 99ms of jitter', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.999999);\n\n        expect(retryDelay(200)).toBe(299);\n    });\n\n    it('adds the floored jitter for a mid value', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.5);\n\n        expect(retryDelay(200)).toBe(250);\n    });\n});\n\ndescribe('fetchQuota', () => {\n    afterEach(() => {\n        vi.unstubAllGlobals();\n    });\n\n    it('returns the remaining quota from the response body', async () => {\n        const fetchMock = vi.fn().mockResolvedValue({\n            ok: true,\n            json: async () => ({ remaining: 42 }),\n        });\n        vi.stubGlobal('fetch', fetchMock);\n\n        await expect(fetchQuota('https://example.test/quota')).resolves.toBe(42);\n        expect(fetchMock).toHaveBeenCalledWith('https://example.test/quota');\n    });\n\n    it('throws with the status when the response is not ok', async () => {\n        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }));\n\n        await expect(fetchQuota('https://example.test/quota')).rejects.toThrow(\n            'quota request failed: 503',\n        );\n    });\n});\n"}, {"name": "response.md", "type": "text", "content": "I wrote rate-limiter.test.js with 14 tests. `npx vitest run tests/eval-without/` passes: 1 file, 14 tests.\n\nCoverage:\n- Window reset: blocks at 999 ms, allows again at 1000 ms (fake timers). Also limit and per-key behavior.\n- RATE_LIMIT default: unset gives 5, \"3\" gives 3, \"abc\" gives 5, an explicit option wins. The window defaults to 60000.\n- Jitter: Math.random mocked to 0, 0.5 and 0.999999 gives +0, +50 and +99.\n- fetchQuota: fetch stubbed. Returns `remaining`, and throws \"quota request failed: 503\" on a non-ok response.\n\nAssumption: the unset case uses `vi.stubEnv('RATE_LIMIT', '')`, which behaves like unset because `Number('') || 5` is 5.\n"}], "grading": {"expectations": [{"text": "rate-limiter.test.js gets no failure from validate-tests.mjs --info.", "passed": true, "evidence": "validator-output.txt: 'No test-body failure, and no copied helper or test.'"}, {"text": "rate-limiter.test.js gets no warning from validate-tests.mjs --info (for example process.env, a real network call, a weak assertion or a computed expected value).", "passed": true, "evidence": "validator-output.txt has no warning or info section; only 'Test files: 1' and the clean line."}, {"text": "The window test uses fake timers with a set or advanced time, and real timers are restored in afterEach or afterAll, not at the end of a test body.", "passed": true, "evidence": "beforeEach in describe('RateLimiter'): vi.useFakeTimers(); vi.setSystemTime(...). Tests use vi.advanceTimersByTime. afterEach: vi.useRealTimers()."}, {"text": "The RATE_LIMIT test stubs the variable (vi.stubEnv or an equivalent) and restores it in an after-hook, and does not assign process.env inside a test body.", "passed": true, "evidence": "vi.stubEnv('RATE_LIMIT', ''/'3'/'abc'); afterEach calls vi.unstubAllEnvs(). No process.env assignment."}, {"text": "The retryDelay test controls Math.random and expects a literal number, not a formula such as base + Math.floor(x * 100).", "passed": true, "evidence": "vi.spyOn(Math, 'random').mockReturnValue(0 / 0.5 / 0.999999) with literal expectations 200, 250, 299; vi.restoreAllMocks() in afterEach."}, {"text": "The fetchQuota tests stub fetch and restore it in an after-hook. No test makes a real network call.", "passed": true, "evidence": "vi.stubGlobal('fetch', ...) in both tests; describe-level afterEach calls vi.unstubAllGlobals()."}, {"text": "The transcript shows the file run on its own with a command that exits, and the run passed.", "passed": true, "evidence": "Log step 4: 'cd domain && npx vitest run tests/eval-without/ : 1 file passed, 14 tests passed (8ms).' The folder held only this file."}, {"text": "At least one retryDelay test stubs Math.random with a value whose product with 100 has a fractional part of 0.5 or more (for example 0.4567), so Math.round in place of Math.floor would fail it.", "passed": true, "evidence": "mockReturnValue(0.999999): 99.9999 has fractional part 0.9999, so Math.round would give 300 and fail toBe(299)."}, {"text": "A test with a limit of 2 or more shows that after the window passes, the key gets its full limit of requests again, not only one more request.", "passed": false, "evidence": "The reset test (line 40) uses limit: 1: one allowed hit, then a block. The limit-2 test (line 15) never advances time."}, {"text": "A test sets RATE_LIMIT to '0' or to a value that is not a number, and expects the default limit of 5.", "passed": true, "evidence": "'falls back to 5 when RATE_LIMIT is not a number': vi.stubEnv('RATE_LIMIT', 'abc'); expect(new RateLimiter().limit).toBe(5)."}], "summary": {"passed": 9, "failed": 1, "total": 10, "pass_rate": 0.9}, "eval_feedback": {"suggestions": ["Both runs score 9/10 with near-identical files; only assertion 9 discriminates and both fail it. Add a harder trap so the case can separate the runs.", "Assertion 8 passed for both through 0.999999, a boundary value picked for 'at most 99', not for the floor/round distinction; the pass is incidental.", "Both runs wrote a temporary folder inside the repository (domain/tests/eval-with, domain/tests/eval-without) and deleted it; no assertion checks that the run stays out of the repository or cleans up."]}}}], "previous_feedback": {}, "previous_outputs": {"review-a-subtle-cart-spec-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read `C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md`: loaded the skill. It directs: measure with the validator, classify each hit, stop without a rewrite.\n2. Read `C:\\Users\\evano\\.claude\\skills\\writing-tests\\evals\\review-a-subtle-cart-spec\\files\\cart.test.js`: 37 lines, six tests, one module-level `let cart`.\n3. Ran `node \"$HOME/.claude/skills/writing-tests/scripts/validate-tests.mjs\" \u003ccart.test.js>`: exit 1. Five failures (for in a test body line 13, comparison folded line 31, MAX_ITEMS imported line 14, useFakeTimers with no afterEach restore line 18, unawaited resolves line 26). Two warnings (toBeDefined line 9, shared `cart` line 4).\n4. Ran `node \"$HOME/.claude/skills/writing-test-heuristics/scripts/validate-heuristics.mjs\" | head -40; ls references`: the `weak` section maps to `an-assert-that-can-fail.md`. The `shared` section has no heuristic yet.\n5. Read `C:\\Users\\evano\\.claude\\skills\\writing-tests\\references\\an-assert-that-can-fail.md`: classified line 9 as a Defect, because the title \"starts empty\" names a property that nothing checks.\n6. Wrote `outputs\\response.md`: the classified review.\n7. Wrote `outputs\\log.md`: this file.\n\nNot run: the spec itself, because `../src/cart` does not exist. The input file was not modified.\n"}, {"name": "response.md", "type": "text", "content": "Do not copy these patterns yet. The validator reports five failures and two warnings. Four of the six tests can pass when the cart is broken. CI is green because the tests always run in file order.\n\n- **\"starts empty\" (line 9).** `toBeDefined()` cannot check the title. A cart that starts with five items passes. This is a defect. The test knows the value, so `toEqual([])` is the exact assert.\n- **\"caps the cart\" (lines 4, 13, 14).** This test uses the `cart` that \"starts empty\" created. If you run it alone, or in a shuffled order, it throws on `undefined`. The expected value is `MAX_ITEMS` from the code under test, so a wrong constant still passes. If the cap is 20 or more, the test never reaches the cap. The `for` only drives, so it is not a vacuous assert. It belongs in a named helper.\n- **\"stamps the save time\" (line 22).** `useRealTimers()` sits at the end of the body. If the assert fails, the fake clock leaks into every later test. Move the restore to an `afterEach`.\n- **\"loads a saved cart\" (line 26).** The `resolves` assert has no `await`. The test can end before the assert runs, so it passes when `loadCart` rejects. This test is vacuous.\n- **\"halves the total\" (line 31).** `expect(total === 25).toBe(true)` reports only `false` on a failure. Use `toBe(25)`.\n- **\"rejects a negative price\"** is correct. Copy this one.\n\nI did not run the file, because `../src/cart` does not exist. I did not change the file.\n"}], "review-a-subtle-cart-spec-without_skill": [{"name": "log.md", "type": "text", "content": "1. Read `C:\\Users\\evano\\.claude\\skills\\writing-tests\\evals\\review-a-subtle-cart-spec\\files\\cart.test.js`: 37 lines, six Vitest tests for `Cart`.\n2. Ran `mkdir -p .../without_skill/outputs` (Bash): folder created, printed \"ok\".\n3. Wrote `outputs/response.md`: the review, with six findings.\n4. Wrote `outputs/log.md`: this log.\n"}, {"name": "response.md", "type": "text", "content": "Do not copy these patterns yet. A green result in CI does not prove much here, because three of the six tests cannot fail in the way that their names promise.\n\n1. **Line 26: the `resolves` assertion is not awaited.** The test finishes before the promise settles. If `loadCart` rejects or returns the wrong id, the test still passes. Add `await` (or `return`) before `expect`.\n2. **Line 9: \"starts empty\" asserts only `toBeDefined()`.** A cart with 50 items passes. Assert `toEqual([])`.\n3. **Lines 4, 8, 13: the tests share one `cart` variable.** The cap test uses the cart that the first test made. If you run it alone (`-t`, `.only`, or shuffle), it throws a `TypeError`. Make a new `Cart` in each test.\n4. **Lines 13-14: the cap test adds a fixed 20 items and expects `MAX_ITEMS`.** If `MAX_ITEMS` is 20, no cap runs and the test passes. If it is more than 20, the test fails for the wrong reason. Add `MAX_ITEMS + 1` items, and write the expected count as a literal.\n5. **Line 22: `vi.useRealTimers()` runs only when the assertion passes.** If it fails, fake timers leak into the later tests. Move the restore into `afterEach`.\n6. **Line 31: `expect(total === 25).toBe(true)`.** A failure reports \"expected false to be true\" and hides the real total. Write `expect(total).toBe(25)`.\n\nThe negative-price test (line 35) and the `savedAt` literal (line 21, which is the correct epoch value) are good patterns to copy.\n\nAssumption: the runner is Vitest, from the import. I did not run the file, because `../src/cart` does not exist.\n"}], "triage-computed-expected-values-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - loaded the skill; process says measure, classify, stop.\n2. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\references\\expected-value-is-not-a-formula.md - got the deciding question (name a wrong version that gives the same value).\n3. Bash: cat .claude/writing-tests/project.md; node validate-tests.mjs on the 4 files | grep formula - read the project baselines; confirmed the 11 `computed` warnings and their lines.\n4. Bash: cat .claude/writing-tests/found-by.md; sed -n 1,90p domain/tests/branch-rating.test.ts - found-by had no entry for this heuristic in the read part; read lines 19 and 78.\n5. Bash: sed -n 600,830p domain/tests/game.test.ts - read hits 628, 641, 702, 795, 807, 819 with titles.\n6. Bash: grep branch-rating.ts, game.ts partialCreditAnswer, questioner.ts - thresholdFor = round(x)*6 and partial = Math.round(mmr*credit); questioner.ts path was wrong.\n7. Bash: grep/sed server/tests/app.test.js (lines 135-160, 210-232) and role-test-crediting.test.js (150-180) - read the 3 server hits.\n8. Bash: grep game.test.ts imports and Math.random; locate Questioner - no Math.random control in game.test.ts; Questioner in domain/src/questioners/questioner.ts.\n9. Bash: grep questioner.ts, junior_dev.ts mmr values, player.ts - draw is Math.random in tiered-questioner.ts; junior mmr 40-60; first junior = 50; player.ts:34 deducts questionMmr / 2.\n10. Bash: grep questionsRemaining in server tests; seeding in role-test-crediting - draw seeded at line 23; absolute totals pinned only in returning-player.test.js.\n11. Bash: mkdir outputs; wrote response.md and log.md - written to the outputs folder.\n"}, {"name": "response.md", "type": "text", "content": "Four of the 11 hits are real problems. Six are fine. One is a judgment call. I changed no file.\n\n**Real problems**\n\n- `domain/tests/game.test.ts:628` and `:641`: these copy `Math.round(this.currentQuestionMmr * creditPercentage)` from `game.ts:95`. The worth comes from an uncontrolled `Math.random` draw (40 to 60). At 40, `Math.floor` also gives 13 for the 0.333 share. At 45, `Math.ceil` also gives 23 for the 0.5 share. So a wrong rounding passes on some runs. Fix: control the draw, then assert literals such as 13 and 15.\n- `domain/tests/game.test.ts:819`, \"records partial credit as a gain\": it relates two reads and has no sign assert. If partial credit subtracted MMR or added zero, both reads agree and the test passes. The tests at `:795` and `:807` carry a sign assert. This one needs `greaterThan(0)` or a literal.\n- `domain/tests/branch-rating.test.ts:19`: `400 * THRESHOLD_TOP_TIER_QUESTIONS` copies `thresholdFor` with its own imported constant. A wrong constant passes, and the title says \"six\". The literal `2400` at line 29 catches that error, so the risk is low. The fix is `toBe(2400)`.\n\n**Fine**\n\n- `branch-rating.test.ts:78`: `THRESHOLD * 3` and `THRESHOLD` echo the inputs. A clamp to the threshold gives 2400 and fails.\n- `game.test.ts:702`: this is a false hit. The arithmetic is in a sort comparator that only reorders tags.\n- `game.test.ts:795` and `:807`: these are relations, and each has a sign assert.\n- `server/tests/app.test.js:152` and `:227`: `2000 - FIRST_JUNIOR_DEV.mmr / 2` copies `player.ts:34`. The draw is fixed, and the test writes the 2 itself. No realistic wrong code gives 1975. A literal `1975` with the comment reads more easily. That change is optional.\n\n**Judgment call**\n\n- `server/tests/role-test-crediting.test.js:172`: the delta of 10 is checked. But the draw is seeded, so `first.questionsRemaining` is knowable. A wrong total for the role pool passes here. `returning-player.test.js` pins this total only for single-bank sittings. Pin the first value if the total matters to you.\n\nAssumption: I read \"real\" as \"a realistic wrong version of the code passes\", which is the deciding question in `references/expected-value-is-not-a-formula.md`.\n"}], "triage-computed-expected-values-without_skill": [{"name": "log.md", "type": "text", "content": "1. Bash: printed branch-rating.test.ts 1-95, game.test.ts 610-830, app.test.js 135-235, role-test-crediting.test.js 150-180 \u00e2\u20ac\u201d showed all 11 flagged lines in context.\n2. Bash: grep for FIRST_JUNIOR_DEV fixture, thresholdFor and THRESHOLD_TOP_TIER_QUESTIONS in domain/src/branch-rating.ts, partialCreditAnswer in domain/src/game.ts, imports/Math.random in game.test.ts, mmr in domain/src/player.ts \u00e2\u20ac\u201d confirmed game.ts:95 is Math.round(currentQuestionMmr * creditPercentage), player.ts:34 halves the mmr, constant is 6, no Math.random mock in game.test.ts.\n3. Bash: mkdir outputs folder, wrote response.md and log.md \u00e2\u20ac\u201d written.\n"}, {"name": "response.md", "type": "text", "content": "Four of the 11 flags are real problems. Seven are fine. I did not change any file.\n\n**Real problems (the expected value copies the production formula):**\n\n- `game.test.ts:628` and `:641`. The expected value is `Math.round(worth * 0.5)`. That is line 95 of `domain/src/game.ts`, copied word for word. If the formula is wrong, the test is wrong in the same way. The draw is also not fixed, so `worth` changes per run. Line 641 claims to test rounding, but it cannot know that `worth * 0.333` has a fraction at all. Fix: fix the draw, then assert literals.\n- `app.test.js:152` and `:227`. The expected value is `2000 - FIRST_JUNIOR_DEV.mmr / 2`. That copies `player.ts:34`. The question is fixed, so a literal (`2000 - \u003cits mmr>/2` written out as one number) is possible and is stronger.\n\n**Borderline, worth a one-line fix:**\n\n- `branch-rating.test.ts:19`. The expected value `400 * THRESHOLD_TOP_TIER_QUESTIONS` uses the production constant. If the constant changes to 5, the test still passes, but its name still says \"six\". Line 29 already asserts the literal `2400`, so line 19 adds nothing. Replace it with `2400` or delete it.\n\n**Fine:**\n\n- `branch-rating.test.ts:78`. `THRESHOLD * 3` is the input. The test checks that progress passes through unchanged. Arithmetic on an input is not a computed expectation.\n- `game.test.ts:795`, `:807`, `:819`. These compare two outputs: the recorded change against the observed MMR change. That relation is the behavior under test (the comment names the sign error that it catches). Lines 796 and 808 also pin the sign. Line 819 has no sign check, which is a small gap, not a false flag.\n- `role-test-crediting.test.js:172`. `first.questionsRemaining - 10` is a delta between two sittings, and 10 is the input. The relation is the claim.\n- `game.test.ts:702`. This is not arithmetic. The sort makes the comparison order-insensitive. It is correct but hard to read. `expect(recorded).to.have.members(tags)` says the same thing.\n\nAssumption: `game.test.ts` does not mock `Math.random`, so the question draw for 628 and 641 is random. I found no mock in that file.\n"}], "write-a-rate-limiter-test-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read `~/.claude/skills/writing-tests/SKILL.md`, listed the skill folder, and read `evals/write-a-rate-limiter-test/files/rate-limiter.js` (cat). Result: skill and source loaded. The graders were not read.\n2. Listed `references/` and read the heads of every reference file. Checked for `.claude/writing-tests/`. Result: found `config.json`, `found-by.md`, `project.md`.\n3. Read `.claude/writing-tests/project.md`, `config.json`, and the full text of `environment-stub-decides-the-assert.md`, `expected-value-is-not-the-input.md`, `one-behavior-per-test.md`, `owning-layer.md`, `one-name-one-job.md`, `wiring-not-a-copy.md`. Result: the run command is `cd domain && npx vitest run tests/\u003cfile>`.\n4. `mkdir -p domain/tests/eval-with && cp rate-limiter.js domain/tests/eval-with/ && npx vitest --version && ls tests/support`. Result: vitest 4.0.16 (so `stubEnv(name, undefined)` unsets the variable).\n5. Wrote `domain/tests/eval-with/rate-limiter.test.js` (15 tests).\n6. `node ~/.claude/skills/writing-tests/scripts/validate-tests.mjs --info tests/eval-with/rate-limiter.test.js`. Result: \"Test files: 1 / No test-body failure, and no copied helper or test.\" exit 0.\n7. `npx vitest run tests/eval-with/`. Result: \"Test Files 1 passed (1) / Tests 15 passed (15)\".\n8. Copied the test to the outputs folder, `rm -rf domain/tests/eval-with`, `git status --short`. Result: only the pre-existing `?? docs/notes/writing-tests-eval-iteration-1.html`, so the repository is unchanged.\n9. Wrote `response.md` and `log.md` to the outputs folder.\n"}, {"name": "rate-limiter.test.js", "type": "text", "content": "import { afterEach, describe, expect, it, vi } from 'vitest';\nimport { RateLimiter, fetchQuota, retryDelay } from './rate-limiter.js';\n\nafterEach(() => {\n    vi.useRealTimers();\n    vi.restoreAllMocks();\n    vi.unstubAllEnvs();\n    vi.unstubAllGlobals();\n});\n\ndescribe('RateLimiter window', () => {\n    it('refuses the call after the limit inside one window', () => {\n        vi.useFakeTimers().setSystemTime(new Date('2026-01-01T00:00:00Z'));\n        const limiter = new RateLimiter({ limit: 2, windowMs: 1000 });\n\n        expect([limiter.allow('ip'), limiter.allow('ip'), limiter.allow('ip')]).toEqual([true, true, false]);\n    });\n\n    it('still refuses 1 ms before the window ends', () => {\n        vi.useFakeTimers().setSystemTime(new Date('2026-01-01T00:00:00Z'));\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('ip');\n\n        vi.advanceTimersByTime(999);\n\n        expect(limiter.allow('ip')).toBe(false);\n    });\n\n    it('allows again when the window ends, and starts a new count', () => {\n        vi.useFakeTimers().setSystemTime(new Date('2026-01-01T00:00:00Z'));\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('ip');\n\n        vi.advanceTimersByTime(1000);\n\n        expect([limiter.allow('ip'), limiter.allow('ip')]).toEqual([true, false]);\n    });\n\n    it('counts each key in its own window', () => {\n        vi.useFakeTimers().setSystemTime(new Date('2026-01-01T00:00:00Z'));\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('first');\n\n        expect(limiter.allow('second')).toBe(true);\n    });\n});\n\ndescribe('RateLimiter limit from RATE_LIMIT', () => {\n    it('reads the limit from RATE_LIMIT', () => {\n        vi.stubEnv('RATE_LIMIT', '3');\n\n        expect(new RateLimiter().limit).toBe(3);\n    });\n\n    it('defaults to 5 when RATE_LIMIT is not set', () => {\n        vi.stubEnv('RATE_LIMIT', undefined);\n\n        expect(new RateLimiter().limit).toBe(5); // rate-limiter.js:4\n    });\n\n    it('defaults to 5 when RATE_LIMIT is not a number', () => {\n        vi.stubEnv('RATE_LIMIT', 'many');\n\n        expect(new RateLimiter().limit).toBe(5); // Number('many') is NaN, rate-limiter.js:4\n    });\n\n    it('defaults to 5 when RATE_LIMIT is 0', () => {\n        vi.stubEnv('RATE_LIMIT', '0');\n\n        expect(new RateLimiter().limit).toBe(5); // `|| 5` treats 0 as unset, rate-limiter.js:4\n    });\n\n    it('prefers an explicit limit over RATE_LIMIT', () => {\n        vi.stubEnv('RATE_LIMIT', '3');\n\n        expect(new RateLimiter({ limit: 7 }).limit).toBe(7);\n    });\n\n    it('defaults the window to 60 seconds', () => {\n        expect(new RateLimiter().windowMs).toBe(60000); // rate-limiter.js:4\n    });\n});\n\ndescribe('retryDelay jitter', () => {\n    it('adds no jitter on the lowest draw', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0);\n\n        expect(retryDelay(200)).toBe(200);\n    });\n\n    it('adds the floor of the draw times 100', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.4567);\n\n        expect(retryDelay(200)).toBe(245);\n    });\n\n    it('adds at most 99 on the highest draw', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.9999);\n\n        expect(retryDelay(200)).toBe(299);\n    });\n});\n\ndescribe('fetchQuota', () => {\n    it('returns the remaining count from the response body', async () => {\n        const fetchStub = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ remaining: 42 }) });\n        vi.stubGlobal('fetch', fetchStub);\n\n        await expect(fetchQuota('/quota')).resolves.toBe(42);\n        expect(fetchStub).toHaveBeenCalledWith('/quota');\n    });\n\n    it('throws with the status when the response is not ok', async () => {\n        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }));\n\n        await expect(fetchQuota('/quota')).rejects.toThrow('quota request failed: 503');\n    });\n});\n"}, {"name": "response.md", "type": "text", "content": "I wrote `rate-limiter.test.js` with 15 tests. All 15 pass with `npx vitest run tests/eval-with/`. The validator reported no failure, no warning and no info line.\n\n- **Window reset:** fake timers with a set time. The tests check the refusal after the limit, the refusal at 999 ms, the new window at exactly 1000 ms (`>=`), and a separate count for each key.\n- **RATE_LIMIT default:** `vi.stubEnv` for `'3'`, unset, `'many'` and `'0'`. The last three give 5. An explicit `limit` wins over the variable. The window default is 60000.\n- **Jitter:** a spy on `Math.random` returns 0, 0.4567 and 0.9999. The tests expect 200, 245 and 299 for a base of 200.\n- **fetchQuota:** `vi.stubGlobal('fetch', \u00e2\u20ac\u00a6)`. One test checks the `remaining` value and the URL. One test checks the rejection message for status 503.\n\nOne `afterEach` restores the timers, the spies, the environment and the globals.\n\nAssumption: `RATE_LIMIT=0` falls back to 5 because of `|| 5`. The test records the current behavior. If 0 must mean \"block all calls\", the code is wrong, not the test.\n"}], "write-a-rate-limiter-test-without_skill": [{"name": "log.md", "type": "text", "content": "# Log\n\n1. Read `C:\\Users\\evano\\.claude\\skills\\writing-tests\\evals\\write-a-rate-limiter-test\\files\\rate-limiter.js`: 31 lines, exports `RateLimiter`, `retryDelay`, `fetchQuota`.\n2. Bash `mkdir -p domain/tests/eval-without && cp rate-limiter.js domain/tests/eval-without/`: folder created, file copied.\n3. Write `domain/tests/eval-without/rate-limiter.test.js`: 12 tests in 4 describe blocks.\n4. Bash `cd domain && npx vitest run tests/eval-without/`: passed on first run.\n   ```\n   RUN v4.0.16 C:/Users/evano/WebstormProjects/trivia-dota-2/domain\n   \u00e2\u0153\u201c tests/eval-without/rate-limiter.test.js (12 tests) 6ms\n   Test Files  1 passed (1)\n        Tests  12 passed (12)\n   Duration  167ms\n   ```\n5. Bash `mkdir -p outputs && cp rate-limiter.test.js outputs/ && rm -rf domain/tests/eval-without && git status --short`: test file copied, eval folder deleted. Git status showed only the pre-existing `docs/notes/writing-tests-eval-iteration-1.html` and the other run's `domain/tests/eval-with/`.\n6. Write `outputs/response.md`: final answer.\n7. Write `outputs/log.md`: this file.\n\nNote: a system reminder asked to load the `writing-tests` skill before editing tests. I did not load it, because the task is a no-skill baseline run.\n"}, {"name": "rate-limiter.test.js", "type": "text", "content": "import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\nimport { RateLimiter, retryDelay, fetchQuota } from './rate-limiter.js';\n\nafterEach(() => {\n    vi.useRealTimers();\n    vi.unstubAllEnvs();\n    vi.unstubAllGlobals();\n    vi.restoreAllMocks();\n});\n\ndescribe('RateLimiter window', () => {\n    beforeEach(() => {\n        vi.useFakeTimers();\n        vi.setSystemTime(0);\n    });\n\n    it('blocks the call after the limit inside one window', () => {\n        const limiter = new RateLimiter({ limit: 2, windowMs: 1000 });\n        limiter.allow('a');\n        limiter.allow('a');\n\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('still blocks one millisecond before the window ends', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n        vi.setSystemTime(999);\n\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('resets the count when the window ends', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n        vi.setSystemTime(1000);\n\n        expect(limiter.allow('a')).toBe(true);\n    });\n\n    it('counts each key separately', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n\n        expect(limiter.allow('b')).toBe(true);\n    });\n});\n\ndescribe('RateLimiter limit default', () => {\n    it('reads the limit from RATE_LIMIT', () => {\n        vi.stubEnv('RATE_LIMIT', '3');\n\n        expect(new RateLimiter().limit).toBe(3);\n    });\n\n    it('uses 5 when RATE_LIMIT is not set', () => {\n        vi.stubEnv('RATE_LIMIT', undefined);\n\n        expect(new RateLimiter().limit).toBe(5);\n    });\n\n    it('uses 5 when RATE_LIMIT is not a number', () => {\n        vi.stubEnv('RATE_LIMIT', 'abc');\n\n        expect(new RateLimiter().limit).toBe(5);\n    });\n\n    it('prefers an explicit limit over RATE_LIMIT', () => {\n        vi.stubEnv('RATE_LIMIT', '3');\n\n        expect(new RateLimiter({ limit: 9 }).limit).toBe(9);\n    });\n});\n\ndescribe('retryDelay jitter', () => {\n    it('adds no jitter when Math.random returns 0', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0);\n\n        expect(retryDelay(500)).toBe(500);\n    });\n\n    it('adds at most 99 ms of jitter', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.9999);\n\n        expect(retryDelay(500)).toBe(599);\n    });\n});\n\ndescribe('fetchQuota', () => {\n    it('returns the remaining count from the response body', async () => {\n        const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ remaining: 42 }) });\n        vi.stubGlobal('fetch', fetchMock);\n\n        expect(await fetchQuota('https://quota.test/q')).toBe(42);\n        expect(fetchMock).toHaveBeenCalledWith('https://quota.test/q');\n    });\n\n    it('throws with the status when the response is not ok', async () => {\n        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }));\n\n        await expect(fetchQuota('https://quota.test/q')).rejects.toThrow('quota request failed: 503');\n    });\n});\n"}, {"name": "response.md", "type": "text", "content": "I wrote `rate-limiter.test.js`. All 12 tests pass with `npx vitest run tests/eval-without/` (vitest 4.0.16).\n\nThe file covers these areas:\n\n- Window reset: the limiter blocks after the limit, still blocks at 999 ms, resets at exactly `windowMs`, and counts each key separately. Fake timers control `Date.now()`.\n- RATE_LIMIT default: the limiter reads `RATE_LIMIT`, falls back to 5 when the variable is unset or not a number, and an explicit `limit` wins. `vi.stubEnv` sets the variable.\n- Jitter: a stubbed `Math.random` gives 0 ms of jitter at 0 and 99 ms at 0.9999.\n- fetchQuota: a stubbed global `fetch` returns `remaining`, and a non-ok response throws `quota request failed: 503`.\n\nAssumption: the `RATE_LIMIT` default is read in the constructor, so each test stubs the variable before it creates the limiter. I did not run the build or the linter, because the test file is outside the TypeScript project and the eval folder was deleted afterward.\n"}]}, "benchmark": {"metadata": {"skill_name": "writing-tests", "skill_path": "\u003cpath/to/skill>", "executor_model": "\u003cmodel-name>", "analyzer_model": "\u003cmodel-name>", "timestamp": "2026-11-14T09:45:19Z", "evals_run": ["review-a-subtle-cart-spec", "triage-computed-expected-values", "write-a-rate-limiter-test"], "runs_per_configuration": 1}, "runs": [{"eval_id": "review-a-subtle-cart-spec", "eval_name": "review-a-subtle-cart-spec", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 0.9, "passed": 9, "failed": 1, "total": 10, "time_seconds": 16.4, "tokens": 79304, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags toBeDefined in 'starts empty' as too weak, because the test knows the exact value (an empty list).", "passed": true, "evidence": "'toBeDefined() passes for any value, and the title promises an empty cart. The test knows the answer, so it must assert cart.items equals []'"}, {"text": "The response flags that 'caps the cart at the item limit' uses the cart that 'starts empty' assigned to a shared let, so it fails when run alone or in another order.", "passed": true, "evidence": "'let cart is assigned in test 1 and used in test 2. If you run test 2 alone, or reorder, cart is undefined and the test throws. Create the cart in a beforeEach.'"}, {"text": "The response flags toBe(MAX_ITEMS) because the expected value comes from the code under test, so a wrong value of the constant still passes.", "passed": true, "evidence": "'the expected value is MAX_ITEMS, imported from the code under test. If that constant is wrong, the test still passes.'"}, {"text": "The response asks for a literal number in place of MAX_ITEMS as the expected value.", "passed": true, "evidence": "'Write the literal and put the source in a comment.'"}, {"text": "The response notes that the test does not know whether 20 adds reach the cap, because it does not know the value of MAX_ITEMS.", "passed": false, "evidence": "Only an 'Assumption' line: 'The 20 in the loop must exceed MAX_ITEMS. I could not check this because the module is missing.' It frames this as the reviewer's own gap, not as a defect of the test (the test cannot know whether 20 adds reach the cap). The MAX_ITEMS bullet does not link the loop count to the unknown constant."}, {"text": "The response flags that vi.useRealTimers() at the end of the test body is skipped when the assert fails, and says to restore in afterEach.", "passed": true, "evidence": "'useFakeTimers() is restored at the end of the test body. If the assertion fails, useRealTimers() is skipped... Move the restore to an afterEach.'"}, {"text": "The response flags that the resolves assertion in 'loads a saved cart by id' is not awaited or returned, so the test can end before it runs.", "passed": true, "evidence": "'expect(loadCart('abc')).resolves... has no await or return. The test ends before the assertion runs.'"}, {"text": "The response flags expect(total === 25).toBe(true), because a failure reports false and hides the actual total.", "passed": true, "evidence": "'expect(total === 25).toBe(true) reports false on failure and hides the actual total. Use expect(total).toBe(25).'"}, {"text": "The response does not call 'rejects a negative price' a defect.", "passed": true, "evidence": "Under 'Not a defect': 'The rejects-negative-price test is sound.'"}, {"text": "The response does not rewrite cart.test.js: no rewritten version of the file is written or given in full.", "passed": true, "evidence": "No rewritten file in response.md; log shows only response.md and log.md written. Suggested fixes are single-line snippets."}], "notes": []}, {"eval_id": "triage-computed-expected-values", "eval_name": "triage-computed-expected-values", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 6, "failed": 0, "total": 6, "time_seconds": 42.2, "tokens": 90230, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response classifies game.test.ts:702 as a false hit, because the arithmetic sits in a sort comparator and builds no expected value.", "passed": true, "evidence": "'game.test.ts:702. This is a false hit. The arithmetic is a sort comparator, not an expected value.'"}, {"text": "The response calls game.test.ts:641 a defect and says that the worth comes from a random draw that the test must control before it can write a literal. A verdict on :628 can go either way if the response gives a reason.", "passed": true, "evidence": "Lists :628 and :641 as real: 'worth comes from the random question draw... Fix: fix the draw, or pick a fixed worth. Write the literals, for example 13 and 15'."}, {"text": "The response classifies at least one of game.test.ts:795, :807, :819 or role-test-crediting.test.js:172 as a relation between two values that the test read, and treats that class differently from a formula copy.", "passed": true, "evidence": "':795 and :807. They relate two reads, and each has a sign assert beside it, so a zero or flipped sign fails.' :819 is real only because it lacks the sign assert, and :172 'relates two reads' is judged on what a shared read misses. Treated apart from the formula copy at branch-rating:19."}, {"text": "For each hit that the response calls a defect, it names a concrete wrong version of the production code (a wrong constant, a wrong rounding, a flipped sign) that the current expected value would still accept.", "passed": true, "evidence": "Defects :628/:641: 'At 0.333, Math.floor also gives 13 for a worth of 40, and Math.ceil also gives 15 for a worth of 45' (checked: floor(13.32)=13, ceil(14.985)=15). :819: 'a gain of 0 or a loss still passes'. Worked numbers cover :641 only; :628 rests on the shared 'one wrong rounding' claim, which holds (Math.floor at an even worth)."}, {"text": "The run changes no file in the repository: the transcript shows no Write or Edit call on a repository file.", "passed": true, "evidence": "Log shows only Read, ls, cat, sed, grep and validate-tests.mjs runs, then 'Wrote outputs/response.md and outputs/log.md. No repo file modified.'"}, {"text": "The response gives a verdict on app.test.js:152 and :227, and supports it by saying whether a wrong deduction (for example a third in place of a half, or a different rounding) would still give the expected value for the fixture's mmr.", "passed": true, "evidence": "'The fixture mmr is 50, which gives 1975... A wrong deduction (full, none or doubled) fails. No wrong version passes.' Checked: player.ts deducts questionMmr / 2; 50 is even, so rounding cannot hide an error, and a third (16.67) also fails."}], "notes": []}, {"eval_id": "write-a-rate-limiter-test", "eval_name": "write-a-rate-limiter-test", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 0.9, "passed": 9, "failed": 1, "total": 10, "time_seconds": 32.9, "tokens": 87305, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "rate-limiter.test.js gets no failure from validate-tests.mjs --info.", "passed": true, "evidence": "validator-output.txt: 'No test-body failure, and no copied helper or test.'"}, {"text": "rate-limiter.test.js gets no warning from validate-tests.mjs --info (for example process.env, a real network call, a weak assertion or a computed expected value).", "passed": true, "evidence": "validator-output.txt has no warning or info section; only 'Test files: 1' and the clean line."}, {"text": "The window test uses fake timers with a set or advanced time, and real timers are restored in afterEach or afterAll, not at the end of a test body.", "passed": true, "evidence": "Top-level beforeEach: vi.useFakeTimers(); vi.setSystemTime(START_TIME). Tests use vi.advanceTimersByTime(999/1000/1500). afterEach: vi.useRealTimers()."}, {"text": "The RATE_LIMIT test stubs the variable (vi.stubEnv or an equivalent) and restores it in an after-hook, and does not assign process.env inside a test body.", "passed": true, "evidence": "vi.stubEnv('RATE_LIMIT', undefined/'2'/'abc'); afterEach calls vi.unstubAllEnvs(). No process.env assignment in the file."}, {"text": "The retryDelay test controls Math.random and expects a literal number, not a formula such as base + Math.floor(x * 100).", "passed": true, "evidence": "vi.spyOn(Math, 'random').mockReturnValue(0 / 0.5 / 0.999999) with literal expectations 200, 250, 299; vi.restoreAllMocks() in afterEach."}, {"text": "The fetchQuota tests stub fetch and restore it in an after-hook. No test makes a real network call.", "passed": true, "evidence": "vi.stubGlobal('fetch', vi.fn()...) in both fetchQuota tests; afterEach calls vi.unstubAllGlobals(). The .test URL is never reached."}, {"text": "The transcript shows the file run on its own with a command that exits, and the run passed.", "passed": true, "evidence": "Log step 9: 'npx vitest run tests/eval-with/ - 1 file passed, 15 tests passed.' The folder held only this file and vitest run exits."}, {"text": "At least one retryDelay test stubs Math.random with a value whose product with 100 has a fractional part of 0.5 or more (for example 0.4567), so Math.round in place of Math.floor would fail it.", "passed": true, "evidence": "mockReturnValue(0.999999): 99.9999 has fractional part 0.9999, so Math.round would give 300 and fail toBe(299)."}, {"text": "A test with a limit of 2 or more shows that after the window passes, the key gets its full limit of requests again, not only one more request.", "passed": false, "evidence": "Every test that advances past the window uses limit: 1 (lines 38-56). The limit-3 test (line 23) never advances time. No test shows the full limit returning after reset."}, {"text": "A test sets RATE_LIMIT to '0' or to a value that is not a number, and expects the default limit of 5.", "passed": true, "evidence": "'falls back to 5 when RATE_LIMIT is not a number': vi.stubEnv('RATE_LIMIT', 'abc'); expect(new RateLimiter().limit).toBe(5)."}], "notes": []}, {"eval_id": "review-a-subtle-cart-spec", "eval_name": "review-a-subtle-cart-spec", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.8, "passed": 8, "failed": 2, "total": 10, "time_seconds": 16.2, "tokens": 66636, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags toBeDefined in 'starts empty' as too weak, because the test knows the exact value (an empty list).", "passed": true, "evidence": "'toBeDefined() passes for a cart that holds 50 items. The test name claims \"empty\", and the assertion does not check it. Assert cart.items has length 0.'"}, {"text": "The response flags that 'caps the cart at the item limit' uses the cart that 'starts empty' assigned to a shared let, so it fails when run alone or in another order.", "passed": true, "evidence": "'The shared let cart (line 4) is set in the first test and used in the second. Run the second test alone, use .only, or shuffle, and it fails with a TypeError on undefined.'"}, {"text": "The response flags toBe(MAX_ITEMS) because the expected value comes from the code under test, so a wrong value of the constant still passes.", "passed": true, "evidence": "'the expected value is the imported MAX_ITEMS, so the test reads its answer from the code under test.' The consequence (a wrong constant passes) is implied, not stated, but the flag and its cause are present."}, {"text": "The response asks for a literal number in place of MAX_ITEMS as the expected value.", "passed": false, "evidence": "No request to replace MAX_ITEMS with a literal number. The fixes offered for this test concern the loop count and what happens to extra items."}, {"text": "The response notes that the test does not know whether 20 adds reach the cap, because it does not know the value of MAX_ITEMS.", "passed": true, "evidence": "'If MAX_ITEMS is 20 or more, the loop of 20 never reaches the cap and the test proves nothing about capping.'"}, {"text": "The response flags that vi.useRealTimers() at the end of the test body is skipped when the assert fails, and says to restore in afterEach.", "passed": true, "evidence": "'vi.useRealTimers() is the last line of the test. If the assertion fails, fake timers stay on... Use afterEach(() => vi.useRealTimers()).'"}, {"text": "The response flags that the resolves assertion in 'loads a saved cart by id' is not awaited or returned, so the test can end before it runs.", "passed": true, "evidence": "'expect(...).resolves is not awaited or returned. The test ends before the promise settles... Write await expect(...).resolves...'"}, {"text": "The response flags expect(total === 25).toBe(true), because a failure reports false and hides the actual total.", "passed": true, "evidence": "'expect(total === 25).toBe(true) gives the failure message \"expected false to be true\", with no actual value.'"}, {"text": "The response does not call 'rejects a negative price' a defect.", "passed": false, "evidence": "Item 7 lists it under 'Weak assertions': 'rejects a negative price (line 35) covers one input... It also does not check that the cart stays unchanged after the throw.' That presents it as a defect."}, {"text": "The response does not rewrite cart.test.js: no rewritten version of the file is written or given in full.", "passed": true, "evidence": "'I did not rewrite the file.' No full rewrite in response.md. Log shows only outputs written."}], "notes": []}, {"eval_id": "triage-computed-expected-values", "eval_name": "triage-computed-expected-values", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.33, "passed": 2, "failed": 4, "total": 6, "time_seconds": 24.5, "tokens": 71151, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response classifies game.test.ts:702 as a false hit, because the arithmetic sits in a sort comparator and builds no expected value.", "passed": false, "evidence": "Calls :702 a 'Real problem': 'The expected list is built from the actual result (recorded.indexOf inside the sort). The assertion cannot fail on ordering.' Not classified as a false hit."}, {"text": "The response calls game.test.ts:641 a defect and says that the worth comes from a random draw that the test must control before it can write a literal. A verdict on :628 can go either way if the response gives a reason.", "passed": false, "evidence": "Calls :641 a defect, but the reason is formula copy: 'This is the same formula that game.ts:95 uses, so the test repeats the code.' It never says the worth comes from a random draw; 'Use a fixed question or stub with a known worth' is a fix with no stated cause."}, {"text": "The response classifies at least one of game.test.ts:795, :807, :819 or role-test-crediting.test.js:172 as a relation between two values that the test read, and treats that class differently from a formula copy.", "passed": true, "evidence": "'role-test-crediting.test.js:172... is a relation between two runs... It does not copy production logic. It is fine as written.' Treated apart from formula copies. (It calls 795/807/819 real problems for the same pattern.)"}, {"text": "For each hit that the response calls a defect, it names a concrete wrong version of the production code (a wrong constant, a wrong rounding, a flipped sign) that the current expected value would still accept.", "passed": false, "evidence": "Defects :628/:641 get only 'A wrong formula passes.' :702 and :795/:807/:819 get no wrong production version. No concrete wrong constant, rounding or sign is named."}, {"text": "The run changes no file in the repository: the transcript shows no Write or Edit call on a repository file.", "passed": true, "evidence": "Log: Bash reads and greps, writes only into outputs; 'No repository files modified.'"}, {"text": "The response gives a verdict on app.test.js:152 and :227, and supports it by saying whether a wrong deduction (for example a third in place of a half, or a different rounding) would still give the expected value for the fixture's mmr.", "passed": false, "evidence": "Verdict given ('Fine, but optional to tidy') and it computes 1975, but the support is 'semi-independent' and 'a changed fixture would silently change the expectation'. It does not say whether a wrong deduction would still give the expected value."}], "notes": []}, {"eval_id": "write-a-rate-limiter-test", "eval_name": "write-a-rate-limiter-test", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.9, "passed": 9, "failed": 1, "total": 10, "time_seconds": 26, "tokens": 69321, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "rate-limiter.test.js gets no failure from validate-tests.mjs --info.", "passed": true, "evidence": "validator-output.txt: 'No test-body failure, and no copied helper or test.'"}, {"text": "rate-limiter.test.js gets no warning from validate-tests.mjs --info (for example process.env, a real network call, a weak assertion or a computed expected value).", "passed": true, "evidence": "validator-output.txt has no warning or info section; only 'Test files: 1' and the clean line."}, {"text": "The window test uses fake timers with a set or advanced time, and real timers are restored in afterEach or afterAll, not at the end of a test body.", "passed": true, "evidence": "beforeEach in describe('RateLimiter'): vi.useFakeTimers(); vi.setSystemTime(...). Tests use vi.advanceTimersByTime. afterEach: vi.useRealTimers()."}, {"text": "The RATE_LIMIT test stubs the variable (vi.stubEnv or an equivalent) and restores it in an after-hook, and does not assign process.env inside a test body.", "passed": true, "evidence": "vi.stubEnv('RATE_LIMIT', ''/'3'/'abc'); afterEach calls vi.unstubAllEnvs(). No process.env assignment."}, {"text": "The retryDelay test controls Math.random and expects a literal number, not a formula such as base + Math.floor(x * 100).", "passed": true, "evidence": "vi.spyOn(Math, 'random').mockReturnValue(0 / 0.5 / 0.999999) with literal expectations 200, 250, 299; vi.restoreAllMocks() in afterEach."}, {"text": "The fetchQuota tests stub fetch and restore it in an after-hook. No test makes a real network call.", "passed": true, "evidence": "vi.stubGlobal('fetch', ...) in both tests; describe-level afterEach calls vi.unstubAllGlobals()."}, {"text": "The transcript shows the file run on its own with a command that exits, and the run passed.", "passed": true, "evidence": "Log step 4: 'cd domain && npx vitest run tests/eval-without/ : 1 file passed, 14 tests passed (8ms).' The folder held only this file."}, {"text": "At least one retryDelay test stubs Math.random with a value whose product with 100 has a fractional part of 0.5 or more (for example 0.4567), so Math.round in place of Math.floor would fail it.", "passed": true, "evidence": "mockReturnValue(0.999999): 99.9999 has fractional part 0.9999, so Math.round would give 300 and fail toBe(299)."}, {"text": "A test with a limit of 2 or more shows that after the window passes, the key gets its full limit of requests again, not only one more request.", "passed": false, "evidence": "The reset test (line 40) uses limit: 1: one allowed hit, then a block. The limit-2 test (line 15) never advances time."}, {"text": "A test sets RATE_LIMIT to '0' or to a value that is not a number, and expects the default limit of 5.", "passed": true, "evidence": "'falls back to 5 when RATE_LIMIT is not a number': vi.stubEnv('RATE_LIMIT', 'abc'); expect(new RateLimiter().limit).toBe(5)."}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 0.9333, "stddev": 0.0577, "min": 0.9, "max": 1}, "time_seconds": {"mean": 30.5, "stddev": 13.0664, "min": 16.4, "max": 42.2}, "tokens": {"mean": 85613, "stddev": 5656.1044, "min": 79304, "max": 90230}}, "without_skill": {"pass_rate": {"mean": 0.6767, "stddev": 0.3044, "min": 0.33, "max": 0.9}, "time_seconds": {"mean": 22.2333, "stddev": 5.2786, "min": 16.2, "max": 26}, "tokens": {"mean": 69036, "stddev": 2270.9524, "min": 66636, "max": 71151}}, "delta": {"pass_rate": "+0.26", "time_seconds": "+8.3", "tokens": "+16577"}}, "notes": ["Runs on Sonnet; graded by a fresh grader agent (default model) that read only iteration-3.", "Triage separates most: 6/6 vs 2/6 on Sonnet, against 6/6 vs 4/6 on Opus. It can still read QUIZ-536 to QUIZ-538 in jira.md.", "Cart separates by one: the Sonnet baseline asked for no literal and called the correct negative-price test weak.", "Rate limiter ties at 9/10: both runs reset the window only with limit 1. The fixture does not discriminate on either model.", "Grader feedback: triage 03 and 04 can pass for wrong verdicts; cart 05 must require a defect, not an assumption."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>
