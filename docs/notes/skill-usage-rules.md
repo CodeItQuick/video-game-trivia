@@ -18,6 +18,7 @@ Many UI skills share the glob `frontend/src/**/*.vue`. Put those rules in one fi
 | `verifying-tests` | It runs coverage or mutation testing and writes tests for the gaps. | Green suites shipped bugs, and coverage did not show why. | You know if a test notices a changed line. | Unscoped: "Before you change a module and trust its suite, load `verifying-tests`." |
 | `writing-process-skills` | It writes a project skill from the real diffs, not from memory. | The quizzes `CLAUDE.md` was written from memory and was wrong. | A skill covers the decisions that the next run needs. | `.claude/skills/**`: "Before you write or revise a skill, load `writing-process-skills`." |
 | `writing-tests` | It keeps branches, loops and try/catch out of tests. | A test with a branch asserts different things on different runs. | Every assertion runs on every pass. | Shipped in `.claude/rules/writing-tests.md`. |
+| `writing-a-lesson` | It writes a batch of lessons as games of step pages, each keyed to a ledger row. | Lesson text drifted past its ledger row, and reviews fixed about 95 sentences. | A lesson teaches only what its claim supports. | Shipped in `.claude/rules/writing-a-lesson.md`. |
 
 ## Vendored skills that fit this stack (Vue, Tailwind, Auth0)
 
