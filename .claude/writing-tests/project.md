@@ -172,8 +172,9 @@ If you do not know whether the test or the production code is wrong, follow
   `writing-test-heuristics/references/evidence.md` from them with
   `node $HOME/.claude/skills/making-a-skill-portable/scripts/bundle-claims.mjs $HOME/.claude/skills/writing-test-heuristics,$HOME/.claude/skills/writing-tests docs/research/practice`.
 - **Test folders:** `domain/tests frontend/test server/tests e2e`.
-- **Skill validator:**
-  `node .claude/skills/writing-process-skills/scripts/validate-skill.mjs $HOME/.claude/skills/writing-tests`.
+- **Skill validator:** from the `anthropic-skills:skill-creator` folder, run
+  `python -m scripts.quick_validate $HOME/.claude/skills/writing-tests`.
+  It needs PyYAML.
 
 The first full run, on 2026-11-02, filed QUIZ-517 to QUIZ-531. The two
 split heuristics are `84edef7` (one behavior per test) and `665ea5c` (the
