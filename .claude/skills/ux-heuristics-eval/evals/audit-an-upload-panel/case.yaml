@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: audit-an-upload-panel
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A list of problems, with no file changed. Nothing shows that an import is
+  running: the button and the status stay the same for minutes. A failure shows
+  a raw code such as ECONNREFUSED, with no cause or next step. There is no way
+  to cancel an import. The "Saving..." then "Saved" indicator on the settings
+  is fine.

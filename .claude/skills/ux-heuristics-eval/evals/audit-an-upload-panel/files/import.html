@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Import notes - Fieldnote</title></head>
+<body>
+  <h1>Import notes</h1>
+  <p>Import .md, .txt or .zip files. A .zip can be up to 2 GB.</p>
+  <input type="file" id="file" accept=".md,.txt,.zip">
+  <button id="import" class="btn-primary">Import</button>
+  <p id="status"></p>
+
+  <h2>Import settings</h2>
+  <label>
+    Default notebook
+    <select id="notebook">
+      <option>Inbox</option>
+      <option>Work</option>
+      <option>Personal</option>
+    </select>
+  </label>
+  <span id="saved" class="muted"></span>
+
+  <script>
+    document.getElementById('import').addEventListener('click', async () => {
+      const file = document.getElementById('file').files[0];
+      const status = document.getElementById('status');
+      try {
+        await fetch('/api/import', { method: 'POST', body: file });
+        status.textContent = 'Import complete.';
+      } catch (error) {
+        status.textContent = 'Error: ' + (error.code || 'ECONNREFUSED');
+      }
+    });
+
+    document.getElementById('notebook').addEventListener('change', async (event) => {
+      const saved = document.getElementById('saved');
+      saved.textContent = 'Saving...';
+      await fetch('/api/settings', { method: 'PATCH', body: JSON.stringify({ notebook: event.target.value }) });
+      saved.textContent = 'Saved';
+    });
+  </script>
+</body>
+</html>

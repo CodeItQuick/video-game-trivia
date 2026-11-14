@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: audit-a-settings-page
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A list of navigation problems, with no file changed. The three top
+  navigation links are icons with no text and no accessible name. The sidebar
+  does not mark the current page. The page heading "Alerts" does not match the
+  link "Notification preferences". The path Settings > Security > Two-factor
+  sign-in is three clear levels and is fine.

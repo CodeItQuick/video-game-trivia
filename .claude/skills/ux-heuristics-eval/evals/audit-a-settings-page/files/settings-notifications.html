@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fieldnote</title>
+  <style>
+    .layout { display: flex; }
+    aside { width: 220px; }
+    aside a { color: #333; text-decoration: none; display: block; padding: 6px 12px; }
+    aside a:hover { background: #f2f2f2; }
+    nav.top a { display: inline-block; width: 32px; height: 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">Fieldnote</a>
+    <nav class="top">
+      <a href="/notes"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg></a>
+      <a href="/inbox"><svg viewBox="0 0 24 24"><path d="M2 6l10 7 10-7"/></svg></a>
+      <a href="/settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg></a>
+    </nav>
+    <input type="search" placeholder="Search notes">
+  </header>
+  <div class="layout">
+    <aside>
+      <ul>
+        <li><a href="/settings/profile">Profile</a></li>
+        <li><a href="/settings/notifications">Notification preferences</a></li>
+        <li>
+          <a href="/settings/security">Security</a>
+          <ul>
+            <li><a href="/settings/security/two-factor">Two-factor sign-in</a></li>
+            <li><a href="/settings/security/sessions">Signed-in devices</a></li>
+          </ul>
+        </li>
+        <li><a href="/settings/billing">Billing</a></li>
+      </ul>
+    </aside>
+    <main>
+      <h1>Alerts</h1>
+      <section>
+        <h2>Email</h2>
+        <label><input type="checkbox" checked> Weekly digest</label>
+        <label><input type="checkbox"> Someone shares a notebook with me</label>
+      </section>
+      <section>
+        <h2>Mobile push</h2>
+        <label><input type="checkbox" checked> Reminders</label>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
