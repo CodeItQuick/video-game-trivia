@@ -140,6 +140,12 @@ and `skills-lock.json` pins a hash of the vendored copy, so a reinstall of
 candidate over `.claude/skills/ux-heuristics/SKILL.md`, commit it, and name the
 hash mismatch in the commit message.
 
+## Results so far
+
+| Iteration | Mode | Model | With skill | Without | Note |
+|---|---|---|---|---|---|
+| 1 | Measure | Sonnet | 92.5% | 92.5% | All six cases tie. The skill costs 18% more tokens. Both failures are fixture faults: the date decoy has a stale `max`, and the save decoy never checks its response. |
+
 ## Run prompts
 
 With a skill:
