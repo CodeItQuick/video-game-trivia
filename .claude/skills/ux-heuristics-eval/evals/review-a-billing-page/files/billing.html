@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Billing - Fieldnote</title>
+  <style>
+    .tabs a { padding: 8px 16px; color: #444; text-decoration: none; }
+    .btn-primary { background: #2b59c3; color: #fff; padding: 8px 16px; border: 0; }
+    .btn-danger { background: #c32b2b; color: #fff; padding: 8px 16px; border: 0; }
+    .icon-btn { width: 28px; height: 28px; border: 0; background: none; }
+  </style>
+</head>
+<body>
+  <header><a href="/" class="logo">Fieldnote</a></header>
+  <nav class="tabs">
+    <a href="/account">Account</a>
+    <a href="/account/billing">Billing</a>
+    <a href="/account/team">Team</a>
+  </nav>
+  <main>
+    <h1>Billing</h1>
+    <section class="plan">
+      <h2>Your plan</h2>
+      <p>Pro, monthly. $8 per month. Next charge on 3 December.</p>
+      <button class="btn-primary">Change plan</button>
+      <button class="btn-danger">Cancel plan</button>
+    </section>
+    <section>
+      <h2>Payment method</h2>
+      <p>Visa ending 4242, expires 08/27. <a href="/account/billing/card">Update</a></p>
+    </section>
+    <section>
+      <h2>Invoices</h2>
+      <table>
+        <tr><th>Date</th><th>Amount</th><th></th></tr>
+        <tr><td>3 November</td><td>$8.00</td><td><button class="icon-btn"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></td></tr>
+        <tr><td>3 October</td><td>$8.00</td><td><button class="icon-btn"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></button></td></tr>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shipping - Fieldnote Store</title>
+  <style>.req { color: #c32b2b; }</style>
+</head>
+<body>
+  <h1>Where should we ship your notebook?</h1>
+  <p class="legend"><span class="req">*</span> Required field</p>
+  <form>
+    <label>Full name <span class="req">*</span> <input name="name" required></label>
+    <label>Address line 1 <span class="req">*</span> <input name="address1" required></label>
+    <label>Address line 2 <input name="address2"></label>
+    <label>City <span class="req">*</span> <input name="city" required></label>
+    <label>Postal code <span class="req">*</span> <input name="postal" required></label>
+    <label>Country <span class="req">*</span> <select name="country" required><option>Canada</option><option>United States</option></select></label>
+    <label>Phone <span class="req">*</span> <input name="phone" type="tel" required></label>
+    <label>Email <span class="req">*</span> <input name="email" type="email" required></label>
+    <button type="submit">Continue to payment</button>
+  </form>
+</body>
+</html>

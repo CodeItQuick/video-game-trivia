@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: three-click-rule
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Advice against the merge. The number of clicks matters less than whether
+  each click is obvious and confidence-building, so the three-click rule is not
+  a good target. The current grouping is clear, and one page of 40 options
+  would be harder to scan.

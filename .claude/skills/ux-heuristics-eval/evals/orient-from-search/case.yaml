@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: orient-from-search
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  An orientation review. Nothing on the page names the product or the site,
+  so a visitor from search cannot tell whose help center this is. There is no
+  search box. Nothing shows which help section the article sits in. The heading
+  "Export your notes" matches the search result title and is fine.

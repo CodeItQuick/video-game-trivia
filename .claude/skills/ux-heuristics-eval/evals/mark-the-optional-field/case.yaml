@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: mark-the-optional-field
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A recommendation with no file changed. Seven of the eight fields are
+  required, so the form must mark the one optional field ("Address line 2
+  (optional)") and drop the seven asterisks. Marking the exception is less noise
+  than marking the rule.

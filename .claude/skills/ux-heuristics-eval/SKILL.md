@@ -52,6 +52,17 @@ flag more, not less.
 | `review-a-cancel-flow` | Dark patterns | A plainly stated annual price |
 | `confirm-every-delete` | Heuristic conflicts, Nielsen 3 | Removing a tag |
 | `audit-an-upload-panel` | Nielsen 1 and 9, Quick Diagnostic | A "Saving…" then "Saved" indicator |
+| `review-a-billing-page` | Scoring, severity scale, Trunk Test | None |
+| `orient-from-search` | Trunk Test (the six questions) | A heading that matches the search result |
+| `mark-the-optional-field` | Common Mistakes: mark optional fields | None |
+| `three-click-rule` | Krug 2: clicks do not matter | None |
+
+Iteration 1 showed that a baseline Sonnet already passes the first six cases.
+The last four test what only the skill says: the unprompted score, severity
+and path to 10/10, the six Trunk Test questions, and two Krug and Common
+Mistakes rules that contradict common practice. A case that ties in every
+iteration cannot protect a rule, so write the next case against a rule a
+baseline does not know.
 
 A decoy grader of the form "does not call X a problem" also passes when the
 response never mentions X. Read a decoy pass as "no false alarm", not as
