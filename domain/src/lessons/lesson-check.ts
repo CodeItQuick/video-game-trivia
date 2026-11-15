@@ -1,7 +1,7 @@
-import type { Game, GapGuesser, Graphic, Lesson } from './lesson.js';
+import type { Game, GapGuesser, Graphic, Lesson, StepKey } from './lesson.js';
 import { claimsById, type Citations } from './lesson-view.js';
 import { lessonGroups, type LessonGroup } from './groups.js';
-import { lessonWordCount, paragraphsOf, sentenceCount, wordCount } from './lesson-text.js';
+import { asidesOf, lessonWordCount, paragraphsOf, sentenceCount, wordCount } from './lesson-text.js';
 
 export { sentenceCount };
 
@@ -30,13 +30,34 @@ export function pickedGames(lesson: Lesson): string[] {
 function gameLessonProblems(lesson: Lesson): string[] {
     const { id } = lesson;
     const picked = pickedGames(lesson).length;
-    const graded = lesson.apply.filter(step => step.claimId);
+    const apply = lesson.apply ?? [];
+    const graded = apply.filter(step => step.claimId);
     return [
-        ...(lesson.truthCheck ? [] : [`${id}: game lesson has no truth check`]),
-        ...(lesson.evidenceBadges ? [] : [`${id}: game lesson has no evidence badges`]),
         ...(graded.every(step => step.headline) ? [] : [`${id}: game lesson has graded apply steps without headlines`]),
-        ...(lesson.apply.some(step => !step.claimId) ? [] : [`${id}: game lesson has no takeaway step`]),
+        // With no apply page, the ship-it answer is the takeaway. QUIZ-727.
+        ...(apply.some(step => !step.claimId) || (!lesson.apply && lesson.shipIt) ? [] : [`${id}: game lesson has no takeaway step`]),
         ...(picked >= MIN_PICKED_GAMES ? [] : [`${id}: game lesson has ${picked} picked games, not ${MIN_PICKED_GAMES} or more`]),
+    ];
+}
+
+/** The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726. */
+export function stepKeysOf(lesson: Lesson): StepKey[] {
+    const mythOnFinding = lesson.findings.some(finding => finding.withMyth);
+    const keys: (StepKey | false)[] = [
+        'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
+        'findings', Boolean(lesson.detective) && 'detective',
+        Boolean(lesson.myth) && !mythOnFinding && 'myth', Boolean(lesson.apply) && 'apply', Boolean(lesson.shipIt) && 'shipIt', 'close', 'sources',
+    ];
+    return keys.filter((key): key is StepKey => key !== false);
+}
+
+/** An order names each page of the lesson once, and no page that the lesson does not have. QUIZ-725. */
+function orderProblems(lesson: Lesson): string[] {
+    const keys = stepKeysOf(lesson);
+    return [
+        ...lesson.order.filter(key => !keys.includes(key)).map(key => `${lesson.id}: order names ${key}, which the lesson does not have`),
+        ...keys.filter(key => !lesson.order.includes(key)).map(key => `${lesson.id}: order leaves out ${key}`),
+        ...keys.filter(key => lesson.order.filter(named => named === key).length > 1).map(key => `${lesson.id}: order names ${key} twice`),
     ];
 }
 
@@ -51,7 +72,7 @@ function firstWords(paragraph: string): string {
 }
 
 function graphicsOf(lesson: Lesson): Graphic[] {
-    return [lesson.show.graphic, ...lesson.evidence.flatMap(e => (e.graphic ? [e.graphic] : []))];
+    return [lesson.show.graphic];
 }
 
 /** Every rule of the lesson design, as one message per breach. Empty means valid. */
@@ -81,13 +102,14 @@ export function lessonProblems(
 
         const used = [
             ...graphicsOf(lesson).flatMap(g => (g.kind === 'bars' ? [g.claimId] : [])),
+            ...graphicsOf(lesson).flatMap(g => (g.kind === 'table' ? g.claimIds ?? [] : [])),
             ...(lesson.myth ? [lesson.myth.claimId] : []),
             ...(lesson.game ? [lesson.game.claimId] : []),
             ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
             ...(lesson.detective?.clues ?? []).flatMap(clue => (clue.claimId ? [clue.claimId] : [])),
             ...(lesson.shipIt?.options ?? []).flatMap(option => (option.claimId ? [option.claimId] : [])),
-            ...(lesson.evidenceBadges ?? []).map(badge => badge.claimId),
-            ...lesson.apply.flatMap(step => (step.claimId ? [step.claimId] : [])),
+            ...lesson.findings.map(finding => finding.claimId),
+            ...(lesson.apply ?? []).flatMap(step => (step.claimId ? [step.claimId] : [])),
         ];
         for (const claimId of new Set(used)) {
             if (!lesson.claimIds.includes(claimId)) problems.push(`${id}: ${claimId} is used but not in claimIds`);
@@ -118,13 +140,10 @@ export function lessonProblems(
         const answers = lesson.shipIt?.options.filter(option => !option.claimId).length;
         if (answers !== undefined && answers !== 1) problems.push(`${id}: ship it has ${answers} options with no claim, not 1`);
 
-        // Badges stand in for the evidence paragraphs, so a lesson has one or the other. QUIZ-602.
-        if (lesson.evidenceBadges) {
-            if (lesson.evidence.length > 0) problems.push(`${id}: has both evidence badges and evidence paragraphs`);
-            for (const { label } of lesson.evidenceBadges) {
-                const words = wordCount([label]);
-                if (words > MAX_BADGE_WORDS) problems.push(`${id}: badge label "${firstWords(label)}" has ${words} words`);
-            }
+        // One claim for each table row. QUIZ-729.
+        for (const graphic of graphicsOf(lesson)) {
+            if (graphic.kind !== 'table' || !graphic.claimIds) continue;
+            if (graphic.claimIds.length !== graphic.rows.length) problems.push(`${id}: table has ${graphic.claimIds.length} row claims for ${graphic.rows.length} rows`);
         }
 
         for (const graphic of graphicsOf(lesson)) {
@@ -146,11 +165,13 @@ export function lessonProblems(
 
         // Every lesson is a game lesson. QUIZ-607, QUIZ-620.
         problems.push(...gameLessonProblems(lesson));
+        problems.push(...orderProblems(lesson));
         const words = lessonWordCount(lesson);
         if (words > MAX_WORDS) {
             problems.push(`${id}: ${words} words, over ${MAX_WORDS}`);
         }
 
+        if (Boolean(lesson.apply) !== (lesson.applyIntro !== undefined)) problems.push(`${id}: needs both or neither of apply and applyIntro`);
         if (Boolean(lesson.close) === Boolean(lesson.bossFight)) problems.push(`${id}: needs exactly one of close and bossFight`);
         const seeLessonId = lesson.bossFight?.seeLessonId;
         if (seeLessonId && !lessons.some(other => other.id === seeLessonId)) problems.push(`${id}: unknown lesson ${seeLessonId}`);
@@ -162,7 +183,7 @@ export function lessonProblems(
             }
         }
 
-        for (const step of lesson.apply) {
+        for (const step of lesson.apply ?? []) {
             const sentences = sentenceCount(step.text);
             if (sentences !== 1) problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
             const headlineWords = wordCount([step.headline ?? '']);
@@ -171,17 +192,7 @@ export function lessonProblems(
             }
         }
 
-
-        // One statement for each why paragraph, short enough to judge at a glance. QUIZ-599.
-        if (lesson.truthCheck) {
-            if (lesson.truthCheck.length !== lesson.why.length) {
-                problems.push(`${id}: ${lesson.truthCheck.length} truth check statements for ${lesson.why.length} why paragraphs`);
-            }
-            for (const { statement } of lesson.truthCheck) {
-                const words = wordCount([statement]);
-                if (words > MAX_STATEMENT_WORDS) problems.push(`${id}: statement "${firstWords(statement)}" has ${words} words`);
-            }
-        }
+        problems.push(...findingProblems(lesson));
 
         for (const claimId of lesson.claimIds) {
             if (byId.get(claimId)?.area !== lesson.area) continue;
@@ -191,6 +202,22 @@ export function lessonProblems(
     });
 
     return [...problems, ...groupProblems(lessons, groups)];
+}
+
+/** Each finding has a short statement to judge at a glance and a short badge. QUIZ-599, QUIZ-602, QUIZ-726. */
+function findingProblems(lesson: Lesson): string[] {
+    const { id } = lesson;
+    const { findings } = lesson;
+    const statementWords = findings.map(({ check }) => [check.statement, wordCount([check.statement])] as const);
+    const badgeWords = findings.map(({ badge }) => [badge, wordCount([badge])] as const);
+    return [
+        ...(findings.some(finding => finding.withMyth) && !lesson.myth ? [`${id}: a finding shows a myth that the lesson does not have`] : []),
+        ...statementWords.filter(([, words]) => words > MAX_STATEMENT_WORDS).map(([text, words]) => `${id}: statement "${firstWords(text)}" has ${words} words`),
+        ...badgeWords.filter(([, words]) => words > MAX_BADGE_WORDS).map(([text, words]) => `${id}: badge label "${firstWords(text)}" has ${words} words`),
+        // An aside counts toward the word limit, and it is short: at most as many sentences as a paragraph. QUIZ-730.
+        ...asidesOf(lesson).filter(text => sentenceCount(text) > MAX_SENTENCES)
+            .map(text => `${id}: aside "${firstWords(text)}" has ${sentenceCount(text)} sentences, over ${MAX_SENTENCES}`),
+    ];
 }
 
 /** Three rounds, no tie, and a value that is not illustrative is in the claim text, as a bars value is. QUIZ-595. */

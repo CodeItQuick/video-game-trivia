@@ -83,3 +83,23 @@ describe('ShipItGame', () => {
     ]);
   });
 });
+
+// QUIZ-727. The scenario opens the lesson, and the payoff page recalls it above the options.
+describe('ShipItGame in two parts', () => {
+  it('poses the scenario alone, with no options', () => {
+    const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT, part: 'scenario' } });
+
+    expect(wrapper.find('.ship-it-scenario').text()).toBe('The prompt changed.');
+    expect(wrapper.find('.ship-it-hold').text()).toBe('Hold your answer. The lesson comes back to this question at the end.');
+    expect(wrapper.findAll('.ship-it-option')).toHaveLength(0);
+  });
+
+  it('recalls the scenario above the options on the payoff page', () => {
+    const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT, part: 'payoff' } });
+
+    expect(wrapper.findAll('.ship-it-recall, .ship-it-scenario').map(line => line.text()))
+      .toEqual(['Back to the question from the start', 'The prompt changed.']);
+    expect(wrapper.findAll('.ship-it-option')).toHaveLength(2);
+    expect(wrapper.findAll('.ship-it-hold')).toHaveLength(0);
+  });
+});

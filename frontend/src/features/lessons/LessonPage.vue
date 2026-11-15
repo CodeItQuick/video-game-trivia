@@ -102,8 +102,27 @@ const questionLabel = computed(() =>
   lesson.value?.questionCount === 1 ? 'Backs 1 quiz question' : `Backs ${lesson.value?.questionCount} quiz questions`
 );
 // A step with no claim is the conclusion the graded steps lead to. QUIZ-597.
-const gradedSteps = computed(() => lesson.value?.apply.filter(step => step.claimId) ?? []);
-const takeaways = computed(() => lesson.value?.apply.filter(step => !step.claimId) ?? []);
+const gradedSteps = computed(() => lesson.value?.apply?.filter(step => step.claimId) ?? []);
+const takeaways = computed(() => lesson.value?.apply?.filter(step => !step.claimId) ?? []);
+// QUIZ-728. The gap guesser keeps its answer for the finding page of the same claim, and that page shows the guess.
+const findingClaimIds = computed(() => lesson.value?.findings?.map(finding => finding.claimId) ?? []);
+const guesses = reactive<Record<string, number>>({});
+const gapRoundFor = (claimId: string) => lesson.value?.gapGuesser?.rounds.find(round => round.claimId === claimId);
+const guessLine = (claimId: string) => {
+  const round = gapRoundFor(claimId)!;
+  const guess = guesses[claimId];
+  return guess === undefined ? round.reveal : `You guessed ${guess}${round.unit}. ${round.reveal}`;
+};
+// QUIZ-729. A table row that names a claim carries the badge of the finding on that claim.
+const rowBadges = computed(() => {
+  const graphic = lesson.value?.show.graphic;
+  if (graphic?.kind !== 'table' || !graphic.claimIds) return undefined;
+  return graphic.claimIds.map(claimId => {
+    const label = lesson.value?.findings?.find(finding => finding.claimId === claimId)?.badge;
+    const grade = lesson.value?.claims.find(claim => claim.claimId === claimId)?.grade;
+    return label && grade ? { label, grade } : null;
+  });
+});
 const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.trackId}` : '/'));
 
 // QUIZ-603, QUIZ-620. A lesson shows one step at a time. A step out of range shows the first.
@@ -200,31 +219,43 @@ onUnmounted(() => {
 
       <section v-if="mounted('idea')" v-show="visible('idea')" class="lesson-idea mb-6">
         <p>{{ lesson.idea }}</p>
+        <!-- QUIZ-727. The ship-it scenario opens the lesson, and the ship-it page answers it. -->
+        <ShipItGame v-if="lesson.shipIt?.hook" :ship-it="lesson.shipIt" part="scenario" class="mt-6" />
       </section>
 
       <LessonGame v-if="lesson.game && mounted('game')" v-show="visible('game')" :game="lesson.game" @finished="finishedByStep.game = $event" />
 
       <section v-if="mounted('show')" v-show="visible('show')" class="lesson-show mb-6">
         <p v-if="lesson.show.illustrative" class="text-(length:--type-sm) font-semibold uppercase tracking-wide">Example</p>
-        <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" @finished="finishedByStep.show = $event" />
+        <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" :row-badges="rowBadges" @finished="finishedByStep.show = $event" />
       </section>
 
-      <GapGuesser v-if="lesson.gapGuesser && mounted('gapGuesser')" v-show="visible('gapGuesser')" :guesser="lesson.gapGuesser" @finished="finishedByStep.gapGuesser = $event" />
+      <GapGuesser
+        v-if="lesson.gapGuesser && mounted('gapGuesser')"
+        v-show="visible('gapGuesser')"
+        :guesser="lesson.gapGuesser"
+        :deferred-claim-ids="findingClaimIds"
+        @finished="finishedByStep.gapGuesser = $event"
+        @guessed="(claimId, value) => (guesses[claimId] = value)"
+      />
 
-      <section v-if="mounted('why')" v-show="visible('why')" class="lesson-why mb-6 space-y-3">
-        <TruthCheckView v-if="lesson.truthCheck" :checks="lesson.truthCheck" :paragraphs="lesson.why" @finished="finishedByStep.why = $event" />
-        <template v-else>
-          <p v-for="paragraph in lesson.why" :key="paragraph">{{ paragraph }}</p>
-        </template>
-      </section>
-
-      <section v-if="mounted('evidence')" v-show="visible('evidence')" class="lesson-evidence mb-6 space-y-3">
-        <EvidenceBadges v-if="lesson.evidenceBadges" :badges="lesson.evidenceBadges" :claims="lesson.claims" />
-        <div v-for="item in lesson.evidence" :key="item.text" class="space-y-3">
-          <p>{{ item.text }}</p>
-          <GraphicView v-if="item.graphic" :graphic="item.graphic" :alt="item.alt ?? ''" />
-        </div>
-      </section>
+      <!-- QUIZ-726, QUIZ-730. One page for each finding: its paragraph, an aside, the myth it answers, its check, then its badge. -->
+      <template v-for="(finding, index) in lesson.findings" :key="finding.claimId">
+        <section v-if="mounted(`findings:${index}`)" v-show="visible(`findings:${index}`)" class="lesson-finding mb-6 space-y-4">
+          <p class="finding-text">{{ finding.text }}</p>
+          <p v-if="gapRoundFor(finding.claimId)" class="finding-guess font-semibold border-l-4 border-sage pl-4">{{ guessLine(finding.claimId) }}</p>
+          <aside v-if="finding.aside" class="finding-aside rounded bg-surface border border-border p-4 text-(length:--type-sm)">
+            <h2 class="font-semibold mb-1">{{ finding.aside.heading }}</h2>
+            <p>{{ finding.aside.text }}</p>
+          </aside>
+          <div v-if="finding.withMyth && lesson.myth" class="finding-myth rounded border-2 border-border-control p-4">
+            <h2 class="font-semibold mb-2">{{ lesson.myth.heading }}</h2>
+            <p>{{ lesson.myth.text }}</p>
+          </div>
+          <TruthCheckView :checks="[finding.check]" @finished="finishedByStep[`findings:${index}`] = $event" />
+          <EvidenceBadges :badges="[{ claimId: finding.claimId, label: finding.badge }]" :claims="lesson.claims" />
+        </section>
+      </template>
 
       <DetectiveCase v-if="lesson.detective && mounted('detective')" v-show="visible('detective')" :detective="lesson.detective" @finished="finishedByStep.detective = $event" />
 
@@ -250,7 +281,7 @@ onUnmounted(() => {
         </div>
       </section>
 
-      <ShipItGame v-if="lesson.shipIt && mounted('shipIt')" v-show="visible('shipIt')" :ship-it="lesson.shipIt" @finished="finishedByStep.shipIt = $event" />
+      <ShipItGame v-if="lesson.shipIt && mounted('shipIt')" v-show="visible('shipIt')" :ship-it="lesson.shipIt" :part="lesson.shipIt.hook ? 'payoff' : undefined" @finished="finishedByStep.shipIt = $event" />
 
       <section v-if="mounted('close')" v-show="visible('close')" class="lesson-close mb-6">
         <template v-if="lesson.bossFight">

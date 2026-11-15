@@ -1,24 +1,28 @@
-import type { LessonView } from './lesson-types';
+import type { LessonView, StepKey } from './lesson-types';
 
 export type LessonStep = { key: string; title: string };
 
-/** The pages of a lesson, in page order. QUIZ-603. Every lesson is a game, so every lesson has steps. QUIZ-620. */
+const TITLES: Record<Exclude<StepKey, 'findings'>, (lesson: LessonView) => string> = {
+  idea: lesson => lesson.headings.idea,
+  game: lesson => lesson.game?.heading ?? '',
+  show: lesson => lesson.headings.show,
+  gapGuesser: lesson => lesson.gapGuesser?.heading ?? '',
+  detective: lesson => lesson.detective?.heading ?? '',
+  myth: lesson => lesson.myth?.heading ?? '',
+  apply: lesson => lesson.headings.apply,
+  shipIt: lesson => lesson.shipIt?.heading ?? '',
+  close: lesson => lesson.headings.close,
+  sources: () => 'Sources',
+};
+
+/**
+ * The pages of a lesson, in its `order`. QUIZ-603, QUIZ-725. The domain build checks that the order names
+ * each page of the lesson once (`stepKeysOf`). `findings` is one page for each finding, keyed `findings:<index>`. QUIZ-726.
+ */
 export function lessonSteps(lesson: LessonView): LessonStep[] {
-  const steps: (LessonStep | false)[] = [
-    { key: 'idea', title: lesson.headings.idea },
-    Boolean(lesson.game) && { key: 'game', title: lesson.game?.heading ?? '' },
-    { key: 'show', title: lesson.headings.show },
-    Boolean(lesson.gapGuesser) && { key: 'gapGuesser', title: lesson.gapGuesser?.heading ?? '' },
-    { key: 'why', title: lesson.headings.why },
-    { key: 'evidence', title: lesson.headings.evidence },
-    Boolean(lesson.detective) && { key: 'detective', title: lesson.detective?.heading ?? '' },
-    Boolean(lesson.myth) && { key: 'myth', title: lesson.myth?.heading ?? '' },
-    { key: 'apply', title: lesson.headings.apply },
-    Boolean(lesson.shipIt) && { key: 'shipIt', title: lesson.shipIt?.heading ?? '' },
-    { key: 'close', title: lesson.headings.close },
-    { key: 'sources', title: 'Sources' },
-  ];
-  return steps.filter((step): step is LessonStep => step !== false);
+  return lesson.order.flatMap(key => (key === 'findings'
+    ? lesson.findings.map((finding, index) => ({ key: `findings:${index}`, title: finding.heading }))
+    : [{ key, title: TITLES[key](lesson) }]));
 }
 
 /**

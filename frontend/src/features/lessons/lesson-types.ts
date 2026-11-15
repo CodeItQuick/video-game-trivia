@@ -6,7 +6,7 @@ export type Graphic =
   | { kind: 'bars'; claimId: string; unit: string; bars: { label: string; value: number }[]; note?: string }
   | { kind: 'flow'; nodes: { id: string; label: string }[]; edges: { from: string; to: string; label?: string }[]; highlight?: string }
   | { kind: 'toggle'; prompt: string; states: { label: string; items: { name: string; mark?: 'warn' | 'good' }[]; caption: string }[] }
-  | { kind: 'table'; columns: string[]; rows: string[][] }
+  | { kind: 'table'; columns: string[]; rows: string[][]; claimIds?: string[] }
   | { kind: 'lineup'; prompt: string; bins: string[]; cards: { label: string; bin: number; result: string }[] };
 
 export type GameOption = { text: string; value: number };
@@ -46,7 +46,8 @@ export type Detective = {
 
 export type ShipItOption = { text: string; claimId?: string; feedback: string };
 
-export type ShipIt = { heading: string; scenario: string; options: ShipItOption[] };
+// QUIZ-727. With hook, the idea page poses the scenario and the ship-it page recalls it.
+export type ShipIt = { heading: string; scenario: string; options: ShipItOption[]; hook?: boolean };
 
 export type ApplyStep = { text: string; claimId?: string; headline?: string };
 
@@ -74,27 +75,41 @@ export type LessonClaim = {
 // Claim id to the lessons that teach it. From /api/lesson-index.
 export type LessonIndex = Record<string, { id: string; title: string }[]>;
 
+// QUIZ-730. `aside` holds a tangent in a box after the paragraph and before the check.
+export type Finding = {
+  heading: string;
+  text: string;
+  claimId: string;
+  check: TruthCheck;
+  badge: string;
+  withMyth?: boolean;
+  aside?: { heading: string; text: string };
+};
+
+export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
+
 export type LessonView = {
   id: string;
   area: string;
   title: string;
   claimIds: string[];
-  headings: { idea: string; show: string; why: string; evidence: string; apply: string; close: string };
+  headings: { idea: string; show: string; apply: string; close: string };
   idea: string;
   show: { graphic: Graphic; alt: string; illustrative: boolean };
-  why: string[];
-  truthCheck?: TruthCheck[];
-  evidence: { graphic?: Graphic; alt?: string; text: string }[];
-  evidenceBadges?: { claimId: string; label: string }[];
+  // One page for each finding. QUIZ-726.
+  findings: Finding[];
   myth?: { claimId: string; heading: string; text: string };
   game?: Game;
   gapGuesser?: GapGuesser;
   detective?: Detective;
   shipIt?: ShipIt;
-  applyIntro: string;
-  apply: ApplyStep[];
+  // A lesson with no apply page has neither. QUIZ-727. With no shipIt, apply holds the takeaway step. QUIZ-735.
+  applyIntro?: string;
+  apply?: ApplyStep[];
   close?: string;
   bossFight?: { notCovered: string; seeLessonId?: string };
+  // The page order. It names each page of the lesson once. QUIZ-725.
+  order: StepKey[];
   // Sent with a lesson that has a boss fight. QUIZ-600.
   questions?: BossQuestion[];
   claims: LessonClaim[];

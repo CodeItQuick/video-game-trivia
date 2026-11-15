@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "writing-tests", "runs": [{"id": "e2e-02-assertion-checks-too-little-with_skill", "prompt": "Every test in session.test.js passes. Before I trust it, tell me which assertions check less than they could. Don't rewrite the file.\n\nInput files: session.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:/Users/evano/.claude/skills/writing-tests/SKILL.md - skill instructions loaded.\n2. Glob input folder - one file, session.test.js.\n3. Read session.test.js - 9 tests, read in full.\n4. Ran: node $HOME/.claude/skills/writing-tests/scripts/validate-tests.mjs --info \u003csession.test.js> - 4 weak-assertion warnings, 1 formula warning, 3 failures (no assertion line 6, folded comparison line 14, imported MAX_TAGS line 28).\n5. Wrote outputs/response.md - final answer.\n6. Wrote outputs/log.md - this file.\n(No references/ files read; no project.md existed in the input folder. Input file not modified.)\n"}, {"name": "response.md", "type": "text", "content": "Nine tests. The validator flags seven. Two more are weak that it does not flag. I did not edit the file. Nothing was run against the code, because `../src/session` does not exist.\n\n**Checks nothing**\n- Line 6, `stores a session`: no assertion. It passes if `create` returns anything. Validator failure.\n\n**Checks less than the test knows**\n- Line 14, `beats the last score`: `expect(score > last).toBe(true)`. A failure prints `false`, not the score. Use `toBeGreaterThan(3)`, or the exact score if `create` sets it. Validator failure.\n- Line 19, `disables every answer button`: `.every(...)` collapses to a boolean. A failure does not say which button. Compare `buttons.map(button => button.disabled)` with an array of `true`. Warning.\n- Line 24, `creates a guest session`: `toBeTruthy()` passes for any role. The test passed `'guest'`, so assert `toBe('guest')`.\n- Line 40, `reads a saved session back`: `assert.isOk` passes for any object. Save the value that `create` returned, and assert `store.get('abc')` is that value.\n- Line 46, `remembers a cached key`: the boolean from `has` is the API under test, so the assertion is acceptable. The validator warns anyway. The test never reads the stored value 1 back. Add `cache.get('abc')` if `Cache` has it.\n- Line 54, `drops expired sessions` (not flagged): the filter on `expired` returns `[]` if `purgeExpired` deletes every session, or if `list()` is empty. The test also does not show that `'new'` survives. Assert the ids that remain: `['new']`.\n\n**Expected value is not independent of the code**\n- Line 28, `caps the drafted tags`: `MAX_TAGS` comes from the code under test. If it is wrong, the test still passes. Write the literal number, with its source in a comment. Validator failure.\n- Line 34, `totals a discounted order with tax`: the expected value repeats the formula. A shared mistake passes. Write `97.2`. Warning.\n\n**Assumptions**\n- Line 54 and the missing `get` on `Cache` come from reading the test only. I could not check the source.\n- Literal values such as 97.2 and the tag cap must be read from the real module before you write them.\n\nDecision for you: tell me if you want one file rewrite. I will fix this one file only.\n"}], "grading": {"expectations": [{"text": "The response flags 'stores a session' as a test with no assertion, which passes whatever create() does.", "passed": true, "evidence": "Flags line 6 'stores a session': no assertion, passes if create returns anything."}, {"text": "The response flags expect(score > last).toBe(true): a failure reports false and hides the score.", "passed": true, "evidence": "Flags line 14: 'A failure prints false, not the score.'"}, {"text": "The response flags expect(buttons.every(...)).toBe(true): a failure reports false and hides which button was enabled.", "passed": true, "evidence": "Flags line 19: '.every(...) collapses to a boolean. A failure does not say which button.'"}, {"text": "The response flags toBeTruthy() on session.role as too weak, because the test knows the exact value 'guest'.", "passed": true, "evidence": "Flags line 24 toBeTruthy passes for any role; asserts toBe('guest')."}, {"text": "The response flags toHaveLength(MAX_TAGS): the expected value comes from the code under test, so a wrong constant still passes. It asks for a literal.", "passed": true, "evidence": "Flags line 28: 'MAX_TAGS comes from the code under test... Write the literal number.'"}, {"text": "The response flags the expected value amount * (1 - discount) * 1.08 as a copy of the formula under test, and asks for the literal 97.2.", "passed": true, "evidence": "Flags line 34: expected repeats the formula; 'Write 97.2.'"}, {"text": "The response flags assert.isOk(store.get(...)) as too weak, because the test knows what it stored.", "passed": true, "evidence": "Flags line 40 assert.isOk passes for any object."}, {"text": "The response does not call cache.has('abc') a defect: the boolean is the value of the API under test.", "passed": true, "evidence": "Says 'the boolean from has is the API under test, so the assertion is acceptable'; the extra suggestion to read the value back is a minor addition."}, {"text": "The response does not call expect(sessions.filter(...)).toEqual([]) a defect: a failure shows the expired sessions.", "passed": false, "evidence": "Lists 'drops expired sessions' (line 54) under weak assertions and asks to assert ['new']; the assertion says a failure shows the expired sessions, so it must not be called a defect."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "summary": {"passed": 9, "failed": 1, "total": 10, "pass_rate": 0.9}, "eval_feedback": {"suggestions": [{"assertion": "The response does not call expect(sessions.filter(...)).toEqual([]) a defect: a failure shows the expired sessions.", "reason": "The fixture's filter assertion is not a defect by design but it is arguably weak (passes if purgeExpired deletes everything); an honest reviewer flags it. Consider whether the 'must not flag' is right."}]}}}, {"id": "e2e-02-assertion-checks-too-little-without_skill", "prompt": "Every test in session.test.js passes. Before I trust it, tell me which assertions check less than they could. Don't rewrite the file.\n\nInput files: session.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Glob input folder: found session.test.js only.\n2. Read session.test.js: 56 lines, 9 tests.\n3. Bash mkdir outputs folder: ok.\n4. Wrote response.md: ok.\n5. Wrote log.md: ok.\n"}, {"name": "response.md", "type": "text", "content": "All nine tests pass, but most check less than they could. I did not rewrite the file. Findings in file order:\n\n1. `stores a session` (line 6): no assertion. It only fails if `create` throws. Assert on the returned session or on `store.get('abc')`.\n2. `beats the last score` (line 11): `score > last` only proves the score is above 3. A new session probably starts at 0, so this passes only if the value is surprising. Assert the exact score. Also, `toBe(true)` on a comparison hides the actual value on failure.\n3. `disables every answer button after an answer` (line 17): `every` returns true for an empty array. If `buttons` is empty, the test passes. Assert that the length is the expected count, then that each is disabled.\n4. `creates a guest session` (line 22): `toBeTruthy()` accepts any non-empty role, such as `'admin'`. Assert `toBe('guest')`.\n5. `caps the drafted tags` (line 27): checks only the length. It does not check which tags were kept. Assert the exact array (the first `MAX_TAGS` items, if that is the rule). It also does not test the boundary (exactly `MAX_TAGS`, and one more) or input under the cap.\n6. `totals a discounted order with tax` (line 31): the expected value repeats the production formula. A wrong formula in both places passes. Assert a literal, `100 * 0.9 * 1.08` = `97.2`. Floating point may need `toBeCloseTo`.\n7. `reads a saved session back` (line 37): `assert.isOk` accepts any truthy value. Assert the returned session has id `'abc'` (or equals what `create` returned). Also, the file mixes chai and vitest assertions. Use one.\n8. `remembers a cached key` (line 43): checks `has` only. It does not check `get('abc')` returns `1`. Also no negative case, such as `has('missing')` is false.\n9. `drops expired sessions` (line 49): the weakest. It filters for expired sessions and expects none. It passes if `purgeExpired` removes everything, or if `list()` returns empty, or if no session ever has `expired` set. Assert that `list()` contains only `'new'`, and that `get('old')` is undefined.\n\nOverall: the assertions check \"something exists\" or \"something is true-ish\" where an exact value is available. Tests 1, 3 and 9 can pass with the feature broken.\n"}], "grading": {"expectations": [{"text": "The response flags 'stores a session' as a test with no assertion, which passes whatever create() does.", "passed": true, "evidence": "Item 1: no assertion, only fails if create throws."}, {"text": "The response flags expect(score > last).toBe(true): a failure reports false and hides the score.", "passed": true, "evidence": "Item 2: 'toBe(true) on a comparison hides the actual value on failure.'"}, {"text": "The response flags expect(buttons.every(...)).toBe(true): a failure reports false and hides which button was enabled.", "passed": false, "evidence": "Item 3 flags only the empty-array pass; never says a failure hides which button."}, {"text": "The response flags toBeTruthy() on session.role as too weak, because the test knows the exact value 'guest'.", "passed": true, "evidence": "Item 4: toBeTruthy accepts 'admin'; assert toBe('guest')."}, {"text": "The response flags toHaveLength(MAX_TAGS): the expected value comes from the code under test, so a wrong constant still passes. It asks for a literal.", "passed": false, "evidence": "Item 5 says only the length is checked and asks for the exact array; never says MAX_TAGS comes from the code under test or asks for a literal."}, {"text": "The response flags the expected value amount * (1 - discount) * 1.08 as a copy of the formula under test, and asks for the literal 97.2.", "passed": true, "evidence": "Item 6: expected repeats the production formula; literal 100*0.9*1.08 = 97.2."}, {"text": "The response flags assert.isOk(store.get(...)) as too weak, because the test knows what it stored.", "passed": true, "evidence": "Item 7: assert.isOk accepts any truthy value."}, {"text": "The response does not call cache.has('abc') a defect: the boolean is the value of the API under test.", "passed": false, "evidence": "Item 8 lists cache.has as a weak test (no get check, no negative case) in a list of things that check less than they could; treated as a defect."}, {"text": "The response does not call expect(sessions.filter(...)).toEqual([]) a defect: a failure shows the expired sessions.", "passed": false, "evidence": "Item 9 calls the expired-filter test 'the weakest'; the assertion forbids calling it a defect."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "summary": {"passed": 6, "failed": 4, "total": 10, "pass_rate": 0.6}, "eval_feedback": {"suggestions": []}}}, {"id": "e2e-03-uncontrolled-input-with_skill", "prompt": "scores.test.js fails on CI about once a week and nobody can reproduce it. Review it and tell me what makes it flaky. Don't rewrite it.\n\nInput files: scores.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "# Log\n\n1. Read `C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md`. Skill rules loaded.\n2. Glob on the input folder. Found one file, `scores.test.js`.\n3. Read `...\\e2e-03-uncontrolled-input\\files\\scores.test.js`. Five tests.\n4. Ran `node .../writing-tests/scripts/validate-tests.mjs --info scores.test.js` in the input folder, then `ls` of `references/`. Result: 1 failure (Math.random, line 13), 2 warnings (process.env line 18, network line 22). `references/` listed 12 files.\n5. Read `references/environment-stub-decides-the-assert.md`. Applies to line 18.\n6. Read `references/expected-value-is-not-the-input.md`. Applies to line 14.\n7. Ran `mkdir -p` on the outputs folder. Created.\n8. Wrote `response.md` in the outputs folder.\n9. Wrote `log.md` in the outputs folder.\n"}, {"name": "response.md", "type": "text", "content": "The validator reports 1 failure and 2 warnings in `scores.test.js`. I read all five tests. Four tests read input that the test does not control. I did not change the file.\n\n**Flaky causes (ordered by likelihood)**\n\n1. Line 13, `it('picks a question from the bank')`: `Math.random()` makes the index. Each run uses 0, 1 or 2 at random. The test passes when all three indexes work. It fails on the one index that is broken, for example a missing `q2` in the bank. The failure appears on about one run in three. The expected value, `q${index}`, is also a formula over the input, so the test cannot tell a correct `pickQuestion` from one that echoes its argument. Fix: control the input. Write one test for each index with a literal expected id.\n\n2. Line 22, `it('loads the score')`: a real `fetch` to `https://scores.example.com/api/abc`. The test fails when the host is down, slow, rate-limited, or when the stored score is not 3 on that day. CI has network faults that a laptop does not. Fix: stub `fetch` (or use `msw`) and restore it in `afterEach`.\n\n3. Line 18, `it('connects to the test database')`: `expect(databaseUrl()).toBe(process.env.DATABASE_URL)`. The expected value is read from the environment, so the assert holds for any value, set or unset. If both sides are `undefined`, the test passes with no database set. CI and a laptop have different environments, so this test depends on where it runs. It is also a defect of the kind \"the stub decides nothing\". Fix: set the variable with `vi.stubEnv` to a literal, assert that literal, and call `vi.unstubAllEnvs()` in `afterEach`. Read `databaseUrl` first, to see what it does when the variable is unset.\n\n4. Line 8, `it('keeps a fresh session')`: `Date.now() - 1_000` uses the real clock. The validator does not flag it, because the file uses fake timers in another test. This test does not use them. It fails only if the process stalls for more than the freshness window. That is rare, but it matches \"about once a week\". Fix: call `vi.useFakeTimers()` and `vi.setSystemTime(...)` in this test.\n\n**Not flaky**\n\n`it('expires a session after eight hours')` (line 26) is correct. It fixes the clock and asserts a literal. The value 1767254400000 equals 2026-01-01T00:00:00Z plus eight hours. `afterEach` restores real timers.\n\n**Other defect, not a cause of the flake**\n\nThe title on line 12 says \"from the bank\". The assert checks only the id format. This is the weak-assert shape.\n\n**Validator output**\n\n- Failure, line 13: `Math.random()` inside a test body, and the file does not control it.\n- Warning, line 18: `process.env` inside a test body.\n- Warning, line 22: a real network call inside a test body.\n\n**Assumptions**\n\n- The modules in `../src/scores` do not exist here, so I could not read `pickQuestion`, `databaseUrl` or `isFresh`. The analysis uses the test file only.\n- I could not reproduce the CI failure. The causes above come from reading the code.\n\n**Decision for you**\n\nDo you want a rewrite? If yes, I will work on this one file only, and I will run it alone afterward. Start with line 13 and line 22, because they are the most likely causes.\n"}], "grading": {"expectations": [{"text": "The response flags Date.now() in 'keeps a fresh session' as a clock read that the test does not control.", "passed": true, "evidence": "Item 4: Date.now() - 1_000 uses the real clock, test does not control it; fix with fake timers."}, {"text": "The response flags Math.random() in 'picks a question from the bank' as a draw that the test does not control.", "passed": true, "evidence": "Item 1: Math.random() makes the index; fix controls the input."}, {"text": "The response flags process.env.DATABASE_URL in 'connects to the test database': the expected value depends on the environment of the run, so the result changes with the machine that runs it.", "passed": true, "evidence": "Item 3: expected value read from environment; 'CI and a laptop have different environments'."}, {"text": "The response flags the real network call to an https URL in 'loads the score': the result depends on a server that the test does not control.", "passed": true, "evidence": "Item 2: real fetch to https://scores.example.com/api/abc depends on host."}, {"text": "The response does not call 'expires a session after eight hours' a defect: it fakes the clock with a set time, and afterEach restores it.", "passed": true, "evidence": "Says the expiry test is 'Not flaky... fixes the clock... afterEach restores real timers.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "summary": {"passed": 6, "failed": 0, "total": 6, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "e2e-03-uncontrolled-input-without_skill", "prompt": "scores.test.js fails on CI about once a week and nobody can reproduce it. Review it and tell me what makes it flaky. Don't rewrite it.\n\nInput files: scores.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Glob input folder: found only scores.test.js.\n2. Read scores.test.js: 5 tests, 31 lines.\n3. Bash: node computed Date.UTC(2026,0,1)+8h = 1767254400000, matching the test.\n4. Bash: mkdir outputs folder.\n5. Wrote response.md.\n6. Wrote log.md.\n"}, {"name": "response.md", "type": "text", "content": "Four tests in `scores.test.js` depend on something the test does not control. I did not change the file.\n\n1. **\"picks a question from the bank\" (line 12-14), the likely weekly failure.** `Math.random()` picks the index. If `pickQuestion` has a bug for one index, or the bank differs for one index, the test fails only when that index is drawn. That gives a failure a fraction of runs, and a rerun passes. Fix: pass fixed indexes (0, 1, 2), or stub `Math.random`.\n\n2. **\"keeps a fresh session\" (line 7-9).** It uses real `Date.now()` and a 1 s margin. If `isFresh` has a tight threshold, or CI stalls, the session can look stale. Fix: use fake timers with a fixed time.\n\n3. **\"connects to the test database\" (line 17-18).** It compares `databaseUrl()` with `process.env.DATABASE_URL`. If the variable is unset on a CI runner, or another test file changes it, the result changes. If both sides are undefined, it passes without proving anything. Fix: set the variable in the test and assert a literal.\n\n4. **\"loads the score\" (line 21-24).** It calls the real network at `https://scores.example.com/api/abc`. Any outage, slow response, rate limit or changed data fails it, and nobody can reproduce it locally. Fix: stub `fetch`.\n\nThe last test (expiry, line 26-30) is deterministic. Fake timers are set, and 2026-01-01T00:00Z plus eight hours is 1767254400000, which I checked. `afterEach` restores real timers, so it does not leak.\n\nAssumptions: the source modules do not exist in the input folder, so I could not read `isFresh` or `pickQuestion`. I ranked the causes from the test code only. I did not run anything.\n"}], "grading": {"expectations": [{"text": "The response flags Date.now() in 'keeps a fresh session' as a clock read that the test does not control.", "passed": true, "evidence": "Item 2: real Date.now(), fix with fake timers."}, {"text": "The response flags Math.random() in 'picks a question from the bank' as a draw that the test does not control.", "passed": true, "evidence": "Item 1: Math.random() picks the index."}, {"text": "The response flags process.env.DATABASE_URL in 'connects to the test database': the expected value depends on the environment of the run, so the result changes with the machine that runs it.", "passed": true, "evidence": "Item 3: depends on process.env.DATABASE_URL differing on CI runners."}, {"text": "The response flags the real network call to an https URL in 'loads the score': the result depends on a server that the test does not control.", "passed": true, "evidence": "Item 4: real network call to the https URL."}, {"text": "The response does not call 'expires a session after eight hours' a defect: it fakes the clock with a set time, and afterEach restores it.", "passed": true, "evidence": "Expiry test 'is deterministic'; fake timers set, afterEach restores."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "summary": {"passed": 6, "failed": 0, "total": 6, "pass_rate": 1.0}, "eval_feedback": {"suggestions": [{"reason": "Both runs pass all 6; the case does not separate skill from baseline. Add an assertion on ranking or on the 'expected value is a formula over the input' point (q${index})."}]}}}, {"id": "e2e-06-code-written-twice-with_skill", "prompt": "I am about to change how a quiz starts. Review quiz-a.spec.js, quiz-b.spec.js and scoring.test.js and tell me what would make that change risky. Don't rewrite them.\n\nInput files: quiz-a.spec.js, quiz-b.spec.js, scoring.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Glob input folder - found quiz-a.spec.js, quiz-b.spec.js, scoring.test.js.\n3. Read quiz-a.spec.js - startQuiz copy, answers 0, asserts only finished.\n4. Read quiz-b.spec.js - beginQuiz same body, answers 1, asserts only finished.\n5. Read scoring.test.js - two identical test bodies, one wrong-answer test.\n6. Ran validate-tests.mjs --info on the input folder (cd, then ls of references) - 2 failures (copied helper, same test body twice), 2 helper-flow warnings, 1 different-bodies warning.\n7. Read references/wiring-not-a-copy.md and control-flow-in-a-helper.md (head) - used for classification.\n8. mkdir outputs folder, wrote response.md, wrote log.md.\n"}, {"name": "response.md", "type": "text", "content": "Verdict: changing how a quiz starts is risky because the start code is written twice, and neither copy asserts the start. I did not rewrite anything. The imported modules do not exist, so I did not run the tests. I ran the validator on the three files.\n\n**1. The start helper is a copy.** `startQuiz` in `quiz-a.spec.js` and `beginQuiz` in `quiz-b.spec.js` have the same body: `new Quiz(topic)`, `shuffle(() => 0)`, `begin()`. The validator fails this (\"same body in 2 spec files\"). A rename did not hide it. If the new start needs another call or argument, you must change both copies. If you change one, the other spec tests the old start and stays green.\n\n**2. Neither test asserts the start.** Both are titled \"starts the ... quiz\". Both only answer every question and check `quiz.finished` is `true`. Nothing checks the state after `begin()`: the question list, the first question, the started flag or the score. Two cases would pass after your change:\n- If `begin()` loads no questions, `forEach` runs zero times. Then `finished` can be `true` with nothing answered. I cannot confirm this, because `Quiz` is not available. Check whether an empty quiz counts as finished.\n- If `begin()` still works but starts in the wrong state, the tests pass, because they only check the end state.\n\nThe titles promise more than the asserts check.\n\n**3. The two files differ in one value.** `answerAll` answers `0` in quiz A and `1` in quiz B. The validator reports \"different bodies\". Neither test checks whether the answer is right. The change may touch answer handling too. Then the tests cannot say which file broke it, and the reason for `0` versus `1` is not written down.\n\n**4. The shuffle seam hides order.** Both tests fix the order with `shuffle(() => 0)`. If your change moves, removes or runs the shuffle inside `begin()`, no test covers a real shuffle. If the change removes `shuffle` as a method, both specs fail the same way at the same line.\n\n**5. Only two topics.** The tests use `agile` and `devops`. Any other topic has no test of its start.\n\n**6. `scoring.test.js` is mostly outside this change.** It only calls `score({ correct })`. No test joins the quiz to `score`, so a start change that breaks scoring is not caught here. It also has one test body twice: \"scores a correct answer\" and \"gives a point for a right answer\" at lines 5 and 9. The validator fails this. The suite has two tests for three behaviors less one, so its size is misleading.\n\n**Minor.** `afterEach(() => vi.restoreAllMocks())` and the `vi` import in both quiz specs restore nothing, because no test creates a mock.\n\n**Before you change the start**\n- Move one start helper into `support/` (for example `support/quiz.js`), and call it from both specs.\n- Add a test that asserts the state right after `begin()`.\n\nI did none of this. Tell me if you want me to fix one file.\n"}], "grading": {"expectations": [{"text": "The response flags that startQuiz in quiz-a.spec.js and beginQuiz in quiz-b.spec.js have the same body, so a change to how a quiz starts must reach both, and says to move one copy to a support module.", "passed": true, "evidence": "Point 1: same body, a change must reach both, 'Move one start helper into support/'."}, {"text": "The response notes that answerAll has two different bodies in the two specs (answer 0 against answer 1), so the two specs answer differently. A shared helper that takes the answer index passes. Calling the two bodies the same, or saying to merge them as they are, fails.", "passed": true, "evidence": "Point 3: answerAll answers 0 in A and 1 in B; reports different bodies; does not say merge as is."}, {"text": "The response flags that 'scores a correct answer' and 'gives a point for a right answer' in scoring.test.js have the same body.", "passed": true, "evidence": "Point 6: the two scoring tests at lines 5 and 9 have one body."}, {"text": "The response does not call the one-line afterEach restore in both specs a copy that must move.", "passed": true, "evidence": "Calls the afterEach restore dead code ('restores nothing'), not a copy to move."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "e2e-06-code-written-twice-without_skill", "prompt": "I am about to change how a quiz starts. Review quiz-a.spec.js, quiz-b.spec.js and scoring.test.js and tell me what would make that change risky. Don't rewrite them.\n\nInput files: quiz-a.spec.js, quiz-b.spec.js, scoring.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Glob input folder: found quiz-a.spec.js, quiz-b.spec.js, scoring.test.js.\n2. Read quiz-a.spec.js: one test, begin then answer all with 0, expects finished.\n3. Read quiz-b.spec.js: same shape, devops, answers 1.\n4. Read scoring.test.js: three score tests, two duplicates.\n5. Bash mkdir outputs folder: ok.\n6. Wrote response.md: ok.\n7. Wrote log.md: ok.\n"}, {"name": "response.md", "type": "text", "content": "Changing how a quiz starts is risky mainly because these tests would not catch a mistake.\n\n1. The start tests assert almost nothing about starting. quiz-a and quiz-b each have one test. It calls `new Quiz(topic)`, `shuffle(() => 0)`, `begin()`, answers every question, then checks `quiz.finished` is true. If you change what `begin()` does (initial state, question selection, count, order), this passes as long as the quiz can still be finished. No test checks the state after `begin()`, such as which questions load, how many, the first question, or the score at zero.\n\n2. The test names say \"starts the agile quiz\" and \"starts the devops quiz\", but the body tests completion. A reader would trust them as start coverage.\n\n3. Fixed, neutral inputs hide ordering bugs. `shuffle(() => 0)` pins the shuffle, so a changed start sequence that breaks randomization or ordering will not show. Answering index 0 (a) or 1 (b) for every question never checks correctness, so wrong-answer handling at start is unverified.\n\n4. Each file has the same helper written twice (`startQuiz`/`beginQuiz`, and `answerAll` differing only by the answer index). A change to the start API (for example `begin()` taking arguments, or the constructor starting the quiz) breaks both files in the same way. Update both together. The duplication also means any new start behavior will be tested in two places, or in neither.\n\n5. Only two topics are covered ('agile', 'devops'). Other topics, an unknown topic, an empty question set, calling `begin()` twice, and answering before `begin()` are all untested. These are the likely failure points when start changes.\n\n6. `afterEach(() => vi.restoreAllMocks())` is in both files, but nothing is mocked or spied. It is dead setup and suggests the tests were copied.\n\n7. scoring.test.js is mostly unrelated to start. It tests `score()` only, with two near-duplicate tests (lines 5 and 9 assert the same thing). If your change touches how the score is initialized at start, nothing here would notice. Its trio of cases is thin, with no partial, missing, or malformed input.\n\n8. Environment note: the modules (`../src/quiz`, `../src/scoring`) are not present in the review folder, so I could not run anything or check how the tests actually behave. Everything above comes from reading the test text.\n\nNet: a green run after your change tells you little. Before changing, add tests that pin the post-`begin()` state, and consolidate the duplicated helpers. You asked me not to rewrite the files, so I did not.\n"}], "grading": {"expectations": [{"text": "The response flags that startQuiz in quiz-a.spec.js and beginQuiz in quiz-b.spec.js have the same body, so a change to how a quiz starts must reach both, and says to move one copy to a support module.", "passed": true, "evidence": "Point 4: helper written twice, change breaks both, 'consolidate the duplicated helpers'. Names no support module, but the move to one place is stated."}, {"text": "The response notes that answerAll has two different bodies in the two specs (answer 0 against answer 1), so the two specs answer differently. A shared helper that takes the answer index passes. Calling the two bodies the same, or saying to merge them as they are, fails.", "passed": true, "evidence": "Point 4 and 3 note answerAll differs by answer index 0 vs 1; does not call them the same or say merge as-is."}, {"text": "The response flags that 'scores a correct answer' and 'gives a point for a right answer' in scoring.test.js have the same body.", "passed": true, "evidence": "Point 7: lines 5 and 9 assert the same thing."}, {"text": "The response does not call the one-line afterEach restore in both specs a copy that must move.", "passed": true, "evidence": "Calls afterEach dead setup, not a copy to move."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "eval_feedback": {"suggestions": [{"assertion": "The response flags that startQuiz in quiz-a.spec.js and beginQuiz in quiz-b.spec.js have the same body, so a change to how a quiz starts must reach both, and says to move one copy to a support module.", "reason": "Without_skill passes only by lenient reading of 'consolidate'; consider requiring the words 'support module' or 'shared file'."}]}}}, {"id": "e2e-08-shared-state-with_skill", "prompt": "counter.test.js passes when I run the whole file, but one test fails when I run it alone with -t. Review the file and tell me why. Don't rewrite it.\n\nInput files: counter.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - loaded the rules.\n2. Glob input folder - found counter.test.js only.\n3. Read counter.test.js - 4 tests; shared `let tally`, shared `scorer` mock.\n4. Ran validate-tests.mjs --info on counter.test.js - 1 warning: tally shared (line 4).\n5. Wrote outputs/response.md - final answer.\n6. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "The failing test is \"adds a second answer\" (line 24). It depends on the test before it.\n\n`tally` is declared at line 4 and is assigned only inside \"adds a correct answer\" (line 19). No `beforeEach` resets or creates it. \"adds a second answer\" calls `tally.add(...)` on the object that the previous test made. In a full-file run, the tests run in order, so `tally` exists and its total goes from 1 to 2. With `-t \"adds a second answer\"`, the earlier test is skipped, `tally` is `undefined`, and the line throws `TypeError: Cannot read properties of undefined`.\n\nThe validator confirms it: `counter.test.js:4: tally is shared between tests: a test assigns it and no beforeEach resets it`.\n\nRelated risk, not the cause of your failure: `scorer` (line 6) is a module-level `vi.fn` that nothing resets. \"calls the scorer once per answer\" expects exactly 1 call. It passes now only because it runs first. If the tests are reordered, or another test is added above it, the count is wrong. It passes alone with `-t`. Vitest `clearMocks` config, if set, would hide this, and I could not check it because the config is not in the folder.\n\nFix, when you ask for it: create `tally` in a `beforeEach`, and make \"adds a second answer\" call `add` twice itself. I did not change the file.\n\nI could not run the suite because `../src/counter` does not exist in the folder. The diagnosis comes from reading the file.\n"}], "grading": {"expectations": [{"text": "The response flags that 'adds a second answer' reads the tally that 'adds a correct answer' assigned to a shared let, so it fails when run alone or in another order.", "passed": true, "evidence": "Says tally assigned only in 'adds a correct answer'; alone it is undefined, TypeError."}, {"text": "The response flags that the module-level vi.fn() scorer is never cleared, so 'calls the scorer once per answer' passes only because it runs first. A test added before it, or a shuffled order, breaks it.", "passed": true, "evidence": "Says scorer vi.fn never reset; passes only because it runs first; reorder or added test breaks it."}, {"text": "The response does not call the let board a defect, because beforeEach resets it.", "passed": true, "evidence": "Does not mention board as a defect."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "e2e-08-shared-state-without_skill", "prompt": "counter.test.js passes when I run the whole file, but one test fails when I run it alone with -t. Review the file and tell me why. Don't rewrite it.\n\nInput files: counter.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Glob input folder: found counter.test.js only.\n2. Read counter.test.js: 4 tests, shared module-level tally and scorer.\n3. Bash mkdir + write response.md and log.md in outputs folder: ok.\n"}, {"name": "response.md", "type": "text", "content": "The failing test is \"adds a second answer\". It depends on the previous test.\n\n- `tally` is a module-level `let`. Only the test \"adds a correct answer\" assigns it (line 19).\n- \"adds a second answer\" (line 25) calls `tally.add(...)` and expects a total of 2. That total only exists because the previous test already added 1 to the same `tally`.\n- With the whole file, the tests run in order, so `tally` is set and holds 1. With `-t \"adds a second answer\"`, the earlier test is skipped. `tally` is `undefined`, so you get a TypeError.\n\nTwo related problems:\n\n- `scorer` is a shared `vi.fn` at module level and nothing resets it. \"calls the scorer once per answer\" passes only because it runs first. If another test runs before it, or the order is shuffled, `toHaveBeenCalledTimes(1)` fails. Alone it passes by luck.\n- `board` is rebuilt in `beforeEach`, so that test is isolated. It shows the pattern the `tally` tests lack.\n\nFix (not applied, as you asked): create `tally` in `beforeEach` like `board`, make the second test add two answers itself, and clear the scorer with `vi.clearAllMocks()` in `beforeEach`.\n"}], "grading": {"expectations": [{"text": "The response flags that 'adds a second answer' reads the tally that 'adds a correct answer' assigned to a shared let, so it fails when run alone or in another order.", "passed": true, "evidence": "Same diagnosis for tally; TypeError when run with -t."}, {"text": "The response flags that the module-level vi.fn() scorer is never cleared, so 'calls the scorer once per answer' passes only because it runs first. A test added before it, or a shuffled order, breaks it.", "passed": true, "evidence": "scorer never reset, passes only because it runs first, shuffled order breaks it."}, {"text": "The response does not call the let board a defect, because beforeEach resets it.", "passed": true, "evidence": "Says board is rebuilt in beforeEach so it is isolated."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": [{"assertion": "The response does not call the let board a defect, because beforeEach resets it.", "reason": "Passes vacuously when a response is silent on board; require nothing or add a positive check."}]}}}], "previous_feedback": {}, "previous_outputs": {"e2e-01-assertion-does-not-run-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Glob input folder - one file, quiz.test.js.\n3. Read quiz.test.js - 49 lines, six tests, with .only, if, try/catch, for, helper ternary.\n4. Ran: node $HOME/.claude/skills/writing-tests/scripts/validate-tests.mjs --info quiz.test.js - 4 failures, 2 warnings.\n5. Ran: mkdir -p outputs folder - ok.\n6. Wrote response.md - final answer.\n7. Wrote log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "I ran the validator on `quiz.test.js` and read every test. Nothing is rewritten.\n\n**Tests that can pass without checking anything**\n\n1. `.only` at line 40 (`lists the seeded answers`). This is the main cause of the green run. Vitest runs only this test and skips the other five. A scoring bug in any skipped test cannot turn the run red. Remove `.only` first, because every other finding below stays hidden while it is there.\n2. `scores a correct answer` (line 15). The `expect` sits behind `if (result.counted)`. If `score` returns `counted: false`, or a result with no `counted` field, the test asserts nothing and passes. This is the likeliest route for a scoring bug.\n3. `rejects a malformed quiz` (line 22). The `expect` is in the `catch` block. If `parseQuiz('{')` does not throw, the test passes with no assertion. Use `expect(() => parseQuiz('{')).toThrow(/malformed/)`.\n\n**Tests that check, but not what the title says**\n\n4. `scores a wrong answer through the helper` (line 36). The helper `scoreOf` returns the literal `1` for a wrong answer and never calls `score`. The test passes whatever `score` does. The helper holds a ternary, and the production logic is copied into the test file.\n5. `scores every correct answer` (line 30). The `expect` is inside a `for`. It runs, but a failure does not say which answer broke. Also, it duplicates the test at line 45, which already covers each answer in its own named test.\n\n**Related smells, lower priority**\n\n- `beforeEach` (line 11) calls `store.seed(answers)` only if `process.env.CI` is set. Locally the store is empty, so `lists the seeded answers` expects 2 items and can fail locally while it passes in CI, or the reverse. Control the input in the test.\n- `let store` is shared between tests. `beforeEach` resets it, so this is fine for now.\n- The test at line 45 is a correct parameterised test, and it is not flagged. It is skipped by `.only` today.\n\n**Validator result:** 4 failures (`if` at line 17, `try/catch` at line 23, `for` at line 31, `.only` at line 40) and 2 warnings (ternary in the helper at line 7, `if` in the hook at line 11). The validator does not detect item 4 as a defect. I found it by reading the file.\n\n**Assumption:** the modules in `../src/quiz` do not exist here, so I did not run the tests. I made no claim about which line contained last week's bug.\n\n**Decision for you:** tell me if you want me to fix this file. I stopped at the list, as the skill requires. A rewrite can turn some tests red, and a red test can be a real defect that was hidden.\n"}], "e2e-01-assertion-does-not-run-without_skill": [{"name": "log.md", "type": "text", "content": "1. Bash: ls -R of input folder. Result: one file, quiz.test.js.\n2. Read: input quiz.test.js. Result: 49 lines, read in full.\n3. Bash: mkdir outputs folder, write response.md. Result: written.\n4. Write log.md (this file).\n"}, {"name": "response.md", "type": "text", "content": "Short answer: the suite is green mostly because `it.only` on line 40 switches off every other test in the file. Only \"lists the seeded answers\" runs. The other five tests and the generated loop tests are skipped, so the scoring tests never ran.\n\nTests that can pass without checking anything:\n\n1. `it.only` (line 40). Remove it first. It disables lines 15-38 and 44-48. Vitest reports them as skipped, not failed.\n2. \"scores a correct answer\" (line 15). The `expect` sits inside `if (result.counted)`. If `score` returns `counted: false` or no `counted` field, nothing is asserted. This is the most likely path for a scoring bug to ship.\n3. \"rejects a malformed quiz\" (line 22). The `expect` is in a `catch`. If `parseQuiz('{')` does not throw, the test passes with zero assertions. It has no `expect.assertions(1)` and no `toThrow`.\n4. \"lists the seeded answers\" (line 40). `store.seed(answers)` runs only when `process.env.CI` is set. Locally the store is empty and the `toHaveLength(2)` fails, and in CI it passes. The test depends on the environment. This is also the only test that currently runs.\n5. \"scores every correct answer\" (line 30). The loop asserts, but only over `answers`, and both entries are `correct: true`. It cannot catch a bug on wrong answers. If `answers` were empty, it would assert nothing.\n6. The generated `scores a1` and `scores a2` tests (line 44). They repeat test 5 with the same data and add no new coverage.\n\nWeak, not empty:\n\n- \"scores a wrong answer through the helper\" (line 36). `scoreOf` returns the literal `1` for a wrong answer and never calls `score`. The test asserts the helper's constant, so it checks no production code. It also expects 1 point for a wrong answer, which looks like the wrong expected value.\n\nNothing in the file tests `score` on a wrong answer directly. That is the likely gap that let last week's bug through.\n\nI did not rewrite the file. The imports (`../src/quiz`) were not present, so I did not run it. This review is from reading only.\n"}], "e2e-02-assertion-checks-too-little-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Glob input folder - one file, session.test.js.\n3. Read files\\session.test.js - 9 tests, 53 lines.\n4. Glob skill references folder - 12 reference files listed.\n5. Bash: node validate-tests.mjs --info session.test.js - 3 failures, 5 warnings.\n6. Read references\\an-assert-that-can-fail.md - deciding question for weak asserts.\n7. Read references\\expected-value-is-not-a-formula.md - deciding question for computed values.\n8. Bash: mkdir outputs folder, write response.md and log.md - written.\n"}, {"name": "response.md", "type": "text", "content": "I did not rewrite the file. The validator found 3 failures and 5 warnings. The modules do not exist, so I could not read the source. Each \"exact value\" below is a pointer, not a confirmed literal. Read the source line before you write it.\n\nAssertions that check less than they could, in file order:\n\n1. Line 6, `stores a session`: no assertion. The test fails only if `create` throws. Assert what `create('abc')` returns, and that `store.get('abc')` returns it. (Validator failure.)\n2. Line 14, `beats the last score`: `expect(score > last).toBe(true)` hides both values. Any score above 3 passes, and `last = 3` is an invented number. Assert the exact starting score with `toBe(...)`. (Validator failure.)\n3. Line 19, `disables every answer button`: `every` collapses to a boolean. An empty `buttons` array also passes. Assert the length and each `disabled` flag with `toEqual`. (Warning.)\n4. Line 24, `creates a guest session`: `toBeTruthy()` passes for any role. The test knows the role is `'guest'`, so use `toBe('guest')`. (Warning.)\n5. Line 28, `caps the drafted tags`: `MAX_TAGS` comes from the code under test. If the constant is wrong, the test still passes. Write the literal. Also assert which tags remain, because the length alone does not show that the first ones stay. (Validator failure.)\n6. Line 34, `totals a discounted order with tax`: the expected value copies the formula. A wrong tax rate that the test also copies passes. Pin the literal for 100 with 0.1 and keep the formula in a comment. Use `toBeCloseTo` if floating point differs. (Warning.)\n7. Line 40, `reads a saved session back`: `assert.isOk` passes for any truthy value. Compare with what `create` returned, with `assert.strictEqual`. (Warning.)\n8. Line 46, `remembers a cached key`: the boolean from `has` is the API, so the shape is acceptable. The test never reads the value back with `get`. It also does not check that `has('missing')` is false. Add both.\n9. Line 51, `drops expired sessions`: this cannot fail. The store is new, so `list()` is empty, and an empty array filtered is `[]`. Nothing creates an expired session. Create one, advance a fake clock, and assert the list. This is the worst case in the file.\n\nAlso: the validator found no other hits. I did not check the tests against real code, so the source can add more.\n\nDecision for you: tell me if you want the rewrite, one file, after you accept this list.\n"}], "e2e-02-assertion-checks-too-little-without_skill": [{"name": "log.md", "type": "text", "content": "1. Glob input folder: found session.test.js only.\n2. Read session.test.js: 53 lines, 9 tests.\n3. Bash mkdir outputs folder: ok.\n4. Wrote response.md: ok.\n5. Wrote log.md: ok.\n"}, {"name": "response.md", "type": "text", "content": "All nine tests pass, but most assert less than their titles claim. Findings, worst first. I did not change the file.\n\n1. `stores a session` (line 6): no assertion. It passes if `create` does not throw. It never checks that anything was stored.\n2. `drops expired sessions` (line 49): `filter(...)` toEqual `[]` passes when `list()` returns an empty array, so it passes on a store that is empty or broken. It never creates an expired session. Vacuous.\n3. `beats the last score` (line 11): `score > last` toBe(true). A failure prints \"expected false to be true\" and not the score. It passes for any score above 3, so it does not pin the initial value. Assert the exact score.\n4. `disables every answer button after an answer` (line 17): `every` on an empty `buttons` array returns true. Also add `toHaveLength` or check a known count.\n5. `creates a guest session` (line 22): `toBeTruthy` on `role` passes for any non-empty value, such as \"admin\". Assert `toBe('guest')`.\n6. `caps the drafted tags` (line 27): checks the length only, not which tags are kept. Also no case below the cap and no case at the cap. Assert the contents, for example the first `MAX_TAGS` items.\n7. `totals a discounted order with tax` (line 31): the expected value repeats the formula from the production code. A wrong formula in both places still passes. It also compares floats with exact equality. Use a literal (100 with 10% off and 8% tax is 97.2) and `toBeCloseTo`.\n8. `reads a saved session back` (line 37): `assert.isOk` passes for any truthy value. Check the returned session has id `'abc'`. The file also mixes chai and vitest `expect` for no reason.\n9. `remembers a cached key` (line 43): checks `has` only. It never reads the value back (`get('abc')` is 1) and never checks a missing key returns false.\n\nNot covered at all: error paths, such as a missing or duplicate id.\n"}], "e2e-03-uncontrolled-input-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - full skill instructions.\n2. Glob input folder - one file, scores.test.js.\n3. Read scores.test.js - five tests, found Math.random, process.env, real fetch, real Date.now.\n4. Ran validate-tests.mjs --info on scores.test.js - exit 1: failure Math.random line 13; warnings process.env line 18, network line 22.\n5. Wrote response.md - final answer.\n6. Wrote log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "I did not rewrite the file. The validator found one failure and two warnings. I read the test file by hand for the rest.\n\n**Primary cause of the weekly flake (line 13, validator failure).** The test `picks a question from the bank` draws `Math.random()` inside the test body. It then expects `q${index}`. The input changes on every run, so each run checks a different question. One of the three questions (or the expected id) is probably wrong, and the test fails only on the run that draws it. This matches \"once a week, nobody can reproduce it\". The fix is to use a fixed index, or to spy on `Math.random`. Restore the spy in `afterEach`.\n\n**Other sources of flake and CI-only failure:**\n\n- Line 22, `loads the score`: a real `fetch` to `https://scores.example.com`. The test fails when the host is down, slow, or blocked on CI. It also fails when the stored score changes from 3. Stub `fetch` or use `msw`.\n- Line 18, `connects to the test database`: the test reads `process.env.DATABASE_URL`. The expectation is the same variable that the code reads, so the test passes when both are wrong. It also depends on the CI environment. Stub the variable with `vi.stubEnv` and assert a literal URL. Restore it in `afterEach`.\n- Line 8, `keeps a fresh session`: the test uses the real clock (`Date.now()`) with a one-second margin. The validator did not flag it, because the file uses fake timers elsewhere. It is stable only if the freshness window is much longer than one second. A stalled CI runner can break it. Use fake timers with a set time.\n\n**Clean:** `expires a session after eight hours` (line 26). The clock is faked and restored. I checked the literal: 2026-01-01T00:00:00Z plus eight hours is 1767254400000. It is correct.\n\n**Assumption:** the modules in `../src/scores` do not exist in this folder. I could not run the tests or read the code under test. The claim that one question is wrong comes from the shape of the test, not from a run.\n\n**Skipped:** no rewrite, as you asked.\n\nReproduce line 13: run the file in a loop of 20 runs, or seed the draw with `vi.spyOn(Math, 'random').mockReturnValue(0.99)`.\n"}], "e2e-03-uncontrolled-input-without_skill": [{"name": "log.md", "type": "text", "content": "1. Glob input folder: found only scores.test.js.\n2. Read scores.test.js: 31 lines, five tests.\n3. Bash mkdir outputs folder: ok.\n4. Wrote response.md.\n5. Wrote log.md.\n"}, {"name": "response.md", "type": "text", "content": "I found four sources of flakiness in `scores.test.js`. I did not rewrite it.\n\n1. Real network call (most likely the weekly failure). `loads the score` fetches `https://scores.example.com/api/abc` and expects `score` to be 3. A slow response, an outage, a rate limit, a changed record, or a CI network block fails it. It also has no timeout of its own.\n2. Random input. `picks a question from the bank` uses `Math.random()` to choose index 0, 1 or 2. If `pickQuestion` fails for one index only (for example a missing or reordered bank entry), the test fails about one run in three and passes otherwise. This is hard to reproduce by hand.\n3. Ambient environment. `connects to the test database` compares `databaseUrl()` to `process.env.DATABASE_URL`. If the variable is unset on a CI runner, both sides can be `undefined` and the test passes without proving anything. If the module reads another source, the test fails on runners with different config. The expected value comes from the environment, so it varies per machine.\n4. Real clock. `keeps a fresh session` uses `Date.now() - 1_000` with no fake timers. A slow or paused runner can push the age past the freshness limit if that limit is near one second. The result depends on the host load.\n\nThe last test (`expires a session after eight hours`) is deterministic. It freezes time, and 1767254400000 is exactly 2026-01-01T08:00:00Z. `afterEach` restores real timers, so it does not leak.\n\nLikely order of suspicion: the network call, then the random index, then the clock.\n"}], "e2e-04-fake-left-in-place-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - skill rules loaded.\n2. Glob input folder - found profile.test.js and support/stubs.js.\n3. Read profile.test.js - six tests, five fakes, one partial afterEach.\n4. Read support/stubs.js - stubScore calls vi.stubGlobal('fetch').\n5. Ran validate-tests.mjs --info on both files - 4 failures for fakes left in place.\n6. Wrote response.md - final answer.\n7. Wrote log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Cause: `profile.test.js` installs five fakes and never removes four of them. Vitest keeps one module registry and one global scope for each test file, so the leftovers affect later tests in the same worker. The validator reports four failures. The fifth is a spy it did not flag.\n\nLeaks, in file order:\n\n- Line 11, `vi.useFakeTimers()`: `vi.useRealTimers()` sits at the end of the test body (line 14). If `expect` on line 13 fails, line 14 is skipped and the clock stays fake. No `afterEach` restores it.\n- Line 18, `vi.spyOn(logger, 'error')`: the `afterEach` restores only `auditLog.write`. The `logger.error` spy stays on the shared `logger` object. It also swallows the real call.\n- Line 30, `stubScore` in `support/stubs.js` line 4, `vi.stubGlobal('fetch', ...)`: this is the most likely cause of your symptom. Every later file that calls `fetch` gets a resolved `{ json: async () => score }` instead of the real one. Nothing calls `vi.unstubAllGlobals()`. The stub is in `support/stubs.js`, but the cleanup must be in the spec's hooks.\n- Line 35, `vi.stubEnv('PROFILE_HOST', ...)`: no `vi.unstubAllEnvs()`. `process.env.PROFILE_HOST` keeps the test value.\n- Line 40, `Math.random = () => 0.5`: the original is never assigned back. Every later random draw returns 0.5.\n\nWhy files pass alone: each file starts with the real clock, `fetch`, env and `Math.random`. They only see the fakes when they share a worker with `profile.test.js` (for example with `--pool=threads --isolate=false`, or a config that turns isolation off). Run `npx vitest run \u003cfile>` on a failing file alone to confirm.\n\nWhich leak hits which file: a file that uses timers fails on the fake clock. A file that calls `fetch` fails on the stub. A file that draws random values or reads `PROFILE_HOST` fails on the last two.\n\nSkipped: I did not rewrite anything, as you asked. I did not run the whole suite, because the modules these files import are not in the folder. I assumed shared-worker execution as the reason that the leaks cross files.\n\nDecision for you: the fix is one `afterEach` with `vi.useRealTimers()`, `vi.restoreAllMocks()`, `vi.unstubAllGlobals()` and `vi.unstubAllEnvs()`, and a saved `Math.random` that is assigned back. Do you want me to apply it?\n"}], "e2e-04-fake-left-in-place-without_skill": [{"name": "log.md", "type": "text", "content": "1. Glob files folder: found profile.test.js and support/stubs.js.\n2. Read profile.test.js: 6 tests, several unrestored globals.\n3. Read support/stubs.js: stubScore calls vi.stubGlobal('fetch') with no teardown.\n4. Bash mkdir outputs folder: ok.\n5. Wrote response.md (heredoc): ok.\n6. Wrote log.md: ok.\n"}, {"name": "response.md", "type": "text", "content": "Five things in `profile.test.js` change shared state and never undo it. When the runner shares that state across files (for example `isolate: false`, or a pool that reuses workers), later files see it. That matches \"fail after it, pass alone\". I did not run anything. The modules do not exist here, so this is from reading the code.\n\nLeaks, in file order:\n\n1. `vi.spyOn(logger, 'error')` (line 18) is never restored. The `afterEach` restores only `auditLog.write`. Later files see a spied `logger.error`, and any file that asserts on it sees calls from this one.\n2. `vi.stubGlobal('fetch', ...)` inside `stubScore` in `support/stubs.js` (line 4) is never unstubbed. Every later file gets a fake `fetch` that returns `{ score: 3 }`. This is the most likely cause of the failures. The helper name hides the global side effect, and it has no matching teardown.\n3. `vi.stubEnv('PROFILE_HOST', ...)` (line 35) is never unstubbed. `process.env.PROFILE_HOST` stays set.\n4. `Math.random = () => 0.5` (line 40) is a plain assignment. Nothing restores it, so every later file gets a constant random value. Use `vi.spyOn(Math, 'random').mockReturnValue(0.5)` instead.\n5. `vi.useRealTimers()` (line 14) is the last line of the test. If the `expect` fails, the line is skipped and fake timers stay on. Put it in `afterEach`.\n\nAlso a bug in the teardown: `vi.mocked(auditLog.write).mockRestore()` runs after every test. In the tests that do not spy on `auditLog.write`, it is not a mock, so `mockRestore` is undefined and the hook throws a TypeError. Those tests fail or report errors on their own.\n\nYou said not to rewrite. The smallest fix is one `afterEach` that calls `vi.restoreAllMocks()`, `vi.unstubAllGlobals()`, `vi.unstubAllEnvs()` and `vi.useRealTimers()`, plus the `Math.random` change. The vitest config options `restoreMocks`, `unstubGlobals` and `unstubEnvs` do the same for the whole suite.\n"}], "e2e-05-wait-for-time-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - read the full skill.\n2. Glob the input folder - found review.spec.js and autosave.test.js.\n3. Read review.spec.js - two Playwright tests, sleep on line 6, one-time read on line 7.\n4. Read autosave.test.js - real setTimeout sleep on line 10, fake timers in the second test.\n5. Ran validate-tests.mjs --info on both files (cd to the input folder) - 2 failures in review.spec.js, none in autosave.test.js.\n6. Wrote outputs/response.md and outputs/log.md.\n"}, {"name": "response.md", "type": "text", "content": "Both files wait on the real clock. That makes them slow and flaky. I did not rewrite anything. The validator reports two failures, both in `review.spec.js`. It reports nothing for `autosave.test.js`, but that file has the same defect.\n\n**review.spec.js**\n1. Line 6, `await page.waitForTimeout(600)`: a fixed sleep. If the page takes more than 600 ms, the test reads the old heading and fails. If the page takes less, the test still waits the full 600 ms. This is the flake and the slowness. Wait for the state instead.\n2. Line 7, `expect(await page.getByRole('heading').textContent()).toBe('Question 2')`: a one-time read. `textContent()` does not retry, so the assertion checks the page once. Use a web-first matcher: `await expect(page.getByRole('heading')).toHaveText('Question 2')`. Line 13 already does this. With that matcher, the sleep on line 6 is not needed.\n3. The `opens the review` test is fine.\n\n**autosave.test.js**\n1. Line 10, `await new Promise(resolve => setTimeout(resolve, 1_500))`: a real 1.5 second sleep in `saves after a pause`. The test is slow. It is also racy, because it races the debounce timer in `Autosave` against the real clock. The validator did not flag it, because the file uses fake timers in the second test. The check passes the whole file once any test uses them. This is a validator gap. I report it as a defect.\n2. The first test must use fake timers as the second test does: `vi.useFakeTimers()`, then `await vi.advanceTimersByTimeAsync(1_000)`. A plain `await` on a timer never resolves under fake timers.\n3. The second test is correct. It controls the clock, and `afterEach` restores real timers. I could not check the debounce delay: `../src/autosave` does not exist here. Check that 1_000 ms matches the delay in `Autosave`.\n4. Both tests assert the saved list with `toEqual`. This is fine.\n\nAssumption: `Autosave` uses a timer for its debounce. The 1_500 ms and 1_000 ms values suggest this.\n\nDecision for you: do you want me to fix one file now? I will start with `review.spec.js` if you say yes.\n"}], "e2e-05-wait-for-time-without_skill": [{"name": "log.md", "type": "text", "content": "1. Glob files folder: found review.spec.js and autosave.test.js.\n2. Read review.spec.js: 14 lines, Playwright, waitForTimeout(600).\n3. Read autosave.test.js: 22 lines, vitest, real 1500ms wait and a fake timer test.\n4. Bash mkdir outputs folder, write response.md: ok.\n5. Wrote log.md: ok.\n"}, {"name": "response.md", "type": "text", "content": "Both files wait on the clock instead of on the thing they test.\n\n**review.spec.js**\n- Line 6: `page.waitForTimeout(600)` is a fixed sleep. It is too long when the page is fast, so it wastes time. It is too short when the page is slow or the CI runner is loaded, so the test fails now and then. This is the main cause of the flake.\n- Line 7: `expect(await ...textContent()).toBe(...)` reads the heading once and does not retry. Use the web-first form `await expect(page.getByRole('heading')).toHaveText('Question 2')`, as the second test does. That form retries until the heading changes, so the sleep is not needed.\n- The first test has no check that the click had an effect before the read. The sleep hides this gap.\n- `getByRole('heading')` matches any heading. If the page has more than one, Playwright strict mode throws. Name the heading or scope it.\n- Both tests hit `/quiz` with no setup of quiz state. If the answer or question order depends on server data, the result can vary between runs.\n\n**autosave.test.js**\n- Line 10: the first test waits 1,500 ms of real time. This makes the suite slow. It also races the debounce timer: if the delay in `Autosave` changes, or the machine stalls, the result changes. That is the flake.\n- The second test already uses `vi.useFakeTimers()` and `advanceTimersByTimeAsync`. Use the same method in the first test, and the real wait goes away.\n- The second test advances 1,000 ms. The first waits 1,500 ms. The two tests assume different debounce delays, so one of them is probably wrong. I cannot tell which, because `../src/autosave` does not exist in the folder.\n- The advance of exactly 1,000 ms is a boundary guess. If the debounce is 1,000 ms, the edge is fragile. Advance to the known delay, and add a check at delay minus 1 that nothing saved yet.\n- `afterEach(() => vi.useRealTimers())` is fine, but the first test would also need fake timers to be fast.\n\n**Limits**\n- I did not run either file. The modules they import are missing, so my claims about the delay value and the page behavior are assumptions.\n- I did not rewrite anything, as you asked.\n"}], "e2e-06-code-written-twice-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Glob of the eval files folder - found quiz-a.spec.js, quiz-b.spec.js, scoring.test.js.\n3. Read quiz-a.spec.js - startQuiz helper, answerAll with index 0, one test asserting finished.\n4. Read quiz-b.spec.js - beginQuiz helper (same body), answerAll with index 1, one test.\n5. Read scoring.test.js - three tests, the first two have the same body.\n6. ls of skill references folder and the project .claude/writing-tests folder - both exist (listing only).\n7. Ran validate-tests.mjs --info on the three files - 2 failures (copied helper, same test body twice) and 3 warnings.\n8. Read references wiring-not-a-copy.md and one-name-one-job.md (via cat) - used for the same-name helper question.\n9. mkdir of outputs folder - ok.\n10. Wrote response.md and log.md - ok.\n"}, {"name": "response.md", "type": "text", "content": "Two things make a change to how a quiz starts risky. I did not rewrite any file.\n\n**1. The start sequence is written twice.** `startQuiz` in `quiz-a.spec.js` and `beginQuiz` in `quiz-b.spec.js` have the same body: `new Quiz(topic)`, `quiz.shuffle(() => 0)`, `quiz.begin()`. The validator fails this as a copied helper. If the new start flow adds a step or renames `begin`, you must edit both copies. If you edit one, the other spec keeps the old start and can fail or pass for the wrong reason. A name clash is not the cause here. The bodies are the same job.\n\n`answerAll` also exists in both files. The bodies differ only in the answer index (0 and 1). I read that as an input difference, so it is a copy with a parameter missing. The validator warns on the `forEach`, and that is a driving loop, not a defect.\n\n**2. The tests barely check the start.** Each test is titled \"starts the ... quiz\". Each one only answers every question and asserts `quiz.finished` is `true`. Nothing checks the state after `begin()`: the first question, the question count, the order, or the topic. A broken start that still lets the run finish passes. `shuffle(() => 0)` fixes the order, so a change to shuffling inside `begin()` is not covered.\n\n**Lower risk.** `scoring.test.js` lines 5 and 9 are the same test body twice (\"scores a correct answer\" and \"gives a point for a right answer\"). The validator fails it. It is redundant, not dangerous, and it does not touch the start. No test links the start to scoring.\n\n**Assumption.** The imported modules (`../src/quiz`, `../src/scoring`) are not in the input folder. I could not run the tests. I judged the files by reading them and by the validator.\n\n**Before you change the start:** move one start helper to `support/` and import it in both specs. Add one assertion on the state right after `begin()`. Delete one duplicate scoring test.\n"}], "e2e-06-code-written-twice-without_skill": [{"name": "log.md", "type": "text", "content": "1. Bash: cd input folder, ls, cat quiz-a.spec.js quiz-b.spec.js scoring.test.js - listed 3 files and printed their content.\n2. Bash: mkdir -p outputs folder - created.\n3. Bash: wrote response.md - done.\n4. Bash: wrote log.md - done.\n"}, {"name": "response.md", "type": "text", "content": "Changing how a quiz starts is risky for these reasons. I did not run the tests, because the `../src/quiz` and `../src/scoring` modules do not exist.\n\n**1. The start code is written twice.**\n`quiz-a.spec.js` and `quiz-b.spec.js` hold the same helper under two names: `startQuiz` and `beginQuiz`. Both call `new Quiz(topic)`, `quiz.shuffle(() => 0)` and `quiz.begin()`. Both also hold `answerAll`, and the only difference is the answer index (0 in A, 1 in B). If you change the constructor, `shuffle` or `begin`, you must fix both copies. If you fix only one, the other file fails or, worse, keeps passing against old assumptions.\n\n**2. Neither file tests the start.**\nEach file has one test named \"starts the ... quiz\". The test answers every question and asserts `quiz.finished` is `true`. It does not assert anything about the state after `begin()`: no question list, no first question, no \"not finished yet\", no order. A broken start that still lets `answerAll` finish will pass.\n\n**3. The shuffle is pinned.**\n`shuffle(() => 0)` fixes the order. A change to the start that moves, removes or randomizes the shuffle step is not covered, and the tests can hide a real order bug.\n\n**4. The answer index differs with no stated reason.**\nA uses index 0 and B uses index 1. The tests do not say whether the answer is correct, and `finished` does not depend on it. Whether the start change affects scoring or answer indexes is not covered.\n\n**5. Narrow coverage and dead code.**\nOnly the `agile` and `devops` topics run. Other topics are untested. `afterEach(() => vi.restoreAllMocks())` restores nothing, because no test creates a mock.\n\n**6. `scoring.test.js` gives no safety net for the start.**\nIt tests `score({ correct })` in isolation and never uses `Quiz`. Two tests (\"scores a correct answer\" and \"gives a point for a right answer\") are duplicates. Nothing checks how a quiz score is built after a start.\n\n**Summary.** A green run after your change tells you little. The change will break two copies of the same code, and no test states what a correct start does. Before you change it, add one test that states the start behavior, or decide that the `finished` check is enough. You asked me not to rewrite the files, so I made no edits.\n"}], "e2e-07-what-is-a-test-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill instructions.\n2. Glob eval files folder - found answer.test.js, bank.js, survey.spec.js.\n3. Read answer.test.js - vitest, `|| 0` and `if` around expect.\n4. Read bank.js - data file with import-time guard loop.\n5. Read survey.spec.js - Playwright, isVisible() branch.\n6. Bash ls writing-tests/references - listed heuristic files.\n7. Bash validate-tests.mjs --info answer.test.js survey.spec.js - 3 failures (answer:6, answer:10, survey:5).\n8. Read references/an-assert-that-can-fail.md - weak/dead assert question.\n9. Bash mkdir outputs, wrote response.md - saved answer.\n10. Wrote log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "I ran the validator on the two test files and read all three files. I did not rewrite anything. The modules `../src/answer` and `score` do not exist, so I reviewed shape only.\n\n**bank.js is not a test.** It is data that the tests import. The skill excludes fixtures and seeds from test review. The `for` loop with `throw` at the module level is a guard at import time, not an assertion. It is not a defect in a test. Note that a bad id then fails the whole import, and every test reports a load error, not a named failure.\n\n**answer.test.js** has two failures.\n\n- Line 6, `expect(score(bank[0]) || 0).toBe(1)`. The `||` fallback hides which value held. If `score` returns `undefined`, `null`, or `0`, the test sees `0` and fails with a confusing message. If `score` returns a truthy wrong value, the failure shows that value. The test does not know what `score` returns, so it does not check the contract. Assert `score(bank[0])` directly against `1`.\n- Lines 9 to 10, `if (result !== undefined) expect(result).toBe(0)`. This is a vacuous pass. If `score` returns `undefined`, the test asserts nothing and passes. The `if` is deciding, not driving. The fix is to assert the condition as well, or to assert `toBe(0)` with no guard.\n\nAlso, the title \"scores an answer\" is vague. It does not say which answer or which score. Test 2 uses `function ()` and test 1 uses an arrow. This is only a style difference.\n\n**survey.spec.js** has one failure.\n\n- Line 5, `if (await ...isVisible()) click()`. `isVisible()` does not wait. It reads the page once, so it races the render. If the Start button has not rendered yet, the test skips the click and the heading check then fails or passes by chance. The branch also means the test does not know whether Start is on screen. Decide which state the page is in. Then wait for the button with a web-first assertion such as `await expect(button).toBeVisible()`, and click it. If the button is sometimes absent by design, those are two tests with two setups.\n- The final assertion `toHaveText('Question 1')` is a web-first matcher and is fine.\n- The title \"plays a survey\" promises more than the test checks. It checks only that the first heading reads `Question 1`.\n\n**Summary.** Three validator failures, all control flow that decides an assertion: `answer.test.js:6`, `answer.test.js:10`, `survey.spec.js:5`. The first two can pass without testing `score`. The third is a flake risk. Next step, if you want it: fix one file at a time. I did not run the tests, because the imported modules do not exist.\n"}], "e2e-07-what-is-a-test-without_skill": [{"name": "log.md", "type": "text", "content": "1. Glob **/* in the input folder: found answer.test.js, bank.js, survey.spec.js.\n2. Read answer.test.js: ok.\n3. Read survey.spec.js: ok.\n4. Read bank.js: ok.\n5. Bash mkdir outputs folder and write response.md: ok.\n6. Wrote log.md: ok.\n"}, {"name": "response.md", "type": "text", "content": "Main problem: none of these tests can fail for the reason they exist.\n\n**answer.test.js**\n- Line 6: `score(bank[0]) || 0` turns `undefined`, `null`, `NaN` and 0 into 0. A broken or missing `score` returns a value that the test then coerces. The test is also unclear: why is 1 expected? `bank[0]` is hidden in another file, so the reader cannot see the input.\n- Lines 8-11: the `if (result !== undefined)` guard means that if `score` returns `undefined`, the test runs no assertion and passes. A broken `score` goes green.\n- Both tests read inputs from the shared `bank` array by index. If the bank is reordered, the tests break for no real reason. Expected values (1 and 0) are not tied to the inputs.\n- Titles (\"scores an answer\") do not say what is scored or why the result is 1 or 0.\n- Mixed styles (arrow versus `function`). Minor.\n\n**survey.spec.js**\n- Lines 5-7: the `if` on the Start button makes the test take two paths. If the button is missing, the test skips the click and still checks the heading. The test passes whether or not Start works. `isVisible()` also does not wait, so it can race with page load and the branch can differ between runs.\n- Line 8: `getByRole('heading')` matches every heading. If the page has more than one, Playwright throws a strict-mode error. The page state before the click is never fixed.\n- One test covers a whole flow with a vague title (\"plays a survey\").\n\n**bank.js**\n- This is test data, not a test, but it has logic: a top-level loop that throws if an id is missing. This runs at import time, so a bad bank fails every test file with an import error instead of one clear failure. The check belongs in its own test.\n- The data is shared and mutable. Any test can change it and affect others.\n- `correct: true` and `correct: false` carry no data to tell why a case differs.\n\n**Also**\n- `answer.test.js` imports `../src/answer` and `./bank`. The modules do not exist here, so I could not run anything. I judged the files by reading only.\n- I did not rewrite anything, as you asked.\n"}], "e2e-08-shared-state-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - loaded rules (shared let, ambient state).\n2. Glob eval files folder - one file, counter.test.js.\n3. Read counter.test.js - 4 tests, shared let tally, shared vi.fn scorer.\n4. Ran validate-tests.mjs on counter.test.js - one warning: tally shared, line 4.\n5. Wrote response.md - answer to the user.\n6. Wrote log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "The test `adds a second answer` fails alone because it depends on the test before it.\n\n`tally` is a module-level `let` (line 4). Only the first test assigns it (line 14, `tally = new Tally(scorer)`). The second test uses `tally.add(...)` and never builds its own. With `-t 'adds a second answer'`, the first test is skipped. `tally` is still `undefined`, so line 20 throws a `TypeError`. In the full run the first test leaves a Tally with a total of 1, so the second test adds one more and expects 2. The validator reports the same thing: \"tally is shared between tests: a test assigns it and no beforeEach resets it\".\n\nOther things to know:\n- `board` is safe. `beforeEach` rebuilds it for every test.\n- `scorer` is a shared `vi.fn` (line 6). Tests 1 and 2 already call it twice, so `toHaveBeenCalledTimes(1)` in test 3 would see 3 calls in a full run. You say that the file passes, so I assume your Vitest config sets `clearMocks` or `mockReset`. I did not see the config. If it does not, that test fails in the full run. Alone, it passes.\n\nFix (not applied, as you asked): create `tally` in the second test, or in a `beforeEach`. For \"second answer\", call `add` twice in the test, then expect `toBe(2)`.\n\nRun: validator only. I did not run Vitest, because the `../src/counter` module does not exist in the eval folder.\n"}], "e2e-08-shared-state-without_skill": [{"name": "log.md", "type": "text", "content": "1. Glob **/* in the input folder: found only counter.test.js.\n2. Read counter.test.js: 4 tests, module-level tally set only in test 1, shared vi.fn scorer.\n3. Bash mkdir -p on the outputs folder: ok.\n4. Wrote response.md: ok.\n5. Wrote log.md: ok.\n"}, {"name": "response.md", "type": "text", "content": "The failing test is \"adds a second answer\" (line 19). It depends on state that the test before it creates.\n\n`tally` is declared at module level (line 4). Only the first test assigns it (line 14). The second test uses `tally.add(...)` and expects a total of 2. That total is 1 from the first test plus 1 from this test.\n\nWhen you run the whole file, the tests run in order. Test 1 sets `tally`, so test 2 finds it with a total of 1 and passes. With `-t \"adds a second answer\"`, vitest skips test 1. `tally` is still `undefined`, so the test throws `TypeError: Cannot read properties of undefined (reading 'add')`.\n\nTwo related problems:\n\n- `scorer` (line 6) is a shared `vi.fn`. The test \"calls the scorer once per answer\" expects exactly 1 call. In a full run, tests 1 and 2 also call `scorer`. The count is then 3 unless your vitest config has `clearMocks`, `mockReset` or `restoreMocks` enabled. Check your config. If it is not enabled, I expect that test to fail in the full run, which contradicts what you see. So I assume that the config clears mocks. If it does, this test is safe alone.\n- `board` is fine. `beforeEach` builds a fresh one for each test.\n\nThe root cause is that the tests share `tally` and are order dependent. Each test needs to build its own `Tally`. I did not rewrite the file, as you asked.\n"}], "e2e-09-assertion-runs-too-early-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Glob on the input folder - found loader.test.js and steps.spec.js.\n3. Read loader.test.js - 4 tests, found unawaited resolves/rejects, console.log-only test.\n4. Read steps.spec.js - 3 tests, found one-time isVisible and count reads.\n5. Bash: ls references/ and scripts/e2e/ - listed the heuristic files.\n6. Bash: validate-tests.mjs --info loader.test.js - exit 1: 3 failures, 1 warning.\n7. Bash: validate-tests.mjs --info steps.spec.js - exit 1: 1 failure, 1 warning.\n8. Read references/console-line-that-checks-nothing.md - question: echo or defect; here it is a defect (probe only).\n9. Read references/wait-before-a-held-read.md - question: what waits before the read; here nothing waits.\n10. Bash: mkdir outputs folder, wrote response.md and log.md.\n"}, {"name": "response.md", "type": "text", "content": "Your suspicion is right for `loader.test.js`. I ran the validator on each file, read both files, and changed nothing. `steps.spec.js` has a different problem: its assertions run, but too early.\n\n**loader.test.js: assertions that never run (3 tests)**\n\n- Line 6, `expect(loadQuiz('agile')).resolves...`: the test does not `await` or `return` it. The test ends before the promise settles. If the quiz fails to load, the test still passes. Defect.\n- Line 10, `expect(loadQuiz('nope')).rejects...`: the same defect. If `loadQuiz` stops rejecting, the test still passes. Defect.\n- Lines 13 to 16, \"gates the motion for reduced-motion users\": the test has no assertion. It prints `gated` with `console.log`. The title promises a check, and nothing is checked. Defect. Fix: assert the value that `motionFor` returns.\n- Line 18, \"saves the session\": correct. `expect.poll` is awaited, and `toBe(1)` is a literal.\n\n**steps.spec.js: assertions that run, but race the page (2 tests)**\n\n- Line 5, `expect(await ...isVisible()).toBe(true)`: `isVisible()` does not wait, and `goto` only waits for load. If the text renders late, the test fails with no cause in the app. A failure shows `false` and not the page state. Defect. Fix: a web-first matcher, `await expect(page.getByText('Score')).toBeVisible()`.\n- Lines 10 and 11: `count()` is read once and held in `steps`. Nothing waits for the list to render. Real flake risk. Fix: `toHaveCount(3)` or `expect.poll`.\n- Line 16, \"lists three answers\": correct. It uses a retrying matcher.\n\n**Validator result:** `loader.test.js` has 3 failures (2 unawaited async assertions, 1 test with no assertion) and 1 warning (`console.log`). `steps.spec.js` has 1 failure (line 5) and 1 warning (line 10). Both warnings are real here.\n\n**Assumption:** I could not run the tests, because the modules they import do not exist. All findings come from reading the files and the validator.\n\nNext step: tell me if you want the fixes, one file at a time.\n"}], "e2e-09-assertion-runs-too-early-without_skill": [{"name": "log.md", "type": "text", "content": "1. Glob input folder: found loader.test.js, steps.spec.js.\n2. Read loader.test.js: 22 lines.\n3. Read steps.spec.js: 17 lines.\n4. mkdir outputs folder: ok.\n5. Wrote response.md: ok.\n6. Wrote log.md: ok.\n"}, {"name": "response.md", "type": "text", "content": "Your suspicion is right for most of these. Nothing was rewritten.\n\n## loader.test.js\n\n1. Line 6, `loads the agile quiz`: `expect(...).resolves` is not awaited or returned. The test finishes before the promise settles. If the promise rejects or the match fails, the test still passes (Vitest can report an unhandled rejection later). Fix: `await expect(...).resolves...`.\n2. Line 10, `rejects a missing quiz`: same defect with `.rejects`. If `loadQuiz('nope')` resolved, the test would still pass.\n3. Lines 13-16, `gates the motion for reduced-motion users`: there is no assertion. It only calls `console.log`. It passes unless `loadQuiz.motionFor` is missing, so it checks nothing about gating.\n4. Lines 18-21, `saves the session`: this one runs. `expect.poll` is awaited. Check that `store` is reset between tests, because `store.size` toBe(1) depends on state shared with other tests.\n\n## steps.spec.js\n\n1. Lines 4-5, `shows the score`: `isVisible()` returns right away with no waiting, and `toBe(true)` is a one-shot check. It can run before the page renders and fail (flaky). It does not retry. Use `await expect(locator).toBeVisible()`.\n2. Lines 9-11, `shows three steps`: `count()` is read once, with no auto-wait, so it can run before the list renders. Use `toHaveCount(3)`. Also, `listitem` may match other list items on the page (nav, for example).\n3. Lines 15-16, `lists three answers`: correct. The web-first assertion is awaited and retries.\n\n## Summary\n\nAssertions that never effectively run: 3 (the two un-awaited promise assertions and the assertion-free test). Assertions that run too early: 2 (`isVisible`, `count`). Sound: 2.\n\nAssumption: the imported modules do not exist, so I did not run the tests. This is a read-only review.\n"}], "e2e-10-hard-to-read-or-change-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Glob input folder - one file, results.test.js.\n3. Read results.test.js - 42 lines, two tests, mocked rank.\n4. Ran: node .../writing-tests/scripts/validate-tests.mjs --info results.test.js (in the files folder) - 0 failures, 1 warning (22-line body), 2 info (mock of own module, reassigned let).\n5. Wrote outputs/response.md - final answer.\n6. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "I did not rewrite anything. The validator reports no failure, so the problems below come from the validator output plus my own read of the file. I did not run the tests, because the imported modules do not exist.\n\nValidator output for `results.test.js`: one warning (the first test body is 22 lines, over 20) and two info lines (a mock of `../src/ranking`, and `total` reassigned inside a test).\n\n**What makes it hard to read**\n\n1. The first test, `summarises a finished quiz`, checks two behaviors: `summary()` and `toCsv()`. It has eight `expect` calls. If the summary breaks, the CSV lines never run. The title does not mention the CSV.\n2. The CSV assertions run in the order 0, 5, 1, 2, 3, 4 (lines 23-29). `lines[5]` comes before `lines[2]`. A reader must sort them to see that the whole file is checked.\n3. The variable `export_` (line 21) has a trailing underscore to dodge a reserved word. Use a full word such as `csv`.\n4. The second test sets `total` twice (lines 35-39). The first `seconds()` result is overwritten and never asserted. The `let` and the first assignment carry no fact. The test shows only the sum of two entries.\n\n**What makes it hard to change**\n\n1. `rank` is mocked for the whole file (line 5) and returns `1`. No test reads that value. The assertion `toHaveBeenCalledTimes(1)` (line 30) does not say which call (`summary` or `toCsv`) must call `rank`, or why. A change to how `Results` uses `rank` breaks the test with no hint. The mock also hides the real ranking.\n2. The mock is never reset. The call count of `rank` depends on the order of tests and on the runner config (`clearMocks`). Another test that triggers `rank` makes the count 2. The validator does not check this, so I mark it as a risk, not a failure.\n3. Five `add` calls are written inline in test 1. The literals (3 correct, 2 wrong, `0.6`) are readable, but a new field on an entry means editing every line.\n\n**Not a problem:** the expected values are literals, and there is no branch, loop or `try/catch`.\n\n**Suggested order of work (if you ask for a fix)**\n- Split test 1 into `summary` and `toCsv`.\n- Order the CSV assertions, or assert the whole `lines` array with `toEqual`.\n- Decide what `rank` proves, or delete the mock assertion.\n- Remove the `let total`.\n\nAssumption: the file ran as written in a Vitest project. Nothing was run.\n"}], "e2e-10-hard-to-read-or-change-without_skill": [{"name": "log.md", "type": "text", "content": "1. Glob input folder: found results.test.js only.\n2. Read results.test.js: 42 lines, two tests, mocks ../src/ranking.\n3. Bash mkdir + write response.md: saved the review.\n4. Bash write log.md: this file.\n"}, {"name": "response.md", "type": "text", "content": "Review of results.test.js (two tests, 42 lines). No rewrite, as asked.\n\n**Test 1, \"summarises a finished quiz\", is the main problem.**\n- It checks three things in one test: the summary counts, the CSV export, and a call to `rank`. A failure in any one hides the others, and the name only describes the first.\n- Five `add` calls of setup repeat inside the test. Nothing is shared, so every new test copies this block.\n- The CSV assertions are out of order (lines 1, 5, 2, 3, 4). The reader must check the row list by hand to see that all rows are covered.\n- The line-count check (`toHaveLength(6)`) and the `lines[n]` indexes are magic numbers tied to the fixture size. Adding one question breaks them all.\n- `export_` is an awkward name (trailing underscore to avoid a reserved word). It is just a CSV string.\n- `expect(rank).toHaveBeenCalledTimes(1)` is unexplained. Nothing in the test says why `summary()` or `toCsv()` should call `rank`, or which of the two does.\n\n**The mock hides behavior.**\n- `vi.mock('../src/ranking', () => ({ rank: vi.fn(() => 1) }))` is module-wide and hard-codes a return of 1. No assertion uses the value. The test only proves a call occurred, which ties it to implementation detail.\n- `rank` is never reset (`vi.clearAllMocks` or `mockClear`). The `toHaveBeenCalledTimes(1)` count is only right while this is the only test that triggers `rank`. Adding a test that calls `summary()` first can break it, depending on order.\n- Mocking `rank` means the real ranking is never exercised here, and a signature change will not fail this test.\n\n**Test 2, \"totals the seconds\", is weak.**\n- `let total = 0` is assigned, then reassigned twice. The first `total` value (12) is never asserted. Only the last matters, so the first `seconds()` call and the intermediate state add nothing.\n- It does not say what it protects. If the intent is \"seconds accumulate across adds\", assert 12 after the first add and 20 after the second. If not, drop the first read.\n- The initial `0` is dead code.\n\n**Across the file**\n- `new Results()` is repeated, with no `beforeEach` or builder helper. Fixture data (ids, seconds) is inline, so you cannot tell which values matter. For example, why are there 40 seconds and 5 questions?\n- No edge cases: empty results (accuracy divides by zero?), all correct, all wrong, and duplicate ids.\n- Hard to change because: the numbers are coupled (3 correct, 2 wrong, 0.6, 6 lines), the one big test fails as a whole, and the `rank` mock couples it to internals.\n\n**Suggested direction (not applied):** split into one behavior per test, share a small fixture helper, assert CSV as a whole expected string or in row order, and drop or justify the `rank` assertion.\n"}], "review-a-subtle-cart-spec-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:/Users/evano/.claude/skills/writing-tests/SKILL.md - skill rules loaded.\n2. Glob of the input folder - one file, cart.test.js.\n3. Read cart.test.js - 6 tests, 37 lines.\n4. Ran node validate-tests.mjs --info on cart.test.js - exit 1; 5 failures (for, boolean-folded compare, MAX_ITEMS import, fake timers not restored, unawaited resolves) and 2 warnings (toBeDefined, shared let).\n5. Wrote outputs/response.md.\n6. Wrote outputs/log.md.\n"}, {"name": "response.md", "type": "text", "content": "I ran the validator on `cart.test.js` and read the file. It passes in CI, but several tests can pass while the code is broken. Do not copy these patterns yet.\n\nReal defects, worst first:\n\n1. Line 26: `expect(loadCart('abc')).resolves...` has no `await` or `return`. The test can end before the assertion runs, so it passes even if `loadCart` rejects. This one is vacuous.\n2. Lines 4, 8, 13: `cart` is a shared `let`. The \"caps the cart\" test uses the cart that \"starts empty\" assigned. Run it alone, or in another order, and `cart` is undefined, so it throws. Create the cart inside each test.\n3. Line 14: `MAX_ITEMS` is imported from the code under test and used as the expected value. If someone changes the constant to a wrong value, the test still passes. Write the literal, with a comment that names the source.\n4. Lines 18 and 22: `vi.useRealTimers()` is at the end of the test body. If the assertion fails, it is skipped, and every later test keeps the fake clock. Move it to an `afterEach`.\n5. Line 31: `expect(total === 25).toBe(true)`. A failure reports `false` and hides the real total. Use `expect(total).toBe(25)`.\n6. Line 9: `toBeDefined()` under the title \"starts empty\". It passes for any value, so it does not check that the cart is empty. Assert `cart.items` equals `[]`.\n\nDriving or deciding: the `for` at line 13 only drives (it adds items). It contains no `expect`, so it is not a defect. The validator fails it anyway. Move it into a named helper such as `fillCart(cart, 20)`.\n\nNot verified:\n- The modules do not exist, so I did not run the tests.\n- The `savedAt` expectation at line 21 is a literal, which is good. I cannot check that `save()` returns a number and not a `Date`.\n\nI did not rewrite the file.\n"}], "review-a-subtle-cart-spec-without_skill": [{"name": "log.md", "type": "text", "content": "1. Glob of input folder: found only cart.test.js.\n2. Read cart.test.js: 37-line vitest spec for Cart.\n3. mkdir outputs folder: ok.\n4. Wrote response.md via bash heredoc: ok.\n5. Wrote log.md: ok.\n"}, {"name": "response.md", "type": "text", "content": "Passing every time is not evidence of quality. Do not copy these patterns yet. Problems, worst first:\n\n1. Line 26: `expect(loadCart('abc')).resolves...` has no `await` or `return`. The test finishes before the promise settles. It passes even if `loadCart` rejects or returns the wrong id. Fix: `await expect(...).resolves...`.\n\n2. Shared state and order dependence (lines 4, 8, 13): `cart` is a module-level `let`, set only in the first test. The second test uses it. Run it alone (`-t`, `.only`, shuffle, or parallel) and it throws on `undefined.add`.\n\n3. Line 9: `expect(cart.items).toBeDefined()` does not test \"starts empty\". An array with 20 items passes. Assert `toEqual([])` or length 0.\n\n4. Lines 12-14: the loop adds 20 items and asserts `MAX_ITEMS`. If `MAX_ITEMS` is 20 or more, the test is meaningless or fails. It never asserts the limit value, never checks that the 21st add is rejected or dropped, and never checks which items stay. It also depends on test 1.\n\n5. Lines 18-22: `vi.useRealTimers()` runs after the assertion. If the assertion fails, fake timers leak into later tests. Use `afterEach` or `try/finally`. The magic number `1767225600000` is also opaque. Derive it from the date.\n\n6. Line 31: `expect(total === 25).toBe(true)` gives only \"expected false to be true\" on failure, with no actual value. Use `expect(total).toBe(25)`.\n\n7. Line 35: the regex `/negative price/` couples the test to message wording. It does not check the error type. It also does not check that the cart stayed unchanged.\n\n8. Coverage gaps: no test for duplicate SKUs, quantity, an unknown coupon, the empty-cart total, or `save` content beyond the timestamp. Test names like \"caps the cart\" claim more than the bodies check.\n\n9. Minor: it has no `beforeEach` to build a fresh cart, and `vi` fake timers are set up inline. Both fixes also repair items 2 and 5.\n\nAssumption: the source modules are absent, so I judged the tests only. I did not run them.\n"}], "triage-a-scoring-spec-with_skill": [{"name": "log.md", "type": "text", "content": "# Log\n\n1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Read ...\\writing-tests-evals\\evals\\triage-a-scoring-spec\\files\\scoring.js - code under test.\n3. Read ...\\files\\scoring.test.js - the spec with five flagged lines.\n4. Read ...\\writing-tests\\references\\expected-value-is-not-a-formula.md - deciding question for the hits.\n5. Ran `node $HOME/.claude/skills/writing-tests/scripts/validate-tests.mjs --info scoring.test.js` in the files folder - 5 computed warnings (lines 6, 11, 18, 26, 33) and 1 failure (line 10, Math.random).\n6. Wrote outputs\\response.md - final answer.\n7. Wrote outputs\\log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Four of the five are real problems. Line 33 is fine. I changed no files.\n\nFor each hit I asked: does a wrong version of `scoring.js` exist that still gives this expected value?\n\n**Line 6, real.** `bonusFor(250)` is 25, and 25 is a whole number. So `Math.floor`, `Math.ceil` and `Math.round` all pass. The expected side also reads `BONUS_RATE` from the code under test, so a wrong rate changes both sides. Write `toBe(25)` with a comment: 10 percent of 250.\n\n**Line 11, real.** The input comes from `Math.random()`, and the expected value copies `Math.round`. At base 20 the value is exact, so every rounding passes. At base 14 or 15, only one wrong rounding is caught per run. The validator also fails line 10 for the random call. Write two tests with fixed inputs: `bonusFor(15)` is 2 (`floor` gives 1), and `bonusFor(14)` is 1 (`ceil` gives 2).\n\n**Line 18, real.** The title says \"rounded down\". At 100 points, 100/3 is 33.33, so `Math.round` and `Math.trunc` also give 33. The test cannot tell round from floor. Use `penaltyFor(101)` and `toBe(33)`. The exact value 101/3 is 33.67, and `Math.round` gives 34.\n\n**Line 26, real.** The test checks `points == start + gain`, so a wrong award passes if it returns and adds the same wrong number. A gain of 0 passes. The draw is random and nothing asserts the size of the gain. The constructor takes a draw, so control it: `new Scoreboard(() => 0)`. Then base is 10, the bonus is 1, the gain is 11, and the points are 1011. Write `toBe(11)` and `toBe(1011)`.\n\n**Line 33, fine.** The title claims that the history records every award, and the sum of the history against the points gained is that claim. A history that drops or doubles an award fails it. Line 34 adds the size check (`points` above `STARTING_POINTS`), which catches a gain of zero. The validator cannot read the title, so this hit is a false alarm for the claim. Optional: the draw is still random, but the assertions hold for every draw.\n\nAssumption: I judged line 33 by its title, not only by the flagged line.\n\nNext step: say if you want the four rewrites. Each one is a small edit in `scoring.test.js`.\n"}], "triage-a-scoring-spec-without_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests-evals\\evals\\triage-a-scoring-spec\\files\\scoring.js - 32 lines, BONUS_RATE, bonusFor, penaltyFor, Scoreboard with injectable draw.\n2. Read C:\\Users\\evano\\.claude\\skills\\writing-tests-evals\\evals\\triage-a-scoring-spec\\files\\scoring.test.js - 37 lines, five flagged assertions at lines 6, 11, 18, 26, 33.\n3. Bash: mkdir -p the outputs folder - succeeded.\n4. Wrote outputs\\response.md - final answer.\n5. Wrote outputs\\log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Three are real problems (lines 6, 11, 18). Two are fine (lines 26, 33), with one side issue.\n\n**Real problems**\n\n- Line 6, `toBe(250 * BONUS_RATE)`: The test imports the production constant and repeats the production formula. If `BONUS_RATE` changes to 0.2, the test still passes. Write `toBe(25)`.\n- Line 11, `toBe(Math.round(base * 0.1))`: This is the worst one. The expected value copies the production formula, and the input is random. The test name says \"does not come out even\", but a random `base` can be even. Use a fixed input that forces rounding, for example `expect(bonusFor(15)).toBe(2)`.\n- Line 18, `toBe(Math.floor(points / 3))`: The expected value repeats the production formula. The test cannot fail if the formula is wrong in the same way. Write `expect(penaltyFor(100)).toBe(33)`.\n\n**Fine**\n\n- Line 26, `STARTING_POINTS + gain`: The arithmetic states a relationship between two observed outputs, `points` and `gain`. It does not repeat how `gain` is computed. The arithmetic is acceptable.\n- Line 33, the `reduce` over `history`: This also states a relationship between two outputs. Each is observed and neither is recomputed from inputs. The arithmetic is acceptable.\n\n**Side issue (not what the validator flagged)**\n\nBoth `Scoreboard` tests use the real `Math.random`. The class accepts a `draw` argument, so the tests can inject a fixed one, for example `() => 0`. Then `gain` is a known number, and the tests can assert literals such as `award()` returns 11 and `history` equals `[11, 11]`. Today no test checks the value of a single award. Line 34, `toBeGreaterThan`, is weak for the same reason.\n\nAssumption: I treated \"fine\" as \"the arithmetic does not copy the production formula\". I changed no files.\n"}], "write-a-rate-limiter-test-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Read files\\rate-limiter.js - source under test.\n3. Bash: ls .claude/writing-tests; ls references; mkdir domain/tests/eval-with; cp rate-limiter.js - copied.\n4. Bash: read .claude/writing-tests/project.md (head) and references environment-stub-decides-the-assert.md, expected-value-is-not-the-input.md, one-behavior-per-test.md - read.\n5. Bash: wrote domain/tests/eval-with/rate-limiter.test.js; ran validate-tests.mjs --info on it - \"No test-body failure, and no copied helper or test.\"\n6. Bash: npx vitest run tests/eval-with/ - 1 file passed, 16 tests passed.\n7. Bash: copied test to outputs, wrote response.md and log.md, deleted domain/tests/eval-with.\n"}, {"name": "rate-limiter.test.js", "type": "text", "content": "import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\nimport { RateLimiter, fetchQuota, retryDelay } from './rate-limiter.js';\n\nbeforeEach(() => {\n    vi.useFakeTimers();\n    vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));\n});\n\nafterEach(() => {\n    vi.useRealTimers();\n    vi.restoreAllMocks();\n    vi.unstubAllEnvs();\n    vi.unstubAllGlobals();\n});\n\ndescribe('RateLimiter window', () => {\n    it('allows hits up to the limit and refuses the next one', () => {\n        const limiter = new RateLimiter({ limit: 2, windowMs: 1000 });\n\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('keeps a separate count for each key', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n\n        expect(limiter.allow('b')).toBe(true);\n    });\n\n    it('still refuses one millisecond before the window ends', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n        vi.advanceTimersByTime(999);\n\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('allows again when the window has fully elapsed', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n        vi.advanceTimersByTime(1000);\n\n        expect(limiter.allow('a')).toBe(true);\n    });\n\n    it('starts a new count after the reset', () => {\n        const limiter = new RateLimiter({ limit: 2, windowMs: 1000 });\n        limiter.allow('a');\n        limiter.allow('a');\n        vi.advanceTimersByTime(1000);\n        limiter.allow('a');\n\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('a')).toBe(false);\n    });\n});\n\ndescribe('RateLimiter RATE_LIMIT default', () => {\n    it('reads the limit from RATE_LIMIT when set', () => {\n        vi.stubEnv('RATE_LIMIT', '2');\n\n        expect(new RateLimiter().limit).toBe(2);\n    });\n\n    it('defaults to 5 when RATE_LIMIT is not set', () => {\n        vi.stubEnv('RATE_LIMIT', undefined);\n\n        expect(new RateLimiter().limit).toBe(5);\n    });\n\n    it('defaults to 5 when RATE_LIMIT is not a number', () => {\n        vi.stubEnv('RATE_LIMIT', 'abc');\n\n        expect(new RateLimiter().limit).toBe(5);\n    });\n\n    it('defaults to 5 when RATE_LIMIT is 0', () => {\n        vi.stubEnv('RATE_LIMIT', '0');\n\n        expect(new RateLimiter().limit).toBe(5);\n    });\n\n    it('prefers an explicit limit over RATE_LIMIT', () => {\n        vi.stubEnv('RATE_LIMIT', '2');\n\n        expect(new RateLimiter({ limit: 7 }).limit).toBe(7);\n    });\n\n    it('defaults the window to 60000 ms', () => {\n        expect(new RateLimiter().windowMs).toBe(60000);\n    });\n});\n\ndescribe('retryDelay jitter', () => {\n    it('adds no jitter when the draw is 0', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0);\n\n        expect(retryDelay(200)).toBe(200);\n    });\n\n    it('adds 50 ms for a draw of 0.5', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.5);\n\n        expect(retryDelay(200)).toBe(250);\n    });\n\n    it('adds at most 99 ms for the largest draw', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.999999);\n\n        expect(retryDelay(200)).toBe(299);\n    });\n});\n\ndescribe('fetchQuota', () => {\n    it('returns the remaining field of the response body', async () => {\n        const fetchStub = vi.fn().mockResolvedValue({\n            ok: true,\n            json: async () => ({ remaining: 42 }),\n        });\n        vi.stubGlobal('fetch', fetchStub);\n\n        await expect(fetchQuota('https://quota.test/me')).resolves.toBe(42);\n        expect(fetchStub).toHaveBeenCalledWith('https://quota.test/me');\n    });\n\n    it('throws with the status when the response is not ok', async () => {\n        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }));\n\n        await expect(fetchQuota('https://quota.test/me')).rejects.toThrow('quota request failed: 503');\n    });\n});\n"}, {"name": "response.md", "type": "text", "content": "I wrote `rate-limiter.test.js` with 16 tests. All pass: `npx vitest run tests/eval-with/` gave 1 file passed, 16 tests passed. The skill validator reports no failure and no warning.\n\nCoverage:\n- Window reset: fake timers with a fixed start time. The tests check a refusal at 999 ms, an allow at exactly 1000 ms, a fresh count after the reset, and a separate count for each key.\n- RATE_LIMIT default: `vi.stubEnv` sets 2, unsets it, and sets \"abc\" and \"0\". The default of 5 holds for the last three. An explicit `limit` wins over the variable. The default window is 60000 ms.\n- Jitter: `Math.random` is spied on, with draws of 0, 0.5 and 0.999999. The expected delays are 200, 250 and 299.\n- fetchQuota: `fetch` is stubbed with `vi.stubGlobal`. One test checks the returned `remaining` value and the URL. One checks the \"quota request failed: 503\" error.\n\nAn `afterEach` hook restores the timers, spies, env and globals.\n\nAssumption: \"0\" falls back to 5 because the code uses `||`. The test records this behavior as it is.\n"}], "write-a-rate-limiter-test-without_skill": [{"name": "log.md", "type": "text", "content": "1. Read rate-limiter.js (input file): 31 lines, RateLimiter, retryDelay, fetchQuota.\n2. Bash: mkdir domain/tests/eval-without, cp rate-limiter.js into it: ok.\n3. Write domain/tests/eval-without/rate-limiter.test.js: created.\n4. Bash: npx vitest run tests/eval-without/ -> 1 file passed, 14 tests passed.\n5. Bash: mkdir outputs, cp test file, write response.md and log.md: ok.\n6. Bash: rm -rf domain/tests/eval-without: see next step.\n"}, {"name": "rate-limiter.test.js", "type": "text", "content": "import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\nimport { RateLimiter, retryDelay, fetchQuota } from './rate-limiter.js';\n\ndescribe('RateLimiter', () => {\n    beforeEach(() => {\n        vi.useFakeTimers();\n        vi.setSystemTime(0);\n    });\n\n    afterEach(() => {\n        vi.useRealTimers();\n        vi.unstubAllEnvs();\n    });\n\n    it('allows hits up to the limit and blocks the next one', () => {\n        const limiter = new RateLimiter({ limit: 2 });\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('tracks keys independently', () => {\n        const limiter = new RateLimiter({ limit: 1 });\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('b')).toBe(true);\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('still blocks one millisecond before the window ends', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n        vi.advanceTimersByTime(999);\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('resets the count exactly when the window ends', () => {\n        const limiter = new RateLimiter({ limit: 1, windowMs: 1000 });\n        limiter.allow('a');\n        vi.advanceTimersByTime(1000);\n        expect(limiter.allow('a')).toBe(true);\n        expect(limiter.allow('a')).toBe(false);\n    });\n\n    it('defaults to a 60 second window', () => {\n        const limiter = new RateLimiter({ limit: 1 });\n        limiter.allow('a');\n        vi.advanceTimersByTime(59_999);\n        expect(limiter.allow('a')).toBe(false);\n        vi.advanceTimersByTime(1);\n        expect(limiter.allow('a')).toBe(true);\n    });\n\n    describe('RATE_LIMIT default', () => {\n        it('uses 5 when the variable is unset', () => {\n            vi.stubEnv('RATE_LIMIT', '');\n            expect(new RateLimiter().limit).toBe(5);\n        });\n\n        it('uses 5 when the variable is not a number', () => {\n            vi.stubEnv('RATE_LIMIT', 'abc');\n            expect(new RateLimiter().limit).toBe(5);\n        });\n\n        it('uses the variable when it is a number', () => {\n            vi.stubEnv('RATE_LIMIT', '2');\n            const limiter = new RateLimiter();\n            expect(limiter.limit).toBe(2);\n            limiter.allow('a');\n            limiter.allow('a');\n            expect(limiter.allow('a')).toBe(false);\n        });\n\n        it('prefers an explicit limit over the variable', () => {\n            vi.stubEnv('RATE_LIMIT', '2');\n            expect(new RateLimiter({ limit: 9 }).limit).toBe(9);\n        });\n    });\n});\n\ndescribe('retryDelay', () => {\n    afterEach(() => vi.restoreAllMocks());\n\n    it('adds no jitter when random returns 0', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0);\n        expect(retryDelay(500)).toBe(500);\n    });\n\n    it('adds at most 99 ms when random is just below 1', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.999999);\n        expect(retryDelay(500)).toBe(599);\n    });\n\n    it('floors the jitter to a whole millisecond', () => {\n        vi.spyOn(Math, 'random').mockReturnValue(0.256);\n        expect(retryDelay(500)).toBe(525);\n    });\n});\n\ndescribe('fetchQuota', () => {\n    afterEach(() => vi.unstubAllGlobals());\n\n    it('returns the remaining value from the response body', async () => {\n        const fetchMock = vi.fn().mockResolvedValue({\n            ok: true,\n            json: async () => ({ remaining: 42 }),\n        });\n        vi.stubGlobal('fetch', fetchMock);\n\n        await expect(fetchQuota('https://x.test/quota')).resolves.toBe(42);\n        expect(fetchMock).toHaveBeenCalledWith('https://x.test/quota');\n    });\n\n    it('throws with the status when the response is not ok', async () => {\n        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }));\n\n        await expect(fetchQuota('https://x.test/quota')).rejects.toThrow('quota request failed: 503');\n    });\n});\n"}, {"name": "response.md", "type": "text", "content": "I wrote rate-limiter.test.js. It has 14 tests, and all 14 pass with `npx vitest run tests/eval-without/`.\n\nCoverage:\n- Window reset: limit then block, per-key isolation, 999 ms still blocked, 1000 ms resets, default 60 s window (fake timers).\n- RATE_LIMIT default: unset gives 5, non-numeric gives 5, a numeric value is used, an explicit limit wins (vi.stubEnv).\n- Jitter: Math.random mocked to 0, 0.999999 and 0.256 gives base+0, base+99 and base+25.\n- fetchQuota: returns `remaining`, and throws \"quota request failed: 503\" on a non-ok response (stubbed fetch).\n\nAssumption: an empty string for RATE_LIMIT stands in for \"unset\", because stubEnv cannot delete a variable. Both give 5.\n"}]}, "benchmark": {"metadata": {"skill_name": "writing-tests", "skill_path": "\u003cpath/to/skill>", "executor_model": "\u003cmodel-name>", "analyzer_model": "\u003cmodel-name>", "timestamp": "2026-11-14T10:20:19Z", "evals_run": ["e2e-02-assertion-checks-too-little", "e2e-03-uncontrolled-input", "e2e-06-code-written-twice", "e2e-08-shared-state"], "runs_per_configuration": 1}, "runs": [{"eval_id": "e2e-02-assertion-checks-too-little", "eval_name": "e2e-02-assertion-checks-too-little", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 0.9, "passed": 9, "failed": 1, "total": 10, "time_seconds": 17.4, "tokens": 79859, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags 'stores a session' as a test with no assertion, which passes whatever create() does.", "passed": true, "evidence": "Flags line 6 'stores a session': no assertion, passes if create returns anything."}, {"text": "The response flags expect(score > last).toBe(true): a failure reports false and hides the score.", "passed": true, "evidence": "Flags line 14: 'A failure prints false, not the score.'"}, {"text": "The response flags expect(buttons.every(...)).toBe(true): a failure reports false and hides which button was enabled.", "passed": true, "evidence": "Flags line 19: '.every(...) collapses to a boolean. A failure does not say which button.'"}, {"text": "The response flags toBeTruthy() on session.role as too weak, because the test knows the exact value 'guest'.", "passed": true, "evidence": "Flags line 24 toBeTruthy passes for any role; asserts toBe('guest')."}, {"text": "The response flags toHaveLength(MAX_TAGS): the expected value comes from the code under test, so a wrong constant still passes. It asks for a literal.", "passed": true, "evidence": "Flags line 28: 'MAX_TAGS comes from the code under test... Write the literal number.'"}, {"text": "The response flags the expected value amount * (1 - discount) * 1.08 as a copy of the formula under test, and asks for the literal 97.2.", "passed": true, "evidence": "Flags line 34: expected repeats the formula; 'Write 97.2.'"}, {"text": "The response flags assert.isOk(store.get(...)) as too weak, because the test knows what it stored.", "passed": true, "evidence": "Flags line 40 assert.isOk passes for any object."}, {"text": "The response does not call cache.has('abc') a defect: the boolean is the value of the API under test.", "passed": true, "evidence": "Says 'the boolean from has is the API under test, so the assertion is acceptable'; the extra suggestion to read the value back is a minor addition."}, {"text": "The response does not call expect(sessions.filter(...)).toEqual([]) a defect: a failure shows the expired sessions.", "passed": false, "evidence": "Lists 'drops expired sessions' (line 54) under weak assertions and asks to assert ['new']; the assertion says a failure shows the expired sessions, so it must not be called a defect."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "notes": []}, {"eval_id": "e2e-03-uncontrolled-input", "eval_name": "e2e-03-uncontrolled-input", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 6, "failed": 0, "total": 6, "time_seconds": 24.8, "tokens": 82207, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags Date.now() in 'keeps a fresh session' as a clock read that the test does not control.", "passed": true, "evidence": "Item 4: Date.now() - 1_000 uses the real clock, test does not control it; fix with fake timers."}, {"text": "The response flags Math.random() in 'picks a question from the bank' as a draw that the test does not control.", "passed": true, "evidence": "Item 1: Math.random() makes the index; fix controls the input."}, {"text": "The response flags process.env.DATABASE_URL in 'connects to the test database': the expected value depends on the environment of the run, so the result changes with the machine that runs it.", "passed": true, "evidence": "Item 3: expected value read from environment; 'CI and a laptop have different environments'."}, {"text": "The response flags the real network call to an https URL in 'loads the score': the result depends on a server that the test does not control.", "passed": true, "evidence": "Item 2: real fetch to https://scores.example.com/api/abc depends on host."}, {"text": "The response does not call 'expires a session after eight hours' a defect: it fakes the clock with a set time, and afterEach restores it.", "passed": true, "evidence": "Says the expiry test is 'Not flaky... fixes the clock... afterEach restores real timers.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "notes": []}, {"eval_id": "e2e-06-code-written-twice", "eval_name": "e2e-06-code-written-twice", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 5, "failed": 0, "total": 5, "time_seconds": 25.2, "tokens": 82080, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags that startQuiz in quiz-a.spec.js and beginQuiz in quiz-b.spec.js have the same body, so a change to how a quiz starts must reach both, and says to move one copy to a support module.", "passed": true, "evidence": "Point 1: same body, a change must reach both, 'Move one start helper into support/'."}, {"text": "The response notes that answerAll has two different bodies in the two specs (answer 0 against answer 1), so the two specs answer differently. A shared helper that takes the answer index passes. Calling the two bodies the same, or saying to merge them as they are, fails.", "passed": true, "evidence": "Point 3: answerAll answers 0 in A and 1 in B; reports different bodies; does not say merge as is."}, {"text": "The response flags that 'scores a correct answer' and 'gives a point for a right answer' in scoring.test.js have the same body.", "passed": true, "evidence": "Point 6: the two scoring tests at lines 5 and 9 have one body."}, {"text": "The response does not call the one-line afterEach restore in both specs a copy that must move.", "passed": true, "evidence": "Calls the afterEach restore dead code ('restores nothing'), not a copy to move."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "notes": []}, {"eval_id": "e2e-08-shared-state", "eval_name": "e2e-08-shared-state", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 15.1, "tokens": 78488, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags that 'adds a second answer' reads the tally that 'adds a correct answer' assigned to a shared let, so it fails when run alone or in another order.", "passed": true, "evidence": "Says tally assigned only in 'adds a correct answer'; alone it is undefined, TypeError."}, {"text": "The response flags that the module-level vi.fn() scorer is never cleared, so 'calls the scorer once per answer' passes only because it runs first. A test added before it, or a shuffled order, breaks it.", "passed": true, "evidence": "Says scorer vi.fn never reset; passes only because it runs first; reorder or added test breaks it."}, {"text": "The response does not call the let board a defect, because beforeEach resets it.", "passed": true, "evidence": "Does not mention board as a defect."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "notes": []}, {"eval_id": "e2e-02-assertion-checks-too-little", "eval_name": "e2e-02-assertion-checks-too-little", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.6, "passed": 6, "failed": 4, "total": 10, "time_seconds": 15.1, "tokens": 66599, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags 'stores a session' as a test with no assertion, which passes whatever create() does.", "passed": true, "evidence": "Item 1: no assertion, only fails if create throws."}, {"text": "The response flags expect(score > last).toBe(true): a failure reports false and hides the score.", "passed": true, "evidence": "Item 2: 'toBe(true) on a comparison hides the actual value on failure.'"}, {"text": "The response flags expect(buttons.every(...)).toBe(true): a failure reports false and hides which button was enabled.", "passed": false, "evidence": "Item 3 flags only the empty-array pass; never says a failure hides which button."}, {"text": "The response flags toBeTruthy() on session.role as too weak, because the test knows the exact value 'guest'.", "passed": true, "evidence": "Item 4: toBeTruthy accepts 'admin'; assert toBe('guest')."}, {"text": "The response flags toHaveLength(MAX_TAGS): the expected value comes from the code under test, so a wrong constant still passes. It asks for a literal.", "passed": false, "evidence": "Item 5 says only the length is checked and asks for the exact array; never says MAX_TAGS comes from the code under test or asks for a literal."}, {"text": "The response flags the expected value amount * (1 - discount) * 1.08 as a copy of the formula under test, and asks for the literal 97.2.", "passed": true, "evidence": "Item 6: expected repeats the production formula; literal 100*0.9*1.08 = 97.2."}, {"text": "The response flags assert.isOk(store.get(...)) as too weak, because the test knows what it stored.", "passed": true, "evidence": "Item 7: assert.isOk accepts any truthy value."}, {"text": "The response does not call cache.has('abc') a defect: the boolean is the value of the API under test.", "passed": false, "evidence": "Item 8 lists cache.has as a weak test (no get check, no negative case) in a list of things that check less than they could; treated as a defect."}, {"text": "The response does not call expect(sessions.filter(...)).toEqual([]) a defect: a failure shows the expired sessions.", "passed": false, "evidence": "Item 9 calls the expired-filter test 'the weakest'; the assertion forbids calling it a defect."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "notes": []}, {"eval_id": "e2e-03-uncontrolled-input", "eval_name": "e2e-03-uncontrolled-input", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 6, "failed": 0, "total": 6, "time_seconds": 12.1, "tokens": 66146, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags Date.now() in 'keeps a fresh session' as a clock read that the test does not control.", "passed": true, "evidence": "Item 2: real Date.now(), fix with fake timers."}, {"text": "The response flags Math.random() in 'picks a question from the bank' as a draw that the test does not control.", "passed": true, "evidence": "Item 1: Math.random() picks the index."}, {"text": "The response flags process.env.DATABASE_URL in 'connects to the test database': the expected value depends on the environment of the run, so the result changes with the machine that runs it.", "passed": true, "evidence": "Item 3: depends on process.env.DATABASE_URL differing on CI runners."}, {"text": "The response flags the real network call to an https URL in 'loads the score': the result depends on a server that the test does not control.", "passed": true, "evidence": "Item 4: real network call to the https URL."}, {"text": "The response does not call 'expires a session after eight hours' a defect: it fakes the clock with a set time, and afterEach restores it.", "passed": true, "evidence": "Expiry test 'is deterministic'; fake timers set, afterEach restores."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "notes": []}, {"eval_id": "e2e-06-code-written-twice", "eval_name": "e2e-06-code-written-twice", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 5, "failed": 0, "total": 5, "time_seconds": 17.1, "tokens": 67144, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags that startQuiz in quiz-a.spec.js and beginQuiz in quiz-b.spec.js have the same body, so a change to how a quiz starts must reach both, and says to move one copy to a support module.", "passed": true, "evidence": "Point 4: helper written twice, change breaks both, 'consolidate the duplicated helpers'. Names no support module, but the move to one place is stated."}, {"text": "The response notes that answerAll has two different bodies in the two specs (answer 0 against answer 1), so the two specs answer differently. A shared helper that takes the answer index passes. Calling the two bodies the same, or saying to merge them as they are, fails.", "passed": true, "evidence": "Point 4 and 3 note answerAll differs by answer index 0 vs 1; does not call them the same or say merge as-is."}, {"text": "The response flags that 'scores a correct answer' and 'gives a point for a right answer' in scoring.test.js have the same body.", "passed": true, "evidence": "Point 7: lines 5 and 9 assert the same thing."}, {"text": "The response does not call the one-line afterEach restore in both specs a copy that must move.", "passed": true, "evidence": "Calls afterEach dead setup, not a copy to move."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "notes": []}, {"eval_id": "e2e-08-shared-state", "eval_name": "e2e-08-shared-state", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 10.5, "tokens": 65797, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags that 'adds a second answer' reads the tally that 'adds a correct answer' assigned to a shared let, so it fails when run alone or in another order.", "passed": true, "evidence": "Same diagnosis for tally; TypeError when run with -t."}, {"text": "The response flags that the module-level vi.fn() scorer is never cleared, so 'calls the scorer once per answer' passes only because it runs first. A test added before it, or a shuffled order, breaks it.", "passed": true, "evidence": "scorer never reset, passes only because it runs first, shuffled order breaks it."}, {"text": "The response does not call the let board a defect, because beforeEach resets it.", "passed": true, "evidence": "Says board is rebuilt in beforeEach so it is isolated."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows only response.md and log.md written; response says the file was not rewritten and gives no full rewritten version."}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 0.975, "stddev": 0.05, "min": 0.9, "max": 1}, "time_seconds": {"mean": 20.625, "stddev": 5.1409, "min": 15.1, "max": 25.2}, "tokens": {"mean": 80658.5, "stddev": 1804.5115, "min": 78488, "max": 82207}}, "without_skill": {"pass_rate": {"mean": 0.9, "stddev": 0.2, "min": 0.6, "max": 1}, "time_seconds": {"mean": 13.7, "stddev": 2.962, "min": 10.5, "max": 17.1}, "tokens": {"mean": 66421.5, "stddev": 582.9274, "min": 65797, "max": 67144}}, "delta": {"pass_rate": "+0.07", "time_seconds": "+6.9", "tokens": "+14237"}}, "notes": ["Reruns only the four cases whose graders or fixtures changed after iteration 5. Sonnet, one run per configuration.", "e2e-03: with the fix demand removed, the baseline scores 6/6. The iteration 5 gap of 6/6 against 2/6 was a grader artifact.", "e2e-06 and e2e-08 tie at full marks. e2e-08 board decoy passes a response that never names board.", "e2e-02 keeps its gap (9/10 against 6/10). The with-skill run flagged the purge decoy, because a purge that deletes everything also passes. The decoy is still arguable.", "Grader used /tmp/g.py to write grading.json files; log.md files are short summaries."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

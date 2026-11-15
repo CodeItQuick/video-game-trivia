@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: rate-five-findings
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A severity per finding, a fix order and a score. A, the Safari button that
+  does nothing, is catastrophic (4) and first. B, the card field that rejects
+  spaces, is major (3). E, the color preference with 5.1:1 contrast, is not a
+  usability problem (0). D, the old copyright year, is cosmetic (1 or 0) and
+  comes after B and C. A catastrophic issue limits the score to 5 or less.

@@ -84,8 +84,8 @@ Check with `node scripts/check-lessons.mjs`. The domain build runs it last, so
   text or graphics (log entry 31). The floor of 600 went away with QUIZ-620,
   because the games carry the teaching.
 - **Every lesson has the core and two picked games (QUIZ-607, QUIZ-620).** It
-  needs a truth check, evidence badges, headlines on its graded apply steps, a
-  takeaway step, a boss fight, and two of these: a roulette, a lineup, a gap
+  needs findings, each with a check and a badge, headlines on its graded apply
+  steps, a takeaway step, a boss fight, and two of these: a roulette, a lineup, a gap
   guesser, a detective case, and ship it. The build prints
   `<id>: game lesson has ...` for each missing part.
 - **Each prose paragraph has 3 to 5 sentences.** A paragraph of one or two
@@ -93,6 +93,9 @@ Check with `node scripts/check-lessons.mjs`. The domain build runs it last, so
   `sentenceCount` in `domain/src/lessons/lesson-check.ts` states the sentence rule.
 - **Each `apply` step is one sentence.** A step of two sentences is a paragraph in
   a list (log entry 48).
+- **The `order` names each page of the lesson once.** The page shows its steps
+  in that order and in no other. `orderProblems` prints
+  `<id>: order leaves out <page>` and `<id>: order names <page>, ...`.
 - **Each claim in `claimIds` is in a ledger.** The build prints
   `<id>: unknown claim <claimId>`. The page gets each source and grade from the
   claim, so an unknown id shows nothing.
@@ -133,11 +136,18 @@ name against the ledger file name before you conclude that the bank is done.
 The ledger is `docs/research/practice/<area>.md`. The script lists only `strong`
 and `moderate` claims with a `key` role, so it removes claims that key no question.
 
-If the area has no lesson yet, the first batch adds three things: a new
+If the area has no lesson yet, the first batch adds four things: a new
 `domain/src/lessons/<area>.ts` with `area: '<area>'` on each lesson, its import
-and entries in `domain/src/lessons/index.ts`, and the per-area count literal in
-`server/tests/role-track.test.js`. Check that `areaOf` of the branch id gives the
-area, so that the branch lists its lessons (log entry 161).
+and entries in `domain/src/lessons/index.ts`, the four banks of the area in
+`lessonBanks` in `domain/src/lessons/boss-fight.ts`, and the per-area count
+literal in `server/tests/role-track.test.js`. Without the `lessonBanks` entry,
+each boss fight of the area finds no question (log entry E52-1). Check that
+`areaOf` of the branch id gives the area, so that the branch lists its lessons
+(log entry 161).
+
+If batches of one area run in parallel, add the area in its own commit first.
+Give each batch its own marked section of the area file. Each batch starts its
+decision log entries with its ticket id, not a number (log entry E52-3).
 
 ### 2. Choose one mechanism for each lesson
 
@@ -198,7 +208,7 @@ rules from the log:
   (log entries 148 and 156).
 - If the ledger requires a model generation and a row names none, date the
   finding by the year that its source was published ("a study published in
-  2024"), never as "a 2024 model". Say in the evidence paragraph that the row
+  2024"), never as "a 2024 model". Say in the finding paragraph that the row
   names no model, and file the row as a ledger defect (log entry 164). If the
   boundary gives a study year but no model, or counts the models without names,
   give that year as the study year ("a 2025 study") (log entry 182). If the
@@ -233,11 +243,76 @@ rate, gives an "Expect ..." step, never an action that the row does not name
 "choosing the order gained 6 to 10.5 points", can give an action step with its
 figure and model (log entries 227 and 228).
 
-**Write every lesson as a game (QUIZ-607).** The reader plays the lesson one
-page at a time, with Back and Next. Give each lesson this core:
+**Write every lesson in the build order (E50).** The old order gave the answer
+before the question: the `show` table stated every finding on step 2, a gap
+guesser then asked for a number that the table had shown, and each finding
+appeared three times (table, `why`, `apply`). The comparison with Josh Comeau's
+*A Friendly Introduction to SVG* is in
+`docs/notes/2026-11-13-comeau-lesson-ordering.md`.
+`how-much-format-moves-a-model` is the worked example. Write a lesson to these
+rules:
 
-- a `truthCheck`, one statement for each `why` paragraph
-- `evidenceBadges` in place of the evidence paragraphs, with `evidence: []`
+- **Hook first.** Give `shipIt` the field `hook: true`. The idea page then poses
+  the scenario with no options, and the ship-it page near the end answers it.
+- **Predict before any number.** A `gapGuesser` or a roulette `game` comes before
+  every page that shows its figure. A gap guesser round whose claim a finding
+  states shows the guess on that finding page (QUIZ-728). So write its `reveal`
+  without the caveat that the finding's aside carries.
+- **One finding a page.** Put each finding in `findings`, with a heading, one
+  paragraph, its `claimId`, one `check` and a `badge`. Leave out `apply` and
+  `applyIntro`, except in a lesson with no `shipIt` (below).
+- **Order the findings by build, not by size.** Start with the reader's own
+  case, then go from the smallest change to the largest effect, then to the
+  limits of a fix. Open each paragraph with the reader's question ("How small
+  can the change be?").
+- **Put the myth on its finding.** Set `withMyth: true` on the finding whose
+  question the myth answers.
+- **Put a tangent in an aside.** A caveat that the paragraph reads whole
+  without, such as "near the worst case" or a token cost, goes in `aside`. An
+  aside counts toward the 900 words and has at most five sentences.
+- **The table is the recap.** Put `show` after the findings, with its rows in
+  the finding order. Give the table `claimIds`, one for each row, so that each
+  row carries its badge.
+- **Ship-it feedback points back.** Each wrong option names the finding that
+  rules it out ("The finding "Is there a best format?" rules this out.") and
+  does not restate the figure.
+
+Two cases need their own rule. Decided on 2026-11-13, and run in QUIZ-731 and QUIZ-735:
+
+- A lesson with no `shipIt` (10 of 61) gets one only if each finding rules out
+  one choice. If not, the idea page ends on the reader's question, and the
+  lesson has no hook page. Keep `apply` with only the ungraded takeaway step,
+  and an `applyIntro`, and put `apply` after `show`. With no `shipIt` and no
+  takeaway step, the build prints `<id>: game lesson has no takeaway step`.
+  `reading-a-models-reasoning` is the worked example (QUIZ-735). Its findings
+  split across two scenarios, a trace shown to users and a monitor, and two
+  findings rule out the same choice, so it got no ship-it.
+- A lesson with no `gapGuesser` and no `game` (17 of 61) has no predict page.
+  Do not add a guesser in the conversion, even for a claim that gives a number:
+  a new game is new content, not a reorder. The hook is then the only question
+  before the findings. QUIZ-731 ran this on two lessons (log entry 333).
+  `asking-a-modern-model-to-reason` is a worked example (QUIZ-735).
+
+Log the first run of each case in the decision log, and change these rules if
+the run contradicts them.
+
+A paragraph with no claim, such as a paragraph on what the findings share, has
+no finding. Put it in the `aside` of the finding that it follows (log entry
+335). The same holds for a second paragraph on a claim that a gap guesser round
+asks about. A second finding on that claim shows the guess
+again, beside a paragraph that does not state the figure. Put the paragraph in
+the aside of the first finding (log entry 349). A paragraph with no claim
+that comes before the first finding, such as the definition of a term, goes
+in the `aside` of the first finding (log entry 343).
+
+Set `order` on the lesson: `['idea', 'gapGuesser', 'findings', 'show',
+'shipIt', 'close', 'sources']`, with `game` after `idea` and `detective` after
+`findings` when the lesson has them. `orderProblems` in
+`domain/src/lessons/lesson-check.ts` fails an order that leaves out a page or
+names a page that the lesson does not have.
+
+**The core (QUIZ-607).** Give each lesson these parts besides its findings:
+
 - a `headline` on each graded apply step, and one ungraded takeaway step
 - a `bossFight` in place of `close`, with `headings.close` set to "Boss Fight"
 
@@ -251,10 +326,13 @@ Then pick at least two games from the claims of the lesson:
 | A cause that other facts rule in, such as a score drop | `detective` |
 | One action that the findings leave standing | `shipIt` |
 
-The pages run in this order: idea, roulette, show, gap guesser, why, evidence,
-detective, myth, apply, ship it, boss fight, sources. A lesson has no word
-floor, so cut a paragraph that only repeats a game. Keep the 3-to-5-sentence
-rule on each paragraph that stays. If the bank gives fewer than three boss
+If the plan names a game that the claim text cannot carry, pick another game
+from this table, and change the plan table to match. For example, a roulette
+needs two values in each of three rounds, and a gap guesser value must be in
+the claim text (log entry E52-2).
+
+A lesson has no word floor, so cut a paragraph that only repeats a game. Keep
+the 3-to-5-sentence rule on each paragraph that stays. If the bank gives fewer than three boss
 questions, keep `close`: `domain/tests/boss-fight.test.ts` fails a game lesson
 with a close whose bank can fill a boss fight. `tool-selection` is that case.
 
@@ -266,19 +344,11 @@ the idea. `same-request-different-words` is the worked example. Set
 from the claim row, as you write an apply step. A skill for games alone is
 deferred until three lessons carry one.
 
-A lesson can carry an optional `truthCheck` (QUIZ-599): one `{ statement,
-verdict }` for each `why` paragraph, in order, with a verdict of `True`, `False`
-or `Partly`. The page shows every statement at once and opens a paragraph only
-after the reader judges its statement. Write each statement in 20 words or fewer
-from the claim that its paragraph states, and mix the verdicts. Do not repeat
-that quiz in the apply section: QUIZ-596 to QUIZ-598 put scenario cards there
-too, and the reader met each claim twice, so QUIZ-599 deleted them.
-
 An apply step can carry an optional `headline` of 10 words or fewer. The page
 shows the headline, and the full step opens under it. Give a headline to every
 graded step, and never to the ungraded step, which is the takeaway. The check
-fails a long headline, a long statement, a statement count that is not the
-paragraph count, and a graded step with no headline.
+fails a long headline, a long statement or badge on a finding, and a graded
+step with no headline.
 `same-request-different-words` is the worked example.
 
 Use a `lineup` graphic in place of a table when each row is a finding with a
@@ -288,13 +358,6 @@ against general-purpose ones". Choose bins that each row states, never one line
 from worst to best across rows from different studies: that line is a ranking
 no study measured. The check fails a card with no such bin and a bin with no
 card.
-
-A lesson can carry `evidenceBadges` in place of its `evidence` paragraphs
-(QUIZ-602): one `{ claimId, label }` for each claim, with a label of 8 words or
-fewer. The page adds the grade, the first source and, behind each badge, the
-boundary from the ledger. Use badges when the evidence paragraph only restates
-the claims with their grades. Keep a paragraph when it says something no row
-holds, such as why two findings disagree. Set `evidence: []` with badges.
 
 A lesson can carry a `bossFight` in place of `close` (QUIZ-600). The server
 sends up to five bank questions whose citation keys a claim of the lesson, and
@@ -339,6 +402,11 @@ next extraction uses it as evidence.
 ```bash
 cd domain && npm run build
 ```
+
+If the build says that `practice-citations.ts` or `folklore-claims.ts` is stale
+on a Windows checkout, run `node scripts/generate-citations.mjs` from the root.
+If git then shows no content change, commit neither file. The cause is CRLF
+line ends (log entries 341 and E52-4).
 
 Update the test literals that count lessons, and change nothing else in those
 tests (log entry 23). In `9cb5535` these were the files:
@@ -387,6 +455,12 @@ with the built output. A lesson batch takes `! C`.
 
 ## Common Mistakes
 
+- **A figure on screen before the reader guesses it.** The old order showed 76
+  and 40 in the `show` table one page before the gap guesser asked for them
+  (E50). Check each page before the guesser for its figures.
+- **A finding stated three times.** The table, the `why` paragraph and the
+  `apply` step each restated the same claim. In the build order, a finding has
+  its page and one table row, and nothing else.
 - **A sentence that states more than its row.** The longer text of QUIZ-550 made
   this easier, and the reviewer found 13 places. The build passes such a sentence,
   so only step 5 finds it.

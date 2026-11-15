@@ -52,3 +52,6 @@ reports/
 # Auth0 CLI session. It lands here rather than in %APPDATA% when the shell has
 # no XDG_CONFIG_HOME, and it holds an access token for the tenant.
 .config/
+
+# Skill call log written by .claude/hooks/log-skill.mjs
+.claude/skill-usage.jsonl

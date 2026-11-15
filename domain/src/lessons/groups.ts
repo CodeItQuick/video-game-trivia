@@ -1,4 +1,5 @@
 import { AGENTIC_CODING_CATEGORIES, type AgenticCodingCategory } from '../agentic_coding_questions/agentic-coding-categories.js';
+import { LLM_EVALUATION_CATEGORIES, type LLMEvaluationCategory } from '../llm_evaluation_questions/llm-evaluation-categories.js';
 import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
 
 /**
@@ -8,6 +9,7 @@ import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_quest
  * The Prompting order and its reasons are in
  * `docs/notes/2026-11-08-prompting-lesson-plan.md`, "The reading order" (QUIZ-585), and
  * the Agents & Tool Use order in `docs/notes/2026-11-08-agentic-coding-lesson-plan.md` (QUIZ-588).
+ * The Evaluating LLM Output order is in `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md` (E52).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -15,8 +17,11 @@ const promptingGroup = (title: PromptingCategory, lessonIds: string[]): LessonGr
 
 const agenticGroup = (title: AgenticCodingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
+const evaluationGroup = (title: LLMEvaluationCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
 const [loopsTools, verificationBenchmarks, guardrailsPermissions, contextMemory, delegationOversight, multiAgent] = AGENTIC_CODING_CATEGORIES;
 const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = PROMPTING_CATEGORIES;
+const [judgeBias, judgeValidation, repeatability, contamination, benchmarkValidity, buildingEvalSets] = LLM_EVALUATION_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -70,6 +75,44 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         promptingGroup(techniqueChoice, [
             'prompting-techniques-age', 'prompts-do-not-travel-between-models', 'a-model-upgrade-breaks-prompts',
             'prompting-or-fine-tuning', 'machine-written-prompts', 'what-makes-someone-good-at-prompting',
+        ]),
+    ],
+    llm_evaluation: [
+        evaluationGroup(judgeBias, [
+            'order-template-and-baseline',
+            'surface-over-substance',
+            'what-a-judge-knows-about-the-author',
+            'fixes-for-judge-bias',
+        ]),
+        evaluationGroup(judgeValidation, [
+            'a-judge-or-an-overlap-metric',
+            'a-judge-against-human-labels',
+            'can-a-judge-grade-correctness',
+            'when-judges-agree-with-each-other',
+        ]),
+        evaluationGroup(repeatability, [
+            'same-input-different-result',
+            'what-a-pass-rate-counts',
+            'how-to-rank-close-models',
+            'the-model-changes-under-its-name',
+        ]),
+        evaluationGroup(contamination, [
+            'how-test-items-leak-into-training',
+            'what-contamination-does-to-a-score',
+            'how-to-detect-a-leak-in-a-trained-model',
+            'fresh-and-rewritten-test-items',
+        ]),
+        evaluationGroup(benchmarkValidity, [
+            'what-a-benchmark-measures',
+            'what-a-reported-gap-says',
+            'errors-in-the-answer-key',
+            'arena-leaderboards',
+        ]),
+        evaluationGroup(buildingEvalSets, [
+            'how-teams-evaluate-today',
+            'criteria-and-reference-labels',
+            'where-the-items-come-from',
+            'how-many-items-and-how-sure',
         ]),
     ],
 };

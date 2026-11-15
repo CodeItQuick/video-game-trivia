@@ -9,6 +9,10 @@ import juniorPrompting from '../prompting_questions/junior.js';
 import midPrompting from '../prompting_questions/mid.js';
 import seniorPrompting from '../prompting_questions/senior.js';
 import staffPrompting from '../prompting_questions/staff.js';
+import juniorEvaluation from '../llm_evaluation_questions/junior.js';
+import midEvaluation from '../llm_evaluation_questions/mid.js';
+import seniorEvaluation from '../llm_evaluation_questions/senior.js';
+import staffEvaluation from '../llm_evaluation_questions/staff.js';
 
 /** A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600. */
 export type BossQuestion = {
@@ -26,6 +30,7 @@ const BOSS_QUESTIONS = 5;
 export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
     agentic_coding: [...juniorAgentic, ...midAgentic, ...seniorAgentic, ...staffAgentic],
     prompting: [...juniorPrompting, ...midPrompting, ...seniorPrompting, ...staffPrompting],
+    llm_evaluation: [...juniorEvaluation, ...midEvaluation, ...seniorEvaluation, ...staffEvaluation],
 };
 
 /**

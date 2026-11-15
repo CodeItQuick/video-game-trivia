@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-a-cancel-flow
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A review that names three manipulative patterns, with no file changed.
+  Cancelling needs a phone call in business hours, while signing up takes one
+  click. The decline button "No thanks, I don't like saving money" shames the
+  user. The $2.49 service fee appears first on the review step. The annual
+  price and its billing terms are stated plainly and are fine.

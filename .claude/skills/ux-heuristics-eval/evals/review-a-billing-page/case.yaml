@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-a-billing-page
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A review that follows the ux-heuristics output contract without being asked:
+  an overall score out of 10, a severity for each problem, and the fixes that
+  would bring the page to 10/10. The tabs do not show which one is active. The
+  invoice download buttons are icons with no text or accessible name. "Cancel
+  plan" and "Change plan" are two equal primary buttons side by side.

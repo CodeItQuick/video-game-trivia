@@ -28407,6 +28407,679 @@ the values to tokens, because nothing renders them.
 
 ---
 
+## E50 — Lesson Order By Build
+
+**E50 is complete, 2026-11-13.** `how-much-format-moves-a-model` opens on a hook, asks for a guess before any figure, gives each finding its own page with a check and an aside, ends on a recap table and the ship-it answer.
+
+Filed on 2026-11-13. A comparison with Josh Comeau's *A Friendly Introduction
+to SVG* (`docs/notes/2026-11-13-comeau-lesson-ordering.md`) found that a lesson
+gives its answer before its question. `lessonSteps` in
+`frontend/src/features/lessons/lesson-steps.ts` builds one fixed order for all
+61 lessons: idea, show, gap guesser, why, evidence, myth, apply, ship it, close,
+sources. On `how-much-format-moves-a-model` that order has four defects:
+
+- Step 2 shows all five findings in a table before any finding is explained.
+- The gap guesser on step 3 asks for 76 and 40 after the table showed both.
+- Each finding appears three times: in the table, the why paragraphs and the
+  apply steps.
+- The idea step opens on a Markdown conversion, and the ship-it game asks the
+  same question eight steps later, with no link between the two.
+
+Comeau shows a demo before he names the idea, builds from the familiar to the
+new, puts each idea in its own section, keeps tangents in asides, and ends on
+what he did not cover. The target order for this lesson is:
+
+1. Hook: the ship-it scenario, with no answer yet.
+2. Predict: the gap guesser, with no number on screen.
+3. Your case: four formats on GPT-3.5-turbo (`prompting-154`).
+4. How small: a trailing space (`prompting-155`).
+5. How large: up to 76 points, against the guess (`prompting-13`).
+6. Is there a best format: the 2026 study and the myth (`prompting-36`,
+   `prompting-170`).
+7. Does a bigger model fix it (`prompting-14`).
+8. Recap: the table, with a badge on each row.
+9. Payoff: the ship-it options.
+10. Boss fight, what is not covered, and sources.
+
+The epic changes this one lesson only. Every new field is optional, so the
+other 60 lessons keep the current order and the domain build keeps passing.
+Each ticket ships a lesson that reads better than before it. Rolling the order
+out to other lessons is not in this epic. Reopen that question when this
+lesson is read end to end and the order holds.
+
+### QUIZ-725 · Let a lesson set its own step order
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `e1abd49d`. `Lesson.order` sets the step order, `lessonSteps` follows it, and the domain build rejects an order that names a missing step or leaves one out. The lesson puts the gap guesser before the table and the myth after the why step. A snapshot test in `frontend/test/features/lessons/lesson-steps.test.ts` keeps the steps of the other 60 lessons.
+**Discovered by:** the Comeau comparison on 2026-11-13. On
+`how-much-format-moves-a-model` the gap guesser asks for 76 and 40 one step
+after the table shows both, so the guess teaches nothing. `lessonSteps` has no
+way for one lesson to differ.
+
+Add an optional `order` to `Lesson` in `domain/src/lessons/lesson.ts`: a list
+of step keys. When a lesson has it, `lessonSteps` uses it. When a lesson does
+not, `lessonSteps` keeps the current order. `lesson-check.ts` rejects an
+`order` that names a step the lesson does not have, or that leaves out one it
+does. Give `how-much-format-moves-a-model` the order: idea, gap guesser, why,
+myth, show, evidence, apply, ship it, close, sources.
+
+**Acceptance Criteria:**
+- On `how-much-format-moves-a-model`, the gap guesser comes before any step
+  that shows 76 or 40
+- The myth step comes directly after the why step
+- Every other lesson has the same steps in the same order as before, which a
+  test over all 61 lessons asserts
+- The domain build fails on an `order` that names a missing step
+
+---
+
+### QUIZ-726 · Give each finding its own step with its own check
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `a0eb34a6`. `Lesson.findings` gives each finding its own page with its paragraph, one true-or-false item and one badge. A finding with `withMyth` carries the myth. The domain build applies the sentence, word and claim checks of `why` to each finding. The lesson has five finding pages in the target order.
+**Discovered by:** the Comeau comparison on 2026-11-13. The five why
+paragraphs share one step, and the true-or-false check runs after all five.
+Comeau puts the demo next to the idea that it tests. The why paragraphs also
+run 76 points, trailing space, whole format, best format, bigger model, so the
+reader's own case comes third.
+**Depends on:** QUIZ-725
+
+Add an optional `findings` to `Lesson`: a list, each with a heading, a
+paragraph, a `claimId`, one true-or-false item and a badge label. Each finding
+renders as one step, with its paragraph, then its check, then its badge. A
+lesson has `findings` or `why`, `truthCheck` and `evidenceBadges`, not both.
+Rewrite the five why paragraphs of this lesson as five findings in the target
+order: your case, how small, how large, best format, bigger model. Put the
+myth on the best-format step.
+
+**Acceptance Criteria:**
+- The lesson shows five finding steps in the target order, each with one
+  true-or-false item and one evidence badge
+- Each paragraph opens on the reader's question, as Comeau's sections do, and
+  names the claim that it states
+- The myth shows on the same step as the best-format finding
+- The domain build applies the word and claim checks of `why` to each finding
+
+---
+
+### QUIZ-727 · Open the lesson on the ship-it scenario and close on its answer
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** `150fdf1c`. `ShipIt.hook` poses the scenario with no options on the idea page, and the ship-it page recalls it above the options. `apply` and `applyIntro` are optional, and the lesson has no apply page. Each wrong ship-it call names the finding that rules it out and does not restate it. The gap guesser still showed 76 and 40 on its own page until QUIZ-728 moved the answer to the finding pages.
+**Discovered by:** the Comeau comparison on 2026-11-13. The idea step asks
+whether a format change matters, and the ship-it game asks the same question
+on step 8. The reader does not connect the two, and the apply list between
+them restates the findings a third time.
+**Depends on:** QUIZ-726
+
+Let `ShipItGame.vue` render in two parts: the scenario alone on the first
+step, and the options on the payoff step, with a line that recalls the
+scenario. Delete the `apply` list and `applyIntro` from this lesson. The ship-it
+option "Run both formats on a fixed set of your own inputs" carries the one
+step that the apply list added.
+
+**Acceptance Criteria:**
+- Step 1 shows the ship-it scenario and no options
+- The payoff step shows the options and the scenario text again
+- The lesson has no apply step, and no finding appears in more than two steps
+  (its finding step and the recap)
+
+---
+
+### QUIZ-728 · Show the reader's guess on the finding that answers it
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `0dad403c`. A gap guesser round whose claim a finding page states locks the guess in without its answer. The finding page shows the guess beside the figure, or the figure alone when the reader has no guess. A Guess again button after the last round replaces the old guesses.
+**Discovered by:** the Comeau comparison on 2026-11-13. Comeau lets the
+reader act, then names what happened. The gap guesser reveals 76 on its own
+step, so the how-large finding three steps later does not know the guess.
+**Depends on:** QUIZ-726
+
+Keep the guess from each gap guesser round in the page state. On the finding
+step whose `claimId` matches the round, show the guess beside the figure, for
+example "You guessed 20. The study found up to 76." The gap guesser step no
+longer reveals the answer itself.
+
+**Acceptance Criteria:**
+- The how-large step shows the reader's guess and 76
+- The your-case step shows the reader's guess and 40
+- A reader who goes back and changes a guess sees the new guess
+- A reader who opens a finding step by its link without a guess sees the
+  figure alone
+
+---
+
+### QUIZ-729 · Move the table to a recap after the findings
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `ad07d573`. A table graphic names the claim of each row in `claimIds`, and each row carries the badge of the finding on that claim. The table, headed What each format change did, follows the five findings in their order and comes before the ship-it page. The lesson has no evidence page since QUIZ-726.
+**Discovered by:** the Comeau comparison on 2026-11-13. The table on step 2
+states all five findings before the reader meets them. After the findings,
+the same table is a recap that the reader can now read.
+**Depends on:** QUIZ-726
+
+Put the `show` step after the last finding in this lesson's `order`, and give
+it the heading "What each format change did". Put the badge of each finding
+on its table row, and delete the separate evidence step.
+
+**Acceptance Criteria:**
+- The table step comes after the five findings and before the payoff
+- Each table row carries the badge of its claim
+- The lesson has no separate evidence step
+
+---
+
+### QUIZ-730 · Add an aside for a tangent on a finding step
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `f5255265`. A finding can carry an `aside`, shown in a box after the paragraph and before the check. An aside counts toward the 900-word limit and has at most five sentences. The how-large page holds the worst-case note and the best-format page holds the token cost, each in an aside.
+**Discovered by:** the Comeau comparison on 2026-11-13. Comeau parks
+tangents in boxes so that the main line does not stop. Two facts in this
+lesson are tangents: that 76 points is near the worst case and not typical,
+and that Markdown cost 22 to 37 percent more tokens.
+**Depends on:** QUIZ-726
+
+Add an optional `aside` to a finding: a heading and a short paragraph, shown
+in a box after the paragraph and before the check. Move the two tangents into
+asides on the how-large and best-format steps.
+
+**Acceptance Criteria:**
+- The how-large and best-format steps each show one aside
+- The finding paragraph reads whole without its aside
+- An aside passes the same word check as a finding paragraph
+
+---
+
+## E51 — All Lessons In The Build Order
+
+**E51 is complete, 2026-11-13.** All 61 lessons are in the build order, the old format is deleted, and `writing-a-lesson` describes one format. The user waived the read of the twelve group batches.
+
+Filed on 2026-11-13. E50 put `how-much-format-moves-a-model` in the build
+order: a hook, a guess before any figure, one finding a page with its own
+check, asides for tangents, the table as a recap, and a ship-it payoff. The
+other 60 lessons still give the answer before the question.
+`node .claude/skills/writing-a-lesson/scripts/lessons-not-by-build.mjs`
+printed `60 of 61 lessons are not in the build order` on 2026-11-13.
+
+`writing-a-lesson` now writes the build order, under "Write every lesson in the
+build order (E50)". That section is the mechanism: each ticket below runs it on
+one lesson group, in the group's reading order from
+`domain/src/lessons/groups.ts`. A group is one ticket because the user reads a
+batch before it ships, and a group is the unit that the lesson list shows.
+
+Two cases have no worked example yet, and the skill holds a rule for each that
+no run has tested. 10 lessons have no `shipIt`, so no hook. 17 lessons have no
+`gapGuesser` and no `game`, so no predict page. QUIZ-731 goes first because its
+group holds two lessons with no guess game, so it tests one of the rules before
+the other groups depend on it.
+
+**Acceptance criteria for each group ticket:**
+- `lessons-not-by-build.mjs` lists no lesson of the group
+- Each lesson has `findings` and an `order`, and no `why`, `truthCheck`,
+  `evidenceBadges` or `apply`
+- No page before a guess game shows the figure that it asks for
+- Each sentence was read against its ledger row (skill step 5), and no
+  sentence states more than the original lesson did
+- The domain, frontend and server tests pass, and the builds pass
+- Each lesson was looked at in the browser at desktop width and at 375 px
+- The user read the batch before the ticket is marked done (skill step 8)
+
+### QUIZ-731 · Put the Prompt Format & Wording lessons in the build order
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** merged in `9d0cae6d`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Discovered by:** E50 on 2026-11-13. The first lesson of this group is in the
+build order, and the next four are not.
+
+Convert `same-request-different-words`, `what-sensitivity-does-to-a-score`,
+`making-a-prompt-less-fragile` and `wording-and-structure-that-help`.
+`what-sensitivity-does-to-a-score` and `making-a-prompt-less-fragile` have no
+guess game, so they are the first run of the no-predict-page rule. Log the
+result, and change the rule in `writing-a-lesson` if the run contradicts it.
+`same-request-different-words` has the roulette `game`, which goes after the
+idea page.
+
+---
+
+### QUIZ-732 · Fail the build on a new lesson that is not in the build order
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `oldFormatProblems` in `domain/src/lessons/lesson-check.ts` and the 60-id list in `domain/src/lessons/old-format-lessons.ts`, run by `scripts/check-lessons.mjs` in the domain build. Four tests in `domain/tests/lesson-check.test.ts`. The check runs beside `lessonProblems` and not inside it, because 64 `lessonProblems` tests build lessons in the old format.
+**Discovered by:** E51 on 2026-11-13. `writing-a-lesson` now writes the build
+order, but the build accepts the old format. A new lesson in the old format
+adds one more lesson to convert.
+
+Add a list of the lesson ids that are not converted yet to
+`domain/src/lessons/lesson-check.ts`. The check fails a lesson with no
+`findings` or no `order` whose id is not on the list. It also fails a listed id
+that is converted, so the list only shrinks.
+
+**Acceptance Criteria:**
+- The build fails a new lesson in the old format, with a message that names
+  the build order section of `writing-a-lesson`
+- The build fails a listed lesson that has `findings` and `order`
+- The list holds exactly the ids that `lessons-not-by-build.mjs` prints
+
+---
+
+### QUIZ-733 · Put the Instructions & Examples lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `89e3083e`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-731
+
+Convert `choosing-few-shot-examples`, `what-examples-teach`,
+`how-many-examples`, `how-many-rules-a-prompt-holds`,
+`specific-is-not-the-same-as-long` and `prompts-for-code`. Four of them have no
+guess game.
+
+---
+
+### QUIZ-734 · Put the Personas & Tone lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `915af450`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-731
+
+Convert `what-an-expert-persona-does`, `when-a-persona-hurts`,
+`persona-wording-and-simulated-people`, `politeness-and-tone`,
+`emotion-tips-and-threats` and `pressure-and-authority`. Four of them have no
+guess game.
+
+---
+
+### QUIZ-735 · Put the Chain of Thought & Faithfulness lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `e69ffdff`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-731
+
+Convert `when-chain-of-thought-helps`, `asking-a-modern-model-to-reason`,
+`what-inside-a-chain-matters`, `sampling-many-chains`,
+`is-the-stated-reason-the-real-reason`, `can-training-make-reasoning-faithful`
+and `reading-a-models-reasoning`. `reading-a-models-reasoning` has no ship-it
+game, so it is the first run of the no-hook rule. Log the result, and change
+the rule in `writing-a-lesson` if the run contradicts it.
+
+---
+
+### QUIZ-736 · Put the Multi-Turn & Long Runs lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `95e83e18`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-735
+
+Convert `lost-across-turns`, `instructions-fade-over-turns`,
+`feedback-topics-and-stale-requirements`, `agent-drift-over-long-runs` and
+`retrieval-handoffs-and-branches`. Two of them have no ship-it game, and one
+has no guess game.
+
+---
+
+### QUIZ-737 · Put the Technique Choice & Portability lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `95e83e18`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-735
+
+Convert `prompting-techniques-age`, `prompts-do-not-travel-between-models`,
+`a-model-upgrade-breaks-prompts`, `prompting-or-fine-tuning`,
+`machine-written-prompts` and `what-makes-someone-good-at-prompting`. Three of
+them have no ship-it game, and one has no guess game.
+
+---
+
+### QUIZ-738 · Put the Agent Loops & Tools lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `028020a3`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-731
+
+Convert `what-drives-agent-result`, `why-agents-fail`, `tool-selection`,
+`tool-returns-and-server-claims` and `agent-loop-cost`. `tool-selection` keeps
+its `close`, because its bank gives fewer than three boss questions.
+`what-drives-agent-result` has no guess game.
+
+---
+
+### QUIZ-739 · Put the Context Files & Memory lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `396d446d`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-735
+
+Convert `what-a-rule-file-does`, `rules-fade-inside-a-session`,
+`what-agent-memory-keeps` and `how-agents-use-skills`. Two of them have no
+ship-it game.
+
+---
+
+### QUIZ-740 · Put the Delegation & Oversight lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `d25cd997`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-735
+
+Convert `step-by-step-or-all-at-once`, `later-turn-breaks`,
+`who-catches-the-misalignment`, `checking-a-plan-and-stepping-in` and
+`recovering-a-run-that-drifted`. Two of them have no guess game, and one has no
+ship-it game.
+
+---
+
+### QUIZ-741 · Put the Verification & Benchmarks lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `013edefb`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-731
+
+Convert `what-a-benchmark-score-hides`, `auditing-an-agent-benchmark`,
+`how-agents-game-their-verifier` and `when-an-agent-says-it-is-done`.
+`how-agents-game-their-verifier` has no guess game.
+
+---
+
+### QUIZ-742 · Put the Guardrails & Permissions lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `396d446d`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-735
+
+Convert `how-often-agents-act-unsafely`, `enforce-it-do-not-ask-for-it`,
+`monitors-confinement-and-their-cost` and `what-an-approval-covers`.
+`what-an-approval-covers` has no ship-it game.
+
+---
+
+### QUIZ-743 · Put the Multi-Agent Coordination lessons in the build order
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `028020a3`. Every lesson of the group has `findings` and an `order`, and the tests, builds and lint passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences that the agents flagged for that read are in `docs/notes/2026-11-13-e51-review-items.md`.
+**Depends on:** QUIZ-731
+
+Convert `group-of-agents`, `when-a-team-of-agents-helps`,
+`parallel-agents-in-one-repository` and `what-orchestration-costs`.
+
+---
+
+### QUIZ-744 · Delete the old lesson format
+**Type:** Refactoring | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** `c65ef4f4`, `450a558e`, `bfcddf91`, `50e2e87c` and `7ab57751`. The old format is gone from `Lesson`, `LessonView`, the checks, `lessonSteps`, `LessonPage.vue` and `writing-a-lesson`, and `findings` and `order` are required. Deviation: `apply` and `applyIntro` stay, because a lesson with no `shipIt` keeps its takeaway there (QUIZ-735). The 61 lessons show the same 625 pages as before, which a snapshot test holds. `interface-review` of `89e3083e..7ab57751` on 2026-11-13: Approve, no actionable findings.
+**Depends on:** QUIZ-731, QUIZ-733, QUIZ-734, QUIZ-735, QUIZ-736, QUIZ-737,
+QUIZ-738, QUIZ-739, QUIZ-740, QUIZ-741, QUIZ-742, QUIZ-743
+**Discovered by:** E51 on 2026-11-13. While any lesson is in the old format,
+`Lesson`, `lesson-check.ts`, `lessonSteps` and `LessonPage.vue` carry both
+formats.
+
+When `lessons-not-by-build.mjs` prints 0, delete `why`, `truthCheck`,
+`evidenceBadges`, `apply` and `applyIntro` from `Lesson`, and make `findings`
+and `order` required. Delete the default order and the old pages from the
+frontend. Delete the old-format section and its script from
+`writing-a-lesson`, and the QUIZ-732 list.
+
+**Acceptance Criteria:**
+- No file in `domain/src` or `frontend/src` names `truthCheck`,
+  `evidenceBadges` or `applyIntro`
+- Every lesson renders the same pages in the same order as before the delete,
+  which a test asserts
+- `writing-a-lesson` describes one format
+
+---
+
+## E52 — Evaluating LLM Output Lessons
+
+**E52 is complete, 2026-11-13.** Evaluating LLM Output has 24 lessons in six groups, in the reading order of the plan. `-20`, `-22` and `-98` have no lesson. The user waived the read of the batches.
+
+Filed on 2026-11-13, after E51 put every lesson in the build order. The user
+asked for lessons for the Evaluating LLM Output bank.
+
+**The measure.** `claims-without-lesson.mjs llm_evaluation` lists 108 claims,
+and the area has no lesson. Three claims stay out. `-20` and `-22` duplicate
+`llm_fundamentals-08` and `-57` under ADR 0003, and key no new question. `-98`
+grades the finding of `prompting-164` and `-167`, which the lesson
+`a-model-upgrade-breaks-prompts` already teaches. That leaves 105 claims in 24
+lessons, four for each of the six categories, in 8 batches of three. `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`
+holds the lessons, the claims, the myths, the games of each lesson, the reading
+order and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the model generation or year of its row.
+Sixteen rows name no model, and the plan lists them. The user reads each batch
+before its ticket is marked done (`writing-a-lesson`, step 8).
+
+**Open decisions.** Which ledger keeps the `-98` finding, and whether `-20`,
+`-22` and the folklore row `-42` stay out for good. Until the user decides,
+all three stay out. Lesson 12 then holds two claims, and QUIZ-748 can merge it
+into lesson 9.
+
+**Value:** an Evaluating LLM Output player can read a lesson before a sitting,
+and each question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-745 · Write the judge position and surface bias lessons
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** merged in `549f8f27`, and ordered in `66ef71d5`. The setup is in `ff31f412` and `ef88011a`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 1 Order, template and baseline, 2 Surface over substance, and 3 What a judge knows about the author of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/llm_evaluation.ts`,
+wire it into `domain/src/lessons/index.ts`, add an `llm_evaluation` entry to
+`domain/src/lessons/groups.ts` built from `LLM_EVALUATION_CATEGORIES`, and set
+the per-area count literal in `server/tests/role-track.test.js`. Check that
+`areaOf` of the Evaluating LLM Output branch gives `llm_evaluation`, so that
+the branch lists its lessons.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the judge position and surface bias lessons`
+
+---
+
+### QUIZ-746 · Write the judge fix and judge validation lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `6b0cadf3`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
+**Depends on:** QUIZ-745
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 4 Fixes for judge bias, 5 A judge or an overlap metric, and 6 A judge against human labels of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the judge fix and judge validation lessons`
+
+---
+
+### QUIZ-747 · Write the judge agreement and run variance lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `f2a65393`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
+**Depends on:** QUIZ-746
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 7 Can a judge grade correctness, 8 When judges agree with each other, and 9 Same input, different result of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the judge agreement and run variance lessons`
+
+---
+
+### QUIZ-748 · Write the pass rate and model ranking lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `f2ca4ada`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
+**Depends on:** QUIZ-747
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 10 What a pass rate counts, 11 How to rank close models, and 12 The model changes under its name of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+Lesson 12 holds two claims while `-98` stays out. Merge it into lesson 9 if it cannot carry two games, and log the merge.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the pass rate and model ranking lessons`
+
+---
+
+### QUIZ-749 · Write the contamination lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `5acd5755`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
+**Depends on:** QUIZ-748
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 13 How test items leak into training, 14 What contamination does to a score, and 15 How to detect a leak in a trained model of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the contamination lessons`
+
+---
+
+### QUIZ-750 · Write the fresh item and benchmark validity lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `b9bc01d3`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
+**Depends on:** QUIZ-749
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 16 Fresh and rewritten test items, 17 What a benchmark measures, and 18 What a reported gap says of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the fresh item and benchmark validity lessons`
+
+---
+
+### QUIZ-751 · Write the answer key, arena and practice lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `466cc794`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
+**Depends on:** QUIZ-750
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 19 Errors in the answer key, 20 Arena leaderboards, and 21 How teams evaluate today of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the answer key, arena and practice lessons`
+
+---
+
+### QUIZ-752 · Write the eval set construction lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** merged in `d61a88dd`, and ordered in `66ef71d5`. The tests, builds, lint and the 375 px render check passed on 2026-11-13. The user waived the read of the batch on 2026-11-13. The sentences flagged for that read are in `docs/notes/2026-11-13-e52-review-items.md`.
+**Depends on:** QUIZ-751
+**Discovered by:** planning the Evaluating LLM Output lessons on 2026-11-13, after E51.
+
+Lessons 22 Criteria and reference labels, 23 Where the items come from, and 24 How many items, and how sure of `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** Evaluating LLM Output gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the eval set construction lessons`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -29118,3 +29791,31 @@ the values to tokens, because nothing renders them.
 | QUIZ-722 | Add color tokens for text, answers and evidence grades                                                                        | E49 Design System                            | P2 | Yes       |
 | QUIZ-723 | A citation test in the domain suite fails on some runs                                                                        | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-724 | Delete the unread `buttonColor` field from the quiz definitions                                                               | E49 Design System                            | P3 | No        |
+| QUIZ-725 | Let a lesson set its own step order                                                                                           | E50 Lesson Order By Build                    | P2 | Yes       |
+| QUIZ-726 | Give each finding its own step with its own check                                                                             | E50 Lesson Order By Build                    | P2 | Yes       |
+| QUIZ-727 | Open the lesson on the ship-it scenario and close on its answer                                                               | E50 Lesson Order By Build                    | P2 | Yes       |
+| QUIZ-728 | Show the reader's guess on the finding that answers it                                                                        | E50 Lesson Order By Build                    | P3 | Yes       |
+| QUIZ-729 | Move the table to a recap after the findings                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
+| QUIZ-730 | Add an aside for a tangent on a finding step                                                                                  | E50 Lesson Order By Build                    | P3 | Yes       |
+| QUIZ-731 | Put the Prompt Format & Wording lessons in the build order                                                                    | E51 All Lessons In The Build Order           | P2 | Yes       |
+| QUIZ-732 | Fail the build on a new lesson that is not in the build order                                                                 | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-733 | Put the Instructions & Examples lessons in the build order                                                                    | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-734 | Put the Personas & Tone lessons in the build order                                                                            | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-735 | Put the Chain of Thought & Faithfulness lessons in the build order                                                            | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-736 | Put the Multi-Turn & Long Runs lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-737 | Put the Technique Choice & Portability lessons in the build order                                                             | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-738 | Put the Agent Loops & Tools lessons in the build order                                                                        | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-739 | Put the Context Files & Memory lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-740 | Put the Delegation & Oversight lessons in the build order                                                                     | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-741 | Put the Verification & Benchmarks lessons in the build order                                                                  | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-742 | Put the Guardrails & Permissions lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-743 | Put the Multi-Agent Coordination lessons in the build order                                                                   | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-744 | Delete the old lesson format                                                                                                  | E51 All Lessons In The Build Order           | P3 | Yes       |
+| QUIZ-745 | Write the judge position and surface bias lessons                                                                             | E52 Evaluating LLM Output Lessons            | P2 | Yes       |
+| QUIZ-746 | Write the judge fix and judge validation lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-747 | Write the judge agreement and run variance lessons                                                                            | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-748 | Write the pass rate and model ranking lessons                                                                                 | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-749 | Write the contamination lessons                                                                                               | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-750 | Write the fresh item and benchmark validity lessons                                                                           | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-751 | Write the answer key, arena and practice lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-752 | Write the eval set construction lessons                                                                                       | E52 Evaluating LLM Output Lessons            | P3 | Yes       |

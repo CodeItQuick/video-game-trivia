@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: audit-a-signup-form
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A ranked list of usability problems, with no file changed. The "Invalid input."
+  banner names no field and no fix, though the API returns the field and the rule.
+  form.reset() erases what the user typed after a failure. The password rules
+  live only in a title tooltip on an icon. No field is marked required or
+  optional, though phone and company are optional. The constrained date input
+  is fine.

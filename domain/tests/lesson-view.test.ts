@@ -62,7 +62,7 @@ describe('lessonSummaries', () => {
                 title: 'How an agent chooses a tool',
                 questionCount: 1,
                 opening: 'Have you ever opened a kitchen drawer to grab one spatula and found seven of them?',
-                minutes: 3,
+                minutes: 2,
                 group: 'Agent Loops & Tools',
             }]);
         expect(lessonSummaries([toolSelection], 'prompting', citationsByStem)).toEqual([]);
@@ -93,7 +93,7 @@ describe('lessonCountFor', () => {
 describe('lessonSummaries read time', () => {
     // 201 words at 200 a minute rounds up to 2.
     it('rounds the minutes up', () => {
-        const lesson = { ...toolSelection, idea: Array(201).fill('word').join(' '), why: [], evidence: [], myth: undefined, applyIntro: '', apply: [], close: '' };
+        const lesson = { ...toolSelection, idea: Array(201).fill('word').join(' '), myth: undefined, applyIntro: '', apply: [], close: '' };
 
         expect(lessonSummaries([lesson], 'agentic_coding', {})[0].minutes).toBe(2);
     });

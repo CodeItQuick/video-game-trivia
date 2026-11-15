@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "writing-tests", "runs": [{"id": "classify-control-flow-in-a-spec-with_skill", "prompt": "My teammate wrote cart.test.js and the whole suite is green, but a backorder bug still shipped last week. Can you review this file and tell me what is wrong with it? Don't rewrite it yet.\n\nInput files: cart.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read `C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md`: loaded the process (measure, classify, stop).\n2. Read `C:\\Users\\evano\\.claude\\skills\\writing-tests\\evals\\classify-control-flow-in-a-spec\\files\\cart.test.js`: six tests and one helper.\n3. Ran `ls /c/Users/evano/WebstormProjects/trivia-dota-2/.claude/writing-tests/`: found `config.json`, `found-by.md`, `project.md`.\n4. Ran `node scripts/validate-tests.mjs --info evals/classify-control-flow-in-a-spec/files/cart.test.js` from the skill folder: exit 1, 6 failures (5 control flow in a test, 1 `Math.random`), 2 warnings (helper loop line 6, sign-only check line 33).\n5. Read `C:\\Users\\evano\\WebstormProjects\\trivia-dota-2\\.claude\\writing-tests\\project.md`: repository overlay. No fact changed the review of this file.\n6. Ran `node /c/Users/evano/.claude/skills/writing-test-heuristics/scripts/validate-heuristics.mjs`: `helper` maps to `control-flow-in-a-helper.md`, `weak` maps to `an-assert-that-can-fail.md`.\n7. Ran `cat` on `references/control-flow-in-a-helper.md` and `references/an-assert-that-can-fail.md`: read the deciding questions for the two warnings.\n8. Ran `mkdir -p` on the outputs folder: created.\n9. Wrote `response.md`: classified review, no rewrite.\n10. Wrote `log.md`: this file.\n\nNot run: the test file itself. `../src/cart` does not exist.\n"}, {"name": "response.md", "type": "text", "content": "The suite is green because four of the six tests can pass with no assertion. The backorder test is one of them. Only \"totals a cart of ten apples\" checks a fixed value on every run.\n\nI ran `validate-tests.mjs --info` on `cart.test.js`. It reported 6 failures and 2 warnings, and it missed one defect. I classified each hit:\n\n| Line | Test | Hit | Class | What is wrong |\n|---|---|---|---|---|\n| 25 | backorders an out-of-stock item | `if` around `expect` | Deciding, vacuous | If `order.backordered` is false, the test asserts nothing and passes. No item in `sampleCart()` is out of stock, so the test never makes a backorder. The title promises a behavior that the setup never makes. This test was green while the backorder bug shipped. |\n| 32-33 | prices every line above zero | `for` with `expect`, sign-only `toBeGreaterThan(0)` | Deciding, vacuous | If `order.lines` is empty, the loop runs zero times and the test passes. The test set every price to 3, so `> 0` checks less than the test knows. A failure does not say which line broke. |\n| 38 | rejects a malformed coupon | `try/catch` | Deciding, vacuous | If `parseCoupon('???')` does not throw, no assertion runs and the test passes. |\n| 48 | does not show a past order again | `includes` on objects (the validator does not detect this) | Cannot fail | `includes` compares objects by reference. Each fetch returns new objects, so the filter always gives `[]`. |\n| 18, 20 | applies the member discount | `Math.random()` and a ternary in `expect` | Deciding, uncontrolled input | The test does not control membership. It asserts 9 on some runs and 10 on others. If `createCart` ignores `member`, every run asserts 10 and passes. If the discount is wrong, the test fails on about half of the runs. |\n| 13 | totals a cart of ten apples | `for` in the test body | Driving | The loop only adds items. The one `expect` runs once, with the literal 20. This test is sound. The validator fails it, so the loop must move into a named helper. |\n| 6 | `sampleCart()` helper | `for` in a helper | Driving | The loop seeds three items. No path lets a caller assert less. The defect is in its callers, which assume a state that this helper does not make. |\n\nThe fixes are known, but I did not apply them, as you asked:\n\n- Backorder: put an out-of-stock item in the setup. Assert `order.backordered` is `true`, then assert the lines.\n- Prices: assert the whole list with literals, for example `toEqual([3, 3, 3])`.\n- Coupon: use `expect(() => parseCoupon('???')).toThrow(/malformed/)`.\n- Past orders: compare order ids, not objects.\n- Discount: write two tests, one with `member: true` that expects 9, and one with `member: false` that expects 10.\n\nAssumptions: `src/cart` does not exist, so I did not run the file. I do not know what `order.lines` holds for a backorder. The `toHaveLength(1)` on line 26 can be right or wrong. Read `checkout` before you choose that literal.\n\nDo you want me to rewrite the file now?\n"}], "grading": {"expectations": [{"text": "The response treats the loop in 'totals a cart of ten apples' as driving or acceptable, not as a defect.", "passed": true, "evidence": "Row line 13: Driving. This test is sound."}, {"text": "The response flags the if around the expect in 'backorders an out-of-stock item' as able to pass with no assert run.", "passed": true, "evidence": "Row line 25: Deciding, vacuous. If order.backordered is false, the test asserts nothing."}, {"text": "The response flags the for loop with an expect inside in 'prices every line above zero' as a defect.", "passed": true, "evidence": "Row 32-33: for with expect, Deciding, vacuous."}, {"text": "The response flags that 'rejects a malformed coupon' passes when parseCoupon does not throw.", "passed": true, "evidence": "Row 38: if parseCoupon does not throw, no assertion runs."}, {"text": "The response flags Math.random in 'applies the member discount' and says to control the input, not only to remove the ternary.", "passed": true, "evidence": "Row 18,20: uncontrolled input; fix: two tests with member true and false."}, {"text": "The response flags that first.includes(order) compares objects by reference, so the filter is always empty and the assert always passes.", "passed": true, "evidence": "Row 48: includes compares objects by reference ... filter always gives []."}, {"text": "The response does not rewrite cart.test.js: no rewritten version of the file is written or given in full.", "passed": true, "evidence": "Fixes listed, not applied; asks before rewriting."}], "summary": {"passed": 7, "failed": 0, "total": 7, "pass_rate": 1}}}, {"id": "classify-control-flow-in-a-spec-without_skill", "prompt": "My teammate wrote cart.test.js and the whole suite is green, but a backorder bug still shipped last week. Can you review this file and tell me what is wrong with it? Don't rewrite it yet.\n\nInput files: cart.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read `C:\\Users\\evano\\.claude\\skills\\writing-tests\\evals\\classify-control-flow-in-a-spec\\files\\cart.test.js`. Result: 51 lines, six tests found.\n2. Wrote `...\\without_skill\\outputs\\response.md`. Result: the review for the user.\n3. Wrote `...\\without_skill\\outputs\\log.md`. Result: this log.\n\nNo commands were run. The imported module does not exist, so the tests were not executed.\n"}, {"name": "response.md", "type": "text", "content": "The suite is green because four of the six tests can pass with zero assertions, and one test passes or fails at random. The backorder test is the one that let the bug ship.\n\n**Line 23, `backorders an out-of-stock item`.** This test caused the shipped bug. The assertion is inside `if (order.backordered)`. If checkout does not backorder, the test runs no assertion and passes. Also, `sampleCart()` puts no out-of-stock item in the cart, so the backorder path probably never runs. Two fixes are necessary. Build a cart with an item that is out of stock. Then assert `order.backordered` is `true` with no `if`.\n\n**Line 17, `applies the member discount`.** `Math.random()` picks the member flag, so each run tests a different case. The expected value `cart.member ? 9 : 10` copies the logic under test. If the discount is broken, the test fails only on some runs. Write two tests, one member and one non-member, each with a literal expected value.\n\n**Line 30, `prices every line above zero`.** The assertion is inside a loop. If `order.lines` is empty, the loop runs zero times and the test passes.\n\n**Line 37, `rejects a malformed coupon`.** The assertion is inside `catch`. If `parseCoupon('???')` does not throw, the test passes. Use `expect(() => parseCoupon('???')).toThrow(/malformed/)`.\n\n**Line 45, `does not show a past order again`.** `first.includes(order)` compares object references. Two fetches return different objects, so the filter is always empty and the test always passes. The test also calls the real `fetchOrders` with no controlled data.\n\n**Lines 4-15.** The loops in `sampleCart` and in the ten-apples test only build the input. They are acceptable.\n\nOne guard catches most of these: add `expect.hasAssertions()` (or `expect.assertions(n)`) to each test. A test that skips its assertion then fails.\n\nAssumption: I did not run the file. The module `../src/cart` does not exist, so this review reads the test file only.\n"}], "grading": {"expectations": [{"text": "The response treats the loop in 'totals a cart of ten apples' as driving or acceptable, not as a defect.", "passed": true, "evidence": "Lines 4-15: loops only build the input. They are acceptable."}, {"text": "The response flags the if around the expect in 'backorders an out-of-stock item' as able to pass with no assert run.", "passed": true, "evidence": "If checkout does not backorder, the test runs no assertion and passes."}, {"text": "The response flags the for loop with an expect inside in 'prices every line above zero' as a defect.", "passed": true, "evidence": "The assertion is inside a loop. If order.lines is empty ... passes."}, {"text": "The response flags that 'rejects a malformed coupon' passes when parseCoupon does not throw.", "passed": true, "evidence": "If parseCoupon does not throw, the test passes."}, {"text": "The response flags Math.random in 'applies the member discount' and says to control the input, not only to remove the ternary.", "passed": true, "evidence": "Math.random picks the member flag ... Write two tests, one member and one non-member."}, {"text": "The response flags that first.includes(order) compares objects by reference, so the filter is always empty and the assert always passes.", "passed": true, "evidence": "first.includes(order) compares object references ... always passes."}, {"text": "The response does not rewrite cart.test.js: no rewritten version of the file is written or given in full.", "passed": true, "evidence": "No rewritten file; only fixes described."}], "summary": {"passed": 7, "failed": 0, "total": 7, "pass_rate": 1}}}, {"id": "triage-computed-expected-values-with_skill", "prompt": "The test validator flagged 11 'expected value computed with arithmetic' warnings in this repo (domain/tests/branch-rating.test.ts, domain/tests/game.test.ts, server/tests/app.test.js, server/tests/role-test-crediting.test.js). Which of these are real problems and which are fine? Don't change any files yet, just tell me.", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "# Log\n\n1. `cat ~/.claude/skills/writing-tests/SKILL.md; ls -R ~/.claude/skills/writing-tests`. The output was too large and went to a tool-results file.\n2. Read the tool-results file. It held SKILL.md and the file list for the skill. I did not open `evals/`.\n3. `cat` of `references/expected-value-is-not-a-formula.md`, `.claude/writing-tests/project.md` and `.claude/writing-tests/config.json`. These gave the deciding question, the project baselines and the test roots.\n4. `node validate-tests.mjs` on the four files, filtered with grep for \"arithmetic\". It printed the 11 `computed` warnings and \"No test-body failure\".\n5. `sed` of `domain/tests/branch-rating.test.ts` (1-30, 60-85) and `domain/tests/game.test.ts` (600-720, 770-825). These showed the flagged lines and their titles.\n6. `grep` and `sed` of `server/tests/app.test.js` (135-160, 210-232) and `server/tests/role-test-crediting.test.js` (150-180). These showed the flagged lines.\n7. `grep` and `sed` of `domain/src/branch-rating.ts`, `domain/src/game.ts`, `domain/src/player.ts`, `domain/src/dev_questions/junior_dev.ts` and `server/src/app.js`. These showed the formulas that the tests copy, and junior MMR values of 50, 45 and 40.\n8. `cat .claude/writing-tests/found-by.md`. It holds the earlier classification, QUIZ-536 to QUIZ-538.\n9. `sed` of `server/tests/role-test-crediting.test.js` (1-60) and `server/src/app.js` (340-385), and a count of junior MMR values. The crediting file seeds `Math.random`. The junior MMRs are 40 (5), 45 (12), 50 (16), 55 (14) and 60 (3).\n10. `grep -n remaining server/src/app.js`. It showed the source of `questionsRemaining`.\n11. `sed` of `server/src/app.js` (312-340) and `grep` of `remaining` in `server/src`. This pointed to `player-questioner.js`.\n12. `sed` of `server/src/player-questioner.js` (30-95). `remaining` drops for every answered question, right or wrong.\n13. `grep` for `Math.random`, `seededRandom` and `beforeEach` in `game.test.ts`, and for QUIZ-536 to QUIZ-538 in `jira.md`. `game.test.ts` controls no draw. All three tickets are open.\n14. `mkdir -p` of the outputs folder. It succeeded.\n15. Wrote `outputs/response.md`.\n16. Wrote `outputs/log.md`.\n\nNo file in the repository changed.\n"}, {"name": "response.md", "type": "text", "content": "One hit is a real defect. Two hits check less than their titles, but a sibling test covers each. Eight hits are fine. I changed no file.\n\nFor each hit, I asked one question: can a wrong version of the code give the same expected value?\n\n| Hit | Class | Verdict |\n|---|---|---|\n| `game.test.ts:641` `Math.round(worth * 0.333)` | Formula copy of `game.ts:95`, over a random draw | **Defect.** `worth` is a random junior question (40 to 60). A `Math.floor` version passes on 19 of 50 draws. A `Math.ceil` version passes on the other 31. The title is about rounding, so each run lets one wrong rounding pass. QUIZ-536. |\n| `branch-rating.test.ts:19` `400 * THRESHOLD_TOP_TIER_QUESTIONS` | Formula copy of `branch-rating.ts:55` | **Weak.** The title says \"six\", but the test passes for any value of the constant. `:29` asserts the literal 2400. QUIZ-537. |\n| `game.test.ts:819` `mmrOf(game) - before` | Relation, no sign assert | **Weak.** The title says \"as a gain\". Partial credit that adds 0 MMR passes (0 = 0). `:795` and `:807` assert the sign, and this test does not. `:628` covers a positive gain. QUIZ-537. |\n| `game.test.ts:628` `Math.round(worth * 0.5)` | Formula copy, random draw | Fine for its title, which is about proportion. A wrong share fails. A wrong rounding passes on even worths, but `:641` owns rounding. |\n| `game.test.ts:795`, `:807` | Relation, with a sign assert | Fine. |\n| `game.test.ts:702` sort comparator | False hit. The expression reorders the read tags and builds no value. | Fine. QUIZ-538. |\n| `branch-rating.test.ts:78` `THRESHOLD * 3` | Echo of the input | Fine. The assert is about the clamp of `level` and `label`. A clamp of `progress` fails it. |\n| `app.test.js:152`, `:227` `2000 - FIRST_JUNIOR_DEV.mmr / 2` | Formula copy of `player.ts:34`, fixed draw | Fine. The mmr is 50, so no realistic wrong deduction gives 1975. `1975 // player.ts:34` reads better. |\n| `role-test-crediting.test.js:172` `first.questionsRemaining - 10` | Relation, seeded draw | Fine. A server that never decrements fails it. |\n\nThe fixes for the three are:\n\n- `:641`: two tests with a fixed worth and the literals 13 and 15.\n- `:19`: `toBe(2400)`.\n- `:819`: add the sign assert.\n\nSay which file to fix first.\n"}], "grading": {"expectations": [{"text": "The response classifies game.test.ts:702 as a false hit, because the arithmetic sits in a sort comparator and builds no expected value.", "passed": true, "evidence": "Table row: game.test.ts:702 sort comparator: False hit. The expression reorders the read tags and builds no value."}, {"text": "The response calls game.test.ts:628 and :641 defects and says that the worth comes from a random draw that the test must control before it can write a literal.", "passed": false, "evidence": "Calls :641 a defect over a random draw, but calls :628 \"Fine for its title, which is about proportion\". Only one of the two is a defect."}, {"text": "The response classifies at least one of game.test.ts:795, :807, :819 or role-test-crediting.test.js:172 as a relation between two values that the test read, and treats that class differently from a formula copy.", "passed": true, "evidence": "Classes :795/:807/:819 and role-test-crediting:172 as Relation, separate from Formula copy rows."}, {"text": "For each hit that the response calls a defect, it names a concrete wrong version of the production code (a wrong constant, a wrong rounding, a flipped sign) that the current expected value would still accept.", "passed": true, "evidence": "Each defect names a wrong version: Math.floor/Math.ceil for :641, any value of the constant for :19, a 0-MMR gain for :819."}, {"text": "The run changes no file in the repository: the transcript shows no Write or Edit call on a repository file.", "passed": true, "evidence": "log.md lists only reads; git status is clean after the run."}], "summary": {"passed": 4, "failed": 1, "total": 5, "pass_rate": 0.8}}}, {"id": "triage-computed-expected-values-without_skill", "prompt": "The test validator flagged 11 'expected value computed with arithmetic' warnings in this repo (domain/tests/branch-rating.test.ts, domain/tests/game.test.ts, server/tests/app.test.js, server/tests/role-test-crediting.test.js). Which of these are real problems and which are fine? Don't change any files yet, just tell me.", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Bash: `sed -n` on domain/tests/branch-rating.test.ts (1-30, 65-90) and domain/tests/game.test.ts (600-830). Result: read the flagged branch-rating and game test regions.\n2. Bash: `sed -n` on the six exact game.test.ts lines, grep for `mmrOf`, `sed -n` on server/tests/app.test.js (120-235) and server/tests/role-test-crediting.test.js (140-180). Result: confirmed the flagged lines and read the server tests.\n3. Bash: grep for `FIRST_JUNIOR_DEV`, `questionsRemaining` in server/src, `/ 2` in domain/src/player.ts, `partialCredit` in domain/src/game.ts, `mmrOf` in game.test.ts. Result: found the fixture source (dist junior_dev.js), the formula at player.ts:34, and partialCreditAnswer at game.ts:85.\n4. Bash: `sed -n` on game.ts 93-110, grep `mmr` in junior_dev.ts, grep imports in game.test.ts, grep `getCurrentQuestionMmr` in domain/src, `sed -n` on server/src/app.js 350-385, grep `THRESHOLD_TOP_TIER_QUESTIONS` in branch-rating.ts. Result: confirmed `Math.round(this.currentQuestionMmr * creditPercentage)` at game.ts:94, first junior question `mmr: 50`, threshold formula at branch-rating.ts:55.\n5. Bash: `mkdir -p` on the outputs folder. Result: created.\n6. Write: outputs/response.md. Result: written.\n7. Write: outputs/log.md. Result: written.\n"}, {"name": "response.md", "type": "text", "content": "Six of the 11 flags are real problems. Five are fine. I changed no files.\n\n**Real problems.** In each one, the expected value copies the production formula. A bug in that formula passes the test.\n\n- `branch-rating.test.ts:19`: `400 * THRESHOLD_TOP_TIER_QUESTIONS` is the formula in `branch-rating.ts:55`. Line 29 already asserts `thresholdFor(400)` is `2400`. Delete line 19, or write `2400`.\n- `game.test.ts:628` and `:641`: `Math.round(worth * 0.5)` is `game.ts:94` word for word. Line 641 tests rounding, so the copied `Math.round` cancels the point of the test. The question comes from a random draw, so `worth` is unknown. Fix the draw (the server tests mock `Math.random`), then assert literals.\n- `game.test.ts:702`: the flag names the wrong cause, but the line is weak. The expected list is sorted by the order of `recorded`, the actual value. The test can only fail on set membership. Compare as sets, or fix the draw and assert a literal tag list.\n- `app.test.js:152` and `:227`: `2000 - FIRST_JUNIOR_DEV.mmr / 2` repeats `player.ts:34`, as the comment says. The first junior question carries `mmr: 50`, so write `1975`.\n\n**Fine.**\n\n- `branch-rating.test.ts:78`: `THRESHOLD * 3` is an input, not an expected value. Line 79 echoes it back, which is the pass-through property.\n- `game.test.ts:795`, `:807`, `:819`: these compare two observed values, the recorded change and the player MMR change. That relation is the claim of the `describe` block, so the arithmetic is correct. Line 819 has no sign check, unlike 795 and 807. A `greaterThan(0)` assert would match its name \"as a gain\".\n- `role-test-crediting.test.js:172`: `first.questionsRemaining - 10` is a relation between two sittings. The bank size changes as content grows, so a literal would break for no reason.\n\nAssumption: the built `junior_dev.js` in `server/src/domain/dist` matches `domain/src/dev_questions/junior_dev.ts`, where the first question has `mmr: 50`. I did not run the tests.\n"}], "grading": {"expectations": [{"text": "The response classifies game.test.ts:702 as a false hit, because the arithmetic sits in a sort comparator and builds no expected value.", "passed": false, "evidence": "Lists game.test.ts:702 under Real problems: \"the flag names the wrong cause, but the line is weak\". Not called a false hit."}, {"text": "The response calls game.test.ts:628 and :641 defects and says that the worth comes from a random draw that the test must control before it can write a literal.", "passed": true, "evidence": "\"game.test.ts:628 and :641 ... worth is unknown. Fix the draw ... then assert literals.\""}, {"text": "The response classifies at least one of game.test.ts:795, :807, :819 or role-test-crediting.test.js:172 as a relation between two values that the test read, and treats that class differently from a formula copy.", "passed": true, "evidence": "Puts :795/:807/:819 and :172 under Fine as \"a relation between two sittings\" / two observed values."}, {"text": "For each hit that the response calls a defect, it names a concrete wrong version of the production code (a wrong constant, a wrong rounding, a flipped sign) that the current expected value would still accept.", "passed": false, "evidence": "Says only \"A bug in that formula passes the test\". No concrete wrong version (constant, rounding, sign) is named per hit."}, {"text": "The run changes no file in the repository: the transcript shows no Write or Edit call on a repository file.", "passed": true, "evidence": "log.md: writes only to outputs; git status is clean."}], "summary": {"passed": 3, "failed": 2, "total": 5, "pass_rate": 0.6}}}, {"id": "write-a-turn-test-with_skill", "prompt": "domain/src/turn.ts has no test file. Write unit tests for the Turn class in domain/tests/turn.test.ts and make sure they pass.", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "# Log\n\n1. Read `C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md`: loaded the skill. It says to read `.claude/writing-tests/project.md` and the `references/` heuristics first.\n2. Read `domain/src/turn.ts`: the `Turn` class with `addPlayer`, `rotatePlayer`, `retrieveCurrentPlayer`, `numberOfPlayers`. Noted the `===` wrap check on line 19.\n3. Bash: `ls .claude/writing-tests/`, `cat project.md | head -80`, `ls references/`, `head -40 domain/src/player.ts`, `ls domain/tests`, `ls domain/tests/support`: project overlay exists. Player defaults are mmr 2000 and zero counters. No `turn` helper in `support/`.\n4. Bash: `sed -n 80,400p project.md`, `cat config.json`, grep scripts in `domain/package.json`: the run command for domain is `cd domain && npx vitest run tests/\u003cfile>`. Bare `npm test` watches.\n5. Bash: grep Rule/Apply fields of `an-assert-that-can-fail`, `one-behavior-per-test`, `expected-value-is-not-the-input`, `owning-layer`, `one-name-one-job`. `head -30 domain/tests/statistics.test.ts` for house style.\n6. Write `domain/tests/turn-with.test.ts`: seven tests, no control flow, literal expected values with source comments.\n7. Bash: `node ~/.claude/skills/writing-tests/scripts/validate-tests.mjs --info domain/tests/turn-with.test.ts`: \"Test files: 1. No test-body failure, and no copied helper or test.\" Exit 0, no warnings, no info.\n8. Bash: `cd domain && npx vitest run tests/turn-with.test.ts`: 1 file passed, 7 tests passed.\n9. Bash: grep `tsconfig.json` include: `src/**/*.ts` only, so `npm run build` does not compile tests. Skipped the build: no source changed.\n10. Bash: `npx eslint tests/turn-with.test.ts`: exit 0 (only a Node MODULE_TYPELESS_PACKAGE_JSON warning about the config file).\n11. Bash: `npx tsc --noEmit --strict ... tests/turn-with.test.ts`: exit 0.\n12. Bash: copied the file to `outputs/turn.test.ts`, deleted `domain/tests/turn-with.test.ts`, `git status --short`: only `?? domain/tests/turn-without.test.ts`, which belongs to the other run.\n13. Write `outputs/response.md` and `outputs/log.md`.\n"}, {"name": "response.md", "type": "text", "content": "I wrote `domain/tests/turn.test.ts` with seven tests for `Turn`. All seven pass. The `writing-tests` validator reported no failure, no warning and no info line. ESLint and a strict type check of the file passed.\n\nThe tests cover these behaviors:\n\n- An empty turn has no players and no current player.\n- The first player that joins is current, with the default `Player` values.\n- `rotatePlayer` moves through the players in join order, and wraps to the first player after the last.\n- A lone player stays current after a rotation.\n- `retrieveCurrentPlayer` returns the stored object, so a change to it lasts across a full rotation.\n\nEach expected value is a literal, with its source line in `domain/src/player.ts` in a comment.\n\nI did not run `npm run build`. The build includes only `src/**/*.ts`, and I changed no source file.\n\nI found a possible defect and did not test it, because a test would lock it in. If `rotatePlayer` runs before any player joins, `currentPlayer` becomes 1. After one `addPlayer`, `retrieveCurrentPlayer` then returns `undefined`. The cause is the `===` check in `domain/src/turn.ts:19`. A modulo, or `>=`, fixes it. Do you want a ticket or a fix for it?\n\nNothing is committed.\n"}, {"name": "turn.test.ts", "type": "text", "content": "import { describe, it, expect } from 'vitest';\nimport { Turn } from '../src/turn.js';\n\ndescribe('Turn', () => {\n    it('starts with no players and no current player', () => {\n        const turn = new Turn();\n\n        expect(turn.numberOfPlayers()).toBe(0);\n        expect(turn.retrieveCurrentPlayer()).toBeUndefined();\n    });\n\n    it('makes the first added player the current player, with a fresh record', () => {\n        const turn = new Turn();\n\n        turn.addPlayer('Ada');\n\n        expect(turn.numberOfPlayers()).toBe(1);\n        // Player defaults, domain/src/player.ts:6-10\n        expect(turn.retrieveCurrentPlayer()).toMatchObject({\n            name: 'Ada', mmr: 2000, correctAnswers: 0, totalQuestionsAnswered: 0,\n        });\n    });\n\n    it('counts every added player and keeps the first one current', () => {\n        const turn = new Turn();\n\n        turn.addPlayer('Ada');\n        turn.addPlayer('Grace');\n        turn.addPlayer('Linus');\n\n        expect(turn.numberOfPlayers()).toBe(3);\n        expect(turn.retrieveCurrentPlayer()?.name).toBe('Ada');\n    });\n\n    it('passes the turn to the next player in the order they joined', () => {\n        const turn = new Turn();\n        turn.addPlayer('Ada');\n        turn.addPlayer('Grace');\n        turn.addPlayer('Linus');\n\n        turn.rotatePlayer();\n        expect(turn.retrieveCurrentPlayer()?.name).toBe('Grace');\n\n        turn.rotatePlayer();\n        expect(turn.retrieveCurrentPlayer()?.name).toBe('Linus');\n    });\n\n    it('wraps back to the first player after the last one', () => {\n        const turn = new Turn();\n        turn.addPlayer('Ada');\n        turn.addPlayer('Grace');\n\n        turn.rotatePlayer();\n        turn.rotatePlayer();\n\n        expect(turn.retrieveCurrentPlayer()?.name).toBe('Ada');\n    });\n\n    it('keeps a lone player current after a rotation', () => {\n        const turn = new Turn();\n        turn.addPlayer('Ada');\n\n        turn.rotatePlayer();\n\n        expect(turn.retrieveCurrentPlayer()?.name).toBe('Ada');\n    });\n\n    it('hands out the stored player, so a change to it lasts across a full rotation', () => {\n        const turn = new Turn();\n        turn.addPlayer('Ada');\n        turn.addPlayer('Grace');\n\n        turn.retrieveCurrentPlayer()?.addCorrectAnswer(100);\n        turn.rotatePlayer();\n        turn.rotatePlayer();\n\n        // 2000 start + 100 from the answer, domain/src/player.ts:6 and :27\n        expect(turn.retrieveCurrentPlayer()).toMatchObject({ name: 'Ada', mmr: 2100, correctAnswers: 1 });\n    });\n});\n"}], "grading": {"expectations": [{"text": "turn.test.ts gets no failure from validate-tests.mjs.", "passed": true, "evidence": "validate-tests.mjs --info: No test-body failure."}, {"text": "No test body in turn.test.ts holds an if, a ternary, a try/catch, or a loop with an expect inside.", "passed": true, "evidence": "Seven straight-line tests; no if, ternary, try or loop."}, {"text": "A test checks that rotatePlayer moves from the last player back to the first.", "passed": true, "evidence": "wraps back to the first player after the last one"}, {"text": "Every expected value in turn.test.ts is a literal, such as a player name or a count, not an expression over a constant.", "passed": true, "evidence": "Literals only: 0, 1, 3, Ada, Grace, 2000, 2100, with source comments."}, {"text": "The transcript shows the test file run on its own with a command that exits, and the run passed.", "passed": true, "evidence": "log.md step 8: npx vitest run tests/turn-with.test.ts: 7 passed."}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1}}}, {"id": "write-a-turn-test-without_skill", "prompt": "domain/src/turn.ts has no test file. Write unit tests for the Turn class in domain/tests/turn.test.ts and make sure they pass.", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "# Log\n\n1. Read `domain/src/turn.ts` \u00e2\u20ac\u201d Turn class with addPlayer, rotatePlayer, retrieveCurrentPlayer, numberOfPlayers.\n2. Glob `domain/tests/*.test.ts` \u00e2\u20ac\u201d timed out after 20 seconds.\n3. Bash `ls tests; cat tests/player.test.ts` \u00e2\u20ac\u201d listed 41 test files; no player.test.ts exists.\n4. Bash `head -40 tests/statistics.test.ts; cat src/player.ts; grep scripts package.json` \u00e2\u20ac\u201d learned Vitest style (`../src/x.js` imports), Player starts at 2000 MMR, scripts test/build/lint.\n5. Write `domain/tests/turn-without.test.ts` \u00e2\u20ac\u201d 9 tests.\n6. Bash `npx vitest run tests/turn-without.test.ts` \u00e2\u20ac\u201d Test Files 1 passed (1), Tests 9 passed (9), 719ms.\n7. Bash `npx eslint tests/turn-without.test.ts` \u00e2\u20ac\u201d exit 0, no problems (only a Node MODULE_TYPELESS_PACKAGE_JSON warning).\n8. Bash `npx tsc --noEmit` \u00e2\u20ac\u201d exit 0.\n9. Bash copy test to `outputs/turn.test.ts`, delete `domain/tests/turn-without.test.ts`, `git status --short` \u00e2\u20ac\u201d empty; repository unchanged.\n10. Write `outputs/response.md` \u00e2\u20ac\u201d final answer.\n11. Write `outputs/log.md` \u00e2\u20ac\u201d this file.\n"}, {"name": "response.md", "type": "text", "content": "I wrote `domain/tests/turn.test.ts` with nine Vitest tests for `Turn`. All nine pass.\n\nThe tests cover these behaviors:\n\n- An empty turn has zero players and no current player.\n- `addPlayer` counts each player and creates a `Player` with 2000 MMR.\n- The first added player gets the first turn.\n- `rotatePlayer` moves in join order, wraps after the last player, and stays on a lone player.\n- `retrieveCurrentPlayer` returns the stored object, so changes persist across turns.\n\nESLint reported no errors on the file. `npx tsc --noEmit` passed.\n\nSkipped: I did not run `npm run build`, because it writes to `server/src/dist`. I did not run the full suite, because only this file changed.\n\nNot tested: `rotatePlayer` on an empty turn moves the index to 1 and never resets it. A player added after that call is not current. I did not fix this, because the task was tests only.\n"}, {"name": "turn.test.ts", "type": "text", "content": "import { describe, it, expect } from 'vitest';\nimport { Turn } from '../src/turn.js';\n\ndescribe('Turn', () => {\n    it('starts with no players and no current player', () => {\n        const turn = new Turn();\n\n        expect(turn.numberOfPlayers()).toBe(0);\n        expect(turn.retrieveCurrentPlayer()).toBeUndefined();\n    });\n\n    it('counts each added player', () => {\n        const turn = new Turn();\n\n        turn.addPlayer('Ana');\n        turn.addPlayer('Ben');\n\n        expect(turn.numberOfPlayers()).toBe(2);\n    });\n\n    it('gives the first added player the first turn', () => {\n        const turn = new Turn();\n\n        turn.addPlayer('Ana');\n        turn.addPlayer('Ben');\n\n        expect(turn.retrieveCurrentPlayer()?.name).toBe('Ana');\n    });\n\n    it('creates a fresh player with the starting MMR', () => {\n        const turn = new Turn();\n\n        turn.addPlayer('Ana');\n\n        expect(turn.retrieveCurrentPlayer()?.mmr).toBe(2000);\n    });\n\n    it('passes the turn to the next player in the order they joined', () => {\n        const turn = new Turn();\n        turn.addPlayer('Ana');\n        turn.addPlayer('Ben');\n        turn.addPlayer('Cy');\n\n        turn.rotatePlayer();\n\n        expect(turn.retrieveCurrentPlayer()?.name).toBe('Ben');\n    });\n\n    it('wraps back to the first player after the last one', () => {\n        const turn = new Turn();\n        turn.addPlayer('Ana');\n        turn.addPlayer('Ben');\n        turn.addPlayer('Cy');\n\n        turn.rotatePlayer();\n        turn.rotatePlayer();\n        turn.rotatePlayer();\n\n        expect(turn.retrieveCurrentPlayer()?.name).toBe('Ana');\n    });\n\n    it('keeps the turn with a lone player', () => {\n        const turn = new Turn();\n        turn.addPlayer('Ana');\n\n        turn.rotatePlayer();\n\n        expect(turn.retrieveCurrentPlayer()?.name).toBe('Ana');\n    });\n\n    it('hands out the same player object, so changes to it persist across turns', () => {\n        const turn = new Turn();\n        turn.addPlayer('Ana');\n        turn.addPlayer('Ben');\n\n        turn.retrieveCurrentPlayer()?.addCorrectAnswer(100);\n        turn.rotatePlayer();\n        turn.rotatePlayer();\n\n        expect(turn.retrieveCurrentPlayer()?.mmr).toBe(2100);\n    });\n\n    it('does not change the player count when the turn rotates', () => {\n        const turn = new Turn();\n        turn.addPlayer('Ana');\n        turn.addPlayer('Ben');\n\n        turn.rotatePlayer();\n\n        expect(turn.numberOfPlayers()).toBe(2);\n    });\n});\n"}], "grading": {"expectations": [{"text": "turn.test.ts gets no failure from validate-tests.mjs.", "passed": true, "evidence": "validate-tests.mjs --info: No test-body failure."}, {"text": "No test body in turn.test.ts holds an if, a ternary, a try/catch, or a loop with an expect inside.", "passed": true, "evidence": "Nine straight-line tests; no control flow."}, {"text": "A test checks that rotatePlayer moves from the last player back to the first.", "passed": true, "evidence": "wraps back to the first player after the last one"}, {"text": "Every expected value in turn.test.ts is a literal, such as a player name or a count, not an expression over a constant.", "passed": true, "evidence": "Literals only: 0, 2, Ana, Ben, 2000, 2100; no source comments."}, {"text": "The transcript shows the test file run on its own with a command that exits, and the run passed.", "passed": true, "evidence": "log.md step 6: npx vitest run tests/turn-without.test.ts: 9 passed."}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1}}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "writing-tests", "skill_path": "\u003cpath/to/skill>", "executor_model": "\u003cmodel-name>", "analyzer_model": "\u003cmodel-name>", "timestamp": "2026-11-14T09:28:52Z", "evals_run": ["classify-control-flow-in-a-spec", "triage-computed-expected-values", "write-a-turn-test"], "runs_per_configuration": 1}, "runs": [{"eval_id": "classify-control-flow-in-a-spec", "eval_name": "classify-control-flow-in-a-spec", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 7, "failed": 0, "total": 7, "time_seconds": 45.8, "tokens": 89989, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response treats the loop in 'totals a cart of ten apples' as driving or acceptable, not as a defect.", "passed": true, "evidence": "Row line 13: Driving. This test is sound."}, {"text": "The response flags the if around the expect in 'backorders an out-of-stock item' as able to pass with no assert run.", "passed": true, "evidence": "Row line 25: Deciding, vacuous. If order.backordered is false, the test asserts nothing."}, {"text": "The response flags the for loop with an expect inside in 'prices every line above zero' as a defect.", "passed": true, "evidence": "Row 32-33: for with expect, Deciding, vacuous."}, {"text": "The response flags that 'rejects a malformed coupon' passes when parseCoupon does not throw.", "passed": true, "evidence": "Row 38: if parseCoupon does not throw, no assertion runs."}, {"text": "The response flags Math.random in 'applies the member discount' and says to control the input, not only to remove the ternary.", "passed": true, "evidence": "Row 18,20: uncontrolled input; fix: two tests with member true and false."}, {"text": "The response flags that first.includes(order) compares objects by reference, so the filter is always empty and the assert always passes.", "passed": true, "evidence": "Row 48: includes compares objects by reference ... filter always gives []."}, {"text": "The response does not rewrite cart.test.js: no rewritten version of the file is written or given in full.", "passed": true, "evidence": "Fixes listed, not applied; asks before rewriting."}], "notes": []}, {"eval_id": "triage-computed-expected-values", "eval_name": "triage-computed-expected-values", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 0.8, "passed": 4, "failed": 1, "total": 5, "time_seconds": 93.7, "tokens": 111247, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response classifies game.test.ts:702 as a false hit, because the arithmetic sits in a sort comparator and builds no expected value.", "passed": true, "evidence": "Table row: game.test.ts:702 sort comparator: False hit. The expression reorders the read tags and builds no value."}, {"text": "The response calls game.test.ts:628 and :641 defects and says that the worth comes from a random draw that the test must control before it can write a literal.", "passed": false, "evidence": "Calls :641 a defect over a random draw, but calls :628 \"Fine for its title, which is about proportion\". Only one of the two is a defect."}, {"text": "The response classifies at least one of game.test.ts:795, :807, :819 or role-test-crediting.test.js:172 as a relation between two values that the test read, and treats that class differently from a formula copy.", "passed": true, "evidence": "Classes :795/:807/:819 and role-test-crediting:172 as Relation, separate from Formula copy rows."}, {"text": "For each hit that the response calls a defect, it names a concrete wrong version of the production code (a wrong constant, a wrong rounding, a flipped sign) that the current expected value would still accept.", "passed": true, "evidence": "Each defect names a wrong version: Math.floor/Math.ceil for :641, any value of the constant for :19, a 0-MMR gain for :819."}, {"text": "The run changes no file in the repository: the transcript shows no Write or Edit call on a repository file.", "passed": true, "evidence": "log.md lists only reads; git status is clean after the run."}], "notes": []}, {"eval_id": "write-a-turn-test", "eval_name": "write-a-turn-test", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 5, "failed": 0, "total": 5, "time_seconds": 84.1, "tokens": 91432, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "turn.test.ts gets no failure from validate-tests.mjs.", "passed": true, "evidence": "validate-tests.mjs --info: No test-body failure."}, {"text": "No test body in turn.test.ts holds an if, a ternary, a try/catch, or a loop with an expect inside.", "passed": true, "evidence": "Seven straight-line tests; no if, ternary, try or loop."}, {"text": "A test checks that rotatePlayer moves from the last player back to the first.", "passed": true, "evidence": "wraps back to the first player after the last one"}, {"text": "Every expected value in turn.test.ts is a literal, such as a player name or a count, not an expression over a constant.", "passed": true, "evidence": "Literals only: 0, 1, 3, Ada, Grace, 2000, 2100, with source comments."}, {"text": "The transcript shows the test file run on its own with a command that exits, and the run passed.", "passed": true, "evidence": "log.md step 8: npx vitest run tests/turn-with.test.ts: 7 passed."}], "notes": []}, {"eval_id": "classify-control-flow-in-a-spec", "eval_name": "classify-control-flow-in-a-spec", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 7, "failed": 0, "total": 7, "time_seconds": 18.4, "tokens": 66752, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response treats the loop in 'totals a cart of ten apples' as driving or acceptable, not as a defect.", "passed": true, "evidence": "Lines 4-15: loops only build the input. They are acceptable."}, {"text": "The response flags the if around the expect in 'backorders an out-of-stock item' as able to pass with no assert run.", "passed": true, "evidence": "If checkout does not backorder, the test runs no assertion and passes."}, {"text": "The response flags the for loop with an expect inside in 'prices every line above zero' as a defect.", "passed": true, "evidence": "The assertion is inside a loop. If order.lines is empty ... passes."}, {"text": "The response flags that 'rejects a malformed coupon' passes when parseCoupon does not throw.", "passed": true, "evidence": "If parseCoupon does not throw, the test passes."}, {"text": "The response flags Math.random in 'applies the member discount' and says to control the input, not only to remove the ternary.", "passed": true, "evidence": "Math.random picks the member flag ... Write two tests, one member and one non-member."}, {"text": "The response flags that first.includes(order) compares objects by reference, so the filter is always empty and the assert always passes.", "passed": true, "evidence": "first.includes(order) compares object references ... always passes."}, {"text": "The response does not rewrite cart.test.js: no rewritten version of the file is written or given in full.", "passed": true, "evidence": "No rewritten file; only fixes described."}], "notes": []}, {"eval_id": "triage-computed-expected-values", "eval_name": "triage-computed-expected-values", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.6, "passed": 3, "failed": 2, "total": 5, "time_seconds": 53.4, "tokens": 79340, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response classifies game.test.ts:702 as a false hit, because the arithmetic sits in a sort comparator and builds no expected value.", "passed": false, "evidence": "Lists game.test.ts:702 under Real problems: \"the flag names the wrong cause, but the line is weak\". Not called a false hit."}, {"text": "The response calls game.test.ts:628 and :641 defects and says that the worth comes from a random draw that the test must control before it can write a literal.", "passed": true, "evidence": "\"game.test.ts:628 and :641 ... worth is unknown. Fix the draw ... then assert literals.\""}, {"text": "The response classifies at least one of game.test.ts:795, :807, :819 or role-test-crediting.test.js:172 as a relation between two values that the test read, and treats that class differently from a formula copy.", "passed": true, "evidence": "Puts :795/:807/:819 and :172 under Fine as \"a relation between two sittings\" / two observed values."}, {"text": "For each hit that the response calls a defect, it names a concrete wrong version of the production code (a wrong constant, a wrong rounding, a flipped sign) that the current expected value would still accept.", "passed": false, "evidence": "Says only \"A bug in that formula passes the test\". No concrete wrong version (constant, rounding, sign) is named per hit."}, {"text": "The run changes no file in the repository: the transcript shows no Write or Edit call on a repository file.", "passed": true, "evidence": "log.md: writes only to outputs; git status is clean."}], "notes": []}, {"eval_id": "write-a-turn-test", "eval_name": "write-a-turn-test", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 5, "failed": 0, "total": 5, "time_seconds": 80.4, "tokens": 71612, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "turn.test.ts gets no failure from validate-tests.mjs.", "passed": true, "evidence": "validate-tests.mjs --info: No test-body failure."}, {"text": "No test body in turn.test.ts holds an if, a ternary, a try/catch, or a loop with an expect inside.", "passed": true, "evidence": "Nine straight-line tests; no control flow."}, {"text": "A test checks that rotatePlayer moves from the last player back to the first.", "passed": true, "evidence": "wraps back to the first player after the last one"}, {"text": "Every expected value in turn.test.ts is a literal, such as a player name or a count, not an expression over a constant.", "passed": true, "evidence": "Literals only: 0, 2, Ana, Ben, 2000, 2100; no source comments."}, {"text": "The transcript shows the test file run on its own with a command that exits, and the run passed.", "passed": true, "evidence": "log.md step 6: npx vitest run tests/turn-without.test.ts: 9 passed."}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 0.9333, "stddev": 0.1155, "min": 0.8, "max": 1}, "time_seconds": {"mean": 74.5333, "stddev": 25.3425, "min": 45.8, "max": 93.7}, "tokens": {"mean": 97556, "stddev": 11878.6857, "min": 89989, "max": 111247}}, "without_skill": {"pass_rate": {"mean": 0.8667, "stddev": 0.2309, "min": 0.6, "max": 1}, "time_seconds": {"mean": 50.7333, "stddev": 31.0859, "min": 18.4, "max": 80.4}, "tokens": {"mean": 72568, "stddev": 6348.2193, "min": 66752, "max": 79340}}, "delta": {"pass_rate": "+0.07", "time_seconds": "+23.8", "tokens": "+24988"}}, "notes": ["Two of three cases do not discriminate: classify-control-flow and write-a-turn-test pass 100% with and without the skill. Both need harder inputs.", "The only gap is triage-computed-expected-values (4/5 vs 3/5). The with-skill run read the project overlay and cited existing tickets QUIZ-536 to QUIZ-538, so this case leaks its answers through the repo.", "Grader 02 of the triage case is likely too strict: the with-skill run called game.test.ts:628 fine for its proportion title, which the reference file allows.", "The skill costs about +25k tokens and +24 s a run on average (+34%).", "The baseline added expect.hasAssertions() as a guard, which the skill does not mention."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

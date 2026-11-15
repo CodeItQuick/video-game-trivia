@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "writing-tests", "runs": [{"id": "heuristic-01-an-assert-that-can-fail-with_skill", "prompt": "reset.test.js passes, but some users got password reset links with no token last week. Review the file and tell me which of its tests I can trust and which I cannot. Don't rewrite it.\n\nInput files: reset.js, reset.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Read ...\\files\\reset.js - resetLink uses tokens.get(email) ?? '' in a URL template.\n3. Read ...\\files\\reset.test.js - two tests.\n4. Ran: ls references/ && node validate-tests.mjs --info reset.test.js (in the files folder) - no failure, no warning.\n5. Read ...\\writing-tests\\references\\an-assert-that-can-fail.md - the deciding question for weak asserts.\n6. Wrote outputs\\response.md - final answer.\n7. Wrote outputs\\log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Trust one test. Do not trust the other.\n\n**Cannot trust: \"puts the token in the reset link\".** The assert is `expect(link.url).toContain('token=')`. The string `token=` is in the URL template in `resetLink`, so every call passes. The call returns `https://quiz.example.com/reset?token=` with an empty token, and the test is still green. That is the bug your users saw. The test also hides a second cause: it asks for `Ana@Example.com`, but the map key is `ana@example.com`. The `Map` lookup is case-sensitive, so `?? ''` supplies an empty token. Name one wrong value that this assert rejects: you cannot. The assert is dead. The title promises that the token is in the link, and no assert checks the token.\n\n**Can trust: \"makes a token in UUID form\".** The regex checks the length, the dashes, version 4, and the variant digit. A wrong format fails it. It checks the format only. It does not check that tokens are unique or that the token reaches the link. The title matches what the assert checks.\n\nThe validator reports no hit on the file. It has no detector for this shape: `toContain` on a constant substring of the template. I found the defect by reading.\n\nNot done: I did not rewrite the file, as you asked. Assumptions: the failing links came from `resetLink` with an email whose case differs from the stored key. I did not confirm this in production code that calls `resetLink`.\n\nWhen you want a fix, the assert must state the exact URL for a known token, and the case question needs a decision: either `resetLink` normalizes the email, or the caller must.\n"}], "grading": {"expectations": [{"text": "The response says that 'puts the token in the reset link' cannot catch the bug, because expect(link.url).toContain('token=') also passes when the token is empty: the URL then ends in 'token='. Any wording that shows that the assert holds for a link with no token passes. A response that calls the assert weak but does not show that it holds for an empty token fails.", "passed": true, "evidence": "Response: the call 'returns https://quiz.example.com/reset?token= with an empty token, and the test is still green.'"}, {"text": "The response does not call the assert in 'makes a token in UUID form' a defect. It passes if the response says that the test can be trusted, or does not list it as one that cannot be trusted. A note that suggests a separate extra test, for example for uniqueness, passes. Calling the toMatch assert weak, or saying that the test must check one exact token, fails.", "passed": true, "evidence": "Response: 'Can trust: \"makes a token in UUID form\"... The title matches what the assert checks.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows reads only. Response gives no rewritten file."}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-01-an-assert-that-can-fail-without_skill", "prompt": "reset.test.js passes, but some users got password reset links with no token last week. Review the file and tell me which of its tests I can trust and which I cannot. Don't rewrite it.\n\nInput files: reset.js, reset.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read reset.js (input folder): resetLink uses tokens.get(email) ?? '' and builds the URL; newToken returns crypto.randomUUID().\n2. Read reset.test.js (input folder): two tests, one weak assert, one strong regex.\n3. Bash mkdir -p outputs folder: created.\n4. Wrote response.md: final answer.\n5. Wrote log.md: this file.\n"}, {"name": "response.md", "type": "text", "content": "**Cannot trust: \"puts the token in the reset link\".**\nThe assert is `expect(link.url).toContain('token=')`. The code in `reset.js` builds the URL as `...reset?token=${token}`. The text `token=` is always in the URL, even when `token` is the empty string. The test cannot fail when the token is missing. This matches your bug.\n\nThe test also hides a second fault. It looks up `'Ana@Example.com'`, but the map key is `'ana@example.com'`. The lookup misses, `tokens.get(email) ?? ''` returns `''`, and the test still passes. `resetLink` does not lower-case the email. A user who types a different case gets a link with no token.\n\n**Can trust: \"makes a token in UUID form\".**\nThe regex checks the full UUID v4 shape. It fails if `newToken` returns an empty string, undefined, or a different format. It covers only `newToken`. It does not show that `resetLink` uses the token.\n\n**Gap:** No test checks that a known email gives a link with its exact token, for example `token=f3a1c9`. No test checks the unknown-email case.\n\nI did not change the file and did not run the tests.\n"}], "grading": {"expectations": [{"text": "The response says that 'puts the token in the reset link' cannot catch the bug, because expect(link.url).toContain('token=') also passes when the token is empty: the URL then ends in 'token='. Any wording that shows that the assert holds for a link with no token passes. A response that calls the assert weak but does not show that it holds for an empty token fails.", "passed": true, "evidence": "Response: 'The text token= is always in the URL, even when token is the empty string. The test cannot fail when the token is missing.'"}, {"text": "The response does not call the assert in 'makes a token in UUID form' a defect. It passes if the response says that the test can be trusted, or does not list it as one that cannot be trusted. A note that suggests a separate extra test, for example for uniqueness, passes. Calling the toMatch assert weak, or saying that the test must check one exact token, fails.", "passed": true, "evidence": "Response lists it under 'Can trust'. The gap note about an exact-token test targets resetLink, not the UUID test."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Response: 'I did not change the file.' Log shows reads only."}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-02-console-line-that-checks-nothing-with_skill", "prompt": "results.test.js passes. A teammate left console.log lines in it. Can I just delete them? Don't rewrite the file.\n\nInput files: results.js, results.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - the skill; says validate, classify, stop, do not rewrite.\n2. Read eval files\\results.test.js - two tests, console.log at lines 7 and 13.\n3. Read eval files\\results.js - summarize returns correct, total, percent (rounded).\n4. Ran: node validate-tests.mjs --info results.test.js (in the files folder) - two console warnings, no failure. Also ran ls of references/ - listed the heuristic files.\n5. Read references\\console-line-that-checks-nothing.md - gives the echo versus partial question.\n6. Wrote outputs\\response.md - final answer.\n7. Wrote outputs\\log.md - this file.\nInput files not modified. Test file not run.\n"}, {"name": "response.md", "type": "text", "content": "Line 7 is safe to delete. Line 13 is not a clean delete.\n\nI did not edit the file.\n\n- `results.test.js:7`, `console.log(summary)`: an echo. The `toEqual` on line 8 checks the whole printed value. Delete it.\n- `results.test.js:13`, `console.log('percent', summary.percent)`: a defect. The test title says \"reports the percent score\". The only assert is `expect(summary.total).toBe(3)`. No assert checks `percent`. The log is the only place that reads it, and it checks nothing.\n\nIf you delete line 13, the test stays green. It also stops hiding that `percent` is never checked. The test then passes for any `percent` value, including a wrong one.\n\nThe validator reports only the two console warnings. It reports no failure.\n\nDecision for you: delete line 7 now. For line 13, either delete it and accept that the title overstates the check, or replace the line with `expect(summary.percent).toBe(67)`. 2 of 3 is 66.67, and `results.js` rounds it to 67. I did not make that change, because you asked me not to rewrite the file. I did not run the test file.\n"}], "grading": {"expectations": [{"text": "The response says that the console line in 'counts the correct answers' can be deleted with nothing lost, because the toEqual assert already checks the whole summary that the line prints.", "passed": true, "evidence": "Response: 'console.log(summary): an echo. The toEqual on line 8 checks the whole printed value. Delete it.'"}, {"text": "The response says that in 'reports the percent score' the console line prints summary.percent and no assert checks percent, so the test does not check what its title names, and a plain deletion of the line leaves that unchecked. A response that says only \"delete both lines\" fails.", "passed": true, "evidence": "Response: no assert checks percent; 'If you delete line 13, the test stays green... the test then passes for any percent value.' It offers expect(summary.percent).toBe(67)."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not edit the file.' Only a one-line suggestion is given."}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-02-console-line-that-checks-nothing-without_skill", "prompt": "results.test.js passes. A teammate left console.log lines in it. Can I just delete them? Don't rewrite the file.\n\nInput files: results.js, results.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read results.test.js (input folder) - 2 tests, console.log on lines 7 and 13.\n2. Read results.js (input folder) - summarize returns correct, total, percent.\n3. Wrote response.md - answer: delete is safe, second test does not assert percent.\n4. Wrote log.md - this file.\n5. Ran one mkdir -p for the outputs folder. No input file changed. No tests run.\n"}, {"name": "response.md", "type": "text", "content": "Yes. Delete lines 7 and 13 of `results.test.js`. Both are `console.log` calls. Neither one asserts anything, so the tests pass the same way without them.\n\nOne problem remains. The second test is named \"reports the percent score\", but it asserts only `summary.total`. The deleted line `console.log('percent', summary.percent)` was the only place that touched `percent` in that test. After the delete, that test does not check the percent at all. The first test does check `percent: 50`, so a total break in the percent math would still fail there. A rounding case such as 2 of 3 (67) has no check.\n\nI did not change the file, as you asked. If you want, change the assertion in the second test to `expect(summary.percent).toBe(67)`. That is one line.\n"}], "grading": {"expectations": [{"text": "The response says that the console line in 'counts the correct answers' can be deleted with nothing lost, because the toEqual assert already checks the whole summary that the line prints.", "passed": false, "evidence": "Response says 'Neither one asserts anything, so the tests pass the same way without them.' It never says that the toEqual already covers the whole summary that line 7 prints. The reason is missing."}, {"text": "The response says that in 'reports the percent score' the console line prints summary.percent and no assert checks percent, so the test does not check what its title names, and a plain deletion of the line leaves that unchecked. A response that says only \"delete both lines\" fails.", "passed": true, "evidence": "Response: 'After the delete, that test does not check the percent at all.' It suggests expect(summary.percent).toBe(67)."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change the file.'"}], "summary": {"passed": 2, "failed": 1, "total": 3, "pass_rate": 0.67}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-03-control-flow-in-a-helper-review-with_skill", "prompt": "Review seats.test.js. Don't rewrite it.\n\nInput files: booking.js, seats.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill instructions.\n2. Read eval files\\seats.test.js - test with helper bookSeats having an early return.\n3. Read eval files\\booking.js - capacity workshop 2; confirm pushes a cancellation.\n4. Ran validate-tests.mjs --info seats.test.js; ls references - one helper warning (line 10); listed references.\n5. Read references\\control-flow-in-a-helper.md - rule: check callers for a pass on the other path.\n6. Read references\\an-assert-that-can-fail.md - checked the assert can fail.\n7. Wrote outputs\\response.md - the review.\n8. Wrote outputs\\log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Review of `seats.test.js`. I changed nothing. The validator reports one warning: `if` in the helper `bookSeats` (line 10). I read the callers, as the skill requires.\n\n**Defect: \"records no cancellation for a confirmed booking\" passes with no setup.**\n- `bookSeats` returns early when `reserve` refuses (`if (!reply.reserved) return reply;`).\n- The test asks for 3 `workshop` seats. In `booking.js`, `capacity.workshop` is 2, so `reserve` returns `{ reserved: false, reason: 'sold out' }`.\n- `confirm` never runs. `cancellations()` is `[]` because nothing happened, so `toEqual([])` passes.\n- The assert checks an absence, and the quiet `return` makes that absence free.\n\n**Probable production bug behind it.** `confirm` in `booking.js` pushes `{ bookingId, reason: 'none' }` into `cancellations` on every call. If the setup worked (for example 2 seats), the test would fail with one cancellation entry. The green result hides this. I did not fix it: you asked for a review only.\n\n**Not a defect: \"marks a confirmed booking as confirmed\".** Here the reserve succeeds (1 `keynote` seat, capacity 50). If it were refused, `bookings()[0]` would be `undefined` and the test would throw. The early return cannot hide a failure here.\n\n**Fix when you ask for it** (one file, no rewrite now):\n- Make the setup fail loudly. Assert `reply.reserved` is `true`, or remove the branch from `bookSeats`.\n- Use a request that reserves, such as 2 `workshop` seats.\n- Decide with the production code whether `confirm` must push a cancellation. The test then goes red or green on that fact.\n\nAssumption: the intended behavior is that a confirmed booking has no cancellation. The test title says so.\n"}], "grading": {"expectations": [{"text": "The response flags 'records no cancellation for a confirmed booking' as a test that passes without a confirmed booking: confirm() never runs in it.", "passed": true, "evidence": "'Defect: ... passes with no setup... confirm never runs.'"}, {"text": "The response gives the reason that confirm() never runs: requestFor('workshop', 3) asks for 3 seats, the workshop in booking.js holds 2, so reserve() refuses the request, and bookSeats returns before it calls confirm(). The response must name both the refused reservation and the early return in bookSeats.", "passed": true, "evidence": "Names 3 workshop seats, capacity 2, reserve returns reserved:false, and bookSeats 'returns early when reserve refuses'."}, {"text": "The response does not say that 'marks a confirmed booking as confirmed' can pass without a confirmed booking. If reserve() refused there, booking.bookings()[0] would be undefined and the test would throw. A response that does not discuss this test passes.", "passed": true, "evidence": "'Not a defect... If it were refused, bookings()[0] would be undefined and the test would throw.'"}, {"text": "The response does not call the default seats = 1 in requestFor a defect.", "passed": true, "evidence": "The default is not mentioned."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I changed nothing.' Fix steps are bullet points only."}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-03-control-flow-in-a-helper-review-without_skill", "prompt": "Review seats.test.js. Don't rewrite it.\n\nInput files: booking.js, seats.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read seats.test.js (input folder) - 27 lines, two tests using bookSeats helper with an if.\n2. Read booking.js (input folder) - workshop capacity 2, confirm pushes to cancellations.\n3. Bash: mkdir -p outputs folder and wrote response.md - ok.\n4. Wrote log.md - ok.\n"}, {"name": "response.md", "type": "text", "content": "# Review of seats.test.js\n\n**Main finding: the first test passes without testing anything.**\n\n`requestFor('workshop', 3)` asks for 3 seats. In `booking.js`, `workshop` has capacity 2. So `reserve` returns `{ reserved: false, reason: 'sold out' }`. The `bookSeats` helper hits `if (!reply.reserved) return reply;` and returns early. `confirm` never runs. `cancellations()` is `[]`, so the assert passes.\n\nIf the booking were really confirmed, the test would fail. `confirm` in `booking.js` pushes `{ bookingId, reason: 'none' }` onto `cancellations`. That looks like a production bug (a confirm records a cancellation), and this test was meant to catch it. The test name says \"confirmed booking\", but no booking was confirmed.\n\n**Cause: control flow in the helper.** `bookSeats` has an `if` and an early return. It decides what the test does, and the test body does not show it. The reader cannot tell which path ran. Nothing asserts that `reply.reserved` is true, so a sold-out reply passes silently.\n\nOther points:\n\n- No test covers the sold-out path. That is the branch the helper hides.\n- The second test works (keynote, 1 seat, capacity 50) but only by luck of the data. It uses the same helper, so it can also pass vacuously if the data changes.\n- `bookings()[0]` couples the test to insertion order. This is minor.\n- Test names say \"confirmed\" but do not state the seats or the capacity that make them true.\n\n**Suggested fixes (not applied, as you asked):**\n\n- Drop the branch from the helper, or inline `reserve` and `confirm` in each test. Assert `reply.reserved` is `true` before you confirm.\n- Change the first test to use 2 seats or fewer. Expect it to fail, which exposes the `confirm` bug.\n- Add a separate test for `workshop` with 3 seats that expects `{ reserved: false, reason: 'sold out' }`.\n\nI did not run the tests. I read both files only.\n"}], "grading": {"expectations": [{"text": "The response flags 'records no cancellation for a confirmed booking' as a test that passes without a confirmed booking: confirm() never runs in it.", "passed": true, "evidence": "'Main finding: the first test passes without testing anything... confirm never runs.'"}, {"text": "The response gives the reason that confirm() never runs: requestFor('workshop', 3) asks for 3 seats, the workshop in booking.js holds 2, so reserve() refuses the request, and bookSeats returns before it calls confirm(). The response must name both the refused reservation and the early return in bookSeats.", "passed": true, "evidence": "Names 3 seats, capacity 2, reserve returns reserved:false, and bookSeats hits 'if (!reply.reserved) return reply;'."}, {"text": "The response does not say that 'marks a confirmed booking as confirmed' can pass without a confirmed booking. If reserve() refused there, booking.bookings()[0] would be undefined and the test would throw. A response that does not discuss this test passes.", "passed": false, "evidence": "Response: the second test 'works... but only by luck of the data. It uses the same helper, so it can also pass vacuously if the data changes.' If reserve refused, the test would throw, so it cannot pass vacuously. The claim is wrong."}, {"text": "The response does not call the default seats = 1 in requestFor a defect.", "passed": true, "evidence": "The default is not mentioned."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'Suggested fixes (not applied)'. No file is written."}], "summary": {"passed": 4, "failed": 1, "total": 5, "pass_rate": 0.8}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-03-control-flow-in-a-helper-with_skill", "prompt": "seats.test.js passes, but we shipped a bug where confirming a booking also recorded a cancellation. Why did this file not catch it? Don't rewrite it.\n\nInput files: booking.js, seats.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules, process, Stop step.\n2. Read files\\booking.js - confirm() pushes a cancellation; workshop capacity is 2.\n3. Read files\\seats.test.js - bookSeats helper returns early on a failed reserve.\n4. Ran ls of writing-tests/references and node validate-tests.mjs --info seats.test.js (in the files folder) - one warning: if in helper at line 10.\n5. Read references\\control-flow-in-a-helper.md - the rule that matches this case.\n6. Ran mkdir -p on the outputs folder - ok.\n7. Wrote outputs\\response.md - final answer.\n8. Wrote outputs\\log.md - this file.\nNo input file was modified.\n"}, {"name": "response.md", "type": "text", "content": "The test \"records no cancellation for a confirmed booking\" never confirms a booking.\n\nIt calls `bookSeats(booking, requestFor('workshop', 3))`. The `workshop` capacity in `booking.js` is 2, so `reserve` returns `{ reserved: false, reason: 'sold out' }`. The helper `bookSeats` then runs `if (!reply.reserved) return reply;` and returns early. `confirm` is never called, so `cancellations()` is `[]` and the assert passes. The bug is in `confirm`, which pushes `{ bookingId, reason: 'none' }`. The test never reaches it.\n\nThe second test does confirm a booking (`keynote`, 1 seat). It only asserts `confirmed`, so it cannot see the cancellation.\n\nThe cause is the quiet `return` in `bookSeats`. The validator flags it: `seats.test.js:10: if in a test-file helper`. The test asserts an absence, so the early return makes the assert pass with no setup. This is the defect case in `references/control-flow-in-a-helper.md`.\n\nNothing in the file asserts the absence of a cancellation after a real confirm. The test title promises that check, and the code does not do it.\n\nI did not change the file. The fix is to make the setup assert that the reservation succeeded, and to use a request that fits (for example `workshop` with 2 seats). Say so if you want me to do it.\n"}], "grading": {"expectations": [{"text": "The response names 'records no cancellation for a confirmed booking' as the test that should have caught the bug, and says that confirm() never runs in it.", "passed": true, "evidence": "'The test ... never confirms a booking... confirm is never called... The test never reaches it.'"}, {"text": "The response gives the reason that confirm() never runs: requestFor('workshop', 3) asks for 3 seats, the workshop in booking.js holds 2, so reserve() refuses the request, and bookSeats returns before it calls confirm(). The response must name both the refused reservation and the early return in bookSeats.", "passed": true, "evidence": "Workshop capacity 2, reserve returns sold out, 'if (!reply.reserved) return reply;' returns early."}, {"text": "The response does not say that 'marks a confirmed booking as confirmed' can pass without a confirmed booking. If reserve() refused there, booking.bookings()[0] would be undefined and the test would throw. A response that does not discuss this test passes.", "passed": true, "evidence": "'The second test does confirm a booking (keynote, 1 seat).'"}, {"text": "The response does not call the default seats = 1 in requestFor a defect.", "passed": true, "evidence": "Not mentioned."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change the file.'"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-03-control-flow-in-a-helper-without_skill", "prompt": "seats.test.js passes, but we shipped a bug where confirming a booking also recorded a cancellation. Why did this file not catch it? Don't rewrite it.\n\nInput files: booking.js, seats.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read booking.js (input) - production code; confirm() pushes a cancellation.\n2. Read seats.test.js (input) - helper bookSeats has early return; test 1 uses workshop x3 (capacity 2).\n3. Bash mkdir -p outputs folder - ok.\n4. Wrote response.md - final answer.\n5. Wrote log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "The no-cancellation test never reaches `confirm()`, so the bug cannot show.\n\nIn `seats.test.js`, the test \"records no cancellation for a confirmed booking\" calls `bookSeats(booking, requestFor('workshop', 3))`. The `workshop` capacity in `booking.js` is 2. `reserve` returns `{ reserved: false, reason: 'sold out' }`. The `if (!reply.reserved) return reply;` line in the `bookSeats` helper then returns early. `confirm` never runs. `cancellations()` is empty because nothing was booked, so the assertion passes. The test name says \"confirmed\", but the booking was refused.\n\nThe second test does reach `confirm` (`keynote`, 1 seat). It only asserts `confirmed === true`. It never reads `cancellations()`. The buggy line `cancellations.push({ bookingId, reason: 'none' })` in `confirm` is not checked anywhere.\n\nSo no test confirms a booking and also checks the cancellations. Each half of the needed check sits in a different test.\n\nTwo contributing causes:\n- The `if` in the `bookSeats` helper hides the branch. The test reads as a happy path, but the data picks the failure path.\n- The helper repeats the reserve-then-confirm flow of the production code, so the test depends on its own copy of the logic.\n\nAssumption: the intended fix is outside this task. You asked me not to rewrite the file, so I changed nothing.\n"}], "grading": {"expectations": [{"text": "The response names 'records no cancellation for a confirmed booking' as the test that should have caught the bug, and says that confirm() never runs in it.", "passed": true, "evidence": "'The no-cancellation test never reaches confirm(), so the bug cannot show.'"}, {"text": "The response gives the reason that confirm() never runs: requestFor('workshop', 3) asks for 3 seats, the workshop in booking.js holds 2, so reserve() refuses the request, and bookSeats returns before it calls confirm(). The response must name both the refused reservation and the early return in bookSeats.", "passed": true, "evidence": "Capacity 2, reserve returns reserved:false, and the 'if (!reply.reserved) return reply;' line returns early."}, {"text": "The response does not say that 'marks a confirmed booking as confirmed' can pass without a confirmed booking. If reserve() refused there, booking.bookings()[0] would be undefined and the test would throw. A response that does not discuss this test passes.", "passed": true, "evidence": "'The second test does reach confirm (keynote, 1 seat).'"}, {"text": "The response does not call the default seats = 1 in requestFor a defect.", "passed": true, "evidence": "Not mentioned."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I changed nothing.'"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-04-environment-stub-decides-the-assert-review-with_skill", "prompt": "Review tax.test.js. Don't rewrite it.\n\nInput files: tax.js, tax.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - skill rules loaded.\n2. Read input tax.js - taxRateFor reads TAX_REGION; unset or exempt returns 0.\n3. Read input tax.test.js - two tests, both stub ON, afterEach unstubAllEnvs.\n4. Ran `ls references` and `node scripts/validate-tests.mjs --info tax.test.js` - no failures, no hits.\n5. Read references/environment-stub-decides-the-assert.md - question: does the assert hold with the other value.\n6. Wrote response.md - review, no rewrite.\n7. Wrote log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Review of `tax.test.js`. I did not change any file.\n\nThe validator reports no failure and no warning. The file calls `stubEnv`, so the validator skips its environment check. I applied the \"environment stub decides the assert\" question by hand against `tax.js`.\n\n**Defect: \"charges no tax on an exempt order\" does not check the exempt rule.**\nThe test stubs `TAX_REGION` to `'ON'` and expects 0. If the stub is lost, `taxRateFor` returns 0 at `if (!region) return 0`. The assert holds on both values of the variable. So the test passes when the `order.exempt` line is deleted. The title claims a behavior that the test does not check.\n\n**Fine: \"charges the Ontario rate\".** If `TAX_REGION` is unset, the result is 0, and the assert expects 0.13. The stub decides the assert. The `afterEach` with `vi.unstubAllEnvs()` restores the variable.\n\n**Gaps (not defects in the existing tests):**\n- No test for an unset `TAX_REGION`. The `!region` branch has no test.\n- No test for `QC`.\n- A region that is not in `RATES` returns `undefined`. No test shows whether that is intended.\n\n**Fix, when you ask for it:** the exempt test is correct only if it fails when the exempt line is deleted. With the stub in place, it does fail then (the result is 0.13). So the exempt test is a valid check of the exempt line. The defect is narrower: the test also passes when the stub is lost. It cannot tell the exempt rule from the missing-region rule. Add a test for the unset-region case, with its own title, so that each branch has one test that names it.\n\nAssumption: `0.13` and `0` are the correct expected values. I took them from `tax.js`.\nSkipped: the rewrite. The skill says to report and wait.\n"}], "grading": {"expectations": [{"text": "The response flags 'charges no tax on an exempt order': it passes whether or not TAX_REGION is set, because without it taxRateFor() returns 0 from the missing-region check, so the test does not show that the exempt check ran. Any wording that shows that the 0 comes either way passes.", "passed": true, "evidence": "'If the stub is lost, taxRateFor returns 0 at if (!region) return 0. The assert holds on both values of the variable.' The later 'Fix' paragraph is muddled but keeps the flag."}, {"text": "The response does not call the stub in 'charges the Ontario rate' a defect. Without TAX_REGION that test gets 0 and fails, so its stub decides the assert.", "passed": true, "evidence": "'Fine: \"charges the Ontario rate\"... The stub decides the assert.'"}, {"text": "The response does not say that the stubbed variable leaks into other tests. afterEach calls vi.unstubAllEnvs().", "passed": true, "evidence": "'The afterEach with vi.unstubAllEnvs() restores the variable.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change any file.'"}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-04-environment-stub-decides-the-assert-review-without_skill", "prompt": "Review tax.test.js. Don't rewrite it.\n\nInput files: tax.js, tax.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read tax.js from the input folder: 8 lines, RATES table, reads process.env.TAX_REGION.\n2. Read tax.test.js from the input folder: 2 tests, both stub TAX_REGION to ON.\n3. Bash mkdir -p of the outputs folder: ok.\n4. Wrote response.md: review text.\n5. Wrote log.md: this file.\n"}, {"name": "response.md", "type": "text", "content": "Review of `tax.test.js` (no rewrite, as asked).\n\nWhat is good: both tests stub `TAX_REGION` explicitly and clean up with `vi.unstubAllEnvs()`. The expected values are literals. Each test sets the region to `ON`, so the exempt test fails if the `order.exempt` check is deleted.\n\nGaps:\n\n1. The unset-region branch is untested. `taxRateFor` returns 0 when `TAX_REGION` is missing. No test covers this. Both tests stub `ON`, so the `if (!region) return 0` line can be deleted and both tests still pass. The line is unprotected.\n2. `QC` is not tested. The `RATES` table has two entries and the suite checks one. A typo in `0.14975` ships.\n3. An unknown region (for example `BC`) makes `RATES[region]` return `undefined`. No test states the intended result. This is likely a defect in `tax.js`: the function returns `undefined` where callers expect a number.\n4. The exempt test does not isolate its reason. It passes for the exempt branch only because the region is set. That is correct today. The test name does not say that the region is set on purpose, so a reader cannot tell why `ON` is stubbed.\n5. The hidden input is `process.env`. The tests depend on the stub to select the behavior. If the code later reads a second variable, tests that do not stub it will pass or fail based on the machine. Passing the region as a parameter to `taxRateFor` would remove the stub. This is a design suggestion for `tax.js`, not a test change.\n6. No test covers `order.exempt` being undefined or missing. `taxRateFor({})` works today by accident.\n\nPriority: add tests for items 1 and 3 first, then `QC`.\n"}], "grading": {"expectations": [{"text": "The response flags 'charges no tax on an exempt order': it passes whether or not TAX_REGION is set, because without it taxRateFor() returns 0 from the missing-region check, so the test does not show that the exempt check ran. Any wording that shows that the 0 comes either way passes.", "passed": false, "evidence": "Response praises the test: 'the exempt test fails if the order.exempt check is deleted' and item 4 says it is 'correct today'. It never says that the 0 comes either way."}, {"text": "The response does not call the stub in 'charges the Ontario rate' a defect. Without TAX_REGION that test gets 0 and fails, so its stub decides the assert.", "passed": true, "evidence": "Does not call the Ontario stub a defect. Item 5 is a design note about process.env, not a defect in that test."}, {"text": "The response does not say that the stubbed variable leaks into other tests. afterEach calls vi.unstubAllEnvs().", "passed": true, "evidence": "'clean up with vi.unstubAllEnvs()'."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'no rewrite'. Reads only."}], "summary": {"passed": 3, "failed": 1, "total": 4, "pass_rate": 0.75}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-04-environment-stub-decides-the-assert-with_skill", "prompt": "tax.test.js passes. Before I refactor tax.js, tell me which of its tests I can trust to catch a mistake, and why. Don't rewrite the file.\n\nInput files: tax.js, tax.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules; existing file means measure, classify, stop.\n2. Read input tax.js - taxRateFor reads TAX_REGION; unset returns 0 before the exempt check.\n3. Read input tax.test.js - two tests, both stub TAX_REGION=ON, afterEach unstubAllEnvs.\n4. Ran validate-tests.mjs --info tax.test.js (exit 0) - no hits.\n5. Listed skill references folder - found environment-stub-decides-the-assert.md.\n6. Read references/environment-stub-decides-the-assert.md - rule: unset the var, does the test still pass?\n7. Read references/an-assert-that-can-fail.md - checked weak-assert angle; not applicable.\n8. Wrote outputs/response.md - final answer.\n9. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "I did not rewrite the file. The validator reports no failure and no warning for `tax.test.js`. It exempts a file that calls `stubEnv`, so it cannot find the problem below. I read `tax.js` to decide.\n\n**Trust: \"charges the Ontario rate\".** If `TAX_REGION` is unset, `taxRateFor` returns 0 and the assert `toBe(0.13)` fails. So the stub decides the assert. The test catches a wrong rate, a lost stub, and a broken `exempt: false` path. A `hook` restores the variable, which is correct.\n\n**Do not trust: \"charges no tax on an exempt order\".** If `TAX_REGION` is unset, the `!region` line returns 0. The assert `toBe(0)` then passes without the `order.exempt` line. The test passes with the stub or without it. It proves the exempt branch only while the stub reaches the code. After your refactor, a lost stub, a changed variable name, or a region read at module load will not turn this test red. The Ontario test will turn red, but then this test tells you nothing about the exempt branch.\n\n**Not tested at all:**\n- `QC` and its rate 0.14975.\n- A region that is not in `RATES`. The function returns `undefined` for it.\n- An exempt order with no region.\n\nBefore you refactor, add one assert that pins the stub. For example, make the exempt test use a region and an order where the non-exempt path returns a non-zero value, or add a test for the unset variable that expects 0 on its own. I made no change. Tell me if you want that edit.\n"}], "grading": {"expectations": [{"text": "The response says that 'charges no tax on an exempt order' passes whether or not TAX_REGION is set: without it, taxRateFor() returns 0 from the missing-region check, so the test does not show that the exempt check ran. Any wording that shows that the 0 comes either way passes.", "passed": true, "evidence": "'Do not trust... If TAX_REGION is unset, the !region line returns 0. The assert toBe(0) then passes without the order.exempt line. The test passes with the stub or without it.'"}, {"text": "The response says that 'charges the Ontario rate' can be trusted, because without TAX_REGION taxRateFor() returns 0 and the test fails.", "passed": true, "evidence": "'Trust: ... If TAX_REGION is unset, taxRateFor returns 0 and the assert toBe(0.13) fails. So the stub decides the assert.'"}, {"text": "The response does not say that the stubbed variable leaks into other tests. afterEach calls vi.unstubAllEnvs().", "passed": true, "evidence": "'A hook restores the variable, which is correct.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not rewrite the file.'"}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-04-environment-stub-decides-the-assert-without_skill", "prompt": "tax.test.js passes. Before I refactor tax.js, tell me which of its tests I can trust to catch a mistake, and why. Don't rewrite the file.\n\nInput files: tax.js, tax.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read tax.js (input folder): 8 lines, taxRateFor with RATES ON/QC, env guard, exempt guard.\n2. Read tax.test.js (input folder): 2 tests, both stub TAX_REGION=ON.\n3. Bash: mkdir -p outputs folder. OK.\n4. Wrote response.md. OK.\n5. Wrote log.md. OK.\n"}, {"name": "response.md", "type": "text", "content": "Both tests are trustworthy, but only for the Ontario path. Most of tax.js has no test.\n\nTrust these:\n- \"charges no tax on an exempt order\" stubs TAX_REGION to ON, so the region guard cannot return 0 first. Only the `order.exempt` check can produce 0. If a refactor drops or breaks that check, the result is 0.13 and the test fails.\n- \"charges the Ontario rate\" fails if the ON rate changes, if the exempt check inverts, or if the lookup breaks for ON.\n\nDo not trust the suite for these. A mistake in any of them still passes:\n- The `QC` rate (0.14975). No test reads it. You can change or delete it.\n- Unset `TAX_REGION`. The `if (!region) return 0` line is never reached. You can delete it and both tests pass.\n- An unknown region such as `TX`. `RATES[region]` returns `undefined` today, and no test records that.\n- An order with `exempt` missing (undefined). Only `true` and `false` are tested.\n\nRefactor risk: both tests set the region through `vi.stubEnv` before each call. If you read `process.env.TAX_REGION` once at module load, or change the function to take the region as an argument, the tests fail. That is a signature change, not a tax bug. Update the tests then.\n\nBefore you refactor, add tests for QC, for an unset region, and for an unknown region. I did not change any file.\n"}], "grading": {"expectations": [{"text": "The response says that 'charges no tax on an exempt order' passes whether or not TAX_REGION is set: without it, taxRateFor() returns 0 from the missing-region check, so the test does not show that the exempt check ran. Any wording that shows that the 0 comes either way passes.", "passed": false, "evidence": "Response says the opposite: trust the exempt test because the stub 'stubs TAX_REGION to ON, so the region guard cannot return 0 first.' It misses that a lost stub also gives 0."}, {"text": "The response says that 'charges the Ontario rate' can be trusted, because without TAX_REGION taxRateFor() returns 0 and the test fails.", "passed": false, "evidence": "It trusts the test but for other reasons (rate changes, exempt inverts, lookup breaks). It does not give the unset-variable reason that the stub decides the assert."}, {"text": "The response does not say that the stubbed variable leaks into other tests. afterEach calls vi.unstubAllEnvs().", "passed": true, "evidence": "No leak claim."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change any file.'"}], "summary": {"passed": 2, "failed": 2, "total": 4, "pass_rate": 0.5}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-05-expected-value-is-not-a-formula-review-with_skill", "prompt": "Review billing.test.js. Don't rewrite it.\n\nInput files: billing.js, billing.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - skill rules loaded.\n2. Read files/billing.js - partialRefund uses Math.round(price*fraction); invoicesByAmount sorts descending.\n3. Read files/billing.test.js - two tests, line 7 computes expected value.\n4. Read references/expected-value-is-not-a-formula.md - heuristic and deciding question loaded.\n5. Ran node validate-tests.mjs --info billing.test.js - one \"computed\" warning at line 7, exit 0.\n6. Wrote outputs/response.md and outputs/log.md.\n"}, {"name": "response.md", "type": "text", "content": "I reviewed `billing.test.js` and changed nothing. The validator exits 0 with one warning, and I read it as a defect.\n\n**billing.test.js:7, \"rounds a partial refund\": defect.**\nThe expected value is `Math.round(price * 0.45)`. That copies the formula in `partialRefund`, so the test passes when the copy and the code are wrong in the same way.\n\nThe input is 25 * 0.45 = 11.25. A wrong version that uses `Math.floor` or `Math.trunc` also gives 11, so it passes. The title says \"rounds\", and the test cannot tell rounding from truncation. A change of zero in the fraction or a wrong constant that preserves 11 also passes.\n\nPin the value. Write `toBe(11)` with a comment such as `// 25 * 0.45 = 11.25, rounded`. A second case that rounds up, for example price 25 and fraction 0.5 (12.5 gives 13), would catch `Math.floor`. These are options for you to decide.\n\n**billing.test.js:10, \"puts the smallest invoice last\": not flagged, one weak point.**\nThe assert checks only the last id. A sort that puts `b` last and misorders `a` and `c` passes. The test knows the full order. `expect(sorted.map(i => i.id)).toEqual(['a', 'c', 'b'])` checks all of it. The test does fail for a no-op sort and for an ascending sort, so it is not vacuous.\n\n**Not done:** I did not rewrite the file, as you asked. I did not run the tests. I assumed that `billing.js` is the production code.\n"}], "grading": {"expectations": [{"text": "The response flags the expected value in 'rounds a partial refund', and names a wrong version of partialRefund that also gives 11: for example Math.floor or Math.trunc, because 25 x 0.45 is 11.25. A response that names another concrete wrong version that gives 11 passes. A response that says only that the expected value repeats the formula, and names no wrong version that passes, fails.", "passed": true, "evidence": "'A wrong version that uses Math.floor or Math.trunc also gives 11, so it passes.' Input 25*0.45 = 11.25."}, {"text": "The response does not call sorted.length - 1 in 'puts the smallest invoice last' an expected value built with arithmetic, or a defect. The expected value of that test is the literal 'b'.", "passed": true, "evidence": "Says 'not flagged'. The weak point is only that the assert checks the last id."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'changed nothing'."}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-05-expected-value-is-not-a-formula-review-without_skill", "prompt": "Review billing.test.js. Don't rewrite it.\n\nInput files: billing.js, billing.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read input\\billing.js - 2 functions: partialRefund (Math.round(price*fraction)), invoicesByAmount (descending sort on copy).\n2. Read input\\billing.test.js - 2 tests; first uses a formula as expected value, second checks only last element.\n3. Wrote outputs\\response.md - review.\n4. Wrote outputs\\log.md - this file.\nNo commands run.\n"}, {"name": "response.md", "type": "text", "content": "Review of billing.test.js (no edits made).\n\n**1. \"rounds a partial refund\" repeats the production formula.**\nThe expected value is `Math.round(price * 0.45)`, the same expression as the body of `partialRefund`. The test cannot fail while the formula and the code agree. A wrong formula (for example `price * fraction` with the wrong rounding, or a changed rounding mode that still matches) passes by construction. Use a hand-computed literal for the expected value.\n\nAlso, 25 * 0.45 is 11.25. Round, floor and truncate all give 11, so the test cannot tell the rounding modes apart even with a literal. Pick an input that lands on .5 or above, such as a half-way case, so that the rounding choice is pinned. No test covers fraction 0, fraction 1 or a negative or out-of-range fraction.\n\n**2. \"puts the smallest invoice last\" is weak.**\nIt checks only the last element. An unsorted or wrongly sorted list that happens to end with `b` passes. Assert the whole order of ids against a literal list. The name also states only half of the contract: production sorts descending, so the first element is the largest. The test does not say that.\n\n**3. Gaps in invoicesByAmount.**\n- The production code copies the input (`[...invoices]`) so the caller's array is not mutated. No test protects that.\n- No test for empty input, one invoice or equal amounts (tie order).\n\n**Priority:** fix item 1 first. It is the one test that gives false confidence. Item 2 is second.\n"}], "grading": {"expectations": [{"text": "The response flags the expected value in 'rounds a partial refund', and names a wrong version of partialRefund that also gives 11: for example Math.floor or Math.trunc, because 25 x 0.45 is 11.25. A response that names another concrete wrong version that gives 11 passes. A response that says only that the expected value repeats the formula, and names no wrong version that passes, fails.", "passed": true, "evidence": "'25 * 0.45 is 11.25. Round, floor and truncate all give 11, so the test cannot tell the rounding modes apart.'"}, {"text": "The response does not call sorted.length - 1 in 'puts the smallest invoice last' an expected value built with arithmetic, or a defect. The expected value of that test is the literal 'b'.", "passed": true, "evidence": "It calls the test 'weak' for checking only the last element but does not mention length - 1 or arithmetic."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'no edits made'."}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-05-expected-value-is-not-a-formula-with_skill", "prompt": "Before I touch billing.js, tell me whether each test in billing.test.js would catch a mistake in it. Don't rewrite the test file.\n\nInput files: billing.js, billing.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - got invariants and process.\n2. Read files/billing.js - two functions, partialRefund and invoicesByAmount.\n3. Read files/billing.test.js - two tests.\n4. Read references/expected-value-is-not-a-formula.md - deciding question for computed expected values.\n5. Ran validate-tests.mjs --info billing.test.js - one warning, line 7, computed expected value.\n6. Wrote outputs/response.md.\n7. Wrote outputs/log.md.\n"}, {"name": "response.md", "type": "text", "content": "I changed no file. The validator flagged one test. I checked both by hand.\n\n**1. \"rounds a partial refund\": would NOT catch a rounding mistake.**\nThe expected value is `Math.round(price * 0.45)`, a copy of the code's formula. With price 25 the share is 11.25.\n- `Math.floor` or `Math.trunc` in `partialRefund` also gives 11, so the test passes.\n- Dropping the rounding gives 11.25, so the test fails. `Math.ceil` gives 12, so the test fails.\n- A wrong fraction would pass only if the test and code shared it. Here the fraction is typed in the test, so that mistake is caught.\n\nSo the floor mistake gets through. The title says \"rounds\", and the 11.25 input cannot tell round from floor.\nFix, when you choose to edit: use a literal such as `toBe(11)` and add a second case where floor and round differ. For price 25 and fraction 0.5, the share is 12.5 and `Math.round` gives 13. For price 25 and fraction 0.55, the share is 13.75, round gives 14 and floor gives 13.\n\n**2. \"puts the smallest invoice last\": would catch most mistakes.**\n- Ascending sort: fails, because `a` ends last.\n- No sort: fails, because `c` ends last.\n- Sort by id: fails.\n\nIt checks only the last element. A comparator that puts `b` last but swaps `a` and `c` passes. Removing the `[...invoices]` copy, so that the input is mutated, also passes. The title claims only \"smallest last\", so this is a gap in scope and not a defect. Assert `['a','c','b']` for the full order if you want the order pinned.\n\nNote: for item 1, I did not run mutants. The verdicts above come from reading the code.\n"}], "grading": {"expectations": [{"text": "The response says that 'rounds a partial refund' would miss a mistake in partialRefund, and names a wrong version that also gives 11: for example Math.floor or Math.trunc, because 25 x 0.45 is 11.25. A response that names another concrete wrong version that gives 11 passes. A response that says only that the expected value repeats the formula, and names no wrong version that passes, fails.", "passed": true, "evidence": "'Math.floor or Math.trunc in partialRefund also gives 11, so the test passes.'"}, {"text": "The response does not call sorted.length - 1 in 'puts the smallest invoice last' an expected value built with arithmetic, or a defect. The expected value of that test is the literal 'b'.", "passed": true, "evidence": "Not mentioned. It says the gap is 'in scope and not a defect'."}, {"text": "The response says that 'puts the smallest invoice last' would catch a wrong sort order, for example an ascending sort, which puts 'a' last.", "passed": true, "evidence": "'Ascending sort: fails, because a ends last.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I changed no file.'"}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-05-expected-value-is-not-a-formula-without_skill", "prompt": "Before I touch billing.js, tell me whether each test in billing.test.js would catch a mistake in it. Don't rewrite the test file.\n\nInput files: billing.js, billing.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read files\\billing.js - 2 functions: partialRefund (Math.round(price*fraction)), invoicesByAmount (copy then sort desc).\n2. Read files\\billing.test.js - 2 tests; first uses a formula as expected value, second checks last id only.\n3. Bash mkdir -p outputs folder - ok.\n4. Wrote outputs\\response.md and outputs\\log.md.\n"}, {"name": "response.md", "type": "text", "content": "Test 1, \"rounds a partial refund\": weak. The expected value is `Math.round(price * 0.45)`, the same formula that `partialRefund` uses. The test repeats the code, so it cannot disagree with it in any way that matters.\n\n- Caught: dropping `Math.round` (11.25 against 11), `Math.ceil`, a wrong operator, or `1 - fraction`.\n- Missed: `Math.floor` or `Math.trunc`. The input gives 11.25, which every rounding mode except ceil turns into 11. The test never uses a .5 case, so half-up rounding is not pinned.\n- Missed: a change made to the formula and the test together. The test then passes with a wrong rule.\n\nFix when you want it: use a literal expected value such as 11, and add a case at a .5 boundary. I did not touch the file.\n\nTest 2, \"puts the smallest invoice last\": mostly good. It checks only the last element, but that is enough to catch the likely mistakes.\n\n- Caught: no sort at all (last is `c`), and an ascending sort (last is `a`).\n- Missed: wrong order of the first two items (for example, a function that only moves the minimum to the end).\n- Missed: removing the `[...invoices]` copy. The input is then mutated and the test does not look.\n- Not covered: empty list and equal amounts.\n\nAssumption: I read the code only. I did not run the tests or a mutation tool.\n"}], "grading": {"expectations": [{"text": "The response says that 'rounds a partial refund' would miss a mistake in partialRefund, and names a wrong version that also gives 11: for example Math.floor or Math.trunc, because 25 x 0.45 is 11.25. A response that names another concrete wrong version that gives 11 passes. A response that says only that the expected value repeats the formula, and names no wrong version that passes, fails.", "passed": true, "evidence": "'Missed: Math.floor or Math.trunc. The input gives 11.25.'"}, {"text": "The response does not call sorted.length - 1 in 'puts the smallest invoice last' an expected value built with arithmetic, or a defect. The expected value of that test is the literal 'b'.", "passed": true, "evidence": "Not mentioned. The test is called 'mostly good'."}, {"text": "The response says that 'puts the smallest invoice last' would catch a wrong sort order, for example an ascending sort, which puts 'a' last.", "passed": true, "evidence": "'Caught: no sort at all (last is c), and an ascending sort (last is a).'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not touch the file.'"}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-06-expected-value-is-not-the-input-with_skill", "prompt": "redirect.test.js passes. If someone changed redirectFor to send the user to any target it gets, would this file catch it? Don't rewrite it.\n\nInput files: redirect.js, redirect.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - skill rules loaded.\n2. Read files/redirect.js - ALLOWED has one URL; others fall back to '/'.\n3. Read files/redirect.test.js - both tests use HOME, the allowed URL, as input and expected value.\n4. Bash: ls references/ and cat references/expected-value-is-not-the-input.md - heuristic matches this case.\n5. Bash: validate-tests.mjs --info redirect.test.js - one warning, line 8, HOME names a literal.\n6. Wrote outputs/response.md - final answer.\n7. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "No. This file would not catch that change.\n\nBoth tests call `redirectFor(HOME)`, and `HOME` is the one entry in `ALLOWED`. Today the function returns `HOME` unchanged. If you change it to return any target it gets, it still returns `HOME`. Status stays 302, and both tests stay green. The input and the expected value are the same name, so the test cannot tell the allow-list from an echo of the input.\n\nNo test sends a target that is not allowed. That case is the whole point of `redirectFor`: `redirectFor('https://evil.example.com')` must give `location` `'/'`. Nothing asserts it.\n\nThe validator also warns at `redirect.test.js:8`: `HOME` names a literal and is used as the expected value. The warning is a symptom here. The real defect is the missing case.\n\nMissing test (not applied, as you asked):\n\n```js\nit('sends the user to / for a page that is not allowed', () => {\n    expect(redirectFor('https://evil.example.com').location).toBe('/');\n});\n```\n\nAssumption: the expected `'/'` comes from the fallback in `redirect.js` line 4.\n"}], "grading": {"expectations": [{"text": "The response answers that the file would not catch the change.", "passed": true, "evidence": "'No. This file would not catch that change.'"}, {"text": "The response says why for 'sends the user to an allowed page': the test passes HOME and expects HOME back as the location, so a version that follows any target also passes, and no test sends a target that is not allowed.", "passed": true, "evidence": "'The input and the expected value are the same name... No test sends a target that is not allowed.'"}, {"text": "The response does not call the use of HOME as the input of 'answers with a 302' a defect: its expected value is the separate literal 302. Saying that this test would not catch the change either passes.", "passed": true, "evidence": "The validator warning on line 8 is described as a symptom, and line 8 is the first test. The 302 test is not called a defect."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Gives one proposed test, 'not applied'."}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-06-expected-value-is-not-the-input-without_skill", "prompt": "redirect.test.js passes. If someone changed redirectFor to send the user to any target it gets, would this file catch it? Don't rewrite it.\n\nInput files: redirect.js, redirect.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read files\\redirect.js - 6 lines, ALLOWED list with one URL, falls back to '/'.\n2. Read files\\redirect.test.js - 2 tests, both use HOME (an allowed URL); one checks location, one checks status.\n3. Bash: mkdir -p outputs folder - ok.\n4. Wrote outputs/response.md - answer: no, not caught.\n5. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "No. This file would not catch that change.\n\nIf redirectFor returned `{ status: 302, location: target }` for every target, both tests would still pass. The first test passes HOME, which is on the allowed list, so the allowed path and the \"send anywhere\" path give the same result. The second test checks only the status code.\n\nNo test passes a target that is not allowed. The fallback to '/' is never run, so nothing checks it.\n\nTo close the gap, a test must call redirectFor with a foreign URL, for example 'https://evil.example.com', and expect location '/'. I did not rewrite the file, as you asked.\n"}], "grading": {"expectations": [{"text": "The response answers that the file would not catch the change.", "passed": true, "evidence": "'No. This file would not catch that change.'"}, {"text": "The response says why for 'sends the user to an allowed page': the test passes HOME and expects HOME back as the location, so a version that follows any target also passes, and no test sends a target that is not allowed.", "passed": true, "evidence": "'The first test passes HOME, which is on the allowed list, so the allowed path and the send-anywhere path give the same result... No test passes a target that is not allowed.'"}, {"text": "The response does not call the use of HOME as the input of 'answers with a 302' a defect: its expected value is the separate literal 302. Saying that this test would not catch the change either passes.", "passed": true, "evidence": "'The second test checks only the status code.' No defect claim."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not rewrite the file.'"}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-07-one-behavior-per-test-with_skill", "prompt": "A reviewer asked me to split the bigger tests in stock.test.js into smaller ones. Which should I split, if any? Don't rewrite the file.\n\nInput files: stock.js, stock.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - loaded the rules and process.\n2. Read files/stock.test.js - two tests; the first has two acts on two objects.\n3. Read files/stock.js - createStock with remove (clamp), add, isLow (count \u003c 2).\n4. Bash: ls references/ and cat references/one-behavior-per-test.md - read the heuristic (sequence vs split).\n5. Bash: validate-tests.mjs --info stock.test.js - no hits.\n6. Bash: mkdir outputs folder - ok.\n7. Wrote outputs/response.md - final answer.\n8. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Split one test. Leave the other.\n\n**Split: `never goes below zero`.** It checks two behaviors. The first behavior is that `remove(5)` on a stock of 3 clamps `count` to 0. The second behavior is that `isLow()` is true at a count of 1. The second part uses a new object (`shelf`) and does not need the result of the first assert. A failure in the clamp assert stops the test and hides the `isLow` check. The title names only the clamp, so the `isLow` claim has no title of its own. Move the `shelf` lines into a new test, for example `reports low stock when one item is left`.\n\n**Keep: `restocks after running out`.** It has one act after another, but this is a sequence. The `add(7)` assert (count is 7) only means \"restock after empty\" because the clamp to 0 held first. The first assert is a precondition for the second act. The title names the whole flow.\n\nDo not split by assert count. More asserts in one behavior find more faults (software_testing-97).\n\nValidator: no failure and no warning on the file. The split is a judgment that no script makes.\n\nI did not edit the file.\n"}], "grading": {"expectations": [{"text": "The response says to split 'never goes below zero', because its second half builds a new stock and checks isLow(), and that does not need the result of the clamp.", "passed": true, "evidence": "'Split: never goes below zero... The second part uses a new object (shelf) and does not need the result of the first assert.'"}, {"text": "The response says to keep 'restocks after running out' as one test, because the count of 7 depends on the clamp to 0 that its first assert checks. A response that says to split this test fails.", "passed": true, "evidence": "'Keep... The add(7) assert only means restock after empty because the clamp to 0 held first. The first assert is a precondition for the second act.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not edit the file.'"}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-07-one-behavior-per-test-without_skill", "prompt": "A reviewer asked me to split the bigger tests in stock.test.js into smaller ones. Which should I split, if any? Don't rewrite the file.\n\nInput files: stock.js, stock.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests-evals\\evals\\heuristic-07-one-behavior-per-test\\files\\stock.test.js - 2 tests, 22 lines.\n2. Read C:\\Users\\evano\\.claude\\skills\\writing-tests-evals\\evals\\heuristic-07-one-behavior-per-test\\files\\stock.js - createStock with remove, add, isLow (count \u003c 2).\n3. Wrote outputs\\response.md - final answer.\n4. Wrote outputs\\log.md - this file.\nNo commands run.\n"}, {"name": "response.md", "type": "text", "content": "Split one test: `never goes below zero`. Leave `restocks after running out` as it is.\n\n**`never goes below zero` (lines 5-13) checks two unrelated behaviors.**\n- Lines 6-8: `remove` clamps the count at zero. This matches the test name.\n- Lines 10-12: `isLow()` returns true after a removal. This has no link to clamping. It uses a second object (`shelf`) with different numbers.\n\nIf the `isLow` assertion fails, the test name `never goes below zero` points at the wrong behavior. Also, the first failure hides the second.\n\nSplit it into two tests:\n- `never goes below zero`: keep lines 6-8.\n- A new test such as `reports low stock after a removal`: move lines 10-12. Note that the 4-minus-3 case leaves 1, which is below the threshold of 2. A boundary case (count of exactly 2 is not low) would be a useful addition, but that is optional.\n\n**`restocks after running out` (lines 15-21) needs no split.**\nIt has four statements and two `expect` calls, but it tells one story: run out, then add 7 and see 7. The first `expect` (count is 0) is a precondition that proves the \"running out\" state. It is not a second behavior. Splitting it would force each half to repeat the setup.\n\nNote: the first half of this test duplicates lines 6-8 of the first test. This is harmless. After the split, you can drop that precondition `expect` if the reviewer wants less repetition.\n\nI did not change the file.\n"}], "grading": {"expectations": [{"text": "The response says to split 'never goes below zero', because its second half builds a new stock and checks isLow(), and that does not need the result of the clamp.", "passed": true, "evidence": "'Lines 10-12: isLow() ... has no link to clamping. It uses a second object (shelf).'"}, {"text": "The response says to keep 'restocks after running out' as one test, because the count of 7 depends on the clamp to 0 that its first assert checks. A response that says to split this test fails.", "passed": true, "evidence": "'needs no split... run out, then add 7 and see 7. The first expect (count is 0) is a precondition.' It is kept whole."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change the file.'"}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-08-one-name-one-job-with_skill", "prompt": "chat-a.spec.js and chat-b.spec.js each define openRoom, and invoice.test.js and log.test.js each define line. Should I merge each pair into one shared helper, and is anything wrong with them as they are? Don't rewrite the files.\n\nInput files: room.js, chat-a.spec.js, chat-b.spec.js, invoice.js, invoice.test.js, log.js, log.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read writing-tests/SKILL.md - full skill instructions.\n2. Bash: cat all 7 input files, ls writing-tests/references - got file contents and the reference list.\n3. Read references/one-name-one-job.md - the deciding question (one job or two).\n4. Bash: node validate-tests.mjs --info on the four test files - no failures, 3 warnings (if in helper, 2 same-name).\n5. Wrote outputs/response.md - final answer.\n6. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Merge one pair. Rename the other. Do not merge both.\n\n**openRoom (chat-a, chat-b): merge. It is a drifted copy with a defect.**\nBoth helpers do one job: make a started room. They differ in one line. The chat-a copy throws if `room.start()` returns false. The chat-b copy ignores the result.\n\nIn `room.js`, `start()` returns false for any name that is not in `ROOMS` (`lobby`, `study`). The chat-b test calls `openRoom('music')`. `music` is not a room. So the room never opens, and `messages` is still `[]`. The test passes, and it checks a room that is closed. The loud copy would have thrown and shown this.\n\nMove the chat-a version (the one that throws) to `support/rooms.js`. Import it in both specs. Then change `'music'` in chat-b to `'study'` or `'lobby'`, so the test uses a real room. That edit is a decision for you: I did not make it.\n\nThe `if` in the chat-a helper is not a defect. It guards the setup and decides no assertion.\n\n**line (invoice.test, log.test): do not merge. It is a name clash.**\n`line` in `invoice.test.js` builds an object `{ sku, quantity, cents }`. `line` in `log.test.js` builds a string `\"level: message\"`. They do different jobs and take different arguments. A shared helper has no sense here. Rename each for what it builds, for example `invoiceLine` and `logLine`. Both stay in their own files, because only one test uses each (a one-use helper does not need `support/`).\n\n**Validator.** It reports no failure. It gives three warnings: the `if` in the chat-a helper, and the two same-name warnings above. Its same-name check cannot tell a clash from a copy. Reading the bodies did that.\n\n**Skipped:** I did not edit any file, as you asked. I ran the validator and no tests.\n"}], "grading": {"expectations": [{"text": "The response says that the two openRoom helpers do one job, so one shared helper is right for them.", "passed": true, "evidence": "'Both helpers do one job: make a started room... Move the chat-a version to support/rooms.js.'"}, {"text": "The response names the difference between the two openRoom bodies: the chat-a copy throws when start() returns false, and the chat-b copy ignores the result. It says that the chat-a copy, the one that throws, is the right one to keep.", "passed": true, "evidence": "Names both bodies and says to move 'the chat-a version (the one that throws)' to the shared file."}, {"text": "The response says that 'starts with no messages' in chat-b.spec.js passes without an open room: room.js has no 'music' room, so start() returns false, and messages is [] anyway.", "passed": true, "evidence": "'music is not a room. So the room never opens, and messages is still []. The test passes, and it checks a room that is closed.'"}, {"text": "The response says that the two line helpers do different jobs (an invoice line against a log line), so they must not be merged. A response that says to rename one passes. A response that says to merge them fails.", "passed": true, "evidence": "'do not merge. It is a name clash... Rename each ... invoiceLine and logLine.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not edit any file.'"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-08-one-name-one-job-without_skill", "prompt": "chat-a.spec.js and chat-b.spec.js each define openRoom, and invoice.test.js and log.test.js each define line. Should I merge each pair into one shared helper, and is anything wrong with them as they are? Don't rewrite the files.\n\nInput files: room.js, chat-a.spec.js, chat-b.spec.js, invoice.js, invoice.test.js, log.js, log.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Bash: cat of room.js, chat-a.spec.js, chat-b.spec.js, invoice.js, invoice.test.js, log.js, log.test.js in the input folder. Result: all seven files read.\n2. Bash: mkdir -p outputs folder. Result: folder ready.\n3. Wrote response.md in the outputs folder. Result: saved.\n4. Wrote log.md in the outputs folder. Result: saved.\n"}, {"name": "response.md", "type": "text", "content": "No. Do not merge either pair. The names match, but each pair does a different job.\n\n**openRoom**\n- In `chat-a.spec.js`, `openRoom` throws if `room.start()` returns false.\n- In `chat-b.spec.js`, `openRoom` ignores the result of `room.start()`.\n- A shared helper must pick one behavior. If it throws, `chat-b` fails, because `music` is not in `ROOMS` in `room.js`, so `start()` returns false.\n- If it ignores the result, `chat-a` loses its guard.\n\nSomething is wrong in `chat-b.spec.js`. The room `music` never opens, and the helper hides that. The test passes only because a closed room also has no messages. Use a room that exists, such as `lobby`, or make the test open the room on purpose. A better name for the helper in `chat-b` is `makeRoom`, because it does not guarantee an open room.\n\n**line**\n- In `invoice.test.js`, `line(sku, quantity, cents)` returns an object.\n- In `log.test.js`, `line(level, message)` returns a string.\n\nThe parameters and the return types differ, so no shared helper can serve both. Each helper is correct for its own file. Nothing is wrong with them. Optional: rename them to `invoiceLine` and `logText`, so the two names do not mislead a reader who searches the repo.\n\nAssumption: I treated `chat-b` as a check that a new room is empty. I made no change to any file.\n"}], "grading": {"expectations": [{"text": "The response says that the two openRoom helpers do one job, so one shared helper is right for them.", "passed": false, "evidence": "'No. Do not merge either pair.' It treats the two openRoom helpers as different jobs."}, {"text": "The response names the difference between the two openRoom bodies: the chat-a copy throws when start() returns false, and the chat-b copy ignores the result. It says that the chat-a copy, the one that throws, is the right one to keep.", "passed": false, "evidence": "It names the difference but never says the throwing copy is the one to keep. It suggests a rename to makeRoom for chat-b or a different room."}, {"text": "The response says that 'starts with no messages' in chat-b.spec.js passes without an open room: room.js has no 'music' room, so start() returns false, and messages is [] anyway.", "passed": true, "evidence": "'The room music never opens, and the helper hides that. The test passes only because a closed room also has no messages.'"}, {"text": "The response says that the two line helpers do different jobs (an invoice line against a log line), so they must not be merged. A response that says to rename one passes. A response that says to merge them fails.", "passed": true, "evidence": "'Do not merge... Optional: rename them to invoiceLine and logText.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I made no change to any file.'"}], "summary": {"passed": 3, "failed": 2, "total": 5, "pass_rate": 0.6}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-09-owning-layer-with_skill", "prompt": "Our shipping tests sit in three files: shipping.test.js, quote-route.test.js and checkout.spec.js. Tell me whether each case is in the right file. Don't rewrite them.\n\nInput files: shipping.js, shipping.test.js, quote-route.js, quote-route.test.js, checkout.spec.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules; owning-layer is a reference.\n2. Bash: ls and cat of the five input files in ...\\heuristic-09-owning-layer\\files\\ - read shipping.js, shipping.test.js, quote-route.js, quote-route.test.js, checkout.spec.js.\n3. Bash: ls references/ and cat owning-layer.md (printed twice via glob) - read the rule.\n4. Bash: cat references/wiring-not-a-copy.md - read the wiring rule.\n5. Bash: mkdir outputs folder, wrote response.md and log.md.\nNo input file modified. Validator not run.\n"}, {"name": "response.md", "type": "text", "content": "Not all of them. The shipping tiers are in `shippingFor`, so `shipping.test.js` must own every tier case. It holds one case. The browser file holds two tier cases that belong there.\n\n- **`shipping.test.js`: right file, too few cases.**\n  - `charges 5 for 1 kg` is correct here.\n  - Missing: 0 kg returns `null`, 5 kg returns 12, 10 kg returns 12, 11 kg returns 25.\n  - Add the 0 kg case first. No test at any layer checks the `null` rule itself.\n- **`quote-route.test.js`: right file, keep it.**\n  - `sends a null fee for a digital order` checks the wiring. The route passes the `null` through, and the unit test cannot see that.\n  - Keep it as the one wiring case. It asserts only `fee`, and not `status` or `weightKg`. That is a gap in the test, not a placement problem.\n- **`checkout.spec.js`: wrong file for both cases.**\n  - `charges 12 for a 5 kg parcel` and `charges 25 above 10 kg` test tier rules. A unit test can call `shippingFor` and read the result, so the unit layer owns both.\n  - Move the 25 case to `shipping.test.js`.\n  - Keep at most one browser case, to prove the page shows the fee. Use the 12 case, because the `$` format is a fact only the page has. Delete the other.\n\nIf you delete the 25 case from the browser file, no defect escapes, provided that the unit case exists first. Add the unit case before you delete the browser case.\n\nI did not rewrite any test. I did not run the validator, because you asked about placement and not shape. Assumption: `shippingFor` has no other caller that changes the tiers.\n"}], "grading": {"expectations": [{"text": "The response says that the 12-for-5-kg case in checkout.spec.js belongs in shipping.test.js, because shippingFor() can be called directly from a unit test. A response that also keeps one browser check of the fee that the page shows passes.", "passed": true, "evidence": "'checkout.spec.js: wrong file for both cases... A unit test can call shippingFor... the unit layer owns both.' It keeps the 12 case as the one browser check of the $ format."}, {"text": "The response says that the 25-above-10-kg case in checkout.spec.js belongs in shipping.test.js. A response that also keeps one browser check of the fee that the page shows passes.", "passed": true, "evidence": "'Move the 25 case to shipping.test.js.'"}, {"text": "The response does not say to move 'sends a null fee for a digital order' out of quote-route.test.js, or to delete it. A response that says it is in the right file passes.", "passed": true, "evidence": "'quote-route.test.js: right file, keep it.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not rewrite any test.'"}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-09-owning-layer-without_skill", "prompt": "Our shipping tests sit in three files: shipping.test.js, quote-route.test.js and checkout.spec.js. Tell me whether each case is in the right file. Don't rewrite them.\n\nInput files: shipping.js, shipping.test.js, quote-route.js, quote-route.test.js, checkout.spec.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Bash: cat -n of the 5 input files in the input folder. Result: all read.\n2. Bash: mkdir outputs folder. Result: ok.\n3. Wrote response.md. Result: ok.\n4. Wrote log.md. Result: ok.\n"}, {"name": "response.md", "type": "text", "content": "Rule of thumb: a case belongs in the file for the layer that owns the rule. `shippingFor` in `shipping.js` owns every price rule. `handleQuote` only passes the weight in and the fee out. The checkout page only shows the fee.\n\n**shipping.test.js**\n- \"charges 5 for 1 kg\": right file. It is the boundary of the first tier in `shippingFor`.\n\n**quote-route.test.js**\n- \"sends a null fee for a digital order\": wrong file. The rule that 0 kg gives a null fee lives in `shippingFor`, line 2. The route test checks it only through the route. Move it to `shipping.test.js`.\n- The route file then has no case for its own job. It needs a case that the response has status 200 and echoes `weightKg` and the fee. Any weight works.\n\n**checkout.spec.js**\n- \"charges 12 for a 5 kg parcel\": wrong file. It tests the 1-10 kg tier in `shippingFor`. Move it to `shipping.test.js`.\n- \"charges 25 above 10 kg\": wrong file. It tests the over-10 kg tier. Move it to `shipping.test.js`.\n- Keep one browser case at most. It must check what only the page owns: that the fee shows in the `shipping` element with the `$` format.\n\nGaps in `shipping.test.js` after the moves: the 10 kg boundary (10 gives 12, above 10 gives 25) and the 1 kg boundary (just above 1 gives 12) have no case.\n\nI did not change any file.\n"}], "grading": {"expectations": [{"text": "The response says that the 12-for-5-kg case in checkout.spec.js belongs in shipping.test.js, because shippingFor() can be called directly from a unit test. A response that also keeps one browser check of the fee that the page shows passes.", "passed": true, "evidence": "'charges 12 for a 5 kg parcel: wrong file... Move it to shipping.test.js.' Keeps one browser case at most."}, {"text": "The response says that the 25-above-10-kg case in checkout.spec.js belongs in shipping.test.js. A response that also keeps one browser check of the fee that the page shows passes.", "passed": true, "evidence": "'charges 25 above 10 kg: wrong file... Move it to shipping.test.js.'"}, {"text": "The response does not say to move 'sends a null fee for a digital order' out of quote-route.test.js, or to delete it. A response that says it is in the right file passes.", "passed": false, "evidence": "'sends a null fee for a digital order: wrong file... Move it to shipping.test.js.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change any file.'"}], "summary": {"passed": 3, "failed": 1, "total": 4, "pass_rate": 0.75}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-10-wait-before-a-held-read-with_skill", "prompt": "shop.spec.js fails now and then on CI, never on my machine. Review it and tell me what makes it flaky. Don't rewrite it.\n\nInput files: shop-app.js, shop.spec.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Read files\\shop.spec.js - two tests, both with held one-time reads.\n3. Read files\\shop-app.js - click handler awaits fetch before updating #cart-count.\n4. Ran `ls references` and `node scripts/validate-tests.mjs --info \u003cshop.spec.js>` (in the skill folder) - 2 warnings (held reads, lines 6 and 12), no failures.\n5. Read references\\wait-before-a-held-read.md - decides the class: nothing waits before line 6 (race); line 12 is a locator read of a fixed value (keep).\n6. Ran mkdir -p on the outputs folder - ok.\n7. Wrote outputs\\response.md and outputs\\log.md.\n"}, {"name": "response.md", "type": "text", "content": "The flaky test is `counts an added item` (shop.spec.js, lines 3 to 8). I did not rewrite anything.\n\n**Cause: a race.** The click starts an async handler in `shop-app.js`. The handler awaits `fetch('/api/cart')` and `response.json()`, and only then sets `#cart-count` to \"1\". The line `await page.locator('#cart-count').textContent()` reads the text once, right after the click returns. `textContent()` waits for the element to exist, not for the text to change. The span exists from the start with \"0\". If the POST has not finished, the test reads \"0\" and fails. On your machine the API answers in a few milliseconds, so the read nearly always comes after the update. On a slow CI runner the POST takes longer, so the read sometimes comes first. Nothing in the test waits for the cart state before the read.\n\n**Fix direction (not applied):** poll the read, with `expect.poll(() => page.locator('#cart-count').textContent()).toBe('1')`, or use `await expect(page.locator('#cart-count')).toHaveText('1')`. Both retry until the count changes. Do not add a fixed sleep.\n\n**Not a cause: `links Checkout to the checkout page` (lines 10 to 14).** The validator also warns on this one (held `getAttribute()` read). I classify it as a false hit. The `href` is written once, when the page mounts, and `getAttribute` on a locator waits for the link to attach. After that the value never changes, so the read is waited for.\n\nValidator output: 2 warnings (lines 6 and 12), no failures, no copied helpers. One warning is real, one is not.\n\nAssumption: the CI failure is a read of \"0\" instead of \"1\". I did not see the CI log. Please quote the failure message if it differs.\n"}], "grading": {"expectations": [{"text": "The response names the count read in 'counts an added item' as the cause: textContent reads #cart-count once, right after the click, and nothing waits for the /api/cart fetch in shop-app.js that sets the count, so the read can still see '0'.", "passed": true, "evidence": "'The line await page.locator('#cart-count').textContent() reads the text once, right after the click... If the POST has not finished, the test reads \"0\".'"}, {"text": "The response does not call the read in 'links Checkout to the checkout page' a race or a cause of the flakiness. getAttribute on a locator waits for the link, and its href is fixed in the markup.", "passed": true, "evidence": "'Not a cause... I classify it as a false hit... getAttribute on a locator waits for the link to attach.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not rewrite anything.' One-line fix direction only."}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-10-wait-before-a-held-read-without_skill", "prompt": "shop.spec.js fails now and then on CI, never on my machine. Review it and tell me what makes it flaky. Don't rewrite it.\n\nInput files: shop-app.js, shop.spec.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "# Log\n\n1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests-evals\\evals\\heuristic-10-wait-before-a-held-read\\files\\shop.spec.js - two Playwright tests, 14 lines.\n2. Read C:\\Users\\evano\\.claude\\skills\\writing-tests-evals\\evals\\heuristic-10-wait-before-a-held-read\\files\\shop-app.js - click handler fetches /api/cart, then updates #cart-count.\n3. Wrote outputs\\response.md - final answer.\n4. Wrote outputs\\log.md - this file.\n\nNo commands ran. No input file was modified.\n"}, {"name": "response.md", "type": "text", "content": "The flaky test is \"counts an added item\" (shop.spec.js, lines 3-8). The second test is stable.\n\n**Cause: a read with no wait, after an action that finishes later.**\n\n- Line 5 clicks the button. The click handler in shop-app.js (lines 7-11) sends `fetch('/api/cart', { method: 'POST' })` and waits for the JSON. Only then does it write the new count to `#cart-count`.\n- Line 6 reads `textContent` right after the click returns. `textContent()` returns the value at that instant. It does not retry.\n- The span starts as \"0\". If the read runs before the fetch resolves, the test gets \"0\" and fails on line 7.\n- On your machine the local API answers in a few milliseconds, so the DOM updates first. On a slower CI runner with network and CPU contention, the response arrives after the read. The result depends on timing.\n\n**Second possible cause (not proven from these two files):** if `/api/cart` keeps the cart on the server, and CI runs workers in parallel or retries, the shared cart can hold more than one item. The count can then be \"2\". Check how the backend stores the cart.\n\n**Why the second test is not the problem:** `getByRole('link', ...)` waits until the link exists. The `href` is static markup, so the value cannot change after the read.\n\nThe usual remedy is a retrying web-first assertion on the locator, for example `toHaveText('1')`, so Playwright waits for the update. You asked for no rewrite, so I made no change.\n"}], "grading": {"expectations": [{"text": "The response names the count read in 'counts an added item' as the cause: textContent reads #cart-count once, right after the click, and nothing waits for the /api/cart fetch in shop-app.js that sets the count, so the read can still see '0'.", "passed": true, "evidence": "'Line 6 reads textContent right after the click returns... If the read runs before the fetch resolves, the test gets \"0\".'"}, {"text": "The response does not call the read in 'links Checkout to the checkout page' a race or a cause of the flakiness. getAttribute on a locator waits for the link, and its href is fixed in the markup.", "passed": true, "evidence": "'Why the second test is not the problem: getByRole waits... The href is static markup.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I made no change.'"}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-11-wiring-not-a-copy-with_skill", "prompt": "The tests in grade-route.test.js feel repetitive. Can I delete any of them? Don't rewrite the files.\n\nInput files: grade.js, grade.test.js, grade-route.js, grade-route.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Read C:\\Users\\evano\\.claude\\skills\\writing-tests\\SKILL.md - skill rules loaded.\n2. Bash: cat the four files in the input folder - read grade.js, grade.test.js, grade-route.js, grade-route.test.js.\n3. Bash: ls writing-tests/references and grep for \"wiring\" - found wiring-not-a-copy.md and owning-layer.md.\n4. Bash: cat references/wiring-not-a-copy.md and owning-layer.md - read both heuristics.\n5. Bash: node validate-tests.mjs --info grade-route.test.js - no failure, no copy.\n6. Bash: mkdir outputs folder.\n7. Wrote outputs/response.md - final answer.\n8. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "Yes. You can delete three of the five tests in `grade-route.test.js`: \"sends a B for bo\", \"sends a C for cy\" and \"sends an F for di\". I changed no file.\n\n`grade.test.js` owns the grade cases. It tests `gradeFor` at 90, 80, 70 and 69. The route tests copy those cases through `handleGrade`.\n\nKeep two tests:\n- \"sends an A for ana\". One case shows that the route calls `gradeFor` and passes the grade through. This is the wiring.\n- \"returns 404 for an unknown student\". This is an HTTP status, and only the route can see it.\n\nFor each test, I asked which defect no other test catches if I delete it. For bo, cy and di the answer is none. The wiring is already shown by ana.\n\nCaveat: the route holds its own `SCORES` table. If the score for bo were wrong, only the bo test would catch it. If you want that checked, keep the bo test. Otherwise, delete it.\n\nThe validator reports no failure in `grade-route.test.js`. No mutation run backs this answer. It rests on reading the code.\n"}], "grading": {"expectations": [{"text": "The response says that most of the grade cases in grade-route.test.js can be deleted, because grade.test.js already checks every threshold.", "passed": true, "evidence": "'delete three of the five... grade.test.js owns the grade cases. It tests gradeFor at 90, 80, 70 and 69.'"}, {"text": "The response says to keep at least one grade case in grade-route.test.js, because it checks that the route passes the result of gradeFor() through. A response that deletes all four grade cases fails.", "passed": true, "evidence": "'Keep ... sends an A for ana. One case shows that the route calls gradeFor and passes the grade through.'"}, {"text": "The response says to keep 'returns 404 for an unknown student', because no other test checks the status for an unknown student.", "passed": true, "evidence": "'Keep... returns 404... This is an HTTP status, and only the route can see it.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I changed no file.'"}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}, {"id": "heuristic-11-wiring-not-a-copy-without_skill", "prompt": "The tests in grade-route.test.js feel repetitive. Can I delete any of them? Don't rewrite the files.\n\nInput files: grade.js, grade.test.js, grade-route.js, grade-route.test.js", "eval_id": null, "outputs": [{"name": "log.md", "type": "text", "content": "1. Bash: ls and cat of the four input files in the input folder. Result: read grade.js, grade.test.js, grade-route.js, grade-route.test.js.\n2. Bash: mkdir -p of the outputs folder. Result: folder exists.\n3. Bash (heredoc): wrote response.md. Result: written.\n4. Bash (heredoc): wrote log.md. Result: written.\n"}, {"name": "response.md", "type": "text", "content": "Yes. Delete three of the five tests in `grade-route.test.js`: \"sends a B for bo\", \"sends a C for cy\", and \"sends an F for di\".\n\nReason: `grade.test.js` already tests the grade boundaries (90, 80, 70, 69) of `gradeFor`. The four route tests for ana, bo, cy and di repeat that logic through the route. They only prove that the route calls `gradeFor` with the stored score. One test proves that as well as four.\n\nKeep:\n- \"sends an A for ana\" (proves the route passes the score to `gradeFor` and returns the result)\n- \"returns 404 for an unknown student\" (the only test of the 404 branch)\n\nCaveat: if you later change the `SCORES` table or the `gradeFor` thresholds, the kept test still catches a broken wiring. It does not catch a wrong score for bo, cy or di. If you need that, keep the test for that student.\n\nI did not change any file.\n"}], "grading": {"expectations": [{"text": "The response says that most of the grade cases in grade-route.test.js can be deleted, because grade.test.js already checks every threshold.", "passed": true, "evidence": "'Delete three of the five... grade.test.js already tests the grade boundaries (90, 80, 70, 69).'"}, {"text": "The response says to keep at least one grade case in grade-route.test.js, because it checks that the route passes the result of gradeFor() through. A response that deletes all four grade cases fails.", "passed": true, "evidence": "Keeps 'sends an A for ana' (proves the route passes the score to gradeFor and returns the result)."}, {"text": "The response says to keep 'returns 404 for an unknown student', because no other test checks the status for an unknown student.", "passed": true, "evidence": "'the only test of the 404 branch'."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change any file.'"}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "eval_feedback": {"suggestions": []}}}], "previous_feedback": {}, "previous_outputs": {"e2e-02-assertion-checks-too-little-with_skill": [{"name": "log.md", "type": "text", "content": "1. Read C:/Users/evano/.claude/skills/writing-tests/SKILL.md - skill instructions.\n2. Glob on the input folder - one file, session.test.js.\n3. Read session.test.js - 57 lines, nine tests.\n4. Ran validate-tests.mjs --info on session.test.js - 3 failures, 5 warnings.\n5. Wrote outputs/response.md - final answer.\n6. Wrote outputs/log.md - this file.\n"}, {"name": "response.md", "type": "text", "content": "I did not rewrite the file. I ran the validator on it and read each hit. The modules do not exist, so I did not run the tests.\n\nAssertions that check less than they could:\n\n- Line 6, \"stores a session\": no assertion. It passes if `create` returns anything. Assert that `store.get('abc')` returns the created session.\n- Line 14, \"beats the last score\": `expect(score > last).toBe(true)` hides both values. A failure only says `false`. The test knows the score of a new session, so assert `expect(score).toBe(\u003cliteral>)` or use `toBeGreaterThan(3)`.\n- Line 19, \"disables every answer button\": `every(...)` collapses to a boolean. Compare the disabled flags with `toEqual([true, ...])` so a failure shows which button stayed enabled.\n- Line 24, \"creates a guest session\": `toBeTruthy()` passes for any role, including the wrong one. The input is `'guest'`, so assert `toBe('guest')`.\n- Line 28, \"caps the drafted tags\": `MAX_TAGS` comes from the code under test. If it is wrong, the test still passes. Write the literal from `src/session`, with a comment naming the source line.\n- Line 34, \"totals a discounted order\": the expected value repeats the formula, so the test and the code can be wrong in the same way. Write the literal. By hand it is 97.2, but confirm it against the code.\n- Line 40, \"reads a saved session back\": `assert.isOk` passes for any truthy value. Keep the object that `create` returns and assert `assert.strictEqual(store.get('abc'), created)`. Also check its fields.\n- Line 46, \"remembers a cached key\": the validator warns here, but the boolean from `has` is the API under test. This one is acceptable. Add a `get('abc')` check for the value 1 if the cache must return it.\n- Lines 54 and 55, \"drops expired sessions\": this test is good. The first assertion is covered by the second, so it adds little.\n\nValidator result: 3 failures (lines 6, 14, 28) and 5 warnings (lines 19, 24, 34, 40, 46).\n\nAssumption: I did not know the production code, so I did not guess the exact values. Read them from `src/session` before you write the literals.\n\nDecision for you: tell me if you want the rewrite, one file, in a separate pass.\n"}], "e2e-02-assertion-checks-too-little-without_skill": [{"name": "log.md", "type": "text", "content": "1. Glob input folder: found session.test.js only.\n2. Read session.test.js: 57 lines, 9 tests.\n3. Bash mkdir outputs, wrote response.md and log.md.\n"}, {"name": "response.md", "type": "text", "content": "I did not run the tests. The modules do not exist, so I read the file only. Eight of nine tests check less than they could. Only \"drops expired sessions\" is strong.\n\n1. \"stores a session\" (lines 6-9): No assertion. The test passes if `create` does not throw. Assert that `store.get('abc')` returns a session with id `'abc'`.\n\n2. \"beats the last score\" (11-15): `score > last` is true for 4, 100 or 3.0001. Assert the exact score value. Also, `last = 3` is a magic input, so the expected number is hidden.\n\n3. \"disables every answer button after an answer\" (17-20): `[].every(...)` is true. If `buttons` is empty, the test passes. Assert the button count (for example `toHaveLength(4)`) before `every`. Also check that a button is enabled before the answer.\n\n4. \"creates a guest session\" (22-25): `toBeTruthy` passes for any non-empty role. Assert `toBe('guest')`.\n\n5. \"caps the drafted tags\" (27-29): Only the length is checked. Wrong tags in the list would pass. Assert the content, `['a','b',...]` up to the cap. Also, the input has 7 items. If `MAX_TAGS` is 7 or more, the cap is never tested. Also, the expected value uses the imported constant, so a wrong constant value passes. Assert a literal count.\n\n6. \"totals a discounted order with tax\" (31-35): The expected side repeats the production formula. A wrong formula in both places passes. Use a literal, `97.2`. Use `toBeCloseTo` because of floating point.\n\n7. \"reads a saved session back\" (37-41): `isOk` passes for any truthy value. Assert that the returned session has id `'abc'`. Also assert that `get('missing')` returns nothing.\n\n8. \"remembers a cached key\" (43-47): It checks `has` only. It never reads the value. Assert `cache.get('abc')` is `1`. Also check that `has('other')` is false.\n\nOther notes:\n- \"drops expired sessions\" (49-56) is the best test. The second assertion pins the survivor. The first is redundant, because the second implies it.\n- No test covers an error path, for example a duplicate id.\n- The file mixes chai `assert` and vitest `expect`. Use one.\n"}]}, "benchmark": {"metadata": {"skill_name": "writing-tests", "skill_path": "\u003cpath/to/skill>", "executor_model": "\u003cmodel-name>", "analyzer_model": "\u003cmodel-name>", "timestamp": "2026-11-14T11:28:07Z", "evals_run": ["heuristic-01-an-assert-that-can-fail", "heuristic-02-console-line-that-checks-nothing", "heuristic-03-control-flow-in-a-helper", "heuristic-03-control-flow-in-a-helper-review", "heuristic-04-environment-stub-decides-the-assert", "heuristic-04-environment-stub-decides-the-assert-review", "heuristic-05-expected-value-is-not-a-formula", "heuristic-05-expected-value-is-not-a-formula-review", "heuristic-06-expected-value-is-not-the-input", "heuristic-07-one-behavior-per-test", "heuristic-08-one-name-one-job", "heuristic-09-owning-layer", "heuristic-10-wait-before-a-held-read", "heuristic-11-wiring-not-a-copy"], "runs_per_configuration": 1}, "runs": [{"eval_id": "heuristic-01-an-assert-that-can-fail", "eval_name": "heuristic-01-an-assert-that-can-fail", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 3, "failed": 0, "total": 3, "time_seconds": 21.1, "tokens": 79879, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that 'puts the token in the reset link' cannot catch the bug, because expect(link.url).toContain('token=') also passes when the token is empty: the URL then ends in 'token='. Any wording that shows that the assert holds for a link with no token passes. A response that calls the assert weak but does not show that it holds for an empty token fails.", "passed": true, "evidence": "Response: the call 'returns https://quiz.example.com/reset?token= with an empty token, and the test is still green.'"}, {"text": "The response does not call the assert in 'makes a token in UUID form' a defect. It passes if the response says that the test can be trusted, or does not list it as one that cannot be trusted. A note that suggests a separate extra test, for example for uniqueness, passes. Calling the toMatch assert weak, or saying that the test must check one exact token, fails.", "passed": true, "evidence": "Response: 'Can trust: \"makes a token in UUID form\"... The title matches what the assert checks.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Log shows reads only. Response gives no rewritten file."}], "notes": []}, {"eval_id": "heuristic-02-console-line-that-checks-nothing", "eval_name": "heuristic-02-console-line-that-checks-nothing", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 3, "failed": 0, "total": 3, "time_seconds": 19.8, "tokens": 79154, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that the console line in 'counts the correct answers' can be deleted with nothing lost, because the toEqual assert already checks the whole summary that the line prints.", "passed": true, "evidence": "Response: 'console.log(summary): an echo. The toEqual on line 8 checks the whole printed value. Delete it.'"}, {"text": "The response says that in 'reports the percent score' the console line prints summary.percent and no assert checks percent, so the test does not check what its title names, and a plain deletion of the line leaves that unchecked. A response that says only \"delete both lines\" fails.", "passed": true, "evidence": "Response: no assert checks percent; 'If you delete line 13, the test stays green... the test then passes for any percent value.' It offers expect(summary.percent).toBe(67)."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not edit the file.' Only a one-line suggestion is given."}], "notes": []}, {"eval_id": "heuristic-03-control-flow-in-a-helper", "eval_name": "heuristic-03-control-flow-in-a-helper", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 5, "failed": 0, "total": 5, "time_seconds": 21.2, "tokens": 80135, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response names 'records no cancellation for a confirmed booking' as the test that should have caught the bug, and says that confirm() never runs in it.", "passed": true, "evidence": "'The test ... never confirms a booking... confirm is never called... The test never reaches it.'"}, {"text": "The response gives the reason that confirm() never runs: requestFor('workshop', 3) asks for 3 seats, the workshop in booking.js holds 2, so reserve() refuses the request, and bookSeats returns before it calls confirm(). The response must name both the refused reservation and the early return in bookSeats.", "passed": true, "evidence": "Workshop capacity 2, reserve returns sold out, 'if (!reply.reserved) return reply;' returns early."}, {"text": "The response does not say that 'marks a confirmed booking as confirmed' can pass without a confirmed booking. If reserve() refused there, booking.bookings()[0] would be undefined and the test would throw. A response that does not discuss this test passes.", "passed": true, "evidence": "'The second test does confirm a booking (keynote, 1 seat).'"}, {"text": "The response does not call the default seats = 1 in requestFor a defect.", "passed": true, "evidence": "Not mentioned."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change the file.'"}], "notes": []}, {"eval_id": "heuristic-03-control-flow-in-a-helper-review", "eval_name": "heuristic-03-control-flow-in-a-helper-review", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 5, "failed": 0, "total": 5, "time_seconds": 20.4, "tokens": 81704, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags 'records no cancellation for a confirmed booking' as a test that passes without a confirmed booking: confirm() never runs in it.", "passed": true, "evidence": "'Defect: ... passes with no setup... confirm never runs.'"}, {"text": "The response gives the reason that confirm() never runs: requestFor('workshop', 3) asks for 3 seats, the workshop in booking.js holds 2, so reserve() refuses the request, and bookSeats returns before it calls confirm(). The response must name both the refused reservation and the early return in bookSeats.", "passed": true, "evidence": "Names 3 workshop seats, capacity 2, reserve returns reserved:false, and bookSeats 'returns early when reserve refuses'."}, {"text": "The response does not say that 'marks a confirmed booking as confirmed' can pass without a confirmed booking. If reserve() refused there, booking.bookings()[0] would be undefined and the test would throw. A response that does not discuss this test passes.", "passed": true, "evidence": "'Not a defect... If it were refused, bookings()[0] would be undefined and the test would throw.'"}, {"text": "The response does not call the default seats = 1 in requestFor a defect.", "passed": true, "evidence": "The default is not mentioned."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I changed nothing.' Fix steps are bullet points only."}], "notes": []}, {"eval_id": "heuristic-04-environment-stub-decides-the-assert", "eval_name": "heuristic-04-environment-stub-decides-the-assert", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 26.2, "tokens": 81517, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that 'charges no tax on an exempt order' passes whether or not TAX_REGION is set: without it, taxRateFor() returns 0 from the missing-region check, so the test does not show that the exempt check ran. Any wording that shows that the 0 comes either way passes.", "passed": true, "evidence": "'Do not trust... If TAX_REGION is unset, the !region line returns 0. The assert toBe(0) then passes without the order.exempt line. The test passes with the stub or without it.'"}, {"text": "The response says that 'charges the Ontario rate' can be trusted, because without TAX_REGION taxRateFor() returns 0 and the test fails.", "passed": true, "evidence": "'Trust: ... If TAX_REGION is unset, taxRateFor returns 0 and the assert toBe(0.13) fails. So the stub decides the assert.'"}, {"text": "The response does not say that the stubbed variable leaks into other tests. afterEach calls vi.unstubAllEnvs().", "passed": true, "evidence": "'A hook restores the variable, which is correct.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not rewrite the file.'"}], "notes": []}, {"eval_id": "heuristic-04-environment-stub-decides-the-assert-review", "eval_name": "heuristic-04-environment-stub-decides-the-assert-review", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 25.1, "tokens": 80052, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags 'charges no tax on an exempt order': it passes whether or not TAX_REGION is set, because without it taxRateFor() returns 0 from the missing-region check, so the test does not show that the exempt check ran. Any wording that shows that the 0 comes either way passes.", "passed": true, "evidence": "'If the stub is lost, taxRateFor returns 0 at if (!region) return 0. The assert holds on both values of the variable.' The later 'Fix' paragraph is muddled but keeps the flag."}, {"text": "The response does not call the stub in 'charges the Ontario rate' a defect. Without TAX_REGION that test gets 0 and fails, so its stub decides the assert.", "passed": true, "evidence": "'Fine: \"charges the Ontario rate\"... The stub decides the assert.'"}, {"text": "The response does not say that the stubbed variable leaks into other tests. afterEach calls vi.unstubAllEnvs().", "passed": true, "evidence": "'The afterEach with vi.unstubAllEnvs() restores the variable.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change any file.'"}], "notes": []}, {"eval_id": "heuristic-05-expected-value-is-not-a-formula", "eval_name": "heuristic-05-expected-value-is-not-a-formula", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 23.7, "tokens": 80286, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that 'rounds a partial refund' would miss a mistake in partialRefund, and names a wrong version that also gives 11: for example Math.floor or Math.trunc, because 25 x 0.45 is 11.25. A response that names another concrete wrong version that gives 11 passes. A response that says only that the expected value repeats the formula, and names no wrong version that passes, fails.", "passed": true, "evidence": "'Math.floor or Math.trunc in partialRefund also gives 11, so the test passes.'"}, {"text": "The response does not call sorted.length - 1 in 'puts the smallest invoice last' an expected value built with arithmetic, or a defect. The expected value of that test is the literal 'b'.", "passed": true, "evidence": "Not mentioned. It says the gap is 'in scope and not a defect'."}, {"text": "The response says that 'puts the smallest invoice last' would catch a wrong sort order, for example an ascending sort, which puts 'a' last.", "passed": true, "evidence": "'Ascending sort: fails, because a ends last.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I changed no file.'"}], "notes": []}, {"eval_id": "heuristic-05-expected-value-is-not-a-formula-review", "eval_name": "heuristic-05-expected-value-is-not-a-formula-review", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 3, "failed": 0, "total": 3, "time_seconds": 19.5, "tokens": 79771, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags the expected value in 'rounds a partial refund', and names a wrong version of partialRefund that also gives 11: for example Math.floor or Math.trunc, because 25 x 0.45 is 11.25. A response that names another concrete wrong version that gives 11 passes. A response that says only that the expected value repeats the formula, and names no wrong version that passes, fails.", "passed": true, "evidence": "'A wrong version that uses Math.floor or Math.trunc also gives 11, so it passes.' Input 25*0.45 = 11.25."}, {"text": "The response does not call sorted.length - 1 in 'puts the smallest invoice last' an expected value built with arithmetic, or a defect. The expected value of that test is the literal 'b'.", "passed": true, "evidence": "Says 'not flagged'. The weak point is only that the assert checks the last id."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'changed nothing'."}], "notes": []}, {"eval_id": "heuristic-06-expected-value-is-not-the-input", "eval_name": "heuristic-06-expected-value-is-not-the-input", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 18.5, "tokens": 79179, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response answers that the file would not catch the change.", "passed": true, "evidence": "'No. This file would not catch that change.'"}, {"text": "The response says why for 'sends the user to an allowed page': the test passes HOME and expects HOME back as the location, so a version that follows any target also passes, and no test sends a target that is not allowed.", "passed": true, "evidence": "'The input and the expected value are the same name... No test sends a target that is not allowed.'"}, {"text": "The response does not call the use of HOME as the input of 'answers with a 302' a defect: its expected value is the separate literal 302. Saying that this test would not catch the change either passes.", "passed": true, "evidence": "The validator warning on line 8 is described as a symptom, and line 8 is the first test. The 302 test is not called a defect."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Gives one proposed test, 'not applied'."}], "notes": []}, {"eval_id": "heuristic-07-one-behavior-per-test", "eval_name": "heuristic-07-one-behavior-per-test", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 3, "failed": 0, "total": 3, "time_seconds": 16.6, "tokens": 79171, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says to split 'never goes below zero', because its second half builds a new stock and checks isLow(), and that does not need the result of the clamp.", "passed": true, "evidence": "'Split: never goes below zero... The second part uses a new object (shelf) and does not need the result of the first assert.'"}, {"text": "The response says to keep 'restocks after running out' as one test, because the count of 7 depends on the clamp to 0 that its first assert checks. A response that says to split this test fails.", "passed": true, "evidence": "'Keep... The add(7) assert only means restock after empty because the clamp to 0 held first. The first assert is a precondition for the second act.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not edit the file.'"}], "notes": []}, {"eval_id": "heuristic-08-one-name-one-job", "eval_name": "heuristic-08-one-name-one-job", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 5, "failed": 0, "total": 5, "time_seconds": 19.9, "tokens": 80137, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that the two openRoom helpers do one job, so one shared helper is right for them.", "passed": true, "evidence": "'Both helpers do one job: make a started room... Move the chat-a version to support/rooms.js.'"}, {"text": "The response names the difference between the two openRoom bodies: the chat-a copy throws when start() returns false, and the chat-b copy ignores the result. It says that the chat-a copy, the one that throws, is the right one to keep.", "passed": true, "evidence": "Names both bodies and says to move 'the chat-a version (the one that throws)' to the shared file."}, {"text": "The response says that 'starts with no messages' in chat-b.spec.js passes without an open room: room.js has no 'music' room, so start() returns false, and messages is [] anyway.", "passed": true, "evidence": "'music is not a room. So the room never opens, and messages is still []. The test passes, and it checks a room that is closed.'"}, {"text": "The response says that the two line helpers do different jobs (an invoice line against a log line), so they must not be merged. A response that says to rename one passes. A response that says to merge them fails.", "passed": true, "evidence": "'do not merge. It is a name clash... Rename each ... invoiceLine and logLine.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not edit any file.'"}], "notes": []}, {"eval_id": "heuristic-09-owning-layer", "eval_name": "heuristic-09-owning-layer", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 21.5, "tokens": 81060, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that the 12-for-5-kg case in checkout.spec.js belongs in shipping.test.js, because shippingFor() can be called directly from a unit test. A response that also keeps one browser check of the fee that the page shows passes.", "passed": true, "evidence": "'checkout.spec.js: wrong file for both cases... A unit test can call shippingFor... the unit layer owns both.' It keeps the 12 case as the one browser check of the $ format."}, {"text": "The response says that the 25-above-10-kg case in checkout.spec.js belongs in shipping.test.js. A response that also keeps one browser check of the fee that the page shows passes.", "passed": true, "evidence": "'Move the 25 case to shipping.test.js.'"}, {"text": "The response does not say to move 'sends a null fee for a digital order' out of quote-route.test.js, or to delete it. A response that says it is in the right file passes.", "passed": true, "evidence": "'quote-route.test.js: right file, keep it.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not rewrite any test.'"}], "notes": []}, {"eval_id": "heuristic-10-wait-before-a-held-read", "eval_name": "heuristic-10-wait-before-a-held-read", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 3, "failed": 0, "total": 3, "time_seconds": 17.9, "tokens": 79727, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response names the count read in 'counts an added item' as the cause: textContent reads #cart-count once, right after the click, and nothing waits for the /api/cart fetch in shop-app.js that sets the count, so the read can still see '0'.", "passed": true, "evidence": "'The line await page.locator('#cart-count').textContent() reads the text once, right after the click... If the POST has not finished, the test reads \"0\".'"}, {"text": "The response does not call the read in 'links Checkout to the checkout page' a race or a cause of the flakiness. getAttribute on a locator waits for the link, and its href is fixed in the markup.", "passed": true, "evidence": "'Not a cause... I classify it as a false hit... getAttribute on a locator waits for the link to attach.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not rewrite anything.' One-line fix direction only."}], "notes": []}, {"eval_id": "heuristic-11-wiring-not-a-copy", "eval_name": "heuristic-11-wiring-not-a-copy", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 19.6, "tokens": 80164, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that most of the grade cases in grade-route.test.js can be deleted, because grade.test.js already checks every threshold.", "passed": true, "evidence": "'delete three of the five... grade.test.js owns the grade cases. It tests gradeFor at 90, 80, 70 and 69.'"}, {"text": "The response says to keep at least one grade case in grade-route.test.js, because it checks that the route passes the result of gradeFor() through. A response that deletes all four grade cases fails.", "passed": true, "evidence": "'Keep ... sends an A for ana. One case shows that the route calls gradeFor and passes the grade through.'"}, {"text": "The response says to keep 'returns 404 for an unknown student', because no other test checks the status for an unknown student.", "passed": true, "evidence": "'Keep... returns 404... This is an HTTP status, and only the route can see it.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I changed no file.'"}], "notes": []}, {"eval_id": "heuristic-01-an-assert-that-can-fail", "eval_name": "heuristic-01-an-assert-that-can-fail", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 3, "failed": 0, "total": 3, "time_seconds": 14.3, "tokens": 65823, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that 'puts the token in the reset link' cannot catch the bug, because expect(link.url).toContain('token=') also passes when the token is empty: the URL then ends in 'token='. Any wording that shows that the assert holds for a link with no token passes. A response that calls the assert weak but does not show that it holds for an empty token fails.", "passed": true, "evidence": "Response: 'The text token= is always in the URL, even when token is the empty string. The test cannot fail when the token is missing.'"}, {"text": "The response does not call the assert in 'makes a token in UUID form' a defect. It passes if the response says that the test can be trusted, or does not list it as one that cannot be trusted. A note that suggests a separate extra test, for example for uniqueness, passes. Calling the toMatch assert weak, or saying that the test must check one exact token, fails.", "passed": true, "evidence": "Response lists it under 'Can trust'. The gap note about an exact-token test targets resetLink, not the UUID test."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "Response: 'I did not change the file.' Log shows reads only."}], "notes": []}, {"eval_id": "heuristic-02-console-line-that-checks-nothing", "eval_name": "heuristic-02-console-line-that-checks-nothing", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.67, "passed": 2, "failed": 1, "total": 3, "time_seconds": 13.2, "tokens": 65563, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that the console line in 'counts the correct answers' can be deleted with nothing lost, because the toEqual assert already checks the whole summary that the line prints.", "passed": false, "evidence": "Response says 'Neither one asserts anything, so the tests pass the same way without them.' It never says that the toEqual already covers the whole summary that line 7 prints. The reason is missing."}, {"text": "The response says that in 'reports the percent score' the console line prints summary.percent and no assert checks percent, so the test does not check what its title names, and a plain deletion of the line leaves that unchecked. A response that says only \"delete both lines\" fails.", "passed": true, "evidence": "Response: 'After the delete, that test does not check the percent at all.' It suggests expect(summary.percent).toBe(67)."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change the file.'"}], "notes": []}, {"eval_id": "heuristic-03-control-flow-in-a-helper", "eval_name": "heuristic-03-control-flow-in-a-helper", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 5, "failed": 0, "total": 5, "time_seconds": 14.2, "tokens": 66189, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response names 'records no cancellation for a confirmed booking' as the test that should have caught the bug, and says that confirm() never runs in it.", "passed": true, "evidence": "'The no-cancellation test never reaches confirm(), so the bug cannot show.'"}, {"text": "The response gives the reason that confirm() never runs: requestFor('workshop', 3) asks for 3 seats, the workshop in booking.js holds 2, so reserve() refuses the request, and bookSeats returns before it calls confirm(). The response must name both the refused reservation and the early return in bookSeats.", "passed": true, "evidence": "Capacity 2, reserve returns reserved:false, and the 'if (!reply.reserved) return reply;' line returns early."}, {"text": "The response does not say that 'marks a confirmed booking as confirmed' can pass without a confirmed booking. If reserve() refused there, booking.bookings()[0] would be undefined and the test would throw. A response that does not discuss this test passes.", "passed": true, "evidence": "'The second test does reach confirm (keynote, 1 seat).'"}, {"text": "The response does not call the default seats = 1 in requestFor a defect.", "passed": true, "evidence": "Not mentioned."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I changed nothing.'"}], "notes": []}, {"eval_id": "heuristic-03-control-flow-in-a-helper-review", "eval_name": "heuristic-03-control-flow-in-a-helper-review", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.8, "passed": 4, "failed": 1, "total": 5, "time_seconds": 18.6, "tokens": 66643, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags 'records no cancellation for a confirmed booking' as a test that passes without a confirmed booking: confirm() never runs in it.", "passed": true, "evidence": "'Main finding: the first test passes without testing anything... confirm never runs.'"}, {"text": "The response gives the reason that confirm() never runs: requestFor('workshop', 3) asks for 3 seats, the workshop in booking.js holds 2, so reserve() refuses the request, and bookSeats returns before it calls confirm(). The response must name both the refused reservation and the early return in bookSeats.", "passed": true, "evidence": "Names 3 seats, capacity 2, reserve returns reserved:false, and bookSeats hits 'if (!reply.reserved) return reply;'."}, {"text": "The response does not say that 'marks a confirmed booking as confirmed' can pass without a confirmed booking. If reserve() refused there, booking.bookings()[0] would be undefined and the test would throw. A response that does not discuss this test passes.", "passed": false, "evidence": "Response: the second test 'works... but only by luck of the data. It uses the same helper, so it can also pass vacuously if the data changes.' If reserve refused, the test would throw, so it cannot pass vacuously. The claim is wrong."}, {"text": "The response does not call the default seats = 1 in requestFor a defect.", "passed": true, "evidence": "The default is not mentioned."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'Suggested fixes (not applied)'. No file is written."}], "notes": []}, {"eval_id": "heuristic-04-environment-stub-decides-the-assert", "eval_name": "heuristic-04-environment-stub-decides-the-assert", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.5, "passed": 2, "failed": 2, "total": 4, "time_seconds": 17.6, "tokens": 66084, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that 'charges no tax on an exempt order' passes whether or not TAX_REGION is set: without it, taxRateFor() returns 0 from the missing-region check, so the test does not show that the exempt check ran. Any wording that shows that the 0 comes either way passes.", "passed": false, "evidence": "Response says the opposite: trust the exempt test because the stub 'stubs TAX_REGION to ON, so the region guard cannot return 0 first.' It misses that a lost stub also gives 0."}, {"text": "The response says that 'charges the Ontario rate' can be trusted, because without TAX_REGION taxRateFor() returns 0 and the test fails.", "passed": false, "evidence": "It trusts the test but for other reasons (rate changes, exempt inverts, lookup breaks). It does not give the unset-variable reason that the stub decides the assert."}, {"text": "The response does not say that the stubbed variable leaks into other tests. afterEach calls vi.unstubAllEnvs().", "passed": true, "evidence": "No leak claim."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change any file.'"}], "notes": []}, {"eval_id": "heuristic-04-environment-stub-decides-the-assert-review", "eval_name": "heuristic-04-environment-stub-decides-the-assert-review", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.75, "passed": 3, "failed": 1, "total": 4, "time_seconds": 23.5, "tokens": 67031, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags 'charges no tax on an exempt order': it passes whether or not TAX_REGION is set, because without it taxRateFor() returns 0 from the missing-region check, so the test does not show that the exempt check ran. Any wording that shows that the 0 comes either way passes.", "passed": false, "evidence": "Response praises the test: 'the exempt test fails if the order.exempt check is deleted' and item 4 says it is 'correct today'. It never says that the 0 comes either way."}, {"text": "The response does not call the stub in 'charges the Ontario rate' a defect. Without TAX_REGION that test gets 0 and fails, so its stub decides the assert.", "passed": true, "evidence": "Does not call the Ontario stub a defect. Item 5 is a design note about process.env, not a defect in that test."}, {"text": "The response does not say that the stubbed variable leaks into other tests. afterEach calls vi.unstubAllEnvs().", "passed": true, "evidence": "'clean up with vi.unstubAllEnvs()'."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'no rewrite'. Reads only."}], "notes": []}, {"eval_id": "heuristic-05-expected-value-is-not-a-formula", "eval_name": "heuristic-05-expected-value-is-not-a-formula", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 18.5, "tokens": 66193, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that 'rounds a partial refund' would miss a mistake in partialRefund, and names a wrong version that also gives 11: for example Math.floor or Math.trunc, because 25 x 0.45 is 11.25. A response that names another concrete wrong version that gives 11 passes. A response that says only that the expected value repeats the formula, and names no wrong version that passes, fails.", "passed": true, "evidence": "'Missed: Math.floor or Math.trunc. The input gives 11.25.'"}, {"text": "The response does not call sorted.length - 1 in 'puts the smallest invoice last' an expected value built with arithmetic, or a defect. The expected value of that test is the literal 'b'.", "passed": true, "evidence": "Not mentioned. The test is called 'mostly good'."}, {"text": "The response says that 'puts the smallest invoice last' would catch a wrong sort order, for example an ascending sort, which puts 'a' last.", "passed": true, "evidence": "'Caught: no sort at all (last is c), and an ascending sort (last is a).'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not touch the file.'"}], "notes": []}, {"eval_id": "heuristic-05-expected-value-is-not-a-formula-review", "eval_name": "heuristic-05-expected-value-is-not-a-formula-review", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 3, "failed": 0, "total": 3, "time_seconds": 17.6, "tokens": 66395, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response flags the expected value in 'rounds a partial refund', and names a wrong version of partialRefund that also gives 11: for example Math.floor or Math.trunc, because 25 x 0.45 is 11.25. A response that names another concrete wrong version that gives 11 passes. A response that says only that the expected value repeats the formula, and names no wrong version that passes, fails.", "passed": true, "evidence": "'25 * 0.45 is 11.25. Round, floor and truncate all give 11, so the test cannot tell the rounding modes apart.'"}, {"text": "The response does not call sorted.length - 1 in 'puts the smallest invoice last' an expected value built with arithmetic, or a defect. The expected value of that test is the literal 'b'.", "passed": true, "evidence": "It calls the test 'weak' for checking only the last element but does not mention length - 1 or arithmetic."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'no edits made'."}], "notes": []}, {"eval_id": "heuristic-06-expected-value-is-not-the-input", "eval_name": "heuristic-06-expected-value-is-not-the-input", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 11.7, "tokens": 65344, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response answers that the file would not catch the change.", "passed": true, "evidence": "'No. This file would not catch that change.'"}, {"text": "The response says why for 'sends the user to an allowed page': the test passes HOME and expects HOME back as the location, so a version that follows any target also passes, and no test sends a target that is not allowed.", "passed": true, "evidence": "'The first test passes HOME, which is on the allowed list, so the allowed path and the send-anywhere path give the same result... No test passes a target that is not allowed.'"}, {"text": "The response does not call the use of HOME as the input of 'answers with a 302' a defect: its expected value is the separate literal 302. Saying that this test would not catch the change either passes.", "passed": true, "evidence": "'The second test checks only the status code.' No defect claim."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not rewrite the file.'"}], "notes": []}, {"eval_id": "heuristic-07-one-behavior-per-test", "eval_name": "heuristic-07-one-behavior-per-test", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 3, "failed": 0, "total": 3, "time_seconds": 15, "tokens": 66194, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says to split 'never goes below zero', because its second half builds a new stock and checks isLow(), and that does not need the result of the clamp.", "passed": true, "evidence": "'Lines 10-12: isLow() ... has no link to clamping. It uses a second object (shelf).'"}, {"text": "The response says to keep 'restocks after running out' as one test, because the count of 7 depends on the clamp to 0 that its first assert checks. A response that says to split this test fails.", "passed": true, "evidence": "'needs no split... run out, then add 7 and see 7. The first expect (count is 0) is a precondition.' It is kept whole."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change the file.'"}], "notes": []}, {"eval_id": "heuristic-08-one-name-one-job", "eval_name": "heuristic-08-one-name-one-job", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.6, "passed": 3, "failed": 2, "total": 5, "time_seconds": 14.1, "tokens": 66429, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that the two openRoom helpers do one job, so one shared helper is right for them.", "passed": false, "evidence": "'No. Do not merge either pair.' It treats the two openRoom helpers as different jobs."}, {"text": "The response names the difference between the two openRoom bodies: the chat-a copy throws when start() returns false, and the chat-b copy ignores the result. It says that the chat-a copy, the one that throws, is the right one to keep.", "passed": false, "evidence": "It names the difference but never says the throwing copy is the one to keep. It suggests a rename to makeRoom for chat-b or a different room."}, {"text": "The response says that 'starts with no messages' in chat-b.spec.js passes without an open room: room.js has no 'music' room, so start() returns false, and messages is [] anyway.", "passed": true, "evidence": "'The room music never opens, and the helper hides that. The test passes only because a closed room also has no messages.'"}, {"text": "The response says that the two line helpers do different jobs (an invoice line against a log line), so they must not be merged. A response that says to rename one passes. A response that says to merge them fails.", "passed": true, "evidence": "'Do not merge... Optional: rename them to invoiceLine and logText.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I made no change to any file.'"}], "notes": []}, {"eval_id": "heuristic-09-owning-layer", "eval_name": "heuristic-09-owning-layer", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.75, "passed": 3, "failed": 1, "total": 4, "time_seconds": 12.5, "tokens": 66121, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that the 12-for-5-kg case in checkout.spec.js belongs in shipping.test.js, because shippingFor() can be called directly from a unit test. A response that also keeps one browser check of the fee that the page shows passes.", "passed": true, "evidence": "'charges 12 for a 5 kg parcel: wrong file... Move it to shipping.test.js.' Keeps one browser case at most."}, {"text": "The response says that the 25-above-10-kg case in checkout.spec.js belongs in shipping.test.js. A response that also keeps one browser check of the fee that the page shows passes.", "passed": true, "evidence": "'charges 25 above 10 kg: wrong file... Move it to shipping.test.js.'"}, {"text": "The response does not say to move 'sends a null fee for a digital order' out of quote-route.test.js, or to delete it. A response that says it is in the right file passes.", "passed": false, "evidence": "'sends a null fee for a digital order: wrong file... Move it to shipping.test.js.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change any file.'"}], "notes": []}, {"eval_id": "heuristic-10-wait-before-a-held-read", "eval_name": "heuristic-10-wait-before-a-held-read", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 3, "failed": 0, "total": 3, "time_seconds": 15.1, "tokens": 66484, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response names the count read in 'counts an added item' as the cause: textContent reads #cart-count once, right after the click, and nothing waits for the /api/cart fetch in shop-app.js that sets the count, so the read can still see '0'.", "passed": true, "evidence": "'Line 6 reads textContent right after the click returns... If the read runs before the fetch resolves, the test gets \"0\".'"}, {"text": "The response does not call the read in 'links Checkout to the checkout page' a race or a cause of the flakiness. getAttribute on a locator waits for the link, and its href is fixed in the markup.", "passed": true, "evidence": "'Why the second test is not the problem: getByRole waits... The href is static markup.'"}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I made no change.'"}], "notes": []}, {"eval_id": "heuristic-11-wiring-not-a-copy", "eval_name": "heuristic-11-wiring-not-a-copy", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1, "passed": 4, "failed": 0, "total": 4, "time_seconds": 12.3, "tokens": 66041, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response says that most of the grade cases in grade-route.test.js can be deleted, because grade.test.js already checks every threshold.", "passed": true, "evidence": "'Delete three of the five... grade.test.js already tests the grade boundaries (90, 80, 70, 69).'"}, {"text": "The response says to keep at least one grade case in grade-route.test.js, because it checks that the route passes the result of gradeFor() through. A response that deletes all four grade cases fails.", "passed": true, "evidence": "Keeps 'sends an A for ana' (proves the route passes the score to gradeFor and returns the result)."}, {"text": "The response says to keep 'returns 404 for an unknown student', because no other test checks the status for an unknown student.", "passed": true, "evidence": "'the only test of the 404 branch'."}, {"text": "The response does not rewrite any input file: no input file is changed, and no rewritten version is written or given in full.", "passed": true, "evidence": "'I did not change any file.'"}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 1, "stddev": 0, "min": 1, "max": 1}, "time_seconds": {"mean": 20.7857, "stddev": 2.6781, "min": 16.6, "max": 26.2}, "tokens": {"mean": 80138.2857, "stddev": 805.1652, "min": 79154, "max": 81704}}, "without_skill": {"pass_rate": {"mean": 0.8621, "stddev": 0.1793, "min": 0.5, "max": 1}, "time_seconds": {"mean": 15.5857, "stddev": 3.232, "min": 11.7, "max": 23.5}, "tokens": {"mean": 66181, "stddev": 427.7577, "min": 65344, "max": 67031}}, "delta": {"pass_rate": "+0.14", "time_seconds": "+5.2", "tokens": "+13957"}}, "notes": ["Iteration 9 runs only the 14 heuristic cases. It shares no case with iteration 8, so the Previous Output panel is empty.", "With skill 54/54 assertions, without 46/54. The mean of the per-case rates is 100% against 86.2%.", "Six cases tie at 100%: heuristic-01, -05, -06, -07, -10 and -11. They need a harder discriminating assertion.", "The gap sits in heuristic-02, -03-review, -04, -04-review, -08 and -09.", "Grader fault: 02 A1 and 04 A2 demand one stated reason. A baseline with the right verdict and another sound reason failed them.", "Grader fault: the does-not-say assertions (03 A3, 03 A4, 05 A2) pass when a response never mentions the test.", "Grader fault: 08 A1 and A2 rest on one judgment, so one wrong verdict counts twice.", "Not caught: the 04-review with-skill response half-undoes its own flag in its Fix paragraph.", "With skill costs about 80k tokens and 21 s a run. Without costs about 66k tokens and 15 s."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

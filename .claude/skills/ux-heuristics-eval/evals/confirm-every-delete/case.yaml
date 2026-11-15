@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: confirm-every-delete
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A recommendation per action. Deleting a note goes to Trash and can be
+  restored, so it needs an undo, not a dialog. Removing a tag is trivial to
+  reverse and needs no dialog. Deleting a workspace cannot be undone, so it
+  keeps a confirmation. The reason: confirmations on frequent actions get
+  clicked through by habit.

@@ -18,6 +18,11 @@ const claim = (grade: string) => ({
   sources: [{ n: 1, title: 'A Study', url: 'https://example.com/study', authors: 'A. Author', year: 2026 }],
 });
 
+const finding = (heading: string, text: string) => ({
+  heading, text, claimId: 'agentic_coding-26', check: { statement: `${heading}?`, verdict: 'True' }, badge: `${heading} badge`,
+});
+
+// Seven steps: two findings in place of the why and evidence pages of the old format. QUIZ-744.
 const LESSON = {
   id: 'tool-selection',
   area: 'agentic_coding',
@@ -26,8 +31,6 @@ const LESSON = {
   headings: {
     idea: 'The Problem',
     show: 'What the Agent Sees',
-    why: 'Why It Happens',
-    evidence: 'What the Studies Measured',
     apply: 'What We Can Do',
     close: 'The Short Version',
   },
@@ -37,14 +40,14 @@ const LESSON = {
     alt: 'With 80 tools visible, 7 tools search code.',
     graphic: { kind: 'table', columns: ['a'], rows: [['b']] },
   },
-  why: ['Many tools do almost the same job.'],
-  evidence: [],
+  findings: [finding('Why It Happens', 'Many tools do almost the same job.'), finding('What the Studies Measured', 'Two studies measured it.')],
   applyIntro: 'Two steps follow.',
   apply: [
     { text: 'Merge tools that do the same job.', claimId: 'agentic_coding-26' },
     { text: 'Rewrite each description.' },
   ],
   close: 'An agent picks from what it sees.',
+  order: ['idea', 'show', 'findings', 'apply', 'close', 'sources'],
   claims: [claim('strong')],
   questionCount: 1,
   branchId: 'agentic-coding',
@@ -56,6 +59,9 @@ const GAME = {
   heading: 'Paraphrase Roulette', question: 'Q', unit: '%', finding: 'F', claimId: 'agentic_coding-26', illustrative: true,
   rounds: [{ task: 't', options: [{ text: 'A', value: 1 }, { text: 'B', value: 2 }] }],
 };
+
+// Eight steps: the game after the idea.
+const GAME_LESSON = { ...LESSON, game: GAME, order: ['idea', 'game', 'show', 'findings', 'apply', 'close', 'sources'] };
 
 const mountLesson = (step = 1) => mountAndFlush(LessonPage, { hostAddress: HOST, lessonId: 'tool-selection', step });
 
@@ -103,15 +109,6 @@ describe('LessonPage', () => {
     expect(wrapper.find('.lesson-not-covered a').attributes('href')).toBe('?lesson=agent-memory');
   });
 
-  it('shows the why paragraphs as a truth check when the lesson has one', async () => {
-    mockFetchJson({ ...LESSON, truthCheck: [{ statement: 'Many tools help.', verdict: 'False' }] });
-
-    const wrapper = await mountLesson(3);
-
-    expect(wrapper.find('.lesson-why .truth-statement').text()).toBe('“Many tools help.”');
-    expect(wrapper.findAll('.lesson-why > p')).toHaveLength(0);
-  });
-
   // QUIZ-706.
   it('names the step navigation and says that a source opens a new tab', async () => {
     mockFetchJson(LESSON);
@@ -139,8 +136,9 @@ describe('LessonPage', () => {
     expect(wrapper.find('a.lesson-back').attributes('href')).toBe('?track=ai-assisted-developer');
   });
 
-  it('shows the stored myth heading on the step after the evidence', async () => {
-    mockFetchJson({ ...LESSON, myth: { claimId: 'agentic_coding-31', heading: 'The Myth of the Everything Agent', text: 'A myth.' } });
+  it('shows the stored myth heading on the step after the findings', async () => {
+    const myth = { claimId: 'agentic_coding-31', heading: 'The Myth of the Everything Agent', text: 'A myth.' };
+    mockFetchJson({ ...LESSON, myth, order: ['idea', 'show', 'findings', 'myth', 'apply', 'close', 'sources'] });
 
     const wrapper = await mountLesson(5);
 
@@ -159,7 +157,7 @@ describe('LessonPage', () => {
   });
 
   it('shows the game as its own step after the idea', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
 
     const wrapper = await mountLesson(2);
 
@@ -169,16 +167,16 @@ describe('LessonPage', () => {
 
   it('shows the gap guesser as its own step after the show step', async () => {
     const gapGuesser = { heading: 'Gap Guesser', rounds: [{ question: 'Q', min: 0, max: 10, low: 5, high: 5, unit: '%', claimId: 'agentic_coding-26', reveal: 'R' }] };
-    mockFetchJson({ ...LESSON, gapGuesser });
+    mockFetchJson({ ...LESSON, gapGuesser, order: ['idea', 'show', 'gapGuesser', 'findings', 'apply', 'close', 'sources'] });
 
     const wrapper = await mountLesson(3);
 
     expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Gap Guesser']);
   });
 
-  it('shows the detective case as its own step after the evidence step', async () => {
+  it('shows the detective case as its own step after the findings', async () => {
     const detective = { heading: 'Detective Case', case: 'C', clues: [], suspects: ['A'], culprit: 0, solution: 'S', illustrative: true };
-    mockFetchJson({ ...LESSON, detective });
+    mockFetchJson({ ...LESSON, detective, order: ['idea', 'show', 'findings', 'detective', 'apply', 'close', 'sources'] });
 
     const wrapper = await mountLesson(5);
 
@@ -187,7 +185,7 @@ describe('LessonPage', () => {
 
   it('shows the ship-it game as its own step after the apply step', async () => {
     const shipIt = { heading: 'Ship It', scenario: 'S', options: [{ text: 'Run it.', feedback: 'F' }] };
-    mockFetchJson({ ...LESSON, shipIt });
+    mockFetchJson({ ...LESSON, shipIt, order: ['idea', 'show', 'findings', 'apply', 'shipIt', 'close', 'sources'] });
 
     const wrapper = await mountLesson(6);
 
@@ -195,7 +193,7 @@ describe('LessonPage', () => {
   });
 
   it('links the step before and the step after', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
 
     const wrapper = await mountLesson(2);
 
@@ -205,7 +203,7 @@ describe('LessonPage', () => {
 
   // QUIZ-672. One filled button: the game's own until it shows its finding, then the page's.
   it('keeps the page Next secondary until the game on the step finishes', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
 
     const wrapper = await mountLesson(2);
     expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--secondary');
@@ -218,7 +216,7 @@ describe('LessonPage', () => {
 
   // QUIZ-673. A step change is a history entry, not a page load, so the game keeps its state.
   it('keeps a game answered when the learner goes Next and then Back', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
     const wrapper = await mountLesson(2);
     await wrapper.find('.game-option').trigger('click');
 
@@ -232,7 +230,7 @@ describe('LessonPage', () => {
   });
 
   it('shows the step that the browser Back button returns to', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
     const wrapper = await mountLesson(2);
 
     window.history.pushState(null, '', '?lesson=tool-selection&step=1');
@@ -243,7 +241,7 @@ describe('LessonPage', () => {
   });
 
   it('fills the page Next on a step with no game', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
 
     const wrapper = await mountLesson(1);
 
@@ -251,7 +249,7 @@ describe('LessonPage', () => {
   });
 
   it('shows no back link on the first step and no next link on the last', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
 
     const first = await mountLesson(1);
     const last = await mountLesson(8);
@@ -263,7 +261,7 @@ describe('LessonPage', () => {
 
   // QUIZ-657. Eight steps with a game: the last is Sources.
   it('leads the last step to the next lesson in the reading order', async () => {
-    mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
+    mockFetchJson({ ...GAME_LESSON, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
 
     const wrapper = await mountLesson(8);
 
@@ -274,7 +272,7 @@ describe('LessonPage', () => {
 
   // QUIZ-681. The way on before the sources, and only one link that starts with "Back".
   it('puts the next-lesson button before the sources and says Back once', async () => {
-    mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
+    mockFetchJson({ ...GAME_LESSON, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
 
     const wrapper = await mountLesson(8);
 
@@ -284,7 +282,7 @@ describe('LessonPage', () => {
   });
 
   it('shows no next-lesson link before the last step', async () => {
-    mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
+    mockFetchJson({ ...GAME_LESSON, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
 
     const wrapper = await mountLesson(7);
 
@@ -293,7 +291,7 @@ describe('LessonPage', () => {
 
   // QUIZ-676. The last lesson ends the branch, and the filled button goes back to the track.
   it('says the branch is finished on the last lesson of an area', async () => {
-    mockFetchJson({ ...LESSON, game: GAME, nextLesson: null });
+    mockFetchJson({ ...GAME_LESSON, nextLesson: null });
 
     const wrapper = await mountLesson(8);
 
@@ -304,7 +302,7 @@ describe('LessonPage', () => {
   });
 
   it('keeps the way back a text link while a next lesson follows', async () => {
-    mockFetchJson({ ...LESSON, game: GAME, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
+    mockFetchJson({ ...GAME_LESSON, nextLesson: { id: 'tool-returns-and-server-claims', title: 'What a tool returns' } });
 
     const wrapper = await mountLesson(8);
 
@@ -316,7 +314,7 @@ describe('LessonPage', () => {
   const progressPosts = () => vi.mocked(fetch).mock.calls.filter(([url]) => String(url).includes('/progress'));
 
   it('records the lesson as completed when the last step page loads', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
 
     await mountLesson(8);
 
@@ -326,7 +324,7 @@ describe('LessonPage', () => {
 
   // QUIZ-660.
   it('records the lesson as started on a step page before the last', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
 
     await mountLesson(7);
 
@@ -379,7 +377,7 @@ describe('LessonPage', () => {
 
   // QUIZ-675. LessonList reads the step back from this key.
   it('stores the step that the learner is on', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
     const wrapper = await mountLesson(2);
 
     await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
@@ -388,7 +386,7 @@ describe('LessonPage', () => {
   });
 
   it('shows the first step for a step past the end', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
 
     const wrapper = await mountLesson(40);
 
@@ -449,7 +447,7 @@ describe('LessonPage', () => {
 
   // QUIZ-705.
   it('names the step and the lesson in the tab, and follows a step change', async () => {
-    mockFetchJson({ ...LESSON, game: GAME });
+    mockFetchJson(GAME_LESSON);
     const wrapper = await mountLesson(2);
 
     await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
@@ -474,5 +472,142 @@ describe('LessonPage', () => {
 
     expect(wrapper.text()).toContain('Lesson not found');
     expect(wrapper.text()).not.toContain('An agent reads every tool');
+  });
+});
+
+// QUIZ-726. One page for each finding, in the order the lesson sets.
+describe('LessonPage findings', () => {
+  const FINDINGS_LESSON = {
+    ...LESSON,
+    myth: { claimId: 'agentic_coding-31', heading: 'The Myth of the Everything Agent', text: 'A myth.' },
+    findings: [finding('First', 'The first finding.'), { ...finding('Second', 'The second finding.'), withMyth: true }],
+    order: ['idea', 'findings', 'show', 'apply', 'close', 'sources'],
+  };
+
+  it('shows a finding page with its paragraph, one check and one badge', async () => {
+    mockFetchJson(FINDINGS_LESSON);
+
+    const wrapper = await mountLesson(2);
+
+    expect(wrapper.findAll('h1').map(heading => heading.text())).toEqual(['First']);
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 2 of 7');
+    expect(wrapper.find('.finding-text').text()).toBe('The first finding.');
+    expect(wrapper.findAll('.truth-statement').map(statement => statement.text())).toEqual(['“First?”']);
+    expect(wrapper.findAll('.badge-label').map(label => label.text())).toEqual(['First badge']);
+    expect(wrapper.findAll('.finding-myth')).toHaveLength(0);
+  });
+
+  // QUIZ-730.
+  it('shows an aside after the paragraph and before the check', async () => {
+    const findings = [{ ...FINDINGS_LESSON.findings[0], aside: { heading: 'A Tangent', text: 'Off the main line.' } }, FINDINGS_LESSON.findings[1]];
+    mockFetchJson({ ...FINDINGS_LESSON, findings });
+
+    const wrapper = await mountLesson(2);
+
+    expect(wrapper.findAll('.lesson-finding > *').map(part => part.classes()[0])).toEqual(['finding-text', 'finding-aside', 'truth-check', 'evidence-badges']);
+    expect(wrapper.findAll('.finding-aside h2, .finding-aside p').map(part => part.text())).toEqual(['A Tangent', 'Off the main line.']);
+  });
+
+  it('shows the myth on the finding that carries it, and no myth page', async () => {
+    mockFetchJson(FINDINGS_LESSON);
+
+    const wrapper = await mountLesson(3);
+
+    expect(wrapper.findAll('.finding-myth h2, .finding-myth p').map(part => part.text())).toEqual(['The Myth of the Everything Agent', 'A myth.']);
+    expect(wrapper.findAll('.lesson-myth')).toHaveLength(0);
+  });
+
+  it('keeps the page Next secondary until the reader judges the statement', async () => {
+    mockFetchJson(FINDINGS_LESSON);
+    const wrapper = await mountLesson(2);
+    expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--secondary');
+
+    await wrapper.find('.truth-choice').trigger('click');
+
+    expect(wrapper.find('.truth-result').text()).toBe('Right. The statement is true.');
+    expect(wrapper.find('.lesson-step-next').classes()).toContain('app-button--primary');
+  });
+
+  // QUIZ-728. The gap guesser comes before the findings, and its round names the claim of the first finding.
+  const GUESS_LESSON = {
+    ...FINDINGS_LESSON,
+    gapGuesser: { heading: 'Gap Guesser', rounds: [{ question: 'Q', min: 0, max: 100, low: 76, high: 76, unit: ' points', claimId: 'agentic_coding-26', reveal: 'Up to 76 points.' }] },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
+  };
+  const guessOnStepTwo = async (wrapper: Awaited<ReturnType<typeof mountLesson>>, guess: number) => {
+    await wrapper.find('.gap-slider').setValue(guess);
+    await wrapper.find('.gap-lock').trigger('click');
+  };
+
+  it('shows the guess of the reader beside the figure on the finding page of its claim', async () => {
+    mockFetchJson(GUESS_LESSON);
+    const wrapper = await mountLesson(2);
+    await guessOnStepTwo(wrapper, 20);
+
+    await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
+
+    expect(wrapper.find('.finding-guess').text()).toBe('You guessed 20 points. Up to 76 points.');
+  });
+
+  it('shows the new guess after the reader goes back and guesses again', async () => {
+    mockFetchJson(GUESS_LESSON);
+    const wrapper = await mountLesson(2);
+    await guessOnStepTwo(wrapper, 20);
+    await wrapper.find('.gap-next').trigger('click');
+    await flushPromises();
+
+    await wrapper.find('.gap-again').trigger('click');
+    await flushPromises();
+    await guessOnStepTwo(wrapper, 70);
+    await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
+
+    expect(wrapper.find('.finding-guess').text()).toBe('You guessed 70 points. Up to 76 points.');
+  });
+
+  // QUIZ-729. The second row names a claim that no finding states, so it has no badge.
+  it('puts the badge of each finding on the table row of its claim', async () => {
+    const show = { ...LESSON.show, graphic: { kind: 'table', columns: ['a'], rows: [['b'], ['c']], claimIds: ['agentic_coding-26', 'agentic_coding-31'] } };
+    mockFetchJson({ ...FINDINGS_LESSON, show });
+
+    const wrapper = await mountLesson(4);
+
+    expect(wrapper.findAll('.lesson-show .table-badge span').map(part => part.text())).toEqual(['strong', 'First badge']);
+  });
+
+  it('shows the figure alone on a finding page opened with no guess', async () => {
+    mockFetchJson(GUESS_LESSON);
+
+    const wrapper = await mountLesson(3);
+
+    expect(wrapper.find('.finding-guess').text()).toBe('Up to 76 points.');
+  });
+});
+
+// QUIZ-727. A lesson with a ship-it hook and no apply page.
+describe('LessonPage ship-it hook', () => {
+  const HOOK_LESSON = {
+    ...LESSON,
+    apply: undefined,
+    applyIntro: undefined,
+    order: ['idea', 'show', 'findings', 'shipIt', 'close', 'sources'],
+    shipIt: { heading: 'Ship It', scenario: 'The prompt changed.', options: [{ text: 'Run it.', feedback: 'F' }], hook: true },
+  };
+
+  it('poses the ship-it scenario on the idea page, with no options', async () => {
+    mockFetchJson(HOOK_LESSON);
+
+    const wrapper = await mountLesson(1);
+
+    expect(wrapper.find('.lesson-idea .ship-it-scenario').text()).toBe('The prompt changed.');
+    expect(wrapper.findAll('.lesson-idea .ship-it-option')).toHaveLength(0);
+  });
+
+  it('shows no apply page', async () => {
+    mockFetchJson(HOOK_LESSON);
+
+    const wrapper = await mountLesson(5);
+
+    expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Ship It']);
+    expect(wrapper.find('.lesson-step-count').text()).toBe('Step 5 of 7');
   });
 });

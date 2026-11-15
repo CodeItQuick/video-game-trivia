@@ -2,11 +2,14 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.lessonGroups = void 0;
 const agentic_coding_categories_js_1 = require("../agentic_coding_questions/agentic-coding-categories.js");
+const llm_evaluation_categories_js_1 = require("../llm_evaluation_questions/llm-evaluation-categories.js");
 const prompting_categories_js_1 = require("../prompting_questions/prompting-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
+const evaluationGroup = (title, lessonIds) => ({ title, lessonIds });
 const [loopsTools, verificationBenchmarks, guardrailsPermissions, contextMemory, delegationOversight, multiAgent] = agentic_coding_categories_js_1.AGENTIC_CODING_CATEGORIES;
 const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = prompting_categories_js_1.PROMPTING_CATEGORIES;
+const [judgeBias, judgeValidation, repeatability, contamination, benchmarkValidity, buildingEvalSets] = llm_evaluation_categories_js_1.LLM_EVALUATION_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -59,6 +62,44 @@ exports.lessonGroups = {
         promptingGroup(techniqueChoice, [
             'prompting-techniques-age', 'prompts-do-not-travel-between-models', 'a-model-upgrade-breaks-prompts',
             'prompting-or-fine-tuning', 'machine-written-prompts', 'what-makes-someone-good-at-prompting',
+        ]),
+    ],
+    llm_evaluation: [
+        evaluationGroup(judgeBias, [
+            'order-template-and-baseline',
+            'surface-over-substance',
+            'what-a-judge-knows-about-the-author',
+            'fixes-for-judge-bias',
+        ]),
+        evaluationGroup(judgeValidation, [
+            'a-judge-or-an-overlap-metric',
+            'a-judge-against-human-labels',
+            'can-a-judge-grade-correctness',
+            'when-judges-agree-with-each-other',
+        ]),
+        evaluationGroup(repeatability, [
+            'same-input-different-result',
+            'what-a-pass-rate-counts',
+            'how-to-rank-close-models',
+            'the-model-changes-under-its-name',
+        ]),
+        evaluationGroup(contamination, [
+            'how-test-items-leak-into-training',
+            'what-contamination-does-to-a-score',
+            'how-to-detect-a-leak-in-a-trained-model',
+            'fresh-and-rewritten-test-items',
+        ]),
+        evaluationGroup(benchmarkValidity, [
+            'what-a-benchmark-measures',
+            'what-a-reported-gap-says',
+            'errors-in-the-answer-key',
+            'arena-leaderboards',
+        ]),
+        evaluationGroup(buildingEvalSets, [
+            'how-teams-evaluate-today',
+            'criteria-and-reference-labels',
+            'where-the-items-come-from',
+            'how-many-items-and-how-sure',
         ]),
     ],
 };
