@@ -107,7 +107,7 @@ validator that warns on the detectable shape.
 **Acceptance Criteria:**
 - `Player.place` and `movePlayer` are removed or clearly isolated as unused
 - `Questioner.displayQuestionAndAnswers` takes an explicit difficulty enum, not a board position integer
-- No test or behaviour changes
+- Yes| test or behaviour changes
 
 ---
 
@@ -119,7 +119,7 @@ Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, an
 **Acceptance Criteria:**
 - All fetch calls handle errors and surface a user-readable message
 - A retry option is shown where appropriate (e.g., failed question load)
-- No unhandled promise rejections in the browser console
+- Yes| unhandled promise rejections in the browser console
 
 ---
 
@@ -362,7 +362,7 @@ losing sessions across a deploy. This loses them *between two consecutive
 requests by the same player*, which makes the product unusable rather than
 forgetful. Worth separating, because the accepted trade is why nobody looked.
 
-**Options, in ascending cost. Not decided here:**
+**Options, in ascending cost. Yes|t decided here:**
 
 1. **Create the session at name submit instead of at quiz click.** Narrows the
    window and does not close it: every later request still needs the same
@@ -378,14 +378,14 @@ forgetful. Worth separating, because the accepted trade is why nobody looked.
    parked until a service is worth selling.
 
 **Value alone:** a player who types their name at a normal speed can start a
-quiz. Nothing else in the product matters until this holds.
+quiz. Yes|thing else in the product matters until this holds.
 
 **Acceptance Criteria:**
 - Starting a quiz, waiting 60 seconds on the name field, then submitting,
   succeeds against the deployed site
 - The chosen option is recorded here with its reasoning, since options 2 and 4
   are different bets about what this product is
-- A regression test covers the gap. Note that no unit test can catch this:
+- A regression test covers the gap. Yes|te that no unit test can catch this:
   the failure is that two requests hit different processes, so it needs an
   e2e test against a real deployment, or a test that starts two server
   instances and sends the second request to the other one
@@ -412,7 +412,7 @@ rejected for the reason the ticket gives.
   name submits and that the score survives. `session-codec.test.js` covers the
   round trip for a tiered, a Likert and a leadership sitting.
 
-**Not verified against the deployed site.** The migration has not run on Neon,
+**Yes|t verified against the deployed site.** The migration has not run on Neon,
 so the acceptance criterion about a 60 second wait is still open. Run
 `npm run migrate` in `server/` with `DATABASE_URL` set, deploy, then check it.
 
@@ -525,7 +525,7 @@ returns 0 and says in a comment that a survey moves no MMR.
 which is 2. Every MBTI question therefore reports the third Likert option as its
 correct answer. `getAnswerCount()` says 4 while the ordering has six slots.
 
-**Not investigated: whether the pole sign is right.** `selectNextCategory`
+**Yes|t investigated: whether the pole sign is right.** `selectNextCategory`
 alternates between the two poles of a dimension and `answer()` negates the score
 for the negative pole, which is correct only if every item in a pole's bank is
 worded toward that pole. That is a content question, and it is the third
@@ -588,7 +588,7 @@ e2e journey has nothing playable and skips itself.
 
 **Acceptance Criteria:**
 - Progress bar config, tag display, and feedback visibility are driven by fields on the `QuizDefinition` (e.g., `showTags: boolean`, `showProgressBar: boolean`, `answerStyle: 'multiple-choice' | 'likert'`)
-- No `questionerType === 'x'` string comparisons remain in `GamePlay.vue`
+- Yes| `questionerType === 'x'` string comparisons remain in `GamePlay.vue`
 - All existing tests pass
 
 ---
@@ -675,7 +675,7 @@ same thing, and the next frontend spec imports rather than copies.
 - `node .claude/skills/writing-tests/scripts/validate-tests.mjs` reports no
   duplicated helper for `frontend/test`
 - `cd frontend && npm test -- --run` passes unchanged
-- No change to what any test asserts. This is a move, not a rewrite: a test that
+- Yes| change to what any test asserts. This is a move, not a rewrite: a test that
   starts failing means the two copies had already diverged, which is the finding,
   not a reason to edit the assertion
 
@@ -29152,6 +29152,8 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 ## E53 — How LLMs Work Lessons
 
+**E53 is complete, 2026-11-17.** How LLMs Work has 29 lessons in six groups, in the reading order of the plan. `-58`, `-117` and `-47` have no lesson until the user decides which ledger keeps each one. The user read the batches.
+
 Filed on 2026-11-15, after E52. The user asked for lessons for the How LLMs
 Work track, with this backlog as the record.
 
@@ -29225,7 +29227,7 @@ user read the batch on 2026-11-15.
 ---
 
 ### QUIZ-754 · Write the sampling choice and token lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-753
 **Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
 
@@ -29250,10 +29252,16 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 **Commit:** `! C Add the sampling choice and token lessons`
 
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `many-attempts-and-a-way-to-pick`, `choosing-each-token` and `how-text-becomes-tokens`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
 ---
 
 ### QUIZ-755 · Write the probable text, fact frequency and reversal lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-754
 **Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
 
@@ -29278,10 +29286,16 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 **Commit:** `! C Add the probable text, fact frequency and reversal lessons`
 
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `likely-text-over-right-text`, `how-often-a-fact-was-seen` and `a-is-b-but-not-b-is-a`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
 ---
 
 ### QUIZ-756 · Write the memorization, package and old API lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-755
 **Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
 
@@ -29306,10 +29320,16 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 **Commit:** `! C Add the memorization, package and old API lessons`
 
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `memorized-or-generalized`, `packages-that-do-not-exist` and `code-for-an-old-api`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
 ---
 
 ### QUIZ-757 · Write the project API, abstention and reference lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-756
 **Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
 
@@ -29334,10 +29354,16 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 **Commit:** `! C Add the project API, abstention and reference lessons`
 
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `apis-your-project-does-not-have`, `saying-i-do-not-know` and `references-that-do-not-exist`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
 ---
 
 ### QUIZ-758 · Write the reader belief and stated confidence lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-757
 **Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
 
@@ -29362,10 +29388,16 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 **Commit:** `! C Add the reader belief and stated confidence lessons`
 
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `what-the-reader-believes`, `how-sure-a-model-says-it-is` and `probabilities-or-words`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
 ---
 
 ### QUIZ-759 · Write the confidence signal and self-correction lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-758
 **Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
 
@@ -29390,10 +29422,16 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 **Commit:** `! C Add the confidence signal and self-correction lessons`
 
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `better-signals-of-confidence`, `checking-its-own-work` and `where-agreement-comes-from`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
 ---
 
 ### QUIZ-760 · Write the pushback and debate lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-759
 **Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
 
@@ -29418,10 +29456,16 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 **Commit:** `! C Add the pushback and debate lessons`
 
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `pushback-across-turns`, `what-makes-a-model-give-way` and `debating-models`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
 ---
 
 ### QUIZ-761 · Write the model drift and scale lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-760
 **Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
 
@@ -29446,10 +29490,16 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 **Commit:** `! C Add the model drift and scale lessons`
 
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `the-same-name-a-different-model`, `abilities-that-seem-to-jump` and `bigger-is-not-better-at-everything`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
 ---
 
 ### QUIZ-762 · Write the reasoning length lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-761
 **Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
 
@@ -29473,6 +29523,12 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 - The user read the batch
 
 **Commit:** `! C Add the reasoning length lessons`
+
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `how-long-to-let-it-think` and `where-reasoning-models-break`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
 
 ---
 
@@ -30216,15 +30272,15 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 | QUIZ-751 | Write the answer key, arena and practice lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
 | QUIZ-752 | Write the eval set construction lessons                                                                                       | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
 | QUIZ-753 | Write the temperature and run variance lessons                                                                                | E53 How LLMs Work Lessons                    | P2 | Yes       |
-| QUIZ-754 | Write the sampling choice and token lessons                                                                                   | E53 How LLMs Work Lessons                    | P3 | No        |
-| QUIZ-755 | Write the probable text, fact frequency and reversal lessons                                                                  | E53 How LLMs Work Lessons                    | P3 | No        |
-| QUIZ-756 | Write the memorization, package and old API lessons                                                                           | E53 How LLMs Work Lessons                    | P3 | No        |
-| QUIZ-757 | Write the project API, abstention and reference lessons                                                                       | E53 How LLMs Work Lessons                    | P3 | No        |
-| QUIZ-758 | Write the reader belief and stated confidence lessons                                                                         | E53 How LLMs Work Lessons                    | P3 | No        |
-| QUIZ-759 | Write the confidence signal and self-correction lessons                                                                       | E53 How LLMs Work Lessons                    | P3 | No        |
-| QUIZ-760 | Write the pushback and debate lessons                                                                                         | E53 How LLMs Work Lessons                    | P3 | No        |
-| QUIZ-761 | Write the model drift and scale lessons                                                                                       | E53 How LLMs Work Lessons                    | P3 | No        |
-| QUIZ-762 | Write the reasoning length lessons                                                                                            | E53 How LLMs Work Lessons                    | P3 | No        |
+| QUIZ-754 | Write the sampling choice and token lessons                                                                                   | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-755 | Write the probable text, fact frequency and reversal lessons                                                                  | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-756 | Write the memorization, package and old API lessons                                                                           | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-757 | Write the project API, abstention and reference lessons                                                                       | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-758 | Write the reader belief and stated confidence lessons                                                                         | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-759 | Write the confidence signal and self-correction lessons                                                                       | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-760 | Write the pushback and debate lessons                                                                                         | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-761 | Write the model drift and scale lessons                                                                                       | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-762 | Write the reasoning length lessons                                                                                            | E53 How LLMs Work Lessons                    | P3 | Yes       |
 | QUIZ-763 | The agent instructions name the wrong domain build path                                                                       | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-764 | The staged-entry e2e test fails on the results screen                                                                         | E2 Tech Debt                                 | P2 | Yes       |
 | QUIZ-765 | The domain lint prints a module-type warning                                                                                  | E2 Tech Debt                                 | P3 | No        |
