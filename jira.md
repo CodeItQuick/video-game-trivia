@@ -2613,6 +2613,24 @@ expects four delays, `0s`, `0s`, `0.08s` and `0.16s`, as literals, and four
 `none` entries under reduced motion. No file under `frontend/src` changed.
 `npx playwright test e2e/motion.spec.ts`: 4 passed.
 
+### QUIZ-765 · The domain lint prints a module-type warning
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E53 batch QUIZ-759 on 2026-11-17. `npm run lint:domain`
+exits 0, but Node prints `[MODULE_TYPELESS_PACKAGE_JSON]` for
+`domain/eslint.config.js`, because `domain/package.json` has no `"type"` field.
+Node parses the config twice. The cost is a slower lint and a warning that
+every lint run shows, so a real warning is easier to miss.
+
+**Value alone:** `npm run lint:domain` prints no Node warning.
+
+**Acceptance Criteria:**
+- Decide between `"type": "module"` in `domain/package.json` and a rename to
+  `eslint.config.mjs`. The first choice changes how Node reads every `.js` file
+  in `domain/`, so check the build and the tests
+- `npm run lint:domain` prints no `MODULE_TYPELESS_PACKAGE_JSON` warning
+
+**Commit:** `. e Give the domain ESLint config a module type`
+
 ---
 
 ## E3 — Question Banks
@@ -30209,3 +30227,4 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 | QUIZ-762 | Write the reasoning length lessons                                                                                            | E53 How LLMs Work Lessons                    | P3 | No        |
 | QUIZ-763 | The agent instructions name the wrong domain build path                                                                       | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-764 | The staged-entry e2e test fails on the results screen                                                                         | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-765 | The domain lint prints a module-type warning                                                                                  | E2 Tech Debt                                 | P3 | No        |
