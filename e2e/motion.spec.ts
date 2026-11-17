@@ -67,12 +67,23 @@ test('the results screen enters in three staged chunks', async ({ page }) => {
     }));
     // Vue scopes the keyframes, so the name carries a suffix. GameOver.vue.
     const entering = expect.stringMatching(/^game-over-enter/);
-    await expect.poll(enterSteps).toEqual(['0s', '0.08s', '0.16s'].map(delay => ({ name: entering, delay })));
+    // The right-answers line shares the first chunk with the heading. QUIZ-623.
+    await expect.poll(enterSteps).toEqual([
+        { name: entering, delay: '0s' },
+        { name: entering, delay: '0s' },
+        { name: entering, delay: '0.08s' },
+        { name: entering, delay: '0.16s' },
+    ]);
 
     // Opt-in, so reduced motion gets no animation rather than a delayed snap.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
     await startBranch(page, branchId);
     await playToGameOver(page, quiz);
-    await expect.poll(enterSteps).toEqual(Array(3).fill({ name: 'none', delay: '0s' }));
+    await expect.poll(enterSteps).toEqual([
+        { name: 'none', delay: '0s' },
+        { name: 'none', delay: '0s' },
+        { name: 'none', delay: '0s' },
+        { name: 'none', delay: '0s' },
+    ]);
 });
