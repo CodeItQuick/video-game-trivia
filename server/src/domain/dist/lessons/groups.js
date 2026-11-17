@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.lessonGroups = void 0;
 const agentic_coding_categories_js_1 = require("../agentic_coding_questions/agentic-coding-categories.js");
 const llm_evaluation_categories_js_1 = require("../llm_evaluation_questions/llm-evaluation-categories.js");
+const llm_fundamentals_categories_js_1 = require("../llm_fundamentals_questions/llm-fundamentals-categories.js");
 const prompting_categories_js_1 = require("../prompting_questions/prompting-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
@@ -10,6 +11,8 @@ const evaluationGroup = (title, lessonIds) => ({ title, lessonIds });
 const [loopsTools, verificationBenchmarks, guardrailsPermissions, contextMemory, delegationOversight, multiAgent] = agentic_coding_categories_js_1.AGENTIC_CODING_CATEGORIES;
 const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = prompting_categories_js_1.PROMPTING_CATEGORIES;
 const [judgeBias, judgeValidation, repeatability, contamination, benchmarkValidity, buildingEvalSets] = llm_evaluation_categories_js_1.LLM_EVALUATION_CATEGORIES;
+const fundamentalsGroup = (title, lessonIds) => ({ title, lessonIds });
+const [samplingReproducibility] = llm_fundamentals_categories_js_1.LLM_FUNDAMENTALS_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -100,6 +103,13 @@ exports.lessonGroups = {
             'criteria-and-reference-labels',
             'where-the-items-come-from',
             'how-many-items-and-how-sure',
+        ]),
+    ],
+    llm_fundamentals: [
+        fundamentalsGroup(samplingReproducibility, [
+            'what-temperature-changes',
+            'temperature-zero-still-varies',
+            'one-run-is-one-draw',
         ]),
     ],
 };

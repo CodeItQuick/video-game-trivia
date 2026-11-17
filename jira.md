@@ -2563,6 +2563,58 @@ Other sessions ran builds on the same machine at the same time.
 
 ---
 
+### QUIZ-763 · The agent instructions name the wrong domain build path
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the reverse engineering scan for E53 on 2026-11-15
+(`aidlc/spaces/default/codekb/trivia-dota-2/code-quality-assessment.md`).
+The project `CLAUDE.md` (rule 7), `server/CLAUDE.md` and `domain/CLAUDE.md`
+say that the domain builds to `server/src/dist`. The build writes to
+`server/src/domain/dist`. An agent that trusts the instructions looks for the
+built output in a folder that does not hold it, and can read or edit the
+wrong files.
+
+**Value alone:** an agent finds the built domain output where the
+instructions say it is.
+
+**Acceptance Criteria:**
+- The three `CLAUDE.md` files name `server/src/domain/dist`
+- No other agent instruction file names `server/src/dist` as the domain build
+  path
+
+**Commit:** `. d Name the real domain build path in the agent instructions`
+
+---
+
+### QUIZ-764 · The staged-entry e2e test fails on the results screen
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** the E53 Build and Test run on 2026-11-15. The test failed in
+the full `npm run e2e` run and again alone. E53 changed no file under
+`frontend/src` or `e2e/`, so the failure was already on the tree.
+`e2e/motion.spec.ts:60`, "the results screen enters in three staged chunks",
+expects three `.enter-step` blocks with delays `0s`, `0.08s` and `0.16s`.
+`GameOver.vue` now has four (`enter-step--1` twice), and the poll times out on
+a longer list. The test last changed on 2026-11-01, and `GameOver.vue` changed
+after it in QUIZ-628 and QUIZ-629. Until it is fixed, `npm test` stops red on
+every run, and a real regression in the results animation hides behind it.
+
+**Value alone:** `npm run e2e` passes again, so a red run means a new defect.
+
+**Acceptance Criteria:**
+- Decide from `GameOver.vue` whether the test or the screen is wrong, and fix
+  only that one
+- `npx playwright test e2e/motion.spec.ts` passes
+- The reduced-motion half of the same test still runs
+
+**Commit:** `! B Fix the staged-entry check of the results screen`
+
+**Shipped:** 2026-11-15. The test was wrong, not the screen: QUIZ-623 put the
+right-answers line in the first block on purpose. `e2e/motion.spec.ts` now
+expects four delays, `0s`, `0s`, `0.08s` and `0.16s`, as literals, and four
+`none` entries under reduced motion. No file under `frontend/src` changed.
+`npx playwright test e2e/motion.spec.ts`: 4 passed.
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
@@ -29080,6 +29132,332 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 ---
 
+## E53 — How LLMs Work Lessons
+
+Filed on 2026-11-15, after E52. The user asked for lessons for the How LLMs
+Work track, with this backlog as the record.
+
+**The measure.** `claims-without-lesson.mjs llm_fundamentals` lists 106
+claims, and the area has no lesson. The contested rows `-37` and `-64` and the
+five retired rows `-01` to `-05` are in no lesson as a finding, a myth or an
+aside. Three listed claims stay out under ADR 0003: `-58` grades the study of
+`llm_evaluation-21`, `-117` grades the self-consistency of `prompting-08`, and
+`-47` grades the user wording of `prompting-129`. That leaves 103 claims in 29
+lessons under the six categories, in 10 batches. `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`
+holds the lessons, the claims, the myths, the games of each lesson, the reading
+order and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the model generation or year of its row.
+Thirty-three rows name no model, and the plan lists them. The user reads each
+batch before its ticket is marked done (`writing-a-lesson`, step 8).
+
+**Open decisions.** Which ledger keeps the findings of `-58`, `-117` and
+`-47`. Until the user decides, all three stay out. Lesson 25 then holds two
+claims.
+
+**Value:** a How LLMs Work player can read a lesson before a sitting, and each
+question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-753 · Write the temperature and run variance lessons
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 1 What temperature changes, 2 Temperature zero still varies, and 3 One run is one draw of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/llm_fundamentals.ts`,
+wire it into `domain/src/lessons/index.ts`, add an `llm_fundamentals` entry to
+`domain/src/lessons/groups.ts` built from `LLM_FUNDAMENTALS_CATEGORIES`, add the
+four `llm_fundamentals` tiers to `lessonBanks` in `domain/src/lessons/boss-fight.ts`,
+and set the per-area count literal in `server/tests/role-track.test.js`. Check
+that `areaOf` of the How LLMs Work branch gives `llm_fundamentals`, so that the
+branch lists its lessons.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the temperature and run variance lessons`
+
+**Shipped:** 2026-11-15. `domain/src/lessons/llm_fundamentals.ts` holds
+`what-temperature-changes`, `temperature-zero-still-varies` and
+`one-run-is-one-draw` over claims `-06` to `-10`, `-41`, `-57` and `-59` to
+`-62`. The area is wired into `index.ts`, `groups.ts` and `boss-fight.ts`.
+`domain/tests/lessons.test.ts` has 6 new tests, and the domain build and its
+lesson check exit 0. The page check at 375 px showed no sideways scroll. The
+user read the batch on 2026-11-15.
+
+---
+
+### QUIZ-754 · Write the sampling choice and token lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-753
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 4 Many attempts and a way to pick, 5 Choosing each token, and 6 How text becomes tokens of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the sampling choice and token lessons`
+
+---
+
+### QUIZ-755 · Write the probable text, fact frequency and reversal lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-754
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 7 Likely text over right text, 8 How often a fact was seen, and 9 A is B, but not B is A of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the probable text, fact frequency and reversal lessons`
+
+---
+
+### QUIZ-756 · Write the memorization, package and old API lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-755
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 10 Memorized or generalized, 11 Packages that do not exist, and 12 Code for an old API of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the memorization, package and old API lessons`
+
+---
+
+### QUIZ-757 · Write the project API, abstention and reference lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-756
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 13 APIs your project does not have, 14 Saying "I do not know", and 15 References that do not exist of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the project API, abstention and reference lessons`
+
+---
+
+### QUIZ-758 · Write the reader belief and stated confidence lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-757
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 16 What the reader believes, 17 How sure a model says it is, and 18 Probabilities or words of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the reader belief and stated confidence lessons`
+
+---
+
+### QUIZ-759 · Write the confidence signal and self-correction lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-758
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 19 Better signals of confidence, 20 Checking its own work, and 21 Where agreement comes from of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the confidence signal and self-correction lessons`
+
+---
+
+### QUIZ-760 · Write the pushback and debate lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-759
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 22 Pushback across turns, 23 What makes a model give way, and 24 Debating models of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the pushback and debate lessons`
+
+---
+
+### QUIZ-761 · Write the model drift and scale lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-760
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 25 The same name, a different model, 26 Abilities that seem to jump, and 27 Bigger is not better at everything of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the model drift and scale lessons`
+
+---
+
+### QUIZ-762 · Write the reasoning length lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-761
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 28 How long to let it think, and 29 Where reasoning models break of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the reasoning length lessons`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -29819,3 +30197,15 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 | QUIZ-750 | Write the fresh item and benchmark validity lessons                                                                           | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
 | QUIZ-751 | Write the answer key, arena and practice lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
 | QUIZ-752 | Write the eval set construction lessons                                                                                       | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-753 | Write the temperature and run variance lessons                                                                                | E53 How LLMs Work Lessons                    | P2 | Yes       |
+| QUIZ-754 | Write the sampling choice and token lessons                                                                                   | E53 How LLMs Work Lessons                    | P3 | No        |
+| QUIZ-755 | Write the probable text, fact frequency and reversal lessons                                                                  | E53 How LLMs Work Lessons                    | P3 | No        |
+| QUIZ-756 | Write the memorization, package and old API lessons                                                                           | E53 How LLMs Work Lessons                    | P3 | No        |
+| QUIZ-757 | Write the project API, abstention and reference lessons                                                                       | E53 How LLMs Work Lessons                    | P3 | No        |
+| QUIZ-758 | Write the reader belief and stated confidence lessons                                                                         | E53 How LLMs Work Lessons                    | P3 | No        |
+| QUIZ-759 | Write the confidence signal and self-correction lessons                                                                       | E53 How LLMs Work Lessons                    | P3 | No        |
+| QUIZ-760 | Write the pushback and debate lessons                                                                                         | E53 How LLMs Work Lessons                    | P3 | No        |
+| QUIZ-761 | Write the model drift and scale lessons                                                                                       | E53 How LLMs Work Lessons                    | P3 | No        |
+| QUIZ-762 | Write the reasoning length lessons                                                                                            | E53 How LLMs Work Lessons                    | P3 | No        |
+| QUIZ-763 | The agent instructions name the wrong domain build path                                                                       | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-764 | The staged-entry e2e test fails on the results screen                                                                         | E2 Tech Debt                                 | P2 | Yes       |

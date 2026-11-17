@@ -20,6 +20,7 @@ import {
     quiz745Lessons, quiz746Lessons, quiz747Lessons, quiz748Lessons,
     quiz749Lessons, quiz750Lessons, quiz751Lessons, quiz752Lessons,
 } from './llm_evaluation.js';
+import { quiz753Lessons } from './llm_fundamentals.js';
 
 export const allLessons: readonly Lesson[] = [
     toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
@@ -37,4 +38,5 @@ export const allLessons: readonly Lesson[] = [
     promptsDoNotTravel, modelUpgradeBreaksPrompts, promptingOrFineTuning, machineWrittenPrompts, goodAtPrompting,
     ...quiz745Lessons, ...quiz746Lessons, ...quiz747Lessons, ...quiz748Lessons,
     ...quiz749Lessons, ...quiz750Lessons, ...quiz751Lessons, ...quiz752Lessons,
+    ...quiz753Lessons,
 ];

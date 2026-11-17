@@ -75,8 +75,8 @@ describe('GET /api/track lessonCount', () => {
         const { branches } = JSON.parse((await track('?track=ai-assisted-developer')).body);
         const counts = Object.fromEntries(branches.map(branch => [branch.id, branch.lessonCount]));
 
-        expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'], evaluation: counts['llm-evaluation'] })
-            .toEqual({ agentic: 26, prompting: 35, evaluation: 24 });
+        expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'], evaluation: counts['llm-evaluation'], fundamentals: counts['llm-fundamentals'] })
+            .toEqual({ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 3 });
     });
 });
 

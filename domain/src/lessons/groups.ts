@@ -1,5 +1,6 @@
 import { AGENTIC_CODING_CATEGORIES, type AgenticCodingCategory } from '../agentic_coding_questions/agentic-coding-categories.js';
 import { LLM_EVALUATION_CATEGORIES, type LLMEvaluationCategory } from '../llm_evaluation_questions/llm-evaluation-categories.js';
+import { LLM_FUNDAMENTALS_CATEGORIES, type LLMFundamentalsCategory } from '../llm_fundamentals_questions/llm-fundamentals-categories.js';
 import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
 
 /**
@@ -10,6 +11,8 @@ import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_quest
  * `docs/notes/2026-11-08-prompting-lesson-plan.md`, "The reading order" (QUIZ-585), and
  * the Agents & Tool Use order in `docs/notes/2026-11-08-agentic-coding-lesson-plan.md` (QUIZ-588).
  * The Evaluating LLM Output order is in `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md` (E52).
+ * The How LLMs Work order is in `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md` (E53). Each
+ * batch adds its lessons to their group, because a group names only lessons that exist.
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -22,6 +25,10 @@ const evaluationGroup = (title: LLMEvaluationCategory, lessonIds: string[]): Les
 const [loopsTools, verificationBenchmarks, guardrailsPermissions, contextMemory, delegationOversight, multiAgent] = AGENTIC_CODING_CATEGORIES;
 const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = PROMPTING_CATEGORIES;
 const [judgeBias, judgeValidation, repeatability, contamination, benchmarkValidity, buildingEvalSets] = LLM_EVALUATION_CATEGORIES;
+
+const fundamentalsGroup = (title: LLMFundamentalsCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [samplingReproducibility] = LLM_FUNDAMENTALS_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -113,6 +120,13 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'criteria-and-reference-labels',
             'where-the-items-come-from',
             'how-many-items-and-how-sure',
+        ]),
+    ],
+    llm_fundamentals: [
+        fundamentalsGroup(samplingReproducibility, [
+            'what-temperature-changes',
+            'temperature-zero-still-varies',
+            'one-run-is-one-draw',
         ]),
     ],
 };

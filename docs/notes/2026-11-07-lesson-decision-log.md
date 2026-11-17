@@ -643,3 +643,11 @@ E52-2. Question: the plan named a roulette for lessons 4 and 5 and a gap guesser
 E52-3. Question: eight parallel batches all numbered their log entries from 351. Choice: a batch prefixes its entries with its ticket id. Reason: numbers from parallel branches collide at the merge.
 
 E52-4. Question: every E52 worktree failed its first build on stale citations. Choice: run `node scripts/generate-citations.mjs` from the root and commit nothing if only line ends changed. Reason: the same CRLF cause as entry 341, met eight times.
+
+QUIZ-753-1. Question: the frontend suite failed `lesson-steps.test.ts`, "keeps the steps and their order of every lesson", after the new lessons. Is that a defect? Choice: no. Update that snapshot with `-u` and check that its diff only adds the new lessons. Reason: the snapshot holds the step keys of every lesson, and `66ef71d5` updated it the same way for E52. Step 7 did not list it.
+
+QUIZ-753-2. Question: does `server/tests/lessons.test.js` change for a new area? Choice: no. Its count literal reads `agentic_coding` only, so it changes only for an Agents & Tool Use batch. Reason: a read of the test. The per-area literal for a new area is in `role-track.test.js`.
+
+QUIZ-753-3. Question: the last lesson of a batch has no next lesson yet for `seeLessonId`. Choice: leave `seeLessonId` out, and log that the next batch adds it. Reason: the build fails a `seeLessonId` that names no lesson.
+
+QUIZ-753-4. Question: the page look of step 7 started `server/src/app.js` with `server/.env`, and the visits wrote lesson progress to the hosted database that `DATABASE_URL` names. How must the look start the server? Choice: start it as `node ./src/app.js` with no `--env-file` flag and no `DATABASE_URL` in the shell, so that progress stays in memory. Reason: a page visit posts progress, and the look must not write to a shared database.

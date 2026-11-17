@@ -415,9 +415,24 @@ tests (log entry 23). In `9cb5535` these were the files:
 - `server/tests/lessons.test.js`
 - `server/tests/role-track.test.js`
 
+The frontend snapshot `frontend/test/features/lessons/__snapshots__/lesson-steps.test.ts.snap`
+holds the step keys of every lesson, so a new lesson fails it. Update it with
+`npx vitest run --environment jsdom test/features/lessons/lesson-steps.test.ts -u`
+in `frontend/`, and check that the diff only adds the new lessons (log entry
+QUIZ-753-1). `server/tests/lessons.test.js` counts only `agentic_coding`, so a
+batch of another area leaves it as it is (log entry QUIZ-753-2).
+
+The last lesson of a batch can have no next lesson for `seeLessonId`, because
+the build fails a `seeLessonId` that names no lesson. Leave it out, and log
+that the next batch adds it (log entry QUIZ-753-3).
+
 Start the app, and look at each lesson at desktop width and at 375 px. Make sure
 that no page scrolls sideways. Save the screenshots with the installed
 `playwright` and a tall viewport (log entry 26).
+
+Start the API as `node ./src/app.js` in `server/`, with no `--env-file` flag
+and no `DATABASE_URL` in the shell. A page visit posts lesson progress, and
+`server/.env` names a hosted database (log entry QUIZ-753-4).
 
 If a server that you did not start already runs on port 3000, do not stop it.
 It can serve an old build. Start `server/src/app.js` on another port from a
