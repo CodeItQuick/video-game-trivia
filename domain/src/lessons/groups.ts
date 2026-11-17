@@ -28,7 +28,7 @@ const [judgeBias, judgeValidation, repeatability, contamination, benchmarkValidi
 
 const fundamentalsGroup = (title: LLMFundamentalsCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
-const [samplingReproducibility] = LLM_FUNDAMENTALS_CATEGORIES;
+const [samplingReproducibility, tokensTraining, hallucinationFabrication, confidenceCalibration, selfCorrectionSycophancy, modelVersionsScale] = LLM_FUNDAMENTALS_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -127,6 +127,42 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'what-temperature-changes',
             'temperature-zero-still-varies',
             'one-run-is-one-draw',
+            'many-attempts-and-a-way-to-pick',
+            'choosing-each-token',
+        ]),
+        fundamentalsGroup(tokensTraining, [
+            'how-text-becomes-tokens',
+            'likely-text-over-right-text',
+            'how-often-a-fact-was-seen',
+            'a-is-b-but-not-b-is-a',
+            'memorized-or-generalized',
+        ]),
+        fundamentalsGroup(hallucinationFabrication, [
+            'packages-that-do-not-exist',
+            'code-for-an-old-api',
+            'apis-your-project-does-not-have',
+            'saying-i-do-not-know',
+            'references-that-do-not-exist',
+            'what-the-reader-believes',
+        ]),
+        fundamentalsGroup(confidenceCalibration, [
+            'how-sure-a-model-says-it-is',
+            'probabilities-or-words',
+            'better-signals-of-confidence',
+        ]),
+        fundamentalsGroup(selfCorrectionSycophancy, [
+            'checking-its-own-work',
+            'where-agreement-comes-from',
+            'pushback-across-turns',
+            'what-makes-a-model-give-way',
+            'debating-models',
+        ]),
+        fundamentalsGroup(modelVersionsScale, [
+            'the-same-name-a-different-model',
+            'abilities-that-seem-to-jump',
+            'bigger-is-not-better-at-everything',
+            'how-long-to-let-it-think',
+            'where-reasoning-models-break',
         ]),
     ],
 };

@@ -21,5 +21,5 @@ exports.allLessons = [
     prompting_js_1.promptsDoNotTravel, prompting_js_1.modelUpgradeBreaksPrompts, prompting_js_1.promptingOrFineTuning, prompting_js_1.machineWrittenPrompts, prompting_js_1.goodAtPrompting,
     ...llm_evaluation_js_1.quiz745Lessons, ...llm_evaluation_js_1.quiz746Lessons, ...llm_evaluation_js_1.quiz747Lessons, ...llm_evaluation_js_1.quiz748Lessons,
     ...llm_evaluation_js_1.quiz749Lessons, ...llm_evaluation_js_1.quiz750Lessons, ...llm_evaluation_js_1.quiz751Lessons, ...llm_evaluation_js_1.quiz752Lessons,
-    ...llm_fundamentals_js_1.quiz753Lessons,
+    ...llm_fundamentals_js_1.quiz753Lessons, ...llm_fundamentals_js_1.quiz754Lessons, ...llm_fundamentals_js_1.quiz755Lessons, ...llm_fundamentals_js_1.quiz756Lessons, ...llm_fundamentals_js_1.quiz757Lessons, ...llm_fundamentals_js_1.quiz758Lessons, ...llm_fundamentals_js_1.quiz759Lessons, ...llm_fundamentals_js_1.quiz760Lessons, ...llm_fundamentals_js_1.quiz761Lessons, ...llm_fundamentals_js_1.quiz762Lessons,
 ];
