@@ -9047,7 +9047,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-37",
             "claim": "For retrieval-augmented code completion, splitting code by function underperforms other chunking by 3.57 to 5.64 points, and the amount of cross-file context matters more than chunk size",
             "grade": "moderate",
-            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Doubling cross-file context from 2,048 to 8,192 tokens added up to 4.2 points",
+            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Raising cross-file context fourfold, from 2,048 to 8,192 tokens, added up to 4.2 points",
             "role": "key",
             "sources": [
                 {
@@ -9083,7 +9083,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-37",
             "claim": "For retrieval-augmented code completion, splitting code by function underperforms other chunking by 3.57 to 5.64 points, and the amount of cross-file context matters more than chunk size",
             "grade": "moderate",
-            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Doubling cross-file context from 2,048 to 8,192 tokens added up to 4.2 points",
+            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Raising cross-file context fourfold, from 2,048 to 8,192 tokens, added up to 4.2 points",
             "role": "key",
             "sources": [
                 {
@@ -187926,7 +187926,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-37",
             "claim": "For retrieval-augmented code completion, splitting code by function underperforms other chunking by 3.57 to 5.64 points, and the amount of cross-file context matters more than chunk size",
             "grade": "moderate",
-            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Doubling cross-file context from 2,048 to 8,192 tokens added up to 4.2 points",
+            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Raising cross-file context fourfold, from 2,048 to 8,192 tokens, added up to 4.2 points",
             "role": "key",
             "sources": [
                 {
