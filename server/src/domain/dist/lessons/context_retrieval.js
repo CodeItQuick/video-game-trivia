@@ -654,7 +654,7 @@ exports.quiz772Lessons = [];
 exports.nearMissesHurtMost = {
     id: 'near-misses-hurt-most',
     area: 'context_retrieval',
-    title: 'Near misses hurt most',
+    title: 'Near misses hurt more',
     claimIds: ['context_retrieval-80', 'context_retrieval-10', 'context_retrieval-78'],
     headings: {
         idea: 'Ten Passages That All Look on Topic',
@@ -747,7 +747,7 @@ exports.nearMissesHurtMost = {
 exports.fewerTokensBetterAnswers = {
     id: 'fewer-tokens-better-answers',
     area: 'context_retrieval',
-    title: 'Fewer tokens, better answers',
+    title: 'Fewer tokens can mean better answers',
     claimIds: ['context_retrieval-77', 'context_retrieval-22', 'context_retrieval-26', 'context_retrieval-109'],
     headings: {
         idea: 'A Better Score and More Context',
@@ -765,8 +765,8 @@ exports.fewerTokensBetterAnswers = {
             prompt: 'Each card sets a leaner context or pipeline against a larger or more elaborate one. Where does each result fall, in its study?',
             bins: ['The leaner side did better', 'The leaner side matched or beat it'],
             cards: [
-                { label: 'A generator-aligned pruning step, against a baseline that the row does not name, 2026', bin: 0, result: 'It gained 12 to 20 percent relative F1 with 76 to 79 percent fewer input tokens.' },
-                { label: 'Selected or compressed context, against a context with more tokens, 2023 and 2024', bin: 0, result: 'Up to 21.4 percent better with about four times fewer tokens on GPT-3.5-Turbo in 2023. In 2024, order-preserving retrieval beat full long context with far fewer tokens.' },
+                { label: 'A generator-aligned pruning step, against a baseline that the row does not name, 2026', bin: 0, result: 'It gained 12 to 20 percent relative F1 with 76 to 79 percent fewer input tokens, and the row does not name the models.' },
+                { label: 'Selected or compressed context, against a context with more tokens, 2023 and 2024', bin: 0, result: 'Up to 21.4 percent better with about four times fewer tokens on GPT-3.5-Turbo in 2023. In 2024, order-preserving retrieval beat full long context with far fewer tokens, and the row does not name its model.' },
                 { label: 'A simple retrieve-then-read pipeline, against multi-stage pipelines, 2024 and 2025', bin: 1, result: 'It matched or beat them under matched token budgets, on long-context QA benchmarks.' },
             ],
         },
@@ -799,7 +799,7 @@ exports.fewerTokensBetterAnswers = {
     myth: {
         claimId: 'context_retrieval-109',
         heading: 'The myth of the better score',
-        text: 'The belief goes like this: a higher retrieval relevance score means a better final answer. Tune the retriever, and the answers follow. We searched the research for this belief and found it contradicted. Relevance metrics correlated weakly, and sometimes negatively, with answer quality, and judged retrievability fell to chance.',
+        text: 'The belief goes like this: a higher retrieval relevance score means a better final answer. We searched the research for this belief and found it contradicted. Relevance metrics correlated weakly, and sometimes negatively, with answer quality, and judged retrievability fell to chance.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -847,14 +847,14 @@ exports.compressingWhatYouRetrieved = {
     idea: 'Suppose that your retrieved passages are too long for the budget, so you plan to squeeze them before the model reads them. You can summarize them, keep only some sentences or prune tokens, much as you trim a long email thread before you forward it. Which way keeps the answer, and does the squeeze save you time at all? This lesson looks at what compression keeps, which method wins, when it saves time and what happens outside English, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'When retrieved text was summarized, filtered or reworded, accuracy depended on whether the answer-bearing content survived, not on the wording, structure or length, in a 2026 comparison across four generators, and a 2025 study found that some compressors drop key details. Extractive compression often beat abstractive summaries and token pruning, and allowed up to 10 times compression with little accuracy loss, on long-context tasks with open models in 2024. Compression saved end-to-end time only when prompt length, compression ratio and hardware were matched, in one 2026 study over several open LLMs and three GPU classes. Compressors trained on English supervision stripped the useful content out of non-English contexts at keep rates where English text survived, in one 2026 audit of eleven target models from ten vendors.',
+        alt: 'When retrieved text was summarized, filtered or reworded, accuracy depended on whether the answer-bearing content survived, not on the wording, structure or length, in a 2026 comparison across four generators, and a 2025 study found that some compressors drop key details. Extractive compression often beat abstractive summaries and token pruning, and allowed up to 10 times compression with little accuracy loss, in one 2024 standardized comparison on long-context tasks with open models, with marginal gains on summarization tasks. Compression saved end-to-end time only when prompt length, compression ratio and hardware were matched, in one 2026 study over several open LLMs and three GPU classes. Compressors trained on English supervision stripped the useful content out of non-English contexts at keep rates where English text survived, in one 2026 audit of eleven target models from ten vendors.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
             // QUIZ-773. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['The wording against the answer-bearing content', 'Accuracy depended on whether the answer-bearing content survived', 'Four generators, 2026, and a 2025 study'],
-                ['Extractive compression against summaries and token pruning', 'Often better, with up to 10 times compression at little accuracy loss', 'Open models on long-context tasks, 2024'],
+                ['Extractive compression against summaries and token pruning', 'Often better, up to 10 times compression at little accuracy loss, marginal gains on summarization', 'Open models on long-context tasks, 2024'],
                 ['Compression time against the time it saves', 'Saved end-to-end time only when prompt length, compression ratio and hardware were matched', 'Several open LLMs, three GPU classes, 2026'],
                 ['English-trained compressors on other languages', 'Stripped the useful content at keep rates where English text survived', 'Eleven target models from ten vendors, 2026'],
             ],
@@ -898,7 +898,7 @@ exports.compressingWhatYouRetrieved = {
             {
                 question: 'Extractive compression keeps whole relevant sentences. Up to how many times compression did it allow with little accuracy loss?',
                 min: 1, max: 50, low: 10, high: 10, unit: 'times', claimId: 'context_retrieval-81',
-                reveal: 'Up to 10 times compression, with little accuracy loss.',
+                reveal: 'Up to 10 times compression with little accuracy loss, on long-context tasks with open models in one 2024 comparison.',
             },
         ],
     },
