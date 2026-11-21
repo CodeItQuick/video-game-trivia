@@ -29534,7 +29534,7 @@ at 1280 px and 375 px ran on the whole of E53. The user read the batch on
 
 ## E54 — Context & Retrieval Lessons
 
-**E54 is complete, 2026-11-21.** Context & Retrieval has 37 lessons in six groups, in the reading order of the plan, and the claims script lists no claim without a lesson. The user read the lessons. The `adversarial-pr-review` left one finding, filed as QUIZ-782. QUIZ-779, QUIZ-780 and QUIZ-781 stay open.
+**E54 is complete, 2026-11-21.** Context & Retrieval has 37 lessons in six groups, in the reading order of the plan, and the claims script lists no claim without a lesson. The user read the lessons. The `adversarial-pr-review` left one finding, filed as QUIZ-782. QUIZ-779 to QUIZ-782 shipped on 2026-11-21.
 
 Filed on 2026-11-21, after E53. The user asked for lessons for the Context &
 Retrieval branch, with this backlog as the record.
@@ -30054,7 +30054,7 @@ batch in its own worktree on `quiz-778-context-retrieval`, and merge it into
 ---
 
 ### QUIZ-779 · Three Context & Retrieval ledger rows hide a year or a model
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the fresh agent read of QUIZ-766 on 2026-11-21. Three rows of
 `docs/research/practice/context_retrieval.md` leave out a fact that a lesson
 must give, so the lessons on them stay vague.
@@ -30080,8 +30080,10 @@ two lessons can say them.
 
 **Commit:** `. d Give three Context & Retrieval rows their year and model`
 
+**Shipped:** 2026-11-21 in `867ee0ac` on `aws-dlc-workflow`. Read from the sources: `-02` names PaLM, beaten by the 11B Atlas in 2022, with the medical result from 2024. `-71` is GPT-4, not GPT-4o. `-05` is a 2025 study, and its 0 and 6 percent are on the questions that the curated source covers. `what-retrieval-buys` and `fewer-made-up-answers-not-none` say this. The commit took `! C`, because it changes 9 lesson strings.
+
 ### QUIZ-780 · A gap guesser round fails on a figure with a thousands comma
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the QUIZ-772 batch on 2026-11-21. Row `context_retrieval-136`
 writes "2,500", and `gapGuesserProblems` in `domain/src/lessons/lesson-check.ts`
 compares `String(2500)` with the claim text. The domain build then fails the
@@ -30102,10 +30104,12 @@ thousands comma.
 
 **Commit:** `^ B Let a gap guesser round match a figure with a thousands comma`
 
+**Shipped:** 2026-11-21 in `0e852113`, `c9f333a3` and `4b756a9b` on `aws-dlc-workflow`. `hasValue` in `domain/src/lessons/lesson-check.ts` accepts the plain or the comma form, in the gap guesser, game and bars checks, because the three shared the defect. The test covers a comma value, and the existing tests cover a missing value. Lesson 21 does not get its `-136` round back here.
+
 ---
 
 ### QUIZ-781 · Ledger row `-37` says "doubling" for a fourfold change
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the E54 close on 2026-11-21. The boundary of
 `context_retrieval-37` in `docs/research/practice/context_retrieval.md` says
 "Doubling cross-file context from 2,048 to 8,192 tokens". 8,192 is four times
@@ -30122,10 +30126,12 @@ change that the source does not measure.
 
 **Commit:** `. d Correct the context change in ledger row context_retrieval-37`
 
+**Shipped:** 2026-11-21 in `06d6bd82` on `aws-dlc-workflow`. The `-37` boundary now says "Raising cross-file context fourfold, from 2,048 to 8,192 tokens", and the regenerated citations carry it.
+
 ---
 
 ### QUIZ-782 · No test pins the reading order inside a lesson group
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the `adversarial-pr-review` of E54 on 2026-11-21. A hunter
 raised it, and a refuter could not disprove it. `groupProblems` in
 `domain/src/lessons/lesson-check.ts` checks only that each lesson is in one
@@ -30147,6 +30153,8 @@ order and the "Next lesson" link, and every test still passes.
 - `npm test` passes
 
 **Commit:** `. t Pin the lesson reading order inside each group`
+
+**Shipped:** 2026-11-21 in `b29be3c1` on `aws-dlc-workflow`. `the lesson reading order inside each group` in `domain/tests/lessons.test.ts` pins the `lessonIds` of each group for the three areas.
 
 ---
 
@@ -30915,7 +30923,7 @@ order and the "Next lesson" link, and every test still passes.
 | QUIZ-776 | Write the long context choice and repository context lessons                                                                  | E54 Context & Retrieval Lessons              | P3 | Yes       |
 | QUIZ-777 | Write the whole repository and code structure lessons                                                                         | E54 Context & Retrieval Lessons              | P3 | Yes       |
 | QUIZ-778 | Write the code chunking and library documentation lessons                                                                     | E54 Context & Retrieval Lessons              | P3 | Yes       |
-| QUIZ-779 | Three Context & Retrieval ledger rows hide a year or a model                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-780 | A gap guesser round fails on a figure with a thousands comma                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-781 | Ledger row `-37` says "doubling" for a fourfold change                                                                        | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-782 | No test pins the reading order inside a lesson group                                                                          | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-779 | Three Context & Retrieval ledger rows hide a year or a model                                                                  | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-780 | A gap guesser round fails on a figure with a thousands comma                                                                  | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-781 | Ledger row `-37` says "doubling" for a fourfold change                                                                        | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-782 | No test pins the reading order inside a lesson group                                                                          | E54 Context & Retrieval Lessons              | P3 | Yes       |

@@ -441,9 +441,9 @@ rounds on `-70` and `-72`, whose figures are only in the boundary (log entry
 QUIZ-755-1). One round passes the build, so do not turn "about half" into a
 value to get a second round (log entry QUIZ-757-2). For a lower bound such as
 "over 70", set `low` and `high` to 70, and keep "over" in the question and the
-reveal (log entry QUIZ-755-2). The check compares `String(value)` with the claim
-text, so a figure written with a thousands comma, such as "2,500", fails the
-round. Pick another round until QUIZ-780 ships (log entry QUIZ-772-3). If the
+reveal (log entry QUIZ-755-2). The check accepts a value in the claim text with
+or without a thousands comma, so 2500 matches "2,500" (QUIZ-780, log entry
+QUIZ-772-3). If the
 claim gives a pair that its boundary does not map to a method, take one round
 on the larger value, and do not say which method gave it (log entry QUIZ-775-2).
 
