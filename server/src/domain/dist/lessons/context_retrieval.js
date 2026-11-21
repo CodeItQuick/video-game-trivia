@@ -669,14 +669,14 @@ exports.theAdvertisedWindowAndTheRealOne = {
     idea: 'Suppose that a model card promises a long context window, and your documents fit inside it with room to spare. So you paste the whole input in and expect the model to read all of it with the same care. The window on the box is a bit like the top speed on a car dashboard: a number that you rarely see on the road. This lesson looks at how much of an advertised window a model really uses, and what input length alone does to accuracy, in studies from 2024 and 2025.',
     show: {
         illustrative: false,
-        alt: 'A model\'s effective context is far shorter than its advertised window: of 17 models that claimed 32K tokens or more, only half performed satisfactorily at 32K, in the 2024 RULER results, replicated in 2025, and the row does not name the models. Input length alone degraded performance by 13.9 to 85 percent even when the model retrieved every relevant fact, and even when the extra tokens were whitespace, in one 2025 study of five open and closed models, including GPT-4o, all within the claimed window.',
+        alt: 'A model\'s effective context is far shorter than its advertised window: of 17 models that claimed 32K tokens or more, only half performed satisfactorily at 32K, in the 2024 RULER results, replicated in 2025, and the row does not name the models. Input length alone degraded performance by 13.9 to 85 percent even when the model retrieved every relevant fact, and even when the extra tokens were whitespace, in one 2025 study of five open and closed models, including GPT-4o, on math, QA and code, all within the claimed window.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
             // QUIZ-775. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['The advertised window against the effective one', 'Of 17 models that claimed 32K tokens or more, only half performed satisfactorily at 32K', 'Models not named, RULER 2024, replicated in 2025'],
-                ['Input length alone, with every relevant fact retrieved', 'Performance down by 13.9 to 85 percent, even with whitespace as the extra tokens', 'Five open and closed models, including GPT-4o, one 2025 study'],
+                ['Input length alone, with every relevant fact retrieved', 'Performance down by 13.9 to 85 percent, even with whitespace as the extra tokens', 'Five open and closed models, including GPT-4o, on math, QA and code, one 2025 study'],
             ],
             claimIds: ['context_retrieval-17', 'context_retrieval-19'],
         },
@@ -706,7 +706,7 @@ exports.theAdvertisedWindowAndTheRealOne = {
     myth: {
         claimId: 'context_retrieval-45',
         heading: 'The myth of the full window',
-        text: 'The belief goes like this: a model uses its whole advertised context window equally well. If the window is big enough for the input, every token in it counts the same. We searched the research for this belief and found it contradicted across three benchmarks of 2024 and 2025 models.',
+        text: 'The belief goes like this: a model uses its whole advertised context window equally well. We searched the research for this belief. We found it contradicted across three benchmarks of 2024 and 2025 models.',
     },
     gapGuesser: {
         heading: 'Gap guesser',
@@ -759,15 +759,15 @@ exports.placementInARealPipeline = {
     idea: 'Suppose that you read about lost in the middle, and you want to fix it in your own retrieval pipeline. The plan sounds tidy: put the best passages where the model looks hardest, and the answers improve. Every team has a favorite trick for this, and some tricks even come with numbers. This lesson looks at the fixes for position that work at inference time, what happens to reordering in a real retriever-fed pipeline, and what decides which source a model cites, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Calibrating attention or permuting the documents across several runs and voting improved long-context accuracy by up to 15 and 24 points, in 2024 studies on open models and on GPT-4 and Claude 3 Opus era models. In real retrieval pipelines, reordering passages to suit the model\'s position bias did no better than random shuffling, in a 2025 study and a 2026 reproduction, and the row does not name the models. With the right document fixed in first place, answers still changed substantially across orderings of the other documents, in one 2026 study with open models. When two retrieved sources compete, topical relevance and list position decide which one a model cites first, in one 2026 study over six LLMs.',
+        alt: 'Calibrating attention or permuting the documents across several runs and voting improved long-context accuracy by up to 15 and 24 points, in 2024 studies on open models and on GPT-4 and Claude 3 Opus era models. In real retrieval pipelines, reordering passages to suit the model\'s position bias did no better than random shuffling, in a 2025 study, and a 2026 reproduction found that idealized position results do not always transfer to retriever-fed pipelines, and the row does not name the models. With the right document fixed in first place, answers still changed substantially across orderings of the other documents, in one 2026 study, top-5 retrieval on three QA datasets with open models. When two retrieved sources compete, topical relevance and list position decide which one a model cites first, in one 2026 study over six LLMs.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
             // QUIZ-775. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Inference-time fixes for positional bias', 'Long-context accuracy up by up to 15 and 24 points, at extra computation', 'Open models, and GPT-4 and Claude 3 Opus era models, 2024'],
-                ['Reordering passages in a real pipeline', 'No better than random shuffling', 'Models not named, 2025 study and 2026 reproduction'],
-                ['The right document first, and the order of the rest', 'Answers still changed substantially', 'Open models, not named, one 2026 study'],
+                ['Reordering passages in a real pipeline', 'No better than random shuffling', 'Models not named, 2025 study'],
+                ['The right document first, and the order of the rest', 'Answers still changed substantially', 'Open models, not named, one 2026 study, top-5 retrieval on three QA datasets'],
                 ['Two competing sources', 'Topical relevance and list position decide which one is cited first, formatting edits little', 'Six LLMs, not named, one 2026 study'],
             ],
             claimIds: ['context_retrieval-43', 'context_retrieval-84', 'context_retrieval-85', 'context_retrieval-144'],
@@ -787,7 +787,7 @@ exports.placementInARealPipeline = {
             text: 'So does a fix for position hold up once a real retriever feeds the model? In real retrieval pipelines, reordering passages to suit the model\'s position bias did no better than random shuffling, because distracting passages also sit at the favored ranks. A 2025 study found this on three benchmarks, and a 2026 reproduction found that idealized position results do not always transfer to retriever-fed pipelines on current LLMs. The row does not name the models.',
             claimId: 'context_retrieval-84',
             check: { statement: 'In real retrieval pipelines, reordering passages for position bias beat random shuffling.', verdict: 'False' },
-            badge: 'Real pipelines, 2025 and 2026 studies',
+            badge: 'Real pipelines, a 2025 study',
             withMyth: true,
         },
         {
@@ -808,7 +808,7 @@ exports.placementInARealPipeline = {
     myth: {
         claimId: 'context_retrieval-110',
         heading: 'The myth of the middle as the main problem',
-        text: 'The belief goes like this: lost in the middle is the main problem to fix in a production retrieval pipeline. Fix where the passages sit, and the pipeline is fixed. We searched the research for this belief and found it contradicted. A 2025 study names the effect as prominent in controlled settings and finds it marginal in real pipelines.',
+        text: 'The belief goes like this: lost in the middle is the main problem to fix in a production retrieval pipeline. We searched the research for this belief and found it contradicted. A 2025 study names the effect as prominent in controlled settings and finds it marginal in real pipelines.',
     },
     gapGuesser: {
         heading: 'Gap guesser',
@@ -912,7 +912,7 @@ exports.whatANeedleTestMisses = {
     myth: {
         claimId: 'context_retrieval-50',
         heading: 'The myth of the passed needle test',
-        text: 'The belief goes like this: a near-perfect needle-in-a-haystack score shows that a model handles long context. Pass the needle test, and the long inputs are safe. We searched the research for this belief and found it contradicted by two benchmarks built to test exactly this.',
+        text: 'The belief goes like this: a near-perfect needle-in-a-haystack score shows that a model handles long context. We searched the research for this belief. We found it contradicted by two benchmarks built to test exactly this.',
     },
     detective: {
         heading: 'Detective case',
@@ -923,15 +923,15 @@ exports.whatANeedleTestMisses = {
             { label: 'The vendor test', text: 'In the vendor needle test, the needle uses the same words as the question.' },
             {
                 label: 'The needle benchmarks', claimId: 'context_retrieval-18',
-                text: 'A near-perfect needle-in-a-haystack score overstates long-context ability, because the test lets the model match the needle literally.',
+                text: 'A near-perfect needle-in-a-haystack score overstates long-context ability, because the test lets the model match the needle literally, in two 2024 and 2025 benchmarks.',
             },
             {
                 label: 'The reasoning benchmarks', claimId: 'context_retrieval-20',
-                text: 'Reasoning models and chain-of-thought prompting do not rescue long-context retrieval.',
+                text: 'Reasoning models and chain-of-thought prompting do not rescue long-context retrieval, in two 2025 benchmarks.',
             },
             {
                 label: 'The self-consistency study', claimId: 'context_retrieval-21',
-                text: 'Self-consistency degrades performance on long-context tasks instead of improving it.',
+                text: 'Self-consistency degrades performance on long-context tasks instead of improving it, in one 2024 study.',
             },
         ],
         suspects: ['The prompt format', 'Too few sampled answers', 'No reasoning step', 'A needle score that the model earned by literal matching'],
