@@ -30052,6 +30052,28 @@ two lessons can say them.
 
 **Commit:** `. d Give three Context & Retrieval rows their year and model`
 
+### QUIZ-780 · A gap guesser round fails on a figure with a thousands comma
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the QUIZ-772 batch on 2026-11-21. Row `context_retrieval-136`
+writes "2,500", and `gapGuesserProblems` in `domain/src/lessons/lesson-check.ts`
+compares `String(2500)` with the claim text. The domain build then fails the
+round with "value 2500 is not in the text". The skill `writing-a-lesson` does
+not say this.
+
+The cost: a claim whose figure has a thousands comma cannot take a gap guesser
+round. Lesson 21, `more-passages-then-worse-answers`, dropped its `-136` round
+for this reason.
+
+**Value alone:** a gap guesser round can use a figure that its row writes with a
+thousands comma.
+
+**Acceptance Criteria:**
+- `gapGuesserProblems` accepts a value that the claim text writes with thousands commas
+- A test in `domain/tests/` covers a value with a comma and a value that is missing from the text
+- The domain build exits 0
+
+**Commit:** `^ B Let a gap guesser round match a figure with a thousands comma`
+
 ---
 
 ## Summary Table
@@ -30820,3 +30842,4 @@ two lessons can say them.
 | QUIZ-777 | Write the whole repository and code structure lessons                                                                         | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-778 | Write the code chunking and library documentation lessons                                                                     | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-779 | Three Context & Retrieval ledger rows hide a year or a model                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-780 | A gap guesser round fails on a figure with a thousands comma                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
