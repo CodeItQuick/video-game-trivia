@@ -167,14 +167,17 @@ exports.lessonGroups = {
         // QUIZ-770
         ]),
         retrievalGroup(chunkingPreparation, [
-        // QUIZ-770
-        // QUIZ-771
-        // QUIZ-772
+            // QUIZ-770
+            // QUIZ-771
+            // QUIZ-772
+            'is-semantic-chunking-worth-it',
+            'what-each-chunk-carries',
         ]),
         retrievalGroup(contextSelection, [
-        // QUIZ-772
-        // QUIZ-773
-        // QUIZ-774
+            // QUIZ-772
+            'more-passages-then-worse-answers',
+            // QUIZ-773
+            // QUIZ-774
         ]),
         retrievalGroup(longContextPlacement, [
         // QUIZ-774
