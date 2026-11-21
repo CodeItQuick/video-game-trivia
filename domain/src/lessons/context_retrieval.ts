@@ -797,7 +797,7 @@ export const keywordSearchAsTheBaseline: Lesson = {
             heading: 'BM25 against a dense retriever from another domain',
             text: 'But what if the retriever learned one domain and your documents come from another? BM25 keyword search is a robust zero-shot baseline, and dense retrievers trained on one domain often underperform it on another. This held for 2021 and 2022 retrievers on 18 English datasets, and the row does not name the retrievers. It was replicated in 11 languages, and in Dutch in 2024.',
             claimId: 'context_retrieval-27',
-            check: { statement: 'For 2021 and 2022 retrievers on 18 English datasets, dense retrievers trained on one domain beat BM25 on every other domain tested.', verdict: 'False' },
+            check: { statement: 'For 2021 and 2022 retrievers, dense retrievers trained on one domain beat BM25 on every other domain tested.', verdict: 'False' },
             badge: 'Out of domain, 2021 and 2022 retrievers',
             withMyth: true,
         },
@@ -897,7 +897,7 @@ export const keywordAndDenseTogether: Lesson = {
             heading: 'Reranking BM25 results, against a neural first stage',
             text: 'What if you cannot afford to run a neural model over every document? Reranking the top BM25 results with a neural model is an effective, budget-friendly design, often better than using the neural model as the first-stage retriever. This held on BEIR in 2021, for 2023 embedding APIs on English, and in a 2024 Dutch replication, and the row does not name the models. Reranking costs more compute per query than first-stage retrieval.',
             claimId: 'context_retrieval-31',
-            check: { statement: 'On BEIR in 2021, for 2023 embedding APIs on English and in a 2024 Dutch replication, reranking the top BM25 results with a neural model was often better than using that model as the first-stage retriever.', verdict: 'True' },
+            check: { statement: 'In 2021 to 2024 studies, a neural reranker on top BM25 results often beat that model as the first stage.', verdict: 'True' },
             badge: 'BEIR 2021, APIs 2023, Dutch 2024',
         },
         {
