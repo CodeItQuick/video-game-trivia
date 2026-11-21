@@ -365,7 +365,7 @@ export const whenTheSourcesCannotAnswer: Lesson = {
     idea: 'Suppose that your assistant answers from your own documents, and a user asks about a feature that the documents never mention. A good colleague would shrug, say that the docs do not cover it, and go and find out. What does a model do when the passages in front of it cannot answer the question? This lesson looks at what models did with retrieved passages that could not answer or that contradicted each other, and at how sure a search answer sounds, in studies of GPT-3.5-era to 2026 systems.',
     show: {
         illustrative: false,
-        alt: 'Retrieval-augmented models often failed to notice that the retrieved set could not answer the question or contradicted itself, and hallucinated an answer instead, in three independent studies on GPT-3.5-era and 2024 models, including Gemini and Claude. Models often failed to stay faithful to retrieved context that was unanswerable, inconsistent or counterfactual, and larger models were not more faithful, on FaithEval over open and proprietary models of 2024 that the row does not name. Adding web search to a model cut hedging language by up to 60 percent while keeping its confident language, in one 2026 study of five systems including Search GPT, Perplexity and Google AI Overviews.',
+        alt: 'Retrieval-augmented models often failed to notice that the retrieved set could not answer the question or contradicted itself, and hallucinated an answer instead, in three independent studies on GPT-3.5-era and 2024 models, including Gemini and Claude. Models often failed to stay faithful to retrieved context that was unanswerable, inconsistent or counterfactual, and larger models were not more faithful, on FaithEval over open and proprietary models of 2024 that the row does not name. Adding web search to a model cut hedging language by up to 60 percent while keeping its confident language, in one 2026 study of five systems including Search GPT, Perplexity and Google AI Overviews, and the row does not name the models.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
@@ -384,7 +384,7 @@ export const whenTheSourcesCannotAnswer: Lesson = {
             heading: 'A retrieved set that cannot answer against a made-up answer',
             text: 'When the retrieved passages cannot answer, does the model say so? Retrieval-augmented models often fail to notice that the retrieved set cannot answer the question or contradicts itself, and they hallucinate an answer instead. Three independent studies found this on GPT-3.5-era and 2024 models, including Gemini and Claude. The studies also found imperfect retrieval to be common as well as harmful.',
             claimId: 'context_retrieval-11',
-            check: { statement: 'Retrieval-augmented models often noticed that the passages could not answer, and said so.', verdict: 'False' },
+            check: { statement: 'In three studies of GPT-3.5-era and 2024 models, retrieval-augmented models often noticed and said that the passages could not answer.', verdict: 'False' },
             badge: 'Three studies, GPT-3.5-era and 2024 models',
         },
         {
@@ -392,7 +392,7 @@ export const whenTheSourcesCannotAnswer: Lesson = {
             text: 'Will a larger model stay closer to what the passages say? Models often fail to stay faithful to retrieved context that is unanswerable, inconsistent or counterfactual, and larger models were not more faithful. The FaithEval benchmark found this on 4.9K problems over open and proprietary models of 2024, and the row does not name the models. It agrees with the first finding.',
             claimId: 'context_retrieval-70',
             check: { statement: 'On FaithEval, the larger models were more faithful to unanswerable or inconsistent context.', verdict: 'False' },
-            badge: 'FaithEval, open and proprietary models, 2024',
+            badge: 'FaithEval, 2024 open and proprietary models, not named',
         },
         {
             heading: 'Hedging language with web search and without it',
@@ -500,7 +500,7 @@ export const citationsThatDoNotBackTheAnswer: Lesson = {
     myth: {
         claimId: 'context_retrieval-143',
         heading: 'The myth of the citation as support',
-        text: 'The belief goes like this: citations in an AI answer show that the answer is supported by its sources. A citation after the sentence means that its source supports the sentence. We searched the research for this belief and found it contradicted. Two audits name the trustworthy appearance of cited answers as the risk, and measure the gap.',
+        text: 'The belief goes like this: citations in an AI answer show that the answer is supported by its sources. We searched the research for this belief and found it contradicted. Two audits name the trustworthy appearance of cited answers as the risk, and measure the gap.',
     },
     detective: {
         heading: 'Detective case',
@@ -521,7 +521,7 @@ export const citationsThatDoNotBackTheAnswer: Lesson = {
         ],
         suspects: ['The citations point to pages that do not exist', 'The search returned pages with the wrong limits', 'The answers add specifics that their cited pages do not hold'],
         culprit: 2,
-        solution: 'The answers add specifics that their cited pages do not hold. The links open real pages, which rules out invented sources, and the cited pages state the right limits, which rules out the search. The audits found the right evidence in the sources of many wrong cited answers, and more invented specifics than outright contradictions.',
+        solution: 'The answers add specifics that their cited pages do not hold. The links open real pages, which rules out invented sources, and the cited pages state the right limits, which rules out the search. One 2026 audit of Google AI summaries found the right evidence in the sources of many wrong cited answers, and one 2026 audit of Gemini 2.5 Pro found more invented specifics than outright contradictions.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -570,7 +570,7 @@ export const checkingTheCitations: Lesson = {
     idea: 'Suppose that you decide to check the citations of each answer before it ships. Good plan, but who does the checking, and with what? A person costs time, a model costs money, and a metric costs almost nothing, which sounds like a bargain until you ask what it measures. This lesson looks at citation checks after generation, attribution checkers and faithfulness metrics, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Checking each generated citation against the retrieved documents after generation caught many bad citations at low cost, in a 2025 production study and a 2026 biomedical system, and the row does not name the models. Automatic attribution checking was hard even for strong models: a fine-tuned GPT-3.5 reached about 80 percent macro-F1 on whether a claim is supported, on one 2024 benchmark. Automatic faithfulness metrics struggled to tell a citation that partly supports a claim from one that fully supports it or not at all, and no single metric was best, in 2024 comparisons against human judgments, and a 2026 study found RAGAs faithfulness of limited reliability on academic texts.',
+        alt: 'Checking each generated citation against the retrieved documents after generation caught many bad citations at low cost, in a 2025 production study and a 2026 biomedical system, and the row does not name the models. Automatic attribution checking was hard even for strong models: a fine-tuned GPT-3.5 reached about 80 percent macro-F1 on whether a claim is supported, on one 2024 benchmark. Automatic faithfulness metrics struggled to tell a citation that partly supports a claim from one that fully supports it or not at all, and no single metric was best, in 2024 comparisons against human judgments, and a 2026 study found RAGAs faithfulness of limited reliability on academic texts, and the row does not name the models.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
@@ -586,11 +586,11 @@ export const checkingTheCitations: Lesson = {
     // QUIZ-767. From the reader's own case (is a check worth it), to a model as the checker, to a metric as the checker.
     findings: [
         {
-            heading: 'A citation check after generation against no check',
+            heading: 'A citation check after generation and its cost',
             text: 'Is a check after generation worth its cost? Checking each generated citation against the retrieved documents after generation catches many bad citations at low cost. A 2025 production study found a 15.46 percent relative accuracy gain, enough to swap in a model about 12 times cheaper. In a 2026 biomedical system, claim verification cut hallucinated citations, and the row does not name the models of either study.',
             claimId: 'context_retrieval-140',
             check: { statement: 'In a 2025 production study, a citation check after generation gave a 15.46 percent relative accuracy gain.', verdict: 'True' },
-            badge: 'Production and biomedical studies, 2025 and 2026',
+            badge: '2025 production, 2026 biomedical, models not named',
         },
         {
             heading: 'A fine-tuned GPT-3.5 against the attribution task',
@@ -603,8 +603,8 @@ export const checkingTheCitations: Lesson = {
             heading: 'Partial support against full support in a faithfulness metric',
             text: 'And what about a cheap automatic metric? Automatic faithfulness metrics struggle to tell a citation that partly supports a claim from one that fully supports it or not at all, and no single metric was best. 2024 comparisons against human judgments of citation support found this. A 2026 study found RAGAs faithfulness of limited reliability on academic texts, and the row does not name the models that wrote the answers.',
             claimId: 'context_retrieval-69',
-            check: { statement: 'One faithfulness metric was best at telling partial support from full support.', verdict: 'False' },
-            badge: 'Faithfulness metrics, 2024 and 2026 studies',
+            check: { statement: 'In 2024 comparisons against human judgments, one faithfulness metric was best.', verdict: 'False' },
+            badge: 'Faithfulness metrics, 2024 and 2026, models not named',
         },
     ],
     gapGuesser: {
@@ -625,7 +625,7 @@ export const checkingTheCitations: Lesson = {
             {
                 text: 'Skip the check. A citation check after generation costs too much for what it catches.',
                 claimId: 'context_retrieval-140',
-                feedback: 'The finding "A citation check after generation against no check" rules this out.',
+                feedback: 'The finding "A citation check after generation and its cost" rules this out.',
             },
             {
                 text: 'Trust a fine-tuned checker model as you would a human reviewer, because attribution is easy for a strong model.',
