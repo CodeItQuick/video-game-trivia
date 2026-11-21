@@ -30096,6 +30096,32 @@ change that the source does not measure.
 
 ---
 
+### QUIZ-782 · No test pins the reading order inside a lesson group
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the `adversarial-pr-review` of E54 on 2026-11-21. A hunter
+raised it, and a refuter could not disprove it. `groupProblems` in
+`domain/src/lessons/lesson-check.ts` checks only that each lesson is in one
+group. `domain/tests/lessons.test.ts` pins the group titles of
+`context_retrieval` and the `allLessons` order from `index.ts`, not the order
+of the ids in `groups.ts`. The real-data tests in
+`domain/tests/lesson-view.test.ts` cover only `prompting` and `agentic_coding`,
+and they compare group titles. `llm_fundamentals` and `llm_evaluation` have
+the same gap.
+
+The cost: two lessons that change places inside one group change the reading
+order and the "Next lesson" link, and every test still passes.
+
+**Value alone:** a change to the reading order of any lesson area fails a test.
+
+**Acceptance Criteria:**
+- A test pins `lessonGroups[area]!.map(group => group.lessonIds)` as a literal for `context_retrieval`, `llm_fundamentals` and `llm_evaluation`
+- A swap of two ids inside one group fails that test
+- `npm test` passes
+
+**Commit:** `. t Pin the lesson reading order inside each group`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -30864,3 +30890,4 @@ change that the source does not measure.
 | QUIZ-779 | Three Context & Retrieval ledger rows hide a year or a model                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-780 | A gap guesser round fails on a figure with a thousands comma                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-781 | Ledger row `-37` says "doubling" for a fourfold change                                                                   | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-782 | No test pins the reading order inside a lesson group                                                                          | E54 Context & Retrieval Lessons              | P3 | No        |
