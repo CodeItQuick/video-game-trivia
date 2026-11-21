@@ -197,6 +197,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         retrievalGroup(contextSelection, [
             // QUIZ-772
             // QUIZ-773
+            'near-misses-hurt-most',
+            'fewer-tokens-better-answers',
+            'compressing-what-you-retrieved',
             // QUIZ-774
         ]),
         retrievalGroup(longContextPlacement, [
