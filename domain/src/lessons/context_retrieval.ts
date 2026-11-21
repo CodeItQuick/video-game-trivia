@@ -385,7 +385,7 @@ export const noBestChunkSize: Lesson = {
             bins: ['The smaller units did better', 'The larger chunks did better', 'No size was best'],
             cards: [
                 { label: 'Precision and recall, three 2025 and 2026 studies', bin: 2, result: 'No chunk size was best: small chunks favored precision, large chunks favored recall.' },
-                { label: 'Recall and single-hop accuracy, LLaMA-2-7B-Chat, 2025', bin: 0, result: 'Single propositions raised them, but the advantage faded on multi-hop questions.' },
+                { label: 'Recall and single-hop accuracy, DPR, Contriever and LLaMA-2-7B-Chat, 2025', bin: 0, result: 'Single propositions raised them, but the advantage faded on multi-hop questions.' },
                 { label: 'Retrieval latency, two 2026 studies', bin: 1, result: 'Larger chunks cut it, and smaller chunks enlarged the index and raised it.' },
             ],
         },
@@ -400,7 +400,7 @@ export const noBestChunkSize: Lesson = {
             badge: 'Chunk size, three studies, 2025 and 2026',
             aside: {
                 heading: 'Where the failures started',
-                text: 'In one of the three studies, 17.9 percent of the failures came from chunk boundaries.',
+                text: 'In one of the three studies, 17.9 percent of the failures came from chunk boundaries. The row does not name the model for this figure.',
             },
         },
         {
@@ -408,7 +408,7 @@ export const noBestChunkSize: Lesson = {
             text: 'What if you go as small as a single proposition? Finer retrieval units such as single propositions raise recall and single-hop accuracy, but the advantage fades on multi-hop questions. One 2025 controlled study found this with the DPR and Contriever retrievers and LLaMA-2-7B-Chat. It tested NQ, TriviaQA and HotpotQA.',
             claimId: 'context_retrieval-64',
             check: { statement: 'Single propositions kept their advantage on multi-hop questions.', verdict: 'False' },
-            badge: 'Propositions, LLaMA-2-7B-Chat, 2025',
+            badge: 'Propositions, DPR, Contriever and LLaMA-2, 2025',
             aside: {
                 heading: 'Precision or recall?',
                 text: 'The first finding ties small chunks to precision, and this study ties single propositions to recall. The two rows measure different setups, so read each result with its own study.',
@@ -469,7 +469,7 @@ export const chunkingMovesTheScore: Lesson = {
     idea: 'Suppose that you choose a chunker for a new set of documents, and the deadline is close. The chunker feels like plumbing, so you take the default and spend the effort on the model instead. When the scores come back poor, the usual fixes are a bigger embedding model or a careful read of the chunks. This lesson looks at how much the chunking alone moves a score, whether a bigger embedding model makes up for it, and whether a reader can tell good chunks from bad ones, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Changing only the chunking, with the model and retriever held fixed, moved retrieval and answer quality by large margins in 2025 and 2026 studies: Gemini 1.0 Pro clinical answers rose from 50 to 87 percent accurate with topic-aligned chunks on 30 questions. A larger embedding model scored higher but stayed sensitive to poor segmentation, across five or more embedding models in 2025 and 2026 studies that the row does not name. Neither five engineers nor five 2025-era LLMs could tell by reading which version of a document would retrieve better, in one 2026 study of 100 manufacturing cases.',
+        alt: 'Changing only the chunking, with the model and retriever held fixed, moved retrieval and answer quality by large margins in 2025 and 2026 studies: Gemini 1.0 Pro clinical answers rose from 50 to 87 percent accurate with topic-aligned chunks on 30 questions. A larger embedding model scored higher but stayed sensitive to poor segmentation, across five or more embedding models that the row does not name, in 2025 and 2026 studies. Neither five engineers nor five 2025-era LLMs could tell by reading which version of a document would retrieve better, in one 2026 study of 100 manufacturing cases, one chunk a case.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
@@ -477,7 +477,7 @@ export const chunkingMovesTheScore: Lesson = {
             rows: [
                 ['The chunking alone, with the model and retriever fixed', 'Moved retrieval and answer quality by large margins', '2025 and 2026 studies, Gemini 1.0 Pro on the clinical answers'],
                 ['A larger embedding model', 'Scores higher, but does not make up for bad chunking', 'Five or more embedding models, not named, 2025 and 2026'],
-                ['Engineers and LLMs judging chunks by reading', 'Majority judgments at or below chance', 'Five engineers and five 2025-era LLMs, not named, 2026'],
+                ['Engineers and LLMs judging chunks by reading', 'Majority judgments at or below chance', 'Five engineers and five unnamed 2025-era LLMs, 100 manufacturing cases, 2026'],
             ],
             claimIds: ['context_retrieval-56', 'context_retrieval-61', 'context_retrieval-65'],
         },
@@ -486,7 +486,7 @@ export const chunkingMovesTheScore: Lesson = {
     findings: [
         {
             heading: 'The same model and retriever with a different chunking',
-            text: 'Does the chunking matter if the model and the retriever stay the same? Changing only the chunking, with the model and retriever held fixed, moves retrieval and answer quality by large margins. In 2025 and 2026 studies, Gemini 1.0 Pro clinical answers rose from 50 to 87 percent accurate with topic-aligned chunks on 30 questions. Across five embedding models, nDCG@5 roughly doubled, and structure-aware chunking won on enterprise documents.',
+            text: 'Does the chunking matter if the model and the retriever stay the same? Changing only the chunking, with the model and retriever held fixed, moves retrieval and answer quality by large margins. In 2025 and 2026 studies, Gemini 1.0 Pro clinical answers rose from 50 to 87 percent accurate with topic-aligned chunks on 30 questions. Across five embedding models that the row does not name, nDCG@5 roughly doubled, and structure-aware chunking won on enterprise documents.',
             claimId: 'context_retrieval-56',
             check: { statement: 'With the model and retriever held fixed, the chunking alone moved answer quality by large margins.', verdict: 'True' },
             badge: 'Chunking alone, 2025 and 2026 studies',
@@ -502,7 +502,7 @@ export const chunkingMovesTheScore: Lesson = {
             heading: 'Engineers and LLMs judging chunks by reading',
             text: 'So can you spot the better chunks by reading them? Neither engineers nor LLMs can tell by reading which version of a document will retrieve better: majority judgments fell at or below chance. One 2026 study tested five engineers and five 2025-era LLMs on 100 manufacturing cases, and the row does not name the models. Each case held one chunk, so the result comes from manufacturing documents and single chunks.',
             claimId: 'context_retrieval-65',
-            check: { statement: 'Engineers who read two versions of a document picked the one that retrieved better.', verdict: 'False' },
+            check: { statement: 'Engineers who read versions of a document picked the one that retrieved better.', verdict: 'False' },
             badge: 'Engineers and 2025-era LLMs, 2026',
         },
     ],
@@ -528,7 +528,7 @@ export const chunkingMovesTheScore: Lesson = {
         ],
         suspects: ['The generator', 'The retriever', 'An embedding model that is too small', 'The new chunker'],
         culprit: 3,
-        solution: 'The new chunker. The config history rules out the generator and the retriever. The embedding trial and the embedding studies show that a larger embedding model does not make up for bad chunking, and the reading study shows that a read by eye cannot clear the chunks.',
+        solution: 'The new chunker. The config history rules out the generator and the retriever. The embedding trial and the embedding studies show that a larger embedding model does not make up for bad chunking, and the reading study shows that readers could not tell by reading which version would retrieve better.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -577,7 +577,7 @@ export const splitsThatFollowStructure: Lesson = {
     idea: 'Suppose that your documents have structure: headings, paragraphs, tables and the odd diagram. A chunker that cuts every so many characters ignores all of it, the way a paper shredder ignores chapter breaks. Does a split that follows the structure retrieve better, and where does text-only splitting fall short? This lesson looks at structure-aware splits, heading paths and layout, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Sort four comparisons by which side came out ahead. Recursive or paragraph-group splitting beat fixed character windows in two 2026 studies. Sentence-based splitting with overlap beat other heuristics across 90 chunker and embedding-model pairs in a 2025 benchmark. Real heading paths beat contextualized fixed windows, though the effects were small, in a 2026 ablation. Layout-aware chunking helped table-heavy documents far more than text-heavy ones, in two 2026 studies. None of these rows names the models.',
+        alt: 'Sort four comparisons by which side came out ahead. Recursive or paragraph-group splitting beat fixed character windows in two 2026 studies. Sentence-based splitting with overlap beat other heuristics across 90 chunker and embedding-model pairs in a 2025 benchmark that measured retrieval only. Real heading paths beat contextualized fixed windows, though the effects were small, in a 2026 ablation. Layout-aware chunking helped table-heavy documents far more than text-heavy ones, in two 2026 studies. None of these rows names the models.',
         // QUIZ-771. The lineup is the recap: one card for each finding, in the finding order.
         graphic: {
             kind: 'lineup',
@@ -585,7 +585,7 @@ export const splitsThatFollowStructure: Lesson = {
             bins: ['The first one came out ahead', 'The second one came out ahead'],
             cards: [
                 { label: 'Recursive or paragraph-group splitting, against fixed character windows', bin: 0, result: 'Structure-preserving splitting beat fixed character windows, in two 2026 studies.' },
-                { label: 'Other heuristics, against sentence splitting with overlap', bin: 1, result: 'Sentence-based splitting with overlap beat the other heuristics, across 90 pairs in a 2025 benchmark.' },
+                { label: 'Other heuristics, against sentence splitting with overlap', bin: 1, result: 'Sentence-based splitting with overlap beat the other heuristics, across 90 pairs in a 2025 benchmark that measured retrieval only.' },
                 { label: 'Contextualized fixed windows, against real heading paths', bin: 1, result: 'Real heading paths beat them, though the effects were small, in a 2026 ablation.' },
                 { label: 'Layout-aware gain on table-heavy documents, against text-heavy ones', bin: 0, result: 'Layout-aware chunking helped table-heavy documents far more, in two 2026 studies.' },
             ],
