@@ -180,9 +180,12 @@ exports.lessonGroups = {
         // QUIZ-774
         ]),
         retrievalGroup(longContextPlacement, [
-        // QUIZ-774
-        // QUIZ-775
-        // QUIZ-776
+            // QUIZ-774
+            // QUIZ-775
+            'the-advertised-window-and-the-real-one',
+            'placement-in-a-real-pipeline',
+            'what-a-needle-test-misses',
+            // QUIZ-776
         ]),
         retrievalGroup(codeRepositoryContext, [
         // QUIZ-776
