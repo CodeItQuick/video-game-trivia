@@ -205,9 +205,12 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'chunking-moves-the-score',
             'splits-that-follow-structure',
             // QUIZ-772
+            'is-semantic-chunking-worth-it',
+            'what-each-chunk-carries',
         ]),
         retrievalGroup(contextSelection, [
             // QUIZ-772
+            'more-passages-then-worse-answers',
             // QUIZ-773
             // QUIZ-774
         ]),

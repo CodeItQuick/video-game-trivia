@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz778Lessons = exports.quiz777Lessons = exports.quiz776Lessons = exports.quiz775Lessons = exports.quiz774Lessons = exports.quiz773Lessons = exports.quiz772Lessons = exports.quiz771Lessons = exports.splitsThatFollowStructure = exports.chunkingMovesTheScore = exports.noBestChunkSize = exports.quiz770Lessons = exports.preparationBeforeTheChunker = exports.readingAVectorSearchBenchmark = exports.theIndexSetsSpeedNotQuality = exports.quiz769Lessons = exports.theLimitOfOneVector = exports.whatAnEmbeddingMisses = exports.whereRetrievalEffortPays = exports.quiz768Lessons = exports.keywordAndDenseTogether = exports.keywordSearchAsTheBaseline = exports.howToJudgeARetrievalSystem = exports.quiz767Lessons = exports.checkingTheCitations = exports.citationsThatDoNotBackTheAnswer = exports.whenTheSourcesCannotAnswer = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
+exports.quiz778Lessons = exports.quiz777Lessons = exports.quiz776Lessons = exports.quiz775Lessons = exports.quiz774Lessons = exports.quiz773Lessons = exports.quiz772Lessons = exports.morePassagesThenWorseAnswers = exports.whatEachChunkCarries = exports.isSemanticChunkingWorthIt = exports.quiz771Lessons = exports.splitsThatFollowStructure = exports.chunkingMovesTheScore = exports.noBestChunkSize = exports.quiz770Lessons = exports.preparationBeforeTheChunker = exports.readingAVectorSearchBenchmark = exports.theIndexSetsSpeedNotQuality = exports.quiz769Lessons = exports.theLimitOfOneVector = exports.whatAnEmbeddingMisses = exports.whereRetrievalEffortPays = exports.quiz768Lessons = exports.keywordAndDenseTogether = exports.keywordSearchAsTheBaseline = exports.howToJudgeARetrievalSystem = exports.quiz767Lessons = exports.checkingTheCitations = exports.citationsThatDoNotBackTheAnswer = exports.whenTheSourcesCannotAnswer = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
 // The lessons of Context & Retrieval, in thirteen batches (E54). The plan is
 // docs/notes/2026-11-21-context-retrieval-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -1842,7 +1842,291 @@ exports.splitsThatFollowStructure = {
 };
 exports.quiz771Lessons = [exports.noBestChunkSize, exports.chunkingMovesTheScore, exports.splitsThatFollowStructure];
 // ---- QUIZ-772: lessons 19 to 21. Its batch replaces the empty array below. ----
-exports.quiz772Lessons = [];
+exports.isSemanticChunkingWorthIt = {
+    id: 'is-semantic-chunking-worth-it',
+    area: 'context_retrieval',
+    title: 'Is semantic chunking worth it',
+    claimIds: ['context_retrieval-57', 'context_retrieval-134', 'context_retrieval-55', 'context_retrieval-111'],
+    headings: {
+        idea: 'A Smarter Way to Split',
+        show: 'What the Costlier Chunkers Bought',
+        apply: 'Choosing a Chunker',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a teammate wants to swap your fixed-size chunks for semantic chunking, which splits the text where the topic shifts. It sounds smarter, and it costs extra computation for every document that you index. Another teammate wants to go further and spend a model call on every chunk to write its metadata. Is the clever chunker worth the bill, or is it a fancy knife for the same loaf of bread? This lesson looks at semantic chunking, generated metadata and the search setting, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Sort three comparisons of chunking methods. Semantic chunking gave no gains consistent enough to justify its extra computation over fixed-size token chunking, in 2024 to 2026 studies. One LLM call per chunk for generated metadata, made with qwen2.5:7b, gave no measurable gain over a free section-path prefix, in one 2026 study. Simple structure-based splitting matched or beat LLM-guided chunking for search across a corpus, in one 2026 study.',
+        // QUIZ-772. The lineup is the recap: one card for each finding, in the finding order. Each bin is stated by a row.
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two chunking methods. What did its study find for the first one?',
+            bins: ['It matched or beat the second', 'No consistent gain for its cost'],
+            cards: [
+                { label: 'Semantic chunking, against fixed-size token chunking', bin: 1, result: 'Gains not consistent enough to justify the extra computation, 2024 to 2026 studies.' },
+                { label: 'One LLM call per chunk for metadata, against a free section-path prefix', bin: 1, result: 'No measurable gain, with qwen2.5:7b metadata, in one 2026 study.' },
+                { label: 'Simple structure-based splitting, against LLM-guided chunking, for search across a corpus', bin: 0, result: 'Structure-based splitting matched or beat it, in one 2026 study.' },
+            ],
+        },
+    },
+    // QUIZ-772. From the reader's own case (semantic chunking), to a model call per chunk, to the limit: the best chunker depends on the setting.
+    findings: [
+        {
+            heading: 'Semantic chunking against fixed-size token chunks',
+            text: 'Do the gains of semantic chunking pay for its extra computation? Semantic chunking does not deliver gains consistent enough to justify its extra computation over fixed-size token chunking. Studies from 2024 to 2026 found this on document, evidence and answer tasks, with 2024 to 2026 embedding models and Llama-era generators. The row does not name the embedding models, and it names the generators only as Llama-era. The comparison is with token windows, not character windows.',
+            claimId: 'context_retrieval-57',
+            check: { statement: 'Semantic chunking gave gains consistent enough to justify its extra computation over fixed-size token chunks.', verdict: 'False' },
+            badge: 'Semantic chunking, 2024 to 2026 studies',
+            withMyth: true,
+        },
+        {
+            heading: 'Generated metadata per chunk against a free section-path prefix',
+            text: 'What if you spend a model call on each chunk instead? Spending one LLM call per chunk on generated metadata gave no measurable gain over a free section-path prefix. One 2026 study with a committed analysis plan found this, with qwen2.5:7b for the enrichment, and hybrid and BM25 retrieval on Qasper and Laravel documentation. The row names no other model.',
+            claimId: 'context_retrieval-134',
+            check: { statement: 'One LLM call per chunk for generated metadata beat a free section-path prefix.', verdict: 'False' },
+            badge: 'Metadata per chunk, qwen2.5:7b, 2026',
+        },
+        {
+            heading: 'Structure-based splitting against LLM-guided chunking, by search setting',
+            text: 'So is there one best chunker for every search? The best chunking method depends on the retrieval setting. Simple structure-based splitting matches or beats LLM-guided chunking for search across a corpus, while an LLM-guided chunker did best for search inside one long document. One 2026 reproduction study of published chunkers found this over 2024 to 2026 embedding models, and the row does not name them. In the same study, contextualized chunking helped corpus search and hurt in-document search.',
+            claimId: 'context_retrieval-55',
+            check: { statement: 'For search inside one long document, an LLM-guided chunker did best in one 2026 study.', verdict: 'True' },
+            badge: 'Chunker by search setting, 2026',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-111',
+        heading: 'The myth of the smarter split',
+        text: 'The belief goes like this: semantic chunking is always worth its extra computation. We searched the research for this belief and found it contradicted. A 2024 study names the assumption and finds no consistent gain to justify the cost.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team indexes its developer documentation in fixed-size token chunks. The index feeds a search box across the whole corpus and a reader that searches inside one long manual. A teammate wants semantic chunking for everything, plus one LLM call per chunk to write its metadata. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Move everything to semantic chunking, because its gains reliably pay for the extra computation.',
+                claimId: 'context_retrieval-57',
+                feedback: 'The finding "Semantic chunking against fixed-size token chunks" rules this out.',
+            },
+            {
+                text: 'Add one LLM call per chunk for metadata, because it beats a free section-path prefix.',
+                claimId: 'context_retrieval-134',
+                feedback: 'The finding "Generated metadata per chunk against a free section-path prefix" rules this out.',
+            },
+            {
+                text: 'Use one chunker for both searches, because the best method does not depend on the setting.',
+                claimId: 'context_retrieval-55',
+                feedback: 'The finding "Structure-based splitting against LLM-guided chunking, by search setting" rules this out.',
+            },
+            {
+                text: 'Keep simple chunks with a section-path prefix for the corpus search, and test an LLM-guided chunker only for search inside the long manual.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what else each chunk carries, such as document context or its neighboring chunks.',
+        seeLessonId: 'what-each-chunk-carries',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.whatEachChunkCarries = {
+    id: 'what-each-chunk-carries',
+    area: 'context_retrieval',
+    title: 'What each chunk carries',
+    claimIds: ['context_retrieval-131', 'context_retrieval-60', 'context_retrieval-63', 'context_retrieval-132'],
+    headings: {
+        idea: 'A Page Torn Out of the Binder',
+        show: 'What a Chunk Carried',
+        apply: 'Building Each Chunk',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you cut your documents into chunks, and each chunk goes into the index as plain text. A chunk that reads "the fee is due in March" does not say which filing, which section or which year it came from. It is a page torn out of a binder, with no binder in sight. What should each chunk carry besides its own text, and what happens to evidence that a cut splits in two? This lesson looks at metadata, document context, neighboring chunks and overlap, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Sort four comparisons of how to build a chunk. Document metadata on each chunk consistently beat plain-text chunks on structured, repetitive corpora, in 2025 and 2026 studies. Prepended document context kept retrieval more coherent than late chunking, at a higher compute cost, in a 2025 comparison with open embedding models. Expanding a hit to its neighboring chunks recovered boundary-split evidence at a token cost, in 2026 work. Chunk overlap gave little or no measurable benefit and raised indexing cost, in a 2026 study and a 2025 chemistry benchmark.',
+        // QUIZ-772. The lineup is the recap: one card for each finding, in the finding order. Each card states its own two sides.
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two ways to build a chunk. Did the first one do better in its study?',
+            bins: ['The first one did better', 'The first one did not win out'],
+            cards: [
+                { label: 'Document metadata on each chunk, against plain-text chunks, on structured, repetitive corpora', bin: 0, result: 'Metadata consistently did better, 2025 and 2026 studies.' },
+                { label: 'Prepended document context, against late chunking, for coherent retrieval', bin: 0, result: 'Prepended context did better, at a higher compute cost, open embedding models, 2025.' },
+                { label: 'A hit expanded to its neighboring chunks, against the hit alone, on boundary-split evidence', bin: 0, result: 'The expansion recovered split evidence at a token cost, in 2026 work. One policy reached 92.8 percent recall with text-embedding-3-large and BGE models.' },
+                { label: 'Chunk overlap, against no overlap', bin: 1, result: 'Little or no measurable benefit, and a higher indexing cost, a 2026 study and a 2025 benchmark.' },
+            ],
+        },
+    },
+    // QUIZ-772. From the reader's own case (plain-text chunks), to labels, to document context, to split evidence, to the limit of overlap.
+    findings: [
+        {
+            heading: 'Chunks with document metadata against plain-text chunks',
+            text: 'Does a chunk find its match better when it carries metadata? Adding document metadata to each chunk, as a prefix or a fused embedding, consistently beats plain-text chunks on structured, repetitive corpora. Studies from 2025 and 2026 found this on regulatory filings and enterprise knowledge bases, and the row does not name the models. In a 2026 study, metadata and hierarchy contributed more than the PDF conversion tool.',
+            claimId: 'context_retrieval-131',
+            check: { statement: 'On structured, repetitive corpora, plain-text chunks beat chunks with document metadata.', verdict: 'False' },
+            badge: 'Metadata, structured corpora, 2025 and 2026',
+        },
+        {
+            heading: 'Prepended document context against late chunking',
+            text: 'What about context from the whole document, not only its labels? Prepending document context to each chunk before embedding kept retrieval coherent better than late chunking, at a higher compute cost. One 2025 comparison of the two techniques found this with open embedding models on RAG benchmarks, and the row does not name the models.',
+            claimId: 'context_retrieval-60',
+            check: { statement: 'Late chunking kept retrieval more coherent than prepending document context to each chunk.', verdict: 'False' },
+            badge: 'Document context, open embedding models, 2025',
+        },
+        {
+            heading: 'Evidence split across a chunk boundary',
+            text: 'What happens to an answer that the cut splits in two? Evidence split across chunk boundaries is a measurable failure, and expanding a hit to its neighboring chunks recovers it at a token cost. A 2026 study traced 17.9 percent of failures to chunk boundaries with Llama-3.1-8B. A 2026 policy reached 92.8 percent recall on boundary-split queries with text-embedding-3-large and BGE models.',
+            claimId: 'context_retrieval-63',
+            check: { statement: 'Expanding a hit to its neighboring chunks recovered boundary-split evidence at no token cost.', verdict: 'False' },
+            badge: 'Chunk boundaries, 2026',
+        },
+        {
+            heading: 'Chunk overlap against no overlap',
+            text: 'So is overlap between chunks worth its cost? Chunk overlap gives little or no measurable benefit, and it raises indexing cost. A 2026 end-to-end study found this with SPLADE retrieval and a Mistral-8B generator. A 2025 chemistry benchmark across 41 embedding models generally favored low overlap.',
+            claimId: 'context_retrieval-132',
+            check: { statement: 'Chunk overlap gave a clear benefit and added no indexing cost.', verdict: 'False' },
+            badge: 'Overlap, a 2026 study and a 2025 benchmark',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team indexes regulatory filings as plain-text chunks. Some answers miss evidence that a chunk boundary split in two. A teammate wants to raise the overlap between chunks and change nothing else. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the chunks as plain text, because metadata on each chunk does not beat them on repetitive filings.',
+                claimId: 'context_retrieval-131',
+                feedback: 'The finding "Chunks with document metadata against plain-text chunks" rules this out.',
+            },
+            {
+                text: 'Use late chunking in place of prepended document context, because it keeps retrieval more coherent.',
+                claimId: 'context_retrieval-60',
+                feedback: 'The finding "Prepended document context against late chunking" rules this out.',
+            },
+            {
+                text: 'Ignore the split evidence, because a chunk boundary is not a measurable cause of failure.',
+                claimId: 'context_retrieval-63',
+                feedback: 'The finding "Evidence split across a chunk boundary" rules this out.',
+            },
+            {
+                text: 'Raise the overlap, because it gives a clear gain and costs nothing at indexing.',
+                claimId: 'context_retrieval-132',
+                feedback: 'The finding "Chunk overlap against no overlap" rules this out.',
+            },
+            {
+                text: 'Add document metadata to each chunk, expand a hit to its neighboring chunks, and watch the token cost on your own queries.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how many passages to put in front of the model.',
+        seeLessonId: 'more-passages-then-worse-answers',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.morePassagesThenWorseAnswers = {
+    id: 'more-passages-then-worse-answers',
+    area: 'context_retrieval',
+    title: 'More passages, then worse answers',
+    claimIds: ['context_retrieval-13', 'context_retrieval-14', 'context_retrieval-136', 'context_retrieval-46'],
+    headings: {
+        idea: 'A Bigger Pile of Passages',
+        show: 'What More Passages Did',
+        apply: 'Setting the Passage Count',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your retrieval step returns a handful of passages, and a teammate says to return many more. Recall goes up, the right passage is in there somewhere, so the answers must get better. It is the same logic as answering a question faster by reading more of the library. Does answer quality follow recall up as you add passages, and where does it stop? This lesson looks at the number of passages and the size of the retrieved context, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'As more passages were retrieved, answer quality first rose and then fell while recall kept rising, in four studies on 2024 to 2026 models. The best number of passages depended on the task: 5 to 10 for question answering, and a setting tuned to the scenario for code generation. That row rests on three LLMs over QA and code in 2024, and on eight LLMs on long-form QA. In one 2026 industrial question-answering setup with SPLADE retrieval and a Mistral-8B generator, answer quality fell sharply once retrieved context passed about 2,500 tokens.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-772. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Answer quality as passages are added', 'First rises, then falls, while recall keeps rising', 'Four studies, 2024 to 2026 models, including long-context models'],
+                ['The best passage count by task', '5 to 10 for question answering, a setting tuned to the scenario for code generation', 'Three LLMs over QA and code, 2024. Eight LLMs on long-form QA improved up to 15 snippets and then stalled. The row names no model.'],
+                ['Retrieved context in an industrial QA setup', 'Quality fell sharply past about 2,500 tokens', 'SPLADE retrieval and a Mistral-8B generator, 2026'],
+            ],
+            claimIds: ['context_retrieval-13', 'context_retrieval-14', 'context_retrieval-136'],
+        },
+    },
+    // QUIZ-772. From the reader's own case (more passages), to the best count by task, to the limit in tokens of one setup.
+    findings: [
+        {
+            heading: 'Answer quality against recall as passages are added',
+            text: 'Does answer quality keep rising as you retrieve more passages? As more passages are retrieved, answer quality first rises and then falls, even while recall keeps rising. Four independent studies found this on 2024 to 2026 models, including long-context models, and the row does not name the models. Hard negatives, passages that look relevant and are not, drive the decline.',
+            claimId: 'context_retrieval-13',
+            check: { statement: 'In four studies, answer quality first rose and then fell as more passages were retrieved.', verdict: 'True' },
+            badge: 'Passage count, four studies, 2024 to 2026',
+            withMyth: true,
+        },
+        {
+            heading: 'The best passage count for question answering against code generation',
+            text: 'So is there one right number of passages? The best number of retrieved passages depends on the task: 5 to 10 for question answering, while code generation needs a setting tuned to the scenario. The row rests on three LLMs over QA and code, in 2024. For long-form QA across eight LLMs, quality improved up to 15 snippets and then stalled. The row names none of the models.',
+            claimId: 'context_retrieval-14',
+            check: { statement: 'Code generation had the same best number of passages as question answering.', verdict: 'False' },
+            badge: 'Passages by task, QA and code, 2024',
+        },
+        {
+            heading: 'Retrieved context past about 2,500 tokens in an industrial setup',
+            text: 'How large can the retrieved context grow before the answers suffer? In an industrial question-answering setup, answer quality fell sharply once retrieved context passed about 2,500 tokens. One 2026 study found this with SPLADE retrieval and a Mistral-8B generator on Natural Questions. The cliff depends on the model and the goal, so the number belongs to that setup, not to every pipeline.',
+            claimId: 'context_retrieval-136',
+            check: { statement: 'In one 2026 industrial setup, answer quality fell sharply past about 2,500 tokens of retrieved context.', verdict: 'True' },
+            badge: 'Industrial QA, Mistral-8B, 2026',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-46',
+        heading: 'The myth of the bigger pile',
+        text: 'The belief goes like this: retrieving more passages always improves the answer. We searched the research for this belief and found it contradicted. One source states the assumption directly and then measures quality rising and falling as passages are added.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'For question answering, what was the best number of retrieved passages?',
+                min: 1, max: 50, low: 5, high: 10, unit: 'passages', claimId: 'context_retrieval-14',
+                reveal: '5 to 10 passages for question answering, while code generation needs a setting tuned to the scenario, with three LLMs in 2024. The row names no model.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team runs an industrial question-answering assistant on a Mistral-8B generator, and the same retriever also feeds a code generation tool. Recall looks great with many passages, and the retrieved context often runs to several thousand tokens. A teammate wants to retrieve even more passages for both tools. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Retrieve more passages, because answer quality rises with recall.',
+                claimId: 'context_retrieval-13',
+                feedback: 'The finding "Answer quality against recall as passages are added" rules this out.',
+            },
+            {
+                text: 'Use one passage count for both tools, because the best number does not depend on the task.',
+                claimId: 'context_retrieval-14',
+                feedback: 'The finding "The best passage count for question answering against code generation" rules this out.',
+            },
+            {
+                text: 'Let the retrieved context grow as large as the window allows, because answer quality holds steady as it grows.',
+                claimId: 'context_retrieval-136',
+                feedback: 'The finding "Retrieved context past about 2,500 tokens in an industrial setup" rules this out.',
+            },
+            {
+                text: 'Tune the number of passages for each tool on your own questions, and watch answer quality, not only recall, as the context grows.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-772. The next lesson, near-misses-hurt-most, is in QUIZ-773, so its batch adds the seeLessonId.
+    bossFight: {
+        notCovered: 'This lesson does not cover why passages that look relevant and are not hurt the most.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz772Lessons = [exports.isSemanticChunkingWorthIt, exports.whatEachChunkCarries, exports.morePassagesThenWorseAnswers];
 // ---- QUIZ-773: lessons 22 to 24. Its batch replaces the empty array below. ----
 exports.quiz773Lessons = [];
 // ---- QUIZ-774: lessons 25 to 27. Its batch replaces the empty array below. ----
