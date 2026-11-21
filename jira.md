@@ -29557,10 +29557,20 @@ step 8).
 **How the batches run.** QUIZ-766 opens the area and lands on
 `aws-dlc-workflow` first, after a fresh agent read. Each later batch runs in
 its own git worktree on its own ticket branch, and merges into
-`aws-dlc-workflow` with a real merge commit as soon as it is done. The claims
+`aws-dlc-workflow` with a real merge commit as soon as it is done. Each batch
+carries its rebuilt `server/src/domain/dist`, and the domain build runs again
+after each merge, so the merge result carries the rebuilt output. The claims
 script runs after each merge. A fresh agent reads each batch against its
-ledger rows. If a second read still finds a sentence that states more than its
-row, the work stops and the user gets a report.
+ledger rows. If the read finds a sentence that states more than its row, the
+batch fixes the sentence and a second read runs. If the second read still
+finds one, the work stops and the user gets a report.
+
+**Close.** QUIZ-778 closes the epic. The pass test runs over the whole area:
+the claims script prints 0, each lesson has a group and an `order` that
+`groups.ts` reads, and a fresh agent read finds no overclaim. Then
+`adversarial-pr-review` runs on the epic diff from its merge base. The tickets
+and the epic are marked done in the same change as `NOW.md`. The user gets one
+report.
 
 **Open decisions.** None. Every listed claim has a lesson.
 
@@ -29842,7 +29852,7 @@ batch in its own worktree on `quiz-773-context-retrieval`, and merge it into
 
 ---
 
-### QUIZ-774 · Write the duplicate, corpus and lost-in-the-middle lessons
+### QUIZ-774 · Write the duplicate, retrieve-less and lost-in-the-middle lessons
 **Type:** Content | **Priority:** P3
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
@@ -29872,7 +29882,7 @@ its own worktree on `quiz-774-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
-**Commit:** `! C Add the duplicate, corpus and lost-in-the-middle lessons`
+**Commit:** `! C Add the duplicate, retrieve-less and lost-in-the-middle lessons`
 
 ---
 
@@ -30001,6 +30011,15 @@ batch in its own worktree on `quiz-778-context-retrieval`, and merge it into
 - The claims script runs after the merge, and lists none of the batch claims
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
+- The epic close runs after this batch merges: the claims script prints 0
+  for `context_retrieval`, each of the 37 lessons has a group and an `order`,
+  and a fresh agent read of the whole area finds no overclaim
+- `adversarial-pr-review` runs on the E54 diff from its merge base, and each
+  surviving finding is fixed, filed or accepted by the user
+- QUIZ-766 to QUIZ-778 and E54 are marked done, with `Shipped:` notes, in the
+  same change as `NOW.md`
+- The user gets one report: the claims script result, the lesson and ticket
+  counts, and the read results
 
 **Commit:** `! C Add the code chunking and library documentation lessons`
 
@@ -30766,7 +30785,7 @@ batch in its own worktree on `quiz-778-context-retrieval`, and merge it into
 | QUIZ-771 | Write the chunk size and chunk structure lessons                                                                              | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-772 | Write the semantic chunking, chunk context and passage count lessons                                                          | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-773 | Write the distractor, selection and compression lessons                                                                       | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-774 | Write the duplicate, corpus and lost-in-the-middle lessons                                                                    | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-774 | Write the duplicate, retrieve-less and lost-in-the-middle lessons                                                             | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-775 | Write the effective window, placement and needle test lessons                                                                 | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-776 | Write the long context choice and repository context lessons                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-777 | Write the whole repository and code structure lessons                                                                         | E54 Context & Retrieval Lessons              | P3 | No        |
