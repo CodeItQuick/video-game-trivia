@@ -172,6 +172,10 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
     ],
     context_retrieval: [
-        retrievalGroup(groundingSources, []),
+        retrievalGroup(groundingSources, [
+            'what-retrieval-buys',
+            'fewer-made-up-answers-not-none',
+            'when-retrieval-makes-it-worse',
+        ]),
     ],
 };

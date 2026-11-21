@@ -254,3 +254,11 @@ that a lesson of another area teaches.
 ## Decision log
 
 The batches log each decision here, with the ticket id first.
+
+- QUIZ-766-1. Question: can the area setup commit build and pass alone, with no lesson? Choice: yes, with an empty `quiz766Lessons`, an empty Grounding in Sources group and a lesson count of 0. Reason: an empty group lists nothing, and `groupProblems` skips an area with no lesson. E53 put its setup in the batch commit.
+- QUIZ-766-2. Question: does `-66` name a model? Choice: no, the row gives only sizes (7B to 72B) and a count of five open models, so the finding says that the row does not name them. Reason: the plan list of rows that name no model leaves `-66` out, the same miss as QUIZ-756-2.
+- QUIZ-766-3. Question: which year goes with which `-02` result? Choice: the finding gives "2022 and 2024 models" for both results, and says that the row does not name the 540B model. Reason: the boundary does not map each result to a year (log entry 291).
+- QUIZ-766-4. Question: which finding carries each myth? Choice: `-108` sits on the `-66` finding, and `-49` on the `-07` finding. Reason: `-108` names `-66` and `-07`, and only `-66` is in lesson 1. `-49` names `-19` and `-07`, and only `-07` is in lesson 3.
+- QUIZ-766-5. Question: where does the clinical preprint of `-06` go? Choice: in the aside of its finding. Reason: the paragraph reads whole without it.
+- QUIZ-766-6. Question: what does lesson 3 link to? Choice: no `seeLessonId`. Reason: lesson 4, `when-the-sources-cannot-answer`, is in QUIZ-767, so that batch adds the link (log entry QUIZ-753-3).
+- QUIZ-766-7. Question: does each lesson keep the table recap? Choice: yes, all three. Reason: the plan names no lineup for lessons 1 to 3, and the rows of each lesson measure different things.

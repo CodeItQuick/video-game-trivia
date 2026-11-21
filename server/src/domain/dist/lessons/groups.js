@@ -152,6 +152,10 @@ exports.lessonGroups = {
         ]),
     ],
     context_retrieval: [
-        retrievalGroup(groundingSources, []),
+        retrievalGroup(groundingSources, [
+            'what-retrieval-buys',
+            'fewer-made-up-answers-not-none',
+            'when-retrieval-makes-it-worse',
+        ]),
     ],
 };
