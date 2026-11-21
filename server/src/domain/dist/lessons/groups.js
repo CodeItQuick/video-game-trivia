@@ -203,9 +203,11 @@ exports.lessonGroups = {
             // QUIZ-776
         ]),
         retrievalGroup(codeRepositoryContext, [
-        // QUIZ-776
-        // QUIZ-777
-        // QUIZ-778
+            // QUIZ-776
+            // QUIZ-777
+            'the-whole-repository-is-too-much',
+            'structure-over-similar-code',
+            // QUIZ-778
         ]),
     ],
 };

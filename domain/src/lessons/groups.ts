@@ -225,6 +225,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         retrievalGroup(codeRepositoryContext, [
             // QUIZ-776
             // QUIZ-777
+            'the-whole-repository-is-too-much',
+            'structure-over-similar-code',
             // QUIZ-778
         ]),
     ],

@@ -2478,8 +2478,222 @@ export const quiz775Lessons: readonly Lesson[] = [];
 // ---- QUIZ-776: lessons 31 to 33. Its batch replaces the empty array below. ----
 export const quiz776Lessons: readonly Lesson[] = [];
 
-// ---- QUIZ-777: lessons 34 and 35. Its batch replaces the empty array below. ----
-export const quiz777Lessons: readonly Lesson[] = [];
+// ---- QUIZ-777: lessons 34 and 35, Code & Repository Context. ----
+
+export const theWholeRepositoryIsTooMuch: Lesson = {
+    id: 'the-whole-repository-is-too-much',
+    area: 'context_retrieval',
+    title: 'The whole repository is too much',
+    claimIds: ['context_retrieval-101', 'context_retrieval-102', 'context_retrieval-39', 'context_retrieval-100'],
+    headings: {
+        idea: 'Pour In the Whole Repository',
+        show: 'What More Code Context Did',
+        apply: 'Choosing Code Context',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your code assistant gets things wrong because it cannot see the rest of the project. The obvious fix is to give it everything: the window is huge, so pour the whole repository in, like packing the entire house for a weekend trip. Does more repository context make a code model better, and how much of what it retrieves does it actually use? This lesson looks at whole-repository context, what coding agents retrieve, and selective retrieval for code completion, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Even with the whole repository in context, frontier models struggled on repository-level tasks, and longer contexts did not consistently help, in three 2025 and 2026 benchmarks. Coding agents retrieved context favoring recall over precision and used much less of what they explored, in one 2026 benchmark with four frontier LLMs and five coding agents, which the row does not name. Much of the cross-file context retrieved for code completion was unhelpful or harmful, and retrieving only when needed kept quality while cutting inference time by up to 70 percent, in two studies on 2024 and 2025 code models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-777. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['The whole repository in context', 'Frontier models struggled on repository-level tasks, and longer contexts did not consistently help', 'Frontier models, three 2025 and 2026 benchmarks'],
+                ['The context that coding agents retrieve', 'Recall over precision, much less of it used, and only marginal retrieval gains from elaborate scaffolding', 'Four frontier LLMs and five coding agents, 2026'],
+                ['Cross-file context for code completion', 'Much of it unhelpful or harmful, and retrieving only when needed kept quality while cutting inference time by up to 70 percent', '2024 and 2025 code models, two studies'],
+            ],
+            claimIds: ['context_retrieval-101', 'context_retrieval-102', 'context_retrieval-39'],
+        },
+    },
+    // QUIZ-777. From the reader's own case (everything in context), to what an agent retrieves, to retrieving only when needed.
+    findings: [
+        {
+            heading: 'The whole repository in front of a frontier model',
+            text: 'Does a frontier model do well once it can see the whole repository? Even with the whole repository in context, frontier models struggle on repository-level tasks, and longer contexts did not consistently help. Three independent 2025 and 2026 benchmarks found this. GPT-5 passed 37.57 percent of masked-file reconstructions in the full-context setting, and the best of seven models reached 69.1 percent even with oracle context. The row names GPT-5 for its figure, and it does not name the seven models.',
+            claimId: 'context_retrieval-101',
+            check: { statement: 'With the whole repository in context, frontier models did well on repository-level tasks.', verdict: 'False' },
+            badge: 'Whole repository, three 2025 and 2026 benchmarks',
+            withMyth: true,
+        },
+        {
+            heading: 'What coding agents retrieve against what they use',
+            text: 'And if an agent goes out and finds the context for itself? Coding agents retrieve context favoring recall over precision, and they use much less of what they explore. Elaborate scaffolding gives only marginal retrieval gains. One 2026 benchmark found this on 1,136 issue tasks in eight languages, with human-annotated gold context, four frontier LLMs and five coding agents, and the row does not name them.',
+            claimId: 'context_retrieval-102',
+            check: { statement: 'Coding agents used nearly all of the context that they explored.', verdict: 'False' },
+            badge: 'Coding agents, one 2026 benchmark',
+        },
+        {
+            heading: 'Retrieving every time against retrieving when needed',
+            text: 'So should a completion tool fetch cross-file context on every request? Much of the cross-file context retrieved for code completion is unhelpful or harmful. Retrieving only when needed keeps quality while cutting inference time by up to 70 percent. Two studies found this on 2024 and 2025 code models over RepoEval and CrossCodeEval, and the row does not name the models.',
+            claimId: 'context_retrieval-39',
+            check: { statement: 'For code completion, retrieving only when needed kept quality and cut inference time.', verdict: 'True' },
+            badge: 'Code completion, 2024 and 2025 code models',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-100',
+        heading: 'The myth of the bigger context',
+        text: 'The belief goes like this: more repository context, up to the whole repository, makes a code model better at repository tasks. Give it the whole repository. We searched the research for this belief and found it contradicted. Longer contexts did not consistently help, and long-context models given the entire repository struggled.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Retrieving cross-file context only when needed kept the quality of code completion. Up to how much did it cut inference time?',
+                min: 0, max: 100, low: 70, high: 70, unit: 'percent', claimId: 'context_retrieval-39',
+                reveal: 'Up to 70 percent, in two studies on 2024 and 2025 code models.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team builds a code completion tool for a large repository, on a frontier model with a long window. One teammate wants to put the whole repository in every prompt. Another wants a coding agent with elaborate scaffolding to explore the repository, and to trust that it uses what it finds. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Put the whole repository in every prompt, because a frontier model does well when it sees every file.',
+                claimId: 'context_retrieval-101',
+                feedback: 'The finding "The whole repository in front of a frontier model" rules this out.',
+            },
+            {
+                text: 'Let the agent explore, because it uses what it retrieves, and more scaffolding gives much better retrieval.',
+                claimId: 'context_retrieval-102',
+                feedback: 'The finding "What coding agents retrieve against what they use" rules this out.',
+            },
+            {
+                text: 'Retrieve cross-file context for every completion, because all retrieved context helps.',
+                claimId: 'context_retrieval-39',
+                feedback: 'The finding "Retrieving every time against retrieving when needed" rules this out.',
+            },
+            {
+                text: 'Retrieve cross-file context only when a completion needs it, and measure quality and inference time on your own repository.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover which kinds of code context help a model most.',
+        seeLessonId: 'structure-over-similar-code',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const structureOverSimilarCode: Lesson = {
+    id: 'structure-over-similar-code',
+    area: 'context_retrieval',
+    title: 'Structure over similar code',
+    claimIds: ['context_retrieval-88', 'context_retrieval-124', 'context_retrieval-89', 'context_retrieval-40', 'context_retrieval-112'],
+    headings: {
+        idea: 'The Code That Looks Most Like the Task',
+        show: 'Which Code Context Did Better',
+        apply: 'Choosing Code Context',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your tool generates code inside a large repository, and you have to choose what goes into the prompt. The easy answer is a similarity search: find the code that looks most like the task and paste it in, the way you copy the nearest function and rename a few things. But is the most similar code the best context, or does the model need something else? This lesson looks at similar code against in-file context, API information, code structure and static analysis, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Sort four pairs of code context by which side did better. For repository-level code generation, in-file context and API information helped, while retrieved similar code often added noise and cut results by up to 15 percent, in one 2025 study on 2024 code LLMs. For project-specific completion, the project\'s internal API information beat similar code in one 2025 study, and a second 2025 study found that similar code added noise. Context that follows code structure beat similarity-only retrieval for repository-level code generation, in four 2024 to 2026 studies with models up to DeepSeek-V3. File-level dependencies from static analysis were more cost-effective than retrieval augmentation for repository-level completion, in one 2024 study, and the two methods were complementary.',
+        // QUIZ-777. The lineup is the recap: one card for each finding, in the finding order.
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card names two kinds of code context. Which side did better, in its study?',
+            bins: ['The first one did better', 'The second one did better'],
+            cards: [
+                { label: 'Retrieved similar code, against in-file context and API information', bin: 1, result: 'In-file context and API information helped, and similar code often added noise, in one 2025 study on 2024 code LLMs.' },
+                { label: 'Internal API information, against similar code', bin: 0, result: 'The API information won for project-specific completion in one 2025 study, and a second found that similar code added noise.' },
+                { label: 'Context that follows code structure, against similarity-only retrieval', bin: 0, result: 'Structure won for repository-level code generation, in four 2024 to 2026 studies with models up to DeepSeek-V3.' },
+                { label: 'Cost-effectiveness: file-level dependencies, against retrieval augmentation', bin: 0, result: 'The dependencies were more cost-effective in one 2024 study, and the two methods were complementary.' },
+            ],
+        },
+    },
+    // QUIZ-777. From the reader's own case (similar code), to API information, to code structure, to static analysis beside retrieval.
+    findings: [
+        {
+            heading: 'Retrieved similar code against in-file context and API information',
+            text: 'Does the most similar code make a good prompt? For repository-level code generation, in-file context and API information help. Retrieved similar code, in contrast, often adds noise and cut results by up to 15 percent. One 2025 study found this on two benchmarks with 2024 code LLMs, and the row does not name the models.',
+            claimId: 'context_retrieval-88',
+            check: { statement: 'Retrieved similar code never cut the results of repository-level code generation.', verdict: 'False' },
+            badge: 'Similar code, 2024 code LLMs, 2025',
+            withMyth: true,
+        },
+        {
+            heading: 'Internal API information against similar code',
+            text: 'So what should a project-specific completion retrieve instead? For project-specific completion, retrieving the project\'s internal API information beats retrieving similar code. A 2025 study found a 22.72 percent relative gain in exact match, on CrossCodeEval and a new benchmark free of leaked imports. A second 2025 study found that similar code added noise, and the row does not name the models of either study.',
+            claimId: 'context_retrieval-124',
+            check: { statement: 'For project-specific completion, similar code beat the project\'s internal API information.', verdict: 'False' },
+            badge: 'Project APIs, two 2025 studies',
+        },
+        {
+            heading: 'Context that follows code structure against similarity-only retrieval',
+            text: 'What about the shape of the code itself? Context that follows code structure, such as types, call chains and dependencies, beats similarity-only retrieval for repository-level code generation. Four independent 2024 to 2026 studies found this on Java, Rust and Python benchmarks, with code and general models up to DeepSeek-V3. Each study proposes its own method, so the gain varies from 14 to 60 percent relative. The row names DeepSeek-V3, and it does not name the other models.',
+            claimId: 'context_retrieval-89',
+            check: { statement: 'Similarity-only retrieval beat context that follows types, call chains and dependencies.', verdict: 'False' },
+            badge: 'Code structure, four 2024 to 2026 studies',
+        },
+        {
+            heading: 'File-level dependencies against retrieval augmentation',
+            text: 'And do you have to choose between static analysis and retrieval? Putting file-level dependencies from static analysis into the prompt improved repository-level completion and was more cost-effective than retrieval augmentation. One 2024 study found this on several code LLMs over CrossCodeEval, and the row does not name them. The two methods were complementary, not alternatives.',
+            claimId: 'context_retrieval-40',
+            check: { statement: 'File-level dependencies from static analysis and retrieval augmentation were complementary.', verdict: 'True' },
+            badge: 'Static analysis, CrossCodeEval, 2024',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-112',
+        heading: 'The myth of the nearest neighbor',
+        text: 'The belief goes like this: the most similar code in the repository is the best context for generating new code. Find the code that looks most like the task, and put it in the prompt. We searched the research for this belief and found it contradicted. Retrieved similar code degraded results by up to 15 percent, and structure-following context beat similarity-only retrieval.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'For repository-level code generation, retrieved similar code often added noise. Up to how much did it cut results?',
+                min: 0, max: 100, low: 15, high: 15, unit: 'percent', claimId: 'context_retrieval-88',
+                reveal: 'Up to 15 percent, in one 2025 study on 2024 code LLMs.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team builds a tool that generates project-specific code inside a large repository. One teammate wants to fill the prompt with the most similar code that a similarity search finds, and nothing else. Another wants static analysis, but only as a full replacement for retrieval. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Fill the prompt with the most similar code, because retrieved similar code does not hurt the result.',
+                claimId: 'context_retrieval-88',
+                feedback: 'The finding "Retrieved similar code against in-file context and API information" rules this out.',
+            },
+            {
+                text: 'Retrieve similar code rather than the project\'s internal API information, because similar code tells the model more.',
+                claimId: 'context_retrieval-124',
+                feedback: 'The finding "Internal API information against similar code" rules this out.',
+            },
+            {
+                text: 'Keep similarity-only retrieval, because types, call chains and dependencies add nothing over it.',
+                claimId: 'context_retrieval-89',
+                feedback: 'The finding "Context that follows code structure against similarity-only retrieval" rules this out.',
+            },
+            {
+                text: 'Use static analysis only in place of retrieval augmentation, because the two methods do not work together.',
+                claimId: 'context_retrieval-40',
+                feedback: 'The finding "File-level dependencies against retrieval augmentation" rules this out.',
+            },
+            {
+                text: 'Give the model in-file context, the project\'s API information and the dependencies that static analysis finds, and test similar code before you keep it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the project APIs that a model makes up.',
+        seeLessonId: 'apis-your-project-does-not-have',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz777Lessons: readonly Lesson[] = [theWholeRepositoryIsTooMuch, structureOverSimilarCode];
 
 // ---- QUIZ-778: lessons 36 and 37. Its batch replaces the empty array below. ----
 export const quiz778Lessons: readonly Lesson[] = [];
