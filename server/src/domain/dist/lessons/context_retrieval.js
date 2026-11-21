@@ -851,7 +851,7 @@ exports.documentationForAnUnfamiliarLibrary = {
         ],
         suspects: ['A retriever that missed the right page', 'Documentation of a changed API', 'A model that cannot use a library it did not learn', 'Pages that say what to call but show no example of how'],
         culprit: 3,
-        solution: 'Pages that say what to call but show no example of how. The retrieval log rules out the retriever, and the documentation review rules out a changed API. The documentation studies show that retrieved documentation lets a model use a library that it did not learn. The private-library studies find misuse even with accurate documentation, because it tells a model what to call more than how, and the example studies find that example code helps most.',
+        solution: 'Pages that say what to call but show no example of how. The retrieval log rules out the retriever, and the documentation review rules out a changed API. The documentation studies show that retrieved documentation lets a model use a library that it did not learn. The private-library studies find misuse even with accurate documentation, because documentation tells a model what to call more than how. The example studies find that example code helps a model most. That leaves the pages with no example code as the likely suspect.',
     },
     shipIt: {
         heading: 'Ship it',
