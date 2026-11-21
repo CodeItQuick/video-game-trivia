@@ -201,9 +201,12 @@ exports.lessonGroups = {
             'lost-in-the-middle',
             // QUIZ-775
             // QUIZ-776
+            'long-context-or-retrieval',
+            'what-long-context-costs',
         ]),
         retrievalGroup(codeRepositoryContext, [
             // QUIZ-776
+            'context-from-the-rest-of-the-repository',
             // QUIZ-777
             'the-whole-repository-is-too-much',
             'structure-over-similar-code',

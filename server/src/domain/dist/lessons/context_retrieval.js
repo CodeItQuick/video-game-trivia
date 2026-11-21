@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz778Lessons = exports.documentationForAnUnfamiliarLibrary = exports.cuttingAndOrderingCodeContext = exports.quiz777Lessons = exports.structureOverSimilarCode = exports.theWholeRepositoryIsTooMuch = exports.quiz776Lessons = exports.quiz775Lessons = exports.quiz774Lessons = exports.lostInTheMiddle = exports.retrieveLessAttachLess = exports.duplicatesAndDiversity = exports.quiz773Lessons = exports.quiz772Lessons = exports.morePassagesThenWorseAnswers = exports.whatEachChunkCarries = exports.isSemanticChunkingWorthIt = exports.quiz771Lessons = exports.splitsThatFollowStructure = exports.chunkingMovesTheScore = exports.noBestChunkSize = exports.quiz770Lessons = exports.preparationBeforeTheChunker = exports.readingAVectorSearchBenchmark = exports.theIndexSetsSpeedNotQuality = exports.quiz769Lessons = exports.theLimitOfOneVector = exports.whatAnEmbeddingMisses = exports.whereRetrievalEffortPays = exports.quiz768Lessons = exports.keywordAndDenseTogether = exports.keywordSearchAsTheBaseline = exports.howToJudgeARetrievalSystem = exports.quiz767Lessons = exports.checkingTheCitations = exports.citationsThatDoNotBackTheAnswer = exports.whenTheSourcesCannotAnswer = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
+exports.quiz778Lessons = exports.documentationForAnUnfamiliarLibrary = exports.cuttingAndOrderingCodeContext = exports.quiz777Lessons = exports.structureOverSimilarCode = exports.theWholeRepositoryIsTooMuch = exports.quiz776Lessons = exports.contextFromTheRestOfTheRepository = exports.whatLongContextCosts = exports.longContextOrRetrieval = exports.quiz775Lessons = exports.quiz774Lessons = exports.lostInTheMiddle = exports.retrieveLessAttachLess = exports.duplicatesAndDiversity = exports.quiz773Lessons = exports.quiz772Lessons = exports.morePassagesThenWorseAnswers = exports.whatEachChunkCarries = exports.isSemanticChunkingWorthIt = exports.quiz771Lessons = exports.splitsThatFollowStructure = exports.chunkingMovesTheScore = exports.noBestChunkSize = exports.quiz770Lessons = exports.preparationBeforeTheChunker = exports.readingAVectorSearchBenchmark = exports.theIndexSetsSpeedNotQuality = exports.quiz769Lessons = exports.theLimitOfOneVector = exports.whatAnEmbeddingMisses = exports.whereRetrievalEffortPays = exports.quiz768Lessons = exports.keywordAndDenseTogether = exports.keywordSearchAsTheBaseline = exports.howToJudgeARetrievalSystem = exports.quiz767Lessons = exports.checkingTheCitations = exports.citationsThatDoNotBackTheAnswer = exports.whenTheSourcesCannotAnswer = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
 // The lessons of Context & Retrieval, in thirteen batches (E54). The plan is
 // docs/notes/2026-11-21-context-retrieval-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -2433,8 +2433,321 @@ exports.lostInTheMiddle = {
 exports.quiz774Lessons = [exports.duplicatesAndDiversity, exports.retrieveLessAttachLess, exports.lostInTheMiddle];
 // ---- QUIZ-775: lessons 28 to 30. Its batch replaces the empty array below. ----
 exports.quiz775Lessons = [];
-// ---- QUIZ-776: lessons 31 to 33. Its batch replaces the empty array below. ----
-exports.quiz776Lessons = [];
+// ---- QUIZ-776: lessons 31 and 32, Long Context & Placement, and lesson 33, Code & Repository Context. ----
+exports.longContextOrRetrieval = {
+    id: 'long-context-or-retrieval',
+    area: 'context_retrieval',
+    title: 'Long context or retrieval',
+    claimIds: ['context_retrieval-23', 'context_retrieval-24', 'context_retrieval-25', 'context_retrieval-118', 'context_retrieval-47'],
+    headings: {
+        idea: 'A Window Big Enough for Everything',
+        show: 'Which Side Came Out Ahead',
+        apply: 'Choosing Long Context or Retrieval',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your new model takes a context window of 128K tokens, and a teammate asks why you still run a search step at all. Just paste everything in, the argument goes, and let the model sort it out. It sounds like the end of retrieval, the way every new phone sounds like the end of the camera. This lesson looks at long context against retrieval, at different window sizes, and on a task where all the extra context is relevant, in studies from 2023 to 2025.',
+    show: {
+        illustrative: false,
+        alt: 'Sort four comparisons by which side did better. With enough resources, a long-context model beat retrieval on average for question answering, while retrieval cost far less, in 2024 comparisons on Gemini-1.5 and GPT-4. Neither long context nor retrieval won in general across 2023 to 2025 models: the choice depended on model size, long-context ability, context length, task type and the retrieved chunks. Retrieval improved the results at each window size tested, for Llama2-70B at 4K and 32K in 2023 and Llama3-70B-based models at 32K and 128K in 2024. For text-to-SQL, extra schema, examples and hints raised the accuracy of Gemini 1.5 Pro, with a latency cost, in one 2025 study.',
+        // QUIZ-776. The lineup is the recap: one card for each finding, in the finding order.
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Which side did better in its studies?',
+            bins: ['The first one did better', 'The second one did better', 'Neither won in general'],
+            cards: [
+                { label: 'Retrieval, against long context with enough resources, on average for question answering, Gemini-1.5 and GPT-4, 2024', bin: 1, result: 'Long context did better on average, and retrieval cost far less.' },
+                { label: 'Long context, against retrieval, across 2023 to 2025 models', bin: 2, result: 'Neither won in general: the choice depended on model size, long-context ability, context length, task type and the retrieved chunks.' },
+                { label: 'Retrieval, against no retrieval, at 4K, 32K and 128K windows, Llama2-70B and Llama3-70B-based models', bin: 0, result: 'Retrieval improved the results at each window size tested, in 2023 and 2024.' },
+                { label: 'Extra schema, examples and hints, against the prompt without them, for text-to-SQL on Gemini 1.5 Pro, 2025', bin: 0, result: 'The added context raised accuracy, with a latency cost, in one 2025 study.' },
+            ],
+        },
+    },
+    // QUIZ-776. From the reader's own case (long context or retrieval), to the general answer, to the window size, to a task where all the extra context is relevant.
+    findings: [
+        {
+            heading: 'Long context against retrieval, on average, with enough resources',
+            text: 'Which one answers better when the budget is no object? Given enough resources, a long-context model outperforms retrieval augmentation on average for question answering, while retrieval costs far less. Comparisons in 2024 on Gemini-1.5 and GPT-4 found this. The advantage was largest on Wikipedia-based questions, and retrieval did better on dialogue queries.',
+            claimId: 'context_retrieval-23',
+            check: { statement: 'With enough resources, a long-context model beat retrieval on average for question answering, in 2024 comparisons on Gemini-1.5 and GPT-4.', verdict: 'True' },
+            badge: 'On average, Gemini-1.5 and GPT-4, 2024',
+        },
+        {
+            heading: 'Long context against retrieval across models and tasks',
+            text: 'So does long context win in general? Neither long context nor retrieval wins in general: the better choice depends on model size, long-context ability, context length, task type and the retrieved chunks. In 2023, a 4K model with retrieval matched a 16K model. In 2024, retrieval with many chunks beat direct long context on the same 70B models at 32K and 128K, and in 2025, 11 LLMs showed no single winner. The row does not name the models.',
+            claimId: 'context_retrieval-24',
+            check: { statement: 'Across 2023 to 2025 models, one of long context and retrieval won in general.', verdict: 'False' },
+            badge: 'No general winner, 2023 to 2025 models',
+            withMyth: true,
+        },
+        {
+            heading: 'Retrieval against no retrieval at each window size',
+            text: 'Does a bigger window make retrieval pointless? Retrieval improves a model\'s results regardless of its context window size. This held for Llama2-70B at 4K and 32K in 2023, and for Llama3-70B-based models at 32K and 128K in 2024. The windows tested were 4K, 32K and 128K tokens, on these 70B models.',
+            claimId: 'context_retrieval-25',
+            check: { statement: 'In 2024, at a 128K window, retrieval added nothing for the Llama3-70B-based models.', verdict: 'False' },
+            badge: 'Window size, Llama2-70B and Llama3-70B-based, 2023-24',
+        },
+        {
+            heading: 'Extra relevant context against less, for text-to-SQL',
+            text: 'And what if all the extra context is relevant? For text-to-SQL, a long-context model did not get lost in extra schema, examples and hints, and the added context raised accuracy. One 2025 study found this on Gemini 1.5 Pro across several benchmarks, with a latency cost. It is a task where the extra context is all relevant, so read it as a result for that kind of task.',
+            claimId: 'context_retrieval-118',
+            check: { statement: 'In one 2025 study on text-to-SQL, Gemini 1.5 Pro got lost in the extra schema, examples and hints.', verdict: 'False' },
+            badge: 'Text-to-SQL, Gemini 1.5 Pro, 2025',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-47',
+        heading: 'The myth of the window that replaces search',
+        text: 'The belief goes like this: long-context models make retrieval augmentation unnecessary. We searched the research for this belief and found it contradicted. The belief is the stated motivation of several 2024 and 2025 comparisons, and none found long context winning in general.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team moved its documentation assistant to a model with a 128K window, and the same model also writes SQL from questions. One teammate wants to drop retrieval and paste the whole documentation into every call. Another wants to cut the schema, examples and hints from the SQL prompt, though all of them are relevant to the queries. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Rule out long context, because it never beats retrieval on question answering, whatever the resources.',
+                claimId: 'context_retrieval-23',
+                feedback: 'The finding "Long context against retrieval, on average, with enough resources" rules this out.',
+            },
+            {
+                text: 'Paste the whole documentation into every call, because long context wins over retrieval in general.',
+                claimId: 'context_retrieval-24',
+                feedback: 'The finding "Long context against retrieval across models and tasks" rules this out.',
+            },
+            {
+                text: 'Drop retrieval, because it stops improving the results once the window is large.',
+                claimId: 'context_retrieval-25',
+                feedback: 'The finding "Retrieval against no retrieval at each window size" rules this out.',
+            },
+            {
+                text: 'Cut the schema, examples and hints, because the model gets lost in extra context even when all of it is relevant.',
+                claimId: 'context_retrieval-118',
+                feedback: 'The finding "Extra relevant context against less, for text-to-SQL" rules this out.',
+            },
+            {
+                text: 'Compare retrieval and long context on your own questions and model, with their cost, and keep the relevant schema, examples and hints in the SQL prompt.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what a long context costs on each call.',
+        seeLessonId: 'what-long-context-costs',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.whatLongContextCosts = {
+    id: 'what-long-context-costs',
+    area: 'context_retrieval',
+    title: 'What long context costs',
+    claimIds: ['context_retrieval-115', 'context_retrieval-114', 'context_retrieval-117'],
+    headings: {
+        idea: 'A Bill That Grows With the Context',
+        show: 'What the Context Cost',
+        apply: 'Paying for Context',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your assistant now sends the whole history with every call, because the window is large enough to hold it. The first bill looks fine. Then the conversations get longer, and the bill climbs like a taxi meter in traffic. This lesson looks at what a long context costs on each call, how routing cuts that cost, and what extra compute for retrieval buys, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Long-context inference cost more on every call as the context grew, even with prompt caching, while a retrieval store\'s read cost stayed roughly fixed, in a 2026 cost model with GPT-5-mini and a 2026 testbed. Routing each query to retrieval or to the full long context kept long-context quality at a much lower cost, in a 2024 study on Gemini-1.5 and GPT-4 and a 2026 cost model. More inference compute for retrieval, through more retrieved documents and more generation steps, gave near-linear gains when the budget was allocated well, in one 2024 study on long-context models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-776. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['The full long context on every call', 'Costs more on every call as the context grows, even with prompt caching', 'A cost model with GPT-5-mini and a testbed, 2026'],
+                ['Routing each query to retrieval or the full context', 'Keeps long-context quality at a much lower cost', 'Gemini-1.5 and GPT-4, 2024, and a 2026 cost model'],
+                ['More inference compute for retrieval', 'Near-linear gains when the budget is allocated well', 'Long-context models, one 2024 study'],
+            ],
+            claimIds: ['context_retrieval-115', 'context_retrieval-114', 'context_retrieval-117'],
+        },
+    },
+    // QUIZ-776. From the reader's own case (the full context on each call), to a cheaper route, to where extra compute pays.
+    findings: [
+        {
+            heading: 'A long context on each call against a retrieval store',
+            text: 'Does prompt caching keep a long context cheap? Long-context inference costs more on every call as the context grows, even with prompt caching, while a retrieval store\'s read cost stays roughly fixed. A 2026 cost model with GPT-5-mini found that retrieval-based memory became cheaper after about ten turns at 100K tokens. In a 2026 testbed, a retrieval baseline matched the top accuracy cluster at 8.4 times lower total cost, and the row does not name the models of the testbed.',
+            claimId: 'context_retrieval-115',
+            check: { statement: 'In two 2026 studies, with prompt caching, the cost of each long-context call stopped growing with the context.', verdict: 'False' },
+            badge: 'Cost per call, two 2026 studies',
+        },
+        {
+            heading: 'Routing each query against the full context every time',
+            text: 'Do you have to pick one side for every query? Routing each query either to retrieval or to the full long context keeps long-context quality at a much lower cost. In a 2024 study on Gemini-1.5 and GPT-4, the model\'s own judgment did the routing. A 2026 cost model on HotpotQA found distinct regimes and about 25 percent fewer tokens at comparable quality, and the row does not name its model.',
+            claimId: 'context_retrieval-114',
+            check: { statement: 'In 2024 and 2026 studies, routing queries to retrieval or the full context kept long-context quality at much lower cost.', verdict: 'True' },
+            badge: 'Routing queries, 2024 and 2026 studies',
+        },
+        {
+            heading: 'More compute for retrieval against standard retrieval',
+            text: 'And what if you spend more compute on retrieval instead? Scaling inference compute for retrieval, through more retrieved documents and more generation steps, gives near-linear gains when the budget is allocated well. One 2024 study on long-context models found gains of up to 58.9 percent over standard retrieval at the optimal allocation, and the row does not name the models. The row states the gain for a budget that is allocated well, not for any extra compute.',
+            claimId: 'context_retrieval-117',
+            check: { statement: 'In one 2024 study, more retrieved documents and generation steps gave no gain, however the budget was allocated.', verdict: 'False' },
+            badge: 'Retrieval compute, long-context models, 2024',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'Your assistant answers questions over a long product history. Last quarter the team dropped retrieval, and now it sends the full history on every call, with prompt caching on. The bill has gone up every month since. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The price sheet', text: 'The price per token has not changed since last quarter.' },
+            { label: 'The cache report', text: 'Prompt caching is on, and most calls hit the cache.' },
+            { label: 'The question log', text: 'The number of questions each month stayed flat.' },
+            { label: 'The context log', text: 'The history sent on each call grew every month.' },
+            {
+                label: 'The cost studies', claimId: 'context_retrieval-115',
+                text: 'Long-context inference costs more on every call as the context grows, even with prompt caching, while a retrieval store\'s read cost stays roughly fixed.',
+            },
+            {
+                label: 'The routing studies', claimId: 'context_retrieval-114',
+                text: 'Routing each query either to retrieval or to the full long context keeps long-context quality at a much lower cost.',
+            },
+        ],
+        suspects: ['A rise in the price per token', 'Prompt caching that is switched off', 'More questions each month', 'The full context that grows on every call'],
+        culprit: 3,
+        solution: 'The full context that grows on every call. The price sheet rules out a price rise, the cache report rules out caching that is off, and the question log rules out more traffic. The context log and the cost studies show that each call costs more as the context grows, even with prompt caching, and the routing studies show that routing keeps long-context quality at a much lower cost.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your assistant sends the full history on every call, and the bill grows each month as the history grows. One teammate wants to keep it that way and turn on prompt caching. Another says that any extra compute spent on retrieval is wasted. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the full context and turn on prompt caching, so that the cost of each call stops growing.',
+                claimId: 'context_retrieval-115',
+                feedback: 'The finding "A long context on each call against a retrieval store" rules this out.',
+            },
+            {
+                text: 'Send the full context with every query, because routing some queries to retrieval loses long-context quality.',
+                claimId: 'context_retrieval-114',
+                feedback: 'The finding "Routing each query against the full context every time" rules this out.',
+            },
+            {
+                text: 'Spend no more compute on retrieval, because more retrieved documents and generation steps give no gain, however the budget is split.',
+                claimId: 'context_retrieval-117',
+                feedback: 'The finding "More compute for retrieval against standard retrieval" rules this out.',
+            },
+            {
+                text: 'Route each query to retrieval or the full context, track the cost per call as the history grows, and test how to split any extra retrieval compute.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what an agent keeps in its memory.',
+        seeLessonId: 'what-agent-memory-keeps',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.contextFromTheRestOfTheRepository = {
+    id: 'context-from-the-rest-of-the-repository',
+    area: 'context_retrieval',
+    title: 'Context from the rest of the repository',
+    claimIds: ['context_retrieval-38', 'context_retrieval-103', 'context_retrieval-104', 'context_retrieval-90'],
+    headings: {
+        idea: 'One Open File',
+        show: 'What Repository Context Added',
+        apply: 'Giving a Code Model Its Context',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your code assistant sees only the file that you have open. It writes a call to a helper with the wrong name, because the real helper lives two folders away, like a new hire who has read one page of the wiki. How much does context from the rest of the repository help, and what checks catch the rest? This lesson looks at cross-file context for completion and bug repair, and at checks against the repository, in studies from 2022 to 2024.',
+    show: {
+        illustrative: false,
+        alt: 'Retrieved cross-file context from the repository substantially improved code completion over the current file alone, for 2022 and 2023 code models including CodeGen and StarCoder. A small code model trained to use repository context can outperform a far larger model that lacks it, in two 2023 studies, against CodeGen-16B and text-davinci-003. Repository-level bugs were much harder to fix from the buggy function alone, and precise repository context raised repair by up to 160 percent, in one 2024 study on 124 bugs. Checking generated code against the repository with static analysis or compiler feedback fixed many project-context errors, in a 2023 study with a 1.1B model and a 2024 study with GPT-3.5-Turbo and Code Llama.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-776. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Cross-file context against the current file alone', 'Substantially better code completion', '2022 and 2023 code models, including CodeGen and StarCoder'],
+                ['A small model trained with repository context', 'Can outperform a far larger model that lacks it', 'Two 2023 studies, against CodeGen-16B and text-davinci-003'],
+                ['Precise repository context for repository-level bugs', 'Raised repair by up to 160 percent', 'One 2024 study, 124 bugs'],
+                ['Static analysis or compiler feedback against the repository', 'Fixes many project-context errors', 'A 1.1B model, 2023, and GPT-3.5-Turbo and Code Llama, 2024'],
+            ],
+            claimIds: ['context_retrieval-38', 'context_retrieval-103', 'context_retrieval-104', 'context_retrieval-90'],
+        },
+    },
+    // QUIZ-776. From the reader's own case (one open file), to model size, to bug repair, to a check after the code is written.
+    findings: [
+        {
+            heading: 'Cross-file context against the current file alone',
+            text: 'Does a model need more than the file that you are editing? Adding retrieved cross-file context from the repository substantially improves code completion over the current file alone. This held for 2022 and 2023 code models, including CodeGen and StarCoder. The gains were over 10 percent on one benchmark and 33.94 percent relative exact match on another.',
+            claimId: 'context_retrieval-38',
+            check: { statement: 'For 2022 and 2023 code models, retrieved cross-file context substantially improved code completion over the current file alone.', verdict: 'True' },
+            badge: 'Cross-file context, 2022 and 2023 code models',
+        },
+        {
+            heading: 'A small model with repository context against a far larger one',
+            text: 'Can a small model with repository context beat a large one without it? A small code model trained to use repository context can outperform a far larger model that lacks it. In a 2023 study, a model trained with repository context beat the 73 times larger CodeGen-16B on single-line completion, and the row does not name the smaller model. In another 2023 study, a 1.1B model with static-analysis guidance beat text-davinci-003 on compilation.',
+            claimId: 'context_retrieval-103',
+            check: { statement: 'In a 2023 study, a model trained with repository context beat the 73 times larger CodeGen-16B on single-line completion.', verdict: 'True' },
+            badge: 'Small model with repository context, 2023',
+        },
+        {
+            heading: 'Repository-level bugs from the function alone against precise context',
+            text: 'What about a bug whose cause sits elsewhere in the repository? Repository-level bugs are much harder to fix from the buggy function alone, and precise repository context raised repair by up to 160 percent. One 2024 study found this on 124 repository-level bugs. GPT-3.5 repaired 22.58 percent from function context, and three mainstream LLMs, which the row does not name, gained with precise context extraction.',
+            claimId: 'context_retrieval-104',
+            check: { statement: 'In one 2024 study, repository-level bugs were as easy to fix from the function alone as with precise context.', verdict: 'False' },
+            badge: 'Repository-level bugs, one 2024 study',
+        },
+        {
+            heading: 'Generated code checked against the repository',
+            text: 'And what can you do after the model writes the code? Checking generated code against the repository with static analysis or compiler feedback fixes many project-context errors. In a 2023 study, a 1.1B model guided this way beat text-davinci-003 on compilation in Java. In a 2024 study, compiler feedback improved GPT-3.5-Turbo and Code Llama by over 80 percent on context-dependent Python.',
+            claimId: 'context_retrieval-90',
+            check: { statement: 'In a 2024 study, compiler feedback improved GPT-3.5-Turbo and Code Llama on context-dependent Python.', verdict: 'True' },
+            badge: 'Static analysis and compiler feedback, 2023 and 2024',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'For repository-level bugs, precise repository context raised repair by up to how many percent?',
+                min: 0, max: 300, low: 160, high: 160, unit: 'percent', claimId: 'context_retrieval-104',
+                reveal: 'Up to 160 percent, in one 2024 study on 124 repository-level bugs.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your code assistant sends only the open file to the model, and it keeps calling project helpers by the wrong names. One teammate wants to pay for a far larger model. Another says that a bug can be fixed from its function alone, and a third wants to ship the generated code with no compile check. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep sending only the open file, because context from other files does not change completion.',
+                claimId: 'context_retrieval-38',
+                feedback: 'The finding "Cross-file context against the current file alone" rules this out.',
+            },
+            {
+                text: 'Pay for the far larger model, because a small model with repository context cannot beat it.',
+                claimId: 'context_retrieval-103',
+                feedback: 'The finding "A small model with repository context against a far larger one" rules this out.',
+            },
+            {
+                text: 'Fix repository-level bugs from the buggy function alone, because more context adds little to repair.',
+                claimId: 'context_retrieval-104',
+                feedback: 'The finding "Repository-level bugs from the function alone against precise context" rules this out.',
+            },
+            {
+                text: 'Ship the generated code with no compiler or static-analysis check, because such checks fix few project-context errors.',
+                claimId: 'context_retrieval-90',
+                feedback: 'The finding "Generated code checked against the repository" rules this out.',
+            },
+            {
+                text: 'Retrieve context from the rest of the repository for completion and repair, and check the generated code with the compiler or static analysis.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-776. The next lesson, the-whole-repository-is-too-much, is in QUIZ-777, so the conductor adds the seeLessonId.
+    bossFight: {
+        notCovered: 'This lesson does not cover what happens when the whole repository goes into the context.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz776Lessons = [exports.longContextOrRetrieval, exports.whatLongContextCosts, exports.contextFromTheRestOfTheRepository];
 // ---- QUIZ-777: lessons 34 and 35, Code & Repository Context. ----
 exports.theWholeRepositoryIsTooMuch = {
     id: 'the-whole-repository-is-too-much',
