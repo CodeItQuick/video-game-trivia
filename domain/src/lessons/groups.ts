@@ -185,9 +185,12 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             // QUIZ-768
             // QUIZ-769
             // QUIZ-770
+            'the-index-sets-speed-not-quality',
+            'reading-a-vector-search-benchmark',
         ]),
         retrievalGroup(chunkingPreparation, [
             // QUIZ-770
+            'preparation-before-the-chunker',
             // QUIZ-771
             // QUIZ-772
         ]),

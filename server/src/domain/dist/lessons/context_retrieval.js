@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz778Lessons = exports.quiz777Lessons = exports.quiz776Lessons = exports.quiz775Lessons = exports.quiz774Lessons = exports.quiz773Lessons = exports.quiz772Lessons = exports.quiz771Lessons = exports.quiz770Lessons = exports.quiz769Lessons = exports.quiz768Lessons = exports.quiz767Lessons = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
+exports.quiz778Lessons = exports.quiz777Lessons = exports.quiz776Lessons = exports.quiz775Lessons = exports.quiz774Lessons = exports.quiz773Lessons = exports.quiz772Lessons = exports.quiz771Lessons = exports.quiz770Lessons = exports.preparationBeforeTheChunker = exports.readingAVectorSearchBenchmark = exports.theIndexSetsSpeedNotQuality = exports.quiz769Lessons = exports.quiz768Lessons = exports.quiz767Lessons = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
 // The lessons of Context & Retrieval, in thirteen batches (E54). The plan is
 // docs/notes/2026-11-21-context-retrieval-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -351,7 +351,316 @@ exports.quiz768Lessons = [];
 // ---- QUIZ-769: lessons 10 to 12. Its batch replaces the empty array below. ----
 exports.quiz769Lessons = [];
 // ---- QUIZ-770: lessons 13 to 15. Its batch replaces the empty array below. ----
-exports.quiz770Lessons = [];
+exports.theIndexSetsSpeedNotQuality = {
+    id: 'the-index-sets-speed-not-quality',
+    area: 'context_retrieval',
+    title: 'The index sets speed, not quality',
+    claimIds: ['context_retrieval-94', 'context_retrieval-72', 'context_retrieval-09', 'context_retrieval-93'],
+    headings: {
+        idea: 'A Database Before the First Query',
+        show: 'What the Index Decided',
+        apply: 'Choosing an Index',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team plans to add vector search to its assistant, and a teammate says that the first job is to buy a dedicated vector database. Another teammate wants a week of index tuning, to get better answers. It is the kind of plan that fills a sprint and a budget at the same time. Which part of the search step decides the speed, and which part decides the quality? This lesson looks at the index, the retriever and the similarity metric, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'An existing search library\'s HNSW index served OpenAI ada-era embeddings adequately, and flat brute-force indexes are a viable option for smaller corpora, in a 2023 demonstration and 2024 results. HNSW matched exact search quality while cutting query latency, in 2026 studies of question-answering pipelines with open embedding models. In a modular pipeline, the choice of retriever and similarity metric changed quality significantly, while the index structure had a negligible effect, in a 2026 study and a 2026 benchmark.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-770. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['An existing search library', 'Its HNSW index served embeddings adequately, and flat indexes are viable for smaller corpora', 'OpenAI ada-era embeddings, 2023 and 2024'],
+                ['HNSW against exact search', 'The same quality, with lower query latency', 'Open embedding models, not named, 2026'],
+                ['The retriever and the metric against the index structure', 'The retriever and the metric change quality significantly, and the index has a negligible effect', 'A modular QA system, models not named, 2026'],
+            ],
+            claimIds: ['context_retrieval-94', 'context_retrieval-72', 'context_retrieval-09'],
+        },
+    },
+    // QUIZ-770. From the reader's own case (a new database), to the index type, to the choices that move quality.
+    findings: [
+        {
+            heading: 'An existing search library against a dedicated vector database',
+            text: 'Do you need a new database before you can search by vector? An existing search library\'s HNSW index served OpenAI embeddings adequately, and flat brute-force indexes are a viable option for smaller corpora. A 2023 end-to-end demonstration ran OpenAI ada-era embeddings in Lucene on MS MARCO. A 2024 study compared HNSW, flat and quantized indexes on BEIR, with operational results. The row grades the search step, so it names the embedding model and no generator.',
+            claimId: 'context_retrieval-94',
+            check: { statement: 'An existing search library\'s HNSW index served OpenAI embeddings adequately.', verdict: 'True' },
+            badge: 'Lucene and BEIR, OpenAI ada-era, 2023-24',
+            withMyth: true,
+        },
+        {
+            heading: 'An HNSW index against exact search',
+            text: 'So does an approximate index cost you answer quality? Approximate nearest-neighbor indexing such as HNSW matched exact search quality while cutting query latency. Studies of question-answering pipelines in 2026 found this with open embedding models, and the row does not name the models. In these pipelines, the index decided the latency, not the quality.',
+            claimId: 'context_retrieval-72',
+            check: { statement: 'In these question-answering pipelines, HNSW gave lower quality than exact search.', verdict: 'False' },
+            badge: 'QA pipelines, open embedding models, 2026',
+        },
+        {
+            heading: 'The retriever and the metric against the index structure',
+            text: 'Then which choice in a modular pipeline moves the quality? The choice of retriever and similarity metric changes quality significantly, while the choice of index structure has a negligible effect. A 2026 study ran an ANOVA across indexes, retrievers, rerankers and metrics on a QA system, and a 2026 benchmark found that HNSW matched exact search. The row does not name the models. Index choice still matters for latency and cost.',
+            claimId: 'context_retrieval-09',
+            check: { statement: 'In a modular pipeline, the index structure changed quality more than the retriever did.', verdict: 'False' },
+            badge: 'Modular QA pipeline, 2026',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-93',
+        heading: 'The myth of the database you must buy',
+        text: 'The belief goes like this: vector search for retrieval needs a dedicated vector database. Without one, there is no place to put the embeddings. We searched the research for this belief and found it contradicted. A 2023 study names the belief as the prevailing narrative, and it serves OpenAI embeddings from an existing search library.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'Your team\'s question-answering assistant gave worse answers this quarter. In the quarter, the team made three changes to the search step: it moved from exact search to an HNSW index, it moved the vectors from a dedicated vector database into the search library that it already ran, and it switched the similarity metric. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The question set', text: 'The team ran last quarter\'s questions again, word for word, and the answers to them got worse.' },
+            {
+                label: 'The index studies', claimId: 'context_retrieval-72',
+                text: 'Approximate nearest-neighbor indexing such as HNSW matched exact search quality while cutting query latency.',
+            },
+            {
+                label: 'The search library demonstration', claimId: 'context_retrieval-94',
+                text: 'An existing search library\'s HNSW index served OpenAI embeddings adequately.',
+            },
+            {
+                label: 'The pipeline study', claimId: 'context_retrieval-09',
+                text: 'The choice of retriever and similarity metric changes quality significantly, while the choice of index structure has a negligible effect.',
+            },
+        ],
+        suspects: ['Harder questions this quarter', 'The HNSW index', 'The move into the existing search library', 'The new similarity metric'],
+        culprit: 3,
+        solution: 'The new similarity metric. The question set rules out harder questions, the index studies rule out HNSW, the search library demonstration rules out the move, and the pipeline study names the metric as a choice that changes quality.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team plans vector search for its question-answering assistant, on a corpus that the search library it already runs can hold. One teammate wants a dedicated vector database first. Another wants exact search in place of HNSW, and a week of index tuning, to get better answers. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Buy a dedicated vector database first, because an existing search library cannot serve embeddings.',
+                claimId: 'context_retrieval-94',
+                feedback: 'The finding "An existing search library against a dedicated vector database" rules this out.',
+            },
+            {
+                text: 'Replace HNSW with exact search, because the approximate index lowers answer quality.',
+                claimId: 'context_retrieval-72',
+                feedback: 'The finding "An HNSW index against exact search" rules this out.',
+            },
+            {
+                text: 'Spend the week on the index structure, because it decides the answer quality.',
+                claimId: 'context_retrieval-09',
+                feedback: 'The finding "The retriever and the metric against the index structure" rules this out.',
+            },
+            {
+                text: 'Keep the search library and its HNSW index for speed, and spend the week on a comparison of retrievers and similarity metrics on your own questions.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how to read the ranking of a vector search benchmark.',
+        seeLessonId: 'reading-a-vector-search-benchmark',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.readingAVectorSearchBenchmark = {
+    id: 'reading-a-vector-search-benchmark',
+    area: 'context_retrieval',
+    title: 'Reading a vector search benchmark',
+    claimIds: ['context_retrieval-98', 'context_retrieval-99', 'context_retrieval-97'],
+    headings: {
+        idea: 'A Leaderboard for Vector Search',
+        show: 'What a Benchmark Ranking Leaves Out',
+        apply: 'Choosing a Vector Search Method',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you need a vector search method for your document search, and a public benchmark ranks a dozen methods by recall and latency. The top of the chart looks like an easy pick, like a car chosen by its top speed alone. But does that ranking say which method will serve your application best? And does the recall figure itself hold on your own data? This lesson looks at two studies of vector search benchmarks, from 2024 and 2025.',
+    show: {
+        illustrative: false,
+        alt: 'Ranking vector search methods by application-level metrics gave a substantially different order than ranking them by recall and latency, in one 2025 benchmark of 13 methods over eight datasets, and the row does not name the embedding models. HNSW recall against exact search depended on intrinsic dimensionality and insertion order, shifting by up to 12 points and reordering model rankings by up to three places, in one 2024 study with the default parameters of popular vector databases.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-770. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Recall-latency ranking against application-level metrics', 'A substantially different order', 'One 2025 benchmark, embedding models not named'],
+                ['HNSW recall on different data', 'Shifts by up to 12 points, and model rankings move by up to three places', 'CLIP and embedding models not named, 2024'],
+            ],
+            claimIds: ['context_retrieval-98', 'context_retrieval-99'],
+        },
+    },
+    // QUIZ-770. From the reader's own case (the ranking), to the recall figure under the ranking.
+    findings: [
+        {
+            heading: 'A recall-latency ranking against an application-level ranking',
+            text: 'Does the order on a recall and latency chart carry over to your application? Ranking vector search methods by application-level metrics gives a substantially different order than ranking them by recall and latency. One 2025 benchmark found this for 13 methods over eight datasets of 1M to 100M vectors. It traces the loss to the embedding, the metric and the data distribution, and the row does not name the embedding models.',
+            claimId: 'context_retrieval-98',
+            check: { statement: 'Application-level metrics ranked the 13 methods in the same order as recall and latency did.', verdict: 'False' },
+            badge: '13 methods, eight datasets, 2025',
+            withMyth: true,
+        },
+        {
+            heading: 'Published HNSW recall against recall on your own data',
+            text: 'So can you at least trust the recall figure? HNSW recall against exact search depends on the data\'s intrinsic dimensionality and on insertion order, shifting by up to 12 points and reordering model rankings by up to three places. One 2024 study found this with the default parameters of popular vector databases. It used retrieval benchmarks, popular embedding models and CLIP image data, and the row names no model besides CLIP.',
+            claimId: 'context_retrieval-99',
+            check: { statement: 'In one 2024 study, HNSW recall depended on the order in which the data was inserted.', verdict: 'True' },
+            badge: 'HNSW defaults, embeddings and CLIP, 2024',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-97',
+        heading: 'The myth of the top of the chart',
+        text: 'The belief goes like this: the recall-latency ranking of a vector search benchmark tells you which method will serve your application best. Take the top of the chart, and you are done. We searched the research for this belief and found it contradicted. A 2025 benchmark re-ranks 13 methods by application metrics, and it names the disconnect as misleading practice.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'HNSW recall against exact search depends on the data\'s intrinsic dimensionality and on insertion order. By up to how many points did it shift?',
+                min: 0, max: 50, low: 12, high: 12, unit: 'points', claimId: 'context_retrieval-99',
+                reveal: 'Up to 12 points, in one 2024 study with the default parameters of popular vector databases.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team picks a vector search method for its document search from a public benchmark chart of recall and latency. The plan is to take the top method, keep the default HNSW parameters, and load the documents in date order. A teammate says that the chart already tells you the recall that you will get. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Take the top method on the chart, because its recall-latency rank is its rank for your application.',
+                claimId: 'context_retrieval-98',
+                feedback: 'The finding "A recall-latency ranking against an application-level ranking" rules this out.',
+            },
+            {
+                text: 'Expect the published recall figure on your own data, whatever its dimensionality and load order.',
+                claimId: 'context_retrieval-99',
+                feedback: 'The finding "Published HNSW recall against recall on your own data" rules this out.',
+            },
+            {
+                text: 'Shortlist from the chart, then measure recall and answer quality on your own data, loaded in the order that you plan to use.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how documents are parsed before they are cut into chunks.',
+        seeLessonId: 'preparation-before-the-chunker',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.preparationBeforeTheChunker = {
+    id: 'preparation-before-the-chunker',
+    area: 'context_retrieval',
+    title: 'Preparation before the chunker',
+    claimIds: ['context_retrieval-106', 'context_retrieval-129', 'context_retrieval-130', 'context_retrieval-107'],
+    headings: {
+        idea: 'The Step Before Any Chunk',
+        show: 'What Preparation Decided',
+        apply: 'Preparing Documents',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you have a folder of PDF manuals, full of scans and spec tables, and a retrieval tool that promises to answer from them as they are. It is tempting to jump straight to chunk size and embeddings. But each document passes through extraction and parsing before any chunk exists, a bit like a recipe that skips the step where you wash the vegetables. How much does that early step decide? This lesson looks at document preparation, parsing and tables, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Data quality problems in retrieval-augmented systems concentrate in the early extraction and transformation steps and propagate through the pipeline, in two 2025 interview studies. Document parsing quality decides retrieval-augmented answer quality, because parsing and OCR errors propagate to the answer, in four studies from 2024 to 2026 that do not name the models. Table-dependent questions drive the largest accuracy gaps between preparation pipelines, in two 2026 studies.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-770. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Early preparation steps', 'Data quality problems concentrate there and propagate through the pipeline', 'Two 2025 interview studies, no model'],
+                ['Parsing quality', 'Decides answer quality, because parsing and OCR errors propagate to the answer', 'Four studies, 2024 to 2026, models not named'],
+                ['Table questions', 'The largest accuracy gaps between preparation pipelines', 'Two 2026 studies, models not named'],
+            ],
+            claimIds: ['context_retrieval-106', 'context_retrieval-129', 'context_retrieval-130'],
+        },
+    },
+    // QUIZ-770. From the reader's own case (where problems start), to the parser, to the questions that show the gap.
+    findings: [
+        {
+            heading: 'Early preparation steps against later pipeline steps',
+            text: 'Where in the pipeline do teams find their data problems? Data quality problems in retrieval-augmented systems concentrate in the early extraction and transformation steps and propagate through the pipeline. Two 2025 interview studies found this, and practitioners named data preprocessing as a key challenge. The row reports what practitioners said, and it names no model.',
+            claimId: 'context_retrieval-106',
+            check: { statement: 'In two 2025 interview studies, data quality problems concentrated in the early extraction and transformation steps.', verdict: 'True' },
+            badge: 'Two 2025 interview studies',
+            withMyth: true,
+        },
+        {
+            heading: 'Parsing quality and the answer',
+            text: 'Does the parser change the answer, or only the chunks? Document parsing quality decides retrieval-augmented answer quality, because parsing and OCR errors propagate to the answer. Four independent studies from 2024 to 2026 support this, and the row does not name the models. PDF conversion pipelines ranged from 86.2 to 94.1 percent accuracy, and one study found no OCR solution fit to build a clean knowledge base. A benchmark of 2,965 documents names parsing as decisive.',
+            claimId: 'context_retrieval-129',
+            check: { statement: 'In these studies, parsing and OCR errors propagated to the answer.', verdict: 'True' },
+            badge: 'Four studies, 2024 to 2026',
+        },
+        {
+            heading: 'Table questions against other questions',
+            text: 'Which questions show the gap between two preparation pipelines most? Table-dependent questions drive the largest accuracy gaps between preparation pipelines. In one 2026 study over 1,706 pages, hierarchical splitting beat basic splitting by 33 points on table questions. In another 2026 study, structure-aware table chunking gave the best answers on course documents, and the row names no model.',
+            claimId: 'context_retrieval-130',
+            check: { statement: 'Table-dependent questions drove the smallest accuracy gaps between preparation pipelines.', verdict: 'False' },
+            badge: 'Table questions, two 2026 studies',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-107',
+        heading: 'The myth of the folder as it is',
+        text: 'The belief goes like this: retrieval augmentation removes the need to prepare or annotate documents. Point the tool at a folder, and it does the rest. We searched the research for this belief and found it contradicted. A 2024 experience report lists it as an aim of retrieval systems, and two 2025 interview studies find preprocessing and early data quality the main challenge.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'Your assistant answers questions from two sources: wiki pages and scanned PDF manuals. It answers the wiki questions well, but it fails on many manual questions, most of all on the spec tables. A teammate wants to move to a larger model. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The wiki questions', text: 'The same model answers the questions from the wiki pages well.' },
+            { label: 'The retriever log', text: 'For each failing question, the retriever returned chunks from the right page of the right manual.' },
+            { label: 'The printed manuals', text: 'A colleague answered each failing question from the printed manual in a minute.' },
+            { label: 'The retrieved chunks', text: 'The chunks from the scanned manuals hold broken words, and the cells of each table run together on one line.' },
+            {
+                label: 'The parsing studies', claimId: 'context_retrieval-129',
+                text: 'Document parsing quality decides retrieval-augmented answer quality, because parsing and OCR errors propagate to the answer.',
+            },
+            {
+                label: 'The table studies', claimId: 'context_retrieval-130',
+                text: 'Table-dependent questions drive the largest accuracy gaps between preparation pipelines.',
+            },
+        ],
+        suspects: ['The generator model', 'The retriever', 'Questions with no answer in the manuals', 'The parsing and OCR of the scanned manuals'],
+        culprit: 3,
+        solution: 'The parsing and OCR of the scanned manuals. The wiki questions rule out the model, the retriever log rules out the retriever, and the printed manuals rule out the questions. The retrieved chunks show the errors, the parsing studies say that such errors propagate to the answer, and the table studies say that table questions show the largest gaps between pipelines.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team loads a folder of scanned PDF manuals, full of spec tables, into a retrieval tool. The vendor says that the tool needs no document preparation, so the team plans to spend its time on chunk size alone. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Load the PDFs as they are, because problems in the early steps do not carry through the pipeline.',
+                claimId: 'context_retrieval-106',
+                feedback: 'The finding "Early preparation steps against later pipeline steps" rules this out.',
+            },
+            {
+                text: 'Take any PDF converter, because parsing errors do not reach the answer.',
+                claimId: 'context_retrieval-129',
+                feedback: 'The finding "Parsing quality and the answer" rules this out.',
+            },
+            {
+                text: 'Test the pipeline on prose questions only, because table questions show no larger gap between pipelines.',
+                claimId: 'context_retrieval-130',
+                feedback: 'The finding "Table questions against other questions" rules this out.',
+            },
+            {
+                text: 'Read the parsed text of each document type, tables first, and compare converters on your own questions before you tune the chunk size.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-770. The next lesson, no-best-chunk-size, is in QUIZ-771, so its batch adds the seeLessonId.
+    bossFight: {
+        notCovered: 'This lesson does not cover how to choose a chunk size.',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz770Lessons = [exports.theIndexSetsSpeedNotQuality, exports.readingAVectorSearchBenchmark, exports.preparationBeforeTheChunker];
 // ---- QUIZ-771: lessons 16 to 18. Its batch replaces the empty array below. ----
 exports.quiz771Lessons = [];
 // ---- QUIZ-772: lessons 19 to 21. Its batch replaces the empty array below. ----
