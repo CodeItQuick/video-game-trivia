@@ -29532,6 +29532,480 @@ at 1280 px and 375 px ran on the whole of E53. The user read the batch on
 
 ---
 
+## E54 — Context & Retrieval Lessons
+
+Filed on 2026-11-21, after E53. The user asked for lessons for the Context &
+Retrieval branch, with this backlog as the record.
+
+**The measure.** `claims-without-lesson.mjs context_retrieval` lists 119
+claims, and the area has no lesson. The contested rows `-53`, `-87` and
+`-116`, the unsupported row `-54`, and the rows `-145` and `-146` are in no
+lesson as a finding, a myth or an aside. All 119 listed claims go into 37
+lessons under the six categories, in 13 batches. Each of the 21 folklore rows
+is the myth of one lesson. `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`
+holds the lessons, the claims, the myths, the games of each lesson, the reading
+order and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the model generation or year of its row.
+The plan lists 63 rows that name no model and three rows that grade no model.
+The user reads each batch before its ticket is marked done (`writing-a-lesson`,
+step 8).
+
+**How the batches run.** QUIZ-766 opens the area and lands on
+`aws-dlc-workflow` first, after a fresh agent read. Each later batch runs in
+its own git worktree on its own ticket branch, and merges into
+`aws-dlc-workflow` with a real merge commit as soon as it is done. The claims
+script runs after each merge. A fresh agent reads each batch against its
+ledger rows. If a second read still finds a sentence that states more than its
+row, the work stops and the user gets a report.
+
+**Open decisions.** None. Every listed claim has a lesson.
+
+**Value:** a Context & Retrieval player can read a lesson before a sitting, and
+each question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-766 · Write the retrieval gain and hallucination lessons
+**Type:** Content | **Priority:** P2
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 1 What retrieval buys, 2 Fewer made-up answers, not none, and 3 When retrieval makes it worse of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/context_retrieval.ts`,
+with a marked section for each batch, and wire it into
+`domain/src/lessons/index.ts`. Add a `context_retrieval` entry to
+`domain/src/lessons/groups.ts` built from `CONTEXT_RETRIEVAL_CATEGORIES`, add
+the four `context_retrieval` tiers to `lessonBanks` in
+`domain/src/lessons/boss-fight.ts`, and set the per-area count literal in
+`server/tests/role-track.test.js`. Update the literals in
+`domain/tests/lessons.test.ts`. Check that `areaOf` of the Context & Retrieval
+branch gives `context_retrieval`, so that the branch lists its lessons. Commit
+the area opening on its own, and merge this batch into `aws-dlc-workflow`
+before any other batch branches from it.
+
+**Value alone:** Context & Retrieval gains three lessons, and the area exists
+for the parallel batches. The cost without it: the questions on these claims
+link to no lesson, and no other batch can start.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- The full test suite exits 0, and the branch lists the three lessons
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the retrieval gain and hallucination lessons`
+
+---
+
+### QUIZ-767 · Write the unanswerable source and citation lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 4 When the sources cannot answer, 5 Citations that do not back the answer, and 6 Checking the citations of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-767-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the unanswerable source and citation lessons`
+
+---
+
+### QUIZ-768 · Write the system evaluation and keyword search lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 7 How to judge a retrieval system, 8 Keyword search as the baseline, and 9 Keyword and dense together of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 8
+opens the Search & Ranking group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-768-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the system evaluation and keyword search lessons`
+
+---
+
+### QUIZ-769 · Write the retrieval effort and embedding limit lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 10 Where retrieval effort pays, 11 What an embedding misses, and 12 The limit of one vector of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-769-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the retrieval effort and embedding limit lessons`
+
+---
+
+### QUIZ-770 · Write the vector index and document preparation lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 13 The index sets speed, not quality, 14 Reading a vector search benchmark, and 15 Preparation before the chunker of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 15
+opens the Chunking & Document Preparation group, so the batch grows the
+group-title and boss-count literals of `domain/tests/lessons.test.ts`. Write
+the batch in its own worktree on `quiz-770-context-retrieval`, and merge it
+into `aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the vector index and document preparation lessons`
+
+---
+
+### QUIZ-771 · Write the chunk size and chunk structure lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 16 No best chunk size, 17 Chunking moves the score, and 18 Splits that follow structure of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-771-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the chunk size and chunk structure lessons`
+
+---
+
+### QUIZ-772 · Write the semantic chunking, chunk context and passage count lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 19 Is semantic chunking worth it, 20 What each chunk carries, and 21 More passages, then worse answers of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 21
+opens the Context Selection group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-772-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the semantic chunking, chunk context and passage count lessons`
+
+---
+
+### QUIZ-773 · Write the distractor, selection and compression lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 22 Near misses hurt most, 23 Fewer tokens, better answers, and 24 Compressing what you retrieved of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-773-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the distractor, selection and compression lessons`
+
+---
+
+### QUIZ-774 · Write the duplicate, corpus and lost-in-the-middle lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 25 Duplicates and diversity, 26 Retrieve less, attach less, and 27 Lost in the middle of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 27
+opens the Long Context & Placement group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in
+its own worktree on `quiz-774-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the duplicate, corpus and lost-in-the-middle lessons`
+
+---
+
+### QUIZ-775 · Write the effective window, placement and needle test lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 28 The advertised window and the real one, 29 Placement in a real pipeline, and 30 What a needle test misses of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-775-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the effective window, placement and needle test lessons`
+
+---
+
+### QUIZ-776 · Write the long context choice and repository context lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 31 Long context or retrieval, 32 What long context costs, and 33 Context from the rest of the repository of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 33
+opens the Code & Repository Context group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in
+its own worktree on `quiz-776-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the long context choice and repository context lessons`
+
+---
+
+### QUIZ-777 · Write the whole repository and code structure lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 34 The whole repository is too much, and 35 Structure over similar code of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-777-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the whole repository and code structure lessons`
+
+---
+
+### QUIZ-778 · Write the code chunking and library documentation lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 36 Cutting and ordering code context, and 37 Documentation for an unfamiliar library of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-778-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the code chunking and library documentation lessons`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -30284,3 +30758,16 @@ at 1280 px and 375 px ran on the whole of E53. The user read the batch on
 | QUIZ-763 | The agent instructions name the wrong domain build path                                                                       | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-764 | The staged-entry e2e test fails on the results screen                                                                         | E2 Tech Debt                                 | P2 | Yes       |
 | QUIZ-765 | The domain lint prints a module-type warning                                                                                  | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-766 | Write the retrieval gain and hallucination lessons                                                                            | E54 Context & Retrieval Lessons              | P2 | No        |
+| QUIZ-767 | Write the unanswerable source and citation lessons                                                                            | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-768 | Write the system evaluation and keyword search lessons                                                                        | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-769 | Write the retrieval effort and embedding limit lessons                                                                        | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-770 | Write the vector index and document preparation lessons                                                                       | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-771 | Write the chunk size and chunk structure lessons                                                                              | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-772 | Write the semantic chunking, chunk context and passage count lessons                                                          | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-773 | Write the distractor, selection and compression lessons                                                                       | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-774 | Write the duplicate, corpus and lost-in-the-middle lessons                                                                    | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-775 | Write the effective window, placement and needle test lessons                                                                 | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-776 | Write the long context choice and repository context lessons                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-777 | Write the whole repository and code structure lessons                                                                         | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-778 | Write the code chunking and library documentation lessons                                                                     | E54 Context & Retrieval Lessons              | P3 | No        |
