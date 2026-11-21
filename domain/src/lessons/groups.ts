@@ -189,6 +189,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         retrievalGroup(chunkingPreparation, [
             // QUIZ-770
             // QUIZ-771
+            'no-best-chunk-size',
+            'chunking-moves-the-score',
+            'splits-that-follow-structure',
             // QUIZ-772
         ]),
         retrievalGroup(contextSelection, [
