@@ -704,7 +704,7 @@ exports.duplicatesAndDiversity = {
             badge: 'Redundant and clean pools, two 2026 studies',
             aside: {
                 heading: 'Genres or near duplicates?',
-                text: 'The first finding varies the genre of the documents, and this one varies how alike the retrieved passages are. The two rows measure different setups, so read each result with its own study.',
+                text: 'The first finding varies the genre of the documents, and one study behind this row varies how alike the retrieved passages are. The two rows measure different setups, so read each result with its own study.',
             },
         },
     ],
@@ -712,7 +712,7 @@ exports.duplicatesAndDiversity = {
         heading: 'Gap guesser',
         rounds: [
             {
-                question: 'Against duplicate or paraphrased documents, by how much did documents of diverse genres improve correctness?',
+                question: 'In one 2026 controlled study, by how much did documents of diverse genres improve correctness?',
                 min: 0, max: 100, low: 17, high: 47, unit: 'percent', claimId: 'context_retrieval-125',
                 reveal: '17 to 47 percent, in one 2026 controlled study on a fictional QA set.',
             },
@@ -823,7 +823,7 @@ exports.retrieveLessAttachLess = {
         ],
         suspects: ['The generator', 'The retrieval gate', 'The pruned corpus', 'The metadata on each passage'],
         culprit: 3,
-        solution: 'The metadata on each passage. The config history rules out the generator. The selective retrieval studies and the pruning study rule out the gate and the pruned corpus, and the answer logs match the metadata study: the model used the scores and answered worse.',
+        solution: 'The metadata on each passage. The config history rules out the generator. The selective retrieval studies and the pruning study make the gate and the pruned corpus unlikely: selective retrieval gave better answers, and pruning lost under 2 points. The answer logs match the metadata study: the model used the scores and answered worse.',
     },
     shipIt: {
         heading: 'Ship it',
