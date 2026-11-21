@@ -884,7 +884,7 @@ exports.keywordAndDenseTogether = {
             heading: 'Reranking BM25 results, against a neural first stage',
             text: 'What if you cannot afford to run a neural model over every document? Reranking the top BM25 results with a neural model is an effective, budget-friendly design, often better than using the neural model as the first-stage retriever. This held on BEIR in 2021, for 2023 embedding APIs on English, and in a 2024 Dutch replication, and the row does not name the models. Reranking costs more compute per query than first-stage retrieval.',
             claimId: 'context_retrieval-31',
-            check: { statement: 'In 2021 to 2024 studies, a neural reranker on top BM25 results often beat that model as the first stage.', verdict: 'True' },
+            check: { statement: 'In 2021 to 2024 studies, a neural model reranking top BM25 results often beat that model as first stage.', verdict: 'True' },
             badge: 'BEIR 2021, APIs 2023, Dutch 2024',
         },
         {
@@ -2121,7 +2121,7 @@ exports.morePassagesThenWorseAnswers = {
         ],
     },
     bossFight: {
-        notCovered: 'This lesson does not cover why passages that look relevant and are not hurt more than unrelated ones.',
+        notCovered: 'This lesson does not cover how near misses compare with unrelated passages for 2024 open models.',
         seeLessonId: 'near-misses-hurt-most',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
