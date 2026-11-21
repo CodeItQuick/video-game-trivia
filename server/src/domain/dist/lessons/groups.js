@@ -200,6 +200,9 @@ exports.lessonGroups = {
             // QUIZ-774
             'lost-in-the-middle',
             // QUIZ-775
+            'the-advertised-window-and-the-real-one',
+            'placement-in-a-real-pipeline',
+            'what-a-needle-test-misses',
             // QUIZ-776
             'long-context-or-retrieval',
             'what-long-context-costs',
