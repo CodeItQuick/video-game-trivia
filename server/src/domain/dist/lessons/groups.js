@@ -180,14 +180,17 @@ exports.lessonGroups = {
         // QUIZ-774
         ]),
         retrievalGroup(longContextPlacement, [
-        // QUIZ-774
-        // QUIZ-775
-        // QUIZ-776
+            // QUIZ-774
+            // QUIZ-775
+            // QUIZ-776
+            'long-context-or-retrieval',
+            'what-long-context-costs',
         ]),
         retrievalGroup(codeRepositoryContext, [
-        // QUIZ-776
-        // QUIZ-777
-        // QUIZ-778
+            // QUIZ-776
+            'context-from-the-rest-of-the-repository',
+            // QUIZ-777
+            // QUIZ-778
         ]),
     ],
 };
