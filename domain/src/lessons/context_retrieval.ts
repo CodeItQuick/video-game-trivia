@@ -681,13 +681,13 @@ export const nearMissesHurtMost: Lesson = {
     idea: 'Suppose that your retriever returns the ten passages that score highest on similarity, and the model reads all ten. Each passage looks on topic, so the context feels safe, like a pile of manuals with the right words on the cover. But how often is a passage in the top ranks a trap, and which passages do the most harm? This lesson looks at distracting passages in the top ranks, at near misses against unrelated text, and at when a step that picks the passages pays, in studies from 2024 and 2025.',
     show: {
         illustrative: false,
-        alt: 'Retrieval pipelines routinely put highly distracting passages in the top ranks: over 60 percent of queries had at least one in the top 10, in two 2025 studies, one with current retrievers on three benchmarks and one an expert evaluation on GPT-4o. Passages that score high on similarity but do not contain the answer hurt accuracy more than unrelated passages, for 2024 open models. A passage-selection step mattered most for weaker generators and ambiguous tasks, and added little for a strong generator on a clear task, in one 2024 controlled study.',
+        alt: 'Retrieval pipelines routinely put highly distracting passages in the top ranks: over 60 percent of queries had at least one in the top 10. The row\'s evidence is a 2025 study on three benchmarks with current retrievers, and a 2025 expert evaluation on GPT-4o. Passages that score high on similarity but do not contain the answer hurt accuracy more than unrelated passages, for 2024 open models. A passage-selection step mattered most for weaker generators and ambiguous tasks, and added little for a strong generator on a clear task, in one 2024 controlled study.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
             // QUIZ-773. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Distracting passages in the top ten', 'Over 60 percent of queries had at least one in the top 10', 'Two 2025 studies: current retrievers, and GPT-4o'],
+                ['Distracting passages in the top ten', 'Over 60 percent of queries had at least one in the top 10', 'The row, from a 2025 study with current retrievers and a 2025 GPT-4o evaluation'],
                 ['Near misses against unrelated passages', 'Near misses hurt accuracy more than unrelated passages', '2024 open models'],
                 ['A selection step for a weak generator against a strong one', 'Mattered most for weaker generators and ambiguous tasks, little for a strong generator on a clear task', 'Generators that the row does not name, 2024'],
             ],
@@ -782,8 +782,8 @@ export const fewerTokensBetterAnswers: Lesson = {
             prompt: 'Each card sets a leaner context or pipeline against a larger or more elaborate one. Where does each result fall, in its study?',
             bins: ['The leaner side did better', 'The leaner side matched or beat it'],
             cards: [
-                { label: 'A generator-aligned pruning step, against no pruning step, 2026', bin: 0, result: 'It gained 12 to 20 percent relative F1 with 76 to 79 percent fewer input tokens, and nDCG correlated weakly with answer quality.' },
-                { label: 'Selected or compressed context, against the full context, 2023 and 2024', bin: 0, result: 'Up to 21.4 percent better with about four times fewer tokens on GPT-3.5-Turbo in 2023.' },
+                { label: 'A generator-aligned pruning step, against a baseline that the row does not name, 2026', bin: 0, result: 'It gained 12 to 20 percent relative F1 with 76 to 79 percent fewer input tokens.' },
+                { label: 'Selected or compressed context, against a context with more tokens, 2023 and 2024', bin: 0, result: 'Up to 21.4 percent better with about four times fewer tokens on GPT-3.5-Turbo in 2023. In 2024, order-preserving retrieval beat full long context with far fewer tokens.' },
                 { label: 'A simple retrieve-then-read pipeline, against multi-stage pipelines, 2024 and 2025', bin: 1, result: 'It matched or beat them under matched token budgets, on long-context QA benchmarks.' },
             ],
         },
@@ -886,7 +886,7 @@ export const compressingWhatYouRetrieved: Lesson = {
             text: 'What decides whether a compressed context still works? When retrieved text is summarized, filtered or reworded, accuracy depends on whether the answer-bearing content survives, not on the wording, structure or length. A 2026 comparison of fourteen representations across four generators found this, and the row does not name the generators. A 2025 study found that some compressors drop key details.',
             claimId: 'context_retrieval-79',
             check: { statement: 'After compression, accuracy depended on whether the answer-bearing content survived, not on the wording.', verdict: 'True' },
-            badge: 'Compressed text, four generators, 2025 and 2026',
+            badge: 'Compressed text, 2025 and 2026 studies',
         },
         {
             heading: 'Extractive compression against summaries and token pruning',
