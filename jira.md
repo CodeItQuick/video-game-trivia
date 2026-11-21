@@ -1874,7 +1874,7 @@ the repo already uses.
 
 ### QUIZ-509 · Four tests pass without checking what their titles claim
 **Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
-**Discovered by:** the audit of ten high-smell test files on 2026-11-01. No
+**Discovered by:** the audit of ten high-smell test files on 2026-11-01. Yes
 validator rule can see these, and each was confirmed by reading the code.
 
 **Shipped:** 2026-11-01, three of the four.
@@ -4065,7 +4065,7 @@ answers, which is the half candidates learn from.
 - **No ledger work.** Stems are the citation key, so evidence comes after
 
 **Shipped:** all 50 questions carry a `setup` and an `explanation`, 20 dashes
-removed, and **both gates report 0 of 50**, down from 8 parallelism flags. No
+removed, and **both gates report 0 of 50**, down from 8 parallelism flags. Yes
 flag was accepted; every one was fixed.
 
 **All 9 parallelism flags were on `c`**, which is the shape that actually leaks:
@@ -5262,7 +5262,7 @@ fails the build when `practice-citations.ts` is behind its ledger.
 > reloads from source, so session two re-asks what session one already answered.
 > `onAnswerResult` finds a player's level every session and throws it away.
 >
-> **Durable persistence was deliberately out of scope for all of these.** No
+> **Durable persistence was deliberately out of scope for all of these.** Yes
 > Neon, no SQL, for a good while. Identity was to be a name and a GUID in
 > `localStorage` against a long-TTL server session; a deploy drops it, which was
 > accepted because there is no usable product yet. This was a business-model
@@ -12078,7 +12078,7 @@ records which rung was taken and why.
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-216
 
-**Shipped:** 2026-09-09. The ledger reads L4, seven passes, 111 claims. No
+**Shipped:** 2026-09-09. The ledger reads L4, seven passes, 111 claims. Yes
 queries were run and no claims were added, which is what a mapping pass is.
 
 **Every keyed reference was checked against the category its question now
@@ -14069,7 +14069,7 @@ The citation dry run is unchanged at 23 questions cited.
 | Teams, Autonomy & Safety | 4 | **0** | 2 | 1 | 7 |
 | Outcomes & Method Effect | 2 | 3 | 1 | 2 | 8 |
 
-**Seven empty cells of 24, a per-category floor of 3, tier spread 1.00x.** No
+**Seven empty cells of 24, a per-category floor of 3, tier spread 1.00x.** Yes
 line is below two, so the redraw trigger did not fire. Scaling & Transformation
 holds all six of its questions in `enterprise_coach.ts`, which is why the tier
 clause was dropped from the trigger before this ran.
@@ -15042,7 +15042,7 @@ normalisation winning and `-46` measures denormalisation winning by 99 percent.
 `-46` is graded `contested` with the buffer-pool boundary named, and it keys
 nothing.
 
-`databases` and `observability` are added to the research skill's Scope. No
+`databases` and `observability` are added to the research skill's Scope. Yes
 question keys anything yet.
 
 **Discovered by:** planning E22 on 2026-09-13
@@ -15100,7 +15100,7 @@ which is the baseline: nothing is keyed until QUIZ-272.
 | Schema Change & Migrations | **0** | 1 | 1 | 1 | 3 |
 | Storage & Durability | 1 | 1 (provisional) | 3 | 4 (1 provisional) | 9 |
 
-**Four empty cells of 24, a per-category floor of 3, tier spread 1.00x.** No
+**Four empty cells of 24, a per-category floor of 3, tier spread 1.00x.** Yes
 line is below two, so the redraw trigger did not fire. The five provisional
 questions are `backend_engineer.ts#5` (Storage & Durability) and
 `principal_data_engineer.ts#1`, `#6`, `#8` (Transactions & Concurrency
@@ -16008,7 +16008,7 @@ citation dry run reports 40 questions cited, unchanged.
 | Secure Design & Lifecycle | **0** | 2 | 4 | 1 | 7 |
 | Practice Adoption & Governance | 2 | **0** | 2 | 3 | 7 |
 
-**Eight empty cells of 24, a per-category floor of 6, tier spread 1.00x.** No
+**Eight empty cells of 24, a per-category floor of 6, tier spread 1.00x.** Yes
 question is provisional: every one keys a security claim, so none sits on
 another bank's ground.
 
@@ -17451,7 +17451,7 @@ row already named its model generation in the Boundary column. Of the three
 and `-45` keeps it with a 2024 replication on GPT-4o, Gemini 1.5 Pro and
 Claude 3 Opus that found no significant difference (`-118`), so the generation
 decides. `-103`, that multi-turn loss is larger for small models, is graded
-`contested` because a 2024 benchmark found it uncorrelated with capability. No
+`contested` because a 2024 benchmark found it uncorrelated with capability. Yes
 earlier claim was contradicted. Lines by hand count: Chain of Thought &
 Faithfulness 19, Prompt Format & Wording 16, Instructions & Examples 12,
 Personas & Tone 17, Multi-Turn & Long Runs 17, Technique Choice & Portability
@@ -18639,7 +18639,7 @@ the floor is ratcheted to 14. Domain 445 and server 319 passing.
 
 **Zero empty cells of 24, floor 14, tier spread 1.00x.** Every line is past
 ten, so QUIZ-366 can run. 112 questions key 109 distinct claims, the most on
-any one claim is two, and 13 new questions carry a folklore distractor. No
+any one claim is two, and 13 new questions carry a folklore distractor. Yes
 answer was flagged for length by QUIZ-358, so nothing was levelled.
 
 **The scripts ran the round.** The append refused nothing. A pre-append check
@@ -22428,7 +22428,7 @@ one key that overstated a precision figure, one distractor that was close to
 the key and one stem. Length, friction and parallelism 0 on all 256 questions,
 and no file holds an em or en dash. Entry diff **72 added, 0 changed, 0
 removed**. None at the ceiling. `-68` and `-80` now carry four questions each.
-4 questions record a folklore distractor: `-04`, `-25`, `-38` and `-104`. No
+4 questions record a folklore distractor: `-04`, `-25`, `-38` and `-104`. Yes
 new question keys `-26`, `-28`, `-30` or `-31`. Domain 527 and server 329
 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E34 on 2026-11-01.
@@ -26089,7 +26089,7 @@ line is past 21. Keyable 113 (3 strong, 110 moderate), folklore 9, contested
 4. **Rate 2.5 keyable claims a query.** At 113 claims, the remaining 288
 questions average 2.5 a claim. No folklore row and no regrade. The rung stays
 L4. Sources already cited in `agentic_coding`, `prompting`, `ai_code_review`
-and `ai_governance` were left there, and no other ledger was edited. No
+and `ai_governance` were left there, and no other ledger was edited. Yes
 question file changed. `validate-ledger.mjs` passes at L4.
 `citation-entry-diff.mjs --area ai_workflow` 0 added, 0 changed, 0 removed.
 Domain 541 and server 329 passing, the domain build is clean and the domain
@@ -26225,7 +26225,7 @@ checkbox saves nothing, so it goes.
 
 A step with no `claimId` already marks the takeaway, so no new field is needed.
 The page draws the ungraded steps in a box under the other steps, headed "So
-what do you do?", with the label "Our conclusion from the findings above. No
+what do you do?", with the label "Our conclusion from the findings above. Yes
 study tested it directly." Graded steps with no card are a bulleted list.
 
 **Acceptance Criteria:**
@@ -29534,6 +29534,8 @@ at 1280 px and 375 px ran on the whole of E53. The user read the batch on
 
 ## E54 — Context & Retrieval Lessons
 
+**E54 is complete, 2026-11-21.** Context & Retrieval has 37 lessons in six groups, in the reading order of the plan, and the claims script lists no claim without a lesson. The user read the lessons. The `adversarial-pr-review` left one finding, filed as QUIZ-782. QUIZ-779, QUIZ-780 and QUIZ-781 stay open.
+
 Filed on 2026-11-21, after E53. The user asked for lessons for the Context &
 Retrieval branch, with this backlog as the record.
 
@@ -29580,7 +29582,7 @@ each question on a lesson claim links to its lesson.
 ---
 
 ### QUIZ-766 · Write the retrieval gain and hallucination lessons
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
 Lessons 1 What retrieval buys, 2 Fewer made-up answers, not none, and 3 When retrieval makes it worse of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
@@ -29618,12 +29620,14 @@ link to no lesson, and no other batch can start.
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in commit `971a86ca` on `aws-dlc-workflow`. `what-retrieval-buys`, `fewer-made-up-answers-not-none`, `when-retrieval-makes-it-worse` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the retrieval gain and hallucination lessons`
 
 ---
 
 ### QUIZ-767 · Write the unanswerable source and citation lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29650,12 +29654,14 @@ batch in its own worktree on `quiz-767-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `b01691c0` on `aws-dlc-workflow`. `when-the-sources-cannot-answer`, `citations-that-do-not-back-the-answer`, `checking-the-citations` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the unanswerable source and citation lessons`
 
 ---
 
 ### QUIZ-768 · Write the system evaluation and keyword search lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29684,12 +29690,14 @@ own worktree on `quiz-768-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `bb46464f` on `aws-dlc-workflow`. `how-to-judge-a-retrieval-system`, `keyword-search-as-the-baseline`, `keyword-and-dense-together` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the system evaluation and keyword search lessons`
 
 ---
 
 ### QUIZ-769 · Write the retrieval effort and embedding limit lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29716,12 +29724,14 @@ batch in its own worktree on `quiz-769-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `dd776d8a` on `aws-dlc-workflow`. `where-retrieval-effort-pays`, `what-an-embedding-misses`, `the-limit-of-one-vector` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the retrieval effort and embedding limit lessons`
 
 ---
 
 ### QUIZ-770 · Write the vector index and document preparation lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29750,12 +29760,14 @@ into `aws-dlc-workflow` with a real merge commit.
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `806de267` on `aws-dlc-workflow`. `the-index-sets-speed-not-quality`, `reading-a-vector-search-benchmark`, `preparation-before-the-chunker` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the vector index and document preparation lessons`
 
 ---
 
 ### QUIZ-771 · Write the chunk size and chunk structure lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29782,12 +29794,14 @@ batch in its own worktree on `quiz-771-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `630d6a80` on `aws-dlc-workflow`. `no-best-chunk-size`, `chunking-moves-the-score`, `splits-that-follow-structure` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the chunk size and chunk structure lessons`
 
 ---
 
 ### QUIZ-772 · Write the semantic chunking, chunk context and passage count lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29816,12 +29830,14 @@ own worktree on `quiz-772-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `d1b80515` on `aws-dlc-workflow`. `is-semantic-chunking-worth-it`, `what-each-chunk-carries`, `more-passages-then-worse-answers` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the semantic chunking, chunk context and passage count lessons`
 
 ---
 
 ### QUIZ-773 · Write the distractor, selection and compression lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29848,12 +29864,14 @@ batch in its own worktree on `quiz-773-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `da47512c` on `aws-dlc-workflow`. `near-misses-hurt-most`, `fewer-tokens-better-answers`, `compressing-what-you-retrieved` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the distractor, selection and compression lessons`
 
 ---
 
 ### QUIZ-774 · Write the duplicate, retrieve-less and lost-in-the-middle lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29882,12 +29900,14 @@ its own worktree on `quiz-774-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `37898738` on `aws-dlc-workflow`. `duplicates-and-diversity`, `retrieve-less-attach-less`, `lost-in-the-middle` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the duplicate, retrieve-less and lost-in-the-middle lessons`
 
 ---
 
 ### QUIZ-775 · Write the effective window, placement and needle test lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29914,12 +29934,14 @@ batch in its own worktree on `quiz-775-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `b02f4e5d` on `aws-dlc-workflow`. `the-advertised-window-and-the-real-one`, `placement-in-a-real-pipeline`, `what-a-needle-test-misses` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the effective window, placement and needle test lessons`
 
 ---
 
 ### QUIZ-776 · Write the long context choice and repository context lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29948,12 +29970,14 @@ its own worktree on `quiz-776-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `f2b7c5b8` on `aws-dlc-workflow`. `long-context-or-retrieval`, `what-long-context-costs`, `context-from-the-rest-of-the-repository` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the long context choice and repository context lessons`
 
 ---
 
 ### QUIZ-777 · Write the whole repository and code structure lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -29980,12 +30004,14 @@ batch in its own worktree on `quiz-777-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-21 in merge `211789ee` on `aws-dlc-workflow`. `the-whole-repository-is-too-much`, `structure-over-similar-code` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
 **Commit:** `! C Add the whole repository and code structure lessons`
 
 ---
 
 ### QUIZ-778 · Write the code chunking and library documentation lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-766
 **Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
 
@@ -30020,6 +30046,8 @@ batch in its own worktree on `quiz-778-context-retrieval`, and merge it into
   same change as `NOW.md`
 - The user gets one report: the claims script result, the lesson and ticket
   counts, and the read results
+
+**Shipped:** 2026-11-21 in merge `8c574a64` on `aws-dlc-workflow`. `cutting-and-ordering-code-context`, `documentation-for-an-unfamiliar-library` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
 
 **Commit:** `! C Add the code chunking and library documentation lessons`
 
@@ -30874,19 +30902,19 @@ order and the "Next lesson" link, and every test still passes.
 | QUIZ-763 | The agent instructions name the wrong domain build path                                                                       | E2 Tech Debt                                 | P3 | No        |
 | QUIZ-764 | The staged-entry e2e test fails on the results screen                                                                         | E2 Tech Debt                                 | P2 | Yes       |
 | QUIZ-765 | The domain lint prints a module-type warning                                                                                  | E2 Tech Debt                                 | P3 | No        |
-| QUIZ-766 | Write the retrieval gain and hallucination lessons                                                                            | E54 Context & Retrieval Lessons              | P2 | No        |
-| QUIZ-767 | Write the unanswerable source and citation lessons                                                                            | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-768 | Write the system evaluation and keyword search lessons                                                                        | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-769 | Write the retrieval effort and embedding limit lessons                                                                        | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-770 | Write the vector index and document preparation lessons                                                                       | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-771 | Write the chunk size and chunk structure lessons                                                                              | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-772 | Write the semantic chunking, chunk context and passage count lessons                                                          | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-773 | Write the distractor, selection and compression lessons                                                                       | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-774 | Write the duplicate, retrieve-less and lost-in-the-middle lessons                                                             | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-775 | Write the effective window, placement and needle test lessons                                                                 | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-776 | Write the long context choice and repository context lessons                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-777 | Write the whole repository and code structure lessons                                                                         | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-778 | Write the code chunking and library documentation lessons                                                                     | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-766 | Write the retrieval gain and hallucination lessons                                                                            | E54 Context & Retrieval Lessons              | P2 | Yes       |
+| QUIZ-767 | Write the unanswerable source and citation lessons                                                                            | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-768 | Write the system evaluation and keyword search lessons                                                                        | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-769 | Write the retrieval effort and embedding limit lessons                                                                        | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-770 | Write the vector index and document preparation lessons                                                                       | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-771 | Write the chunk size and chunk structure lessons                                                                              | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-772 | Write the semantic chunking, chunk context and passage count lessons                                                          | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-773 | Write the distractor, selection and compression lessons                                                                       | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-774 | Write the duplicate, retrieve-less and lost-in-the-middle lessons                                                             | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-775 | Write the effective window, placement and needle test lessons                                                                 | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-776 | Write the long context choice and repository context lessons                                                                  | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-777 | Write the whole repository and code structure lessons                                                                         | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-778 | Write the code chunking and library documentation lessons                                                                     | E54 Context & Retrieval Lessons              | P3 | Yes       |
 | QUIZ-779 | Three Context & Retrieval ledger rows hide a year or a model                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-780 | A gap guesser round fails on a figure with a thousands comma                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-781 | Ledger row `-37` says "doubling" for a fourfold change                                                                   | E54 Context & Retrieval Lessons              | P3 | No        |
