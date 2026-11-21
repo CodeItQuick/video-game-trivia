@@ -1874,7 +1874,7 @@ the repo already uses.
 
 ### QUIZ-509 · Four tests pass without checking what their titles claim
 **Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
-**Discovered by:** the audit of ten high-smell test files on 2026-11-01. Yes
+**Discovered by:** the audit of ten high-smell test files on 2026-11-01. No
 validator rule can see these, and each was confirmed by reading the code.
 
 **Shipped:** 2026-11-01, three of the four.
@@ -4065,7 +4065,7 @@ answers, which is the half candidates learn from.
 - **No ledger work.** Stems are the citation key, so evidence comes after
 
 **Shipped:** all 50 questions carry a `setup` and an `explanation`, 20 dashes
-removed, and **both gates report 0 of 50**, down from 8 parallelism flags. Yes
+removed, and **both gates report 0 of 50**, down from 8 parallelism flags. No
 flag was accepted; every one was fixed.
 
 **All 9 parallelism flags were on `c`**, which is the shape that actually leaks:
@@ -5262,7 +5262,7 @@ fails the build when `practice-citations.ts` is behind its ledger.
 > reloads from source, so session two re-asks what session one already answered.
 > `onAnswerResult` finds a player's level every session and throws it away.
 >
-> **Durable persistence was deliberately out of scope for all of these.** Yes
+> **Durable persistence was deliberately out of scope for all of these.** No
 > Neon, no SQL, for a good while. Identity was to be a name and a GUID in
 > `localStorage` against a long-TTL server session; a deploy drops it, which was
 > accepted because there is no usable product yet. This was a business-model
@@ -12078,7 +12078,7 @@ records which rung was taken and why.
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-216
 
-**Shipped:** 2026-09-09. The ledger reads L4, seven passes, 111 claims. Yes
+**Shipped:** 2026-09-09. The ledger reads L4, seven passes, 111 claims. No
 queries were run and no claims were added, which is what a mapping pass is.
 
 **Every keyed reference was checked against the category its question now
@@ -14069,7 +14069,7 @@ The citation dry run is unchanged at 23 questions cited.
 | Teams, Autonomy & Safety | 4 | **0** | 2 | 1 | 7 |
 | Outcomes & Method Effect | 2 | 3 | 1 | 2 | 8 |
 
-**Seven empty cells of 24, a per-category floor of 3, tier spread 1.00x.** Yes
+**Seven empty cells of 24, a per-category floor of 3, tier spread 1.00x.** No
 line is below two, so the redraw trigger did not fire. Scaling & Transformation
 holds all six of its questions in `enterprise_coach.ts`, which is why the tier
 clause was dropped from the trigger before this ran.
@@ -15042,7 +15042,7 @@ normalisation winning and `-46` measures denormalisation winning by 99 percent.
 `-46` is graded `contested` with the buffer-pool boundary named, and it keys
 nothing.
 
-`databases` and `observability` are added to the research skill's Scope. Yes
+`databases` and `observability` are added to the research skill's Scope. No
 question keys anything yet.
 
 **Discovered by:** planning E22 on 2026-09-13
@@ -15100,7 +15100,7 @@ which is the baseline: nothing is keyed until QUIZ-272.
 | Schema Change & Migrations | **0** | 1 | 1 | 1 | 3 |
 | Storage & Durability | 1 | 1 (provisional) | 3 | 4 (1 provisional) | 9 |
 
-**Four empty cells of 24, a per-category floor of 3, tier spread 1.00x.** Yes
+**Four empty cells of 24, a per-category floor of 3, tier spread 1.00x.** No
 line is below two, so the redraw trigger did not fire. The five provisional
 questions are `backend_engineer.ts#5` (Storage & Durability) and
 `principal_data_engineer.ts#1`, `#6`, `#8` (Transactions & Concurrency
@@ -16008,7 +16008,7 @@ citation dry run reports 40 questions cited, unchanged.
 | Secure Design & Lifecycle | **0** | 2 | 4 | 1 | 7 |
 | Practice Adoption & Governance | 2 | **0** | 2 | 3 | 7 |
 
-**Eight empty cells of 24, a per-category floor of 6, tier spread 1.00x.** Yes
+**Eight empty cells of 24, a per-category floor of 6, tier spread 1.00x.** No
 question is provisional: every one keys a security claim, so none sits on
 another bank's ground.
 
@@ -17451,7 +17451,7 @@ row already named its model generation in the Boundary column. Of the three
 and `-45` keeps it with a 2024 replication on GPT-4o, Gemini 1.5 Pro and
 Claude 3 Opus that found no significant difference (`-118`), so the generation
 decides. `-103`, that multi-turn loss is larger for small models, is graded
-`contested` because a 2024 benchmark found it uncorrelated with capability. Yes
+`contested` because a 2024 benchmark found it uncorrelated with capability. No
 earlier claim was contradicted. Lines by hand count: Chain of Thought &
 Faithfulness 19, Prompt Format & Wording 16, Instructions & Examples 12,
 Personas & Tone 17, Multi-Turn & Long Runs 17, Technique Choice & Portability
@@ -18639,7 +18639,7 @@ the floor is ratcheted to 14. Domain 445 and server 319 passing.
 
 **Zero empty cells of 24, floor 14, tier spread 1.00x.** Every line is past
 ten, so QUIZ-366 can run. 112 questions key 109 distinct claims, the most on
-any one claim is two, and 13 new questions carry a folklore distractor. Yes
+any one claim is two, and 13 new questions carry a folklore distractor. No
 answer was flagged for length by QUIZ-358, so nothing was levelled.
 
 **The scripts ran the round.** The append refused nothing. A pre-append check
@@ -22428,7 +22428,7 @@ one key that overstated a precision figure, one distractor that was close to
 the key and one stem. Length, friction and parallelism 0 on all 256 questions,
 and no file holds an em or en dash. Entry diff **72 added, 0 changed, 0
 removed**. None at the ceiling. `-68` and `-80` now carry four questions each.
-4 questions record a folklore distractor: `-04`, `-25`, `-38` and `-104`. Yes
+4 questions record a folklore distractor: `-04`, `-25`, `-38` and `-104`. No
 new question keys `-26`, `-28`, `-30` or `-31`. Domain 527 and server 329
 passing, and the domain linter reports 0 errors.
 **Discovered by:** planning E34 on 2026-11-01.
@@ -26089,7 +26089,7 @@ line is past 21. Keyable 113 (3 strong, 110 moderate), folklore 9, contested
 4. **Rate 2.5 keyable claims a query.** At 113 claims, the remaining 288
 questions average 2.5 a claim. No folklore row and no regrade. The rung stays
 L4. Sources already cited in `agentic_coding`, `prompting`, `ai_code_review`
-and `ai_governance` were left there, and no other ledger was edited. Yes
+and `ai_governance` were left there, and no other ledger was edited. No
 question file changed. `validate-ledger.mjs` passes at L4.
 `citation-entry-diff.mjs --area ai_workflow` 0 added, 0 changed, 0 removed.
 Domain 541 and server 329 passing, the domain build is clean and the domain
@@ -26225,7 +26225,7 @@ checkbox saves nothing, so it goes.
 
 A step with no `claimId` already marks the takeaway, so no new field is needed.
 The page draws the ungraded steps in a box under the other steps, headed "So
-what do you do?", with the label "Our conclusion from the findings above. Yes
+what do you do?", with the label "Our conclusion from the findings above. No
 study tested it directly." Graded steps with no card are a bulleted list.
 
 **Acceptance Criteria:**
@@ -29620,7 +29620,7 @@ link to no lesson, and no other batch can start.
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
-**Shipped:** 2026-11-21 in commit `971a86ca` on `aws-dlc-workflow`. `what-retrieval-buys`, `fewer-made-up-answers-not-none`, `when-retrieval-makes-it-worse` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+**Shipped:** 2026-11-21 in commit `971a86ca` on `aws-dlc-workflow`. `what-retrieval-buys`, `fewer-made-up-answers-not-none`, `when-retrieval-makes-it-worse` in `domain/src/lessons/context_retrieval.ts`. The first fresh read found 3 overclaims, and the second read after one fix found 1 more. The work stopped there, and the user chose one more fix with no third read. The user read the area on 2026-11-21.
 
 **Commit:** `! C Add the retrieval gain and hallucination lessons`
 
@@ -29654,7 +29654,7 @@ batch in its own worktree on `quiz-767-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
-**Shipped:** 2026-11-21 in merge `b01691c0` on `aws-dlc-workflow`. `when-the-sources-cannot-answer`, `citations-that-do-not-back-the-answer`, `checking-the-citations` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+**Shipped:** 2026-11-21 in merge `b01691c0` on `aws-dlc-workflow`. `when-the-sources-cannot-answer`, `citations-that-do-not-back-the-answer`, `checking-the-citations` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
 
 **Commit:** `! C Add the unanswerable source and citation lessons`
 
@@ -29690,7 +29690,7 @@ own worktree on `quiz-768-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
-**Shipped:** 2026-11-21 in merge `bb46464f` on `aws-dlc-workflow`. `how-to-judge-a-retrieval-system`, `keyword-search-as-the-baseline`, `keyword-and-dense-together` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+**Shipped:** 2026-11-21 in merge `bb46464f` on `aws-dlc-workflow`. `how-to-judge-a-retrieval-system`, `keyword-search-as-the-baseline`, `keyword-and-dense-together` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
 
 **Commit:** `! C Add the system evaluation and keyword search lessons`
 
@@ -29724,7 +29724,7 @@ batch in its own worktree on `quiz-769-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
-**Shipped:** 2026-11-21 in merge `dd776d8a` on `aws-dlc-workflow`. `where-retrieval-effort-pays`, `what-an-embedding-misses`, `the-limit-of-one-vector` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+**Shipped:** 2026-11-21 in merge `dd776d8a` on `aws-dlc-workflow`. `where-retrieval-effort-pays`, `what-an-embedding-misses`, `the-limit-of-one-vector` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
 
 **Commit:** `! C Add the retrieval effort and embedding limit lessons`
 
@@ -29760,7 +29760,7 @@ into `aws-dlc-workflow` with a real merge commit.
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
-**Shipped:** 2026-11-21 in merge `806de267` on `aws-dlc-workflow`. `the-index-sets-speed-not-quality`, `reading-a-vector-search-benchmark`, `preparation-before-the-chunker` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+**Shipped:** 2026-11-21 in merge `806de267` on `aws-dlc-workflow`. `the-index-sets-speed-not-quality`, `reading-a-vector-search-benchmark`, `preparation-before-the-chunker` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
 
 **Commit:** `! C Add the vector index and document preparation lessons`
 
@@ -29864,7 +29864,7 @@ batch in its own worktree on `quiz-773-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
-**Shipped:** 2026-11-21 in merge `da47512c` on `aws-dlc-workflow`. `near-misses-hurt-most`, `fewer-tokens-better-answers`, `compressing-what-you-retrieved` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+**Shipped:** 2026-11-21 in merge `da47512c` on `aws-dlc-workflow`. `near-misses-hurt-most`, `fewer-tokens-better-answers`, `compressing-what-you-retrieved` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
 
 **Commit:** `! C Add the distractor, selection and compression lessons`
 
@@ -29934,7 +29934,7 @@ batch in its own worktree on `quiz-775-context-retrieval`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
-**Shipped:** 2026-11-21 in merge `b02f4e5d` on `aws-dlc-workflow`. `the-advertised-window-and-the-real-one`, `placement-in-a-real-pipeline`, `what-a-needle-test-misses` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once, and the second read after one fix passed. The user read the area on 2026-11-21.
+**Shipped:** 2026-11-21 in merge `b02f4e5d` on `aws-dlc-workflow`. `the-advertised-window-and-the-real-one`, `placement-in-a-real-pipeline`, `what-a-needle-test-misses` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
 
 **Commit:** `! C Add the effective window, placement and needle test lessons`
 
@@ -30732,7 +30732,7 @@ order and the "Next lesson" link, and every test still passes.
 | QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | Yes       |
 | QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | Yes       |
-| QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                 | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-580 | Name the models behind prompting-130                                                                                          | E26 Prompting Bank Depth                     | P4 | Yes       |
 | QUIZ-581 | Show each lesson on the lesson list as a card                                                                                 | E40 Lesson Cards                             | P3 | Yes       |
 | QUIZ-582 | Give each lesson card its opening sentence                                                                                    | E40 Lesson Cards                             | P4 | Yes       |
@@ -30752,10 +30752,10 @@ order and the "Next lesson" link, and every test still passes.
 | QUIZ-596 | Turn the apply steps of a lesson into scenario cards                                                                          | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-597 | Show the ungraded apply step as the takeaway of a lesson                                                                      | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-598 | Step through the apply cards one at a time, ending on the takeaway                                                            | E43 Lesson Games                             | P2 | Yes       |
-| QUIZ-599 | Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines                                     | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-599 | Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines                                      | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-600 | Replace the closing summary of a lesson with a boss fight                                                                     | E43 Lesson Games                             | P2 | Yes       |
-| QUIZ-601 | Replace a lesson's show table with a model lineup                                                                          | E43 Lesson Games                             | P2 | Yes       |
-| QUIZ-602 | Replace a lesson's evidence paragraph with evidence badges                                                                 | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-601 | Replace a lesson's show table with a model lineup                                                                             | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-602 | Replace a lesson's evidence paragraph with evidence badges                                                                    | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-603 | Show a lesson with games as one page per step, with back and next                                                             | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-604 | Add a gap guesser game to a lesson                                                                                            | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | Yes       |
@@ -30787,7 +30787,7 @@ order and the "Next lesson" link, and every test still passes.
 | QUIZ-631 | Topic chips are tiny, and their reason is hover-only                                                                          | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-632 | The statistics dialog looks like another product                                                                              | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-650 | The game citation test still fails one full domain run in three                                                               | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
-| QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-652 | Rekey the MirrorCode question in the Vibe Coding senior tier                                                                  | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-653 | Rekey the pasted-task question in the Vibe Coding senior tier                                                                 | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-654 | Hide each branch's topics until the player asks for them                                                                      | E45 Track Page Order                         | P2 | Yes       |
@@ -30917,5 +30917,5 @@ order and the "Next lesson" link, and every test still passes.
 | QUIZ-778 | Write the code chunking and library documentation lessons                                                                     | E54 Context & Retrieval Lessons              | P3 | Yes       |
 | QUIZ-779 | Three Context & Retrieval ledger rows hide a year or a model                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-780 | A gap guesser round fails on a figure with a thousands comma                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
-| QUIZ-781 | Ledger row `-37` says "doubling" for a fourfold change                                                                   | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-781 | Ledger row `-37` says "doubling" for a fourfold change                                                                        | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-782 | No test pins the reading order inside a lesson group                                                                          | E54 Context & Retrieval Lessons              | P3 | No        |
