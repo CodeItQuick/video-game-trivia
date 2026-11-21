@@ -497,7 +497,7 @@ export const keywordSearchAsTheBaseline: Lesson = {
             heading: 'BM25 against a dense retriever from another domain',
             text: 'But what if the retriever learned one domain and your documents come from another? BM25 keyword search is a robust zero-shot baseline, and dense retrievers trained on one domain often underperform it on another. This held for 2021 and 2022 retrievers on 18 English datasets, and the row does not name the retrievers. It was replicated in 11 languages, and in Dutch in 2024.',
             claimId: 'context_retrieval-27',
-            check: { statement: 'Dense retrievers trained on one domain beat BM25 on every other domain tested.', verdict: 'False' },
+            check: { statement: 'For 2021 and 2022 retrievers on 18 English datasets, dense retrievers trained on one domain beat BM25 on every other domain tested.', verdict: 'False' },
             badge: 'Out of domain, 2021 and 2022 retrievers',
             withMyth: true,
         },
@@ -590,7 +590,7 @@ export const keywordAndDenseTogether: Lesson = {
             heading: 'Keyword and dense together, against either alone',
             text: 'You have a keyword search and a dense one, so do you have to pick? Combining keyword and dense retrieval outperforms either alone, most clearly out of domain and outside English. This held for 2021 to 2023 retrievers and commercial embedding APIs, and the row does not name the retrievers or the APIs. One study found a 20.4 percent relative gain over the dense model and 9.54 percent over the keyword model.',
             claimId: 'context_retrieval-30',
-            check: { statement: 'Combining keyword and dense retrieval did worse than either one alone.', verdict: 'False' },
+            check: { statement: 'For 2021 to 2023 retrievers and commercial embedding APIs, combining keyword and dense retrieval did worse than either one alone.', verdict: 'False' },
             badge: '2021 to 2023 retrievers and embedding APIs',
         },
         {
