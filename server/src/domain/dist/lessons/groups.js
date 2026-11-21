@@ -167,9 +167,12 @@ exports.lessonGroups = {
         // QUIZ-770
         ]),
         retrievalGroup(chunkingPreparation, [
-        // QUIZ-770
-        // QUIZ-771
-        // QUIZ-772
+            // QUIZ-770
+            // QUIZ-771
+            'no-best-chunk-size',
+            'chunking-moves-the-score',
+            'splits-that-follow-structure',
+            // QUIZ-772
         ]),
         retrievalGroup(contextSelection, [
         // QUIZ-772
