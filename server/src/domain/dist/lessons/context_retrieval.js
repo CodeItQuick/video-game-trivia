@@ -410,7 +410,7 @@ exports.isSemanticChunkingWorthIt = {
     myth: {
         claimId: 'context_retrieval-111',
         heading: 'The myth of the smarter split',
-        text: 'The belief goes like this: semantic chunking is always worth its extra computation. Split the text by meaning, and retrieval gets enough better to pay the bill. We searched the research for this belief and found it contradicted. A 2024 study names the assumption and finds no consistent gain to justify the cost.',
+        text: 'The belief goes like this: semantic chunking is always worth its extra computation. We searched the research for this belief and found it contradicted. A 2024 study names the assumption and finds no consistent gain to justify the cost.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -467,7 +467,7 @@ exports.whatEachChunkCarries = {
             cards: [
                 { label: 'Document metadata on each chunk, against plain-text chunks, on structured, repetitive corpora', bin: 0, result: 'Metadata consistently did better, 2025 and 2026 studies.' },
                 { label: 'Prepended document context, against late chunking, for coherent retrieval', bin: 0, result: 'Prepended context did better, at a higher compute cost, open embedding models, 2025.' },
-                { label: 'A hit expanded to its neighboring chunks, against the hit alone, on boundary-split evidence', bin: 0, result: 'The expansion recovered the evidence, at a token cost, text-embedding-3-large and BGE models, 2026.' },
+                { label: 'A hit expanded to its neighboring chunks, against the hit alone, on boundary-split evidence', bin: 0, result: 'The expansion recovered split evidence at a token cost, in 2026 work. One policy reached 92.8 percent recall with text-embedding-3-large and BGE models.' },
                 { label: 'Chunk overlap, against no overlap', bin: 1, result: 'Little or no measurable benefit, and a higher indexing cost, a 2026 study and a 2025 benchmark.' },
             ],
         },
@@ -561,7 +561,7 @@ exports.morePassagesThenWorseAnswers = {
             // QUIZ-772. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Answer quality as passages are added', 'First rises, then falls, while recall keeps rising', 'Four studies, 2024 to 2026 models, including long-context models'],
-                ['The best passage count by task', '5 to 10 for question answering, a setting tuned to the scenario for code generation', 'Three LLMs over QA and code in 2024, and eight LLMs on long-form QA'],
+                ['The best passage count by task', '5 to 10 for question answering, a setting tuned to the scenario for code generation', 'Three LLMs over QA and code, 2024. Eight LLMs on long-form QA improved up to 15 snippets and then stalled. The row names no model.'],
                 ['Retrieved context in an industrial QA setup', 'Quality fell sharply past about 2,500 tokens', 'SPLADE retrieval and a Mistral-8B generator, 2026'],
             ],
             claimIds: ['context_retrieval-13', 'context_retrieval-14', 'context_retrieval-136'],
@@ -582,7 +582,7 @@ exports.morePassagesThenWorseAnswers = {
             text: 'So is there one right number of passages? The best number of retrieved passages depends on the task: 5 to 10 for question answering, while code generation needs a setting tuned to the scenario. The row rests on three LLMs over QA and code, in 2024. For long-form QA across eight LLMs, quality improved up to 15 snippets and then stalled. The row names none of the models.',
             claimId: 'context_retrieval-14',
             check: { statement: 'Code generation had the same best number of passages as question answering.', verdict: 'False' },
-            badge: 'Passages by task, QA and code',
+            badge: 'Passages by task, QA and code, 2024',
         },
         {
             heading: 'Retrieved context past about 2,500 tokens in an industrial setup',
@@ -595,7 +595,7 @@ exports.morePassagesThenWorseAnswers = {
     myth: {
         claimId: 'context_retrieval-46',
         heading: 'The myth of the bigger pile',
-        text: 'The belief goes like this: retrieving more passages always improves the answer. More passages mean more chances that the right one is in the pile. We searched the research for this belief and found it contradicted. One source states the assumption directly and then measures quality rising and falling as passages are added.',
+        text: 'The belief goes like this: retrieving more passages always improves the answer. We searched the research for this belief and found it contradicted. One source states the assumption directly and then measures quality rising and falling as passages are added.',
     },
     gapGuesser: {
         heading: 'Gap guesser',
@@ -603,7 +603,7 @@ exports.morePassagesThenWorseAnswers = {
             {
                 question: 'For question answering, what was the best number of retrieved passages?',
                 min: 1, max: 50, low: 5, high: 10, unit: 'passages', claimId: 'context_retrieval-14',
-                reveal: '5 to 10 passages for question answering, while code generation needs a setting tuned to the scenario.',
+                reveal: '5 to 10 passages for question answering, while code generation needs a setting tuned to the scenario, with three LLMs in 2024. The row names no model.',
             },
         ],
     },
