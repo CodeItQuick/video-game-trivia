@@ -2695,5 +2695,237 @@ export const structureOverSimilarCode: Lesson = {
 
 export const quiz777Lessons: readonly Lesson[] = [theWholeRepositoryIsTooMuch, structureOverSimilarCode];
 
-// ---- QUIZ-778: lessons 36 and 37. Its batch replaces the empty array below. ----
-export const quiz778Lessons: readonly Lesson[] = [];
+// ---- QUIZ-778: lessons 36 and 37, Code & Repository Context. ----
+
+export const cuttingAndOrderingCodeContext: Lesson = {
+    id: 'cutting-and-ordering-code-context',
+    area: 'context_retrieval',
+    title: 'Cutting and ordering code context',
+    claimIds: ['context_retrieval-37', 'context_retrieval-92', 'context_retrieval-91', 'context_retrieval-52'],
+    headings: {
+        idea: 'How to Cut the Code You Send',
+        show: 'What the Cut, the Order and the Mix Changed',
+        apply: 'Sending Code Context',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your completion tool retrieves code from the rest of the repository, and you must decide how to cut it up and what to send. Most of us would cut along functions, because a function is the unit that we think in. The order of the files feels like a detail that nobody will ever notice. This lesson looks at how the cut, the order and the mix of code context changed completion quality, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'For retrieval-augmented code completion, splitting code by function underperformed other chunking by 3.57 to 5.64 points, and the amount of cross-file context mattered more than chunk size, in one controlled 2026 study with four retrievers and five generators that the row does not name. The order of files and the granularity of what is retrieved changed completion quality, not only the amount, in one 2025 study on Python that names no model. In production for over 10,000 developers, combining dependency context with similar-code context raised completion acceptance by 18 percent within a 200 ms budget and with a quarter of the baseline tokens, in one 2026 industrial report at Ant Group that names no model.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-778. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Function chunks against other chunking, for code completion', 'Function chunks underperformed by 3.57 to 5.64 points, and the amount of cross-file context mattered more than chunk size', 'One 2026 study, four retrievers and five generators, not named'],
+                ['File order and granularity, for code completion', 'Changed quality, not only the amount', 'One 2025 study on Python, models not named'],
+                ['Dependency plus similar-code context, in production', 'Completion acceptance up 18 percent, within a 200 ms budget and with a quarter of the baseline tokens', 'One 2026 report at Ant Group, model not named'],
+            ],
+            claimIds: ['context_retrieval-37', 'context_retrieval-92', 'context_retrieval-91'],
+        },
+    },
+    // QUIZ-778. From the reader's own case (how to cut the code), to the order and granularity, to a production test of the mix.
+    findings: [
+        {
+            heading: 'Function chunks against other chunking for code completion',
+            text: 'How should you cut the code that retrieval hands to a completion model? For retrieval-augmented code completion, splitting code by function underperforms other chunking by 3.57 to 5.64 points, and the amount of cross-file context matters more than chunk size. One controlled 2026 study found this over 864 settings with four retrievers and five generators, and the row does not name the models. The study measured code completion, not other code tasks.',
+            claimId: 'context_retrieval-37',
+            check: { statement: 'For retrieval-augmented code completion, splitting code by function beat the other chunking.', verdict: 'False' },
+            badge: 'Code completion, one 2026 study',
+            withMyth: true,
+        },
+        {
+            heading: 'File order and granularity against the amount of context',
+            text: 'Is the amount of context the only thing to tune? For code completion, the order of files in the context and the granularity of what is retrieved change quality, not only the amount. One 2025 study in the ASE Context Collection Challenge on Python found this, and the row does not name the models. In that study, static-analysis chunks beat whole files by 6 percent and no context by 16 percent.',
+            claimId: 'context_retrieval-92',
+            check: { statement: 'In one 2025 study, the granularity of the retrieved code changed completion quality.', verdict: 'True' },
+            badge: 'Order and granularity, Python, 2025',
+        },
+        {
+            heading: 'Dependency plus similar-code context in production',
+            text: 'Does any of this hold up outside a benchmark? In production for over 10,000 developers, combining dependency context with similar-code context raised completion acceptance by 18 percent within a 200 ms budget and with a quarter of the baseline tokens. This comes from one 2026 industrial report at Ant Group, with a one-week A/B test of 80,000 requests, and the row does not name the model. It is one company and one week of requests, so it shows what worked there, not a rule for every codebase.',
+            claimId: 'context_retrieval-91',
+            check: { statement: 'At Ant Group, combining dependency and similar-code context raised completion acceptance with a quarter of the baseline tokens.', verdict: 'True' },
+            badge: 'Production A/B test, Ant Group, 2026',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-52',
+        heading: 'The myth of the function chunk',
+        text: 'The belief goes like this: functions are the best unit to chunk code into for retrieval. A function has a name, a start and an end, so it looks like the natural chunk. We searched the research for this belief and found it contradicted. One controlled study calls its result contrary to intuition, and notes that practitioner recommendations are inconsistent.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'For retrieval-augmented code completion, by how many points did splitting code by function underperform other chunking?',
+                min: 0, max: 20, low: 3.57, high: 5.64, unit: 'points', claimId: 'context_retrieval-37',
+                reveal: '3.57 to 5.64 points, in one controlled 2026 study.',
+            },
+            {
+                question: 'In production for over 10,000 developers, by how much did combining dependency context with similar-code context raise completion acceptance?',
+                min: 0, max: 100, low: 18, high: 18, unit: 'percent', claimId: 'context_retrieval-91',
+                reveal: '18 percent, within a 200 ms budget, in one 2026 industrial report at Ant Group.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team adds repository context to its code completion tool. The plan is to chunk the code by function, paste the retrieved files in any order, and send similar code alone. A teammate says that the cut and the order hardly matter, so the plan can ship as it is. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Chunk the code by function, because function chunks beat other chunking for completion.',
+                claimId: 'context_retrieval-37',
+                feedback: 'The finding "Function chunks against other chunking for code completion" rules this out.',
+            },
+            {
+                text: 'Paste the files in any order, because only the amount of context changes the quality.',
+                claimId: 'context_retrieval-92',
+                feedback: 'The finding "File order and granularity against the amount of context" rules this out.',
+            },
+            {
+                text: 'Send similar code alone, because adding dependency context did not raise acceptance in production.',
+                claimId: 'context_retrieval-91',
+                feedback: 'The finding "Dependency plus similar-code context in production" rules this out.',
+            },
+            {
+                text: 'Compare function chunks with other chunking, test the file order, send dependency and similar-code context together, and measure acceptance in your own repository.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover documentation for a library that the model did not learn.',
+        seeLessonId: 'documentation-for-an-unfamiliar-library',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const documentationForAnUnfamiliarLibrary: Lesson = {
+    id: 'documentation-for-an-unfamiliar-library',
+    area: 'context_retrieval',
+    title: 'Documentation for an unfamiliar library',
+    claimIds: ['context_retrieval-120', 'context_retrieval-121', 'context_retrieval-122', 'context_retrieval-123'],
+    headings: {
+        idea: 'A Library the Model Never Read',
+        show: 'What Retrieved Documentation Did',
+        apply: 'Retrieving Documentation',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team writes code against an internal library, or against a public one that is too new for any model to know. The model still writes the calls with full confidence, like a tourist who reads a map of the wrong city. The usual fix is to retrieve the documentation and put it in the context. This lesson looks at what retrieved documentation buys, which part of a page helps most, and where it still falls short, in studies from 2022 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Retrieving API documentation let a code model use libraries it was not trained on, with large gains, in three studies from 2022 to 2026 on CodeT5 and GPT-Neo through 2025 LLMs, and the row does not name the 2025 LLMs. In retrieved API documentation, example code helped a model most, more than descriptions or parameter lists, in two 2026 studies that name no model. Even with accurate API documentation in context, models still misused private-library APIs, because documentation tells them what to call more than how, in two 2026 studies on three or more mainstream LLMs that the row does not name. When retrieved documentation described an API change, models often kept the outdated usage they learned in training, in one 2026 study of 11 models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-778. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Retrieved API documentation, for a library the model was not trained on', 'Lets a code model use the library, with large gains', 'CodeT5 and GPT-Neo through 2025 LLMs, three studies, 2022 to 2026'],
+                ['Example code against descriptions and parameter lists', 'Example code helps a model most', 'Two 2026 studies, models not named'],
+                ['Accurate documentation of a private library', 'Models still misuse the APIs: documentation tells them what to call more than how', 'Two 2026 studies, three or more mainstream LLMs, not named'],
+                ['Documentation of an API change', 'Models often keep the outdated usage they learned in training', 'One 2026 study, 11 models, not named'],
+            ],
+            claimIds: ['context_retrieval-120', 'context_retrieval-121', 'context_retrieval-122', 'context_retrieval-123'],
+        },
+    },
+    // QUIZ-778. From the reader's own case (docs or no docs), to the part of the page, to the limits: accurate docs, then a changed API.
+    findings: [
+        {
+            heading: 'Retrieved API documentation for a library the model did not learn',
+            text: 'Can a model write code for a library that it never saw in training? Retrieving API documentation lets a code model use libraries it was not trained on, with large gains. Three independent studies from 2022 to 2026 found this, on CodeT5 and GPT-Neo through 2025 LLMs, and the row does not name the 2025 LLMs. Across the three studies, the gains ranged from 52 percent relative pass@1 to 83 to 220 percent on less-common Python libraries.',
+            claimId: 'context_retrieval-120',
+            check: { statement: 'Retrieved API documentation let code models use libraries that they were not trained on.', verdict: 'True' },
+            badge: 'Libraries not in training, 2022 to 2026',
+        },
+        {
+            heading: 'Example code against descriptions and parameter lists',
+            text: 'Which part of a documentation page does the work? In retrieved API documentation, example code helps a model most, more than descriptions or parameter lists. The row rests on two 2026 studies: one on four less-common Python libraries and 1,017 APIs, and one where the complexity, readability and correctness of the examples decided the gain across five private-library benchmarks. The row names no model for either study.',
+            claimId: 'context_retrieval-121',
+            check: { statement: 'In retrieved API documentation, parameter lists helped a model more than example code.', verdict: 'False' },
+            badge: 'Example code, two 2026 studies',
+        },
+        {
+            heading: 'Accurate documentation of a private library',
+            text: 'So does accurate documentation solve the problem? Even with accurate API documentation in context, models still misuse private-library APIs, because documentation tells them what to call more than how. Two 2026 studies found this on three or more mainstream LLMs with oracle documentation retrieval, and the row does not name the models. Oracle retrieval means that the right documentation was in the context, so the misuse is not a search failure.',
+            claimId: 'context_retrieval-122',
+            check: { statement: 'With accurate documentation in context, models still misused private-library APIs.', verdict: 'True' },
+            badge: 'Private libraries, oracle documentation, 2026',
+        },
+        {
+            heading: 'Documentation of an API change against what the model learned',
+            text: 'And what if the library changed after the model was trained? When retrieved documentation describes an API change, models often keep the outdated usage they learned in training. One 2026 study tested 11 models on 270 real API updates across eight Python libraries, and the row does not name the models. Without full documentation, 42.55 percent of the code ran, and with structured documentation, 66.36 percent ran.',
+            claimId: 'context_retrieval-123',
+            check: { statement: 'When the retrieved documentation described an API change, models always dropped the outdated usage.', verdict: 'False' },
+            badge: 'API updates, 11 models, 2026',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'Your team added retrieval of API documentation for its private library. The generated code now calls the right functions, but it often calls them the wrong way. A teammate says that no documentation can help a model with a library that it never learned. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The retrieval log', text: 'For each failed task, the documentation page of the right API was in the context.' },
+            { label: 'The documentation review', text: 'The team checked the retrieved pages against the library. They are accurate, and the API did not change since the last release.' },
+            { label: 'The pages', text: 'The retrieved pages hold descriptions and parameter lists, and no example code.' },
+            {
+                label: 'The documentation studies', claimId: 'context_retrieval-120',
+                text: 'Retrieving API documentation lets a code model use libraries it was not trained on, with large gains.',
+            },
+            {
+                label: 'The example studies', claimId: 'context_retrieval-121',
+                text: 'In retrieved API documentation, example code helps a model most, more than descriptions or parameter lists.',
+            },
+            {
+                label: 'The private-library studies', claimId: 'context_retrieval-122',
+                text: 'Even with accurate API documentation in context, models still misuse private-library APIs, because documentation tells them what to call more than how.',
+            },
+            {
+                label: 'The API update study', claimId: 'context_retrieval-123',
+                text: 'When retrieved documentation describes an API change, models often keep the outdated usage they learned in training.',
+            },
+        ],
+        suspects: ['A retriever that missed the right page', 'Documentation of a changed API', 'A model that cannot use a library it did not learn', 'Pages that say what to call but show no example of how'],
+        culprit: 3,
+        solution: 'Pages that say what to call but show no example of how. The retrieval log rules out the retriever, and the documentation review rules out a changed API. The documentation studies show that retrieved documentation lets a model use a library that it did not learn. The private-library studies find misuse even with accurate documentation, because documentation tells a model what to call more than how. The example studies find that example code helps a model most. That leaves the pages with no example code as the likely suspect.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team wants a code assistant to write calls against its private library, which no model learned, and the library changed its API last month. The plan is to retrieve only the parameter lists, and to trust the output once the documentation is accurate and current. A teammate says that documentation cannot help a model with a library that it never saw, so you can skip retrieval. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Skip retrieval, because documentation cannot help a model with a library that it did not learn.',
+                claimId: 'context_retrieval-120',
+                feedback: 'The finding "Retrieved API documentation for a library the model did not learn" rules this out.',
+            },
+            {
+                text: 'Retrieve only the parameter lists, because example code adds nothing over them.',
+                claimId: 'context_retrieval-121',
+                feedback: 'The finding "Example code against descriptions and parameter lists" rules this out.',
+            },
+            {
+                text: 'Trust the output once the documentation is accurate, because accurate documentation stops the misuse.',
+                claimId: 'context_retrieval-122',
+                feedback: 'The finding "Accurate documentation of a private library" rules this out.',
+            },
+            {
+                text: 'Expect the model to follow the documentation of the changed API, because it drops the usage that it learned in training.',
+                claimId: 'context_retrieval-123',
+                feedback: 'The finding "Documentation of an API change against what the model learned" rules this out.',
+            },
+            {
+                text: 'Retrieve the documentation with its example code, run the generated code against the library, and check each call to the changed API.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover why a model writes old API usage, and what a prompt can fix.',
+        seeLessonId: 'code-for-an-old-api',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz778Lessons: readonly Lesson[] = [cuttingAndOrderingCodeContext, documentationForAnUnfamiliarLibrary];

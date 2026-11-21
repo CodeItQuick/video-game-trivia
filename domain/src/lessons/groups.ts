@@ -228,6 +228,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'the-whole-repository-is-too-much',
             'structure-over-similar-code',
             // QUIZ-778
+            'cutting-and-ordering-code-context',
+            'documentation-for-an-unfamiliar-library',
         ]),
     ],
 };
