@@ -290,7 +290,8 @@ rules:
   stem (log entry QUIZ-760-1).
 - **Put a tangent in an aside.** A caveat that the paragraph reads whole
   without, such as "near the worst case" or a token cost, goes in `aside`. An
-  aside counts toward the 900 words and has at most five sentences.
+  aside counts toward the 900 words and has at most five sentences. It is an
+  object, `{ heading, text }`, not a string: the type check fails a string.
 - **The table is the recap.** Put `show` after the findings, with its rows in
   the finding order. Give the table `claimIds`, one for each row, so that each
   row carries its badge.
@@ -393,6 +394,11 @@ card. These bins worked in E53:
 - A row with two directions gets one card, for its first clause. A row with no
   second side takes the pair that its boundary measures (log entries QUIZ-758-1
   and QUIZ-759-1).
+- If every row points the same way, one bin gets no card and the check fails.
+  Write one card in the form "B, against A", which states the same direction,
+  or take bins that each row states, such as "No size was best" or "No
+  consistent gain for its cost" (log entries QUIZ-771-2, QUIZ-771-5, QUIZ-772-1
+  and QUIZ-776-1).
 
 A lineup recap needs one card for each finding, or a finding loses its badge in
 the recap. If some rows state no direction, or the rows compare different kinds
@@ -419,6 +425,9 @@ group, with these exceptions from E53:
   entry QUIZ-754-4).
 - If the Overlap area has no lessons, name its subject in `notCovered` and link
   the next lesson (log entry QUIZ-756-1).
+- The last lesson of a group links to the first lesson of the next group, and
+  the last lesson of the area takes its Overlap link (log entries QUIZ-770-4,
+  QUIZ-772-4 and QUIZ-778-3).
 
 A lesson can carry a `gapGuesser` (QUIZ-604): rounds where the reader sets a
 slider, then sees the answer and a score. Each round names its claim, and its
@@ -432,7 +441,11 @@ rounds on `-70` and `-72`, whose figures are only in the boundary (log entry
 QUIZ-755-1). One round passes the build, so do not turn "about half" into a
 value to get a second round (log entry QUIZ-757-2). For a lower bound such as
 "over 70", set `low` and `high` to 70, and keep "over" in the question and the
-reveal (log entry QUIZ-755-2).
+reveal (log entry QUIZ-755-2). The check compares `String(value)` with the claim
+text, so a figure written with a thousands comma, such as "2,500", fails the
+round. Pick another round until QUIZ-780 ships (log entry QUIZ-772-3). If the
+claim gives a pair that its boundary does not map to a method, take one round
+on the larger value, and do not say which method gave it (log entry QUIZ-775-2).
 
 A lesson can carry a `detective` case (QUIZ-605): a case, clue cards, suspects,
 and the index of the culprit. A clue that states a finding names its claim. Give
@@ -458,6 +471,19 @@ states more: a mechanism, a direction, a cause or a model that no row states.
 Change it to the words of the row. Show the user a sentence that explains a term
 and reports no finding, and let the user decide (log entry 28).
 
+In E54, 6 of 12 batches failed their first fresh read, and each overclaim was in
+a short string, not in the finding text. Read these against the row once more:
+
+- Each `alt` text, table cell, badge, check, reveal, boss-fight item and ship-it
+  item keeps the modal, "tested" or "in one study", the task, the model and the
+  year. Where the row names no model, the short string keeps "the row does not
+  name the models".
+- A check statement holds at most 20 words (`MAX_STATEMENT_WORDS`). If the
+  boundary does not fit, drop the model or a count, and keep the year and "one
+  study" (log entry QUIZ-776-6).
+- A myth adds no word beyond its own row, not even a framing word. A figure from
+  another row is the common slip (log entries QUIZ-768-5 and QUIZ-775-4).
+
 ### 6. Log each decision
 
 Append one line to the decision log each time you stop to decide. Give the
@@ -473,7 +499,9 @@ cd domain && npm run build
 If the build says that `practice-citations.ts` or `folklore-claims.ts` is stale
 on a Windows checkout, run `node scripts/generate-citations.mjs` from the root.
 If git then shows no content change, commit neither file. The cause is CRLF
-line ends (log entries 341 and E52-4).
+line ends (log entries 341 and E52-4). The same build marks about 200 files in
+`server/src/domain/dist/` as changed. Stage only the files that
+`git diff --ignore-cr-at-eol --numstat` shows with a change (E54).
 
 Update the test literals that count lessons, and change nothing else in those
 tests (log entry 23). In `9cb5535` these were the files:

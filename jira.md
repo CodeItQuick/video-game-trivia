@@ -30076,6 +30076,26 @@ thousands comma.
 
 ---
 
+### QUIZ-781 · Ledger row `-37` says "doubling" for a fourfold change
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E54 close on 2026-11-21. The boundary of
+`context_retrieval-37` in `docs/research/practice/context_retrieval.md` says
+"Doubling cross-file context from 2,048 to 8,192 tokens". 8,192 is four times
+2,048. No lesson repeats the word, so the lessons are not wrong.
+
+The cost: a later lesson or question that copies the boundary states a twofold
+change that the source does not measure.
+
+**Value alone:** the `-37` boundary states the change that the source measured.
+
+**Acceptance Criteria:**
+- The `-37` boundary names the change from 2,048 to 8,192 tokens without "doubling", or with the step that the source doubled
+- The domain build exits 0
+
+**Commit:** `. d Correct the context change in ledger row context_retrieval-37`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -30843,3 +30863,4 @@ thousands comma.
 | QUIZ-778 | Write the code chunking and library documentation lessons                                                                     | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-779 | Three Context & Retrieval ledger rows hide a year or a model                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-780 | A gap guesser round fails on a figure with a thousands comma                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-781 | Ledger row `-37` says "doubling" for a fourfold change                                                                   | E54 Context & Retrieval Lessons              | P3 | No        |
