@@ -406,7 +406,7 @@ exports.theIndexSetsSpeedNotQuality = {
     myth: {
         claimId: 'context_retrieval-93',
         heading: 'The myth of the database you must buy',
-        text: 'The belief goes like this: vector search for retrieval needs a dedicated vector database. Without one, there is no place to put the embeddings. We searched the research for this belief and found it contradicted. A 2023 study names the belief as the prevailing narrative, and it serves OpenAI embeddings from an existing search library.',
+        text: 'The belief goes like this: vector search for retrieval needs a dedicated vector database. Add search, and the first purchase is a vector database. We searched the research for this belief and found it contradicted. A 2023 study names the belief as the prevailing narrative, and it serves OpenAI embeddings from an existing search library.',
     },
     detective: {
         heading: 'Detective case',
@@ -425,7 +425,7 @@ exports.theIndexSetsSpeedNotQuality = {
             { label: 'The side-by-side run', text: 'With the old index and metric, the search library gave the same answers as the old database.' },
             {
                 label: 'The pipeline study', claimId: 'context_retrieval-09',
-                text: 'The choice of retriever and similarity metric changes quality significantly, while the choice of index structure has a negligible effect.',
+                text: 'In a modular retrieval pipeline, the choice of retriever and similarity metric changes quality significantly, while the choice of index structure has a negligible effect.',
             },
         ],
         suspects: ['Harder questions this quarter', 'The HNSW index', 'The move into the existing search library', 'The new similarity metric'],
@@ -485,7 +485,7 @@ exports.readingAVectorSearchBenchmark = {
             // QUIZ-770. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Recall-latency ranking against application-level metrics', 'A substantially different order', 'One 2025 benchmark, embedding models not named'],
-                ['HNSW recall with default parameters, by data dimensionality and insertion order', 'Shifts by up to 12 points, and model rankings move by up to three places', 'CLIP and embedding models not named, 2024'],
+                ['HNSW recall with default parameters, by data dimensionality and insertion order', 'Shifts by up to 12 points, and model rankings move by up to three places', 'CLIP image data, embedding models not named, 2024'],
             ],
             claimIds: ['context_retrieval-98', 'context_retrieval-99'],
         },
