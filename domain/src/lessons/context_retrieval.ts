@@ -353,7 +353,295 @@ export const quiz766Lessons: readonly Lesson[] = [whatRetrievalBuys, fewerMadeUp
 export const quiz767Lessons: readonly Lesson[] = [];
 
 // ---- QUIZ-768: lessons 7 to 9. Its batch replaces the empty array below. ----
-export const quiz768Lessons: readonly Lesson[] = [];
+
+export const howToJudgeARetrievalSystem: Lesson = {
+    id: 'how-to-judge-a-retrieval-system',
+    area: 'context_retrieval',
+    title: 'How to judge a retrieval system',
+    claimIds: ['context_retrieval-41', 'context_retrieval-105', 'context_retrieval-42'],
+    headings: {
+        idea: 'Good Enough to Ship?',
+        show: 'How Retrieval Systems Get Judged',
+        apply: 'Judging a Retrieval System',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team built a retrieval assistant, and someone asks the dreaded question: is it good enough to ship? You look for a standard answer in the research, and you look at how other teams decide. What does the evidence say about how to judge a retrieval system, and about when that judgment holds? This lesson looks at how research scores these systems, how industry teams evaluate them, and when a system can be validated, in studies from 2023 to 2025.',
+    show: {
+        illustrative: false,
+        alt: 'Retrieval augmentation research mostly scores answers by word overlap, and its results are too heterogeneous for a meta-analysis, in a 2025 systematic review of 128 studies, a statement about the evidence base and not about any model. Industry teams evaluate their retrieval-augmented systems mainly by human review rather than by automated metrics, in two 2025 interview studies on systems mostly at the prototype stage. A retrieval-augmented system can be validated only in operation, and its robustness grows through use, in an experience report from three 2023 case studies on ChatGPT-era models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Evidence and year'],
+            // QUIZ-768. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['How research scores answers', 'Mostly by word overlap, and too heterogeneous for a meta-analysis', 'A 2025 review of 128 studies, about no model'],
+                ['How industry teams evaluate', 'Mainly by human review rather than by automated metrics', 'Two 2025 interview studies, mostly prototype systems'],
+                ['When a system can be validated', 'Only in operation, and its robustness grows through use', 'Three 2023 case studies, ChatGPT-era models'],
+            ],
+            claimIds: ['context_retrieval-41', 'context_retrieval-105', 'context_retrieval-42'],
+        },
+    },
+    // QUIZ-768. From the reader's own case (a design from the research), to what other teams do, to when a judgment holds.
+    findings: [
+        {
+            heading: 'Word-overlap scores and a meta-analysis',
+            text: 'Can you look up the best retrieval design in the research? Retrieval augmentation research mostly scores answers by word overlap, and its results are too heterogeneous for a meta-analysis. This comes from a 2025 systematic review of 128 studies from 2020 to 2025. It is a statement about the evidence base, not about any model.',
+            claimId: 'context_retrieval-41',
+            check: { statement: 'In a 2025 review of 128 studies, retrieval augmentation research mostly scored answers by word overlap.', verdict: 'True' },
+            badge: 'Review of 128 studies, 2025',
+        },
+        {
+            heading: 'Human review against automated metrics in industry teams',
+            text: 'So how do teams in industry judge their own systems? Industry teams evaluate their retrieval-augmented systems mainly by human review rather than by automated metrics. This comes from two 2025 interview studies with 13 and 16 practitioners, and the row does not name the models of the systems. The systems were mostly at the prototype stage, so the finding says what these teams did, not what works best.',
+            claimId: 'context_retrieval-105',
+            check: { statement: 'In two 2025 interview studies, industry teams evaluated their systems mainly by automated metrics.', verdict: 'False' },
+            badge: 'Two 2025 interview studies',
+        },
+        {
+            heading: 'Validation in operation against design up front',
+            text: 'When can you call a retrieval system validated? A retrieval-augmented system can be validated only in operation, and its robustness grows through use rather than being designed in up front. This comes from an experience report on three 2023 case studies on ChatGPT-era models, and the row names no single model. It is a small sample, but it is the strongest evidence that we graded on how teams build these systems.',
+            claimId: 'context_retrieval-42',
+            check: { statement: 'In three 2023 case studies, the robustness of a retrieval-augmented system was designed in up front.', verdict: 'False' },
+            badge: 'Three 2023 case studies, ChatGPT-era models',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'A team built a retrieval assistant and scored it on a test set before launch, and the score was high. After launch, users reported many wrong answers. Find why the team did not catch the wrong answers before launch.',
+        illustrative: true,
+        clues: [
+            { label: 'The index log', text: 'No document in the index changed after launch.' },
+            { label: 'The model log', text: 'The same model version ran before and after launch.' },
+            { label: 'The load log', text: 'Response times stayed normal, and no answer was cut short.' },
+            { label: 'The test record', text: 'The team scored the test set once, before launch, and checked no answers after it.' },
+            {
+                label: 'The experience report', claimId: 'context_retrieval-42',
+                text: 'In an experience report on three 2023 case studies on ChatGPT-era models, a retrieval-augmented system could be validated only in operation, and its robustness grew through use.',
+            },
+        ],
+        suspects: ['The documents in the index changed', 'The model version changed', 'Slow responses cut the answers short', 'The team judged the system only before it ran in use'],
+        culprit: 3,
+        solution: 'The team judged the system only before it ran in use. The index log rules out changed documents, the model log rules out a new model version, and the load log rules out slow responses. The experience report on three 2023 case studies, on ChatGPT-era models, says that a retrieval-augmented system can be validated only in operation, and that its robustness grows through use.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team must decide whether its retrieval assistant can ship. One teammate wants to pick the design that a meta-analysis ranks best. Another wants automated metrics only, as other teams use. A third wants to fix every robustness problem before launch and then stop testing. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Pick the design that a meta-analysis of retrieval studies ranks best.',
+                claimId: 'context_retrieval-41',
+                feedback: 'The finding "Word-overlap scores and a meta-analysis" rules this out.',
+            },
+            {
+                text: 'Skip human review, because industry teams judge these systems mainly by automated metrics.',
+                claimId: 'context_retrieval-105',
+                feedback: 'The finding "Human review against automated metrics in industry teams" rules this out.',
+            },
+            {
+                text: 'Design out every robustness problem before launch, then stop testing once the system runs.',
+                claimId: 'context_retrieval-42',
+                feedback: 'The finding "Validation in operation against design up front" rules this out.',
+            },
+            {
+                text: 'Review answers by hand on your own questions before launch, and keep checking them once the system runs in use.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-768. The plan Overlap link to llm_evaluation wins over the chain to keyword-search-as-the-baseline.
+    bossFight: {
+        notCovered: 'This lesson does not cover how teams evaluate models in general.',
+        seeLessonId: 'how-teams-evaluate-today',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const keywordSearchAsTheBaseline: Lesson = {
+    id: 'keyword-search-as-the-baseline',
+    area: 'context_retrieval',
+    title: 'Keyword search as the baseline',
+    claimIds: ['context_retrieval-28', 'context_retrieval-27', 'context_retrieval-29', 'context_retrieval-48'],
+    headings: {
+        idea: 'Is Keyword Search Obsolete?',
+        show: 'Keyword Search Against Dense Retrieval',
+        apply: 'Choosing a First Retriever',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you build search over your team\'s documentation, and the first idea on the table is embeddings, because keyword search sounds like something from 1998. BM25 keyword search is old, but is it really beaten? How well does a dense retriever do against it in its own domain, and how well in another one? This lesson looks at keyword search against dense retrieval, in studies from 2020 to 2024.',
+    show: {
+        illustrative: false,
+        alt: 'Trained on in-domain questions, a 2020 BERT-based dual encoder beat BM25 by 9 to 19 points in top-20 passage accuracy on open-domain QA. BM25 keyword search is a robust zero-shot baseline, and dense retrievers trained on one domain often underperform it on another, for 2021 and 2022 retrievers on 18 English datasets, replicated in 11 languages and in Dutch in 2024. Newer general-purpose embedding models can beat BM25 zero-shot, as E5 did on BEIR in 2022, but in a 2024 Dutch benchmark only the larger dense models did.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Retrievers and year'],
+            // QUIZ-768. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A dense retriever against BM25, in its own domain', 'The dense retriever beat BM25 by 9 to 19 points in top-20 passage accuracy', '2020 BERT-based dual encoder, open-domain QA'],
+                ['BM25 against a dense retriever from another domain', 'BM25 is a robust zero-shot baseline, and dense retrievers trained on one domain often underperformed it on another', '2021 and 2022 retrievers, 18 English datasets'],
+                ['Newer embedding models against BM25, zero-shot', 'Can beat BM25, but in a 2024 Dutch benchmark only the larger dense models did', 'E5, 2022, and a 2024 Dutch benchmark'],
+            ],
+            claimIds: ['context_retrieval-28', 'context_retrieval-27', 'context_retrieval-29'],
+        },
+    },
+    // QUIZ-768. From the reader's own case (a retriever trained on its domain), to another domain, to the limit for newer embedding models.
+    findings: [
+        {
+            heading: 'A dense retriever against BM25, in its own domain',
+            text: 'What happens when you train a dense retriever on questions from your own domain? Trained on in-domain questions, a dense retriever beat BM25 by 9 to 19 points in top-20 passage accuracy. The study tested a 2020 BERT-based dual encoder on open-domain QA. The gain is in-domain, and the next finding sets its limit.',
+            claimId: 'context_retrieval-28',
+            check: { statement: 'Trained on in-domain questions, a 2020 BERT-based dual encoder beat BM25 in top-20 passage accuracy on open-domain QA.', verdict: 'True' },
+            badge: 'In-domain, 2020 BERT-based dual encoder',
+        },
+        {
+            heading: 'BM25 against a dense retriever from another domain',
+            text: 'But what if the retriever learned one domain and your documents come from another? BM25 keyword search is a robust zero-shot baseline, and dense retrievers trained on one domain often underperform it on another. This held for 2021 and 2022 retrievers on 18 English datasets, and the row does not name the retrievers. It was replicated in 11 languages, and in Dutch in 2024.',
+            claimId: 'context_retrieval-27',
+            check: { statement: 'For 2021 and 2022 retrievers on 18 English datasets, dense retrievers trained on one domain beat BM25 on every other domain tested.', verdict: 'False' },
+            badge: 'Out of domain, 2021 and 2022 retrievers',
+            withMyth: true,
+        },
+        {
+            heading: 'Newer embedding models against BM25, zero-shot',
+            text: 'So are the newer embedding models past this problem? Newer general-purpose embedding models can beat BM25 zero-shot, but in a 2024 Dutch benchmark only the larger dense models did. E5, in 2022, was the first unsupervised model to beat BM25 on BEIR. Smaller multilingual models in 2024 still did not, and the row does not name them.',
+            claimId: 'context_retrieval-29',
+            check: { statement: 'In a 2024 Dutch benchmark, the smaller dense models beat BM25 zero-shot.', verdict: 'False' },
+            badge: 'Zero-shot, E5 2022 and Dutch 2024',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-48',
+        heading: 'The myth of the dense win',
+        text: 'The belief goes like this: dense embedding search always beats keyword search. We searched the research for this belief and found it contradicted. It was contradicted out of domain and outside English.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Trained on in-domain questions, by how many points did a dense retriever beat BM25 in top-20 passage accuracy?',
+                min: 0, max: 50, low: 9, high: 19, unit: 'points', claimId: 'context_retrieval-28',
+                reveal: '9 to 19 points, for a 2020 BERT-based dual encoder on open-domain QA.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team builds search over internal support tickets, written in Dutch. A teammate has a dense retriever trained on English web questions and a small multilingual embedding model, and says that keyword search is obsolete. You also have a set of your own questions that you could train a retriever on. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Drop BM25 and use the dense retriever trained on English web questions, because dense search wins in any domain.',
+                claimId: 'context_retrieval-27',
+                feedback: 'The finding "BM25 against a dense retriever from another domain" rules this out.',
+            },
+            {
+                text: 'Never train a dense retriever on your own questions, because in-domain training gains nothing over BM25.',
+                claimId: 'context_retrieval-28',
+                feedback: 'The finding "A dense retriever against BM25, in its own domain" rules this out.',
+            },
+            {
+                text: 'Use the small multilingual embedding model with no training, because every newer embedding model beats BM25 zero-shot.',
+                claimId: 'context_retrieval-29',
+                feedback: 'The finding "Newer embedding models against BM25, zero-shot" rules this out.',
+            },
+            {
+                text: 'Start with BM25 as the baseline, and keep a dense retriever only where it beats BM25 on your own questions.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how to combine keyword and dense retrieval.',
+        seeLessonId: 'keyword-and-dense-together',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const keywordAndDenseTogether: Lesson = {
+    id: 'keyword-and-dense-together',
+    area: 'context_retrieval',
+    title: 'Keyword and dense together',
+    claimIds: ['context_retrieval-30', 'context_retrieval-31', 'context_retrieval-76'],
+    headings: {
+        idea: 'Two Searches, One Pick?',
+        show: 'Which Side Did Better',
+        apply: 'Combining Retrievers',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team tested keyword search against dense search, and each one won on some of your questions. Picking one now feels like picking a favorite child. Do you have to pick, and if not, how do you put the two together? This lesson looks at combined retrieval, reranking, and embedding models built for one language, in studies from 2021 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Sort three comparisons. Combining keyword and dense retrieval outperformed either alone, most clearly out of domain and outside English, for 2021 to 2023 retrievers and commercial embedding APIs. Reranking the top BM25 results with a neural model was an effective, budget-friendly design, often better than using the neural model as the first-stage retriever, on BEIR in 2021, for 2023 embedding APIs on English, and in a 2024 Dutch replication. Language-specialized embedding models gave no measurable retrieval advantage over the leading general ones, in one 2026 Turkish study of five embedding models.',
+        // QUIZ-768. The lineup is the recap: one card for each finding, in the finding order. Each card states its own two sides.
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides on retrieval. Did the first side do better, or did it not win out?',
+            bins: ['The first one often did better', 'The first one did not win out'],
+            cards: [
+                { label: 'Keyword and dense retrieval combined, against either alone', bin: 0, result: 'Combined retrieval outperformed either alone, most clearly out of domain and outside English, 2021 to 2023 retrievers and commercial embedding APIs.' },
+                { label: 'A neural model reranking the top BM25 results, against that model as the first-stage retriever', bin: 0, result: 'Reranking was often better and budget-friendly, on BEIR in 2021, for 2023 embedding APIs on English, and in a 2024 Dutch replication.' },
+                { label: 'Language-specialized embedding models, against the leading general ones', bin: 1, result: 'No measurable retrieval advantage, in one 2026 Turkish study of five embedding models.' },
+            ],
+        },
+    },
+    // QUIZ-768. From the reader's own case (two searches), to a cheaper design, to the choice of embedding model.
+    findings: [
+        {
+            heading: 'Keyword and dense together, against either alone',
+            text: 'You have a keyword search and a dense one, so do you have to pick? Combining keyword and dense retrieval outperforms either alone, most clearly out of domain and outside English. This held for 2021 to 2023 retrievers and commercial embedding APIs, and the row does not name the retrievers or the APIs. One study found a 20.4 percent relative gain over the dense model and 9.54 percent over the keyword model.',
+            claimId: 'context_retrieval-30',
+            check: { statement: 'For 2021 to 2023 retrievers and commercial embedding APIs, combining keyword and dense retrieval did worse than either one alone.', verdict: 'False' },
+            badge: '2021 to 2023 retrievers and embedding APIs',
+        },
+        {
+            heading: 'Reranking BM25 results, against a neural first stage',
+            text: 'What if you cannot afford to run a neural model over every document? Reranking the top BM25 results with a neural model is an effective, budget-friendly design, often better than using the neural model as the first-stage retriever. This held on BEIR in 2021, for 2023 embedding APIs on English, and in a 2024 Dutch replication, and the row does not name the models. Reranking costs more compute per query than first-stage retrieval.',
+            claimId: 'context_retrieval-31',
+            check: { statement: 'On BEIR in 2021, for 2023 embedding APIs on English and in a 2024 Dutch replication, reranking the top BM25 results with a neural model was often better than using that model as the first-stage retriever.', verdict: 'True' },
+            badge: 'BEIR 2021, APIs 2023, Dutch 2024',
+        },
+        {
+            heading: 'Language-specialized embedding models, against leading general ones',
+            text: 'So should you hunt for an embedding model built for your language? Language-specialized embedding models gave no measurable retrieval advantage over the leading general ones. One 2026 Turkish study found this with five embedding models and paired tests over 9,000 graded answers, and the row does not name the models. The first finding shows where language does matter: the combined search helped most clearly outside English.',
+            claimId: 'context_retrieval-76',
+            check: { statement: 'In one 2026 Turkish study, language-specialized embedding models beat the leading general ones.', verdict: 'False' },
+            badge: 'One 2026 Turkish study, five models',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team searches Turkish support documents with a dense retriever alone. You have the budget to run a neural model on a small share of the documents for each query, and a teammate wants a Turkish-only embedding model. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep dense retrieval alone, because adding keyword search does not help outside English.',
+                claimId: 'context_retrieval-30',
+                feedback: 'The finding "Keyword and dense together, against either alone" rules this out.',
+            },
+            {
+                text: 'Run the neural model as the first-stage retriever, because reranking the top BM25 results does no better.',
+                claimId: 'context_retrieval-31',
+                feedback: 'The finding "Reranking BM25 results, against a neural first stage" rules this out.',
+            },
+            {
+                text: 'Switch to the Turkish-only embedding model, because a model built for the language retrieves better.',
+                claimId: 'context_retrieval-76',
+                feedback: 'The finding "Language-specialized embedding models, against leading general ones" rules this out.',
+            },
+            {
+                text: 'Combine keyword and dense search, rerank the top results with the neural model, and keep a leading general embedding model unless it loses on your own questions.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-768. The next lesson, where-retrieval-effort-pays, is in QUIZ-769, so its batch adds the seeLessonId.
+    bossFight: {
+        notCovered: 'This lesson does not cover where extra retrieval effort pays.',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz768Lessons: readonly Lesson[] = [howToJudgeARetrievalSystem, keywordSearchAsTheBaseline, keywordAndDenseTogether];
 
 // ---- QUIZ-769: lessons 10 to 12. Its batch replaces the empty array below. ----
 export const quiz769Lessons: readonly Lesson[] = [];
