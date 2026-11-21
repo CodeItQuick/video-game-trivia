@@ -185,9 +185,11 @@ exports.lessonGroups = {
         // QUIZ-776
         ]),
         retrievalGroup(codeRepositoryContext, [
-        // QUIZ-776
-        // QUIZ-777
-        // QUIZ-778
+            // QUIZ-776
+            // QUIZ-777
+            // QUIZ-778
+            'cutting-and-ordering-code-context',
+            'documentation-for-an-unfamiliar-library',
         ]),
     ],
 };

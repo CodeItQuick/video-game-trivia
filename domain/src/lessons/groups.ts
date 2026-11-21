@@ -208,6 +208,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             // QUIZ-776
             // QUIZ-777
             // QUIZ-778
+            'cutting-and-ordering-code-context',
+            'documentation-for-an-unfamiliar-library',
         ]),
     ],
 };
