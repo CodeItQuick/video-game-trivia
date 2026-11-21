@@ -355,8 +355,315 @@ export const quiz767Lessons: readonly Lesson[] = [];
 // ---- QUIZ-768: lessons 7 to 9. Its batch replaces the empty array below. ----
 export const quiz768Lessons: readonly Lesson[] = [];
 
-// ---- QUIZ-769: lessons 10 to 12. Its batch replaces the empty array below. ----
-export const quiz769Lessons: readonly Lesson[] = [];
+// ---- QUIZ-769: lessons 10 to 12, Search & Ranking. ----
+
+export const whereRetrievalEffortPays: Lesson = {
+    id: 'where-retrieval-effort-pays',
+    area: 'context_retrieval',
+    title: 'Where retrieval effort pays',
+    claimIds: ['context_retrieval-08', 'context_retrieval-73', 'context_retrieval-74', 'context_retrieval-75', 'context_retrieval-113'],
+    headings: {
+        idea: 'One Budget, Four Knobs',
+        show: 'Where the Effort Paid',
+        apply: 'Spending the Retrieval Budget',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your retrieval assistant gives a wrong answer now and then, and the team has a budget to fix it. One teammate wants more generation effort, another wants the model to rewrite each query, and a third wants a reranker on every search. Everyone has a favorite knob, and nobody has looked at where the wrong answers start. This lesson looks at where failures start and which kinds of extra effort paid, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Sort four comparisons. Most failures of a retrieval-augmented system started at the retrieval stage, not at generation, in a legal benchmark, a 2026 pipeline study and a 2025 expert evaluation of GPT-4o. Spending on stronger retrieval generally bought more answer quality than spending on more generation effort, though both showed diminishing returns, in 2026 studies across three LLM families and in a benchmark with Llama-3-8B, Mistral-7B and Gemma-2-9B. Query rewriting by the same small model that answers did not beat plain retrieve-then-answer, in one 2026 study of 12 quantized local generators on a reduced KILT-NQ set with one rewrite prompt. Reranking every query is suboptimal, because reranking can make results worse when first-stage retrieval is already strong. Deciding per query raised Recall@1 by about 6 percent, in a 2026 benchmark with open cross-encoder rerankers.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Sort each comparison. Did the first side count for more, did it not win out, or did the second side do better?',
+            bins: ['The first side counted for more', 'The first side did not win out', 'The second side did better'],
+            // QUIZ-769. The recap after the findings, one card for each finding, in their order.
+            cards: [
+                {
+                    label: 'Failures that start at retrieval, against failures that start at generation',
+                    bin: 0,
+                    result: 'Most failures started at the retrieval stage. A legal benchmark, a 2026 pipeline study and a 2025 expert evaluation of GPT-4o.',
+                },
+                {
+                    label: 'Spending on stronger retrieval, against spending on more generation effort',
+                    bin: 0,
+                    result: 'Stronger retrieval generally bought more answer quality, and both showed diminishing returns. Studies from 2026 across three LLM families, and a benchmark with Llama-3-8B, Mistral-7B and Gemma-2-9B.',
+                },
+                {
+                    label: 'Query rewriting by the same small model that answers, against plain retrieve-then-answer',
+                    bin: 1,
+                    result: 'Rewriting did not beat plain retrieve-then-answer, and it added latency and failure points. One 2026 study of 12 quantized local generators, on a reduced KILT-NQ set with one rewrite prompt.',
+                },
+                {
+                    label: 'Reranking every query, against deciding per query',
+                    bin: 2,
+                    result: 'Reranking can make results worse when first-stage retrieval is already strong. Deciding per query raised Recall@1 by about 6 percent, in a 2026 benchmark with open cross-encoder rerankers.',
+                },
+            ],
+        },
+    },
+    // QUIZ-769. From the reader's own case (where the wrong answers start), to where the budget goes, to two fixes and their limits.
+    findings: [
+        {
+            heading: 'Failures at retrieval against failures at generation',
+            text: 'Where does a wrong answer start, in the search or in the writing? Most failures of a retrieval-augmented system start at the retrieval stage, not at generation. A legal benchmark attributed 74.25 percent of outcomes to retrieval misses, against 2.58 percent to answer realization. A 2026 pipeline study found the retriever choice dominant, and a 2025 expert evaluation of GPT-4o found retrieval and evidence selection the key failure points. The row names GPT-4o for that evaluation, and it does not name the models of the other two studies.',
+            claimId: 'context_retrieval-08',
+            check: { statement: 'In a legal benchmark, more outcomes went to answer realization than to retrieval misses.', verdict: 'False' },
+            badge: 'Legal benchmark, pipeline study and GPT-4o',
+        },
+        {
+            heading: 'Stronger retrieval against more generation effort',
+            text: 'So if the search is where answers go wrong, where should the budget go? Spending on stronger retrieval generally buys more answer quality than spending on more generation effort, though both show diminishing returns. Studies from 2026 found this across three LLM families and four QA benchmarks, and the row does not name those families. On a benchmark with Llama-3-8B, Mistral-7B and Gemma-2-9B, retrieval quality was the main determinant.',
+            claimId: 'context_retrieval-73',
+            check: { statement: 'Spending on more generation effort generally bought more answer quality than stronger retrieval.', verdict: 'False' },
+            badge: 'Three LLM families, four QA benchmarks, 2026',
+        },
+        {
+            heading: 'Query rewriting by the answering model against plain retrieval',
+            text: 'What about a cheap fix, such as letting the model rewrite the question before the search? Query rewriting by the same small model that answers did not beat plain retrieve-then-answer, and it added latency and failure points. One 2026 study found this with 12 quantized local generators, on a reduced KILT-NQ set with one rewrite prompt, and the row does not name the generators. So the result covers a small model that rewrites its own queries with one prompt, not every way to rewrite a query.',
+            claimId: 'context_retrieval-74',
+            check: { statement: 'In one 2026 study, query rewriting by the small answering model beat plain retrieve-then-answer.', verdict: 'False' },
+            badge: 'Reduced KILT-NQ, 12 local generators, 2026',
+        },
+        {
+            heading: 'Reranking every query against deciding per query',
+            text: 'Then surely a reranker on every search is safe? Reranking every query is suboptimal: when first-stage retrieval is already strong, reranking can make results worse. A 2026 benchmark with open cross-encoder rerankers found that deciding per query raised Recall@1 by about 6 percent. A 2024 study found that selection added little for a strong generator, and the row does not name the models of either study.',
+            claimId: 'context_retrieval-75',
+            check: { statement: 'When first-stage retrieval is already strong, reranking can make results worse.', verdict: 'True' },
+            badge: 'Open cross-encoder rerankers, 2026 benchmark',
+            withMyth: true,
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-113',
+        heading: 'The myth of the free reranker',
+        text: 'The belief goes like this: adding a reranker always improves retrieval results. Put a second model over the top results, and the order can only get better. We searched the research for this belief and found it contradicted. A 2026 study names universal reranking as common practice, and finds that it degrades results when first-stage retrieval is strong.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your support assistant runs a small local model that answers from your product documents. Some answers are wrong, and your first-stage search is already strong on most queries. The team has budget for one round of work and three ideas: more generation effort, a query rewrite by the same model, and a reranker on every query. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Start with the generation step, because most failures start there, not at retrieval.',
+                claimId: 'context_retrieval-08',
+                feedback: 'The finding "Failures at retrieval against failures at generation" rules this out.',
+            },
+            {
+                text: 'Spend the budget on more generation effort, because it buys more answer quality than stronger retrieval.',
+                claimId: 'context_retrieval-73',
+                feedback: 'The finding "Stronger retrieval against more generation effort" rules this out.',
+            },
+            {
+                text: 'Let the same small model rewrite each query, because that beats plain retrieve-then-answer.',
+                claimId: 'context_retrieval-74',
+                feedback: 'The finding "Query rewriting by the answering model against plain retrieval" rules this out.',
+            },
+            {
+                text: 'Rerank every query, because a reranker cannot make the results worse.',
+                claimId: 'context_retrieval-75',
+                feedback: 'The finding "Reranking every query against deciding per query" rules this out.',
+            },
+            {
+                text: 'Look at the retrieval misses first, put the budget into stronger retrieval, and rerank only where it helps on your own test queries.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what an embedding misses in the meaning of a query.',
+        seeLessonId: 'what-an-embedding-misses',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const whatAnEmbeddingMisses: Lesson = {
+    id: 'what-an-embedding-misses',
+    area: 'context_retrieval',
+    title: 'What an embedding misses',
+    claimIds: ['context_retrieval-33', 'context_retrieval-34', 'context_retrieval-51'],
+    headings: {
+        idea: 'Close in Words, Far in Meaning',
+        show: 'What the Embeddings Missed',
+        apply: 'Testing an Embedding Search',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a user searches your runbooks for services that do not use the cache, and the top result is the page on services that do use it. The words match, the score is high, and the answer is the opposite of the question. How much of the meaning of a query does an embedding keep? This lesson looks at negation, and at broad topic against the relevance that a task needs, in studies of embeddings from 2019 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Text embeddings are largely blind to negation: a sentence and its negation often score as near-identical, in three studies of 2019 biomedical embeddings, 2025 universal text embeddings and 2026 dual encoders. Cosine similarity of embeddings tracks broad topic rather than the finer relevance a task needs: on scientific literature, four 2025-era models, among them Gemini and Qwen3 embeddings, put only 15 to 21 percent of top-10 neighbors in the research agenda of the query.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Embeddings and year'],
+            // QUIZ-769. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A sentence against its negation', 'Often scored as near-identical', '2019 biomedical, 2025 universal text and 2026 dual-encoder embeddings'],
+                ['Broad topic against the relevance a task needs', 'Only 15 to 21 percent of top-10 neighbors in the research agenda of the query, on scientific literature', 'Four 2025-era models, among them Gemini and Qwen3 embeddings'],
+            ],
+            claimIds: ['context_retrieval-33', 'context_retrieval-34'],
+        },
+    },
+    // QUIZ-769. From the reader's own case (one word of negation), to the wider gap between topic and relevance.
+    findings: [
+        {
+            heading: 'A sentence against its negation',
+            text: 'Does an embedding tell "uses the cache" apart from "does not use the cache"? Text embeddings are largely blind to negation: a sentence and its negation often score as near-identical. Three independent studies found this, on 2019 biomedical embeddings, on 2025 universal text embeddings that include LLM-based ones, and on 2026 dual encoders. The row does not name the models of the three studies.',
+            claimId: 'context_retrieval-33',
+            check: { statement: 'In three studies, text embeddings often scored a sentence and its negation as near-identical.', verdict: 'True' },
+            badge: 'Negation, three studies, 2019 to 2026',
+            withMyth: true,
+        },
+        {
+            heading: 'Broad topic against the relevance a task needs',
+            text: 'So does a high cosine score at least mean that a result fits the task? Cosine similarity of embeddings tracks broad topic rather than the finer relevance that a task needs. On scientific literature, four 2025-era models put only 15 to 21 percent of top-10 neighbors in the research agenda of the query, and the row names only Gemini and Qwen3 embeddings. An analytical result shows that cosine similarity can be arbitrary for some learned embeddings, and a third study names relevance misalignment.',
+            claimId: 'context_retrieval-34',
+            check: { statement: 'On scientific literature, most top-10 neighbors of four 2025-era models fell in the research agenda of the query.', verdict: 'False' },
+            badge: 'Scientific literature, four 2025-era models',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-51',
+        heading: 'The myth of the meaning in the score',
+        text: 'The belief goes like this: cosine similarity between embeddings reflects meaning, including negation. A high score means that two sentences say the same thing. We searched the research for this belief and found it contradicted. One 2026 source names the assumption that vector search rests on, and three sources measure where it breaks.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'On scientific literature, four 2025-era embedding models found the top-10 neighbors of each query. What share of those neighbors fell in the research agenda of the query?',
+                min: 0, max: 100, low: 15, high: 21, unit: 'percent', claimId: 'context_retrieval-34',
+                reveal: 'Only 15 to 21 percent, for four 2025-era models, among them Gemini and Qwen3 embeddings.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team builds a search over internal runbooks with one embedding model and cosine similarity. Users type queries such as "services that do not use the cache", and the plan is to send the top 10 results straight to the model as relevant context. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Ship it as it is, because the embedding keeps "do not use" apart from "use".',
+                claimId: 'context_retrieval-33',
+                feedback: 'The finding "A sentence against its negation" rules this out.',
+            },
+            {
+                text: 'Treat the top 10 neighbors as relevant to the task, because cosine similarity tracks the finer relevance that a task needs.',
+                claimId: 'context_retrieval-34',
+                feedback: 'The finding "Broad topic against the relevance a task needs" rules this out.',
+            },
+            {
+                text: 'Test the search on negated queries and on the relevance that your task needs, and check the top results before they go to the model.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the hard limit on which sets of documents one vector can return.',
+        seeLessonId: 'the-limit-of-one-vector',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const theLimitOfOneVector: Lesson = {
+    id: 'the-limit-of-one-vector',
+    area: 'context_retrieval',
+    title: 'The limit of one vector',
+    claimIds: ['context_retrieval-32', 'context_retrieval-96', 'context_retrieval-95'],
+    headings: {
+        idea: 'Two Topics, One Vector',
+        show: 'What One Vector Could Not Do',
+        apply: 'Choosing an Embedding Setup',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a user asks your document search for the pages that cover both the billing service and the audit log, and the right pages never come back together. The team blames the queries, then the model, then the phase of the moon. Is there a limit to what one vector for each document can return, and does a better model remove it? This lesson looks at single-vector and multi-vector embeddings, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Single-vector embeddings have a hard limit on which sets of documents a query can return, and 2025 state-of-the-art embedding models failed a simple dataset built to reach that limit, in a 2025 result and a 2026 follow-up. Multi-vector embeddings outperformed single-vector embeddings on retrieval tasks built to need them, and fine-tuning closed little of the gap, in three 2025 and 2026 studies on state-of-the-art embedding models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Studies and year'],
+            // QUIZ-769. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['What one vector can return', 'A hard limit on which sets of documents a query can return, and 2025 state-of-the-art models failed a simple dataset built to reach it', 'A 2025 result and a 2026 follow-up'],
+                ['Multi-vector against single-vector', 'Multi-vector outperformed single-vector on retrieval tasks built to need it, and fine-tuning closed little of the gap', 'Three 2025 and 2026 studies, state-of-the-art models'],
+            ],
+            claimIds: ['context_retrieval-32', 'context_retrieval-96'],
+        },
+    },
+    // QUIZ-769. From the reader's own case (the limit), to the fix that the reader tries first.
+    findings: [
+        {
+            heading: 'What one vector can return against what a query needs',
+            text: 'Can one vector for each document return any set of documents that a query asks for? Single-vector embeddings have a hard limit on which sets of documents a query can return, and 2025 state-of-the-art embedding models fail a simple dataset built to reach that limit. This is a 2025 theoretical and empirical result, and the row does not name the models. A 2026 follow-up found that domain shift and relevance misalignment contribute too. Multi-vector models were markedly stronger.',
+            claimId: 'context_retrieval-32',
+            check: { statement: 'State-of-the-art embedding models of 2025 failed a simple dataset built to reach the single-vector limit.', verdict: 'True' },
+            badge: 'Single-vector limit, 2025 result, 2026 follow-up',
+        },
+        {
+            heading: 'Multi-vector against single-vector, after fine-tuning',
+            text: 'So can you train the single-vector model past the limit? Multi-vector embeddings outperform single-vector embeddings on retrieval tasks built to need them, and fine-tuning closes little of the gap. Three independent 2025 and 2026 studies found this on state-of-the-art embedding models with LIMIT- and ANDOR-style datasets, and the row does not name the models. Fine-tuning a single-vector model on such data also cost it over 40 percent on MS MARCO.',
+            claimId: 'context_retrieval-96',
+            check: { statement: 'Fine-tuning a single-vector model on such data closed most of the gap to multi-vector models.', verdict: 'False' },
+            badge: 'LIMIT- and ANDOR-style data, 2025 and 2026',
+            withMyth: true,
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-95',
+        heading: 'The myth of the odd query',
+        text: 'The belief goes like this: single-vector embedding failures come only from unrealistic queries, and better training data and larger models remove them. Real users never ask such odd things, and the next model fixes the rest. We searched the research for this belief and found it contradicted. A 2025 paper names this as the common assumption, and shows state-of-the-art models failing simple realistic queries.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'Your document search keeps one embedding vector for each document. Queries that ask for pages on two topics at once often miss one of the right pages, though each page comes back on a query for its own topic. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The query log', text: 'The missed queries are short, plain requests that users typed, such as "billing and audit log".' },
+            { label: 'The index', text: 'The search scores every document exactly, with no approximate index.' },
+            { label: 'The model swap', text: 'A larger single-vector model, fine-tuned on these queries, still missed the same kind of query.' },
+            {
+                label: 'The limit study',
+                claimId: 'context_retrieval-32',
+                text: 'Single-vector embeddings have a hard limit on which sets of documents a query can return.',
+            },
+            {
+                label: 'The multi-vector studies',
+                claimId: 'context_retrieval-96',
+                text: 'On retrieval tasks built to need them, multi-vector embeddings outperformed single-vector embeddings, and fine-tuning closed little of the gap.',
+            },
+        ],
+        suspects: ['Odd queries that users do not really send', 'An approximate index', 'A model that is too small or badly trained', 'The limit of one vector for each document'],
+        culprit: 3,
+        solution: 'The limit of one vector. The queries are plain, the index is exact, and a larger, fine-tuned model missed the same queries. One vector for each document has a hard limit on which sets of documents a query can return.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your document search keeps one vector for each document, and queries for pages on two topics at once miss one of the right pages. One teammate wants to wait for the next state-of-the-art embedding model. Another wants to fine-tune the same single-vector model on the queries that miss. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Wait for a state-of-the-art embedding model, because such a model does not fail a simple dataset of this kind.',
+                claimId: 'context_retrieval-32',
+                feedback: 'The finding "What one vector can return against what a query needs" rules this out.',
+            },
+            {
+                text: 'Fine-tune the single-vector model on these queries, because fine-tuning closes the gap to a multi-vector model.',
+                claimId: 'context_retrieval-96',
+                feedback: 'The finding "Multi-vector against single-vector, after fine-tuning" rules this out.',
+            },
+            {
+                text: 'Test a multi-vector model on the queries that miss, and check that the change does not cost you on your other queries.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-769. The next lesson, the-index-sets-speed-not-quality, is in QUIZ-770, so its batch adds the seeLessonId.
+    bossFight: {
+        notCovered: 'This lesson does not cover how the vector index trades speed against quality.',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz769Lessons: readonly Lesson[] = [whereRetrievalEffortPays, whatAnEmbeddingMisses, theLimitOfOneVector];
 
 // ---- QUIZ-770: lessons 13 to 15. Its batch replaces the empty array below. ----
 export const quiz770Lessons: readonly Lesson[] = [];

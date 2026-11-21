@@ -162,9 +162,12 @@ exports.lessonGroups = {
             // QUIZ-768
         ]),
         retrievalGroup(searchRanking, [
-        // QUIZ-768
-        // QUIZ-769
-        // QUIZ-770
+            // QUIZ-768
+            // QUIZ-769
+            'where-retrieval-effort-pays',
+            'what-an-embedding-misses',
+            'the-limit-of-one-vector',
+            // QUIZ-770
         ]),
         retrievalGroup(chunkingPreparation, [
         // QUIZ-770
