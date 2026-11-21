@@ -194,9 +194,12 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'what-an-embedding-misses',
             'the-limit-of-one-vector',
             // QUIZ-770
+            'the-index-sets-speed-not-quality',
+            'reading-a-vector-search-benchmark',
         ]),
         retrievalGroup(chunkingPreparation, [
             // QUIZ-770
+            'preparation-before-the-chunker',
             // QUIZ-771
             'no-best-chunk-size',
             'chunking-moves-the-score',
