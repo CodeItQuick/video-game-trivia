@@ -348,3 +348,39 @@ export const whenRetrievalMakesItWorse: Lesson = {
 };
 
 export const quiz766Lessons: readonly Lesson[] = [whatRetrievalBuys, fewerMadeUpAnswersNotNone, whenRetrievalMakesItWorse];
+
+// ---- QUIZ-767: lessons 4 to 6. Its batch replaces the empty array below. ----
+export const quiz767Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-768: lessons 7 to 9. Its batch replaces the empty array below. ----
+export const quiz768Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-769: lessons 10 to 12. Its batch replaces the empty array below. ----
+export const quiz769Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-770: lessons 13 to 15. Its batch replaces the empty array below. ----
+export const quiz770Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-771: lessons 16 to 18. Its batch replaces the empty array below. ----
+export const quiz771Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-772: lessons 19 to 21. Its batch replaces the empty array below. ----
+export const quiz772Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-773: lessons 22 to 24. Its batch replaces the empty array below. ----
+export const quiz773Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-774: lessons 25 to 27. Its batch replaces the empty array below. ----
+export const quiz774Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-775: lessons 28 to 30. Its batch replaces the empty array below. ----
+export const quiz775Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-776: lessons 31 to 33. Its batch replaces the empty array below. ----
+export const quiz776Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-777: lessons 34 and 35. Its batch replaces the empty array below. ----
+export const quiz777Lessons: readonly Lesson[] = [];
+
+// ---- QUIZ-778: lessons 36 and 37. Its batch replaces the empty array below. ----
+export const quiz778Lessons: readonly Lesson[] = [];

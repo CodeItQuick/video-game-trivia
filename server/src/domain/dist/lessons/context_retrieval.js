@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
+exports.quiz778Lessons = exports.quiz777Lessons = exports.quiz776Lessons = exports.quiz775Lessons = exports.quiz774Lessons = exports.quiz773Lessons = exports.quiz772Lessons = exports.quiz771Lessons = exports.quiz770Lessons = exports.quiz769Lessons = exports.quiz768Lessons = exports.quiz767Lessons = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
 // The lessons of Context & Retrieval, in thirteen batches (E54). The plan is
 // docs/notes/2026-11-21-context-retrieval-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -344,3 +344,27 @@ exports.whenRetrievalMakesItWorse = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz766Lessons = [exports.whatRetrievalBuys, exports.fewerMadeUpAnswersNotNone, exports.whenRetrievalMakesItWorse];
+// ---- QUIZ-767: lessons 4 to 6. Its batch replaces the empty array below. ----
+exports.quiz767Lessons = [];
+// ---- QUIZ-768: lessons 7 to 9. Its batch replaces the empty array below. ----
+exports.quiz768Lessons = [];
+// ---- QUIZ-769: lessons 10 to 12. Its batch replaces the empty array below. ----
+exports.quiz769Lessons = [];
+// ---- QUIZ-770: lessons 13 to 15. Its batch replaces the empty array below. ----
+exports.quiz770Lessons = [];
+// ---- QUIZ-771: lessons 16 to 18. Its batch replaces the empty array below. ----
+exports.quiz771Lessons = [];
+// ---- QUIZ-772: lessons 19 to 21. Its batch replaces the empty array below. ----
+exports.quiz772Lessons = [];
+// ---- QUIZ-773: lessons 22 to 24. Its batch replaces the empty array below. ----
+exports.quiz773Lessons = [];
+// ---- QUIZ-774: lessons 25 to 27. Its batch replaces the empty array below. ----
+exports.quiz774Lessons = [];
+// ---- QUIZ-775: lessons 28 to 30. Its batch replaces the empty array below. ----
+exports.quiz775Lessons = [];
+// ---- QUIZ-776: lessons 31 to 33. Its batch replaces the empty array below. ----
+exports.quiz776Lessons = [];
+// ---- QUIZ-777: lessons 34 and 35. Its batch replaces the empty array below. ----
+exports.quiz777Lessons = [];
+// ---- QUIZ-778: lessons 36 and 37. Its batch replaces the empty array below. ----
+exports.quiz778Lessons = [];

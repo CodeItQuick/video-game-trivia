@@ -34,7 +34,7 @@ const [samplingReproducibility, tokensTraining, hallucinationFabrication, confid
 
 const retrievalGroup = (title: ContextRetrievalCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
-const [groundingSources] = CONTEXT_RETRIEVAL_CATEGORIES;
+const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = CONTEXT_RETRIEVAL_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -172,10 +172,39 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
     ],
     context_retrieval: [
+        // E54: each batch adds its lesson ids under its own ticket line, so parallel batches merge apart.
         retrievalGroup(groundingSources, [
+            // QUIZ-766
             'what-retrieval-buys',
             'fewer-made-up-answers-not-none',
             'when-retrieval-makes-it-worse',
+            // QUIZ-767
+            // QUIZ-768
+        ]),
+        retrievalGroup(searchRanking, [
+            // QUIZ-768
+            // QUIZ-769
+            // QUIZ-770
+        ]),
+        retrievalGroup(chunkingPreparation, [
+            // QUIZ-770
+            // QUIZ-771
+            // QUIZ-772
+        ]),
+        retrievalGroup(contextSelection, [
+            // QUIZ-772
+            // QUIZ-773
+            // QUIZ-774
+        ]),
+        retrievalGroup(longContextPlacement, [
+            // QUIZ-774
+            // QUIZ-775
+            // QUIZ-776
+        ]),
+        retrievalGroup(codeRepositoryContext, [
+            // QUIZ-776
+            // QUIZ-777
+            // QUIZ-778
         ]),
     ],
 };

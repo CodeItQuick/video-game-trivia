@@ -67,7 +67,7 @@ describe('context_retrieval lessons', () => {
     });
 
     it('groups them under a bank category title', () => {
-        expect(lessonGroups['context_retrieval']!.map(group => group.title)).toEqual(['Grounding in Sources']);
+        expect(lessonGroups['context_retrieval']!.map(group => group.title)).toEqual(['Grounding in Sources', 'Search & Ranking', 'Chunking & Document Preparation', 'Context Selection', 'Long Context & Placement', 'Code & Repository Context']);
     });
 
     it('maps the Context & Retrieval branch to the area', () => {

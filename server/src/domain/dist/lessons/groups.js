@@ -15,7 +15,7 @@ const [judgeBias, judgeValidation, repeatability, contamination, benchmarkValidi
 const fundamentalsGroup = (title, lessonIds) => ({ title, lessonIds });
 const [samplingReproducibility, tokensTraining, hallucinationFabrication, confidenceCalibration, selfCorrectionSycophancy, modelVersionsScale] = llm_fundamentals_categories_js_1.LLM_FUNDAMENTALS_CATEGORIES;
 const retrievalGroup = (title, lessonIds) => ({ title, lessonIds });
-const [groundingSources] = context_retrieval_categories_js_1.CONTEXT_RETRIEVAL_CATEGORIES;
+const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = context_retrieval_categories_js_1.CONTEXT_RETRIEVAL_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -152,10 +152,39 @@ exports.lessonGroups = {
         ]),
     ],
     context_retrieval: [
+        // E54: each batch adds its lesson ids under its own ticket line, so parallel batches merge apart.
         retrievalGroup(groundingSources, [
+            // QUIZ-766
             'what-retrieval-buys',
             'fewer-made-up-answers-not-none',
             'when-retrieval-makes-it-worse',
+            // QUIZ-767
+            // QUIZ-768
+        ]),
+        retrievalGroup(searchRanking, [
+        // QUIZ-768
+        // QUIZ-769
+        // QUIZ-770
+        ]),
+        retrievalGroup(chunkingPreparation, [
+        // QUIZ-770
+        // QUIZ-771
+        // QUIZ-772
+        ]),
+        retrievalGroup(contextSelection, [
+        // QUIZ-772
+        // QUIZ-773
+        // QUIZ-774
+        ]),
+        retrievalGroup(longContextPlacement, [
+        // QUIZ-774
+        // QUIZ-775
+        // QUIZ-776
+        ]),
+        retrievalGroup(codeRepositoryContext, [
+        // QUIZ-776
+        // QUIZ-777
+        // QUIZ-778
         ]),
     ],
 };
