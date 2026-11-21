@@ -380,7 +380,7 @@ export const theIndexSetsSpeedNotQuality: Lesson = {
             columns: ['Finding', 'Result', 'Models and year'],
             // QUIZ-770. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['An existing search library', 'Its HNSW index served embeddings adequately, and flat indexes are viable for smaller corpora', 'OpenAI ada-era embeddings, 2023 and 2024'],
+                ['An existing search library', 'Its HNSW index served embeddings adequately, and flat indexes are viable for smaller corpora', 'OpenAI ada-era embeddings in 2023, index comparison in 2024'],
                 ['HNSW against exact search', 'The same quality, with lower query latency', 'Open embedding models, not named, 2026'],
                 ['The retriever and the metric against the index structure', 'The retriever and the metric change quality significantly, and the index has a negligible effect', 'A modular QA system, models not named, 2026'],
             ],
@@ -393,8 +393,8 @@ export const theIndexSetsSpeedNotQuality: Lesson = {
             heading: 'An existing search library against a dedicated vector database',
             text: 'Do you need a new database before you can search by vector? An existing search library\'s HNSW index served OpenAI embeddings adequately, and flat brute-force indexes are a viable option for smaller corpora. A 2023 end-to-end demonstration ran OpenAI ada-era embeddings in Lucene on MS MARCO. A 2024 study compared HNSW, flat and quantized indexes on BEIR, with operational results. The row grades the search step, so it names the embedding model and no generator.',
             claimId: 'context_retrieval-94',
-            check: { statement: 'An existing search library\'s HNSW index served OpenAI embeddings adequately.', verdict: 'True' },
-            badge: 'Lucene and BEIR, OpenAI ada-era, 2023-24',
+            check: { statement: 'In a 2023 demonstration, an existing search library\'s HNSW index served OpenAI ada-era embeddings adequately.', verdict: 'True' },
+            badge: 'Lucene with ada-era embeddings 2023, BEIR 2024',
             withMyth: true,
         },
         {
@@ -431,6 +431,7 @@ export const theIndexSetsSpeedNotQuality: Lesson = {
                 label: 'The search library demonstration', claimId: 'context_retrieval-94',
                 text: 'An existing search library\'s HNSW index served OpenAI embeddings adequately.',
             },
+            { label: 'The side-by-side run', text: 'With the old index and metric, the search library gave the same answers as the old database.' },
             {
                 label: 'The pipeline study', claimId: 'context_retrieval-09',
                 text: 'The choice of retriever and similarity metric changes quality significantly, while the choice of index structure has a negligible effect.',
@@ -438,7 +439,7 @@ export const theIndexSetsSpeedNotQuality: Lesson = {
         ],
         suspects: ['Harder questions this quarter', 'The HNSW index', 'The move into the existing search library', 'The new similarity metric'],
         culprit: 3,
-        solution: 'The new similarity metric. The question set rules out harder questions, the index studies rule out HNSW, the search library demonstration rules out the move, and the pipeline study names the metric as a choice that changes quality.',
+        solution: 'The new similarity metric. The question set rules out harder questions, the index studies rule out HNSW, the side-by-side run rules out the move, and the pipeline study names the metric as a choice that changes quality.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -494,7 +495,7 @@ export const readingAVectorSearchBenchmark: Lesson = {
             // QUIZ-770. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Recall-latency ranking against application-level metrics', 'A substantially different order', 'One 2025 benchmark, embedding models not named'],
-                ['HNSW recall on different data', 'Shifts by up to 12 points, and model rankings move by up to three places', 'CLIP and embedding models not named, 2024'],
+                ['HNSW recall with default parameters, by data dimensionality and insertion order', 'Shifts by up to 12 points, and model rankings move by up to three places', 'CLIP and embedding models not named, 2024'],
             ],
             claimIds: ['context_retrieval-98', 'context_retrieval-99'],
         },
@@ -511,7 +512,7 @@ export const readingAVectorSearchBenchmark: Lesson = {
         },
         {
             heading: 'Published HNSW recall against recall on your own data',
-            text: 'So can you at least trust the recall figure? HNSW recall against exact search depends on the data\'s intrinsic dimensionality and on insertion order, shifting by up to 12 points and reordering model rankings by up to three places. One 2024 study found this with the default parameters of popular vector databases. It used retrieval benchmarks, popular embedding models and CLIP image data, and the row names no model besides CLIP.',
+            text: 'So can you at least trust the recall figure? HNSW recall against exact search depends on the data\'s intrinsic dimensionality and on insertion order, shifting by up to 12 points and reordering model rankings by up to three places. One 2024 study found this with the default parameters of popular vector databases. It used retrieval benchmarks, popular embedding models and CLIP image data, and the row does not name the embedding models.',
             claimId: 'context_retrieval-99',
             check: { statement: 'In one 2024 study, HNSW recall depended on the order in which the data was inserted.', verdict: 'True' },
             badge: 'HNSW defaults, embeddings and CLIP, 2024',
@@ -574,7 +575,7 @@ export const preparationBeforeTheChunker: Lesson = {
     idea: 'Suppose that you have a folder of PDF manuals, full of scans and spec tables, and a retrieval tool that promises to answer from them as they are. It is tempting to jump straight to chunk size and embeddings. But each document passes through extraction and parsing before any chunk exists, a bit like a recipe that skips the step where you wash the vegetables. How much does that early step decide? This lesson looks at document preparation, parsing and tables, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Data quality problems in retrieval-augmented systems concentrate in the early extraction and transformation steps and propagate through the pipeline, in two 2025 interview studies. Document parsing quality decides retrieval-augmented answer quality, because parsing and OCR errors propagate to the answer, in four studies from 2024 to 2026 that do not name the models. Table-dependent questions drive the largest accuracy gaps between preparation pipelines, in two 2026 studies.',
+        alt: 'Data quality problems in retrieval-augmented systems concentrate in the early extraction and transformation steps and propagate through the pipeline, in two 2025 interview studies. Document parsing quality decides retrieval-augmented answer quality, because parsing and OCR errors propagate to the answer, in four studies from 2024 to 2026, and the row does not name the models. Table-dependent questions drive the largest accuracy gaps between preparation pipelines, in two 2026 studies.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
