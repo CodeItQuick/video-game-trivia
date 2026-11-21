@@ -160,11 +160,14 @@ exports.lessonGroups = {
             'when-retrieval-makes-it-worse',
             // QUIZ-767
             // QUIZ-768
+            'how-to-judge-a-retrieval-system',
         ]),
         retrievalGroup(searchRanking, [
-        // QUIZ-768
-        // QUIZ-769
-        // QUIZ-770
+            // QUIZ-768
+            'keyword-search-as-the-baseline',
+            'keyword-and-dense-together',
+            // QUIZ-769
+            // QUIZ-770
         ]),
         retrievalGroup(chunkingPreparation, [
         // QUIZ-770
