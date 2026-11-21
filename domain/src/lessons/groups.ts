@@ -213,9 +213,12 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'more-passages-then-worse-answers',
             // QUIZ-773
             // QUIZ-774
+            'duplicates-and-diversity',
+            'retrieve-less-attach-less',
         ]),
         retrievalGroup(longContextPlacement, [
             // QUIZ-774
+            'lost-in-the-middle',
             // QUIZ-775
             // QUIZ-776
         ]),
