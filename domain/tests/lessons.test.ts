@@ -52,6 +52,21 @@ describe('llm_fundamentals lessons', () => {
     });
 });
 
+// QUIZ-766. The first batch opens the Context & Retrieval area.
+describe('context_retrieval lessons', () => {
+    it('groups them under a bank category title', () => {
+        expect(lessonGroups['context_retrieval']!.map(group => group.title)).toEqual(['Grounding in Sources']);
+    });
+
+    it('maps the Context & Retrieval branch to the area', () => {
+        expect(areaOf('context-retrieval')).toBe('context_retrieval');
+    });
+
+    it('fills a boss fight from the area bank', () => {
+        expect(lessonBanks['context_retrieval']).toHaveLength(400);
+    });
+});
+
 describe('the tool selection lesson toggle', () => {
     it('shows 80 tools with 7 marked warn', () => {
         const items = toggleStates()[0]!.items;

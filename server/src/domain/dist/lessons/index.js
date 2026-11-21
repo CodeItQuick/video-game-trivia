@@ -5,6 +5,7 @@ const agentic_coding_js_1 = require("./agentic_coding.js");
 const prompting_js_1 = require("./prompting.js");
 const llm_evaluation_js_1 = require("./llm_evaluation.js");
 const llm_fundamentals_js_1 = require("./llm_fundamentals.js");
+const context_retrieval_js_1 = require("./context_retrieval.js");
 exports.allLessons = [
     agentic_coding_js_1.toolSelection, agentic_coding_js_1.laterTurnBreaks, agentic_coding_js_1.groupOfAgents, agentic_coding_js_1.whatDrivesAgentResult, agentic_coding_js_1.whyAgentsFail, agentic_coding_js_1.agentLoopCost,
     agentic_coding_js_1.toolReturnsAndServerClaims, agentic_coding_js_1.benchmarkScoreHides, agentic_coding_js_1.auditingAgentBenchmark, agentic_coding_js_1.gamingTheVerifier, agentic_coding_js_1.agentSaysDone,
@@ -22,4 +23,5 @@ exports.allLessons = [
     ...llm_evaluation_js_1.quiz745Lessons, ...llm_evaluation_js_1.quiz746Lessons, ...llm_evaluation_js_1.quiz747Lessons, ...llm_evaluation_js_1.quiz748Lessons,
     ...llm_evaluation_js_1.quiz749Lessons, ...llm_evaluation_js_1.quiz750Lessons, ...llm_evaluation_js_1.quiz751Lessons, ...llm_evaluation_js_1.quiz752Lessons,
     ...llm_fundamentals_js_1.quiz753Lessons, ...llm_fundamentals_js_1.quiz754Lessons, ...llm_fundamentals_js_1.quiz755Lessons, ...llm_fundamentals_js_1.quiz756Lessons, ...llm_fundamentals_js_1.quiz757Lessons, ...llm_fundamentals_js_1.quiz758Lessons, ...llm_fundamentals_js_1.quiz759Lessons, ...llm_fundamentals_js_1.quiz760Lessons, ...llm_fundamentals_js_1.quiz761Lessons, ...llm_fundamentals_js_1.quiz762Lessons,
+    ...context_retrieval_js_1.quiz766Lessons,
 ];

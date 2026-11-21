@@ -17,6 +17,10 @@ import juniorFundamentals from '../llm_fundamentals_questions/junior.js';
 import midFundamentals from '../llm_fundamentals_questions/mid.js';
 import seniorFundamentals from '../llm_fundamentals_questions/senior.js';
 import staffFundamentals from '../llm_fundamentals_questions/staff.js';
+import juniorRetrieval from '../context_retrieval_questions/junior.js';
+import midRetrieval from '../context_retrieval_questions/mid.js';
+import seniorRetrieval from '../context_retrieval_questions/senior.js';
+import staffRetrieval from '../context_retrieval_questions/staff.js';
 
 /** A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600. */
 export type BossQuestion = {
@@ -36,6 +40,7 @@ export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
     prompting: [...juniorPrompting, ...midPrompting, ...seniorPrompting, ...staffPrompting],
     llm_evaluation: [...juniorEvaluation, ...midEvaluation, ...seniorEvaluation, ...staffEvaluation],
     llm_fundamentals: [...juniorFundamentals, ...midFundamentals, ...seniorFundamentals, ...staffFundamentals],
+    context_retrieval: [...juniorRetrieval, ...midRetrieval, ...seniorRetrieval, ...staffRetrieval],
 };
 
 /**

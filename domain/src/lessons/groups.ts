@@ -1,4 +1,5 @@
 import { AGENTIC_CODING_CATEGORIES, type AgenticCodingCategory } from '../agentic_coding_questions/agentic-coding-categories.js';
+import { CONTEXT_RETRIEVAL_CATEGORIES, type ContextRetrievalCategory } from '../context_retrieval_questions/context-retrieval-categories.js';
 import { LLM_EVALUATION_CATEGORIES, type LLMEvaluationCategory } from '../llm_evaluation_questions/llm-evaluation-categories.js';
 import { LLM_FUNDAMENTALS_CATEGORIES, type LLMFundamentalsCategory } from '../llm_fundamentals_questions/llm-fundamentals-categories.js';
 import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
@@ -13,6 +14,7 @@ import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_quest
  * The Evaluating LLM Output order is in `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md` (E52).
  * The How LLMs Work order is in `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md` (E53). Each
  * batch adds its lessons to their group, because a group names only lessons that exist.
+ * The Context & Retrieval order is in `docs/notes/2026-11-21-context-retrieval-lesson-plan.md` (E54).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -29,6 +31,10 @@ const [judgeBias, judgeValidation, repeatability, contamination, benchmarkValidi
 const fundamentalsGroup = (title: LLMFundamentalsCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
 const [samplingReproducibility, tokensTraining, hallucinationFabrication, confidenceCalibration, selfCorrectionSycophancy, modelVersionsScale] = LLM_FUNDAMENTALS_CATEGORIES;
+
+const retrievalGroup = (title: ContextRetrievalCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [groundingSources] = CONTEXT_RETRIEVAL_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -164,5 +170,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'how-long-to-let-it-think',
             'where-reasoning-models-break',
         ]),
+    ],
+    context_retrieval: [
+        retrievalGroup(groundingSources, []),
     ],
 };
