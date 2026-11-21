@@ -19,14 +19,14 @@ exports.whatRetrievalBuys = {
     idea: 'Suppose that you plan to put a search step in front of a model, so that it answers from your own documents. The pitch sounds great: the model reads the right page and stops guessing, like a student who finally opened the textbook. But what does retrieval actually buy you, and when does it buy almost nothing? This lesson looks at what retrieval added to accuracy, against model size and against corpus size, in studies from 2020 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Retrieval improved factual accuracy over the same model without retrieval, from 2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral in 2024. A smaller model with retrieval matched a much larger one, in 2022 and 2024 models. A larger corpus bought as much accuracy as a larger model tier, with diminishing returns, in a 2025 study. For five open models of 7B to 72B on biomedical questions, retrieval added only 1 to 2 points, in a 2026 study.',
+        alt: 'Retrieval improved factual accuracy on knowledge-intensive tasks over the same model without retrieval, from 2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral in 2024. A smaller model with retrieval can match a much larger one, in 2022 and 2024 models. A larger corpus can buy as much accuracy as a larger model tier, with diminishing returns, and mid-sized models gain the most, in a 2025 study. For five open models of 7B to 72B on biomedical questions, retrieval added only 1 to 2 points, in a 2026 study.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
             // QUIZ-766. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Retrieval against the same model alone', 'Better factual accuracy on knowledge-intensive tasks', '2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral, 2024'],
-                ['A smaller model with retrieval', 'Matched a much larger model', '2022 and 2024 models'],
+                ['A smaller model with retrieval', 'Can match a much larger model', '2022 and 2024 models'],
                 ['A larger retrieval corpus', 'As much as a larger model tier, with diminishing returns', 'Open generators of several sizes, 2025'],
                 ['A capable open model on biomedical questions', 'Only 1 to 2 points over no retrieval', 'Five open models of 7B to 72B, 2026'],
             ],
@@ -37,7 +37,7 @@ exports.whatRetrievalBuys = {
     findings: [
         {
             heading: 'Retrieval against the same model alone',
-            text: 'Does a model with retrieval answer facts better than the same model without it? Retrieval augmentation improves factual accuracy on knowledge-intensive tasks over the same model without retrieval. This held from 2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral in 2024, on open-domain QA, knowledge-grounded dialogue, language modeling and medical QA. The gains were measured on benchmarks where the answer is in the corpus, so the result holds for questions that the corpus can answer.',
+            text: 'Does a model with retrieval answer facts better than the same model without it? Retrieval augmentation improves factual accuracy on knowledge-intensive tasks over the same model without retrieval. This held from 2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral in 2024, on open-domain QA, knowledge-grounded dialogue, language modeling and medical QA. The gains were measured on benchmarks where the answer is in the corpus.',
             claimId: 'context_retrieval-01',
             check: { statement: 'On knowledge-intensive tasks, retrieval improved factual accuracy over the same model without retrieval.', verdict: 'True' },
             badge: 'Knowledge tasks, 2020 to 2024 models',
@@ -68,7 +68,7 @@ exports.whatRetrievalBuys = {
     myth: {
         claimId: 'context_retrieval-108',
         heading: 'The myth of the sure gain',
-        text: 'The belief goes like this: adding retrieval reliably improves the answers of a capable model in a specialist domain. Plug in your documents, and the answers get better. We searched the research for this belief and found it contradicted. A 2026 study names the belief and finds 1 to 2 points over no retrieval, and two studies find retrieval failing even with perfect documents.',
+        text: 'The belief goes like this: adding retrieval reliably improves the answers of a capable model in a specialist domain. Plug in your documents, and the answers get better. We searched the research for this belief and found it contradicted. A 2026 study names the belief and finds 1 to 2 points over no retrieval, and two studies find that up to 12.6 percent of samples still failed with perfect documents.',
     },
     gapGuesser: {
         heading: 'Gap guesser',
@@ -136,7 +136,7 @@ exports.fewerMadeUpAnswersNotNone = {
     idea: 'Suppose that a vendor tells you that its retrieval tool grounds every answer in a source, so the tool never makes things up. That is a strong promise, and your legal team will want it in writing. How much does retrieval really cut made-up answers, and what changes the size of the cut? This lesson looks at hallucination with and without retrieval, in legal, healthcare and clinical studies from 2019 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Commercial legal research tools with retrieval, built on GPT-4-era models, still hallucinated on 17 to 33 percent of queries in 2024. In healthcare studies from 2019 to 2025, retrieval cut hallucinations by 30 to 50 percent, and retrieval with a verification step beat either method alone. A curated source gave fewer hallucinations than web search for GPT-4 and GPT-3.5. With a curated guideline corpus, GPT-4 with retrieval scored 96.4 percent against 86.6 percent for human clinicians in 2025.',
+        alt: 'Commercial legal research tools with retrieval, built on GPT-4-era models, still hallucinated on 17 to 33 percent of queries in 2024. In one review of healthcare studies from 2019 to 2025, mostly on GPT-3.5 and GPT-4 era models, retrieval cut hallucinations by 30 to 50 percent, and retrieval with a verification step beat either method alone. A curated source gave fewer hallucinations than web search for GPT-4 and GPT-3.5. With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent, in one 2025 study.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
@@ -145,7 +145,7 @@ exports.fewerMadeUpAnswersNotNone = {
                 ['Retrieval in legal research tools', 'Fewer made-up answers, not none: 17 to 33 percent of queries', 'GPT-4-era models, 2024'],
                 ['Retrieval in healthcare studies', '30 to 50 percent fewer, and more with a verification step', 'Mostly GPT-3.5 and GPT-4 era, 2019 to 2025'],
                 ['A curated source against web search', 'Fewer hallucinations, and it declined when the source was silent', 'GPT-4 and GPT-3.5'],
-                ['A curated guideline corpus against clinicians', '96.4 against 86.6 percent', 'GPT-4, 2025'],
+                ['A curated guideline corpus against clinicians, on pre-operative questions', '96.4 against 86.6 percent', 'GPT-4, 2025'],
             ],
             claimIds: ['context_retrieval-03', 'context_retrieval-04', 'context_retrieval-05', 'context_retrieval-71'],
         },
@@ -154,7 +154,7 @@ exports.fewerMadeUpAnswersNotNone = {
     findings: [
         {
             heading: 'Does retrieval remove made-up answers?',
-            text: 'Does retrieval stop a model from making things up? Retrieval augmentation reduces hallucination but does not remove it. In a preregistered evaluation of 2024 legal research products built on GPT-4-era models, the tools hallucinated on 17 to 33 percent of queries. Eight 2026 legal systems ranged from under 10 percent to nearly half, and a corpus of about 18,000 retrieval-augmented responses still held unsupported claims.',
+            text: 'Does retrieval stop a model from making things up? Retrieval augmentation reduces hallucination but does not remove it. In a preregistered evaluation of 2024 legal research products built on GPT-4-era models, the tools hallucinated on 17 to 33 percent of queries. Eight 2026 legal systems, which the row does not name, ranged from under 10 percent to nearly half, and a corpus of about 18,000 retrieval-augmented responses still held unsupported claims.',
             claimId: 'context_retrieval-03',
             check: { statement: 'Commercial legal research tools with retrieval still hallucinated on some queries.', verdict: 'True' },
             badge: 'Legal tools, GPT-4-era models, 2024',
@@ -162,7 +162,7 @@ exports.fewerMadeUpAnswersNotNone = {
         },
         {
             heading: 'Retrieval with a verification step against either alone',
-            text: 'So how large is the cut? In healthcare studies, retrieval augmentation cut hallucinations by 30 to 50 percent, and retrieval combined with a verification step outperformed either method alone. This comes from one systematic review of 44 studies from 2019 to 2025, mostly on GPT-3.5 and GPT-4 era models. Human review reached larger reductions, at a cost in scalability.',
+            text: 'How large is the cut in healthcare studies? In healthcare studies, retrieval augmentation cut hallucinations by 30 to 50 percent, and retrieval combined with a verification step outperformed either method alone. This comes from one systematic review of 44 studies from 2019 to 2025, mostly on GPT-3.5 and GPT-4 era models. Human review reached larger reductions, at a cost in scalability.',
             claimId: 'context_retrieval-04',
             check: { statement: 'In healthcare studies, retrieval with a verification step beat either method alone.', verdict: 'True' },
             badge: 'Healthcare review, GPT-3.5 and GPT-4 era',
@@ -258,15 +258,15 @@ exports.whenRetrievalMakesItWorse = {
     idea: 'Suppose that your retrieval step works, in the sense that it returns passages for every question. The answers still get worse on some questions, and you wonder how more information can hurt. It is like handing a colleague a stack of the wrong manuals and asking for a quick answer. This lesson looks at when retrieval lowers accuracy, what happens even with perfect documents, and how much noise a 2025 frontier model takes, in studies from 2023 to 2025.',
     show: {
         illustrative: false,
-        alt: 'With mostly irrelevant passages, accuracy fell below the no-retrieval baseline, for 2023 models, GPT-4o and Llama-3.1-8B. With perfect documents, up to 12.6 percent of samples still failed, across three LLMs and 11 LLMs of 2024 and 2025. Every model lost accuracy as the share of noisy documents rose, but 2025-era frontier models lost little, and Claude-4 Sonnet lost 4.67 points at 80 percent noise.',
+        alt: 'With mostly irrelevant passages, accuracy fell below the no-retrieval baseline for 2023 models, and factuality fell by up to 6 percent for GPT-4o and Llama-3.1-8B. With perfect documents, up to 12.6 percent of samples still failed, in two studies, one of them on 11 LLMs of 2024 and 2025. Every model tested lost accuracy as the share of noisy documents rose, but 2025-era frontier models lost little, and Claude-4 Sonnet lost 4.67 points at 80 percent noise on an Arabic benchmark.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
             // QUIZ-766. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Mostly irrelevant passages', 'Accuracy below the no-retrieval baseline', '2023 models, GPT-4o and Llama-3.1-8B'],
+                ['Mostly irrelevant passages', 'Accuracy below the no-retrieval baseline', '2023 models (below baseline), GPT-4o and Llama-3.1-8B (factuality down)'],
                 ['Perfect documents', 'Up to 12.6 percent of samples still failed', 'Three LLMs, and 11 LLMs of 2024 and 2025'],
-                ['A rising share of noisy documents', 'Every model lost accuracy, frontier models little', 'Claude-4 Sonnet and 11 LLMs, 2025 era'],
+                ['A rising share of noisy documents', 'Every model tested lost accuracy, 2025 frontier models little', 'Claude-4 Sonnet, and 11 LLMs of 2024 and 2025'],
             ],
             claimIds: ['context_retrieval-06', 'context_retrieval-07', 'context_retrieval-12'],
         },
@@ -275,10 +275,10 @@ exports.whenRetrievalMakesItWorse = {
     findings: [
         {
             heading: 'Irrelevant passages against no retrieval',
-            text: 'Can retrieval leave you worse off than no retrieval at all? Adding retrieval can lower accuracy below the no-retrieval baseline when most retrieved passages are irrelevant. This held on five open-domain QA benchmarks with 2023 models. An expert evaluation on GPT-4o and Llama-3.1-8B found only 22 percent of the top-16 passages relevant, and factuality down by up to 6 percent.',
+            text: 'Can retrieval leave you worse off than no retrieval at all? Adding retrieval can lower accuracy below the no-retrieval baseline when most retrieved passages are irrelevant. This held on five open-domain QA benchmarks with 2023 models. A 2025 expert evaluation on GPT-4o and Llama-3.1-8B found only 22 percent of the top-16 passages relevant, and factuality down by up to 6 percent.',
             claimId: 'context_retrieval-06',
             check: { statement: 'With mostly irrelevant passages, accuracy fell below the no-retrieval baseline.', verdict: 'True' },
-            badge: 'Irrelevant passages, 2023 models to GPT-4o',
+            badge: 'Irrelevant passages, 2023 models',
             aside: {
                 heading: 'A clinical preprint',
                 text: 'A clinical preprint on GPT-4o-mini found that unsupported claims rose from 5 to 43.6 percent.',
@@ -303,7 +303,7 @@ exports.whenRetrievalMakesItWorse = {
     myth: {
         claimId: 'context_retrieval-49',
         heading: 'The myth of the passage that does the work',
-        text: 'The belief goes like this: once retrieval puts the right passage in the context, the model will use it correctly. Get the search right, and the answer follows. We searched the research for this belief and found it contradicted. Performance falls with length even under perfect retrieval, and up to 12.6 percent of samples failed with perfect documents.',
+        text: 'The belief goes like this: once retrieval puts the right passage in the context, the model will use it correctly. Get the search right, and the answer follows. We searched the research for this belief and found it contradicted. Up to 12.6 percent of samples failed even when the retrieved documents were perfect.',
     },
     gapGuesser: {
         heading: 'Gap guesser',
