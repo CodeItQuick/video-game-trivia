@@ -694,12 +694,12 @@ export const longContextOrRetrieval: Lesson = {
         // QUIZ-776. The lineup is the recap: one card for each finding, in the finding order.
         graphic: {
             kind: 'lineup',
-            prompt: 'Which side did better in each comparison, in its study?',
+            prompt: 'Which side did better in its studies?',
             bins: ['The first one did better', 'The second one did better', 'Neither won in general'],
             cards: [
                 { label: 'Retrieval, against long context with enough resources, on average for question answering, Gemini-1.5 and GPT-4, 2024', bin: 1, result: 'Long context did better on average, and retrieval cost far less.' },
                 { label: 'Long context, against retrieval, across 2023 to 2025 models', bin: 2, result: 'Neither won in general: the choice depended on model size, long-context ability, context length, task type and the retrieved chunks.' },
-                { label: 'Retrieval, against no retrieval, at 4K to 128K windows, Llama2-70B and Llama3-70B-based models', bin: 0, result: 'Retrieval improved the results at each window size tested, in 2023 and 2024.' },
+                { label: 'Retrieval, against no retrieval, at 4K, 32K and 128K windows, Llama2-70B and Llama3-70B-based models', bin: 0, result: 'Retrieval improved the results at each window size tested, in 2023 and 2024.' },
                 { label: 'Extra schema, examples and hints, against the prompt without them, for text-to-SQL on Gemini 1.5 Pro, 2025', bin: 0, result: 'The added context raised accuracy, with a latency cost, in one 2025 study.' },
             ],
         },
@@ -723,7 +723,7 @@ export const longContextOrRetrieval: Lesson = {
         },
         {
             heading: 'Retrieval against no retrieval at each window size',
-            text: 'Does a bigger window make retrieval pointless? Retrieval improves a model\'s results regardless of its context window size. This held for Llama2-70B at 4K and 32K in 2023, and for Llama3-70B-based models at 32K and 128K in 2024. The windows tested ran from 4K to 128K tokens, on these 70B models.',
+            text: 'Does a bigger window make retrieval pointless? Retrieval improves a model\'s results regardless of its context window size. This held for Llama2-70B at 4K and 32K in 2023, and for Llama3-70B-based models at 32K and 128K in 2024. The windows tested were 4K, 32K and 128K tokens, on these 70B models.',
             claimId: 'context_retrieval-25',
             check: { statement: 'In 2024, at a 128K window, retrieval added nothing for the Llama3-70B-based models.', verdict: 'False' },
             badge: 'Window size, Llama2-70B and Llama3-70B-based, 2023-24',
@@ -739,7 +739,7 @@ export const longContextOrRetrieval: Lesson = {
     myth: {
         claimId: 'context_retrieval-47',
         heading: 'The myth of the window that replaces search',
-        text: 'The belief goes like this: long-context models make retrieval augmentation unnecessary. Put everything in the window, and the search step can go. We searched the research for this belief and found it contradicted. The belief is the stated motivation of several 2024 and 2025 comparisons, and none found long context winning in general.',
+        text: 'The belief goes like this: long-context models make retrieval augmentation unnecessary. We searched the research for this belief and found it contradicted. The belief is the stated motivation of several 2024 and 2025 comparisons, and none found long context winning in general.',
     },
     shipIt: {
         heading: 'Ship it',
