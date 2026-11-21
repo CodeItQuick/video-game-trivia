@@ -190,6 +190,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'keyword-search-as-the-baseline',
             'keyword-and-dense-together',
             // QUIZ-769
+            'where-retrieval-effort-pays',
+            'what-an-embedding-misses',
+            'the-limit-of-one-vector',
             // QUIZ-770
         ]),
         retrievalGroup(chunkingPreparation, [
