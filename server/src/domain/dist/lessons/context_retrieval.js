@@ -378,7 +378,7 @@ exports.whereRetrievalEffortPays = {
                 {
                     label: 'Spending on stronger retrieval, against spending on more generation effort',
                     bin: 0,
-                    result: 'Stronger retrieval generally bought more answer quality, and both showed diminishing returns, in 2026 studies across three LLM families. On a benchmark with Llama-3-8B, Mistral-7B and Gemma-2-9B, retrieval quality was the main determinant.',
+                    result: 'Stronger retrieval generally bought more answer quality, and both showed diminishing returns, in 2026 studies across three LLM families and four QA benchmarks. On a benchmark with Llama-3-8B, Mistral-7B and Gemma-2-9B, retrieval quality was the main determinant.',
                 },
                 {
                     label: 'Query rewriting by the same small model that answers, against plain retrieve-then-answer',
@@ -481,7 +481,7 @@ exports.whatAnEmbeddingMisses = {
     idea: 'Suppose that a user searches your runbooks for services that do not use the cache, and the top result is the page on services that do use it. The words match, the score is high, and the answer is the opposite of the question. How much of the meaning of a query does an embedding keep? This lesson looks at negation, and at broad topic against the relevance that a task needs, in studies of embeddings from 2019 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Text embeddings are largely blind to negation: a sentence and its negation often score as near-identical, in three studies of 2019 biomedical embeddings, 2025 universal text embeddings and 2026 dual encoders. Cosine similarity of embeddings tracks broad topic rather than the finer relevance a task needs: on scientific literature, four 2025-era models, among them Gemini and Qwen3 embeddings, put only 15 to 21 percent of top-10 neighbors in the research agenda of the query.',
+        alt: 'Text embeddings are largely blind to negation: a sentence and its negation often score as near-identical, in three studies of 2019 biomedical embeddings, 2025 universal text embeddings, including LLM-based ones, and 2026 dual encoders. Cosine similarity of embeddings tracks broad topic rather than the finer relevance a task needs: on scientific literature, four 2025-era models, among them Gemini and Qwen3 embeddings, put only 15 to 21 percent of top-10 neighbors in the research agenda of the query.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Embeddings and year'],
@@ -613,17 +613,17 @@ exports.theLimitOfOneVector = {
             {
                 label: 'The limit study',
                 claimId: 'context_retrieval-32',
-                text: 'Single-vector embeddings have a hard limit on which sets of documents a query can return.',
+                text: 'A 2025 result: single-vector embeddings have a hard limit on which sets of documents a query can return, and 2025 state-of-the-art models failed a simple dataset built to reach it.',
             },
             {
                 label: 'The multi-vector studies',
                 claimId: 'context_retrieval-96',
-                text: 'On retrieval tasks built to need them, multi-vector embeddings outperformed single-vector embeddings, and fine-tuning closed little of the gap.',
+                text: 'In three 2025 and 2026 studies on state-of-the-art models, multi-vector embeddings outperformed single-vector embeddings on retrieval tasks built to need them, and fine-tuning closed little of the gap.',
             },
         ],
-        suspects: ['Odd queries that users do not really send', 'An approximate index', 'A model that is too small or badly trained', 'The limit of one vector for each document'],
+        suspects: ['Odd queries that users do not really send', 'An approximate index', 'A model that is badly trained', 'The limit of one vector for each document'],
         culprit: 3,
-        solution: 'The clues point to the limit of one vector. The queries are plain and the index is exact, and a fine-tuned model missed the same queries. One vector for each document has a hard limit on which sets of documents a query can return. A 2026 follow-up found that domain shift and relevance misalignment contribute too.',
+        solution: 'The clues point to the limit of one vector. The queries are plain and the index is exact, and a fine-tuned model missed the same queries. A 2025 result shows that one vector for each document has a hard limit on which sets of documents a query can return. A 2026 follow-up found that domain shift and relevance misalignment contribute too.',
     },
     shipIt: {
         heading: 'Ship it',
