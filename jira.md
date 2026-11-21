@@ -30025,6 +30025,35 @@ batch in its own worktree on `quiz-778-context-retrieval`, and merge it into
 
 ---
 
+### QUIZ-779 · Three Context & Retrieval ledger rows hide a year or a model
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the fresh agent read of QUIZ-766 on 2026-11-21. Three rows of
+`docs/research/practice/context_retrieval.md` leave out a fact that a lesson
+must give, so the lessons on them stay vague.
+- `-02` gives two results, one from 2022 and one from 2024, and does not say
+  which is which. Source [5] (Izacard et al., 2022) suggests that the 540B
+  result is the 2022 one. The row also does not name the 540B model.
+- `-71` names GPT-4 in its claim, but its boundary lists GPT-4o among the ten
+  models. A reader cannot tell which model scored 96.4 percent. Source [96] is
+  Ke et al., 2025.
+- `-05` names GPT-4 and GPT-3.5 but gives no year, and the skill asks for the
+  year that the source was published.
+
+The cost: `what-retrieval-buys` and `fewer-made-up-answers-not-none` cannot give
+the year or the model of these results, so a reader cannot place them.
+
+**Value alone:** each of the three rows gives its year and its model, and the
+two lessons can say them.
+
+**Acceptance Criteria:**
+- Read sources [5], [96] and the source of `-05`, and correct the three rows
+- No row changes its grade or its claim unless the source requires it
+- The two lessons are updated to match, and the domain build exits 0
+
+**Commit:** `. d Give three Context & Retrieval rows their year and model`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -30790,3 +30819,4 @@ batch in its own worktree on `quiz-778-context-retrieval`, and merge it into
 | QUIZ-776 | Write the long context choice and repository context lessons                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-777 | Write the whole repository and code structure lessons                                                                         | E54 Context & Retrieval Lessons              | P3 | No        |
 | QUIZ-778 | Write the code chunking and library documentation lessons                                                                     | E54 Context & Retrieval Lessons              | P3 | No        |
+| QUIZ-779 | Three Context & Retrieval ledger rows hide a year or a model                                                                  | E54 Context & Retrieval Lessons              | P3 | No        |
