@@ -19,14 +19,14 @@ exports.whatRetrievalBuys = {
     idea: 'Suppose that you plan to put a search step in front of a model, so that it answers from your own documents. The pitch sounds great: the model reads the right page and stops guessing, like a student who finally opened the textbook. But what does retrieval actually buy you, and when does it buy almost nothing? This lesson looks at what retrieval added to accuracy, against model size and against corpus size, in studies from 2020 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Retrieval improved factual accuracy on knowledge-intensive tasks over the same model without retrieval, from 2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral in 2024, on benchmarks where the answer is in the corpus. A smaller model with retrieval can match a much larger one, in 2022 and 2024 models. A larger corpus can buy as much accuracy as a larger model tier, with diminishing returns, and mid-sized models gain the most, in a 2025 study on open-domain QA. For five open models of 7B to 72B on biomedical questions, retrieval added only 1 to 2 points, in a 2026 study.',
+        alt: 'Retrieval improved factual accuracy on knowledge-intensive tasks over the same model without retrieval, from 2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral in 2024, on benchmarks where the answer is in the corpus. A smaller model with retrieval can match a much larger one: the 11B Atlas beat the 540B PaLM in 2022, and medical retrieval lifted GPT-3.5 and Mixtral to GPT-4 level in 2024. A larger corpus can buy as much accuracy as a larger model tier, with diminishing returns, and mid-sized models gain the most, in a 2025 study on open-domain QA. For five open models of 7B to 72B on biomedical questions, retrieval added only 1 to 2 points, in a 2026 study.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
             // QUIZ-766. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Retrieval against the same model alone', 'Better factual accuracy on knowledge-intensive tasks, on benchmarks where the answer is in the corpus', '2020 seq2seq models to GPT-3.5, GPT-4 and Mixtral, 2024'],
-                ['A smaller model with retrieval', 'Can match a much larger model', '2022 and 2024 models'],
+                ['A smaller model with retrieval', 'Can match a much larger model', 'Atlas and PaLM, 2022, and GPT-3.5 and Mixtral, 2024'],
                 ['A larger retrieval corpus', 'Can buy as much as a larger model tier, with diminishing returns', 'Open generators of several sizes, 2025'],
                 ['A capable open model on biomedical questions', 'Only 1 to 2 points over no retrieval', 'Five open models of 7B to 72B, 2026'],
             ],
@@ -44,7 +44,7 @@ exports.whatRetrievalBuys = {
         },
         {
             heading: 'A smaller model with retrieval against a larger one',
-            text: 'Can retrieval stand in for a bigger model? With retrieval, a smaller model can match a much larger one. A retrieval-augmented model beat a 540B model by 3 points with 50 times fewer parameters, and medical retrieval lifted GPT-3.5 and Mixtral to GPT-4 level. The studies used 2022 and 2024 models on question answering, and the row does not name the 540B model. A third benchmark found that smaller models gain more from retrieval than larger ones.',
+            text: 'Can retrieval stand in for a bigger model? With retrieval, a smaller model can match a much larger one. In 2022, the 11B Atlas beat the 540B PaLM by 3 points on Natural Questions with 64 examples, with 50 times fewer parameters. In 2024, medical retrieval lifted GPT-3.5 and Mixtral to GPT-4 level. A third benchmark found that smaller models gain more from retrieval than larger ones.',
             claimId: 'context_retrieval-02',
             check: { statement: 'A retrieval-augmented model beat a 540B model with 50 times fewer parameters.', verdict: 'True' },
             badge: 'Model size, 2022 and 2024 models',
@@ -76,7 +76,7 @@ exports.whatRetrievalBuys = {
             {
                 question: 'A retrieval-augmented model beat a 540B model. How many times fewer parameters did it have?',
                 min: 1, max: 100, low: 50, high: 50, unit: 'times', claimId: 'context_retrieval-02',
-                reveal: '50 times fewer parameters, and it won by 3 points, in studies of 2022 and 2024 models.',
+                reveal: '50 times fewer parameters, and it won by 3 points: the 11B Atlas against the 540B PaLM, in 2022.',
             },
             {
                 question: 'For open models of 7B to 72B on biomedical questions, how many points did retrieval add over no retrieval?',
@@ -136,7 +136,7 @@ exports.fewerMadeUpAnswersNotNone = {
     idea: 'Suppose that a vendor tells you that its retrieval tool grounds every answer in a source, so the tool never makes things up. That is a strong promise, and your legal team will want it in writing. How much does retrieval really cut made-up answers, and what changes the size of the cut? This lesson looks at hallucination with and without retrieval, in legal, healthcare and clinical studies from 2019 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Commercial legal research tools with retrieval, built on GPT-4-era models, still hallucinated on 17 to 33 percent of queries in 2024. In one review of healthcare studies from 2019 to 2025, mostly on GPT-3.5 and GPT-4 era models, retrieval cut hallucinations by 30 to 50 percent, and retrieval with a verification step beat either method alone. A curated source gave fewer hallucinations than web search for GPT-4 and GPT-3.5, in one study of 62 cancer questions. With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent, in one 2025 study.',
+        alt: 'Commercial legal research tools with retrieval, built on GPT-4-era models, still hallucinated on 17 to 33 percent of queries in 2024. In one review of healthcare studies from 2019 to 2025, mostly on GPT-3.5 and GPT-4 era models, retrieval cut hallucinations by 30 to 50 percent, and retrieval with a verification step beat either method alone. A curated source gave fewer hallucinations than web search for GPT-4 and GPT-3.5, in one 2025 study of 62 cancer questions. With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent, in one 2025 study.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
@@ -144,7 +144,7 @@ exports.fewerMadeUpAnswersNotNone = {
             rows: [
                 ['Retrieval in legal research tools', 'Fewer made-up answers, not none: 17 to 33 percent of queries', 'GPT-4-era models, 2024'],
                 ['Retrieval in healthcare studies', '30 to 50 percent fewer, and more with a verification step', 'Mostly GPT-3.5 and GPT-4 era, 2019 to 2025'],
-                ['A curated source against web search', 'Fewer hallucinations, and it declined when the source was silent', 'GPT-4 and GPT-3.5, one study, 62 cancer questions'],
+                ['A curated source against web search', 'Fewer hallucinations, and it declined when the source was silent', 'GPT-4 and GPT-3.5, one 2025 study, 62 cancer questions'],
                 ['A curated guideline corpus against clinicians, on pre-operative questions', '96.4 against 86.6 percent', 'GPT-4, 2025'],
             ],
             claimIds: ['context_retrieval-03', 'context_retrieval-04', 'context_retrieval-05', 'context_retrieval-71'],
@@ -169,14 +169,14 @@ exports.fewerMadeUpAnswersNotNone = {
         },
         {
             heading: 'A curated source against general web search',
-            text: 'Does it matter where the passages come from? Retrieving from a curated source produced fewer hallucinations than retrieving from general web search, and the curated system declined to answer when its source was silent. One study tested GPT-4 and GPT-3.5 on 62 cancer questions, with two clinician reviewers. GPT-4 hallucinated on 0 percent with the curated source, 6 percent with web search, and about 40 percent with no retrieval.',
+            text: 'Does it matter where the passages come from? Retrieving from a curated source produced fewer hallucinations than retrieving from general web search, and the curated system declined to answer when its source was silent. One 2025 study tested GPT-4 and GPT-3.5 on 62 cancer questions, with two clinician reviewers. On the questions that the curated source covers, GPT-4 hallucinated on 0 percent with it and 6 percent with web search, and the chatbots with no retrieval on about 40 percent.',
             claimId: 'context_retrieval-05',
             check: { statement: 'General web search gave fewer hallucinations than a curated source.', verdict: 'False' },
-            badge: 'Cancer questions, GPT-4 and GPT-3.5',
+            badge: 'Cancer questions, GPT-4 and GPT-3.5, 2025',
         },
         {
             heading: 'A curated guideline corpus against human clinicians',
-            text: 'How far can a curated source take a model on a narrow task? With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent. One 2025 study tested ten LLMs, including GPT-4o, Gemini, Llama 3 and Claude, on 14 scenarios and 3,234 responses. It is a narrow task with a curated source, so it does not show that retrieval beats experts in general.',
+            text: 'How far can a curated source take a model on a narrow task? With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent. One 2025 study tested ten LLMs, including GPT-4o, Gemini, Llama 3 and Claude, on 14 scenarios and 3,234 responses. The 96.4 percent is GPT-4 with retrieval over international guidelines, not GPT-4o. It is a narrow task with a curated source, so it does not show that retrieval beats experts in general.',
             claimId: 'context_retrieval-71',
             check: { statement: 'GPT-4 with retrieval beat human clinicians on pre-operative assessment questions.', verdict: 'True' },
             badge: 'Pre-operative questions, GPT-4, 2025',
