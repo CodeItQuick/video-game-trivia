@@ -643,9 +643,9 @@ export const checkingTheCitations: Lesson = {
             },
         ],
     },
-    // QUIZ-767. The next lesson, how-to-judge-a-retrieval-system, is in QUIZ-768, so the conductor adds the seeLessonId.
     bossFight: {
         notCovered: 'This lesson does not cover how teams judge a whole retrieval system.',
+        seeLessonId: 'how-to-judge-a-retrieval-system',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -934,9 +934,9 @@ export const keywordAndDenseTogether: Lesson = {
             },
         ],
     },
-    // QUIZ-768. The next lesson, where-retrieval-effort-pays, is in QUIZ-769, so its batch adds the seeLessonId.
     bossFight: {
         notCovered: 'This lesson does not cover where extra retrieval effort pays.',
+        seeLessonId: 'where-retrieval-effort-pays',
     },
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -1244,9 +1244,9 @@ export const theLimitOfOneVector: Lesson = {
             },
         ],
     },
-    // QUIZ-769. The next lesson, the-index-sets-speed-not-quality, is in QUIZ-770, so its batch adds the seeLessonId.
     bossFight: {
         notCovered: 'This lesson does not cover how the vector index trades speed against quality.',
+        seeLessonId: 'the-index-sets-speed-not-quality',
     },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -1561,9 +1561,9 @@ export const preparationBeforeTheChunker: Lesson = {
             },
         ],
     },
-    // QUIZ-770. The next lesson, no-best-chunk-size, is in QUIZ-771, so its batch adds the seeLessonId.
     bossFight: {
         notCovered: 'This lesson does not cover how to choose a chunk size.',
+        seeLessonId: 'no-best-chunk-size',
     },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -1862,9 +1862,9 @@ export const splitsThatFollowStructure: Lesson = {
             },
         ],
     },
-    // QUIZ-771. The next lesson, is-semantic-chunking-worth-it, is in QUIZ-772, so the conductor adds the seeLessonId.
     bossFight: {
         notCovered: 'This lesson does not cover whether semantic chunking is worth its extra cost.',
+        seeLessonId: 'is-semantic-chunking-worth-it',
     },
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -2153,9 +2153,9 @@ export const morePassagesThenWorseAnswers: Lesson = {
             },
         ],
     },
-    // QUIZ-772. The next lesson, near-misses-hurt-most, is in QUIZ-773, so its batch adds the seeLessonId.
     bossFight: {
-        notCovered: 'This lesson does not cover why passages that look relevant and are not hurt the most.',
+        notCovered: 'This lesson does not cover why passages that look relevant and are not hurt more than unrelated ones.',
+        seeLessonId: 'near-misses-hurt-most',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -2448,9 +2448,9 @@ export const compressingWhatYouRetrieved: Lesson = {
             },
         ],
     },
-    // QUIZ-773. The next lesson, duplicates-and-diversity, is in QUIZ-774, so the conductor adds the seeLessonId.
     bossFight: {
         notCovered: 'This lesson does not cover duplicate passages in the retrieved context.',
+        seeLessonId: 'duplicates-and-diversity',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -2755,9 +2755,9 @@ export const lostInTheMiddle: Lesson = {
             },
         ],
     },
-    // QUIZ-774. The next lesson, the-advertised-window-and-the-real-one, is in QUIZ-775, so the conductor adds the seeLessonId.
     bossFight: {
         notCovered: 'This lesson does not cover how much of an advertised context window a model really uses.',
+        seeLessonId: 'the-advertised-window-and-the-real-one',
     },
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -3398,9 +3398,9 @@ export const contextFromTheRestOfTheRepository: Lesson = {
             },
         ],
     },
-    // QUIZ-776. The next lesson, the-whole-repository-is-too-much, is in QUIZ-777, so the conductor adds the seeLessonId.
     bossFight: {
         notCovered: 'This lesson does not cover what happens when the whole repository goes into the context.',
+        seeLessonId: 'the-whole-repository-is-too-much',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
