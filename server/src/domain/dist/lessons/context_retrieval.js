@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz778Lessons = exports.quiz777Lessons = exports.quiz776Lessons = exports.quiz775Lessons = exports.quiz774Lessons = exports.quiz773Lessons = exports.quiz772Lessons = exports.quiz771Lessons = exports.splitsThatFollowStructure = exports.chunkingMovesTheScore = exports.noBestChunkSize = exports.quiz770Lessons = exports.quiz769Lessons = exports.quiz768Lessons = exports.quiz767Lessons = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
+exports.quiz778Lessons = exports.quiz777Lessons = exports.quiz776Lessons = exports.quiz775Lessons = exports.quiz774Lessons = exports.lostInTheMiddle = exports.retrieveLessAttachLess = exports.duplicatesAndDiversity = exports.quiz773Lessons = exports.quiz772Lessons = exports.quiz771Lessons = exports.splitsThatFollowStructure = exports.chunkingMovesTheScore = exports.noBestChunkSize = exports.quiz770Lessons = exports.quiz769Lessons = exports.quiz768Lessons = exports.quiz767Lessons = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
 // The lessons of Context & Retrieval, in thirteen batches (E54). The plan is
 // docs/notes/2026-11-21-context-retrieval-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -652,8 +652,308 @@ exports.quiz771Lessons = [exports.noBestChunkSize, exports.chunkingMovesTheScore
 exports.quiz772Lessons = [];
 // ---- QUIZ-773: lessons 22 to 24. Its batch replaces the empty array below. ----
 exports.quiz773Lessons = [];
-// ---- QUIZ-774: lessons 25 to 27. Its batch replaces the empty array below. ----
-exports.quiz774Lessons = [];
+// ---- QUIZ-774: lessons 25 and 26, Context Selection, and lesson 27, Long Context & Placement. ----
+exports.duplicatesAndDiversity = {
+    id: 'duplicates-and-diversity',
+    area: 'context_retrieval',
+    title: 'Duplicates and diversity',
+    claimIds: ['context_retrieval-125', 'context_retrieval-127', 'context_retrieval-126'],
+    headings: {
+        idea: 'Three Copies of the Same Page',
+        show: 'What the Duplicates Did',
+        apply: 'Handling Duplicates',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your retriever returns the top passages for a question, and three of them are the same help page, copied across three wikis. It feels like the model gets the point three times, the way a teacher repeats the key fact before a test. Do duplicates help an answer, and when does a more varied set help instead? This lesson looks at duplicate, paraphrased and diverse retrieved documents, and at removing duplicates, in studies from 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Duplicate or paraphrased retrieved documents did not improve answers, while documents of diverse genres improved correctness by 17 to 47 percent, in one 2026 controlled study on a fictional QA set that the generator cannot answer from memory. Removing exact duplicate chunks cut a quarter of enterprise-style context with no measurable quality loss, but almost nothing on clean academic corpora, in one 2026 study across Gemini 2.5 Flash, Claude Sonnet 4.6, Llama 3.3 70B and GPT-5.1. Diversifying the retrieved set helped only when the candidate pool was redundant and the question needed several pieces of evidence, and it harmed answers on clean pools, in two 2026 studies, and the row does not name the models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-774. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Duplicate or paraphrased documents, against documents of diverse genres', 'Duplicates did not improve answers, and diverse genres improved correctness by 17 to 47 percent', 'One 2026 study on a fictional QA set, generator not named'],
+                ['Exact duplicate chunks removed', 'A quarter of enterprise-style context cut with no measurable quality loss, almost nothing on clean academic corpora', 'Gemini 2.5 Flash, Claude Sonnet 4.6, Llama 3.3 70B and GPT-5.1, 2026'],
+                ['A diversified retrieved set', 'Helped only on a redundant pool with a question that needs several pieces of evidence, and harmed answers on clean pools', 'Two 2026 studies, models not named'],
+            ],
+            claimIds: ['context_retrieval-125', 'context_retrieval-127', 'context_retrieval-126'],
+        },
+    },
+    // QUIZ-774. From the reader's own case (the copies), to the smallest fix (remove exact copies), to the limit of a varied set.
+    findings: [
+        {
+            heading: 'Duplicate documents against documents of diverse genres',
+            text: 'Does it help when the retriever returns the same document more than once? Duplicate or paraphrased retrieved documents do not improve answers, while documents of diverse genres improved correctness by 17 to 47 percent. One 2026 controlled study found this on a fictional QA set that the generator cannot answer from memory. The row does not name the generator.',
+            claimId: 'context_retrieval-125',
+            check: { statement: 'Paraphrased copies of a retrieved document improved the answers.', verdict: 'False' },
+            badge: 'Fictional QA set, one 2026 study',
+        },
+        {
+            heading: 'Exact duplicates removed from enterprise and academic corpora',
+            text: 'What does it cost to remove the exact copies? Removing exact duplicate chunks cut a quarter of enterprise-style context with no measurable quality loss, but almost nothing on clean academic corpora. One 2026 study found this across Gemini 2.5 Flash, Claude Sonnet 4.6, Llama 3.3 70B and GPT-5.1. The cut was 24.03 percent on enterprise patterns against 0.16 percent on BEIR.',
+            claimId: 'context_retrieval-127',
+            check: { statement: 'Removing exact duplicate chunks cut a quarter of the context on clean academic corpora.', verdict: 'False' },
+            badge: 'Exact duplicates, four models, 2026',
+        },
+        {
+            heading: 'A diversified retrieved set on redundant and clean pools',
+            text: 'So should you always ask the retriever for a more varied set? Diversifying the retrieved set helps only when the candidate pool is redundant and the question needs several pieces of evidence, and it harms answers on clean pools. Two 2026 studies found this, one with controlled near-duplicate injection across datasets and encoders, and one with 4 to 10 percent F1 gains on reasoning-heavy QA. The row names neither the encoders nor the generators.',
+            claimId: 'context_retrieval-126',
+            check: { statement: 'Diversifying the retrieved set harmed answers on clean pools.', verdict: 'True' },
+            badge: 'Redundant and clean pools, two 2026 studies',
+            aside: {
+                heading: 'Genres or near duplicates?',
+                text: 'The first finding varies the genre of the documents, and this one varies how alike the retrieved passages are. The two rows measure different setups, so read each result with its own study.',
+            },
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Against duplicate or paraphrased documents, by how much did documents of diverse genres improve correctness?',
+                min: 0, max: 100, low: 17, high: 47, unit: 'percent', claimId: 'context_retrieval-125',
+                reveal: '17 to 47 percent, in one 2026 controlled study on a fictional QA set.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your assistant searches three internal wikis that copy many of the same pages, and its questions often need facts from several pages. The top passages often hold the same page two or three times. One teammate says that the copies reinforce the answer, and another wants to force a varied set on every corpus, the clean product manual included. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the copies, because a duplicate or paraphrased document makes the answer better.',
+                claimId: 'context_retrieval-125',
+                feedback: 'The finding "Duplicate documents against documents of diverse genres" rules this out.',
+            },
+            {
+                text: 'Leave the exact duplicates in, because removing them costs answer quality.',
+                claimId: 'context_retrieval-127',
+                feedback: 'The finding "Exact duplicates removed from enterprise and academic corpora" rules this out.',
+            },
+            {
+                text: 'Force a varied retrieved set on every corpus, the clean product manual included.',
+                claimId: 'context_retrieval-126',
+                feedback: 'The finding "A diversified retrieved set on redundant and clean pools" rules this out.',
+            },
+            {
+                text: 'Remove the exact duplicates, diversify the set only on the redundant wikis, and measure the answers on your own questions.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover when to skip retrieval or leave knowledge out of the corpus.',
+        seeLessonId: 'retrieve-less-attach-less',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.retrieveLessAttachLess = {
+    id: 'retrieve-less-attach-less',
+    area: 'context_retrieval',
+    title: 'Retrieve less, attach less',
+    claimIds: ['context_retrieval-68', 'context_retrieval-128', 'context_retrieval-135'],
+    headings: {
+        idea: 'More Context for Every Question',
+        show: 'What Leaving Things Out Did',
+        apply: 'Retrieving Less',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your assistant retrieves passages for every question, from a full copy of a public wiki, and pins a quality score to each passage for good measure. More context and more labels feel like a free upgrade, the way a bigger toolbox feels like a better one. Does it pay to retrieve for every question, keep every document and attach every label? This lesson looks at selective retrieval, a pruned corpus and metadata on each passage, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Retrieving only for questions predicted to benefit gave better answers than retrieving for every question, in 2026 studies on open-domain QA and a 2024 study on code completion with 2024 code models, where it also cut inference time by up to 70 percent. Knowledge the model already holds can be pruned from the corpus with little loss, in one 2025 study that pruned 30 percent of Wikipedia with under 2 points of loss. Enriching retrieved passages with quality metadata and structured records mostly reduced accuracy, and models told to use confidence scores complied yet answered worse, in one 2026 study of four models from three families. None of these rows names the models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-774. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Selective retrieval, against retrieval for every question', 'Better answers, and up to 70 percent less inference time in the 2024 code completion study', 'Models not named, 2024 to 2026'],
+                ['Pruning knowledge the model already holds', 'Little loss: under 2 points, with retrieval 27 percent faster', 'One 2025 study, model not named'],
+                ['Quality metadata and structured records on each passage', 'Mostly reduced accuracy, and models told to use confidence scores complied yet answered worse', 'Four models from three families, not named, 2026'],
+            ],
+            claimIds: ['context_retrieval-68', 'context_retrieval-128', 'context_retrieval-135'],
+        },
+    },
+    // QUIZ-774. From the reader's own case (retrieve every time), to the corpus behind it, to what goes on each passage.
+    findings: [
+        {
+            heading: 'Selective retrieval against retrieval for every question',
+            text: 'Do you need to retrieve for every question? Retrieving only for questions predicted to benefit gives better answers than retrieving for every question. Studies from 2026 found this on open-domain QA, and a 2024 study found it on code completion with 2024 code models. The row does not name the models. In the code completion study, selective retrieval also cut inference time by up to 70 percent.',
+            claimId: 'context_retrieval-68',
+            check: { statement: 'Retrieving for every question beat retrieving only for questions predicted to benefit.', verdict: 'False' },
+            badge: 'Open-domain QA and code completion, 2024 to 2026',
+        },
+        {
+            heading: 'A pruned corpus against the full corpus',
+            text: 'What about the documents that the model already knows? Knowledge the model already holds can be pruned from the corpus with little loss, and that redundant knowledge hurt questions the model could answer alone. One 2025 study pruned 30 percent of Wikipedia, sped retrieval by 27 percent and lost under 2 points. The row does not name the model.',
+            claimId: 'context_retrieval-128',
+            check: { statement: 'Redundant knowledge in the corpus hurt questions that the model could answer alone.', verdict: 'True' },
+            badge: 'Pruned Wikipedia, one 2025 study',
+        },
+        {
+            heading: 'Passages with quality metadata against plain passages',
+            text: 'Does a label on each passage help the model weigh it? Enriching retrieved passages with quality metadata and structured records mostly reduced accuracy, and models told to use confidence scores complied yet answered worse. One 2026 study found this on six benchmarks with four models from three families and over 24,000 responses, and the row does not name the models. Metadata that the model could act on helped a smaller model beat a frontier one by 19 F1 points.',
+            claimId: 'context_retrieval-135',
+            check: { statement: 'Models told to use confidence scores ignored them.', verdict: 'False' },
+            badge: 'Six benchmarks, four models, 2026',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'Over the last month your team made three changes to its assistant. It retrieves only for questions predicted to benefit, it pruned facts that the model already holds from the corpus, and it pins quality metadata and a confidence score to each passage, with an instruction to use the scores. Answer accuracy fell, and the generator settings did not change. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The config history', text: 'The generator has the same settings as before the drop.' },
+            { label: 'The answer logs', text: 'The model followed the instruction and cited the confidence scores in its answers.' },
+            {
+                label: 'The selective retrieval studies', claimId: 'context_retrieval-68',
+                text: 'Retrieving only for questions predicted to benefit gave better answers than retrieving for every question.',
+            },
+            {
+                label: 'The pruning study', claimId: 'context_retrieval-128',
+                text: 'Knowledge the model already holds can be pruned from the corpus with little loss.',
+            },
+            {
+                label: 'The metadata study', claimId: 'context_retrieval-135',
+                text: 'Enriching retrieved passages with quality metadata and structured records mostly reduced accuracy, and models told to use confidence scores complied yet answered worse.',
+            },
+        ],
+        suspects: ['The generator', 'The retrieval gate', 'The pruned corpus', 'The metadata on each passage'],
+        culprit: 3,
+        solution: 'The metadata on each passage. The config history rules out the generator. The selective retrieval studies and the pruning study rule out the gate and the pruned corpus, and the answer logs match the metadata study: the model used the scores and answered worse.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team builds an assistant over a full copy of a public wiki, with a model that already answers many of the questions alone. The plan is to retrieve for every question, keep every page, and pin a quality score to each passage with an instruction to use it. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Retrieve for every question, because selective retrieval gives worse answers.',
+                claimId: 'context_retrieval-68',
+                feedback: 'The finding "Selective retrieval against retrieval for every question" rules this out.',
+            },
+            {
+                text: 'Keep every page, because pruning what the model already knows costs a lot of accuracy.',
+                claimId: 'context_retrieval-128',
+                feedback: 'The finding "A pruned corpus against the full corpus" rules this out.',
+            },
+            {
+                text: 'Pin the quality scores and tell the model to use them, because the labels raise accuracy.',
+                claimId: 'context_retrieval-135',
+                feedback: 'The finding "Passages with quality metadata against plain passages" rules this out.',
+            },
+            {
+                text: 'Retrieve only for questions predicted to benefit, prune the pages that the model already knows, attach no metadata that you have not tested, and measure the answers on your own questions.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover where in a long input the model uses information best.',
+        seeLessonId: 'lost-in-the-middle',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.lostInTheMiddle = {
+    id: 'lost-in-the-middle',
+    area: 'context_retrieval',
+    title: 'Lost in the middle',
+    claimIds: ['context_retrieval-15', 'context_retrieval-16', 'context_retrieval-86', 'context_retrieval-119'],
+    headings: {
+        idea: 'The Passage in the Middle',
+        show: 'Where the Middle Lost Out',
+        apply: 'Placing Passages',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you paste twenty retrieved passages into one long prompt, and the passage with the answer lands somewhere in the middle. You would expect a model to read every line with the same care, like a proofreader who never gets tired. Does the place of a fact in a long input change whether the model uses it, and what can you do about it? This lesson looks at lost in the middle, where it stops holding, how a test can hide it, and one fix, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Sort four cases by what happened to lost in the middle. Models used information at the start or end of a long input better than in the middle, first on 2023 models including GPT-3.5-Turbo, and again on GPT-4 and Claude 3 Opus in 2024. The effect was strongest when the input filled up to half the window, and past that only a bias toward the end remained, in studies of 2024 and 2025 models that the row does not name. Small topic sets can mask or exaggerate the effect, in one 2026 reproducibility study. Splitting a long retrieved context into parts, answering over each and combining the answers reduced lost-in-the-middle errors, in one 2025 study on medical question answering.',
+        // QUIZ-774. The lineup is the recap: one card for each finding, in the finding order.
+        graphic: {
+            kind: 'lineup',
+            prompt: 'What happened to lost in the middle in each case, in its study?',
+            bins: ['The middle lost out', 'Less of the effect remained', 'The effect can be masked or exaggerated'],
+            cards: [
+                { label: 'A fact in the middle of a long input, 2023 and 2024 models', bin: 0, result: 'Models used the start or end better than the middle, on 2023 models including GPT-3.5-Turbo, and on GPT-4 and Claude 3 Opus in 2024.' },
+                { label: 'An input past half the window, 2024 and 2025 models', bin: 1, result: 'The effect was strongest up to half the window, and past that only a bias toward the end remained.' },
+                { label: 'A test with a small topic set, 2026', bin: 2, result: 'Small topic sets can mask or exaggerate lost in the middle, in one 2026 reproducibility study.' },
+                { label: 'Answering over parts and combining, medical QA, 2025', bin: 1, result: 'It reduced lost-in-the-middle errors, with several LLM backbones and no weight changes.' },
+            ],
+        },
+    },
+    // QUIZ-774. From the reader's own case (a fact in the middle), to where the effect stops, to how a test can hide it, to a fix.
+    findings: [
+        {
+            heading: 'Information in the middle against the start or end',
+            text: 'Does it matter where in a long input the key fact sits? Models use information at the start or end of a long input better than information in the middle. This was first measured on 2023 models including GPT-3.5-Turbo. It was replicated on GPT-4 and Claude 3 Opus in 2024, and in medical retrieval.',
+            claimId: 'context_retrieval-15',
+            check: { statement: 'Models used information in the middle of a long input better than at the start or end.', verdict: 'False' },
+            badge: 'Start or end, 2023 and 2024 models',
+        },
+        {
+            heading: 'Inputs up to half the window against longer inputs',
+            text: 'Does the effect hold at every input length? The lost-in-the-middle effect is strongest when the input fills up to half the window, and past that only a bias toward the end remains. Most 2024 models handle a single middle fact well but are biased by the spacing between several facts. Studies of 2024 and 2025 models found this, one of them with five commercial and six open models, and the row does not name them.',
+            claimId: 'context_retrieval-16',
+            check: { statement: 'Past half the window, only a bias toward the end remained.', verdict: 'True' },
+            badge: 'Input length, 2024 and 2025 models',
+        },
+        {
+            heading: 'Tests with few topics against tests with many',
+            text: 'Can your own test tell you whether the effect is there? The number of topics a test samples decides whether an ordering effect shows: small topic sets can mask or exaggerate lost in the middle. One 2026 reproducibility study found this on contemporary LLMs, and the row does not name them. So a test on a small topic set can hide the effect or make it look larger than it is.',
+            claimId: 'context_retrieval-86',
+            check: { statement: 'The number of topics in a test did not change whether an ordering effect showed.', verdict: 'False' },
+            badge: 'Topic count, one 2026 study',
+        },
+        {
+            heading: 'Answering over parts against one long context',
+            text: 'So what can you do about it without retraining the model? Splitting a long retrieved context into parts, answering over each and then combining the answers reduced lost-in-the-middle errors. One 2025 study found this on medical question answering with several LLM backbones and no weight changes. The row does not name the backbones.',
+            claimId: 'context_retrieval-119',
+            check: { statement: 'Splitting the context and combining the answers needed changes to the model weights.', verdict: 'False' },
+            badge: 'Medical QA, one 2025 study',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your assistant pastes about forty retrieved passages into one long prompt, and the passage with the answer often lands in the middle. A teammate says that position does not matter for a modern model, and checked it with a test on three topics. Retraining the model is off the table. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Leave the order as it is, because a model uses every position of a long input equally well.',
+                claimId: 'context_retrieval-15',
+                feedback: 'The finding "Information in the middle against the start or end" rules this out.',
+            },
+            {
+                text: 'Expect the same middle loss at every input length, whatever share of the window the prompt fills.',
+                claimId: 'context_retrieval-16',
+                feedback: 'The finding "Inputs up to half the window against longer inputs" rules this out.',
+            },
+            {
+                text: 'Trust the test on three topics, because the number of topics does not change whether an ordering effect shows.',
+                claimId: 'context_retrieval-86',
+                feedback: 'The finding "Tests with few topics against tests with many" rules this out.',
+            },
+            {
+                text: 'Accept the middle errors, because nothing short of retraining reduces them.',
+                claimId: 'context_retrieval-119',
+                feedback: 'The finding "Answering over parts against one long context" rules this out.',
+            },
+            {
+                text: 'Test the placement on many topics at your own input lengths, move the key passages away from the middle, and try answering over parts and combining the answers.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-774. The next lesson, the-advertised-window-and-the-real-one, is in QUIZ-775, so the conductor adds the seeLessonId.
+    bossFight: {
+        notCovered: 'This lesson does not cover how much of an advertised context window a model really uses.',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz774Lessons = [exports.duplicatesAndDiversity, exports.retrieveLessAttachLess, exports.lostInTheMiddle];
 // ---- QUIZ-775: lessons 28 to 30. Its batch replaces the empty array below. ----
 exports.quiz775Lessons = [];
 // ---- QUIZ-776: lessons 31 to 33. Its batch replaces the empty array below. ----
