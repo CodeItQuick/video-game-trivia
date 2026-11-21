@@ -380,7 +380,7 @@ exports.howToJudgeARetrievalSystem = {
             heading: 'Word-overlap scores and a meta-analysis',
             text: 'Can you look up the best retrieval design in the research? Retrieval augmentation research mostly scores answers by word overlap, and its results are too heterogeneous for a meta-analysis. This comes from a 2025 systematic review of 128 studies from 2020 to 2025. It is a statement about the evidence base, not about any model.',
             claimId: 'context_retrieval-41',
-            check: { statement: 'Retrieval augmentation research mostly scores answers by word overlap.', verdict: 'True' },
+            check: { statement: 'In a 2025 review of 128 studies, retrieval augmentation research mostly scored answers by word overlap.', verdict: 'True' },
             badge: 'Review of 128 studies, 2025',
         },
         {
@@ -400,7 +400,7 @@ exports.howToJudgeARetrievalSystem = {
     ],
     detective: {
         heading: 'Detective case',
-        case: 'A team built a retrieval assistant and scored it on a test set before launch, and the score was high. After launch, users reported many wrong answers. Find the cause.',
+        case: 'A team built a retrieval assistant and scored it on a test set before launch, and the score was high. After launch, users reported many wrong answers. Find why the team did not catch the wrong answers before launch.',
         illustrative: true,
         clues: [
             { label: 'The index log', text: 'No document in the index changed after launch.' },
@@ -409,12 +409,12 @@ exports.howToJudgeARetrievalSystem = {
             { label: 'The test record', text: 'The team scored the test set once, before launch, and checked no answers after it.' },
             {
                 label: 'The experience report', claimId: 'context_retrieval-42',
-                text: 'A retrieval-augmented system can be validated only in operation, and its robustness grows through use rather than being designed in up front.',
+                text: 'In an experience report on three 2023 case studies on ChatGPT-era models, a retrieval-augmented system could be validated only in operation, and its robustness grew through use.',
             },
         ],
         suspects: ['The documents in the index changed', 'The model version changed', 'Slow responses cut the answers short', 'The team judged the system only before it ran in use'],
         culprit: 3,
-        solution: 'The team judged the system only before it ran in use. The index log rules out changed documents, the model log rules out a new model version, and the load log rules out slow responses. The experience report says that a retrieval-augmented system can be validated only in operation, and that its robustness grows through use.',
+        solution: 'The team judged the system only before it ran in use. The index log rules out changed documents, the model log rules out a new model version, and the load log rules out slow responses. The experience report on three 2023 case studies, on ChatGPT-era models, says that a retrieval-augmented system can be validated only in operation, and that its robustness grows through use.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -482,7 +482,7 @@ exports.keywordSearchAsTheBaseline = {
             heading: 'A dense retriever against BM25, in its own domain',
             text: 'What happens when you train a dense retriever on questions from your own domain? Trained on in-domain questions, a dense retriever beat BM25 by 9 to 19 points in top-20 passage accuracy. The study tested a 2020 BERT-based dual encoder on open-domain QA. The gain is in-domain, and the next finding sets its limit.',
             claimId: 'context_retrieval-28',
-            check: { statement: 'Trained on in-domain questions, a dense retriever beat BM25 in top-20 passage accuracy.', verdict: 'True' },
+            check: { statement: 'Trained on in-domain questions, a 2020 BERT-based dual encoder beat BM25 in top-20 passage accuracy on open-domain QA.', verdict: 'True' },
             badge: 'In-domain, 2020 BERT-based dual encoder',
         },
         {
@@ -504,7 +504,7 @@ exports.keywordSearchAsTheBaseline = {
     myth: {
         claimId: 'context_retrieval-48',
         heading: 'The myth of the dense win',
-        text: 'The belief goes like this: dense embedding search always beats keyword search. Swap BM25 for embeddings, and the results improve. We searched the research for this belief and found it contradicted. It was contradicted out of domain and outside English.',
+        text: 'The belief goes like this: dense embedding search always beats keyword search. We searched the research for this belief and found it contradicted. It was contradicted out of domain and outside English.',
     },
     gapGuesser: {
         heading: 'Gap guesser',
@@ -567,7 +567,7 @@ exports.keywordAndDenseTogether = {
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides on retrieval. Did the first side do better, or did it not win out?',
-            bins: ['The first one did better', 'The first one did not win out'],
+            bins: ['The first one often did better', 'The first one did not win out'],
             cards: [
                 { label: 'Keyword and dense retrieval combined, against either alone', bin: 0, result: 'Combined retrieval outperformed either alone, most clearly out of domain and outside English, 2021 to 2023 retrievers and commercial embedding APIs.' },
                 { label: 'A neural model reranking the top BM25 results, against that model as the first-stage retriever', bin: 0, result: 'Reranking was often better and budget-friendly, on BEIR in 2021, for 2023 embedding APIs on English, and in a 2024 Dutch replication.' },
@@ -588,7 +588,7 @@ exports.keywordAndDenseTogether = {
             heading: 'Reranking BM25 results, against a neural first stage',
             text: 'What if you cannot afford to run a neural model over every document? Reranking the top BM25 results with a neural model is an effective, budget-friendly design, often better than using the neural model as the first-stage retriever. This held on BEIR in 2021, for 2023 embedding APIs on English, and in a 2024 Dutch replication, and the row does not name the models. Reranking costs more compute per query than first-stage retrieval.',
             claimId: 'context_retrieval-31',
-            check: { statement: 'Reranking the top BM25 results with a neural model was often better than using that model as the first-stage retriever.', verdict: 'True' },
+            check: { statement: 'On BEIR in 2021, for 2023 embedding APIs on English and in a 2024 Dutch replication, reranking the top BM25 results with a neural model was often better than using that model as the first-stage retriever.', verdict: 'True' },
             badge: 'BEIR 2021, APIs 2023, Dutch 2024',
         },
         {
