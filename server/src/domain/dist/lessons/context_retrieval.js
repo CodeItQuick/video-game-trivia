@@ -363,7 +363,7 @@ exports.whereRetrievalEffortPays = {
     idea: 'Suppose that your retrieval assistant gives a wrong answer now and then, and the team has a budget to fix it. One teammate wants more generation effort, another wants the model to rewrite each query, and a third wants a reranker on every search. Everyone has a favorite knob, and nobody has looked at where the wrong answers start. This lesson looks at where failures start and which kinds of extra effort paid, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Sort four comparisons. Most failures of a retrieval-augmented system started at the retrieval stage, not at generation, in a legal benchmark, a 2026 pipeline study and a 2025 expert evaluation of GPT-4o. Spending on stronger retrieval generally bought more answer quality than spending on more generation effort, though both showed diminishing returns, in 2026 studies across three LLM families and in a benchmark with Llama-3-8B, Mistral-7B and Gemma-2-9B. Query rewriting by the same small model that answers did not beat plain retrieve-then-answer, in one 2026 study of 12 quantized local generators on a reduced KILT-NQ set with one rewrite prompt. Reranking every query is suboptimal, because reranking can make results worse when first-stage retrieval is already strong. Deciding per query raised Recall@1 by about 6 percent, in a 2026 benchmark with open cross-encoder rerankers.',
+        alt: 'Sort four comparisons. Most failures of a retrieval-augmented system started at the retrieval stage, not at generation, in a legal benchmark, a 2026 pipeline study and a 2025 expert evaluation of GPT-4o. Spending on stronger retrieval generally bought more answer quality than spending on more generation effort, though both showed diminishing returns, in 2026 studies across three LLM families and four QA benchmarks. On a benchmark with Llama-3-8B, Mistral-7B and Gemma-2-9B, retrieval quality was the main determinant. Query rewriting by the same small model that answers did not beat plain retrieve-then-answer, in one 2026 study of 12 quantized local generators on a reduced KILT-NQ set with one rewrite prompt. Reranking every query is suboptimal: when first-stage retrieval is already strong, reranking can make results worse. Deciding per query raised Recall@1 by about 6 percent, in a 2026 benchmark with open cross-encoder rerankers.',
         graphic: {
             kind: 'lineup',
             prompt: 'Sort each comparison. Did the first side count for more, did it not win out, or did the second side do better?',
@@ -378,7 +378,7 @@ exports.whereRetrievalEffortPays = {
                 {
                     label: 'Spending on stronger retrieval, against spending on more generation effort',
                     bin: 0,
-                    result: 'Stronger retrieval generally bought more answer quality, and both showed diminishing returns. Studies from 2026 across three LLM families, and a benchmark with Llama-3-8B, Mistral-7B and Gemma-2-9B.',
+                    result: 'Stronger retrieval generally bought more answer quality, and both showed diminishing returns, in 2026 studies across three LLM families. On a benchmark with Llama-3-8B, Mistral-7B and Gemma-2-9B, retrieval quality was the main determinant.',
                 },
                 {
                     label: 'Query rewriting by the same small model that answers, against plain retrieve-then-answer',
@@ -400,7 +400,7 @@ exports.whereRetrievalEffortPays = {
             text: 'Where does a wrong answer start, in the search or in the writing? Most failures of a retrieval-augmented system start at the retrieval stage, not at generation. A legal benchmark attributed 74.25 percent of outcomes to retrieval misses, against 2.58 percent to answer realization. A 2026 pipeline study found the retriever choice dominant, and a 2025 expert evaluation of GPT-4o found retrieval and evidence selection the key failure points. The row names GPT-4o for that evaluation, and it does not name the models of the other two studies.',
             claimId: 'context_retrieval-08',
             check: { statement: 'In a legal benchmark, more outcomes went to answer realization than to retrieval misses.', verdict: 'False' },
-            badge: 'Legal benchmark, pipeline study and GPT-4o',
+            badge: 'Legal benchmark, 2026 pipeline study, 2025 GPT-4o evaluation',
         },
         {
             heading: 'Stronger retrieval against more generation effort',
@@ -567,13 +567,13 @@ exports.theLimitOfOneVector = {
     idea: 'Suppose that a user asks your document search for the pages that cover both the billing service and the audit log, and the right pages never come back together. The team blames the queries, then the model, then the phase of the moon. Is there a limit to what one vector for each document can return, and does a better model remove it? This lesson looks at single-vector and multi-vector embeddings, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Single-vector embeddings have a hard limit on which sets of documents a query can return, and 2025 state-of-the-art embedding models failed a simple dataset built to reach that limit, in a 2025 result and a 2026 follow-up. Multi-vector embeddings outperformed single-vector embeddings on retrieval tasks built to need them, and fine-tuning closed little of the gap, in three 2025 and 2026 studies on state-of-the-art embedding models.',
+        alt: 'Single-vector embeddings have a hard limit on which sets of documents a query can return, and 2025 state-of-the-art embedding models failed a simple dataset built to reach that limit, in a 2025 result. A 2026 follow-up found that domain shift and relevance misalignment contribute too. Multi-vector embeddings outperformed single-vector embeddings on retrieval tasks built to need them, and fine-tuning closed little of the gap, in three 2025 and 2026 studies on state-of-the-art embedding models.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Studies and year'],
             // QUIZ-769. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['What one vector can return', 'A hard limit on which sets of documents a query can return, and 2025 state-of-the-art models failed a simple dataset built to reach it', 'A 2025 result and a 2026 follow-up'],
+                ['What one vector can return', 'A hard limit on which sets of documents a query can return, and 2025 state-of-the-art models failed a simple dataset built to reach it', 'A 2025 result. A 2026 follow-up found that domain shift and relevance misalignment contribute too'],
                 ['Multi-vector against single-vector', 'Multi-vector outperformed single-vector on retrieval tasks built to need it, and fine-tuning closed little of the gap', 'Three 2025 and 2026 studies, state-of-the-art models'],
             ],
             claimIds: ['context_retrieval-32', 'context_retrieval-96'],
@@ -609,7 +609,7 @@ exports.theLimitOfOneVector = {
         clues: [
             { label: 'The query log', text: 'The missed queries are short, plain requests that users typed, such as "billing and audit log".' },
             { label: 'The index', text: 'The search scores every document exactly, with no approximate index.' },
-            { label: 'The model swap', text: 'A larger single-vector model, fine-tuned on these queries, still missed the same kind of query.' },
+            { label: 'The model swap', text: 'A single-vector model, fine-tuned on these queries, still missed the same kind of query.' },
             {
                 label: 'The limit study',
                 claimId: 'context_retrieval-32',
@@ -623,7 +623,7 @@ exports.theLimitOfOneVector = {
         ],
         suspects: ['Odd queries that users do not really send', 'An approximate index', 'A model that is too small or badly trained', 'The limit of one vector for each document'],
         culprit: 3,
-        solution: 'The limit of one vector. The queries are plain, the index is exact, and a larger, fine-tuned model missed the same queries. One vector for each document has a hard limit on which sets of documents a query can return.',
+        solution: 'The clues point to the limit of one vector. The queries are plain and the index is exact, and a fine-tuned model missed the same queries. One vector for each document has a hard limit on which sets of documents a query can return. A 2026 follow-up found that domain shift and relevance misalignment contribute too.',
     },
     shipIt: {
         heading: 'Ship it',
