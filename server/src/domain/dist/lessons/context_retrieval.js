@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz778Lessons = exports.documentationForAnUnfamiliarLibrary = exports.cuttingAndOrderingCodeContext = exports.quiz777Lessons = exports.structureOverSimilarCode = exports.theWholeRepositoryIsTooMuch = exports.quiz776Lessons = exports.contextFromTheRestOfTheRepository = exports.whatLongContextCosts = exports.longContextOrRetrieval = exports.quiz775Lessons = exports.whatANeedleTestMisses = exports.placementInARealPipeline = exports.theAdvertisedWindowAndTheRealOne = exports.quiz774Lessons = exports.lostInTheMiddle = exports.retrieveLessAttachLess = exports.duplicatesAndDiversity = exports.quiz773Lessons = exports.quiz772Lessons = exports.morePassagesThenWorseAnswers = exports.whatEachChunkCarries = exports.isSemanticChunkingWorthIt = exports.quiz771Lessons = exports.splitsThatFollowStructure = exports.chunkingMovesTheScore = exports.noBestChunkSize = exports.quiz770Lessons = exports.preparationBeforeTheChunker = exports.readingAVectorSearchBenchmark = exports.theIndexSetsSpeedNotQuality = exports.quiz769Lessons = exports.theLimitOfOneVector = exports.whatAnEmbeddingMisses = exports.whereRetrievalEffortPays = exports.quiz768Lessons = exports.keywordAndDenseTogether = exports.keywordSearchAsTheBaseline = exports.howToJudgeARetrievalSystem = exports.quiz767Lessons = exports.checkingTheCitations = exports.citationsThatDoNotBackTheAnswer = exports.whenTheSourcesCannotAnswer = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
+exports.quiz778Lessons = exports.documentationForAnUnfamiliarLibrary = exports.cuttingAndOrderingCodeContext = exports.quiz777Lessons = exports.structureOverSimilarCode = exports.theWholeRepositoryIsTooMuch = exports.quiz776Lessons = exports.contextFromTheRestOfTheRepository = exports.whatLongContextCosts = exports.longContextOrRetrieval = exports.quiz775Lessons = exports.whatANeedleTestMisses = exports.placementInARealPipeline = exports.theAdvertisedWindowAndTheRealOne = exports.quiz774Lessons = exports.lostInTheMiddle = exports.retrieveLessAttachLess = exports.duplicatesAndDiversity = exports.quiz773Lessons = exports.compressingWhatYouRetrieved = exports.fewerTokensBetterAnswers = exports.nearMissesHurtMost = exports.quiz772Lessons = exports.morePassagesThenWorseAnswers = exports.whatEachChunkCarries = exports.isSemanticChunkingWorthIt = exports.quiz771Lessons = exports.splitsThatFollowStructure = exports.chunkingMovesTheScore = exports.noBestChunkSize = exports.quiz770Lessons = exports.preparationBeforeTheChunker = exports.readingAVectorSearchBenchmark = exports.theIndexSetsSpeedNotQuality = exports.quiz769Lessons = exports.theLimitOfOneVector = exports.whatAnEmbeddingMisses = exports.whereRetrievalEffortPays = exports.quiz768Lessons = exports.keywordAndDenseTogether = exports.keywordSearchAsTheBaseline = exports.howToJudgeARetrievalSystem = exports.quiz767Lessons = exports.checkingTheCitations = exports.citationsThatDoNotBackTheAnswer = exports.whenTheSourcesCannotAnswer = exports.quiz766Lessons = exports.whenRetrievalMakesItWorse = exports.fewerMadeUpAnswersNotNone = exports.whatRetrievalBuys = void 0;
 // The lessons of Context & Retrieval, in thirteen batches (E54). The plan is
 // docs/notes/2026-11-21-context-retrieval-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -2127,8 +2127,296 @@ exports.morePassagesThenWorseAnswers = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz772Lessons = [exports.isSemanticChunkingWorthIt, exports.whatEachChunkCarries, exports.morePassagesThenWorseAnswers];
-// ---- QUIZ-773: lessons 22 to 24. Its batch replaces the empty array below. ----
-exports.quiz773Lessons = [];
+// ---- QUIZ-773: lessons 22 to 24, Context Selection. ----
+exports.nearMissesHurtMost = {
+    id: 'near-misses-hurt-most',
+    area: 'context_retrieval',
+    title: 'Near misses hurt more',
+    claimIds: ['context_retrieval-80', 'context_retrieval-10', 'context_retrieval-78'],
+    headings: {
+        idea: 'Ten Passages That All Look on Topic',
+        show: 'What the Top Ranks Held',
+        apply: 'Picking the Passages',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your retriever returns the ten passages that score highest on similarity, and the model reads all ten. Each passage looks on topic, so the context feels safe, like a pile of manuals with the right words on the cover. But how often is a passage in the top ranks a trap, and which passages do the most harm? This lesson looks at distracting passages in the top ranks, at near misses against unrelated text, and at when a step that picks the passages pays, in studies from 2024 and 2025.',
+    show: {
+        illustrative: false,
+        alt: 'Retrieval pipelines routinely put highly distracting passages in the top ranks: over 60 percent of queries had at least one in the top 10. The row\'s evidence is a 2025 study on three benchmarks with current retrievers, and a 2025 expert evaluation on GPT-4o. Passages that score high on similarity but do not contain the answer hurt accuracy more than unrelated passages, for 2024 open models. A passage-selection step mattered most for weaker generators and ambiguous tasks, and added little for a strong generator on a clear task, in one 2024 controlled study.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-773. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Distracting passages in the top ten', 'Over 60 percent of queries had at least one in the top 10', 'The row, from a 2025 study with current retrievers and a 2025 GPT-4o evaluation'],
+                ['Near misses against unrelated passages', 'Near misses hurt accuracy more than unrelated passages', '2024 open models'],
+                ['A selection step for a weak generator against a strong one', 'Mattered most for weaker generators and ambiguous tasks, little for a strong generator on a clear task', 'Generators that the row does not name, 2024'],
+            ],
+            claimIds: ['context_retrieval-80', 'context_retrieval-10', 'context_retrieval-78'],
+        },
+    },
+    // QUIZ-773. From the reader's own case (the top ranks), to which passages hurt, to when a selection step pays.
+    findings: [
+        {
+            heading: 'Distracting passages in the top ten',
+            text: 'How often does a distracting passage reach the top ranks? Retrieval pipelines routinely put highly distracting passages in the top ranks: over 60 percent of queries had at least one in the top 10. The evidence is a 2025 study on three benchmarks with current retrievers, and a 2025 expert evaluation on GPT-4o. The row does not name the retrievers or the models of the first study, and in the second, only 22 percent of the top-16 passages were relevant.',
+            claimId: 'context_retrieval-80',
+            check: { statement: 'Over 60 percent of queries had at least one highly distracting passage in the top 10.', verdict: 'True' },
+            badge: 'Top ranks, two 2025 studies',
+        },
+        {
+            heading: 'Near misses against unrelated passages',
+            text: 'Which passages do the most harm? Retrieved passages that score high on similarity but do not contain the answer hurt accuracy more than unrelated passages do. In one study of 2024 open models, adding random documents raised accuracy by up to 35 percent, while semantically related distractors misled every model tested. The row does not name the models.',
+            claimId: 'context_retrieval-10',
+            check: { statement: 'Unrelated passages hurt accuracy more than passages that score high on similarity but lack the answer.', verdict: 'False' },
+            badge: 'Near misses, 2024 open models',
+        },
+        {
+            heading: 'A selection step for a weak generator against a strong one',
+            text: 'So when does a step that picks the passages pay? A passage-selection step matters most for weaker generators and ambiguous tasks, and adds little for a strong generator on a clear task, where recall decides the outcome. One 2024 controlled study found this by mixing gold and distractor knowledge across generators, and the row does not name the generators.',
+            claimId: 'context_retrieval-78',
+            check: { statement: 'A passage-selection step added the most for a strong generator on a clear task.', verdict: 'False' },
+            badge: 'Selection step, several generators, 2024',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Retrieval pipelines put highly distracting passages in the top ranks. Over what share of queries had at least one in the top 10?',
+                min: 0, max: 100, low: 60, high: 60, unit: 'percent', claimId: 'context_retrieval-80',
+                reveal: 'Over 60 percent of queries had at least one in the top 10.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your assistant takes the ten passages that score highest on similarity and sends them all to a small open model. Many questions from your users are vague. A teammate says that the top ten are safe because they all look on topic, and that a step that picks among them is wasted work. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Send the top ten as they are, because a retriever rarely ranks a distracting passage that high.',
+                claimId: 'context_retrieval-80',
+                feedback: 'The finding "Distracting passages in the top ten" rules this out.',
+            },
+            {
+                text: 'Treat a passage that scores high on similarity as safe, because only unrelated passages hurt accuracy.',
+                claimId: 'context_retrieval-10',
+                feedback: 'The finding "Near misses against unrelated passages" rules this out.',
+            },
+            {
+                text: 'Skip a passage-selection step, because it adds little for any generator on any task.',
+                claimId: 'context_retrieval-78',
+                feedback: 'The finding "A selection step for a weak generator against a strong one" rules this out.',
+            },
+            {
+                text: 'Add a passage-selection step in front of the small model, and test it on your vague questions against no selection.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how a context cut to fewer tokens moves accuracy.',
+        seeLessonId: 'fewer-tokens-better-answers',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.fewerTokensBetterAnswers = {
+    id: 'fewer-tokens-better-answers',
+    area: 'context_retrieval',
+    title: 'Fewer tokens can mean better answers',
+    claimIds: ['context_retrieval-77', 'context_retrieval-22', 'context_retrieval-26', 'context_retrieval-109'],
+    headings: {
+        idea: 'A Better Score and More Context',
+        show: 'What Less Context Did',
+        apply: 'Trimming the Context',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team tunes the retriever until its relevance score looks great, then sends every passage that it finds to the model. A better score and more context sound like more of a good thing, the way a longer meeting sounds like more decisions. But does a better retrieval score give a better answer, and can less context do better? This lesson looks at relevance scores, at contexts cut to fewer tokens and at simple pipelines, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Sort three results by how the leaner side did. In one 2026 study, relevance scores such as nDCG correlated weakly with end-to-end answer quality, and a generator-aligned pruning step gained 12 to 20 percent relative F1 with 76 to 79 percent fewer input tokens. Selecting or compressing the context to fewer tokens can raise accuracy as well as cutting cost: up to 21.4 percent better with about four times fewer tokens on GPT-3.5-Turbo in 2023. A simple retrieve-then-read pipeline that keeps passages in document order matched or beat more elaborate multi-stage pipelines under matched token budgets, in 2024 and 2025 comparisons on long-context QA benchmarks.',
+        // QUIZ-773. The lineup is the recap: one card for each finding, in the finding order.
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card sets a leaner context or pipeline against a larger or more elaborate one. Where does each result fall, in its study?',
+            bins: ['The leaner side did better', 'The leaner side matched or beat it'],
+            cards: [
+                { label: 'A generator-aligned pruning step, against a baseline that the row does not name, 2026', bin: 0, result: 'It gained 12 to 20 percent relative F1 with 76 to 79 percent fewer input tokens, and the row does not name the models.' },
+                { label: 'Selected or compressed context, against a context with more tokens, 2023 and 2024', bin: 0, result: 'Up to 21.4 percent better with about four times fewer tokens on GPT-3.5-Turbo in 2023. In 2024, order-preserving retrieval beat full long context with far fewer tokens, and the row does not name its model.' },
+                { label: 'A simple retrieve-then-read pipeline, against multi-stage pipelines, 2024 and 2025', bin: 1, result: 'It matched or beat them under matched token budgets, on long-context QA benchmarks.' },
+            ],
+        },
+    },
+    // QUIZ-773. From the reader's own case (the retrieval score), to fewer tokens, to a simpler pipeline.
+    findings: [
+        {
+            heading: 'Relevance scores against answer quality',
+            text: 'Does a better retrieval score mean a better answer? Retrieval relevance scores such as nDCG correlate weakly with end-to-end answer quality, and the correlation can turn negative when many passages are injected. One 2026 study found this over five open-domain QA benchmarks with several retrievers and generators, and the row does not name them. In the same study, a generator-aligned pruning step gained 12 to 20 percent relative F1 with 76 to 79 percent fewer input tokens.',
+            claimId: 'context_retrieval-77',
+            check: { statement: 'In one 2026 study, nDCG correlated strongly with end-to-end answer quality.', verdict: 'False' },
+            badge: 'Relevance scores, one 2026 study',
+            withMyth: true,
+        },
+        {
+            heading: 'Selected or compressed context against the full context',
+            text: 'So can you send fewer tokens and lose nothing? Selecting or compressing the context to fewer tokens can raise accuracy as well as cutting cost. On GPT-3.5-Turbo in 2023, the result was up to 21.4 percent better with about four times fewer tokens. Order-preserving retrieval in 2024 beat full long context with far fewer tokens, and the row does not name its model.',
+            claimId: 'context_retrieval-22',
+            check: { statement: 'Selecting or compressing the context to fewer tokens can raise accuracy as well as cutting cost.', verdict: 'True' },
+            badge: 'Fewer tokens, 2023 and 2024',
+        },
+        {
+            heading: 'A simple pipeline against a multi-stage one',
+            text: 'Do you need an elaborate pipeline to get there? A simple retrieve-then-read pipeline that keeps passages in document order matches or beats more elaborate multi-stage pipelines. The evidence is 2024 and 2025 comparisons under matched token budgets, on long-context QA benchmarks, and the row does not name the models. The result holds under matched token budgets, so it does not say how the pipelines compare when one of them gets more tokens.',
+            claimId: 'context_retrieval-26',
+            check: { statement: 'Under matched token budgets, a simple retrieve-then-read pipeline fell behind multi-stage pipelines.', verdict: 'False' },
+            badge: 'Simple pipelines, 2024 and 2025',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-109',
+        heading: 'The myth of the better score',
+        text: 'The belief goes like this: a higher retrieval relevance score means a better final answer. We searched the research for this belief and found it contradicted. Relevance metrics correlated weakly, and sometimes negatively, with answer quality, and judged retrievability fell to chance.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team picked its retriever because it had the best nDCG, and it sends all 40 passages that it finds to the model. A teammate now wants a multi-stage pipeline with extra ranking steps, on the same token budget. Another says that any cut to the context costs accuracy. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Judge the system by the nDCG of its retriever, because a higher relevance score means a better answer.',
+                claimId: 'context_retrieval-77',
+                feedback: 'The finding "Relevance scores against answer quality" rules this out.',
+            },
+            {
+                text: 'Send all 40 passages, because fewer tokens can only cost accuracy.',
+                claimId: 'context_retrieval-22',
+                feedback: 'The finding "Selected or compressed context against the full context" rules this out.',
+            },
+            {
+                text: 'Build the multi-stage pipeline, because a simple retrieve-then-read pipeline cannot match it on the same token budget.',
+                claimId: 'context_retrieval-26',
+                feedback: 'The finding "A simple pipeline against a multi-stage one" rules this out.',
+            },
+            {
+                text: 'Measure answer quality end to end, and try a simple retrieve-then-read pipeline that sends fewer passages in document order.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how each way of compressing retrieved text compares.',
+        seeLessonId: 'compressing-what-you-retrieved',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.compressingWhatYouRetrieved = {
+    id: 'compressing-what-you-retrieved',
+    area: 'context_retrieval',
+    title: 'Compressing what you retrieved',
+    claimIds: ['context_retrieval-79', 'context_retrieval-81', 'context_retrieval-82', 'context_retrieval-83'],
+    headings: {
+        idea: 'Too Much Text for the Budget',
+        show: 'What Compression Kept',
+        apply: 'Compressing the Context',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your retrieved passages are too long for the budget, so you plan to squeeze them before the model reads them. You can summarize them, keep only some sentences or prune tokens, much as you trim a long email thread before you forward it. Which way keeps the answer, and does the squeeze save you time at all? This lesson looks at what compression keeps, which method wins, when it saves time and what happens outside English, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'When retrieved text was summarized, filtered or reworded, accuracy depended on whether the answer-bearing content survived, not on the wording, structure or length, in a 2026 comparison across four generators, and a 2025 study found that some compressors drop key details. Extractive compression often beat abstractive summaries and token pruning, and allowed up to 10 times compression with little accuracy loss, in one 2024 standardized comparison on long-context tasks with open models, with marginal gains on summarization tasks. Compression saved end-to-end time only when prompt length, compression ratio and hardware were matched, in one 2026 study over several open LLMs and three GPU classes. Compressors trained on English supervision stripped the useful content out of non-English contexts at keep rates where English text survived, in one 2026 audit of eleven target models from ten vendors.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-773. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['The wording against the answer-bearing content', 'Accuracy depended on whether the answer-bearing content survived', 'Four generators, 2026, and a 2025 study'],
+                ['Extractive compression against summaries and token pruning', 'Often better, up to 10 times compression at little accuracy loss, marginal gains on summarization', 'Open models on long-context tasks, 2024'],
+                ['Compression time against the time it saves', 'Saved end-to-end time only when prompt length, compression ratio and hardware were matched', 'Several open LLMs, three GPU classes, 2026'],
+                ['English-trained compressors on other languages', 'Stripped the useful content at keep rates where English text survived', 'Eleven target models from ten vendors, 2026'],
+            ],
+            claimIds: ['context_retrieval-79', 'context_retrieval-81', 'context_retrieval-82', 'context_retrieval-83'],
+        },
+    },
+    // QUIZ-773. From the reader's own case (what to keep), to the method, to the time it saves, to the limit outside English.
+    findings: [
+        {
+            heading: 'The wording of compressed text against its answer-bearing content',
+            text: 'What decides whether a compressed context still works? When retrieved text is summarized, filtered or reworded, accuracy depends on whether the answer-bearing content survives, not on the wording, structure or length. A 2026 comparison of fourteen representations across four generators found this, and the row does not name the generators. A 2025 study found that some compressors drop key details.',
+            claimId: 'context_retrieval-79',
+            check: { statement: 'After compression, accuracy depended on whether the answer-bearing content survived, not on the wording.', verdict: 'True' },
+            badge: 'Compressed text, 2025 and 2026 studies',
+        },
+        {
+            heading: 'Extractive compression against summaries and token pruning',
+            text: 'Which way of compressing keeps the most? Extractive compression, which keeps whole relevant sentences, often beats abstractive summaries and token pruning, and allowed up to 10 times compression with little accuracy loss. One 2024 standardized comparison found this on long-context tasks with open models, and the row does not name the models. On summarization tasks, the gains were marginal.',
+            claimId: 'context_retrieval-81',
+            check: { statement: 'Abstractive summaries often beat extractive compression, which keeps whole relevant sentences.', verdict: 'False' },
+            badge: 'Extractive compression, open models, 2024',
+        },
+        {
+            heading: 'Compression time against the time it saves',
+            text: 'Does a shorter context always give a faster answer? Compressing the context saves end-to-end time only when prompt length, compression ratio and hardware are matched, and outside that window the compression step cancels the gain. One 2026 study ran 30,000 queries over several open LLMs and three GPU classes, and the row does not name the LLMs. The speed-up from LLMLingua reached up to 18 percent.',
+            claimId: 'context_retrieval-82',
+            check: { statement: 'Compressing the context saved end-to-end time on any hardware and at any compression ratio.', verdict: 'False' },
+            badge: 'End-to-end time, open LLMs, 2026',
+        },
+        {
+            heading: 'English-trained compressors against other languages',
+            text: 'And what if your documents are not in English? Compressors trained on English supervision strip the useful content out of non-English contexts at keep rates where English text survives. One 2026 audit found this across ten languages, eleven target models from ten vendors and over 250,000 calls, and the row does not name the models. So a keep rate that leaves English text intact can still strip the useful content from text in another language.',
+            claimId: 'context_retrieval-83',
+            check: { statement: 'At keep rates where English text survived, English-trained compressors also kept non-English content.', verdict: 'False' },
+            badge: 'Non-English text, eleven models, 2026',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Extractive compression keeps whole relevant sentences. Up to how many times compression did it allow with little accuracy loss?',
+                min: 1, max: 50, low: 10, high: 10, unit: 'times', claimId: 'context_retrieval-81',
+                reveal: 'Up to 10 times compression with little accuracy loss, on long-context tasks with open models in one 2024 comparison.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your support assistant answers in English, German and Japanese from long retrieved passages. A teammate wants to rewrite each passage as a short summary with a compressor trained on English data, at one keep rate for all three languages. The teammate says that the shorter text will always make the answers faster, and that a summary that reads well is a summary that works. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Judge the compressed text by how well it reads, because the wording decides the accuracy.',
+                claimId: 'context_retrieval-79',
+                feedback: 'The finding "The wording of compressed text against its answer-bearing content" rules this out.',
+            },
+            {
+                text: 'Summarize each passage, because abstractive summaries keep more than whole extracted sentences.',
+                claimId: 'context_retrieval-81',
+                feedback: 'The finding "Extractive compression against summaries and token pruning" rules this out.',
+            },
+            {
+                text: 'Expect the compression step to save time on any hardware and at any compression ratio.',
+                claimId: 'context_retrieval-82',
+                feedback: 'The finding "Compression time against the time it saves" rules this out.',
+            },
+            {
+                text: 'Use the English-trained compressor at the same keep rate for every language.',
+                claimId: 'context_retrieval-83',
+                feedback: 'The finding "English-trained compressors against other languages" rules this out.',
+            },
+            {
+                text: 'Keep whole relevant sentences, check that the answers survive in each language, and time the whole pipeline on your own hardware.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-773. The next lesson, duplicates-and-diversity, is in QUIZ-774, so the conductor adds the seeLessonId.
+    bossFight: {
+        notCovered: 'This lesson does not cover duplicate passages in the retrieved context.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz773Lessons = [exports.nearMissesHurtMost, exports.fewerTokensBetterAnswers, exports.compressingWhatYouRetrieved];
 // ---- QUIZ-774: lessons 25 and 26, Context Selection, and lesson 27, Long Context & Placement. ----
 exports.duplicatesAndDiversity = {
     id: 'duplicates-and-diversity',
