@@ -1,32 +1,30 @@
 # Business Overview
 
-Focused scan for intent `llm-lessons`. It covers the lesson system and the How LLMs Work area only.
-
 ## Purpose
 
-The app is a quiz and assessment app for developer skills. It has role tracks with branches. Each branch plays a question bank of 400 questions in four tiers (junior, mid, senior, staff). A research ledger in `docs/research/practice/<area>.md` grades every claim that a question keys.
+The app is a quiz and assessment tool for the evaluation of developer skills. The repository name `trivia-dota-2` is historical. The app is not a game. A candidate opens a role track, sits quizzes on its branches, and reads lessons on the research behind the questions.
 
-## Lessons
+## Key Functionality
 
-A lesson is study material for one branch. It is a game of step pages that teaches one mechanism from graded ledger claims, with at most 900 words of prose. Each lesson ends in a boss fight of up to five bank questions on its claims. A player opens the lesson list from the branch card on the track page (`?lessons=<area>`). The results page points to the lessons of the weakest topic.
+- **Role tracks.** Two tracks exist: Backend Developer and AI-Assisted Developer (`domain/src/role-track.ts`). Each branch of a track is one quiz. Context & Retrieval is the third branch of the AI-Assisted Developer track and depends on How LLMs Work.
+- **Tiered quizzes.** Each bank has four tiers (easy, medium, hard, extreme) and a score unit called MMR per question. A player climbs the tiers in a sitting.
+- **Evidence ledgers.** Each AI and engineering area has a ledger in `docs/research/practice/<area>.md`. A ledger row is a claim with a grade (strong, moderate, contested, folklore, unsupported, retired), a boundary, sources, and the questions that it keys.
+- **Lessons.** A lesson is a set of step pages that teach a few ledger claims through games. The last page is a boss fight of bank questions on the same claims. Lessons exist for four areas: Agents & Tool Use (26), Prompting (35), Evaluating LLM Output (24) and How LLMs Work (29).
+- **Progress.** The server records which branches and lessons a player started and completed, keyed by a browser GUID or an Auth0 subject.
+- **Results.** The results screen shows strengths, weaknesses and a link to the lessons for the weakest topic.
 
-Three areas have lessons today:
+## Business Domain Terms
 
-| Area | Lessons | Groups |
-|---|---|---|
-| `agentic_coding` (Agents & Tool Use) | 26 | 6 |
-| `prompting` | 35 | 6 |
-| `llm_evaluation` (Evaluating LLM Output) | 24 | 6 |
+The glossary is `CONTEXT.md`. The main terms are quiz, bank, tier, MMR, category, branch, track, claim, ledger, grade, and lesson. A category of a bank is also the title of a lesson group, so a weakest topic can lead to its lessons.
 
-## How LLMs Work today
+## Context & Retrieval Area
 
-- Branch `llm-fundamentals` on the AI-Assisted Developer track. Area `llm_fundamentals`.
-- Bank: 400 questions, 100 a tier, in six categories: Sampling & Reproducibility, Tokens & Training, Hallucination & Fabrication, Confidence & Calibration, Self-Correction & Sycophancy, Model Versions & Scale.
-- Ledger: maturity L4, 7 passes, last researched 2026-11-01. 131 rows: 15 strong, 91 moderate, 18 folklore, 2 contested, 5 retired. The 106 strong and moderate rows each key a question, so all 106 are lesson candidates.
-- Lessons: none. No lesson plan note and no lesson ticket exist for this area.
+- The bank `domain/src/context_retrieval_questions/` holds 400 questions, 100 in each tier file.
+- Six categories, in reading order: Grounding in Sources, Search & Ranking, Chunking & Document Preparation, Context Selection, Long Context & Placement, Code & Repository Context.
+- The ledger `docs/research/practice/context_retrieval.md` is at maturity L4 with 146 rows: 23 strong, 98 moderate, 21 folklore, 3 contested and 1 unsupported.
+- The area has no lesson today. The active intent adds the plan and the lessons in `domain/src/lessons/context_retrieval.ts`.
 
-## Ledger scope rules that bound the lessons
+## Users
 
-The ledger leaves these subjects to other ledgers (ADR 0003): prompt wording and chain of thought (`prompting`), retrieval and long-context position effects (`context_retrieval`), benchmark contamination (`llm_evaluation`), and the supply-chain attack (`security`). Every claim names its model generation. A lesson inherits these limits.
-
-See `component-inventory.md` for the parts and `architecture.md` for the flows.
+- Candidates, who sit quizzes and read lessons.
+- The project owner, who authors banks, ledgers and lessons with agent help, and keeps the backlog in `jira.md`.

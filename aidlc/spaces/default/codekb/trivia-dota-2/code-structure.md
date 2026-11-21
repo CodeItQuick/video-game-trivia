@@ -1,41 +1,68 @@
 # Code Structure
 
-## domain/src/lessons/
+## Packages
 
-| File | Kind | Content |
+| Folder | Language | Role |
 |---|---|---|
-| `lesson.ts` | model | The `Lesson` type and its parts: `Graphic`, `Game`, `GapGuesser`, `Detective`, `ShipIt`, `Finding`, `TruthCheck`, `StepKey` |
-| `index.ts` | registry | `allLessons`, the one list of every lesson |
-| `groups.ts` | config | `lessonGroups`: groups and reading order for each area |
-| `lesson-check.ts` | validator | `lessonProblems`, `stepKeysOf`, `pickedGames`, `claimsWithoutLesson` |
-| `lesson-text.ts` | utility | sentence split, word count, paragraphs, read minutes |
-| `lesson-view.ts` | service | `buildLessonView`, `readingOrder`, `nextLessonOf`, `lessonSummaries`, `lessonIndex`, `areaOf` |
-| `boss-fight.ts` | service | `lessonBanks`, `bossQuestions` |
-| `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts` | content | the lessons of each area, 3,000 to 4,500 lines each |
+| `domain/` | TypeScript (ESM source, compiled by `tsc` with `module: nodenext`) | Banks, questioners, game engine, lessons, generated citations |
+| `server/` | JavaScript (CommonJS) | Fastify API, Postgres stores, migrations, Vercel entry |
+| `frontend/` | TypeScript and Vue 3 SFCs | Client, built by Vite into `server/public` |
+| `e2e/` | TypeScript | Playwright journeys, accessibility, contrast, motion |
+| `scripts/` | Node ESM | `generate-citations.mjs`, `check-lessons.mjs`, `hooks/commit-msg` |
+| `docs/` | Markdown | ADRs, ledgers (`research/practice/`), plan notes (`notes/`), specs |
 
-## Lesson data shape (the fields an author writes)
+## Domain Layout
 
-- `id` (kebab case), `area` (`llm_fundamentals`), `title`, `claimIds`.
-- `headings`: `idea`, `show`, `apply`, `close`.
-- `idea`: the opening paragraph.
-- `show`: one graphic, `alt`, `illustrative`.
-- `findings[]`: `heading`, `text`, `claimId`, `check {statement, verdict: True|False|Partly}`, `badge`, optional `withMyth`, optional `aside`.
-- Optional: `myth` (a folklore claim), `game` (roulette, 3 rounds), `gapGuesser`, `detective`, `shipIt` (with `hook: true`), `applyIntro` + `apply[]`.
-- Exactly one of `close` or `bossFight {notCovered, seeLessonId?}`.
-- `order`: each page once. The build order is `['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources']`, with `game` after `idea` and `detective` after `findings`.
+- `src/<area>_questions/`: one bank per area. Four tier files (`junior.ts`, `mid.ts`, `senior.ts`, `staff.ts`) default-export a `RawQuestion[]`. A `<area>-categories.ts` exports the category tuple and its type.
+- `src/questioners/`: one questioner per quiz. Most extend `TieredQuestioner`. `questioner-factory.ts` maps a type string to a constructor.
+- `src/lessons/`: the lesson system.
+  - `lesson.ts`: types (`Lesson`, `Graphic`, `Game`, `GapGuesser`, `Detective`, `ShipIt`, `Finding`, `TruthCheck`, `StepKey`)
+  - `<area>.ts`: lesson data. `agentic_coding.ts` and `prompting.ts` export one const per lesson. `llm_evaluation.ts` and `llm_fundamentals.ts` also export one array per batch ticket, such as `quiz753Lessons`
+  - `index.ts`: `allLessons`, the ordered list of every lesson
+  - `groups.ts`: `lessonGroups`, per area, built from the category tuple
+  - `boss-fight.ts`: `lessonBanks` per area and `bossQuestions`
+  - `lesson-check.ts`: `lessonProblems`, `claimsWithoutLesson`, `stepKeysOf`, `pickedGames`
+  - `lesson-view.ts`: `buildLessonView`, `readingOrder`, `nextLessonOf`, `lessonSummaries`, `lessonIndex`, `lessonCountFor`, `areaOf`, `claimsById`
+  - `lesson-text.ts`: `sentencesOf`, `sentenceCount`, `wordCount`, `paragraphsOf`, `asidesOf`, `lessonWordCount`, `readMinutes`
+- `src/generated/`: `practice-citations.ts` and `folklore-claims.ts`, written by `scripts/generate-citations.mjs`. Do not edit them.
+- Root modules: `game.ts`, `game-runner.ts`, `player.ts`, `turn.ts`, `question.ts`, `statistics.ts`, `mastery-map.ts`, `branch-rating.ts`, `track-rating.ts`, `belief-audit.ts`, `folklore.ts`, `role-track.ts`.
 
-## Code patterns
+## Server Layout
 
-- The newest area file (`llm_evaluation.ts`) marks each batch with a comment `// ---- QUIZ-<n>: lessons a to b, <group>. ----` and exports a batch array (`quiz745Lessons`), which `index.ts` spreads.
-- Groups use a typed helper per area, for example `evaluationGroup(title: LLMEvaluationCategory, ...)`, so a group title must be a bank category.
-- Doc comments cite the ticket of each rule.
+- `src/app.js`: Fastify setup, every route, and session helpers.
+- `src/*.js` stores: `session-store`, `session-snapshots`, `session-codec`, `results-repository`, `answered-questions`, `player-tier`, `branch-progress`, `lesson-progress`. Each exports an in-memory class, a Postgres class with a memory fallback, and a `create*` factory.
+- `src/auth.js`: token check and player resolution. `src/player-questioner.js`: questioner per player. `src/schema-check.js`: boot-time schema check.
+- `migrations/001` to `010`: SQL files. `scripts/migrate.mjs` and `scripts/check-schema.mjs` run them.
 
-## domain/src/llm_fundamentals_questions/
+## Frontend Layout
 
-`junior.ts`, `mid.ts`, `senior.ts`, `staff.ts` export 100 raw questions each: `setup`, `question`, `a`, `b`, `c` (the key), `e`, `mmr`, `tags [category, free tag]`, `explanation`. `llm-fundamentals-categories.ts` exports `LLM_FUNDAMENTALS_CATEGORIES` and `LLMFundamentalsCategory`.
+- `src/pages/GamePage.vue`: the screen state machine. A `currentPage` value and one `v-if` per screen.
+- `src/features/lessons/`: `LessonPage.vue`, `LessonList.vue`, `FolkloreList.vue`, game views (`LessonGame`, `GapGuesser`, `DetectiveCase`, `ShipItGame`, `TruthCheckView`, `BossFight`), `EvidenceBadges.vue`, `graphics/` (one component per graphic kind), `lesson-steps.ts`, `lesson-types.ts`.
+- `src/features/role-track/RoleTrack.vue`: the track page, with a Lessons link per branch.
+- `src/features/game-over/WeakestTopicLessons.vue`: the results link to lessons.
+- `src/lesson-link.ts`, `src/track-link.ts`: URL readers.
+- `src/quizzes/<topic>/`: quiz definitions and quiz-specific views. `src/quiz-registry/quiz-registry.ts` resolves them.
 
-## Frontend and server
+## File Classification
 
-- `frontend/src/features/lessons/`: `LessonPage.vue` (step pages), `LessonList.vue`, one component for each game, `graphics/` (one component for each graphic kind), `lesson-steps.ts`, `lesson-types.ts` (a hand copy of the domain types).
-- `frontend/src/lesson-link.ts`: URL query parsing.
-- `server/src/lesson-progress.js`: progress store.
+| Category | Examples |
+|---|---|
+| Model/Entity | `domain/src/lessons/lesson.ts`, `domain/src/question.ts`, `domain/src/role-track.ts`, bank tier files, lesson data files |
+| Service/UseCase | `lesson-view.ts`, `boss-fight.ts`, `lesson-check.ts`, questioners, `game.ts` |
+| Controller/Handler | `server/src/app.js` |
+| Repository/DAO | `server/src/*-progress.js`, `results-repository.js`, `answered-questions.js`, `player-tier.js`, `session-snapshots.js` |
+| Utility/Helper | `lesson-text.ts`, `frontend/src/lesson-link.ts`, `lesson-steps.ts` |
+| Configuration | `package.json` files, `tsconfig*.json`, `vite.config.ts`, `vercel.json`, `eslint.config.js`, `playwright.config.ts` |
+| Middleware | `server/src/auth.js` |
+| Test | `domain/tests/`, `server/tests/`, `frontend/test/`, `e2e/` |
+| Migration | `server/migrations/*.sql` |
+| Static/Asset | `frontend/src/style.css`, `frontend/src/assets/` |
+| Generated | `domain/src/generated/*` |
+
+## Code Patterns
+
+- Doc comments name the ticket that made each rule, such as `QUIZ-726`.
+- Domain functions are pure and take their data as arguments with defaults, for example `lessonProblems(lessons, citations, groups = lessonGroups)`. Tests inject small fixtures.
+- Server stores write to memory first, then to Postgres, and log a fallback on error.
+- An area is wired by hand in three lesson files, plus a bank import per tier in `boss-fight.ts`.
+- Batch lesson files group lessons under a comment line per ticket, `// ---- QUIZ-753: lessons 1 to 3, <category>. ----`, then export `quizNNNLessons`.

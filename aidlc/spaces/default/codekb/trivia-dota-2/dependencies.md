@@ -1,29 +1,60 @@
 # Dependencies
 
-## Internal
+External package versions are in `technology-stack.md`. This file records how the parts depend on each other.
 
-| From | To | Why |
-|---|---|---|
-| `domain/src/lessons/<area>.ts` | `lesson.ts` | the `Lesson` type |
-| `index.ts` | each area lesson file | `allLessons` |
-| `groups.ts` | `<area>_questions/<area>-categories.ts` | group titles are bank categories |
-| `boss-fight.ts` | `<area>_questions/{junior,mid,senior,staff}.ts` | `lessonBanks` |
-| `lesson-check.ts`, `lesson-view.ts` | `generated/practice-citations.ts` | claim text, grade, boundary, sources, keys |
-| `generated/practice-citations.ts` | `docs/research/practice/*.md` and the banks | written by `scripts/generate-citations.mjs` |
-| `scripts/check-lessons.mjs`, the skill script | `server/src/domain/dist` | read the built output |
-| `server/src/app.js` | `./domain/dist/lessons/*`, `lesson-progress.js` | serve lessons and progress |
-| `frontend/src/features/lessons` | the server API | the frontend does not import domain |
-| `frontend/src/features/role-track/RoleTrack.vue` | `branch.lessonCount` from `/api/track` | shows the Lessons button when the count is above 0 |
-| `frontend/src/features/game-over/WeakestTopicLessons.vue` | `/api/lessons?area=` group titles | points to a group whose title is the weakest tag |
+## Package Dependencies
 
-## Order a new area must follow
+```mermaid
+flowchart LR
+  Ledgers[docs/research/practice] --> GenScript[scripts/generate-citations.mjs]
+  SkillLedger[.claude/skills/evidence-based-practice-questions validate-ledger.mjs] --> GenScript
+  GenScript --> Domain[domain/src]
+  Domain -->|tsc| Dist[server/src/domain/dist]
+  Dist --> CheckLessons[scripts/check-lessons.mjs]
+  Dist --> ClaimsScript[claims-without-lesson.mjs]
+  Dist --> Server[server/src/app.js]
+  Frontend[frontend/src] -->|vite build| Public[server/public]
+  Public --> Server
+```
 
-1. The ledger and the bank exist and the citations file is current (true for `llm_fundamentals`).
-2. Add `domain/src/lessons/llm_fundamentals.ts`.
-3. Register it in `index.ts`, `lessonBanks` and `lessonGroups`.
-4. Update the count literals in `domain/tests/lessons.test.ts`, `server/tests/lessons.test.js` and `server/tests/role-track.test.js` (the last one asserts `{agentic: 26, prompting: 35, evaluation: 24}` today).
-5. Build `domain/`, which runs the check.
+<!-- Text fallback: the ledgers and a skill script feed the citation generator, which writes into domain/src. The domain compiles to server/src/domain/dist. The lesson check, the claims script and the server read that output. The frontend builds into server/public, which the server serves. -->
 
-## External
+Text fallback: the ledgers and a skill script feed the citation generator. The domain compiles into the server folder, where the checks and the server read it. The frontend builds into `server/public`.
 
-Fastify, Neon Postgres, Auth0 (identity only), Vue, mermaid, chart.js. See `technology-stack.md`. A lesson batch adds no external dependency.
+## Build Order
+
+1. `domain`: `npm run build` (citations check, `tsc`, lesson check). A stale citations file stops the build. Run `npm run generate:citations` at the root after a ledger or bank change.
+2. `frontend`: `npm run build`, run by the server `start` and `dev` scripts.
+3. `server`: starts with the built domain and frontend.
+
+## Internal Dependencies of the Lesson System
+
+| Module | Imports |
+|---|---|
+| `lessons/index.ts` | each area lesson file |
+| `lessons/groups.ts` | `agentic-coding-categories`, `llm-evaluation-categories`, `llm-fundamentals-categories`, `prompting-categories` |
+| `lessons/boss-fight.ts` | 16 tier files (four areas, four tiers), `tiered-questioner` types, `lesson-view` types |
+| `lessons/lesson-check.ts` | `lesson-view`, `groups`, `lesson-text` |
+| `lessons/lesson-view.ts` | `generated/practice-citations` types, `role-track` types, `lesson-text`, `groups` |
+| `server/src/app.js` | `domain/dist/lessons/index`, `lesson-view`, `boss-fight`, `generated/practice-citations`, `role-track`, `folklore` |
+| `frontend LessonPage.vue` | `lesson-steps`, `lesson-link`, `track-link`, `player-identity`, `auth-session`, the game and graphic views |
+
+A new lesson area adds one import to `index.ts`, one category import to `groups.ts`, and four tier imports to `boss-fight.ts`.
+
+## Circular References
+
+- `domain/src/questioners/questioner-factory.ts` and `domain/src/role-track.ts` import each other. Both uses sit inside function bodies (QUIZ-132).
+
+## Cross-Ledger Dependencies (ADR 0003)
+
+- `context_retrieval-17` and `-18` (effective window, needle test) key one question each. `llm_fundamentals-04` and `-05` grade the same subject and are retired in favor of this ledger.
+- Retrieval as a fix for made-up answers is graded in `context_retrieval`. Hallucination as a model property is graded in `llm_fundamentals`.
+- Multi-turn degradation stays in `prompting`, agent memory and rule files in `agentic_coding`, knowledge-base poisoning in `ai_security`, and tool retrieval in `llm_apis`.
+- `claimsWithoutLesson` treats a claim as taught when any lesson of any area names it, so a lesson in another area can hide a Context & Retrieval claim from the list.
+
+## Environment Dependencies
+
+- `DATABASE_URL`: Postgres. Without it each store uses memory and logs a warning.
+- Auth0 tenant settings in `frontend/.env.local` (template `frontend/.env.example`).
+- `NODE_ENV=dev` turns on CORS for `http://localhost:5173`.
+- Migration 010 (`lesson_progress`) is applied only to the database in `server/.env` (`NOW.md`).

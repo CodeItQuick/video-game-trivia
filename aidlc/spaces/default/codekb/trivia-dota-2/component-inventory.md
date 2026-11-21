@@ -1,52 +1,144 @@
 # Component Inventory
 
-## Lesson Schema
-`domain/src/lessons/lesson.ts`. The `Lesson` type and its game and graphic types. Depends on nothing.
+Each heading below is a component name. The Scope of Analysis block in `reverse-engineering-timestamp.md` uses these names verbatim.
 
-## Lesson Registry
-`domain/src/lessons/index.ts`. `allLessons`. A new area adds its import and entries here. Depends on each area lesson file.
+## Lesson System (deep coverage)
 
-## Lesson Groups
-`domain/src/lessons/groups.ts`. `lessonGroups` by area, in reading order. Titles come from each bank's `*-categories.ts`. Has no `llm_fundamentals` entry today.
+### Lesson Schema
+- **Location**: `domain/src/lessons/lesson.ts`
+- **Responsibility**: the `Lesson` type and its parts: `Graphic` (bars, flow, toggle, table, lineup), `Game`, `GapGuesser`, `Detective`, `ShipIt`, `Finding`, `TruthCheck`, `StepKey`.
+- **Depends on**: nothing.
 
-## Lesson Check
-`domain/src/lessons/lesson-check.ts`, run by `scripts/check-lessons.mjs` at the end of the domain build. Rules:
-- every claim id is in a ledger, and none is `retired` or `unsupported`
-- a folklore claim is only the myth, and the myth is folklore
-- each claim used in a graphic, game, finding or step is in `claimIds`
-- `bars`, roulette and gap guesser values appear in the text of their claim (unless the roulette is illustrative)
-- roulette has 3 rounds and no tie; one ship-it option has no claim; table `claimIds` match the rows; lineup bins and cards match
-- no lesson string contains a question stem
-- at least 2 picked games; headlines on graded apply steps; one takeaway step
-- `order` names each page once
-- at most 900 words; 3 to 5 sentences a paragraph; one sentence an apply step; headline at most 10 words; statement at most 20; badge at most 8; aside at most 5 sentences
-- `apply` and `applyIntro` together; exactly one of `close` and `bossFight`; `seeLessonId` exists
-- a claim is in one lesson of its area; each lesson of a grouped area is in exactly one group
-Also exports `claimsWithoutLesson` (strong and moderate key claims with no lesson).
+### Lesson Registry
+- **Location**: `domain/src/lessons/index.ts`
+- **Responsibility**: `allLessons`, the ordered list of every lesson from the four area files.
+- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`. A Context & Retrieval batch adds `context_retrieval.ts` here.
 
-## Lesson Text
-`domain/src/lessons/lesson-text.ts`. Sentence and word rules used by the check and the read time (200 words a minute).
+### Lesson Groups
+- **Location**: `domain/src/lessons/groups.ts`
+- **Responsibility**: `lessonGroups`, the groups and reading order per area. Each group title is a bank category.
+- **Depends on**: the four `*-categories.ts` tuples. No `context_retrieval` entry exists.
 
-## Lesson View
-`domain/src/lessons/lesson-view.ts`. Joins a lesson with its claims; reading order; next lesson; list rows; claim index.
+### Lesson Check
+- **Location**: `domain/src/lessons/lesson-check.ts`
+- **Responsibility**: `lessonProblems` (every design rule as one message per breach) and `claimsWithoutLesson`. Limits: 900 words, 3 to 5 sentences a paragraph, one sentence per apply step, headline 10 words, statement 20 words, badge 8 words, three game rounds, two or more picked games.
+- **Depends on**: Lesson View (`claimsById`), Lesson Groups, Lesson Text.
 
-## Boss Fight
-`domain/src/lessons/boss-fight.ts`. `lessonBanks` holds the four tiers of each area with lessons. `bossQuestions` picks up to 5 keyed questions. Has no `llm_fundamentals` entry today. `domain/tests/boss-fight.test.ts` fails a boss fight whose claims key fewer than 3 questions.
+### Lesson Text
+- **Location**: `domain/src/lessons/lesson-text.ts`
+- **Responsibility**: sentence split (abbreviation aware), word count, paragraphs, asides, read minutes at 200 words a minute.
+- **Depends on**: Lesson Schema.
 
-## LLM Fundamentals Bank
-`domain/src/llm_fundamentals_questions/`. 400 questions; six categories in `llm-fundamentals-categories.ts`. Ledger rows cite them as `<tier>.ts#<n>:key|distractor`.
+### Lesson View
+- **Location**: `domain/src/lessons/lesson-view.ts`
+- **Responsibility**: `buildLessonView`, `readingOrder`, `nextLessonOf`, `lessonSummaries`, `lessonIndex`, `lessonCountFor`, `areaOf`, `claimsById`.
+- **Depends on**: generated citations, Role Tracks types, Lesson Groups, Lesson Text.
 
-## LLM Fundamentals Ledger
-`docs/research/practice/llm_fundamentals.md`. L4, 131 rows (15 strong, 91 moderate, 18 folklore, 2 contested, 5 retired). Columns: ID, Claim, Grade, Boundary, Sources, Questions. Also a research log, open gaps and sources.
+### Boss Fight
+- **Location**: `domain/src/lessons/boss-fight.ts`
+- **Responsibility**: `lessonBanks` (four tiers per lesson area) and `bossQuestions` (up to five keyed questions, round-robin by claim).
+- **Depends on**: the agentic coding, prompting, LLM evaluation and LLM fundamentals tier files. No `context_retrieval` entry exists.
 
-## Lesson Link
-`frontend/src/lesson-link.ts`. Parses the lesson query parameters.
+### Area Lesson Files
+- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`
+- **Responsibility**: lesson data. 26, 35, 24 and 29 lessons.
+- **Depends on**: Lesson Schema.
 
-## Lesson Steps
-`frontend/src/features/lessons/lesson-steps.ts`. Turns `order` into pages (`findings` gives one page a finding) and keeps the last step in `localStorage`.
+### Context Retrieval Bank
+- **Location**: `domain/src/context_retrieval_questions/` (`junior.ts`, `mid.ts`, `senior.ts`, `staff.ts`, `context-retrieval-categories.ts`)
+- **Responsibility**: 400 questions with two tags each, one a category from `CONTEXT_RETRIEVAL_CATEGORIES`.
+- **Depends on**: nothing. Read by Context Retrieval Questioner and Citation Generator.
 
-## Lesson Progress Store
-`server/src/lesson-progress.js`. Postgres (`lesson_progress`) with an in-memory fallback.
+### Context Retrieval Ledger
+- **Location**: `docs/research/practice/context_retrieval.md`
+- **Responsibility**: 146 graded claims with boundaries, sources and question keys. Sections: Claims ledger, Research log, Open gaps, Sources.
+- **Depends on**: nothing. Read by Citation Generator.
 
-## Writing-a-Lesson Skill
-`.claude/skills/writing-a-lesson/` (the project's own skill). The authoring process: list candidate claims, choose one mechanism a lesson, read each row and boundary, write in the blog voice and build order, check each sentence against its row, log decisions in `docs/notes/2026-11-07-lesson-decision-log.md`, build and look at each page, stop for the user read. Its script `scripts/claims-without-lesson.mjs <area>` reads the built dist, so build `domain/` first.
+### Citation Generator
+- **Location**: `scripts/generate-citations.mjs`, output `domain/src/generated/practice-citations.ts` and `folklore-claims.ts`
+- **Responsibility**: inverts ledger keys into `citationsByStem`. `--check` fails the domain build when the output is stale.
+- **Depends on**: ledgers, banks, `.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs`.
+
+### Lesson Build Check
+- **Location**: `scripts/check-lessons.mjs`
+- **Responsibility**: runs `lessonProblems` on the built domain and prints the untaught claim count per area that has lessons.
+- **Depends on**: `server/src/domain/dist`.
+
+### Lesson Routes
+- **Location**: `server/src/app.js` (lines 601 to 680)
+- **Responsibility**: `GET /api/lessons`, `GET /api/lessons/:id`, `POST /api/lessons/:id/progress`, `GET /api/lesson-index`, `GET /api/folklore`.
+- **Depends on**: Lesson Registry, Lesson View, Boss Fight, Role Tracks, Lesson Progress Store, `auth.js`.
+
+### Lesson Progress Store
+- **Location**: `server/src/lesson-progress.js`, `server/migrations/010_lesson_progress.sql`
+- **Responsibility**: started and completed stamps per player and lesson. Postgres with a memory fallback. Also `forget` and `reassign`.
+- **Depends on**: `@neondatabase/serverless`, `DATABASE_URL`.
+
+### Lesson Link
+- **Location**: `frontend/src/lesson-link.ts`
+- **Responsibility**: reads `?lesson=`, `?step=`, `?lessons=` and `?folklore=`. Never throws.
+- **Depends on**: nothing.
+
+### Lesson Steps
+- **Location**: `frontend/src/features/lessons/lesson-steps.ts`
+- **Responsibility**: the step pages of a lesson in its `order` (one page per finding), and the remembered step in `localStorage`.
+- **Depends on**: `lesson-types.ts`.
+
+### Lesson Page
+- **Location**: `frontend/src/features/lessons/LessonPage.vue` and its game, graphic and badge views
+- **Responsibility**: draws one step at a time, posts progress, links to the next lesson.
+- **Depends on**: Lesson Routes, Lesson Steps, `auth-session.ts`, `player-identity.ts`.
+
+### Lesson List
+- **Location**: `frontend/src/features/lessons/LessonList.vue`, `FolkloreList.vue`
+- **Responsibility**: the cards of one area under group headings, with status.
+- **Depends on**: Lesson Routes, `GET /api/track`.
+
+### Weakest Topic Lessons
+- **Location**: `frontend/src/features/game-over/WeakestTopicLessons.vue`
+- **Responsibility**: on the results screen, links to the lesson group whose title equals a weakest topic tag.
+- **Depends on**: `GET /api/statistics`, `GET /api/lessons`.
+
+## Platform
+
+### Role Tracks
+- **Location**: `domain/src/role-track.ts`, `frontend/src/features/role-track/RoleTrack.vue`
+- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero.
+- **Depends on**: Questioner Factory (mutual import, QUIZ-132).
+
+### Questioner Factory
+- **Location**: `domain/src/questioners/questioner-factory.ts`, `tiered-questioner.ts`, one questioner per quiz (for example `context-retrieval-questioner.ts`)
+- **Responsibility**: builds the questioner for a type string. `TieredQuestioner` serves tiered banks with citations.
+- **Depends on**: banks, generated citations, Role Tracks.
+
+### Game Engine
+- **Location**: `domain/src/game.ts`, `game-runner.ts`, `player.ts`, `turn.ts`, `question.ts`, `statistics.ts`, `mastery-map.ts`, `branch-rating.ts`, `track-rating.ts`, `belief-audit.ts`, `folklore.ts`
+- **Responsibility**: a sitting, its score and its statistics.
+- **Depends on**: Questioner Factory.
+
+### Session and Player Stores
+- **Location**: `server/src/session-store.js`, `session-snapshots.js`, `session-codec.js`, `results-repository.js`, `answered-questions.js`, `player-tier.js`, `branch-progress.js`, `schema-check.js`
+- **Responsibility**: sitting state across serverless instances, results, history, tiers and branch progress.
+- **Depends on**: Postgres, migrations 001 to 009.
+
+### Auth
+- **Location**: `server/src/auth.js`, `frontend/src/auth.ts`, `auth-session.ts`, `claim-history.ts`, `delete-account.ts`
+- **Responsibility**: Auth0 sign-in, token check, player resolution, history claim, account delete.
+- **Depends on**: `jose`, `@auth0/auth0-vue`.
+
+### Quiz Registry
+- **Location**: `frontend/src/quiz-registry/quiz-registry.ts`, `frontend/src/quizzes/`
+- **Responsibility**: quiz definitions and quiz-specific results views.
+- **Depends on**: `GamePage.vue`.
+
+## Project Tooling
+
+### Writing-a-Lesson Skill Scripts
+- **Location**: `.claude/skills/writing-a-lesson/SKILL.md`, `scripts/claims-without-lesson.mjs`
+- **Responsibility**: the lesson writing process in nine steps, and the list of untaught claims of one area.
+- **Depends on**: `server/src/domain/dist`.
+
+### Backlog Validator
+- **Location**: `.claude/skills/maintaining-the-backlog/SKILL.md`, `scripts/validate-backlog.mjs`, `jira.md`, `NOW.md`
+- **Responsibility**: checks that `jira.md` tickets and the summary table agree on status, and that dependencies resolve.
+- **Depends on**: `jira.md`.
