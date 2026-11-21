@@ -340,17 +340,317 @@ export const whenRetrievalMakesItWorse: Lesson = {
             },
         ],
     },
-    // QUIZ-766. The next lesson, when-the-sources-cannot-answer, is in QUIZ-767, so its batch adds the seeLessonId.
     bossFight: {
         notCovered: 'This lesson does not cover what a model does when the sources cannot answer the question.',
+        seeLessonId: 'when-the-sources-cannot-answer',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz766Lessons: readonly Lesson[] = [whatRetrievalBuys, fewerMadeUpAnswersNotNone, whenRetrievalMakesItWorse];
 
-// ---- QUIZ-767: lessons 4 to 6. Its batch replaces the empty array below. ----
-export const quiz767Lessons: readonly Lesson[] = [];
+// ---- QUIZ-767: lessons 4 to 6, Grounding in Sources. ----
+
+export const whenTheSourcesCannotAnswer: Lesson = {
+    id: 'when-the-sources-cannot-answer',
+    area: 'context_retrieval',
+    title: 'When the sources cannot answer',
+    claimIds: ['context_retrieval-11', 'context_retrieval-70', 'context_retrieval-142'],
+    headings: {
+        idea: 'A Question the Documents Never Mention',
+        show: 'What Models Did With Sources That Could Not Answer',
+        apply: 'Testing the Unanswerable Case',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your assistant answers from your own documents, and a user asks about a feature that the documents never mention. A good colleague would shrug, say that the docs do not cover it, and go and find out. What does a model do when the passages in front of it cannot answer the question? This lesson looks at what models did with retrieved passages that could not answer or that contradicted each other, and at how sure a search answer sounds, in studies of GPT-3.5-era to 2026 systems.',
+    show: {
+        illustrative: false,
+        alt: 'Retrieval-augmented models often failed to notice that the retrieved set could not answer the question or contradicted itself, and hallucinated an answer instead, in three independent studies on GPT-3.5-era and 2024 models, including Gemini and Claude. Models often failed to stay faithful to retrieved context that was unanswerable, inconsistent or counterfactual, and larger models were not more faithful, on FaithEval over open and proprietary models of 2024 that the row does not name. Adding web search to a model cut hedging language by up to 60 percent while keeping its confident language, in one 2026 study of five systems including Search GPT, Perplexity and Google AI Overviews.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-767. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A retrieved set that cannot answer', 'Models often failed to notice, and hallucinated an answer', 'GPT-3.5-era and 2024 models, including Gemini and Claude, three studies'],
+                ['Larger models on unanswerable context', 'Models often not faithful, and larger ones not more faithful', 'Open and proprietary models of 2024, not named'],
+                ['Web search added to a model', 'Up to 60 percent less hedging language, confident language kept', 'Five systems, including Search GPT and Perplexity, one 2026 study'],
+            ],
+            claimIds: ['context_retrieval-11', 'context_retrieval-70', 'context_retrieval-142'],
+        },
+    },
+    // QUIZ-767. From the reader's own case (passages that cannot answer), to a larger model as the fix, to the tone of a search answer.
+    findings: [
+        {
+            heading: 'A retrieved set that cannot answer against a made-up answer',
+            text: 'When the retrieved passages cannot answer, does the model say so? Retrieval-augmented models often fail to notice that the retrieved set cannot answer the question or contradicts itself, and they hallucinate an answer instead. Three independent studies found this on GPT-3.5-era and 2024 models, including Gemini and Claude. The studies also found imperfect retrieval to be common as well as harmful.',
+            claimId: 'context_retrieval-11',
+            check: { statement: 'Retrieval-augmented models often noticed that the passages could not answer, and said so.', verdict: 'False' },
+            badge: 'Three studies, GPT-3.5-era and 2024 models',
+        },
+        {
+            heading: 'Larger models against smaller ones on unanswerable context',
+            text: 'Will a larger model stay closer to what the passages say? Models often fail to stay faithful to retrieved context that is unanswerable, inconsistent or counterfactual, and larger models were not more faithful. The FaithEval benchmark found this on 4.9K problems over open and proprietary models of 2024, and the row does not name the models. It agrees with the first finding.',
+            claimId: 'context_retrieval-70',
+            check: { statement: 'On FaithEval, the larger models were more faithful to unanswerable or inconsistent context.', verdict: 'False' },
+            badge: 'FaithEval, open and proprietary models, 2024',
+        },
+        {
+            heading: 'Hedging language with web search and without it',
+            text: 'Does a search answer at least tell you how sure it is? Adding web search to a model cut hedging language by up to 60 percent while keeping its confident language. One 2026 study found this on 11,000 real queries over five systems, including Search GPT, Perplexity and Google AI Overviews. The row names the systems, not the models behind them.',
+            claimId: 'context_retrieval-142',
+            check: { statement: 'In one 2026 study, adding web search cut the confident language along with the hedging language.', verdict: 'False' },
+            badge: 'Web search, five systems, one 2026 study',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'In one 2026 study of five systems, adding web search to a model cut hedging language by up to what share?',
+                min: 0, max: 100, low: 60, high: 60, unit: 'percent', claimId: 'context_retrieval-142',
+                reveal: 'Up to 60 percent, and the confident language stayed.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your assistant answers questions from your product documents and from web search. Some user questions are about features that the documents never mention. A teammate says that the model will say so when the passages cannot answer, and that the tone of the answer will warn you when it is unsure. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Trust the model to notice when the passages cannot answer the question, and to say so.',
+                claimId: 'context_retrieval-11',
+                feedback: 'The finding "A retrieved set that cannot answer against a made-up answer" rules this out.',
+            },
+            {
+                text: 'Move to a larger model, because a larger model stays more faithful to passages that cannot answer.',
+                claimId: 'context_retrieval-70',
+                feedback: 'The finding "Larger models against smaller ones on unanswerable context" rules this out.',
+            },
+            {
+                text: 'Rely on the hedging words of each search answer to flag the questions that the sources cannot answer.',
+                claimId: 'context_retrieval-142',
+                feedback: 'The finding "Hedging language with web search and without it" rules this out.',
+            },
+            {
+                text: 'Add test questions that the documents cannot answer, or where the passages contradict each other, and check what the assistant does with them.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover when a model says that it does not know, as a property of the model itself.',
+        seeLessonId: 'saying-i-do-not-know',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const citationsThatDoNotBackTheAnswer: Lesson = {
+    id: 'citations-that-do-not-back-the-answer',
+    area: 'context_retrieval',
+    title: 'Citations that do not back the answer',
+    claimIds: ['context_retrieval-137', 'context_retrieval-138', 'context_retrieval-139', 'context_retrieval-143'],
+    headings: {
+        idea: 'A Footnote After Every Sentence',
+        show: 'What the Audits of Cited Answers Found',
+        apply: 'Reading a Cited Answer',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your search assistant puts a neat citation after every sentence of its answer. It looks like a footnoted paper, and footnotes feel like proof. But do the cited sources say what the answer says, and when they do not, what goes wrong? This lesson looks at audits of cited answers from generative search, from 2023 engines to a 2026 audit of Gemini 2.5 Pro.',
+    show: {
+        illustrative: false,
+        alt: 'Cited answers from generative search often contained statements that their own cited sources did not support, in four independent audits from 2023 to 2026. Many wrong cited answers were wrong even though the cited sources contained the right evidence: in one 2026 audit of Google AI summaries on 14,175 MS MARCO queries, 32.31 percent were incorrect, and 56.16 percent of those errors had supporting evidence in the cited sources. Unsupported claims in cited answers were more often invented specifics and overstatements than outright contradictions, and claims that departed from the source wording were more likely unsupported, in one 2026 audit of Gemini 2.5 Pro.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-767. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Cited answers against their own sources', 'Often held statements that the cited sources did not support', 'Four audits of generative search, 2023 to 2026'],
+                ['Wrong cited answers with the right evidence in the source', '56.16 percent of the errors in one audit', 'Google AI summaries, one 2026 audit'],
+                ['The kind of unsupported claim', 'More often invented specifics and overstatements than outright contradictions', 'Gemini 2.5 Pro, one 2026 audit'],
+            ],
+            claimIds: ['context_retrieval-137', 'context_retrieval-138', 'context_retrieval-139'],
+        },
+    },
+    // QUIZ-767. From the reader's own case (do citations back the answer), to errors with the right source, to what the unsupported claims look like.
+    findings: [
+        {
+            heading: 'Cited answers against their own sources',
+            text: 'Do the cited sources back the statements that cite them? Cited answers from generative search often contain statements that their own cited sources do not support. Four independent audits from 2023 to 2026 found this. In 2023 engines, about half of sentences were fully supported and 74.5 percent of citations supported their sentence, and GPT-4.5 and GPT-5 era deep research reached 40 to 80 percent citation accuracy. Google AI summaries showed 31.08 percent citation inconsistency, half of answers on ELI5 lacked full citation support, and the row names no model for these audits or for the 2023 engines.',
+            claimId: 'context_retrieval-137',
+            check: { statement: 'In four audits, cited answers from generative search often held statements that their own sources did not support.', verdict: 'True' },
+            badge: 'Four audits of generative search, 2023 to 2026',
+            withMyth: true,
+        },
+        {
+            heading: 'Right evidence in the source, wrong answer anyway',
+            text: 'So is a wrong cited answer always the fault of a bad source? Many wrong cited answers are wrong even though the cited sources contain the right evidence. One 2026 audit of Google AI summaries on 14,175 MS MARCO queries found 32.31 percent of the answers incorrect. In 56.16 percent of those errors, the cited sources held supporting evidence, and the row does not name the model behind the summaries.',
+            claimId: 'context_retrieval-138',
+            check: { statement: 'In one 2026 audit, every wrong cited answer came from a source that lacked the right evidence.', verdict: 'False' },
+            badge: 'Google AI summaries, one 2026 audit',
+        },
+        {
+            heading: 'Invented specifics against outright contradictions',
+            text: 'What do the unsupported claims look like? Unsupported claims in cited answers are more often invented specifics and overstatements than outright contradictions. Claims that depart from the source wording are more likely unsupported. One 2026 audit found this on Gemini 2.5 Pro over 11,943 claim and video pairs, with 3.7 to 18.7 percent unsupported, by judge strictness.',
+            claimId: 'context_retrieval-139',
+            check: { statement: 'In one 2026 audit of Gemini 2.5 Pro, outright contradictions were the most common unsupported claims.', verdict: 'False' },
+            badge: 'Gemini 2.5 Pro, one 2026 audit',
+        },
+    ],
+    myth: {
+        claimId: 'context_retrieval-143',
+        heading: 'The myth of the footnote as proof',
+        text: 'The belief goes like this: citations in an AI answer show that the answer is supported by its sources. A footnote after the sentence means that someone checked it. We searched the research for this belief and found it contradicted. Two audits name the trustworthy appearance of cited answers as the risk, and measure the gap.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'Your team ships a support assistant that answers with web search and cites a source after each sentence. Users report wrong answers about product limits, though every answer carries citations. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The citation links', text: 'Every cited link opens a real page about the product.' },
+            { label: 'The cited pages', text: 'For each wrong answer, the cited page states the right limit.' },
+            { label: 'The wrong sentences', text: 'Each wrong sentence gives a number or a date that its cited page does not give, in words that the page does not use.' },
+            {
+                label: 'The Google AI summaries audit', claimId: 'context_retrieval-138',
+                text: 'In one 2026 audit of Google AI summaries, 56.16 percent of the errors in wrong cited answers had supporting evidence in the cited sources.',
+            },
+            {
+                label: 'The Gemini 2.5 Pro audit', claimId: 'context_retrieval-139',
+                text: 'In one 2026 audit of Gemini 2.5 Pro, unsupported claims were more often invented specifics and overstatements than outright contradictions, and claims that departed from the source wording were more likely unsupported.',
+            },
+        ],
+        suspects: ['The citations point to pages that do not exist', 'The search returned pages with the wrong limits', 'The answers add specifics that their cited pages do not hold'],
+        culprit: 2,
+        solution: 'The answers add specifics that their cited pages do not hold. The links open real pages, which rules out invented sources, and the cited pages state the right limits, which rules out the search. The audits found the right evidence in the sources of many wrong cited answers, and more invented specifics than outright contradictions.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your support assistant answers from web search and cites a source after each sentence. A product manager wants to show the answers to customers as they are, because the citations prove them. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Show the answers as they are. A citation after a statement shows that its source supports it.',
+                claimId: 'context_retrieval-137',
+                feedback: 'The finding "Cited answers against their own sources" rules this out.',
+            },
+            {
+                text: 'Check only that each cited source holds the right evidence. If it does, the answer is right.',
+                claimId: 'context_retrieval-138',
+                feedback: 'The finding "Right evidence in the source, wrong answer anyway" rules this out.',
+            },
+            {
+                text: 'Look only for statements that contradict their source, because those make up most unsupported claims.',
+                claimId: 'context_retrieval-139',
+                feedback: 'The finding "Invented specifics against outright contradictions" rules this out.',
+            },
+            {
+                text: 'Check each statement against its cited passage, and look hardest at specifics and at wording that the passage does not use.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover references that a model invents, which point to no real source.',
+        seeLessonId: 'references-that-do-not-exist',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const checkingTheCitations: Lesson = {
+    id: 'checking-the-citations',
+    area: 'context_retrieval',
+    title: 'Checking the citations',
+    claimIds: ['context_retrieval-140', 'context_retrieval-141', 'context_retrieval-69'],
+    headings: {
+        idea: 'Who Checks the Footnotes?',
+        show: 'What Each Kind of Check Did',
+        apply: 'Checking Citations',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you decide to check the citations of each answer before it ships. Good plan, but who does the checking, and with what? A person costs time, a model costs money, and a metric costs almost nothing, which sounds like a bargain until you ask what it measures. This lesson looks at citation checks after generation, attribution checkers and faithfulness metrics, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Checking each generated citation against the retrieved documents after generation caught many bad citations at low cost, in a 2025 production study and a 2026 biomedical system, and the row does not name the models. Automatic attribution checking was hard even for strong models: a fine-tuned GPT-3.5 reached about 80 percent macro-F1 on whether a claim is supported, on one 2024 benchmark. Automatic faithfulness metrics struggled to tell a citation that partly supports a claim from one that fully supports it or not at all, and no single metric was best, in 2024 comparisons against human judgments and a 2026 study of RAGAs faithfulness on academic texts.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-767. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A citation check after generation', 'Caught many bad citations at low cost', 'A 2025 production study and a 2026 biomedical system, models not named'],
+                ['A fine-tuned attribution checker', 'About 80 percent macro-F1 on whether a claim is supported', 'Fine-tuned GPT-3.5, one 2024 benchmark'],
+                ['Automatic faithfulness metrics', 'Struggled with partial support, and no single metric was best', '2024 comparisons and a 2026 study, models not named'],
+            ],
+            claimIds: ['context_retrieval-140', 'context_retrieval-141', 'context_retrieval-69'],
+        },
+    },
+    // QUIZ-767. From the reader's own case (is a check worth it), to a model as the checker, to a metric as the checker.
+    findings: [
+        {
+            heading: 'A citation check after generation against no check',
+            text: 'Is a check after generation worth its cost? Checking each generated citation against the retrieved documents after generation catches many bad citations at low cost. A 2025 production study found a 15.46 percent relative accuracy gain, enough to swap in a model about 12 times cheaper. In a 2026 biomedical system, claim verification cut hallucinated citations, and the row does not name the models of either study.',
+            claimId: 'context_retrieval-140',
+            check: { statement: 'In a 2025 production study, a citation check after generation gave a 15.46 percent relative accuracy gain.', verdict: 'True' },
+            badge: 'Production and biomedical studies, 2025 and 2026',
+        },
+        {
+            heading: 'A fine-tuned GPT-3.5 against the attribution task',
+            text: 'How well can a model do the checking? Automatic attribution checking is hard even for strong models: a fine-tuned GPT-3.5 reached about 80 percent macro-F1 on whether a claim is supported. One 2024 benchmark, compiled from existing attribution datasets, found this, and its authors analyzed over 300 error cases.',
+            claimId: 'context_retrieval-141',
+            check: { statement: 'On one 2024 benchmark, a fine-tuned GPT-3.5 checked attribution with near-perfect macro-F1.', verdict: 'False' },
+            badge: 'Fine-tuned GPT-3.5, one 2024 benchmark',
+        },
+        {
+            heading: 'Partial support against full support in a faithfulness metric',
+            text: 'And what about a cheap automatic metric? Automatic faithfulness metrics struggle to tell a citation that partly supports a claim from one that fully supports it or not at all, and no single metric was best. 2024 comparisons against human judgments of citation support found this. A 2026 study found RAGAs faithfulness of limited reliability on academic texts, and the row does not name the models that wrote the answers.',
+            claimId: 'context_retrieval-69',
+            check: { statement: 'One faithfulness metric was best at telling partial support from full support.', verdict: 'False' },
+            badge: 'Faithfulness metrics, 2024 and 2026 studies',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'On one 2024 benchmark, a fine-tuned GPT-3.5 judged whether a claim is supported. About what macro-F1 did it reach?',
+                min: 0, max: 100, low: 80, high: 80, unit: 'percent', claimId: 'context_retrieval-141',
+                reveal: 'About 80 percent macro-F1.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your assistant cites the retrieved documents in each answer, and some citations do not back their sentence. A teammate wants to skip a separate check because of its cost. Another wants to pick one faithfulness metric, or one fine-tuned checker model, and trust its verdicts. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Skip the check. A citation check after generation costs too much for what it catches.',
+                claimId: 'context_retrieval-140',
+                feedback: 'The finding "A citation check after generation against no check" rules this out.',
+            },
+            {
+                text: 'Trust a fine-tuned checker model as you would a human reviewer, because attribution is easy for a strong model.',
+                claimId: 'context_retrieval-141',
+                feedback: 'The finding "A fine-tuned GPT-3.5 against the attribution task" rules this out.',
+            },
+            {
+                text: 'Pick one faithfulness metric, because it tells a partly supported citation from a fully supported one.',
+                claimId: 'context_retrieval-69',
+                feedback: 'The finding "Partial support against full support in a faithfulness metric" rules this out.',
+            },
+            {
+                text: 'Check each citation against the retrieved documents after generation, and have people review a sample of the checker verdicts.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-767. The next lesson, how-to-judge-a-retrieval-system, is in QUIZ-768, so the conductor adds the seeLessonId.
+    bossFight: {
+        notCovered: 'This lesson does not cover how teams judge a whole retrieval system.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz767Lessons: readonly Lesson[] = [whenTheSourcesCannotAnswer, citationsThatDoNotBackTheAnswer, checkingTheCitations];
 
 // ---- QUIZ-768: lessons 7 to 9. Its batch replaces the empty array below. ----
 export const quiz768Lessons: readonly Lesson[] = [];

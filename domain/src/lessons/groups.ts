@@ -179,6 +179,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'fewer-made-up-answers-not-none',
             'when-retrieval-makes-it-worse',
             // QUIZ-767
+            'when-the-sources-cannot-answer',
+            'citations-that-do-not-back-the-answer',
+            'checking-the-citations',
             // QUIZ-768
         ]),
         retrievalGroup(searchRanking, [
