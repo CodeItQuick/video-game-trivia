@@ -700,7 +700,7 @@ exports.theWholeRepositoryIsTooMuch = {
             heading: 'What coding agents retrieve against what they use',
             text: 'And if an agent goes out and finds the context for itself? Coding agents retrieve context favoring recall over precision, and they use much less of what they explore. Elaborate scaffolding gives only marginal retrieval gains. One 2026 benchmark found this on 1,136 issue tasks in eight languages, with human-annotated gold context, four frontier LLMs and five coding agents, and the row does not name them.',
             claimId: 'context_retrieval-102',
-            check: { statement: 'Coding agents used most of the context that they explored.', verdict: 'False' },
+            check: { statement: 'Coding agents used nearly all of the context that they explored.', verdict: 'False' },
             badge: 'Coding agents, one 2026 benchmark',
         },
         {
@@ -714,7 +714,7 @@ exports.theWholeRepositoryIsTooMuch = {
     myth: {
         claimId: 'context_retrieval-100',
         heading: 'The myth of the bigger context',
-        text: 'The belief goes like this: more repository context, up to the whole repository, makes a code model better at repository tasks. Give it every file, and it can no longer miss the one that it needed. We searched the research for this belief and found it contradicted. Longer contexts did not consistently help, and long-context models given the entire repository struggled.',
+        text: 'The belief goes like this: more repository context, up to the whole repository, makes a code model better at repository tasks. Give it the whole repository. We searched the research for this belief and found it contradicted. Longer contexts did not consistently help, and long-context models given the entire repository struggled.',
     },
     gapGuesser: {
         heading: 'Gap guesser',
@@ -772,16 +772,16 @@ exports.structureOverSimilarCode = {
     idea: 'Suppose that your tool generates code inside a large repository, and you have to choose what goes into the prompt. The easy answer is a similarity search: find the code that looks most like the task and paste it in, the way you copy the nearest function and rename a few things. But is the most similar code the best context, or does the model need something else? This lesson looks at similar code against in-file context, API information, code structure and static analysis, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Sort four pairs of code context by which side did better. For repository-level code generation, in-file context and API information helped, while retrieved similar code often added noise and cut results by up to 15 percent, in one 2025 study on 2024 code LLMs. For project-specific completion, the project\'s internal API information beat similar code in one 2025 study, and a second 2025 study found that similar code added noise. Context that follows code structure beat similarity-only retrieval for repository-level code generation, in four 2024 to 2026 studies. File-level dependencies from static analysis were more cost-effective than retrieval augmentation for repository-level completion, in one 2024 study, and the two methods were complementary.',
+        alt: 'Sort four pairs of code context by which side did better. For repository-level code generation, in-file context and API information helped, while retrieved similar code often added noise and cut results by up to 15 percent, in one 2025 study on 2024 code LLMs. For project-specific completion, the project\'s internal API information beat similar code in one 2025 study, and a second 2025 study found that similar code added noise. Context that follows code structure beat similarity-only retrieval for repository-level code generation, in four 2024 to 2026 studies with models up to DeepSeek-V3. File-level dependencies from static analysis were more cost-effective than retrieval augmentation for repository-level completion, in one 2024 study, and the two methods were complementary.',
         // QUIZ-777. The lineup is the recap: one card for each finding, in the finding order.
         graphic: {
             kind: 'lineup',
             prompt: 'Each card names two kinds of code context. Which side did better, in its study?',
             bins: ['The first one did better', 'The second one did better'],
             cards: [
-                { label: 'Retrieved similar code, against in-file context and API information', bin: 1, result: 'In-file context and API information helped, and similar code often added noise, in one 2025 study.' },
+                { label: 'Retrieved similar code, against in-file context and API information', bin: 1, result: 'In-file context and API information helped, and similar code often added noise, in one 2025 study on 2024 code LLMs.' },
                 { label: 'Internal API information, against similar code', bin: 0, result: 'The API information won for project-specific completion in one 2025 study, and a second found that similar code added noise.' },
-                { label: 'Context that follows code structure, against similarity-only retrieval', bin: 0, result: 'Structure won for repository-level code generation, in four 2024 to 2026 studies.' },
+                { label: 'Context that follows code structure, against similarity-only retrieval', bin: 0, result: 'Structure won for repository-level code generation, in four 2024 to 2026 studies with models up to DeepSeek-V3.' },
                 { label: 'Cost-effectiveness: file-level dependencies, against retrieval augmentation', bin: 0, result: 'The dependencies were more cost-effective in one 2024 study, and the two methods were complementary.' },
             ],
         },
@@ -821,7 +821,7 @@ exports.structureOverSimilarCode = {
     myth: {
         claimId: 'context_retrieval-112',
         heading: 'The myth of the nearest neighbor',
-        text: 'The belief goes like this: the most similar code in the repository is the best context for generating new code. Find the code that looks most like the task, and the model follows its pattern. We searched the research for this belief and found it contradicted. Retrieved similar code degraded results by up to 15 percent, and structure-following context beat similarity-only retrieval.',
+        text: 'The belief goes like this: the most similar code in the repository is the best context for generating new code. Find the code that looks most like the task, and put it in the prompt. We searched the research for this belief and found it contradicted. Retrieved similar code degraded results by up to 15 percent, and structure-following context beat similarity-only retrieval.',
     },
     gapGuesser: {
         heading: 'Gap guesser',
