@@ -16,6 +16,17 @@ describe('allLessons', () => {
     });
 });
 
+// QUIZ-782. A swap inside one group changes the reading order, and the id list above cannot see it.
+describe('the lesson reading order inside each group', () => {
+    it.each([
+        ['context_retrieval', [['what-retrieval-buys', 'fewer-made-up-answers-not-none', 'when-retrieval-makes-it-worse', 'when-the-sources-cannot-answer', 'citations-that-do-not-back-the-answer', 'checking-the-citations', 'how-to-judge-a-retrieval-system'], ['keyword-search-as-the-baseline', 'keyword-and-dense-together', 'where-retrieval-effort-pays', 'what-an-embedding-misses', 'the-limit-of-one-vector', 'the-index-sets-speed-not-quality', 'reading-a-vector-search-benchmark'], ['preparation-before-the-chunker', 'no-best-chunk-size', 'chunking-moves-the-score', 'splits-that-follow-structure', 'is-semantic-chunking-worth-it', 'what-each-chunk-carries'], ['more-passages-then-worse-answers', 'near-misses-hurt-most', 'fewer-tokens-better-answers', 'compressing-what-you-retrieved', 'duplicates-and-diversity', 'retrieve-less-attach-less'], ['lost-in-the-middle', 'the-advertised-window-and-the-real-one', 'placement-in-a-real-pipeline', 'what-a-needle-test-misses', 'long-context-or-retrieval', 'what-long-context-costs'], ['context-from-the-rest-of-the-repository', 'the-whole-repository-is-too-much', 'structure-over-similar-code', 'cutting-and-ordering-code-context', 'documentation-for-an-unfamiliar-library']]],
+        ['llm_fundamentals', [['what-temperature-changes', 'temperature-zero-still-varies', 'one-run-is-one-draw', 'many-attempts-and-a-way-to-pick', 'choosing-each-token'], ['how-text-becomes-tokens', 'likely-text-over-right-text', 'how-often-a-fact-was-seen', 'a-is-b-but-not-b-is-a', 'memorized-or-generalized'], ['packages-that-do-not-exist', 'code-for-an-old-api', 'apis-your-project-does-not-have', 'saying-i-do-not-know', 'references-that-do-not-exist', 'what-the-reader-believes'], ['how-sure-a-model-says-it-is', 'probabilities-or-words', 'better-signals-of-confidence'], ['checking-its-own-work', 'where-agreement-comes-from', 'pushback-across-turns', 'what-makes-a-model-give-way', 'debating-models'], ['the-same-name-a-different-model', 'abilities-that-seem-to-jump', 'bigger-is-not-better-at-everything', 'how-long-to-let-it-think', 'where-reasoning-models-break']]],
+        ['llm_evaluation', [['order-template-and-baseline', 'surface-over-substance', 'what-a-judge-knows-about-the-author', 'fixes-for-judge-bias'], ['a-judge-or-an-overlap-metric', 'a-judge-against-human-labels', 'can-a-judge-grade-correctness', 'when-judges-agree-with-each-other'], ['same-input-different-result', 'what-a-pass-rate-counts', 'how-to-rank-close-models', 'the-model-changes-under-its-name'], ['how-test-items-leak-into-training', 'what-contamination-does-to-a-score', 'how-to-detect-a-leak-in-a-trained-model', 'fresh-and-rewritten-test-items'], ['what-a-benchmark-measures', 'what-a-reported-gap-says', 'errors-in-the-answer-key', 'arena-leaderboards'], ['how-teams-evaluate-today', 'criteria-and-reference-labels', 'where-the-items-come-from', 'how-many-items-and-how-sure']]],
+    ])('keeps the %s order', (area, lessonIds) => {
+        expect(lessonGroups[area]!.map(group => group.lessonIds)).toEqual(lessonIds);
+    });
+});
+
 // QUIZ-753. The first batch opens the How LLMs Work area.
 describe('llm_fundamentals lessons', () => {
     const fundamentals = allLessons.filter(lesson => lesson.area === 'llm_fundamentals');
