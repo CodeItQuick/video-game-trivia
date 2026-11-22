@@ -31155,6 +31155,29 @@ count that it gives.
 **Commit:** `. d Correct the stale Agent Specs claim counts`
 
 ---
+
+### QUIZ-810 · The lesson-check test passes the 5 second timeout under load
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the E56 pass test on 2026-11-22. The full `npm test`
+failed one test, `domain/tests/lesson-check.test.ts` "the shipped lessons >
+have no problems", at 9303 ms against the 5000 ms default. Two fresh-read
+agents ran at the same time. The same test passed alone in 3350 ms. It checks
+every shipped lesson, so it grows with each lesson batch, and E56 added 35.
+`tests/folklore-questioner.test.ts` failed the same way once in the coverage
+run and passed alone in 1348 ms.
+
+The cost: a lesson batch that is correct fails the full suite on a busy
+machine, and the next lesson batches make the test slower.
+
+**Value alone:** the full `npm test` passes on lesson data that is correct,
+whatever other work runs on the machine.
+
+**Acceptance Criteria:**
+- The test runs in less than half its timeout alone, or it has its own
+  timeout with the reason in a comment
+- The full `npm test` passes twice in a row with two other test runs active
+
+---
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -31951,3 +31974,4 @@ count that it gives.
 | QUIZ-807 | Write the upstream effort, model choice and spec transfer lessons                                                                                          | E56 Agent Specs & Planning Lessons           | P3 | No        |
 | QUIZ-808 | Write the spec drift and spec tool lessons                                                                                                                 | E56 Agent Specs & Planning Lessons           | P3 | No        |
 | QUIZ-809 | The Agent Specs research log counts the bank at 40 questions                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-810 | The lesson-check test passes the 5 second timeout under load                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |
