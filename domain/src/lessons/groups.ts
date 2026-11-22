@@ -351,6 +351,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'fewer-tools-in-front-of-the-model',
             'what-makes-one-call-harder',
             'calls-that-depend-on-calls',
+            'getting-the-arguments-right',
+            'when-a-tool-call-goes-wrong',
+            'how-the-call-is-made',
         ]),
     ],
 };
