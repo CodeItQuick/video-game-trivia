@@ -349,7 +349,7 @@ export const whereTheServerWaitComesFrom: Lesson = {
     myth: {
         claimId: 'llm_apis-81',
         heading: 'The myth of the faster small model',
-        text: 'The belief goes like this: a smaller model always gives the user a faster response. A 2026 serving-trace study named this as a common assumption and contradicted it. There, 8B and 70B models showed nearly the same user-perceived latency, and queuing drove time to first token.',
+        text: 'The belief goes like this: a smaller model always gives the user a faster response. The 2025 to 2026 serving trace named this as a common assumption and contradicted it. There, 8B and 70B models showed nearly the same user-perceived latency, and queuing often drove time to first token.',
     },
     detective: {
         heading: 'Detective case',
@@ -488,7 +488,7 @@ export const theLongTailOfOutput: Lesson = {
             {
                 text: 'Cap no request, because a cap must cover most requests before the queue moves faster.',
                 claimId: 'llm_apis-110',
-                feedback: 'The finding "A cap on a very small fraction of requests against no cap" rules this out.',
+                feedback: 'The finding "A cap on a very small fraction of requests against no cap" argues against this, in a 2024 queueing model.',
             },
             {
                 text: 'Drop the client-side scheduler, because a scheduler with only a coarse size estimate does not help.',
@@ -595,7 +595,7 @@ export const whatStreamingFixes: Lesson = {
             {
                 text: 'Show each token the moment it arrives, because the pace of the stream makes no difference to the reader.',
                 claimId: 'llm_apis-71',
-                feedback: 'The finding "Text paced to the reader against standard streaming" rules this out.',
+                feedback: 'The finding "Text paced to the reader against standard streaming" argues against this, on programming tasks.',
             },
             {
                 text: 'Keep each stage of the pipeline waiting for the full output of the one before, because streaming between stages costs quality.',
