@@ -30610,6 +30610,31 @@ that the cut drops from the badge.
 
 **Commit:** `. p State the badge limit in writing-a-lesson`
 
+### QUIZ-796 · A branch play-through in role-track.spec.ts failed once and passed on rerun
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the E55 Build and Test run on 2026-11-22. The full `npm test`
+failed one Playwright test in `e2e/role-track.spec.ts`, from the
+"every branch plays end to end" block ("<branch> reaches its own results
+screen", line 77). The report folder was
+`test-results/role-track-every-branch-pl-d31cb-ches-its-own-results-screen-chromium`,
+so the branch name is cut off. A rerun of `npx playwright test e2e/role-track`
+passed 28 of 28. An earlier full run on the same day passed all 46. E55
+changed only lesson data, which no branch play-through reads.
+
+The cost: a green change reads as a broken quiz, as QUIZ-301 describes for two
+other specs. The cause is not known. It can be the QUIZ-301 heading wait or a
+different timing fault.
+
+**Value alone:** the failing branch and the failed wait are named, so the
+flake can be fixed or tied to QUIZ-301.
+
+**Acceptance Criteria:**
+- The failing branch and the line of the failed wait are recorded, from a rerun
+  with `--repeat-each` or the trace
+- The flake is fixed, or this ticket is closed into QUIZ-301 with that evidence
+
+**Commit:** `. t Name the flaky branch play-through in role-track.spec.ts`
+
 ---
 
 ## Summary Table
@@ -31394,3 +31419,4 @@ that the cut drops from the badge.
 | QUIZ-793 | Two Vibe Coding rows give one study two sample sizes                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
 | QUIZ-794 | A gap guesser unit of "percent" reads as "50percent"                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
 | QUIZ-795 | writing-a-lesson does not state the 8-word badge limit                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-796 | A branch play-through in role-track.spec.ts failed once and passed on rerun                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
