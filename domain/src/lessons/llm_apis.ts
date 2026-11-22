@@ -315,7 +315,7 @@ export const routingBetweenCheapAndExpensiveModels: Lesson = {
             // QUIZ-818. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Routine queries against the ones that need the large model', 'Over 70 percent were routine and within reach of smaller models, and p99 latency fell from 1,847 to 387 ms', 'One 2026 pilot, models not named'],
-                ['A routed cheap and expensive pair against the expensive model alone', 'Can match its quality at a fraction of its cost: savings of up to 98 percent, and 58 and 45.8 percent in production', 'GPT-4-era studies, 2023 to 2024, and 2026 production, versions not named'],
+                ['A routed cheap and expensive pair against the expensive model alone', 'Can match its quality at a fraction of its cost: savings of up to 98 percent, and 58 and 45.8 percent in production', 'GPT-4-era studies, 2023 to 2024, a 2026 pilot and a Claude Code proxy'],
                 ['A model chosen per request with trimmed input against one model for all', 'Costs down 40 to 90 percent, quality up 4 to 7 percent', 'One study, 2024, models not named'],
                 ['A cluster-then-escalate cascade against the strongest model alone', 'Kept 97 to 99 percent of its accuracy, with less time per output token', 'One study, 2026, models not named'],
             ],
@@ -527,14 +527,14 @@ export const routersThatFallShort: Lesson = {
     idea: 'Suppose that your team buys a commercial router, so that each query goes to the right model at the right price. Nobody compares it with a simpler choice, because a router that decides on each query seems better than any fixed pick. As the product grows, the team also raises the cost budget of the router. This lesson looks at routers that fall short, in studies from 2026.',
     show: {
         illustrative: false,
-        alt: 'Six commercial LLM routers across 14 settings did no better than a router that picks at random between two well-chosen models at matched cost, and some did more than 10 points worse, in one 2026 study, models not named. As the cost budget grows, learned routers default to the most expensive model even when a cheaper one already suffices, in one 2026 study on RouterBench, models not named.',
+        alt: 'Six commercial LLM routers across 14 settings did no better than a router that picks at random between two well-chosen models at matched cost, and some did more than 10 points worse, in one 2026 study, models not named. As the cost budget grows, learned routers default to the most expensive model even when a cheaper one already suffices, in one 2026 study on RouterBench that names GPT-4 only as the quality level.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-818. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Six commercial routers against a random pick between two models', 'No better at matched cost, and some more than 10 points worse', 'One study, 2026, models not named'],
-                ['A larger cost budget against the cheaper model that suffices', 'Learned routers default to the most expensive model', 'One study, 2026, models not named'],
+                ['A larger cost budget against the cheaper model that suffices', 'Learned routers default to the most expensive model', 'One study, 2026, GPT-4 as the quality bar'],
             ],
             claimIds: ['llm_apis-60', 'llm_apis-61'],
         },
@@ -551,10 +551,10 @@ export const routersThatFallShort: Lesson = {
         },
         {
             heading: 'A larger cost budget against the cheaper model that suffices',
-            text: 'What happens when you give a learned router more budget? As the cost budget grows, learned routers default to the most expensive model even when a cheaper one already suffices. One 2026 study found this on RouterBench, unimodal and multimodal, and the row does not name the models. A ranking-based router cut cost by about 17 percent at GPT-4-level quality.',
+            text: 'What happens when you give a learned router more budget? As the cost budget grows, learned routers default to the most expensive model even when a cheaper one already suffices. One 2026 study found this on RouterBench, unimodal and multimodal, and the row names GPT-4 only as the quality level. A ranking-based router cut cost by about 17 percent at GPT-4-level quality.',
             claimId: 'llm_apis-61',
             check: { statement: 'In one 2026 study, learned routers kept cheap queries on a cheap model as the budget grew.', verdict: 'False' },
-            badge: 'One study, 2026, models not named',
+            badge: 'One study, 2026, GPT-4 as the quality bar',
         },
     ],
     myth: {
