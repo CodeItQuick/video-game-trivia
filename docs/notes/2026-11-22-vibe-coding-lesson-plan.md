@@ -497,3 +497,53 @@ The batches log each decision here, with the ticket id first.
   dates both IDE session clauses 2025 to 2026. The first lesson 16 gap round
   now asks for the percent agreement with human experts, in the words of the
   `-36` row, not a share of verdicts.
+- QUIZ-789-1. Lesson 19 puts the `-28` myth on the `-27` finding. The myth
+  is the direct negation of `-27`, and both rows cite sources [30] and [31].
+- QUIZ-789-2. Lesson 19 gets no gap guesser, as the plan says, and its
+  detective case is illustrative. Two invented clues rule out a newer model
+  and help that felt clearer, and the `-27` and `-83` clues point to
+  expert-shaped help.
+- QUIZ-789-3. `-82` names the GPT-3.5 era for the 2023 semester and ChatGPT,
+  a product, for the 2025 lab study. The finding names the era and says that
+  the ChatGPT study names no model version (QUIZ-757-3).
+- QUIZ-789-4. Lesson 20 keeps the `-59` myth, although it shares no source
+  with a claim of the lesson. Its row is the direct negation of the "roll of
+  the dice" in `-23`, and its boundary contradicts the fix loop of `-89`
+  (log entry 98). It sits on the `-23` finding, because that finding asks
+  whether asking again is reliable, the question that the myth answers.
+- QUIZ-789-5. Lesson 20 links to `checking-its-own-work` in
+  `llm_fundamentals`, the plan Overlap lesson, in place of the chain to
+  lesson 21 (QUIZ-760-3). Lesson 19 links to lesson 20.
+- QUIZ-789-6. Lesson 21 takes two gap guesser rounds on `-07`, "over 20
+  percent" and "nearly 40 percent", with `low` and `high` equal and "over"
+  and "nearly" kept in the question and the reveal (QUIZ-755-2).
+- QUIZ-789-7. `-49` names GitHub Copilot, Claude Code and Codex, products,
+  and no model. The finding says so, and it names the baseline of each row:
+  2025 streamed chat sessions for `-07` and 2026 agent workloads for `-49`
+  (QUIZ-754-3).
+- QUIZ-789-8. Lesson 21 has no `seeLessonId`. The next lesson,
+  `where-the-evidence-stops`, is in QUIZ-790, and the link from lesson 18 to
+  lesson 19 crosses from QUIZ-788. The conductor adds both at merge
+  (QUIZ-753-3).
+- QUIZ-789-9. The batch worktree has no lesson from QUIZ-784 to QUIZ-788, so
+  the group-title literal of `domain/tests/lessons.test.ts` lists only
+  Builders & Skills and Iteration & Repair, and the per-area count in
+  `server/tests/role-track.test.js` is 6. The merge resolves the overlap.
+- QUIZ-789-10. No claim moved between lessons. Each lesson keeps the claims,
+  the myth and the games of the plan table.
+- QUIZ-789-11. The fresh read failed four short strings, and each one dropped
+  a model or a year of its row. The `-83` table cell ties the preference to
+  the 2025 students. The `-27` detective clue and solution name GPT-4 for
+  2024 and no model for 2026, and the solution names GPT-4 and GPT-4o for
+  `-83`.
+- QUIZ-789-12. `-89` has two 2025 sources: one with ChatGPT, and one of
+  MATLAB engineering students with no model named. The alt, the table cell,
+  the badge, the detective clue, the solution and the finding paragraph now
+  name all three sources. The badge reads "GPT-4o 2024, ChatGPT 2025, one
+  unnamed 2025", inside 8 words.
+- QUIZ-789-13. The `-82` table cell scopes "rarely refined" to the 2025
+  ChatGPT users, and the `-83` aside reads "In these studies".
+- QUIZ-789-14. Each check, clue, gap question, badge and cell that dropped
+  the "models not named" note of its row now carries it. The `-89` check
+  keeps its years and no model note, because the note takes it past 20
+  words (QUIZ-776-6).

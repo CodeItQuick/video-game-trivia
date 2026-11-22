@@ -270,6 +270,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         vibeGroup(iterationRepair, [
             'a-loop-not-one-prompt',
             'when-re-prompting-stops-working',
+            'explaining-the-error',
+            'fixing-it-or-asking-again',
+            'where-the-waiting-sits',
         ]),
         vibeGroup(prototypeProduction, [
             'where-the-evidence-stops',
