@@ -337,7 +337,7 @@ exports.anUpgradeThatRegresses = {
             {
                 question: 'Model upgrades with up to 7.3 points of aggregate gain: up to what share of items reliably got worse?',
                 min: 0, max: 30, low: 8.3, high: 8.3, unit: '%', claimId: 'llm_apis-103',
-                reveal: 'Up to 8.3 percent of items reliably got worse.',
+                reveal: 'Up to 8.3 percent, in a row whose sources are GPT-5.4 to GPT-5.6 upgrades in 2026 and Llama 1 to Llama 2 in 2024. The row does not say which source gave the figures.',
             },
         ],
     },
@@ -465,7 +465,7 @@ exports.whatAnIntegrationCostsToKeep = {
             {
                 text: 'Test only the model answers, because API, integration and configuration errors are rare.',
                 claimId: 'llm_apis-49',
-                feedback: 'The finding "Integration errors among the bugs of three coding tools" rules this out.',
+                feedback: 'In three coding tools, these errors were 37.3 percent of reported bugs, so do not assume that they are rare.',
             },
             {
                 text: 'Count on public forum answers to resolve integration problems, as they do for established fields.',

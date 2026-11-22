@@ -480,3 +480,12 @@ The batches log each decision here, with the ticket id first.
   resolves the overlap at merge.
 - QUIZ-824-7. The look at each page at 1280 px and 375 px did not run in this
   batch, as QUIZ-811-10. The tests, the build and the snapshot ran.
+- QUIZ-824-8. The fresh read found that the `-103` gap reveal gave 8.3 with
+  no model and no year. The ledger row and its source list do not tie 7.3 and
+  8.3 to one of the two sources, so the reveal names both sources and says
+  that the row does not say which one gave the figures (log entry 188).
+- QUIZ-824-9. The fresh read found that the `-49` ship-it feedback applied a
+  finding on three coding tools to the reader's app. The feedback now gives
+  the scope: "In three coding tools, these errors were 37.3 percent of
+  reported bugs". This is the one feedback that states its figure, against
+  the rule that feedback points back, because the scope needs the figure.
