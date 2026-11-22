@@ -358,8 +358,8 @@ exports.whereTheEvidenceStops = {
             // QUIZ-790. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['What builders say about what they built', 'Fast but flawed: they report reliability and maintainability concerns', 'Practitioner accounts, 2025, self-report, no model named'],
-                ['Product teams: prototypes against production', 'Early front-end prototypes, rarely production, and integration is the main bottleneck after the minimum viable product', '22 product team members, 2025, and 85 users, 2026'],
-                ['Prototypes and interfaces against production and safety-critical use', 'Evidence strongest for prototypes and interface work, weakest for production, data-intensive and safety-critical use', 'A review to October 2025 and a 2026 study, no failure rate'],
+                ['Product teams: prototypes against production', 'Early front-end prototypes, rarely production, and integration is the main bottleneck after the minimum viable product', '22 product team members, 2025, and 85 users, 2026, models not named'],
+                ['Prototypes and interfaces against production and safety-critical use', 'Evidence strongest for prototypes and interface work, weakest for production, data-intensive and safety-critical use', 'A review to October 2025 and a 2026 study, no failure rate, no model graded'],
             ],
             claimIds: ['vibe_coding-08', 'vibe_coding-51', 'vibe_coding-09'],
         },
@@ -397,16 +397,16 @@ exports.whereTheEvidenceStops = {
             { label: 'The staffing', text: 'The team added two people last month, and the stall did not move.' },
             { label: 'The ticket log', text: 'Every open ticket is about the connection to the billing API and the deployment pipeline.' },
             {
-                label: 'The 2025 product team interviews', claimId: 'vibe_coding-51',
-                text: 'In 2025 interviews with 22 product team members, integration with backends, APIs and deployment pipelines was the main bottleneck after the minimum viable product.',
+                label: 'The product team studies', claimId: 'vibe_coding-51',
+                text: 'In 2025 interviews with 22 product team members and a 2026 mixed-methods study of 85 surveyed users, integration with backends, APIs and deployment pipelines was the main bottleneck after the minimum viable product. The row names no model.',
             },
             {
-                label: 'The review to October 2025', claimId: 'vibe_coding-09',
-                text: 'A multivocal review to October 2025 found the evidence for vibe coding strongest for prototypes and user-interface work, and weakest for production use.',
+                label: 'The review and the 2026 study', claimId: 'vibe_coding-09',
+                text: 'A multivocal review to October 2025 and a 2026 mixed-methods study of 124 users found the evidence for vibe coding strongest for prototypes and user-interface work, and weakest for production use. The row grades no model.',
             },
             {
                 label: 'The 2025 practitioner accounts', claimId: 'vibe_coding-08',
-                text: 'In 2025 practitioner accounts, vibe coders reported reliability and maintainability concerns about what they built.',
+                text: 'In 2025 practitioner accounts, vibe coders reported reliability and maintainability concerns about what they built. The row names no model.',
             },
         ],
         suspects: ['The front-end screens', 'The size of the team', 'Integration with the backend, the APIs and the deployment pipeline'],
@@ -478,7 +478,7 @@ exports.theProductionReadinessCliff = {
             heading: 'Polished screens against the backend behind them',
             text: 'What sits behind a polished demo from an app builder? AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality. A 2026 study tested six platforms in three domains, 18 evaluation cells in all, and the row does not name the models behind them. Concurrency handling scored as low as 6 percent. The authors call the result descriptive of their sample.',
             claimId: 'vibe_coding-12',
-            check: { statement: 'In a 2026 study, no AI app builder platform scored above 60 percent on engineering quality.', verdict: 'True' },
+            check: { statement: 'In a 2026 study, none of six AI app builder platforms scored above 60 percent on engineering quality.', verdict: 'True' },
             badge: 'Six platforms, 2026, models not named',
             withMyth: true,
         },
@@ -563,16 +563,16 @@ exports.nonCodersPastThePrototype = {
     idea: 'Suppose that a clinic manager who has never written code builds a working tool in an afternoon with an AI app builder. The tool works, the staff like it, and the manager now plans to run it alone for years. Everyone is impressed, the manager most of all. This lesson looks at how far a non-coder gets past the prototype, in studies and case reports from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Domain experts with little or no coding experience built working single-purpose tools quickly, an omics analysis platform in under 10 minutes and four prompts and a clinical inventory app meeting all eight requirements in about 13 hours, in 2026 self-evaluated case reports, one with Claude Code on Claude Sonnet 4.6. Non-technical users build high-fidelity throw-away prototypes, but deployment and long-term maintenance stay dependent on technical expertise, in 2025 and 2026 studies with no model named. Novices in an AI full-site generator, Wix ADI in 2025, finished onboarding, then task completion fell to 67 and then 33 percent. Builders who let the AI write freely, in Cursor on Claude 3.5 Sonnet in 2026, produced working code, but 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate.',
+        alt: 'Domain experts with little or no coding experience built working single-purpose tools quickly, an omics analysis platform in under 10 minutes and four prompts and a clinical inventory app meeting all eight requirements in about 13 hours, in 2026 self-evaluated case reports, one with Claude Code on Claude Sonnet 4.6. Non-technical users build high-fidelity throw-away prototypes, but deployment and long-term maintenance stay dependent on technical expertise, in 2025 and 2026 studies with no model named. Novices in an AI full-site generator, Wix ADI in 2025 with no model named, finished onboarding, then task completion fell to 67 and then 33 percent. Builders who let the AI write freely, in Cursor on Claude 3.5 Sonnet in 2026, produced working code, but 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-790. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Domain experts and a working single-purpose tool', 'Working tools quickly: under 10 minutes and four prompts, or about 13 hours for all eight requirements', 'Case reports, 2026, self-evaluated'],
+                ['Domain experts and a working single-purpose tool', 'Working tools quickly: under 10 minutes and four prompts, or about 13 hours for all eight requirements', 'Case reports, 2026, self-evaluated, one on Claude Code with Claude Sonnet 4.6'],
                 ['A throw-away prototype against deployment and upkeep', 'High-fidelity prototypes, but deployment and maintenance stay dependent on technical expertise', 'Survey, hackathon and account, 2025 and 2026, no model named'],
                 ['Onboarding against customization in a site generator', 'Onboarding finished, then task completion fell to 67 and then 33 percent', 'Twelve novices, Wix ADI, 2025, no model named'],
-                ['Free AI writing against an explanation gate', 'Code that works as well, but 77 percent failed maintenance in an AI blackout, against 39 percent', '78 learners, Cursor on Claude 3.5 Sonnet, 2026'],
+                ['Free AI writing against an explanation gate', 'Code that works as well as scaffolded builders\' code, but 77 percent failed maintenance in an AI blackout, against 39 percent', '78 learners, Cursor on Claude 3.5 Sonnet, 2026'],
             ],
             claimIds: ['vibe_coding-31', 'vibe_coding-10', 'vibe_coding-67', 'vibe_coding-50'],
         },
@@ -625,12 +625,12 @@ exports.nonCodersPastThePrototype = {
             {
                 question: 'Builders who let the AI write freely took a maintenance task during an AI blackout. What share of them failed it?',
                 min: 0, max: 100, low: 77, high: 77, unit: 'percent', claimId: 'vibe_coding-50',
-                reveal: '77 percent, in a 2026 experiment with 78 AI-native learners.',
+                reveal: '77 percent, in a 2026 experiment with 78 AI-native learners in Cursor on Claude 3.5 Sonnet.',
             },
             {
                 question: 'Builders who worked with an explanation gate took the same task. What share of them failed it?',
                 min: 0, max: 100, low: 39, high: 39, unit: 'percent', claimId: 'vibe_coding-50',
-                reveal: '39 percent, in the same 2026 experiment.',
+                reveal: '39 percent, in the same 2026 experiment in Cursor on Claude 3.5 Sonnet.',
             },
         ],
     },
