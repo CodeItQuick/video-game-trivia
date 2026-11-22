@@ -3,6 +3,7 @@ import { CONTEXT_RETRIEVAL_CATEGORIES, type ContextRetrievalCategory } from '../
 import { LLM_EVALUATION_CATEGORIES, type LLMEvaluationCategory } from '../llm_evaluation_questions/llm-evaluation-categories.js';
 import { LLM_FUNDAMENTALS_CATEGORIES, type LLMFundamentalsCategory } from '../llm_fundamentals_questions/llm-fundamentals-categories.js';
 import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
+import { VIBE_CODING_CATEGORIES, type VibeCodingCategory } from '../vibe_coding_questions/vibe-coding-categories.js';
 
 /**
  * The groups of an area's lessons, in reading order. QUIZ-584. One list holds
@@ -15,6 +16,7 @@ import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_quest
  * The How LLMs Work order is in `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md` (E53). Each
  * batch adds its lessons to their group, because a group names only lessons that exist.
  * The Context & Retrieval order is in `docs/notes/2026-11-21-context-retrieval-lesson-plan.md` (E54).
+ * The Vibe Coding order is in `docs/notes/2026-11-22-vibe-coding-lesson-plan.md` (E55).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -35,6 +37,10 @@ const [samplingReproducibility, tokensTraining, hallucinationFabrication, confid
 const retrievalGroup = (title: ContextRetrievalCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
 const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = CONTEXT_RETRIEVAL_CATEGORIES;
+
+const vibeGroup = (title: VibeCodingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [buildersSkills] = VIBE_CODING_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -240,5 +246,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'cutting-and-ordering-code-context',
             'documentation-for-an-unfamiliar-library',
         ]),
+    ],
+    vibe_coding: [
+        vibeGroup(buildersSkills, []),
     ],
 };
