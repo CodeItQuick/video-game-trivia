@@ -302,14 +302,14 @@ exports.aValidOutputCanBeWrong = {
     idea: 'Suppose that your pipeline asks a small model for a nested JSON answer, and every output now passes the schema check. The dashboard turns green, and the team celebrates. But the schema check asks only whether the shape fits, not whether the answer is right. This lesson looks at what a valid output can still get wrong, in studies from 2026.',
     show: {
         illustrative: false,
-        alt: 'Hard schema decoding on sub-3B models raised schema validity from 61.5 to 100 percent while answer accuracy fell from 19.7 to 11.0 percent, on Qwen2.5-0.5B, Qwen2.5-1.5B and SmolLM2-1.7B in 2026, and a 1B model in a second study. As nested output grew more complex, models put correct values in the wrong place before they got values wrong: DeepSeek-V4-Flash misplaced 35 percent of recalled values and Qwen2.5-7B 74 percent, in six 2026 models from 7B to frontier.',
+        alt: 'Hard schema decoding on sub-3B models raised schema validity from 61.5 to 100 percent while answer accuracy fell from 19.7 to 11.0 percent, on Qwen2.5-0.5B, Qwen2.5-1.5B and SmolLM2-1.7B in 2026, and a 1B model in a second study. As nested output grew more complex, models put correct values in the wrong place before they got values wrong: DeepSeek-V4-Flash misplaced 35 percent of recalled values at the highest complexity, in six 2026 models from 7B to frontier. In the same tests, Qwen2.5-7B misplaced 74 percent.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
             // QUIZ-814. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Schema validity against answer accuracy under hard schema decoding', 'Validity rose from 61.5 to 100 percent while accuracy fell from 19.7 to 11.0 percent', 'Qwen2.5-0.5B, Qwen2.5-1.5B, SmolLM2-1.7B, 2026'],
-                ['Values in the wrong place against wrong values in nested output', 'Misplaced values came first: 35 percent for DeepSeek-V4-Flash, 74 percent for Qwen2.5-7B', 'Six 2026 models, 7B to frontier'],
+                ['Values in the wrong place against wrong values in nested output', 'Misplaced values came first: 35 percent for DeepSeek-V4-Flash at the highest complexity, 74 percent for Qwen2.5-7B', 'Six 2026 models, 7B to frontier'],
             ],
             claimIds: ['llm_apis-19', 'llm_apis-22'],
         },
@@ -326,7 +326,7 @@ exports.aValidOutputCanBeWrong = {
         },
         {
             heading: 'Values in the wrong place against wrong values in nested output',
-            text: 'So where does a valid output go wrong? As nested output grows more complex, models put correct values in the wrong place before they get values wrong. At the highest complexity, DeepSeek-V4-Flash misplaced 35 percent of the values that it recalled, and Qwen2.5-7B misplaced 74 percent. Tests of six 2026 models from 7B to frontier found this, and the row names only these two models.',
+            text: 'So where does a valid output go wrong? As nested output grows more complex, models put correct values in the wrong place before they get values wrong. At the highest complexity, DeepSeek-V4-Flash misplaced 35 percent of the values that it recalled. In the same tests, Qwen2.5-7B misplaced 74 percent. Tests of six 2026 models from 7B to frontier found this, and the row names only these two models.',
             claimId: 'llm_apis-22',
             check: { statement: 'In 2026 tests of six models, models got nested values wrong before they put values in the wrong place.', verdict: 'False' },
             badge: 'Six 2026 models, 7B to frontier',
@@ -401,7 +401,7 @@ exports.whatConstrainedDecodingFixes = {
             // QUIZ-814. The recap after the findings, one card for each finding, in their order. Each row with two directions gets one card, for its first clause (QUIZ-758-1).
             cards: [
                 { label: 'Schema validity on 0.5B to 8B open models: constrained decoding, against no constraint', bin: 0, result: 'Constrained decoding took schema validity to 100 percent, but did not reliably raise semantic accuracy, in three 2026 studies.' },
-                { label: 'Type-coercion failures on 0.6B to 4B models: constrained decoding, against no constraint', bin: 0, result: 'Constrained decoding rescued type-coercion failures, but not instruction-semantic failures, in five 2026 models not named.' },
+                { label: 'Type-coercion failures on 0.6B to 4B models: constrained decoding, against no constraint', bin: 0, result: 'Constrained decoding rescued type-coercion failures, but not instruction-semantic failures, in 2026 tests of five models, not named.' },
                 { label: 'Generation tasks on base models: constrained decoding, against no constraint', bin: 0, result: 'It helped base models, but degraded instruction-tuned models, in 11 models in 2025, not named.' },
                 { label: 'Accuracy on open models: constrained-decoding JSON, against plain JSON generation', bin: 1, result: 'Plain JSON generation was more accurate, in one 2026 benchmark, models not named.' },
             ],
@@ -489,7 +489,7 @@ exports.theSchemaIsAPromptToo = {
     idea: 'Suppose that your JSON schema came straight from the database: terse keys, and field descriptions that someone wrote a year ago. The prompt carries the instructions, so the schema only sets the shape, right? Nobody reviews the schema the way that they review the prompt. This lesson looks at what the words in a schema do to the answers, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'When schema field descriptions conflicted with the prompt, accuracy fell by 5 to 45 points, and Claude Haiku 4.5 fell from 52.5 to 7 percent, in one 2026 study of ten configurations from two vendors, including GPT-4.1, GPT-5.4 and GPT-5.5. Changing only the wording of schema keys changed accuracy under constrained decoding, upward for some models and downward for others, in seven 2026 models that the row does not name. Rewriting a JSON schema so that a model can read it raised extraction accuracy by up to 64.7 percent and cut extraction errors by 92 percent within the first retry, in one 2025 industry study.',
+        alt: 'When schema field descriptions conflicted with the prompt, accuracy fell by 5 to 45 points, and Claude Haiku 4.5 fell from 52.5 to 7 percent, in one 2026 study of ten configurations from two vendors, including GPT-4.1, GPT-5.4 and GPT-5.5. Changing only the wording of schema keys changed accuracy under constrained decoding, upward for some models and downward for others, in 2026 tests of seven models that the source does not name. Rewriting a JSON schema so that a model can read it raised extraction accuracy by up to 64.7 percent and cut extraction errors by 92 percent within the first retry, in one 2025 industry study.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
