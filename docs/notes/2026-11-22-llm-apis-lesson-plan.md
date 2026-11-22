@@ -407,3 +407,46 @@ the requirements assume.
 ## Decision log
 
 The batches log each decision here, with the ticket id first.
+
+- QUIZ-811-1. Which count does the setup commit give the `llm-apis` branch
+  in `role-track.test.js`? 0, as `92ba2eca` did for `agent_specs`, because
+  the setup commit adds no lesson. Batch 1 raises it to 3, the literal that
+  step 5 of the area-opening steps names.
+- QUIZ-811-2. Which card does `-93` give the lesson 1 lineup? Its first
+  clause, native tool calling against the raw-JSON surface. The row has a
+  second direction, model scale, and that stays in the finding text
+  (QUIZ-758-1). Both rows then favor one side, so the `-02` card takes the
+  form "B, against A" (QUIZ-771-2).
+- QUIZ-811-3. Where does the `-13` myth go? On the `-02` finding. Its
+  boundary states the `-02` result, a shorter retrieved list against the full
+  catalog, and it shares sources [2] and [4] with `-02` (QUIZ-760-4). The myth
+  text gives no year and no model, as its row gives none.
+- QUIZ-811-4. How do the findings name the models? `-08` names GPT-5 Mini and
+  Grok 4.1 Fast, and says that the row does not name the other eight. `-04`
+  names GPT-4o, and gives only the families of the other 13. `-93` gives only
+  sizes (675B, 7B to 8B), so its finding says that the row does not name the
+  models. `-02`, `-03`, `-05`, `-124` and `-128` name no model, and each
+  finding says so (QUIZ-756-2).
+- QUIZ-811-5. Where does "one study" go? Only on `-03` and `-124`, whose
+  boundaries say "One study". The findings on `-93`, `-05` and `-128` say
+  "tests of" or "a test of", and `-02` says "four studies", as its boundary
+  does (log entry 148).
+- QUIZ-811-6. Does `-128` move to lesson 5? No. It grades the load that a
+  complex response puts on one call, which is the lesson 2 mechanism. Its
+  claim text holds "3 to 50", but lesson 2 keeps the two gap rounds of the
+  plan table, on `-08` and `-03`.
+- QUIZ-811-7. In which order do the lesson 3 findings go? `-05`, `-04`, then
+  `-124`: the reader's own chain first, then the hardest chains, then the
+  calls that need no chain. The plan Claims column lists `-04` first. The
+  `claimIds` follow the finding order.
+- QUIZ-811-8. A fourth sentence on `-03` said that a long context window did
+  not protect the models. No row states that cause, so it went out, and the
+  paragraph keeps three sentences. On `-05`, the aside gives the 33 points
+  and the row's own reading, that the errors are not independent, and no
+  further inference.
+- QUIZ-811-9. Lesson 3 sets no `seeLessonId`. Its next lesson,
+  `getting-the-arguments-right`, comes in QUIZ-812, and that merge adds the
+  link (QUIZ-753-3).
+- QUIZ-811-10. The look at each page at 1280 px and 375 px did not run in this
+  batch. The tests, the build and the snapshot ran. Step 9 of the bolt plan
+  runs the look on the whole area.

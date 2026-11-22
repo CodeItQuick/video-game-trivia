@@ -347,6 +347,10 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
     ],
     llm_apis: [
-        apisGroup(toolCallingSelection, []),
+        apisGroup(toolCallingSelection, [
+            'fewer-tools-in-front-of-the-model',
+            'what-makes-one-call-harder',
+            'calls-that-depend-on-calls',
+        ]),
     ],
 };
