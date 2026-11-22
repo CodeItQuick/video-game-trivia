@@ -21,7 +21,7 @@ const [groundingSources, searchRanking, chunkingPreparation, contextSelection, l
 const vibeGroup = (title, lessonIds) => ({ title, lessonIds });
 const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, prototypeProduction] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
 const specsGroup = (title, lessonIds) => ({ title, lessonIds });
-const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
+const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -302,6 +302,11 @@ exports.lessonGroups = {
             'reviewing-a-requirements-document',
             'checking-user-stories',
             'drafting-requirements-with-a-model',
+            'eliciting-requirements-with-a-model',
+            'from-requirements-to-formal-logic',
+        ]),
+        specsGroup(specDrivenWorkflow, [
+            'how-experienced-developers-use-specs',
         ]),
     ],
 };

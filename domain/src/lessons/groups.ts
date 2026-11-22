@@ -46,7 +46,7 @@ const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, 
 
 const specsGroup = (title: AgentSpecsCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
-const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs] = AGENT_SPECS_CATEGORIES;
+const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = AGENT_SPECS_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -328,6 +328,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'reviewing-a-requirements-document',
             'checking-user-stories',
             'drafting-requirements-with-a-model',
+            'eliciting-requirements-with-a-model',
+            'from-requirements-to-formal-logic',
+        ]),
+        specsGroup(specDrivenWorkflow, [
+            'how-experienced-developers-use-specs',
         ]),
     ],
 };
