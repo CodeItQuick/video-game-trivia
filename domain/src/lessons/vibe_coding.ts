@@ -340,3 +340,348 @@ export const sayingWhatYouWant: Lesson = {
 };
 
 export const quiz783Lessons: readonly Lesson[] = [whoVibeCodes, programmingKnowledgeStillCounts, sayingWhatYouWant];
+
+// ---- QUIZ-789: lessons 19 to 21, Iteration & Repair. ----
+
+export const explainingTheError: Lesson = {
+    id: 'explaining-the-error',
+    area: 'vibe_coding',
+    title: 'Explaining the error',
+    claimIds: ['vibe_coding-82', 'vibe_coding-27', 'vibe_coding-83', 'vibe_coding-47', 'vibe_coding-28'],
+    headings: {
+        idea: 'Help That Feels Clear',
+        show: 'What Error Help Did',
+        apply: 'Building Error Help',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a new developer on your team pastes an error from generated code into a chat window and asks what it means. The model answers in friendly plain language, and the developer nods along. Twenty minutes later the error is still there. This lesson looks at what kind of error help speeds the repair of a novice, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Novices who ask an AI for debugging help mostly send short requests with little context, in a 2023 semester of the GPT-3.5 era and a 2025 lab study with ChatGPT, with no model version named. A plain-language LLM explanation makes novices feel that an error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks in 2024, and perceived gains did not reach debugging performance in a 2026 study. Error help shaped like an expert explanation speeds novice repair where a stock LLM explanation does not, with GPT-4 in 2024 and GPT-4o in 2025. In one 2025 study, students who asked the LLM to fix errors were more likely to end with runnable code, with the models not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-789. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Short debugging requests against requests with context', 'Mostly short, with little context, and rarely refined', 'Students, 2023 GPT-3.5 era and 2025 ChatGPT'],
+                ['A plain-language explanation against a faster fix', 'Felt clearer, and GPT-4 beat compiler messages in 1 of 6 tasks', 'GPT-4, 2024, and 103 participants, 2026'],
+                ['An expert-style explanation against a stock LLM explanation', 'Expert-shaped help sped repair, although students preferred the baseline', 'CS1 students, GPT-4 2024 and GPT-4o 2025'],
+                ['Queries that ask for a fix against queries that do not', 'More likely to end with runnable code, regardless of prior knowledge', 'One 2025 study, models not named'],
+            ],
+            claimIds: ['vibe_coding-82', 'vibe_coding-27', 'vibe_coding-83', 'vibe_coding-47'],
+        },
+    },
+    // QUIZ-789. From the reader's own case (what a novice sends), to a plain explanation, to an expert-shaped one, to a request for the fix itself.
+    findings: [
+        {
+            heading: 'Short debugging requests against requests with context',
+            text: 'What does a novice actually send when they ask an AI for debugging help? Novices who ask an AI for debugging help mostly send short requests with little context. Many debugging queries gave no description of the problem or of the intended behavior, and ChatGPT users wrote brief zero-shot prompts and rarely refined them. The sources are more than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester, in the GPT-3.5 era, and a 2025 lab study of 20 introductory students with ChatGPT, with no model version named. These were students on course tasks, not builders of whole apps.',
+            claimId: 'vibe_coding-82',
+            check: { statement: 'In a 2023 semester, novices mostly sent long debugging requests full of context.', verdict: 'False' },
+            badge: 'Students, 2023 GPT-3.5 era and 2025 ChatGPT',
+        },
+        {
+            heading: 'A plain-language explanation against a faster fix',
+            text: 'So does a plain-language explanation of the error help? An LLM\'s plain-language explanation of an error makes novices feel that the error is clearer, without making them fix it faster. In a 2024 within-subjects study of 106 students, GPT-4 explanations beat compiler messages in 1 of 6 tasks. A 2026 crowdsourced study of 103 participants found that the perceived gains did not reach objective debugging performance, and the row does not name its model.',
+            claimId: 'vibe_coding-27',
+            check: { statement: 'In a 2024 study, GPT-4 error explanations beat compiler messages in 1 of 6 tasks.', verdict: 'True' },
+            badge: 'GPT-4, 2024, and 103 participants, 2026',
+            withMyth: true,
+        },
+        {
+            heading: 'An expert-style explanation against a stock LLM explanation',
+            text: 'What kind of explanation does speed up the repair? Error help shaped like an expert\'s explanation speeds novice repair where a stock LLM explanation does not. Handwritten expert explanations beat GPT-4 in 2024, and GPT-4o tuned to the expert style beat baseline GPT-4o in 2025, although the students preferred the baseline. Both were within-subjects studies of CS1 students on six debugging tasks each, 106 students with GPT-4 and 80 with GPT-4o.',
+            claimId: 'vibe_coding-83',
+            check: { statement: 'In 2025, students preferred GPT-4o tuned to an expert\'s style over baseline GPT-4o.', verdict: 'False' },
+            badge: 'CS1 students, GPT-4 2024 and GPT-4o 2025',
+            aside: {
+                heading: 'What Moved Reruns and Failures More',
+                text: 'In the same two studies, the task itself affected reruns and failures more than the message style did. The message style still moved the repair, but it was not the largest effect on reruns and failures.',
+            },
+        },
+        {
+            heading: 'Queries that ask for a fix against queries that do not',
+            text: 'And what about asking the model to fix the error outright? Students building a frontend through an LLM alone were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge. One 2025 study found this, with students restricted to LLM-written code on a frontend framework. The row does not name or compare the models. It holds for runnable code at the end of that task, and it does not say that the code was correct.',
+            claimId: 'vibe_coding-47',
+            check: { statement: 'In one 2025 study, fix requests helped only students with prior programming knowledge.', verdict: 'False' },
+            badge: 'One 2025 study, models not named',
+        },
+    ],
+    myth: {
+        claimId: 'vibe_coding-28',
+        heading: 'The myth of the explanation that fixes the bug',
+        text: 'The belief goes like this: asking the AI to explain an error in plain language is enough for a novice to fix it. We searched for this belief and found it contradicted by two controlled studies, in 2024 with GPT-4 and in 2026. The explanations felt better and did not reliably speed up repair.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'Your team gave two groups of junior developers an AI help button for errors in generated code, for one month. One group fixed its errors faster, and the other group did not. Find what set the groups apart.',
+        illustrative: true,
+        clues: [
+            { label: 'The model version', text: 'Both help buttons ran the same model version.' },
+            { label: 'The survey', text: 'Both groups rated their help as clear and easy to read.' },
+            { label: 'The message templates', text: 'The button of the faster group shaped each explanation like an expert\'s, and the button of the other group gave the stock explanation.' },
+            {
+                label: 'The 2024 and 2026 studies', claimId: 'vibe_coding-27',
+                text: 'In 2024 and 2026 studies, a plain-language LLM explanation made novices feel that the error was clearer, without making them fix it faster.',
+            },
+            {
+                label: 'The 2025 GPT-4o study', claimId: 'vibe_coding-83',
+                text: 'In a 2025 study of 80 CS1 students, GPT-4o tuned to an expert\'s style beat baseline GPT-4o, and expert-shaped help speeds novice repair.',
+            },
+        ],
+        suspects: ['A newer model', 'Help that felt clearer', 'Help shaped like an expert\'s explanation'],
+        culprit: 2,
+        solution: 'Help shaped like an expert\'s explanation. Both buttons ran the same model, which rules out a newer model, and both groups found their help clear, which rules out clarity. In 2024 and 2026 studies, help that felt clearer did not make novices fix errors faster, and in 2024 and 2025 studies, expert-shaped help sped repair where a stock LLM explanation did not.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team builds a help button for new developers who hit errors in generated code. The draft sends the bare error to a stock model, shows its plain-language explanation, and tells the developer not to ask the model for a fix. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the request box as it is. Novices describe the problem and the intended behavior when they ask for help.',
+                claimId: 'vibe_coding-82',
+                feedback: 'The finding "Short debugging requests against requests with context" rules this out.',
+            },
+            {
+                text: 'Ship the stock plain-language explanation, because help that feels clearer makes novices fix errors faster.',
+                claimId: 'vibe_coding-27',
+                feedback: 'The finding "A plain-language explanation against a faster fix" rules this out.',
+            },
+            {
+                text: 'Pick the message style that students say they prefer, because the preferred style speeds repair.',
+                claimId: 'vibe_coding-83',
+                feedback: 'The finding "An expert-style explanation against a stock LLM explanation" rules this out.',
+            },
+            {
+                text: 'Keep the rule against fix requests, because asking the model to fix errors made no difference to runnable code.',
+                claimId: 'vibe_coding-47',
+                feedback: 'The finding "Queries that ask for a fix against queries that do not" rules this out.',
+            },
+            {
+                text: 'Ask the developer for the problem and the intended behavior, shape the explanation like an expert\'s, allow fix requests, and measure repair time, not how clear the help felt.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover when a builder must stop asking the AI and fix the code by hand.',
+        seeLessonId: 'fixing-it-or-asking-again',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const fixingItOrAskingAgain: Lesson = {
+    id: 'fixing-it-or-asking-again',
+    area: 'vibe_coding',
+    title: 'Fixing it or asking again',
+    claimIds: ['vibe_coding-89', 'vibe_coding-23', 'vibe_coding-61', 'vibe_coding-24', 'vibe_coding-59'],
+    headings: {
+        idea: 'Ask Again or Open the Code?',
+        show: 'What the Repair Studies Found',
+        apply: 'Choosing the Repair',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your vibe-coded app breaks, and the first fix from the AI does not work. The obvious next move is to paste the error back and ask again, and then again. At some point you start to wonder whether the tool fixes the code or only rearranges it. This lesson looks at when to keep asking the AI and when to fix the code yourself, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Novices given a task that the AI cannot solve outright loop on submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault, with GPT-4o in 2024 and ChatGPT in 2025. Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts and manual practice, in three 2025 sources with the models not named. Learners who meet a runnable bug in generated code tend to edit the code directly and succeed more often on the next attempt, while a wrong program caused by the prompt leads them to refine the prompt, in a 2026 course with the models not named. Builders move from prompting to manual editing as tasks get harder, and most edits are short last-mile repairs, often a single line, in 2025 with the models not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-789. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Diagnosing the fault against a loop of fix requests', 'A loop of submitting the wrong code and asking the AI to fix it', 'Novices, GPT-4o 2024 and ChatGPT 2025'],
+                ['Prompting alone against debugging by hand', 'A roll of the dice, and debugging pulls the builder back into programming', 'Three 2025 sources, models not named'],
+                ['A bug in the code against a bug in the prompt', 'Edit a runnable bug directly, refine the prompt for a wrong program', '917 students, 2026, models not named'],
+                ['Prompting on easy tasks against hand edits on hard ones', 'More hand edits as tasks get harder, mostly short, often one line', '355 students, 2025, models not named'],
+            ],
+            claimIds: ['vibe_coding-89', 'vibe_coding-23', 'vibe_coding-61', 'vibe_coding-24'],
+        },
+    },
+    // QUIZ-789. From the reader's own case (the loop), to whether asking again is reliable, to where the bug came from, to the size of the hand edits.
+    findings: [
+        {
+            heading: 'Diagnosing the fault against a loop of fix requests',
+            text: 'What happens when a novice meets a task that the AI cannot solve outright? Novices given such a task fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault. Three groups showed this: 37 students with ChatGPT in 2025, 30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging, and 2025 engineering students who could not find and fix bugs in generated MATLAB code. The 2025 ChatGPT study names no model version.',
+            claimId: 'vibe_coding-89',
+            check: { statement: 'In 2024 and 2025 studies, novices facing a task the AI could not solve diagnosed the fault themselves.', verdict: 'False' },
+            badge: 'Novices, GPT-4o 2024 and ChatGPT 2025',
+        },
+        {
+            heading: 'Prompting alone against debugging by hand',
+            text: 'So is asking again a reliable way to fix a vibe-coded app? Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts and manual practice. A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer who built a 3D simulator with Cursor found this. The row does not name the models.',
+            claimId: 'vibe_coding-23',
+            check: { statement: 'In 2025 studies, prompting alone fixed vibe-coded apps reliably, with no need for programming concepts.', verdict: 'False' },
+            badge: 'Three 2025 sources, models not named',
+            withMyth: true,
+        },
+        {
+            heading: 'A bug in the code against a bug in the prompt',
+            text: 'Does it matter where the bug came from? Learners who meet a runnable bug in generated code tend to edit the code directly, and they succeed more often on the next attempt. A wrong program caused by the prompt leads them to refine the prompt instead. This comes from 2,636 sessions of 917 introductory students in a 2026 prompt-centered course with injected bugs, and the row does not name the models.',
+            claimId: 'vibe_coding-61',
+            check: { statement: 'In a 2026 course, learners who met a runnable bug in generated code mostly refined the prompt.', verdict: 'False' },
+            badge: '917 students, 2026, models not named',
+        },
+        {
+            heading: 'Prompting on easy tasks against hand edits on hard ones',
+            text: 'And how big are the hand edits once they start? Builders move from prompting to manual editing as tasks get harder, and most of those edits are short last-mile repairs, often a single line. A study of 13,305 interactions from 355 introductory students in 2025 found this, and the row does not name the models. A 2025 framework analysis names the decision of when to edit by hand as a core vibe coding skill.',
+            claimId: 'vibe_coding-24',
+            check: { statement: 'In a 2025 study, most hand edits were short last-mile repairs, often a single line.', verdict: 'True' },
+            badge: '355 students, 2025, models not named',
+        },
+    ],
+    myth: {
+        claimId: 'vibe_coding-59',
+        heading: 'The myth of the fix that always helps',
+        text: 'The belief goes like this: each round of asking the AI to find and fix bugs leaves the code better than before. We searched for this belief and found it contradicted. In 2025 accounts, builders applied fixes without comprehension and delegated the checks to the AI. In 2026, blind iterative fixing damaged correct code and cycled, and revision without failure detail rarely repaired.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'Two new developers met a bug in the same generated report. One fixed it in one try, and the other was still asking the AI an hour later. Find what set them apart.',
+        illustrative: true,
+        clues: [
+            { label: 'The bug', text: 'Both developers met the same bug: the generated code ran, but one line gave the wrong total.' },
+            { label: 'The tool', text: 'Both developers used the same vibe coding tool and the same model.' },
+            { label: 'The session logs', text: 'The first developer opened the code and changed one line. The second pasted the code back with "fix it" ten times.' },
+            {
+                label: 'The 2026 course', claimId: 'vibe_coding-61',
+                text: 'In a 2026 course of 917 students, learners who met a runnable bug in generated code tended to edit it directly and succeeded more often on the next attempt.',
+            },
+            {
+                label: 'The 2024 and 2025 novices', claimId: 'vibe_coding-89',
+                text: 'In 2024 and 2025 studies, novices looped on submitting the wrong code and asking the AI to fix it, instead of diagnosing the fault.',
+            },
+            {
+                label: 'The 2025 hand edits', claimId: 'vibe_coding-24',
+                text: 'In a 2025 study, most hand edits were short last-mile repairs, often a single line.',
+            },
+        ],
+        suspects: ['A harder bug', 'A weaker model', 'Asking the AI again instead of editing the code'],
+        culprit: 2,
+        solution: 'Asking the AI again instead of editing the code. The bug and the model were the same, which rules out the other two suspects. In a 2026 course, learners who edited a runnable bug directly succeeded more often on the next attempt, and in 2024 and 2025 studies, novices who looped on fix requests did not diagnose the fault.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your new teammate builds an internal tool with a vibe coding tool, and the first AI fix for a bug did not work. The plan is to keep pasting the broken code back with "fix it" until it works, and never to open the code. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep pasting the code back. Repeated fix requests are how a novice finds the fault.',
+                claimId: 'vibe_coding-89',
+                feedback: 'The finding "Diagnosing the fault against a loop of fix requests" rules this out.',
+            },
+            {
+                text: 'Rely on prompting alone, because it repairs a vibe-coded app reliably without any programming.',
+                claimId: 'vibe_coding-23',
+                feedback: 'The finding "Prompting alone against debugging by hand" rules this out.',
+            },
+            {
+                text: 'Treat every bug as a prompt problem and only refine the prompt, even when the generated code runs with a bug in it.',
+                claimId: 'vibe_coding-61',
+                feedback: 'The finding "A bug in the code against a bug in the prompt" rules this out.',
+            },
+            {
+                text: 'Plan to rewrite whole files by hand once the task gets hard, because hand edits at that point are large.',
+                claimId: 'vibe_coding-24',
+                feedback: 'The finding "Prompting on easy tasks against hand edits on hard ones" rules this out.',
+            },
+            {
+                text: 'Ask whether the bug sits in the code or in the prompt: edit a runnable bug by hand, often one line, refine the prompt when the program does the wrong thing, and stop when the AI repeats a failed fix.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how a model checks and corrects its own work, which a lesson of LLM Fundamentals covers.',
+        seeLessonId: 'checking-its-own-work',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const whereTheWaitingSits: Lesson = {
+    id: 'where-the-waiting-sits',
+    area: 'vibe_coding',
+    title: 'Where the waiting sits',
+    claimIds: ['vibe_coding-07', 'vibe_coding-49'],
+    headings: {
+        idea: 'Is the Model Keeping You Waiting?',
+        show: 'Where the Time Went',
+        apply: 'Cutting the Wait',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team feels slow in its vibe coding sessions, and someone says that the fix is obvious: buy a faster model. Before you sign the order, it helps to know where the time in a session actually goes. Is it the model that keeps you waiting, or something else? This lesson looks at the waiting in a session, in a 2025 study of streamed chat sessions and in 2026 agent workloads.',
+    show: {
+        illustrative: false,
+        alt: 'Much of a vibe coding session is waiting and repetition: builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent, in one 2025 study of 7 live-streamed sessions with the models not named. In 2026 agent workloads the long waits sit at the user: agent turns complete quickly, and the gaps between turns are user idle periods of minutes, in GitHub Copilot traces and Claude Code and Codex sessions, with no model named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-789. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Waiting for the model in 2025 streamed sessions', 'Over 20 percent of session time waiting, and nearly 40 percent of prompts repeated for some', '7 streamed sessions, 2025, models not named'],
+                ['Waiting at the user in 2026 agent workloads', 'Agent turns complete quickly, and the gaps are user idle periods of minutes', 'GitHub Copilot traces and agent sessions, 2026'],
+            ],
+            claimIds: ['vibe_coding-07', 'vibe_coding-49'],
+        },
+    },
+    // QUIZ-789. From the 2025 chat session, where the model kept the builder waiting, to 2026 agent workloads, where the waits sit at the user.
+    findings: [
+        {
+            heading: 'Waiting for the model in 2025 streamed sessions',
+            text: 'Where did the time go in a 2025 vibe coding session? Much of a vibe coding session is waiting and repetition. Builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent. One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts found this, and the row does not name the models. It is a small sample, and the tools are the ones that the streamers chose in 2025.',
+            claimId: 'vibe_coding-07',
+            check: { statement: 'In one 2025 study, builders spent over 20 percent of session time waiting for the model.', verdict: 'True' },
+            badge: '7 streamed sessions, 2025, models not named',
+        },
+        {
+            heading: 'Waiting at the user in 2026 agent workloads',
+            text: 'So is the model still the one that keeps you waiting? In 2026 agent workloads the long waits sit at the user. Agent turns complete quickly, and the gaps between turns are user idle periods of minutes. This comes from production GitHub Copilot traces of 3.2 million users in June 2026 and from 4,300 Claude Code and Codex sessions in 2026, and the row names the tools but no model. It measured agent workloads, not the 2025 streamed chat sessions of the first finding.',
+            claimId: 'vibe_coding-49',
+            check: { statement: 'In 2026 agent workloads, the long waits sat with the agent turns, not the user.', verdict: 'False' },
+            badge: 'GitHub Copilot traces and agent sessions, 2026',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'In 2025 live-streamed vibe coding sessions, builders spent over what share of session time waiting for the model?',
+                min: 0, max: 100, low: 20, high: 20, unit: 'percent', claimId: 'vibe_coding-07',
+                reveal: 'Over 20 percent of session time, in one 2025 study of 7 live-streamed sessions.',
+            },
+            {
+                question: 'For some participants in the same sessions, nearly what share of prompts repeated an earlier intent?',
+                min: 0, max: 100, low: 40, high: 40, unit: 'percent', claimId: 'vibe_coding-07',
+                reveal: 'Nearly 40 percent of prompts, for some participants in the same 2025 study.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team works in two ways: vibe coding in a chat tool, and coding agents in 2026. A colleague wants to cut the time lost in both, and proposes one fix for everything: buy a faster model tier. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Treat the chat sessions as useful work from start to end, with no waiting and no repeated prompts worth a look.',
+                claimId: 'vibe_coding-07',
+                feedback: 'The finding "Waiting for the model in 2025 streamed sessions" rules this out.',
+            },
+            {
+                text: 'Buy the faster model tier for the agents too, because the long waits in agent workloads are the agent turns.',
+                claimId: 'vibe_coding-49',
+                feedback: 'The finding "Waiting at the user in 2026 agent workloads" rules this out.',
+            },
+            {
+                text: 'Measure where the time goes in each way of working: the waits for the model and the repeated prompts in chat, and the idle gaps between turns at the user with the agents.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover where the evidence for vibe coding stops on the way to production.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz789Lessons: readonly Lesson[] = [explainingTheError, fixingItOrAskingAgain, whereTheWaitingSits];
