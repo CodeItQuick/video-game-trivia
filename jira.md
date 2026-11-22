@@ -30670,6 +30670,8 @@ flake can be fixed or tied to QUIZ-301.
 
 ## E56 — Agent Specs & Planning Lessons
 
+**E56 is complete, 2026-11-22.** Agent Specs & Planning has 35 lessons in six groups, in the reading order of the plan, and the claims script lists no claim without a lesson. A whole-area read and a second read fixed 19 sentences (`e9a58d5f`, `b29748cd`, `adf29122`). Each step page draws at 375 px and 1280 px with no sideways scroll. The user read the lessons. The `adversarial-pr-review` left no finding. QUIZ-810 stays open from the run.
+
 Filed on 2026-11-22, after E55. The user asked for lessons for the Agent
 Specs & Planning branch, the same way as E55, with this backlog as the
 record.
@@ -30719,7 +30721,9 @@ sitting, and each question on a lesson claim links to its lesson.
 ---
 
 ### QUIZ-797 · Open the area, and write the issue, spec shape and detail lessons
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in commit `3d2b80b5` on `more-lessons-available`. `what-an-issue-needs-for-an-agent`, `the-shape-of-a-spec`, `the-right-detail-not-more-detail` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
 Lessons 1 What an issue needs for an agent, 2 The shape of a spec, and 3 The right detail, not more detail of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
@@ -30762,7 +30766,9 @@ claims link to no lesson, and no other batch can start.
 ---
 
 ### QUIZ-798 · Write the quality instruction, task security and constraint lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `07a3ea7d` on `more-lessons-available`. `generic-and-specific-quality-instructions`, `security-starts-with-a-clear-task`, `constraints-a-spec-can-carry` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -30794,7 +30800,9 @@ own worktree on `quiz-798-agent-specs`, and merge it into
 ---
 
 ### QUIZ-799 · Write the asking, silent guess and consistent output lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `a69fd853` on `more-lessons-available`. `agents-rarely-ask`, `a-gap-becomes-a-silent-guess`, `consistent-output-is-not-a-clear-task` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -30828,7 +30836,9 @@ own worktree on `quiz-799-agent-specs`, and merge it into
 ---
 
 ### QUIZ-800 · Write the asking payoff, question choice and requirements document lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `4284ab9e` on `more-lessons-available`. `when-asking-pays-off`, `which-questions-to-ask`, `from-questions-to-a-requirements-document` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -30860,7 +30870,9 @@ own worktree on `quiz-800-agent-specs`, and merge it into
 ---
 
 ### QUIZ-801 · Write the planning, unfollowed plan and bad plan lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `78e13073` on `more-lessons-available`. `planning-before-the-code`, `a-plan-the-agent-does-not-follow`, `a-bad-plan-is-worse-than-none` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -30894,7 +30906,9 @@ own worktree on `quiz-801-agent-specs`, and merge it into
 ---
 
 ### QUIZ-802 · Write the adaptive plan, repository plan and independent test lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `f402033b` on `more-lessons-available`. `fixed-plans-and-plans-that-adapt`, `planning-a-whole-repository`, `tests-written-apart-from-the-code` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -30928,7 +30942,9 @@ own worktree on `quiz-802-agent-specs`, and merge it into
 ---
 
 ### QUIZ-803 · Write the test instruction, regression suite and tests-as-spec lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `518c0f69` on `more-lessons-available`. `telling-the-agent-to-write-tests`, `the-regression-suite-as-done`, `tests-as-the-specification` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -30960,7 +30976,9 @@ own worktree on `quiz-803-agent-specs`, and merge it into
 ---
 
 ### QUIZ-804 · Write the formal contract, Gherkin and self-written spec lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `1bac8df3` on `more-lessons-available`. `formal-contracts-in-the-spec`, `gherkin-scenarios-as-acceptance-criteria`, `a-model-writing-its-own-spec` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -30994,7 +31012,9 @@ own worktree on `quiz-804-agent-specs`, and merge it into
 ---
 
 ### QUIZ-805 · Write the document review, user story and model draft lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `18918971` on `more-lessons-available`. `reviewing-a-requirements-document`, `checking-user-stories`, `drafting-requirements-with-a-model` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -31026,7 +31046,9 @@ own worktree on `quiz-805-agent-specs`, and merge it into
 ---
 
 ### QUIZ-806 · Write the elicitation, formal logic and practitioner lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `2b5f82b7` on `more-lessons-available`. `eliciting-requirements-with-a-model`, `from-requirements-to-formal-logic`, `how-experienced-developers-use-specs` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -31060,7 +31082,9 @@ own worktree on `quiz-806-agent-specs`, and merge it into
 ---
 
 ### QUIZ-807 · Write the upstream effort, model choice and spec transfer lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `c18eca8c` on `more-lessons-available`. `spec-first-moves-the-effort`, `the-model-behind-the-spec`, `one-spec-two-agents` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -31092,7 +31116,9 @@ own worktree on `quiz-807-agent-specs`, and merge it into
 ---
 
 ### QUIZ-808 · Write the spec drift and spec tool lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `aa259c89` on `more-lessons-available`. `when-the-spec-and-the-code-drift`, `what-spec-driven-tools-deliver` in `domain/src/lessons/agent_specs.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Depends on:** QUIZ-797
 **Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
 
@@ -31963,17 +31989,17 @@ whatever other work runs on the machine.
 | QUIZ-794 | A gap guesser unit of "percent" reads as "50percent"                                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
 | QUIZ-795 | writing-a-lesson does not state the 8-word badge limit                                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
 | QUIZ-796 | A branch play-through in role-track.spec.ts failed once and passed on rerun                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-797 | Open the area, and write the issue, spec shape and detail lessons                                                                                          | E56 Agent Specs & Planning Lessons           | P2 | No        |
-| QUIZ-798 | Write the quality instruction, task security and constraint lessons                                                                                        | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-799 | Write the asking, silent guess and consistent output lessons                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-800 | Write the asking payoff, question choice and requirements document lessons                                                                                 | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-801 | Write the planning, unfollowed plan and bad plan lessons                                                                                                   | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-802 | Write the adaptive plan, repository plan and independent test lessons                                                                                      | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-803 | Write the test instruction, regression suite and tests-as-spec lessons                                                                                     | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-804 | Write the formal contract, Gherkin and self-written spec lessons                                                                                           | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-805 | Write the document review, user story and model draft lessons                                                                                              | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-806 | Write the elicitation, formal logic and practitioner lessons                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-807 | Write the upstream effort, model choice and spec transfer lessons                                                                                          | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-808 | Write the spec drift and spec tool lessons                                                                                                                 | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-797 | Open the area, and write the issue, spec shape and detail lessons                                                                                          | E56 Agent Specs & Planning Lessons           | P2 | Yes       |
+| QUIZ-798 | Write the quality instruction, task security and constraint lessons                                                                                        | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
+| QUIZ-799 | Write the asking, silent guess and consistent output lessons                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
+| QUIZ-800 | Write the asking payoff, question choice and requirements document lessons                                                                                 | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
+| QUIZ-801 | Write the planning, unfollowed plan and bad plan lessons                                                                                                   | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
+| QUIZ-802 | Write the adaptive plan, repository plan and independent test lessons                                                                                      | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
+| QUIZ-803 | Write the test instruction, regression suite and tests-as-spec lessons                                                                                     | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
+| QUIZ-804 | Write the formal contract, Gherkin and self-written spec lessons                                                                                           | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
+| QUIZ-805 | Write the document review, user story and model draft lessons                                                                                              | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
+| QUIZ-806 | Write the elicitation, formal logic and practitioner lessons                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
+| QUIZ-807 | Write the upstream effort, model choice and spec transfer lessons                                                                                          | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
+| QUIZ-808 | Write the spec drift and spec tool lessons                                                                                                                 | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
 | QUIZ-809 | The Agent Specs research log counts the bank at 40 questions                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
 | QUIZ-810 | The lesson-check test passes the 5 second timeout under load                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |
