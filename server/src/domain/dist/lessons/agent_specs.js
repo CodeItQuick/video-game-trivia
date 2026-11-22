@@ -36,7 +36,7 @@ exports.whatAnIssueNeedsForAnAgent = {
     findings: [
         {
             heading: 'A short real request against the curated benchmark issue',
-            text: 'What happens to the one-line request that people really send? Realistic user requests, which are short and omit most issue fields, cut resolution by 6.4 points on average against the curated benchmark issue, and they can reorder models. Of the fields, the desired behavior and the motivation carried the effect, while environment information and reproduction steps written in prose added tokens without measurable benefit. One 2026 preprint found this with seven contemporary LLMs on 381 task families from SWE-bench Verified and Pro, and the row does not name the models.',
+            text: 'What happens to the one-line request that people really send? Realistic user requests, which are short and omit most issue fields, cut resolution by 6.4 points on average against the curated benchmark issue, and they can reorder models. Of the fields, the desired behavior and the motivation carried the effect, while environment information and reproduction steps added tokens without measurable benefit. One 2026 preprint found this with seven contemporary LLMs on 381 task families from SWE-bench Verified and Pro, and the row does not name the models.',
             claimId: 'agent_specs-124',
             check: { statement: 'In one 2026 study, models not named, the environment information in an issue carried most of the effect.', verdict: 'False' },
             badge: 'One study, 2026, seven models not named',
@@ -1736,7 +1736,7 @@ exports.planningAWholeRepository = {
             {
                 question: 'An explicit multi-level plan for a new repository, against Claude Code: how many points of test accuracy did it gain?',
                 min: 0, max: 60, low: 35.8, high: 35.8, unit: ' points', claimId: 'agent_specs-98',
-                reveal: '35.8 points over Claude Code, as the row reports for four 2025 and 2026 studies of author-built frameworks.',
+                reveal: '35.8 points over Claude Code, as the row reports.',
             },
         ],
     },
@@ -2214,7 +2214,7 @@ exports.formalContractsInTheSpec = {
             rows: [
                 ['Preconditions and postconditions in a class-level spec against none', 'Pass@k rose significantly, more in Python than in C++, most for smaller models', '2025, one system, six models not named'],
                 ['Contracts written down before the tests against tests written straight away', '9.8 points more bug detection and 2.5 points more branch coverage', 'Production bugs at Google, 2026, model not named'],
-                ['A correct formal specification on real issues', 'From 85 to 95 percent on real issues, and the prose did not remove the patches with counterexamples', 'Claude Opus 4.8, SWE-bench Verified, 2026'],
+                ['A correct formal specification on real issues', 'From 85 to 95 percent on real issues, and a structured natural-language specification did not remove the patches with counterexamples', 'Claude Opus 4.8, SWE-bench Verified, 2026'],
                 ['A formal specification with a prose description against one without', 'No significant gain in verified code generation', '2025 preprint, one benchmark, models not named'],
             ],
             claimIds: ['agent_specs-117', 'agent_specs-43', 'agent_specs-24', 'agent_specs-116'],
