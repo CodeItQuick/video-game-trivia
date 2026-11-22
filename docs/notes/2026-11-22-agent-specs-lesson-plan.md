@@ -370,3 +370,42 @@ The batches log each decision here, with the ticket id first.
   "predict agent success", the words of `-05`. The lesson 2 idea and ship-it
   scenario say "a model or agent", and the scenario is now an issue, the
   sample of `-07` and `-09`. The lesson 3 takeaway says "the model or agent".
+- QUIZ-804-1. The worktree started at `d59f4fc8`, not at `0349e4a2`. The new
+  branch had no commits and the tree was clean, so a fast-forward merge moved
+  it to `0349e4a2` before any edit.
+- QUIZ-804-2. The worktree has no Acceptance Criteria & Tests group, because
+  QUIZ-802 opens it in parallel. This batch adds that group with lessons 22
+  and 23, and the Drafting & Reviewing Specs group with lesson 24. The merge
+  must keep lessons 18 to 21 before lesson 22 in the group.
+- QUIZ-804-3. Lesson 22 orders its findings `-117`, `-43`, `-24`, `-116`.
+  Conditions in the specification are the smallest change. A full formal
+  specification has the largest effect, and `-116` gives the limit of prose
+  on top of a formal specification.
+- QUIZ-804-4. Lesson 22 takes two gap guesser rounds, on the 9.8 points of
+  `-43` and the 95 percent of `-24`. Both values are in the claim text. The
+  2021 figure of `-24` and the language figures of `-116` are in the boundary
+  only, so they go in asides.
+- QUIZ-804-5. The `-24` row says "on real issues", not "resolved". The step 5
+  read changed the table cell and the gap guesser question to the words of
+  the row.
+- QUIZ-804-6. Lesson 24 orders its findings `-25`, `-23`, `-76`. The agent
+  that writes its own specification is the case of the reader. The general
+  difficulty comes next, and the shape of the failure comes last.
+- QUIZ-804-7. The lesson 24 myth `-26` goes on the `-25` finding. The myth
+  boundary states the result of `-25`, and the two rows share source [24].
+- QUIZ-804-8. `-23` names a model only for a boundary figure, Gemini 3.1 Pro
+  on Verus. The finding says that the row does not name the 15 models, and
+  the aside gives Gemini 3.1 Pro with its figure only (log entry 195). `-76`
+  names GPT-4-era models only for the 2023 study, so the finding says that
+  the row does not name the five 2026 models.
+- QUIZ-804-9. Lesson 24 has no `seeLessonId`. The next lesson,
+  `reviewing-a-requirements-document`, is in QUIZ-805, and the build fails a
+  link to a lesson that does not exist (QUIZ-753-3). The merge of QUIZ-805
+  adds the link.
+- QUIZ-804-10. Gap: the batch did not look at each page at 1280 px and
+  375 px. The lessons use only the `table` graphic, which other areas draw.
+  Plan Step 9 looks at every lesson of the area at both widths.
+- QUIZ-804-11. Gap: under the load of the parallel batches, the domain and
+  server suites timed out at the default limits of 5 and 10 seconds. A rerun
+  with `--testTimeout 60000`, and `--hookTimeout 60000` for the server,
+  passed every test. No test changed for this.
