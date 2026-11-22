@@ -292,3 +292,33 @@ The batches log each decision here, with the ticket id first.
   link (QUIZ-753-3).
 - QUIZ-783-9. No claim moved between lessons. Each lesson keeps the claims,
   the myth and the games of the plan table.
+- QUIZ-786-1. Lesson 10 takes two gap guesser rounds on `-98`: 18.8 percent,
+  and 48 to 58 percent as a range. Both values are in the claim text. The
+  boundary names GPT-5 as the best of the 12 LLMs, so the 18.8 figure carries
+  GPT-5. The eight OpenHarmony LLMs are not named, and the finding says so.
+- QUIZ-786-2. Lesson 10 leaves out the Boardwalk figure of `-97` (55.6
+  percent, Claude 3.7 Sonnet). The finding reads whole without it, and a sixth
+  sentence breaks the paragraph rule. The SWE-Bench Mobile figures of `-98`
+  (best 12 percent, up to a sixfold gap from agent design) go in an aside.
+- QUIZ-786-3. The `-99` boundary says "with inconsistent models" for the 2026
+  GPT study. The phrase does not say what was inconsistent, so the finding
+  names the study and leaves the phrase out.
+- QUIZ-786-4. Lesson 11 states the limit of `-14`: the boundary says
+  "Correlational", so the finding says that it does not show that self-tests
+  make an app work (log entry 18).
+- QUIZ-786-5. `-65` names three coding agents but no agent or model. The
+  finding says so. The Java rate of 44 percent is in the boundary only, so it
+  goes in an aside and in no game.
+- QUIZ-786-6. Lesson 12's detective case is illustrative, with four suspects.
+  The `-46` clue supports the wrong suspect "A check handed to the AI", and an
+  invented chat-log clue rules it out (QUIZ-762-2).
+- QUIZ-786-7. Chain: lesson 10 links lesson 11, and lesson 11, the last of
+  Whole-App Generation, links lesson 12, the first of Checking Unread Code.
+  Lesson 12 has no `seeLessonId`, because lesson 13 is in QUIZ-787. The link
+  from lesson 9 to lesson 10 is the conductor's at merge.
+- QUIZ-786-8. The worktree has no Whole-App Generation lessons from QUIZ-784
+  and QUIZ-785, so this batch adds both group titles and grows the group and
+  boss-count literals for both groups. The conductor resolves the overlap at
+  merge.
+- QUIZ-786-9. No claim moved between lessons. Each lesson keeps the claims and
+  the games of the plan table.

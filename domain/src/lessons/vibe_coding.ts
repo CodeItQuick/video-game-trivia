@@ -340,3 +340,322 @@ export const sayingWhatYouWant: Lesson = {
 };
 
 export const quiz783Lessons: readonly Lesson[] = [whoVibeCodes, programmingKnowledgeStillCounts, sayingWhatYouWant];
+
+// ---- QUIZ-786: lessons 10 to 12, Whole-App Generation and Checking Unread Code. ----
+
+export const itBuildsButDoesItDoTheJob: Lesson = {
+    id: 'it-builds-but-does-it-do-the-job',
+    area: 'vibe_coding',
+    title: 'It builds, but does it do the job',
+    claimIds: ['vibe_coding-98', 'vibe_coding-97', 'vibe_coding-96', 'vibe_coding-99'],
+    headings: {
+        idea: 'A Green Build Is Not a Finish Line',
+        show: 'Where Builds and Jobs Part Ways',
+        apply: 'Accepting a Generated App',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a coding agent hands you an Android app, and the build log is all green. You install it, tap the main button, and nothing useful happens. A green build feels like a finish line, and it is a very convincing one. This lesson looks at the gap between a generated project that builds or runs and one that does the job, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'A successful build hides whether a generated mobile app works: the best of 12 LLMs, GPT-5, made 18.8 percent of 101 Android apps functionally correct in 2025, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task, across eight LLMs not named, in 2026. A generated game that runs is often not the game that was asked for, and game rules and ending conditions are the hardest parts, in 2026 benchmarks with the models not named. Turning a mockup into a web page fails mostly on the visual elements, and interaction fails more than layout, in 2024 studies with GPT-4V, GPT-4o, Gemini and Claude models, and 2025 studies with the models not named. Agents that build a whole spreadsheet model fall short of professional modeling standards, and the result degrades once it chains more than a few calculations, with 18 agents of 2026 not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-786. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A mobile app that builds against one that completes the task', 'The build hides it: 18.8 percent of Android apps functionally correct at best, and OpenHarmony apps built in 95 to 100 percent of tasks but completed 48 to 58 percent', 'GPT-5 and 11 other LLMs 2025, eight LLMs 2026'],
+                ['A game that runs against the game that was asked for', 'Running is well ahead of meeting the specification, and rules and endings are hardest', 'Game benchmarks, 2026, models not named'],
+                ['A web page from a mockup: elements, layout and interaction', 'Fails mostly on the elements, and interaction fails more than layout', 'GPT-4V, GPT-4o, Gemini and Claude models 2024, 2025 studies'],
+                ['A spreadsheet model with more than a few chained calculations', 'Short of professional standards, and degrades past a few chained calculations', '18 agents, 2026, models not named'],
+            ],
+            claimIds: ['vibe_coding-98', 'vibe_coding-97', 'vibe_coding-96', 'vibe_coding-99'],
+        },
+    },
+    // QUIZ-786. From the reader's own case (a green build), to a game that runs, to a page from a mockup, to the limit of a long chain of calculations.
+    findings: [
+        {
+            heading: 'A mobile app that builds against one that completes the task',
+            text: 'Does a successful build tell you that a generated mobile app works? It does not: a successful build hides whether the app works. In AppForge, a 2025 benchmark of 101 Android apps, the best of 12 LLMs was GPT-5, and it made 18.8 percent of the apps functionally correct. In OpenHarmony Bench, a 2026 benchmark of eight LLMs, the apps built in 95 to 100 percent of tasks, while only 48 to 58 percent completed the task. The row does not name those eight models.',
+            claimId: 'vibe_coding-98',
+            check: { statement: 'In AppForge, 2025, GPT-5 made most of 101 generated Android apps functionally correct.', verdict: 'False' },
+            badge: 'Android and OpenHarmony apps, 2025 and 2026',
+            aside: {
+                heading: 'Agent design matters too',
+                text: 'A third benchmark, SWE-Bench Mobile in 2026, tested 22 agent and model configurations. The best configuration scored 12 percent. Agent design made up to a sixfold gap, and the row does not name the models.',
+            },
+        },
+        {
+            heading: 'A game that runs against the game that was asked for',
+            text: 'So is a generated game that runs the game that you asked for? Often it is not: whether the project executes runs well ahead of whether it meets the specification. Game rules and ending conditions are the hardest parts. Spec2Game, a 2026 benchmark of 14 LLMs and 3,330 generated projects, and GameXpert-Bench, 97 games across 11 genres in 2026, found this, and the row does not name those models. In GameXpert-Bench, coding agents built playable foundations better than they verified runtime behavior.',
+            claimId: 'vibe_coding-97',
+            check: { statement: 'In 2026 benchmarks, game rules and ending conditions were the easiest parts of generated games.', verdict: 'False' },
+            badge: 'Game benchmarks, 2026, models not named',
+        },
+        {
+            heading: 'A web page from a mockup: elements, layout and interaction',
+            text: 'What goes wrong when a model turns a screenshot or a mockup into a web page? It fails mostly on the visual elements themselves, and interaction fails more than layout. Models omit, distort and misplace elements, and they generate interactive behavior worse than the static page. Design2Code tested GPT-4V, GPT-4o, Gemini and Claude models of 2024 on 484 real web pages, and judges found GPT-4V pages fit to replace the original in 49 percent of cases. Interaction2Code, with 127 pages and 374 interactions, and FullFront are 2025 sources of the row, which does not name their models.',
+            claimId: 'vibe_coding-96',
+            check: { statement: 'In 2024 and 2025 studies, generated web pages handled interaction better than the static page.', verdict: 'False' },
+            badge: 'Web pages from mockups, 2024 models, 2025 studies',
+        },
+        {
+            heading: 'A spreadsheet model with more than a few chained calculations',
+            text: 'What happens when the request is a whole financial model? Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations. WorkstreamBench tested 18 agents on end-to-end finance spreadsheet tasks in 2026, and the row does not name their models. A 2026 study of GPT models and a 2025 evaluation of ChatGPT on spreadsheet modeling assessments are the other sources of the row.',
+            claimId: 'vibe_coding-99',
+            check: { statement: 'In 2026, agents that built a whole finance spreadsheet model met professional modeling standards.', verdict: 'False' },
+            badge: 'Finance spreadsheets, 18 agents, 2026, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'In a 2025 benchmark of 101 generated Android apps, what share did the best of 12 LLMs make functionally correct?',
+                min: 0, max: 100, low: 18.8, high: 18.8, unit: 'percent', claimId: 'vibe_coding-98',
+                reveal: '18.8 percent, by GPT-5, the best of 12 LLMs in AppForge, 2025.',
+            },
+            {
+                question: 'In a 2026 benchmark, generated OpenHarmony apps built in 95 to 100 percent of tasks. In what share did they complete the task?',
+                min: 0, max: 100, low: 48, high: 58, unit: 'percent', claimId: 'vibe_coding-98',
+                reveal: '48 to 58 percent of tasks, across eight LLMs in OpenHarmony Bench, 2026.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team uses coding agents to build four things for a client: an Android app, a small browser game, a web page from a designer\'s mockup, and a finance spreadsheet model. The team lead proposes one acceptance rule: if it builds and runs, it ships. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Accept the Android app on its clean build, because a generated app that builds is an app that works.',
+                claimId: 'vibe_coding-98',
+                feedback: 'The finding "A mobile app that builds against one that completes the task" rules this out.',
+            },
+            {
+                text: 'Accept the game as soon as it runs without errors, because a game that runs follows its specification.',
+                claimId: 'vibe_coding-97',
+                feedback: 'The finding "A game that runs against the game that was asked for" rules this out.',
+            },
+            {
+                text: 'Compare only the page layout with the mockup, because interaction is the easy part for the model.',
+                claimId: 'vibe_coding-96',
+                feedback: 'The finding "A web page from a mockup: elements, layout and interaction" rules this out.',
+            },
+            {
+                text: 'Trust the whole spreadsheet model once its first few calculations check out.',
+                claimId: 'vibe_coding-99',
+                feedback: 'The finding "A spreadsheet model with more than a few chained calculations" rules this out.',
+            },
+            {
+                text: 'Check each one against the job itself: the app features, the game rules and ending, the page elements and interactions, and every chained calculation.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what a generated app needs to run on another machine.',
+        seeLessonId: 'what-a-working-build-needs',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const whatAWorkingBuildNeeds: Lesson = {
+    id: 'what-a-working-build-needs',
+    area: 'vibe_coding',
+    title: 'What a working build needs',
+    claimIds: ['vibe_coding-14', 'vibe_coding-65'],
+    headings: {
+        idea: 'It Worked on the Build Machine',
+        show: 'Two Signs of a Working Build',
+        apply: 'Handing Over a Generated App',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a coding agent builds a complete app for a client, and it runs on the machine where the agent built it. You zip it up, send it over, and wait for the thank-you email. Instead you get a stack trace. This lesson looks at one signal that predicts whether a generated app works, and at why a working app fails on another machine, in studies of 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Self-testing during generation predicts whether a generated application works, with a Pearson correlation of 0.72 against end-to-end accuracy, across 16 frontier models of 2026 not named, and the finding is correlational. A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code, in one 2026 study of 300 artifacts from three coding agents not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-786. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Self-testing during generation and end-to-end accuracy', 'A Pearson correlation of 0.72, and correlational only', '16 frontier models, 2026, models not named'],
+                ['An app on the build machine against a clean environment', '68.3 percent ran out of the box, and half of the failures were missing dependencies and configuration', '300 artifacts, three coding agents, 2026'],
+            ],
+            claimIds: ['vibe_coding-14', 'vibe_coding-65'],
+        },
+    },
+    // QUIZ-786. From the build itself (does it work as it is made), to the handover (does it run anywhere else).
+    findings: [
+        {
+            heading: 'Self-testing during generation and end-to-end accuracy',
+            text: 'Is there a sign during generation that the app will work? Self-testing during generation predicts whether a generated application works, with a Pearson correlation of 0.72 against end-to-end accuracy. Vibe Code Bench found this across 16 frontier models of 2026, and the row does not name them. The finding is correlational, so it does not show that adding self-tests makes an app work. RepoZero independently names self-verification through generated tests as the critical direction.',
+            claimId: 'vibe_coding-14',
+            check: { statement: 'In Vibe Code Bench, 2026, self-testing during generation correlated at 0.72 with end-to-end accuracy.', verdict: 'True' },
+            badge: '16 frontier models, 2026, correlational',
+        },
+        {
+            heading: 'An app on the build machine against a clean environment',
+            text: 'So the app works where it was built, but will it run on another machine? A complete app generated by a coding agent often does not. In a clean environment, 68.3 percent of artifacts ran out of the box, and half of the failures were missing dependencies and configuration rather than faulty code. One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java found this. The row does not name the agents or their models.',
+            claimId: 'vibe_coding-65',
+            check: { statement: 'In one 2026 study, most failures of generated apps in a clean environment came from faulty code.', verdict: 'False' },
+            badge: '300 artifacts, three coding agents, 2026',
+            aside: {
+                heading: 'By language',
+                text: 'Java artifacts ran out of the box at 44 percent. The row gives no rate for Python or JavaScript alone.',
+            },
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Across 16 frontier models of 2026, how strongly did self-testing during generation correlate with end-to-end accuracy?',
+                min: 0, max: 1, low: 0.72, high: 0.72, unit: '', claimId: 'vibe_coding-14',
+                reveal: 'A Pearson correlation of 0.72, in Vibe Code Bench, 2026.',
+            },
+            {
+                question: 'In one 2026 study of 300 artifacts from coding agents, what share ran out of the box in a clean environment?',
+                min: 0, max: 100, low: 68.3, high: 68.3, unit: 'percent', claimId: 'vibe_coding-65',
+                reveal: '68.3 percent of artifacts, across Python, JavaScript and Java.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team will hand a generated app to a client, who runs it on their own servers. To save time, the plan drops the tests that the agent writes and runs while it builds, and sends the code exactly as it ran on the build machine. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Drop the self-tests, because whether the agent tests its own work says nothing about whether the app works.',
+                claimId: 'vibe_coding-14',
+                feedback: 'The finding "Self-testing during generation and end-to-end accuracy" rules this out.',
+            },
+            {
+                text: 'Send the code as it is, because a generated app that runs where it was built runs on any machine.',
+                claimId: 'vibe_coding-65',
+                feedback: 'The finding "An app on the build machine against a clean environment" rules this out.',
+            },
+            {
+                text: 'Keep the self-tests, and run the app in a clean environment, with its dependencies and configuration listed, before you hand it over.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how a builder who does not read the code checks the app.',
+        seeLessonId: 'checking-by-running-the-app',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const checkingByRunningTheApp: Lesson = {
+    id: 'checking-by-running-the-app',
+    area: 'vibe_coding',
+    title: 'Checking by running the app',
+    claimIds: ['vibe_coding-06', 'vibe_coding-53', 'vibe_coding-46'],
+    headings: {
+        idea: 'I Ran It, and It Looked Right',
+        show: 'How Builders Check',
+        apply: 'Signing Off on a Tool',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you ask a colleague how they know that the tool they built with AI works. "I ran it, and it looked right," they say, with total confidence. That answer is so common that it barely sounds like an answer. This lesson looks at how people who build with AI check what it gives them, in studies of 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Vibe coders mostly verify by running the app: quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI, and builders rarely analyze or edit the code, in 2025 studies with the models not named. People who code with AI mostly check its output by running it, automated tests and review by another person are rare, and confidence in the check tracks confidence in the tool and in oneself, not the strategy used, in 527 accounts from a 2025 survey of researchers who write code, with the models not named. Developers in real IDE chat sessions delegate diagnosis, comprehension and validation to the AI, in 11,579 Cursor and GitHub Copilot sessions of 2025 to 2026, with no model named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-786. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Vibe coders: running the app against reading the code', 'Mostly run the app, and rarely analyze or edit the code', 'Practitioner sources and students, 2025, models not named'],
+                ['People who code with AI: confidence in the check against the strategy', 'Tests and review by another person are rare, and confidence tracks the tool and oneself, not the strategy', '527 survey accounts, 2025, models not named'],
+                ['Developers in IDE chat: handing the check to the AI', 'Delegate diagnosis, comprehension and validation to the AI', 'Cursor and GitHub Copilot sessions, 2025 to 2026'],
+            ],
+            claimIds: ['vibe_coding-06', 'vibe_coding-53', 'vibe_coding-46'],
+        },
+    },
+    // QUIZ-786. From the reader's own case (a vibe coder), to how sure a builder feels, to developers who hand the check back to the AI.
+    findings: [
+        {
+            heading: 'Vibe coders: running the app against reading the code',
+            text: 'How does a vibe coder check that the app works? Vibe coders mostly verify by running the app. Quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI, and builders rarely analyze or edit the code. A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon found this. The row does not name the models.',
+            claimId: 'vibe_coding-06',
+            check: { statement: 'In 2025 studies, vibe coders often analyzed and edited the generated code to check it.', verdict: 'False' },
+            badge: 'Practitioner sources and students, 2025, models not named',
+        },
+        {
+            heading: 'People who code with AI: confidence in the check against the strategy',
+            text: 'So does a builder who feels sure about the check have a good check? People who code with AI mostly check its output by running it, and automated tests and review by another person are rare. Their confidence in the check tracks confidence in the tool and in themselves, not the strategy used. This comes from 527 accounts in a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing. The tools are those of 2025, and the row does not name the models.',
+            claimId: 'vibe_coding-53',
+            check: { statement: 'In a 2025 survey, confidence in the check tracked the strategy that researchers used.', verdict: 'False' },
+            badge: '527 survey accounts, 2025, models not named',
+        },
+        {
+            heading: 'Developers in IDE chat: handing the check to the AI',
+            text: 'Do developers in an IDE check the code themselves? In real IDE chat sessions, developers delegate diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves. The data are 11,579 Cursor and GitHub Copilot sessions from 899 developers, committed to public repositories from 2025 to 2026, with a 2025 grey literature review of checks delegated back to the AI. The row names Cursor and GitHub Copilot, which are products, but no model.',
+            claimId: 'vibe_coding-46',
+            check: { statement: 'In IDE chat sessions of 2025 to 2026, developers delegated validation to the AI.', verdict: 'True' },
+            badge: 'Cursor and GitHub Copilot sessions, 2025 to 2026',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'A small team built an internal tool with AI help, and a bug reached its users a week after launch. Every builder on the team had said that the tool worked, and each felt sure of it. Find how the team checked the tool before launch.',
+        illustrative: true,
+        clues: [
+            { label: 'The repository', text: 'The repository holds no test files.' },
+            { label: 'The pull requests', text: 'No pull request has a comment from a reviewer.' },
+            { label: 'The chat log with the AI', text: 'The team asked the AI only to add features, never to review, explain or test the code.' },
+            { label: 'The team chat', text: 'After each prompt, a builder posted a screenshot of the running tool and wrote "works".' },
+            {
+                label: 'The 2025 practitioner review', claimId: 'vibe_coding-06',
+                text: 'In 2025 studies, vibe coders mostly verified by running the app, and rarely analyzed or edited the code.',
+            },
+            {
+                label: 'The 2025 survey', claimId: 'vibe_coding-53',
+                text: 'In a 2025 survey of researchers who write code, confidence in the check tracked confidence in the tool and in oneself, not the strategy used.',
+            },
+            {
+                label: 'The IDE chat sessions', claimId: 'vibe_coding-46',
+                text: 'In IDE chat sessions of 2025 to 2026, developers delegated diagnosis, comprehension and validation to the AI.',
+            },
+        ],
+        suspects: ['Automated tests', 'Review by a colleague', 'A check handed to the AI', 'Running the tool and looking at it'],
+        culprit: 3,
+        solution: 'Running the tool and looking at it. The repository holds no tests, and no pull request has a reviewer, which rules out the first two. The chat log shows no request to review, explain or test, which rules out a check handed to the AI. The screenshots point to running the tool, the check that 2025 studies found most often, and a 2025 survey found that confidence in a check tracks confidence in the tool and in oneself, not the strategy.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team inherits three internal tools: one vibe coded by a product manager, one written with an AI assistant by a researcher, and one built in Cursor chat sessions by a developer. Each builder says that the tool works, and each feels sure. Your manager wants to sign off on all three today. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Sign off on the vibe-coded tool, because its builder will have read and edited the generated code.',
+                claimId: 'vibe_coding-06',
+                feedback: 'The finding "Vibe coders: running the app against reading the code" rules this out.',
+            },
+            {
+                text: 'Sign off on the researcher\'s tool, because a builder who feels sure shows that the check was a good one.',
+                claimId: 'vibe_coding-53',
+                feedback: 'The finding "People who code with AI: confidence in the check against the strategy" rules this out.',
+            },
+            {
+                text: 'Sign off on the Cursor tool, because a developer in an IDE chat session checks the code and outputs personally.',
+                claimId: 'vibe_coding-46',
+                feedback: 'The finding "Developers in IDE chat: handing the check to the AI" rules this out.',
+            },
+            {
+                text: 'Ask how each tool was checked, not how sure its builder feels, and add an automated test or a second reader for the parts that matter before you sign off.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what a builder who cannot read the code is able to check.',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz786Lessons: readonly Lesson[] = [itBuildsButDoesItDoTheJob, whatAWorkingBuildNeeds, checkingByRunningTheApp];
