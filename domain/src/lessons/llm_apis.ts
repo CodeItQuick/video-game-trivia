@@ -291,3 +291,205 @@ export const callsThatDependOnCalls: Lesson = {
 };
 
 export const quiz811Lessons: readonly Lesson[] = [fewerToolsInFrontOfTheModel, whatMakesOneCallHarder, callsThatDependOnCalls];
+
+// ---- QUIZ-824: lessons 39 to 40, Failures & Maintenance. ----
+
+export const anUpgradeThatRegresses: Lesson = {
+    id: 'an-upgrade-that-regresses',
+    area: 'llm_apis',
+    title: 'An upgrade that regresses',
+    claimIds: ['llm_apis-103', 'llm_apis-104'],
+    headings: {
+        idea: 'Is the Upgraded Model Better on Every Item?',
+        show: 'What Each Check of an Upgrade Found',
+        apply: 'Checking an Upgrade',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your provider releases a new version of the model, and its aggregate score on your eval goes up by a few points. Better on average surely means better everywhere, so the switch looks like a free win. Checking it takes an afternoon of reading outputs by hand, and the afternoon is already booked. This lesson looks at what a model upgrade does to single items, and how to find the items that got worse, in studies from 2024 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'A model upgrade with a better aggregate score still regressed individual items: upgrades with up to 7.3 points of gain held up to 8.3 percent of items that reliably got worse, in a row that draws on three GPT-5.4 to GPT-5.6 upgrades in 2026 and on Llama 1 and Llama 2 base models in 2024. A regression-testing tool built for model migration let developers find twice as many errors as manual evaluation in the same time, in one 2024 study whose row does not name the models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-824. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A better aggregate score against items that got worse', 'Upgrades with up to 7.3 points of gain held up to 8.3 percent of items that reliably got worse', 'GPT-5.4 to GPT-5.6, 2026, and Llama 1 to Llama 2, 2024'],
+                ['A regression-testing tool against manual evaluation', 'Developers found twice as many errors as manual evaluation in the same time', 'One study, 2024, models not named'],
+            ],
+            claimIds: ['llm_apis-103', 'llm_apis-104'],
+        },
+    },
+    // QUIZ-824. From the reader's own case (a better score), to the way to find what got worse.
+    findings: [
+        {
+            heading: 'A better aggregate score against items that got worse',
+            text: 'Does a higher score after an upgrade mean that no item got worse? A model upgrade with a better aggregate score still regresses individual items: upgrades with up to 7.3 points of gain held up to 8.3 percent of items that reliably got worse. The row draws on three GPT-5.4 to GPT-5.6 upgrades on 900 items, queried 50 times each in 2026, and on negative flips between the Llama 1 and Llama 2 base models in 2024.',
+            claimId: 'llm_apis-103',
+            check: { statement: 'In the 2024 and 2026 sources of the row, an upgrade with a better aggregate score left no item worse.', verdict: 'False' },
+            badge: 'GPT-5.4 to GPT-5.6 in 2026, Llama in 2024',
+        },
+        {
+            heading: 'A regression-testing tool against manual evaluation',
+            text: 'So how do you find the items that got worse? A regression-testing tool built for model migration let developers find twice as many errors as manual evaluation in the same time. One 2024 study found this with automatic evaluation and user studies, and the row does not name the models. The finding compares the tool with manual evaluation in the same time, not with manual evaluation that gets more time.',
+            claimId: 'llm_apis-104',
+            check: { statement: 'In one 2024 study, a regression-testing tool for model migration found fewer errors than manual evaluation in the same time.', verdict: 'False' },
+            badge: 'One study, 2024, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Model upgrades with up to 7.3 points of aggregate gain: up to what share of items reliably got worse?',
+                min: 0, max: 30, low: 8.3, high: 8.3, unit: '%', claimId: 'llm_apis-103',
+                reveal: 'Up to 8.3 percent of items reliably got worse.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your provider releases a new version of the model, and its aggregate score on your eval is several points higher. A colleague wants to switch all traffic today, because a higher score means that nothing got worse. If anybody checks the switch, the plan is to read a sample of outputs by hand. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Switch all traffic today, because a better aggregate score means that no single item got worse.',
+                claimId: 'llm_apis-103',
+                feedback: 'The finding "A better aggregate score against items that got worse" rules this out.',
+            },
+            {
+                text: 'Check the switch by manual evaluation alone, because a regression-testing tool finds no more errors in the same time.',
+                claimId: 'llm_apis-104',
+                feedback: 'The finding "A regression-testing tool against manual evaluation" rules this out.',
+            },
+            {
+                text: 'Compare the old and the new model item by item, run each item more than once, and use a regression-testing tool for the migration before the switch.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what an integration costs to keep once the model is in place.',
+        seeLessonId: 'what-an-integration-costs-to-keep',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const whatAnIntegrationCostsToKeep: Lesson = {
+    id: 'what-an-integration-costs-to-keep',
+    area: 'llm_apis',
+    title: 'What an integration costs to keep',
+    claimIds: ['llm_apis-105', 'llm_apis-48', 'llm_apis-49', 'llm_apis-47'],
+    headings: {
+        idea: 'What Does an LLM Integration Cost to Keep?',
+        show: 'Where the Upkeep Went',
+        apply: 'Keeping an Integration Running',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your app has called an LLM API for a year. The prompt sits in a config file, and three people edit it with commit messages like "tweak". When something breaks, the plan is to search for the answer online, as you do for any other library. This lesson looks at what an LLM integration costs to keep running, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Only 21.9 percent of prompt changes in LLM-integrated repositories were documented in their commit messages, in 1,262 prompt changes across 243 GitHub repositories in 2024, with no model named. OpenAI integrations accounted for 54.49 percent of LLM-specific self-admitted technical debt in 93,142 Python files, with prompt configuration the leading source, in one 2025 repository study that names the provider and no model. Of 3.8K reported bugs in Claude Code, Codex CLI and Gemini CLI, 37.3 percent stemmed from API, integration or configuration errors, in one 2026 study of public GitHub issues. 79.03 percent of LLM questions on Stack Overflow had no accepted resolution, in data from Stack Overflow and the OpenAI forum in 2024, with no model named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-824. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Documented prompt changes against undocumented ones', 'Only 21.9 percent were documented in their commit messages, and changes could introduce logical inconsistencies', '243 repositories, 2024, models not named'],
+                ['OpenAI integrations and LangChain in self-admitted technical debt', 'OpenAI integrations accounted for 54.49 percent, with prompt configuration the leading source, and LangChain for 12.35 percent', 'One study, 2025, provider named, no model'],
+                ['Integration errors among the bugs of three coding tools', '37.3 percent stemmed from API, integration or configuration errors, and API errors were the most common symptom at 18.3 percent', 'One study, 2026, three tools, no model'],
+                ['LLM questions against questions in established fields', '79.03 percent of LLM questions on Stack Overflow had no accepted resolution', 'Stack Overflow and OpenAI forum, 2024, no model'],
+            ],
+            claimIds: ['llm_apis-105', 'llm_apis-48', 'llm_apis-49', 'llm_apis-47'],
+        },
+    },
+    // QUIZ-824. From the reader's own case (a prompt edit), to the debt that it leaves, to the bugs that follow, to the help that is missing.
+    findings: [
+        {
+            heading: 'Documented prompt changes against undocumented ones',
+            text: 'Does anyone record why the prompt changed? Only 21.9 percent of prompt changes in LLM-integrated repositories were documented in their commit messages, and the changes could introduce logical inconsistencies. A look at 1,262 prompt changes across 243 GitHub repositories in 2024 found this, and the row does not name the models. The row is about the record of a change, not about which wording works better.',
+            claimId: 'llm_apis-105',
+            check: { statement: 'In 2024, most prompt changes across 243 GitHub repositories were documented in their commit messages.', verdict: 'False' },
+            badge: '243 repositories, 2024, models not named',
+        },
+        {
+            heading: 'OpenAI integrations and LangChain in self-admitted technical debt',
+            text: 'Where does the debt pile up? OpenAI integrations account for 54.49 percent of LLM-specific self-admitted technical debt in 93,142 Python files, with prompt configuration the leading source. One 2025 repository study found this, and LangChain use accounted for 12.35 percent. The row names the provider, not a model.',
+            claimId: 'llm_apis-48',
+            check: { statement: 'In one 2025 repository study, LangChain use accounted for most LLM-specific self-admitted technical debt.', verdict: 'False' },
+            badge: 'One study, 2025, provider named, no model',
+        },
+        {
+            heading: 'Integration errors among the bugs of three coding tools',
+            text: 'What breaks once the code runs? Of 3.8K reported bugs in Claude Code, Codex CLI and Gemini CLI, 37.3 percent stem from API, integration or configuration errors. One 2026 study of public GitHub issues found this, and API errors were the most common symptom at 18.3 percent. The row names the three tools, not the models behind them.',
+            claimId: 'llm_apis-49',
+            check: { statement: 'In one 2026 study of three coding tools, API errors were the most common bug symptom.', verdict: 'True' },
+            badge: 'One study, 2026, three tools, no model',
+        },
+        {
+            heading: 'LLM questions against questions in established fields',
+            text: 'And when you get stuck, can you count on a forum answer? LLM questions go unresolved far more often than questions in established fields: 79.03 percent of LLM questions on Stack Overflow had no accepted resolution. Data from Stack Overflow and the OpenAI forum in 2024 showed this, and a second study of 29,057 forum questions also rated LLM API questions as hard. The row names no model.',
+            claimId: 'llm_apis-47',
+            check: { statement: 'In 2024 data, most LLM questions on Stack Overflow had an accepted resolution.', verdict: 'False' },
+            badge: 'Stack Overflow and OpenAI forum, 2024, no model',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Prompt changes in LLM-integrated repositories: what share was documented in their commit messages?',
+                min: 0, max: 100, low: 21.9, high: 21.9, unit: '%', claimId: 'llm_apis-105',
+                reveal: '21.9 percent, across 1,262 prompt changes in 243 GitHub repositories in 2024.',
+            },
+            {
+                question: 'Reported bugs in Claude Code, Codex CLI and Gemini CLI: what share stem from API, integration or configuration errors?',
+                min: 0, max: 100, low: 37.3, high: 37.3, unit: '%', claimId: 'llm_apis-49',
+                reveal: '37.3 percent of 3.8K reported bugs, in one 2026 study.',
+            },
+            {
+                question: 'LLM questions on Stack Overflow: what share had no accepted resolution?',
+                min: 0, max: 100, low: 79.03, high: 79.03, unit: '%', claimId: 'llm_apis-47',
+                reveal: '79.03 percent, in 2024 data.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your app calls an LLM API through the OpenAI SDK, and its prompt configuration sits in one file that three people edit. The commit messages for prompt edits say "tweak". The tests check the model answers only, and when something breaks, the plan is to find the fix on a public forum. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the prompt edits out of the commit messages, because a prompt change cannot break the logic of the app.',
+                claimId: 'llm_apis-105',
+                feedback: 'The finding "Documented prompt changes against undocumented ones" rules this out.',
+            },
+            {
+                text: 'Treat the prompt configuration as a one-time setup, because the debt of an LLM app sits elsewhere.',
+                claimId: 'llm_apis-48',
+                feedback: 'The finding "OpenAI integrations and LangChain in self-admitted technical debt" rules this out.',
+            },
+            {
+                text: 'Test only the model answers, because API, integration and configuration errors are rare.',
+                claimId: 'llm_apis-49',
+                feedback: 'The finding "Integration errors among the bugs of three coding tools" rules this out.',
+            },
+            {
+                text: 'Count on public forum answers to resolve integration problems, as they do for established fields.',
+                claimId: 'llm_apis-47',
+                feedback: 'The finding "LLM questions against questions in established fields" rules this out.',
+            },
+            {
+                text: 'Record each prompt change and its reason in the commit message, review the prompt configuration as code, test the API, integration and configuration paths, and plan time to solve problems that no forum answer resolves.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-824. The last lesson of the area. The plan gives it no Overlap link, so it sets no seeLessonId.
+    bossFight: {
+        notCovered: 'This lesson does not cover how the wording of a prompt changes its results.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz824Lessons: readonly Lesson[] = [anUpgradeThatRegresses, whatAnIntegrationCostsToKeep];

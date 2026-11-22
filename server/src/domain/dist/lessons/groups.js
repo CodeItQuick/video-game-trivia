@@ -24,7 +24,7 @@ const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, 
 const specsGroup = (title, lessonIds) => ({ title, lessonIds });
 const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
 const apisGroup = (title, lessonIds) => ({ title, lessonIds });
-const [toolCallingSelection] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
+const [toolCallingSelection, , , , , failuresMaintenance] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -322,6 +322,11 @@ exports.lessonGroups = {
             'fewer-tools-in-front-of-the-model',
             'what-makes-one-call-harder',
             'calls-that-depend-on-calls',
+        ]),
+        // QUIZ-824
+        apisGroup(failuresMaintenance, [
+            'an-upgrade-that-regresses',
+            'what-an-integration-costs-to-keep',
         ]),
     ],
 };
