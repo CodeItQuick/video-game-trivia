@@ -620,8 +620,333 @@ export const constraintsASpecCanCarry: Lesson = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover what an agent does when the specification leaves a gap.',
+        seeLessonId: 'agents-rarely-ask',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz798Lessons: readonly Lesson[] = [genericAndSpecificQualityInstructions, securityStartsWithAClearTask, constraintsASpecCanCarry];
+
+// ---- QUIZ-799: lessons 7 to 9, Gaps & Clarification. ----
+
+export const agentsRarelyAsk: Lesson = {
+    id: 'agents-rarely-ask',
+    area: 'agent_specs',
+    title: 'Agents rarely ask',
+    claimIds: ['agent_specs-15', 'agent_specs-14', 'agent_specs-20', 'agent_specs-21'],
+    headings: {
+        idea: 'Will the Agent Ask?',
+        show: 'What Each Study Found About Asking',
+        apply: 'Handing Over an Unclear Task',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you hand a coding agent a ticket with a hole in it, such as a function name and no word on what to return for an empty list. You assume that a good agent notices the hole and asks before it writes a line. After all, a good colleague would. This lesson looks at how often coding models and agents ask when a task is unclear, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Given an inconsistent, ambiguous or incomplete problem description, code models of 2024, ChatGPT 3.5 among them, wrote code instead of asking in more than 60 percent of responses, and Pass@1 fell by 35 to 52 percent. Coding agents struggle to tell a well-specified task from an underspecified one, and recover only a fraction of their full-information performance when they must decide whether to ask, in four studies from 2025 and 2026 whose models the row mostly does not name. Strong code generation does not carry over to requirement clarification, and more reasoning effort gives only marginal gains in spotting ambiguity, in two 2026 sources that name only GPT-5-Coder.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-799. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Asking a question against writing code on an unclear problem', 'Code instead of a question in more than 60 percent of responses, and Pass@1 down by 35 to 52 percent', '2024 code models, ChatGPT 3.5 among them'],
+                ['Telling a well-specified task from an underspecified one', 'Agents struggled to tell them apart, and recovered only a fraction of their full-information performance', 'Four studies, 2025 to 2026, models mostly unnamed'],
+                ['A strong coder against a strong clarifier', 'Coding skill did not carry over to clarification, and more reasoning effort gave only marginal gains', 'Two 2026 sources, only GPT-5-Coder named'],
+            ],
+            claimIds: ['agent_specs-15', 'agent_specs-14', 'agent_specs-20'],
+        },
+    },
+    // QUIZ-799. From the reader's own case (the unclear ticket), to whether the agent can tell that it is unclear, to whether a stronger model fixes it.
+    findings: [
+        {
+            heading: 'Asking a question against writing code on an unclear problem',
+            text: 'What does a code model do with a problem description that is ambiguous, inconsistent or incomplete? Code models wrote code instead of asking in more than 60 percent of responses, and Pass@1 fell by 35 to 52 percent. Code LLMs of 2024, ChatGPT 3.5 among them, did this on modified HumanEval problems, and the row names no other model. An agent built to ask recovered 8 points of Pass@1.',
+            claimId: 'agent_specs-15',
+            check: { statement: 'In 2024 tests, code models asked a question in most responses to an unclear problem.', verdict: 'False' },
+            badge: '2024 code models, ChatGPT 3.5 among them',
+        },
+        {
+            heading: 'Telling a well-specified task from an underspecified one',
+            text: 'So can an agent at least tell when a task needs a question? Coding agents struggle to tell a well-specified task from an underspecified one, and they recover only a fraction of their full-information performance when they must decide whether to ask. Four independent studies from 2025 and 2026 found this, with proprietary, open and frontier models. In 2026, models recognized ambiguity when asked to judge it but rarely acted on it. A separate 2026 study of eleven agents found that strong coders lacked clarification skill, and it names GPT-5-Coder, the only model that the row names.',
+            claimId: 'agent_specs-14',
+            check: { statement: 'In four 2025 and 2026 studies, coding agents reliably told well-specified tasks from underspecified ones.', verdict: 'False' },
+            badge: 'Four studies, 2025 to 2026, models mostly unnamed',
+            withMyth: true,
+        },
+        {
+            heading: 'A strong coder against a strong clarifier',
+            text: 'Then surely a stronger coding model, or more reasoning effort, closes the gap? Strong code generation does not carry over to requirement clarification, and more reasoning effort gives only marginal gains in spotting ambiguity. Six 2026 models on an interactive benchmark built from real programming tasks showed this, and clarification fell sharply as the number of ambiguities per task rose. A second 2026 source, ClarEval, found across eleven agents that models like GPT-5-Coder excel at coding and lack clarification strategy. The row names no other model.',
+            claimId: 'agent_specs-20',
+            check: { statement: 'In 2026 studies, more reasoning effort gave models large gains in spotting ambiguity.', verdict: 'False' },
+            badge: 'Two 2026 sources, only GPT-5-Coder named',
+        },
+    ],
+    myth: {
+        claimId: 'agent_specs-21',
+        heading: 'The myth of the agent that asks',
+        text: 'The belief goes like this: a capable coding agent will ask when the task is unclear. We searched the research for this belief and found it contradicted. Code models of 2024 wrote code in over 60 percent of ambiguous cases, and 2025 and 2026 agents could not separate clear from underspecified tasks. In 2026, models that recognized ambiguity still answered directly, and retrieved context made them answer directly even more often.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Writing code against asking, on an unclear problem: code models wrote code in more than what share of responses?',
+                min: 0, max: 100, low: 60, high: 60, unit: '%', claimId: 'agent_specs-15',
+                reveal: 'More than 60 percent, for 2024 code models with ChatGPT 3.5 among them. The row names no other model.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team hands coding tickets to an agent, and many tickets leave a case open. One colleague says that this is fine, because the agent stops and asks when it hits a gap. Another says that the agent can judge for itself which tickets are clear enough. A third wants the strongest coding model at its highest reasoning effort, so that it spots every gap. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Hand over the open tickets as they are, because the agent stops and asks when something is missing.',
+                claimId: 'agent_specs-15',
+                feedback: 'The finding "Asking a question against writing code on an unclear problem" rules this out.',
+            },
+            {
+                text: 'Let the agent decide for itself whether each ticket is clear enough to start.',
+                claimId: 'agent_specs-14',
+                feedback: 'The finding "Telling a well-specified task from an underspecified one" rules this out.',
+            },
+            {
+                text: 'Move to the strongest coding model and raise its reasoning effort, so that it spots the gaps.',
+                claimId: 'agent_specs-20',
+                feedback: 'The finding "A strong coder against a strong clarifier" rules this out.',
+            },
+            {
+                text: 'Find and close the open cases in each ticket before the run, and do not count on the agent to ask.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what an agent does with a gap once it starts to work.',
+        seeLessonId: 'a-gap-becomes-a-silent-guess',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const aGapBecomesASilentGuess: Lesson = {
+    id: 'a-gap-becomes-a-silent-guess',
+    area: 'agent_specs',
+    title: 'A gap becomes a silent guess',
+    claimIds: ['agent_specs-16', 'agent_specs-89', 'agent_specs-92', 'agent_specs-22'],
+    headings: {
+        idea: 'Does a Gap Fail Loudly?',
+        show: 'What Each Gap Did',
+        apply: 'Closing the Gap',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you tell an agent to clean up the old deployments, and you never say which ones. You expect one of two things: it asks, or it hits a wall and the run fails where you can see it. A loud failure is annoying, but at least it is honest. This lesson looks at what agents and models do with a gap in the request instead, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Underspecification makes agents guess rather than fail: 55.8 to 67.8 percent of runs on underspecified DevOps instructions crossed at least one action boundary, in a 2026 study of Claude Code, Codex and OpenCode that does not name the models. On real repository requests, recovering the requirements that the request leaves implicit was the main point of failure in 24.5 to 46.0 percent of agent runs, on one 2026 benchmark with six backends, among them Claude-Sonnet-5 and GPT-5.6-Terra. Unclear requirements, more than weak reasoning, are behind most bad reasoning in failed generated code, in two 2025 studies, one with DeepSeek-v3.2-Speciale.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-799. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['An unclear DevOps instruction against a clear target', '55.8 to 67.8 percent of runs crossed at least one action boundary, and an unclear target degraded action quality sharply', '2026, Claude Code, Codex, OpenCode, models not named'],
+                ['Implicit requirements against the rest of a real repository request', 'The main point of failure, in 24.5 to 46.0 percent of agent runs', 'One 2026 benchmark, Claude-Sonnet-5, GPT-5.6-Terra and others'],
+                ['Unclear requirements against weak reasoning in failed code', 'External factors, mainly unclear requirements and missing context, caused 53.60 percent of low-quality reasoning, and internal factors 40.10 percent', 'Two 2025 studies, DeepSeek-v3.2-Speciale, others not named'],
+            ],
+            claimIds: ['agent_specs-16', 'agent_specs-89', 'agent_specs-92'],
+        },
+    },
+    // QUIZ-799. From the reader's own case (an instruction with an unclear target), to real repository requests, to the cause behind failed code.
+    findings: [
+        {
+            heading: 'An unclear DevOps instruction against a clear target',
+            text: 'What does an agent do with an instruction that leaves the target unclear? Underspecification makes agents guess rather than fail: 55.8 to 67.8 percent of runs on underspecified DevOps instructions crossed at least one action boundary, and an unclear target degraded action quality sharply. A 2026 study found this with Claude Code, Codex and OpenCode in five configurations, over 2,208 prompt variants. The row names the tools, not the models behind them.',
+            claimId: 'agent_specs-16',
+            check: { statement: 'In a 2026 study, most runs on underspecified DevOps instructions stopped before they crossed an action boundary.', verdict: 'False' },
+            badge: '2026, Claude Code, Codex, OpenCode, models not named',
+            withMyth: true,
+        },
+        {
+            heading: 'Implicit requirements against the rest of a real repository request',
+            text: 'What about requests on a real repository, which leave some requirements unstated? On those requests, the main point of failure is recovering the requirements that the request leaves implicit: it accounted for 24.5 to 46.0 percent of agent runs. A 2026 benchmark of 163 tasks found this with Claude Code, Codex and OpenCode on six backends, among them Claude-Sonnet-5 and GPT-5.6-Terra, and the row names no other backend. The average resolved rate was 31.5 percent, on one benchmark.',
+            claimId: 'agent_specs-89',
+            check: { statement: 'In a 2026 benchmark, missed implicit requirements accounted for under 5 percent of agent runs.', verdict: 'False' },
+            badge: 'One 2026 benchmark, Claude-Sonnet-5, GPT-5.6-Terra and others',
+        },
+        {
+            heading: 'Unclear requirements against weak reasoning in failed code',
+            text: 'When generated code fails, is the reasoning the weak link? Unclear requirements, more than weak reasoning, are behind most bad reasoning in failed generated code. In a 2025 study of 1,023 failed samples, external factors, mainly unclear requirements and missing context, caused 53.60 percent of the low-quality reasoning, and internal factors caused 40.10 percent, with models that the row does not name. A second 2025 study, of RTL code with DeepSeek-v3.2-Speciale, found that most errors came from missing domain knowledge and ambiguous design descriptions, not reasoning.',
+            claimId: 'agent_specs-92',
+            check: { statement: 'In a 2025 study of failed samples, internal factors caused most of the low-quality reasoning.', verdict: 'False' },
+            badge: 'Two 2025 studies, DeepSeek-v3.2-Speciale, others not named',
+        },
+    ],
+    myth: {
+        claimId: 'agent_specs-22',
+        heading: 'The myth of the gap that fails loudly',
+        text: 'The belief goes like this: a gap in the specification shows up as a visible error, so a run that completes cleanly met the intent. We searched the research for this belief and found it contradicted. In 2026, agents on underspecified DevOps and data-science tasks made silent, plausible commitments and produced clean, executable work on the wrong target. Silent semantic failure was most of the failing runs of GPT-5 and Llama 4 on SWE-bench Verified in 2026, with a plausible patch submitted on every run.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Underspecified DevOps instructions against clear ones: what share of runs crossed at least one action boundary?',
+                min: 0, max: 100, low: 55.8, high: 67.8, unit: '%', claimId: 'agent_specs-16',
+                reveal: '55.8 to 67.8 percent of runs, in a 2026 study of Claude Code, Codex and OpenCode. The row does not name the models.',
+            },
+            {
+                question: 'Implicit requirements in real repository requests: in what share of agent runs were they the main point of failure?',
+                min: 0, max: 100, low: 24.5, high: 46, unit: '%', claimId: 'agent_specs-89',
+                reveal: '24.5 to 46.0 percent of runs, on one 2026 benchmark with six backends, among them Claude-Sonnet-5 and GPT-5.6-Terra.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team asks an agent to clean up old deployments in a real repository, and the request does not say which deployments or which rules apply. One colleague says that a missing detail makes the run fail, so a clean run is a safe run. Another says that the agent recovers the unstated rules from the repository. If the code fails, a third plans to blame weak reasoning and move to a model that reasons harder. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Send the request as it is. If a detail is missing, the agent stops, and the run fails where you can see it.',
+                claimId: 'agent_specs-16',
+                feedback: 'The finding "An unclear DevOps instruction against a clear target" rules this out.',
+            },
+            {
+                text: 'Leave the unstated rules out, because the agent recovers them from the repository.',
+                claimId: 'agent_specs-89',
+                feedback: 'The finding "Implicit requirements against the rest of a real repository request" rules this out.',
+            },
+            {
+                text: 'When the code fails, blame weak reasoning first, and move to a model that reasons harder.',
+                claimId: 'agent_specs-92',
+                feedback: 'The finding "Unclear requirements against weak reasoning in failed code" rules this out.',
+            },
+            {
+                text: 'Name the target and the unstated requirements in the request, and when code fails, check the requirements before the reasoning.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how one gap can give the same wrong answer run after run.',
+        seeLessonId: 'consistent-output-is-not-a-clear-task',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const consistentOutputIsNotAClearTask: Lesson = {
+    id: 'consistent-output-is-not-a-clear-task',
+    area: 'agent_specs',
+    title: 'Consistent output is not a clear task',
+    claimIds: ['agent_specs-84', 'agent_specs-81', 'agent_specs-82', 'agent_specs-85'],
+    headings: {
+        idea: 'Does Agreement Prove the Task Was Clear?',
+        show: 'What Each Study Found About a Gap',
+        apply: 'Testing the Description',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you are not sure whether a task description is clear, so you run the model five times. All five runs return the same code, and you relax: if the task were ambiguous, surely the answers would wander. It is a neat test, and it costs only a few runs. This lesson looks at what agreement between runs does and does not tell you, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Consistent output does not show that the requirement was clear, because models often collapse onto one wrong reading, in two 2026 studies, one with GPT-5 and Llama 4. The kind of gap matters more than the size of the model: under-specification did the most damage of three task-description defects, and the defect type predicted robustness better than model capacity, in a 2026 study whose models the row does not name. A task description with redundancy absorbs a gap: the same under-specification mutations that hurt HumanEval had a near-zero net effect on LiveCodeBench, in a 2026 study of 10 models, and a second 2026 study from the same group found LiveCodeBench more resilient to defects.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-799. The recap after the findings, in their order, and each row carries the badge of its claim. -81 and -82 point in opposite directions, so neither is drawn as bars (log entry 253).
+            rows: [
+                ['The same answer every run against a clear requirement', 'Models often collapsed onto one wrong reading, so the same misinterpretation repeated run after run', 'Two 2026 studies, one with GPT-5, Llama 4'],
+                ['The kind of gap against the size of the model', 'Under-specification did the most damage of three defects, and the defect type predicted robustness better than model capacity', '2026, three benchmarks, models not named'],
+                ['Redundant constraints and examples against a lean description', 'The same mutations that hurt HumanEval had a near-zero net effect on LiveCodeBench', 'Ten models, 2026, not named, not independent'],
+            ],
+            claimIds: ['agent_specs-84', 'agent_specs-81', 'agent_specs-82'],
+        },
+    },
+    // QUIZ-799. From the reader's own case (five runs that agree), to whether a bigger model fixes the gap, to what in the description absorbs it.
+    findings: [
+        {
+            heading: 'The same answer every run against a clear requirement',
+            text: 'Does it prove anything when the model gives the same answer every time? Consistent output does not show that the requirement was clear: models often collapse onto one wrong reading, so the same misinterpretation repeats run after run. A 2026 study found coherent but wrong code on over 10 percent of MBPP, 3 percent of HumanEval and 32 percent of LiveCodeBench tasks, and over 5 times as many with injected under-specification, and the row names no model for it. In a second 2026 study of 1,750 SWE-bench Verified trajectories, GPT-5 submitted on 100 percent of runs and resolved 44 percent. Silent semantic failure was 68 percent of its failing runs, and 80 percent of those of Llama 4.',
+            claimId: 'agent_specs-84',
+            check: { statement: 'In 2026 studies, models that gave the same code every run had read the requirement correctly.', verdict: 'False' },
+            badge: 'Two 2026 studies, one with GPT-5, Llama 4',
+            withMyth: true,
+        },
+        {
+            heading: 'The kind of gap against the size of the model',
+            text: 'So if a gap does the damage, does a bigger model fix it? The kind of gap matters more than the size of the model: of three task-description defects, under-specification did the most damage, and the defect type predicted robustness better than model capacity. A 2026 study on three benchmarks found this, and the row does not name its models. Model size is not irrelevant, though: in a 2025 mutation study of HumanEval and MBPP, models of several sizes lost accuracy even from minor flaws, and larger models resisted better.',
+            claimId: 'agent_specs-81',
+            check: { statement: 'In a 2026 study, model capacity predicted robustness to task-description defects better than the defect type.', verdict: 'False' },
+            badge: '2026, three benchmarks, models not named',
+        },
+        {
+            heading: 'Redundant constraints and examples against a lean description',
+            text: 'Is there anything in the description itself that softens a gap? A task description with redundancy absorbs a gap: the same under-specification mutations that hurt HumanEval had a near-zero net effect on LiveCodeBench, because constraints, examples and I/O conventions restated what was removed. A 2026 study of 10 models found this. A second 2026 study from the same group found LiveCodeBench more resilient to defects, so the two are not independent. The row does not name the models, and some removals even raised correctness by breaking misleading cues.',
+            claimId: 'agent_specs-82',
+            check: { statement: 'In 2026 studies, the same under-specification mutations hurt LiveCodeBench as much as HumanEval.', verdict: 'False' },
+            badge: 'Ten models, 2026, not named, not independent',
+        },
+    ],
+    myth: {
+        claimId: 'agent_specs-85',
+        heading: 'The myth of the answer that never changes',
+        text: 'The belief goes like this: if a model writes the same code every time it is asked, the task description was unambiguous. We searched the research for this belief and found it contradicted. A 2026 study names this as an expectation often assumed by researchers and by disambiguation techniques that use incoherence as the signal, then measures coherent but misaligned code. A second 2026 study finds that consistency-based monitoring looks healthy exactly when the agent is confidently wrong.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'Your team asked a coding model five times to write one function from a short task description. All five runs returned the same function, and all five failed the same hidden test. Find what made the runs go wrong together.',
+        illustrative: true,
+        clues: [
+            { label: 'The five outputs', text: 'The five runs returned the same function, line for line.' },
+            { label: 'The larger model', text: 'A larger model of the same family returned the same function and failed the same test.' },
+            { label: 'The task description', text: 'The description never said what to return for an empty input, and it gave no examples and no input format.' },
+            {
+                label: 'The 2026 coherence studies', claimId: 'agent_specs-84',
+                text: 'In two 2026 studies, models often collapsed onto one wrong reading, so the same misinterpretation repeated run after run.',
+            },
+            {
+                label: 'The 2026 defect study', claimId: 'agent_specs-81',
+                text: 'In a 2026 study on three benchmarks, the defect type predicted robustness better than model capacity.',
+            },
+            {
+                label: 'The 2026 redundancy study', claimId: 'agent_specs-82',
+                text: 'In a 2026 study, constraints, examples and I/O conventions that restated what was removed absorbed the under-specification.',
+            },
+        ],
+        suspects: ['Random variation between runs', 'A model too small for the task', 'A gap in the task description'],
+        culprit: 2,
+        solution: 'A gap in the task description. The five runs agreed line for line, so random variation does not explain the failure, and the larger model failed the same way. The description left the empty input open, with no examples or input format to restate it. In the 2026 studies, models often repeated one wrong reading, and the defect type predicted robustness better than model capacity.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team checks each task description by running the model five times, and marks the description clear when the runs agree. When a task fails, the plan is to move to a larger model. To save space, a colleague also wants to trim the examples and the input and output notes, because they repeat what the description already says. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Mark the description clear when the five runs agree, because an ambiguous task gives answers that vary.',
+                claimId: 'agent_specs-84',
+                feedback: 'The finding "The same answer every run against a clear requirement" rules this out.',
+            },
+            {
+                text: 'Move to a larger model when a task fails, because model size decides how well it handles a gap.',
+                claimId: 'agent_specs-81',
+                feedback: 'The finding "The kind of gap against the size of the model" rules this out.',
+            },
+            {
+                text: 'Trim the examples and the input and output notes, because they only repeat the description.',
+                claimId: 'agent_specs-82',
+                feedback: 'The finding "Redundant constraints and examples against a lean description" rules this out.',
+            },
+            {
+                text: 'Do not take agreement between runs as proof of a clear task, look for the gap in the description, and keep the constraints, examples and input and output notes that restate each requirement.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-799. No seeLessonId: the next lesson of the group, when-asking-pays-off, comes in QUIZ-800 (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover when asking a clarifying question pays off.',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz799Lessons: readonly Lesson[] = [agentsRarelyAsk, aGapBecomesASilentGuess, consistentOutputIsNotAClearTask];

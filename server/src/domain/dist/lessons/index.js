@@ -38,4 +38,5 @@ exports.allLessons = [
     ...vibe_coding_js_1.quiz791Lessons,
     ...agent_specs_js_1.quiz797Lessons,
     ...agent_specs_js_1.quiz798Lessons,
+    ...agent_specs_js_1.quiz799Lessons,
 ];

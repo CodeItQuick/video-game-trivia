@@ -46,7 +46,7 @@ const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, 
 
 const specsGroup = (title: AgentSpecsCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
-const [specContentStructure] = AGENT_SPECS_CATEGORIES;
+const [specContentStructure, gapsClarification] = AGENT_SPECS_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -299,6 +299,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'generic-and-specific-quality-instructions',
             'security-starts-with-a-clear-task',
             'constraints-a-spec-can-carry',
+        ]),
+        specsGroup(gapsClarification, [
+            'agents-rarely-ask',
+            'a-gap-becomes-a-silent-guess',
+            'consistent-output-is-not-a-clear-task',
         ]),
     ],
 };
