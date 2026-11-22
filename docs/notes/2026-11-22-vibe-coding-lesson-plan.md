@@ -292,3 +292,36 @@ The batches log each decision here, with the ticket id first.
   link (QUIZ-753-3).
 - QUIZ-783-9. No claim moved between lessons. Each lesson keeps the claims,
   the myth and the games of the plan table.
+- QUIZ-788-1. No claim moved between lessons. `-36` stays in lesson 16 and
+  `-90` and `-86` stay in lessons 18 and 17, because each one serves the
+  mechanism of the lesson that the plan gives it.
+- QUIZ-788-2. Lesson 16 takes two gap guesser rounds: `-36` at 99 percent and
+  `-76` at 85 percent. Both values are in the claim text. The `-36` range of
+  31.8 to 93.6 percent stays in the finding and the reveal, not in a round.
+- QUIZ-788-3. The first `-76` round asked "What share of its bug reports were
+  false positives?", and the stem check failed it, because a bank question
+  has that stem. The round now asks for the percent of reports that flagged
+  no real bug.
+- QUIZ-788-4. Lesson 16 links to lesson 17, not to the plan Overlap lesson
+  `checking-its-own-work`. The brief for this batch sets 16 to 17, under the
+  rule that the last lesson of a group links to the first lesson of the next
+  group. The `-76` finding names the subject of self-verification in one
+  sentence, with no link. The conductor decides the Overlap link at merge.
+- QUIZ-788-5. The `-34` myth goes on the `-33` finding, and the `-26` myth
+  goes on the `-25` finding. The `-26` boundary states abandonment, the claim
+  of `-25`, and shares source [28] with it. `-90` also bounds `-26`, but it
+  shares no source with the myth.
+- QUIZ-788-6. Lesson 18 takes two gap guesser rounds: `-90` at 97.3 percent
+  and `-25` at 17 of 26 participants. The `-90` and `-25` rows point in
+  opposite directions, so the recap is a table, not bars (log entry 253).
+- QUIZ-788-7. The `-88` boundary does not map "beginners kept extending a
+  failing prompt" to one source. The finding names both sources together, as
+  QUIZ-783-6 did for `-87`.
+- QUIZ-788-8. `-25`, `-73`, `-86` and `-90` name products (ChatGPT, Claude,
+  Cursor, GitHub Copilot, Codex-based Copilot) and no model version. Each
+  finding says so. `-36` says "frontier models" and `-76` says "mainstream
+  vision-language models", and the findings say that the row does not name
+  them.
+- QUIZ-788-9. Lesson 18 has no `seeLessonId`. The next lesson of its group,
+  `explaining-the-error`, is in QUIZ-789, so the conductor adds the link at
+  merge (QUIZ-753-3).
