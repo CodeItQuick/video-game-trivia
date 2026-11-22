@@ -263,3 +263,32 @@ that a lesson of another area teaches.
 ## Decision log
 
 The batches log each decision here, with the ticket id first.
+
+- QUIZ-783-1. Does `vibe_coding` join the group reading-order test of
+  QUIZ-782? Yes. That test holds every area that a lesson plan of E53 or E54
+  opened, so the area opening added a `vibe_coding` case, and batch 1 fills
+  its first group.
+- QUIZ-783-2. Lesson 1 takes two gap guesser rounds on `-40`, 41 and 25
+  percent. Both values are in the claim text. No other claim of the lesson
+  gives a number, so `-40` carries the guesser alone.
+- QUIZ-783-3. Lesson 2 drops the framing sentence of the `-05` myth. The myth
+  adds no word beyond its own row (QUIZ-768-5), so it states the belief, the
+  search and the four contradictions of the boundary.
+- QUIZ-783-4. Lesson 2 gets no gap guesser, as the plan says, and its
+  detective case is illustrative. Two invented clues rule out writing skill
+  and AI experience, and the `-04`, `-95` and `-68` clues point to
+  programming knowledge.
+- QUIZ-783-5. Lesson 3 takes one gap guesser round on `-69`, "at least 13
+  percent", with `low` and `high` set to 13 and "at least" kept in the
+  question and the reveal (QUIZ-755-2).
+- QUIZ-783-6. The `-87` boundary does not say which source gave the 120
+  coders and which gave the 900 CS1 students. The finding names both sources
+  together and maps no figure to a source (log entries 291 and 297).
+- QUIZ-783-7. `-93` names GitHub Copilot, a product, and no model. The plan
+  lists it with the rows that name no model. The finding says that the row
+  names the product but no model (QUIZ-757-3).
+- QUIZ-783-8. Lesson 3 has no `seeLessonId`. The next lesson of its group,
+  `what-predicts-skill-with-the-tools`, is in QUIZ-784, so that batch adds the
+  link (QUIZ-753-3).
+- QUIZ-783-9. No claim moved between lessons. Each lesson keeps the claims,
+  the myth and the games of the plan table.

@@ -248,6 +248,10 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
     ],
     vibe_coding: [
-        vibeGroup(buildersSkills, []),
+        vibeGroup(buildersSkills, [
+            'who-vibe-codes',
+            'programming-knowledge-still-counts',
+            'saying-what-you-want',
+        ]),
     ],
 };
