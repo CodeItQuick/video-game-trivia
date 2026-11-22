@@ -370,3 +370,48 @@ The batches log each decision here, with the ticket id first.
   "predict agent success", the words of `-05`. The lesson 2 idea and ship-it
   scenario say "a model or agent", and the scenario is now an issue, the
   sample of `-07` and `-09`. The lesson 3 takeaway says "the model or agent".
+- QUIZ-802-1. The worktree started at `d59f4fc8` on `main`, not at
+  `0349e4a2`. The new branch had no commits and the tree was clean, so
+  `git reset --keep 0349e4a2` moved the branch to batch 1 before any edit.
+- QUIZ-802-2. The worktree has only the Spec Content & Structure group.
+  This batch adds the Plans & Decomposition group, which QUIZ-801 also opens,
+  and the Acceptance Criteria & Tests group. The destructure in `groups.ts`
+  skips Gaps & Clarification, which QUIZ-798 to QUIZ-800 add. The group-title
+  literal has three titles in this worktree, so the merge must join it with
+  the QUIZ-801 literal.
+- QUIZ-802-3. The `-34` row gives two sets of figures, and the boundary
+  lists the 2023 GPT-3.5-era models before the 2025 code study, in the order
+  of the claim. Lesson 16 maps 28.3, 27 and 33 points to the 2023 tasks and
+  27.69 percent to the 12 open LLMs on code in 2025. The gap guesser round
+  uses 27.69 percent only.
+- QUIZ-802-4. The lesson 16 myth `-35` goes on the `-34` finding. Its
+  boundary states the `-34` result, and it shares sources [33] and [34] with
+  `-34`.
+- QUIZ-802-5. Lesson 16 orders its findings `-34`, `-100`, `-101`. The
+  full split up front is the case of the reader. A plan that changes during
+  the run comes next, and the fixed human workflow that can still win is the
+  limit. The 2023 ALFWorld and MiniWoB++ figures of `-100` go in an aside.
+- QUIZ-802-6. Lesson 17 orders its findings `-30`, `-31`, `-98`, `-37`:
+  edits to an existing repository, the plan as a small hand-off, a plan for a
+  new repository, then the limit of about half of the requirements. The four
+  groups of `-98` go in an aside. The 27.3 and 35.8 points go to the row, not
+  to one study, because the boundary maps no figure to one group.
+- QUIZ-802-7. The `-31` round is a bound, "under 5 percent", so `low` and
+  `high` are 5 and the question and the reveal keep "under" (QUIZ-755-2).
+  The `-120` round is the same case, "below 60 percent".
+- QUIZ-802-8. The `-38` text gives no cause. So lesson 18 states "Faults in
+  the code were replicated in its tests" as its own sentence, not as a
+  "because" clause.
+- QUIZ-802-9. Lesson 18 has no `seeLessonId`. Its next lesson,
+  `telling-the-agent-to-write-tests`, is in QUIZ-803, and the build fails a
+  `seeLessonId` that names no lesson (QUIZ-753-3). QUIZ-803 adds the link.
+- QUIZ-802-10. The fresh read of the short strings changed six checks. Each
+  one now keeps the model of its row, or "model not named", or the tool.
+- QUIZ-802-11. Gap: `lesson-check.test.ts` "have no problems" failed on its
+  5000 ms timeout in the full domain run. It took 9.5 s. It passed with
+  `--testTimeout=60000`, and the domain build runs the same check and passes.
+  Two `role-test-crediting.test.js` tests failed in the full server run and
+  passed alone. The batch changed neither test, so it did not fix them.
+- QUIZ-802-12. Gap: the batch did not look at each page at 1280 px and
+  375 px. The lessons use only the `table` graphic. Plan Step 9 looks at
+  every lesson of the area at both widths.
