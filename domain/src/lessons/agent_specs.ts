@@ -3195,8 +3195,324 @@ export const howExperiencedDevelopersUseSpecs: Lesson = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover where spec-first work moves the effort.',
+        seeLessonId: 'spec-first-moves-the-effort',
     },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz806Lessons: readonly Lesson[] = [elicitingRequirementsWithAModel, fromRequirementsToFormalLogic, howExperiencedDevelopersUseSpecs];
+
+// ---- QUIZ-807: lessons 31 to 33, Spec-Driven Workflow. ----
+
+export const specFirstMovesTheEffort: Lesson = {
+    id: 'spec-first-moves-the-effort',
+    area: 'agent_specs',
+    title: 'Spec-first work moves the effort',
+    claimIds: ['agent_specs-58', 'agent_specs-59', 'agent_specs-60'],
+    headings: {
+        idea: 'Where Does the Work Go?',
+        show: 'Where the Effort Went',
+        apply: 'Planning for Spec-First Work',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team switches to spec-first work with a coding agent. The pitch is simple: write the specification once, press the button, and go get a coffee while the agent builds. It sounds like the end of babysitting. This lesson looks at where the effort goes when a team works spec-first, in studies from 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Spec-first work moved effort upstream rather than removing it: practitioners reported more reliable agent behavior with higher planning and review costs, and spec-driven projects made about twice as many documentation commits as feature commits, in a 2026 interview study and a 2026 practice report with Claude Code era tools that the row does not name as models. Agents compiled from first-version behavioral specifications succeeded 92 percent of the time, against 58 percent for evolved specifications, in one 2026 study whose abstract names no model.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-807. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Reliable agent behavior against higher planning and review costs', 'More reliable behavior, higher planning and review costs, and about twice as many documentation commits as feature commits', 'Two 2026 sources, models not named'],
+                ['A first-version specification against an evolved one', '92 percent success for first versions, 58 percent for evolved ones', 'One 2026 study, models not named'],
+            ],
+            claimIds: ['agent_specs-58', 'agent_specs-59'],
+        },
+    },
+    // QUIZ-807. From the reader's own case (does spec-first remove the work), to the cost of a change to the specification.
+    findings: [
+        {
+            heading: 'Reliable agent behavior against higher planning and review costs',
+            text: 'Does writing the specification first take the work off your plate? Spec-first work moves effort upstream rather than removing it. Practitioners reported more reliable agent behavior together with higher planning and review costs, and spec-driven projects made about twice as many documentation commits as feature commits. A 2026 interview study and a 2026 practice report of 214 commits and 77 agent conversations with Claude Code era tools found this. The second source is one author\'s projects, and the row names no model.',
+            claimId: 'agent_specs-58',
+            check: { statement: 'In 2026 studies, models not named, spec-first work removed the planning and review costs.', verdict: 'False' },
+            badge: 'Two 2026 sources, models not named',
+            withMyth: true,
+        },
+        {
+            heading: 'A first-version specification against an evolved one',
+            text: 'What happens when the specification has to change halfway through? Changing a specification is harder for the pipeline than writing the first one. Agents compiled from first-version behavioral specifications succeeded 92 percent of the time, against 58 percent for evolved specifications. One 2026 study found this in 24 trials on four deeply specified agents, with an author-built method, and the abstract names no model.',
+            claimId: 'agent_specs-59',
+            check: { statement: 'In one 2026 study, models not named, evolved specifications succeeded more often than first versions.', verdict: 'False' },
+            badge: 'One 2026 study, models not named',
+            aside: {
+                heading: 'Regression safety after a change',
+                text: 'The same study also measured regression safety. Evolved runs still reached 97 percent regression safety.',
+            },
+        },
+    ],
+    myth: {
+        claimId: 'agent_specs-60',
+        heading: 'The myth of push-button automation',
+        text: 'The belief goes like this: once the specification is written, the agent runs from it as push-button automation with little further human guidance. We searched the research for this belief and found it contradicted. A 2026 practice report names the push-button automation narrative and refutes it: its spec-driven conversations averaged 41 turns. A 2026 interview study found greater planning and review costs.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Agents compiled from evolved behavioral specifications, against first versions: how often did the evolved ones succeed?',
+                min: 0, max: 100, low: 58, high: 58, unit: '%', claimId: 'agent_specs-59',
+                reveal: '58 percent, in one 2026 study whose abstract names no model.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team moves to spec-first work with a coding agent. The plan gives no time to planning or review, because the agent is to run from the specification alone. The plan also expects each later change to the specification to compile as reliably as the first version did. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Give no time to planning and review, because spec-first work removes that effort.',
+                claimId: 'agent_specs-58',
+                feedback: 'The finding "Reliable agent behavior against higher planning and review costs" rules this out.',
+            },
+            {
+                text: 'Treat each changed specification like a new one, because an evolved specification compiles as reliably as the first version.',
+                claimId: 'agent_specs-59',
+                feedback: 'The finding "A first-version specification against an evolved one" rules this out.',
+            },
+            {
+                text: 'Budget time for planning and review of the specification, and check the result with extra care after each change to it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover which model and effort a specification is handed to.',
+        seeLessonId: 'the-model-behind-the-spec',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const theModelBehindTheSpec: Lesson = {
+    id: 'the-model-behind-the-spec',
+    area: 'agent_specs',
+    title: 'The model behind the spec',
+    claimIds: ['agent_specs-46', 'agent_specs-50', 'agent_specs-49', 'agent_specs-47', 'agent_specs-45'],
+    headings: {
+        idea: 'Does the Model Still Matter?',
+        show: 'What the Model Changed',
+        apply: 'Choosing the Model',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you spent a week on a detailed specification, and it is good. Now the question is who gets it: the frontier model, the cheaper mid-tier one, or whatever runs at the default setting. A good specification feels like it should make that choice unimportant. This lesson looks at how the model and its settings change what one fixed specification produces, in studies from 2026.',
+    show: {
+        illustrative: false,
+        alt: 'With the specification held fixed, raising reasoning effort from High to xHigh lifted first-try perfect runs from 28 to 89 percent and cut corrective prompts about five-fold, in one 2026 study of 90 runs whose row does not name the models. Mid-tier models consumed more tokens than frontier models for worse output in compile-and-debug loops, and self-validation fell from 100 percent on Sonnet to 0 percent on Gemini Flash, in one 2026 study of six models. In the same study, format barely changed quality on the strongest models, while code-proximate formats recovered most of the capability gap on weaker models. Frontier agents built systems of 1,000 to 10,000 lines from an authoritative standard and a fixed API scaffold, but success fell sharply on the most specification-intensive tasks, with gpt-5.3-codex and claude-opus-4.6 in 2026.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-807. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['High reasoning effort against xHigh on one fixed specification', 'First-try perfect runs rose from 28 to 89 percent, and corrective prompts fell about five-fold', 'One 2026 study, 90 runs, models not named'],
+                ['A cheaper mid-tier model against a frontier model on one specification', 'More tokens for worse output in compile-and-debug loops, and self-validation from 100 percent on Sonnet to 0 on Gemini Flash', 'One 2026 study, six models, 90 trials'],
+                ['A weaker model against the strongest models on the format of one specification', 'Format barely changed quality on the strongest models, and code-proximate formats recovered most of the gap on weaker ones', 'Same non-randomized 2026 study, six models'],
+                ['Specification-intensive tasks against the rest, for frontier agents', 'Systems of 1,000 to 10,000 lines, but success fell sharply on the most specification-intensive tasks', '2026, gpt-5.3-codex and claude-opus-4.6, MoonBit tasks'],
+            ],
+            claimIds: ['agent_specs-46', 'agent_specs-50', 'agent_specs-49', 'agent_specs-47'],
+        },
+    },
+    // QUIZ-807. From the reader's own case (the effort setting), to a cheaper model, to the format that helps a weaker model, to the limit for frontier agents.
+    findings: [
+        {
+            heading: 'High reasoning effort against xHigh on one fixed specification',
+            text: 'What does the effort setting do when the specification stays the same? With the specification held fixed, raising reasoning effort from High to xHigh lifted first-try perfect runs from 28 to 89 percent and cut corrective prompts about five-fold. One 2026 study found this in 90 runs that built one application from one detailed specification. It covered several 2026 model generations and two harnesses, and the row does not name the models.',
+            claimId: 'agent_specs-46',
+            check: { statement: 'In one 2026 study, models not named, raising effort from High to xHigh cut first-try perfect runs.', verdict: 'False' },
+            badge: 'One 2026 study, 90 runs, models not named',
+            aside: {
+                heading: 'A testing tool that added cost',
+                text: 'The same study also added a testing tool. It raised cost by 42 to 68 percent with no functional gain.',
+            },
+        },
+        {
+            heading: 'A cheaper mid-tier model against a frontier model on one specification',
+            text: 'So can you hand the same specification to a cheaper model and save tokens? Not reliably: mid-tier models consumed more tokens than frontier models for worse output when they entered compile-and-debug loops. Self-validation, the agent checking its own build, fell from 100 percent on Sonnet to 0 percent on Gemini Flash. One 2026 study of six models and 90 trials found this.',
+            claimId: 'agent_specs-50',
+            check: { statement: 'In one 2026 study, self-validation fell from 100 percent on Sonnet to 0 percent on Gemini Flash.', verdict: 'True' },
+            badge: 'One 2026 study, six models, 90 trials',
+        },
+        {
+            heading: 'A weaker model against the strongest models on the format of one specification',
+            text: 'Does the format of the specification matter as much for every model? The weaker the model, the more the format of a fixed architecture specification matters. On the strongest models format barely changed quality, while on weaker models code-proximate formats such as OpenAPI and TypeScript contracts recovered most of the capability gap. TypeScript contracts raised API route coverage for the weakest model from 33 to 100 percent. The same non-randomized 2026 study found this in 90 multi-turn trials with six models from Anthropic, OpenAI and Google, including Sonnet 4.6, GPT-5 and Gemini Flash, and the row does not name the other three.',
+            claimId: 'agent_specs-49',
+            check: { statement: 'In one 2026 study, format changed quality more on weaker models than on the strongest ones.', verdict: 'True' },
+            badge: 'Same non-randomized 2026 study, six models',
+            withMyth: true,
+        },
+        {
+            heading: 'Specification-intensive tasks against the rest, for frontier agents',
+            text: 'So does a strong model with a strong specification handle anything? Given an authoritative standard and a fixed API scaffold, frontier agents built systems of 1,000 to 10,000 lines, but success fell sharply on the most specification-intensive tasks. In a 2026 study, gpt-5.3-codex solved 19 of 22 MoonBit tasks and claude-opus-4.6 solved 15 of 22. As the codebases grew, code reading, not writing, became the bottleneck.',
+            claimId: 'agent_specs-47',
+            check: { statement: 'In a 2026 study, frontier agents succeeded most often on the most specification-intensive tasks.', verdict: 'False' },
+            badge: '2026, gpt-5.3-codex and claude-opus-4.6, MoonBit tasks',
+        },
+    ],
+    myth: {
+        claimId: 'agent_specs-45',
+        heading: 'The myth of the model that does not matter',
+        text: 'The belief goes like this: with a good enough specification, the model you hand it to does not matter. We searched the research for this belief and found it contradicted. With one detailed specification, model tier dominated 90 runs in 2026. A 2026 controlled study contradicts it: with the specification fixed, model strength decided how much the format mattered.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Reasoning effort raised from High to xHigh on one fixed specification: what share of runs was perfect on the first try?',
+                min: 0, max: 100, low: 89, high: 89, unit: '%', claimId: 'agent_specs-46',
+                reveal: '89 percent, up from 28 percent, in one 2026 study whose row does not name the models.',
+            },
+            {
+                question: 'Frontier agents with an authoritative standard and a fixed API scaffold: how many lines were the systems that they built?',
+                min: 0, max: 20000, low: 1000, high: 10000, unit: ' lines', claimId: 'agent_specs-47',
+                reveal: '1,000 to 10,000 lines, in a 2026 study with gpt-5.3-codex and claude-opus-4.6.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team has one detailed specification and a plan for it. The plan runs it at High effort, since the specification is fixed, and moves to a cheaper mid-tier model to save tokens. It keeps the specification in prose for that weaker model, and it gives the most specification-intensive task to a frontier agent with no extra checks. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the effort at High, because with the specification fixed the effort setting changes little.',
+                claimId: 'agent_specs-46',
+                feedback: 'The finding "High reasoning effort against xHigh on one fixed specification" rules this out.',
+            },
+            {
+                text: 'Move to the cheaper mid-tier model, because the same specification then costs fewer tokens.',
+                claimId: 'agent_specs-50',
+                feedback: 'The finding "A cheaper mid-tier model against a frontier model on one specification" rules this out.',
+            },
+            {
+                text: 'Keep the specification in prose for the weaker model, because format matters as little there as on the strongest models.',
+                claimId: 'agent_specs-49',
+                feedback: 'The finding "A weaker model against the strongest models on the format of one specification" rules this out.',
+            },
+            {
+                text: 'Give the most specification-intensive task to a frontier agent with no extra checks, because the standard and the scaffold carry it.',
+                claimId: 'agent_specs-47',
+                feedback: 'The finding "Specification-intensive tasks against the rest, for frontier agents" rules this out.',
+            },
+            {
+                text: 'Try a higher reasoning effort, keep the stronger model, give any weaker model a code-proximate format such as TypeScript contracts, and plan extra checks for the most specification-intensive tasks.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover a specification that passes from one agent to another.',
+        seeLessonId: 'one-spec-two-agents',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const oneSpecTwoAgents: Lesson = {
+    id: 'one-spec-two-agents',
+    area: 'agent_specs',
+    title: 'One spec, two agents',
+    claimIds: ['agent_specs-03', 'agent_specs-04', 'agent_specs-51'],
+    headings: {
+        idea: 'What Happens When Two Agents Share a Spec?',
+        show: 'What Each Handover Did',
+        apply: 'Sharing the Spec',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that one class is too big for one agent, so you split it: one agent takes half the methods, and a second agent takes the rest. To keep the context of each agent small, you trim the shared specification down. Then the two halves meet, and the fun begins. This lesson looks at what happens when one specification serves two agents, in studies from 2026.',
+    show: {
+        illustrative: false,
+        alt: 'When two agents each implemented part of one class, removing detail from the specification cut integration accuracy from 58 to 25 percent, against 89 to 56 percent for a single agent, in one 2026 study with Claude Sonnet and Haiku. Restoring the full specification recovered the single-agent ceiling of 89 percent, while reports of conflicts added no measurable benefit, in the same study. When a specification from one agent toolkit was consumed by another agent, rewriting it for the consumer recovered much of the loss, compression gave no universal benefit, and retrieval-based ingestion was the only strategy on the cost-quality frontier of both consuming agents, with Amazon Kiro, Google Gemini and GitHub Copilot on one migration task family in 2026.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-807. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Two agents on one class against a single agent, with detail removed', 'Integration accuracy fell from 58 to 25 percent, against 89 to 56 percent for one agent', 'One 2026 study, Claude Sonnet and Haiku'],
+                ['The full specification against reports of conflicts between the agents', 'The full specification recovered the single-agent ceiling of 89 percent, and conflict reports added no measurable benefit', 'Same 2026 study, Claude Sonnet and Haiku'],
+                ['A rewrite for the consuming agent against compression and retrieval', 'The rewrite recovered much of the loss, compression gave no universal benefit, and retrieval was on the cost-quality frontier', '2026, three toolkits, one migration task family'],
+            ],
+            claimIds: ['agent_specs-03', 'agent_specs-04', 'agent_specs-51'],
+        },
+    },
+    // QUIZ-807. From the reader's own case (a split class with a trimmed specification), to the fix, to a specification from another toolkit.
+    findings: [
+        {
+            heading: 'Two agents on one class against a single agent, with detail removed',
+            text: 'What does a thinner specification cost when two agents share one class? When two agents each implement part of one class, removing detail from the specification cut integration accuracy from 58 to 25 percent, against 89 to 56 percent for a single agent. The study splits the gap into coordination cost and information asymmetry. One 2026 study found this with Claude Sonnet and Haiku on 51 class-generation tasks over three runs, and the row names no model version.',
+            claimId: 'agent_specs-03',
+            check: { statement: 'In one 2026 study, removing specification detail left two-agent integration accuracy unchanged.', verdict: 'False' },
+            badge: 'One 2026 study, Claude Sonnet and Haiku',
+        },
+        {
+            heading: 'The full specification against reports of conflicts between the agents',
+            text: 'So what brings the accuracy back? Restoring the full specification recovered the single-agent ceiling of 89 percent, while giving the agents reports of their conflicts added no measurable benefit. The same 2026 study found this with Claude Sonnet and Haiku. The conflict detector itself reached 97 percent precision.',
+            claimId: 'agent_specs-04',
+            check: { statement: 'In one 2026 study, reports of conflicts between agents added no measurable benefit.', verdict: 'True' },
+            badge: 'Same 2026 study, Claude Sonnet and Haiku',
+        },
+        {
+            heading: 'A rewrite for the consuming agent against compression and retrieval',
+            text: 'What if the specification comes from the toolkit of another agent? When a specification produced in one agent\'s toolkit had to be consumed by another agent, rewriting it for the consumer recovered much of the loss. Compression gave no universal benefit, and retrieval-based ingestion was the only strategy on the cost-quality frontier of both consuming agents. A 2026 study found this with Amazon Kiro, Google Gemini and GitHub Copilot on 1,802 Oracle-to-PostgreSQL scripts, and the row names no model version. It covers one migration task family.',
+            claimId: 'agent_specs-51',
+            check: { statement: 'In a 2026 migration study, compressing the specification helped every consuming agent.', verdict: 'False' },
+            badge: '2026, three toolkits, one migration task family',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Two agents on one class, with detail removed from the specification: integration accuracy fell from 58 percent to what?',
+                min: 0, max: 100, low: 25, high: 25, unit: '%', claimId: 'agent_specs-03',
+                reveal: '25 percent, in one 2026 study with Claude Sonnet and Haiku.',
+            },
+            {
+                question: 'The full specification restored for the two agents: what accuracy ceiling did it recover?',
+                min: 0, max: 100, low: 89, high: 89, unit: '%', claimId: 'agent_specs-04',
+                reveal: 'The single-agent ceiling of 89 percent, in the same 2026 study.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team splits one class between two coding agents. To keep each context small, it trims detail from the shared specification, and it plans to send each agent reports of its conflicts with the other as the fix. Part of the specification comes from the toolkit of another agent, and a colleague wants to compress it before the handover. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Trim the detail, because each agent builds only its own part and integration accuracy holds.',
+                claimId: 'agent_specs-03',
+                feedback: 'The finding "Two agents on one class against a single agent, with detail removed" rules this out.',
+            },
+            {
+                text: 'Send each agent reports of its conflicts in place of the detail that you trimmed.',
+                claimId: 'agent_specs-04',
+                feedback: 'The finding "The full specification against reports of conflicts between the agents" rules this out.',
+            },
+            {
+                text: 'Compress the specification from the other toolkit, because compression helps each consuming agent.',
+                claimId: 'agent_specs-51',
+                feedback: 'The finding "A rewrite for the consuming agent against compression and retrieval" rules this out.',
+            },
+            {
+                text: 'Give both agents the full specification, and rewrite a specification from another toolkit for the agent that consumes it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how a specification and its code drift apart.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz807Lessons: readonly Lesson[] = [specFirstMovesTheEffort, theModelBehindTheSpec, oneSpecTwoAgents];

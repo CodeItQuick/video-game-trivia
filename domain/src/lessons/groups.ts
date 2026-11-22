@@ -333,6 +333,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
         specsGroup(specDrivenWorkflow, [
             'how-experienced-developers-use-specs',
+            'spec-first-moves-the-effort',
+            'the-model-behind-the-spec',
+            'one-spec-two-agents',
         ]),
     ],
 };
