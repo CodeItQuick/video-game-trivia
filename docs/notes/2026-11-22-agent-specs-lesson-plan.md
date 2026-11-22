@@ -370,3 +370,56 @@ The batches log each decision here, with the ticket id first.
   "predict agent success", the words of `-05`. The lesson 2 idea and ship-it
   scenario say "a model or agent", and the scenario is now an issue, the
   sample of `-07` and `-09`. The lesson 3 takeaway says "the model or agent".
+- QUIZ-806-1. The worktree started at `d59f4fc8`, not at `0349e4a2`. The
+  tree was clean and the new branch had no commits, so `git switch -C` moved
+  the branch to `0349e4a2` before any edit.
+- QUIZ-806-2. The worktree has no Drafting & Reviewing Specs group, because
+  QUIZ-804 opens it in parallel. This batch adds the group with lessons 28 and
+  29, and the Spec-Driven Workflow group with lesson 30. The group-title
+  literal grows to three titles. The merge with QUIZ-804 and QUIZ-805 must put
+  lessons 24 to 27 before lesson 28 in that group.
+- QUIZ-806-3. Lesson 28 orders its findings `-69`, `-71`, `-70`. The model
+  that runs the interview is the case of the reader. The follow-up questions
+  are the smaller role, and the extraction from a transcript comes last.
+- QUIZ-806-4. Lesson 28 takes two gap guesser rounds on `-70`, one for
+  ChatGPT-5 (67 percent) and one for DeepSeek-V3 (62 percent). Both values are
+  in the claim text. Each question gives the start value, because the claim
+  states the rise from that value.
+- QUIZ-806-5. The `-70` baseline study of 2025 goes in an aside. The finding
+  reads whole without it, and the gap guesser shows the guess on that page.
+- QUIZ-806-6. Lesson 29 orders its findings `-73`, `-75`, `-74`, `-77`. The
+  direct translation by a general model is the case of the reader. A smaller
+  fine-tuned model and a person who checks small pieces come next. The
+  one-way ambiguity signal of `-77` is the limit, so it comes last.
+- QUIZ-806-7. The `-73` finding leaves out the 2 percent of few-shot
+  GPT-3.5, because the `-75` finding states it. One figure on two pages is a
+  finding stated twice.
+- QUIZ-806-8. The `-73` gap guesser round uses 8.6 percent, an upper bound.
+  So `low` and `high` are 8.6, and the question and the reveal keep "at most"
+  (QUIZ-755-2).
+- QUIZ-806-9. The `-74` boundary lists three studies with no statement about
+  which study gives the 1.57 and 10.83 figures. So the finding gives the
+  figures to the row, not to one study (log entry 188).
+- QUIZ-806-10. Lesson 30 has three descriptive rows. The detective case uses
+  illustrative clues to rule out the two wrong suspects, and the claim clues
+  state the `-56` practice and its decay hedge. The decay keeps the "may" of
+  the authors, as the `-56` boundary says.
+- QUIZ-806-11. Lesson 30 has no `seeLessonId`. Lesson 31, the next lesson of
+  its group, comes from QUIZ-807 and is not in this worktree. The build fails
+  a `seeLessonId` that names no lesson, so the merge of QUIZ-807 adds
+  `spec-first-moves-the-effort` (QUIZ-753-3).
+- QUIZ-806-12. Lesson 29 is the last lesson of Drafting & Reviewing Specs, so
+  it links to lesson 30, the first lesson of Spec-Driven Workflow
+  (QUIZ-770-4). Lesson 28 links to lesson 29.
+- QUIZ-806-13. The step 5 read found two strings that stated more than
+  `-70`. The check said "an analogous system", and the row says the artifacts
+  of an analogous system. The finding named Claude Sonnet 4.6 among four
+  models and did not say that the row leaves some models unnamed. Both
+  strings now follow the row.
+- QUIZ-806-14. The first full server test run had 7 failures, and the second
+  run had 1. Each one was a 5000 ms timeout in a route test, not an assertion
+  of lesson data. The failed file passed alone, with `role-track.test.js`.
+- QUIZ-806-15. Gap: the batch did not look at each page at 1280 px and
+  375 px. The lessons use only the `table` graphic and a detective case,
+  which other areas draw. Plan Step 9 looks at every lesson of the area at
+  both widths.
