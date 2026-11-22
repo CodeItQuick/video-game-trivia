@@ -629,11 +629,272 @@ export const howTheCallIsMade: Lesson = {
             },
         ],
     },
-    // QUIZ-812. No seeLessonId: the next lesson, the-format-tax, opens the next group in QUIZ-813, and that merge adds the link (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover what a forced output format does to the quality of the answer.',
+        seeLessonId: 'the-format-tax',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz812Lessons: readonly Lesson[] = [gettingTheArgumentsRight, whenAToolCallGoesWrong, howTheCallIsMade];
+
+// ---- QUIZ-813: lessons 7 to 9, Structured Output & Schemas. ----
+
+export const theFormatTax: Lesson = {
+    id: 'the-format-tax',
+    area: 'llm_apis',
+    title: 'The format tax',
+    // QUIZ-813. No myth: the planned -82 row keys no question, so the citations do not carry it and the build reads it as an unknown claim.
+    claimIds: ['llm_apis-14', 'llm_apis-16'],
+    headings: {
+        idea: 'What Does a Required Format Cost?',
+        show: 'What the Format Cost',
+        apply: 'Asking for a Format',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team wants clean JSON back from the model, so it puts a strict output format on a reasoning task. The parser is happy, the logs are tidy, and nobody checks the answers again, because a format is only a format. The team then moves the same setup to a smaller, cheaper model. This lesson looks at what a required output format costs in accuracy, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Requiring JSON or XML output lowered reasoning accuracy, and stricter format constraints lowered it more, on 2024 models of the GPT-3.5, Claude 3 and Gemini 1.5 generation and on open-weight models in 2026. The accuracy cost of structured output depended on model capacity in 2026: models with headroom absorbed it, and models near their limits lost up to 36 points.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-813. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A required JSON or XML format against free output', 'Reasoning accuracy fell, and stricter format constraints lowered it more', '2024 GPT-3.5, Claude 3, Gemini 1.5 generation, 2026 open-weight models'],
+                ['Models near their limits against models with headroom', 'Models with headroom absorbed the cost, and models near their limits lost up to 36 points', '2026, Claude Haiku, GPT-4o-mini, Opus 4.7'],
+            ],
+            claimIds: ['llm_apis-14', 'llm_apis-16'],
+        },
+    },
+    // QUIZ-813. From the reader's own case (a format on a reasoning task), to the models that pay the most for it.
+    findings: [
+        {
+            heading: 'A required JSON or XML format against free output',
+            text: 'Does a required format change the answer, or only its shape? Requiring JSON or XML output lowered reasoning accuracy, and stricter format constraints lowered it more. Tests found this on 2024 models of the GPT-3.5, Claude 3 and Gemini 1.5 generation, and on open-weight models in 2026 that the row does not name. Later work traces most of the cost to schema design and model capacity.',
+            claimId: 'llm_apis-14',
+            check: { statement: 'On 2024 models and 2026 open-weight models, stricter format constraints lowered reasoning accuracy more.', verdict: 'True' },
+            badge: '2024 GPT-3.5, Claude 3, Gemini 1.5, 2026 open-weight',
+        },
+        {
+            heading: 'Models near their limits against models with headroom',
+            text: 'So does every model pay the same tax? The accuracy cost of structured output depends on model capacity: models with headroom absorb it, and models near their limits lose up to 36 points. Tests in 2026 found that Claude Haiku lost 36.2 points, mostly to truncation, and GPT-4o-mini lost 28 points. Opus 4.7 still lost 5.3 points on competition math.',
+            claimId: 'llm_apis-16',
+            check: { statement: 'In 2026, Opus 4.7 lost no accuracy to structured output on competition math.', verdict: 'False' },
+            badge: '2026, Claude Haiku, GPT-4o-mini, Opus 4.7',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Structured output on models near their limits: up to how many points of accuracy did they lose?',
+                min: 0, max: 60, low: 36, high: 36, unit: ' points', claimId: 'llm_apis-16',
+                reveal: 'Up to 36 points, in 2026 tests, while models with headroom absorbed the cost.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team puts a strict JSON format on a reasoning task, because a format only changes the shape of the answer. The largest model lost little accuracy, so the team moves the same format to a small, cheap model that already runs near its limits on the task. Nobody compares the answers with and without the format. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the strict format with no check, because a required format cannot lower reasoning accuracy.',
+                claimId: 'llm_apis-14',
+                feedback: 'The finding "A required JSON or XML format against free output" rules this out.',
+            },
+            {
+                text: 'Move the format to the small model as it is, because it costs the small model what it cost the large one.',
+                claimId: 'llm_apis-16',
+                feedback: 'The finding "Models near their limits against models with headroom" rules this out.',
+            },
+            {
+                text: 'Compare the accuracy with and without the format on each model that you ship, and expect the largest cost on a model near its limits.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how to recover the accuracy that the format costs.',
+        seeLessonId: 'reason-first-format-second',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const reasonFirstFormatSecond: Lesson = {
+    id: 'reason-first-format-second',
+    area: 'llm_apis',
+    title: 'Reason first, format second',
+    claimIds: ['llm_apis-15', 'llm_apis-58'],
+    headings: {
+        idea: 'Can You Get the Accuracy Back?',
+        show: 'Which Side Lost Less',
+        apply: 'Ordering Reasoning and Format',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your JSON schema puts the answer field first, because the parser only needs the answer. The model now commits to an answer before it writes a word of reasoning. Your open-weight model loses accuracy, and a colleague blames the constrained decoder and wants a new one. This lesson looks at how to get back the accuracy that structured output costs, and where the loss comes from, in studies from 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Letting the model reason before it formats recovered most of the accuracy that structured output cost, in five 2026 studies on open-weight and API models, including Claude Sonnet 4.6 and Opus 4.7. Most recent closed-weight API models showed little or no format tax, and in open-weight models most of the loss came from the format instruction in the prompt rather than from the decoder, in 2026 tests of six open-weight and four API models that the row does not name.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides under structured output. Which side lost less accuracy?',
+            bins: ['The first side lost less', 'The second side lost less'],
+            // QUIZ-813. The recap after the findings, one card for each finding, in their order. The -58 card takes its first clause (QUIZ-758-1).
+            cards: [
+                { label: 'Accuracy under structured output: the answer with no reasoning first, against reasoning before the format', bin: 1, result: 'Reasoning before the format recovered most of the accuracy, in five 2026 studies, including Claude Sonnet 4.6 and Opus 4.7.' },
+                { label: 'Format tax: most recent closed-weight API models, against open-weight models', bin: 0, result: 'Most recent closed-weight API models showed little or no format tax, in 2026 tests of six open-weight and four API models that the row does not name.' },
+            ],
+        },
+    },
+    // QUIZ-813. From the fix that the reader can make in the schema, to where the loss is left and where it comes from.
+    findings: [
+        {
+            heading: 'Reasoning before the format against an answer with no reasoning first',
+            text: 'Can you keep the format and still get the accuracy back? Letting the model reason before it formats recovers most of the accuracy that structured output costs. The fix takes three forms: a reasoning field before the answer field, a free draft before constrained decoding, or a second formatting pass. Five 2026 studies found this on open-weight and API models, including Claude Sonnet 4.6 and Opus 4.7, and the row does not name the rest. A required reasoning field raised schema-only accuracy by 15 to 24 points where there was headroom.',
+            claimId: 'llm_apis-15',
+            check: { statement: 'In five 2026 studies, letting the model reason before it formats recovered most of the lost accuracy.', verdict: 'True' },
+            badge: 'Five 2026 studies, Claude Sonnet 4.6, Opus 4.7',
+        },
+        {
+            heading: 'Closed-weight API models against open-weight models, and the prompt against the decoder',
+            text: 'Where is there a tax left to recover? Most recent closed-weight API models show little or no format tax. In open-weight models, most of the loss comes from the format instruction in the prompt rather than from the decoder. Tests of six open-weight and four API models in 2026 found this, and the row does not name the models. Decoupling reasoning from formatting recovered most of the loss.',
+            claimId: 'llm_apis-58',
+            check: { statement: 'In 2026 tests, the decoder caused most of the format loss in open-weight models.', verdict: 'False' },
+            badge: 'Six open-weight, four API models, 2026, not named',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your open-weight model fills a JSON schema whose answer field comes first, with no room for reasoning. It loses accuracy against free output on the same task. A colleague wants to replace the constrained decoder, because the decoder must cause the loss. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the answer field first with no reasoning, because the order of reasoning and format does not change accuracy.',
+                claimId: 'llm_apis-15',
+                feedback: 'The finding "Reasoning before the format against an answer with no reasoning first" rules this out.',
+            },
+            {
+                text: 'Replace the constrained decoder, because in an open-weight model the decoder causes most of the loss.',
+                claimId: 'llm_apis-58',
+                feedback: 'The finding "Closed-weight API models against open-weight models, and the prompt against the decoder" rules this out.',
+            },
+            {
+                text: 'Put a reasoning field before the answer field, or let the model draft freely and format in a second pass, then measure the accuracy again.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how the effect of one format changes from one model to another.',
+        seeLessonId: 'the-same-format-on-another-model',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const theSameFormatOnAnotherModel: Lesson = {
+    id: 'the-same-format-on-another-model',
+    area: 'llm_apis',
+    title: 'The same format on another model',
+    claimIds: ['llm_apis-17', 'llm_apis-18', 'llm_apis-23'],
+    headings: {
+        idea: 'Does a Format Travel Between Models?',
+        show: 'What the Format Did on Each Model',
+        apply: 'Moving a Format to Another Model',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that structured output raised your score on one model, so you keep the same JSON format when you move to a new model. The prompt also carries an expert persona and a line that says the task is urgent, and each of those was harmless when you tried it alone. The before-and-after score looked good the first time, so the move looks safe. This lesson looks at what the same format does on another model, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Structured output raised Gemini 2.5 Pro from 53 to 66 percent all-correct and cut GPT-5-Thinking from 76 to 53 percent on 100 radiology cases. On GPT-4o, causal analysis found no causal effect of structured output in 43 of 48 scenarios, where coarse metrics had reported positive, negative or neutral effects, in one 2025 study. JSON output, an expert persona and urgency wording together cut pass@1 by up to 12.2 points beyond the additive prediction on GPT-4o-mini, on HumanEval+ in 2026.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-813. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Structured output on Gemini 2.5 Pro against GPT-5-Thinking', 'Gemini 2.5 Pro rose from 53 to 66 percent all-correct, and GPT-5-Thinking fell from 76 to 53 percent', '100 radiology cases'],
+                ['Causal analysis against coarse metrics on GPT-4o','No causal effect of structured output in 43 of 48 scenarios on GPT-4o', 'One study, 2025, GPT-4o'],
+                ['JSON output with a persona and urgency against each one alone', 'Pass@1 fell by up to 12.2 points beyond the additive prediction on GPT-4o-mini', 'HumanEval+, 2026, GPT-4o-mini'],
+            ],
+            claimIds: ['llm_apis-17', 'llm_apis-18', 'llm_apis-23'],
+        },
+    },
+    // QUIZ-813. From the reader's own case (one format on two models), to whether the measured effect was real, to the format combined with other constraints.
+    findings: [
+        {
+            heading: 'Structured output on Gemini 2.5 Pro against GPT-5-Thinking',
+            text: 'Does a format that helps one model help the next one? The effect of structured output is model-specific and can reverse between models on one task. On 100 radiology cases, it raised Gemini 2.5 Pro from 53 to 66 percent all-correct and cut GPT-5-Thinking from 76 to 53 percent. A 22,140-run factorial study also found effects that differ by model: o3-mini improved under structure, and the GPT-4o family degraded.',
+            claimId: 'llm_apis-17',
+            check: { statement: 'On 100 radiology cases, structured output raised both Gemini 2.5 Pro and GPT-5-Thinking.', verdict: 'False' },
+            badge: 'Gemini 2.5 Pro, GPT-5-Thinking, 100 radiology cases',
+        },
+        {
+            heading: 'Causal analysis against coarse metrics on GPT-4o',
+            text: 'So was the change in your before-and-after score caused by the format? On GPT-4o, causal analysis found no causal effect of structured output in 43 of 48 scenarios, where coarse metrics had reported positive, negative or neutral effects. One 2025 study found this across eight reasoning tasks. In the same study, OpenAI o3 was more resilient to output format than GPT-4o and GPT-4.1.',
+            claimId: 'llm_apis-18',
+            check: { statement: 'In one 2025 study on GPT-4o, causal analysis found a causal effect of structured output in most scenarios.', verdict: 'False' },
+            badge: 'One study, 2025, GPT-4o',
+        },
+        {
+            heading: 'JSON output with a persona and urgency against each one alone',
+            text: 'What about the other lines in the prompt? Prompt constraints that are harmless alone can combine: JSON output, an expert persona and urgency wording together cut pass@1 by up to 12.2 points beyond the additive prediction on GPT-4o-mini. Tests on HumanEval+ in 2026 found this. The GPT-4.1 family was largely resistant, so the effect depends on the model family.',
+            claimId: 'llm_apis-23',
+            check: { statement: 'In 2026 on HumanEval+, the GPT-4.1 family was largely resistant to the combined constraints.', verdict: 'True' },
+            badge: 'HumanEval+, 2026, GPT-4o-mini',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Structured output on GPT-5-Thinking, on 100 radiology cases: from 76 percent all-correct down to what?',
+                min: 0, max: 100, low: 53, high: 53, unit: '%', claimId: 'llm_apis-17',
+                reveal: '53 percent, while the same format raised Gemini 2.5 Pro from 53 to 66 percent.',
+            },
+            {
+                question: 'Causal analysis of structured output on GPT-4o: in how many of 48 scenarios did it find no causal effect?',
+                min: 0, max: 48, low: 43, high: 43, unit: ' scenarios', claimId: 'llm_apis-18',
+                reveal: '43 of 48, in one 2025 study, where coarse metrics had reported positive, negative or neutral effects.',
+            },
+            {
+                question: 'JSON output, an expert persona and urgency wording together on GPT-4o-mini: by up to how many points did pass@1 fall beyond the additive prediction?',
+                min: 0, max: 30, low: 12.2, high: 12.2, unit: ' points', claimId: 'llm_apis-23',
+                reveal: 'Up to 12.2 points, on HumanEval+ in 2026.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Structured output raised the before-and-after score of your current model, so the team keeps the same JSON format on a new model. The prompt also carries an expert persona and urgency wording, and each one was harmless alone. The team plans to ship on the new model with no new test. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the format on the new model with no test, because a format that helped one model helps the next one.',
+                claimId: 'llm_apis-17',
+                feedback: 'The finding "Structured output on Gemini 2.5 Pro against GPT-5-Thinking" rules this out.',
+            },
+            {
+                text: 'Credit the format with the gain, because the before-and-after score went up when it was added.',
+                claimId: 'llm_apis-18',
+                feedback: 'The finding "Causal analysis against coarse metrics on GPT-4o" rules this out.',
+            },
+            {
+                text: 'Keep the persona and the urgency wording beside the format, because each one was harmless alone.',
+                claimId: 'llm_apis-23',
+                feedback: 'The finding "JSON output with a persona and urgency against each one alone" rules this out.',
+            },
+            {
+                text: 'Test the format on the new model with the full prompt as it runs, and look past one before-and-after score before you credit the format.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-813. No seeLessonId: the next lesson of the group, a-valid-output-can-be-wrong, comes in QUIZ-814 (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover output that passes its schema and is still wrong.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz813Lessons: readonly Lesson[] = [theFormatTax, reasonFirstFormatSecond, theSameFormatOnAnotherModel];
