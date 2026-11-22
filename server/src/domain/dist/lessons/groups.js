@@ -322,6 +322,10 @@ exports.lessonGroups = {
             'fewer-tools-in-front-of-the-model',
             'what-makes-one-call-harder',
             'calls-that-depend-on-calls',
+            // QUIZ-812
+            'getting-the-arguments-right',
+            'when-a-tool-call-goes-wrong',
+            'how-the-call-is-made',
         ]),
     ],
 };

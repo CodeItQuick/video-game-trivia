@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz811Lessons = exports.callsThatDependOnCalls = exports.whatMakesOneCallHarder = exports.fewerToolsInFrontOfTheModel = void 0;
+exports.quiz812Lessons = exports.howTheCallIsMade = exports.whenAToolCallGoesWrong = exports.gettingTheArgumentsRight = exports.quiz811Lessons = exports.callsThatDependOnCalls = exports.whatMakesOneCallHarder = exports.fewerToolsInFrontOfTheModel = void 0;
 // The lessons of Building on LLM APIs, in fourteen batches (E57). The plan is
 // docs/notes/2026-11-22-llm-apis-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -287,3 +287,344 @@ exports.callsThatDependOnCalls = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz811Lessons = [exports.fewerToolsInFrontOfTheModel, exports.whatMakesOneCallHarder, exports.callsThatDependOnCalls];
+// ---- QUIZ-812: lessons 4 to 6, Tool Calling & Selection. ----
+exports.gettingTheArgumentsRight = {
+    id: 'getting-the-arguments-right',
+    area: 'llm_apis',
+    title: 'Getting the arguments right',
+    claimIds: ['llm_apis-06', 'llm_apis-97', 'llm_apis-09', 'llm_apis-95'],
+    headings: {
+        idea: 'Does the Right Tool Get the Right Arguments?',
+        show: 'What Each Argument Problem Did',
+        apply: 'Filling In the Arguments',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your assistant books meetings through a calendar tool. A user types "book a call with Priya" and gives no date, and the tool needs one. The parameter description says to write the date in ISO format, and many of your users write in Hindi. Surely a model that picks the right tool also fills in the right arguments. This lesson looks at the arguments of a tool call, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'When an instruction omitted a required argument, models tended to invent a value and call the tool rather than ask the user, on a 2024 benchmark with models that the row does not name. Explicit actions to defer a call or ask for clarification reduced tool hallucinations and raised task reliability, in one 2024 study on open models that the row does not name. Frontier models frequently broke format rules written into a tool parameter description, in one 2025 benchmark of 750 cases on models including GPT-5 and Claude 4.1 Opus. In non-English conversations, tool calls failed even after the right tool was chosen, mostly because the model wrote parameter values in the user\'s language, in one 2026 benchmark with models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-812. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['An instruction with a missing argument: invent a value or ask', 'Models tended to invent a value and call the tool; prompting them to ask improved the result', '2024 benchmark, models not named'],
+                ['Explicit actions to defer or ask, against none', 'Fewer tool hallucinations and higher task reliability', 'One study, 2024, open models not named'],
+                ['A format rule in a parameter description, against an otherwise right argument', 'Frontier models frequently broke the rule, such as an ISO date format', 'One 2025 benchmark, GPT-5, Claude 4.1 Opus'],
+                ['Non-English conversations, with the right tool chosen', 'Calls still failed, mostly from parameter values in the user\'s language', 'One 2026 benchmark, models not named'],
+            ],
+            claimIds: ['llm_apis-06', 'llm_apis-97', 'llm_apis-09', 'llm_apis-95'],
+        },
+    },
+    // QUIZ-812. From the reader's own case (an argument the user left out), to its fix, to an argument in the wrong format, to one in the wrong language.
+    findings: [
+        {
+            heading: 'An instruction with a missing argument: invent a value or ask',
+            text: 'What does the model do when the user leaves out a required argument? When an instruction omits a required argument, models tend to invent a value and call the tool rather than ask the user. A 2024 benchmark built from real user instructions found this, and the row does not name the models. Prompting the model to ask when needed improved the result.',
+            claimId: 'llm_apis-06',
+            check: { statement: 'On a 2024 benchmark, models not named, models tended to ask the user for a missing argument.', verdict: 'False' },
+            badge: '2024 benchmark, models not named',
+        },
+        {
+            heading: 'Explicit actions to defer or ask, against none',
+            text: 'Can you give the model a way out of the call? Giving a model explicit actions to defer a tool call or ask for clarification reduced tool hallucinations and raised task reliability. One 2024 study on open models found this with a dedicated benchmark, and the row does not name the models. The row says that this agrees with the finding on missing arguments.',
+            claimId: 'llm_apis-97',
+            check: { statement: 'In one 2024 study on open models, explicit actions to defer or ask raised tool hallucinations.', verdict: 'False' },
+            badge: 'One study, 2024, open models not named',
+        },
+        {
+            heading: 'A format rule in a parameter description, against an otherwise right argument',
+            text: 'And when the argument is there, does it follow the format that the parameter description asks for? Frontier models frequently break format rules written into a tool parameter description, such as an ISO date format, even when the argument is otherwise right. One 2025 benchmark of 750 cases found this, on models including GPT-5 and Claude 4.1 Opus, and the row does not name the others.',
+            claimId: 'llm_apis-09',
+            check: { statement: 'In one 2025 benchmark, GPT-5 and Claude 4.1 Opus always kept the ISO date rule of a parameter.', verdict: 'False' },
+            badge: 'One 2025 benchmark, GPT-5, Claude 4.1 Opus',
+        },
+        {
+            heading: 'Non-English conversations, with the right tool chosen',
+            text: 'Do the calls hold up when your users do not write in English? In non-English conversations, tool calls fail even after the right intent and tool are chosen, mostly because the model writes parameter values in the user\'s language. One 2026 benchmark in Chinese, Hindi and Igbo found this, and the row does not name the models. Inference-time fixes reduced the errors, and none reached English-level results.',
+            claimId: 'llm_apis-95',
+            check: { statement: 'In one 2026 benchmark, an inference-time fix brought non-English tool calls to English-level results.', verdict: 'False' },
+            badge: 'One 2026 benchmark, models not named',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'Your assistant books meetings through a calendar tool. It picks the right tool every time, yet many calls for your users who write in Hindi fail at the calendar API. Find what goes wrong.',
+        illustrative: true,
+        clues: [
+            { label: 'The tool choice', text: 'The logs show the calendar tool chosen in every failed call.' },
+            { label: 'The date field', text: 'Every failed call carries its date in the ISO format that the parameter description asks for.' },
+            { label: 'The failed arguments', text: 'In the failed calls, the city and the meeting room fields are written in Hindi script. The calendar API expects their English names.' },
+            {
+                label: 'The 2025 format study', claimId: 'llm_apis-09',
+                text: 'In one 2025 benchmark of 750 cases, frontier models including GPT-5 and Claude 4.1 Opus frequently broke format rules written into a tool parameter description, such as an ISO date format.',
+            },
+            {
+                label: 'The 2026 language study', claimId: 'llm_apis-95',
+                text: 'In one 2026 benchmark in Chinese, Hindi and Igbo, tool calls failed even after the right intent and tool were chosen, mostly because the model wrote parameter values in the user\'s language.',
+            },
+        ],
+        suspects: ['The model picks the wrong tool', 'The date format rule in the parameter description', 'The language of the parameter values'],
+        culprit: 2,
+        solution: 'The language of the parameter values. The logs show the right tool in every failed call, which rules out the tool choice, and every date keeps the ISO format, which rules out the date rule. In one 2026 benchmark, tool calls in Chinese, Hindi and Igbo failed mostly because the model wrote parameter values in the user\'s language.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your calendar tool needs a date, and users often leave it out. The model has no action to ask for clarification or to defer the call. The parameter description asks for an ISO date, and nothing checks it before the call. You test the calls in English only, though many of your users write in Hindi. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Let the model handle a missing date, because a model asks the user when an argument is missing.',
+                claimId: 'llm_apis-06',
+                feedback: 'The finding "An instruction with a missing argument: invent a value or ask" rules this out.',
+            },
+            {
+                text: 'Give the model only the tool itself, because an action to defer or ask makes no difference.',
+                claimId: 'llm_apis-97',
+                feedback: 'The finding "Explicit actions to defer or ask, against none" rules this out.',
+            },
+            {
+                text: 'Trust the ISO rule in the parameter description, because frontier models keep the format rules written there.',
+                claimId: 'llm_apis-09',
+                feedback: 'The finding "A format rule in a parameter description, against an otherwise right argument" rules this out.',
+            },
+            {
+                text: 'Test in English only, because a call with the right tool works in any language.',
+                claimId: 'llm_apis-95',
+                feedback: 'The finding "Non-English conversations, with the right tool chosen" rules this out.',
+            },
+            {
+                text: 'Give the model actions to ask for a missing argument or to defer the call, check the format of each argument in code before the call, and test the calls in each language that your users write in.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what happens after a tool call goes wrong.',
+        seeLessonId: 'when-a-tool-call-goes-wrong',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.whenAToolCallGoesWrong = {
+    id: 'when-a-tool-call-goes-wrong',
+    area: 'llm_apis',
+    title: 'When a tool call goes wrong',
+    claimIds: ['llm_apis-07', 'llm_apis-94', 'llm_apis-10', 'llm_apis-96'],
+    headings: {
+        idea: 'What Happens After a Tool Call Goes Wrong?',
+        show: 'What Each Failure Did',
+        apply: 'Catching a Bad Call',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your agent calls a weather tool, and the tool returns half a JSON document. The model writes a reply anyway, and it sounds sure of itself. Your logs show only the final answer, so the bad call stays hidden. You chose the model for its top tool-use score, so what could go wrong? This lesson looks at the ways that a tool call goes wrong and what catches the errors, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Models with similar aggregate tool-use scores failed in different ways, in 2026 tests of 19 models, where Llama-3.1 models called tools on control tasks that needed none. A parameter-level error in a tool call led to a wrong final answer about 62 percent of the time, in 2026 traces from nine proprietary and four open-weight models that the row does not name. Perturbed or unreliable tool output was the dominant failure point, and clean-tool results did not predict recovery, in two 2026 benchmarks with models that the row does not name. A separate critic model raised tool-calling accuracy by up to 13 percent over zero-shot prompting and self-correction, in one 2025 study with models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-812. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Similar aggregate tool-use scores, against the ways that each model fails', 'The models failed in different ways: a skipped tool, an ignored result, invented output, or a call that no task needed', '19 models, 2026, Llama-3.1 named'],
+                ['A parameter-level error, against the final answer', 'A wrong final answer about 62 percent of the time, and some agents reported results they never obtained', '13 models, 2026, not named'],
+                ['Clean tools, against perturbed or unreliable tool output', 'Unreliable output was the dominant failure point, and clean-tool results did not predict recovery', 'Two 2026 benchmarks, models not named'],
+                ['A separate critic model, against self-correction', 'Tool-calling accuracy up by up to 13 percent', 'One study, 2025, models not named'],
+            ],
+            claimIds: ['llm_apis-07', 'llm_apis-94', 'llm_apis-10', 'llm_apis-96'],
+        },
+    },
+    // QUIZ-812. From the reader's own case (a model chosen by its score), to an error in a call, to bad tool output, to what catches the errors.
+    findings: [
+        {
+            heading: 'Similar aggregate tool-use scores, against the ways that each model fails',
+            text: 'Two models with the same tool-use score: do they fail the same way? Models with similar aggregate tool-use scores fail in different ways: skipping a needed tool, ignoring its result, inventing output, or calling a tool when none is needed. Tests of 19 models in 2026 found this, and the row names no model for the general finding. In those tests, Llama-3.1 models called tools on control tasks that needed none.',
+            claimId: 'llm_apis-07',
+            check: { statement: 'In 2026 tests of 19 models, models with similar tool-use scores failed in the same ways.', verdict: 'False' },
+            badge: '19 models, 2026, Llama-3.1 named',
+        },
+        {
+            heading: 'A parameter-level error, against the final answer',
+            text: 'How often does a wrong argument turn into a wrong answer? A parameter-level error in a tool call led to a wrong final answer about 62 percent of the time, and some agents reported tool results that they never obtained. An analysis of 14,750 traces from nine proprietary and four open-weight models in 2026 found this, under human-validated judging. The row does not name the models.',
+            claimId: 'llm_apis-94',
+            check: { statement: 'In 2026 traces from 13 models, a parameter-level error rarely led to a wrong final answer.', verdict: 'False' },
+            badge: '13 models, 2026, not named',
+        },
+        {
+            heading: 'Clean tools, against perturbed or unreliable tool output',
+            text: 'What if the tool itself returns bad output? Perturbed or unreliable tool output is the dominant failure point for tool-calling agents, and good performance with clean tools does not predict recovery from recoverable tool failures. Two 2026 benchmarks found this, with seven models in one of them, and the row does not name the models. Recovery hints helped more than extra inference budget.',
+            claimId: 'llm_apis-10',
+            check: { statement: 'In two 2026 benchmarks, good results with clean tools predicted recovery from tool failures.', verdict: 'False' },
+            badge: 'Two 2026 benchmarks, models not named',
+        },
+        {
+            heading: 'A separate critic model, against self-correction',
+            text: 'So can a second model catch the errors? A separate critic model that flags tool-call errors raised tool-calling accuracy by up to 13 percent over zero-shot prompting and self-correction. One 2025 study found this on the Schema-Guided Dialogue dataset, with eight error types, and the row does not name the models.',
+            claimId: 'llm_apis-96',
+            check: { statement: 'In one 2025 study, self-correction raised tool-calling accuracy more than a separate critic model.', verdict: 'False' },
+            badge: 'One study, 2025, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'A parameter-level error in a tool call: about how often did it lead to a wrong final answer?',
+                min: 0, max: 100, low: 62, high: 62, unit: '%', claimId: 'llm_apis-94',
+                reveal: 'About 62 percent of the time, in 2026 traces from 13 models that the row does not name.',
+            },
+            {
+                question: 'A separate critic model that flags tool-call errors: by up to how many percent did it raise tool-calling accuracy?',
+                min: 0, max: 50, low: 13, high: 13, unit: '%', claimId: 'llm_apis-96',
+                reveal: 'Up to 13 percent, in one 2025 study on the Schema-Guided Dialogue dataset.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team picked its model for its top aggregate tool-use score. The team tested the agent with clean tools only, though one tool sometimes returns broken output. When the model writes a wrong argument, the team expects the final answer to come out right anyway. The model checks its own calls, and nothing else does. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Trust the aggregate tool-use score, because models with the same score fail in the same ways.',
+                claimId: 'llm_apis-07',
+                feedback: 'The finding "Similar aggregate tool-use scores, against the ways that each model fails" rules this out.',
+            },
+            {
+                text: 'Ignore wrong arguments in the calls, because the final answer usually comes out right anyway.',
+                claimId: 'llm_apis-94',
+                feedback: 'The finding "A parameter-level error, against the final answer" rules this out.',
+            },
+            {
+                text: 'Test with clean tools only, because good results there predict recovery from tool failures.',
+                claimId: 'llm_apis-10',
+                feedback: 'The finding "Clean tools, against perturbed or unreliable tool output" rules this out.',
+            },
+            {
+                text: 'Let the model correct its own calls, because a separate critic adds nothing over self-correction.',
+                claimId: 'llm_apis-96',
+                feedback: 'The finding "A separate critic model, against self-correction" rules this out.',
+            },
+            {
+                text: 'Test how your model fails on your own tools, test it with broken tool output, give it recovery hints, and try a separate critic model that flags tool-call errors.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the form in which the model makes the call.',
+        seeLessonId: 'how-the-call-is-made',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.howTheCallIsMade = {
+    id: 'how-the-call-is-made',
+    area: 'llm_apis',
+    title: 'How the call is made',
+    claimIds: ['llm_apis-11', 'llm_apis-131', 'llm_apis-92', 'llm_apis-12'],
+    headings: {
+        idea: 'Which Form Should the Call Take?',
+        show: 'What Each Form of the Call Did',
+        apply: 'Choosing the Form of the Call',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your app converts dates and units through a tool call on a small local model. The model thinks out loud before each call, then writes the call as JSON. It works, so the next step is to add a JSON Schema constraint on top, because more structure can only help. This lesson looks at the form of the call itself, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Free-form chain of thought was insufficient and sometimes counterproductive for function calling, while structured reasoning templates cut tool-use errors by 3 to 12 percent relative, in one 2025 study with models that the row does not name. Acting through executable code rather than JSON or text tool calls raised success by up to 20 percent, in 2024 tests of 17 LLMs that the row does not name. With tool calling and a JSON Schema constraint on together, several open-weight models stopped calling tools, in one 2026 study with models that the row does not name. LLM function calling on local 7B and 8B models added 200 to 800 ms per request and kept 100 percent schema adherence at temperature 0, in one 2026 study on Mistral 7B, Llama 3.1 8B and Qwen 2.5 7B.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-812. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Free-form chain of thought, against a structured reasoning template', 'Free-form was insufficient and sometimes counterproductive; templates cut tool-use errors by 3 to 12 percent relative', 'One study, 2025, models not named'],
+                ['Executable code, against JSON or text tool calls', 'Success up by up to 20 percent', '17 LLMs, 2024, not named'],
+                ['Tool calling and a JSON Schema constraint together, against each alone', 'Several open-weight models stopped calling tools while staying schema-compliant', 'One study, 2026, open models not named'],
+                ['LLM function calling on local models, against deterministic code', '200 to 800 ms more per request, with 100 percent schema adherence at temperature 0', 'One 2026 study, three named local models'],
+            ],
+            claimIds: ['llm_apis-11', 'llm_apis-131', 'llm_apis-92', 'llm_apis-12'],
+        },
+    },
+    // QUIZ-812. From the reader's own case (the reasoning before the call), to the form of the call, to two features at once, to whether a model call is needed at all.
+    findings: [
+        {
+            heading: 'Free-form chain of thought, against a structured reasoning template',
+            text: 'Does it help to let the model think out loud before it calls a function? Free-form chain of thought is insufficient and sometimes counterproductive for function calling, while structured reasoning templates cut tool-use errors by 3 to 12 percent relative. One 2025 study found this across several open and closed model series, and the row does not name the models.',
+            claimId: 'llm_apis-11',
+            check: { statement: 'In one 2025 study, free-form chain of thought always improved function calling.', verdict: 'False' },
+            badge: 'One study, 2025, models not named',
+        },
+        {
+            heading: 'Executable code, against JSON or text tool calls',
+            text: 'What form should the call itself take? Letting a model act through executable code rather than JSON or text tool calls raised success by up to 20 percent. Tests of 17 LLMs on API-Bank and a new benchmark in 2024 found this, and the row does not name the models.',
+            claimId: 'llm_apis-131',
+            check: { statement: 'In 2024 tests of 17 LLMs, JSON tool calls beat executable code on success.', verdict: 'False' },
+            badge: '17 LLMs, 2024, not named',
+        },
+        {
+            heading: 'Tool calling and a JSON Schema constraint together, against each alone',
+            text: 'Can you turn on tool calling and a JSON Schema constraint at once? With both enabled together, several open-weight models stopped calling tools while staying schema-compliant, because the schema mask made the tool-call tokens unreachable. One 2026 study found this and reproduced it in a production agent across several open model families, and the row does not name the models. Each feature worked when tested alone.',
+            claimId: 'llm_apis-92',
+            check: { statement: 'In one 2026 study, open-weight models with both features on kept calling tools.', verdict: 'False' },
+            badge: 'One study, 2026, open models not named',
+        },
+        {
+            heading: 'LLM function calling on local models, against deterministic code',
+            text: 'And when does a function call need a model at all? LLM function calling on local 7B and 8B models added 200 to 800 ms per request, 100 to 1,600 times the latency of deterministic code, while keeping 100 percent schema adherence at temperature 0. One controlled 2026 study found this on Mistral 7B, Llama 3.1 8B and Qwen 2.5 7B. The codebase shrank by about a third, so the cost is latency, not correctness.',
+            claimId: 'llm_apis-12',
+            check: { statement: 'In one 2026 study on local 7B and 8B models, function calling added 200 to 800 ms per request.', verdict: 'True' },
+            badge: 'One 2026 study, three named local models',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Executable code in place of JSON or text tool calls: by up to how many percent did success rise?',
+                min: 0, max: 50, low: 20, high: 20, unit: '%', claimId: 'llm_apis-131',
+                reveal: 'Up to 20 percent, in 2024 tests of 17 LLMs that the row does not name.',
+            },
+            {
+                question: 'LLM function calling on local 7B and 8B models: how many milliseconds did it add per request?',
+                min: 0, max: 2000, low: 200, high: 800, unit: ' ms', claimId: 'llm_apis-12',
+                reveal: '200 to 800 ms per request, in one 2026 study on Mistral 7B, Llama 3.1 8B and Qwen 2.5 7B.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team sends every date conversion and unit change through an LLM function call on a local 7B model. The prompt asks the model to think freely before each call, and the calls go out as JSON. Next week the team plans to turn on a JSON Schema constraint as well as tool calling, because each worked in its own test. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the free-form thinking before each call, because more reasoning always helps function calling.',
+                claimId: 'llm_apis-11',
+                feedback: 'The finding "Free-form chain of thought, against a structured reasoning template" rules this out.',
+            },
+            {
+                text: 'Keep the JSON tool calls, because executable code gives no gain in success.',
+                claimId: 'llm_apis-131',
+                feedback: 'The finding "Executable code, against JSON or text tool calls" rules this out.',
+            },
+            {
+                text: 'Turn on the schema constraint with tool calling, because each feature worked when tested alone.',
+                claimId: 'llm_apis-92',
+                feedback: 'The finding "Tool calling and a JSON Schema constraint together, against each alone" rules this out.',
+            },
+            {
+                text: 'Keep the date conversions on the model, because a function call adds no real latency over plain code.',
+                claimId: 'llm_apis-12',
+                feedback: 'The finding "LLM function calling on local models, against deterministic code" rules this out.',
+            },
+            {
+                text: 'Use a structured reasoning template, try executable code as the form of the call, test tool calling and the schema constraint together before release, and keep deterministic work in plain code.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-812. No seeLessonId: the next lesson, the-format-tax, opens the next group in QUIZ-813, and that merge adds the link (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover what a forced output format does to the quality of the answer.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz812Lessons = [exports.gettingTheArgumentsRight, exports.whenAToolCallGoesWrong, exports.howTheCallIsMade];

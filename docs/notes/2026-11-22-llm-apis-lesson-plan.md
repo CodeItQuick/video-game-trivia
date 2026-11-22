@@ -450,3 +450,34 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-811-10. The look at each page at 1280 px and 375 px did not run in this
   batch. The tests, the build and the snapshot ran. Step 9 of the bolt plan
   runs the look on the whole area.
+- QUIZ-812-1. No claim moved. `-92` stays in lesson 6, because it grades the
+  form of the call when tool calling and a schema constraint run together.
+  The plan table stays as it is.
+- QUIZ-812-2. How do the findings name the models? `-09` names GPT-5 and
+  Claude 4.1 Opus and says that the row does not name the others. `-07`
+  names Llama-3.1 only with its control-task calls, and no model with the
+  general finding (log entry 195). `-12` names Mistral 7B, Llama 3.1 8B and
+  Qwen 2.5 7B. `-06`, `-97`, `-95`, `-94`, `-10`, `-96`, `-11`, `-131` and
+  `-92` name no model, and each finding says so (QUIZ-756-2).
+- QUIZ-812-3. Where does "one study" go? On `-97`, `-96`, `-11`, `-92` and
+  `-12`, whose boundaries say "One study" or "One controlled study". `-09`
+  and `-95` say "one benchmark", as their boundaries do. `-06` says "a 2024
+  benchmark", `-10` says "two 2026 benchmarks", and `-94` and `-131` give
+  their trace or model counts (log entry 148).
+- QUIZ-812-4. The lesson 4 detective case: the suspects are the tool choice,
+  the ISO date rule and the language of the parameter values. The `-09` clue
+  supports the date suspect, and the date-field clue rules it out
+  (QUIZ-762-2). The `-95` clue names the culprit. The case is illustrative.
+- QUIZ-812-5. The `-94` badge and check give "13 models", the sum of the
+  nine proprietary and four open-weight models in the boundary. The finding
+  text keeps both counts.
+- QUIZ-812-6. The `-12` gap round takes the range 200 to 800 ms, not the 100
+  to 1,600 times. The milliseconds are the figure that a reader can guess.
+- QUIZ-812-7. The `-07` best score of 86.33 percent stays out of the lesson.
+  It sits in the boundary only, and no finding needs it.
+- QUIZ-812-8. Lesson 6 is the last lesson of Tool Calling & Selection, and it
+  sets no `seeLessonId`. Its next lesson, `the-format-tax`, comes in QUIZ-813,
+  and that merge adds the link (QUIZ-753-3). Lesson 4 links to lesson 5, and
+  lesson 5 to lesson 6.
+- QUIZ-812-9. The look at each page at 1280 px and 375 px did not run in this
+  batch, as in QUIZ-811-10. Step 9 of the bolt plan runs it on the whole area.
