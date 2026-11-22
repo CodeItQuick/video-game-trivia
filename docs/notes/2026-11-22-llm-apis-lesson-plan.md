@@ -450,3 +450,31 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-811-10. The look at each page at 1280 px and 375 px did not run in this
   batch. The tests, the build and the snapshot ran. Step 9 of the bolt plan
   runs the look on the whole area.
+- QUIZ-820-1. The worktree holds lessons 1 to 3 and this batch only. So
+  `groups.ts` opens the Cost & Model Selection group with lesson 28 alone,
+  and the Latency & Streaming group with lessons 29 and 30. The test literals
+  grow to three group titles. The merge puts lessons 22 to 27 in front of
+  lesson 28.
+- QUIZ-820-2. Lesson 28 takes two gap rounds, both on `-123`: 30 percent and
+  3.9 times, both in the claim text. `-122` gives "five" as a word, so it
+  gives no round, as the plan table says.
+- QUIZ-820-3. The `-123` boundary names no study and no model. The finding
+  says "data on 1.5 million production tasks", not "one study" or "an
+  analysis", and says that the row does not name the models.
+- QUIZ-820-4. The `-26` myth goes on the `-25` finding. Its boundary names
+  the 2026 experiment of `-25` as the study that found the reverse. The myth
+  text gives the years of its own row (2026, 2022) and no model.
+- QUIZ-820-5. `-25`, `-27` and `-28` grade a wait that a user sees, a
+  presentation. No row names the model, so each finding and badge says that
+  the row does not name the model or the models (QUIZ-757-3).
+- QUIZ-820-6. Lesson 30 takes a lineup with three bins. `-108` and `-109`
+  point in opposite directions (tokens against size), and `-112` states that
+  the best choice differs. So the bins state each row: "The first one came
+  out ahead", "The second one came out ahead" and "The best choice differed
+  between them" (QUIZ-758-1).
+- QUIZ-820-7. `-108` names Qwen2.5-14B for its 2025 study only. The finding
+  names it, and says that the row does not name the other models.
+- QUIZ-820-8. `seeLessonId` chains 28 to 29 and 29 to 30. Lesson 30 sets
+  none: lesson 31 comes in QUIZ-821, and that merge adds the link
+  (QUIZ-753-3). The look at 1280 px and 375 px did not run in this batch,
+  as in QUIZ-811-10.
