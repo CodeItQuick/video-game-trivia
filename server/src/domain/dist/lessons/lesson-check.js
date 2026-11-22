@@ -121,7 +121,7 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
             if (text === undefined)
                 continue;
             for (const bar of graphic.bars) {
-                if (!text.includes(String(bar.value))) {
+                if (!hasValue(text, bar.value)) {
                     problems.push(`${id}: bars value ${bar.value} is not in the text of ${graphic.claimId}`);
                 }
             }
@@ -228,13 +228,15 @@ function gameProblems(id, game, claimText) {
         if (game.illustrative || claimText === undefined)
             return;
         for (const option of round.options) {
-            if (!claimText.includes(String(option.value))) {
+            if (!hasValue(claimText, option.value)) {
                 problems.push(`${id}: game value ${option.value} is not in the text of ${game.claimId}`);
             }
         }
     });
     return problems;
 }
+/** The value as plain digits or with thousands commas, so 2500 matches "2,500". QUIZ-780. */
+const hasValue = (text, value) => text.includes(String(value)) || text.includes(value.toLocaleString('en-US'));
 /** An answer that is a range inside the slider, with each end in the claim text. QUIZ-604. */
 function gapGuesserProblems(id, guesser, byId) {
     return guesser.rounds.flatMap((round, index) => {
@@ -244,7 +246,7 @@ function gapGuesserProblems(id, guesser, byId) {
             ...(round.low > round.high ? [`${name} has a low above its high`] : []),
             ...(round.low < round.min || round.high > round.max ? [`${name} has an answer outside the slider`] : []),
             ...[...new Set([round.low, round.high])]
-                .filter(value => text !== undefined && !text.includes(String(value)))
+                .filter(value => text !== undefined && !hasValue(text, value))
                 .map(value => `${name}: value ${value} is not in the text of ${round.claimId}`),
         ];
     });

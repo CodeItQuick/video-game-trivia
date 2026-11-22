@@ -1,5 +1,7 @@
 import { AGENTIC_CODING_CATEGORIES, type AgenticCodingCategory } from '../agentic_coding_questions/agentic-coding-categories.js';
+import { CONTEXT_RETRIEVAL_CATEGORIES, type ContextRetrievalCategory } from '../context_retrieval_questions/context-retrieval-categories.js';
 import { LLM_EVALUATION_CATEGORIES, type LLMEvaluationCategory } from '../llm_evaluation_questions/llm-evaluation-categories.js';
+import { LLM_FUNDAMENTALS_CATEGORIES, type LLMFundamentalsCategory } from '../llm_fundamentals_questions/llm-fundamentals-categories.js';
 import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
 
 /**
@@ -10,6 +12,9 @@ import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_quest
  * `docs/notes/2026-11-08-prompting-lesson-plan.md`, "The reading order" (QUIZ-585), and
  * the Agents & Tool Use order in `docs/notes/2026-11-08-agentic-coding-lesson-plan.md` (QUIZ-588).
  * The Evaluating LLM Output order is in `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md` (E52).
+ * The How LLMs Work order is in `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md` (E53). Each
+ * batch adds its lessons to their group, because a group names only lessons that exist.
+ * The Context & Retrieval order is in `docs/notes/2026-11-21-context-retrieval-lesson-plan.md` (E54).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -22,6 +27,14 @@ const evaluationGroup = (title: LLMEvaluationCategory, lessonIds: string[]): Les
 const [loopsTools, verificationBenchmarks, guardrailsPermissions, contextMemory, delegationOversight, multiAgent] = AGENTIC_CODING_CATEGORIES;
 const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = PROMPTING_CATEGORIES;
 const [judgeBias, judgeValidation, repeatability, contamination, benchmarkValidity, buildingEvalSets] = LLM_EVALUATION_CATEGORIES;
+
+const fundamentalsGroup = (title: LLMFundamentalsCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [samplingReproducibility, tokensTraining, hallucinationFabrication, confidenceCalibration, selfCorrectionSycophancy, modelVersionsScale] = LLM_FUNDAMENTALS_CATEGORIES;
+
+const retrievalGroup = (title: ContextRetrievalCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = CONTEXT_RETRIEVAL_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -113,6 +126,119 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'criteria-and-reference-labels',
             'where-the-items-come-from',
             'how-many-items-and-how-sure',
+        ]),
+    ],
+    llm_fundamentals: [
+        fundamentalsGroup(samplingReproducibility, [
+            'what-temperature-changes',
+            'temperature-zero-still-varies',
+            'one-run-is-one-draw',
+            'many-attempts-and-a-way-to-pick',
+            'choosing-each-token',
+        ]),
+        fundamentalsGroup(tokensTraining, [
+            'how-text-becomes-tokens',
+            'likely-text-over-right-text',
+            'how-often-a-fact-was-seen',
+            'a-is-b-but-not-b-is-a',
+            'memorized-or-generalized',
+        ]),
+        fundamentalsGroup(hallucinationFabrication, [
+            'packages-that-do-not-exist',
+            'code-for-an-old-api',
+            'apis-your-project-does-not-have',
+            'saying-i-do-not-know',
+            'references-that-do-not-exist',
+            'what-the-reader-believes',
+        ]),
+        fundamentalsGroup(confidenceCalibration, [
+            'how-sure-a-model-says-it-is',
+            'probabilities-or-words',
+            'better-signals-of-confidence',
+        ]),
+        fundamentalsGroup(selfCorrectionSycophancy, [
+            'checking-its-own-work',
+            'where-agreement-comes-from',
+            'pushback-across-turns',
+            'what-makes-a-model-give-way',
+            'debating-models',
+        ]),
+        fundamentalsGroup(modelVersionsScale, [
+            'the-same-name-a-different-model',
+            'abilities-that-seem-to-jump',
+            'bigger-is-not-better-at-everything',
+            'how-long-to-let-it-think',
+            'where-reasoning-models-break',
+        ]),
+    ],
+    context_retrieval: [
+        // E54: each batch adds its lesson ids under its own ticket line, so parallel batches merge apart.
+        retrievalGroup(groundingSources, [
+            // QUIZ-766
+            'what-retrieval-buys',
+            'fewer-made-up-answers-not-none',
+            'when-retrieval-makes-it-worse',
+            // QUIZ-767
+            'when-the-sources-cannot-answer',
+            'citations-that-do-not-back-the-answer',
+            'checking-the-citations',
+            // QUIZ-768
+            'how-to-judge-a-retrieval-system',
+        ]),
+        retrievalGroup(searchRanking, [
+            // QUIZ-768
+            'keyword-search-as-the-baseline',
+            'keyword-and-dense-together',
+            // QUIZ-769
+            'where-retrieval-effort-pays',
+            'what-an-embedding-misses',
+            'the-limit-of-one-vector',
+            // QUIZ-770
+            'the-index-sets-speed-not-quality',
+            'reading-a-vector-search-benchmark',
+        ]),
+        retrievalGroup(chunkingPreparation, [
+            // QUIZ-770
+            'preparation-before-the-chunker',
+            // QUIZ-771
+            'no-best-chunk-size',
+            'chunking-moves-the-score',
+            'splits-that-follow-structure',
+            // QUIZ-772
+            'is-semantic-chunking-worth-it',
+            'what-each-chunk-carries',
+        ]),
+        retrievalGroup(contextSelection, [
+            // QUIZ-772
+            'more-passages-then-worse-answers',
+            // QUIZ-773
+            'near-misses-hurt-most',
+            'fewer-tokens-better-answers',
+            'compressing-what-you-retrieved',
+            // QUIZ-774
+            'duplicates-and-diversity',
+            'retrieve-less-attach-less',
+        ]),
+        retrievalGroup(longContextPlacement, [
+            // QUIZ-774
+            'lost-in-the-middle',
+            // QUIZ-775
+            'the-advertised-window-and-the-real-one',
+            'placement-in-a-real-pipeline',
+            'what-a-needle-test-misses',
+            // QUIZ-776
+            'long-context-or-retrieval',
+            'what-long-context-costs',
+        ]),
+        retrievalGroup(codeRepositoryContext, [
+            // QUIZ-776
+            'context-from-the-rest-of-the-repository',
+            // QUIZ-777
+            'the-whole-repository-is-too-much',
+            'structure-over-similar-code',
+            // QUIZ-778
+            'cutting-and-ordering-code-context',
+            'documentation-for-an-unfamiliar-library',
         ]),
     ],
 };

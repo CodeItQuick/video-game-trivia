@@ -1,0 +1,20 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-context-retrieval-lessons",
+  "version": 1,
+  "writes": [
+    { "path": "domain/src/lessons/context_retrieval.ts" },
+    { "path": "domain/src/lessons/index.ts" },
+    { "path": "domain/src/lessons/groups.ts" },
+    { "path": "domain/src/lessons/boss-fight.ts" },
+    { "path": "domain/tests/lessons.test.ts" },
+    { "path": "server/tests/role-track.test.js" },
+    { "path": "frontend/test/features/lessons/__snapshots__/lesson-steps.test.ts.snap" },
+    { "path": "server/src/domain/dist/lessons/context_retrieval.js" },
+    { "path": "docs/notes/2026-11-21-context-retrieval-lesson-plan.md" },
+    { "path": ".claude/skills/writing-a-lesson/SKILL.md" },
+    { "path": ".claude/launch.json" },
+    { "path": "jira.md" },
+    { "path": "NOW.md" }
+  ]
+}

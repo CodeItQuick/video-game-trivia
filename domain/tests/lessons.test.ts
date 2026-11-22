@@ -2,12 +2,91 @@ import { describe, it, expect } from 'vitest';
 import { allLessons } from '../src/lessons/index.js';
 import type { Graphic } from '../src/lessons/lesson.js';
 import { toolSelection } from '../src/lessons/agentic_coding.js';
+import { lessonGroups } from '../src/lessons/groups.js';
+import { bossQuestions, lessonBanks } from '../src/lessons/boss-fight.js';
+import { areaOf, lessonIndex } from '../src/lessons/lesson-view.js';
+import { citationsByStem } from '../src/generated/practice-citations.js';
+import midFundamentals from '../src/llm_fundamentals_questions/mid.js';
 
 const toggleStates = () => (toolSelection.show.graphic as Extract<Graphic, { kind: 'toggle' }>).states;
 
 describe('allLessons', () => {
     it('lists the nine lessons in order', () => {
-        expect(allLessons.map(lesson => lesson.id)).toEqual(['tool-selection', 'later-turn-breaks', 'group-of-agents', 'what-drives-agent-result', 'why-agents-fail', 'agent-loop-cost', 'tool-returns-and-server-claims', 'what-a-benchmark-score-hides', 'auditing-an-agent-benchmark', 'how-agents-game-their-verifier', 'when-an-agent-says-it-is-done', 'how-often-agents-act-unsafely', 'enforce-it-do-not-ask-for-it', 'monitors-confinement-and-their-cost', 'what-an-approval-covers', 'what-a-rule-file-does', 'rules-fade-inside-a-session', 'what-agent-memory-keeps', 'how-agents-use-skills', 'step-by-step-or-all-at-once', 'who-catches-the-misalignment', 'checking-a-plan-and-stepping-in', 'recovering-a-run-that-drifted', 'parallel-agents-in-one-repository', 'what-orchestration-costs', 'when-a-team-of-agents-helps', 'when-chain-of-thought-helps', 'asking-a-modern-model-to-reason', 'what-inside-a-chain-matters', 'sampling-many-chains', 'is-the-stated-reason-the-real-reason', 'can-training-make-reasoning-faithful', 'reading-a-models-reasoning', 'how-much-format-moves-a-model', 'same-request-different-words', 'what-sensitivity-does-to-a-score', 'making-a-prompt-less-fragile', 'wording-and-structure-that-help', 'choosing-few-shot-examples', 'what-examples-teach', 'how-many-examples', 'how-many-rules-a-prompt-holds', 'specific-is-not-the-same-as-long', 'prompts-for-code', 'what-an-expert-persona-does', 'when-a-persona-hurts', 'persona-wording-and-simulated-people', 'politeness-and-tone', 'emotion-tips-and-threats', 'pressure-and-authority', 'lost-across-turns', 'instructions-fade-over-turns', 'feedback-topics-and-stale-requirements', 'agent-drift-over-long-runs', 'retrieval-handoffs-and-branches', 'prompting-techniques-age', 'prompts-do-not-travel-between-models', 'a-model-upgrade-breaks-prompts', 'prompting-or-fine-tuning', 'machine-written-prompts', 'what-makes-someone-good-at-prompting', 'order-template-and-baseline', 'surface-over-substance', 'what-a-judge-knows-about-the-author', 'fixes-for-judge-bias', 'a-judge-or-an-overlap-metric', 'a-judge-against-human-labels', 'can-a-judge-grade-correctness', 'when-judges-agree-with-each-other', 'same-input-different-result', 'what-a-pass-rate-counts', 'how-to-rank-close-models', 'the-model-changes-under-its-name', 'how-test-items-leak-into-training', 'what-contamination-does-to-a-score', 'how-to-detect-a-leak-in-a-trained-model', 'fresh-and-rewritten-test-items', 'what-a-benchmark-measures', 'what-a-reported-gap-says', 'errors-in-the-answer-key', 'arena-leaderboards', 'how-teams-evaluate-today', 'criteria-and-reference-labels', 'where-the-items-come-from', 'how-many-items-and-how-sure']);
+        expect(allLessons.map(lesson => lesson.id)).toEqual(['tool-selection', 'later-turn-breaks', 'group-of-agents', 'what-drives-agent-result', 'why-agents-fail', 'agent-loop-cost', 'tool-returns-and-server-claims', 'what-a-benchmark-score-hides', 'auditing-an-agent-benchmark', 'how-agents-game-their-verifier', 'when-an-agent-says-it-is-done', 'how-often-agents-act-unsafely', 'enforce-it-do-not-ask-for-it', 'monitors-confinement-and-their-cost', 'what-an-approval-covers', 'what-a-rule-file-does', 'rules-fade-inside-a-session', 'what-agent-memory-keeps', 'how-agents-use-skills', 'step-by-step-or-all-at-once', 'who-catches-the-misalignment', 'checking-a-plan-and-stepping-in', 'recovering-a-run-that-drifted', 'parallel-agents-in-one-repository', 'what-orchestration-costs', 'when-a-team-of-agents-helps', 'when-chain-of-thought-helps', 'asking-a-modern-model-to-reason', 'what-inside-a-chain-matters', 'sampling-many-chains', 'is-the-stated-reason-the-real-reason', 'can-training-make-reasoning-faithful', 'reading-a-models-reasoning', 'how-much-format-moves-a-model', 'same-request-different-words', 'what-sensitivity-does-to-a-score', 'making-a-prompt-less-fragile', 'wording-and-structure-that-help', 'choosing-few-shot-examples', 'what-examples-teach', 'how-many-examples', 'how-many-rules-a-prompt-holds', 'specific-is-not-the-same-as-long', 'prompts-for-code', 'what-an-expert-persona-does', 'when-a-persona-hurts', 'persona-wording-and-simulated-people', 'politeness-and-tone', 'emotion-tips-and-threats', 'pressure-and-authority', 'lost-across-turns', 'instructions-fade-over-turns', 'feedback-topics-and-stale-requirements', 'agent-drift-over-long-runs', 'retrieval-handoffs-and-branches', 'prompting-techniques-age', 'prompts-do-not-travel-between-models', 'a-model-upgrade-breaks-prompts', 'prompting-or-fine-tuning', 'machine-written-prompts', 'what-makes-someone-good-at-prompting', 'order-template-and-baseline', 'surface-over-substance', 'what-a-judge-knows-about-the-author', 'fixes-for-judge-bias', 'a-judge-or-an-overlap-metric', 'a-judge-against-human-labels', 'can-a-judge-grade-correctness', 'when-judges-agree-with-each-other', 'same-input-different-result', 'what-a-pass-rate-counts', 'how-to-rank-close-models', 'the-model-changes-under-its-name', 'how-test-items-leak-into-training', 'what-contamination-does-to-a-score', 'how-to-detect-a-leak-in-a-trained-model', 'fresh-and-rewritten-test-items', 'what-a-benchmark-measures', 'what-a-reported-gap-says', 'errors-in-the-answer-key', 'arena-leaderboards', 'how-teams-evaluate-today', 'criteria-and-reference-labels', 'where-the-items-come-from', 'how-many-items-and-how-sure', 'what-temperature-changes', 'temperature-zero-still-varies', 'one-run-is-one-draw', 'many-attempts-and-a-way-to-pick', 'choosing-each-token', 'how-text-becomes-tokens', 'likely-text-over-right-text', 'how-often-a-fact-was-seen', 'a-is-b-but-not-b-is-a', 'memorized-or-generalized', 'packages-that-do-not-exist', 'code-for-an-old-api', 'apis-your-project-does-not-have', 'saying-i-do-not-know', 'references-that-do-not-exist', 'what-the-reader-believes', 'how-sure-a-model-says-it-is', 'probabilities-or-words', 'better-signals-of-confidence', 'checking-its-own-work', 'where-agreement-comes-from', 'pushback-across-turns', 'what-makes-a-model-give-way', 'debating-models', 'the-same-name-a-different-model', 'abilities-that-seem-to-jump', 'bigger-is-not-better-at-everything', 'how-long-to-let-it-think', 'where-reasoning-models-break', 'what-retrieval-buys', 'fewer-made-up-answers-not-none', 'when-retrieval-makes-it-worse', 'when-the-sources-cannot-answer', 'citations-that-do-not-back-the-answer', 'checking-the-citations', 'how-to-judge-a-retrieval-system', 'keyword-search-as-the-baseline', 'keyword-and-dense-together', 'where-retrieval-effort-pays', 'what-an-embedding-misses', 'the-limit-of-one-vector', 'the-index-sets-speed-not-quality', 'reading-a-vector-search-benchmark', 'preparation-before-the-chunker', 'no-best-chunk-size', 'chunking-moves-the-score', 'splits-that-follow-structure', 'is-semantic-chunking-worth-it', 'what-each-chunk-carries', 'more-passages-then-worse-answers', 'near-misses-hurt-most', 'fewer-tokens-better-answers', 'compressing-what-you-retrieved', 'duplicates-and-diversity', 'retrieve-less-attach-less', 'lost-in-the-middle', 'the-advertised-window-and-the-real-one', 'placement-in-a-real-pipeline', 'what-a-needle-test-misses', 'long-context-or-retrieval', 'what-long-context-costs', 'context-from-the-rest-of-the-repository', 'the-whole-repository-is-too-much', 'structure-over-similar-code', 'cutting-and-ordering-code-context', 'documentation-for-an-unfamiliar-library']);
+    });
+});
+
+// QUIZ-782. A swap inside one group changes the reading order, and the id list above cannot see it.
+describe('the lesson reading order inside each group', () => {
+    it.each([
+        ['context_retrieval', [['what-retrieval-buys', 'fewer-made-up-answers-not-none', 'when-retrieval-makes-it-worse', 'when-the-sources-cannot-answer', 'citations-that-do-not-back-the-answer', 'checking-the-citations', 'how-to-judge-a-retrieval-system'], ['keyword-search-as-the-baseline', 'keyword-and-dense-together', 'where-retrieval-effort-pays', 'what-an-embedding-misses', 'the-limit-of-one-vector', 'the-index-sets-speed-not-quality', 'reading-a-vector-search-benchmark'], ['preparation-before-the-chunker', 'no-best-chunk-size', 'chunking-moves-the-score', 'splits-that-follow-structure', 'is-semantic-chunking-worth-it', 'what-each-chunk-carries'], ['more-passages-then-worse-answers', 'near-misses-hurt-most', 'fewer-tokens-better-answers', 'compressing-what-you-retrieved', 'duplicates-and-diversity', 'retrieve-less-attach-less'], ['lost-in-the-middle', 'the-advertised-window-and-the-real-one', 'placement-in-a-real-pipeline', 'what-a-needle-test-misses', 'long-context-or-retrieval', 'what-long-context-costs'], ['context-from-the-rest-of-the-repository', 'the-whole-repository-is-too-much', 'structure-over-similar-code', 'cutting-and-ordering-code-context', 'documentation-for-an-unfamiliar-library']]],
+        ['llm_fundamentals', [['what-temperature-changes', 'temperature-zero-still-varies', 'one-run-is-one-draw', 'many-attempts-and-a-way-to-pick', 'choosing-each-token'], ['how-text-becomes-tokens', 'likely-text-over-right-text', 'how-often-a-fact-was-seen', 'a-is-b-but-not-b-is-a', 'memorized-or-generalized'], ['packages-that-do-not-exist', 'code-for-an-old-api', 'apis-your-project-does-not-have', 'saying-i-do-not-know', 'references-that-do-not-exist', 'what-the-reader-believes'], ['how-sure-a-model-says-it-is', 'probabilities-or-words', 'better-signals-of-confidence'], ['checking-its-own-work', 'where-agreement-comes-from', 'pushback-across-turns', 'what-makes-a-model-give-way', 'debating-models'], ['the-same-name-a-different-model', 'abilities-that-seem-to-jump', 'bigger-is-not-better-at-everything', 'how-long-to-let-it-think', 'where-reasoning-models-break']]],
+        ['llm_evaluation', [['order-template-and-baseline', 'surface-over-substance', 'what-a-judge-knows-about-the-author', 'fixes-for-judge-bias'], ['a-judge-or-an-overlap-metric', 'a-judge-against-human-labels', 'can-a-judge-grade-correctness', 'when-judges-agree-with-each-other'], ['same-input-different-result', 'what-a-pass-rate-counts', 'how-to-rank-close-models', 'the-model-changes-under-its-name'], ['how-test-items-leak-into-training', 'what-contamination-does-to-a-score', 'how-to-detect-a-leak-in-a-trained-model', 'fresh-and-rewritten-test-items'], ['what-a-benchmark-measures', 'what-a-reported-gap-says', 'errors-in-the-answer-key', 'arena-leaderboards'], ['how-teams-evaluate-today', 'criteria-and-reference-labels', 'where-the-items-come-from', 'how-many-items-and-how-sure']]],
+    ])('keeps the %s order', (area, lessonIds) => {
+        expect(lessonGroups[area]!.map(group => group.lessonIds)).toEqual(lessonIds);
+    });
+});
+
+// QUIZ-753. The first batch opens the How LLMs Work area.
+describe('llm_fundamentals lessons', () => {
+    const fundamentals = allLessons.filter(lesson => lesson.area === 'llm_fundamentals');
+
+    it('has the 29 lessons of the plan in the area', () => {
+        expect(fundamentals.map(lesson => lesson.id)).toEqual(['what-temperature-changes', 'temperature-zero-still-varies', 'one-run-is-one-draw', 'many-attempts-and-a-way-to-pick', 'choosing-each-token', 'how-text-becomes-tokens', 'likely-text-over-right-text', 'how-often-a-fact-was-seen', 'a-is-b-but-not-b-is-a', 'memorized-or-generalized', 'packages-that-do-not-exist', 'code-for-an-old-api', 'apis-your-project-does-not-have', 'saying-i-do-not-know', 'references-that-do-not-exist', 'what-the-reader-believes', 'how-sure-a-model-says-it-is', 'probabilities-or-words', 'better-signals-of-confidence', 'checking-its-own-work', 'where-agreement-comes-from', 'pushback-across-turns', 'what-makes-a-model-give-way', 'debating-models', 'the-same-name-a-different-model', 'abilities-that-seem-to-jump', 'bigger-is-not-better-at-everything', 'how-long-to-let-it-think', 'where-reasoning-models-break']);
+    });
+
+    it('groups them under a bank category title', () => {
+        expect(lessonGroups['llm_fundamentals']!.map(group => group.title)).toEqual(['Sampling & Reproducibility', 'Tokens & Training', 'Hallucination & Fabrication', 'Confidence & Calibration', 'Self-Correction & Sycophancy', 'Model Versions & Scale']);
+    });
+
+    it('gives each lesson a full boss fight from the area bank', () => {
+        const counts = fundamentals.map(lesson => bossQuestions(lesson, citationsByStem, lessonBanks['llm_fundamentals']!).length);
+
+        expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
+    });
+
+    it('maps the How LLMs Work branch to the area', () => {
+        expect(areaOf('llm-fundamentals')).toBe('llm_fundamentals');
+    });
+
+    it('uses no contested or retired row as a claim or a myth', () => {
+        const left = ['37', '64', '01', '02', '03', '04', '05'].map(n => `llm_fundamentals-${n}`);
+        const used = fundamentals.flatMap(lesson => [...lesson.claimIds, lesson.myth?.claimId]);
+
+        expect(used.filter(claimId => left.includes(claimId))).toEqual([]);
+    });
+
+    it('links a question keyed by a lesson claim to that lesson', () => {
+        const keyed = citationsByStem[midFundamentals[1]!.question]!.find(c => c.role === 'key' && c.area === 'llm_fundamentals')!;
+
+        expect(lessonIndex(allLessons)[keyed.claimId]).toEqual([{ id: 'one-run-is-one-draw', title: 'One run is one draw' }]);
+    });
+});
+
+// QUIZ-766. The first batch opens the Context & Retrieval area.
+describe('context_retrieval lessons', () => {
+    const retrieval = allLessons.filter(lesson => lesson.area === 'context_retrieval');
+
+    it('has the 37 merged lessons in the area', () => {
+        expect(retrieval.map(lesson => lesson.id)).toEqual(['what-retrieval-buys', 'fewer-made-up-answers-not-none', 'when-retrieval-makes-it-worse', 'when-the-sources-cannot-answer', 'citations-that-do-not-back-the-answer', 'checking-the-citations', 'how-to-judge-a-retrieval-system', 'keyword-search-as-the-baseline', 'keyword-and-dense-together', 'where-retrieval-effort-pays', 'what-an-embedding-misses', 'the-limit-of-one-vector', 'the-index-sets-speed-not-quality', 'reading-a-vector-search-benchmark', 'preparation-before-the-chunker', 'no-best-chunk-size', 'chunking-moves-the-score', 'splits-that-follow-structure', 'is-semantic-chunking-worth-it', 'what-each-chunk-carries', 'more-passages-then-worse-answers', 'near-misses-hurt-most', 'fewer-tokens-better-answers', 'compressing-what-you-retrieved', 'duplicates-and-diversity', 'retrieve-less-attach-less', 'lost-in-the-middle', 'the-advertised-window-and-the-real-one', 'placement-in-a-real-pipeline', 'what-a-needle-test-misses', 'long-context-or-retrieval', 'what-long-context-costs', 'context-from-the-rest-of-the-repository', 'the-whole-repository-is-too-much', 'structure-over-similar-code', 'cutting-and-ordering-code-context', 'documentation-for-an-unfamiliar-library']);
+    });
+
+    it('gives each lesson a full boss fight from the area bank', () => {
+        const counts = retrieval.map(lesson => bossQuestions(lesson, citationsByStem, lessonBanks['context_retrieval']!).length);
+
+        expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
+    });
+
+    it('groups them under a bank category title', () => {
+        expect(lessonGroups['context_retrieval']!.map(group => group.title)).toEqual(['Grounding in Sources', 'Search & Ranking', 'Chunking & Document Preparation', 'Context Selection', 'Long Context & Placement', 'Code & Repository Context']);
+    });
+
+    it('maps the Context & Retrieval branch to the area', () => {
+        expect(areaOf('context-retrieval')).toBe('context_retrieval');
+    });
+
+    it('fills a boss fight from the area bank', () => {
+        expect(lessonBanks['context_retrieval']).toHaveLength(400);
     });
 });
 

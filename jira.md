@@ -107,7 +107,7 @@ validator that warns on the detectable shape.
 **Acceptance Criteria:**
 - `Player.place` and `movePlayer` are removed or clearly isolated as unused
 - `Questioner.displayQuestionAndAnswers` takes an explicit difficulty enum, not a board position integer
-- No test or behaviour changes
+- Yes| test or behaviour changes
 
 ---
 
@@ -119,7 +119,7 @@ Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, an
 **Acceptance Criteria:**
 - All fetch calls handle errors and surface a user-readable message
 - A retry option is shown where appropriate (e.g., failed question load)
-- No unhandled promise rejections in the browser console
+- Yes| unhandled promise rejections in the browser console
 
 ---
 
@@ -362,7 +362,7 @@ losing sessions across a deploy. This loses them *between two consecutive
 requests by the same player*, which makes the product unusable rather than
 forgetful. Worth separating, because the accepted trade is why nobody looked.
 
-**Options, in ascending cost. Not decided here:**
+**Options, in ascending cost. Yes|t decided here:**
 
 1. **Create the session at name submit instead of at quiz click.** Narrows the
    window and does not close it: every later request still needs the same
@@ -378,14 +378,14 @@ forgetful. Worth separating, because the accepted trade is why nobody looked.
    parked until a service is worth selling.
 
 **Value alone:** a player who types their name at a normal speed can start a
-quiz. Nothing else in the product matters until this holds.
+quiz. Yes|thing else in the product matters until this holds.
 
 **Acceptance Criteria:**
 - Starting a quiz, waiting 60 seconds on the name field, then submitting,
   succeeds against the deployed site
 - The chosen option is recorded here with its reasoning, since options 2 and 4
   are different bets about what this product is
-- A regression test covers the gap. Note that no unit test can catch this:
+- A regression test covers the gap. Yes|te that no unit test can catch this:
   the failure is that two requests hit different processes, so it needs an
   e2e test against a real deployment, or a test that starts two server
   instances and sends the second request to the other one
@@ -412,7 +412,7 @@ rejected for the reason the ticket gives.
   name submits and that the score survives. `session-codec.test.js` covers the
   round trip for a tiered, a Likert and a leadership sitting.
 
-**Not verified against the deployed site.** The migration has not run on Neon,
+**Yes|t verified against the deployed site.** The migration has not run on Neon,
 so the acceptance criterion about a 60 second wait is still open. Run
 `npm run migrate` in `server/` with `DATABASE_URL` set, deploy, then check it.
 
@@ -525,7 +525,7 @@ returns 0 and says in a comment that a survey moves no MMR.
 which is 2. Every MBTI question therefore reports the third Likert option as its
 correct answer. `getAnswerCount()` says 4 while the ordering has six slots.
 
-**Not investigated: whether the pole sign is right.** `selectNextCategory`
+**Yes|t investigated: whether the pole sign is right.** `selectNextCategory`
 alternates between the two poles of a dimension and `answer()` negates the score
 for the negative pole, which is correct only if every item in a pole's bank is
 worded toward that pole. That is a content question, and it is the third
@@ -588,7 +588,7 @@ e2e journey has nothing playable and skips itself.
 
 **Acceptance Criteria:**
 - Progress bar config, tag display, and feedback visibility are driven by fields on the `QuizDefinition` (e.g., `showTags: boolean`, `showProgressBar: boolean`, `answerStyle: 'multiple-choice' | 'likert'`)
-- No `questionerType === 'x'` string comparisons remain in `GamePlay.vue`
+- Yes| `questionerType === 'x'` string comparisons remain in `GamePlay.vue`
 - All existing tests pass
 
 ---
@@ -675,7 +675,7 @@ same thing, and the next frontend spec imports rather than copies.
 - `node .claude/skills/writing-tests/scripts/validate-tests.mjs` reports no
   duplicated helper for `frontend/test`
 - `cd frontend && npm test -- --run` passes unchanged
-- No change to what any test asserts. This is a move, not a rewrite: a test that
+- Yes| change to what any test asserts. This is a move, not a rewrite: a test that
   starts failing means the two copies had already diverged, which is the finding,
   not a reason to edit the assertion
 
@@ -2560,6 +2560,76 @@ Other sessions ran builds on the same machine at the same time.
 - `server/tests/session-continuity.test.js`: "asks a question against an
   instance that never made the session". The server suite then passed
   (359/359).
+
+---
+
+### QUIZ-763 · The agent instructions name the wrong domain build path
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the reverse engineering scan for E53 on 2026-11-15
+(`aidlc/spaces/default/codekb/trivia-dota-2/code-quality-assessment.md`).
+The project `CLAUDE.md` (rule 7), `server/CLAUDE.md` and `domain/CLAUDE.md`
+say that the domain builds to `server/src/dist`. The build writes to
+`server/src/domain/dist`. An agent that trusts the instructions looks for the
+built output in a folder that does not hold it, and can read or edit the
+wrong files.
+
+**Value alone:** an agent finds the built domain output where the
+instructions say it is.
+
+**Acceptance Criteria:**
+- The three `CLAUDE.md` files name `server/src/domain/dist`
+- No other agent instruction file names `server/src/dist` as the domain build
+  path
+
+**Commit:** `. d Name the real domain build path in the agent instructions`
+
+---
+
+### QUIZ-764 · The staged-entry e2e test fails on the results screen
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** the E53 Build and Test run on 2026-11-15. The test failed in
+the full `npm run e2e` run and again alone. E53 changed no file under
+`frontend/src` or `e2e/`, so the failure was already on the tree.
+`e2e/motion.spec.ts:60`, "the results screen enters in three staged chunks",
+expects three `.enter-step` blocks with delays `0s`, `0.08s` and `0.16s`.
+`GameOver.vue` now has four (`enter-step--1` twice), and the poll times out on
+a longer list. The test last changed on 2026-11-01, and `GameOver.vue` changed
+after it in QUIZ-628 and QUIZ-629. Until it is fixed, `npm test` stops red on
+every run, and a real regression in the results animation hides behind it.
+
+**Value alone:** `npm run e2e` passes again, so a red run means a new defect.
+
+**Acceptance Criteria:**
+- Decide from `GameOver.vue` whether the test or the screen is wrong, and fix
+  only that one
+- `npx playwright test e2e/motion.spec.ts` passes
+- The reduced-motion half of the same test still runs
+
+**Commit:** `! B Fix the staged-entry check of the results screen`
+
+**Shipped:** 2026-11-15. The test was wrong, not the screen: QUIZ-623 put the
+right-answers line in the first block on purpose. `e2e/motion.spec.ts` now
+expects four delays, `0s`, `0s`, `0.08s` and `0.16s`, as literals, and four
+`none` entries under reduced motion. No file under `frontend/src` changed.
+`npx playwright test e2e/motion.spec.ts`: 4 passed.
+
+### QUIZ-765 · The domain lint prints a module-type warning
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E53 batch QUIZ-759 on 2026-11-17. `npm run lint:domain`
+exits 0, but Node prints `[MODULE_TYPELESS_PACKAGE_JSON]` for
+`domain/eslint.config.js`, because `domain/package.json` has no `"type"` field.
+Node parses the config twice. The cost is a slower lint and a warning that
+every lint run shows, so a real warning is easier to miss.
+
+**Value alone:** `npm run lint:domain` prints no Node warning.
+
+**Acceptance Criteria:**
+- Decide between `"type": "module"` in `domain/package.json` and a rename to
+  `eslint.config.mjs`. The first choice changes how Node reads every `.js` file
+  in `domain/`, so check the build and the tests
+- `npm run lint:domain` prints no `MODULE_TYPELESS_PACKAGE_JSON` warning
+
+**Commit:** `. e Give the domain ESLint config a module type`
 
 ---
 
@@ -29080,6 +29150,1014 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 
 ---
 
+## E53 — How LLMs Work Lessons
+
+**E53 is complete, 2026-11-17.** How LLMs Work has 29 lessons in six groups, in the reading order of the plan. `-58`, `-117` and `-47` have no lesson until the user decides which ledger keeps each one. The user read the batches.
+
+Filed on 2026-11-15, after E52. The user asked for lessons for the How LLMs
+Work track, with this backlog as the record.
+
+**The measure.** `claims-without-lesson.mjs llm_fundamentals` lists 106
+claims, and the area has no lesson. The contested rows `-37` and `-64` and the
+five retired rows `-01` to `-05` are in no lesson as a finding, a myth or an
+aside. Three listed claims stay out under ADR 0003: `-58` grades the study of
+`llm_evaluation-21`, `-117` grades the self-consistency of `prompting-08`, and
+`-47` grades the user wording of `prompting-129`. That leaves 103 claims in 29
+lessons under the six categories, in 10 batches. `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`
+holds the lessons, the claims, the myths, the games of each lesson, the reading
+order and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the model generation or year of its row.
+Thirty-three rows name no model, and the plan lists them. The user reads each
+batch before its ticket is marked done (`writing-a-lesson`, step 8).
+
+**Open decisions.** Which ledger keeps the findings of `-58`, `-117` and
+`-47`. Until the user decides, all three stay out. Lesson 25 then holds two
+claims.
+
+**Value:** a How LLMs Work player can read a lesson before a sitting, and each
+question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-753 · Write the temperature and run variance lessons
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 1 What temperature changes, 2 Temperature zero still varies, and 3 One run is one draw of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/llm_fundamentals.ts`,
+wire it into `domain/src/lessons/index.ts`, add an `llm_fundamentals` entry to
+`domain/src/lessons/groups.ts` built from `LLM_FUNDAMENTALS_CATEGORIES`, add the
+four `llm_fundamentals` tiers to `lessonBanks` in `domain/src/lessons/boss-fight.ts`,
+and set the per-area count literal in `server/tests/role-track.test.js`. Check
+that `areaOf` of the How LLMs Work branch gives `llm_fundamentals`, so that the
+branch lists its lessons.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the temperature and run variance lessons`
+
+**Shipped:** 2026-11-15. `domain/src/lessons/llm_fundamentals.ts` holds
+`what-temperature-changes`, `temperature-zero-still-varies` and
+`one-run-is-one-draw` over claims `-06` to `-10`, `-41`, `-57` and `-59` to
+`-62`. The area is wired into `index.ts`, `groups.ts` and `boss-fight.ts`.
+`domain/tests/lessons.test.ts` has 6 new tests, and the domain build and its
+lesson check exit 0. The page check at 375 px showed no sideways scroll. The
+user read the batch on 2026-11-15.
+
+---
+
+### QUIZ-754 · Write the sampling choice and token lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-753
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 4 Many attempts and a way to pick, 5 Choosing each token, and 6 How text becomes tokens of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the sampling choice and token lessons`
+
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `many-attempts-and-a-way-to-pick`, `choosing-each-token` and `how-text-becomes-tokens`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
+---
+
+### QUIZ-755 · Write the probable text, fact frequency and reversal lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-754
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 7 Likely text over right text, 8 How often a fact was seen, and 9 A is B, but not B is A of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the probable text, fact frequency and reversal lessons`
+
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `likely-text-over-right-text`, `how-often-a-fact-was-seen` and `a-is-b-but-not-b-is-a`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
+---
+
+### QUIZ-756 · Write the memorization, package and old API lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-755
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 10 Memorized or generalized, 11 Packages that do not exist, and 12 Code for an old API of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the memorization, package and old API lessons`
+
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `memorized-or-generalized`, `packages-that-do-not-exist` and `code-for-an-old-api`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
+---
+
+### QUIZ-757 · Write the project API, abstention and reference lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-756
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 13 APIs your project does not have, 14 Saying "I do not know", and 15 References that do not exist of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the project API, abstention and reference lessons`
+
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `apis-your-project-does-not-have`, `saying-i-do-not-know` and `references-that-do-not-exist`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
+---
+
+### QUIZ-758 · Write the reader belief and stated confidence lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-757
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 16 What the reader believes, 17 How sure a model says it is, and 18 Probabilities or words of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the reader belief and stated confidence lessons`
+
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `what-the-reader-believes`, `how-sure-a-model-says-it-is` and `probabilities-or-words`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
+---
+
+### QUIZ-759 · Write the confidence signal and self-correction lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-758
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 19 Better signals of confidence, 20 Checking its own work, and 21 Where agreement comes from of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the confidence signal and self-correction lessons`
+
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `better-signals-of-confidence`, `checking-its-own-work` and `where-agreement-comes-from`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
+---
+
+### QUIZ-760 · Write the pushback and debate lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-759
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 22 Pushback across turns, 23 What makes a model give way, and 24 Debating models of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the pushback and debate lessons`
+
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `pushback-across-turns`, `what-makes-a-model-give-way` and `debating-models`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
+---
+
+### QUIZ-761 · Write the model drift and scale lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-760
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 25 The same name, a different model, 26 Abilities that seem to jump, and 27 Bigger is not better at everything of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the model drift and scale lessons`
+
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `the-same-name-a-different-model`, `abilities-that-seem-to-jump` and `bigger-is-not-better-at-everything`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
+---
+
+### QUIZ-762 · Write the reasoning length lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-761
+**Discovered by:** planning the How LLMs Work lessons on 2026-11-15, after E52.
+
+Lessons 28 How long to let it think, and 29 Where reasoning models break of `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**Value alone:** How LLMs Work gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the reasoning length lessons`
+
+**Shipped:** 2026-11-17 in `33713009`. `domain/src/lessons/llm_fundamentals.ts`
+holds `how-long-to-let-it-think` and `where-reasoning-models-break`. The domain build and
+its lesson check exit 0. A fresh read against the ledger rows and a page check
+at 1280 px and 375 px ran on the whole of E53. The user read the batch on
+2026-11-17.
+
+---
+
+## E54 — Context & Retrieval Lessons
+
+**E54 is complete, 2026-11-21.** Context & Retrieval has 37 lessons in six groups, in the reading order of the plan, and the claims script lists no claim without a lesson. The user read the lessons. The `adversarial-pr-review` left one finding, filed as QUIZ-782. QUIZ-779 to QUIZ-782 shipped on 2026-11-21.
+
+Filed on 2026-11-21, after E53. The user asked for lessons for the Context &
+Retrieval branch, with this backlog as the record.
+
+**The measure.** `claims-without-lesson.mjs context_retrieval` lists 119
+claims, and the area has no lesson. The contested rows `-53`, `-87` and
+`-116`, the unsupported row `-54`, and the rows `-145` and `-146` are in no
+lesson as a finding, a myth or an aside. All 119 listed claims go into 37
+lessons under the six categories, in 13 batches. Each of the 21 folklore rows
+is the myth of one lesson. `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`
+holds the lessons, the claims, the myths, the games of each lesson, the reading
+order and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the model generation or year of its row.
+The plan lists 63 rows that name no model and three rows that grade no model.
+The user reads each batch before its ticket is marked done (`writing-a-lesson`,
+step 8).
+
+**How the batches run.** QUIZ-766 opens the area and lands on
+`aws-dlc-workflow` first, after a fresh agent read. Each later batch runs in
+its own git worktree on its own ticket branch, and merges into
+`aws-dlc-workflow` with a real merge commit as soon as it is done. Each batch
+carries its rebuilt `server/src/domain/dist`, and the domain build runs again
+after each merge, so the merge result carries the rebuilt output. The claims
+script runs after each merge. A fresh agent reads each batch against its
+ledger rows. If the read finds a sentence that states more than its row, the
+batch fixes the sentence and a second read runs. If the second read still
+finds one, the work stops and the user gets a report.
+
+**Close.** QUIZ-778 closes the epic. The pass test runs over the whole area:
+the claims script prints 0, each lesson has a group and an `order` that
+`groups.ts` reads, and a fresh agent read finds no overclaim. Then
+`adversarial-pr-review` runs on the epic diff from its merge base. The tickets
+and the epic are marked done in the same change as `NOW.md`. The user gets one
+report.
+
+**Open decisions.** None. Every listed claim has a lesson.
+
+**Value:** a Context & Retrieval player can read a lesson before a sitting, and
+each question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-766 · Write the retrieval gain and hallucination lessons
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 1 What retrieval buys, 2 Fewer made-up answers, not none, and 3 When retrieval makes it worse of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/context_retrieval.ts`,
+with a marked section for each batch, and wire it into
+`domain/src/lessons/index.ts`. Add a `context_retrieval` entry to
+`domain/src/lessons/groups.ts` built from `CONTEXT_RETRIEVAL_CATEGORIES`, add
+the four `context_retrieval` tiers to `lessonBanks` in
+`domain/src/lessons/boss-fight.ts`, and set the per-area count literal in
+`server/tests/role-track.test.js`. Update the literals in
+`domain/tests/lessons.test.ts`. Check that `areaOf` of the Context & Retrieval
+branch gives `context_retrieval`, so that the branch lists its lessons. Commit
+the area opening on its own, and merge this batch into `aws-dlc-workflow`
+before any other batch branches from it.
+
+**Value alone:** Context & Retrieval gains three lessons, and the area exists
+for the parallel batches. The cost without it: the questions on these claims
+link to no lesson, and no other batch can start.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- The full test suite exits 0, and the branch lists the three lessons
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in commit `971a86ca` on `aws-dlc-workflow`. `what-retrieval-buys`, `fewer-made-up-answers-not-none`, `when-retrieval-makes-it-worse` in `domain/src/lessons/context_retrieval.ts`. The first fresh read found 3 overclaims, and the second read after one fix found 1 more. The work stopped there, and the user chose one more fix with no third read. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the retrieval gain and hallucination lessons`
+
+---
+
+### QUIZ-767 · Write the unanswerable source and citation lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 4 When the sources cannot answer, 5 Citations that do not back the answer, and 6 Checking the citations of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-767-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `b01691c0` on `aws-dlc-workflow`. `when-the-sources-cannot-answer`, `citations-that-do-not-back-the-answer`, `checking-the-citations` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the unanswerable source and citation lessons`
+
+---
+
+### QUIZ-768 · Write the system evaluation and keyword search lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 7 How to judge a retrieval system, 8 Keyword search as the baseline, and 9 Keyword and dense together of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 8
+opens the Search & Ranking group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-768-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `bb46464f` on `aws-dlc-workflow`. `how-to-judge-a-retrieval-system`, `keyword-search-as-the-baseline`, `keyword-and-dense-together` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the system evaluation and keyword search lessons`
+
+---
+
+### QUIZ-769 · Write the retrieval effort and embedding limit lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 10 Where retrieval effort pays, 11 What an embedding misses, and 12 The limit of one vector of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-769-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `dd776d8a` on `aws-dlc-workflow`. `where-retrieval-effort-pays`, `what-an-embedding-misses`, `the-limit-of-one-vector` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the retrieval effort and embedding limit lessons`
+
+---
+
+### QUIZ-770 · Write the vector index and document preparation lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 13 The index sets speed, not quality, 14 Reading a vector search benchmark, and 15 Preparation before the chunker of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 15
+opens the Chunking & Document Preparation group, so the batch grows the
+group-title and boss-count literals of `domain/tests/lessons.test.ts`. Write
+the batch in its own worktree on `quiz-770-context-retrieval`, and merge it
+into `aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `806de267` on `aws-dlc-workflow`. `the-index-sets-speed-not-quality`, `reading-a-vector-search-benchmark`, `preparation-before-the-chunker` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the vector index and document preparation lessons`
+
+---
+
+### QUIZ-771 · Write the chunk size and chunk structure lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 16 No best chunk size, 17 Chunking moves the score, and 18 Splits that follow structure of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-771-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `630d6a80` on `aws-dlc-workflow`. `no-best-chunk-size`, `chunking-moves-the-score`, `splits-that-follow-structure` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the chunk size and chunk structure lessons`
+
+---
+
+### QUIZ-772 · Write the semantic chunking, chunk context and passage count lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 19 Is semantic chunking worth it, 20 What each chunk carries, and 21 More passages, then worse answers of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 21
+opens the Context Selection group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-772-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `d1b80515` on `aws-dlc-workflow`. `is-semantic-chunking-worth-it`, `what-each-chunk-carries`, `more-passages-then-worse-answers` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the semantic chunking, chunk context and passage count lessons`
+
+---
+
+### QUIZ-773 · Write the distractor, selection and compression lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 22 Near misses hurt most, 23 Fewer tokens, better answers, and 24 Compressing what you retrieved of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-773-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `da47512c` on `aws-dlc-workflow`. `near-misses-hurt-most`, `fewer-tokens-better-answers`, `compressing-what-you-retrieved` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the distractor, selection and compression lessons`
+
+---
+
+### QUIZ-774 · Write the duplicate, retrieve-less and lost-in-the-middle lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 25 Duplicates and diversity, 26 Retrieve less, attach less, and 27 Lost in the middle of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 27
+opens the Long Context & Placement group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in
+its own worktree on `quiz-774-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `37898738` on `aws-dlc-workflow`. `duplicates-and-diversity`, `retrieve-less-attach-less`, `lost-in-the-middle` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the duplicate, retrieve-less and lost-in-the-middle lessons`
+
+---
+
+### QUIZ-775 · Write the effective window, placement and needle test lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 28 The advertised window and the real one, 29 Placement in a real pipeline, and 30 What a needle test misses of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-775-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `b02f4e5d` on `aws-dlc-workflow`. `the-advertised-window-and-the-real-one`, `placement-in-a-real-pipeline`, `what-a-needle-test-misses` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read failed it once. The second read after one fix found no overclaim, and one more fix closed its minor findings. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the effective window, placement and needle test lessons`
+
+---
+
+### QUIZ-776 · Write the long context choice and repository context lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 31 Long context or retrieval, 32 What long context costs, and 33 Context from the rest of the repository of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 33
+opens the Code & Repository Context group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in
+its own worktree on `quiz-776-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `f2b7c5b8` on `aws-dlc-workflow`. `long-context-or-retrieval`, `what-long-context-costs`, `context-from-the-rest-of-the-repository` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the long context choice and repository context lessons`
+
+---
+
+### QUIZ-777 · Write the whole repository and code structure lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 34 The whole repository is too much, and 35 Structure over similar code of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-777-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Shipped:** 2026-11-21 in merge `211789ee` on `aws-dlc-workflow`. `the-whole-repository-is-too-much`, `structure-over-similar-code` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the whole repository and code structure lessons`
+
+---
+
+### QUIZ-778 · Write the code chunking and library documentation lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-766
+**Discovered by:** planning the Context & Retrieval lessons on 2026-11-21, after E53.
+
+Lessons 36 Cutting and ordering code context, and 37 Documentation for an unfamiliar library of `docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-778-context-retrieval`, and merge it into
+`aws-dlc-workflow` with a real merge commit.
+
+**Value alone:** Context & Retrieval gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+- The epic close runs after this batch merges: the claims script prints 0
+  for `context_retrieval`, each of the 37 lessons has a group and an `order`,
+  and a fresh agent read of the whole area finds no overclaim
+- `adversarial-pr-review` runs on the E54 diff from its merge base, and each
+  surviving finding is fixed, filed or accepted by the user
+- QUIZ-766 to QUIZ-778 and E54 are marked done, with `Shipped:` notes, in the
+  same change as `NOW.md`
+- The user gets one report: the claims script result, the lesson and ticket
+  counts, and the read results
+
+**Shipped:** 2026-11-21 in merge `8c574a64` on `aws-dlc-workflow`. `cutting-and-ordering-code-context`, `documentation-for-an-unfamiliar-library` in `domain/src/lessons/context_retrieval.ts`. A fresh agent read passed it. The user read the area on 2026-11-21.
+
+**Commit:** `! C Add the code chunking and library documentation lessons`
+
+---
+
+### QUIZ-779 · Three Context & Retrieval ledger rows hide a year or a model
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** the fresh agent read of QUIZ-766 on 2026-11-21. Three rows of
+`docs/research/practice/context_retrieval.md` leave out a fact that a lesson
+must give, so the lessons on them stay vague.
+- `-02` gives two results, one from 2022 and one from 2024, and does not say
+  which is which. Source [5] (Izacard et al., 2022) suggests that the 540B
+  result is the 2022 one. The row also does not name the 540B model.
+- `-71` names GPT-4 in its claim, but its boundary lists GPT-4o among the ten
+  models. A reader cannot tell which model scored 96.4 percent. Source [96] is
+  Ke et al., 2025.
+- `-05` names GPT-4 and GPT-3.5 but gives no year, and the skill asks for the
+  year that the source was published.
+
+The cost: `what-retrieval-buys` and `fewer-made-up-answers-not-none` cannot give
+the year or the model of these results, so a reader cannot place them.
+
+**Value alone:** each of the three rows gives its year and its model, and the
+two lessons can say them.
+
+**Acceptance Criteria:**
+- Read sources [5], [96] and the source of `-05`, and correct the three rows
+- No row changes its grade or its claim unless the source requires it
+- The two lessons are updated to match, and the domain build exits 0
+
+**Commit:** `. d Give three Context & Retrieval rows their year and model`
+
+**Shipped:** 2026-11-21 in `867ee0ac` on `aws-dlc-workflow`. Read from the sources: `-02` names PaLM, beaten by the 11B Atlas in 2022, with the medical result from 2024. `-71` is GPT-4, not GPT-4o. `-05` is a 2025 study, and its 0 and 6 percent are on the questions that the curated source covers. `what-retrieval-buys` and `fewer-made-up-answers-not-none` say this. The commit took `! C`, because it changes 9 lesson strings.
+
+### QUIZ-780 · A gap guesser round fails on a figure with a thousands comma
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** the QUIZ-772 batch on 2026-11-21. Row `context_retrieval-136`
+writes "2,500", and `gapGuesserProblems` in `domain/src/lessons/lesson-check.ts`
+compares `String(2500)` with the claim text. The domain build then fails the
+round with "value 2500 is not in the text". The skill `writing-a-lesson` does
+not say this.
+
+The cost: a claim whose figure has a thousands comma cannot take a gap guesser
+round. Lesson 21, `more-passages-then-worse-answers`, dropped its `-136` round
+for this reason.
+
+**Value alone:** a gap guesser round can use a figure that its row writes with a
+thousands comma.
+
+**Acceptance Criteria:**
+- `gapGuesserProblems` accepts a value that the claim text writes with thousands commas
+- A test in `domain/tests/` covers a value with a comma and a value that is missing from the text
+- The domain build exits 0
+
+**Commit:** `^ B Let a gap guesser round match a figure with a thousands comma`
+
+**Shipped:** 2026-11-21 in `0e852113`, `c9f333a3` and `4b756a9b` on `aws-dlc-workflow`. `hasValue` in `domain/src/lessons/lesson-check.ts` accepts the plain or the comma form, in the gap guesser, game and bars checks, because the three shared the defect. The test covers a comma value, and the existing tests cover a missing value. Lesson 21 does not get its `-136` round back here.
+
+---
+
+### QUIZ-781 · Ledger row `-37` says "doubling" for a fourfold change
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** the E54 close on 2026-11-21. The boundary of
+`context_retrieval-37` in `docs/research/practice/context_retrieval.md` says
+"Doubling cross-file context from 2,048 to 8,192 tokens". 8,192 is four times
+2,048. No lesson repeats the word, so the lessons are not wrong.
+
+The cost: a later lesson or question that copies the boundary states a twofold
+change that the source does not measure.
+
+**Value alone:** the `-37` boundary states the change that the source measured.
+
+**Acceptance Criteria:**
+- The `-37` boundary names the change from 2,048 to 8,192 tokens without "doubling", or with the step that the source doubled
+- The domain build exits 0
+
+**Commit:** `. d Correct the context change in ledger row context_retrieval-37`
+
+**Shipped:** 2026-11-21 in `06d6bd82` on `aws-dlc-workflow`. The `-37` boundary now says "Raising cross-file context fourfold, from 2,048 to 8,192 tokens", and the regenerated citations carry it.
+
+---
+
+### QUIZ-782 · No test pins the reading order inside a lesson group
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** the `adversarial-pr-review` of E54 on 2026-11-21. A hunter
+raised it, and a refuter could not disprove it. `groupProblems` in
+`domain/src/lessons/lesson-check.ts` checks only that each lesson is in one
+group. `domain/tests/lessons.test.ts` pins the group titles of
+`context_retrieval` and the `allLessons` order from `index.ts`, not the order
+of the ids in `groups.ts`. The real-data tests in
+`domain/tests/lesson-view.test.ts` cover only `prompting` and `agentic_coding`,
+and they compare group titles. `llm_fundamentals` and `llm_evaluation` have
+the same gap.
+
+The cost: two lessons that change places inside one group change the reading
+order and the "Next lesson" link, and every test still passes.
+
+**Value alone:** a change to the reading order of any lesson area fails a test.
+
+**Acceptance Criteria:**
+- A test pins `lessonGroups[area]!.map(group => group.lessonIds)` as a literal for `context_retrieval`, `llm_fundamentals` and `llm_evaluation`
+- A swap of two ids inside one group fails that test
+- `npm test` passes
+
+**Commit:** `. t Pin the lesson reading order inside each group`
+
+**Shipped:** 2026-11-21 in `b29be3c1` on `aws-dlc-workflow`. `the lesson reading order inside each group` in `domain/tests/lessons.test.ts` pins the `lessonIds` of each group for the three areas.
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -29662,7 +30740,7 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 | QUIZ-576 | Write the prompt authorship lessons                                                                                           | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-577 | Put a space before the question count on the lesson list                                                                      | E39 Prompting Lessons                        | P4 | Yes       |
 | QUIZ-578 | Center the lesson list like the lesson page                                                                                   | E39 Prompting Lessons                        | P4 | Yes       |
-| QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                              | E39 Prompting Lessons                        | P3 | Yes       |
+| QUIZ-579 | Name the model generation on the prompting rows that lack one                                                                 | E39 Prompting Lessons                        | P3 | Yes       |
 | QUIZ-580 | Name the models behind prompting-130                                                                                          | E26 Prompting Bank Depth                     | P4 | Yes       |
 | QUIZ-581 | Show each lesson on the lesson list as a card                                                                                 | E40 Lesson Cards                             | P3 | Yes       |
 | QUIZ-582 | Give each lesson card its opening sentence                                                                                    | E40 Lesson Cards                             | P4 | Yes       |
@@ -29682,10 +30760,10 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 | QUIZ-596 | Turn the apply steps of a lesson into scenario cards                                                                          | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-597 | Show the ungraded apply step as the takeaway of a lesson                                                                      | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-598 | Step through the apply cards one at a time, ending on the takeaway                                                            | E43 Lesson Games                             | P2 | Yes       |
-| QUIZ-599 | Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines                                     | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-599 | Turn the "why" paragraphs into a true-or-false check, and the apply steps into headlines                                      | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-600 | Replace the closing summary of a lesson with a boss fight                                                                     | E43 Lesson Games                             | P2 | Yes       |
-| QUIZ-601 | Replace a lesson's show table with a model lineup                                                                          | E43 Lesson Games                             | P2 | Yes       |
-| QUIZ-602 | Replace a lesson's evidence paragraph with evidence badges                                                                 | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-601 | Replace a lesson's show table with a model lineup                                                                             | E43 Lesson Games                             | P2 | Yes       |
+| QUIZ-602 | Replace a lesson's evidence paragraph with evidence badges                                                                    | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-603 | Show a lesson with games as one page per step, with back and next                                                             | E43 Lesson Games                             | P2 | Yes       |
 | QUIZ-604 | Add a gap guesser game to a lesson                                                                                            | E43 Lesson Games                             | P3 | Yes       |
 | QUIZ-605 | Add a detective case game to a lesson                                                                                         | E43 Lesson Games                             | P3 | Yes       |
@@ -29717,7 +30795,7 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 | QUIZ-631 | Topic chips are tiny, and their reason is hover-only                                                                          | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-632 | The statistics dialog looks like another product                                                                              | E1 Bug Fixes                                 | P3 | Yes       |
 | QUIZ-650 | The game citation test still fails one full domain run in three                                                               | E32 AI-Assisted Workflow Bank Depth          | P3 | No        |
-| QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                      | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
+| QUIZ-651 | Take Checking, Production and Whole-App Vibe Coding lines to the gate                                                         | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-652 | Rekey the MirrorCode question in the Vibe Coding senior tier                                                                  | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-653 | Rekey the pasted-task question in the Vibe Coding senior tier                                                                 | E36 Vibe Coding Bank Depth                   | P2 | Yes       |
 | QUIZ-654 | Hide each branch's topics until the player asks for them                                                                      | E45 Track Page Order                         | P2 | Yes       |
@@ -29819,3 +30897,33 @@ games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
 | QUIZ-750 | Write the fresh item and benchmark validity lessons                                                                           | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
 | QUIZ-751 | Write the answer key, arena and practice lessons                                                                              | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
 | QUIZ-752 | Write the eval set construction lessons                                                                                       | E52 Evaluating LLM Output Lessons            | P3 | Yes       |
+| QUIZ-753 | Write the temperature and run variance lessons                                                                                | E53 How LLMs Work Lessons                    | P2 | Yes       |
+| QUIZ-754 | Write the sampling choice and token lessons                                                                                   | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-755 | Write the probable text, fact frequency and reversal lessons                                                                  | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-756 | Write the memorization, package and old API lessons                                                                           | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-757 | Write the project API, abstention and reference lessons                                                                       | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-758 | Write the reader belief and stated confidence lessons                                                                         | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-759 | Write the confidence signal and self-correction lessons                                                                       | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-760 | Write the pushback and debate lessons                                                                                         | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-761 | Write the model drift and scale lessons                                                                                       | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-762 | Write the reasoning length lessons                                                                                            | E53 How LLMs Work Lessons                    | P3 | Yes       |
+| QUIZ-763 | The agent instructions name the wrong domain build path                                                                       | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-764 | The staged-entry e2e test fails on the results screen                                                                         | E2 Tech Debt                                 | P2 | Yes       |
+| QUIZ-765 | The domain lint prints a module-type warning                                                                                  | E2 Tech Debt                                 | P3 | No        |
+| QUIZ-766 | Write the retrieval gain and hallucination lessons                                                                            | E54 Context & Retrieval Lessons              | P2 | Yes       |
+| QUIZ-767 | Write the unanswerable source and citation lessons                                                                            | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-768 | Write the system evaluation and keyword search lessons                                                                        | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-769 | Write the retrieval effort and embedding limit lessons                                                                        | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-770 | Write the vector index and document preparation lessons                                                                       | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-771 | Write the chunk size and chunk structure lessons                                                                              | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-772 | Write the semantic chunking, chunk context and passage count lessons                                                          | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-773 | Write the distractor, selection and compression lessons                                                                       | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-774 | Write the duplicate, retrieve-less and lost-in-the-middle lessons                                                             | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-775 | Write the effective window, placement and needle test lessons                                                                 | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-776 | Write the long context choice and repository context lessons                                                                  | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-777 | Write the whole repository and code structure lessons                                                                         | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-778 | Write the code chunking and library documentation lessons                                                                     | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-779 | Three Context & Retrieval ledger rows hide a year or a model                                                                  | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-780 | A gap guesser round fails on a figure with a thousands comma                                                                  | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-781 | Ledger row `-37` says "doubling" for a fourfold change                                                                        | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-782 | No test pins the reading order inside a lesson group                                                                          | E54 Context & Retrieval Lessons              | P3 | Yes       |

@@ -145,6 +145,11 @@ each boss fight of the area finds no question (log entry E52-1). Check that
 `areaOf` of the branch id gives the area, so that the branch lists its lessons
 (log entry 161).
 
+Each later batch exports its own array and adds it to `index.ts`. A batch that
+opens a new category of the area also grows two literals in
+`domain/tests/lessons.test.ts`: the list of group titles and the list of
+boss-fight counts (log entry QUIZ-754-1).
+
 If batches of one area run in parallel, add the area in its own commit first.
 Give each batch its own marked section of the area file. Each batch starts its
 decision log entries with its ticket id, not a number (log entry E52-3).
@@ -218,6 +223,17 @@ rules from the log:
   entry 304).
 - If the boundary lists several studies, give the headline figure of the row to
   the row, not to each study, unless the boundary does (log entries 188 and 195).
+- Read each boundary for model names yourself. A plan list of rows that name no
+  model comes from one read, and E53 found about 20 rows that it missed. If a
+  row names some models and only counts others, name the named ones and say
+  that the row does not name the rest (log entry QUIZ-756-2).
+- If a row grades a check, a tool or a presentation style, say which model made
+  the sample, or that the row does not name it. A product name in a style label,
+  such as "ChatGPT-style", is not a model (log entries QUIZ-757-3 and QUIZ-758-2).
+- Write each finding opener and heading for the measure of its own row. A "why"
+  after another finding reads as the cause of that finding (log entry
+  QUIZ-758-3). If two rows compare against different baselines, name the
+  baseline, or the reader sees a contradiction (log entry QUIZ-754-3).
 
 ### 4. Write the lesson in the blog voice
 
@@ -266,10 +282,16 @@ rules:
   limits of a fix. Open each paragraph with the reader's question ("How small
   can the change be?").
 - **Put the myth on its finding.** Set `withMyth: true` on the finding whose
-  question the myth answers.
+  question the myth answers. If it answers two, take the finding whose claim
+  the myth's boundary states and whose source the myth shares (log entry
+  QUIZ-760-4).
+- **Name the sides in a finding heading.** The stem check reads every string,
+  and a short generic question such as "What matters most?" can equal a bank
+  stem (log entry QUIZ-760-1).
 - **Put a tangent in an aside.** A caveat that the paragraph reads whole
   without, such as "near the worst case" or a token cost, goes in `aside`. An
-  aside counts toward the 900 words and has at most five sentences.
+  aside counts toward the 900 words and has at most five sentences. It is an
+  object, `{ heading, text }`, not a string: the type check fails a string.
 - **The table is the recap.** Put `show` after the findings, with its rows in
   the finding order. Give the table `claimIds`, one for each row, so that each
   row carries its badge.
@@ -314,7 +336,8 @@ names a page that the lesson does not have.
 **The core (QUIZ-607).** Give each lesson these parts besides its findings:
 
 - a `headline` on each graded apply step, and one ungraded takeaway step
-- a `bossFight` in place of `close`, with `headings.close` set to "Boss Fight"
+- a `bossFight` in place of `close`, with `headings.close` set to "Boss fight",
+  the value that 107 of 113 lessons use
 
 Then pick at least two games from the claims of the lesson:
 
@@ -357,15 +380,54 @@ result. Name each card with its comparison, for example "Clinical models,
 against general-purpose ones". Choose bins that each row states, never one line
 from worst to best across rows from different studies: that line is a ranking
 no study measured. The check fails a card with no such bin and a bin with no
-card.
+card. These bins worked in E53:
+
+- Pairs from different studies: "The first one did better" and "The second one
+  did better", with each card label in the form "A, against B" (log entry
+  QUIZ-754-2).
+- One pair on several measures: bins that name the side ("The larger models did
+  better"), and a card label that names its measure first (log entry
+  QUIZ-761-2).
+- A row that states "almost the same" gets that bin, and a row that states "no
+  better" gets "did not win out", not "the second side did better". A lineup
+  can hold three bins (log entries QUIZ-758-1, QUIZ-760-2 and QUIZ-760-5).
+- A row with two directions gets one card, for its first clause. A row with no
+  second side takes the pair that its boundary measures (log entries QUIZ-758-1
+  and QUIZ-759-1).
+- If every row points the same way, one bin gets no card and the check fails.
+  Write one card in the form "B, against A", which states the same direction,
+  or take bins that each row states, such as "No size was best" or "No
+  consistent gain for its cost" (log entries QUIZ-771-2, QUIZ-771-5, QUIZ-772-1
+  and QUIZ-776-1).
+
+A lineup recap needs one card for each finding, or a finding loses its badge in
+the recap. If some rows state no direction, or the rows compare different kinds
+of pairs, take a detective case and a table recap (log entries QUIZ-757-1 and
+QUIZ-761-1).
 
 A lesson can carry a `bossFight` in place of `close` (QUIZ-600). The server
 sends up to five bank questions whose citation keys a claim of the lesson, and
 the reader answers them with three hearts. Write only the `notCovered` sentence,
 and set `seeLessonId` when another lesson covers that subject. Set
-`headings.close` to "Boss Fight". Give a boss fight only to a lesson whose claims
+`headings.close` to "Boss fight". Give a boss fight only to a lesson whose claims
 key at least three questions: `domain/tests/boss-fight.test.ts` fails a shipped
 boss fight with fewer.
+
+The schema holds one `seeLessonId`. Chain each lesson to the next lesson of its
+group, with these exceptions from E53:
+
+- A plan Overlap link to another area wins over the chain. If two lessons of a
+  group share the Overlap lesson, give the link to the last one, so the chain
+  stays whole (log entries QUIZ-760-3 and QUIZ-762-1).
+- If the plan names two Overlap lessons, link the closer subject, when it
+  already links to the other (log entry QUIZ-761-3).
+- Do not replace the `seeLessonId` of an older lesson in another area (log
+  entry QUIZ-754-4).
+- If the Overlap area has no lessons, name its subject in `notCovered` and link
+  the next lesson (log entry QUIZ-756-1).
+- The last lesson of a group links to the first lesson of the next group, and
+  the last lesson of the area takes its Overlap link (log entries QUIZ-770-4,
+  QUIZ-772-4 and QUIZ-778-3).
 
 A lesson can carry a `gapGuesser` (QUIZ-604): rounds where the reader sets a
 slider, then sees the answer and a score. Each round names its claim, and its
@@ -374,15 +436,33 @@ slider, then sees the answer and a score. Each round names its claim, and its
 so a decimal value from the claim works. Each lesson shows one page per
 step, with Back and Next (QUIZ-603).
 
+Read the claim text before you trust a plan's "Gap (-n)". E53's plan named
+rounds on `-70` and `-72`, whose figures are only in the boundary (log entry
+QUIZ-755-1). One round passes the build, so do not turn "about half" into a
+value to get a second round (log entry QUIZ-757-2). For a lower bound such as
+"over 70", set `low` and `high` to 70, and keep "over" in the question and the
+reveal (log entry QUIZ-755-2). The check accepts a value in the claim text with
+or without a thousands comma, so 2500 matches "2,500" (QUIZ-780, log entry
+QUIZ-772-3). If the
+claim gives a pair that its boundary does not map to a method, take one round
+on the larger value, and do not say which method gave it (log entry QUIZ-775-2).
+
 A lesson can carry a `detective` case (QUIZ-605): a case, clue cards, suspects,
 and the index of the culprit. A clue that states a finding names its claim. Give
 the other clues the facts that rule out each wrong suspect, so the case is
 solvable from the clues alone. Mark a case with invented numbers illustrative.
+A claim can support a wrong suspect if another clue rules that suspect out
+(log entry QUIZ-762-2).
 
 A lesson can carry a `shipIt` game (QUIZ-606): a scenario and options. Exactly
 one option has no claim, and it is the takeaway. Every other option is a
 tempting choice, with the claim that refutes it and one sentence of feedback.
 Use it when each finding of the lesson rules out one choice.
+
+No check compares the takeaway with the claims, so read it against each finding,
+and change it when a finding defeats it. If a claim refutes an option only under
+a condition, such as "after the knowledge cutoff", state the condition in the
+scenario (log entries QUIZ-756-3 and QUIZ-756-4).
 
 ### 5. Check each sentence against its row
 
@@ -390,6 +470,19 @@ Read each sentence beside its claim row and its boundary. List each sentence tha
 states more: a mechanism, a direction, a cause or a model that no row states.
 Change it to the words of the row. Show the user a sentence that explains a term
 and reports no finding, and let the user decide (log entry 28).
+
+In E54, 6 of 12 batches failed their first fresh read, and each overclaim was in
+a short string, not in the finding text. Read these against the row once more:
+
+- Each `alt` text, table cell, badge, check, reveal, boss-fight item and ship-it
+  item keeps the modal, "tested" or "in one study", the task, the model and the
+  year. Where the row names no model, the short string keeps "the row does not
+  name the models".
+- A check statement holds at most 20 words (`MAX_STATEMENT_WORDS`). If the
+  boundary does not fit, drop the model or a count, and keep the year and "one
+  study" (log entry QUIZ-776-6).
+- A myth adds no word beyond its own row, not even a framing word. A figure from
+  another row is the common slip (log entries QUIZ-768-5 and QUIZ-775-4).
 
 ### 6. Log each decision
 
@@ -406,7 +499,9 @@ cd domain && npm run build
 If the build says that `practice-citations.ts` or `folklore-claims.ts` is stale
 on a Windows checkout, run `node scripts/generate-citations.mjs` from the root.
 If git then shows no content change, commit neither file. The cause is CRLF
-line ends (log entries 341 and E52-4).
+line ends (log entries 341 and E52-4). The same build marks about 200 files in
+`server/src/domain/dist/` as changed. Stage only the files that
+`git diff --ignore-cr-at-eol --numstat` shows with a change (E54).
 
 Update the test literals that count lessons, and change nothing else in those
 tests (log entry 23). In `9cb5535` these were the files:
@@ -415,9 +510,24 @@ tests (log entry 23). In `9cb5535` these were the files:
 - `server/tests/lessons.test.js`
 - `server/tests/role-track.test.js`
 
+The frontend snapshot `frontend/test/features/lessons/__snapshots__/lesson-steps.test.ts.snap`
+holds the step keys of every lesson, so a new lesson fails it. Update it with
+`npx vitest run --environment jsdom test/features/lessons/lesson-steps.test.ts -u`
+in `frontend/`, and check that the diff only adds the new lessons (log entry
+QUIZ-753-1). `server/tests/lessons.test.js` counts only `agentic_coding`, so a
+batch of another area leaves it as it is (log entry QUIZ-753-2).
+
+The last lesson of a batch can have no next lesson for `seeLessonId`, because
+the build fails a `seeLessonId` that names no lesson. Leave it out, and log
+that the next batch adds it (log entry QUIZ-753-3).
+
 Start the app, and look at each lesson at desktop width and at 375 px. Make sure
 that no page scrolls sideways. Save the screenshots with the installed
 `playwright` and a tall viewport (log entry 26).
+
+Start the API as `node ./src/app.js` in `server/`, with no `--env-file` flag
+and no `DATABASE_URL` in the shell. A page visit posts lesson progress, and
+`server/.env` names a hosted database (log entry QUIZ-753-4).
 
 If a server that you did not start already runs on port 3000, do not stop it.
 It can serve an old build. Start `server/src/app.js` on another port from a

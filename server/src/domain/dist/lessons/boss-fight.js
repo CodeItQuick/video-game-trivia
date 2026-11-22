@@ -17,12 +17,22 @@ const junior_js_3 = __importDefault(require("../llm_evaluation_questions/junior.
 const mid_js_3 = __importDefault(require("../llm_evaluation_questions/mid.js"));
 const senior_js_3 = __importDefault(require("../llm_evaluation_questions/senior.js"));
 const staff_js_3 = __importDefault(require("../llm_evaluation_questions/staff.js"));
+const junior_js_4 = __importDefault(require("../llm_fundamentals_questions/junior.js"));
+const mid_js_4 = __importDefault(require("../llm_fundamentals_questions/mid.js"));
+const senior_js_4 = __importDefault(require("../llm_fundamentals_questions/senior.js"));
+const staff_js_4 = __importDefault(require("../llm_fundamentals_questions/staff.js"));
+const junior_js_5 = __importDefault(require("../context_retrieval_questions/junior.js"));
+const mid_js_5 = __importDefault(require("../context_retrieval_questions/mid.js"));
+const senior_js_5 = __importDefault(require("../context_retrieval_questions/senior.js"));
+const staff_js_5 = __importDefault(require("../context_retrieval_questions/staff.js"));
 const BOSS_QUESTIONS = 5;
 /** The banks of each area that has lessons, every tier in one list. */
 exports.lessonBanks = {
     agentic_coding: [...junior_js_1.default, ...mid_js_1.default, ...senior_js_1.default, ...staff_js_1.default],
     prompting: [...junior_js_2.default, ...mid_js_2.default, ...senior_js_2.default, ...staff_js_2.default],
     llm_evaluation: [...junior_js_3.default, ...mid_js_3.default, ...senior_js_3.default, ...staff_js_3.default],
+    llm_fundamentals: [...junior_js_4.default, ...mid_js_4.default, ...senior_js_4.default, ...staff_js_4.default],
+    context_retrieval: [...junior_js_5.default, ...mid_js_5.default, ...senior_js_5.default, ...staff_js_5.default],
 };
 /**
  * Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim

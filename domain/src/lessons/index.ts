@@ -20,6 +20,11 @@ import {
     quiz745Lessons, quiz746Lessons, quiz747Lessons, quiz748Lessons,
     quiz749Lessons, quiz750Lessons, quiz751Lessons, quiz752Lessons,
 } from './llm_evaluation.js';
+import { quiz753Lessons, quiz754Lessons, quiz755Lessons, quiz756Lessons, quiz757Lessons, quiz758Lessons, quiz759Lessons, quiz760Lessons, quiz761Lessons, quiz762Lessons } from './llm_fundamentals.js';
+import {
+    quiz766Lessons, quiz767Lessons, quiz768Lessons, quiz769Lessons, quiz770Lessons, quiz771Lessons, quiz772Lessons,
+    quiz773Lessons, quiz774Lessons, quiz775Lessons, quiz776Lessons, quiz777Lessons, quiz778Lessons,
+} from './context_retrieval.js';
 
 export const allLessons: readonly Lesson[] = [
     toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
@@ -37,4 +42,7 @@ export const allLessons: readonly Lesson[] = [
     promptsDoNotTravel, modelUpgradeBreaksPrompts, promptingOrFineTuning, machineWrittenPrompts, goodAtPrompting,
     ...quiz745Lessons, ...quiz746Lessons, ...quiz747Lessons, ...quiz748Lessons,
     ...quiz749Lessons, ...quiz750Lessons, ...quiz751Lessons, ...quiz752Lessons,
+    ...quiz753Lessons, ...quiz754Lessons, ...quiz755Lessons, ...quiz756Lessons, ...quiz757Lessons, ...quiz758Lessons, ...quiz759Lessons, ...quiz760Lessons, ...quiz761Lessons, ...quiz762Lessons,
+    ...quiz766Lessons, ...quiz767Lessons, ...quiz768Lessons, ...quiz769Lessons, ...quiz770Lessons, ...quiz771Lessons, ...quiz772Lessons,
+    ...quiz773Lessons, ...quiz774Lessons, ...quiz775Lessons, ...quiz776Lessons, ...quiz777Lessons, ...quiz778Lessons,
 ];

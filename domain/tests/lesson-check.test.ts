@@ -330,6 +330,11 @@ describe('lessonProblems gap guesser', () => {
         expect(lessonProblems([{ ...valid, order, gapGuesser: guesser({ max: 10 }) }], citations))
             .toEqual(['valid: gap guesser round 1 has an answer outside the slider']);
     });
+
+    it('accepts a value that the claim text writes with a thousands comma', () => {
+        const commaCitations = { ...citations, 'Stem one?': [citation('a-1', 'strong', 'Claim a-1 is 2,500 tokens'), citation('a-2', 'moderate')] };
+        expect(lessonProblems([{ ...valid, order, gapGuesser: guesser({ max: 3000, low: 2500, high: 2500 }) }], commaCitations)).toEqual([]);
+    });
 });
 
 describe('lessonProblems detective', () => {

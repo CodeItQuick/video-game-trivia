@@ -9047,7 +9047,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-37",
             "claim": "For retrieval-augmented code completion, splitting code by function underperforms other chunking by 3.57 to 5.64 points, and the amount of cross-file context matters more than chunk size",
             "grade": "moderate",
-            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Doubling cross-file context from 2,048 to 8,192 tokens added up to 4.2 points",
+            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Raising cross-file context fourfold, from 2,048 to 8,192 tokens, added up to 4.2 points",
             "role": "key",
             "sources": [
                 {
@@ -9083,7 +9083,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-37",
             "claim": "For retrieval-augmented code completion, splitting code by function underperforms other chunking by 3.57 to 5.64 points, and the amount of cross-file context matters more than chunk size",
             "grade": "moderate",
-            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Doubling cross-file context from 2,048 to 8,192 tokens added up to 4.2 points",
+            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Raising cross-file context fourfold, from 2,048 to 8,192 tokens, added up to 4.2 points",
             "role": "key",
             "sources": [
                 {
@@ -9942,7 +9942,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-71",
             "claim": "With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent",
             "grade": "moderate",
-            "boundary": "One 2025 study of ten LLMs including GPT-4o, Gemini, Llama 3 and Claude, 14 scenarios and 3,234 responses. A narrow task with a curated source, as in `-05`",
+            "boundary": "One 2025 study of ten LLMs including GPT-4o, Gemini, Llama 3 and Claude, 14 scenarios and 3,234 responses. The 96.4 percent is GPT-4 with retrieval over international guidelines, not GPT-4o. A narrow task with a curated source, as in `-05`",
             "role": "key",
             "sources": [
                 {
@@ -16857,7 +16857,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-02",
             "claim": "With retrieval, a smaller model can match a much larger one: a retrieval-augmented model beat a 540B model by 3 points with 50 times fewer parameters, and medical retrieval lifted GPT-3.5 and Mixtral to GPT-4 level",
             "grade": "moderate",
-            "boundary": "2022 and 2024 models on question answering. A third benchmark finds that smaller models gain more from retrieval than larger ones",
+            "boundary": "The 540B model is PaLM: in 2022, the 11B Atlas beat it on Natural Questions with 64 examples [5]. The medical result is from 2024 [4]. A third benchmark finds that smaller models gain more from retrieval than larger ones",
             "role": "key",
             "sources": [
                 {
@@ -53543,7 +53543,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-02",
             "claim": "With retrieval, a smaller model can match a much larger one: a retrieval-augmented model beat a 540B model by 3 points with 50 times fewer parameters, and medical retrieval lifted GPT-3.5 and Mixtral to GPT-4 level",
             "grade": "moderate",
-            "boundary": "2022 and 2024 models on question answering. A third benchmark finds that smaller models gain more from retrieval than larger ones",
+            "boundary": "The 540B model is PaLM: in 2022, the 11B Atlas beat it on Natural Questions with 64 examples [5]. The medical result is from 2024 [4]. A third benchmark finds that smaller models gain more from retrieval than larger ones",
             "role": "key",
             "sources": [
                 {
@@ -67082,7 +67082,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-05",
             "claim": "Retrieving from a curated source produced fewer hallucinations than retrieving from general web search, and the curated system declined to answer when its source was silent",
             "grade": "moderate",
-            "boundary": "One study on GPT-4 and GPT-3.5 with 62 cancer questions and two clinician reviewers. GPT-4 hallucinated on 0 percent with the curated source, 6 percent with web search, and about 40 percent with no retrieval",
+            "boundary": "One 2025 study on GPT-4 and GPT-3.5 with 62 cancer questions and two clinician reviewers. On the questions that the curated source covers, GPT-4 hallucinated on 0 percent with it and 6 percent with web search, and the chatbots with no retrieval on about 40 percent",
             "role": "key",
             "sources": [
                 {
@@ -67090,7 +67090,7 @@ exports.citationsByStem = {
                     "title": "Reducing Hallucinations and Trade-Offs in Responses in Generative AI Chatbots for Cancer Information: Development and Evaluation Study",
                     "url": "https://consensus.app/papers/details/c7cf3ca43b455efa9afea9d1a232ef04/?utm_source=claude_desktop",
                     "authors": "Sota Nishisako et al.",
-                    "year": 2024
+                    "year": 2025
                 }
             ]
         }
@@ -73504,7 +73504,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-05",
             "claim": "Retrieving from a curated source produced fewer hallucinations than retrieving from general web search, and the curated system declined to answer when its source was silent",
             "grade": "moderate",
-            "boundary": "One study on GPT-4 and GPT-3.5 with 62 cancer questions and two clinician reviewers. GPT-4 hallucinated on 0 percent with the curated source, 6 percent with web search, and about 40 percent with no retrieval",
+            "boundary": "One 2025 study on GPT-4 and GPT-3.5 with 62 cancer questions and two clinician reviewers. On the questions that the curated source covers, GPT-4 hallucinated on 0 percent with it and 6 percent with web search, and the chatbots with no retrieval on about 40 percent",
             "role": "key",
             "sources": [
                 {
@@ -73512,7 +73512,7 @@ exports.citationsByStem = {
                     "title": "Reducing Hallucinations and Trade-Offs in Responses in Generative AI Chatbots for Cancer Information: Development and Evaluation Study",
                     "url": "https://consensus.app/papers/details/c7cf3ca43b455efa9afea9d1a232ef04/?utm_source=claude_desktop",
                     "authors": "Sota Nishisako et al.",
-                    "year": 2024
+                    "year": 2025
                 }
             ]
         }
@@ -78184,7 +78184,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-02",
             "claim": "With retrieval, a smaller model can match a much larger one: a retrieval-augmented model beat a 540B model by 3 points with 50 times fewer parameters, and medical retrieval lifted GPT-3.5 and Mixtral to GPT-4 level",
             "grade": "moderate",
-            "boundary": "2022 and 2024 models on question answering. A third benchmark finds that smaller models gain more from retrieval than larger ones",
+            "boundary": "The 540B model is PaLM: in 2022, the 11B Atlas beat it on Natural Questions with 64 examples [5]. The medical result is from 2024 [4]. A third benchmark finds that smaller models gain more from retrieval than larger ones",
             "role": "key",
             "sources": [
                 {
@@ -141444,7 +141444,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-71",
             "claim": "With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent",
             "grade": "moderate",
-            "boundary": "One 2025 study of ten LLMs including GPT-4o, Gemini, Llama 3 and Claude, 14 scenarios and 3,234 responses. A narrow task with a curated source, as in `-05`",
+            "boundary": "One 2025 study of ten LLMs including GPT-4o, Gemini, Llama 3 and Claude, 14 scenarios and 3,234 responses. The 96.4 percent is GPT-4 with retrieval over international guidelines, not GPT-4o. A narrow task with a curated source, as in `-05`",
             "role": "key",
             "sources": [
                 {
@@ -187926,7 +187926,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-37",
             "claim": "For retrieval-augmented code completion, splitting code by function underperforms other chunking by 3.57 to 5.64 points, and the amount of cross-file context matters more than chunk size",
             "grade": "moderate",
-            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Doubling cross-file context from 2,048 to 8,192 tokens added up to 4.2 points",
+            "boundary": "One controlled 2026 study, 864 settings over four retrievers and five generators. Raising cross-file context fourfold, from 2,048 to 8,192 tokens, added up to 4.2 points",
             "role": "key",
             "sources": [
                 {
@@ -191973,7 +191973,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-05",
             "claim": "Retrieving from a curated source produced fewer hallucinations than retrieving from general web search, and the curated system declined to answer when its source was silent",
             "grade": "moderate",
-            "boundary": "One study on GPT-4 and GPT-3.5 with 62 cancer questions and two clinician reviewers. GPT-4 hallucinated on 0 percent with the curated source, 6 percent with web search, and about 40 percent with no retrieval",
+            "boundary": "One 2025 study on GPT-4 and GPT-3.5 with 62 cancer questions and two clinician reviewers. On the questions that the curated source covers, GPT-4 hallucinated on 0 percent with it and 6 percent with web search, and the chatbots with no retrieval on about 40 percent",
             "role": "key",
             "sources": [
                 {
@@ -191981,7 +191981,7 @@ exports.citationsByStem = {
                     "title": "Reducing Hallucinations and Trade-Offs in Responses in Generative AI Chatbots for Cancer Information: Development and Evaluation Study",
                     "url": "https://consensus.app/papers/details/c7cf3ca43b455efa9afea9d1a232ef04/?utm_source=claude_desktop",
                     "authors": "Sota Nishisako et al.",
-                    "year": 2024
+                    "year": 2025
                 }
             ]
         }
@@ -196808,7 +196808,7 @@ exports.citationsByStem = {
             "claimId": "context_retrieval-71",
             "claim": "With a curated guideline corpus, GPT-4 with retrieval answered pre-operative assessment questions more accurately than human clinicians, 96.4 against 86.6 percent",
             "grade": "moderate",
-            "boundary": "One 2025 study of ten LLMs including GPT-4o, Gemini, Llama 3 and Claude, 14 scenarios and 3,234 responses. A narrow task with a curated source, as in `-05`",
+            "boundary": "One 2025 study of ten LLMs including GPT-4o, Gemini, Llama 3 and Claude, 14 scenarios and 3,234 responses. The 96.4 percent is GPT-4 with retrieval over international guidelines, not GPT-4o. A narrow task with a curated source, as in `-05`",
             "role": "key",
             "sources": [
                 {

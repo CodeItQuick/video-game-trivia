@@ -2,7 +2,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.lessonGroups = void 0;
 const agentic_coding_categories_js_1 = require("../agentic_coding_questions/agentic-coding-categories.js");
+const context_retrieval_categories_js_1 = require("../context_retrieval_questions/context-retrieval-categories.js");
 const llm_evaluation_categories_js_1 = require("../llm_evaluation_questions/llm-evaluation-categories.js");
+const llm_fundamentals_categories_js_1 = require("../llm_fundamentals_questions/llm-fundamentals-categories.js");
 const prompting_categories_js_1 = require("../prompting_questions/prompting-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
@@ -10,6 +12,10 @@ const evaluationGroup = (title, lessonIds) => ({ title, lessonIds });
 const [loopsTools, verificationBenchmarks, guardrailsPermissions, contextMemory, delegationOversight, multiAgent] = agentic_coding_categories_js_1.AGENTIC_CODING_CATEGORIES;
 const [chainOfThought, formatWording, instructionsExamples, personasTone, multiTurn, techniqueChoice] = prompting_categories_js_1.PROMPTING_CATEGORIES;
 const [judgeBias, judgeValidation, repeatability, contamination, benchmarkValidity, buildingEvalSets] = llm_evaluation_categories_js_1.LLM_EVALUATION_CATEGORIES;
+const fundamentalsGroup = (title, lessonIds) => ({ title, lessonIds });
+const [samplingReproducibility, tokensTraining, hallucinationFabrication, confidenceCalibration, selfCorrectionSycophancy, modelVersionsScale] = llm_fundamentals_categories_js_1.LLM_FUNDAMENTALS_CATEGORIES;
+const retrievalGroup = (title, lessonIds) => ({ title, lessonIds });
+const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = context_retrieval_categories_js_1.CONTEXT_RETRIEVAL_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -100,6 +106,119 @@ exports.lessonGroups = {
             'criteria-and-reference-labels',
             'where-the-items-come-from',
             'how-many-items-and-how-sure',
+        ]),
+    ],
+    llm_fundamentals: [
+        fundamentalsGroup(samplingReproducibility, [
+            'what-temperature-changes',
+            'temperature-zero-still-varies',
+            'one-run-is-one-draw',
+            'many-attempts-and-a-way-to-pick',
+            'choosing-each-token',
+        ]),
+        fundamentalsGroup(tokensTraining, [
+            'how-text-becomes-tokens',
+            'likely-text-over-right-text',
+            'how-often-a-fact-was-seen',
+            'a-is-b-but-not-b-is-a',
+            'memorized-or-generalized',
+        ]),
+        fundamentalsGroup(hallucinationFabrication, [
+            'packages-that-do-not-exist',
+            'code-for-an-old-api',
+            'apis-your-project-does-not-have',
+            'saying-i-do-not-know',
+            'references-that-do-not-exist',
+            'what-the-reader-believes',
+        ]),
+        fundamentalsGroup(confidenceCalibration, [
+            'how-sure-a-model-says-it-is',
+            'probabilities-or-words',
+            'better-signals-of-confidence',
+        ]),
+        fundamentalsGroup(selfCorrectionSycophancy, [
+            'checking-its-own-work',
+            'where-agreement-comes-from',
+            'pushback-across-turns',
+            'what-makes-a-model-give-way',
+            'debating-models',
+        ]),
+        fundamentalsGroup(modelVersionsScale, [
+            'the-same-name-a-different-model',
+            'abilities-that-seem-to-jump',
+            'bigger-is-not-better-at-everything',
+            'how-long-to-let-it-think',
+            'where-reasoning-models-break',
+        ]),
+    ],
+    context_retrieval: [
+        // E54: each batch adds its lesson ids under its own ticket line, so parallel batches merge apart.
+        retrievalGroup(groundingSources, [
+            // QUIZ-766
+            'what-retrieval-buys',
+            'fewer-made-up-answers-not-none',
+            'when-retrieval-makes-it-worse',
+            // QUIZ-767
+            'when-the-sources-cannot-answer',
+            'citations-that-do-not-back-the-answer',
+            'checking-the-citations',
+            // QUIZ-768
+            'how-to-judge-a-retrieval-system',
+        ]),
+        retrievalGroup(searchRanking, [
+            // QUIZ-768
+            'keyword-search-as-the-baseline',
+            'keyword-and-dense-together',
+            // QUIZ-769
+            'where-retrieval-effort-pays',
+            'what-an-embedding-misses',
+            'the-limit-of-one-vector',
+            // QUIZ-770
+            'the-index-sets-speed-not-quality',
+            'reading-a-vector-search-benchmark',
+        ]),
+        retrievalGroup(chunkingPreparation, [
+            // QUIZ-770
+            'preparation-before-the-chunker',
+            // QUIZ-771
+            'no-best-chunk-size',
+            'chunking-moves-the-score',
+            'splits-that-follow-structure',
+            // QUIZ-772
+            'is-semantic-chunking-worth-it',
+            'what-each-chunk-carries',
+        ]),
+        retrievalGroup(contextSelection, [
+            // QUIZ-772
+            'more-passages-then-worse-answers',
+            // QUIZ-773
+            'near-misses-hurt-most',
+            'fewer-tokens-better-answers',
+            'compressing-what-you-retrieved',
+            // QUIZ-774
+            'duplicates-and-diversity',
+            'retrieve-less-attach-less',
+        ]),
+        retrievalGroup(longContextPlacement, [
+            // QUIZ-774
+            'lost-in-the-middle',
+            // QUIZ-775
+            'the-advertised-window-and-the-real-one',
+            'placement-in-a-real-pipeline',
+            'what-a-needle-test-misses',
+            // QUIZ-776
+            'long-context-or-retrieval',
+            'what-long-context-costs',
+        ]),
+        retrievalGroup(codeRepositoryContext, [
+            // QUIZ-776
+            'context-from-the-rest-of-the-repository',
+            // QUIZ-777
+            'the-whole-repository-is-too-much',
+            'structure-over-similar-code',
+            // QUIZ-778
+            'cutting-and-ordering-code-context',
+            'documentation-for-an-unfamiliar-library',
         ]),
     ],
 };

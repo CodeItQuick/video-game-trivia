@@ -1,0 +1,33 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": ["FR1.1","FR1.2","FR1.3","FR1.4","FR1.5","FR1.6","FR2.1","FR2.2","FR2.3","FR2.4","FR3.1","FR3.2","FR3.3","FR3.4","FR3.5","FR4.1","FR4.2","FR4.3","FR4.4","FR4.5","FR4.6","FR5.1","FR5.2","NFR1","NFR2","NFR3","NFR4"],
+  "coverage": [
+    { "id": "FR1.1", "status": "OK", "target": "docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md" },
+    { "id": "FR1.2", "status": "OK", "target": "docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md" },
+    { "id": "FR1.3", "status": "OK", "target": "domain/tests/lessons.test.ts" },
+    { "id": "FR1.4", "status": "OK", "target": "docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md" },
+    { "id": "FR1.5", "status": "OK", "target": "docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md" },
+    { "id": "FR1.6", "status": "OK", "target": "docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md" },
+    { "id": "FR2.1", "status": "OK", "target": "jira.md" },
+    { "id": "FR2.2", "status": "OK", "target": "jira.md" },
+    { "id": "FR2.3", "status": "OK", "target": ".claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs" },
+    { "id": "FR2.4", "status": "OK", "target": "jira.md" },
+    { "id": "FR3.1", "status": "OK", "target": "domain/src/lessons/llm_fundamentals.ts" },
+    { "id": "FR3.2", "status": "OK", "target": "domain/src/lessons/groups.ts" },
+    { "id": "FR3.3", "status": "OK", "target": "domain/src/lessons/boss-fight.ts" },
+    { "id": "FR3.4", "status": "OK", "target": "server/tests/role-track.test.js" },
+    { "id": "FR3.5", "status": "OK", "target": "domain/tests/lessons.test.ts" },
+    { "id": "FR4.1", "status": "OK", "target": "domain/src/lessons/llm_fundamentals.ts" },
+    { "id": "FR4.2", "status": "OK", "target": "domain/src/lessons/llm_fundamentals.ts" },
+    { "id": "FR4.3", "status": "OK", "target": "domain/src/lessons/llm_fundamentals.ts" },
+    { "id": "FR4.4", "status": "OK", "target": "docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md" },
+    { "id": "FR4.5", "status": "OK", "target": "domain/tests/lessons.test.ts" },
+    { "id": "FR4.6", "status": "OK", "target": ".claude/skills/writing-a-lesson/SKILL.md" },
+    { "id": "FR5.1", "status": "Deferred", "target": "The user reads the batch before QUIZ-753 is marked done" },
+    { "id": "FR5.2", "status": "Deferred", "target": "NOW.md names E53; the Shipped line waits for the user read" },
+    { "id": "NFR1", "status": "OK", "target": "domain/package.json" },
+    { "id": "NFR2", "status": "OK", "target": "e2e/motion.spec.ts" },
+    { "id": "NFR3", "status": "OK", "target": "frontend/test/features/lessons/__snapshots__/lesson-steps.test.ts.snap" },
+    { "id": "NFR4", "status": "OK", "target": "domain/src/lessons/llm_fundamentals.ts" }
+  ]
+}
