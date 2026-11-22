@@ -18,7 +18,7 @@ const [samplingReproducibility, tokensTraining, hallucinationFabrication, confid
 const retrievalGroup = (title, lessonIds) => ({ title, lessonIds });
 const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = context_retrieval_categories_js_1.CONTEXT_RETRIEVAL_CATEGORIES;
 const vibeGroup = (title, lessonIds) => ({ title, lessonIds });
-const [buildersSkills] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
+const [buildersSkills, , , , prototypeProduction] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -229,6 +229,11 @@ exports.lessonGroups = {
             'who-vibe-codes',
             'programming-knowledge-still-counts',
             'saying-what-you-want',
+        ]),
+        // QUIZ-791
+        vibeGroup(prototypeProduction, [
+            'what-fails-on-the-way-live',
+            'accessibility-of-generated-apps',
         ]),
     ],
 };

@@ -292,3 +292,25 @@ The batches log each decision here, with the ticket id first.
   link (QUIZ-753-3).
 - QUIZ-783-9. No claim moved between lessons. Each lesson keeps the claims,
   the myth and the games of the plan table.
+- QUIZ-791-1. Lesson 25 takes two gap guesser rounds on `-80`, as ranges:
+  20.8 to 30.2 percent and 52.9 to 75 percent. Both ranges are in the claim
+  text, and the row names no model, so the rounds name only the counts.
+- QUIZ-791-2. Lesson 25 orders `-80` before `-79`. The deployment files are
+  the first step of going live, and sustained load comes after the service is
+  up. The `-79` finding keeps the boundary limit that human-written code aged
+  the same way, so it states that functional tests miss it.
+- QUIZ-791-3. Lesson 26 orders its findings `-77`, `-102`, `-78`, `-103`. The
+  `-102` boundary calls it a cause for `-77`, so it follows `-77`. The prompt
+  fix of `-78` comes next, and the Android screens of `-103` close.
+- QUIZ-791-4. Lesson 26 leaves out the `-103` boundary finding that explicit
+  requests often added problems. The `-78` finding already rules out the
+  prompt fix, and a second figure on it adds no new choice to the ship-it.
+- QUIZ-791-5. Lesson 26 is the last lesson of the area, and the plan names no
+  Overlap lesson for it. No lesson of another area covers accessibility or
+  deployment, so it has no `seeLessonId`. Its `notCovered` names the
+  vulnerability rate, which the ledger header gives to `security`.
+- QUIZ-791-6. The batch opens the Prototype to Production group in its
+  worktree, with the two lessons only. Lessons 22 to 24 of QUIZ-790 go before
+  them, and the conductor merges the group and the test literals.
+- QUIZ-791-7. No claim moved between lessons. Neither lesson has a myth, as
+  the plan table says.
