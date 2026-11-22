@@ -52,7 +52,7 @@ const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCr
 
 const apisGroup = (title: LLMApisCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
-const [toolCallingSelection, structuredOutputSchemas, cachingReuse] = LLM_APIS_CATEGORIES;
+const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection] = LLM_APIS_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -373,6 +373,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'when-a-semantic-cache-is-wrong',
             'choosing-the-similarity-model',
             'caches-that-match-more',
+        ]),
+        apisGroup(costModelSelection, [
+            'routing-between-cheap-and-expensive-models',
+            'what-a-router-decides-on',
+            'routers-that-fall-short',
         ]),
     ],
 };
