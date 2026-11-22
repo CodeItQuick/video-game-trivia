@@ -308,13 +308,13 @@ export const gettingTheArgumentsRight: Lesson = {
     idea: 'Suppose that your assistant books meetings through a calendar tool. A user types "book a call with Priya" and gives no date, and the tool needs one. The parameter description says to write the date in ISO format, and many of your users write in Hindi. Surely a model that picks the right tool also fills in the right arguments. This lesson looks at the arguments of a tool call, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'When an instruction omitted a required argument, models tended to invent a value and call the tool rather than ask the user, on a 2024 benchmark with models that the row does not name. Explicit actions to defer a call or ask for clarification reduced tool hallucinations and raised task reliability, in one 2024 study on open models that the row does not name. Frontier models frequently broke format rules written into a tool parameter description, in one 2025 benchmark of 750 cases on models including GPT-5 and Claude 4.1 Opus. In non-English conversations, tool calls failed even after the right tool was chosen, mostly because the model wrote parameter values in the user\'s language, in one 2026 benchmark with models that the row does not name.',
+        alt: 'When an instruction omitted a required argument, models tended to invent a value and call the tool rather than ask the user, on a benchmark with 2024 models that the row does not name. Explicit actions to defer a call or ask for clarification reduced tool hallucinations and raised task reliability, in one 2024 study on open models that the row does not name. Frontier models frequently broke format rules written into a tool parameter description, in one 2025 benchmark of 750 cases on models including GPT-5 and Claude 4.1 Opus. In non-English conversations, tool calls failed even after the right tool was chosen, mostly because the model wrote parameter values in the user\'s language, in one 2026 benchmark with models that the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-812. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['An instruction with a missing argument: invent a value or ask', 'Models tended to invent a value and call the tool; prompting them to ask improved the result', '2024 benchmark, models not named'],
+                ['An instruction with a missing argument: invent a value or ask', 'Models tended to invent a value and call the tool; prompting them to ask improved the result', '2024 models, not named'],
                 ['Explicit actions to defer or ask, against none', 'Fewer tool hallucinations and higher task reliability', 'One study, 2024, open models not named'],
                 ['A format rule in a parameter description, against an otherwise right argument', 'Frontier models frequently broke the rule, such as an ISO date format', 'One 2025 benchmark, GPT-5, Claude 4.1 Opus'],
                 ['Non-English conversations, with the right tool chosen', 'Calls still failed, mostly from parameter values in the user\'s language', 'One 2026 benchmark, models not named'],
@@ -326,10 +326,10 @@ export const gettingTheArgumentsRight: Lesson = {
     findings: [
         {
             heading: 'An instruction with a missing argument: invent a value or ask',
-            text: 'What does the model do when the user leaves out a required argument? When an instruction omits a required argument, models tend to invent a value and call the tool rather than ask the user. A 2024 benchmark built from real user instructions found this, and the row does not name the models. Prompting the model to ask when needed improved the result.',
+            text: 'What does the model do when the user leaves out a required argument? When an instruction omits a required argument, models tend to invent a value and call the tool rather than ask the user. Models from 2024, on a benchmark built from real user instructions, showed this. The row does not name the models. Prompting the model to ask when needed improved the result.',
             claimId: 'llm_apis-06',
-            check: { statement: 'On a 2024 benchmark, models not named, models tended to ask the user for a missing argument.', verdict: 'False' },
-            badge: '2024 benchmark, models not named',
+            check: { statement: 'On a benchmark with 2024 models, models tended to ask the user for a missing argument.', verdict: 'False' },
+            badge: '2024 models, not named',
         },
         {
             heading: 'Explicit actions to defer or ask, against none',
