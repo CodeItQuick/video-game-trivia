@@ -341,7 +341,7 @@ export const whatBreaksAPrefixCacheHit: Lesson = {
             heading: 'Exact-prefix caching against segment reuse',
             text: 'What about text that repeats after a different prefix? Exact-prefix caching misses it: on a retrieval-style workload it reached a 3.3 percent token hit rate, where segment reuse reached 63.9 percent. Reusing such chunks with selective recomputation cut time to first token by 2.2 to 3.3 times. A 2026 vLLM testbed and a 2024 study on six open models found this, and the row does not name the models. Cross-document reasoning suffered under naive segment reuse.',
             claimId: 'llm_apis-119',
-            check: { statement: 'On a 2026 retrieval-style workload, exact-prefix caching reached a higher token hit rate than segment reuse.', verdict: 'False' },
+            check: { statement: 'On a retrieval-style workload, exact-prefix caching reached a higher token hit rate than segment reuse.', verdict: 'False' },
             badge: '2026 vLLM testbed, 2024 study, models not named',
         },
     ],
@@ -414,7 +414,7 @@ export const cacheMemoryAndEviction: Lesson = {
             // QUIZ-816. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Cache memory pressure against concurrency and output length', 'Savings lost under memory pressure, and barely changed with concurrency or output length', 'One benchmark, H100, 2026, models not named'],
-                ['Least-recently-used against workflow-aware eviction', 'Least-recently-used often discarded a prompt shortly before reuse, and workflow-aware gave up to 2.19 times speedup', 'One study, SGLang, 2025, models not named'],
+                ['What least-recently-used eviction discards, and workflow-aware eviction', 'Least-recently-used often discarded a prompt shortly before reuse, and workflow-aware gave up to 2.19 times speedup', 'One study, SGLang, 2025, models not named'],
             ],
             claimIds: ['llm_apis-118', 'llm_apis-120'],
         },
@@ -429,7 +429,7 @@ export const cacheMemoryAndEviction: Lesson = {
             badge: 'One benchmark, H100, 2026, models not named',
         },
         {
-            heading: 'Least-recently-used eviction against workflow-aware eviction',
+            heading: 'What least-recently-used eviction discards, and workflow-aware eviction',
             text: 'And when the cache is full, what does it throw away? Least-recently-used eviction often discards an agent\'s cached prompt shortly before that agent runs again. Workflow-aware eviction gave up to 2.19 times speedup. One 2025 study of multi-agent workflows on SGLang found this, and the row does not name the models.',
             claimId: 'llm_apis-120',
             check: { statement: 'In one 2025 study on SGLang, workflow-aware eviction gave up to 2.19 times speedup.', verdict: 'True' },
@@ -440,7 +440,7 @@ export const cacheMemoryAndEviction: Lesson = {
         heading: 'Gap guesser',
         rounds: [
             {
-                question: 'Eviction that knows the multi-agent workflow, in place of least-recently-used: by up to how many times did it speed things up?',
+                question: 'By up to how many times did workflow-aware eviction speed up the multi-agent workflow?',
                 min: 1, max: 5, low: 2.19, high: 2.19, unit: ' times', claimId: 'llm_apis-120',
                 reveal: 'Up to 2.19 times, in one 2025 study of multi-agent workflows on SGLang.',
             },
@@ -448,18 +448,18 @@ export const cacheMemoryAndEviction: Lesson = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your multi-agent workflow runs on a serving engine with the default least-recently-used eviction. A benchmark at low load showed a large first-token saving from prefix reuse. Now the team packs more work onto the GPU, and the cache memory fills up. A colleague wants to cut concurrency and cap output length to protect the saving. What do you do?',
+        scenario: 'Your multi-agent workflow runs on a serving engine with the default least-recently-used eviction. A benchmark with free cache memory showed a large first-token saving from prefix reuse. Now the team packs more work onto the GPU, and the cache memory fills up. A colleague wants to cut concurrency and cap output length to protect the saving. What do you do?',
         hook: true,
         options: [
             {
-                text: 'Count on the low-load saving, and cut concurrency and cap output length to protect it.',
+                text: 'Count on the saving from that benchmark, and cut concurrency and cap output length to protect it.',
                 claimId: 'llm_apis-118',
                 feedback: 'The finding "Cache memory pressure against concurrency and output length" rules this out.',
             },
             {
                 text: 'Keep least-recently-used eviction, because it keeps the prompts that the agents need next.',
                 claimId: 'llm_apis-120',
-                feedback: 'The finding "Least-recently-used eviction against workflow-aware eviction" rules this out.',
+                feedback: 'The finding "What least-recently-used eviction discards, and workflow-aware eviction" rules this out.',
             },
             {
                 text: 'Measure the first-token saving under the cache memory pressure that production sees, and test an eviction policy that knows which agent runs next.',
@@ -497,7 +497,7 @@ export const howMuchTrafficRepeats: Lesson = {
                 ['Queries that repeat against new ones', 'About 31 percent repeated an earlier query', 'One study, 2024, ChatGPT-era services'],
                 ['Code against volatile query categories', 'Hit rates of 40 to 60 percent against 5 to 15 percent', 'One analysis, 2025, models not named'],
                 ['A semantic cache against calling the model each time', 'API calls cut by up to 68.8 percent, with more than 97 percent of hits correct', '2023 and 2024 deployments, GPT models'],
-                ['A cache hit against a call to the model', '4 to 12 times faster, and 45.1 percent of GPT-4 grading requests served from the cache', '2025 EdTech deployment and multi-turn cache, GPT-4'],
+                ['A cache hit against a call to the model', '4 to 12 times faster, and 45.1 percent of GPT-4 grading requests served from the cache', '2025 EdTech deployment (GPT-4) and multi-turn cache'],
             ],
             claimIds: ['llm_apis-86', 'llm_apis-83', 'llm_apis-39', 'llm_apis-85'],
         },
@@ -530,7 +530,7 @@ export const howMuchTrafficRepeats: Lesson = {
             text: 'And how much time does a hit save? A semantic cache hit returned 4 to 12 times faster than calling the model. In one grading workload, 45.1 percent of GPT-4 requests could be served from the cache. A 2025 EdTech deployment of 94,913 student answers graded by GPT-4 and a 2025 multi-turn cache found this, and the row names no model for the speed figure.',
             claimId: 'llm_apis-85',
             check: { statement: 'In 2025 sources, a semantic cache hit returned no faster than calling the model.', verdict: 'False' },
-            badge: '2025 EdTech deployment and multi-turn cache, GPT-4',
+            badge: '2025 EdTech deployment (GPT-4) and multi-turn cache',
         },
     ],
     gapGuesser: {
