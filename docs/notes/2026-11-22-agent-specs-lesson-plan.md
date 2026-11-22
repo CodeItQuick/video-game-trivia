@@ -370,3 +370,50 @@ The batches log each decision here, with the ticket id first.
   "predict agent success", the words of `-05`. The lesson 2 idea and ship-it
   scenario say "a model or agent", and the scenario is now an issue, the
   sample of `-07` and `-09`. The lesson 3 takeaway says "the model or agent".
+- QUIZ-803-1. The worktree started at `d59f4fc8` on `main`, not at `0349e4a2`.
+  The tree was clean, so the batch branch was moved to `0349e4a2` before any
+  edit.
+- QUIZ-803-2. The worktree has no Acceptance Criteria & Tests group, because
+  QUIZ-802 opens it in parallel. This batch adds the group in `groups.ts` with
+  its own three lessons, and grows the group-title literal in
+  `domain/tests/lessons.test.ts`. The merge with QUIZ-802 must join the two
+  group entries, with lesson 18 first.
+- QUIZ-803-3. The lesson 19 myth `-41` goes on the `-40` finding. The myth is
+  the direct negation of `-40`, and the two rows share source [40].
+- QUIZ-803-4. Lesson 19 orders its findings `-40`, `-114`, `-121`. The one
+  line in the prompt is the case of the reader. The enforced test-first loop
+  comes next, and the limit of tests generated once comes last.
+- QUIZ-803-5. The lesson 19 detective case is illustrative. Two invented
+  clues rule out the model and the test count, and the `-40` and `-114` clues
+  name the culprit. `-121` stays out of the case, because the case needs no
+  clue on regenerated tests.
+- QUIZ-803-6. The lesson 20 myth `-123` goes on the `-122` finding. The two
+  rows share source [158], and the myth boundary states the 6.08 and 1.82
+  percent of `-122`.
+- QUIZ-803-7. The `-122` row does not map the two figures to the two Qwen
+  models. The finding names both models and does not say which model gave
+  which figure. The `-123` row gives the 6.08 percent as the result with no
+  intervention, so the finding heading names that baseline.
+- QUIZ-803-8. Lesson 20 takes one gap guesser round, on the 70 percent of
+  `-122`. A second round on the 32 percent adds no new mechanism.
+- QUIZ-803-9. Lesson 21 takes one gap guesser round, on the 12 to 26 points
+  of `-112`, with `low` 12 and `high` 26.
+- QUIZ-803-10. Lesson 21 has no `seeLessonId`. The next lesson of the group,
+  `formal-contracts-in-the-spec`, comes in QUIZ-804, and the build fails a
+  link to a lesson that does not exist (QUIZ-753-3). QUIZ-804 or the merge
+  adds the link.
+- QUIZ-803-11. The sentence read changed two strings. The `-114` check said
+  "one study", and its boundary does not. The `-122` heading said "no test
+  context", which is the `-123` wording for TDD instructions, not the baseline
+  of `-122`.
+- QUIZ-803-12. Gap: the batch did not look at each page at 1280 px and
+  375 px. The lessons use only the `table` graphic and a detective case, which
+  other areas draw. Plan Step 9 looks at every lesson of the area at both
+  widths.
+- QUIZ-803-13. Gap: the server suite failed one to four tests in each full
+  run, a different set each time, with times of 5 to 11 seconds. Each failed
+  file passed alone. The cause is load from parallel batches on the machine,
+  not the lesson data. The batch did not change a server test for it. After
+  the last rebuild, `lesson-check.test.ts` in `domain/` also timed out at
+  5000 ms. With `--testTimeout=60000` on the command line, all 827 domain
+  tests passed.

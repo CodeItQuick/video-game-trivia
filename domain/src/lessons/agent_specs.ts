@@ -322,3 +322,319 @@ export const theRightDetailNotMoreDetail: Lesson = {
 };
 
 export const quiz797Lessons: readonly Lesson[] = [whatAnIssueNeedsForAnAgent, theShapeOfASpec, theRightDetailNotMoreDetail];
+
+// ---- QUIZ-803: lessons 19 to 21, Acceptance Criteria & Tests. ----
+
+export const tellingTheAgentToWriteTests: Lesson = {
+    id: 'telling-the-agent-to-write-tests',
+    area: 'agent_specs',
+    title: 'Telling the agent to write tests',
+    claimIds: ['agent_specs-40', 'agent_specs-114', 'agent_specs-121', 'agent_specs-41'],
+    headings: {
+        idea: 'Does "Write Tests" Make a Better Agent?',
+        show: 'What Each Kind of Test Instruction Did',
+        apply: 'Asking for Tests',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your coding agent keeps handing back changes that break, and somebody adds one line to the prompt: write tests. It is the request that every good senior engineer makes, so it must help. Surely an agent that writes tests checks its own work. This lesson looks at which kinds of test instruction change the result, in studies from 2026.',
+    show: {
+        illustrative: false,
+        alt: 'An instruction to write more or fewer of its own tests did not change how many issues an agent resolved, and resolved and unresolved tasks showed similar test-writing rates, in a 2026 study of six strong LLMs including GPT-5.2. Making the model write executable tests before the implementation, then refine code and tests together on execution feedback, beat reasoning-only prompting and retrieval and agent baselines, in a 2026 study of TDD-Agent that names no model. Regenerating tests against each committed candidate from a human-written behavioral contract ended with lower failure rates than tests generated once, in one 2026 experiment with a model that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-803. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['An instruction to write more or fewer tests against no instruction', 'No change in issues resolved, and similar test-writing rates in resolved and unresolved tasks', 'Six LLMs including GPT-5.2, 2026'],
+                ['Tests written first and refined with the code against reasoning-only prompting', 'The test-first loop won, and the abstract gives no size', 'TDD-Agent, 2026, model not named'],
+                ['Tests regenerated from a behavioral contract against tests generated once', 'Lower failure rates, and a fixed set let behavior go unimplemented', 'One experiment, 2026, model not named'],
+            ],
+            claimIds: ['agent_specs-40', 'agent_specs-114', 'agent_specs-121'],
+        },
+    },
+    // QUIZ-803. From the reader's own case (one line in the prompt), to a test-first structure, to the limit of tests generated once.
+    findings: [
+        {
+            heading: 'An instruction to write more or fewer tests against no instruction',
+            text: 'What happens if you just tell the agent to write more tests? Instructing an agent to write more or fewer of its own tests did not change how many issues it resolved, and resolved and unresolved tasks showed similar test-writing rates. A 2026 study found this with six strong LLMs on SWE-bench Verified, with a prompt intervention on four of them. The row names GPT-5.2 and does not name the other models.',
+            claimId: 'agent_specs-40',
+            check: { statement: 'In a 2026 study of six LLMs including GPT-5.2, an instruction to write more tests raised issues resolved.', verdict: 'False' },
+            badge: 'Six LLMs including GPT-5.2, 2026',
+            withMyth: true,
+            aside: {
+                heading: 'What the agent tests looked like',
+                text: 'In the same study, the tests that the agents wrote were mostly print statements, not assertions.',
+            },
+        },
+        {
+            heading: 'Tests written first and refined with the code against reasoning-only prompting',
+            text: 'So does a test-first structure do better than a line in the prompt? Making the model write executable tests before the implementation, then refine code and tests together on execution feedback, beat reasoning-only prompting on LiveCodeBench and retrieval and agent baselines on RepoEval. A 2026 study of TDD-Agent found this, and the row names no model. The abstract gives the direction of the result, not its size.',
+            claimId: 'agent_specs-114',
+            check: { statement: 'In a 2026 study, model not named, tests written first and refined with the code beat reasoning-only prompting.', verdict: 'True' },
+            badge: 'TDD-Agent, 2026, model not named',
+            aside: {
+                heading: 'Better tests as well',
+                text: 'In the same study, the refinement also raised the coverage and mutation scores of the tests.',
+            },
+        },
+        {
+            heading: 'Tests regenerated from a behavioral contract against tests generated once',
+            text: 'Is one good set of tests at the start enough, then? A fixed set of tests generated once lets the agent leave behavior unimplemented. Regenerating tests against each committed candidate from a human-written behavioral contract ended with lower failure rates than tests generated once by the same model. One paired 2026 experiment on a stateful key-value store found this, with a model that the row does not name, and the abstract does not give the size of the effect. Giving the tester the source of the candidate added no detectable benefit.',
+            claimId: 'agent_specs-121',
+            check: { statement: 'In one 2026 experiment, model not named, tests generated once ended with lower failure rates than regenerated tests.', verdict: 'False' },
+            badge: 'One experiment, 2026, model not named',
+        },
+    ],
+    myth: {
+        claimId: 'agent_specs-41',
+        heading: 'The myth of the agent that tests its way to success',
+        text: 'The belief goes like this: telling the agent to write its own tests makes it resolve more tasks. We searched the research for this belief and found it contradicted. In a 2026 prompt intervention, raising or cutting the test writing of the agent did not change final outcomes, and GPT-5.2 wrote almost no tests while it matched top agents. The belief fails against an instruction to write tests, not against an enforced test-first loop with refinement, which a 2026 study found does help.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'Two teams hand the same backlog to a coding agent for a month. Team A adds "write thorough tests" to every prompt. Team B makes the agent write executable tests before the code, then refine code and tests together on the run results. Team B ends the month with more work that passes review. Find what set the teams apart.',
+        illustrative: true,
+        clues: [
+            { label: 'The model', text: 'Both teams ran the same model at the same settings.' },
+            { label: 'The test counts', text: 'The agent of Team A wrote more tests than the agent of Team B.' },
+            {
+                label: 'The 2026 instruction study', claimId: 'agent_specs-40',
+                text: 'In a 2026 study of six LLMs including GPT-5.2, an instruction to write more or fewer tests did not change issues resolved.',
+            },
+            {
+                label: 'The 2026 test-first study', claimId: 'agent_specs-114',
+                text: 'In a 2026 study of TDD-Agent, tests written first and refined with the code on execution feedback beat reasoning-only prompting.',
+            },
+        ],
+        suspects: ['The model', 'The number of tests that the agent wrote', 'Tests written first, then refined with the code on the run results'],
+        culprit: 2,
+        solution: 'Tests written first, then refined with the code on the run results. Both teams ran the same model, which rules out the model. Team A wrote more tests and still did worse, and in a 2026 study an instruction to write more or fewer tests did not change issues resolved. In another 2026 study, tests written first and refined with the code on execution feedback beat reasoning-only prompting.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team wants its coding agent to hand back fewer broken changes. One colleague proposes one line in the prompt: write plenty of tests. Another proposes that the agent writes one test set at the start and keeps it fixed. A third says that careful reasoning about the code beats any test loop. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Add "write plenty of tests" to the prompt, because an agent that writes more tests resolves more issues.',
+                claimId: 'agent_specs-40',
+                feedback: 'The finding "An instruction to write more or fewer tests against no instruction" rules this out.',
+            },
+            {
+                text: 'Let the agent reason through the code with no test loop, because tests written first add nothing over careful reasoning.',
+                claimId: 'agent_specs-114',
+                feedback: 'The finding "Tests written first and refined with the code against reasoning-only prompting" rules this out.',
+            },
+            {
+                text: 'Generate the tests once at the start and keep them fixed, because one set covers every behavior.',
+                claimId: 'agent_specs-121',
+                feedback: 'The finding "Tests regenerated from a behavioral contract against tests generated once" rules this out.',
+            },
+            {
+                text: 'Make the agent write executable tests before the code and refine both on the run results, and regenerate the tests from a human-written behavioral contract against each committed version.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the existing regression suite as the check that a change is done.',
+        seeLessonId: 'the-regression-suite-as-done',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const theRegressionSuiteAsDone: Lesson = {
+    id: 'the-regression-suite-as-done',
+    area: 'agent_specs',
+    title: 'The regression suite as the definition of done',
+    claimIds: ['agent_specs-122', 'agent_specs-42', 'agent_specs-28', 'agent_specs-123'],
+    headings: {
+        idea: 'When Is the Change Done?',
+        show: 'What Each Check Caught',
+        apply: 'Defining Done',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your coding agent says that it is done, and the test suite is green. It is tempting to call that the definition of done and go to lunch. But which tests ran, and do they check what you care about? This lesson looks at the regression suite and the other tests that tell you a change is done, in studies from 2024 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Telling the agent which existing tests cover the code it changes cut regressions by 70 percent, from 6.08 to 1.82 percent, and raised issue resolution from 24 to 32 percent in a second setup, in one 2026 study with Qwen3-Coder 30B and Qwen3.5-35B-A3B. Generated reproduction tests used as a filter doubled the precision of the fixes of SWE-Agent, with GPT-4-era code agents in 2024. Fewer than half of resolved issues fully satisfied the design constraints of the project, and stating the constraints in the issue reduced violations without removing them, in a 2026 study with agents that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-803. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['The tests that cover the change, named to the agent, against no intervention', 'Regressions fell 70 percent, from 6.08 to 1.82 percent', 'One study, 2026, two open-weight Qwen models'],
+                ['Fixes filtered by a reproduction test against unfiltered fixes', 'The precision of the fixes doubled', 'GPT-4-era code agents, 2024'],
+                ['Passing tests against the design constraints of the project', 'Fewer than half of resolved issues fully met the constraints', '2026 agents, models not named'],
+            ],
+            claimIds: ['agent_specs-122', 'agent_specs-42', 'agent_specs-28'],
+        },
+    },
+    // QUIZ-803. From the reader's own case (the suite that exists), to the test of the reported issue, to what passing tests do not show.
+    findings: [
+        {
+            heading: 'The tests that cover the change, named to the agent, against no intervention',
+            text: 'What does the agent need to know about the tests that you already have? Telling the agent which existing tests cover the code it changes cut regressions by 70 percent, from 6.08 to 1.82 percent, and raised issue resolution from 24 to 32 percent in a second setup. One 2026 study found this with two open-weight models on consumer hardware, Qwen3-Coder 30B on 100 SWE-bench Verified instances and Qwen3.5-35B-A3B on 25.',
+            claimId: 'agent_specs-122',
+            check: { statement: 'In one 2026 Qwen study, telling the agent which tests cover its change cut regressions by 70 percent.', verdict: 'True' },
+            badge: 'One study, 2026, two open-weight Qwen models',
+            withMyth: true,
+        },
+        {
+            heading: 'Fixes filtered by a reproduction test against unfiltered fixes',
+            text: 'How does anyone know that the agent fixed the issue that was reported? A test that reproduces the reported issue is an effective acceptance check. Generated reproduction tests used as a filter doubled the precision of the fixes of SWE-Agent on real GitHub issues. A 2024 study found this with GPT-4-era code agents, and the row names no model version.',
+            claimId: 'agent_specs-42',
+            check: { statement: 'In a 2024 study of GPT-4-era agents, reproduction tests used as a filter halved the precision of fixes.', verdict: 'False' },
+            badge: 'GPT-4-era code agents, 2024',
+        },
+        {
+            heading: 'Passing tests against the design constraints of the project',
+            text: 'So once the tests pass, is the change done? Passing tests do not mean that a patch meets the design constraints of the project: fewer than half of resolved issues fully satisfied them. Stating the constraints in the issue reduced violations without removing them. A 2026 study found this on 495 issues and 1,787 validated constraints aligned with SWE-bench Verified and Pro, with agents that the row does not name, and an LLM-based verifier checked the compliance.',
+            claimId: 'agent_specs-28',
+            check: { statement: 'In a 2026 study, models not named, most resolved issues fully satisfied the design constraints.', verdict: 'False' },
+            badge: '2026 agents, models not named',
+        },
+    ],
+    myth: {
+        claimId: 'agent_specs-123',
+        heading: 'The myth of the test-driven instruction',
+        text: 'The belief goes like this: telling a coding agent to follow test-driven development makes it break less existing code. We searched the research for this belief and found it contradicted. In a 2026 study with Qwen3-Coder 30B on SWE-bench Verified, test-driven instructions without targeted test context raised regressions from 6.08 to 9.94 percent, worse than no intervention. A map from the tests to the code cut them to 1.82 percent.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'The agent told which existing tests cover the code it changes: by how much did regressions fall?',
+                min: 0, max: 100, low: 70, high: 70, unit: '%', claimId: 'agent_specs-122',
+                reveal: '70 percent, from 6.08 to 1.82 percent, in one 2026 study with open-weight Qwen models.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team lets a coding agent fix issues in a large codebase, and it keeps breaking old features. One colleague wants to add "follow test-driven development" to the prompt and let the agent find the relevant tests alone. Another accepts a fix when the agent says it works. A third merges each change as soon as the suite is green. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Add "follow test-driven development" to the prompt, and leave the agent to find the tests that cover its change alone.',
+                claimId: 'agent_specs-122',
+                feedback: 'The finding "The tests that cover the change, named to the agent, against no intervention" rules this out.',
+            },
+            {
+                text: 'Accept a fix without a test that reproduces the reported issue, because such a test adds little as a check.',
+                claimId: 'agent_specs-42',
+                feedback: 'The finding "Fixes filtered by a reproduction test against unfiltered fixes" rules this out.',
+            },
+            {
+                text: 'Merge each change as soon as its tests pass, because a green suite means that the change meets the design.',
+                claimId: 'agent_specs-28',
+                feedback: 'The finding "Passing tests against the design constraints of the project" rules this out.',
+            },
+            {
+                text: 'Tell the agent which existing tests cover the code that it changes, accept a fix only when a test that reproduces the issue passes, and state the design constraints in the issue and check them apart from the tests.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover tests that serve as the whole specification.',
+        seeLessonId: 'tests-as-the-specification',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const testsAsTheSpecification: Lesson = {
+    id: 'tests-as-the-specification',
+    area: 'agent_specs',
+    title: 'Tests as the specification',
+    claimIds: ['agent_specs-39', 'agent_specs-112', 'agent_specs-113'],
+    headings: {
+        idea: 'Can the Tests Be the Spec?',
+        show: 'How Each Test Specification Did',
+        apply: 'Handing Over the Tests',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team has years of good tests, and someone asks why anyone writes a specification at all. The tests already say what the code must do, after all, and they fail loudly when they go stale. It sounds like the laziest good idea of the year. This lesson looks at how well tests work as the specification that a model or agent receives, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Handing an agent a concise, representative subset of developer-written tests as its specification beat the strongest baselines on repository-level generation, and with Claude Sonnet 4 in 2025 it reached 69.08 percent on RepoCod, up 9.49 points. Generating each method of a class against its method-level public tests, in dependency order with bounded repair, raised class-level correctness by 12 to 26 absolute points over the best direct-generation strategy, in one 2026 study with eight LLMs that the row does not name. When the test suite is the whole specification, instruction following and in-context learning predict success more than general coding skill, and the main failure is instruction loss in long test-only prompts, in a 2025 benchmark with 19 frontier models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-803. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A subset of developer tests against the strongest baselines', 'The subset won on repository-level generation, 69.08 percent on RepoCod', 'Claude Sonnet 4, 2025'],
+                ['Method-by-method test-driven generation against the best direct generation', '12 to 26 absolute points more class-level correctness', 'One study, 2026, eight models not named'],
+                ['Instruction following against general coding skill, with tests as the whole specification', 'Instruction following predicted success more, and long test-only prompts lost instructions', 'One benchmark, 2025, 19 models not named'],
+            ],
+            claimIds: ['agent_specs-39', 'agent_specs-112', 'agent_specs-113'],
+        },
+    },
+    // QUIZ-803. From the reader's own case (the tests that exist), to test-driven generation of a class, to the limit of tests with no prose.
+    findings: [
+        {
+            heading: 'A subset of developer tests against the strongest baselines',
+            text: 'What if the specification that you hand over is a set of tests that your developers already wrote? Handing an agent a concise, representative subset of developer-written tests as its specification beat the strongest baselines on repository-level generation. With Claude Sonnet 4 in 2025, it reached 69.08 percent on RepoCod, up 9.49 points, and 81.77 percent on RepoEval. Which tests went into the subset mattered.',
+            claimId: 'agent_specs-39',
+            check: { statement: 'With Claude Sonnet 4 in 2025, any subset of developer tests worked equally well as the specification.', verdict: 'False' },
+            badge: 'Claude Sonnet 4, 2025',
+        },
+        {
+            heading: 'Method-by-method test-driven generation against the best direct generation',
+            text: 'Does the same idea hold inside a single class? Test-driven generation scales from functions to classes. Generating each method of a class against its method-level public tests, in dependency order with bounded repair, raised class-level correctness by 12 to 26 absolute points over the best direct-generation strategy, up to 71 percent fully correct classes. One 2026 study of an author-built framework found this with eight LLMs on ClassEval-TDD, and the row does not name the models. The tests were given to the model, not written by it.',
+            claimId: 'agent_specs-112',
+            check: { statement: 'In one 2026 study, models not named, method-by-method test-driven generation raised class-level correctness over direct generation.', verdict: 'True' },
+            badge: 'One study, 2026, eight models not named',
+        },
+        {
+            heading: 'Instruction following against general coding skill, with tests as the whole specification',
+            text: 'So can the tests be the whole specification, with no prose at all? When the test suite is the whole specification, instruction following and in-context learning predict success more than general coding skill. The main failure is instruction loss in long test-only prompts. A 2025 study found this with 19 frontier models on WebApp1K, 1,000 web-app tasks across 20 domains, and the row does not name the models. It is one benchmark by one author.',
+            claimId: 'agent_specs-113',
+            check: { statement: 'In a 2025 benchmark, 19 models not named, coding skill predicted success best when tests were the whole spec.', verdict: 'False' },
+            badge: 'One benchmark, 2025, 19 models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Each method of a class generated against its public tests, in dependency order: how many absolute points of class-level correctness did it gain over the best direct strategy?',
+                min: 0, max: 50, low: 12, high: 26, unit: ' points', claimId: 'agent_specs-112',
+                reveal: '12 to 26 absolute points, in one 2026 study of eight LLMs that the row does not name.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team wants a coding agent to build a large module from tests alone, and it has a big folder of developer-written tests. One colleague wants to paste every test into one long prompt. Another wants the agent to generate each class in one pass and run the tests at the end. A third wants to pick the model by its general coding score alone. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Paste every test into the prompt, because which tests the agent gets does not matter as long as it gets them all.',
+                claimId: 'agent_specs-39',
+                feedback: 'The finding "A subset of developer tests against the strongest baselines" rules this out.',
+            },
+            {
+                text: 'Generate each class in one pass and run the tests at the end, because method-by-method generation adds nothing.',
+                claimId: 'agent_specs-112',
+                feedback: 'The finding "Method-by-method test-driven generation against the best direct generation" rules this out.',
+            },
+            {
+                text: 'Pick the model by its general coding score, because coding skill predicts success best when the tests are the specification.',
+                claimId: 'agent_specs-113',
+                feedback: 'The finding "Instruction following against general coding skill, with tests as the whole specification" rules this out.',
+            },
+            {
+                text: 'Hand the agent a concise, representative subset of the tests, generate each class method by method against its tests in dependency order, and pick a model that follows long instructions well.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-803. No seeLessonId: the next lesson of the group, formal-contracts-in-the-spec, comes in QUIZ-804 (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover formal contracts written into the specification.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz803Lessons: readonly Lesson[] = [tellingTheAgentToWriteTests, theRegressionSuiteAsDone, testsAsTheSpecification];
