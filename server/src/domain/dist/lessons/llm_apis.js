@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz819Lessons = exports.howMuchReasoningToPayFor = exports.isTheBiggerModelBetter = exports.aSmallModelWithMoreTries = exports.quiz818Lessons = exports.routersThatFallShort = exports.whatARouterDecidesOn = exports.routingBetweenCheapAndExpensiveModels = exports.quiz817Lessons = exports.cachesThatMatchMore = exports.choosingTheSimilarityModel = exports.whenASemanticCacheIsWrong = exports.quiz816Lessons = exports.howMuchTrafficRepeats = exports.cacheMemoryAndEviction = exports.whatBreaksAPrefixCacheHit = exports.quiz815Lessons = exports.promptCachingAtTheProvider = exports.theSpeedAndRepairOfStructuredOutput = exports.pickingAnOutputFormat = exports.quiz814Lessons = exports.theSchemaIsAPromptToo = exports.whatConstrainedDecodingFixes = exports.aValidOutputCanBeWrong = exports.quiz813Lessons = exports.theSameFormatOnAnotherModel = exports.reasonFirstFormatSecond = exports.theFormatTax = exports.quiz812Lessons = exports.howTheCallIsMade = exports.whenAToolCallGoesWrong = exports.gettingTheArgumentsRight = exports.quiz811Lessons = exports.callsThatDependOnCalls = exports.whatMakesOneCallHarder = exports.fewerToolsInFrontOfTheModel = void 0;
+exports.quiz820Lessons = exports.outputTokensSetTheTime = exports.howTheWaitFeels = exports.batchingTheWork = exports.quiz819Lessons = exports.howMuchReasoningToPayFor = exports.isTheBiggerModelBetter = exports.aSmallModelWithMoreTries = exports.quiz818Lessons = exports.routersThatFallShort = exports.whatARouterDecidesOn = exports.routingBetweenCheapAndExpensiveModels = exports.quiz817Lessons = exports.cachesThatMatchMore = exports.choosingTheSimilarityModel = exports.whenASemanticCacheIsWrong = exports.quiz816Lessons = exports.howMuchTrafficRepeats = exports.cacheMemoryAndEviction = exports.whatBreaksAPrefixCacheHit = exports.quiz815Lessons = exports.promptCachingAtTheProvider = exports.theSpeedAndRepairOfStructuredOutput = exports.pickingAnOutputFormat = exports.quiz814Lessons = exports.theSchemaIsAPromptToo = exports.whatConstrainedDecodingFixes = exports.aValidOutputCanBeWrong = exports.quiz813Lessons = exports.theSameFormatOnAnotherModel = exports.reasonFirstFormatSecond = exports.theFormatTax = exports.quiz812Lessons = exports.howTheCallIsMade = exports.whenAToolCallGoesWrong = exports.gettingTheArgumentsRight = exports.quiz811Lessons = exports.callsThatDependOnCalls = exports.whatMakesOneCallHarder = exports.fewerToolsInFrontOfTheModel = void 0;
 // The lessons of Building on LLM APIs, in fourteen batches (E57). The plan is
 // docs/notes/2026-11-22-llm-apis-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -2604,10 +2604,279 @@ exports.howMuchReasoningToPayFor = {
             },
         ],
     },
-    // QUIZ-819. No seeLessonId: the next lesson of the group, batching-the-work, comes in QUIZ-820 (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover how to batch the work of many calls.',
+        seeLessonId: 'batching-the-work',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz819Lessons = [exports.aSmallModelWithMoreTries, exports.isTheBiggerModelBetter, exports.howMuchReasoningToPayFor];
+// ---- QUIZ-820: lessons 28 to 30, Cost & Model Selection and Latency & Streaming. ----
+exports.batchingTheWork = {
+    id: 'batching-the-work',
+    area: 'llm_apis',
+    title: 'Batching the work',
+    claimIds: ['llm_apis-122', 'llm_apis-123'],
+    headings: {
+        idea: 'Does Every Sample Need Its Own Call?',
+        show: 'What Batching Did',
+        apply: 'Batching the Work',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team labels ten thousand support tickets, and the code sends one ticket in each call. Every night the same cluster also summarizes the logs and translates the help pages in bulk, on the same path that serves the chat traffic. Nobody reads those jobs as they run, but they get the same fast lane as a user who waits. This lesson looks at what batching does to the cost of that work, in studies from 2023 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Answering several samples in one call cut token and time cost by up to five times with comparable or better accuracy, in 2023 tests on Codex across ten datasets, with the benefit holding for GPT-3.5 and GPT-4. Offline work such as log summarization and bulk translation used up to 30 percent of production GPUs, and serving it as throughput-oriented batch work gave up to 3.9 times better output cost-efficiency, across 1.5 million production tasks in 2026 with models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-820. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Several samples in one call against one sample a call', 'Token and time cost cut by up to five times, with comparable or better accuracy', '2023, Codex, GPT-3.5 and GPT-4'],
+                ['Offline work as batch work against the interactive path', 'Offline work used up to 30 percent of production GPUs, and batch serving gave up to 3.9 times better output cost-efficiency', '1.5 million production tasks, 2026, models not named'],
+            ],
+            claimIds: ['llm_apis-122', 'llm_apis-123'],
+        },
+    },
+    // QUIZ-820. From the reader's own case (one sample a call), to the largest effect (offline work on the production fleet).
+    findings: [
+        {
+            heading: 'Several samples in one call against one sample a call',
+            text: 'What happens when one call answers several samples at once? Answering several samples in one call cut token and time cost by up to five times, with comparable or better accuracy. Tests in 2023 on Codex across ten datasets found this, and the benefit held for GPT-3.5 and GPT-4. The number of samples in a batch and the complexity of the task change the result, so the gain is not fixed.',
+            claimId: 'llm_apis-122',
+            check: { statement: 'In 2023 tests on Codex, several samples in one call cut token and time cost but lowered accuracy.', verdict: 'False' },
+            badge: '2023, Codex, GPT-3.5 and GPT-4',
+        },
+        {
+            heading: 'Offline work as batch work against the interactive path',
+            text: 'And what about the jobs that nobody waits for? Offline LLM work such as log summarization and bulk translation used up to 30 percent of production GPUs. Serving it as throughput-oriented batch work gave up to 3.9 times better output cost-efficiency. Data on 1.5 million production tasks and 23 billion requests across text and multimodal models in 2026 showed this, and the row does not name the models.',
+            claimId: 'llm_apis-123',
+            check: { statement: 'In 2026 production data, models not named, offline LLM work used up to 30 percent of production GPUs.', verdict: 'True' },
+            badge: '1.5 million production tasks, 2026, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Offline work such as log summarization and bulk translation: up to what share of production GPUs did it use?',
+                min: 0, max: 100, low: 30, high: 30, unit: '%', claimId: 'llm_apis-123',
+                reveal: 'Up to 30 percent, across 1.5 million production tasks in 2026, with models that the row does not name.',
+            },
+            {
+                question: 'That offline work served as throughput-oriented batch work: up to how many times better was its output cost-efficiency?',
+                min: 1, max: 10, low: 3.9, high: 3.9, unit: ' times', claimId: 'llm_apis-123',
+                reveal: 'Up to 3.9 times, in the same 2026 production data, with models that the row does not name.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team labels ten thousand support tickets with one ticket in each call. Every night, log summaries and bulk translations run on the same latency-first path as the chat traffic. The bill grows each month, and the team looks for a fix. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep one ticket in each call, because several samples in one call cost accuracy.',
+                claimId: 'llm_apis-122',
+                feedback: 'The finding "Several samples in one call against one sample a call" rules this out.',
+            },
+            {
+                text: 'Leave the nightly jobs on the chat path, because offline work is too small a share of the GPUs to matter.',
+                claimId: 'llm_apis-123',
+                feedback: 'The finding "Offline work as batch work against the interactive path" rules this out.',
+            },
+            {
+                text: 'Test several tickets in one call on your own task and watch the accuracy as the batch grows, and serve the nightly jobs as throughput-oriented batch work.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how the wait for an answer feels to the user.',
+        seeLessonId: 'how-the-wait-feels',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.howTheWaitFeels = {
+    id: 'how-the-wait-feels',
+    area: 'llm_apis',
+    title: 'How the wait feels',
+    claimIds: ['llm_apis-25', 'llm_apis-27', 'llm_apis-28', 'llm_apis-26'],
+    headings: {
+        idea: 'Is Faster Always Better for the User?',
+        show: 'What the Wait Did',
+        apply: 'Designing the Wait',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your chat assistant shows a blank screen until the answer arrives. The team sets one goal: get the first token out faster, whatever it costs. Every second shaved off goes on a slide, and the slide gets a round of applause. This lesson looks at how the wait for an answer feels to the user, in studies from 2022 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Users who waited 2 seconds for the first token rated outputs as less thoughtful and useful than users who waited 9 or 20 seconds, and their interaction behavior did not change, in one controlled 2026 experiment on knowledge tasks with a model that the row does not name. Waiting-time satisfaction depended on end-to-end latency and response length in non-linear ways, in 2,189 ratings from 178 crowd workers in an emulated 2025 interface. Visible feedback during the wait, such as a typing indicator or conversational fillers, reduced perceived latency and its harm to satisfaction, in three 2024 and 2025 studies of LLM-powered chatbots and agents, with models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-820. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A 2-second wait against a 9- or 20-second wait', 'The 2-second group rated outputs as less thoughtful and useful, and its interaction behavior did not change', 'One experiment, 2026, model not named'],
+                ['Latency and response length against satisfaction', 'Satisfaction depended on both in non-linear ways', '178 crowd workers, 2025, model not named'],
+                ['Visible feedback during the wait against none', 'A typing indicator or fillers reduced perceived latency and its harm to satisfaction', 'Three studies, 2024 and 2025, models not named'],
+            ],
+            claimIds: ['llm_apis-25', 'llm_apis-27', 'llm_apis-28'],
+        },
+    },
+    // QUIZ-820. From the reader's own belief (faster is better), to the shape of the effect, to the fix during the wait.
+    findings: [
+        {
+            heading: 'A 2-second wait against a 9- or 20-second wait',
+            text: 'Does a faster first token make a better answer in the eyes of the user? Users who waited 2 seconds for the first token rated outputs as less thoughtful and useful than users who waited 9 or 20 seconds. Their interaction behavior did not change. One controlled 2026 experiment on knowledge tasks found this, and the row does not name the model. Long waits sometimes turned into frustration or doubts about reliability, so a longer wait is no free win.',
+            claimId: 'llm_apis-25',
+            check: { statement: 'In one 2026 experiment, users who waited 2 seconds rated outputs as more thoughtful than those who waited longer.', verdict: 'False' },
+            badge: 'One experiment, 2026, model not named',
+            withMyth: true,
+        },
+        {
+            heading: 'Latency and response length against satisfaction',
+            text: 'So is there one wait that suits every answer? Waiting-time satisfaction with an LLM depends on end-to-end latency and response length in non-linear ways. The 2,189 ratings from 178 crowd workers in an emulated 2025 interface showed this, and the row does not name the model. One latency target for short and long answers alike ignores the length side of that result.',
+            claimId: 'llm_apis-27',
+            check: { statement: 'In 2025 ratings from 178 crowd workers, satisfaction depended on latency and response length in non-linear ways.', verdict: 'True' },
+            badge: '178 crowd workers, 2025, model not named',
+        },
+        {
+            heading: 'Visible feedback during the wait against none',
+            text: 'What can the interface do while the user waits? Visible feedback during the wait, such as a typing indicator or conversational fillers, reduces perceived latency and its harm to satisfaction. Three 2024 and 2025 studies of LLM-powered chatbots and agents found this, and the row does not name the models. In one of them, latency above 4 seconds degraded the experience without fillers.',
+            claimId: 'llm_apis-28',
+            check: { statement: 'In three 2024 and 2025 studies, a typing indicator or fillers left perceived latency unchanged.', verdict: 'False' },
+            badge: 'Three studies, 2024 and 2025, models not named',
+        },
+    ],
+    myth: {
+        claimId: 'llm_apis-26',
+        heading: 'The myth of the fastest answer',
+        text: 'The belief goes like this: the faster an LLM response arrives, the better users judge it. We searched for this belief and found it contradicted. The 2026 experiment opens by naming it as the common assumption, and it found the reverse for answer quality. Earlier chatbot work from 2022, before LLMs, already found opposing effects of delay.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Some users waited only a short time for the first token, and rated outputs as less thoughtful and useful. How many seconds did they wait?',
+                min: 0, max: 30, low: 2, high: 2, unit: ' seconds', claimId: 'llm_apis-25',
+                reveal: '2 seconds, against 9 or 20 seconds for the other users, in one controlled 2026 experiment.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your chat assistant shows a blank screen until the answer arrives. The team plans to push the first token out as fast as possible, and to set one latency target for short and long answers alike. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Push the first token out as fast as possible, because users always judge a faster answer as better.',
+                claimId: 'llm_apis-25',
+                feedback: 'The finding "A 2-second wait against a 9- or 20-second wait" rules this out.',
+            },
+            {
+                text: 'Set one latency target for every answer, because satisfaction falls in a straight line as the wait grows, whatever the length.',
+                claimId: 'llm_apis-27',
+                feedback: 'The finding "Latency and response length against satisfaction" rules this out.',
+            },
+            {
+                text: 'Keep the blank screen, because what the user sees during the wait does not change how long it feels.',
+                claimId: 'llm_apis-28',
+                feedback: 'The finding "Visible feedback during the wait against none" rules this out.',
+            },
+            {
+                text: 'Show a typing indicator or a filler during the wait, test the wait against the length of each answer, and do not treat the fastest first token as the goal.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what sets the time of a call.',
+        seeLessonId: 'output-tokens-set-the-time',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.outputTokensSetTheTime = {
+    id: 'output-tokens-set-the-time',
+    area: 'llm_apis',
+    title: 'Output tokens set the time',
+    claimIds: ['llm_apis-108', 'llm_apis-109', 'llm_apis-112'],
+    headings: {
+        idea: 'What Sets the Time of a Call?',
+        show: 'Which Side Came Out Ahead',
+        apply: 'Timing the Call',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your calls feel slow, so the team cuts the system prompt in half and moves to the smallest model on the menu. Both moves look obvious: less to read, less to compute. Then the release puts a strict cap on output length for a phone app, and nobody looks at the choice of model again. This lesson looks at what sets the time of a call, in studies from 2022 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'The time of a call was driven by the tokens generated rather than the tokens read, and longer reasoning chains raised latency linearly, in a 2022 study of nine public models, a 2025 study on Qwen2.5-14B and a 2026 analysis of vision-language decoders, with the other models not named. A large model that answers in few tokens can finish sooner than a small model that answers at length, with comparable accuracy, in one 2026 study of vision-language models that the row does not name. Under a strict output-length budget, the best model size and prompt style differed from the best choice without a budget, in 2025 tests of about 30 LLMs that the row does not name.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides of a call. Which one came out ahead?',
+            bins: ['The first one came out ahead', 'The second one came out ahead', 'The best choice differed between them'],
+            // QUIZ-820. The recap after the findings, one card for each finding, in their order. The rows point in opposite directions, so the bins state each row (QUIZ-758-1).
+            cards: [
+                { label: 'What drives the time of a call: the tokens read, against the tokens generated', bin: 1, result: 'The tokens generated drove the time, in studies from 2022 to 2026, with Qwen2.5-14B named and the other models not.' },
+                { label: 'Finishing sooner: a large model with few tokens, against a small model at length', bin: 0, result: 'The large model can finish sooner, with comparable accuracy, only when it answers in few tokens and the small one answers at length, in one 2026 study of vision-language models not named.' },
+                { label: 'The best model size and prompt style: under a strict output budget, against no budget', bin: 2, result: 'The best choice differed, in 2025 tests of about 30 LLMs that the row does not name.' },
+            ],
+        },
+    },
+    // QUIZ-820. From the reader's own case (a shorter prompt), to the model size, to the limit of a choice made with no budget.
+    findings: [
+        {
+            heading: 'The tokens read against the tokens generated',
+            text: 'What sets the time of a call, the tokens that the model reads or the tokens that it writes? The time of a call is driven by the number of tokens generated rather than the number read, and longer reasoning chains raise latency linearly. A 2022 study of nine public models, a 2025 study on Qwen2.5-14B and a 2026 analysis of vision-language decoders found this. The row names Qwen2.5-14B and does not name the other models.',
+            claimId: 'llm_apis-108',
+            check: { statement: 'In studies from 2022 to 2026, the tokens a model reads drove call time more than tokens generated.', verdict: 'False' },
+            badge: '2022 to 2026, Qwen2.5-14B, others not named',
+        },
+        {
+            heading: 'A large model with few tokens against a small model at length',
+            text: 'Then surely the small model is the fast one? A large model that answers in few tokens can finish sooner than a small model that answers at length, with comparable accuracy. One 2026 study of vision-language models found this on simulated and real benchmarks, and the row does not name the models. The finding says can, not will: it needs the large model to answer in few tokens and the small one to answer at length.',
+            claimId: 'llm_apis-109',
+            check: { statement: 'In one 2026 study, a large model with short answers could finish sooner than a small model answering at length.', verdict: 'True' },
+            badge: 'One study, 2026 vision-language models, not named',
+        },
+        {
+            heading: 'A strict output budget against no budget',
+            text: 'So can you pick the best model and prompt once, and keep them? Under a strict output-length budget, the best model size and prompt style differ from the best choice without a budget. Tests of about 30 LLMs on common reasoning datasets in 2025 found this, with token budgets mapped to device latency, and the row does not name the models. So a choice made on a benchmark with no budget can be the wrong choice under a strict one.',
+            claimId: 'llm_apis-112',
+            check: { statement: 'In 2025 tests of about 30 LLMs, a strict output budget left the best model size unchanged.', verdict: 'False' },
+            badge: 'About 30 LLMs, 2025, not named',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your calls feel slow. The team plans to cut the system prompt in half and to move to the smallest model, whose answers run long. The model size and prompt style came from a benchmark with no output budget, and the phone app will ship with a strict cap on output length. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Cut the system prompt in half, because the tokens that the model reads set the time of the call.',
+                claimId: 'llm_apis-108',
+                feedback: 'The finding "The tokens read against the tokens generated" rules this out.',
+            },
+            {
+                text: 'Move to the smallest model, because a small model always finishes before a large one.',
+                claimId: 'llm_apis-109',
+                feedback: 'The finding "A large model with few tokens against a small model at length" rules this out.',
+            },
+            {
+                text: 'Keep the model size and prompt style that won with no budget, because the best choice holds under a strict output cap.',
+                claimId: 'llm_apis-112',
+                feedback: 'The finding "A strict output budget against no budget" rules this out.',
+            },
+            {
+                text: 'Measure the tokens that each call generates, time a large model with short answers against the small one, and pick the model size and prompt style under your own output budget.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-820. No seeLessonId: the next lesson of the group, where-the-server-wait-comes-from, comes in QUIZ-821 (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover where the wait on the server comes from.',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz820Lessons = [exports.batchingTheWork, exports.howTheWaitFeels, exports.outputTokensSetTheTime];
