@@ -587,3 +587,33 @@ The batches log each decision here, with the ticket id first.
   folklore-claims.ts is stale" (CRLF). `npx tsc` and `check-lessons.mjs` ran
   in its place and passed. The look at each page at 1280 px and 375 px did not
   run in this batch.
+- QUIZ-816-1. Batch 5 opens Caching & Reuse in another worktree, and lesson 15
+  is not in this worktree. So this batch adds the `cachingReuse` group with
+  lessons 16 to 18 only, and grows the group-title literal to two titles and
+  the boss-count literal to six. The conductor merges the group with lesson 15.
+- QUIZ-816-2. No claim moved. `-121` stays in lesson 21: it grades the reuse
+  of verified steps of a cached answer, which is a cache that matches more,
+  not a measure of how much traffic repeats.
+- QUIZ-816-3. How do the findings name the models? `-116`, `-118`, `-119` and
+  `-120` name only engines (vLLM, SGLang, TensorRT-LLM) or a GPU, so each
+  finding says that the row does not name the models. `-119` also counts six
+  open models without names. `-117` and `-83` name no model. `-86` names only
+  ChatGPT-era services, and `-39` only GPT models, so `-39` says that the row
+  does not name the model versions. `-85` names GPT-4 for the 45.1 percent
+  figure only, and its finding says that the row names no model for the speed
+  figure (log entry 195).
+- QUIZ-816-4. Which study gets the `-119` figures? Neither. The boundary lists
+  a 2026 vLLM testbed and a 2024 study and maps no figure to one of them, so
+  the finding gives the figures to the row (log entries 188 and 195). The
+  same holds for the 4 to 12 times of `-85`. Its "about 10 times" stays out,
+  because it is in the boundary only.
+- QUIZ-816-5. The gap rounds follow the plan table: `-117` (756) and `-119`
+  (3.3) in lesson 16, `-120` (2.19) in lesson 17, and `-86` (31), `-39`
+  (68.8) and `-85` (45.1) in lesson 18. Each value is in its claim text. The
+  `-119` round shows 63.9 in its question as the anchor, as lesson 3 shows 93.
+- QUIZ-816-6. Lesson 18 sets no `seeLessonId`. Its next lesson,
+  `when-a-semantic-cache-is-wrong`, comes in QUIZ-817, and that merge adds the
+  link (QUIZ-753-3). The link from lesson 15 to lesson 16 is also the
+  conductor's, at the merge of batch 5.
+- QUIZ-816-7. The look at each page at 1280 px and 375 px did not run in this
+  batch, as in QUIZ-811-10. Step 9 of the bolt plan runs it on the whole area.

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz815Lessons = exports.promptCachingAtTheProvider = exports.theSpeedAndRepairOfStructuredOutput = exports.pickingAnOutputFormat = exports.quiz814Lessons = exports.theSchemaIsAPromptToo = exports.whatConstrainedDecodingFixes = exports.aValidOutputCanBeWrong = exports.quiz813Lessons = exports.theSameFormatOnAnotherModel = exports.reasonFirstFormatSecond = exports.theFormatTax = exports.quiz812Lessons = exports.howTheCallIsMade = exports.whenAToolCallGoesWrong = exports.gettingTheArgumentsRight = exports.quiz811Lessons = exports.callsThatDependOnCalls = exports.whatMakesOneCallHarder = exports.fewerToolsInFrontOfTheModel = void 0;
+exports.quiz816Lessons = exports.howMuchTrafficRepeats = exports.cacheMemoryAndEviction = exports.whatBreaksAPrefixCacheHit = exports.quiz815Lessons = exports.promptCachingAtTheProvider = exports.theSpeedAndRepairOfStructuredOutput = exports.pickingAnOutputFormat = exports.quiz814Lessons = exports.theSchemaIsAPromptToo = exports.whatConstrainedDecodingFixes = exports.aValidOutputCanBeWrong = exports.quiz813Lessons = exports.theSameFormatOnAnotherModel = exports.reasonFirstFormatSecond = exports.theFormatTax = exports.quiz812Lessons = exports.howTheCallIsMade = exports.whenAToolCallGoesWrong = exports.gettingTheArgumentsRight = exports.quiz811Lessons = exports.callsThatDependOnCalls = exports.whatMakesOneCallHarder = exports.fewerToolsInFrontOfTheModel = void 0;
 // The lessons of Building on LLM APIs, in fourteen batches (E57). The plan is
 // docs/notes/2026-11-22-llm-apis-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -1459,10 +1459,306 @@ exports.promptCachingAtTheProvider = {
             },
         ],
     },
-    // QUIZ-815. No seeLessonId: the next lesson of the group, what-breaks-a-prefix-cache-hit, comes in QUIZ-816 (QUIZ-753-3). The coding-agent bill of agentic_coding-145 goes in notCovered with no link (QUIZ-756-1).
     bossFight: {
         notCovered: 'This lesson does not cover what breaks a prefix cache hit, or how compression raised the bill of a coding agent.',
+        seeLessonId: 'what-breaks-a-prefix-cache-hit',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz815Lessons = [exports.pickingAnOutputFormat, exports.theSpeedAndRepairOfStructuredOutput, exports.promptCachingAtTheProvider];
+// ---- QUIZ-816: lessons 16 to 18, Caching & Reuse. ----
+exports.whatBreaksAPrefixCacheHit = {
+    id: 'what-breaks-a-prefix-cache-hit',
+    area: 'llm_apis',
+    title: 'What breaks a prefix cache hit',
+    claimIds: ['llm_apis-116', 'llm_apis-117', 'llm_apis-119'],
+    headings: {
+        idea: 'Why Did the Prefix Cache Miss?',
+        show: 'What Each Change Did to the Cache',
+        apply: 'Keeping the Cache Hits',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your chat app trims the oldest turns once the context gets long. Your retrieval step pastes the same documents into many prompts, in a different order each time, after a different question. All that repeated text should be a gift to the prefix cache, so you expect hits everywhere. The dashboard disagrees. This lesson looks at what breaks a prefix cache hit, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Truncating the context, a technique widely used in industry, can cut the prefix cache hit ratio by half, in enterprise-scale use of an open KV cache layer with vLLM and SGLang reported in 2025, with models that the row does not name. Parts of a prompt differed by up to 756 times in how often they were reused from a prefix cache, in one 2026 study with open models that the row does not name. Exact-prefix caching reached a 3.3 percent token hit rate where segment reuse reached 63.9 percent, and selective recomputation cut time to first token 2.2 to 3.3 times, in a 2026 vLLM testbed and a 2024 study on six open models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-816. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Truncating the context against keeping it whole', 'Truncation can cut the prefix cache hit ratio by half', 'Enterprise use, vLLM and SGLang, 2025, models not named'],
+                ['One part of a prompt against another', 'Reuse from the prefix cache differed by up to 756 times between parts', 'One study, 2026, open models not named'],
+                ['Exact-prefix caching against segment reuse', 'A 3.3 percent token hit rate against 63.9 percent, and time to first token cut 2.2 to 3.3 times', '2026 vLLM testbed and 2024 study of six open models, not named'],
+            ],
+            claimIds: ['llm_apis-116', 'llm_apis-117', 'llm_apis-119'],
+        },
+    },
+    // QUIZ-816. From the reader's own case (trimming the context), to which parts of a prompt come back, to text that repeats after a new prefix and the limit of its fix.
+    findings: [
+        {
+            heading: 'Truncating the context against keeping it whole',
+            text: 'What does trimming the context do to the cache? Truncating the context, a technique widely used in industry, can cut the prefix cache hit ratio by half. Enterprise-scale use of an open KV cache layer with vLLM and SGLang found this, as reported in 2025, and the row does not name the models.',
+            claimId: 'llm_apis-116',
+            check: { statement: 'In enterprise use reported in 2025, truncating the context can cut the prefix cache hit ratio by half.', verdict: 'True' },
+            badge: 'Enterprise use, vLLM and SGLang, 2025',
+        },
+        {
+            heading: 'System prompts, user queries, tool outputs, responses and reasoning against each other',
+            text: 'Do all parts of a prompt come back from the cache alike? Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache. System prompts, user queries, tool outputs, responses and reasoning each behave differently. One 2026 study across heterogeneous serving workloads with open models found this, and the row does not name the models.',
+            claimId: 'llm_apis-117',
+            check: { statement: 'In one 2026 study, all parts of a prompt were reused from a prefix cache about equally often.', verdict: 'False' },
+            badge: 'One study, 2026, open models not named',
+        },
+        {
+            heading: 'Exact-prefix caching against segment reuse',
+            text: 'What about text that repeats after a different prefix? Exact-prefix caching misses it: on a retrieval-style workload it reached a 3.3 percent token hit rate, where segment reuse reached 63.9 percent. Reusing such chunks with selective recomputation cut time to first token by 2.2 to 3.3 times. A 2026 vLLM testbed and a 2024 study on six open models found this, and the row does not name the models. Cross-document reasoning suffered under naive segment reuse.',
+            claimId: 'llm_apis-119',
+            check: { statement: 'On a retrieval-style workload, exact-prefix caching reached a higher token hit rate than segment reuse.', verdict: 'False' },
+            badge: '2026 vLLM testbed, 2024 study, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Parts of a prompt, such as system prompts and tool outputs: by up to how many times did they differ in how often they were reused from a prefix cache?',
+                min: 1, max: 1000, low: 756, high: 756, unit: ' times', claimId: 'llm_apis-117',
+                reveal: 'By up to 756 times, in one 2026 study with open models that the row does not name.',
+            },
+            {
+                question: 'Exact-prefix caching on a retrieval-style workload: what token hit rate did it reach, where segment reuse reached 63.9 percent?',
+                min: 0, max: 100, low: 3.3, high: 3.3, unit: '%', claimId: 'llm_apis-119',
+                reveal: '3.3 percent, in a 2026 vLLM testbed and a 2024 study on six open models that the row does not name.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your app truncates the context when a conversation gets long. The team plans its prefix cache as if every part of the prompt is reused about as often as the rest. Retrieved documents repeat across many prompts, but each time after a different question, and you count on exact-prefix caching to catch them. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep truncating the context, because it leaves the prefix cache hit ratio as it was.',
+                claimId: 'llm_apis-116',
+                feedback: 'The finding "Truncating the context against keeping it whole" rules this out.',
+            },
+            {
+                text: 'Plan the cache as if each part of the prompt is reused about as often as the others.',
+                claimId: 'llm_apis-117',
+                feedback: 'The finding "System prompts, user queries, tool outputs, responses and reasoning against each other" rules this out.',
+            },
+            {
+                text: 'Count on exact-prefix caching to catch the retrieved documents that repeat after a different question.',
+                claimId: 'llm_apis-119',
+                feedback: 'The finding "Exact-prefix caching against segment reuse" rules this out.',
+            },
+            {
+                text: 'Measure the hit ratio before and after a change to truncation, measure reuse for each part of the prompt, and test segment reuse for repeated documents while you check answers that span documents.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what cache memory and eviction do to prefix reuse.',
+        seeLessonId: 'cache-memory-and-eviction',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.cacheMemoryAndEviction = {
+    id: 'cache-memory-and-eviction',
+    area: 'llm_apis',
+    title: 'Cache memory and eviction',
+    claimIds: ['llm_apis-118', 'llm_apis-120'],
+    headings: {
+        idea: 'What Happens When the Cache Fills Up?',
+        show: 'What Memory and Eviction Did',
+        apply: 'Running the Cache',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you run a workflow of several agents on your own serving engine. A first benchmark showed that prefix reuse saved a lot of time on the first token, so the team packs more work onto the same GPU. Now the cache memory is full most of the time, and something has to go. Surely the engine throws out the right thing. This lesson looks at what cache memory and eviction do to prefix reuse, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Prefix reuse gave large first-token latency savings in one regime and lost them under cache memory pressure, while its effectiveness barely changed with concurrency or output length, in one 2026 benchmark on an NVIDIA H100 with vLLM and TensorRT-LLM, with models that the row does not name. Least-recently-used eviction often discarded an agent\'s cached prompt shortly before that agent ran again, and workflow-aware eviction gave up to 2.19 times speedup, in one 2025 study of multi-agent workflows on SGLang, with models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-816. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Cache memory pressure against concurrency and output length', 'Savings lost under memory pressure, and barely changed with concurrency or output length', 'One benchmark, H100, 2026, models not named'],
+                ['What least-recently-used eviction discards, and workflow-aware eviction', 'Least-recently-used often discarded a prompt shortly before reuse, and workflow-aware gave up to 2.19 times speedup', 'One study, SGLang, 2025, models not named'],
+            ],
+            claimIds: ['llm_apis-118', 'llm_apis-120'],
+        },
+    },
+    // QUIZ-816. From the reader's own case (a saving measured once), to what the full cache throws away.
+    findings: [
+        {
+            heading: 'Cache memory pressure against concurrency and output length',
+            text: 'Does prefix reuse always save time on the first token? It gives large first-token latency savings in one regime and loses them under cache memory pressure. Its effectiveness barely changes with concurrency or output length. One 2026 benchmark on an NVIDIA H100 with vLLM and TensorRT-LLM found this on chat and retrieval workloads, and the row does not name the models.',
+            claimId: 'llm_apis-118',
+            check: { statement: 'In one 2026 benchmark, concurrency changed the effectiveness of prefix reuse more than cache memory pressure.', verdict: 'False' },
+            badge: 'One benchmark, H100, 2026, models not named',
+        },
+        {
+            heading: 'What least-recently-used eviction discards, and workflow-aware eviction',
+            text: 'And when the cache is full, what does it throw away? Least-recently-used eviction often discards an agent\'s cached prompt shortly before that agent runs again. Workflow-aware eviction gave up to 2.19 times speedup. One 2025 study of multi-agent workflows on SGLang found this, and the row does not name the models.',
+            claimId: 'llm_apis-120',
+            check: { statement: 'In one 2025 study on SGLang, workflow-aware eviction gave up to 2.19 times speedup.', verdict: 'True' },
+            badge: 'One study, SGLang, 2025, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'By up to how many times did workflow-aware eviction speed up the multi-agent workflow?',
+                min: 1, max: 5, low: 2.19, high: 2.19, unit: ' times', claimId: 'llm_apis-120',
+                reveal: 'Up to 2.19 times, in one 2025 study of multi-agent workflows on SGLang.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your multi-agent workflow runs on a serving engine with the default least-recently-used eviction. A benchmark with free cache memory showed a large first-token saving from prefix reuse. Now the team packs more work onto the GPU, and the cache memory fills up. A colleague wants to cut concurrency and cap output length to protect the saving. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Count on the saving from that benchmark, and cut concurrency and cap output length to protect it.',
+                claimId: 'llm_apis-118',
+                feedback: 'The finding "Cache memory pressure against concurrency and output length" rules this out.',
+            },
+            {
+                text: 'Keep least-recently-used eviction, because it keeps the prompts that the agents need next.',
+                claimId: 'llm_apis-120',
+                feedback: 'The finding "What least-recently-used eviction discards, and workflow-aware eviction" rules this out.',
+            },
+            {
+                text: 'Measure the first-token saving under the cache memory pressure that production sees, and test an eviction policy that knows which agent runs next.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how much of the traffic to a model repeats.',
+        seeLessonId: 'how-much-traffic-repeats',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.howMuchTrafficRepeats = {
+    id: 'how-much-traffic-repeats',
+    area: 'llm_apis',
+    title: 'How much traffic repeats',
+    claimIds: ['llm_apis-86', 'llm_apis-83', 'llm_apis-39', 'llm_apis-85'],
+    headings: {
+        idea: 'Is a Semantic Cache Worth It?',
+        show: 'What Repeated and What a Hit Saved',
+        apply: 'Sizing a Semantic Cache',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team debates a semantic cache in front of the model. One side says that users never ask the same thing twice, so a cache is dead weight. The other side wants to set one similarity threshold, guess one hit rate for all traffic, and call it done. Both sides sound sure, and neither has looked at the logs. This lesson looks at how much traffic repeats and what a cache hit saves, in studies from 2023 to 2025.',
+    show: {
+        illustrative: false,
+        alt: 'About 31 percent of the queries sent to LLM web services repeated an earlier query, in one 2024 study on ChatGPT-era services. Semantic cache hit rates reached 40 to 60 percent for high-repetition categories such as code and 5 to 15 percent for volatile ones, in one 2025 analysis with models that the row does not name. On repetitive customer-service queries, a semantic cache cut API calls by up to 68.8 percent with more than 97 percent of hits correct, in 2023 and 2024 deployments in front of GPT models. A cache hit returned 4 to 12 times faster than a call, and 45.1 percent of GPT-4 grading requests could be served from the cache, in two 2025 sources.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-816. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Queries that repeat against new ones', 'About 31 percent repeated an earlier query', 'One study, 2024, ChatGPT-era services'],
+                ['Code against volatile query categories', 'Hit rates of 40 to 60 percent against 5 to 15 percent', 'One analysis, 2025, models not named'],
+                ['A semantic cache against calling the model each time', 'API calls cut by up to 68.8 percent, with more than 97 percent of hits correct', '2023 and 2024 deployments, GPT models'],
+                ['A cache hit against a call to the model', '4 to 12 times faster, and 45.1 percent of GPT-4 grading requests served from the cache', '2025 EdTech deployment (GPT-4) and multi-turn cache'],
+            ],
+            claimIds: ['llm_apis-86', 'llm_apis-83', 'llm_apis-39', 'llm_apis-85'],
+        },
+    },
+    // QUIZ-816. From the reader's own case (does anything repeat), to the categories that repeat, to what a cache saved in calls and in time.
+    findings: [
+        {
+            heading: 'Queries that repeat against new ones',
+            text: 'How much of the traffic repeats at all? About 31 percent of the queries sent to LLM web services repeat an earlier query. One 2024 user-centric caching study on ChatGPT-era services found this, and the row does not name the models. The share depends on the workload.',
+            claimId: 'llm_apis-86',
+            check: { statement: 'In one 2024 study, almost none of the queries sent to LLM web services repeated an earlier query.', verdict: 'False' },
+            badge: 'One study, 2024, ChatGPT-era services',
+        },
+        {
+            heading: 'Code against volatile query categories',
+            text: 'Does every kind of query repeat at the same rate? Semantic cache hit rates vary by query category: high-repetition categories such as code reached 40 to 60 percent, while volatile or low-repetition categories reached 5 to 15 percent. One 2025 analysis of heterogeneous LLM serving workloads found this, and the row does not name the models. The same analysis found that one fixed threshold gave false hits in dense embedding regions and missed paraphrases in sparse ones.',
+            claimId: 'llm_apis-83',
+            check: { statement: 'In one 2025 analysis, code queries reached semantic cache hit rates of 40 to 60 percent.', verdict: 'True' },
+            badge: 'One analysis, 2025, models not named',
+        },
+        {
+            heading: 'A semantic cache against calling the model each time',
+            text: 'What does a semantic cache save on repetitive traffic? On repetitive customer-service queries, a semantic cache cut API calls by up to 68.8 percent, with more than 97 percent of hits correct. Deployments in 2023 and 2024 in front of GPT models found this, and the row does not name the model versions. The savings depend on how repetitive the traffic is.',
+            claimId: 'llm_apis-39',
+            check: { statement: 'In 2023 and 2024 deployments, most semantic cache hits on customer-service queries were wrong.', verdict: 'False' },
+            badge: '2023 and 2024 deployments, GPT models',
+        },
+        {
+            heading: 'A cache hit against a call to the model',
+            text: 'And how much time does a hit save? A semantic cache hit returned 4 to 12 times faster than calling the model. In one grading workload, 45.1 percent of GPT-4 requests could be served from the cache. A 2025 EdTech deployment of 94,913 student answers graded by GPT-4 and a 2025 multi-turn cache found this, and the row names no model for the speed figure.',
+            claimId: 'llm_apis-85',
+            check: { statement: 'In 2025 sources, a semantic cache hit returned no faster than calling the model.', verdict: 'False' },
+            badge: '2025 EdTech deployment (GPT-4) and multi-turn cache',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Queries sent to LLM web services: about what share repeat an earlier query?',
+                min: 0, max: 100, low: 31, high: 31, unit: '%', claimId: 'llm_apis-86',
+                reveal: 'About 31 percent, in one 2024 study on ChatGPT-era services.',
+            },
+            {
+                question: 'A semantic cache on repetitive customer-service queries: by up to how many percent did it cut API calls?',
+                min: 0, max: 100, low: 68.8, high: 68.8, unit: '%', claimId: 'llm_apis-39',
+                reveal: 'By up to 68.8 percent, in 2023 and 2024 deployments in front of GPT models.',
+            },
+            {
+                question: 'A grading workload sent to GPT-4: what share of the requests could be served from a semantic cache?',
+                min: 0, max: 100, low: 45.1, high: 45.1, unit: '%', claimId: 'llm_apis-85',
+                reveal: '45.1 percent, in a 2025 EdTech deployment of 94,913 student answers graded by GPT-4.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your service answers support questions, code questions and questions on fast-changing news. A colleague says that queries to a model almost never repeat, and that a cache hit saves no real time. Another wants one similarity threshold and one expected hit rate for all three kinds of query. Someone else fears that a semantic cache mostly returns wrong answers. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Skip the cache, because queries to an LLM service almost never repeat an earlier one.',
+                claimId: 'llm_apis-86',
+                feedback: 'The finding "Queries that repeat against new ones" rules this out.',
+            },
+            {
+                text: 'Expect one hit rate across all three kinds of query, and set one fixed similarity threshold for them.',
+                claimId: 'llm_apis-83',
+                feedback: 'The finding "Code against volatile query categories" rules this out.',
+            },
+            {
+                text: 'Skip the cache on the support questions, because most semantic cache hits on such queries are wrong.',
+                claimId: 'llm_apis-39',
+                feedback: 'The finding "A semantic cache against calling the model each time" rules this out.',
+            },
+            {
+                text: 'Skip the cache, because a hit returns about as slowly as a call to the model.',
+                claimId: 'llm_apis-85',
+                feedback: 'The finding "A cache hit against a call to the model" rules this out.',
+            },
+            {
+                text: 'Measure how often your own queries repeat in each category, size the cache from that, and check a sample of the hits for correctness.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-816. No seeLessonId: the next lesson of the group, when-a-semantic-cache-is-wrong, comes in QUIZ-817 (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover a semantic cache hit that returns a wrong answer.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz816Lessons = [exports.whatBreaksAPrefixCacheHit, exports.cacheMemoryAndEviction, exports.howMuchTrafficRepeats];

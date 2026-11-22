@@ -367,6 +367,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
         apisGroup(cachingReuse, [
             'prompt-caching-at-the-provider',
+            'what-breaks-a-prefix-cache-hit',
+            'cache-memory-and-eviction',
+            'how-much-traffic-repeats',
         ]),
     ],
 };
