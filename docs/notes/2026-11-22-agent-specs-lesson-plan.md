@@ -423,3 +423,13 @@ The batches log each decision here, with the ticket id first.
   375 px. The lessons use only the `table` graphic and a detective case,
   which other areas draw. Plan Step 9 looks at every lesson of the area at
   both widths.
+- QUIZ-806-16. A fresh read found six slips, and each one held against its
+  row. The lesson 30 alt now says "the row names no model". The `-55` and
+  `-56` clues name one interview and repository study. Each label keeps a
+  suffix, because `DetectiveCase.vue` uses the label as its key. The lesson
+  30 takeaway now adds a check during each change, so that it answers the
+  `-56` finding. The `-70` aside names the transcript-only method as the 2025
+  part, and says that 37 and 33 percent are the 2026 results. The `-70` table
+  cell now equals its badge. The `-77` check names 2026 studies, because the
+  boundary gives the agreement limit to 2026 code models, not to the
+  hemodialysis study.

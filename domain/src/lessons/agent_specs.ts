@@ -347,7 +347,7 @@ export const elicitingRequirementsWithAModel: Lesson = {
             rows: [
                 ['An LLM interviewer on explicit against implicit requirements', 'Explicit requirements surfaced well, fewer than half of the implicit ones, and effective questions came late', 'Seven models not named, simulated users, 2026'],
                 ['Model follow-up questions against human-written ones', 'No worse on clarity, relevance and informativeness, and better when guided by interviewer-mistake types', 'One study, GPT-4o, 2025'],
-                ['A transcript alone against a transcript with an analogous system', 'NFR F1 rose from 37 to 67 percent for ChatGPT-5 and from 33 to 62 percent for DeepSeek-V3', 'Small case studies, 2026'],
+                ['A transcript alone against a transcript with an analogous system', 'NFR F1 rose from 37 to 67 percent for ChatGPT-5 and from 33 to 62 percent for DeepSeek-V3', 'ChatGPT-5 and DeepSeek-V3, small case studies, 2026'],
             ],
             claimIds: ['agent_specs-69', 'agent_specs-71', 'agent_specs-70'],
         },
@@ -376,7 +376,7 @@ export const elicitingRequirementsWithAModel: Lesson = {
             badge: 'ChatGPT-5 and DeepSeek-V3, small case studies, 2026',
             aside: {
                 heading: 'Where the baseline came from',
-                text: 'The baseline came from a 2025 study with ChatGPT-4 and DeepSeek-V3, by the same research group. That study found weak handling of ambiguity and categorization.',
+                text: 'The transcript-only baseline method came from a 2025 study by the same research group, with ChatGPT-4 and DeepSeek-V3. That study found weak handling of ambiguity and categorization. The 37 and 33 percent start values are the 2026 results for ChatGPT-5 and DeepSeek-V3.',
             },
         },
     ],
@@ -483,7 +483,7 @@ export const fromRequirementsToFormalLogic: Lesson = {
             heading: 'Disagreeing formalizations against agreeing ones',
             text: 'And how do you find the requirement that has more than one reading? Disagreement between independent formalizations of one requirement is a usable ambiguity signal. Requirements with several readings produced formalizations that an SMT solver proved inequivalent, in one 2026 study of medical-device safety requirements for hemodialysis, and the row does not name the model. In the same study, concrete SMT counterexamples raised verified accuracy from 55.4 to 98.5 percent. The signal works one way only: 2026 code models often collapse onto one wrong reading, so agreement between samples does not show that a requirement is clear.',
             claimId: 'agent_specs-77',
-            check: { statement: 'In one 2026 study, model not named, agreeing formalizations showed that a requirement was clear.', verdict: 'False' },
+            check: { statement: 'In 2026 studies, agreement between formalizations or samples showed that a requirement was clear.', verdict: 'False' },
             badge: 'One study, 2026, model not named',
         },
     ],
@@ -554,7 +554,7 @@ export const howExperiencedDevelopersUseSpecs: Lesson = {
     idea: 'Suppose that you read a launch post for a spec-driven tool, and the demo looks like magic. A developer writes a specification, presses a button, and goes for coffee while the agent builds the feature. You start to wonder whether the people who use these tools every day really work like that. This lesson looks at how experienced developers use specifications with agents, in qualitative studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Experienced developers do not hand off whole tasks: they keep control of design and planning and treat specifications as artifacts that they test and version alongside code, in qualitative studies from 2025 and 2026 that name no model. Practitioners apply spec-driven development selectively, mainly to new features, rather than to every change, in a 2026 interview and repository study and a 2026 practice report. Practitioners check the specification against the code mainly when a change is finished, not continuously, and the implementation detail in specifications helps agents, but the authors say that it may make the specifications decay, in the same 2026 study.',
+        alt: 'Experienced developers do not hand off whole tasks: they keep control of design and planning and treat specifications as artifacts that they test and version alongside code, in qualitative studies from 2025 and 2026, and the row names no model. Practitioners apply spec-driven development selectively, mainly to new features, rather than to every change, in a 2026 interview and repository study and a 2026 practice report. Practitioners check the specification against the code mainly when a change is finished, not continuously, and the implementation detail in specifications helps agents, but the authors say that it may make the specifications decay, in the same 2026 study.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -600,11 +600,11 @@ export const howExperiencedDevelopersUseSpecs: Lesson = {
             { label: 'The change list', text: 'The team wrote specifications only for new features, not for bug fixes or small changes.' },
             { label: 'The specification files', text: 'The specifications list class names, function signatures and file paths, and the team compared them with the code only when a change was finished.' },
             {
-                label: 'The 2026 interview study', claimId: 'agent_specs-56',
+                label: 'The 2026 interview and repository study, on checks', claimId: 'agent_specs-56',
                 text: 'In a 2026 study, practitioners checked specifications against code mainly when a change was finished, and the authors say that implementation detail may make specifications decay.',
             },
             {
-                label: 'The 2026 repository study', claimId: 'agent_specs-55',
+                label: 'The 2026 interview and repository study, on changes', claimId: 'agent_specs-55',
                 text: 'In the same 2026 study, practitioners applied spec-driven development mainly to new features, not to every change.',
             },
             {
@@ -637,7 +637,7 @@ export const howExperiencedDevelopersUseSpecs: Lesson = {
                 feedback: 'The finding "Checking at the end of a change against checking continuously" rules this out.',
             },
             {
-                text: 'Keep design and planning with the team, start with specifications for new features, and test and version the specifications with the code.',
+                text: 'Keep design and planning with the team, start with specifications for new features, test and version the specifications with the code, and check them against the code during each change, so that their implementation detail does not decay unseen.',
                 feedback: 'This answers each finding. It is our advice, not a tested recipe.',
             },
         ],
