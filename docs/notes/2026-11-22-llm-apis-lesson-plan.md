@@ -472,3 +472,8 @@ The batches log each decision here, with the ticket id first.
   `a-valid-output-can-be-wrong`, comes in QUIZ-814, and that merge adds the
   link (QUIZ-753-3). The look at each page at 1280 px and 375 px did not run
   in this batch, as in QUIZ-811-10.
+- QUIZ-813-6. The fresh read reversed QUIZ-813-3: the `-17` row gives no
+  year, and the year is only in the source list, so the finding, alt, table
+  and badge give no year. It also tightened the `-15` and `-18` checks, the
+  `-18` reveal, and the lesson 7 scenario ("lost little accuracy", as Opus
+  4.7 still lost 5.3 points in `-16`).

@@ -350,7 +350,7 @@ export const theFormatTax: Lesson = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your team puts a strict JSON format on a reasoning task, because a format only changes the shape of the answer. The largest model kept its accuracy, so the team moves the same format to a small, cheap model that already runs near its limits on the task. Nobody compares the answers with and without the format. What do you do?',
+        scenario: 'Your team puts a strict JSON format on a reasoning task, because a format only changes the shape of the answer. The largest model lost little accuracy, so the team moves the same format to a small, cheap model that already runs near its limits on the task. Nobody compares the answers with and without the format. What do you do?',
         hook: true,
         options: [
             {
@@ -408,7 +408,7 @@ export const reasonFirstFormatSecond: Lesson = {
             heading: 'Reasoning before the format against an answer with no reasoning first',
             text: 'Can you keep the format and still get the accuracy back? Letting the model reason before it formats recovers most of the accuracy that structured output costs. The fix takes three forms: a reasoning field before the answer field, a free draft before constrained decoding, or a second formatting pass. Five 2026 studies found this on open-weight and API models, including Claude Sonnet 4.6 and Opus 4.7, and the row does not name the rest. A required reasoning field raised schema-only accuracy by 15 to 24 points where there was headroom.',
             claimId: 'llm_apis-15',
-            check: { statement: 'In five 2026 studies, a free draft before constrained decoding recovered most of the lost accuracy.', verdict: 'True' },
+            check: { statement: 'In five 2026 studies, letting the model reason before it formats recovered most of the lost accuracy.', verdict: 'True' },
             badge: 'Five 2026 studies, Claude Sonnet 4.6, Opus 4.7',
         },
         {
@@ -461,15 +461,15 @@ export const theSameFormatOnAnotherModel: Lesson = {
     idea: 'Suppose that structured output raised your score on one model, so you keep the same JSON format when you move to a new model. The prompt also carries an expert persona and a line that says the task is urgent, and each of those was harmless when you tried it alone. The before-and-after score looked good the first time, so the move looks safe. This lesson looks at what the same format does on another model, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Structured output raised Gemini 2.5 Pro from 53 to 66 percent all-correct and cut GPT-5-Thinking from 76 to 53 percent on 100 radiology cases, in a study published in 2026. On GPT-4o, causal analysis found no causal effect of structured output in 43 of 48 scenarios, where coarse metrics had reported positive, negative or neutral effects, in one 2025 study. JSON output, an expert persona and urgency wording together cut pass@1 by up to 12.2 points beyond the additive prediction on GPT-4o-mini, on HumanEval+ in 2026.',
+        alt: 'Structured output raised Gemini 2.5 Pro from 53 to 66 percent all-correct and cut GPT-5-Thinking from 76 to 53 percent on 100 radiology cases. On GPT-4o, causal analysis found no causal effect of structured output in 43 of 48 scenarios, where coarse metrics had reported positive, negative or neutral effects, in one 2025 study. JSON output, an expert persona and urgency wording together cut pass@1 by up to 12.2 points beyond the additive prediction on GPT-4o-mini, on HumanEval+ in 2026.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-813. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Structured output on Gemini 2.5 Pro against GPT-5-Thinking', 'Gemini 2.5 Pro rose from 53 to 66 percent all-correct, and GPT-5-Thinking fell from 76 to 53 percent', '100 radiology cases, published 2026'],
-                ['Causal analysis against coarse metrics', 'No causal effect of structured output in 43 of 48 scenarios on GPT-4o', 'One study, 2025, GPT-4o'],
-                ['JSON with a persona and urgency against each one alone', 'Pass@1 fell by up to 12.2 points beyond the additive prediction on GPT-4o-mini', 'HumanEval+, 2026, GPT-4o-mini'],
+                ['Structured output on Gemini 2.5 Pro against GPT-5-Thinking', 'Gemini 2.5 Pro rose from 53 to 66 percent all-correct, and GPT-5-Thinking fell from 76 to 53 percent', '100 radiology cases'],
+                ['Causal analysis against coarse metrics on GPT-4o','No causal effect of structured output in 43 of 48 scenarios on GPT-4o', 'One study, 2025, GPT-4o'],
+                ['JSON output with a persona and urgency against each one alone', 'Pass@1 fell by up to 12.2 points beyond the additive prediction on GPT-4o-mini', 'HumanEval+, 2026, GPT-4o-mini'],
             ],
             claimIds: ['llm_apis-17', 'llm_apis-18', 'llm_apis-23'],
         },
@@ -478,16 +478,16 @@ export const theSameFormatOnAnotherModel: Lesson = {
     findings: [
         {
             heading: 'Structured output on Gemini 2.5 Pro against GPT-5-Thinking',
-            text: 'Does a format that helps one model help the next one? The effect of structured output is model-specific and can reverse between models on one task. On 100 radiology cases, it raised Gemini 2.5 Pro from 53 to 66 percent all-correct and cut GPT-5-Thinking from 76 to 53 percent, in a study published in 2026. A 22,140-run factorial study also found effects that differ by model: o3-mini improved under structure, and the GPT-4o family degraded.',
+            text: 'Does a format that helps one model help the next one? The effect of structured output is model-specific and can reverse between models on one task. On 100 radiology cases, it raised Gemini 2.5 Pro from 53 to 66 percent all-correct and cut GPT-5-Thinking from 76 to 53 percent. A 22,140-run factorial study also found effects that differ by model: o3-mini improved under structure, and the GPT-4o family degraded.',
             claimId: 'llm_apis-17',
             check: { statement: 'On 100 radiology cases, structured output raised both Gemini 2.5 Pro and GPT-5-Thinking.', verdict: 'False' },
-            badge: 'Gemini 2.5 Pro, GPT-5-Thinking, published 2026',
+            badge: 'Gemini 2.5 Pro, GPT-5-Thinking, 100 radiology cases',
         },
         {
             heading: 'Causal analysis against coarse metrics on GPT-4o',
             text: 'So was the change in your before-and-after score caused by the format? On GPT-4o, causal analysis found no causal effect of structured output in 43 of 48 scenarios, where coarse metrics had reported positive, negative or neutral effects. One 2025 study found this across eight reasoning tasks. In the same study, OpenAI o3 was more resilient to output format than GPT-4o and GPT-4.1.',
             claimId: 'llm_apis-18',
-            check: { statement: 'In one 2025 study on GPT-4o, coarse metrics and causal analysis agreed on most scenarios.', verdict: 'False' },
+            check: { statement: 'In one 2025 study on GPT-4o, causal analysis found a causal effect of structured output in most scenarios.', verdict: 'False' },
             badge: 'One study, 2025, GPT-4o',
         },
         {
@@ -509,7 +509,7 @@ export const theSameFormatOnAnotherModel: Lesson = {
             {
                 question: 'Causal analysis of structured output on GPT-4o: in how many of 48 scenarios did it find no causal effect?',
                 min: 0, max: 48, low: 43, high: 43, unit: ' scenarios', claimId: 'llm_apis-18',
-                reveal: '43 of 48, in one 2025 study, where coarse metrics had reported effects.',
+                reveal: '43 of 48, in one 2025 study, where coarse metrics had reported positive, negative or neutral effects.',
             },
             {
                 question: 'JSON output, an expert persona and urgency wording together on GPT-4o-mini: by up to how many points did pass@1 fall beyond the additive prediction?',
