@@ -359,7 +359,7 @@ exports.cannotReadCannotCheck = {
             rows: [
                 ['People who cannot program, warned that the AI errs', 'Still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly', 'Business users, 2025, models not named'],
                 ['Beginning programmers reading code that they did not write', 'Understood what the code does in only 32.5 percent of task instances, with automation bias among the causes', '32 CS1 students, 2025, models not named'],
-                ['Novices who hand the whole task to the assistant', 'Often hand over the whole task and rarely verify the solution', 'CS1 students, ChatGPT 2024 and Replit 2025'],
+                ['Novices who hand the whole task to the assistant', 'Often hand over the whole task and rarely verify the solution', 'Students, ChatGPT 2024 and Replit 2025'],
             ],
             claimIds: ['vibe_coding-21', 'vibe_coding-22', 'vibe_coding-45'],
         },
@@ -386,7 +386,7 @@ exports.cannotReadCannotCheck = {
             text: 'What do novices do when they get an AI assistant? Novices given an AI assistant often hand it the whole task and rarely verify the solution that it returns. In a 2024 study of 15 CS1 students with ChatGPT, about a third of cases pasted the full task. The second source is a 2025 think-aloud study of students in Replit. The row names ChatGPT and Replit, which are products, but no model.',
             claimId: 'vibe_coding-45',
             check: { statement: 'In a 2024 study with ChatGPT, novices often handed the assistant the whole task.', verdict: 'True' },
-            badge: 'CS1 students, ChatGPT 2024 and Replit 2025',
+            badge: 'Students, ChatGPT 2024 and Replit 2025',
         },
     ],
     myth: {
@@ -502,7 +502,7 @@ exports.silentFailures = {
                 reveal: '13 of 14 coding systems, in a 2026 study.',
             },
             {
-                question: 'In audited deliveries of generated apps, how often did the controls not respond?',
+                question: 'In audited deliveries of generated apps, how often were there unresponsive controls?',
                 min: 0, max: 100, low: 90.1, high: 90.1, unit: 'percent', claimId: 'vibe_coding-100',
                 reveal: '90.1 percent of the time, in 2026 studies.',
             },
@@ -515,7 +515,7 @@ exports.silentFailures = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'A clinic team built a scheduling tool with a coding agent. Every automated test passes, the staff love it in a usability survey, the screens match the design, and the generated reports run without errors. The team asks to deploy it now. What do you do?',
+        scenario: 'A clinic team built a scheduling tool with a coding agent. Every automated test passes, the staff love it in a usability survey, the screens match the design, and the generated script that analyzes the lab results runs without errors. The team asks to deploy it now. What do you do?',
         hook: true,
         options: [
             {
@@ -529,7 +529,7 @@ exports.silentFailures = {
                 feedback: 'The finding "How a generated web app looks against how it behaves" rules this out.',
             },
             {
-                text: 'Trust the generated reports, because code that runs without errors gives correct results.',
+                text: 'Trust the lab result analysis, because generated analysis code that runs without errors gives correct results.',
                 claimId: 'vibe_coding-74',
                 feedback: 'The finding "Code that runs against code that is scientifically right" rules this out.',
             },
@@ -565,7 +565,7 @@ exports.checkingWithoutReadingTheCode = {
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-787. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Checking the data against checking the code', 'They compare results with values they already know and inspect intermediate tables', 'Analysts, 2024, Code Interpreter and ChatGPT'],
+                ['Checking the data against checking the code', 'They compare results with values they already know and inspect intermediate tables', 'Analysts and users, 2024, Code Interpreter and ChatGPT'],
                 ['Outputs on chosen inputs against reading the program', 'Non-programmers matched expert annotators at 75 percent accuracy', 'Codex 2022, and 18 users 2025'],
                 ['Visible steps against a chat reply with raw code', 'Errors were easier to find with visible steps', 'Four small studies, 2023-2025, models not named'],
                 ['Interactive step explanations against earlier correction methods', 'Accuracy rose from 48 to 85 percent, against 56 and 67 percent', 'SQLucid, 2024, models not named'],
@@ -580,7 +580,7 @@ exports.checkingWithoutReadingTheCode = {
             text: 'What do people check when an AI hands them a data analysis? People who check an AI-generated data analysis check the data as much as the code. They compare results with values that they already know and inspect intermediate tables, and experienced analysts plan their checks systematically. A 2024 qualitative study of 22 analysts with Code Interpreter output of 2023 found this, with a 2024 formative study of 8 users of ChatGPT data analysis. Both samples are small and qualitative, and the row names the products but no model.',
             claimId: 'vibe_coding-72',
             check: { statement: 'In 2024 studies, people checking an AI data analysis compared results with values they already knew.', verdict: 'True' },
-            badge: 'Analysts, 2024, Code Interpreter and ChatGPT',
+            badge: 'Analysts and users, 2024, Code Interpreter and ChatGPT',
         },
         {
             heading: 'Outputs on chosen inputs against reading the program',
@@ -593,7 +593,7 @@ exports.checkingWithoutReadingTheCode = {
             heading: 'Visible steps against a chat reply with raw code',
             text: 'Does it help to break the analysis into steps that you can see? Breaking AI-generated data analysis into visible steps helps people check it. Step-wise or phase-wise decomposition, helper columns and visual traces of the code made errors easier to find than a chat reply with raw code. Four small within-subjects studies from 2023 to 2025, with 18, 24, 12 and 18 people, used code generators of those years, and the row does not name the models. These were research prototypes, not commercial builders, and in a 2025 survey step formatting helped business users only partly.',
             claimId: 'vibe_coding-71',
-            check: { statement: 'In four small studies, visible steps made errors easier to find than a chat reply with raw code.', verdict: 'True' },
+            check: { statement: 'In four small studies from 2023 to 2025, visible steps made errors easier to find than raw code.', verdict: 'True' },
             badge: 'Four small studies, 2023-2025, models not named',
         },
         {
@@ -613,7 +613,7 @@ exports.checkingWithoutReadingTheCode = {
                 reveal: '75 percent, in a 2022 text-to-SQL study with Codex candidates.',
             },
             {
-                question: 'With interactive step-by-step explanations of a generated query, the accuracy of non-experts rose from 48 percent to what?',
+                question: 'With interactive step-by-step explanations of a generated query, the accuracy of participants rose from 48 percent to what?',
                 min: 0, max: 100, low: 85, high: 85, unit: 'percent', claimId: 'vibe_coding-101',
                 reveal: '85 percent, in a 2024 user study with research prototypes.',
             },

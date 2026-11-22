@@ -322,3 +322,17 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-787-8. The domain build failed only on "practice-citations.ts or
   folklore-claims.ts is stale" (QUIZ-548, CRLF). `npx tsc` and
   `node ../scripts/check-lessons.mjs` in `domain/` both passed.
+- QUIZ-787-9. The fresh read found three overclaims in short strings. The
+  `-45` badge and table cell said "CS1 students", but the 2025 Replit study
+  is of "students", so both now say "Students". The `-72` badge and cell
+  left out the 8 ChatGPT users, so both now say "Analysts and users". The
+  `-71` check left out the years. It now says "from 2023 to 2025", and
+  "than raw code" replaces "than a chat reply with raw code" to stay inside
+  20 words.
+- QUIZ-787-10. The `silent-failures` ship-it applied `-74`, which holds for
+  domain-specific scientific code, to the reports of a scheduling tool. The
+  scenario now has a generated script that analyzes lab results, and the
+  `-74` option is about that analysis code. The `-100` round asks how often
+  deliveries had unresponsive controls, as the row counts them. The `-101`
+  round says "participants", not "non-experts", because the row found no
+  significant gap by expertise.
