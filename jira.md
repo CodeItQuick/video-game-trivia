@@ -30542,7 +30542,7 @@ batch in its own worktree on `quiz-791-vibe-coding`, and merge it into
 ---
 
 ### QUIZ-792 · Two Vibe Coding claim counts on disk are stale
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** planning the Vibe Coding lessons on 2026-11-22. The header
 of `domain/src/vibe_coding_questions/vibe-coding-categories.ts` says at line 16
 "Five and not six, because the ledger holds 29 keyable claims". Pass 8 of the
@@ -30563,10 +30563,12 @@ of the count that they give.
 - The research log gives the current mapping, or a new pass row records it
 - The domain build exits 0
 
+**Shipped:** 2026-11-22 in `4d8927a4`. The header of `vibe-coding-categories.ts` dates the count of 29 to 2026-11-11 and gives 84 keyable claims on 2026-11-22. Pass 9 of the research log records the count of 400 questions and 84 claims.
+
 **Commit:** `. d Correct the stale Vibe Coding claim counts`
 
 ### QUIZ-793 · Two Vibe Coding rows give one study two sample sizes
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the fresh read of the QUIZ-790 lessons on 2026-11-22. Rows
 `vibe_coding-10` and `vibe_coding-51` describe source [17] as a 2026 study of
 85 surveyed users. Row `vibe_coding-09` describes the same source [17] as a
@@ -30585,10 +30587,12 @@ part of the study each number counts.
 - Each lesson string that gives the sample matches the corrected row
 - The domain build exits 0
 
+**Shipped:** 2026-11-22 in `ce9b5964`. The source surveyed 85 users and interviewed 31 hackathon participants and 8 practitioners, 124 people in all. Row `-09` now gives the parts, as `-10` and `-51` do, and so does `where-the-evidence-stops`.
+
 **Commit:** `. d Give the Vibe Coding source [17] one sample size`
 
 ### QUIZ-794 · A gap guesser unit of "percent" reads as "50percent"
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the QUIZ-784 batch of E55 on 2026-11-22. `GapGuesser.vue`
 joins the guess and the unit with no space (`${guess}${round.unit}`, lines 54,
 55, 102 and 113). A round with `unit: 'percent'` therefore shows "50percent" on
@@ -30606,12 +30610,14 @@ screen reader.
   puts a space before a unit that starts with a letter
 - The frontend lesson tests pass
 
+**Shipped:** 2026-11-22 in `f9c88b3f`. The 14 rounds in `context_retrieval.ts` use `unit: '%'`, and no round in `domain/src/lessons/` uses 'percent'. The frontend tests pass.
+
 **Commit:** `. b Show the percent unit of the gap guesser with a sign`
 
 ---
 
 ### QUIZ-795 · writing-a-lesson does not state the 8-word badge limit
-**Type:** Process | **Priority:** P3
+**Type:** Process | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** E55 on 2026-11-22. `check-lessons.mjs` fails a finding badge
 of more than 8 words (`MAX_BADGE_WORDS`), but `writing-a-lesson` names no badge
 limit. Batch 1 and the QUIZ-784, QUIZ-785, QUIZ-787 and QUIZ-788 batches each
@@ -30627,6 +30633,8 @@ that the cut drops from the badge.
 - `writing-a-lesson` states the 8-word badge limit next to the 20-word check
   limit, with the rule for which note to drop when a badge does not fit
 - The skill names `MAX_BADGE_WORDS` as the source of the limit
+
+**Shipped:** 2026-11-22 in `c5645d15`. `writing-a-lesson` states the 8-word badge limit next to the 20-word check limit, names `MAX_BADGE_WORDS`, and says to drop a sample count first.
 
 **Commit:** `. p State the badge limit in writing-a-lesson`
 
@@ -31435,8 +31443,8 @@ flake can be fixed or tied to QUIZ-301.
 | QUIZ-789 | Write the error explanation, fix loop and waiting lessons                                                                     | E55 Vibe Coding Lessons                      | P3 | Yes       |
 | QUIZ-790 | Write the evidence limit, readiness cliff and non-coder lessons                                                               | E55 Vibe Coding Lessons                      | P3 | Yes       |
 | QUIZ-791 | Write the deployment and accessibility lessons                                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
-| QUIZ-792 | Two Vibe Coding claim counts on disk are stale                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-793 | Two Vibe Coding rows give one study two sample sizes                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-794 | A gap guesser unit of "percent" reads as "50percent"                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-795 | writing-a-lesson does not state the 8-word badge limit                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-792 | Two Vibe Coding claim counts on disk are stale                                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
+| QUIZ-793 | Two Vibe Coding rows give one study two sample sizes                                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
+| QUIZ-794 | A gap guesser unit of "percent" reads as "50percent"                                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
+| QUIZ-795 | writing-a-lesson does not state the 8-word badge limit                                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
 | QUIZ-796 | A branch play-through in role-track.spec.ts failed once and passed on rerun                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
