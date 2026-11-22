@@ -1,0 +1,409 @@
+# Building on LLM APIs lesson plan
+
+Written on 2026-11-22, for E57. The plan puts every Building on LLM APIs
+claim that keys a question and has no lesson into one lesson. It copies the
+shape of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The batches run
+from QUIZ-811 to QUIZ-824, and QUIZ-825 records a stale count.
+
+## The measure
+
+`claims-without-lesson.mjs llm_apis` listed **116 claims** with no lesson
+on 2026-11-22. Building on LLM APIs has no lesson yet. One lesson of another
+area cites an `llm_apis` claim: `tool-selection` in `agentic_coding` names
+`llm_apis-01`, so the script leaves `-01` out.
+
+**Fifteen rows are out before the list.** No lesson in this plan uses them as
+a finding:
+
+- `-01` stays in `tool-selection`. A claim is in one lesson of its area, and
+  this plan gives `-01` no `llm_apis` lesson. Its three questions then stay
+  out of each `llm_apis` boss fight, because a boss fight reads only the
+  claims of its own area.
+- `-24` is contested. A myth must be folklore, so it cannot be the myth of a
+  lesson. It keys no question.
+- The 13 folklore rows key no question, so the script does not list them.
+  Each one is the myth of one lesson, below.
+
+The ledger holds 131 rows: 8 strong, 109 moderate, 13 folklore and 1
+contested. All 116 listed claims go into a lesson. That gives **116 claims in
+40 lessons**, about 2.9 claims a lesson.
+
+## The lessons
+
+One mechanism a lesson, grouped by the six categories, in the order of
+`llm-apis-categories.ts`. Each claim sits in the group of the questions that
+it keys. The developer scan of 2026-11-22 found that each keyable claim keys
+questions of one category only. The number gives the reading order, so
+`groups.ts` takes the lessons in table order. A folklore claim goes in as a
+myth only if its boundary contradicts the lesson claims directly. Each batch
+reads every row again before it writes, and it can move a claim to another
+lesson of the plan.
+
+The games column names the games that the claims can carry. "Gap" is a gap
+guesser, and its value is in the claim text, by a read on 2026-11-22. "Ship"
+is a ship-it with `hook: true`. "Boss" is the count of bank questions that
+the boss fight picks for the lesson, with the count of distinct keyed
+questions in brackets, from the `Questions` column of the ledger. Each
+question keys one claim, so the distinct count is the sum of the key
+references of the lesson claims.
+
+| # | Category | Id | Lesson | Claims | Myth | Games | Boss |
+|---|---|---|---|---|---|---|---|
+| 1 | Tool Calling & Selection | `fewer-tools-in-front-of-the-model` | Fewer tools in front of the model | -02, -93 | -13 | Lineup, Ship | 5 (6) |
+| 2 | Tool Calling & Selection | `what-makes-one-call-harder` | What makes one call harder | -08, -03, -128 | | Gap (-08, -03), Ship | 5 (10) |
+| 3 | Tool Calling & Selection | `calls-that-depend-on-calls` | Calls that depend on calls | -04, -05, -124 | | Gap (-04, -05, -124), Ship | 5 (10) |
+| 4 | Tool Calling & Selection | `getting-the-arguments-right` | Getting the arguments right | -06, -97, -09, -95 | | Detective, Ship | 5 (13) |
+| 5 | Tool Calling & Selection | `when-a-tool-call-goes-wrong` | When a tool call goes wrong | -07, -94, -10, -96 | | Gap (-94, -96), Ship | 5 (12) |
+| 6 | Tool Calling & Selection | `how-the-call-is-made` | How the call is made | -11, -131, -92, -12 | | Gap (-131, -12), Ship | 5 (13) |
+| 7 | Structured Output & Schemas | `the-format-tax` | The format tax | -14, -16 | -82 | Gap (-16), Ship | 5 (7) |
+| 8 | Structured Output & Schemas | `reason-first-format-second` | Reason first, format second | -15, -58 | | Lineup, Ship | 5 (6) |
+| 9 | Structured Output & Schemas | `the-same-format-on-another-model` | The same format on another model | -17, -18, -23 | | Gap (-17, -18, -23), Ship | 5 (9) |
+| 10 | Structured Output & Schemas | `a-valid-output-can-be-wrong` | A valid output can be wrong | -19, -22 | -20 | Gap (-19, -22), Ship | 5 (6) |
+| 11 | Structured Output & Schemas | `what-constrained-decoding-fixes` | What constrained decoding fixes | -51, -50, -52, -59 | | Lineup, Ship | 5 (12) |
+| 12 | Structured Output & Schemas | `the-schema-is-a-prompt-too` | The schema is a prompt too | -21, -56, -130 | | Gap (-21, -130), Ship | 5 (9) |
+| 13 | Structured Output & Schemas | `picking-an-output-format` | Picking an output format | -53, -57, -55 | | Gap (-53), Ship | 5 (9) |
+| 14 | Structured Output & Schemas | `the-speed-and-repair-of-structured-output` | The speed and repair of structured output | -54, -129, -127 | | Gap (-54, -127), Ship | 5 (9) |
+| 15 | Caching & Reuse | `prompt-caching-at-the-provider` | Prompt caching at the provider | -35, -36, -37 | | Gap (-35, -37), Ship | 5 (11) |
+| 16 | Caching & Reuse | `what-breaks-a-prefix-cache-hit` | What breaks a prefix cache hit | -116, -117, -119 | | Gap (-117, -119), Ship | 5 (11) |
+| 17 | Caching & Reuse | `cache-memory-and-eviction` | Cache memory and eviction | -118, -120 | | Gap (-120), Ship | 5 (7) |
+| 18 | Caching & Reuse | `how-much-traffic-repeats` | How much traffic repeats | -86, -83, -39, -85 | | Gap (-86, -39, -85), Ship | 5 (13) |
+| 19 | Caching & Reuse | `when-a-semantic-cache-is-wrong` | When a semantic cache is wrong | -38, -84 | -40 | Gap (-84), Ship | 5 (7) |
+| 20 | Caching & Reuse | `choosing-the-similarity-model` | Choosing the similarity model | -89, -88 | -90 | Gap (-88), Ship | 5 (7) |
+| 21 | Caching & Reuse | `caches-that-match-more` | Caches that match more | -87, -91, -121 | | Gap (-87, -91, -121), Ship | 5 (11) |
+| 22 | Cost & Model Selection | `routing-between-cheap-and-expensive-models` | Routing between cheap and expensive models | -30, -66, -67, -115 | | Gap (-66, -115), Ship | 5 (14) |
+| 23 | Cost & Model Selection | `what-a-router-decides-on` | What a router decides on | -31, -64, -65, -63 | | Gap (-63), Ship | 5 (13) |
+| 24 | Cost & Model Selection | `routers-that-fall-short` | Routers that fall short | -60, -61 | -80 | Gap (-60), Ship | 5 (8) |
+| 25 | Cost & Model Selection | `a-small-model-with-more-tries` | A small model with more tries | -74, -62 | -75 | Gap (-74, -62), Ship | 5 (7) |
+| 26 | Cost & Model Selection | `is-the-bigger-model-better` | Is the bigger model better? | -76, -79, -77 | -78 | Lineup, Ship | 5 (10) |
+| 27 | Cost & Model Selection | `how-much-reasoning-to-pay-for` | How much reasoning to pay for | -32, -34 | -33 | Gap (-32), Ship | 5 (8) |
+| 28 | Cost & Model Selection | `batching-the-work` | Batching the work | -122, -123 | | Gap (-123), Ship | 5 (7) |
+| 29 | Latency & Streaming | `how-the-wait-feels` | How the wait feels | -25, -27, -28 | -26 | Gap (-25), Ship | 5 (10) |
+| 30 | Latency & Streaming | `output-tokens-set-the-time` | Output tokens set the time | -108, -109, -112 | | Lineup, Ship | 5 (11) |
+| 31 | Latency & Streaming | `where-the-server-wait-comes-from` | Where the server wait comes from | -68, -69, -70 | -81 | Detective, Ship | 5 (11) |
+| 32 | Latency & Streaming | `the-long-tail-of-output` | The long tail of output | -113, -110, -111, -114 | | Gap (-114), Ship | 5 (13) |
+| 33 | Latency & Streaming | `what-streaming-fixes` | What streaming fixes | -29, -71, -72, -73 | | Gap (-73), Ship | 5 (14) |
+| 34 | Latency & Streaming | `not-waiting-on-each-tool-call` | Not waiting on each tool call | -125, -126 | | Gap (-125), Ship | 5 (7) |
+| 35 | Failures & Maintenance | `rate-limits-and-retries` | Rate limits and retries | -41, -98, -99 | -100 | Gap (-98, -99), Ship | 5 (11) |
+| 36 | Failures & Maintenance | `retrying-without-doing-it-twice` | Retrying without doing it twice | -43, -42 | -44 | Gap (-42), Ship | 5 (8) |
+| 37 | Failures & Maintenance | `failures-you-do-not-see` | Failures you do not see | -46, -45, -107, -106 | | Detective, Ship | 5 (16) |
+| 38 | Failures & Maintenance | `when-the-model-is-retired` | When the model is retired | -101, -102 | | Gap (-101, -102), Ship | 5 (8) |
+| 39 | Failures & Maintenance | `an-upgrade-that-regresses` | An upgrade that regresses | -103, -104 | | Gap (-103), Ship | 5 (8) |
+| 40 | Failures & Maintenance | `what-an-integration-costs-to-keep` | What an integration costs to keep | -47, -48, -49, -105 | | Gap (-47, -49, -105), Ship | 5 (15) |
+
+**Every lesson can carry a ship-it.** In each lesson, each finding rules out
+one tempting choice. The batch confirms this when it writes the options. If a
+lesson fails that test, it follows the no-`shipIt` rule of `writing-a-lesson`.
+
+**Every lesson fills a boss fight.** `bossQuestions` picks up to five
+questions, one for each claim before any claim gets a second.
+`domain/tests/boss-fight.test.ts` fails a boss fight with fewer than three.
+Each listed claim keys three or four questions, and each lesson holds two
+claims or more. So each lesson keys six questions or more. The lowest count
+is 6, for lessons 1, 8 and 10. Each lesson
+takes `bossFight`, with `headings.close` set to "Boss fight". No lesson needs
+a thin claim paired for its count.
+
+**The page order.** Each lesson sets `order` from its games, as step 4 of
+`writing-a-lesson` says:
+
+- A lesson with a gap guesser takes `['idea', 'gapGuesser', 'findings',
+  'show', 'shipIt', 'close', 'sources']`.
+- A lesson with a detective case takes `['idea', 'findings', 'detective',
+  'show', 'shipIt', 'close', 'sources']`.
+- A lesson with a lineup takes `['idea', 'findings', 'show', 'shipIt',
+  'close', 'sources']`, with the lineup as its `show` graphic.
+
+**The ids are new.** No lesson in another area uses one of the 40 ids, by the
+check script on 2026-11-22.
+
+**The coverage check.** The script listed these 116 ids on 2026-11-22. Each
+one is in the Claims column above exactly once:
+
+- Tool Calling & Selection, 20: `-02` to `-12`, `-92` to `-97`, `-124`,
+  `-128` and `-131`.
+- Structured Output & Schemas, 22: `-14` to `-19`, `-21`, `-22`, `-23`,
+  `-50` to `-59`, `-127`, `-129` and `-130`.
+- Caching & Reuse, 19: `-35` to `-39`, `-83` to `-89`, `-91` and `-116` to
+  `-121`.
+- Cost & Model Selection, 19: `-30`, `-31`, `-32`, `-34`, `-60` to `-67`,
+  `-74`, `-76`, `-77`, `-79`, `-115`, `-122` and `-123`.
+- Latency & Streaming, 19: `-25`, `-27`, `-28`, `-29`, `-68` to `-73`,
+  `-108` to `-114`, `-125` and `-126`.
+- Failures & Maintenance, 17: `-41`, `-42`, `-43`, `-45` to `-49`, `-98`,
+  `-99` and `-101` to `-107`.
+
+The 13 folklore rows are `-13`, `-20`, `-26`, `-33`, `-40`, `-44`, `-75`,
+`-78`, `-80`, `-81`, `-82`, `-90` and `-100`, and each one is in the Myth
+column once.
+
+## The reading order of the groups
+
+The groups follow the order of the categories file, which its header calls the
+order that a player reads them in. The path starts with how the model calls a
+tool and how it returns a structured answer. Then it asks what a call can
+reuse, what a call costs and which model takes it. It closes with how long
+the user waits, and with what breaks once the integration runs.
+
+Inside each group, the first lesson is the case that a developer meets first:
+
+- Tool Calling & Selection opens with the tools that the model sees. Then it
+  shows what makes one call harder, and calls that depend on other calls. It
+  closes with the arguments, the failures of a call, and the form of the call.
+- Structured Output & Schemas opens with the format tax. Then it shows the
+  fix of reasoning before the format, and the model that reverses the effect.
+  It continues with valid output that is wrong, and with what constrained
+  decoding fixes. It closes with the schema as an instruction, the choice of
+  format, and the speed and repair of the output.
+- Caching & Reuse opens with prompt caching at the provider. Then it shows
+  what breaks a prefix cache hit, and what cache memory and eviction do. It
+  continues with how much traffic repeats, and when a semantic cache is wrong.
+  It closes with the similarity model, and with caches that match more.
+- Cost & Model Selection opens with routing between a cheap and an expensive
+  model. Then it shows what a router decides on, and routers that fall short.
+  It continues with a small model that tries more than once, and with the
+  size of the model. It closes with reasoning effort and with batch work.
+- Latency & Streaming opens with how the wait feels to the user. Then it
+  shows that output tokens set the time, where the server wait comes from,
+  and the long tail of output. It closes with streaming, and with calls that
+  do not block on each tool.
+- Failures & Maintenance opens with rate limits and retries. Then it shows
+  a safe retry, and failures that the service does not report. It closes
+  with model retirement, model upgrades, and the cost to keep an integration.
+
+## The batches
+
+Three lessons a batch, the upper limit that the skill sets, in plan order.
+Batches 13 and 14 hold two lessons each. QUIZ-825 follows the last batch.
+
+| Batch | Ticket | Title | Lessons |
+|---|---|---|---|
+| 1 | QUIZ-811 | Open the area, and write the tool list, call load and dependent call lessons | 1 Fewer tools in front of the model, 2 What makes one call harder, 3 Calls that depend on calls |
+| 2 | QUIZ-812 | Write the argument, tool failure and call form lessons | 4 Getting the arguments right, 5 When a tool call goes wrong, 6 How the call is made |
+| 3 | QUIZ-813 | Write the format tax, reason-first and model reversal lessons | 7 The format tax, 8 Reason first, format second, 9 The same format on another model |
+| 4 | QUIZ-814 | Write the valid output, constrained decoding and schema wording lessons | 10 A valid output can be wrong, 11 What constrained decoding fixes, 12 The schema is a prompt too |
+| 5 | QUIZ-815 | Write the output format, output speed and provider cache lessons | 13 Picking an output format, 14 The speed and repair of structured output, 15 Prompt caching at the provider |
+| 6 | QUIZ-816 | Write the prefix hit, cache eviction and repeat traffic lessons | 16 What breaks a prefix cache hit, 17 Cache memory and eviction, 18 How much traffic repeats |
+| 7 | QUIZ-817 | Write the wrong cache answer, similarity model and wider match lessons | 19 When a semantic cache is wrong, 20 Choosing the similarity model, 21 Caches that match more |
+| 8 | QUIZ-818 | Write the routing, router signal and router limit lessons | 22 Routing between cheap and expensive models, 23 What a router decides on, 24 Routers that fall short |
+| 9 | QUIZ-819 | Write the small model, model size and reasoning effort lessons | 25 A small model with more tries, 26 Is the bigger model better?, 27 How much reasoning to pay for |
+| 10 | QUIZ-820 | Write the batch work, perceived wait and output token lessons | 28 Batching the work, 29 How the wait feels, 30 Output tokens set the time |
+| 11 | QUIZ-821 | Write the server wait, long tail and streaming lessons | 31 Where the server wait comes from, 32 The long tail of output, 33 What streaming fixes |
+| 12 | QUIZ-822 | Write the parallel tool call, rate limit and safe retry lessons | 34 Not waiting on each tool call, 35 Rate limits and retries, 36 Retrying without doing it twice |
+| 13 | QUIZ-823 | Write the silent failure and model retirement lessons | 37 Failures you do not see, 38 When the model is retired |
+| 14 | QUIZ-824 | Write the model upgrade and maintenance cost lessons | 39 An upgrade that regresses, 40 What an integration costs to keep |
+
+**Batch 1 opens the area.** It does this setup work in its own commit, before
+any other batch starts (`writing-a-lesson`, step 1, log entry E52-3):
+
+1. Add `domain/src/lessons/llm_apis.ts`, with `area: 'llm_apis'` on each
+   lesson, a header that names E57 and this plan, and a marked section for
+   each batch.
+2. Import the batch array in `domain/src/lessons/index.ts`, and spread it into
+   `allLessons`.
+3. Add an `llm_apis` entry to `lessonGroups` in `groups.ts`. Build it from
+   `LLM_APIS_CATEGORIES` in
+   `domain/src/llm_apis_questions/llm-apis-categories.ts`, with a typed
+   helper as the `agent_specs` entry has. Add the plan path to the header
+   comment. Each batch adds its lessons to their groups.
+4. Add the four `llm_apis` tiers to `lessonBanks` in `boss-fight.ts`.
+   Without this entry, each boss fight of the area finds no question (log
+   entry E52-1).
+5. Add the branch to the per-area count in `server/tests/role-track.test.js`,
+   with the literal 3. Each later batch raises it by the size of the batch.
+6. Update the count literals in `domain/tests/lessons.test.ts`, and the
+   frontend snapshot, as step 7 of the skill says. Add an `llm_apis` case
+   to the group reading-order test, as E56 did for `agent_specs`.
+
+The branch already exists: `role-track.ts` declares the `llm-apis` branch,
+and `areaOf('llm-apis')` gives `llm_apis`. So the branch lists the lessons
+with no change to the track.
+
+**Batches that open a group.** Lessons 7, 15, 22, 29 and 35 each open a group,
+in batches 3, 5, 8, 10 and 12. Each of these batches grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts` (QUIZ-754-1).
+
+**After batch 1.** The bolt plan gives batch 1 a fresh agent read, and lands
+it on `more-lessons-available` before any parallel batch branches from it.
+Each later batch runs in its own worktree on `quiz-<n>-llm-apis`. It merges
+into `more-lessons-available` as soon as it is done, with a real merge commit,
+and the claims script runs after each merge. E56 found that a new worktree
+started from `main`. So each batch checks its base commit before its first
+edit.
+
+## The links between lessons
+
+The schema holds one `seeLessonId`. Each lesson links to the next lesson of
+its group, under the chain rules of `writing-a-lesson`:
+
+- The last lesson of a group links to the first lesson of the next group:
+  6 to 7, 14 to 15, 21 to 22, 28 to 29 and 34 to 35.
+- Lesson 1 takes the Overlap link `tool-selection`, below, which wins over
+  the chain. So lesson 1 does not link to lesson 2.
+- Lesson 40 is the last lesson of the area, and it has no Overlap link. So it
+  sets no `seeLessonId`.
+- A batch whose next lesson is on another branch leaves the link out, and the
+  merge of the next batch adds it (QUIZ-753-3).
+
+## Overlap with the lessons of other areas
+
+The `agentic_coding` ledger holds five rows next to this area
+(`agentic_coding.md`, lines 75 to 80 and the row `-145`):
+
+- `agentic_coding-26` and the folklore row `-31` grade the long tool list.
+  The lesson `tool-selection` in `agentic_coding.ts` cites both, and
+  `llm_apis-01`. Lesson 1 and `tool-selection` share this subject. The `-13`
+  myth of lesson 1 is the `-31` belief. So lesson 1 takes `seeLessonId:
+  'tool-selection'`. The link does not replace the `seeLessonId` of
+  `tool-selection` (QUIZ-754-4).
+- `agentic_coding-28` grades how the metadata of a tool drives the choice.
+  No lesson teaches it, and the agentic claims script lists it. Lesson 1 is
+  the closest subject. A later agentic lesson on `-28` names lesson 1 as its
+  Overlap link.
+- `agentic_coding-30` states the `llm_apis-08` finding with the same factors
+  of 1.59, 1.37 and 1.22. No lesson teaches it, and the agentic claims script
+  lists it. Lesson 2 teaches `-08`. A later agentic lesson on `-30` repeats
+  lesson 2, so it links to lesson 2 and does not teach the figures again.
+- `agentic_coding-145` grades compression that raised the bill of a coding
+  agent, because prompt-cache traffic dominated input cost. It keys no
+  question, so it has no lesson. Lesson 15 teaches `-37`, the same mechanism
+  on the API. Lesson 15 can name the agent bill in `notCovered`, with no
+  link (QUIZ-756-1).
+
+The ledger header gives other subjects to other ledgers (ADR 0003). A lesson
+states no finding on temperature, prompt wording, retrieval as a technique,
+the agent loop, attacks or eval design.
+
+## Rows that name no model
+
+The ledger header says that each claim names its model generation. A read of
+the claim and boundary columns of all 131 rows on 2026-11-22 sorts them into
+three sets. A "model" here is a named model with a version or a size, such
+as GPT-4o or Qwen2.5-0.5B.
+
+These 29 rows name one model or more:
+
+`-01`, `-04`, `-07`, `-08`, `-09`, `-12`, `-14`, `-15`, `-16`, `-17`, `-18`,
+`-19`, `-21`, `-22`, `-23`, `-32`, `-34`, `-35`, `-37`, `-41`, `-51`, `-53`,
+`-57`, `-65`, `-76`, `-85`, `-103`, `-108` and `-122`.
+
+These 19 rows name only a product, a provider, a model family, a model era,
+a serving engine or a cache tool, and no model version for the finding:
+
+- Products or services: `-29` (ChatGPT, Claude and Bard), `-46` (Claude and
+  ChatGPT), `-49` (Claude Code, Codex CLI and Gemini CLI) and `-86`
+  (ChatGPT-era services).
+- Providers: `-48` (OpenAI integrations), `-98` (Anthropic, OpenAI and local
+  APIs), `-101` and `-102` (OpenAI, Anthropic and Google retirements).
+- Families or eras: `-30` (GPT-4-era studies, and Claude Code traffic), `-39`
+  (GPT models), `-61` (GPT-4-level quality), `-68` and `-69` (Apertus models)
+  and `-106` (the DeepSeek, Llama and Qwen ecosystems).
+- Engines or tools: `-91` (GPTCache), `-116` (vLLM and SGLang), `-118` (vLLM
+  and TensorRT-LLM), `-119` (vLLM) and `-120` (SGLang).
+
+These 83 rows name no model at all. They name a year, a count of models, a
+size or a benchmark:
+
+`-02`, `-03`, `-05`, `-06`, `-10`, `-11`, `-13`, `-20`, `-24`, `-25`, `-26`,
+`-27`, `-28`, `-31`, `-33`, `-36`, `-38`, `-40`, `-42`, `-43`, `-44`, `-45`,
+`-47`, `-50`, `-52`, `-54`, `-55`, `-56`, `-58`, `-59`, `-60`, `-62`, `-63`,
+`-64`, `-66`, `-67`, `-70`, `-71`, `-72`, `-73`, `-74`, `-75`, `-77`, `-78`,
+`-79`, `-80`, `-81`, `-82`, `-83`, `-84`, `-87`, `-88`, `-89`, `-90`, `-92`,
+`-93`, `-94`, `-95`, `-96`, `-97`, `-99`, `-100`, `-104`, `-105`, `-107`,
+`-109`, `-110`, `-111`, `-112`, `-113`, `-114`, `-115`, `-117`, `-121`,
+`-123`, `-124`, `-125`, `-126`, `-127`, `-128`, `-129`, `-130` and `-131`.
+
+The developer scan counted 38 rows with a named model and 93 with none. This
+read counts 29 with a model, and 102 with no model version: the 83 rows and
+the 19 rows above. The difference is the set of rows with only a product,
+family or engine. Each batch reads its rows again, because E53 found that one
+read missed about 20 rows (QUIZ-756-2).
+
+These rows name some models and only count or describe the rest: `-04` (14
+models, GPT-4o named), `-07` (19 models, Llama-3.1 named), `-08` (ten models,
+two named), `-09` (models including GPT-5 and Claude 4.1 Opus), `-15` (five
+studies, Claude Sonnet 4.6 and Opus 4.7 named), `-21` (ten configurations,
+three named), `-22` (six models, two named), `-51` (three studies, Qwen2.5
+and SmolLM2 named, 11 on-device models not named) and `-76` (eleven models,
+three named). The finding names the named models and says that the row does
+not name the rest (QUIZ-756-2).
+
+A product name is not a model (QUIZ-757-3). Each sentence keeps the year of
+its row and names no model that the row does not name. If a row names a
+model only for its figure, the model goes with the figure and not with the
+general finding (log entry 195).
+
+**Four folklore rows name no model and no year:** `-13`, `-20`, `-40` and
+`-44`. A myth adds no word beyond its own row, so the myth text of lessons 1,
+10, 19 and 36 gives no year and no model. The lesson takes the year of the
+finding that the myth contradicts from that finding row only. `-17` names
+models and no year, so its finding gives the year that its source was
+published (log entry 304).
+
+## Risks
+
+- **A lesson states more than its row.** No script finds it. Each batch reads
+  every sentence against its row and boundary.
+- **Many rows name no model.** The lists above give 83 rows with no model and
+  19 with only a product, provider, family or engine. A finding on such a row
+  says that the row does not name the model (QUIZ-757-3).
+- **Four folklore rows name no model and no year.** See the section above.
+  The ledger header says that every claim names its generation, so these four
+  rows break the rule of their own ledger. This plan files no ticket for
+  them, because a folklore row keys a distractor only and the myth text adds
+  no year.
+- **One count on disk is stale.** Pass 7 of the ledger research log says "40
+  of 40 questions key a `strong` or `moderate` claim, 77 keyable claims listed
+  as uncovered by line". The bank now holds 400 questions, and 117 claims key
+  them. The paragraph "After E30" in the ledger holds the current count. No
+  lesson repeats the stale count. QUIZ-825 records it, because filing is not
+  fixing.
+- **`-01` stays out of the boss fights.** No `llm_apis` lesson names `-01`, so
+  its three questions (`junior.ts#1`, `junior.ts#47`, `staff.ts#65`) link to
+  `tool-selection` and to no `llm_apis` boss fight.
+- **Some claims fit two lessons.** A batch can move each one:
+  - `-128` fits lesson 2 or lesson 5. It grades the processing of a complex
+    tool response, a load on one call and a source of error.
+  - `-92` fits lesson 6 or lesson 11. It grades tool calling and a schema
+    constraint together.
+  - `-127` fits lesson 14 or lesson 13. It grades the repair of incomplete
+    JSON.
+  - `-121` fits lesson 21 or lesson 18. It grades the reuse of verified steps
+    of a cached answer.
+  - `-67` fits lesson 22 or lesson 23. It grades a cascade that escalates.
+  - `-63` fits lesson 23 or lesson 27. It grades routing on the reasoning
+    strategy.
+  - `-110` and `-111` fit lesson 32 or lesson 30. They grade output length
+    caps and reminders.
+  - `-42` and `-46` fit lesson 36 or lesson 37. They grade failover and
+    service outages.
+- **Rows point in opposite directions.** `-54` finds that constrained
+  decoding added 3.6 to 8.2 times the latency, and `-129` finds that optimized
+  engines brought it near zero. Lesson 14 draws neither as bars (log entry
+  253). `-50` finds that constrained decoding helped base models and degraded
+  instruction-tuned ones. `-17` and `-56` find effects that reverse between
+  models. `-108` finds that output tokens drive the time, and `-109` finds
+  that a large model can finish first. Each lineup with such rows takes bins
+  that each row states (QUIZ-758-1).
+- **A lineup can have one empty bin.** In lesson 1, both rows can point the
+  same way. One card then takes the form "B, against A", or the bins state
+  each row (QUIZ-771-2).
+- **A gap guesser value can sit in the boundary only.** `-05` (33 points),
+  `-07` (86.33 percent), `-15` (15 to 24 points), `-22` (74 percent for
+  Qwen2.5-7B), `-37` (0.83 and 3,500 tokens), `-101` (13 and 89 percent),
+  and `-111` (5,000 tokens) carry figures in the boundary. The table
+  lists no gap guesser round on those figures.
+- **The myth column is a guess.** Each myth needs a boundary that contradicts
+  the lesson claims directly, and a batch drops a myth that does not. `-81`
+  goes with `-68`, because both cite source [82]. `-82` goes with `-14` and
+  `-16`, because it cites [22] with `-16`. `-20` cites [19] and [27], the
+  sources of `-19` and `-22`.
+
+## Decisions for the user
+
+None. Every listed claim has a lesson, and no claim is a duplicate of a claim
+that a lesson of another area teaches. `-01` stays in `tool-selection`, as
+the requirements assume.
+
+## Decision log
+
+The batches log each decision here, with the ticket id first.
