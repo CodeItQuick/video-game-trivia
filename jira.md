@@ -30661,6 +30661,8 @@ flake can be fixed or tied to QUIZ-301.
   with `--repeat-each` or the trace
 - The flake is fixed, or this ticket is closed into QUIZ-301 with that evidence
 
+**Not reproduced, 2026-11-22.** `npx playwright test e2e/role-track --repeat-each=5 --retries=0` passed 140 of 140 in 11.6 minutes. The trace of the first failure is lost, because each run clears `test-results/`. The next failure must keep its trace: run with `--output` set to a new folder. The ticket stays open until a failure names the branch.
+
 **Commit:** `. t Name the flaky branch play-through in role-track.spec.ts`
 
 ---
