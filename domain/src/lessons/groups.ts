@@ -359,6 +359,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'the-format-tax',
             'reason-first-format-second',
             'the-same-format-on-another-model',
+            'a-valid-output-can-be-wrong',
+            'what-constrained-decoding-fixes',
+            'the-schema-is-a-prompt-too',
         ]),
     ],
 };

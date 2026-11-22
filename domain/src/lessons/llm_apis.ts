@@ -890,11 +890,303 @@ export const theSameFormatOnAnotherModel: Lesson = {
             },
         ],
     },
-    // QUIZ-813. No seeLessonId: the next lesson of the group, a-valid-output-can-be-wrong, comes in QUIZ-814 (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover output that passes its schema and is still wrong.',
+        seeLessonId: 'a-valid-output-can-be-wrong',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz813Lessons: readonly Lesson[] = [theFormatTax, reasonFirstFormatSecond, theSameFormatOnAnotherModel];
+
+// ---- QUIZ-814: lessons 10 to 12, Structured Output & Schemas. ----
+
+export const aValidOutputCanBeWrong: Lesson = {
+    id: 'a-valid-output-can-be-wrong',
+    area: 'llm_apis',
+    title: 'A valid output can be wrong',
+    claimIds: ['llm_apis-19', 'llm_apis-22', 'llm_apis-20'],
+    headings: {
+        idea: 'Is a Valid Output a Right Output?',
+        show: 'What Validity Hid',
+        apply: 'Checking Structured Output',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your pipeline asks a small model for a nested JSON answer, and every output now passes the schema check. The dashboard turns green, and the team celebrates. But the schema check asks only whether the shape fits, not whether the answer is right. This lesson looks at what a valid output can still get wrong, in studies from 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Hard schema decoding on sub-3B models raised schema validity from 61.5 to 100 percent while answer accuracy fell from 19.7 to 11.0 percent, on Qwen2.5-0.5B, Qwen2.5-1.5B and SmolLM2-1.7B in 2026, and a 1B model in a second study. As nested output grew more complex, models put correct values in the wrong place before they got values wrong: DeepSeek-V4-Flash misplaced 35 percent of recalled values at the highest complexity, in six 2026 models from 7B to frontier. In the same tests, Qwen2.5-7B misplaced 74 percent.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and year'],
+            // QUIZ-814. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Schema validity against answer accuracy under hard schema decoding', 'Validity rose from 61.5 to 100 percent while accuracy fell from 19.7 to 11.0 percent', 'Qwen2.5-0.5B, Qwen2.5-1.5B, SmolLM2-1.7B, 2026'],
+                ['Values in the wrong place against wrong values in nested output', 'Misplaced values came first: 35 percent for DeepSeek-V4-Flash at the highest complexity, 74 percent for Qwen2.5-7B', 'Six 2026 models, 7B to frontier'],
+            ],
+            claimIds: ['llm_apis-19', 'llm_apis-22'],
+        },
+    },
+    // QUIZ-814. From the reader's own case (a check that passes), to where the wrong values hide inside a valid structure.
+    findings: [
+        {
+            heading: 'Schema validity against answer accuracy under hard decoding',
+            text: 'What happens to the answers when hard schema decoding makes every output valid? On sub-3B models, schema validity rose from 61.5 to 100 percent while answer accuracy fell from 19.7 to 11.0 percent. Tests of Qwen2.5-0.5B, Qwen2.5-1.5B and SmolLM2-1.7B in 2026 found this, and a second study found it on a 1B model. Frontier models were not measured this way.',
+            claimId: 'llm_apis-19',
+            check: { statement: 'In 2026 tests of sub-3B models, hard schema decoding raised answer accuracy along with schema validity.', verdict: 'False' },
+            badge: 'Sub-3B Qwen2.5 and SmolLM2 models, 2026',
+            withMyth: true,
+        },
+        {
+            heading: 'Values in the wrong place against wrong values in nested output',
+            text: 'So where does a valid output go wrong? As nested output grows more complex, models put correct values in the wrong place before they get values wrong. At the highest complexity, DeepSeek-V4-Flash misplaced 35 percent of the values that it recalled. In the same tests, Qwen2.5-7B misplaced 74 percent. Tests of six 2026 models from 7B to frontier found this, and the row names only these two models.',
+            claimId: 'llm_apis-22',
+            check: { statement: 'In 2026 tests of six models, models got nested values wrong before they put values in the wrong place.', verdict: 'False' },
+            badge: 'Six 2026 models, 7B to frontier',
+        },
+    ],
+    myth: {
+        claimId: 'llm_apis-20',
+        heading: 'The myth of the valid output',
+        text: 'The belief goes like this: an output that validates against its schema is a correct output. We searched the research for this belief and found it contradicted. The source names this as the usual engineering assumption. Under hard decoding, wrong but schema-valid outputs rose from 49.5 to 88.9 percent, and models misplace correct values inside valid structures.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Hard schema decoding on sub-3B models took schema validity to 100 percent: what did answer accuracy fall to, from 19.7 percent?',
+                min: 0, max: 40, low: 11, high: 11, unit: '%', claimId: 'llm_apis-19',
+                reveal: '11.0 percent, on Qwen2.5-0.5B, Qwen2.5-1.5B and SmolLM2-1.7B in 2026.',
+            },
+            {
+                question: 'Nested output at the highest complexity: what share of its recalled values did DeepSeek-V4-Flash put in the wrong place?',
+                min: 0, max: 100, low: 35, high: 35, unit: '%', claimId: 'llm_apis-22',
+                reveal: '35 percent, in 2026 tests of six models from 7B to frontier.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your pipeline runs a small open model, under 3B parameters, with hard schema decoding, and it returns a deeply nested JSON answer. The only test checks that each output validates against the schema, and every output now passes. A colleague adds a check that each expected value appears somewhere in the output. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Ship it on the schema check alone, because hard schema decoding makes the answers right as well as valid.',
+                claimId: 'llm_apis-19',
+                feedback: 'The finding "Schema validity against answer accuracy under hard decoding" rules this out.',
+            },
+            {
+                text: 'Ship it with the colleague\'s check, because a value that appears somewhere in the nested output is in the right place.',
+                claimId: 'llm_apis-22',
+                feedback: 'The finding "Values in the wrong place against wrong values in nested output" rules this out.',
+            },
+            {
+                text: 'Check each value and the place where it sits in the structure, and measure answer accuracy with and without hard decoding on your own model.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what constrained decoding fixes and what it does not.',
+        seeLessonId: 'what-constrained-decoding-fixes',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const whatConstrainedDecodingFixes: Lesson = {
+    id: 'what-constrained-decoding-fixes',
+    area: 'llm_apis',
+    title: 'What constrained decoding fixes',
+    claimIds: ['llm_apis-51', 'llm_apis-52', 'llm_apis-50', 'llm_apis-59'],
+    headings: {
+        idea: 'What Does Constrained Decoding Fix?',
+        show: 'Which Side Did Better',
+        apply: 'Turning On Constrained Decoding',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your model returns broken JSON now and then, and a library offers constrained decoding: the model can only emit tokens that fit the grammar. One flag, and the parse errors stop. It is tempting to think that the answers get better too. This lesson looks at what constrained decoding fixes and what it does not, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Constrained decoding took schema validity to 100 percent on small models but did not reliably raise semantic accuracy, in three 2026 studies on 0.5B to 8B open models. It rescued type-coercion failures but not instruction-semantic failures, in five 0.6B to 4B models in 2026. It helped base models and degraded instruction-tuned models on generation tasks, in 11 models in 2025. Plain JSON generation was more accurate than constrained-decoding JSON, in one 2026 benchmark on several open models. The rows do not name every model.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares constrained decoding with output that has no constraint. Which side did better?',
+            bins: ['Constrained decoding did better', 'Without the constraint did better'],
+            // QUIZ-814. The recap after the findings, one card for each finding, in their order. Each row with two directions gets one card, for its first clause (QUIZ-758-1).
+            cards: [
+                { label: 'Schema validity on 0.5B to 8B open models: constrained decoding, against no constraint', bin: 0, result: 'Constrained decoding took schema validity to 100 percent, but did not reliably raise semantic accuracy, in three 2026 studies.' },
+                { label: 'Type-coercion failures on 0.6B to 4B models: constrained decoding, against no constraint', bin: 0, result: 'Constrained decoding rescued type-coercion failures, but not instruction-semantic failures, in 2026 tests of five models, not named.' },
+                { label: 'Generation tasks on base models: constrained decoding, against no constraint', bin: 0, result: 'It helped base models, but degraded instruction-tuned models, in 11 models in 2025, not named.' },
+                { label: 'Accuracy on open models: constrained-decoding JSON, against plain JSON generation', bin: 1, result: 'Plain JSON generation was more accurate, in one 2026 benchmark, models not named.' },
+            ],
+        },
+    },
+    // QUIZ-814. From the reader's own case (validity on a small model), to which failures it rescues, to which models it helps, to the cost against plain JSON.
+    findings: [
+        {
+            heading: 'Schema validity against semantic accuracy on small models',
+            text: 'What does constrained decoding give a small model? It takes schema validity to 100 percent, but it does not reliably raise semantic accuracy, and it can lower accuracy for smaller models and complex grammars. Three 2026 studies on 0.5B to 8B open models found this, including Qwen2.5 and SmolLM2 models and 11 on-device models that the row does not name. Frontier API models were not measured this way.',
+            claimId: 'llm_apis-51',
+            check: { statement: 'In three 2026 studies on 0.5B to 8B open models, constrained decoding reliably raised semantic accuracy.', verdict: 'False' },
+            badge: 'Three 2026 studies, Qwen2.5, SmolLM2, on-device models',
+        },
+        {
+            heading: 'Type-coercion failures against instruction-semantic failures',
+            text: 'Which failures does the constraint rescue? Constrained decoding rescues type-coercion failures, but not instruction-semantic failures, such as a wrong multi-step function call. Tests of five 0.6B to 4B models from three families found this on 14 tasks in 2026, with Outlines and XGrammar, and the row does not name the models.',
+            claimId: 'llm_apis-52',
+            check: { statement: 'In 2026 tests of five small models, constrained decoding rescued wrong multi-step function calls.', verdict: 'False' },
+            badge: 'Five 0.6B to 4B models, 2026, not named',
+        },
+        {
+            heading: 'Base models against instruction-tuned models on generation tasks',
+            text: 'Does the constraint help every model the same way? Constrained decoding helped base models and degraded instruction-tuned models on generation tasks, while classification tasks stayed stable. Tests of 11 models across several benchmarks in 2025 found this, and the row does not name the models. The constrained models also gained more from added few-shot examples than the unconstrained ones.',
+            claimId: 'llm_apis-50',
+            check: { statement: 'In 2025 tests of 11 models, constrained decoding degraded instruction-tuned models on generation tasks.', verdict: 'True' },
+            badge: '11 models, 2025, not named',
+        },
+        {
+            heading: 'Plain JSON generation against constrained-decoding JSON',
+            text: 'And how does constrained JSON compare with JSON that the model writes freely? Plain JSON generation was more accurate than constrained-decoding JSON, which used the fewest tokens. One 2026 benchmark on several open models found this, with significant degradation for some models under the constraint. The row does not name the models.',
+            claimId: 'llm_apis-59',
+            check: { statement: 'In one 2026 benchmark on open models, constrained-decoding JSON was more accurate than plain JSON generation.', verdict: 'False' },
+            badge: 'One 2026 benchmark, open models not named',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your service runs a small instruction-tuned open model, under 8B parameters, on a generation task that writes multi-step function calls as JSON. The JSON breaks now and then, so a colleague wants to turn on constrained decoding for every call. The colleague expects the change to make the answers more accurate too. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Turn it on to raise the accuracy of the answers, because every output then fits the schema.',
+                claimId: 'llm_apis-51',
+                feedback: 'The finding "Schema validity against semantic accuracy on small models" rules this out.',
+            },
+            {
+                text: 'Turn it on to fix the wrong multi-step function calls as well as the type errors.',
+                claimId: 'llm_apis-52',
+                feedback: 'The finding "Type-coercion failures against instruction-semantic failures" rules this out.',
+            },
+            {
+                text: 'Turn it on for the instruction-tuned model\'s generation task, because the constraint helps every kind of model.',
+                claimId: 'llm_apis-50',
+                feedback: 'The finding "Base models against instruction-tuned models on generation tasks" rules this out.',
+            },
+            {
+                text: 'Pick constrained-decoding JSON over plain JSON for the most accurate answers, because it also uses the fewest tokens.',
+                claimId: 'llm_apis-59',
+                feedback: 'The finding "Plain JSON generation against constrained-decoding JSON" rules this out.',
+            },
+            {
+                text: 'Measure answer accuracy with and without the constraint on your own model and task, and check each function call for what it does, not only for its types.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how the wording of the schema itself acts on the model.',
+        seeLessonId: 'the-schema-is-a-prompt-too',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const theSchemaIsAPromptToo: Lesson = {
+    id: 'the-schema-is-a-prompt-too',
+    area: 'llm_apis',
+    title: 'The schema is a prompt too',
+    claimIds: ['llm_apis-21', 'llm_apis-56', 'llm_apis-130'],
+    headings: {
+        idea: 'Does the Model Read the Schema?',
+        show: 'What Each Schema Change Did',
+        apply: 'Writing the Schema',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your JSON schema came straight from the database: terse keys, and field descriptions that someone wrote a year ago. The prompt carries the instructions, so the schema only sets the shape, right? Nobody reviews the schema the way that they review the prompt. This lesson looks at what the words in a schema do to the answers, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'When schema field descriptions conflicted with the prompt, accuracy fell by 5 to 45 points, and Claude Haiku 4.5 fell from 52.5 to 7 percent, in one 2026 study of ten configurations from two vendors, including GPT-4.1, GPT-5.4 and GPT-5.5. Changing only the wording of schema keys changed accuracy under constrained decoding, upward for some models and downward for others, in 2026 tests of seven models that the source does not name. Rewriting a JSON schema so that a model can read it raised extraction accuracy by up to 64.7 percent and cut extraction errors by 92 percent within the first retry, in one 2025 industry study.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-814. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Field descriptions that conflict with the prompt against ones that agree', 'Accuracy fell by 5 to 45 points, Claude Haiku 4.5 from 52.5 to 7 percent', 'One study, 2026, ten configurations, GPT-4.1, GPT-5.4, GPT-5.5'],
+                ['One wording of the schema keys against another', 'Accuracy changed under constrained decoding, up for some models and down for others', 'Seven models, 2026, not named'],
+                ['A schema rewritten for the model against the original', 'Extraction accuracy up by up to 64.7 percent, and errors cut by 92 percent within the first retry', 'One industry study, 2025, models not named'],
+            ],
+            claimIds: ['llm_apis-21', 'llm_apis-56', 'llm_apis-130'],
+        },
+    },
+    // QUIZ-814. From the reader's own case (old field descriptions), to the smallest change (key wording), to the largest effect (a full rewrite).
+    findings: [
+        {
+            heading: 'Field descriptions that conflict with the prompt against ones that agree',
+            text: 'Does the model read the field descriptions in a schema? Schema field descriptions act as a second instruction channel: when they conflicted with the prompt, accuracy fell by 5 to 45 points, and Claude Haiku 4.5 fell from 52.5 to 7 percent. One 2026 study found this across ten configurations from two vendors. The row names Claude Haiku 4.5, GPT-4.1, GPT-5.4 and GPT-5.5, and does not name the rest.',
+            claimId: 'llm_apis-21',
+            check: { statement: 'In one 2026 study, field descriptions that conflicted with the prompt left accuracy unchanged.', verdict: 'False' },
+            badge: 'One 2026 study, ten configurations, two vendors',
+        },
+        {
+            heading: 'One wording of the schema keys against another',
+            text: 'What if you change only the names of the keys? Changing only the wording of schema keys changed accuracy under constrained decoding, upward for some models and downward for others. Tests of seven models on GSM8K and Math500 in 2026 found this, with a stronger effect on GSM8K, and the row does not name the models. This agrees with the finding on field descriptions.',
+            claimId: 'llm_apis-56',
+            check: { statement: 'In 2026 tests of seven models, changing only the schema key wording changed accuracy under constrained decoding.', verdict: 'True' },
+            badge: 'Seven models, 2026, not named',
+        },
+        {
+            heading: 'A schema rewritten for the model against the original',
+            text: 'And what does a full rewrite of the schema buy? Rewriting a JSON schema so that a model can read it raised extraction accuracy by up to 64.7 percent, and cut extraction errors by 92 percent within the first retry. One 2025 industry study found this on SGD, SWDE and internal retail data across several models, and the row does not name the models.',
+            claimId: 'llm_apis-130',
+            check: { statement: 'In one 2025 industry study, rewriting a schema for the model raised extraction accuracy by up to 64.7 percent.', verdict: 'True' },
+            badge: 'One 2025 industry study, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Schema field descriptions that conflicted with the prompt: by how many points did accuracy fall?',
+                min: 0, max: 60, low: 5, high: 45, unit: ' points', claimId: 'llm_apis-21',
+                reveal: 'By 5 to 45 points, in one 2026 study of ten configurations from two vendors.',
+            },
+            {
+                question: 'A JSON schema rewritten so that a model can read it: by up to how many percent did extraction accuracy rise?',
+                min: 0, max: 100, low: 64.7, high: 64.7, unit: '%', claimId: 'llm_apis-130',
+                reveal: 'By up to 64.7 percent, in one 2025 industry study.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your extraction service uses a JSON schema copied from the database, with terse keys, and its field descriptions now contradict the prompt. A teammate wants to rename the keys to match the team style. Another says that the schema only sets the shape, so the words in it do not matter. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Leave the old field descriptions as they are, because the model takes its instructions from the prompt only.',
+                claimId: 'llm_apis-21',
+                feedback: 'The finding "Field descriptions that conflict with the prompt against ones that agree" rules this out.',
+            },
+            {
+                text: 'Rename the keys freely, because the wording of the keys does not change accuracy under constrained decoding.',
+                claimId: 'llm_apis-56',
+                feedback: 'The finding "One wording of the schema keys against another" rules this out.',
+            },
+            {
+                text: 'Keep the schema exactly as the database defines it, because the way a schema reads does not change extraction accuracy.',
+                claimId: 'llm_apis-130',
+                feedback: 'The finding "A schema rewritten for the model against the original" rules this out.',
+            },
+            {
+                text: 'Review the schema as part of the prompt: make the field descriptions agree with the prompt, rewrite the schema so that the model can read it, and test each key rename on your own model.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-814. No seeLessonId: the next lesson of the group, picking-an-output-format, comes in QUIZ-815 (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover how to pick an output format.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz814Lessons: readonly Lesson[] = [aValidOutputCanBeWrong, whatConstrainedDecodingFixes, theSchemaIsAPromptToo];

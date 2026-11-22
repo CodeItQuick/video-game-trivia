@@ -508,3 +508,46 @@ The batches log each decision here, with the ticket id first.
   and badge give no year. It also tightened the `-15` and `-18` checks, the
   `-18` reveal, and the lesson 7 scenario ("lost little accuracy", as Opus
   4.7 still lost 5.3 points in `-16`).
+- QUIZ-814-1. Where does the `-20` myth go in lesson 10? On the `-19` finding.
+  Its boundary states the hard-decoding result ("wrong but schema-valid
+  outputs rose from 49.5 to 88.9 percent under hard decoding"), and it shares
+  source [19] with `-19` (QUIZ-760-4). The myth text gives no year and no
+  model, as its row gives none.
+- QUIZ-814-2. Which value does the `-19` gap round take? 11.0 percent, the
+  accuracy after hard decoding, as `low` and `high` of 11. The check matches
+  "11" inside "11.0". The reveal keeps "11.0".
+- QUIZ-814-3. In which order do the lesson 11 findings go? `-51`, `-52`,
+  `-50`, then `-59`: the reader's own case (validity on a small model), then
+  which failures it rescues, then which models it helps, then the cost against
+  plain JSON. The plan Claims column lists `-50` before `-52`. The `claimIds`
+  follow the finding order.
+- QUIZ-814-4. Which bins does the lesson 11 lineup take? "Constrained decoding
+  did better" and "Without the constraint did better", with each card on the
+  first clause of its row (QUIZ-758-1). Three rows favor the constraint on
+  their first clause, and `-59` favors plain JSON, so neither bin is empty.
+  `-51` and `-52` state no baseline, so their cards take "no constraint", the
+  pair that the rows imply.
+- QUIZ-814-5. How do the findings name the models? `-19` names its three
+  models and says "a 1B model" for the second study. `-22` names
+  DeepSeek-V4-Flash with the 35 percent and Qwen2.5-7B with the 74 percent
+  from the boundary, and says that the row names only these two. `-21` names
+  Claude Haiku 4.5, GPT-4.1, GPT-5.4 and GPT-5.5, and says that the row does
+  not name the rest. `-51` names the Qwen2.5 and SmolLM2 models and says that
+  the row does not name the 11 on-device models. `-50`, `-52`, `-56`, `-59`
+  and `-130` name no model, and each finding says so (QUIZ-756-2).
+- QUIZ-814-6. Step 5 read removed three sentences that stated more than their
+  rows: "so the finding covers small models only" on `-19`, "A call with the
+  right types can still do the wrong thing" on `-52`, and "no one wording of
+  the keys is safe to assume" on `-56`. The `-56` paragraph now closes on its
+  boundary: it agrees with `-21`. The `-51` badge now names Qwen2.5, SmolLM2
+  and the on-device models in place of only the sizes.
+- QUIZ-814-7. Lesson 12 sets no `seeLessonId`. Its next lesson,
+  `picking-an-output-format`, comes in QUIZ-815, and that merge adds the link
+  (QUIZ-753-3). Lesson 9 comes in QUIZ-813, so the link from lesson 9 to
+  lesson 10 is the conductor's at merge.
+- QUIZ-814-8. The batch opens Structured Output & Schemas in this worktree, so
+  it grows the group-title literal and the boss-count literal of
+  `domain/tests/lessons.test.ts`. QUIZ-813 grows the same literals in its own
+  worktree, and the conductor resolves the overlap at merge.
+- QUIZ-814-9. The look at each page at 1280 px and 375 px did not run in this
+  batch, as in QUIZ-811-10. The tests, the build and the snapshot ran.
