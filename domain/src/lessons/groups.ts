@@ -378,6 +378,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'routing-between-cheap-and-expensive-models',
             'what-a-router-decides-on',
             'routers-that-fall-short',
+            'a-small-model-with-more-tries',
+            'is-the-bigger-model-better',
+            'how-much-reasoning-to-pay-for',
         ]),
     ],
 };

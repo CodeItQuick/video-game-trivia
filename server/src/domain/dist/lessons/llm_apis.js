@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz818Lessons = exports.routersThatFallShort = exports.whatARouterDecidesOn = exports.routingBetweenCheapAndExpensiveModels = exports.quiz817Lessons = exports.cachesThatMatchMore = exports.choosingTheSimilarityModel = exports.whenASemanticCacheIsWrong = exports.quiz816Lessons = exports.howMuchTrafficRepeats = exports.cacheMemoryAndEviction = exports.whatBreaksAPrefixCacheHit = exports.quiz815Lessons = exports.promptCachingAtTheProvider = exports.theSpeedAndRepairOfStructuredOutput = exports.pickingAnOutputFormat = exports.quiz814Lessons = exports.theSchemaIsAPromptToo = exports.whatConstrainedDecodingFixes = exports.aValidOutputCanBeWrong = exports.quiz813Lessons = exports.theSameFormatOnAnotherModel = exports.reasonFirstFormatSecond = exports.theFormatTax = exports.quiz812Lessons = exports.howTheCallIsMade = exports.whenAToolCallGoesWrong = exports.gettingTheArgumentsRight = exports.quiz811Lessons = exports.callsThatDependOnCalls = exports.whatMakesOneCallHarder = exports.fewerToolsInFrontOfTheModel = void 0;
+exports.quiz819Lessons = exports.howMuchReasoningToPayFor = exports.isTheBiggerModelBetter = exports.aSmallModelWithMoreTries = exports.quiz818Lessons = exports.routersThatFallShort = exports.whatARouterDecidesOn = exports.routingBetweenCheapAndExpensiveModels = exports.quiz817Lessons = exports.cachesThatMatchMore = exports.choosingTheSimilarityModel = exports.whenASemanticCacheIsWrong = exports.quiz816Lessons = exports.howMuchTrafficRepeats = exports.cacheMemoryAndEviction = exports.whatBreaksAPrefixCacheHit = exports.quiz815Lessons = exports.promptCachingAtTheProvider = exports.theSpeedAndRepairOfStructuredOutput = exports.pickingAnOutputFormat = exports.quiz814Lessons = exports.theSchemaIsAPromptToo = exports.whatConstrainedDecodingFixes = exports.aValidOutputCanBeWrong = exports.quiz813Lessons = exports.theSameFormatOnAnotherModel = exports.reasonFirstFormatSecond = exports.theFormatTax = exports.quiz812Lessons = exports.howTheCallIsMade = exports.whenAToolCallGoesWrong = exports.gettingTheArgumentsRight = exports.quiz811Lessons = exports.callsThatDependOnCalls = exports.whatMakesOneCallHarder = exports.fewerToolsInFrontOfTheModel = void 0;
 // The lessons of Building on LLM APIs, in fourteen batches (E57). The plan is
 // docs/notes/2026-11-22-llm-apis-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -2341,10 +2341,273 @@ exports.routersThatFallShort = {
             },
         ],
     },
-    // QUIZ-818. No seeLessonId: the next lesson of the group, a-small-model-with-more-tries, comes in QUIZ-819 (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover a small model that tries a task more than once.',
+        seeLessonId: 'a-small-model-with-more-tries',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz818Lessons = [exports.routingBetweenCheapAndExpensiveModels, exports.whatARouterDecidesOn, exports.routersThatFallShort];
+// ---- QUIZ-819: lessons 25 to 27, Cost & Model Selection. ----
+exports.aSmallModelWithMoreTries = {
+    id: 'a-small-model-with-more-tries',
+    area: 'llm_apis',
+    title: 'A small model with more tries',
+    claimIds: ['llm_apis-74', 'llm_apis-62', 'llm_apis-75'],
+    headings: {
+        idea: 'Can a Small Model Make Up for Its Size?',
+        show: 'What More Tries Bought',
+        apply: 'Giving a Small Model More Tries',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team sends every code task to the largest model that it can buy, and it asks once. The bill is high, but nobody argues with the top of the price list. A smaller model looks like a cheaper way to get worse code. This lesson looks at what a small model gets from more than one try, in studies from 2024 and 2025.',
+    show: {
+        illustrative: false,
+        alt: 'Under a matched compute budget, sampling a 13B code model five times and keeping the output that passes the unit tests beat one output from a 70B model by up to 15 percent, in tests of 2024 code models that the row names by size only, and without unit tests the ranking fell short of the large model. Sampling several answers from a small model and keeping the best one let a router cut cost by up to 60 percent with under a 1 percent quality drop, in one 2025 study with models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-819. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Five samples of a 13B code model, picked by unit tests, against one 70B output', 'Beat it by up to 15 percent at a matched compute budget, and without unit tests the ranking fell short', '2024 code models, sizes only, not named'],
+                ['A router that samples a small model several times against the large model', 'Cost cut by up to 60 percent, with under a 1 percent quality drop', 'One study, 2025, models not named'],
+            ],
+            claimIds: ['llm_apis-74', 'llm_apis-62'],
+        },
+    },
+    // QUIZ-819. From the reader's own case (one call to the large model), to the same trick inside a router.
+    findings: [
+        {
+            heading: 'Five tries of a 13B model against one try of a 70B model',
+            text: 'What if the large model gets one try and the small model gets five? Under a matched compute budget, sampling a 13B code model five times and keeping the output that passes the unit tests beat one output from a 70B model by up to 15 percent. Tests of 2024 code models of several sizes on five tasks found this, and the row gives only the sizes, not the names of the models. The limit is the unit tests: without unit tests to select the winner, ranking the small model\'s outputs fell short of the large model.',
+            claimId: 'llm_apis-74',
+            check: { statement: 'In tests of 2024 code models, ranking a 13B model\'s outputs without unit tests beat one 70B output.', verdict: 'False' },
+            badge: '2024 code models, sizes only, not named',
+            withMyth: true,
+        },
+        {
+            heading: 'A router that samples a small model against the large model',
+            text: 'Can a router use the same trick? Sampling several answers from a small model and keeping the best one lets a router cut cost by up to 60 percent, with under a 1 percent quality drop. One 2025 study found this on real-world datasets, with small open models against a large one, and the row does not name the models.',
+            claimId: 'llm_apis-62',
+            check: { statement: 'In one 2025 study, best-of-several sampling of a small model cut router cost by up to 60 percent.', verdict: 'True' },
+            badge: 'One study, 2025, models not named',
+        },
+    ],
+    myth: {
+        claimId: 'llm_apis-75',
+        heading: 'The myth of the larger model',
+        text: 'The belief goes like this: a larger model is always the better choice for a task. A 2024 study names it as a common belief and contradicts it: repeated small-model calls with test selection beat one large-model call. Two 2025 and 2026 studies found smaller models good enough on most everyday tasks.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'A 13B code model sampled five times, keeping the output that passes the unit tests: by up to how many percent did it beat one output from a 70B model?',
+                min: 0, max: 50, low: 15, high: 15, unit: '%', claimId: 'llm_apis-74',
+                reveal: 'By up to 15 percent, under a matched compute budget, in tests of 2024 code models.',
+            },
+            {
+                question: 'Several answers sampled from a small model, keeping the best one: by up to how many percent did that let a router cut cost?',
+                min: 0, max: 100, low: 60, high: 60, unit: '%', claimId: 'llm_apis-62',
+                reveal: 'By up to 60 percent, with under a 1 percent quality drop, in one 2025 study.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team generates code for tasks that come with unit tests, and it sends each task once to the largest model that it can buy. The same large model also answers every query that your router sees. A colleague says that a larger model is always the better choice, so a small model has no place here. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep one call to the largest model for each code task, because one output from a larger model beats several from a smaller one.',
+                claimId: 'llm_apis-74',
+                feedback: 'The finding "Five tries of a 13B model against one try of a 70B model" rules this out.',
+            },
+            {
+                text: 'Keep every routed query on the large model, because sampling a small model several times costs too much quality.',
+                claimId: 'llm_apis-62',
+                feedback: 'The finding "A router that samples a small model against the large model" rules this out.',
+            },
+            {
+                text: 'For the code tasks, sample a smaller model several times and keep the output that passes the unit tests, let the router try best-of-several sampling on a small model, and measure the quality on your own traffic.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover whether a bigger model gives a better answer in one try.',
+        seeLessonId: 'is-the-bigger-model-better',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.isTheBiggerModelBetter = {
+    id: 'is-the-bigger-model-better',
+    area: 'llm_apis',
+    title: 'Is the bigger model better?',
+    claimIds: ['llm_apis-76', 'llm_apis-79', 'llm_apis-77'],
+    headings: {
+        idea: 'Does a Bigger Model Pay for Itself?',
+        show: 'Did the Bigger Side Win',
+        apply: 'Choosing a Model Size',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team picks a model for everyday occupational tasks. One colleague wants the top model, because bigger is better. Another wants the smallest model, because small is cheap and so it must be efficient. This lesson looks at what model size buys, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Smaller open models such as Gemma-3 and Phi-4 gave strong, reliable results on most everyday occupational tasks, while GPT-4o led at a much higher cost, in 2025 tests of eleven models judged by an LLM-based evaluation. Within one model family, the next larger model sometimes gave no gain or did worse on a task, in 2025 tests of 26 open models that the row does not name. The first increases in energy bought large gains, and the last few points of performance cost orders of magnitude more, in a 2026 study of 70 or more small models that the row does not name.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two choices of model size or spend. Did the first one do better?',
+            bins: ['The first one did better', 'The first one did not always win out'],
+            // QUIZ-819. The recap after the findings, one card for each finding, in their order. The -79 row states "sometimes no gain", so it gets its own bin (QUIZ-760-2).
+            cards: [
+                { label: 'Results on everyday occupational tasks: GPT-4o, against smaller open models such as Gemma-3 and Phi-4', bin: 0, result: 'GPT-4o led at a much higher cost, and the smaller open models gave strong, reliable results on most tasks, in 2025 tests of eleven models.' },
+                { label: 'Results on one task: the next larger model in one family, against the model one size down', bin: 1, result: 'The next larger model sometimes gave no gain or did worse, in 2025 tests of 26 open models that the row does not name.' },
+                { label: 'Gain for the energy spent: the first increases in energy, against the last few points of performance', bin: 0, result: 'The first increases bought large gains, and the last few points cost orders of magnitude more, in a 2026 study, models not named.' },
+            ],
+        },
+    },
+    // QUIZ-819. From the reader's own case (the top model), to one size step, to the shape of the whole curve.
+    findings: [
+        {
+            heading: 'Smaller open models against GPT-4o on everyday tasks',
+            text: 'Do you need the top model for everyday work? Smaller open models such as Gemma-3 and Phi-4 gave strong, reliable results on most everyday occupational tasks, while GPT-4o led at a much higher cost. Tests of eleven proprietary and open-weight models on ten tasks in 2025 found this, judged by an LLM-based evaluation, and the row names only these three models. Conceptual tasks challenged most models.',
+            claimId: 'llm_apis-76',
+            check: { statement: 'In 2025 tests of eleven models, smaller open models such as Gemma-3 failed most everyday tasks.', verdict: 'False' },
+            badge: 'Eleven 2025 models, Gemma-3, Phi-4, GPT-4o',
+        },
+        {
+            heading: 'The next larger model in a family against the one below it',
+            text: 'So does the next size up in the same family help? Within one model family, the next larger model sometimes gave no gain or did worse on a task, so the size step must be tested rather than assumed. Tests of 26 open models on knowledge-graph engineering tasks in 2025 found this, and the row does not name the models. The effects were local, and size scaling held in general.',
+            claimId: 'llm_apis-79',
+            check: { statement: 'In 2025 tests of 26 open models, the next larger model in a family always gained.', verdict: 'False' },
+            badge: '26 open models, 2025, not named',
+        },
+        {
+            heading: 'The first increases in energy against the last few points',
+            text: 'How much does each step up in energy buy? Model efficiency forms a Pareto frontier: the first increases in energy buy large gains, and the last few points of performance cost orders of magnitude more. A 2026 study found this for 70 or more small models from 2023 to 2025 against two popular LLMs, on five task benchmarks, and the row does not name the models.',
+            claimId: 'llm_apis-77',
+            check: { statement: 'In a 2026 study, the last few points of performance cost orders of magnitude more energy.', verdict: 'True' },
+            badge: '70 or more small models, 2026, not named',
+        },
+    ],
+    // QUIZ-819. No myth: the plan names -78, but it keys no question, so the citations do not hold it and the build reads it as an unknown claim.
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team picks a model for everyday occupational tasks. One colleague wants the most expensive model on every call, and plans to move up to the next size in the family at each release. Another wants the energy budget raised until the last few points of performance arrive. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Pay for the most expensive model on every everyday task, because smaller open models cannot give reliable results.',
+                claimId: 'llm_apis-76',
+                feedback: 'The finding "Smaller open models against GPT-4o on everyday tasks" rules this out.',
+            },
+            {
+                text: 'Move up to the next larger model in the family without a test, because a larger size always gains.',
+                claimId: 'llm_apis-79',
+                feedback: 'The finding "The next larger model in a family against the one below it" rules this out.',
+            },
+            {
+                text: 'Raise the energy budget for the last few points of performance, because each step up buys about the same gain.',
+                claimId: 'llm_apis-77',
+                feedback: 'The finding "The first increases in energy against the last few points" rules this out.',
+            },
+            {
+                text: 'Test a smaller open model on your own everyday tasks, test each size step before you take it, and stop spending where the gains flatten out.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how much reasoning effort to pay for on one model.',
+        seeLessonId: 'how-much-reasoning-to-pay-for',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.howMuchReasoningToPayFor = {
+    id: 'how-much-reasoning-to-pay-for',
+    area: 'llm_apis',
+    title: 'How much reasoning to pay for',
+    claimIds: ['llm_apis-32', 'llm_apis-34', 'llm_apis-33'],
+    headings: {
+        idea: 'How Hard Should the Model Think?',
+        show: 'What More Reasoning Bought',
+        apply: 'Setting the Reasoning Effort',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your app answers mostly easy questions, and the team sets every call to high reasoning effort, just to be safe. The answers come back slowly, and the token bill climbs. When an answer is wrong, the fix seems obvious: think harder. This lesson looks at how much reasoning is worth the money, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Reasoning models spent about 18 times the tokens on basic math without an accuracy gain, and GPT-5 and o-series models gained nothing from low to high reasoning effort, in three studies, one of them from 2025, and hard problems still benefit. Accuracy generally declined as reasoning chains grew, even with problem difficulty controlled, and newer generations declined less, for o1-mini and o3-mini on Omni-MATH in 2025 and in a 2026 budget sweep, as a correlation over chains.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-819. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Low against high reasoning effort on easy problems', 'About 18 times the tokens on basic math, and no gain for GPT-5 and o-series models from low to high effort', 'Three studies, one from 2025, GPT-5, o-series'],
+                ['Long reasoning chains against short ones, with difficulty controlled', 'Accuracy generally declined as chains grew, and newer generations declined less', 'o1-mini, o3-mini, 2025, and a 2026 sweep'],
+            ],
+            claimIds: ['llm_apis-32', 'llm_apis-34'],
+        },
+    },
+    // QUIZ-819. From the reader's own case (the effort setting on easy work), to the length of the chain itself.
+    findings: [
+        {
+            heading: 'Low against high reasoning effort on easy problems',
+            text: 'Does a higher reasoning effort pay off on an easy problem? Reasoning models spend far more tokens on easy problems without an accuracy gain: about 18 times the tokens on basic math, and GPT-5 and o-series models gained nothing from low to high reasoning effort. Three studies support this: one 2025 study of 53 models, another of 33 models, and a third of o1-mini against o3-mini. Hard problems still benefit, so the finding is about easy tasks.',
+            claimId: 'llm_apis-32',
+            check: { statement: 'In tests of reasoning models on easy problems, GPT-5 and o-series models gained accuracy from low to high effort.', verdict: 'False' },
+            badge: 'Three studies, one from 2025, GPT-5, o-series',
+        },
+        {
+            heading: 'Long reasoning chains against short ones',
+            text: 'And what about the length of the chain itself? Accuracy generally declines as reasoning chains grow, even when problem difficulty is controlled, and newer generations decline less. Tests of o1-mini and o3-mini on Omni-MATH in 2025 found this, and so did a 2026 budget sweep whose models the row does not name. This is a correlation over chains, not proof that cutting a chain helps.',
+            claimId: 'llm_apis-34',
+            check: { statement: 'In 2025 tests, newer model generations declined more than older ones as reasoning chains grew.', verdict: 'False' },
+            badge: 'o1-mini, o3-mini, 2025, and a 2026 sweep',
+            withMyth: true,
+        },
+    ],
+    myth: {
+        claimId: 'llm_apis-33',
+        heading: 'The myth of the longer thinking budget',
+        text: 'The belief goes like this: a higher reasoning effort or a longer thinking budget buys a better answer. We searched the research for this belief and found it contradicted. One 2026 study names it as the implicit assumption of the field, and finds diminishing returns and correct answers abandoned under extended reasoning.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Basic math problems: about how many times the tokens did reasoning models spend, with no accuracy gain?',
+                min: 1, max: 50, low: 18, high: 18, unit: ' times', claimId: 'llm_apis-32',
+                reveal: 'About 18 times the tokens, on basic math.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your app answers mostly easy questions, such as basic math, and every call runs at high reasoning effort. When an answer comes back wrong, a colleague wants a longer thinking budget, because a longer chain should mean a better answer. The token bill already climbs every week. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep high reasoning effort on every easy question, because the extra tokens buy accuracy there.',
+                claimId: 'llm_apis-32',
+                feedback: 'The finding "Low against high reasoning effort on easy problems" rules this out.',
+            },
+            {
+                text: 'Raise the thinking budget after each wrong answer, because accuracy grows as reasoning chains grow.',
+                claimId: 'llm_apis-34',
+                feedback: 'The finding "Long reasoning chains against short ones" rules this out.',
+            },
+            {
+                text: 'Set a low reasoning effort for easy questions, keep a higher effort for the hard ones, and test any longer budget on your own tasks before you pay for it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-819. No seeLessonId: the next lesson of the group, batching-the-work, comes in QUIZ-820 (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover how to batch the work of many calls.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz819Lessons = [exports.aSmallModelWithMoreTries, exports.isTheBiggerModelBetter, exports.howMuchReasoningToPayFor];

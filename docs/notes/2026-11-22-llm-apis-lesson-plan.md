@@ -74,7 +74,7 @@ references of the lesson claims.
 | 23 | Cost & Model Selection | `what-a-router-decides-on` | What a router decides on | -31, -64, -65, -63 | | Gap (-63), Ship | 5 (13) |
 | 24 | Cost & Model Selection | `routers-that-fall-short` | Routers that fall short | -60, -61 | -80 | Gap (-60), Ship | 5 (8) |
 | 25 | Cost & Model Selection | `a-small-model-with-more-tries` | A small model with more tries | -74, -62 | -75 | Gap (-74, -62), Ship | 5 (7) |
-| 26 | Cost & Model Selection | `is-the-bigger-model-better` | Is the bigger model better? | -76, -79, -77 | -78 | Lineup, Ship | 5 (10) |
+| 26 | Cost & Model Selection | `is-the-bigger-model-better` | Is the bigger model better? | -76, -79, -77 | | Lineup, Ship | 5 (10) |
 | 27 | Cost & Model Selection | `how-much-reasoning-to-pay-for` | How much reasoning to pay for | -32, -34 | -33 | Gap (-32), Ship | 5 (8) |
 | 28 | Cost & Model Selection | `batching-the-work` | Batching the work | -122, -123 | | Gap (-123), Ship | 5 (7) |
 | 29 | Latency & Streaming | `how-the-wait-feels` | How the wait feels | -25, -27, -28 | -26 | Gap (-25), Ship | 5 (10) |
@@ -133,8 +133,9 @@ one is in the Claims column above exactly once:
   `-99` and `-101` to `-107`.
 
 The 13 folklore rows are `-13`, `-20`, `-26`, `-33`, `-40`, `-44`, `-75`,
-`-78`, `-80`, `-81`, `-82`, `-90` and `-100`, and each one is in the Myth
-column once.
+`-78`, `-80`, `-81`, `-82`, `-90` and `-100`, and each one except `-78` is
+in the Myth column once. `-78` keys no question, so the build cannot read it
+as a myth (QUIZ-819-1).
 
 ## The reading order of the groups
 
@@ -688,3 +689,33 @@ The batches log each decision here, with the ticket id first.
   `llm_apis` group-title literal is `['Tool Calling & Selection', 'Cost &
   Model Selection']` and the reading-order row has two groups. The merge
   adds the groups between them.
+- QUIZ-819-1. Does lesson 26 take the `-78` myth? No. The build printed
+  `is-the-bigger-model-better: unknown claim llm_apis-78`. The Questions
+  column of `-78` is empty, so the citations do not hold it, and the check
+  reads claims from the citations only. Lesson 26 has no myth, and the plan
+  table no longer names `-78`. Other folklore rows that key no question can
+  meet the same refusal, so each batch checks the Questions column of its
+  myth row.
+- QUIZ-819-2. Where do the myths of lessons 25 and 27 go? `-75` goes on the
+  `-74` finding, because its boundary states the `-74` result and it shares
+  source [87]. `-33` goes on the `-34` finding, because its boundary names a
+  2026 study of extended reasoning, and `-34` holds the 2026 budget sweep and
+  shares sources [45] and [46].
+- QUIZ-819-3. Which bins does the lesson 26 lineup take? "The first one did
+  better" and "The first one did not always win out". `-76` and `-77` point
+  to the first side, and `-79` states "sometimes no gain or worse", so it gets
+  the second bin (QUIZ-760-2). The `-77` card names its measure first, the
+  gain for the energy spent.
+- QUIZ-819-4. How do the findings name the models? `-74` gives only the sizes
+  13B and 70B, `-62`, `-79` and `-77` name no model, and each finding says
+  so. `-76` names Gemma-3, Phi-4 and GPT-4o of eleven models. `-32` names
+  GPT-5 and the o-series, and gives its 18 times to the row, not to one of
+  its three studies (log entry 188). `-34` names o1-mini and o3-mini, and says
+  that the row does not name the models of the 2026 sweep.
+- QUIZ-819-5. The `-34` check first named o3-mini as the newer generation.
+  The row does not say which generation is newer, so the check now says
+  "newer model generations".
+- QUIZ-819-6. Lesson 27 sets no `seeLessonId`. Its next lesson,
+  `batching-the-work`, comes in QUIZ-820, and that merge adds the link
+  (QUIZ-753-3). The look at each page at 1280 px and 375 px did not run, as
+  in QUIZ-811-10.
