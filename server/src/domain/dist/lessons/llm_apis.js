@@ -402,7 +402,7 @@ exports.rateLimitsAndRetries = {
             text: 'How much harm does a rate limit do to a tool-using agent? Rate limiting was the most damaging injected fault for tool-using agents. LLM workloads also make retries and rate limiting more disruptive at the API gateway than conventional workloads do. Tests of Gemini 2.0 Flash and GPT-4o over 1,280 episodes in 2026, and one 2026 enterprise gateway study, found this.',
             claimId: 'llm_apis-41',
             check: { statement: 'In 2026 tests of Gemini 2.0 Flash and GPT-4o, rate limiting was the least damaging injected fault.', verdict: 'False' },
-            badge: 'Gemini 2.0 Flash and GPT-4o, 2026',
+            badge: 'Two models and a gateway study, 2026',
         },
         {
             heading: 'A coordinating proxy against uncoordinated agents on one endpoint',
