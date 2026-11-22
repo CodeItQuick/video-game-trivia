@@ -363,7 +363,7 @@ export const agentsRarelyAsk: Lesson = {
         },
         {
             heading: 'Telling a well-specified task from an underspecified one',
-            text: 'So can an agent at least tell when a task needs a question? Coding agents struggle to tell a well-specified task from an underspecified one, and they recover only a fraction of their full-information performance when they must decide whether to ask. Four independent studies from 2025 and 2026 found this, with proprietary, open and frontier models. In 2026, models recognized ambiguity when asked to judge it but rarely acted on it, and the row names only one model, GPT-5-Coder.',
+            text: 'So can an agent at least tell when a task needs a question? Coding agents struggle to tell a well-specified task from an underspecified one, and they recover only a fraction of their full-information performance when they must decide whether to ask. Four independent studies from 2025 and 2026 found this, with proprietary, open and frontier models. In 2026, models recognized ambiguity when asked to judge it but rarely acted on it. A separate 2026 study of eleven agents found that strong coders lacked clarification skill, and it names GPT-5-Coder, the only model that the row names.',
             claimId: 'agent_specs-14',
             check: { statement: 'In four 2025 and 2026 studies, coding agents reliably told well-specified tasks from underspecified ones.', verdict: 'False' },
             badge: 'Four studies, 2025 to 2026, models mostly unnamed',
@@ -544,7 +544,7 @@ export const consistentOutputIsNotAClearTask: Lesson = {
     idea: 'Suppose that you are not sure whether a task description is clear, so you run the model five times. All five runs return the same code, and you relax: if the task were ambiguous, surely the answers would wander. It is a neat test, and it costs only a few runs. This lesson looks at what agreement between runs does and does not tell you, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Consistent output does not show that the requirement was clear, because models often collapse onto one wrong reading, in two 2026 studies, one with GPT-5 and Llama 4. The kind of gap matters more than the size of the model: under-specification did the most damage of three task-description defects, and the defect type predicted robustness better than model capacity, in a 2026 study whose models the row does not name. A task description with redundancy absorbs a gap: the same under-specification mutations that hurt HumanEval had a near-zero net effect on LiveCodeBench, in two 2026 studies of 10 models from one group.',
+        alt: 'Consistent output does not show that the requirement was clear, because models often collapse onto one wrong reading, in two 2026 studies, one with GPT-5 and Llama 4. The kind of gap matters more than the size of the model: under-specification did the most damage of three task-description defects, and the defect type predicted robustness better than model capacity, in a 2026 study whose models the row does not name. A task description with redundancy absorbs a gap: the same under-specification mutations that hurt HumanEval had a near-zero net effect on LiveCodeBench, in a 2026 study of 10 models, and a second 2026 study from the same group found LiveCodeBench more resilient to defects.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -576,7 +576,7 @@ export const consistentOutputIsNotAClearTask: Lesson = {
         },
         {
             heading: 'Redundant constraints and examples against a lean description',
-            text: 'Is there anything in the description itself that softens a gap? A task description with redundancy absorbs a gap: the same under-specification mutations that hurt HumanEval had a near-zero net effect on LiveCodeBench, because constraints, examples and I/O conventions restated what was removed. A 2026 study of 10 models found this, with a second 2026 study from the same group, so the two are not independent. The row does not name the models, and some removals even raised correctness by breaking misleading cues.',
+            text: 'Is there anything in the description itself that softens a gap? A task description with redundancy absorbs a gap: the same under-specification mutations that hurt HumanEval had a near-zero net effect on LiveCodeBench, because constraints, examples and I/O conventions restated what was removed. A 2026 study of 10 models found this. A second 2026 study from the same group found LiveCodeBench more resilient to defects, so the two are not independent. The row does not name the models, and some removals even raised correctness by breaking misleading cues.',
             claimId: 'agent_specs-82',
             check: { statement: 'In 2026 studies, the same under-specification mutations hurt LiveCodeBench as much as HumanEval.', verdict: 'False' },
             badge: 'Ten models, 2026, not named, not independent',
@@ -604,8 +604,8 @@ export const consistentOutputIsNotAClearTask: Lesson = {
                 text: 'In a 2026 study on three benchmarks, the defect type predicted robustness better than model capacity.',
             },
             {
-                label: 'The 2026 redundancy studies', claimId: 'agent_specs-82',
-                text: 'In 2026, constraints, examples and I/O conventions that restated what was removed absorbed the under-specification.',
+                label: 'The 2026 redundancy study', claimId: 'agent_specs-82',
+                text: 'In a 2026 study, constraints, examples and I/O conventions that restated what was removed absorbed the under-specification.',
             },
         ],
         suspects: ['Random variation between runs', 'A model too small for the task', 'A gap in the task description'],

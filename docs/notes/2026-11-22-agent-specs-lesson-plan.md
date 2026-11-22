@@ -425,3 +425,11 @@ The batches log each decision here, with the ticket id first.
   test of some domain and server files failed with "Test timed out in
   5000ms". With `--testTimeout=60000`, the domain, server and frontend suites
   passed in full. The batch changed no timeout and no test setup.
+- QUIZ-799-16. The fresh read found three slips, and each one held against
+  its row. The `-14` finding gave GPT-5-Coder to the recognition study. Now
+  it goes with the separate eleven-agent study. The `-82` alt text gave the
+  10 models and the near-zero result to both studies. Now the second study
+  keeps only its own result, that LiveCodeBench was more resilient to
+  defects. The `-82` finding text had the same slip, and the batch fixed it
+  too. The `-82` detective clue now names one 2026 study, because only the
+  first study names the restatement.
