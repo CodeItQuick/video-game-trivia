@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz783Lessons = exports.sayingWhatYouWant = exports.programmingKnowledgeStillCounts = exports.whoVibeCodes = void 0;
+exports.quiz785Lessons = exports.extendingCodeVersusBuildingIt = exports.aFrontendOverAnEmptyBackend = exports.benchmarkScoresDoNotCarryOver = exports.quiz783Lessons = exports.sayingWhatYouWant = exports.programmingKnowledgeStillCounts = exports.whoVibeCodes = void 0;
 // The lessons of Vibe Coding, in nine batches (E55). The plan is
 // docs/notes/2026-11-22-vibe-coding-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -336,3 +336,307 @@ exports.sayingWhatYouWant = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz783Lessons = [exports.whoVibeCodes, exports.programmingKnowledgeStillCounts, exports.sayingWhatYouWant];
+// ---- QUIZ-785: lessons 7 to 9, Whole-App Generation. ----
+exports.benchmarkScoresDoNotCarryOver = {
+    id: 'benchmark-scores-do-not-carry-over',
+    area: 'vibe_coding',
+    title: 'Benchmark scores do not carry over',
+    claimIds: ['vibe_coding-43', 'vibe_coding-62', 'vibe_coding-81', 'vibe_coding-64'],
+    headings: {
+        idea: 'Will a Top Score Build the App?',
+        show: 'How Coding Scores Carried Over',
+        apply: 'Choosing a Model for a Whole App',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a model card shows a near-perfect score on a function-level coding benchmark, and your team wants to build a whole internal app from one prompt with that model. The logic seems clear: a model that writes correct functions writes a correct app. If only software were that tidy. This lesson looks at how coding scores carry over to whole applications and to specialized frameworks, in studies published from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation, in a 2026 benchmark, with the models not named. The model tier decides much of a whole-app outcome: across 13 frontier models in 2026, whole-repository pass@1 ran from 11.7 to 67.7 percent, and in a 2025 study with Gemini Pro and GPT-5, paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4. A model\'s general coding rank does not carry over to specialized frameworks: top general-domain models did not consistently lead across 12 application domains, and the best coding agent, Claude Code, reached 34.2 percent on domain-specific project tasks, in benchmarks published from 2024 to 2026.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-785. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Function-level scores against whole applications', 'No model of 16 exceeded a 45 percent functional score on application-level generation', '16 frontier models, 2026, models not named'],
+                ['A top model against a lower tier on a whole app', 'Whole-repository pass@1 from 11.7 to 67.7 percent, and 11 to 14 of 16 functions for paid models against 0 to 4 for free ones', '13 models in 2026, and Gemini Pro and GPT-5 in 2025'],
+                ['General coding rank against specialized frameworks', 'Top general-domain models did not consistently lead across 12 domains, and Claude Code reached 34.2 percent', 'Ten LLMs, 2024 to 2026, and Gemini 2.5 Pro in 2026'],
+            ],
+            claimIds: ['vibe_coding-43', 'vibe_coding-62', 'vibe_coding-81'],
+        },
+    },
+    // QUIZ-785. From the reader's own case (the score on the model card), to the choice of model, to the limit in a specialized framework.
+    findings: [
+        {
+            heading: 'Function-level scores against whole applications',
+            text: 'Does a high function-level score tell you that a whole app will work? Near-saturated function-level scores do not carry over to whole applications. No model of 16 exceeded a 45 percent functional score on application-level generation, in a 2026 benchmark that ran 16 frontier models zero-shot. Web-Bench in 2025 points the same way, against a HumanEval Pass@1 of 99.4 percent. The row does not name the models.',
+            claimId: 'vibe_coding-43',
+            check: { statement: 'In a 2026 benchmark, no model of 16 exceeded a 45 percent functional score on application-level generation.', verdict: 'True' },
+            badge: '16 frontier models, 2026, models not named',
+            withMyth: true,
+        },
+        {
+            heading: 'A top model against a lower tier on a whole app',
+            text: 'So does the choice of model matter for a whole app? The model tier decides much of a whole-app outcome. Across 13 frontier models in a 2026 benchmark, whole-repository pass@1 ran from 11.7 to 67.7 percent, and in a 2025 study, paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4. A 2026 vibe coding benchmark found that no open-weight model passed 12 percent first time. The 2025 study of non-technical prompting names Gemini Pro and GPT-5 among its models, and the row does not name the 13 models of 2026.',
+            claimId: 'vibe_coding-62',
+            check: { statement: 'In a 2026 benchmark of 13 frontier models, whole-repository pass@1 was about the same for every model.', verdict: 'False' },
+            badge: '13 models 2026, Gemini Pro and GPT-5 2025',
+        },
+        {
+            heading: 'General coding rank against specialized frameworks',
+            text: 'Then will the model with the top general coding rank lead in your framework too? A model\'s general coding rank does not carry over to specialized frameworks. Top general-domain models did not consistently lead across 12 application domains, and the best coding agent, Claude Code, reached 34.2 percent on domain-specific project tasks. The sources are a benchmark of ten LLMs published from 2024 to 2026, and a 2026 benchmark with Gemini 2.5 Pro among its models. Claude Code is a product, and the row does not name its model or the other models.',
+            claimId: 'vibe_coding-81',
+            check: { statement: 'In benchmarks published from 2024 to 2026, top general-domain models led in every application domain.', verdict: 'False' },
+            badge: 'Ten LLMs, Gemini 2.5 Pro, 2024 to 2026',
+        },
+    ],
+    myth: {
+        claimId: 'vibe_coding-64',
+        heading: 'The myth of the benchmark leader that builds the app',
+        text: 'The belief goes like this: a model that leads the coding benchmarks will build a working app from a prompt. We searched the research for this belief and found it contradicted. Model cards treat a few coding benchmark scores as broad capability. Yet in 2025 and 2026, GPT-5.4 solved 25 percent of long-horizon evolution tasks against 72.8 percent for GPT-5.2 on SWE-Bench Verified. Open-weight models competitive on SWE-bench failed end-to-end apps, and no model passed a 45 percent functional score on application-level generation.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Across 13 frontier models in 2026, what was the highest whole-repository pass@1?',
+                min: 0, max: 100, low: 67.7, high: 67.7, unit: 'percent', claimId: 'vibe_coding-62',
+                reveal: '67.7 percent, and the lowest was 11.7 percent, across 13 frontier models in one 2026 benchmark.',
+            },
+            {
+                question: 'On domain-specific project tasks in 2026, what score did the best coding agent, Claude Code, reach?',
+                min: 0, max: 100, low: 34.2, high: 34.2, unit: 'percent', claimId: 'vibe_coding-81',
+                reveal: '34.2 percent, on domain-specific project tasks in a 2026 benchmark.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team plans to build an internal app in a specialized framework from one prompt. The lead picks the model with the top general coding rank, because it scores near the top of a function-level benchmark, and plans to try no other model. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Trust the function-level score: a model that writes correct functions builds a working whole app.',
+                claimId: 'vibe_coding-43',
+                feedback: 'The finding "Function-level scores against whole applications" rules this out.',
+            },
+            {
+                text: 'Skip a comparison of models, because the model tier makes little difference to a whole app.',
+                claimId: 'vibe_coding-62',
+                feedback: 'The finding "A top model against a lower tier on a whole app" rules this out.',
+            },
+            {
+                text: 'Keep the model with the top general rank for the specialized framework, because its rank carries over.',
+                claimId: 'vibe_coding-81',
+                feedback: 'The finding "General coding rank against specialized frameworks" rules this out.',
+            },
+            {
+                text: 'Try more than one model on a small whole app in your own framework, and check that it works before you pick one.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover whether an agent benchmark measures what it claims to measure.',
+        seeLessonId: 'what-a-benchmark-score-hides',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.aFrontendOverAnEmptyBackend = {
+    id: 'a-frontend-over-an-empty-backend',
+    area: 'vibe_coding',
+    title: 'A frontend over an empty backend',
+    claimIds: ['vibe_coding-44', 'vibe_coding-37', 'vibe_coding-18', 'vibe_coding-42'],
+    headings: {
+        idea: 'A Polished Site With Nothing Behind It',
+        show: 'Where the Generated Apps Broke',
+        apply: 'Checking Behind the Interface',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a colleague shows you a booking site that an agent built from a prompt. The pages look great, with animations and a slick calendar, and the demo gets applause. Then a test booking vanishes when you reload the page. This lesson looks at where agent-built apps break behind the interface, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Agents asked to build a website tend to generate the frontend only, and fancy visual effects mask missing data processing and storage, in a 2026 full-stack benchmark and a 2026 study of six app builder platforms. Generated projects pass basic functionality and fail on system design, the data layer and resource management, in 2026 studies. As structural requirements accumulate, agent-built backends fail more: assertion pass rates fell 27.28 points on average from baseline to fully specified tasks, in a 2026 study across eight web frameworks. Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones, in a 2025 benchmark where OpenAI o1 was best at 62 percent correct and a 2026 study. The rows name no other models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-785. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['The frontend against the backend of a generated website', 'The frontend only, with visual effects that mask missing data processing and storage', 'A benchmark and six platforms, 2026, models not named'],
+                ['Basic functions against system design and the data layer', 'Pass basic functionality, fail on system design, the data layer and resource management', 'Six agents and a backend study, 2026, models not named'],
+                ['Few structural requirements against a fully specified backend', 'Assertion pass rates fell 27.28 points on average, with data-layer defects the leading cause', '100 tasks in eight frameworks, 2026, models not named'],
+                ['Minimal frameworks against convention-heavy ones', 'More failures in less popular or convention-heavy frameworks', '392 backend tasks with OpenAI o1, 2025, and eight frameworks, 2026'],
+            ],
+            claimIds: ['vibe_coding-44', 'vibe_coding-37', 'vibe_coding-18', 'vibe_coding-42'],
+        },
+    },
+    // QUIZ-785. From the reader's own case (the website it built), to what passes and what fails, to more requirements, to the choice of framework.
+    findings: [
+        {
+            heading: 'The frontend against the backend of a generated website',
+            text: 'What do you get when you ask an agent for a website? Agents asked to build a website tend to generate the frontend only, and fancy visual effects mask missing data processing and storage. A 2026 benchmark with frontend, backend and database tests found this, with a 2026 study of six app builder platforms. The models are of 2026, and the row does not name them.',
+            claimId: 'vibe_coding-44',
+            check: { statement: 'In 2026 studies, agents asked to build a website tended to generate the frontend only.', verdict: 'True' },
+            badge: 'Six platforms and a benchmark, 2026, unnamed models',
+        },
+        {
+            heading: 'Basic functions against system design and the data layer',
+            text: 'So if the basic features work, is the project sound? Generated projects pass basic functionality and fail on system design, the data layer and resource management. A 2026 benchmark of six agents on end-to-end project development found this. A 2026 study of backend constraints named data-layer defects the leading root cause. The row does not name the models.',
+            claimId: 'vibe_coding-37',
+            check: { statement: 'In 2026 studies, generated projects that passed basic functionality also held up on system design.', verdict: 'False' },
+            badge: 'Six agents, 2026, models not named',
+        },
+        {
+            heading: 'Few structural requirements against a fully specified backend',
+            text: 'Does it help to spell out every structural requirement? As structural requirements accumulate, agent-built backends fail more. Assertion pass rates fell 27.28 points on average from baseline to fully specified tasks, with data-layer defects the leading cause. A 2026 study of 80 greenfield and 20 feature tasks across eight web frameworks found this. The row does not name the models.',
+            claimId: 'vibe_coding-18',
+            check: { statement: 'In a 2026 study, assertion pass rates of agent-built backends rose as structural requirements accumulated.', verdict: 'False' },
+            badge: '100 tasks, eight frameworks, 2026, models not named',
+        },
+        {
+            heading: 'Minimal frameworks against convention-heavy ones',
+            text: 'Does the framework that you pick change the result? Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones. A 2025 benchmark of 392 backend tasks and the 2026 constraint study in eight frameworks found this. In the 2025 benchmark, OpenAI o1 was the best model, at 62 percent correct. The 2026 study does not name its models.',
+            claimId: 'vibe_coding-42',
+            check: { statement: 'In 2025 and 2026 studies, generated backends failed more in minimal frameworks than in convention-heavy ones.', verdict: 'False' },
+            badge: '392 tasks with o1 2025, eight frameworks 2026',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'From baseline to fully specified tasks, by how many points on average did the assertion pass rates of agent-built backends fall?',
+                min: 0, max: 60, low: 27.28, high: 27.28, unit: 'points', claimId: 'vibe_coding-18',
+                reveal: '27.28 points on average, in a 2026 study across eight web frameworks.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'An agent built a booking site from a prompt, in a convention-heavy framework. The demo looks polished and every page works in a click-through. The plan is to add the rest of the structural requirements to the prompt and ship. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Ship it: the polished pages show that the bookings are processed and stored.',
+                claimId: 'vibe_coding-44',
+                feedback: 'The finding "The frontend against the backend of a generated website" rules this out.',
+            },
+            {
+                text: 'Treat the passing click-through as proof that the system design and the data layer hold.',
+                claimId: 'vibe_coding-37',
+                feedback: 'The finding "Basic functions against system design and the data layer" rules this out.',
+            },
+            {
+                text: 'Add every remaining structural requirement to the prompt, and expect the backend to pass more checks.',
+                claimId: 'vibe_coding-18',
+                feedback: 'The finding "Few structural requirements against a fully specified backend" rules this out.',
+            },
+            {
+                text: 'Assume that the framework makes no difference to how often the generated backend fails.',
+                claimId: 'vibe_coding-42',
+                feedback: 'The finding "Minimal frameworks against convention-heavy ones" rules this out.',
+            },
+            {
+                text: 'Test the backend directly against each requirement, starting with the data layer, and expect more failures in a convention-heavy framework.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how a model does when it extends code instead of building it.',
+        seeLessonId: 'extending-code-versus-building-it',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.extendingCodeVersusBuildingIt = {
+    id: 'extending-code-versus-building-it',
+    area: 'vibe_coding',
+    title: 'Extending code versus building it',
+    claimIds: ['vibe_coding-16', 'vibe_coding-15', 'vibe_coding-17'],
+    headings: {
+        idea: 'Add a Feature or Start Again?',
+        show: 'Extending Against Building',
+        apply: 'Planning the Next Feature',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you have a working app, and you want one more feature. You can ask the model to add it to the code that you have, or to build the whole thing again with the feature in. Adding one feature to working code sounds like the easy option, and it often feels that way right up to the first error. This lesson looks at how models do when they extend code against when they build it, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Extending a stable reference codebase is easier for a model than building the same application from zero, in a 2026 benchmark, with the models not named. Errors compound when a model extends code that it generated itself: seven of nine models degraded in the Vibe-on-Vibe setting, with complete failure rates rising sharply, in the same 2026 study, whose models include Claude Opus 4.6 and GPT-5.2. Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks, in a 2025 benchmark with four leading models of 2025, not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-785. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Extending a stable codebase against building from zero', 'Extending the stable reference codebase was easier', 'ViBench, 2026, models not named'],
+                ['A stable reference against code the model wrote itself', 'Errors compound: seven of nine models degraded, with complete failure rates rising sharply', 'Nine models, 2026, with Claude Opus 4.6 and GPT-5.2'],
+                ['A feature in an existing repository from a natural-language request', 'The best agent and model pairing succeeded on 29.94 percent of tasks', 'Four leading models of 2025, not named'],
+            ],
+            claimIds: ['vibe_coding-16', 'vibe_coding-15', 'vibe_coding-17'],
+        },
+    },
+    // QUIZ-785. From the reader's own case (extend or rebuild), to code that the model wrote itself, to the limit of a feature request in a real repository.
+    findings: [
+        {
+            heading: 'Extending a stable codebase against building from zero',
+            text: 'Is it easier for a model to extend code or to build from zero? Extending a stable reference codebase is easier for a model than building the same application from zero. A 2026 vibe coding benchmark, ViBench, found this. The row does not name the models, and the codebase in this setting was a stable reference, not code that the model wrote.',
+            claimId: 'vibe_coding-16',
+            check: { statement: 'In a 2026 benchmark, models built an app from zero more easily than they extended a stable reference codebase.', verdict: 'False' },
+            badge: 'ViBench, 2026, models not named',
+        },
+        {
+            heading: 'A stable reference against code the model wrote itself',
+            text: 'So what if the code that you extend came from the model? Errors compound when a model extends code that it generated itself. Seven of nine models degraded in the Vibe-on-Vibe setting, with complete failure rates rising sharply. The same 2026 study tested 105 artifacts with nine models, among them Claude Opus 4.6 and GPT-5.2, and the row does not name the rest.',
+            claimId: 'vibe_coding-15',
+            check: { statement: 'In a 2026 study, seven of nine models degraded when they extended code that they generated themselves.', verdict: 'True' },
+            badge: 'Nine models, 2026, Claude Opus 4.6 and GPT-5.2',
+        },
+        {
+            heading: 'A feature in an existing repository from a natural-language request',
+            text: 'Then does a plain request for a new feature in a real repository work? Implementing a feature in an existing repository from a pure natural-language request is hard. The best agent and model pairing succeeded on 29.94 percent of tasks. A 2025 benchmark found this, with two agent frameworks and four leading models of 2025, and with pass-to-pass tests that guarded against regressions. The row does not name the models.',
+            claimId: 'vibe_coding-17',
+            check: { statement: 'In a 2025 benchmark, the best agent and model pairing implemented most features in existing repositories.', verdict: 'False' },
+            badge: 'Four leading models of 2025, not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'In a 2025 benchmark, on what share of feature tasks in existing repositories did the best agent and model pairing succeed?',
+                min: 0, max: 100, low: 29.94, high: 29.94, unit: 'percent', claimId: 'vibe_coding-17',
+                reveal: '29.94 percent of tasks, with two agent frameworks and four leading models of 2025.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team has two codebases: a prototype that a model generated, and a stable reference app that the team maintains. The plan is to have the model add new features to the prototype, start again from zero whenever it gets messy, and expect each natural-language feature request to work on the first try. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Start again from zero for each new feature, because a model builds from zero more easily than it extends code.',
+                claimId: 'vibe_coding-16',
+                feedback: 'The finding "Extending a stable codebase against building from zero" rules this out.',
+            },
+            {
+                text: 'Keep asking the model to extend its own generated prototype, because errors do not build up.',
+                claimId: 'vibe_coding-15',
+                feedback: 'The finding "A stable reference against code the model wrote itself" rules this out.',
+            },
+            {
+                text: 'Expect each natural-language feature request to land in the existing repository on the first try.',
+                claimId: 'vibe_coding-17',
+                feedback: 'The finding "A feature in an existing repository from a natural-language request" rules this out.',
+            },
+            {
+                text: 'Build new features on the stable reference app where you can, run its tests after each one, and expect most requests to need more rounds.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover whether a generated app that builds does the job that it was asked for.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz785Lessons = [exports.benchmarkScoresDoNotCarryOver, exports.aFrontendOverAnEmptyBackend, exports.extendingCodeVersusBuildingIt];
