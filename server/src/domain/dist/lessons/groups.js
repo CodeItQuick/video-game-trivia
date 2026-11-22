@@ -7,6 +7,7 @@ const llm_evaluation_categories_js_1 = require("../llm_evaluation_questions/llm-
 const llm_fundamentals_categories_js_1 = require("../llm_fundamentals_questions/llm-fundamentals-categories.js");
 const prompting_categories_js_1 = require("../prompting_questions/prompting-categories.js");
 const vibe_coding_categories_js_1 = require("../vibe_coding_questions/vibe-coding-categories.js");
+const agent_specs_categories_js_1 = require("../agent_specs_questions/agent-specs-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
 const evaluationGroup = (title, lessonIds) => ({ title, lessonIds });
@@ -19,6 +20,8 @@ const retrievalGroup = (title, lessonIds) => ({ title, lessonIds });
 const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = context_retrieval_categories_js_1.CONTEXT_RETRIEVAL_CATEGORIES;
 const vibeGroup = (title, lessonIds) => ({ title, lessonIds });
 const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, prototypeProduction] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
+const specsGroup = (title, lessonIds) => ({ title, lessonIds });
+const [specContentStructure] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -261,5 +264,8 @@ exports.lessonGroups = {
             'what-fails-on-the-way-live',
             'accessibility-of-generated-apps',
         ]),
+    ],
+    agent_specs: [
+        specsGroup(specContentStructure, []),
     ],
 };

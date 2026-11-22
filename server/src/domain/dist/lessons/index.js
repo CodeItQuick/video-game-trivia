@@ -7,6 +7,7 @@ const llm_evaluation_js_1 = require("./llm_evaluation.js");
 const llm_fundamentals_js_1 = require("./llm_fundamentals.js");
 const context_retrieval_js_1 = require("./context_retrieval.js");
 const vibe_coding_js_1 = require("./vibe_coding.js");
+const agent_specs_js_1 = require("./agent_specs.js");
 exports.allLessons = [
     agentic_coding_js_1.toolSelection, agentic_coding_js_1.laterTurnBreaks, agentic_coding_js_1.groupOfAgents, agentic_coding_js_1.whatDrivesAgentResult, agentic_coding_js_1.whyAgentsFail, agentic_coding_js_1.agentLoopCost,
     agentic_coding_js_1.toolReturnsAndServerClaims, agentic_coding_js_1.benchmarkScoreHides, agentic_coding_js_1.auditingAgentBenchmark, agentic_coding_js_1.gamingTheVerifier, agentic_coding_js_1.agentSaysDone,
@@ -35,4 +36,5 @@ exports.allLessons = [
     ...vibe_coding_js_1.quiz789Lessons,
     ...vibe_coding_js_1.quiz790Lessons,
     ...vibe_coding_js_1.quiz791Lessons,
+    ...agent_specs_js_1.quiz797Lessons,
 ];
