@@ -1,0 +1,265 @@
+# Vibe Coding lesson plan
+
+Written on 2026-11-22, for E55. The plan puts every Vibe Coding claim that
+keys a question and has no lesson into one lesson. It copies the shape of
+`docs/notes/2026-11-21-context-retrieval-lesson-plan.md`. The batches run from
+QUIZ-783 to QUIZ-791.
+
+## The measure
+
+`claims-without-lesson.mjs vibe_coding` listed **84 claims** with no lesson on
+2026-11-22. Vibe Coding has no lesson yet, and no lesson of another area cites
+a `vibe_coding` claim.
+
+**Nineteen rows are out before the list.** No lesson uses them as a finding:
+
+- `-32` is contested. A myth must be folklore, so it cannot be the myth of a
+  lesson. `-50` and `-10` key the maintenance side that it names.
+- `-48`, `-55`, `-56`, `-57`, `-58`, `-60` and `-91` are retired as duplicates
+  of rows in `agentic_coding`, `llm_fundamentals` and `ai_code_review`. A lesson
+  teaches no retired claim.
+- The 11 folklore rows key no question, so the script does not list them. Each
+  one is the myth of one lesson, below.
+
+All 84 listed claims go into a lesson. That gives **84 claims in 26 lessons**,
+about 3.2 claims a lesson.
+
+## The lessons
+
+One mechanism a lesson, grouped by the five categories, in the order of
+`vibe-coding-categories.ts`. Each claim sits in the group of the questions
+that it keys, by a read of the bank tags on 2026-11-22: each listed claim keys
+questions of one category only. The number gives the reading order, so
+`groups.ts` takes the lessons in table order. A folklore claim goes in as a
+myth only if its boundary contradicts the lesson claims directly. Each of the
+11 folklore rows is the myth of one lesson. Each batch reads every row again
+before it writes, and it can move a claim to another lesson of the plan.
+
+The games column names the games that the claims can carry. "Gap" is a gap
+guesser, and its value is in the claim text, by a read on 2026-11-22. "Ship"
+is a ship-it with `hook: true`.
+
+| # | Category | Id | Lesson | Claims | Myth | Games |
+|---|---|---|---|---|---|---|
+| 1 | Builders & Skills | `who-vibe-codes` | Who vibe codes | -01, -03, -39, -40 | | Gap (-40), Ship |
+| 2 | Builders & Skills | `programming-knowledge-still-counts` | Programming knowledge still counts | -04, -95, -68 | -05 | Detective, Ship |
+| 3 | Builders & Skills | `saying-what-you-want` | Saying what you want | -38, -87, -93, -69 | | Gap (-69), Ship |
+| 4 | Builders & Skills | `what-predicts-skill-with-the-tools` | What predicts skill with the tools | -84, -85, -02 | | Detective, Ship |
+| 5 | Builders & Skills | `who-leads-the-build` | Who leads the build | -29, -94, -70 | -30 | Lineup, Ship |
+| 6 | Whole-App Generation | `a-whole-app-from-a-spec` | A whole app from a specification | -13, -41, -63 | | Gap (-13, -41), Ship |
+| 7 | Whole-App Generation | `benchmark-scores-do-not-carry-over` | Benchmark scores do not carry over | -43, -62, -81 | -64 | Gap (-62, -81), Ship |
+| 8 | Whole-App Generation | `a-frontend-over-an-empty-backend` | A frontend over an empty backend | -44, -37, -18, -42 | | Gap (-18), Ship |
+| 9 | Whole-App Generation | `extending-code-versus-building-it` | Extending code versus building it | -15, -16, -17 | | Gap (-17), Ship |
+| 10 | Whole-App Generation | `it-builds-but-does-it-do-the-job` | It builds, but does it do the job | -97, -98, -96, -99 | | Gap (-98), Ship |
+| 11 | Whole-App Generation | `what-a-working-build-needs` | What a working build needs | -14, -65 | | Gap (-14, -65), Ship |
+| 12 | Checking Unread Code | `checking-by-running-the-app` | Checking by running the app | -06, -53, -46 | | Detective, Ship |
+| 13 | Checking Unread Code | `cannot-read-cannot-check` | Cannot read it, cannot check it | -21, -22, -45 | -54 | Gap (-22), Ship |
+| 14 | Checking Unread Code | `silent-failures` | Silent failures | -19, -100, -74 | -20 | Gap (-74, -100), Ship |
+| 15 | Checking Unread Code | `checking-without-reading-the-code` | Checking without reading the code | -75, -71, -101, -72 | | Gap (-75, -101), Ship |
+| 16 | Checking Unread Code | `handing-the-check-to-a-tool` | Handing the check to a tool | -76, -73, -36 | | Gap (-36, -76), Ship |
+| 17 | Iteration & Repair | `a-loop-not-one-prompt` | A loop, not one prompt | -33, -92, -86 | -34 | Gap (-92), Ship |
+| 18 | Iteration & Repair | `when-re-prompting-stops-working` | When re-prompting stops working | -25, -90, -88 | -26 | Gap (-25, -90), Ship |
+| 19 | Iteration & Repair | `explaining-the-error` | Explaining the error | -27, -83, -82, -47 | -28 | Detective, Ship |
+| 20 | Iteration & Repair | `fixing-it-or-asking-again` | Fixing it or asking again | -89, -23, -61, -24 | -59 | Detective, Ship |
+| 21 | Iteration & Repair | `where-the-waiting-sits` | Where the waiting sits | -07, -49 | | Gap (-07), Ship |
+| 22 | Prototype to Production | `where-the-evidence-stops` | Where the evidence stops | -09, -51, -08 | | Detective, Ship |
+| 23 | Prototype to Production | `the-production-readiness-cliff` | The production-readiness cliff | -12, -35, -52 | -11 | Gap (-35), Ship |
+| 24 | Prototype to Production | `non-coders-past-the-prototype` | Non-coders past the prototype | -10, -31, -67, -50 | -66 | Gap (-50, -67), Ship |
+| 25 | Prototype to Production | `what-fails-on-the-way-live` | What fails on the way live | -80, -79 | | Gap (-80), Ship |
+| 26 | Prototype to Production | `accessibility-of-generated-apps` | Accessibility of generated apps | -77, -78, -102, -103 | | Gap (-77), Ship |
+
+**Every lesson can carry a ship-it.** In each lesson, each finding rules out
+one tempting choice. The batch confirms this when it writes the options. If a
+lesson fails that test, it follows the no-`shipIt` rule of `writing-a-lesson`.
+
+**The ids are new.** No lesson in another area uses one of the 26 ids, by a
+read of `domain/src/lessons/` on 2026-11-22.
+
+**The coverage check.** The script listed these 84 ids on 2026-11-22. Each one
+is in the Claims column above exactly once:
+
+- Builders & Skills, 17: `-01`, `-02`, `-03`, `-04`, `-29`, `-38`, `-39`,
+  `-40`, `-68`, `-69`, `-70`, `-84`, `-85`, `-87`, `-93`, `-94`, `-95`.
+- Whole-App Generation, 19: `-13`, `-14`, `-15`, `-16`, `-17`, `-18`, `-37`,
+  `-41`, `-42`, `-43`, `-44`, `-62`, `-63`, `-65`, `-81`, `-96`, `-97`, `-98`,
+  `-99`.
+- Checking Unread Code, 16: `-06`, `-19`, `-21`, `-22`, `-36`, `-45`, `-46`,
+  `-53`, `-71`, `-72`, `-73`, `-74`, `-75`, `-76`, `-100`, `-101`.
+- Iteration & Repair, 16: `-07`, `-23`, `-24`, `-25`, `-27`, `-33`, `-47`,
+  `-49`, `-61`, `-82`, `-83`, `-86`, `-88`, `-89`, `-90`, `-92`.
+- Prototype to Production, 16: `-08`, `-09`, `-10`, `-12`, `-31`, `-35`,
+  `-50`, `-51`, `-52`, `-67`, `-77`, `-78`, `-79`, `-80`, `-102`, `-103`.
+
+The counts agree with the "Vibe Coding Ledger" table of the code knowledge
+base: 17, 19, 16, 16 and 16. The 11 folklore rows are `-05`, `-11`, `-20`,
+`-26`, `-28`, `-30`, `-34`, `-54`, `-59`, `-64` and `-66`, and each one is in
+the Myth column once.
+
+## The reading order of the groups
+
+The groups follow the order of the categories file, which its header calls the
+order that a player reads them in. The path starts with who builds this way
+and what skill they bring. Then it asks whether a model can build the whole
+app, and how a builder who does not read the code can tell that it works. It
+closes with the loop of prompting and repair, and with the step to
+production.
+
+Inside each group, the first lesson is the case that a developer meets first:
+
+- Builders & Skills opens with who vibe codes and why. Then it shows that
+  programming knowledge still predicts success, and that saying what you want
+  is a skill of its own. It closes with what predicts skill with the tools,
+  and with who leads a build, a person, an AI or a team.
+- Whole-App Generation opens with the benchmark rates for a whole app from a
+  specification. Then it asks why function-level scores do not carry over,
+  where the backend goes missing, and whether extending code is easier than
+  building it. It closes with builds that run but miss the task, and with
+  what a working build needs.
+- Checking Unread Code opens with the most common check, running the app.
+  Then it shows that a person who cannot read code cannot check it, and that
+  the worst defects are silent. It closes with checks that need no reading,
+  and with what happens when a tool does the check.
+- Iteration & Repair opens with the loop itself. Then it asks when
+  re-prompting stops working, whether an explanation of an error helps, and
+  when to fix the code by hand. It closes with where the waiting in a session
+  sits.
+- Prototype to Production opens with where the evidence for vibe coding
+  stops. Then it shows the production-readiness cliff, and what happens to
+  non-coders past the prototype. It closes with deployment and load, and
+  with the accessibility of a generated app.
+
+## The batches
+
+Three lessons a batch, the upper limit that the skill sets, in plan order.
+Batch 9 holds two lessons.
+
+| Batch | Ticket | Lessons |
+|---|---|---|
+| 1 | QUIZ-783 | 1 Who vibe codes, 2 Programming knowledge still counts, 3 Saying what you want |
+| 2 | QUIZ-784 | 4 What predicts skill with the tools, 5 Who leads the build, 6 A whole app from a specification |
+| 3 | QUIZ-785 | 7 Benchmark scores do not carry over, 8 A frontend over an empty backend, 9 Extending code versus building it |
+| 4 | QUIZ-786 | 10 It builds, but does it do the job, 11 What a working build needs, 12 Checking by running the app |
+| 5 | QUIZ-787 | 13 Cannot read it, cannot check it, 14 Silent failures, 15 Checking without reading the code |
+| 6 | QUIZ-788 | 16 Handing the check to a tool, 17 A loop, not one prompt, 18 When re-prompting stops working |
+| 7 | QUIZ-789 | 19 Explaining the error, 20 Fixing it or asking again, 21 Where the waiting sits |
+| 8 | QUIZ-790 | 22 Where the evidence stops, 23 The production-readiness cliff, 24 Non-coders past the prototype |
+| 9 | QUIZ-791 | 25 What fails on the way live, 26 Accessibility of generated apps |
+
+**Batch 1 opens the area.** It does this setup work in its own commit, before
+any other batch starts (`writing-a-lesson`, step 1, log entry E52-3):
+
+1. Add `domain/src/lessons/vibe_coding.ts`, with `area: 'vibe_coding'` on each
+   lesson, and a marked section for each batch.
+2. Import the batch array in `domain/src/lessons/index.ts`, and spread it into
+   `allLessons`.
+3. Add a `vibe_coding` entry to `lessonGroups` in `groups.ts`. Build it from
+   `VIBE_CODING_CATEGORIES` in
+   `domain/src/vibe_coding_questions/vibe-coding-categories.ts`, with a typed
+   helper as the `context_retrieval` entry has. Add the plan path to the
+   header comment. Each batch adds its lessons to their groups.
+4. Add the four `vibe_coding` tiers to `lessonBanks` in `boss-fight.ts`.
+5. Add the branch to the per-area count in `server/tests/role-track.test.js`,
+   with the literal 3. Each later batch raises it by the size of the batch.
+6. Update the count literals in `domain/tests/lessons.test.ts`, and the
+   frontend snapshot, as step 7 of the skill says.
+
+The branch already exists: `role-track.ts` declares the `vibe-coding` branch,
+and `areaOf('vibe-coding')` gives `vibe_coding`. So the branch lists the
+lessons with no change to the track.
+
+**Batches that open a group.** Lessons 6, 12, 17 and 22 each open a group, in
+batches 2, 4, 6 and 8. Each of these batches grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts` (QUIZ-754-1).
+
+**After batch 1.** The bolt plan gives batch 1 a fresh agent read, and lands
+it on `more-lessons-available` before any parallel batch branches from it.
+Each later batch runs in its own worktree on `quiz-<n>-vibe-coding`. It merges
+into `more-lessons-available` as soon as it is done, with a real merge commit,
+and the claims script runs after each merge.
+
+## Overlap with the lessons of other areas
+
+No lesson in another area cites a `vibe_coding` claim. These lessons share a
+subject, so the related lesson names the other in its boss fight with
+`seeLessonId`, under the chain rules of `writing-a-lesson`:
+
+- Lesson 7 and `what-a-benchmark-score-hides`. `-43`, `-62` and `-81` grade
+  how benchmark scores carry over to whole apps, and `agentic_coding` grades
+  benchmark validity.
+- Lesson 16 and `checking-its-own-work`. `-76` grades a builder who hands the
+  check to an AI testing agent, and its boundary gives model self-verification
+  to `llm_fundamentals`.
+- Lesson 20 and `checking-its-own-work`. The `-59` myth names blind
+  iterative fixing, which the retired `-58` gave to `llm_fundamentals-31`.
+
+## Rows that name no model
+
+The ledger requires a model generation in each row. Each row names a year, by
+one read of the claim and boundary columns on 2026-11-22. These rows name only
+a year, a count of models or a tool, not a model, in their claim and boundary:
+
+`-01`, `-02`, `-03`, `-04`, `-06`, `-07`, `-08`, `-09`, `-10`, `-12`, `-14`,
+`-16`, `-17`, `-18`, `-19`, `-21`, `-22`, `-23`, `-24`, `-29`, `-33`, `-36`,
+`-37`, `-39`, `-40`, `-43`, `-44`, `-46`, `-47`, `-49`, `-51`, `-52`, `-53`,
+`-61`, `-65`, `-67`, `-70`, `-71`, `-73`, `-74`, `-76`, `-79`, `-80`, `-85`,
+`-86`, `-92`, `-93`, `-94`, `-95`, `-101`, `-102` and `-103`.
+
+These rows name a product, such as ChatGPT, Claude, Cursor or GitHub Copilot,
+with no model version for the finding: `-25`, `-45`, `-68`, `-72`, `-78`,
+`-84` and `-99`. A product name is not a model (QUIZ-757-3). Two rows grade no
+model at all: `-08` grades what builders report, and `-09` grades where the
+evidence exists. Each sentence keeps the year of its row and names no model
+that the row does not name. Each batch reads its rows again, because E53
+found that one read missed about 20 rows (QUIZ-756-2).
+
+## Risks
+
+- **A lesson states more than its row.** No script finds it. Each batch reads
+  every sentence against its row and boundary.
+- **Many rows grade a tool, a platform or a group of builders, not a model.**
+  A finding on such a row names the tool or the builders of its row, and says
+  which model the row does not name (QUIZ-757-3).
+- **Two counts on disk are stale.** The header of `vibe-coding-categories.ts`
+  says at line 16 that "the ledger holds 29 keyable claims". Pass 8 of the
+  ledger research log says "40 of 40 questions key a strong or moderate
+  claim". The ledger now holds 84 keyable claims, and the bank holds 400
+  questions. No lesson repeats these counts. QUIZ-792 records them, because
+  filing is not fixing.
+- **Three lessons hold two claims.** Lessons 11, 21 and 25 each hold two. Each
+  claim keys four or five questions, so each lesson can carry a boss fight.
+- **Some claims fit two lessons.** A batch can move each one:
+  - `-36` fits lesson 16 or lesson 13. It grades who checks a generated app.
+  - `-45` fits lesson 13 or lesson 12. It grades novices who rarely verify.
+  - `-47` fits lesson 19 or lesson 20. It grades fix requests to the model.
+  - `-90` fits lesson 18 or lesson 20. It bounds the `-26` myth.
+  - `-86` fits lesson 17 or lesson 21. It grades long sessions.
+  - `-10` fits lesson 24 or lesson 22. It grades prototypes and deployment.
+  - `-12` fits lesson 23 or lesson 8. It grades polished interfaces over
+    broken backends, as `-44` does.
+- **Rows point in opposite directions.** `-90` finds that rewording recovers
+  most failures on small exercises, and `-25` finds that builders give up on
+  a complex web task. Both sit in lesson 18, so the lesson draws neither as
+  bars (log entry 253). `-47` finds fix requests helpful, and `-89` finds a
+  loop of fix requests. They sit in lessons 19 and 20.
+- **A gap guesser value can sit in the boundary only.** `-12` (6 percent),
+  `-62` (12 percent), `-96` (49 percent), `-97` (55.6 percent), `-98` (12
+  percent) and `-100` (0.553, 85 and 45 percent) carry these figures in the
+  boundary, so the table lists no gap guesser for them. The `-95`
+  correlations are written ".39" and ".29", and the check compares
+  `String(0.39)`, so lesson 2 takes no gap guesser.
+- **The reading order pin covers three areas.** QUIZ-782 pins the group order
+  of `context_retrieval`, `llm_fundamentals` and `llm_evaluation` only.
+  QUIZ-783 decides whether `vibe_coding` joins that test.
+- **The myth column is a guess.** Each myth needs a boundary that contradicts
+  the lesson claims directly, and a batch drops a myth that does not. Ten
+  myths share a source with a claim of their lesson. `-59` shares none with
+  lesson 20, and its boundary contradicts the fix loop of `-89` and `-23`.
+
+## Decisions for the user
+
+None. Every listed claim has a lesson, and no claim is a duplicate of a claim
+that a lesson of another area teaches.
+
+## Decision log
+
+The batches log each decision here, with the ticket id first.
