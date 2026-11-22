@@ -61,6 +61,7 @@
 | E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 |
 | E41 | Prompting Lesson Order | Group the Prompting lessons under their six categories, then put them in a reading order. Complete 2026-11-09 |
 | E42 | Agents & Tool Use Lesson Order | Group the Agents & Tool Use lessons under their six categories, then put them in a reading order, as E41 did for Prompting. Complete 2026-11-09 |
+| E55 | Vibe Coding Lessons | Write a lesson for each Vibe Coding claim that keys a question, 84 claims in 26 lessons under five groups, as E54 did for Context & Retrieval. |
 
 ---
 
@@ -30158,6 +30159,394 @@ order and the "Next lesson" link, and every test still passes.
 
 ---
 
+## E55 — Vibe Coding Lessons
+
+Filed on 2026-11-22, after E54. The user asked for lessons for the Vibe Coding
+branch, with this backlog as the record.
+
+**The measure.** `claims-without-lesson.mjs vibe_coding` lists 84 claims, and
+the area has no lesson. The contested row `-32` and the seven retired rows
+`-48`, `-55`, `-56`, `-57`, `-58`, `-60` and `-91` are in no lesson as a
+finding. All 84 listed claims go into 26 lessons under the five categories, in
+9 batches. Each of the 11 folklore rows is the myth of one lesson.
+`docs/notes/2026-11-22-vibe-coding-lesson-plan.md` holds the lessons, the
+claims, the myths, the games of each lesson, the reading order and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the model generation or year of its row.
+The plan lists 52 rows that name no model, seven rows that name only a product
+and two rows that grade no model. The user reads each batch before its ticket
+is marked done (`writing-a-lesson`, step 8).
+
+**How the batches run.** QUIZ-783 opens the area and lands on
+`more-lessons-available` first, after a fresh agent read. Each later batch
+runs in its own git worktree on its own ticket branch, `quiz-<n>-vibe-coding`,
+and merges into `more-lessons-available` with a real merge commit as soon as
+it is done. Each batch carries its rebuilt `server/src/domain/dist`, and the
+domain build runs again after each merge, so the merge result carries the
+rebuilt output. The claims script runs after each merge. A fresh agent reads
+each batch against its ledger rows. If the read finds a sentence that states
+more than its row, the batch fixes the sentence and a second read runs. If the
+second read still finds one, the work stops and the user gets a report.
+
+**Close.** QUIZ-791 closes the epic. The pass test runs over the whole area:
+the claims script prints 0, each lesson has a group and an `order` that
+`groups.ts` reads, and a fresh agent read finds no overclaim. Then
+`adversarial-pr-review` runs on the epic diff from its merge base. The tickets
+and the epic are marked done in the same change as `NOW.md`. The user gets one
+report.
+
+**Open decisions.** None. Every listed claim has a lesson.
+
+**Value:** a Vibe Coding player can read a lesson before a sitting, and each
+question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-783 · Write the builder, programming knowledge and intent lessons
+**Type:** Content | **Priority:** P2
+**Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
+
+Lessons 1 Who vibe codes, 2 Programming knowledge still counts, and 3 Saying what you want of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/vibe_coding.ts`,
+with a marked section for each batch, and wire it into
+`domain/src/lessons/index.ts`. Add a `vibe_coding` entry to
+`domain/src/lessons/groups.ts` built from `VIBE_CODING_CATEGORIES`, add the
+four `vibe_coding` tiers to `lessonBanks` in
+`domain/src/lessons/boss-fight.ts`, and set the per-area count literal in
+`server/tests/role-track.test.js`. Update the literals in
+`domain/tests/lessons.test.ts`. Check that `areaOf` of the Vibe Coding branch
+gives `vibe_coding`, so that the branch lists its lessons. Commit the area
+opening on its own, and land this batch on `more-lessons-available` before any
+other batch branches from it.
+
+**Value alone:** Vibe Coding gains three lessons, and the area exists for the
+parallel batches. The cost without it: the questions on these claims link to
+no lesson, and no other batch can start.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- The full test suite exits 0, and the branch lists the three lessons
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the builder, programming knowledge and intent lessons`
+
+---
+
+### QUIZ-784 · Write the tool skill, build leadership and whole-app lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-783
+**Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
+
+Lessons 4 What predicts skill with the tools, 5 Who leads the build, and 6 A whole app from a specification of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 6
+opens the Whole-App Generation group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-784-vibe-coding`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Vibe Coding gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the tool skill, build leadership and whole-app lessons`
+
+---
+
+### QUIZ-785 · Write the benchmark transfer, missing backend and code extension lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-783
+**Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
+
+Lessons 7 Benchmark scores do not carry over, 8 A frontend over an empty backend, and 9 Extending code versus building it of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-785-vibe-coding`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Vibe Coding gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the benchmark transfer, missing backend and code extension lessons`
+
+---
+
+### QUIZ-786 · Write the build success, working build and run-the-app lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-783
+**Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
+
+Lessons 10 It builds, but does it do the job, 11 What a working build needs, and 12 Checking by running the app of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 12
+opens the Checking Unread Code group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-786-vibe-coding`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Vibe Coding gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the build success, working build and run-the-app lessons`
+
+---
+
+### QUIZ-787 · Write the unread code, silent failure and no-reading check lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-783
+**Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
+
+Lessons 13 Cannot read it, cannot check it, 14 Silent failures, and 15 Checking without reading the code of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-787-vibe-coding`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Vibe Coding gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the unread code, silent failure and no-reading check lessons`
+
+---
+
+### QUIZ-788 · Write the check tool, prompt loop and re-prompting lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-783
+**Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
+
+Lessons 16 Handing the check to a tool, 17 A loop, not one prompt, and 18 When re-prompting stops working of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 17
+opens the Iteration & Repair group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-788-vibe-coding`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Vibe Coding gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the check tool, prompt loop and re-prompting lessons`
+
+---
+
+### QUIZ-789 · Write the error explanation, fix loop and waiting lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-783
+**Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
+
+Lessons 19 Explaining the error, 20 Fixing it or asking again, and 21 Where the waiting sits of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-789-vibe-coding`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Vibe Coding gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the error explanation, fix loop and waiting lessons`
+
+---
+
+### QUIZ-790 · Write the evidence limit, readiness cliff and non-coder lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-783
+**Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
+
+Lessons 22 Where the evidence stops, 23 The production-readiness cliff, and 24 Non-coders past the prototype of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 22
+opens the Prototype to Production group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-790-vibe-coding`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Vibe Coding gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the evidence limit, readiness cliff and non-coder lessons`
+
+---
+
+### QUIZ-791 · Write the deployment and accessibility lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-783
+**Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
+
+Lessons 25 What fails on the way live, and 26 Accessibility of generated apps of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the
+batch in its own worktree on `quiz-791-vibe-coding`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Vibe Coding gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+- The epic close runs after this batch merges: the claims script prints 0
+  for `vibe_coding`, each of the 26 lessons has a group and an `order`, and a
+  fresh agent read of the whole area finds no overclaim
+- `adversarial-pr-review` runs on the E55 diff from its merge base, and each
+  surviving finding is fixed, filed or accepted by the user
+- QUIZ-783 to QUIZ-791 and E55 are marked done, with `Shipped:` notes, in the
+  same change as `NOW.md`
+- The user gets one report: the claims script result, the lesson and ticket
+  counts, and the read results
+
+**Commit:** `! C Add the deployment and accessibility lessons`
+
+---
+
+### QUIZ-792 · Two Vibe Coding claim counts on disk are stale
+**Type:** Bug | **Priority:** P3
+**Discovered by:** planning the Vibe Coding lessons on 2026-11-22. The header
+of `domain/src/vibe_coding_questions/vibe-coding-categories.ts` says at line 16
+"Five and not six, because the ledger holds 29 keyable claims". Pass 8 of the
+research log in `docs/research/practice/vibe_coding.md` says "40 of 40
+questions key a strong or moderate claim". On 2026-11-22 the claims script
+lists 84 keyable claims, and the bank holds 400 questions. No lesson repeats
+either count.
+
+The cost: a reader who trusts the header or the log draws a line or plans a
+pass on a count that is three times too small.
+
+**Value alone:** both files state the counts that are on disk, or say the date
+of the count that they give.
+
+**Acceptance Criteria:**
+- The header of `vibe-coding-categories.ts` gives the current count of
+  keyable claims, or dates the count of 29
+- The research log gives the current mapping, or a new pass row records it
+- The domain build exits 0
+
+**Commit:** `. d Correct the stale Vibe Coding claim counts`
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -30927,3 +31316,13 @@ order and the "Next lesson" link, and every test still passes.
 | QUIZ-780 | A gap guesser round fails on a figure with a thousands comma                                                                  | E54 Context & Retrieval Lessons              | P3 | Yes       |
 | QUIZ-781 | Ledger row `-37` says "doubling" for a fourfold change                                                                        | E54 Context & Retrieval Lessons              | P3 | Yes       |
 | QUIZ-782 | No test pins the reading order inside a lesson group                                                                          | E54 Context & Retrieval Lessons              | P3 | Yes       |
+| QUIZ-783 | Write the builder, programming knowledge and intent lessons                                                                   | E55 Vibe Coding Lessons                      | P2 | No        |
+| QUIZ-784 | Write the tool skill, build leadership and whole-app lessons                                                                  | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-785 | Write the benchmark transfer, missing backend and code extension lessons                                                      | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-786 | Write the build success, working build and run-the-app lessons                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-787 | Write the unread code, silent failure and no-reading check lessons                                                            | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-788 | Write the check tool, prompt loop and re-prompting lessons                                                                    | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-789 | Write the error explanation, fix loop and waiting lessons                                                                     | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-790 | Write the evidence limit, readiness cliff and non-coder lessons                                                               | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-791 | Write the deployment and accessibility lessons                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-792 | Two Vibe Coding claim counts on disk are stale                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
