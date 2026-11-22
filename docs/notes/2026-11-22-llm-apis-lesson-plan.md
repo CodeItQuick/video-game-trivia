@@ -616,4 +616,38 @@ The batches log each decision here, with the ticket id first.
   link (QUIZ-753-3). The link from lesson 15 to lesson 16 is also the
   conductor's, at the merge of batch 5.
 - QUIZ-816-7. The look at each page at 1280 px and 375 px did not run in this
+- QUIZ-817-1. How does this worktree open Caching & Reuse, when batch 5
+  opens it in another worktree? It adds the `cachingReuse` group in
+  `groups.ts` with lessons 19 to 21 only, and grows the group-title and
+  boss-count literals for its own tree. The destructure skips Structured
+  Output & Schemas with a hole, so lint finds no unused name. The conductor
+  joins the two at merge.
+- QUIZ-817-2. Where do the myths go? `-40` on the `-38` finding, because its
+  boundary states the static-threshold errors and it shares sources [52] to
+  [54] with `-38`. `-90` on the `-89` finding, because its boundary states
+  the `-89` result and it shares source [97]. Neither myth text gives a model,
+  and `-40` gives no year, as its row gives none.
+- QUIZ-817-3. How do the findings name the models? All seven rows name no
+  model. `-91` names GPTCache, a cache tool and not a model, so the finding
+  keeps it as the baseline and says that the row does not name the models.
+  `-88` names an LLM judge with no model, so the finding says that the row
+  does not name the judge model.
+- QUIZ-817-4. Where does "one study" go? On `-87`, `-89` and `-91`, and as
+  "one simulation" on `-88` and "one micro-benchmark" on `-121`, as their
+  boundaries say. `-38` says three studies and `-84` says two.
+- QUIZ-817-5. Does `-121` move to lesson 18? No. It grades the reuse of part
+  of a cached answer, which is lesson 21's mechanism of a cache that reuses
+  more. Its finding states the limit of a CPU-only micro-benchmark in an
+  aside, because the 100 percent can read as a general result.
+- QUIZ-817-6. The `-84` gap round takes 92 as `low` and `high`, and keeps
+  "over" in the question and the reveal (QUIZ-755-2). The `-121` round asks
+  for 0.67 and gives 2.13 in the question, as lesson 3 gave 93 for `-05`.
+- QUIZ-817-7. The `-88` heading names no baseline. The row compares the
+  served answers with no named alternative, so "against no check" would
+  state a side that the row does not give.
+- QUIZ-817-8. Lesson 21 sets no `seeLessonId`. Its next lesson,
+  `routing-between-cheap-and-expensive-models`, opens Cost & Model Selection
+  in QUIZ-818, and that merge adds the link (QUIZ-753-3). The link from
+  lesson 18 to lesson 19 is also the merge's.
+- QUIZ-817-9. The look at each page at 1280 px and 375 px did not run in this
   batch, as in QUIZ-811-10. Step 9 of the bolt plan runs it on the whole area.

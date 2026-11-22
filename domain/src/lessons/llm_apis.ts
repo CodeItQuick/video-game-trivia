@@ -1783,11 +1783,297 @@ export const howMuchTrafficRepeats: Lesson = {
             },
         ],
     },
-    // QUIZ-816. No seeLessonId: the next lesson of the group, when-a-semantic-cache-is-wrong, comes in QUIZ-817 (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover a semantic cache hit that returns a wrong answer.',
+        seeLessonId: 'when-a-semantic-cache-is-wrong',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz816Lessons: readonly Lesson[] = [whatBreaksAPrefixCacheHit, cacheMemoryAndEviction, howMuchTrafficRepeats];
+
+// ---- QUIZ-817: lessons 19 to 21, Caching & Reuse. ----
+
+export const whenASemanticCacheIsWrong: Lesson = {
+    id: 'when-a-semantic-cache-is-wrong',
+    area: 'llm_apis',
+    title: 'When a semantic cache is wrong',
+    claimIds: ['llm_apis-38', 'llm_apis-84', 'llm_apis-40'],
+    headings: {
+        idea: 'Can a Cached Answer Be Wrong?',
+        show: 'What Each Cache Got Wrong',
+        apply: 'Trusting a Cache Hit',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your support bot answers the same few questions all day, so the team puts a semantic cache in front of the model. A new query that looks close enough to an old one gets the old answer, and the bill drops. What could go wrong with an answer that was right last week? This lesson looks at when a semantic cache returns the wrong answer, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Semantic caches with one static similarity threshold gave no correctness guarantee, and returned wrong answers when similar queries differed in a critical detail or in conversational context, in three 2025 studies on embedding caches in front of 2024 and 2025 models that the row does not name. A semantic cache that ignored how fresh its source was served stale answers when the underlying knowledge changed, and freshness-aware invalidation cut stale hits by over 92 percent, in two 2026 studies of caches in front of retrieval-augmented systems, with models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-817. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['One static threshold against similar queries that differ', 'No correctness guarantee, and wrong answers when queries differ in a critical detail or in conversational context', 'Three 2025 studies, 2024 and 2025 models, not named'],
+                ['A cache that ignores freshness against freshness-aware invalidation', 'Stale answers when the knowledge changes, and freshness-aware invalidation cut stale hits by over 92 percent', 'Two 2026 studies, models not named'],
+            ],
+            claimIds: ['llm_apis-38', 'llm_apis-84'],
+        },
+    },
+    // QUIZ-817. From the reader's own case (two queries that look alike), to the answer that goes stale over time.
+    findings: [
+        {
+            heading: 'One static threshold against similar queries that differ',
+            text: 'Can you trust a hit when two queries look alike? Semantic caches with one static similarity threshold give no correctness guarantee. They return wrong answers when similar queries differ in a critical detail or in conversational context. Three 2025 studies found this on embedding caches in front of 2024 and 2025 models, and the row does not name the models.',
+            claimId: 'llm_apis-38',
+            check: { statement: 'In three 2025 studies of 2024 and 2025 models, one static threshold guaranteed correct semantic cache answers.', verdict: 'False' },
+            badge: 'Three 2025 studies, 2024 and 2025 models',
+            withMyth: true,
+        },
+        {
+            heading: 'A cache that ignores freshness against freshness-aware invalidation',
+            text: 'What happens when the source behind a cached answer changes? A semantic cache that ignores how fresh its source is serves stale answers when the underlying knowledge changes. Freshness-aware invalidation cut stale hits by over 92 percent. Two 2026 studies found this on caches in front of retrieval-augmented systems, one on real web snapshots and one on a simulated enterprise FAQ, and the row does not name the models.',
+            claimId: 'llm_apis-84',
+            check: { statement: 'In two 2026 studies, models not named, freshness-aware invalidation cut stale cache hits by over 92 percent.', verdict: 'True' },
+            badge: 'Two 2026 studies, models not named',
+        },
+    ],
+    myth: {
+        claimId: 'llm_apis-40',
+        heading: 'The myth of the safe semantic cache',
+        text: 'The belief goes like this: a semantic cache is safe, because similar questions deserve the same answer. We searched the research for this belief and found it contradicted. Static thresholds give unexpected error rates, and multi-turn context makes similar wording mean different things.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Freshness-aware invalidation in a semantic cache: by over how many percent did it cut stale hits?',
+                min: 0, max: 100, low: 92, high: 92, unit: '%', claimId: 'llm_apis-84',
+                reveal: 'By over 92 percent, in two 2026 studies of caches in front of retrieval-augmented systems, with models that the row does not name.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team puts a semantic cache with one fixed similarity threshold in front of a support bot. Users hold multi-turn conversations, and the knowledge base behind the answers changes every week. The cache keeps each answer until it runs out of space, and nobody checks a hit. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the one fixed threshold, because queries that are similar enough deserve the same answer.',
+                claimId: 'llm_apis-38',
+                feedback: 'The finding "One static threshold against similar queries that differ" rules this out.',
+            },
+            {
+                text: 'Keep the cached answers after the knowledge base changes, because an answer that was right once stays right.',
+                claimId: 'llm_apis-84',
+                feedback: 'The finding "A cache that ignores freshness against freshness-aware invalidation" rules this out.',
+            },
+            {
+                text: 'Test the cache on queries that differ in a critical detail or in the conversation before them, and invalidate a cached answer when its source changes.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how to choose the model that decides whether two queries match.',
+        seeLessonId: 'choosing-the-similarity-model',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const choosingTheSimilarityModel: Lesson = {
+    id: 'choosing-the-similarity-model',
+    area: 'llm_apis',
+    title: 'Choosing the similarity model',
+    claimIds: ['llm_apis-89', 'llm_apis-88', 'llm_apis-90'],
+    headings: {
+        idea: 'Which Model Should Decide a Cache Hit?',
+        show: 'What Each Choice Did',
+        apply: 'Choosing the Similarity Model',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you need an embedding model for your semantic cache, so you open a leaderboard and take the model at the top. The threshold is set once, and the cache goes live. A query that misses the threshold by a little goes to the model, because a check on every near miss sounds slow. This lesson looks at how to choose the model that decides a cache hit, in studies from 2026.',
+    show: {
+        illustrative: false,
+        alt: 'The embedding model with the best offline ranking score often made the worst semantic cache at a fixed threshold, in one 2026 study with models that the row does not name. Verifying near-miss cache candidates with an LLM judge off the critical path served curated answers to 2.4 to 3.9 times more requests with no added latency, in one 2026 trace-driven simulation on conversational and search traffic, with a judge model that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-817. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['The best offline ranking score against the cache at a fixed threshold', 'The best-ranked embedding model often made the worst cache', 'One 2026 study, models not named'],
+                ['Near-miss candidates checked by an LLM judge, off the critical path', 'Curated answers went to 2.4 to 3.9 times more requests, with no added latency', 'One 2026 simulation, judge model not named'],
+            ],
+            claimIds: ['llm_apis-89', 'llm_apis-88'],
+        },
+    },
+    // QUIZ-817. From the reader's own case (the pick of an embedding model), to the queries that just miss its threshold.
+    findings: [
+        {
+            heading: 'The best offline ranking score against the cache at a fixed threshold',
+            text: 'Does the embedding model at the top of an offline ranking make the best cache? The embedding model with the best offline ranking score often makes the worst semantic cache at a fixed threshold. One 2026 study found this, and the row does not name the models. In that study, the gap followed the training objective rather than the data scale.',
+            claimId: 'llm_apis-89',
+            check: { statement: 'In one 2026 study, the embedding model with the best offline ranking score always made the best cache.', verdict: 'False' },
+            badge: 'One 2026 study, models not named',
+            withMyth: true,
+        },
+        {
+            heading: 'Near-miss candidates checked by an LLM judge, off the critical path',
+            text: 'What about the queries that just miss the threshold? Verifying near-miss cache candidates with an LLM judge off the critical path served curated answers to 2.4 to 3.9 times more requests, with no added latency. One 2026 trace-driven simulation found this on conversational and search traffic, and the row does not name the judge model.',
+            claimId: 'llm_apis-88',
+            check: { statement: 'In one 2026 simulation, an LLM judge checking near misses off the critical path added latency.', verdict: 'False' },
+            badge: 'One 2026 simulation, judge model not named',
+        },
+    ],
+    myth: {
+        claimId: 'llm_apis-90',
+        heading: 'The myth of the leaderboard pick',
+        text: 'The belief goes like this: the similarity model with the best offline ranking metric will make the best semantic cache. A 2026 study named this belief as standard practice and contradicted it. The models with the highest PR-AUC were often the worst in operation.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Near-miss cache candidates verified by an LLM judge off the critical path: to how many times more requests did curated answers go?',
+                min: 1, max: 10, low: 2.4, high: 3.9, unit: ' times', claimId: 'llm_apis-88',
+                reveal: '2.4 to 3.9 times more requests, with no added latency, in one 2026 trace-driven simulation.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team picks the embedding model for its semantic cache from the top of an offline ranking, and sets one fixed threshold. A query that misses the threshold by a little always goes to the model, because a check of near misses sounds slow. The cache serves few curated answers. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the embedding model with the best offline ranking score, because it makes the best cache.',
+                claimId: 'llm_apis-89',
+                feedback: 'The finding "The best offline ranking score against the cache at a fixed threshold" rules this out.',
+            },
+            {
+                text: 'Keep sending every near miss to the model, because any check of a near miss adds latency.',
+                claimId: 'llm_apis-88',
+                feedback: 'The finding "Near-miss candidates checked by an LLM judge, off the critical path" rules this out.',
+            },
+            {
+                text: 'Test each candidate embedding model as a cache at your own threshold, and check near-miss candidates with an LLM judge off the critical path.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover caches that match prompts by their structure, or that reuse part of a cached answer.',
+        seeLessonId: 'caches-that-match-more',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const cachesThatMatchMore: Lesson = {
+    id: 'caches-that-match-more',
+    area: 'llm_apis',
+    title: 'Caches that match more',
+    claimIds: ['llm_apis-87', 'llm_apis-91', 'llm_apis-121'],
+    headings: {
+        idea: 'What Does an Exact-Match Cache Miss?',
+        show: 'What Each Cache Design Did',
+        apply: 'Matching More Than the Exact Prompt',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your cache stores each answer under the exact text of its prompt. Your agent sends the same kind of prompt all day, each time with a different file name or date in it, and the cache almost never hits. When a cached answer does come back and fails a check, the whole answer goes back to the model. This lesson looks at caches that match more than the exact prompt, and reuse more of what they store, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Exact prompt matching missed prompts that reuse a structure with small variations, and a cache built for that case raised the hit rate by about 20 percent and cut end-to-end latency by about 34 percent in agent workflows, in one 2025 study with models that the row does not name. On real-world human-to-LLM chat data, caches that ignored semantic connections left hits and tokens unused, and a semantic design raised the hit ratio by 63 percent and token savings by 77 percent relative to GPTCache, in one 2024 study with models that the row does not name. Reusing verified steps of a cached answer and regenerating only the failing parts cut mean latency from 2.13 to 0.67 seconds and raised checked correctness from 72.5 to 100 percent, in one 2026 CPU-only micro-benchmark with a model that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-817. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Exact prompt matching against a cache for prompts with small variations', 'Hit rate up by about 20 percent, and end-to-end latency down by about 34 percent, in agent workflows', 'One 2025 study, models not named'],
+                ['A cache that ignores semantic connections against a semantic design, on chat data', 'Hit ratio up by 63 percent, and token savings up by 77 percent, relative to GPTCache', 'One 2024 study, models not named'],
+                ['Reusing the verified steps of a cached answer, and regenerating only the failing parts', 'Mean latency from 2.13 to 0.67 seconds, and checked correctness from 72.5 to 100 percent', 'One 2026 micro-benchmark, model not named'],
+            ],
+            claimIds: ['llm_apis-87', 'llm_apis-91', 'llm_apis-121'],
+        },
+    },
+    // QUIZ-817. From the reader's own case (an exact-match cache in an agent), to chat traffic, to the reuse of part of a cached answer.
+    findings: [
+        {
+            heading: 'Exact prompt matching against a cache for prompts with small variations',
+            text: 'How much does an exact-match cache miss? Exact prompt matching misses prompts that reuse a structure with small variations. A cache built for that case raised the hit rate by about 20 percent and cut end-to-end latency by about 34 percent in agent workflows. One 2025 study found this on repeatable and agentic workflows, and the row does not name the models.',
+            claimId: 'llm_apis-87',
+            check: { statement: 'In one 2025 study, a cache for prompts with small variations raised the hit rate by about 20 percent.', verdict: 'True' },
+            badge: 'One 2025 study, models not named',
+        },
+        {
+            heading: 'A cache that ignores semantic connections against a semantic design, on chat data',
+            text: 'And what happens on real chat traffic? On real-world human-to-LLM chat data, caches that ignore semantic connections leave hits and tokens unused. A semantic design raised the hit ratio by 63 percent and token savings by 77 percent, relative to GPTCache. One 2024 study found this on real chat-service interaction data, and the row does not name the models.',
+            claimId: 'llm_apis-91',
+            check: { statement: 'In one 2024 study on real chat data, GPTCache beat a semantic design on hit ratio.', verdict: 'False' },
+            badge: 'One 2024 study, models not named',
+        },
+        {
+            heading: 'Reusing the verified steps of a cached answer, and regenerating only the failing parts',
+            text: 'What if a cached answer is only partly right? Reusing the verified steps of a cached answer and regenerating only the failing parts cut mean latency from 2.13 to 0.67 seconds. It also raised checked correctness from 72.5 to 100 percent. One 2026 CPU-only micro-benchmark found this on math and JSON variants over three seeds, and the row does not name the model.',
+            claimId: 'llm_apis-121',
+            check: { statement: 'In one 2026 micro-benchmark, reusing verified steps cut mean latency from 2.13 to 0.67 seconds.', verdict: 'True' },
+            badge: 'One 2026 micro-benchmark, model not named',
+            aside: {
+                heading: 'A small test',
+                text: 'The test was a CPU-only micro-benchmark on math and JSON variants, over three seeds. So the 100 percent is the checked correctness of that benchmark.',
+            },
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'A cache built for prompts that reuse a structure with small variations: by about how many percent did it raise the hit rate in agent workflows?',
+                min: 0, max: 100, low: 20, high: 20, unit: '%', claimId: 'llm_apis-87',
+                reveal: 'By about 20 percent, in one 2025 study with models that the row does not name.',
+            },
+            {
+                question: 'A semantic cache design on real chat data: by how many percent did it raise the hit ratio, relative to GPTCache?',
+                min: 0, max: 100, low: 63, high: 63, unit: '%', claimId: 'llm_apis-91',
+                reveal: 'By 63 percent, in one 2024 study with models that the row does not name.',
+            },
+            {
+                question: 'Reusing the verified steps of a cached answer and regenerating only the failing parts: from 2.13 seconds, to what mean latency?',
+                min: 0, max: 3, low: 0.67, high: 0.67, unit: ' seconds', claimId: 'llm_apis-121',
+                reveal: '0.67 seconds, in one 2026 CPU-only micro-benchmark on math and JSON variants.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your cache stores each answer under the exact text of its prompt. Your agent sends prompts with one structure and small variations, and your chat service sends real user questions that differ in wording only. When a cached answer fails a check, the whole answer goes back to the model. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep exact prompt matching, because prompts with small variations rarely repeat.',
+                claimId: 'llm_apis-87',
+                feedback: 'The finding "Exact prompt matching against a cache for prompts with small variations" rules this out.',
+            },
+            {
+                text: 'Ignore the semantic connections between chat questions, because only identical text can share a cached answer.',
+                claimId: 'llm_apis-91',
+                feedback: 'The finding "A cache that ignores semantic connections against a semantic design, on chat data" rules this out.',
+            },
+            {
+                text: 'Regenerate the whole answer when a cached answer fails a check, because the failing part makes the rest unusable.',
+                claimId: 'llm_apis-121',
+                feedback: 'The finding "Reusing the verified steps of a cached answer, and regenerating only the failing parts" rules this out.',
+            },
+            {
+                text: 'Match prompts by their structure and by meaning, not only by exact text, and when a cached answer fails a check, regenerate only the failing parts.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-817. No seeLessonId: the next lesson, routing-between-cheap-and-expensive-models, opens Cost & Model Selection in QUIZ-818, and that merge adds the link (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover the choice between a cheap and an expensive model for a call.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz817Lessons: readonly Lesson[] = [whenASemanticCacheIsWrong, choosingTheSimilarityModel, cachesThatMatchMore];

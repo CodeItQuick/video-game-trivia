@@ -370,6 +370,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'what-breaks-a-prefix-cache-hit',
             'cache-memory-and-eviction',
             'how-much-traffic-repeats',
+            'when-a-semantic-cache-is-wrong',
+            'choosing-the-similarity-model',
+            'caches-that-match-more',
         ]),
     ],
 };
