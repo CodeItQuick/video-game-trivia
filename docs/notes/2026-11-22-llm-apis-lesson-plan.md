@@ -450,3 +450,38 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-811-10. The look at each page at 1280 px and 375 px did not run in this
   batch. The tests, the build and the snapshot ran. Step 9 of the bolt plan
   runs the look on the whole area.
+- QUIZ-822-1. Where does the `-100` myth go in lesson 35? On the `-99`
+  finding. Its boundary states both `-98` and `-99`, and it shares [105] and
+  [106] with them. The myth is the direct negation of the `-99` claim, so it
+  takes `-99` (log entry 98).
+- QUIZ-822-2. Where does the `-44` myth go in lesson 36? On the `-43`
+  finding. It negates `-43` and shares source [57] with it.
+- QUIZ-822-3. How does lesson 35 name the `-41` sources? The finding gives
+  Gemini 2.0 Flash and GPT-4o over 1,280 episodes and the 2026 gateway study
+  together, as the boundary does, and does not split the two claim halves
+  between them. The badge names only the two models and the year, because
+  the gateway study does not fit in 8 words.
+- QUIZ-822-4. The `-98` motivating incident (3 of 11 agents lost with enough
+  capacity) goes in an aside. The finding reads whole without it.
+- QUIZ-822-5. The `-43` gateway catalog finding (a streaming index collision
+  that corrupted tool-call payloads) goes in an aside. It is a second fact of
+  the row, not the retry mechanism.
+- QUIZ-822-6. Does `-42` move to lesson 37? No. It grades failover and the
+  retry of a fallback, which is the lesson 36 mechanism: a retry that keeps
+  the work and the history whole.
+- QUIZ-822-7. Lesson 34 takes a table recap, not a lineup. The `-126` row
+  states two directions (time saved, accuracy at risk), and the plan names a
+  gap guesser and a ship-it only. The `-125` round sets `low` 1.6 and `high`
+  5.4, both in the claim text.
+- QUIZ-822-8. The worktree opens two groups: Latency & Streaming with lesson
+  34 only, and Failures & Maintenance with lessons 35 and 36. `groups.ts`
+  takes categories 5 and 6 from `LLM_APIS_CATEGORIES` with holes for 2 to 4.
+  The group-title literal lists the three groups of this worktree. The
+  conductor merges the lesson 34 group with the QUIZ-820 and QUIZ-821 lessons.
+- QUIZ-822-9. Links: 34 to 35 (the group change that the plan names) and 35
+  to 36. Lesson 36 sets no `seeLessonId`. Its next lesson,
+  `failures-you-do-not-see`, comes in QUIZ-823 (QUIZ-753-3).
+- QUIZ-822-10. The domain build stopped on "practice-citations.ts or
+  folklore-claims.ts is stale" (CRLF). `npx tsc` and `check-lessons.mjs` ran
+  in its place and passed. The look at each page did not run, as in
+  QUIZ-811-10.
