@@ -266,6 +266,10 @@ exports.lessonGroups = {
         ]),
     ],
     agent_specs: [
-        specsGroup(specContentStructure, []),
+        specsGroup(specContentStructure, [
+            'what-an-issue-needs-for-an-agent',
+            'the-shape-of-a-spec',
+            'the-right-detail-not-more-detail',
+        ]),
     ],
 };

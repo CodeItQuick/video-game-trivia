@@ -327,3 +327,39 @@ that a lesson of another area teaches.
 ## Decision log
 
 The batches log each decision here, with the ticket id first.
+
+- QUIZ-797-1. Does the area opener get its own commit? Yes. The build
+  accepts an empty `quiz797Lessons` array, so the opener landed alone, before
+  the lessons, as `cc40468` did for Vibe Coding.
+- QUIZ-797-2. Lesson 1 takes one gap guesser round, on the 6.4 points of
+  `-124`. The 88 and 7 percent are in the boundary only, so they go in an
+  aside of the `-124` finding, not in a round (QUIZ-755-1).
+- QUIZ-797-3. Lesson 1 orders its findings `-124`, `-05`, `-06`. The short
+  real request is the case of the reader. The parts that predict success come
+  next, and the habits that do not help come last.
+- QUIZ-797-4. The `-06` boundary says "The same 2026 study agrees". Its
+  sources are [3] and [161], and [161] is the controlled study of `-05`. So the
+  finding calls it "a second 2026 study".
+- QUIZ-797-5. In the lesson 2 lineup, every row finds that more structure did
+  better. So the `-07` card takes the form "B, against A" and goes in the
+  second bin (QUIZ-771-2).
+- QUIZ-797-6. The lesson 2 myth `-79` goes on the `-09` finding. It shares no
+  source with a lesson claim, but the plan says that its boundary contradicts
+  the rewrite of `-09`. The myth keeps "decomposed", the word of its row.
+- QUIZ-797-7. The `-09` row names models only for the 4.09-point figure. The
+  finding gives GPT-4o and DeepSeek-V3 with that figure only (log entry 195).
+  The first badge had 9 words, so it became "Four studies, 2025 to 2026,
+  models mostly unnamed".
+- QUIZ-797-8. The lesson 3 myth `-08` goes on the `-110` finding. The myth
+  boundary states the figures of `-110`, `-111` and `-125`. It shares source
+  [145] with `-110`, and `-110` is the finding on a more complete
+  specification, the belief of the myth.
+- QUIZ-797-9. The `-110` correctness range and failure types go in an aside.
+  The finding reads whole without them, and the gap guesser shows the guess on
+  that finding page.
+- QUIZ-797-10. Lesson 3 takes the Overlap link `specific-is-not-the-same-as-long`
+  as its `seeLessonId`, which wins over the chain. So lesson 3 does not link
+  to lesson 4. Batch 2 does not change it.
+- QUIZ-797-11. Gap: the batch did not look at each page at 1280 px and
+  375 px. The lessons use only the `table` and `lineup` graphics, which other
+  areas draw. Plan Step 9 looks at every lesson of the area at both widths.
