@@ -47,7 +47,7 @@ exports.whoVibeCodes = {
             text: 'Why do people start to build this way? What draws people to vibe coding differs by experience. Non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts. This comes from a 2026 survey, with a 2025 review of 518 first-hand accounts in grey literature that named speed and accessibility as the main motives. The row does not name the models.',
             claimId: 'vibe_coding-03',
             check: { statement: 'In a 2026 survey, non-developers came to vibe coding for accessibility.', verdict: 'True' },
-            badge: 'A 2026 survey and a 2025 review',
+            badge: '2026 survey, 2025 review, models not named',
         },
         {
             heading: 'Experienced developers with agents: steering, not handing over',
@@ -165,7 +165,7 @@ exports.programmingKnowledgeStillCounts = {
             text: 'Which skill helps a learner turn a task into requests? The ability to break a task into parts predicts success when building with an LLM. A computational thinking score predicted who could develop software with ChatGPT, and learners without programming knowledge could not turn a task into requests that the model could act on. A 2023 experiment, which its authors call limited, and a 2024 quasi-experiment with 50 learners both used ChatGPT, and the row names no model version. A 2025 study of 36 non-major students found that technical expertise, not AI familiarity or communication skill, predicted success.',
             claimId: 'vibe_coding-68',
             check: { statement: 'In a 2025 study of 36 students, familiarity with AI tools predicted success better than technical expertise.', verdict: 'False' },
-            badge: 'ChatGPT, 2023 to 2025, no model version',
+            badge: 'ChatGPT, 2023 and 2024, and 36 students, 2025',
         },
     ],
     myth: {
@@ -186,7 +186,7 @@ exports.programmingKnowledgeStillCounts = {
                 text: 'In a preregistered 2026 study of 100 students, computer-science achievement predicted vibe coding performance after controlling for general cognitive skills.',
             },
             {
-                label: 'The 2026 effect sizes', claimId: 'vibe_coding-95',
+                label: 'The 2026 unique variance', claimId: 'vibe_coding-95',
                 text: 'In the same 2026 study, computer-science achievement added about twice the unique variance of writing skill.',
             },
             {
@@ -250,8 +250,8 @@ exports.sayingWhatYouWant = {
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-783. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Non-programmers and the shared vocabulary', 'A communication barrier: no shared vocabulary to say what they want', '67 non-programmers and GPT-4 Turbo, 2024'],
-                ['Beginners who can write the program but not describe it', 'Struggled to write working prompts, and most often left out key details', 'A 2023 code model and GPT-4o mini, 2024 and 2026'],
+                ['Non-programmers and the shared vocabulary', 'A communication barrier: no shared vocabulary to say what they want', '67 non-programmers, and 10 customers with GPT-4 Turbo, 2024'],
+                ['Beginners who can write the program but not describe it', 'Struggled to write working prompts, and leaving out key details was the most common failure', 'A 2023 code model and GPT-4o mini, 2024 and 2026'],
                 ['A request in Chinese against one in English', 'At least 13 percent lower pass@1, and only a slight gap for current commercial models', 'Nine code models, 2024, and three models, 2026'],
                 ['Blind and low-vision programmers with AI code assistants', 'Speed and access, and new barriers', 'Three 2025 studies, GitHub Copilot, models not named'],
             ],
@@ -264,7 +264,7 @@ exports.sayingWhatYouWant = {
             heading: 'Non-programmers and the shared vocabulary',
             text: 'What stands between a person who cannot program and a working request? People who cannot program hit a communication barrier when they prompt a code model. They lack the shared vocabulary and technical understanding to say what they want in terms that the model can act on. A 2024 controlled study of 67 non-programmers found this, with a 2024 user study of 10 low-code customers who edited an app through GPT-4 Turbo. Both studies used pre-agent chat tools.',
             claimId: 'vibe_coding-38',
-            check: { statement: 'In 2024 studies, non-programmers lacked the vocabulary to say what they wanted in terms a code model acts on.', verdict: 'True' },
+            check: { statement: 'In 2024 studies, non-programmers lacked the vocabulary to say what they wanted in terms that a code model acts on.', verdict: 'True' },
             badge: 'Non-programmers, 2024, pre-agent chat tools',
         },
         {
@@ -305,7 +305,7 @@ exports.sayingWhatYouWant = {
         hook: true,
         options: [
             {
-                text: 'Let the staff who have never programmed prompt on their own. They can say what they want in terms the model acts on.',
+                text: 'Let the staff who have never programmed prompt on their own. They can say what they want in terms that the model acts on.',
                 claimId: 'vibe_coding-38',
                 feedback: 'The finding "Non-programmers and the shared vocabulary" rules this out.',
             },
