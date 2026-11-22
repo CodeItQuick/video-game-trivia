@@ -414,3 +414,10 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-798-12. Gap: the batch did not look at each page at 1280 px and 375 px.
   The lessons use the `table`, `lineup` and detective pages, which other areas
   draw. Plan Step 9 looks at every lesson of the area at both widths.
+- QUIZ-798-13. A fresh read found two slips, and the fix changes these
+  strings. The lesson 4 `show.alt` now gives the null result to the 2026
+  study of five models, and the instability to the second 2026 study of three
+  models. The lesson 5 `-107` aside now names the setting, eight models on
+  ambiguous or under-specified tasks. It also says that this study is not the
+  2026 study of five models in lesson 4. The `-105` finding already said "five
+  LLMs", so it did not change.

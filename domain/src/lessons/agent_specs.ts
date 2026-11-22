@@ -339,7 +339,7 @@ export const genericAndSpecificQualityInstructions: Lesson = {
     idea: 'Suppose that your team wants safer, cleaner code from its coding agent, so someone adds one line to every task: write secure, maintainable code. It costs nothing, and it looks very responsible in the prompt. Then you wait for the security scan to tell you whether it did anything. This lesson looks at which quality instructions change the code that a model writes, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'A generic non-functional instruction in the task, such as "write secure code", does not reliably improve that property: security-aware prompting gave no statistically significant drop in vulnerability frequency or density, in 2026 studies with models that the row does not name. Security guidance that is specific to the task and says how to avoid the weakness reduces vulnerabilities substantially, where a generic security reminder does not, in four 2025 and 2026 studies. Richer non-functional requirement content, grounded in ISO/IEC 25010, improved static quality proxies but did not reliably improve functional correctness, in one 2026 preprint with one model that the row does not name.',
+        alt: 'A generic non-functional instruction in the task, such as "write secure code", does not reliably improve that property: security-aware prompting gave no statistically significant drop in vulnerability frequency or density, in one 2026 study with five models that the row does not name, and optimizing non-functional quality through prompts was unstable, in a second 2026 study with three models that the row does not name. Security guidance that is specific to the task and says how to avoid the weakness reduces vulnerabilities substantially, where a generic security reminder does not, in four 2025 and 2026 studies. Richer non-functional requirement content, grounded in ISO/IEC 25010, improved static quality proxies but did not reliably improve functional correctness, in one 2026 preprint with one model that the row does not name.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two ways to write a quality goal into the task, on one measure. Did the first one do better?',
@@ -449,7 +449,7 @@ export const securityStartsWithAClearTask: Lesson = {
             badge: 'Two studies, 2025 and 2026, models not named',
             aside: {
                 heading: 'What a security prompt added',
-                text: 'In the same 2026 study, security-aware prompting improved the results by up to 45 percent.',
+                text: 'In the same 2026 study, with eight models on ambiguous or under-specified tasks, security-aware prompting improved the results by up to 45 percent. This is a different study from the 2026 study of five models in which a generic security instruction gave no significant drop.',
             },
         },
         {
