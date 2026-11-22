@@ -415,3 +415,11 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-802-12. Gap: the batch did not look at each page at 1280 px and
   375 px. The lessons use only the `table` graphic. Plan Step 9 looks at
   every lesson of the area at both widths.
+- QUIZ-802-13. A fresh read found four slips, and each one held against its
+  row. The `-98` boundary gives the 27.3 and 35.8 points only to RPG, or
+  ZeroRepo, against Claude Code in 2025. So the finding, the alt text, the
+  table row and the reveal now give the figures to that study, and "four
+  studies" keeps the direction only. This replaces the figure part of
+  QUIZ-802-6. The `-31` reveal now names GPT-4o and Qwen 2.5 Coder 32B and
+  72B. The `-120` alt text and the lesson 16 alt text now keep the limit of
+  the abstract, in the words of each row.

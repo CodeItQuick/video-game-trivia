@@ -333,7 +333,7 @@ exports.fixedPlansAndPlansThatAdapt = {
     idea: 'Suppose that you hand an agent a big task, and the first thing you do is cut it into a neat list of small steps. It feels like good engineering, and the list looks great in the ticket. Then the agent hits step four, gets stuck, and keeps going with a plan that no longer fits. This lesson looks at when a fixed plan works and when a plan that adapts does better, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Decomposing a task only where the executor fails beat a fixed plan made up front: as-needed decomposition gained up to 28.3, 27 and 33 points over plan-and-execute with 2023 GPT-3.5-era models on tasks that are not code, and generating first and planning only for failures beat a fixed multi-agent planner by 27.69 percent with 12 open LLMs on function-level code in 2025. A phase planner coupled with memory, which triggers replanning when the agent is stuck, resolved 2.8 to 5.0 more points of SWE-bench Verified, with Claude Haiku 4.5 and DeepSeek-V4-Flash in 2026. A fixed three-phase workflow that a human designed had the highest SWE-bench Lite score among open-source agents of 2024, 32.00 percent at 0.70 dollars per issue, and the row names no model.',
+        alt: 'Decomposing a task only where the executor fails beat a fixed plan made up front: as-needed decomposition gained up to 28.3, 27 and 33 points over plan-and-execute with 2023 GPT-3.5-era models on tasks that are not code, and generating first and planning only for failures beat a fixed multi-agent planner by 27.69 percent with 12 open LLMs on function-level code in 2025. A phase planner coupled with memory, which triggers replanning when the agent is stuck, resolved 2.8 to 5.0 more points of SWE-bench Verified, with Claude Haiku 4.5 and DeepSeek-V4-Flash in 2026. A fixed three-phase workflow that a human designed had the highest SWE-bench Lite score among open-source agents of 2024, 32.00 percent at 0.70 dollars per issue, and the abstract names no model.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -446,7 +446,7 @@ exports.planningAWholeRepository = {
     idea: 'Suppose that the task is no longer one function but a whole repository: a package migration that touches dozens of files, or a new project from an empty folder. You could just point the agent at it and say go. Or you could paste the entire codebase into the context and hope that it sorts things out. This lesson looks at what a plan for a whole repository does, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'For edits that span a repository, a dependency-aware plan of edits made 5 of 7 repositories build and pass validity checks, against 0 for baselines with the same context and no plan, in the GPT-4 era, 2023. A plan grounded in the repository\'s real symbols used under 5 percent of a 128K context window and matched GPT-4o given the whole repository in context, with GPT-4o and Qwen 2.5 Coder in 2025. For generation of a whole repository, an explicit multi-level plan beat free-form planning and unplanned agents, with gains of 27.3 points of coverage and 35.8 points of test accuracy over Claude Code, in four 2025 and 2026 studies of author-built frameworks. End-to-end development agents fulfilled about half of the requirements on realistic projects, on one 2025 foundation model that the row does not name.',
+        alt: 'For edits that span a repository, a dependency-aware plan of edits made 5 of 7 repositories build and pass validity checks, against 0 for baselines with the same context and no plan, in the GPT-4 era, 2023. A plan grounded in the repository\'s real symbols used under 5 percent of a 128K context window and matched GPT-4o given the whole repository in context, with GPT-4o and Qwen 2.5 Coder in 2025. For generation of a whole repository, an explicit multi-level plan beat free-form planning and unplanned agents in four 2025 and 2026 studies of author-built frameworks, and RPG, or ZeroRepo, gained 27.3 points of coverage and 35.8 points of test accuracy over Claude Code in 2025. End-to-end development agents fulfilled about half of the requirements on realistic projects, on one 2025 foundation model that the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -454,7 +454,7 @@ exports.planningAWholeRepository = {
             rows: [
                 ['A dependency-aware edit plan, against the same context with no plan', '5 of 7 repositories built and passed validity checks, against 0', 'GPT-4 era, 2023'],
                 ['A plan grounded in real symbols, against the whole repository in context', 'Under 5 percent of a 128K window, and it matched GPT-4o with the whole repository', 'GPT-4o and Qwen 2.5 Coder, 2025'],
-                ['An explicit multi-level plan, against free-form planning and unplanned agents', '27.3 points of coverage and 35.8 points of test accuracy over Claude Code', 'Four author-built frameworks, 2025 and 2026'],
+                ['An explicit multi-level plan, against free-form planning and unplanned agents', 'Four studies agree on the direction, and one gained 27.3 points of coverage and 35.8 points of test accuracy over Claude Code', 'Four author-built frameworks, 2025 and 2026, the figures from RPG/ZeroRepo, 2025'],
                 ['End-to-end agents, against the requirements of realistic projects', 'About half of the requirements fulfilled, with omitted requirements and weak self-verification as the bottleneck', 'One 2025 foundation model, not named'],
             ],
             claimIds: ['agent_specs-30', 'agent_specs-31', 'agent_specs-98', 'agent_specs-37'],
@@ -478,7 +478,7 @@ exports.planningAWholeRepository = {
         },
         {
             heading: 'An explicit multi-level plan, against free-form planning and unplanned agents',
-            text: 'What about a repository that does not exist yet? For generation of a whole repository, an explicit multi-level plan beats free-form planning and unplanned agents. The plan goes from capabilities to files to functions, as a graph or an architecture tree. The row reports gains of 27.3 points of coverage and 35.8 points of test accuracy over Claude Code, and about ten times the passed tests of baselines. Four independent groups found this in 2025 and 2026, and each one tested an author-built framework against baselines.',
+            text: 'What about a repository that does not exist yet? For generation of a whole repository, an explicit multi-level plan beats free-form planning and unplanned agents. The plan goes from capabilities to files to functions, as a graph or an architecture tree. Against Claude Code in 2025, RPG, or ZeroRepo, gained 27.3 points of coverage and 35.8 points of test accuracy, and the row also reports about ten times the passed tests of baselines. Four independent groups found this in 2025 and 2026, and each one tested an author-built framework against baselines.',
             claimId: 'agent_specs-98',
             check: { statement: 'In four 2025 and 2026 studies, free-form planning beat an explicit multi-level repository plan.', verdict: 'False' },
             badge: 'Four studies, 2025 and 2026, author-built frameworks',
@@ -506,12 +506,12 @@ exports.planningAWholeRepository = {
             {
                 question: 'A plan grounded in the real symbols of a repository: what share of a 128K context window did it stay under?',
                 min: 0, max: 100, low: 5, high: 5, unit: '%', claimId: 'agent_specs-31',
-                reveal: 'Under 5 percent, and it matched GPT-4o with the whole repository, in 2025.',
+                reveal: 'Under 5 percent, and it matched GPT-4o with the whole repository, with GPT-4o and Qwen 2.5 Coder 32B and 72B in 2025.',
             },
             {
                 question: 'An explicit multi-level plan for a new repository, against Claude Code: how many points of test accuracy did it gain?',
                 min: 0, max: 60, low: 35.8, high: 35.8, unit: ' points', claimId: 'agent_specs-98',
-                reveal: '35.8 points, as the row reports for four 2025 and 2026 studies of author-built frameworks.',
+                reveal: '35.8 points, for RPG, or ZeroRepo, against Claude Code in 2025, one of four studies of author-built frameworks.',
             },
         ],
     },
@@ -566,7 +566,7 @@ exports.testsWrittenApartFromTheCode = {
     idea: 'Suppose that an agent writes a feature, then writes the tests for it, and every test passes. Green across the board, and nobody had to lift a finger. But the same agent that wrote the bug also wrote the check for it. This lesson looks at what tests catch when they are written apart from the code, and what they miss, in studies from 2018 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Tests generated after faulty code detected 14 percent of faults, against 25 percent when generated independently, in one 2026 study whose abstract does not name the models. Given a detailed specification, frontier agents\' own test suites reached mutation scores below 60 percent, while their implementations passed 82 percent of the reference tests, in a 2026 benchmark that does not name the agents. Strengthening a weak acceptance suite with generated tests cut patches that broke existing behavior but barely helped against incomplete fixes, with the Nopol repair tool in 2018, before LLMs.',
+        alt: 'Tests generated after faulty code detected 14 percent of faults, against 25 percent when generated independently, in one 2026 study whose abstract does not name the models. Given a detailed specification, frontier agents\' own test suites reached mutation scores below 60 percent, while their implementations passed 82 percent of the reference tests, in a 2026 benchmark whose abstract does not name the agents. Strengthening a weak acceptance suite with generated tests cut patches that broke existing behavior but barely helped against incomplete fixes, with the Nopol repair tool in 2018, before LLMs.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
