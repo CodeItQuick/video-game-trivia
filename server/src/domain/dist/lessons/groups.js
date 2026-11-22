@@ -291,6 +291,9 @@ exports.lessonGroups = {
         ]),
         specsGroup(acceptanceCriteriaTests, [
             'tests-written-apart-from-the-code',
+            'telling-the-agent-to-write-tests',
+            'the-regression-suite-as-done',
+            'tests-as-the-specification',
         ]),
     ],
 };

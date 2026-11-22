@@ -317,6 +317,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
         specsGroup(acceptanceCriteriaTests, [
             'tests-written-apart-from-the-code',
+            'telling-the-agent-to-write-tests',
+            'the-regression-suite-as-done',
+            'tests-as-the-specification',
         ]),
     ],
 };
