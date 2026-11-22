@@ -417,3 +417,8 @@ The batches log each decision here, with the ticket id first.
   the last rebuild, `lesson-check.test.ts` in `domain/` also timed out at
   5000 ms. With `--testTimeout=60000` on the command line, all 827 domain
   tests passed.
+- QUIZ-803-14. A fresh read found three slips, and each one held against its
+  row. The lesson 21 opener lost the clause on stale tests, because no row
+  states it. The `-121` finding, badge and table cell now say "small", the
+  word of the row. The first lesson 20 ship-it option now names the myth
+  `-123` beside the `-122` finding, because the myth rules out its TDD half.

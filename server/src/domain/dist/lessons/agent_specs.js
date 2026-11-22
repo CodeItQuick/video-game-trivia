@@ -341,7 +341,7 @@ exports.tellingTheAgentToWriteTests = {
             rows: [
                 ['An instruction to write more or fewer tests against no instruction', 'No change in issues resolved, and similar test-writing rates in resolved and unresolved tasks', 'Six LLMs including GPT-5.2, 2026'],
                 ['Tests written first and refined with the code against reasoning-only prompting', 'The test-first loop won, and the abstract gives no size', 'TDD-Agent, 2026, model not named'],
-                ['Tests regenerated from a behavioral contract against tests generated once', 'Lower failure rates, and a fixed set let behavior go unimplemented', 'One experiment, 2026, model not named'],
+                ['Tests regenerated from a behavioral contract against tests generated once', 'Lower failure rates, and a fixed set let behavior go unimplemented', 'One small experiment, 2026, model not named'],
             ],
             claimIds: ['agent_specs-40', 'agent_specs-114', 'agent_specs-121'],
         },
@@ -373,10 +373,10 @@ exports.tellingTheAgentToWriteTests = {
         },
         {
             heading: 'Tests regenerated from a behavioral contract against tests generated once',
-            text: 'Is one good set of tests at the start enough, then? A fixed set of tests generated once lets the agent leave behavior unimplemented. Regenerating tests against each committed candidate from a human-written behavioral contract ended with lower failure rates than tests generated once by the same model. One paired 2026 experiment on a stateful key-value store found this, with a model that the row does not name, and the abstract does not give the size of the effect. Giving the tester the source of the candidate added no detectable benefit.',
+            text: 'Is one good set of tests at the start enough, then? A fixed set of tests generated once lets the agent leave behavior unimplemented. Regenerating tests against each committed candidate from a human-written behavioral contract ended with lower failure rates than tests generated once by the same model. One small, paired 2026 experiment on a stateful key-value store found this, with a model that the row does not name, and the abstract does not give the size of the effect. Giving the tester the source of the candidate added no detectable benefit.',
             claimId: 'agent_specs-121',
             check: { statement: 'In one 2026 experiment, model not named, tests generated once ended with lower failure rates than regenerated tests.', verdict: 'False' },
-            badge: 'One experiment, 2026, model not named',
+            badge: 'One small experiment, 2026, model not named',
         },
     ],
     myth: {
@@ -511,7 +511,7 @@ exports.theRegressionSuiteAsDone = {
             {
                 text: 'Add "follow test-driven development" to the prompt, and leave the agent to find the tests that cover its change alone.',
                 claimId: 'agent_specs-122',
-                feedback: 'The finding "The tests that cover the change, named to the agent, against no intervention" rules this out.',
+                feedback: 'The finding "The tests that cover the change, named to the agent, against no intervention" and "The myth of the test-driven instruction" rule this out.',
             },
             {
                 text: 'Accept a fix without a test that reproduces the reported issue, because such a test adds little as a check.',
@@ -546,7 +546,7 @@ exports.testsAsTheSpecification = {
         apply: 'Handing Over the Tests',
         close: 'Boss fight',
     },
-    idea: 'Suppose that your team has years of good tests, and someone asks why anyone writes a specification at all. The tests already say what the code must do, after all, and they fail loudly when they go stale. It sounds like the laziest good idea of the year. This lesson looks at how well tests work as the specification that a model or agent receives, in studies from 2025 and 2026.',
+    idea: 'Suppose that your team has years of good tests, and someone asks why anyone writes a specification at all. The tests already say what the code must do, after all. It sounds like the laziest good idea of the year. This lesson looks at how well tests work as the specification that a model or agent receives, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
         alt: 'Handing an agent a concise, representative subset of developer-written tests as its specification beat the strongest baselines on repository-level generation, and with Claude Sonnet 4 in 2025 it reached 69.08 percent on RepoCod, up 9.49 points. Generating each method of a class against its method-level public tests, in dependency order with bounded repair, raised class-level correctness by 12 to 26 absolute points over the best direct-generation strategy, in one 2026 study with eight LLMs that the row does not name. When the test suite is the whole specification, instruction following and in-context learning predict success more than general coding skill, and the main failure is instruction loss in long test-only prompts, in a 2025 benchmark with 19 frontier models that the row does not name.',
