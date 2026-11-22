@@ -55,7 +55,7 @@ references of the lesson claims.
 | 4 | Tool Calling & Selection | `getting-the-arguments-right` | Getting the arguments right | -06, -97, -09, -95 | | Detective, Ship | 5 (13) |
 | 5 | Tool Calling & Selection | `when-a-tool-call-goes-wrong` | When a tool call goes wrong | -07, -94, -10, -96 | | Gap (-94, -96), Ship | 5 (12) |
 | 6 | Tool Calling & Selection | `how-the-call-is-made` | How the call is made | -11, -131, -92, -12 | | Gap (-131, -12), Ship | 5 (13) |
-| 7 | Structured Output & Schemas | `the-format-tax` | The format tax | -14, -16 | -82 | Gap (-16), Ship | 5 (7) |
+| 7 | Structured Output & Schemas | `the-format-tax` | The format tax | -14, -16 | | Gap (-16), Ship | 5 (7) |
 | 8 | Structured Output & Schemas | `reason-first-format-second` | Reason first, format second | -15, -58 | | Lineup, Ship | 5 (6) |
 | 9 | Structured Output & Schemas | `the-same-format-on-another-model` | The same format on another model | -17, -18, -23 | | Gap (-17, -18, -23), Ship | 5 (9) |
 | 10 | Structured Output & Schemas | `a-valid-output-can-be-wrong` | A valid output can be wrong | -19, -22 | -20 | Gap (-19, -22), Ship | 5 (6) |
@@ -450,3 +450,25 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-811-10. The look at each page at 1280 px and 375 px did not run in this
   batch. The tests, the build and the snapshot ran. Step 9 of the bolt plan
   runs the look on the whole area.
+- QUIZ-813-1. Does lesson 7 keep the `-82` myth? No. `-82` keys no
+  question (its Questions cell is "—"), so the citations do not carry it, and
+  the build printed "the-format-tax: unknown claim llm_apis-82". The skill
+  defers a claim that keys no question. The plan table now gives lesson 7 no
+  myth. The plan says that the 13 folklore rows key no question, but 11 of
+  them key distractors. Only `-78` (lesson 26) and `-82` key none, so lesson
+  26 meets the same failure.
+- QUIZ-813-2. Which bins does the lesson 8 lineup take? "The first side lost
+  less" and "The second side lost less", because both rows state a loss of
+  accuracy, not a win. The `-58` card takes its first clause, closed-weight
+  API models against open-weight models (QUIZ-758-1). The prompt-against-decoder
+  clause stays in the finding text.
+- QUIZ-813-3. Which year does the `-17` finding give? 2026, the year that its
+  source [25] was published, as the row names models and no year (log entry
+  304). The 22,140-run study [26] gives its models and no figure.
+- QUIZ-813-4. Where does the `-15` figure of 15 to 24 points go? In the
+  finding text, for the row and not for one study (log entry 188). The lesson
+  has no gap guesser, so no game asks for it.
+- QUIZ-813-5. Lesson 9 sets no `seeLessonId`. Its next lesson,
+  `a-valid-output-can-be-wrong`, comes in QUIZ-814, and that merge adds the
+  link (QUIZ-753-3). The look at each page at 1280 px and 375 px did not run
+  in this batch, as in QUIZ-811-10.
