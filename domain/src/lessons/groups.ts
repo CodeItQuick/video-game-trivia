@@ -252,8 +252,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'who-vibe-codes',
             'programming-knowledge-still-counts',
             'saying-what-you-want',
+            'what-predicts-skill-with-the-tools',
+            'who-leads-the-build',
         ]),
         vibeGroup(wholeAppGeneration, [
+            'a-whole-app-from-a-spec',
             'benchmark-scores-do-not-carry-over',
             'a-frontend-over-an-empty-backend',
             'extending-code-versus-building-it',

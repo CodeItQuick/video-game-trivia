@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz791Lessons = exports.accessibilityOfGeneratedApps = exports.whatFailsOnTheWayLive = exports.quiz790Lessons = exports.nonCodersPastThePrototype = exports.theProductionReadinessCliff = exports.whereTheEvidenceStops = exports.quiz789Lessons = exports.whereTheWaitingSits = exports.fixingItOrAskingAgain = exports.explainingTheError = exports.quiz788Lessons = exports.whenRePromptingStopsWorking = exports.aLoopNotOnePrompt = exports.handingTheCheckToATool = exports.quiz787Lessons = exports.checkingWithoutReadingTheCode = exports.silentFailures = exports.cannotReadCannotCheck = exports.quiz786Lessons = exports.checkingByRunningTheApp = exports.whatAWorkingBuildNeeds = exports.itBuildsButDoesItDoTheJob = exports.quiz785Lessons = exports.extendingCodeVersusBuildingIt = exports.aFrontendOverAnEmptyBackend = exports.benchmarkScoresDoNotCarryOver = exports.quiz783Lessons = exports.sayingWhatYouWant = exports.programmingKnowledgeStillCounts = exports.whoVibeCodes = void 0;
+exports.quiz791Lessons = exports.accessibilityOfGeneratedApps = exports.whatFailsOnTheWayLive = exports.quiz790Lessons = exports.nonCodersPastThePrototype = exports.theProductionReadinessCliff = exports.whereTheEvidenceStops = exports.quiz789Lessons = exports.whereTheWaitingSits = exports.fixingItOrAskingAgain = exports.explainingTheError = exports.quiz788Lessons = exports.whenRePromptingStopsWorking = exports.aLoopNotOnePrompt = exports.handingTheCheckToATool = exports.quiz787Lessons = exports.checkingWithoutReadingTheCode = exports.silentFailures = exports.cannotReadCannotCheck = exports.quiz786Lessons = exports.checkingByRunningTheApp = exports.whatAWorkingBuildNeeds = exports.itBuildsButDoesItDoTheJob = exports.quiz785Lessons = exports.extendingCodeVersusBuildingIt = exports.aFrontendOverAnEmptyBackend = exports.benchmarkScoresDoNotCarryOver = exports.quiz784Lessons = exports.aWholeAppFromASpec = exports.whoLeadsTheBuild = exports.whatPredictsSkillWithTheTools = exports.quiz783Lessons = exports.sayingWhatYouWant = exports.programmingKnowledgeStillCounts = exports.whoVibeCodes = void 0;
 // The lessons of Vibe Coding, in nine batches (E55). The plan is
 // docs/notes/2026-11-22-vibe-coding-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -336,6 +336,302 @@ exports.sayingWhatYouWant = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz783Lessons = [exports.whoVibeCodes, exports.programmingKnowledgeStillCounts, exports.sayingWhatYouWant];
+// ---- QUIZ-784: lessons 4 to 6, Builders & Skills and Whole-App Generation. ----
+exports.whatPredictsSkillWithTheTools = {
+    id: 'what-predicts-skill-with-the-tools',
+    area: 'vibe_coding',
+    title: 'What predicts skill with the tools',
+    claimIds: ['vibe_coding-84', 'vibe_coding-85', 'vibe_coding-02'],
+    headings: {
+        idea: 'Who Gets Good with the Tools?',
+        show: 'What Marked the Skilled Users',
+        apply: 'Spotting Skill with the Tools',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you run a course where students build with an AI coding assistant, and you want to know early who will do well. The easy signals are close at hand: a score on an AI literacy survey, or how good each student says their app is. Surveys are cheap, and students are rarely shy about their own work. This lesson looks at what marked the students who succeeded with LLM tools, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'General AI familiarity did not predict success with LLM tools, but knowing how the models work did: knowledge of AI technology predicted prompt quality where overall AI literacy did not, in three small studies of 2024 to 2026, one with ChatGPT and the models not named. Planning before prompting marked the students who succeeded with an AI coding assistant, and struggling students used it reactively for answers, in studies of 2023 to 2026 with the models mostly not named. Non-coders, novices and professional developers perceived the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differed with experience, in a 2026 survey and a 2025 study on Replit, with the models not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-784. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['General AI literacy against knowing how the models work', 'Knowledge of AI technology predicted prompt quality, and overall AI literacy did not', 'Three small studies, 2024 to 2026, ChatGPT in one, models not named'],
+                ['Planning first against prompting for answers', 'Successful students planned more and reflected, and struggling students used the assistant reactively', 'Students and novices, 2023 to 2026, models mostly not named'],
+                ['How good the app looks against the skill to check it', 'Quality perceived similarly, and the capacity to evaluate, debug and verify differed with experience', 'A 2026 survey and a 2025 study on Replit, models not named'],
+            ],
+            claimIds: ['vibe_coding-84', 'vibe_coding-85', 'vibe_coding-02'],
+        },
+    },
+    // QUIZ-784. From the reader's own case (an AI literacy score), to what successful students did, to the limit of a self-rating.
+    findings: [
+        {
+            heading: 'General AI literacy against knowing how the models work',
+            text: 'Does a high score on AI familiarity mean that a student will do well with the tools? General AI familiarity does not predict success with LLM tools, but knowing how the models work does. Knowledge of AI technology predicted prompt quality where overall AI literacy did not, and the students who best understood the models used them most deliberately and scored highest. Three small studies found this: 45 students with ChatGPT on non-coding tasks in 2024, 36 non-major students who analyzed data with an LLM in 2025, and a 2026 randomized pilot of 33 master\'s students, a preprint. The row names ChatGPT, a product, but no model.',
+            claimId: 'vibe_coding-84',
+            check: { statement: 'In three small studies of 2024 to 2026, overall AI literacy predicted prompt quality.', verdict: 'False' },
+            badge: 'Small studies, 2024 to 2026, models not named',
+        },
+        {
+            heading: 'Planning first against prompting for answers',
+            text: 'So what do the students who succeed do differently? Planning before prompting marks the students who succeed with an AI coding assistant. High-resilience students planned significantly more and worked in a reflective cycle, high computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers. The sources are 50 senior students in 2025, 52 eighth graders with an AI coding assistant in 2026, and 21 observed novices with 2023 tools, and a 2025 log study of 2,376 ChatGPT interactions found reflection and evaluation rare. The row mostly does not name the models.',
+            claimId: 'vibe_coding-85',
+            check: { statement: 'In studies of 2023 to 2026, struggling students used an AI coding assistant reactively for answers.', verdict: 'True' },
+            badge: 'Students and novices, 2023 to 2026',
+        },
+        {
+            heading: 'How good the app looks against the skill to check it',
+            text: 'Can you ask builders how good their app is, and read their skill from the answer? Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly. Their capacity to evaluate, debug and verify it differs with experience. A 2026 survey of 162 vibe coders found this, with a 2025 think-aloud study in which advanced students gave far more codebase context than introductory students on Replit. The row names Replit, a product, but no model.',
+            claimId: 'vibe_coding-02',
+            check: { statement: 'In a 2026 survey, non-coders and professional developers perceived the quality of vibe-coded software similarly.', verdict: 'True' },
+            badge: 'Vibe coders 2026, Replit 2025, models not named',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'Your course ran two groups of students who built the same app with an AI coding assistant. One group scored well, and the other group struggled. Find what set the groups apart.',
+        illustrative: true,
+        clues: [
+            { label: 'The intake survey', text: 'Both groups had the same overall AI literacy score when the course started.' },
+            { label: 'The self-ratings', text: 'Both groups rated the quality of their own apps about the same.' },
+            { label: 'The session notes', text: 'The group that scored well wrote a plan before each prompt and asked the assistant to explain code, and the other group pasted each error and asked for the answer.' },
+            {
+                label: 'The AI literacy studies', claimId: 'vibe_coding-84',
+                text: 'In three small studies of 2024 to 2026, knowledge of AI technology predicted prompt quality where overall AI literacy did not.',
+            },
+            {
+                label: 'The planning studies', claimId: 'vibe_coding-85',
+                text: 'In studies of 2023 to 2026, successful students planned more and worked in a reflective cycle, and struggling students used the assistant reactively for answers.',
+            },
+            {
+                label: 'The 2026 survey', claimId: 'vibe_coding-02',
+                text: 'In a 2026 survey of 162 vibe coders, non-coders, novices and professional developers alike perceived quality similarly, but their capacity to verify differed.',
+            },
+        ],
+        suspects: ['Their overall AI literacy', 'How good they rated their own apps', 'How deliberately they planned and used the assistant'],
+        culprit: 2,
+        solution: 'How deliberately they planned and used the assistant. Both groups had the same AI literacy score and rated their apps the same, which rules out those two. In studies of 2023 to 2026, high-resilience students planned before prompting, and students strong in computational thinking used the assistant to understand code, and struggling students used it reactively for answers.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your company picks a few staff to build internal tools with an AI coding assistant. The plan ranks the candidates by an AI literacy survey, lets the chosen builders start prompting at once with no plan, and judges their progress by how good they say their apps are. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the ranking by the AI literacy survey, because general familiarity with AI predicts success with the tools.',
+                claimId: 'vibe_coding-84',
+                feedback: 'The finding "General AI literacy against knowing how the models work" rules this out.',
+            },
+            {
+                text: 'Let the builders prompt at once and ask for answers as problems come up, because planning only slows them down.',
+                claimId: 'vibe_coding-85',
+                feedback: 'The finding "Planning first against prompting for answers" rules this out.',
+            },
+            {
+                text: 'Judge each builder by how good they say their app is, because that rating shows their skill.',
+                claimId: 'vibe_coding-02',
+                feedback: 'The finding "How good the app looks against the skill to check it" rules this out.',
+            },
+            {
+                text: 'Test what candidates know about how the models work, ask each builder for a plan before the first prompt, and judge progress with a debugging task, not a self-rating.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover who leads a build, a person or an AI.',
+        seeLessonId: 'who-leads-the-build',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.whoLeadsTheBuild = {
+    id: 'who-leads-the-build',
+    area: 'vibe_coding',
+    title: 'Who leads the build',
+    claimIds: ['vibe_coding-29', 'vibe_coding-94', 'vibe_coding-70', 'vibe_coding-30'],
+    headings: {
+        idea: 'A Person, an AI or a Team?',
+        show: 'Which Side Came Out Higher',
+        apply: 'Setting Up the Build',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your company runs an internal hackathon where every team builds with AI tools. Someone suggests that the AI gives the instructions too, since it knows the code better than most of us. Another person wants to form the teams by coding skill alone, and trusts the tools to give everyone the same chance. This lesson looks at who leads a build and who does the technical work, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Human-led instruction beat AI-led instruction in vibe coding, and AI-provided instructions often collapsed performance, in 20 experiments with 737 participants in 2026, with the models not named. Hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access, in team studies of 2025 and 2026 with the models mostly not named. In a large 2025 hackathon, women used generative AI less than men for coding, prototyping and API integration, in self-reported use, with the models not named.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides on one measure. Was the first side higher on it, or the second side?',
+            bins: ['The first side was higher', 'The second side was higher'],
+            // QUIZ-784. The recap after the findings, one card for each finding, in their order.
+            cards: [
+                { label: 'Performance: human-led instruction, against AI-led instruction', bin: 0, result: 'Human-led instruction beat AI-led instruction, and AI-provided instructions often collapsed performance, in 20 experiments in 2026, models not named.' },
+                { label: 'Influence on hackathon success: team structure and communication, against computational expertise', bin: 0, result: 'Success depended on team structure and communication, not computational expertise, in a 2025 student hackathon, models mostly not named.' },
+                { label: 'Use of AI for coding, prototyping and API integration: women, against men', bin: 1, result: 'Women used it less than men for these tasks, in one of the largest hackathons in 2025, in self-reported use, models not named.' },
+            ],
+        },
+    },
+    // QUIZ-784. From the reader's own case (who gives the instructions), to how a team works, to who does the technical building.
+    findings: [
+        {
+            heading: 'Human-led against AI-led instruction',
+            text: 'Should the person or the AI give the instructions in a build? Human-led instruction beats AI-led instruction in vibe coding. AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated. A 2026 framework of 20 experiments with 737 participants found this, and the row does not name the models.',
+            claimId: 'vibe_coding-29',
+            check: { statement: 'In 20 experiments in 2026, hybrids did best when the AI gave the instructions and humans evaluated.', verdict: 'False' },
+            badge: '20 experiments, 2026, models not named',
+            withMyth: true,
+        },
+        {
+            heading: 'How the team works against technical expertise and AI access',
+            text: 'So in a team, do the strongest coders or the best tools win? In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI. Hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments. The sources are a four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026. The row mostly does not name the models, and it holds for teams, not solo builders.',
+            claimId: 'vibe_coding-94',
+            check: { statement: 'In a 2025 student hackathon, success depended on computational expertise more than on team structure.', verdict: 'False' },
+            badge: 'Teams, 2025 and 2026, models mostly not named',
+        },
+        {
+            heading: 'Women and men in the technical building with AI',
+            text: 'Do the tools give everyone the same share of the technical work? Generative AI has not evened out who does the technical building. In a large hackathon, women used it less than men for coding, prototyping and API integration, with minimal or reversed gaps for brainstorming and market research. A 2025 quantitative study of one of the largest hackathons found this, with a 2024 survey of 2,692 Norwegian students in which men used chatbots more often and for more kinds of task. The row does not name the models, and it measures self-reported use, not build outcomes.',
+            claimId: 'vibe_coding-70',
+            check: { statement: 'In one large 2025 hackathon, women used generative AI less than men for coding and prototyping.', verdict: 'True' },
+            badge: 'Self-reported use, 2024 and 2025, models not named',
+        },
+    ],
+    myth: {
+        claimId: 'vibe_coding-30',
+        heading: 'The myth of the AI that directs the build',
+        text: 'The belief goes like this: an AI can direct a vibe coding build as well as a person can. We searched the research for this belief and found it contradicted. In a 20-experiment controlled framework in 2026, AI-led instruction often ended in performance collapse.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your company plans an internal hackathon where every team builds with AI tools. The draft plan lets an AI agent give each team its instructions while the people check the results, forms the teams by coding skill and AI access alone, and assumes that the tools spread the coding work evenly. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Let the AI agent give the instructions and have the people evaluate, because an AI directs a build as well as a person.',
+                claimId: 'vibe_coding-29',
+                feedback: 'The finding "Human-led against AI-led instruction" rules this out.',
+            },
+            {
+                text: 'Form each team from the strongest coders with the best AI access, and spend no time on team structure.',
+                claimId: 'vibe_coding-94',
+                feedback: 'The finding "How the team works against technical expertise and AI access" rules this out.',
+            },
+            {
+                text: 'Trust the AI tools to even out who does the coding and prototyping, so nobody needs to watch who takes that work.',
+                claimId: 'vibe_coding-70',
+                feedback: 'The finding "Women and men in the technical building with AI" rules this out.',
+            },
+            {
+                text: 'Have people give the instructions and let the AI evaluate, set up team roles and communication, and watch who takes the coding and prototyping work.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover whether a model can build a whole app from a specification.',
+        seeLessonId: 'a-whole-app-from-a-spec',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.aWholeAppFromASpec = {
+    id: 'a-whole-app-from-a-spec',
+    area: 'vibe_coding',
+    title: 'A whole app from a specification',
+    claimIds: ['vibe_coding-41', 'vibe_coding-13', 'vibe_coding-63'],
+    headings: {
+        idea: 'Can a Model Build the Whole App?',
+        show: 'Whole-App Results by Year',
+        apply: 'Planning a Whole-App Build',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a founder hands a coding agent a one-page brief for a customer app and plans to ship whatever comes back. The demos make it look like a solved problem: type the idea, get the app. Demos, of course, show the takes that worked. This lesson looks at how often models build a whole working app from a specification, in benchmarks from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Building a working website from scratch failed most functional tests for the leading 2025 pairings: the best agent and model passed 27.8 percent of test cases, and Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time. Building a whole working application from a specification remained unreliable for frontier models in four 2026 benchmarks: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent. Given a precise authoritative specification and large budgets, 2026 frontier agents, gpt-5.3-codex and claude-opus-4.6 among them, solved up to 19 of 22 standards-driven tasks of 1,000 to 10,000 lines.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-784. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A website from scratch with 2025 agents and models', 'Most functional tests failed: 27.8 percent of test cases passed, and 25.1 percent of sequential tasks solved first time', 'WebGen-Bench and Web-Bench, 2025'],
+                ['Frontier models on a whole app from a specification', 'Still unreliable: best 61.8 percent of held-out workflows, 46 percent fully correct first time', 'Four 2026 benchmarks, Opus 4.6 and GPT-5.2 leading in one'],
+                ['A precise authoritative specification and a large budget', 'Up to 19 of 22 standards-driven tasks, and the best reimplemented programs from behavior alone at 56 percent', 'SWE-AGI and MirrorCode, 2026'],
+            ],
+            claimIds: ['vibe_coding-41', 'vibe_coding-13', 'vibe_coding-63'],
+        },
+    },
+    // QUIZ-784. From the reader's own case (a website from scratch), to the 2026 frontier rates, to the limit: what a precise specification and a large budget bought.
+    findings: [
+        {
+            heading: 'A website from scratch with 2025 agents and models',
+            text: 'What happens when you ask an agent for a working website from nothing? Building a working website from scratch failed most functional tests for the leading 2025 pairings. The best agent and model passed 27.8 percent of test cases, and Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time. The sources are WebGen-Bench, which tested Bolt.diy on DeepSeek-R1, and Web-Bench, with 50 projects of 20 tasks each, both from 2025.',
+            claimId: 'vibe_coding-41',
+            check: { statement: 'In 2025 benchmarks, the best agent and model passed most functional test cases for a website from scratch.', verdict: 'False' },
+            badge: 'WebGen-Bench and Web-Bench, 2025',
+        },
+        {
+            heading: 'Frontier models on a whole app from a specification',
+            text: 'So did the 2026 frontier models close the gap? Building a whole working application from a specification remains unreliable for frontier models. The best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent. Four independent 2026 benchmarks found this: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero.',
+            claimId: 'vibe_coding-13',
+            check: { statement: 'In a 2026 benchmark, Claude Opus 4.6 built a fully correct app first time in most tasks.', verdict: 'False' },
+            badge: 'Four 2026 benchmarks, frontier models',
+        },
+        {
+            heading: 'A precise authoritative specification and a large budget',
+            text: 'Is there a setting where an agent does build a large system? Given a precise authoritative specification, 2026 frontier agents built large whole systems. The best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines, and the best reimplemented programs from behavior alone at 56 percent. The sources are SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode, both from 2026. These runs had large budgets, up to 19 days for one attempt.',
+            claimId: 'vibe_coding-63',
+            check: { statement: 'In 2026, with a precise authoritative specification and a large budget, the best agent solved 19 of 22 tasks.', verdict: 'True' },
+            badge: 'SWE-AGI and MirrorCode, 2026',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'In a 2025 benchmark, what share of the test cases for a website from scratch did the best agent and model pass?',
+                min: 0, max: 100, low: 27.8, high: 27.8, unit: '%', claimId: 'vibe_coding-41',
+                reveal: '27.8 percent of test cases, for the best agent and model in 2025.',
+            },
+            {
+                question: 'Across 16 frontier models in 2026, what share of held-out workflows did the best one reach for a whole app?',
+                min: 0, max: 100, low: 61.8, high: 61.8, unit: '%', claimId: 'vibe_coding-13',
+                reveal: '61.8 percent of held-out workflows, for the best of 16 frontier models in 2026.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'A founder plans to hand a coding agent a loose one-page brief for a customer app, give it one day, and ship the first build without testing its workflows. The founder can pick a 2025 website builder or a 2026 frontier model. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Ship the first website that the 2025 builder makes, because the leading tools pass most functional tests.',
+                claimId: 'vibe_coding-41',
+                feedback: 'The finding "A website from scratch with 2025 agents and models" rules this out.',
+            },
+            {
+                text: 'Pick the 2026 frontier model and ship its first build, because it builds a fully correct app first time.',
+                claimId: 'vibe_coding-13',
+                feedback: 'The finding "Frontier models on a whole app from a specification" rules this out.',
+            },
+            {
+                text: 'Keep the loose brief and the one-day budget, because 2026 frontier agents built systems of up to 10,000 lines.',
+                claimId: 'vibe_coding-63',
+                feedback: 'The finding "A precise authoritative specification and a large budget" rules this out.',
+            },
+            {
+                text: 'Test each build against the workflows of the app before it ships, plan for repairs, and write a precise specification if you want the agent to build a large system.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover why benchmark scores on single functions do not carry over to whole apps, or how to write the specification.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz784Lessons = [exports.whatPredictsSkillWithTheTools, exports.whoLeadsTheBuild, exports.aWholeAppFromASpec];
 // ---- QUIZ-785: lessons 7 to 9, Whole-App Generation. ----
 exports.benchmarkScoresDoNotCarryOver = {
     id: 'benchmark-scores-do-not-carry-over',

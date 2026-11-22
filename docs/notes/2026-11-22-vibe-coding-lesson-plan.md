@@ -580,3 +580,61 @@ The batches log each decision here, with the ticket id first.
   explicit accessibility requests often added problems, as a fifth sentence.
   This replaces QUIZ-791-4. The ship-it takeaway already recommends a test,
   not a prompt line, so it stays.
+- QUIZ-784-1. The batch worktree started at `main` (d59f4fc8), not at
+  eeaf54f6. The tree was clean, so `git checkout -B quiz-784-vibe-coding
+  eeaf54f6` put the branch on the right base before any edit.
+- QUIZ-784-2. Lesson 4 takes an illustrative detective case. The culprit is
+  how deliberately the students planned and used the assistant, which joins
+  "used them most deliberately" of `-84` and the planning of `-85`. Two
+  invented clues rule out AI literacy and the self-rating, and the `-02` clue
+  shows that a self-rating does not track the capacity to verify.
+- QUIZ-784-3. Lesson 5 takes the lineup bins "The first side was higher" and
+  "The second side was higher", with the measure first in each card label
+  (QUIZ-761-2). `-70` measures use, not performance, so "did better" does not
+  fit it. Its card reads "women, against men", so each bin gets a card. The
+  `-94` card takes its first clause, team structure against computational
+  expertise (QUIZ-758-1).
+- QUIZ-784-4. Lesson 5 has no gap guesser and no roulette, as the plan says,
+  so it has no predict page. The `-30` myth sits on the `-29` finding, whose
+  claim its boundary states and whose source it shares (QUIZ-760-4).
+- QUIZ-784-5. Lesson 6 takes one gap guesser round on each plan claim: 27.8
+  percent on `-41` and 61.8 percent on `-13`. The `-41` boundary names Bolt.diy
+  on DeepSeek-R1 as the WebGen-Bench pairing, so the finding gives it the
+  test-case figure. The `-13` round names no benchmark for the best of 16.
+- QUIZ-784-6. Lesson 6 puts `-41` before `-13`: the 2025 website is the
+  reader's own case, the 2026 frontier rates come next, and `-63` is the limit,
+  a precise specification and a large budget. The ship-it scenario states a
+  loose brief and one day, because `-63` refutes the option only under that
+  condition (QUIZ-756-3).
+- QUIZ-784-7. Model names, by a read of each row: `-84` names ChatGPT and `-02`
+  names Replit, products and not models. `-85` and `-94` mostly name no model,
+  and `-29` and `-70` name none. `-13`, `-41` and `-63` name their models. Each
+  badge of a row with no model says "models not named".
+- QUIZ-784-8. Lesson 6 has no `seeLessonId`. The next lesson,
+  `benchmark-scores-do-not-carry-over`, is in QUIZ-785, and the link from
+  `saying-what-you-want` to lesson 4 is a cross-batch link too. The conductor
+  adds both at merge time. Lesson 6 names the writing of a specification in
+  `notCovered`, because the `-63` boundary gives it to `agent_specs`.
+- QUIZ-784-9. No claim moved between lessons. Each lesson keeps the claims,
+  the myth and the games of the plan table.
+- QUIZ-784-10. The page look drew the gap guesser value as "50percent",
+  because the unit `percent` has no leading space. 107 rounds in other areas
+  use `%`, so lesson 6 takes `%`. Lessons 1 and 3 of QUIZ-783 keep `percent`
+  and show the same slip. This batch leaves them as they are.
+- QUIZ-784-11. The fresh read failed two short strings of lesson 6. The `-13`
+  sources cell gave Opus 4.6 and GPT-5.2 to all four benchmarks, and the row
+  ties them to ViBench only, so the cell now reads "Opus 4.6 and GPT-5.2
+  leading in one". The `-63` result cell now uses the words of the row, "the
+  best reimplemented programs from behavior alone at 56 percent".
+- QUIZ-784-12. QUIZ-784-5 read too much into the `-41` boundary. It names
+  Bolt.diy on DeepSeek-R1 as the pairing that WebGen-Bench tested, not as the
+  best one. The finding, the alt text and the reveal now say "the best agent
+  and model", and the finding says that WebGen-Bench tested Bolt.diy on
+  DeepSeek-R1.
+- QUIZ-784-13. The fresh read also changed three strings of lesson 4. The
+  `-85` badge reads "Students and novices, 2023 to 2026". With "models mostly
+  not named" it has 9 words, over the badge limit of 8, so the finding text
+  alone carries the model note. The detective solution names high-resilience
+  students for the planning and students strong in computational thinking for
+  the use of the assistant, as `-85` does. The `-02` clue names non-coders,
+  novices and professional developers, the groups of its row.
