@@ -356,7 +356,7 @@ export const whenTheSpecAndTheCodeDrift: Lesson = {
     findings: [
         {
             heading: 'A wrong document against a missing one',
-            text: 'Is an old document better than no document? A wrong document hurts more than a missing one: incorrect documentation greatly hindered a model\'s understanding of code, while incomplete or missing documentation had no significant effect. A 2024 study found this, and the row names no model. A 2026 study agrees that outdated comments misled generation rather than only degrading it. Both studies used code-understanding and completion tasks, not full agent runs.',
+            text: 'Is an old document better than no document? A wrong document hurts more than a missing one: incorrect documentation greatly hindered a model\'s understanding of code, while incomplete or missing documentation had no significant effect. A 2024 study found this, and the row names no model. The finding is consistent with a 2026 study where outdated comments misled generation rather than only degrading it. Both studies used code-understanding and completion tasks, not full agent runs.',
             claimId: 'agent_specs-52',
             check: { statement: 'In a 2024 study, models not named, missing documentation hurt code understanding more than incorrect documentation.', verdict: 'False' },
             badge: '2024 study, models not named',
@@ -449,8 +449,8 @@ export const whatSpecDrivenToolsDeliver: Lesson = {
             // QUIZ-808. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Spec files before 2025 against a year later', 'From almost nothing to tens of thousands of public repositories, more often drafted by an AI tool and then curated than written by hand', '2026 census, public repositories, models not named'],
-                ['The top third of specification quality against the bottom third', '11.8 percent of commits on bug fixes, against 20.4 percent, a correlation only', '114 repositories, 2026, models not named'],
-                ['A pipeline with repository probing against one without', '0.15 more on a 1 to 5 judged quality score, 3.0 percent of the scale', '2026 study, 128 runs, model not named'],
+                ['The top third of specification quality against the bottom third', '11.8 percent of commits on bug fixes, against 20.4 percent, a correlation only', '114 repositories, 2026, correlational, models not named'],
+                ['A pipeline with repository probing against one without', '0.15 more on a 1 to 5 judged quality score, 3.0 percent of the scale', 'One 2026 study, 128 runs, model not named'],
             ],
             claimIds: ['agent_specs-57', 'agent_specs-12', 'agent_specs-11'],
         },
@@ -480,7 +480,7 @@ export const whatSpecDrivenToolsDeliver: Lesson = {
             text: 'Do the extra steps of a pipeline make the code better? Adding read-only repository probing to each phase of a spec-driven pipeline, specify, plan, tasks and implement, gave a small gain. That gain was 0.15 on a 1 to 5 judged quality score, 3.0 percent of the scale. A 2026 study found this over 128 runs on 32 features in five repositories, plus a 1.7 point gain on SWE-bench Lite. The abstract does not name the model, and an LLM judge scored the quality.',
             claimId: 'agent_specs-11',
             check: { statement: 'In a 2026 study, model not named, repository probing in each phase gave a small quality gain.', verdict: 'True' },
-            badge: 'One 2026 study, model not named',
+            badge: 'One 2026 study, 128 runs, model not named',
         },
     ],
     gapGuesser: {

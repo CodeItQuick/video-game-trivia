@@ -410,3 +410,8 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-808-13. Under load from the parallel batches, four tests timed out at
   5 seconds in `domain/` and `server/`. They passed with `--testTimeout=60000`.
   The batch changed no timeout in a test file.
+- QUIZ-808-14. The fresh read found no overclaim and three small fixes. The
+  `-12` table cell now has the badge text, with "correlational". The `-11`
+  badge and table cell both say "One 2026 study, 128 runs, model not named".
+  The `-52` finding now says "consistent with a 2026 study", the words of its
+  row.
