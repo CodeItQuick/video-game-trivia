@@ -854,3 +854,42 @@ The batches log each decision here, with the ticket id first.
   grows the group-title literal to two titles and the boss counts to five.
   Batch 12 also opens the group, and the conductor resolves the overlap at
   merge.
+- QUIZ-824-1. How does the `-103` finding give its figures? To the row, not
+  to each source (log entry 188). The claim text holds 7.3 and 8.3, and the
+  boundary lists two sources: three GPT-5.4 to GPT-5.6 upgrades in 2026 and
+  Llama 1 to Llama 2 base models in 2024. The finding names both and does not
+  say which source gave which figure. The gap round is on 8.3 only.
+- QUIZ-824-2. In which order do the lesson 40 findings go? `-105`, `-48`,
+  `-49`, then `-47`: the reader's own prompt edit first, then the debt that
+  prompt configuration leaves, then the bugs that integration errors cause,
+  then the help that a forum does not give. The plan Claims column lists `-47`
+  first. The `claimIds` and the gap rounds follow the finding order.
+- QUIZ-824-3. How do the lesson 40 findings name the models? `-48` names the
+  provider only, so the finding says that the row names the provider, not a
+  model. `-49` names three products, so it says that the row names the tools,
+  not the models behind them (QUIZ-757-3). `-47`, `-104` and `-105` name no
+  model, and each finding says so.
+- QUIZ-824-4. Where does "one study" go? On `-48`, `-49` and `-104`, whose
+  boundaries say "One". `-105` says "a look at 1,262 prompt changes", and `-47`
+  says "data from Stack Overflow and the OpenAI forum", with "a second study"
+  as its boundary says (log entry 148).
+- QUIZ-824-5. Lesson 39 links to lesson 40 inside the batch. Lesson 40 is the
+  last lesson of the area with no Overlap link, so it sets no `seeLessonId`.
+  Its `notCovered` names prompt wording, which the `-105` boundary gives to
+  `prompting`. The link from lesson 38 to lesson 39 is the conductor's at the
+  merge of QUIZ-823.
+- QUIZ-824-6. Lesson 39 opens Failures & Maintenance in this worktree, so
+  `groups.ts` takes the sixth category, and the group-title literal grows by
+  it. Batch 12 opens the same group in its worktree, and the conductor
+  resolves the overlap at merge.
+- QUIZ-824-7. The look at each page at 1280 px and 375 px did not run in this
+  batch, as QUIZ-811-10. The tests, the build and the snapshot ran.
+- QUIZ-824-8. The fresh read found that the `-103` gap reveal gave 8.3 with
+  no model and no year. The ledger row and its source list do not tie 7.3 and
+  8.3 to one of the two sources, so the reveal names both sources and says
+  that the row does not say which one gave the figures (log entry 188).
+- QUIZ-824-9. The fresh read found that the `-49` ship-it feedback applied a
+  finding on three coding tools to the reader's app. The feedback now gives
+  the scope: "In three coding tools, these errors were 37.3 percent of
+  reported bugs". This is the one feedback that states its figure, against
+  the rule that feedback points back, because the scope needs the figure.

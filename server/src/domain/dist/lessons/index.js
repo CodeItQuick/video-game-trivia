@@ -62,4 +62,5 @@ exports.allLessons = [
     ...llm_apis_js_1.quiz821Lessons,
     ...llm_apis_js_1.quiz822Lessons,
     ...llm_apis_js_1.quiz823Lessons,
+    ...llm_apis_js_1.quiz824Lessons,
 ];

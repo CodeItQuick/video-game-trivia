@@ -367,6 +367,8 @@ exports.lessonGroups = {
             'retrying-without-doing-it-twice',
             'failures-you-do-not-see',
             'when-the-model-is-retired',
+            'an-upgrade-that-regresses',
+            'what-an-integration-costs-to-keep',
         ]),
     ],
 };
