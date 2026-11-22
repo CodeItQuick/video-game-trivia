@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz797Lessons = exports.theRightDetailNotMoreDetail = exports.theShapeOfASpec = exports.whatAnIssueNeedsForAnAgent = void 0;
+exports.quiz798Lessons = exports.constraintsASpecCanCarry = exports.securityStartsWithAClearTask = exports.genericAndSpecificQualityInstructions = exports.quiz797Lessons = exports.theRightDetailNotMoreDetail = exports.theShapeOfASpec = exports.whatAnIssueNeedsForAnAgent = void 0;
 // The lessons of Agent Specs & Planning, in twelve batches (E56). The plan is
 // docs/notes/2026-11-22-agent-specs-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -318,3 +318,301 @@ exports.theRightDetailNotMoreDetail = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz797Lessons = [exports.whatAnIssueNeedsForAnAgent, exports.theShapeOfASpec, exports.theRightDetailNotMoreDetail];
+// ---- QUIZ-798: lessons 4 to 6, Spec Content & Structure. ----
+exports.genericAndSpecificQualityInstructions = {
+    id: 'generic-and-specific-quality-instructions',
+    area: 'agent_specs',
+    title: 'Generic and specific quality instructions',
+    claimIds: ['agent_specs-105', 'agent_specs-106', 'agent_specs-126'],
+    headings: {
+        idea: 'Does a Quality Goal in the Task Work?',
+        show: 'Which Instruction Did Better',
+        apply: 'Writing Quality Instructions',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team wants safer, cleaner code from its coding agent, so someone adds one line to every task: write secure, maintainable code. It costs nothing, and it looks very responsible in the prompt. Then you wait for the security scan to tell you whether it did anything. This lesson looks at which quality instructions change the code that a model writes, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'A generic non-functional instruction in the task, such as "write secure code", does not reliably improve that property: security-aware prompting gave no statistically significant drop in vulnerability frequency or density, in 2026 studies with models that the row does not name. Security guidance that is specific to the task and says how to avoid the weakness reduces vulnerabilities substantially, where a generic security reminder does not, in four 2025 and 2026 studies. Richer non-functional requirement content, grounded in ISO/IEC 25010, improved static quality proxies but did not reliably improve functional correctness, in one 2026 preprint with one model that the row does not name.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two ways to write a quality goal into the task, on one measure. Did the first one do better?',
+            bins: ['The first one did better', 'The first one did not win out'],
+            // QUIZ-798. The recap after the findings, one card for each finding, in their order. The -105 row states "no significant drop", so its card takes the "did not win out" bin (QUIZ-758-1).
+            cards: [
+                { label: 'Vulnerability frequency: a generic "write secure code" instruction, against no such instruction', bin: 1, result: 'Security-aware prompting gave no statistically significant drop, in a 2026 study with five models not named.' },
+                { label: 'Vulnerabilities: task-specific guidance on how to avoid the weakness, against a generic security reminder', bin: 0, result: 'Task-specific guidance reduced vulnerabilities substantially, and a generic reminder did not, in studies from 2025 and 2026.' },
+                { label: 'Static quality proxies: richer non-functional content grounded in ISO/IEC 25010, against less rich content', bin: 0, result: 'Richer content improved static quality proxies, but not functional correctness reliably, in one 2026 preprint, model not named.' },
+            ],
+        },
+    },
+    // QUIZ-798. From the reader's own case (one generic line), to guidance written for the task, to the limit of rich quality content.
+    findings: [
+        {
+            heading: 'A generic quality line against no quality line',
+            text: 'Does one line such as "write secure code" make the code more secure? A generic non-functional instruction in the task, such as "write secure code" or a quality goal, does not reliably improve that property. In a 2026 study of five LLMs in four languages, security-aware prompting gave no statistically significant drop in vulnerability frequency or density, and the security context changed which CWE categories appeared, not how many. A second 2026 study, with three LLMs that patched real-world issues for security, maintainability and performance, found that optimizing non-functional quality through prompts was unstable. Neither study names its models.',
+            claimId: 'agent_specs-105',
+            check: { statement: 'In a 2026 study, models not named, a generic security instruction cut vulnerability frequency significantly.', verdict: 'False' },
+            badge: 'Two studies, 2026, models not named',
+        },
+        {
+            heading: 'Task-specific security guidance against a generic security reminder',
+            text: 'So what does work, if the generic line does not? Security guidance that is specific to the task and says how to avoid the weakness reduces vulnerabilities substantially, where a generic security reminder does not. In a 2026 study, task-specific CWE mitigation guidance cut security findings by 57.6 percent, and by 94.5 percent on LLMSecEval, with gpt-5, claude-4.5 and gemini-2.5. In 2025 studies, directive hints that explain how the weakness arises in this task beat less directive ones, and CWE-matched guidelines cut vulnerabilities by at least 14 percent on 7 LLMs without breaking business logic. Each method was author-built and tested against its own baselines, and the row names models only for the 2026 figures.',
+            claimId: 'agent_specs-106',
+            check: { statement: 'In a 2026 study with gpt-5, claude-4.5 and gemini-2.5, task-specific mitigation guidance cut security findings by 57.6 percent.', verdict: 'True' },
+            badge: 'Four studies, 2025 to 2026, models partly named',
+        },
+        {
+            heading: 'Rich quality requirements against functional correctness',
+            text: 'Then does a long, careful quality section fix everything? Richer non-functional requirement content, grounded in ISO/IEC 25010, improved static quality proxies and reduced sensitivity to wording, but it did not reliably improve functional correctness. The same content written as prose or as JSON differed negligibly, by at most 0.023 in correctness. One 2026 preprint found this with one fixed model snapshot that the row does not name, on HumanEval and HumanEval-ET, for performance, error handling, code smell and readability.',
+            claimId: 'agent_specs-126',
+            check: { statement: 'In a 2026 preprint, one model not named, richer quality content reliably improved functional correctness.', verdict: 'False' },
+            badge: 'One 2026 preprint, one model not named',
+            aside: {
+                heading: 'Error handling against exact-output tests',
+                text: 'For error handling, the pass rate on the extended tests fell. The authors trace this to defensive coding against tests that expect an exact output.',
+            },
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team wants its coding model or agent to produce secure, maintainable code. The plan is one line in every task, "write secure and maintainable code", plus the same general reminder about common weaknesses. A colleague also wants a long quality section in JSON, and expects it to lift the pass rate of the tests. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Add the one line to every task. A stated quality goal reliably improves that property.',
+                claimId: 'agent_specs-105',
+                feedback: 'The finding "A generic quality line against no quality line" rules this out.',
+            },
+            {
+                text: 'Use the same general security reminder on every task, because it works as well as guidance written for the task.',
+                claimId: 'agent_specs-106',
+                feedback: 'The finding "Task-specific security guidance against a generic security reminder" rules this out.',
+            },
+            {
+                text: 'Write the long quality section, and expect it to raise functional correctness as well as code quality.',
+                claimId: 'agent_specs-126',
+                feedback: 'The finding "Rich quality requirements against functional correctness" rules this out.',
+            },
+            {
+                text: 'For each task, name the weakness to avoid and how to avoid it, write the quality goals out in full, and keep the tests that check correctness.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how the clarity of the task changes the security of the code.',
+        seeLessonId: 'security-starts-with-a-clear-task',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.securityStartsWithAClearTask = {
+    id: 'security-starts-with-a-clear-task',
+    area: 'agent_specs',
+    title: 'Security starts with a clear task',
+    claimIds: ['agent_specs-107', 'agent_specs-108'],
+    headings: {
+        idea: 'Where Does Insecure Code Start?',
+        show: 'What the Task and the Model Did',
+        apply: 'Writing a Secure Task',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that the security review flags a run of weaknesses in code from your coding agent. The tasks behind them were quick one-liners, typed between meetings, and a few of them asked for two things that pull against each other. The first instinct of the team is a louder security reminder, and the second is a new model. This lesson looks at how the task description and the choice of model change the security of generated code, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'A less complete or less clear task description makes insecure code more likely: as the goal clarity, completeness and consistency of a prompt fell, the likelihood of insecure code rose consistently, in a 2025 study and a 2026 study with models that the rows do not name. For the security of generated code, the choice of model matters more than the security guidance written into the task, and guidance still reduced vulnerabilities, in one 2025 study of several commercial models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-798. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A less complete, less clear task against a complete, clear one', 'Insecure code became more likely as clarity, completeness and consistency fell', 'Two studies, 2025 and 2026, models not named'],
+                ['The choice of model against the security guidance in the task', 'The model had the largest effect, and the guidance still reduced vulnerabilities', 'One study, 2025, commercial models not named'],
+            ],
+            claimIds: ['agent_specs-107', 'agent_specs-108'],
+        },
+    },
+    // QUIZ-798. From the reader's own case (the vague task), to the two levers that the team reaches for.
+    findings: [
+        {
+            heading: 'A less complete, less clear task against a complete, clear one',
+            text: 'Does a vague task change how safe the code is? A less complete or less clear task description makes insecure code more likely. As the goal clarity, completeness and consistency of a prompt fell, the likelihood of insecure code rose consistently, in a 2025 study of multiple state-of-the-art LLMs on CWE-BENCH-PYTHON at four normativity levels. A 2026 study of eight LLMs over 2,700 cases found that under ambiguous requirements, an under-specified operational context or a conflict between security and function, every model averaged over 56 percent vulnerable output. Neither study names its models.',
+            claimId: 'agent_specs-107',
+            check: { statement: 'In a 2025 study, models not named, less clear prompts made insecure code less likely.', verdict: 'False' },
+            badge: 'Two studies, 2025 and 2026, models not named',
+            aside: {
+                heading: 'What a security prompt added',
+                text: 'In the same 2026 study, security-aware prompting improved the results by up to 45 percent.',
+            },
+        },
+        {
+            heading: 'The choice of model against the security guidance in the task',
+            text: 'So which lever is larger, the model or the guidance? For the security of generated code, the choice of model matters more than the security guidance written into the task. The guidance still reduced vulnerabilities, but the model had the largest effect. One 2025 study found this with several commercial LLMs on the top common weaknesses, and the row does not name them. It gives the direction, not a size, and a 2026 study agrees that the effect of security prompting varied by model and language.',
+            claimId: 'agent_specs-108',
+            check: { statement: 'In one 2025 study, models not named, the model mattered more than the security guidance in the task.', verdict: 'True' },
+            badge: 'One study, 2025, commercial models not named',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'Two teams in your company use a coding agent on the same kind of web service. The code of one team fails the security scan far more often than the code of the other. Find what sets the teams apart.',
+        illustrative: true,
+        clues: [
+            { label: 'The model', text: 'Both teams use the same model, at the same version.' },
+            { label: 'The security line', text: 'Both teams put the same security reminder at the top of every task.' },
+            { label: 'The tickets', text: 'The team with more findings writes one-line tickets, and some of them ask for two goals that conflict. The other team writes each goal out in full.' },
+            {
+                label: 'The 2025 prompt clarity study', claimId: 'agent_specs-107',
+                text: 'In a 2025 study, as the clarity, completeness and consistency of a prompt fell, the likelihood of insecure code rose consistently.',
+            },
+            {
+                label: 'The 2025 model study', claimId: 'agent_specs-108',
+                text: 'In a 2025 study, the choice of model mattered more for security than the guidance written into the task.',
+            },
+        ],
+        suspects: ['The model', 'The security reminder', 'How clear and complete the tasks are'],
+        culprit: 2,
+        solution: 'How clear and complete the tasks are. Both teams use the same model, which rules out the model, and the same security reminder, which rules out the reminder. In a 2025 study, less clear and less complete prompts made insecure code more likely.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'The security scan flags too many weaknesses in code from your coding agent. Your team plans to keep writing one-line tasks and to add a stronger security reminder. To save money, it also plans to move to whichever model is cheapest, because the reminder does the security work. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the one-line tasks. How clear and complete a task is has no bearing on the security of the code.',
+                claimId: 'agent_specs-107',
+                feedback: 'The finding "A less complete, less clear task against a complete, clear one" rules this out.',
+            },
+            {
+                text: 'Move to the cheapest model, because the security guidance in the task matters more than the model.',
+                claimId: 'agent_specs-108',
+                feedback: 'The finding "The choice of model against the security guidance in the task" rules this out.',
+            },
+            {
+                text: 'Write each task with a clear, complete and consistent goal, keep the security guidance in it, and weigh security when you choose the model.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover which constraints a specification can carry alone.',
+        seeLessonId: 'constraints-a-spec-can-carry',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.constraintsASpecCanCarry = {
+    id: 'constraints-a-spec-can-carry',
+    area: 'agent_specs',
+    title: 'Constraints a spec can carry',
+    claimIds: ['agent_specs-127', 'agent_specs-128', 'agent_specs-109', 'agent_specs-13'],
+    headings: {
+        idea: 'Which Rules Does a Spec Carry?',
+        show: 'What Each Constraint Did',
+        apply: 'Writing the Constraints',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your specification lists the rules of the house: a library that the code must not use, a time bound for the sort, the layers of the architecture, and a note on which requirement each line serves. You wrote them down, so the agent follows them, right? The specification now reads like a contract, and the agent never signed it. This lesson looks at which constraints a written specification can carry alone, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Whether an agent obeys a stated engineering constraint depends on the constraint, not on how it is encoded: constraints that oppose the model\'s defaults failed 10 to 100 percent of the time, while conventional constraints reached 99 percent compliance or more, in a 2026 preprint with 11 models that the row does not name. A time or space complexity requirement written into the problem is not reliably met, in a 2025 preprint with Llama 3.1 70B as the baseline. An architecture document as a first-class input substantially improved architectural conformance, in one 2026 case study, model not named. A requirement citation on each line enabled detection of hallucinated code at 86.4 and 88.0 percent, against 0 percent, and lowered determinism, with Claude Sonnet 4.6 and GLM-5-turbo in 2026.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-798. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Constraints that oppose the model\'s defaults against conventional ones', 'Opposing constraints failed 10 to 100 percent of the time, and conventional ones reached 99 percent compliance or more', 'One 2026 preprint, 11 models not named'],
+                ['A stated complexity bound against a passing test suite', 'A solution can pass every test and still miss the stated bound', '2025 preprint, Llama 3.1 70B baseline, direction only'],
+                ['An architecture document as an input against none', 'Architectural conformance improved substantially', 'One 2026 case study, model not named'],
+                ['A requirement citation on each line against no citation', 'Hallucinated code detected at 86.4 and 88.0 percent, against 0 percent, and lower determinism', 'Claude Sonnet 4.6 and GLM-5-turbo, 2026'],
+            ],
+            claimIds: ['agent_specs-127', 'agent_specs-128', 'agent_specs-109', 'agent_specs-13'],
+        },
+    },
+    // QUIZ-798. From the reader's own case (a written rule), to one bound that tests miss, to a whole document as input, to the trade of a rule on each line.
+    findings: [
+        {
+            heading: 'Constraints that oppose the model\'s defaults against conventional ones',
+            text: 'Does the way you write a constraint decide whether the agent obeys it? Whether an agent obeys a stated engineering constraint depends on the constraint, not on how it is encoded. Constraints that oppose the model\'s defaults failed 10 to 100 percent of the time, while conventional constraints reached 99 percent compliance or more. Compact constraint headers cut the constraint tokens by about 71 percent with no significant change in compliance. One 2026 preprint found this with 11 models on 16 tasks, over more than 830 invocations, and the row does not name the models.',
+            claimId: 'agent_specs-127',
+            check: { statement: 'In a 2026 preprint, 11 models not named, compact constraint headers cut compliance significantly.', verdict: 'False' },
+            badge: 'One 2026 preprint, 11 models not named',
+            aside: {
+                heading: 'What the models said about themselves',
+                text: 'In the same preprint, the self-assessments of the models overstated their compliance against rule-based scoring.',
+            },
+        },
+        {
+            heading: 'A stated complexity bound against a passing test suite',
+            text: 'What about a bound on time or space? A time or space complexity requirement written into the problem is not reliably met. A solution can pass every test and still miss the stated bound, and the reasoning models that lead on correctness do not lead on meeting a stated complexity. A 2025 preprint found this on BigO(Bench), 3,105 Code Contests problems, with Llama 3.1 70B as the baseline and DeepSeek-R1 Llama 70B as the worked example, and it gives the direction, not a size. A 2024 source agrees on the trade: in-context and refinement methods that push for efficiency moderately raised efficiency and mostly lowered functional correctness.',
+            claimId: 'agent_specs-128',
+            check: { statement: 'In a 2025 preprint, a solution that passed every test always met the stated complexity bound.', verdict: 'False' },
+            badge: '2025 preprint, Llama 3.1 70B baseline, direction only',
+        },
+        {
+            heading: 'An architecture document as an input against none',
+            text: 'And what about the architecture, the layers and boundaries that the code must respect? Handing a coding agent an architecture document as a first-class input substantially improves the architectural conformance of the generated code. One 2026 case study of a ReAct-style agent found this over three experiments, and the abstract does not name the model. It is one case study with one agent, so it does not show how far the gain carries to other agents.',
+            claimId: 'agent_specs-109',
+            check: { statement: 'In one 2026 case study, model not named, an architecture document as input improved architectural conformance.', verdict: 'True' },
+            badge: 'One 2026 case study, model not named',
+        },
+        {
+            heading: 'A requirement citation on each line against no citation',
+            text: 'Can a rule in the specification make the output easier to check? Requiring a requirement citation on each generated line trades determinism for verifiability. It enabled automated detection of hallucinated code at 86.4 and 88.0 percent, against 0 percent without it, and it lowered output determinism. A pre-registered 2026 study found this with Claude Sonnet 4.6 and GLM-5-turbo, over 840 implementations.',
+            claimId: 'agent_specs-13',
+            check: { statement: 'In a 2026 study with Claude Sonnet 4.6 and GLM-5-turbo, a citation on each line raised output determinism.', verdict: 'False' },
+            badge: 'Claude Sonnet 4.6 and GLM-5-turbo, 2026',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Conventional engineering constraints stated in a task: what compliance did they reach, at the least?',
+                min: 0, max: 100, low: 99, high: 99, unit: '%', claimId: 'agent_specs-127',
+                reveal: '99 percent or more, in one 2026 preprint with 11 models not named.',
+            },
+            {
+                question: 'A requirement citation on each generated line: what share of hallucinated code could automated detection catch?',
+                min: 0, max: 100, low: 86.4, high: 88.0, unit: '%', claimId: 'agent_specs-13',
+                reveal: '86.4 and 88.0 percent, against 0 percent without the citation, with Claude Sonnet 4.6 and GLM-5-turbo in 2026.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your specification for a coding agent holds four rules: a constraint that runs against what the model usually does, a time bound for one function, a one-line summary of the architecture, and a requirement citation on each line. The team plans to squeeze the rules into compact headers in a stronger tone, to trust the tests as proof that the bound holds, and to skip the architecture document. It also expects the citations to make the output more repeatable. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Rewrite the constraint in stronger, more compact words, because how a constraint is encoded decides whether the agent obeys it.',
+                claimId: 'agent_specs-127',
+                feedback: 'The finding "Constraints that oppose the model\'s defaults against conventional ones" rules this out.',
+            },
+            {
+                text: 'Take a green test suite as proof that the stated time bound is met.',
+                claimId: 'agent_specs-128',
+                feedback: 'The finding "A stated complexity bound against a passing test suite" rules this out.',
+            },
+            {
+                text: 'Leave out the architecture document, because the agent conforms to the architecture as well without it.',
+                claimId: 'agent_specs-109',
+                feedback: 'The finding "An architecture document as an input against none" rules this out.',
+            },
+            {
+                text: 'Require the citations, and count on them to make the output more deterministic.',
+                claimId: 'agent_specs-13',
+                feedback: 'The finding "A requirement citation on each line against no citation" rules this out.',
+            },
+            {
+                text: 'Give the constraint that runs against the model defaults and the time bound a check of their own, hand over the architecture document, and keep the citations for verification, not repeatability.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what an agent does when the specification leaves a gap.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz798Lessons = [exports.genericAndSpecificQualityInstructions, exports.securityStartsWithAClearTask, exports.constraintsASpecCanCarry];
