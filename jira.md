@@ -31134,7 +31134,6 @@ own worktree on `quiz-808-agent-specs`, and merge it into
 
 ### QUIZ-809 · The Agent Specs research log counts the bank at 40 questions
 **Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
-**Shipped:** pass 11 in the research log of `docs/research/practice/agent_specs.md`, a count check with no research: 400 questions, and 111 strong or moderate claims key a question. `validate-ledger.mjs` passes, and the domain build exits 0.
 **Discovered by:** the Reverse Engineering scan of E56 on 2026-11-22. Pass 10
 of the research log in `docs/research/practice/agent_specs.md` says "40 of 40
 questions" and "73 keyable claims". On 2026-11-22 the bank holds 400
@@ -31154,6 +31153,8 @@ count that it gives.
 - The domain build exits 0
 
 **Commit:** `. d Correct the stale Agent Specs claim counts`
+
+**Shipped:** 2026-11-22 in `d6fb17b5`. The ledger has pass 11 in the research log of `docs/research/practice/agent_specs.md`, a count check with no research: 400 questions, and 111 strong or moderate claims key a question. `validate-ledger.mjs` passes, and the domain build exits 0.
 
 ---
 
