@@ -325,6 +325,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
         specsGroup(draftingReviewingSpecs, [
             'a-model-writing-its-own-spec',
+            'reviewing-a-requirements-document',
+            'checking-user-stories',
+            'drafting-requirements-with-a-model',
         ]),
     ],
 };

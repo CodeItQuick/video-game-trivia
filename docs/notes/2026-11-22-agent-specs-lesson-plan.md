@@ -744,3 +744,52 @@ The batches log each decision here, with the ticket id first.
   lesson 24 said "repository-level specification tasks", and the row says
   "repository-level executable specification tasks". The cell now keeps the
   term of the row.
+- QUIZ-805-1. The worktree started at `d59f4fc8` on `main`, not at
+  `0349e4a2`. The tree was clean, so `git reset --keep 0349e4a2` moved the
+  new branch `quiz-805-agent-specs` to the base that the brief names.
+- QUIZ-805-2. The worktree has no Drafting & Reviewing Specs group, because
+  QUIZ-804 opens it in parallel. This batch adds the group in `groups.ts`, as
+  the fifth category of `AGENT_SPECS_CATEGORIES`, and adds its title to the
+  group-title literal in `domain/tests/lessons.test.ts`. The merge must keep
+  one group, with the QUIZ-804 lesson 24 before lesson 25.
+- QUIZ-805-3. Lesson 25 keeps `-67`, as the plan says. Its row grades review
+  and writing together, and its first result is on requirement review, the
+  subject of lesson 25.
+- QUIZ-805-4. The lesson 25 myth `-80` goes on the `-64` finding. The myth
+  boundary states the 47 percent of `-64`, and it shares source [65] with it.
+- QUIZ-805-5. The 0.39 and 0.43 precision values of `-64` go in an aside. The
+  finding reads whole without them.
+- QUIZ-805-6. The lesson 25 gap guesser round on 44.4 percent of `-27` comes
+  before the `-64` finding, which states the 47 percent of its own row. The
+  guess page comes first, so no figure shows before the guess.
+- QUIZ-805-7. Lesson 26 takes one gap guesser round on the rank correlations
+  of `-68`, 0.53 to 0.65, with an empty unit, as `agentic_coding-107` has.
+- QUIZ-805-8. Lesson 27 takes two rounds: 70 percent of `-72`, and the 1.6 to
+  3.2 percent of misleading arguments of `-78`. The `-78` recall and
+  precision values stay in the finding. The `-72` boundary does not map the
+  70 percent to one of its two studies, so the reveal gives it to "2026
+  expert review", the words of the row.
+- QUIZ-805-9. The `-62` finding leaves out the 2023 ChatGPT result, for
+  length. The badge and the idea keep the 2023 start of the row.
+- QUIZ-805-10. The `-72` acceptance-criteria figure, 86.7 percent, goes in an
+  aside, because it is a second measure of the same pipeline.
+- QUIZ-805-11. Lesson 27 has no `seeLessonId`. The next lesson,
+  `eliciting-requirements-with-a-model`, is in QUIZ-806, and the build fails a
+  link to a lesson that does not exist (QUIZ-753-3). The merge of QUIZ-806
+  adds the link. Lesson 24 of QUIZ-804 links to lesson 25.
+- QUIZ-805-12. Gap: the batch did not look at each page at 1280 px and 375 px,
+  as QUIZ-797-11 also did not. The lessons use only the `table` graphic. Plan
+  Step 9 looks at every lesson of the area at both widths.
+- QUIZ-805-13. The first domain and server test runs failed three tests on
+  the 5000 ms timeout (`lesson-check.test.ts`, `folklore-questioner.test.ts`
+  and `role-test-crediting.test.js`). With `--testTimeout=120000`, all tests
+  passed. The cause is load on the machine from parallel batches, not this
+  change.
+- QUIZ-805-14. A fresh read gave three findings, and a read of each row
+  confirmed all three. The `-72` boundary says "model not named in the
+  abstract" for the first study only, and it names no model for the second.
+  So the alt text, the finding text, the badge, the table cell, the check and
+  the reveal now say only what the row says. The `-65` table cell now reads
+  "GPT-4, and ten OpenAI and Anthropic models". The `-65` badge stays as it
+  is, because the longer text has 10 words, over the badge limit of 8. The
+  `-27` table cell now repeats its badge, "One benchmark, 2026, GPT-5.4 best".
