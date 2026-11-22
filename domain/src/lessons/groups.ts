@@ -5,6 +5,7 @@ import { LLM_FUNDAMENTALS_CATEGORIES, type LLMFundamentalsCategory } from '../ll
 import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
 import { VIBE_CODING_CATEGORIES, type VibeCodingCategory } from '../vibe_coding_questions/vibe-coding-categories.js';
 import { AGENT_SPECS_CATEGORIES, type AgentSpecsCategory } from '../agent_specs_questions/agent-specs-categories.js';
+import { LLM_APIS_CATEGORIES, type LLMApisCategory } from '../llm_apis_questions/llm-apis-categories.js';
 
 /**
  * The groups of an area's lessons, in reading order. QUIZ-584. One list holds
@@ -19,6 +20,7 @@ import { AGENT_SPECS_CATEGORIES, type AgentSpecsCategory } from '../agent_specs_
  * The Context & Retrieval order is in `docs/notes/2026-11-21-context-retrieval-lesson-plan.md` (E54).
  * The Vibe Coding order is in `docs/notes/2026-11-22-vibe-coding-lesson-plan.md` (E55).
  * The Agent Specs & Planning order is in `docs/notes/2026-11-22-agent-specs-lesson-plan.md` (E56).
+ * The Building on LLM APIs order is in `docs/notes/2026-11-22-llm-apis-lesson-plan.md` (E57).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -47,6 +49,10 @@ const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, 
 const specsGroup = (title: AgentSpecsCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
 const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = AGENT_SPECS_CATEGORIES;
+
+const apisGroup = (title: LLMApisCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [toolCallingSelection] = LLM_APIS_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -339,5 +345,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'when-the-spec-and-the-code-drift',
             'what-spec-driven-tools-deliver',
         ]),
+    ],
+    llm_apis: [
+        apisGroup(toolCallingSelection, []),
     ],
 };

@@ -8,6 +8,7 @@ const llm_fundamentals_categories_js_1 = require("../llm_fundamentals_questions/
 const prompting_categories_js_1 = require("../prompting_questions/prompting-categories.js");
 const vibe_coding_categories_js_1 = require("../vibe_coding_questions/vibe-coding-categories.js");
 const agent_specs_categories_js_1 = require("../agent_specs_questions/agent-specs-categories.js");
+const llm_apis_categories_js_1 = require("../llm_apis_questions/llm-apis-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
 const evaluationGroup = (title, lessonIds) => ({ title, lessonIds });
@@ -22,6 +23,8 @@ const vibeGroup = (title, lessonIds) => ({ title, lessonIds });
 const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, prototypeProduction] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
 const specsGroup = (title, lessonIds) => ({ title, lessonIds });
 const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
+const apisGroup = (title, lessonIds) => ({ title, lessonIds });
+const [toolCallingSelection] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -313,5 +316,8 @@ exports.lessonGroups = {
             'when-the-spec-and-the-code-drift',
             'what-spec-driven-tools-deliver',
         ]),
+    ],
+    llm_apis: [
+        apisGroup(toolCallingSelection, []),
     ],
 };

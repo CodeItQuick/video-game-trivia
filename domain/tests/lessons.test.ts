@@ -19,7 +19,8 @@ describe('allLessons', () => {
 // QUIZ-782. A swap inside one group changes the reading order, and the id list above cannot see it.
 describe('the lesson reading order inside each group', () => {
     it.each([
-        ['agent_specs', [['what-an-issue-needs-for-an-agent', 'the-shape-of-a-spec', 'the-right-detail-not-more-detail', 'generic-and-specific-quality-instructions', 'security-starts-with-a-clear-task', 'constraints-a-spec-can-carry'], ['agents-rarely-ask', 'a-gap-becomes-a-silent-guess', 'consistent-output-is-not-a-clear-task', 'when-asking-pays-off', 'which-questions-to-ask', 'from-questions-to-a-requirements-document'], ['planning-before-the-code', 'a-plan-the-agent-does-not-follow', 'a-bad-plan-is-worse-than-none', 'fixed-plans-and-plans-that-adapt', 'planning-a-whole-repository'], ['tests-written-apart-from-the-code', 'telling-the-agent-to-write-tests', 'the-regression-suite-as-done', 'tests-as-the-specification', 'formal-contracts-in-the-spec', 'gherkin-scenarios-as-acceptance-criteria'], ['a-model-writing-its-own-spec', 'reviewing-a-requirements-document', 'checking-user-stories', 'drafting-requirements-with-a-model', 'eliciting-requirements-with-a-model', 'from-requirements-to-formal-logic'], ['how-experienced-developers-use-specs', 'spec-first-moves-the-effort', 'the-model-behind-the-spec', 'one-spec-two-agents', 'when-the-spec-and-the-code-drift', 'what-spec-driven-tools-deliver']]],
+        ['llm_apis', [[]]],
+        ['agent_specs',[['what-an-issue-needs-for-an-agent', 'the-shape-of-a-spec', 'the-right-detail-not-more-detail', 'generic-and-specific-quality-instructions', 'security-starts-with-a-clear-task', 'constraints-a-spec-can-carry'], ['agents-rarely-ask', 'a-gap-becomes-a-silent-guess', 'consistent-output-is-not-a-clear-task', 'when-asking-pays-off', 'which-questions-to-ask', 'from-questions-to-a-requirements-document'], ['planning-before-the-code', 'a-plan-the-agent-does-not-follow', 'a-bad-plan-is-worse-than-none', 'fixed-plans-and-plans-that-adapt', 'planning-a-whole-repository'], ['tests-written-apart-from-the-code', 'telling-the-agent-to-write-tests', 'the-regression-suite-as-done', 'tests-as-the-specification', 'formal-contracts-in-the-spec', 'gherkin-scenarios-as-acceptance-criteria'], ['a-model-writing-its-own-spec', 'reviewing-a-requirements-document', 'checking-user-stories', 'drafting-requirements-with-a-model', 'eliciting-requirements-with-a-model', 'from-requirements-to-formal-logic'], ['how-experienced-developers-use-specs', 'spec-first-moves-the-effort', 'the-model-behind-the-spec', 'one-spec-two-agents', 'when-the-spec-and-the-code-drift', 'what-spec-driven-tools-deliver']]],
         ['vibe_coding',[['who-vibe-codes', 'programming-knowledge-still-counts', 'saying-what-you-want', 'what-predicts-skill-with-the-tools', 'who-leads-the-build'], ['a-whole-app-from-a-spec', 'benchmark-scores-do-not-carry-over', 'a-frontend-over-an-empty-backend', 'extending-code-versus-building-it', 'it-builds-but-does-it-do-the-job', 'what-a-working-build-needs'], ['checking-by-running-the-app', 'cannot-read-cannot-check', 'silent-failures', 'checking-without-reading-the-code', 'handing-the-check-to-a-tool'], ['a-loop-not-one-prompt', 'when-re-prompting-stops-working', 'explaining-the-error', 'fixing-it-or-asking-again', 'where-the-waiting-sits'], ['where-the-evidence-stops', 'the-production-readiness-cliff', 'non-coders-past-the-prototype', 'what-fails-on-the-way-live', 'accessibility-of-generated-apps']]],
         ['context_retrieval', [['what-retrieval-buys', 'fewer-made-up-answers-not-none', 'when-retrieval-makes-it-worse', 'when-the-sources-cannot-answer', 'citations-that-do-not-back-the-answer', 'checking-the-citations', 'how-to-judge-a-retrieval-system'], ['keyword-search-as-the-baseline', 'keyword-and-dense-together', 'where-retrieval-effort-pays', 'what-an-embedding-misses', 'the-limit-of-one-vector', 'the-index-sets-speed-not-quality', 'reading-a-vector-search-benchmark'], ['preparation-before-the-chunker', 'no-best-chunk-size', 'chunking-moves-the-score', 'splits-that-follow-structure', 'is-semantic-chunking-worth-it', 'what-each-chunk-carries'], ['more-passages-then-worse-answers', 'near-misses-hurt-most', 'fewer-tokens-better-answers', 'compressing-what-you-retrieved', 'duplicates-and-diversity', 'retrieve-less-attach-less'], ['lost-in-the-middle', 'the-advertised-window-and-the-real-one', 'placement-in-a-real-pipeline', 'what-a-needle-test-misses', 'long-context-or-retrieval', 'what-long-context-costs'], ['context-from-the-rest-of-the-repository', 'the-whole-repository-is-too-much', 'structure-over-similar-code', 'cutting-and-ordering-code-context', 'documentation-for-an-unfamiliar-library']]],
         ['llm_fundamentals', [['what-temperature-changes', 'temperature-zero-still-varies', 'one-run-is-one-draw', 'many-attempts-and-a-way-to-pick', 'choosing-each-token'], ['how-text-becomes-tokens', 'likely-text-over-right-text', 'how-often-a-fact-was-seen', 'a-is-b-but-not-b-is-a', 'memorized-or-generalized'], ['packages-that-do-not-exist', 'code-for-an-old-api', 'apis-your-project-does-not-have', 'saying-i-do-not-know', 'references-that-do-not-exist', 'what-the-reader-believes'], ['how-sure-a-model-says-it-is', 'probabilities-or-words', 'better-signals-of-confidence'], ['checking-its-own-work', 'where-agreement-comes-from', 'pushback-across-turns', 'what-makes-a-model-give-way', 'debating-models'], ['the-same-name-a-different-model', 'abilities-that-seem-to-jump', 'bigger-is-not-better-at-everything', 'how-long-to-let-it-think', 'where-reasoning-models-break']]],
@@ -143,6 +144,21 @@ describe('agent_specs lessons', () => {
 
     it('fills a boss fight from the area bank', () => {
         expect(lessonBanks['agent_specs']).toHaveLength(400);
+    });
+});
+
+// QUIZ-811. The first batch opens the Building on LLM APIs area.
+describe('llm_apis lessons', () => {
+    it('groups them under a bank category title', () => {
+        expect(lessonGroups['llm_apis']!.map(group => group.title)).toEqual(['Tool Calling & Selection']);
+    });
+
+    it('maps the Building on LLM APIs branch to the area', () => {
+        expect(areaOf('llm-apis')).toBe('llm_apis');
+    });
+
+    it('fills a boss fight from the area bank', () => {
+        expect(lessonBanks['llm_apis']).toHaveLength(400);
     });
 });
 
