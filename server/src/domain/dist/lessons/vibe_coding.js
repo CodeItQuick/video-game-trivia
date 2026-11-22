@@ -392,7 +392,7 @@ exports.handingTheCheckToATool = {
         heading: 'Gap guesser',
         rounds: [
             {
-                question: 'In two 2026 web app benchmarks, a purpose-built evaluator matched human experts in what share of its verdicts?',
+                question: 'In two 2026 web app benchmarks, what percent agreement with human experts did a purpose-built evaluator reach?',
                 min: 0, max: 100, low: 99, high: 99, unit: 'percent', claimId: 'vibe_coding-36',
                 reveal: '99 percent agreement with human experts, in two 2026 end-to-end web application benchmarks with frontier models.',
             },
@@ -449,14 +449,14 @@ exports.aLoopNotOnePrompt = {
     idea: 'Suppose that you watch a demo where someone types one sentence and a finished app appears. Then you try it yourself, and an hour later you are still at the keyboard, asking the model to fix the thing that it just broke. Did you do it wrong, or did the demo leave something out? This lesson looks at what a vibe coding session looks like in practice, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt, in a review of 47 sources to October 2025 and two 2025 studies of recorded sessions, with the models not named. Most prompting is repair: 61 percent of the prompts of 19 students on Replit in 2025 were debugging requests, and in 11,579 Cursor and GitHub Copilot sessions modification and debugging persisted across turns. As a project grows, builders manage the context of the model on purpose: they start new sessions and keep plans in files, and in one 108,000-line build of 2026 agents lost coherence across sessions until project knowledge was written down.',
+        alt: 'Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt, in a review of 47 sources to October 2025 and two 2025 studies of recorded sessions, with the models not named. Most prompting is repair: 61 percent of the prompts of 19 students on Replit in 2025 were debugging requests, and in 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026 modification and debugging persisted across turns. As a project grows, builders manage the context of the model on purpose: in sessions from 2025 to 2026 they start new sessions and keep plans in files, and in one 108,000-line build of 2026 agents lost coherence across sessions until project knowledge was written down.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-788. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['One prompt against a loop of generation and revision', 'An iterative loop of generation, evaluation and revision', 'Review of 47 sources, 2025, models not named'],
-                ['New features against repair in the prompts', '61 percent of student prompts were debugging requests, and repair persisted across turns', 'Replit students 2025, IDE sessions, models not named'],
+                ['One prompt against a loop of generation and revision', 'An iterative loop of generation, evaluation and revision', 'Review of 47 sources to October 2025, models not named'],
+                ['New features against repair in the prompts', '61 percent of student prompts were debugging requests, and repair persisted across turns', 'Replit students 2025, IDE sessions 2025 to 2026, models not named'],
                 ['One long session against written project knowledge', 'New sessions to refresh context, plans in files, and lost coherence until knowledge was written down', 'IDE sessions 2025 to 2026, one 2026 build'],
             ],
             claimIds: ['vibe_coding-33', 'vibe_coding-92', 'vibe_coding-86'],
@@ -468,8 +468,8 @@ exports.aLoopNotOnePrompt = {
             heading: 'One prompt against a loop of generation and revision',
             text: 'What does a vibe coding session actually look like? Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt. A multivocal review of 47 sources to October 2025 found this, with two 2025 qualitative studies of recorded sessions. The row does not name the models.',
             claimId: 'vibe_coding-33',
-            check: { statement: 'In a 2025 review of 47 sources, vibe coding in practice was a single prompt, not a loop.', verdict: 'False' },
-            badge: 'Review of 47 sources, 2025, models not named',
+            check: { statement: 'In a review of 47 sources to October 2025, vibe coding in practice was a single prompt, not a loop.', verdict: 'False' },
+            badge: '47 sources to October 2025, models not named',
             withMyth: true,
         },
         {
@@ -477,7 +477,7 @@ exports.aLoopNotOnePrompt = {
             text: 'So what fills all those turns in the loop? Most prompting in a vibe coding session is repair, not new features. Of the prompts of 19 students who thought aloud on Replit in 2025, 61 percent were debugging requests. In 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026, modification and debugging persisted across consecutive turns once the opening turns had framed the task. The row does not name the models.',
             claimId: 'vibe_coding-92',
             check: { statement: 'In a 2025 Replit study, 61 percent of the students\' prompts were debugging requests.', verdict: 'True' },
-            badge: 'Replit students 2025, IDE sessions, models not named',
+            badge: 'Students 2025, sessions 2025 to 2026, no model',
         },
         {
             heading: 'One long session against written project knowledge',
@@ -555,7 +555,7 @@ exports.whenRePromptingStopsWorking = {
             // QUIZ-788. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Rewording on small exercises against whole apps', 'Most first-attempt failures recovered: 60 percent of the rest for Copilot, 75.5 to 97.3 percent for ChatGPT', 'Copilot 2022, ChatGPT 2023, small exercises'],
-                ['Adding detail against starting over or reading the code', 'Novices added detail instead of starting over or tracing the code and the failing tests', 'Novices, a 2023 model and GPT-4o mini'],
+                ['Adding detail against starting over or reading the code', 'Novices added detail instead of starting over or tracing the code and the failing tests', 'Novices, a 2023 model and GPT-4o mini 2026'],
                 ['Persistent unhelpful responses and giving up', '17 of 26 participants abandoned the tool, and unhelpful responses raised the likelihood by a factor of 11', 'One 2024 study, ChatGPT, complex web task'],
             ],
             claimIds: ['vibe_coding-90', 'vibe_coding-88', 'vibe_coding-25'],
@@ -575,7 +575,7 @@ exports.whenRePromptingStopsWorking = {
             text: 'So what do novices do when the program is wrong? When a generated program is wrong, novices add detail to the request instead of starting over or reading the code. Beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests. The sources are 120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026.',
             claimId: 'vibe_coding-88',
             check: { statement: 'In 2023 and 2026 studies, novices with a failing prompt started over instead of adding detail.', verdict: 'False' },
-            badge: 'Novices, a 2023 model and GPT-4o mini',
+            badge: 'Novices, a 2023 model and GPT-4o mini 2026',
         },
         {
             heading: 'Persistent unhelpful responses and giving up',

@@ -325,3 +325,13 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-788-9. Lesson 18 has no `seeLessonId`. The next lesson of its group,
   `explaining-the-error`, is in QUIZ-789, so the conductor adds the link at
   merge (QUIZ-753-3).
+- QUIZ-788-10. The fresh read failed four short strings on their years. The
+  `-33` check, badge and table cell said "2025" for a review whose sources
+  run to October 2025 and whose source [12] is dated 2026. They now say "to
+  October 2025". The `-92` badge and cell dated only the Replit study, so
+  they now give the IDE sessions as 2025 to 2026. The `-88` badge and cell
+  now give GPT-4o mini its year, 2026. Each badge stays within 8 words.
+- QUIZ-788-11. Two minor fixes from the same read. The lesson 17 alt text now
+  dates both IDE session clauses 2025 to 2026. The first lesson 16 gap round
+  now asks for the percent agreement with human experts, in the words of the
+  `-36` row, not a share of verdicts.
