@@ -21,7 +21,7 @@ const [groundingSources, searchRanking, chunkingPreparation, contextSelection, l
 const vibeGroup = (title, lessonIds) => ({ title, lessonIds });
 const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, prototypeProduction] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
 const specsGroup = (title, lessonIds) => ({ title, lessonIds });
-const [specContentStructure, gapsClarification] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
+const [specContentStructure, gapsClarification, plansDecomposition] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -281,6 +281,11 @@ exports.lessonGroups = {
             'when-asking-pays-off',
             'which-questions-to-ask',
             'from-questions-to-a-requirements-document',
+        ]),
+        specsGroup(plansDecomposition, [
+            'planning-before-the-code',
+            'a-plan-the-agent-does-not-follow',
+            'a-bad-plan-is-worse-than-none',
         ]),
     ],
 };

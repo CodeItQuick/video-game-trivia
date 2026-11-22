@@ -2,6 +2,16 @@
 
 exports[`lessonSteps > keeps the steps and their order of every lesson 1`] = `
 {
+  "a-bad-plan-is-worse-than-none": [
+    "idea",
+    "findings:0",
+    "findings:1",
+    "findings:2",
+    "show",
+    "shipIt",
+    "close",
+    "sources",
+  ],
   "a-frontend-over-an-empty-backend": [
     "idea",
     "gapGuesser",
@@ -82,6 +92,17 @@ exports[`lessonSteps > keeps the steps and their order of every lesson 1`] = `
     "detective",
     "show",
     "apply",
+    "close",
+    "sources",
+  ],
+  "a-plan-the-agent-does-not-follow": [
+    "idea",
+    "gapGuesser",
+    "findings:0",
+    "findings:1",
+    "findings:2",
+    "show",
+    "shipIt",
     "close",
     "sources",
   ],
@@ -1149,6 +1170,18 @@ exports[`lessonSteps > keeps the steps and their order of every lesson 1`] = `
     "sources",
   ],
   "placement-in-a-real-pipeline": [
+    "idea",
+    "gapGuesser",
+    "findings:0",
+    "findings:1",
+    "findings:2",
+    "findings:3",
+    "show",
+    "shipIt",
+    "close",
+    "sources",
+  ],
+  "planning-before-the-code": [
     "idea",
     "gapGuesser",
     "findings:0",

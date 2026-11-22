@@ -530,3 +530,69 @@ The batches log each decision here, with the ticket id first.
   to 2.7 times figure to the 2025 tool-calling agents only. The `-90` badge
   of lesson 12 now says "Two 2026 studies, models not named", because the
   count of six models is true of the benchmark only.
+- QUIZ-801-1. The worktree started at `d59f4fc8`, not at `0349e4a2`. The tree
+  was clean and the new branch had no commits, so `git switch -C` put the
+  branch on `0349e4a2` before any edit.
+- QUIZ-801-2. Lesson 13 orders its findings `-29`, `-102`, `-94`, `-95`. A
+  plan or no plan is the case of the reader. Several plans and the author of
+  the plan come next. The link between plan quality and the result, with its
+  low pass rate, is the limit and comes last.
+- QUIZ-801-3. Lesson 13 takes three gap guesser rounds, on 77.0 percent
+  (`-102`), about 18 points (`-94`) and 29.84 percent (`-95`). Each value is
+  in the claim text. The `-94` round takes the 18 points, not the relative
+  figures, because a relative gain is not the same unit as the other rounds.
+- QUIZ-801-4. The `-29` row is strong and names 2023 models without names,
+  GPT-4o for 2024 and GPT-4 for 2023. The 2026 architecture-document case
+  study goes in an aside, because the finding reads whole without it.
+- QUIZ-801-5. The `-94` ground-truth plans are an upper bound. So the
+  lesson 13 ship-it scenario states that the team already knows how the
+  feature must be built, the condition under which `-94` refutes its option
+  (QUIZ-756-4).
+- QUIZ-801-6. Lesson 14 orders its findings `-36`, `-32`, `-99`, and the myth
+  `-33` goes on the `-32` finding. The myth is the direct negation of `-32`,
+  and it shares source [31] with `-32` (QUIZ-760-4).
+- QUIZ-801-7. In lesson 14, the `-32` plan reminders and the 2025 figure of
+  18.5 percent go in an aside of the `-32` finding. The plan reminders belong
+  to `agentic_coding`, by the `-32` boundary, so the aside names that lesson
+  topic with no link (log entry 61).
+- QUIZ-801-8. The `-99` boundary gives two 2026 sources, and neither names a
+  model. The finding says so, and it says that only the second source is on
+  code.
+- QUIZ-801-9. The lesson 15 lineup takes three bins, with "Almost the same"
+  for `-103` (QUIZ-758-1). The `-96` card takes the form "No plan, against a
+  subpar plan" in the first bin, so that no bin is empty (QUIZ-771-2). The
+  `-97` card goes in the second bin.
+- QUIZ-801-10. The lineup graphic has no `claimIds` field in `lesson.ts`, so
+  the lesson 15 recap carries no claim list. The batch 1 lineup has none too.
+- QUIZ-801-11. The lesson 15 myth `-104` goes on the `-96` finding. The myth
+  is the direct negation of `-96`, and it shares source [122] with it.
+- QUIZ-801-12. The `-103` ship-it option holds only for end users. So the
+  lesson 15 scenario gives the plan mode to a group of end users who build
+  spreadsheets (QUIZ-756-4).
+- QUIZ-801-13. The chain: lesson 13 links to lesson 14, and lesson 14 links to
+  lesson 15. Lesson 15 takes the Overlap link `checking-a-plan-and-stepping-in`,
+  as the plan says (QUIZ-760-3).
+- QUIZ-801-14. In the worktree, the Gaps & Clarification group does not exist
+  yet, because batches 3 and 4 run in parallel. So the group-title literal
+  reads `['Spec Content & Structure', 'Plans & Decomposition']`, and the
+  reading-order literal holds two groups. The merge must put the Gaps &
+  Clarification group between them.
+- QUIZ-801-15. Gap: `the shipped lessons > have no problems` in
+  `domain/tests/lesson-check.test.ts` failed on its 5000 ms timeout. It took
+  16 s alone. The build ran the same check and printed no problem. The batch
+  did not change the test or its timeout. This needs a ticket in `jira.md`,
+  which another piece of work owns in this folder, so the batch did not file
+  it.
+- QUIZ-801-16. Gap: the batch did not look at each page at 1280 px and
+  375 px. The lessons use only the `table` and `lineup` graphics, which other
+  areas draw. Plan Step 9 looks at every lesson of the area at both widths.
+- QUIZ-801-17. A fresh read found four slips, and each one held against its
+  row. The `-29` table cell and badge now say "models partly named", because
+  the self-planning line names only "2023 models". The `-97` lineup card label
+  now carries the condition of the row, "that do not match the model's own
+  problem-solving strategy". The lesson 13 takeaway now says "search over
+  several plans rather than resample the code", because `-102` is a search,
+  not a retry after a failure. `checking-a-plan-and-stepping-in` covers plan
+  approval and stepping in, not periodic plan reminders, and no lesson covers
+  the reminders. So the `-32` aside lost its pointer sentence. This replaces
+  the pointer in QUIZ-801-7.

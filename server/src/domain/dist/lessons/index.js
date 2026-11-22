@@ -40,4 +40,5 @@ exports.allLessons = [
     ...agent_specs_js_1.quiz798Lessons,
     ...agent_specs_js_1.quiz799Lessons,
     ...agent_specs_js_1.quiz800Lessons,
+    ...agent_specs_js_1.quiz801Lessons,
 ];
