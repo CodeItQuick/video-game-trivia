@@ -3,23 +3,23 @@
 ## Run Record
 
 - Date: 2026-11-22
-- Commit: 5815850f6ea28f659d9998b088c2239f71350ecd
-- Intent: agent-specs-lessons
+- Commit: cf4d359dee75fe7e5171650838473069084c0891
+- Intent: llm-apis-lessons
 
-Focused scan, Minimal depth, scope express, merged into a STALE store. The developer agent scanned alone. No tests, builds or programs ran, except the read-only script `claims-without-lesson.mjs agent_specs`. The scan read the Agent Specs bank, its questioner and its ledger, the lesson wiring in `index.ts`, `groups.ts` and `boss-fight.ts`, and the two test files that pin each lesson area. The prose of the earlier run (intent `vibe-coding-lessons`, commit 8aeb537c32f36e453e245744bbaee7f98851841f) is kept outside that area. Its deep paths are now shallow, because this run did not read them again.
+Focused scan, Minimal depth, scope express, merged into a STALE store. The developer agent scanned alone and wrote the store files in place, as its brief said. No tests, builds or linters ran. The scan ran two read-only programs: `claims-without-lesson.mjs llm_apis` and a count of the ledger keys against the built `server/src/domain/dist/llm_apis_questions/`. The scan read the LLM APIs bank, its questioner and its ledger, the lesson wiring in `index.ts`, `groups.ts` and `boss-fight.ts`, and the two test files that pin each lesson area. The prose of the earlier run (intent `agent-specs-lessons`, commit 5815850f6ea28f659d9998b088c2239f71350ecd) is kept outside that area. Its deep paths are now shallow, because this run did not read all of them again.
 
 ## Scope of Analysis
 
 ```yaml
 scope_version: 1
 kind: partial
-intent: agent-specs-lessons
-fingerprint: 979943799496a5bffe5f28280a61e457681ad32b
+intent: llm-apis-lessons
+fingerprint: 9a116c8af0d3e8a0cf02501407bf54325de73cda
 analyzed:
   paths:
-    - domain/src/agent_specs_questions/
-    - domain/src/questioners/agent-specs-questioner.ts
-    - docs/research/practice/agent_specs.md
+    - domain/src/llm_apis_questions/
+    - domain/src/questioners/llm-apis-questioner.ts
+    - docs/research/practice/llm_apis.md
     - domain/src/lessons/index.ts
     - domain/src/lessons/groups.ts
     - domain/src/lessons/boss-fight.ts
@@ -29,11 +29,14 @@ analyzed:
     - Lesson Registry
     - Lesson Groups
     - Boss Fight
-    - Agent Specs Bank
-    - Agent Specs Ledger
+    - LLM APIs Bank
+    - LLM APIs Ledger
     - Area Lesson Tests
 shallow:
   paths:
+    - domain/src/agent_specs_questions/
+    - domain/src/questioners/agent-specs-questioner.ts
+    - docs/research/practice/agent_specs.md
     - domain/src/lessons/
     - domain/src/lessons/vibe_coding.ts
     - domain/src/lessons/lesson-view.ts
@@ -83,4 +86,10 @@ shallow:
     - NOW.md
     - README.md
     - CONTEXT.md
+    - domain/src/lessons/agent_specs.ts
+    - domain/src/lessons/agentic_coding.ts
+    - domain/src/questioners/questioner-factory.ts
+    - domain/src/llm_fundamentals_questions/llm-fundamentals-categories.ts
+    - docs/research/practice/agentic_coding.md
+    - server/src/domain/dist/llm_apis_questions/
 ```

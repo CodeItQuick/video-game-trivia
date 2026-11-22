@@ -21,10 +21,10 @@ The scans read files only. They ran no tests, builds or linters, so no pass or f
 
 ## Lesson Tests That a New Area Must Update
 
-- `domain/tests/lessons.test.ts:15` holds every lesson id in order as one literal (177 ids today).
-- `domain/tests/lessons.test.ts:21-26` holds the group-by-group reading order of each grouped area (QUIZ-782), newest area first. A new grouped area adds one row at line 22.
-- `domain/tests/lessons.test.ts:95-119` (the `vibe_coding` block) is the latest per-area block pattern: the area ids, five boss questions per lesson, the group titles, `areaOf` of the branch, and a bank of 400.
-- `server/tests/role-track.test.js:78-79` holds the lesson count literal per branch: `{ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 29, retrieval: 37, vibe: 26 }`. Agent Specs adds an entry for `counts['agent-specs']`.
+- `domain/tests/lessons.test.ts:15` holds every lesson id in order as one literal (212 ids today, last `'what-spec-driven-tools-deliver'`). The `llm_apis` ids go at the end.
+- `domain/tests/lessons.test.ts:21-26` holds the group-by-group reading order of each grouped area (QUIZ-782), newest area first (`agent_specs` at line 22). A new grouped area adds one row at line 22.
+- `domain/tests/lessons.test.ts:123-147` (the `agent_specs` block) is the latest per-area block pattern: the area ids, five boss questions per lesson, the group titles, `areaOf` of the branch, and a bank of 400. A new block goes after line 147, before the tool selection toggle block at line 149.
+- `server/tests/role-track.test.js:78-79` holds the lesson count literal per branch: `{ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 29, retrieval: 37, vibe: 26, specs: 35 }`. Building on LLM APIs adds an entry for `counts['llm-apis']` on both lines.
 - `domain/tests/boss-fight.test.ts:58` wants three or more boss questions per lesson.
 
 ## Technical Debt
@@ -40,9 +40,12 @@ The scans read files only. They ran no tests, builds or linters, so no pass or f
 9. **Circular import.** `questioner-factory.ts` and `role-track.ts` import each other. It is documented and safe today (QUIZ-132).
 10. **Shared stems.** QUIZ-247 is open: 47 cited stems are shared between banks, so a question can show another bank's evidence. Lesson boss fights filter by `c.area === lesson.area`, so they are not affected.
 11. **Stale counts in the Vibe Coding area.** `vibe-coding-categories.ts:16` says that the ledger holds 29 keyable claims. It holds 84. Research log pass 8 in `docs/research/practice/vibe_coding.md` says "40 of 40 questions". The bank holds 400, all keyed. A plan must count from the ledger rows.
-12. **Stale test name.** `domain/tests/lessons.test.ts:14` is named "lists the nine lessons in order". Its literal holds 177 ids.
+12. **Stale test name.** `domain/tests/lessons.test.ts:14` is named "lists the nine lessons in order". Its literal holds 212 ids.
 13. **Stale count in the Agent Specs area.** Research log pass 10 in `docs/research/practice/agent_specs.md` says "40 of 40 questions". The bank holds 400, all keyed by 111 claims. A plan must count from the ledger rows.
 14. **Thin keys in the Agent Specs area.** 41 of the 111 keyable claims key fewer than 4 questions, and 6 key only 2. A lesson needs claims whose keys add to 5 or more for the five boss questions that the per-area test pins.
+15. **Stale counts in the LLM APIs area.** The ledger header says 7 passes, and Research log pass 7 says "40 of 40 questions" and "77 keyable claims listed as uncovered". The bank holds 400 questions, all keyed by 117 claims. The Open gaps paragraph "After E30" holds the current count. `llm-apis-categories.ts:5-6` gives the old "seven free first tags ... forty questions" as history.
+16. **Thin keys in the LLM APIs area.** 68 of the 117 keyable claims key 3 questions and 49 key 4. No claim keys 2 or 5. Two claims of 3 keys give a full boss fight of 5.
+17. **Rows with no model.** The ledger header says that every claim names its model generation. Four folklore rows (`-13`, `-20`, `-40`, `-44`) name no model and no year. `-17` names models and no year. 93 of 131 rows name no model by name. 89 of those name a year or a model class, such as "2025 models".
 
 ## Security Notes
 

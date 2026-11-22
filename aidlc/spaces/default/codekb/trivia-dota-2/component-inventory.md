@@ -11,13 +11,13 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson Registry
 - **Location**: `domain/src/lessons/index.ts`
-- **Responsibility**: `allLessons`, the ordered list of every lesson from the six area files (177 lessons). The batch areas are spread in as `...quizNNNLessons`.
-- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts` (`index.ts:28`). An Agent Specs batch adds an import of its `quizNNNLessons` from `agent_specs.ts` here.
+- **Responsibility**: `allLessons`, the ordered list of every lesson from the seven area files (212 lessons). The batch areas are spread in as `...quizNNNLessons`.
+- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts` (`index.ts:29`, spreads at `:59-70`). An LLM APIs batch adds an import of its `quizNNNLessons` from `llm_apis.ts` here.
 
 ### Lesson Groups
 - **Location**: `domain/src/lessons/groups.ts`
 - **Responsibility**: `lessonGroups`, the groups and reading order per area. Each group title is a bank category. Each area has a typed helper (for example `retrievalGroup`) and a destructure of its category tuple.
-- **Depends on**: the six `*-categories.ts` tuples. The `vibe_coding` entry is last (`groups.ts:250-287`). No `agent_specs` entry exists.
+- **Depends on**: the seven `*-categories.ts` tuples. The `agent_specs` entry is last (`groups.ts:294-342`, helper `specsGroup` at `:47`, destructure at `:49`). No `llm_apis` entry exists.
 
 ### Lesson Check
 - **Location**: `domain/src/lessons/lesson-check.ts`
@@ -42,11 +42,11 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 ### Boss Fight
 - **Location**: `domain/src/lessons/boss-fight.ts`
 - **Responsibility**: `lessonBanks` (four tiers per lesson area) and `bossQuestions` (up to five keyed questions, round-robin by claim).
-- **Depends on**: the tier files of the six lesson areas (24 imports). The `vibe_coding` entry is last (`boss-fight.ts:48`). No `agent_specs` entry exists.
+- **Depends on**: the tier files of the seven lesson areas (28 imports). The `agent_specs` entry is last (`boss-fight.ts:53`). No `llm_apis` entry exists.
 
 ### Area Lesson Files
-- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`
-- **Responsibility**: lesson data. 26, 35, 24, 29, 37 and 26 lessons. `vibe_coding.ts` is the latest shape: E55, nine batches, QUIZ-783 to QUIZ-791 (see `code-structure.md`, "Code Patterns"). No Agent Specs lesson exists, and no lesson of any area names an `agent_specs` claim.
+- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`
+- **Responsibility**: lesson data. 26, 35, 24, 29, 37, 26 and 35 lessons. `agent_specs.ts` is the latest shape: E56, twelve batches, QUIZ-797 to QUIZ-808 (see `code-structure.md`, "Code Patterns"). No LLM APIs lesson exists. One lesson of another area names an `llm_apis` claim: `tool-selection` in `agentic_coding.ts` names `llm_apis-01`.
 - **Depends on**: Lesson Schema.
 
 ### Context Retrieval Bank
@@ -94,6 +94,25 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
   - Acceptance Criteria & Tests, 18: `-24`, `-28`, `-38` to `-40`, `-42`, `-43`, `-112` to `-122`.
   - Drafting & Reviewing Specs, 21: `-23`, `-25`, `-27`, `-61` to `-78`.
   - Spec-Driven Workflow, 18: `-03`, `-04`, `-11`, `-12`, `-44`, `-46`, `-47`, `-49` to `-59`.
+- **Depends on**: nothing. Read by Citation Generator.
+
+### LLM APIs Bank
+- **Location**: `domain/src/llm_apis_questions/` (`junior.ts`, `mid.ts`, `senior.ts`, `staff.ts`, `llm-apis-categories.ts`), questioner `domain/src/questioners/llm-apis-questioner.ts`
+- **Responsibility**: 400 questions, 100 per tier, each tier file a default export. Each question has two tags. The first tag is a category from `LLM_APIS_CATEGORIES`: Tool Calling & Selection (67), Structured Output & Schemas (67), Caching & Reuse (67), Cost & Model Selection (67), Latency & Streaming (66), Failures & Maintenance (66). The categories file records the rejected lines (QUIZ-384). `LLMApisQuestioner` extends `TieredQuestioner`, and the factory maps `'llm-apis'` to it (`questioner-factory.ts:67`).
+- **Depends on**: nothing. Read by the LLM APIs questioner and Citation Generator.
+
+### LLM APIs Ledger
+- **Location**: `docs/research/practice/llm_apis.md`
+- **Responsibility**: 131 graded claims, `llm_apis-01` to `llm_apis-131`, maturity L4, 7 passes, last researched 2026-11-01. Sections: Claims ledger, Research log, Open gaps, Sources. The header draws the ADR 0003 line against `llm_fundamentals`, `prompting`, `context_retrieval`, `agentic_coding` and `ai_security`.
+  - Grades: 8 strong (`-01`, `-02`, `-15`, `-28`, `-30`, `-32`, `-35`, `-51`), 109 moderate, 13 folklore, 1 contested (`-24`), none retired or unsupported.
+  - Folklore rows: `-13`, `-20`, `-26`, `-33`, `-40`, `-44`, `-75`, `-78`, `-80`, `-81`, `-82`, `-90`, `-100`. They key distractors only. The contested row keys nothing.
+  - 117 keyable claims. Each keys 3 or 4 questions of one category: 68 key 3, 49 key 4. All 400 questions are keyed.
+  - Tool Calling & Selection, 21: `-01` to `-12`, `-92` to `-97`, `-124`, `-128`, `-131`. Folklore `-13`.
+  - Structured Output & Schemas, 22: `-14` to `-19`, `-21` to `-23`, `-50` to `-59`, `-127`, `-129`, `-130`. Folklore `-20`, `-82`.
+  - Caching & Reuse, 19: `-35` to `-39`, `-83` to `-89`, `-91`, `-116` to `-121`. Folklore `-40`, `-90`.
+  - Cost & Model Selection, 19: `-30` to `-32`, `-34`, `-60` to `-67`, `-74`, `-76`, `-77`, `-79`, `-115`, `-122`, `-123`. Folklore `-33`, `-75`, `-78`, `-80`.
+  - Latency & Streaming, 19: `-25`, `-27` to `-29`, `-68` to `-73`, `-108` to `-114`, `-125`, `-126`. Folklore `-26`, `-81`.
+  - Failures & Maintenance, 17: `-41` to `-43`, `-45` to `-49`, `-98`, `-99`, `-101` to `-107`. Folklore `-44`, `-100`.
 - **Depends on**: nothing. Read by Citation Generator.
 
 ### Citation Generator
@@ -150,7 +169,7 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Role Tracks
 - **Location**: `domain/src/role-track.ts`, `frontend/src/features/role-track/RoleTrack.vue`
-- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero. The `vibe-coding` branch is on the AI-Assisted Developer track and depends on `prompting` (`role-track.ts:76`). The `agent-specs` branch is on the same track and depends on `agentic-coding` (`role-track.ts:79`).
+- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero. The `vibe-coding` branch is on the AI-Assisted Developer track and depends on `prompting` (`role-track.ts:76`). The `agent-specs` branch is on the same track and depends on `agentic-coding` (`role-track.ts:79`). The `llm-apis` branch depends on `llm-fundamentals` (`role-track.ts:77`), and `agentic-coding` depends on it.
 - **Depends on**: Questioner Factory (mutual import, QUIZ-132).
 
 ### Questioner Factory

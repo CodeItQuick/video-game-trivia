@@ -30,5 +30,13 @@
     "scope": "express",
     "status": "complete",
     "request": "b1d06b3b"
+  },
+  {
+    "uuid": "01a2039a-04d9-774f-97be-92dfc466e413",
+    "slug": "llm-apis-lessons",
+    "dirName": "261122-llm-apis-lessons",
+    "scope": "express",
+    "status": "in-flight",
+    "request": "01b8daf3"
   }
 ]
