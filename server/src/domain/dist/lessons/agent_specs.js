@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz799Lessons = exports.consistentOutputIsNotAClearTask = exports.aGapBecomesASilentGuess = exports.agentsRarelyAsk = exports.quiz798Lessons = exports.constraintsASpecCanCarry = exports.securityStartsWithAClearTask = exports.genericAndSpecificQualityInstructions = exports.quiz797Lessons = exports.theRightDetailNotMoreDetail = exports.theShapeOfASpec = exports.whatAnIssueNeedsForAnAgent = void 0;
+exports.quiz800Lessons = exports.fromQuestionsToARequirementsDocument = exports.whichQuestionsToAsk = exports.whenAskingPaysOff = exports.quiz799Lessons = exports.consistentOutputIsNotAClearTask = exports.aGapBecomesASilentGuess = exports.agentsRarelyAsk = exports.quiz798Lessons = exports.constraintsASpecCanCarry = exports.securityStartsWithAClearTask = exports.genericAndSpecificQualityInstructions = exports.quiz797Lessons = exports.theRightDetailNotMoreDetail = exports.theShapeOfASpec = exports.whatAnIssueNeedsForAnAgent = void 0;
 // The lessons of Agent Specs & Planning, in twelve batches (E56). The plan is
 // docs/notes/2026-11-22-agent-specs-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -929,10 +929,293 @@ exports.consistentOutputIsNotAClearTask = {
             },
         ],
     },
-    // QUIZ-799. No seeLessonId: the next lesson of the group, when-asking-pays-off, comes in QUIZ-800 (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover when asking a clarifying question pays off.',
+        seeLessonId: 'when-asking-pays-off',
     },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz799Lessons = [exports.agentsRarelyAsk, exports.aGapBecomesASilentGuess, exports.consistentOutputIsNotAClearTask];
+// ---- QUIZ-800: lessons 10 to 12, Gaps & Clarification. ----
+exports.whenAskingPaysOff = {
+    id: 'when-asking-pays-off',
+    area: 'agent_specs',
+    title: 'When asking pays off',
+    claimIds: ['agent_specs-17', 'agent_specs-18', 'agent_specs-93'],
+    headings: {
+        idea: 'Should the Agent Stop and Ask?',
+        show: 'What Each Way of Asking Did',
+        apply: 'Letting the Agent Ask',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your coding agent gets a vague ticket. It can stop and ask you, or it can guess and get on with it. Asking sounds like the polite choice, but an agent that asks about everything is the colleague who messages you every five minutes. This lesson looks at when the chance to ask pays off, and at what helps an agent decide to ask, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'When an agent can obtain the missing information from the user, its performance on underspecified tasks rises by up to 74 percent over the non-interactive setting, in four studies from 2024 to 2026 that name a model only for the GPT-4 figures. Permissive instructions make agents over-ask on clear tasks, and conservative instructions make them silently default on ambiguous ones, in 2026 studies, and the row does not name the models. Separating ambiguity detection from action improves the decision to ask, in two 2026 studies, and both F1 gains came from one study on web and household tasks, not code.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-800. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Access to the user against the non-interactive setting', 'Performance on underspecified tasks rose by up to 74 percent', 'Four studies, 2024 to 2026, models mostly unnamed'],
+                ['Permissive instructions to ask against conservative ones', 'Over-asking on clear tasks, or a silent default on ambiguous ones', '2026 studies, models not named'],
+                ['A separate ambiguity check against one combined decision', 'Questions saved for complex issues, and clarification F1 up 73 and 36 percent on tasks that were not code', 'Two 2026 studies, models named for one'],
+            ],
+            claimIds: ['agent_specs-17', 'agent_specs-18', 'agent_specs-93'],
+        },
+    },
+    // QUIZ-800. From the reader's own case (can the agent ask at all), to the instruction that tells it when, to the fix for that decision.
+    findings: [
+        {
+            heading: 'Access to the user against the non-interactive setting',
+            text: 'Does it help at all when the agent can ask you? When an agent can obtain the missing information from the user, its performance on underspecified tasks rises substantially, by up to 74 percent over the non-interactive setting. Four independent studies from 2024 to 2026 found this, on tasks that include SWE issues, data science and MBPP, and the row names a model only for its GPT-4 figures. As models grow more capable, the relative gain from interaction shrinks, and a 2025 study found that models rarely recover if they do not engage within the first turns.',
+            claimId: 'agent_specs-17',
+            check: { statement: 'In four studies from 2024 to 2026, agents that could get missing information from the user did worse.', verdict: 'False' },
+            badge: 'Four studies, 2024 to 2026, models mostly unnamed',
+            aside: {
+                heading: 'The GPT-4 figures',
+                text: 'On MBPP in 2024, GPT-4 rose from 70.96 to 80.80 percent when it could clarify. The journal version of ClarifyGPT reports GPT-4 rising from 62.43 to 69.60 percent across five benchmarks, also in 2024.',
+            },
+        },
+        {
+            heading: 'Permissive instructions to ask against conservative ones',
+            text: 'So can you just tell the agent to ask whenever it is unsure? Agents cannot reliably judge when to ask: permissive instructions make them over-ask on clear tasks, and conservative instructions make them silently default on ambiguous ones. Studies from 2026 found this with five agents on 112 data-science tasks, and with frontier models on SWE and text-to-SQL blockers. In a 2026 collaborative task, models showed both over-clarification and question-averse guessing, and prompting alone left 2026 instruction-tuned models asking on every query or asking vague questions. The row does not name the models.',
+            claimId: 'agent_specs-18',
+            check: { statement: 'In 2026 studies, models not named, permissive instructions made agents over-ask on tasks that were already clear.', verdict: 'True' },
+            badge: '2026 studies, models not named',
+        },
+        {
+            heading: 'A separate ambiguity check against one combined decision',
+            text: 'What helps the agent make that call, then? Separating the question of whether the request is ambiguous from the question of how to act improves the decision to ask. A 2026 scaffold that decoupled under-specification detection from execution saved its questions for complex SWE-bench issues and conserved them on simple ones, and the row names no model for it. A 2026 prompt-based split of request uncertainty from action confidence raised clarification F1 by 73 and 36 percent over two baselines on ALFWorld, averaged over GPT-5.1, DeepSeek-v3.2-exp, GLM-4.7, Qwen3.5-35B and GPT-OSS-120B. Those were web and household tasks, not code.',
+            claimId: 'agent_specs-93',
+            check: { statement: 'In a 2026 study on ALFWorld, splitting request uncertainty from action confidence lowered clarification F1.', verdict: 'False' },
+            badge: 'Two 2026 studies, models named for one',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'An agent that can get the missing information from the user, against the non-interactive setting: by up to how much did its performance on underspecified tasks rise?',
+                min: 0, max: 150, low: 74, high: 74, unit: '%', claimId: 'agent_specs-17',
+                reveal: 'Up to 74 percent, in four studies from 2024 to 2026.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team hands vague tickets to a coding agent and argues about questions. One colleague wants the agent to run with no questions, so that nobody gets interrupted. Another wants one line in the prompt that says "ask whenever you are unsure", and trusts the agent to judge. A third wants the agent to decide in one step whether the ticket is ambiguous and what to do next. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Run the agent with no questions, because the chance to ask adds little on underspecified tasks.',
+                claimId: 'agent_specs-17',
+                feedback: 'The finding "Access to the user against the non-interactive setting" rules this out.',
+            },
+            {
+                text: 'Add the line "ask whenever you are unsure", and trust the agent to judge when a question is needed.',
+                claimId: 'agent_specs-18',
+                feedback: 'The finding "Permissive instructions to ask against conservative ones" rules this out.',
+            },
+            {
+                text: 'Let the agent judge the ambiguity and its next action in one step, because a separate check adds nothing.',
+                claimId: 'agent_specs-93',
+                feedback: 'The finding "A separate ambiguity check against one combined decision" rules this out.',
+            },
+            {
+                text: 'Let the agent reach you early in the run, and give it a separate check for ambiguity before it acts, so that it saves its questions for the unclear tickets.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover which questions an agent asks, or how many.',
+        seeLessonId: 'which-questions-to-ask',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.whichQuestionsToAsk = {
+    id: 'which-questions-to-ask',
+    area: 'agent_specs',
+    title: 'Which questions to ask',
+    claimIds: ['agent_specs-86', 'agent_specs-19', 'agent_specs-87'],
+    headings: {
+        idea: 'Which Questions Earn Your Time?',
+        show: 'What Each Choice of Question Did',
+        apply: 'Choosing the Questions',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your agent now asks before it acts, and it sends you a list of fourteen questions. Half of them ask what the code already says, such as the name of the test runner. You answer every one, because each looked reasonable, and your lunch goes cold. This lesson looks at which questions are worth asking, and how many, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'The clarifying questions worth asking are task-level questions whose answers change the program behavior, and questions about details in the codebase add little, in 2025 and 2026 studies that name no model version. An 8B clarification module trained on which information predicts success matched the GPT-5 resolution rate on underspecified issues with 41 percent fewer questions, in one 2026 study with simulated users. More clarifying questions give diminishing returns, in studies from 2023 to 2026, only one of them on code. Targeted selection matched or beat broad asking with 1.5 to 2.7 times fewer questions, with tool-calling agents in 2025 whose models the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-800. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Task-level questions against questions the codebase answers', 'Questions whose answers change the behavior are worth asking, and the rest add little', '2025 and 2026 studies, model versions not named'],
+                ['Information that predicts success against every missing detail', 'An 8B module matched GPT-5 with 41 percent fewer questions', 'One study, 2026, an 8B module against GPT-5'],
+                ['Targeted questions against broad asking', 'Diminishing returns, and equal or better results with 1.5 to 2.7 times fewer questions for tool-calling agents in 2025', '2023 to 2026, only one study on code'],
+            ],
+            claimIds: ['agent_specs-86', 'agent_specs-19', 'agent_specs-87'],
+        },
+    },
+    // QUIZ-800. From the reader's own case (what kind of question), to which gaps matter, to how many questions to ask.
+    findings: [
+        {
+            heading: 'Task-level questions against questions the codebase answers',
+            text: 'Which kind of question earns your time? The clarifying questions worth asking are task-level questions whose answers change the program\'s behavior, and questions about details the agent can recover from the codebase add little. The Ambig-SWE study drew this conclusion from 2025 proprietary and open models. A 2026 method, CONTRA, kept only questions whose two plausible answers gave programs with different behavior, and it beat the best baseline by 13.88 F1 points with all four coding agents. It also beat Claude Code and OpenHands on clarification recall and F1, and the row names no model version.',
+            claimId: 'agent_specs-86',
+            check: { statement: 'In a 2026 study, keeping only questions whose answers changed program behavior did worse than the best baseline.', verdict: 'False' },
+            badge: '2025 and 2026 studies, model versions not named',
+        },
+        {
+            heading: 'Information that predicts success against every missing detail',
+            text: 'Is every gap worth a question, then? Not all missing information matters equally. An 8B clarification module trained on which information predicts success matched GPT-5\'s resolution rate on underspecified issues while asking 41 percent fewer questions. One 2026 study with simulated users found this. Task relevance and what a user can realistically answer were the two properties that mattered.',
+            claimId: 'agent_specs-19',
+            check: { statement: 'In one 2026 study, the two properties that mattered were task relevance and what a user can answer.', verdict: 'True' },
+            badge: 'One study, 2026, an 8B module against GPT-5',
+        },
+        {
+            heading: 'Targeted questions against broad asking',
+            text: 'So is more asking always better? More clarifying questions give diminishing returns, and untuned agents ask inefficiently: targeted selection matched or beat broad asking with 1.5 to 2.7 times fewer questions. That figure comes from tool-calling agents in 2025, with 7 to 39 percent more coverage, and the row does not name their models. The only code study, with Qwen2.5-Coder-7B on HumanEvalComm in 2026, found that a budget-constrained policy got higher accuracy at a lower clarification rate, on a log-shaped frontier.',
+            claimId: 'agent_specs-87',
+            check: { statement: 'In a 2025 study of tool-calling agents, targeted selection needed more questions than broad asking.', verdict: 'False' },
+            badge: '2023 to 2026, only one study on code',
+            aside: {
+                heading: 'The studies that were not code',
+                text: 'On tau-Bench in 2026, targeted asking gave plus 3.7 percent success for 0.3 extra steps. On NLP tasks in 2023, clarifying the best-chosen 10 percent doubled the gain of a random choice.',
+            },
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'An 8B module trained on which information predicts success, against GPT-5 at the same resolution rate: how many fewer questions did it ask?',
+                min: 0, max: 100, low: 41, high: 41, unit: '%', claimId: 'agent_specs-19',
+                reveal: '41 percent fewer questions, in one 2026 study with simulated users.',
+            },
+            {
+                question: 'Targeted selection against broad asking, at equal or better results: how many times fewer questions did it need?',
+                min: 1, max: 5, low: 1.5, high: 2.7, unit: ' times', claimId: 'agent_specs-87',
+                reveal: '1.5 to 2.7 times fewer, with tool-calling agents in 2025, models not named.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your agent asks before it acts, and a colleague tunes what it asks. The plan is to let it ask about anything that the ticket leaves out, including what the codebase already shows, to treat every missing detail as equal, and to let it ask as many questions as it likes. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Let it ask about details in the codebase too, because an answer from you beats its own reading of the code.',
+                claimId: 'agent_specs-86',
+                feedback: 'The finding "Task-level questions against questions the codebase answers" rules this out.',
+            },
+            {
+                text: 'Treat every missing detail as equal, and ask about each one.',
+                claimId: 'agent_specs-19',
+                feedback: 'The finding "Information that predicts success against every missing detail" rules this out.',
+            },
+            {
+                text: 'Let it ask as many questions as it likes, because each extra question adds as much as the first.',
+                claimId: 'agent_specs-87',
+                feedback: 'The finding "Targeted questions against broad asking" rules this out.',
+            },
+            {
+                text: 'Let it ask a few targeted questions about behavior that you can answer, and leave it to read the codebase for the rest.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what the answers produce in a requirements document.',
+        seeLessonId: 'from-questions-to-a-requirements-document',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.fromQuestionsToARequirementsDocument = {
+    id: 'from-questions-to-a-requirements-document',
+    area: 'agent_specs',
+    title: 'From questions to a requirements document',
+    claimIds: ['agent_specs-91', 'agent_specs-90', 'agent_specs-88'],
+    headings: {
+        idea: 'Do Good Questions Make a Good Document?',
+        show: 'Which Setup Did Better',
+        apply: 'Closing the Gaps',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your agent asks good questions, writes the answers up as a requirements document, and then builds from it. The team also buys a coding-agent harness to run the step, on the theory that a better tool asks better questions. Good questions make a good document, surely, in the same way that good ingredients make a good dinner. This lesson looks at what the questions produce, and at what to do before the run, in studies from 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Stronger clarification effectiveness did not translate into higher requirements document quality, in one 2026 benchmark with six models that the row does not name. Coding-agent harnesses did not improve the requirement document over their base models, in the same 2026 benchmark. A checklist-completed prompt scored 7.50 of 8 against 6.67 for a clarifying-question prompt and used fewer tokens, with ChatGPT, Claude and Grok in a small 2026 study.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two setups on one measure. Did the first one do better?',
+            bins: ['The first one did better', 'The first one did not win out'],
+            // QUIZ-800. The recap after the findings, one card for each finding, in their order. Two rows state "no better", so they take "did not win out" (QUIZ-760-2).
+            cards: [
+                { label: 'Document quality: stronger clarification, against weaker clarification', bin: 1, result: 'Stronger clarification did not translate into higher document quality, in one 2026 benchmark with six models not named.' },
+                { label: 'The requirement document: a coding-agent harness, against its base model', bin: 1, result: 'Harnesses did not improve the requirement document over their base models, in the same 2026 benchmark.' },
+                { label: 'Rubric score: a checklist-completed prompt, against a clarifying-question prompt', bin: 0, result: 'The checklist scored 7.50 of 8 against 6.67 and used fewer tokens, with ChatGPT, Claude and Grok in a small 2026 study.' },
+            ],
+        },
+    },
+    // QUIZ-800. From the reader's own case (good questions, so a good document), to the tool that asks them, to the step before the run that did better.
+    findings: [
+        {
+            heading: 'Better questions against a better requirements document',
+            text: 'Do better questions give you a better document? Asking better questions does not guarantee a better requirements document. Stronger clarification effectiveness did not translate into higher document quality, and results varied with the user\'s persona. One 2026 benchmark found this with six LLMs that the row does not name, and with LLM-based user simulators whose personas came from real conversations.',
+            claimId: 'agent_specs-91',
+            check: { statement: 'In one 2026 study, models not named, stronger clarification always gave a better requirements document.', verdict: 'False' },
+            badge: 'One study, 2026, six models not named',
+        },
+        {
+            heading: 'A coding-agent harness against its base model',
+            text: 'Does a coding-agent harness do the clarifying better? A coding-agent harness adds little to requirement clarification over its base model. On 341 repository-level tasks with simulated users, the same 2026 benchmark with six LLMs found that harnesses did not improve the requirement document over the base LLMs. A second 2026 study found that CONTRA, with the same LLM, beat Claude Code and OpenHands on clarification recall and F1. The row names the tools, but not the models.',
+            claimId: 'agent_specs-90',
+            check: { statement: 'In a 2026 benchmark, models not named, harnesses clearly improved the requirement document over their base models.', verdict: 'False' },
+            badge: 'Two 2026 studies, models not named',
+        },
+        {
+            heading: 'A checklist-completed prompt against clarifying questions',
+            text: 'So what does work, before the run? Closing the gaps before the run beats leaving the model to ask. A checklist-completed prompt scored 7.50 of 8, against 6.67 for a clarifying-question prompt and 5.67 for the raw prompt, and it used fewer tokens, with ChatGPT, Claude and Grok on four task types including coding in 2026. A second 2026 study, on 100 deliberately ambiguous prompts in security-critical domains, found that gating generation on completeness cut critical omissions against adaptive clarification without a gate, and it does not name the model. Both are small studies.',
+            claimId: 'agent_specs-88',
+            check: { statement: 'In a small 2026 study, a checklist-completed prompt outscored a clarifying-question prompt and used fewer tokens.', verdict: 'True' },
+            badge: 'Two small 2026 studies, model versions not named',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team plans the clarification step for a coding agent. It wants to judge the step by the quality of the questions, to buy a coding-agent harness to ask them, and to let the model ask its questions during the run instead of completing the prompt first. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Judge the step by its questions, because better questions guarantee a better requirements document.',
+                claimId: 'agent_specs-91',
+                feedback: 'The finding "Better questions against a better requirements document" rules this out.',
+            },
+            {
+                text: 'Buy the coding-agent harness, because it clarifies requirements far better than its base model.',
+                claimId: 'agent_specs-90',
+                feedback: 'The finding "A coding-agent harness against its base model" rules this out.',
+            },
+            {
+                text: 'Leave the gaps for the model to ask about during the run, because asking beats a checklist.',
+                claimId: 'agent_specs-88',
+                feedback: 'The finding "A checklist-completed prompt against clarifying questions" rules this out.',
+            },
+            {
+                text: 'Complete the prompt against a checklist before the run, and judge the requirements document itself, not the questions behind it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how to plan the work before the code.',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz800Lessons = [exports.whenAskingPaysOff, exports.whichQuestionsToAsk, exports.fromQuestionsToARequirementsDocument];

@@ -304,6 +304,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'agents-rarely-ask',
             'a-gap-becomes-a-silent-guess',
             'consistent-output-is-not-a-clear-task',
+            'when-asking-pays-off',
+            'which-questions-to-ask',
+            'from-questions-to-a-requirements-document',
         ]),
     ],
 };
