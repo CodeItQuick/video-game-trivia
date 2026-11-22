@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz801Lessons = exports.aBadPlanIsWorseThanNone = exports.aPlanTheAgentDoesNotFollow = exports.planningBeforeTheCode = exports.quiz800Lessons = exports.fromQuestionsToARequirementsDocument = exports.whichQuestionsToAsk = exports.whenAskingPaysOff = exports.quiz799Lessons = exports.consistentOutputIsNotAClearTask = exports.aGapBecomesASilentGuess = exports.agentsRarelyAsk = exports.quiz798Lessons = exports.constraintsASpecCanCarry = exports.securityStartsWithAClearTask = exports.genericAndSpecificQualityInstructions = exports.quiz797Lessons = exports.theRightDetailNotMoreDetail = exports.theShapeOfASpec = exports.whatAnIssueNeedsForAnAgent = void 0;
+exports.quiz802Lessons = exports.testsWrittenApartFromTheCode = exports.planningAWholeRepository = exports.fixedPlansAndPlansThatAdapt = exports.quiz801Lessons = exports.aBadPlanIsWorseThanNone = exports.aPlanTheAgentDoesNotFollow = exports.planningBeforeTheCode = exports.quiz800Lessons = exports.fromQuestionsToARequirementsDocument = exports.whichQuestionsToAsk = exports.whenAskingPaysOff = exports.quiz799Lessons = exports.consistentOutputIsNotAClearTask = exports.aGapBecomesASilentGuess = exports.agentsRarelyAsk = exports.quiz798Lessons = exports.constraintsASpecCanCarry = exports.securityStartsWithAClearTask = exports.genericAndSpecificQualityInstructions = exports.quiz797Lessons = exports.theRightDetailNotMoreDetail = exports.theShapeOfASpec = exports.whatAnIssueNeedsForAnAgent = void 0;
 // The lessons of Agent Specs & Planning, in twelve batches (E56). The plan is
 // docs/notes/2026-11-22-agent-specs-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -1543,3 +1543,339 @@ exports.aBadPlanIsWorseThanNone = {
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz801Lessons = [exports.planningBeforeTheCode, exports.aPlanTheAgentDoesNotFollow, exports.aBadPlanIsWorseThanNone];
+// ---- QUIZ-802: lessons 16 and 17, Plans & Decomposition, and lesson 18, Acceptance Criteria & Tests. ----
+exports.fixedPlansAndPlansThatAdapt = {
+    id: 'fixed-plans-and-plans-that-adapt',
+    area: 'agent_specs',
+    title: 'Fixed plans and plans that adapt',
+    claimIds: ['agent_specs-34', 'agent_specs-100', 'agent_specs-101', 'agent_specs-35'],
+    headings: {
+        idea: 'Plan It All Up Front, or Plan as You Go?',
+        show: 'What Each Kind of Plan Did',
+        apply: 'Choosing the Plan',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you hand an agent a big task, and the first thing you do is cut it into a neat list of small steps. It feels like good engineering, and the list looks great in the ticket. Then the agent hits step four, gets stuck, and keeps going with a plan that no longer fits. This lesson looks at when a fixed plan works and when a plan that adapts does better, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Decomposing a task only where the executor fails beat a fixed plan made up front: as-needed decomposition gained up to 28.3, 27 and 33 points over plan-and-execute with 2023 GPT-3.5-era models on tasks that are not code, and generating first and planning only for failures beat a fixed multi-agent planner by 27.69 percent with 12 open LLMs on function-level code in 2025. A phase planner coupled with memory, which triggers replanning when the agent is stuck, resolved 2.8 to 5.0 more points of SWE-bench Verified, with Claude Haiku 4.5 and DeepSeek-V4-Flash in 2026. A fixed three-phase workflow that a human designed had the highest SWE-bench Lite score among open-source agents of 2024, 32.00 percent at 0.70 dollars per issue, and the abstract names no model.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-802. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Decomposing only where the executor fails, against a fixed plan made up front', 'Up to 28.3, 27 and 33 points over plan-and-execute, and 27.69 percent over a fixed multi-agent planner', 'GPT-3.5-era models, 2023, and 12 open LLMs, 2025'],
+                ['A plan revised from execution evidence, against the same harness without revision', '2.8 to 5.0 more points of SWE-bench Verified, and the coupling beat each part alone', 'Claude Haiku 4.5 and DeepSeek-V4-Flash, 2026'],
+                ['A fixed workflow that a human designed, against agents that plan their own steps', 'The highest SWE-bench Lite score among open-source agents, 32.00 percent at 0.70 dollars per issue', 'Agentless, 2024, model not named'],
+            ],
+            claimIds: ['agent_specs-34', 'agent_specs-100', 'agent_specs-101'],
+        },
+    },
+    // QUIZ-802. From the reader's own case (the full split up front), to a plan that changes during the run, to the limit: a fixed workflow can still win.
+    findings: [
+        {
+            heading: 'Decomposing only where the executor fails, against a fixed plan made up front',
+            text: 'Does the full split up front pay off? Decomposing a task only where the executor fails beats a fixed plan made up front. With 2023 GPT-3.5-era models on ALFWorld, WebShop and TextCraft, which are not code, as-needed decomposition gained up to 28.3, 27 and 33 points over plan-and-execute. With 12 open LLMs on function-level code in 2025, generating first and planning only for failures beat a fixed multi-agent planner by 27.69 percent. Fixed planning frameworks also did not generalize across those 12 models.',
+            claimId: 'agent_specs-34',
+            check: { statement: 'In a 2025 study of 12 open LLMs, fixed planning frameworks generalized well across the models.', verdict: 'False' },
+            badge: 'GPT-3.5 era, 2023, and 12 open LLMs, 2025',
+            withMyth: true,
+        },
+        {
+            heading: 'A plan revised from execution evidence, against the same harness without revision',
+            text: 'So what if the plan can change while the agent runs? A plan that the agent revises from execution evidence beats the same harness without revision. A phase planner coupled with memory, which triggers replanning when the agent is stuck, resolved 2.8 to 5.0 more points of SWE-bench Verified, and the coupling beat each part alone. A 2026 study found this with Claude Haiku 4.5, DeepSeek-V4-Flash and an OpenHands port.',
+            claimId: 'agent_specs-100',
+            check: { statement: 'In a 2026 study with Claude Haiku 4.5 and DeepSeek-V4-Flash, replanning with memory beat the same harness without it.', verdict: 'True' },
+            badge: 'Claude Haiku 4.5, DeepSeek-V4-Flash, 2026',
+            aside: {
+                heading: 'The same pattern outside code',
+                text: 'On ALFWorld and MiniWoB++, which are not code, closed-loop plan refinement beat static plans by 3.73 and 4.11 percent. It also used 2 to 600 times fewer samples. That result is from the GPT-3.5 era, in 2023.',
+            },
+        },
+        {
+            heading: 'A fixed workflow that a human designed, against agents that plan their own steps',
+            text: 'Does that make every fixed plan a mistake? No: a fixed workflow that a human designed can beat an agent that plans its own steps. A three-phase pipeline, localize, repair and validate, with no next actions chosen by the LLM, had the highest SWE-bench Lite score among open-source agents, 32.00 percent at 0.70 dollars per issue. That 2024 comparison is against the open-source agents of that year only, and the abstract names no model. In a 2026 study, agents without an explicit plan fell back on incomplete internal workflows, with four LLMs that the row does not name.',
+            claimId: 'agent_specs-101',
+            check: { statement: 'In 2024, model not named, a fixed three-phase pipeline scored lowest among open-source agents on SWE-bench Lite.', verdict: 'False' },
+            badge: 'Agentless, 2024, model not named',
+        },
+    ],
+    myth: {
+        claimId: 'agent_specs-35',
+        heading: 'The myth of the fixed list of small tasks',
+        text: 'The belief goes like this: splitting the work into a fixed list of small tasks up front always makes an agent run more reliable. We searched the research for this belief and found it contradicted. Static decomposition cost more on retries than a monolithic run in a 2026 study. As-needed decomposition beat fixed plans in 2023, and fixed multi-agent planners did not generalize across 2025 open models.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Generating first and planning only for failures, against a fixed multi-agent planner on function-level code: how large was the gain?',
+                min: 0, max: 60, low: 27.69, high: 27.69, unit: '%', claimId: 'agent_specs-34',
+                reveal: '27.69 percent, with 12 open LLMs in 2025.',
+            },
+            {
+                question: 'A phase planner with memory that replans when the agent is stuck: how many more points of SWE-bench Verified did it resolve?',
+                min: 0, max: 20, low: 2.8, high: 5.0, unit: ' points', claimId: 'agent_specs-100',
+                reveal: '2.8 to 5.0 points, with Claude Haiku 4.5 and DeepSeek-V4-Flash in 2026.',
+            },
+            {
+                question: 'A fixed localize, repair and validate pipeline in 2024: what share of SWE-bench Lite did it resolve?',
+                min: 0, max: 100, low: 32, high: 32, unit: '%', claimId: 'agent_specs-101',
+                reveal: '32.00 percent at 0.70 dollars per issue, the highest among open-source agents of 2024, model not named.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team starts to give large coding tasks to an agent. One colleague wants every task split into a fixed list of small steps before the run, with no change to the plan once it starts. Another colleague wants the agent to choose every step itself on every task, including bug fixes that follow the same few phases each time. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Split every task into a fixed list of small steps before the run, because a full plan up front beats decomposition as needed.',
+                claimId: 'agent_specs-34',
+                feedback: 'The finding "Decomposing only where the executor fails, against a fixed plan made up front" rules this out.',
+            },
+            {
+                text: 'Keep the plan as written when the agent gets stuck, because replanning from what happened in the run adds nothing.',
+                claimId: 'agent_specs-100',
+                feedback: 'The finding "A plan revised from execution evidence, against the same harness without revision" rules this out.',
+            },
+            {
+                text: 'Let the agent choose every step on every task, because a fixed workflow that a human designed never beats it.',
+                claimId: 'agent_specs-101',
+                feedback: 'The finding "A fixed workflow that a human designed, against agents that plan their own steps" rules this out.',
+            },
+            {
+                text: 'Use a fixed workflow where the phases are known, such as localize, repair and validate, and elsewhere split the task where the agent fails and let it replan when it is stuck.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover a plan for a whole repository.',
+        seeLessonId: 'planning-a-whole-repository',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.planningAWholeRepository = {
+    id: 'planning-a-whole-repository',
+    area: 'agent_specs',
+    title: 'Planning a whole repository',
+    claimIds: ['agent_specs-30', 'agent_specs-31', 'agent_specs-98', 'agent_specs-37'],
+    headings: {
+        idea: 'What Plan Does a Whole Repository Need?',
+        show: 'What Each Repository Plan Did',
+        apply: 'Planning the Repository',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that the task is no longer one function but a whole repository: a package migration that touches dozens of files, or a new project from an empty folder. You could just point the agent at it and say go. Or you could paste the entire codebase into the context and hope that it sorts things out. This lesson looks at what a plan for a whole repository does, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'For edits that span a repository, a dependency-aware plan of edits made 5 of 7 repositories build and pass validity checks, against 0 for baselines with the same context and no plan, in the GPT-4 era, 2023. A plan grounded in the repository\'s real symbols used under 5 percent of a 128K context window and matched GPT-4o given the whole repository in context, with GPT-4o and Qwen 2.5 Coder in 2025. For generation of a whole repository, an explicit multi-level plan beat free-form planning and unplanned agents in four 2025 and 2026 studies of author-built frameworks, and RPG, or ZeroRepo, gained 27.3 points of coverage and 35.8 points of test accuracy over Claude Code in 2025. End-to-end development agents fulfilled about half of the requirements on realistic projects, on one 2025 foundation model that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-802. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A dependency-aware edit plan, against the same context with no plan', '5 of 7 repositories built and passed validity checks, against 0', 'GPT-4 era, 2023'],
+                ['A plan grounded in real symbols, against the whole repository in context', 'Under 5 percent of a 128K window, and it matched GPT-4o with the whole repository', 'GPT-4o and Qwen 2.5 Coder, 2025'],
+                ['An explicit multi-level plan, against free-form planning and unplanned agents', 'Four studies agree on the direction, and one gained 27.3 points of coverage and 35.8 points of test accuracy over Claude Code', 'Four author-built frameworks, 2025 and 2026, the figures from RPG/ZeroRepo, 2025'],
+                ['End-to-end agents, against the requirements of realistic projects', 'About half of the requirements fulfilled, with omitted requirements and weak self-verification as the bottleneck', 'One 2025 foundation model, not named'],
+            ],
+            claimIds: ['agent_specs-30', 'agent_specs-31', 'agent_specs-98', 'agent_specs-37'],
+        },
+    },
+    // QUIZ-802. From the reader's own case (edits to an existing repository), to the plan as a small hand-off, to a plan for a new repository, to the limit: about half of the requirements.
+    findings: [
+        {
+            heading: 'A dependency-aware edit plan, against the same context with no plan',
+            text: 'What does a plan do for an edit that spans an existing repository? For edits that span a repository, a dependency-aware plan of edits made 5 of 7 repositories build and pass validity checks, against 0 for baselines with the same context and no plan. The tasks were C# package migration and Python temporal edits that touched 2 to 97 files. This is a GPT-4-era study from 2023.',
+            claimId: 'agent_specs-30',
+            check: { statement: 'In a 2023 GPT-4-era study, baselines with the same context and no plan made most repositories build.', verdict: 'False' },
+            badge: 'GPT-4 era, 2023, edits across repositories',
+        },
+        {
+            heading: 'A plan grounded in real symbols, against the whole repository in context',
+            text: 'So does the plan need the whole repository in the context? A plan grounded in the repository\'s real symbols used under 5 percent of a 128K context window and matched GPT-4o given the whole repository in context. A 2025 study on LongCodeArena found this with GPT-4o and Qwen 2.5 Coder 32B and 72B. This finding measures the plan as the hand-off, not how an agent finds the context.',
+            claimId: 'agent_specs-31',
+            check: { statement: 'In 2025, with GPT-4o and Qwen 2.5 Coder, a symbol-grounded plan used most of a 128K window.', verdict: 'False' },
+            badge: 'GPT-4o and Qwen 2.5 Coder, 2025',
+        },
+        {
+            heading: 'An explicit multi-level plan, against free-form planning and unplanned agents',
+            text: 'What about a repository that does not exist yet? For generation of a whole repository, an explicit multi-level plan beats free-form planning and unplanned agents. The plan goes from capabilities to files to functions, as a graph or an architecture tree. Against Claude Code in 2025, RPG, or ZeroRepo, gained 27.3 points of coverage and 35.8 points of test accuracy, and the row also reports about ten times the passed tests of baselines. Four independent groups found this in 2025 and 2026, and each one tested an author-built framework against baselines.',
+            claimId: 'agent_specs-98',
+            check: { statement: 'In four 2025 and 2026 studies, free-form planning beat an explicit multi-level repository plan.', verdict: 'False' },
+            badge: 'Four studies, 2025 and 2026, author-built frameworks',
+            aside: {
+                heading: 'The four groups',
+                text: 'RPG, or ZeroRepo, compared against Claude Code in 2025. ProjectGen used a semantic architecture tree and reported 57 percent over baselines on DevBench in 2025. Repo0, with GPT-5 mini and DeepSeek V3.2, reported up to 20.08 coverage and 29.74 pass-rate points over RPG in 2026. CodeSpec, with DeepSeek-V4-Pro, scored above Claude Code on FeatureBench in 2026.',
+            },
+        },
+        {
+            heading: 'End-to-end agents, against the requirements of realistic projects',
+            text: 'So does a good plan finish the job? Not on its own: end-to-end development agents fulfilled about half of the requirements on realistic projects. The main bottleneck was omitted requirements and weak self-verification, and success depended on the decomposition strategy. A 2025 study found this with three agent architectures on one foundation model that the row does not name, scored by tests and LLM-based requirement checks. A 2026 study of repository tasks agrees: the recovery of implicit requirements was the main failure in 24.5 to 46.0 percent of runs.',
+            claimId: 'agent_specs-37',
+            check: { statement: 'In a 2025 study, model not named, end-to-end development agents fulfilled about half of the requirements.', verdict: 'True' },
+            badge: 'One 2025 foundation model, not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'A dependency-aware plan of edits across a repository: of 7 repositories, how many built and passed validity checks?',
+                min: 0, max: 7, low: 5, high: 5, unit: ' repositories', claimId: 'agent_specs-30',
+                reveal: '5 of 7, against 0 for baselines with no plan, in the GPT-4 era, 2023.',
+            },
+            {
+                question: 'A plan grounded in the real symbols of a repository: what share of a 128K context window did it stay under?',
+                min: 0, max: 100, low: 5, high: 5, unit: '%', claimId: 'agent_specs-31',
+                reveal: 'Under 5 percent, and it matched GPT-4o with the whole repository, with GPT-4o and Qwen 2.5 Coder 32B and 72B in 2025.',
+            },
+            {
+                question: 'An explicit multi-level plan for a new repository, against Claude Code: how many points of test accuracy did it gain?',
+                min: 0, max: 60, low: 35.8, high: 35.8, unit: ' points', claimId: 'agent_specs-98',
+                reveal: '35.8 points, for RPG, or ZeroRepo, against Claude Code in 2025, one of four studies of author-built frameworks.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team asks an agent for two jobs: a package migration across an existing repository, and a new project from an empty folder. The plan is to run the migration with no edit plan, paste the whole repository into the context, let the agent plan the new project freely, and accept the new project once the agent says it is done. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Run the migration file by file with no edit plan, because the same context alone gets the repository to build.',
+                claimId: 'agent_specs-30',
+                feedback: 'The finding "A dependency-aware edit plan, against the same context with no plan" rules this out.',
+            },
+            {
+                text: 'Paste the whole repository into the context, because a compact plan cannot match it.',
+                claimId: 'agent_specs-31',
+                feedback: 'The finding "A plan grounded in real symbols, against the whole repository in context" rules this out.',
+            },
+            {
+                text: 'Let the agent plan the new project freely, because an explicit plan adds little to a whole repository.',
+                claimId: 'agent_specs-98',
+                feedback: 'The finding "An explicit multi-level plan, against free-form planning and unplanned agents" rules this out.',
+            },
+            {
+                text: 'Accept the new project when the agent says that it is done, because the agent meets nearly every requirement.',
+                claimId: 'agent_specs-37',
+                feedback: 'The finding "End-to-end agents, against the requirements of realistic projects" rules this out.',
+            },
+            {
+                text: 'Give the migration a dependency-aware edit plan in the real symbols of the repository, give the new project a plan from capabilities to files to functions, and check each requirement yourself.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover tests that are written apart from the code.',
+        seeLessonId: 'tests-written-apart-from-the-code',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.testsWrittenApartFromTheCode = {
+    id: 'tests-written-apart-from-the-code',
+    area: 'agent_specs',
+    title: 'Tests written apart from the code',
+    claimIds: ['agent_specs-38', 'agent_specs-120', 'agent_specs-115'],
+    headings: {
+        idea: 'Who Writes the Tests, and When?',
+        show: 'What Each Kind of Test Caught',
+        apply: 'Writing the Tests',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that an agent writes a feature, then writes the tests for it, and every test passes. Green across the board, and nobody had to lift a finger. But the same agent that wrote the bug also wrote the check for it. This lesson looks at what tests catch when they are written apart from the code, and what they miss, in studies from 2018 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Tests generated after faulty code detected 14 percent of faults, against 25 percent when generated independently, in one 2026 study whose abstract does not name the models. Given a detailed specification, frontier agents\' own test suites reached mutation scores below 60 percent, while their implementations passed 82 percent of the reference tests, in a 2026 benchmark whose abstract does not name the agents. Strengthening a weak acceptance suite with generated tests cut patches that broke existing behavior but barely helped against incomplete fixes, with the Nopol repair tool in 2018, before LLMs.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-802. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Tests generated independently, against tests generated after faulty code', '25 percent of faults detected, against 14 percent', 'One 2026 study, models not named'],
+                ['The agents\' own test suites, against their implementations', 'Mutation scores below 60 percent, while the implementations passed 82 percent of the reference tests', '2026 frontier agents, not named'],
+                ['Generated tests added to a weak suite, against the two kinds of overfitting', 'Fewer patches that broke existing behavior, but little help against incomplete fixes', 'Nopol repair tool, 2018, before LLMs'],
+            ],
+            claimIds: ['agent_specs-38', 'agent_specs-120', 'agent_specs-115'],
+        },
+    },
+    // QUIZ-802. From the reader's own case (tests after the code), to what the agent's own suite misses, to the limit of any generated test.
+    findings: [
+        {
+            heading: 'Tests generated independently, against tests generated after faulty code',
+            text: 'Does it matter if the tests come after the code? Tests written independently of the code catch more faults. Tests generated after faulty code detected 14 percent of faults, against 25 percent when generated independently. Faults in the code were replicated in its tests. One 2026 study found this across tasks and agentic workflows, and the abstract does not name the models.',
+            claimId: 'agent_specs-38',
+            check: { statement: 'In one 2026 study, models not named, tests generated after faulty code detected more faults.', verdict: 'False' },
+            badge: 'One study, 2026, models not named',
+        },
+        {
+            heading: 'The agents\' own test suites, against their implementations',
+            text: 'So can an agent at least check its own work from a good specification? Agents can build software that they cannot verify. Given a detailed specification, frontier agents\' own test suites reached mutation scores below 60 percent, while their implementations passed 82 percent of the reference tests. A 2026 benchmark of 165 open-source applications found this, and the abstract does not name the agents. The suites missed input combinations and were smaller than the reference suites.',
+            claimId: 'agent_specs-120',
+            check: { statement: 'In a 2026 benchmark, agents not named, the agents\' own suites reached mutation scores below 60 percent.', verdict: 'True' },
+            badge: 'One 2026 benchmark, agents not named',
+            aside: {
+                heading: 'Tests that pass on the reference code',
+                text: 'In the same benchmark, 88 percent of the agent tests passed on the reference code. Each application had about 74 mutants, and each mutant broke a single requirement.',
+            },
+        },
+        {
+            heading: 'Generated tests added to a weak suite, against the two kinds of overfitting',
+            text: 'What if you add generated tests to a weak suite? Strengthening a weak acceptance suite with generated tests prevents one kind of overfitting and not the other. It cut patches that broke existing behavior, but it barely helped against incomplete fixes, because generated tests have no oracle for the missing behavior. A 2018 study found this with the Nopol repair tool on 224 Defects4J bugs, before LLMs. The oracle problem that it names applies to any generated test.',
+            claimId: 'agent_specs-115',
+            check: { statement: 'In a 2018 study with the Nopol repair tool, generated tests caught most incomplete fixes.', verdict: 'False' },
+            badge: 'Nopol repair tool, 2018, before LLMs',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Tests generated independently of faulty code: what share of the faults did they detect?',
+                min: 0, max: 100, low: 25, high: 25, unit: '%', claimId: 'agent_specs-38',
+                reveal: '25 percent, against 14 percent for tests generated after the code, in one 2026 study, models not named.',
+            },
+            {
+                question: 'Frontier agents that wrote their own test suites from a detailed specification: what mutation score did the suites stay below?',
+                min: 0, max: 100, low: 60, high: 60, unit: '%', claimId: 'agent_specs-120',
+                reveal: 'Below 60 percent, while their implementations passed 82 percent of the reference tests, in 2026, agents not named.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team lets a coding agent implement each feature and then write its tests in the same run. The team accepts the feature when that suite passes. For the old code, a colleague adds generated tests to the weak acceptance suite and counts the missing behavior as covered. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Let the agent write the tests after it reads its own code, because the timing of a test does not change what it catches.',
+                claimId: 'agent_specs-38',
+                feedback: 'The finding "Tests generated independently, against tests generated after faulty code" rules this out.',
+            },
+            {
+                text: 'Accept the feature when the agent\'s own suite passes, because a detailed specification makes that suite thorough.',
+                claimId: 'agent_specs-120',
+                feedback: 'The finding "The agents\' own test suites, against their implementations" rules this out.',
+            },
+            {
+                text: 'Count the generated tests as a guard against incomplete fixes, because they cover the behavior that is missing.',
+                claimId: 'agent_specs-115',
+                feedback: 'The finding "Generated tests added to a weak suite, against the two kinds of overfitting" rules this out.',
+            },
+            {
+                text: 'Write or generate the tests from the specification apart from the code, measure the agent\'s suite against mutants, and state the missing behavior yourself in tests with a real expected result.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover an instruction that tells the agent to write tests.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz802Lessons = [exports.fixedPlansAndPlansThatAdapt, exports.planningAWholeRepository, exports.testsWrittenApartFromTheCode];
