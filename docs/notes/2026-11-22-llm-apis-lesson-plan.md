@@ -747,3 +747,44 @@ The batches log each decision here, with the ticket id first.
   none: lesson 31 comes in QUIZ-821, and that merge adds the link
   (QUIZ-753-3). The look at 1280 px and 375 px did not run in this batch,
   as in QUIZ-811-10.
+- QUIZ-821-1. How does this worktree open the Latency & Streaming group? It
+  takes the fifth entry of `LLM_APIS_CATEGORIES` as `latencyStreaming`, adds
+  the group after Tool Calling & Selection, and grows the group-title literal
+  to two titles and the boss-count literal to six. QUIZ-820 opens the same
+  group in its own worktree, and the conductor resolves the overlap at merge.
+- QUIZ-821-2. Where does the `-81` myth go in lesson 31? On the `-68` finding.
+  Its boundary states the `-68` result (8B and 70B nearly the same, queuing
+  drives time to first token), and it shares source [82]. The myth text keeps
+  the words of its row and its boundary only.
+- QUIZ-821-3. How does lesson 31 name the models? `-68` and `-69` name the
+  Apertus family and the 8B and 70B sizes, and no model version, so the
+  findings say that. `-70` names no model, and its finding says so.
+- QUIZ-821-4. Lesson 31 keeps the plan's detective case. It is illustrative:
+  three invented clues rule out the model size and prompt processing, and the
+  `-68` clue rules in the queue. The recap is a table, because a detective
+  lesson takes one (QUIZ-757-1).
+- QUIZ-821-5. Do `-110` and `-111` move to lesson 30? No. Both grade a fix for
+  the long tail that `-113` states, which is the lesson 32 mechanism. The
+  findings go `-113`, `-111`, `-110`, `-114`: the reader's own case, then the
+  prompt reminder, the cap, and the client scheduler. The `claimIds` follow
+  the finding order, not the plan Claims column.
+- QUIZ-821-6. `-111` gives the 5,000-token cap in its boundary. The finding
+  states it as the setup of the test, and no gap round uses it, as the plan
+  risk list says. Lesson 32 has one gap round, on `-114` (5.8 times).
+- QUIZ-821-7. `-110` grades a queueing model, not an LLM. The finding says
+  that the row names no LLM, because the result comes from a queueing model
+  and a simulation.
+- QUIZ-821-8. In which order do the lesson 33 findings go? `-72`, `-29`,
+  `-71`, `-73`: what streaming cannot hide, then the stream on the network,
+  then its pace, then the largest effect, between models. The plan Claims
+  column lists `-29` first.
+- QUIZ-821-9. `-29` names ChatGPT, Claude and Bard. These are products, so
+  the finding says that the row names no model version (QUIZ-757-3). The
+  finding leaves out the fix that the boundary tests in simulation, because
+  the row does not say what the fix is. `-71` grades a presentation style, so
+  its finding says that the row does not name the model that made the text.
+- QUIZ-821-10. Lesson 33 sets no `seeLessonId`. Its next lesson,
+  `not-waiting-on-each-tool-call`, comes in QUIZ-822, and that merge adds the
+  link (QUIZ-753-3). Lesson 31 links to 32, and 32 links to 33.
+- QUIZ-821-11. The look at each page at 1280 px and 375 px did not run in this
+  batch, as in QUIZ-811-10.

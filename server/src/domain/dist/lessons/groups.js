@@ -357,6 +357,9 @@ exports.lessonGroups = {
         apisGroup(latencyStreaming, [
             'how-the-wait-feels',
             'output-tokens-set-the-time',
+            'where-the-server-wait-comes-from',
+            'the-long-tail-of-output',
+            'what-streaming-fixes',
         ]),
     ],
 };
