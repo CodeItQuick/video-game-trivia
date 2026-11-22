@@ -414,3 +414,43 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-785-13. The lesson 9 takeaway now says "expect most requests to fail
   on the first try", which matches the 29.94 percent of `-17` more closely
   than "need more rounds".
+- QUIZ-786-1. Lesson 10 takes two gap guesser rounds on `-98`: 18.8 percent,
+  and 48 to 58 percent as a range. Both values are in the claim text. The
+  boundary names GPT-5 as the best of the 12 LLMs, so the 18.8 figure carries
+  GPT-5. The eight OpenHarmony LLMs are not named, and the finding says so.
+- QUIZ-786-2. Lesson 10 leaves out the Boardwalk figure of `-97` (55.6
+  percent, Claude 3.7 Sonnet). The finding reads whole without it, and a sixth
+  sentence breaks the paragraph rule. The SWE-Bench Mobile figures of `-98`
+  (best 12 percent, up to a sixfold gap from agent design) go in an aside.
+- QUIZ-786-3. The `-99` boundary says "with inconsistent models" for the 2026
+  GPT study. The phrase does not say what was inconsistent, so the finding
+  names the study and leaves the phrase out.
+- QUIZ-786-4. Lesson 11 states the limit of `-14`: the boundary says
+  "Correlational", so the finding says that it does not show that self-tests
+  make an app work (log entry 18).
+- QUIZ-786-5. `-65` names three coding agents but no agent or model. The
+  finding says so. The Java rate of 44 percent is in the boundary only, so it
+  goes in an aside and in no game.
+- QUIZ-786-6. Lesson 12's detective case is illustrative, with four suspects.
+  The `-46` clue supports the wrong suspect "A check handed to the AI", and an
+  invented chat-log clue rules it out (QUIZ-762-2).
+- QUIZ-786-7. Chain: lesson 10 links lesson 11, and lesson 11, the last of
+  Whole-App Generation, links lesson 12, the first of Checking Unread Code.
+  Lesson 12 has no `seeLessonId`, because lesson 13 is in QUIZ-787. The link
+  from lesson 9 to lesson 10 is the conductor's at merge.
+- QUIZ-786-8. The worktree has no Whole-App Generation lessons from QUIZ-784
+  and QUIZ-785, so this batch adds both group titles and grows the group and
+  boss-count literals for both groups. The conductor resolves the overlap at
+  merge.
+- QUIZ-786-9. No claim moved between lessons. Each lesson keeps the claims and
+  the games of the plan table.
+- QUIZ-786-10. The fresh read found that the `-99` cell, badge and alt named
+  WorkstreamBench alone, while the row has three sources. They now name all
+  three: 18 agents and GPT models in 2026, and ChatGPT in 2025.
+- QUIZ-786-11. The fresh read found that the `-96` badge gave 2024 models to
+  2025 studies that name none, and that the alt gave all four models to both
+  2024 studies. The badge now says "2024 and 2025 studies", and the alt gives
+  the four models to Design2Code and GPT-4o alone to the second 2024 study.
+- QUIZ-786-12. Minor fixes from the same read in `what-a-working-build-needs`:
+  the Java aside and the round 2 reveal carry the year 2026, and the idea says
+  "some generated apps", not "a working app", to keep the hedge of `-65`.

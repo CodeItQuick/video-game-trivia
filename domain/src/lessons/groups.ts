@@ -257,8 +257,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'benchmark-scores-do-not-carry-over',
             'a-frontend-over-an-empty-backend',
             'extending-code-versus-building-it',
+            'it-builds-but-does-it-do-the-job',
+            'what-a-working-build-needs',
         ]),
         vibeGroup(checkingUnreadCode, [
+            'checking-by-running-the-app',
             'cannot-read-cannot-check',
             'silent-failures',
             'checking-without-reading-the-code',
