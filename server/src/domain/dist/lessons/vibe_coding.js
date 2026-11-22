@@ -332,6 +332,7 @@ exports.sayingWhatYouWant = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover what predicts skill with the tools themselves.',
+        seeLessonId: 'what-predicts-skill-with-the-tools',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -628,6 +629,7 @@ exports.aWholeAppFromASpec = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover why benchmark scores on single functions do not carry over to whole apps, or how to write the specification.',
+        seeLessonId: 'benchmark-scores-do-not-carry-over',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -932,6 +934,7 @@ exports.extendingCodeVersusBuildingIt = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover whether a generated app that builds does the job that it was asked for.',
+        seeLessonId: 'it-builds-but-does-it-do-the-job',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -1246,6 +1249,7 @@ exports.checkingByRunningTheApp = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover what a builder who cannot read the code is able to check.',
+        seeLessonId: 'cannot-read-cannot-check',
     },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -1566,6 +1570,7 @@ exports.checkingWithoutReadingTheCode = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover a builder who hands the check to an AI testing tool.',
+        seeLessonId: 'handing-the-check-to-a-tool',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -1664,8 +1669,8 @@ exports.handingTheCheckToATool = {
         ],
     },
     bossFight: {
-        notCovered: 'This lesson does not cover the loop of prompting and repair that follows a failed check.',
-        seeLessonId: 'a-loop-not-one-prompt',
+        notCovered: 'This lesson does not cover whether a model can check and correct its own work, which a lesson of LLM Fundamentals covers.',
+        seeLessonId: 'checking-its-own-work',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -1868,6 +1873,7 @@ exports.whenRePromptingStopsWorking = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover whether an explanation of the error helps the model fix it.',
+        seeLessonId: 'explaining-the-error',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -2208,6 +2214,7 @@ exports.whereTheWaitingSits = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover where the evidence for vibe coding stops on the way to production.',
+        seeLessonId: 'where-the-evidence-stops',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
@@ -2543,6 +2550,7 @@ exports.nonCodersPastThePrototype = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover what fails when an app goes live, such as deployment and load.',
+        seeLessonId: 'what-fails-on-the-way-live',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };

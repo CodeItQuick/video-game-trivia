@@ -95,7 +95,7 @@ describe('context_retrieval lessons', () => {
 describe('vibe_coding lessons', () => {
     const vibe = allLessons.filter(lesson => lesson.area === 'vibe_coding');
 
-    it('has the merged batch lessons in the area', () => {
+    it('has the 26 Vibe Coding lessons in plan order', () => {
         expect(vibe.map(lesson => lesson.id)).toEqual(['who-vibe-codes', 'programming-knowledge-still-counts', 'saying-what-you-want', 'what-predicts-skill-with-the-tools', 'who-leads-the-build', 'a-whole-app-from-a-spec', 'benchmark-scores-do-not-carry-over', 'a-frontend-over-an-empty-backend', 'extending-code-versus-building-it', 'it-builds-but-does-it-do-the-job', 'what-a-working-build-needs', 'checking-by-running-the-app', 'cannot-read-cannot-check', 'silent-failures', 'checking-without-reading-the-code', 'handing-the-check-to-a-tool', 'a-loop-not-one-prompt', 'when-re-prompting-stops-working', 'explaining-the-error', 'fixing-it-or-asking-again', 'where-the-waiting-sits', 'where-the-evidence-stops', 'the-production-readiness-cliff', 'non-coders-past-the-prototype', 'what-fails-on-the-way-live', 'accessibility-of-generated-apps']);
     });
 

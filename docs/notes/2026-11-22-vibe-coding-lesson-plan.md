@@ -638,3 +638,15 @@ The batches log each decision here, with the ticket id first.
   students for the planning and students strong in computational thinking for
   the use of the assistant, as `-85` does. The `-02` clue names non-coders,
   novices and professional developers, the groups of its row.
+- E55-merge-1. The nine batches merged into `more-lessons-available` in the
+  order that their reads passed. A merge script joined the batch sections of
+  `vibe_coding.ts` in ticket order, and rebuilt the group lists in
+  `groups.ts`, the imports in `index.ts` and the test literals from the plan
+  table. The claims script prints 0 after the last merge.
+- E55-merge-2. The conductor added the eight links that cross a batch: lesson
+  3 to 4, 6 to 7, 9 to 10, 12 to 13, 15 to 16, 18 to 19, 21 to 22 and 24 to
+  25. Each `notCovered` sentence already named the subject of the next lesson.
+- E55-merge-3. Lesson 16 now links to `checking-its-own-work`, the plan
+  Overlap lesson, in place of lesson 17. An Overlap link wins over the chain
+  (`writing-a-lesson`). This replaces QUIZ-788-4. Its `notCovered` sentence
+  now names self-verification.
