@@ -292,3 +292,33 @@ The batches log each decision here, with the ticket id first.
   link (QUIZ-753-3).
 - QUIZ-783-9. No claim moved between lessons. Each lesson keeps the claims,
   the myth and the games of the plan table.
+- QUIZ-790-1. Lesson 22 opens Prototype to Production, so `groups.ts` takes
+  the fifth category, and the group-title, reading-order and boss-count
+  literals grow by this group only. Batches 2 to 7 open the three groups
+  between, and the conductor joins the literals at merge.
+- QUIZ-790-2. Lesson 22 has no figure to guess, so it takes the detective case
+  and the ship-it of the plan. The case is illustrative: two invented clues
+  rule out the screens and the team size, and the `-51` clue points to
+  integration. The `-09` and `-08` clues add context and point to no suspect.
+- QUIZ-790-3. `-09` says 124 users and `-51` says 85 surveyed users for what
+  is likely the same 2026 study. Each finding keeps the count of its own row,
+  and the lesson does not join them.
+- QUIZ-790-4. Lesson 23 takes two gap guesser rounds on `-35`, 71.47 and
+  88.99 percent, both in the claim text. The `-12` figure of 6 percent is in
+  the boundary only, so it stays in the finding text, after the guesser.
+- QUIZ-790-5. The `-11` myth goes on the `-12` finding. Its boundary states
+  the readiness cliff of app builder platforms, and it shares source [11]
+  with `-12`.
+- QUIZ-790-6. Lesson 24 takes three gap guesser rounds: 33 percent on `-67`,
+  and 77 and 39 percent on `-50`. The `-67` question gives the first step of
+  67 percent, so that the reader guesses the second.
+- QUIZ-790-7. The `-66` myth answers the `-10` and the `-67` findings, and
+  shares a source with both. It goes on `-10`, because "a deployed product
+  that the user maintains" is the direct negation of `-10` (log entry 98).
+- QUIZ-790-8. `-31` names Claude Code on Claude Sonnet 4.6 for one of its
+  case reports and does not say which. The finding says that one of the
+  reports used it, and maps the model to neither tool (log entries 291 and
+  297).
+- QUIZ-790-9. Lesson 24 has no `seeLessonId`. The next lesson of its group,
+  `what-fails-on-the-way-live`, is in QUIZ-791, so that batch adds the link
+  (QUIZ-753-3). No claim moved between lessons.

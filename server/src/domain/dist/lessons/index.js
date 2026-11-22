@@ -27,4 +27,5 @@ exports.allLessons = [
     ...context_retrieval_js_1.quiz766Lessons, ...context_retrieval_js_1.quiz767Lessons, ...context_retrieval_js_1.quiz768Lessons, ...context_retrieval_js_1.quiz769Lessons, ...context_retrieval_js_1.quiz770Lessons, ...context_retrieval_js_1.quiz771Lessons, ...context_retrieval_js_1.quiz772Lessons,
     ...context_retrieval_js_1.quiz773Lessons, ...context_retrieval_js_1.quiz774Lessons, ...context_retrieval_js_1.quiz775Lessons, ...context_retrieval_js_1.quiz776Lessons, ...context_retrieval_js_1.quiz777Lessons, ...context_retrieval_js_1.quiz778Lessons,
     ...vibe_coding_js_1.quiz783Lessons,
+    ...vibe_coding_js_1.quiz790Lessons,
 ];

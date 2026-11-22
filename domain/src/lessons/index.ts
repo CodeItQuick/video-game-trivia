@@ -25,7 +25,7 @@ import {
     quiz766Lessons, quiz767Lessons, quiz768Lessons, quiz769Lessons, quiz770Lessons, quiz771Lessons, quiz772Lessons,
     quiz773Lessons, quiz774Lessons, quiz775Lessons, quiz776Lessons, quiz777Lessons, quiz778Lessons,
 } from './context_retrieval.js';
-import { quiz783Lessons } from './vibe_coding.js';
+import { quiz783Lessons, quiz790Lessons } from './vibe_coding.js';
 
 export const allLessons: readonly Lesson[] = [
     toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
@@ -47,4 +47,5 @@ export const allLessons: readonly Lesson[] = [
     ...quiz766Lessons, ...quiz767Lessons, ...quiz768Lessons, ...quiz769Lessons, ...quiz770Lessons, ...quiz771Lessons, ...quiz772Lessons,
     ...quiz773Lessons, ...quiz774Lessons, ...quiz775Lessons, ...quiz776Lessons, ...quiz777Lessons, ...quiz778Lessons,
     ...quiz783Lessons,
+    ...quiz790Lessons,
 ];

@@ -40,7 +40,7 @@ const [groundingSources, searchRanking, chunkingPreparation, contextSelection, l
 
 const vibeGroup = (title: VibeCodingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
-const [buildersSkills] = VIBE_CODING_CATEGORIES;
+const [buildersSkills, , , , prototypeProduction] = VIBE_CODING_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -252,6 +252,12 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'who-vibe-codes',
             'programming-knowledge-still-counts',
             'saying-what-you-want',
+        ]),
+        vibeGroup(prototypeProduction, [
+            // QUIZ-790
+            'where-the-evidence-stops',
+            'the-production-readiness-cliff',
+            'non-coders-past-the-prototype',
         ]),
     ],
 };

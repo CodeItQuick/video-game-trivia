@@ -340,3 +340,343 @@ export const sayingWhatYouWant: Lesson = {
 };
 
 export const quiz783Lessons: readonly Lesson[] = [whoVibeCodes, programmingKnowledgeStillCounts, sayingWhatYouWant];
+
+// ---- QUIZ-790: lessons 22 to 24, Prototype to Production. ----
+
+export const whereTheEvidenceStops: Lesson = {
+    id: 'where-the-evidence-stops',
+    area: 'vibe_coding',
+    title: 'Where the evidence stops',
+    claimIds: ['vibe_coding-08', 'vibe_coding-51', 'vibe_coding-09'],
+    headings: {
+        idea: 'Can We Ship the Prototype?',
+        show: 'Where the Evidence Sits',
+        apply: 'Past the Prototype',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team built a prototype by vibe coding in a week, and the demo went down well. Now the product owner asks the obvious next question: can we ship it? You go looking for the research that says yes, and the search takes longer than the build did. This lesson looks at where the evidence for vibe coding stops, in studies and accounts from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Vibe coders mostly judge the result fast but flawed and report reliability and maintainability concerns, in 2025 practitioner accounts and a review to October 2025, as self-report with no model named. Product teams use vibe coding for early front-end prototypes and rarely for production, with integration with backends, APIs and deployment pipelines the main bottleneck after the minimum viable product, in 2025 interviews and a 2026 survey, with no model named. The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use, in a review to October 2025 and a 2026 study, which describe where evidence exists, not a failure rate.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-790. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['What builders say about what they built', 'Fast but flawed: they report reliability and maintainability concerns', 'Practitioner accounts, 2025, self-report, no model named'],
+                ['Product teams: prototypes against production', 'Early front-end prototypes, rarely production, and integration is the main bottleneck after the minimum viable product', '22 product team members, 2025, and 85 users, 2026'],
+                ['Prototypes and interfaces against production and safety-critical use', 'Evidence strongest for prototypes and interface work, weakest for production, data-intensive and safety-critical use', 'A review to October 2025 and a 2026 study, no failure rate'],
+            ],
+            claimIds: ['vibe_coding-08', 'vibe_coding-51', 'vibe_coding-09'],
+        },
+    },
+    // QUIZ-790. From the reader's own case (what builders say), to where product teams use it, to where the research stops.
+    findings: [
+        {
+            heading: 'What builders say about what they built',
+            text: 'What do vibe coders think of their own results? Vibe coders themselves mostly judge the result fast but flawed. Motivated by speed, they report reliability and maintainability concerns about what they built. The sources are practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources to October 2025. This is self-report, not measurement, and the row names no model.',
+            claimId: 'vibe_coding-08',
+            check: { statement: 'In 2025 accounts, vibe coders reported no concerns about the reliability of what they built.', verdict: 'False' },
+            badge: 'Practitioner accounts, 2025, self-report',
+        },
+        {
+            heading: 'Product teams: prototypes against production',
+            text: 'Where do product teams actually use it? Product teams use vibe coding for early front-end prototypes and rarely for production. After the minimum viable product, integration with backends, APIs and deployment pipelines is the main bottleneck. Interviews with 22 product team members in 2025 and a 2026 mixed-methods study of 85 surveyed users found this, with tools of 2025 and no model named.',
+            claimId: 'vibe_coding-51',
+            check: { statement: 'In 2025 interviews, product teams used vibe coding mostly for production systems.', verdict: 'False' },
+            badge: 'Product teams, 2025 and 2026, models not named',
+        },
+        {
+            heading: 'Prototypes and interfaces against production and safety-critical use',
+            text: 'So where does the research stand on the step to production? The evidence for vibe coding is strongest for prototypes and user-interface work, and weakest for production, data-intensive and safety-critical use. For those uses, evidence on maintainability remains limited. A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025 and a 2026 mixed-methods study of 124 users found this. The row describes where evidence exists, not a measured failure rate, and it grades no model.',
+            claimId: 'vibe_coding-09',
+            check: { statement: 'A review to October 2025 found the evidence for vibe coding strongest for production use.', verdict: 'False' },
+            badge: 'Review to October 2025, 2026 study',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'A product team vibe coded a front-end prototype, and the demo pleased everyone. Two months later, the move to production has stalled. Find what stalled it.',
+        illustrative: true,
+        clues: [
+            { label: 'The demo feedback', text: 'Users praised the screens of the prototype and asked for no changes to them.' },
+            { label: 'The staffing', text: 'The team added two people last month, and the stall did not move.' },
+            { label: 'The ticket log', text: 'Every open ticket is about the connection to the billing API and the deployment pipeline.' },
+            {
+                label: 'The 2025 product team interviews', claimId: 'vibe_coding-51',
+                text: 'In 2025 interviews with 22 product team members, integration with backends, APIs and deployment pipelines was the main bottleneck after the minimum viable product.',
+            },
+            {
+                label: 'The review to October 2025', claimId: 'vibe_coding-09',
+                text: 'A multivocal review to October 2025 found the evidence for vibe coding strongest for prototypes and user-interface work, and weakest for production use.',
+            },
+            {
+                label: 'The 2025 practitioner accounts', claimId: 'vibe_coding-08',
+                text: 'In 2025 practitioner accounts, vibe coders reported reliability and maintainability concerns about what they built.',
+            },
+        ],
+        suspects: ['The front-end screens', 'The size of the team', 'Integration with the backend, the APIs and the deployment pipeline'],
+        culprit: 2,
+        solution: 'Integration with the backend, the APIs and the deployment pipeline. Users asked for no changes to the screens, which rules out the front end, and two more people did not move the stall, which rules out team size. Every open ticket is about integration, and in 2025 interviews integration with backends, APIs and deployment pipelines was the main bottleneck after the minimum viable product.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team vibe coded a prototype of a data-intensive reporting service, and the demo went well. The product owner wants to put it into production next month, with the same team and the same prompting, and asks you to back the plan with evidence. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Back the plan with the builders\' own view, because vibe coders report that what they built is reliable and maintainable.',
+                claimId: 'vibe_coding-08',
+                feedback: 'The finding "What builders say about what they built" rules this out.',
+            },
+            {
+                text: 'Plan the next month as more of the same prompting, because product teams hit no particular bottleneck after the minimum viable product.',
+                claimId: 'vibe_coding-51',
+                feedback: 'The finding "Product teams: prototypes against production" rules this out.',
+            },
+            {
+                text: 'Cite the research: the evidence for vibe coding is as strong for production and data-intensive use as for prototypes.',
+                claimId: 'vibe_coding-09',
+                feedback: 'The finding "Prototypes and interfaces against production and safety-critical use" rules this out.',
+            },
+            {
+                text: 'Treat the prototype as a prototype: plan the backend integration and the deployment as their own work, and add a check of maintainability.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how close a working demo is to production.',
+        seeLessonId: 'the-production-readiness-cliff',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const theProductionReadinessCliff: Lesson = {
+    id: 'the-production-readiness-cliff',
+    area: 'vibe_coding',
+    title: 'The production-readiness cliff',
+    claimIds: ['vibe_coding-12', 'vibe_coding-35', 'vibe_coding-52', 'vibe_coding-11'],
+    headings: {
+        idea: 'The Demo Looks Finished',
+        show: 'What Sits Behind the Demo',
+        apply: 'Before the Launch',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a colleague builds a client booking app on an AI app builder platform over a weekend. On Monday the demo looks finished: clean screens, smooth buttons, not a pixel out of place. The question is how much of a real product sits behind those screens. This lesson looks at the gap between a demo and production, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality, in a 2026 study of six platforms that the authors call descriptive of the sample, with no model named. Even with deployment abstracted away, GPT-4o built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans, in one 2025 study. Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration, in a 2026 report from one team and 2025 interviews, with no model named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-790. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Polished screens against the backend behind them', 'Polished interfaces over absent or broken backends, and none above 60 percent on engineering quality', 'Six platforms, 2026, models not named'],
+                ['A model against humans, with deployment handled', '71.47 percent of prompts built and deployed as working code, against 88.99 percent for humans', 'GPT-4o, one 2025 study'],
+                ['Writing code against stating constraints', 'The effort moves to stating and auditing constraints the generator leaves out', 'One team, 2026, and interviews, 2025, no model named'],
+            ],
+            claimIds: ['vibe_coding-12', 'vibe_coding-35', 'vibe_coding-52'],
+        },
+    },
+    // QUIZ-790. From the reader's own case (a polished demo), to the rate with deployment handled, to where the effort goes next.
+    findings: [
+        {
+            heading: 'Polished screens against the backend behind them',
+            text: 'What sits behind a polished demo from an app builder? AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality. A 2026 study tested six platforms in three domains, 18 evaluation cells in all, and the row does not name the models behind them. Concurrency handling scored as low as 6 percent. The authors call the result descriptive of their sample.',
+            claimId: 'vibe_coding-12',
+            check: { statement: 'In a 2026 study, no AI app builder platform scored above 60 percent on engineering quality.', verdict: 'True' },
+            badge: 'Six platforms, 2026, models not named',
+            withMyth: true,
+        },
+        {
+            heading: 'A model against humans, with deployment handled',
+            text: 'So does it help to take deployment off the table? Even with deployment abstracted away, an LLM built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans. This comes from one 2025 study with GPT-4o on a function-as-a-service platform. An existing LLM app platform reached 14.55 percent on the same prompts.',
+            claimId: 'vibe_coding-35',
+            check: { statement: 'In one 2025 study, GPT-4o built working code for more of the prompts than humans did.', verdict: 'False' },
+            badge: 'GPT-4o, one 2025 study',
+        },
+        {
+            heading: 'Writing code against stating constraints',
+            text: 'Where does the effort go on the way to production? Taking vibe-coded software toward production moves the effort from writing code to stating and auditing the constraints that the generator leaves out. Examples are tenant isolation, background processing and integration. A 2026 experience report from one full-stack team on two systems found this, with the 2025 product team interviews. The samples are small, and the row names no model.',
+            claimId: 'vibe_coding-52',
+            check: { statement: 'A 2026 report found that the effort toward production stayed mostly in writing more code.', verdict: 'False' },
+            badge: 'One team, 2026, and interviews, 2025',
+        },
+    ],
+    myth: {
+        claimId: 'vibe_coding-11',
+        heading: 'The myth of the demo that is nearly done',
+        text: 'The belief goes like this: a vibe-coded app that works in the demo is close to production ready. We searched the research for this belief and found it contradicted. App builder platforms showed a steep production-readiness cliff, the best frontier models built fully working apps under two thirds of the time, and deployed builder-made tools carried defects that only an independent audit found, in 2025 and 2026 tools.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'With deployment handled for it, for what share of real prompts from non-technical users did GPT-4o build and deploy working code?',
+                min: 0, max: 100, low: 71.47, high: 71.47, unit: 'percent', claimId: 'vibe_coding-35',
+                reveal: '71.47 percent, in one 2025 study with GPT-4o on a function-as-a-service platform.',
+            },
+            {
+                question: 'For the same prompts, for what share did humans build and deploy working code?',
+                min: 0, max: 100, low: 88.99, high: 88.99, unit: 'percent', claimId: 'vibe_coding-35',
+                reveal: '88.99 percent, in the same 2025 study.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'A colleague built a client booking app on an AI app builder platform, and the demo went well. They plan to launch it to every client next week, and to spend the week asking the model for the last features. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Launch on schedule: a polished interface in the demo shows that the backend is in place too.',
+                claimId: 'vibe_coding-12',
+                feedback: 'The finding "Polished screens against the backend behind them" rules this out.',
+            },
+            {
+                text: 'Leave the last features to the model, because with deployment handled it builds working code as often as a human does.',
+                claimId: 'vibe_coding-35',
+                feedback: 'The finding "A model against humans, with deployment handled" rules this out.',
+            },
+            {
+                text: 'Spend the week on more code generation, because the work toward production is mostly writing more code.',
+                claimId: 'vibe_coding-52',
+                feedback: 'The finding "Writing code against stating constraints" rules this out.',
+            },
+            {
+                text: 'Delay the launch, list the constraints that the generator left out, such as tenant isolation, background processing and integration, and audit the backend against them.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how far a builder who cannot code gets past the prototype.',
+        seeLessonId: 'non-coders-past-the-prototype',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const nonCodersPastThePrototype: Lesson = {
+    id: 'non-coders-past-the-prototype',
+    area: 'vibe_coding',
+    title: 'Non-coders past the prototype',
+    claimIds: ['vibe_coding-31', 'vibe_coding-10', 'vibe_coding-67', 'vibe_coding-50', 'vibe_coding-66'],
+    headings: {
+        idea: 'A Working Tool in an Afternoon',
+        show: 'How Far a Non-Coder Gets',
+        apply: 'After the First Build',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a clinic manager who has never written code builds a working tool in an afternoon with an AI app builder. The tool works, the staff like it, and the manager now plans to run it alone for years. Everyone is impressed, the manager most of all. This lesson looks at how far a non-coder gets past the prototype, in studies and case reports from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Domain experts with little or no coding experience built working single-purpose tools quickly, an omics analysis platform in under 10 minutes and four prompts and a clinical inventory app meeting all eight requirements in about 13 hours, in 2026 self-evaluated case reports, one with Claude Code on Claude Sonnet 4.6. Non-technical users build high-fidelity throw-away prototypes, but deployment and long-term maintenance stay dependent on technical expertise, in 2025 and 2026 studies with no model named. Novices in an AI full-site generator, Wix ADI in 2025, finished onboarding, then task completion fell to 67 and then 33 percent. Builders who let the AI write freely, in Cursor on Claude 3.5 Sonnet in 2026, produced working code, but 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-790. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Domain experts and a working single-purpose tool', 'Working tools quickly: under 10 minutes and four prompts, or about 13 hours for all eight requirements', 'Case reports, 2026, self-evaluated'],
+                ['A throw-away prototype against deployment and upkeep', 'High-fidelity prototypes, but deployment and maintenance stay dependent on technical expertise', 'Survey, hackathon and account, 2025 and 2026, no model named'],
+                ['Onboarding against customization in a site generator', 'Onboarding finished, then task completion fell to 67 and then 33 percent', 'Twelve novices, Wix ADI, 2025, no model named'],
+                ['Free AI writing against an explanation gate', 'Code that works as well, but 77 percent failed maintenance in an AI blackout, against 39 percent', '78 learners, Cursor on Claude 3.5 Sonnet, 2026'],
+            ],
+            claimIds: ['vibe_coding-31', 'vibe_coding-10', 'vibe_coding-67', 'vibe_coding-50'],
+        },
+    },
+    // QUIZ-790. From the reader's own case (a working first tool), to deployment and upkeep, to customization, to maintenance without the AI.
+    findings: [
+        {
+            heading: 'Domain experts and a working single-purpose tool',
+            text: 'How far can someone with little or no coding experience get? Domain experts with little or no coding experience can build working single-purpose tools quickly. One built an omics analysis platform in under 10 minutes and four prompts, and another built a clinical inventory app that met all eight requirements in about 13 hours. These are 2026 case reports written by the builders, and one of them used Claude Code on Claude Sonnet 4.6. They are self-evaluated and narrow in scope, and they say nothing about long-term upkeep.',
+            claimId: 'vibe_coding-31',
+            check: { statement: 'In 2026 case reports, domain experts with little coding experience built working single-purpose tools quickly.', verdict: 'True' },
+            badge: 'Case reports, 2026, self-evaluated',
+        },
+        {
+            heading: 'A throw-away prototype against deployment and upkeep',
+            text: 'So can a non-technical builder take the prototype further? Non-technical users can build high-fidelity throw-away prototypes by vibe coding, but deployment and long-term maintenance stay dependent on technical expertise. The sources are a 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator. They used cloud development environments of 2025 to 2026, and the row names no model.',
+            claimId: 'vibe_coding-10',
+            check: { statement: 'In 2025 and 2026 studies, non-technical users deployed and maintained their prototypes without technical help.', verdict: 'False' },
+            badge: 'Survey, hackathon and account, 2025 and 2026',
+            withMyth: true,
+        },
+        {
+            heading: 'Onboarding against customization in a site generator',
+            text: 'What happens when the work moves past the first steps? Novices in an AI full-site generator finish onboarding but fail more as the work moves to customization. Their task completion fell to 67 and then 33 percent. Twelve novices used Wix ADI with eye tracking in 2025, with a 2026 mixed-methods study that found non-technical users blocked past prototyping. Wix ADI is a product, and the row names no model.',
+            claimId: 'vibe_coding-67',
+            check: { statement: 'In a 2025 study, novices with Wix ADI completed more tasks as the work moved to customization.', verdict: 'False' },
+            badge: 'Twelve novices, Wix ADI, 2025',
+        },
+        {
+            heading: 'Free AI writing against an explanation gate',
+            text: 'And can the builder maintain the code without the AI? Builders who let the AI write freely produce code that works as well as scaffolded builders\' code, but most of them cannot maintain it without the AI. During an AI blackout, 77 percent failed a maintenance task, against 39 percent with an explanation gate. This was a 2026 between-subjects experiment with 78 AI-native learners in Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study that found non-technical users blocked at maintenance. The tasks were short, not months of upkeep.',
+            claimId: 'vibe_coding-50',
+            check: { statement: 'In a 2026 experiment, builders who let the AI write freely produced code that worked worse than scaffolded builders\' code.', verdict: 'False' },
+            badge: 'Cursor on Claude 3.5 Sonnet, 2026',
+        },
+    ],
+    myth: {
+        claimId: 'vibe_coding-66',
+        heading: 'The myth of idea to maintained product',
+        text: 'The belief goes like this: an AI app builder takes a non-technical user from an idea to a deployed product that the user maintains. We searched the research for this belief and found it contradicted. Builders market creation for everyone, yet in 2025 and 2026 non-technical users stalled at deployment and upkeep, product teams kept vibe coding to prototypes, and novices\' task completion fell as tasks moved past onboarding.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Novices in an AI full-site generator finished onboarding, then task completion fell to 67 percent as the work moved to customization. To what share did it fall next?',
+                min: 0, max: 100, low: 33, high: 33, unit: 'percent', claimId: 'vibe_coding-67',
+                reveal: '33 percent, for twelve novices with Wix ADI in 2025.',
+            },
+            {
+                question: 'Builders who let the AI write freely took a maintenance task during an AI blackout. What share of them failed it?',
+                min: 0, max: 100, low: 77, high: 77, unit: 'percent', claimId: 'vibe_coding-50',
+                reveal: '77 percent, in a 2026 experiment with 78 AI-native learners.',
+            },
+            {
+                question: 'Builders who worked with an explanation gate took the same task. What share of them failed it?',
+                min: 0, max: 100, low: 39, high: 39, unit: 'percent', claimId: 'vibe_coding-50',
+                reveal: '39 percent, in the same 2026 experiment.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'A clinic manager with no coding experience built a patient-intake tool with an AI app builder in an afternoon. The manager plans to deploy it, customize it for each of five clinics, and maintain it alone, with the AI making every change. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Stop the project, because a person without coding experience cannot build a working tool at all.',
+                claimId: 'vibe_coding-31',
+                feedback: 'The finding "Domain experts and a working single-purpose tool" rules this out.',
+            },
+            {
+                text: 'Let the manager deploy it alone, because a working prototype means that deployment needs no technical help.',
+                claimId: 'vibe_coding-10',
+                feedback: 'The finding "A throw-away prototype against deployment and upkeep" rules this out.',
+            },
+            {
+                text: 'Expect the customization for each clinic to go as smoothly as the first build did.',
+                claimId: 'vibe_coding-67',
+                feedback: 'The finding "Onboarding against customization in a site generator" rules this out.',
+            },
+            {
+                text: 'Skip any plan for upkeep without the AI, because a builder can maintain any code that works.',
+                claimId: 'vibe_coding-50',
+                feedback: 'The finding "Free AI writing against an explanation gate" rules this out.',
+            },
+            {
+                text: 'Keep the tool as a prototype, and bring in a developer for the deployment, the customization for each clinic and a way to maintain it without the AI.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover what fails when an app goes live, such as deployment and load.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz790Lessons: readonly Lesson[] = [whereTheEvidenceStops, theProductionReadinessCliff, nonCodersPastThePrototype];
