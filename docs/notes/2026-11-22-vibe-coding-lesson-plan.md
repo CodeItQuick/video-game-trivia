@@ -650,3 +650,14 @@ The batches log each decision here, with the ticket id first.
   Overlap lesson, in place of lesson 17. An Overlap link wins over the chain
   (`writing-a-lesson`). This replaces QUIZ-788-4. Its `notCovered` sentence
   now names self-verification.
+- E55-area-read-1. The fresh read of the whole area (Step 9) found two
+  slips in lesson 18. The `-88` check dated the studies by the 2023 model,
+  so it now says "With a 2023 code model and GPT-4o mini 2026". Its boss
+  fight said that lesson 19 covers whether an explanation helps the model,
+  but lesson 19 is about the novice, so it now says "helps a novice fix it".
+- E55-area-read-2. Smaller fixes from the same read: the `-47` strings say
+  "models not compared", the row's words; the `-42` strings say that o1 was
+  best, not the only model; the lesson 24 alt dates `-10` by its three
+  sources and gives `-50` its comparison; lesson 6 no longer names
+  specification writing, which no linked lesson covers; and one alt gets a
+  missing space.

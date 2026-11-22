@@ -628,7 +628,7 @@ exports.aWholeAppFromASpec = {
         ],
     },
     bossFight: {
-        notCovered: 'This lesson does not cover why benchmark scores on single functions do not carry over to whole apps, or how to write the specification.',
+        notCovered: 'This lesson does not cover why benchmark scores on single functions do not carry over to whole apps.',
         seeLessonId: 'benchmark-scores-do-not-carry-over',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
@@ -762,7 +762,7 @@ exports.aFrontendOverAnEmptyBackend = {
                 ['The frontend against the backend of a generated website', 'The frontend only, with visual effects that mask missing data processing and storage', 'A benchmark and six platforms, 2026, models not named'],
                 ['Basic functions against system design and the data layer', 'Pass basic functionality, fail on system design, the data layer and resource management', 'Six agents and a backend study, 2026, models not named'],
                 ['Few structural requirements against a fully specified backend', 'Assertion pass rates fell 27.28 points on average, with data-layer defects the leading cause', '100 tasks in eight frameworks, 2026, models not named'],
-                ['Minimal frameworks against convention-heavy ones', 'More failures in less popular or convention-heavy frameworks', '392 backend tasks with OpenAI o1, 2025, and eight frameworks, 2026'],
+                ['Minimal frameworks against convention-heavy ones', 'More failures in less popular or convention-heavy frameworks', '392 backend tasks with OpenAI o1 best, 2025, and eight frameworks, 2026'],
             ],
             claimIds: ['vibe_coding-44', 'vibe_coding-37', 'vibe_coding-18', 'vibe_coding-42'],
         },
@@ -795,7 +795,7 @@ exports.aFrontendOverAnEmptyBackend = {
             text: 'Does the framework that you pick change the result? Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones. A 2025 benchmark of 392 backend tasks and the 2026 constraint study in eight frameworks found this. In the 2025 benchmark, OpenAI o1 was the best model, at 62 percent correct. The 2026 study does not name its models.',
             claimId: 'vibe_coding-42',
             check: { statement: 'In 2025 and 2026 studies, generated backends failed more in minimal frameworks than in convention-heavy ones.', verdict: 'False' },
-            badge: '392 tasks with o1 2025, eight frameworks 2026',
+            badge: '392 tasks, o1 best 2025, eight frameworks 2026',
         },
     ],
     gapGuesser: {
@@ -859,7 +859,7 @@ exports.extendingCodeVersusBuildingIt = {
     idea: 'Suppose that you have a working app, and you want one more feature. You can ask the model to add it to the code that you have, or to build the whole thing again with the feature in. Adding one feature to working code sounds like the easy option, and it often feels that way right up to the first error. This lesson looks at how models do when they extend code against when they build it, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Extending a stable reference codebase is easier for a model than building the same application from zero, in a 2026 benchmark, ViBench, whose models include Claude Opus 4.6 and GPT-5.2. Errors compound when a model extends code that it generated itself: seven of nine models degraded in the Vibe-on-Vibe setting, with complete failure rates rising sharply, in the same 2026 study.Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks, in a 2025 benchmark with four leading models of 2025, not named.',
+        alt: 'Extending a stable reference codebase is easier for a model than building the same application from zero, in a 2026 benchmark, ViBench, whose models include Claude Opus 4.6 and GPT-5.2. Errors compound when a model extends code that it generated itself: seven of nine models degraded in the Vibe-on-Vibe setting, with complete failure rates rising sharply, in the same 2026 study. Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks, in a 2025 benchmark with four leading models of 2025, not named.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -1813,7 +1813,7 @@ exports.whenRePromptingStopsWorking = {
             heading: 'Adding detail against starting over or reading the code',
             text: 'So what do novices do when the program is wrong? When a generated program is wrong, novices add detail to the request instead of starting over or reading the code. Beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests. The sources are 120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026.',
             claimId: 'vibe_coding-88',
-            check: { statement: 'In 2023 and 2026 studies, novices with a failing prompt started over instead of adding detail.', verdict: 'False' },
+            check: { statement: 'With a 2023 code model and GPT-4o mini 2026, novices with a failing prompt started over instead of adding detail.', verdict: 'False' },
             badge: 'Novices, a 2023 model and GPT-4o mini 2026',
         },
         {
@@ -1872,7 +1872,7 @@ exports.whenRePromptingStopsWorking = {
         ],
     },
     bossFight: {
-        notCovered: 'This lesson does not cover whether an explanation of the error helps the model fix it.',
+        notCovered: 'This lesson does not cover whether an explanation of the error helps a novice fix it.',
         seeLessonId: 'explaining-the-error',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
@@ -1893,7 +1893,7 @@ exports.explainingTheError = {
     idea: 'Suppose that a new developer on your team pastes an error from generated code into a chat window and asks what it means. The model answers in friendly plain language, and the developer nods along. Twenty minutes later the error is still there. This lesson looks at what kind of error help speeds the repair of a novice, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Novices who ask an AI for debugging help mostly send short requests with little context, in a 2023 semester of the GPT-3.5 era and a 2025 lab study with ChatGPT, with no model version named. A plain-language LLM explanation makes novices feel that an error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks in 2024, and perceived gains did not reach debugging performance in a 2026 study. Error help shaped like an expert explanation speeds novice repair where a stock LLM explanation does not, with GPT-4 in 2024 and GPT-4o in 2025. In one 2025 study, students who asked the LLM to fix errors were more likely to end with runnable code, with the models not named.',
+        alt: 'Novices who ask an AI for debugging help mostly send short requests with little context, in a 2023 semester of the GPT-3.5 era and a 2025 lab study with ChatGPT, with no model version named. A plain-language LLM explanation makes novices feel that an error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks in 2024, and perceived gains did not reach debugging performance in a 2026 study. Error help shaped like an expert explanation speeds novice repair where a stock LLM explanation does not, with GPT-4 in 2024 and GPT-4o in 2025. In one 2025 study, students who asked the LLM to fix errors were more likely to end with runnable code, with the models not compared.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -1902,7 +1902,7 @@ exports.explainingTheError = {
                 ['Short debugging requests against requests with context', 'Mostly short, with little context, and the 2025 ChatGPT users rarely refined them', 'Students, 2023 GPT-3.5 era and 2025 ChatGPT'],
                 ['A plain-language explanation against a faster fix', 'Felt clearer, and GPT-4 beat compiler messages in 1 of 6 tasks', 'GPT-4, 2024, and 103 participants, 2026'],
                 ['An expert-style explanation against a stock LLM explanation', 'Expert-shaped help sped repair, although 2025 students preferred the baseline', 'CS1 students, GPT-4 2024 and GPT-4o 2025'],
-                ['Queries that ask for a fix against queries that do not', 'More likely to end with runnable code, regardless of prior knowledge', 'One 2025 study, models not named'],
+                ['Queries that ask for a fix against queries that do not', 'More likely to end with runnable code, regardless of prior knowledge', 'One 2025 study, models not compared'],
             ],
             claimIds: ['vibe_coding-82', 'vibe_coding-27', 'vibe_coding-83', 'vibe_coding-47'],
         },
@@ -1939,8 +1939,8 @@ exports.explainingTheError = {
             heading: 'Queries that ask for a fix against queries that do not',
             text: 'And what about asking the model to fix the error outright? Students building a frontend through an LLM alone were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge. One 2025 study found this, with students restricted to LLM-written code on a frontend framework. The row does not name or compare the models. It holds for runnable code at the end of that task, and it does not say that the code was correct.',
             claimId: 'vibe_coding-47',
-            check: { statement: 'In one 2025 study, models not named, fix requests helped only students with prior programming knowledge.', verdict: 'False' },
-            badge: 'One 2025 study, models not named',
+            check: { statement: 'In one 2025 study, models not compared, fix requests helped only students with prior programming knowledge.', verdict: 'False' },
+            badge: 'One 2025 study, models not compared',
         },
     ],
     myth: {
@@ -2446,7 +2446,7 @@ exports.nonCodersPastThePrototype = {
     idea: 'Suppose that a clinic manager who has never written code builds a working tool in an afternoon with an AI app builder. The tool works, the staff like it, and the manager now plans to run it alone for years. Everyone is impressed, the manager most of all. This lesson looks at how far a non-coder gets past the prototype, in studies and case reports from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Domain experts with little or no coding experience built working single-purpose tools quickly, an omics analysis platform in under 10 minutes and four prompts and a clinical inventory app meeting all eight requirements in about 13 hours, in 2026 self-evaluated case reports, one with Claude Code on Claude Sonnet 4.6. Non-technical users build high-fidelity throw-away prototypes, but deployment and long-term maintenance stay dependent on technical expertise, in 2025 and 2026 studies with no model named. Novices in an AI full-site generator, Wix ADI in 2025 with no model named, finished onboarding, then task completion fell to 67 and then 33 percent. Builders who let the AI write freely, in Cursor on Claude 3.5 Sonnet in 2026, produced working code, but 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate.',
+        alt: 'Domain experts with little or no coding experience built working single-purpose tools quickly, an omics analysis platform in under 10 minutes and four prompts and a clinical inventory app meeting all eight requirements in about 13 hours, in 2026 self-evaluated case reports, one with Claude Code on Claude Sonnet 4.6. Non-technical users build high-fidelity throw-away prototypes, but deployment and long-term maintenance stay dependent on technical expertise, in a 2026 survey, a 2025 hackathon and a 2026 account, with no model named. Novices in an AI full-site generator, Wix ADI in 2025 with no model named, finished onboarding, then task completion fell to 67 and then 33 percent. Builders who let the AI write freely, in Cursor on Claude 3.5 Sonnet in 2026, produced code that worked as well as the code of scaffolded builders, but 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
