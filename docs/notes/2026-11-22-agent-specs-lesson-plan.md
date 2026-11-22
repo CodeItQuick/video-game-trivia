@@ -410,3 +410,9 @@ The batches log each decision here, with the ticket id first.
   passed. The domain suite then failed one random game test, a different one
   on each run, and no lesson test. The batch did not change a timeout or a
   game test.
+- QUIZ-800-11. A fresh read found four slips, and each one held against its
+  row. The lesson 10 alt now says that both F1 gains came from the one
+  ALFWorld study. The lesson 11 alt and the `-87` table row now give the 1.5
+  to 2.7 times figure to the 2025 tool-calling agents only. The `-90` badge
+  of lesson 12 now says "Two 2026 studies, models not named", because the
+  count of six models is true of the benchmark only.

@@ -339,7 +339,7 @@ export const whenAskingPaysOff: Lesson = {
     idea: 'Suppose that your coding agent gets a vague ticket. It can stop and ask you, or it can guess and get on with it. Asking sounds like the polite choice, but an agent that asks about everything is the colleague who messages you every five minutes. This lesson looks at when the chance to ask pays off, and at what helps an agent decide to ask, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'When an agent can obtain the missing information from the user, its performance on underspecified tasks rises by up to 74 percent over the non-interactive setting, in four studies from 2024 to 2026 that name a model only for the GPT-4 figures. Permissive instructions make agents over-ask on clear tasks, and conservative instructions make them silently default on ambiguous ones, in 2026 studies, and the row does not name the models. Separating ambiguity detection from action improves the decision to ask, in two 2026 studies, and the larger F1 gain was on web and household tasks, not code.',
+        alt: 'When an agent can obtain the missing information from the user, its performance on underspecified tasks rises by up to 74 percent over the non-interactive setting, in four studies from 2024 to 2026 that name a model only for the GPT-4 figures. Permissive instructions make agents over-ask on clear tasks, and conservative instructions make them silently default on ambiguous ones, in 2026 studies, and the row does not name the models. Separating ambiguity detection from action improves the decision to ask, in two 2026 studies, and both F1 gains came from one study on web and household tasks, not code.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -437,7 +437,7 @@ export const whichQuestionsToAsk: Lesson = {
     idea: 'Suppose that your agent now asks before it acts, and it sends you a list of fourteen questions. Half of them ask what the code already says, such as the name of the test runner. You answer every one, because each looked reasonable, and your lunch goes cold. This lesson looks at which questions are worth asking, and how many, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'The clarifying questions worth asking are task-level questions whose answers change the program behavior, and questions about details in the codebase add little, in 2025 and 2026 studies that name no model version. An 8B clarification module trained on which information predicts success matched the GPT-5 resolution rate on underspecified issues with 41 percent fewer questions, in one 2026 study with simulated users. More clarifying questions give diminishing returns, and targeted selection matched or beat broad asking with 1.5 to 2.7 times fewer questions, in studies from 2023 to 2026, only one of them on code.',
+        alt: 'The clarifying questions worth asking are task-level questions whose answers change the program behavior, and questions about details in the codebase add little, in 2025 and 2026 studies that name no model version. An 8B clarification module trained on which information predicts success matched the GPT-5 resolution rate on underspecified issues with 41 percent fewer questions, in one 2026 study with simulated users. More clarifying questions give diminishing returns, in studies from 2023 to 2026, only one of them on code. Targeted selection matched or beat broad asking with 1.5 to 2.7 times fewer questions, with tool-calling agents in 2025 whose models the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -445,7 +445,7 @@ export const whichQuestionsToAsk: Lesson = {
             rows: [
                 ['Task-level questions against questions the codebase answers', 'Questions whose answers change the behavior are worth asking, and the rest add little', '2025 and 2026 studies, model versions not named'],
                 ['Information that predicts success against every missing detail', 'An 8B module matched GPT-5 with 41 percent fewer questions', 'One study, 2026, an 8B module against GPT-5'],
-                ['Targeted questions against broad asking', 'Equal or better results with 1.5 to 2.7 times fewer questions', '2023 to 2026, only one study on code'],
+                ['Targeted questions against broad asking', 'Diminishing returns, and equal or better results with 1.5 to 2.7 times fewer questions for tool-calling agents in 2025', '2023 to 2026, only one study on code'],
             ],
             claimIds: ['agent_specs-86', 'agent_specs-19', 'agent_specs-87'],
         },
@@ -567,7 +567,7 @@ export const fromQuestionsToARequirementsDocument: Lesson = {
             text: 'Does a coding-agent harness do the clarifying better? A coding-agent harness adds little to requirement clarification over its base model. On 341 repository-level tasks with simulated users, the same 2026 benchmark with six LLMs found that harnesses did not improve the requirement document over the base LLMs. A second 2026 study found that CONTRA, with the same LLM, beat Claude Code and OpenHands on clarification recall and F1. The row names the tools, but not the models.',
             claimId: 'agent_specs-90',
             check: { statement: 'In a 2026 benchmark, models not named, harnesses clearly improved the requirement document over their base models.', verdict: 'False' },
-            badge: '2026 studies, six models not named',
+            badge: 'Two 2026 studies, models not named',
         },
         {
             heading: 'A checklist-completed prompt against clarifying questions',
