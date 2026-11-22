@@ -25,7 +25,7 @@ exports.whatAnIssueNeedsForAnAgent = {
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-797. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['A short real request against the curated benchmark issue', '6.4 points lower resolution on average, and the model ranking can change', 'One 2026 study, seven models not named'],
+                ['A short real request against the curated benchmark issue', '6.4 points lower resolution on average, and the model ranking can change', 'One study, 2026, seven models not named'],
                 ['Concrete, executable parts against the rest of the issue', 'Fix suggestions, reproduction scripts and localization information predicted success', '87 agents, with Qwen and Gemma ablations, 2026'],
                 ['Bug report habits for humans against what predicts agent success', 'Prose steps to reproduce and a readable description contributed little or correlated with lower success', 'The same 2026 study, model versions not named'],
             ],
