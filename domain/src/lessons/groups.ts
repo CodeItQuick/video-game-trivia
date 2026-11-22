@@ -336,6 +336,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'spec-first-moves-the-effort',
             'the-model-behind-the-spec',
             'one-spec-two-agents',
+            'when-the-spec-and-the-code-drift',
+            'what-spec-driven-tools-deliver',
         ]),
     ],
 };
