@@ -30161,6 +30161,8 @@ order and the "Next lesson" link, and every test still passes.
 
 ## E55 — Vibe Coding Lessons
 
+**E55 is complete, 2026-11-22.** Vibe Coding has 26 lessons in five groups, in the reading order of the plan, and the claims script lists no claim without a lesson. The user read the lessons. The `adversarial-pr-review` left no finding. QUIZ-792 to QUIZ-796 stay open from the run.
+
 Filed on 2026-11-22, after E54. The user asked for lessons for the Vibe Coding
 branch, with this backlog as the record.
 
@@ -30206,7 +30208,7 @@ question on a lesson claim links to its lesson.
 ---
 
 ### QUIZ-783 · Write the builder, programming knowledge and intent lessons
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
 
 Lessons 1 Who vibe codes, 2 Programming knowledge still counts, and 3 Saying what you want of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The plan table names the claims, the myth and the
@@ -30244,12 +30246,14 @@ no lesson, and no other batch can start.
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-22 in commit `78137d06` on `more-lessons-available`. `who-vibe-codes`, `programming-knowledge-still-counts`, `saying-what-you-want` in `domain/src/lessons/vibe_coding.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Commit:** `! C Add the builder, programming knowledge and intent lessons`
 
 ---
 
 ### QUIZ-784 · Write the tool skill, build leadership and whole-app lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-783
 **Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
 
@@ -30278,12 +30282,14 @@ own worktree on `quiz-784-vibe-coding`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-22 in merge `d1fe3fe1` on `more-lessons-available`. `what-predicts-skill-with-the-tools`, `who-leads-the-build`, `a-whole-app-from-a-spec` in `domain/src/lessons/vibe_coding.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Commit:** `! C Add the tool skill, build leadership and whole-app lessons`
 
 ---
 
 ### QUIZ-785 · Write the benchmark transfer, missing backend and code extension lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-783
 **Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
 
@@ -30310,12 +30316,14 @@ batch in its own worktree on `quiz-785-vibe-coding`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-22 in merge `f2091ab7` on `more-lessons-available`. `benchmark-scores-do-not-carry-over`, `a-frontend-over-an-empty-backend`, `extending-code-versus-building-it` in `domain/src/lessons/vibe_coding.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Commit:** `! C Add the benchmark transfer, missing backend and code extension lessons`
 
 ---
 
 ### QUIZ-786 · Write the build success, working build and run-the-app lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-783
 **Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
 
@@ -30344,12 +30352,14 @@ own worktree on `quiz-786-vibe-coding`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-22 in merge `c5864d08` on `more-lessons-available`. `it-builds-but-does-it-do-the-job`, `what-a-working-build-needs`, `checking-by-running-the-app` in `domain/src/lessons/vibe_coding.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Commit:** `! C Add the build success, working build and run-the-app lessons`
 
 ---
 
 ### QUIZ-787 · Write the unread code, silent failure and no-reading check lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-783
 **Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
 
@@ -30376,12 +30386,14 @@ batch in its own worktree on `quiz-787-vibe-coding`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-22 in merge `4ec06ccf` on `more-lessons-available`. `cannot-read-cannot-check`, `silent-failures`, `checking-without-reading-the-code` in `domain/src/lessons/vibe_coding.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Commit:** `! C Add the unread code, silent failure and no-reading check lessons`
 
 ---
 
 ### QUIZ-788 · Write the check tool, prompt loop and re-prompting lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-783
 **Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
 
@@ -30410,12 +30422,14 @@ own worktree on `quiz-788-vibe-coding`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-22 in merge `a015e385` on `more-lessons-available`. `handing-the-check-to-a-tool`, `a-loop-not-one-prompt`, `when-re-prompting-stops-working` in `domain/src/lessons/vibe_coding.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Commit:** `! C Add the check tool, prompt loop and re-prompting lessons`
 
 ---
 
 ### QUIZ-789 · Write the error explanation, fix loop and waiting lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-783
 **Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
 
@@ -30442,12 +30456,14 @@ batch in its own worktree on `quiz-789-vibe-coding`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-22 in merge `3f75cbea` on `more-lessons-available`. `explaining-the-error`, `fixing-it-or-asking-again`, `where-the-waiting-sits` in `domain/src/lessons/vibe_coding.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Commit:** `! C Add the error explanation, fix loop and waiting lessons`
 
 ---
 
 ### QUIZ-790 · Write the evidence limit, readiness cliff and non-coder lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-783
 **Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
 
@@ -30476,12 +30492,14 @@ own worktree on `quiz-790-vibe-coding`, and merge it into
 - `writing-a-lesson` carries each gap that this run found
 - The user read the batch
 
+**Shipped:** 2026-11-22 in merge `641e9ec8` on `more-lessons-available`. `where-the-evidence-stops`, `the-production-readiness-cliff`, `non-coders-past-the-prototype` in `domain/src/lessons/vibe_coding.ts`. A fresh agent read passed it after at most one fix round. The user read the area on 2026-11-22.
+
 **Commit:** `! C Add the evidence limit, readiness cliff and non-coder lessons`
 
 ---
 
 ### QUIZ-791 · Write the deployment and accessibility lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-783
 **Discovered by:** planning the Vibe Coding lessons on 2026-11-22, after E54.
 
@@ -30516,6 +30534,8 @@ batch in its own worktree on `quiz-791-vibe-coding`, and merge it into
   same change as `NOW.md`
 - The user gets one report: the claims script result, the lesson and ticket
   counts, and the read results
+
+**Shipped:** 2026-11-22 in merge `21d74233` on `more-lessons-available`. `what-fails-on-the-way-live`, `accessibility-of-generated-apps` in `domain/src/lessons/vibe_coding.ts`. A fresh agent read passed it after at most one fix round. The epic close ran after it: the claims script prints 0, a fresh read of the whole area found slips that `be7f0f10` fixed, and `adversarial-pr-review` left no finding. The user read the area on 2026-11-22.
 
 **Commit:** `! C Add the deployment and accessibility lessons`
 
@@ -31406,15 +31426,15 @@ flake can be fixed or tied to QUIZ-301.
 | QUIZ-780 | A gap guesser round fails on a figure with a thousands comma                                                                  | E54 Context & Retrieval Lessons              | P3 | Yes       |
 | QUIZ-781 | Ledger row `-37` says "doubling" for a fourfold change                                                                        | E54 Context & Retrieval Lessons              | P3 | Yes       |
 | QUIZ-782 | No test pins the reading order inside a lesson group                                                                          | E54 Context & Retrieval Lessons              | P3 | Yes       |
-| QUIZ-783 | Write the builder, programming knowledge and intent lessons                                                                   | E55 Vibe Coding Lessons                      | P2 | No        |
-| QUIZ-784 | Write the tool skill, build leadership and whole-app lessons                                                                  | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-785 | Write the benchmark transfer, missing backend and code extension lessons                                                      | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-786 | Write the build success, working build and run-the-app lessons                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-787 | Write the unread code, silent failure and no-reading check lessons                                                            | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-788 | Write the check tool, prompt loop and re-prompting lessons                                                                    | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-789 | Write the error explanation, fix loop and waiting lessons                                                                     | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-790 | Write the evidence limit, readiness cliff and non-coder lessons                                                               | E55 Vibe Coding Lessons                      | P3 | No        |
-| QUIZ-791 | Write the deployment and accessibility lessons                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-783 | Write the builder, programming knowledge and intent lessons                                                                   | E55 Vibe Coding Lessons                      | P2 | Yes       |
+| QUIZ-784 | Write the tool skill, build leadership and whole-app lessons                                                                  | E55 Vibe Coding Lessons                      | P3 | Yes       |
+| QUIZ-785 | Write the benchmark transfer, missing backend and code extension lessons                                                      | E55 Vibe Coding Lessons                      | P3 | Yes       |
+| QUIZ-786 | Write the build success, working build and run-the-app lessons                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
+| QUIZ-787 | Write the unread code, silent failure and no-reading check lessons                                                            | E55 Vibe Coding Lessons                      | P3 | Yes       |
+| QUIZ-788 | Write the check tool, prompt loop and re-prompting lessons                                                                    | E55 Vibe Coding Lessons                      | P3 | Yes       |
+| QUIZ-789 | Write the error explanation, fix loop and waiting lessons                                                                     | E55 Vibe Coding Lessons                      | P3 | Yes       |
+| QUIZ-790 | Write the evidence limit, readiness cliff and non-coder lessons                                                               | E55 Vibe Coding Lessons                      | P3 | Yes       |
+| QUIZ-791 | Write the deployment and accessibility lessons                                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
 | QUIZ-792 | Two Vibe Coding claim counts on disk are stale                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
 | QUIZ-793 | Two Vibe Coding rows give one study two sample sizes                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
 | QUIZ-794 | A gap guesser unit of "percent" reads as "50percent"                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |

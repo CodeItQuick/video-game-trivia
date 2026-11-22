@@ -20,7 +20,7 @@ Upstream: `inception/requirements-analysis/requirements.md` (FR1 to FR6, NFR1 to
 - [x] **Step 8. Merge each batch as soon as it is done.** Merge into `more-lessons-available` with a real merge commit (`! m Merge QUIZ-<n> ...`). Resolve conflicts in `vibe_coding.ts`, `groups.ts` and the test literals by keeping both sides in plan order. Run the domain build again so that the merge result carries the rebuilt dist, then run the claims script and the unit-scoped tests. Mark the ticket done with its `Shipped:` note. (FR4.4, FR5.2, FR5.3)
 - [x] **Step 9. Run the pass test (last ticket close).** `claims-without-lesson.mjs vibe_coding` prints 0, each lesson has a group and an `order` that `groups.ts` reads, and a fresh agent read of the whole area finds no overclaim. Run `npm test`, `npm run build` and `npm run lint:domain`, and the coverage report against the Step 1 baseline. (FR4.5, NFR3)
 - [x] **Step 10. Run `adversarial-pr-review`** on the E55 diff from its merge base. Fix, file or hand to the person each surviving finding. (FR6.1)
-- [ ] **Step 11. Close the epic.** Mark E55 done in `jira.md`, update `NOW.md`, and run `validate-backlog.mjs`, in one `. d` commit. No push. The person reads the lessons before the close (`writing-a-lesson`, step 8). (FR6.2, FR6.3)
+- [x] **Step 11. Close the epic.** Mark E55 done in `jira.md`, update `NOW.md`, and run `validate-backlog.mjs`, in one `. d` commit. No push. The person reads the lessons before the close (`writing-a-lesson`, step 8). (FR6.2, FR6.3)
 
 ## Testing Contract
 
