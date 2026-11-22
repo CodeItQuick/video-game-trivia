@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz803Lessons = exports.testsAsTheSpecification = exports.theRegressionSuiteAsDone = exports.tellingTheAgentToWriteTests = exports.quiz802Lessons = exports.testsWrittenApartFromTheCode = exports.planningAWholeRepository = exports.fixedPlansAndPlansThatAdapt = exports.quiz801Lessons = exports.aBadPlanIsWorseThanNone = exports.aPlanTheAgentDoesNotFollow = exports.planningBeforeTheCode = exports.quiz800Lessons = exports.fromQuestionsToARequirementsDocument = exports.whichQuestionsToAsk = exports.whenAskingPaysOff = exports.quiz799Lessons = exports.consistentOutputIsNotAClearTask = exports.aGapBecomesASilentGuess = exports.agentsRarelyAsk = exports.quiz798Lessons = exports.constraintsASpecCanCarry = exports.securityStartsWithAClearTask = exports.genericAndSpecificQualityInstructions = exports.quiz797Lessons = exports.theRightDetailNotMoreDetail = exports.theShapeOfASpec = exports.whatAnIssueNeedsForAnAgent = void 0;
+exports.quiz804Lessons = exports.aModelWritingItsOwnSpec = exports.gherkinScenariosAsAcceptanceCriteria = exports.formalContractsInTheSpec = exports.quiz803Lessons = exports.testsAsTheSpecification = exports.theRegressionSuiteAsDone = exports.tellingTheAgentToWriteTests = exports.quiz802Lessons = exports.testsWrittenApartFromTheCode = exports.planningAWholeRepository = exports.fixedPlansAndPlansThatAdapt = exports.quiz801Lessons = exports.aBadPlanIsWorseThanNone = exports.aPlanTheAgentDoesNotFollow = exports.planningBeforeTheCode = exports.quiz800Lessons = exports.fromQuestionsToARequirementsDocument = exports.whichQuestionsToAsk = exports.whenAskingPaysOff = exports.quiz799Lessons = exports.consistentOutputIsNotAClearTask = exports.aGapBecomesASilentGuess = exports.agentsRarelyAsk = exports.quiz798Lessons = exports.constraintsASpecCanCarry = exports.securityStartsWithAClearTask = exports.genericAndSpecificQualityInstructions = exports.quiz797Lessons = exports.theRightDetailNotMoreDetail = exports.theShapeOfASpec = exports.whatAnIssueNeedsForAnAgent = void 0;
 // The lessons of Agent Specs & Planning, in twelve batches (E56). The plan is
 // docs/notes/2026-11-22-agent-specs-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -2184,10 +2184,322 @@ exports.testsAsTheSpecification = {
             },
         ],
     },
-    // QUIZ-803. No seeLessonId: the next lesson of the group, formal-contracts-in-the-spec, comes in QUIZ-804 (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover formal contracts written into the specification.',
+        seeLessonId: 'formal-contracts-in-the-spec',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz803Lessons = [exports.tellingTheAgentToWriteTests, exports.theRegressionSuiteAsDone, exports.testsAsTheSpecification];
+// ---- QUIZ-804: lessons 22 and 23, Acceptance Criteria & Tests, and lesson 24, Drafting & Reviewing Specs. ----
+exports.formalContractsInTheSpec = {
+    id: 'formal-contracts-in-the-spec',
+    area: 'agent_specs',
+    title: 'Formal contracts in the spec',
+    claimIds: ['agent_specs-117', 'agent_specs-43', 'agent_specs-24', 'agent_specs-116'],
+    headings: {
+        idea: 'Is a Passing Suite Enough?',
+        show: 'What Each Contract Did',
+        apply: 'Writing the Contract',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your specification for a coding agent says what the code does in plain prose, and the tests pass. The patch goes in, and everybody goes home happy. But does a passing suite mean that the patch is right? This lesson looks at what a specification gains from a contract, from preconditions and postconditions up to a full formal specification, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Explicit preconditions and postconditions in a class-level specification significantly raised pass@k for six 2025 models that the row does not name, more in Python than in C++ and most for the smaller models. An agent that first wrote down pre-conditions, post-conditions and undefined behavior before it wrote tests raised bug detection by 9.8 points and branch coverage by 2.5 points, on production bugs at Google in 2026, with a model that the row does not name. A correct formal specification lifted Claude Opus 4.8 from 85 to 95 percent on real issues in 2026, while a structured natural-language specification did not remove the test-passing patches that admitted counterexamples. Adding a natural-language description to a formal specification did not significantly improve verified code generation, in a 2025 preprint with models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-804. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Preconditions and postconditions in a class-level spec against none', 'Pass@k rose significantly, more in Python than in C++, most for smaller models', 'One 2025 study, six models not named'],
+                ['Contracts written down before the tests against tests written straight away', '9.8 points more bug detection and 2.5 points more branch coverage', 'Production bugs at Google, 2026, model not named'],
+                ['A correct formal specification against a structured natural-language one', 'From 85 to 95 percent on real issues, and the prose did not remove the patches with counterexamples', 'Claude Opus 4.8, SWE-bench Verified, 2026'],
+                ['A formal specification with a prose description against one without', 'No significant gain in verified code generation', '2025 preprint, one benchmark, models not named'],
+            ],
+            claimIds: ['agent_specs-117', 'agent_specs-43', 'agent_specs-24', 'agent_specs-116'],
+        },
+    },
+    // QUIZ-804. From the smallest contract (conditions in the specification), to the agent that writes the contract before its tests, to a full formal specification, to the limit of prose on top of it.
+    findings: [
+        {
+            heading: 'Preconditions and postconditions in a class-level spec against none',
+            text: 'Where does a contract start? Writing explicit preconditions and postconditions into a class-level specification significantly raised pass@k when six LLMs built a medium-complexity system. The gain was larger in Python than in C++, and largest for the smaller models. One 2025 study in IEEE Access found this with six models that the row does not name, on one system. The abstract gives no effect size.',
+            claimId: 'agent_specs-117',
+            check: { statement: 'In one 2025 study, explicit preconditions and postconditions in a class-level specification raised pass@k most for the smaller models.', verdict: 'True' },
+            badge: 'One 2025 study, six models not named',
+        },
+        {
+            heading: 'Contracts written down before the tests against tests written straight away',
+            text: 'What if the agent writes the tests, not the code? Making an agent first write down pre-conditions, post-conditions and undefined behavior before it writes tests raised bug detection by 9.8 points and branch coverage by 2.5 points. A 2026 study found this on production bugs at Google. The row does not name the model.',
+            claimId: 'agent_specs-43',
+            check: { statement: 'In a 2026 study at Google, model not named, writing down pre-conditions before tests lowered bug detection.', verdict: 'False' },
+            badge: 'Production bugs at Google, 2026, model not named',
+        },
+        {
+            heading: 'A correct formal specification against a structured natural-language one',
+            text: 'So what does a full formal specification buy? A correct formal specification lifted Claude Opus 4.8 from 85 to 95 percent on real issues, in a 2026 study of 500 SWE-bench Verified issues with formally verified correctness. A structured natural-language specification did not remove the test-passing patches that admitted counterexamples. In that study, a quarter of test-passing patches admitted counterexamples.',
+            claimId: 'agent_specs-24',
+            check: { statement: 'In 2026, a structured natural-language specification removed the test-passing patches that admitted counterexamples, with Claude Opus 4.8.', verdict: 'False' },
+            badge: 'Claude Opus 4.8, SWE-bench Verified, 2026',
+            aside: {
+                heading: 'The same problem before LLMs',
+                text: 'Pre-LLM evidence agrees on the share of patches that pass the tests and are still wrong. Against formal specifications, about 59 percent of test-passing patches from seven repair tools were correct, in 2021.',
+            },
+        },
+        {
+            heading: 'A formal specification with a prose description against one without',
+            text: 'Does a plain-language description on top of the formal one help? Given a formal specification, adding a natural-language description of the same task did not significantly improve verified code generation. A 2025 preprint found this with off-the-shelf LLMs that the row does not name, on 12,504 formal specifications in Dafny, Verus/Rust and Lean. It is one benchmark.',
+            claimId: 'agent_specs-116',
+            check: { statement: 'In a 2025 preprint, models not named, adding a natural-language description to a formal specification significantly improved verified code.', verdict: 'False' },
+            badge: '2025 preprint, one benchmark, models not named',
+            aside: {
+                heading: 'The language mattered more',
+                text: 'In the same preprint, success depended mostly on the language: 82 percent in Dafny, 44 percent in Verus and 27 percent in Lean.',
+            },
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Pre-conditions, post-conditions and undefined behavior written down before the tests: how many points did bug detection gain?',
+                min: 0, max: 30, low: 9.8, high: 9.8, unit: ' points', claimId: 'agent_specs-43',
+                reveal: '9.8 points, on production bugs at Google in 2026, with a model that the row does not name.',
+            },
+            {
+                question: 'A correct formal specification on real issues: Claude Opus 4.8 started at 85 percent. Where did it end?',
+                min: 0, max: 100, low: 95, high: 95, unit: '%', claimId: 'agent_specs-24',
+                reveal: '95 percent, with Claude Opus 4.8 in a 2026 study.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team hands a coding agent a structured natural-language specification and a test suite, and merges what passes. A colleague says that preconditions and postconditions add nothing. Another wants the agent to write its tests straight away, and a third plans to pad every formal specification with a long prose description of the same task. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Leave preconditions and postconditions out of the class-level specification, because they do not change the result.',
+                claimId: 'agent_specs-117',
+                feedback: 'The finding "Preconditions and postconditions in a class-level spec against none" rules this out.',
+            },
+            {
+                text: 'Let the agent write its tests straight away, because writing the conditions down first changes nothing.',
+                claimId: 'agent_specs-43',
+                feedback: 'The finding "Contracts written down before the tests against tests written straight away" rules this out.',
+            },
+            {
+                text: 'Keep the structured prose specification, because it already removes the patches that pass the tests and are still wrong.',
+                claimId: 'agent_specs-24',
+                feedback: 'The finding "A correct formal specification against a structured natural-language one" rules this out.',
+            },
+            {
+                text: 'Add a long prose description to each formal specification, because it significantly improves verified code generation.',
+                claimId: 'agent_specs-116',
+                feedback: 'The finding "A formal specification with a prose description against one without" rules this out.',
+            },
+            {
+                text: 'Write preconditions and postconditions into the specification, have the agent write down the conditions before its tests, and give it a correct formal specification where you can, without a prose copy of it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover acceptance criteria written as Gherkin scenarios.',
+        seeLessonId: 'gherkin-scenarios-as-acceptance-criteria',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.gherkinScenariosAsAcceptanceCriteria = {
+    id: 'gherkin-scenarios-as-acceptance-criteria',
+    area: 'agent_specs',
+    title: 'Gherkin scenarios as acceptance criteria',
+    claimIds: ['agent_specs-118', 'agent_specs-119'],
+    headings: {
+        idea: 'Given a Scenario, Then What?',
+        show: 'What the Scenarios Did',
+        apply: 'Writing the Scenarios',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your product owner writes the acceptance criteria as Given, When, Then scenarios, and you hand them straight to a coding agent. The format reads like a test, so it feels like the agent cannot miss. Or you skip the product owner and let an agent ask its own questions instead. This lesson looks at Gherkin scenarios as acceptance criteria for generated software, in studies from 2024 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Acceptance criteria written as Gherkin user scenarios, completed with the end user, gave better generated software than questioning agents, plus 16.4 percent over the best existing method, with higher user satisfaction, in AgileGen, one author-built system from 2024 with GPT-era models that the row does not name. Coding agents given Gherkin scenarios with embedded JSON implemented simple API scenarios but failed on complex business logic, and the generated APIs carried security vulnerabilities and code-quality issues, in a 2026 pilot study with GPT-5, Claude Sonnet 4.5, Gemini 2.5 Pro and Grok Code Fast 1.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-804. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Gherkin scenarios completed with the end user against questioning agents', 'Better generated software, 16.4 percent over the best existing method, higher user satisfaction', 'AgileGen, 2024, GPT-era models not named'],
+                ['Simple API scenarios against complex business logic', 'Simple scenarios worked, complex business logic failed, and the APIs carried vulnerabilities', '2026 pilot, GPT-5, Claude Sonnet 4.5, two more'],
+            ],
+            claimIds: ['agent_specs-118', 'agent_specs-119'],
+        },
+    },
+    // QUIZ-804. From who completes the scenarios, to how far the scenarios carry the agent.
+    findings: [
+        {
+            heading: 'Gherkin scenarios completed with the end user against questioning agents',
+            text: 'Does writing the scenarios with the end user beat letting an agent ask? Acceptance criteria written as Gherkin user scenarios, completed with the end user, gave better generated software than questioning agents, plus 16.4 percent over the best existing method, with higher user satisfaction. AgileGen, a system published in TOSEM in 2024, found this with GPT-era models that the row does not name. It is one author-built system, tested against baselines.',
+            claimId: 'agent_specs-118',
+            check: { statement: 'In AgileGen, 2024, Gherkin scenarios completed with the end user beat questioning agents on generated software.', verdict: 'True' },
+            badge: 'AgileGen, 2024, GPT-era models not named',
+        },
+        {
+            heading: 'Simple API scenarios against complex business logic',
+            text: 'So can the scenarios carry the whole job? Coding agents given Gherkin scenarios with embedded JSON implemented simple API scenarios but failed on complex business logic. The generated APIs also carried security vulnerabilities and code-quality issues. A 2026 pilot study found this with GPT-5, Claude Sonnet 4.5, Gemini 2.5 Pro and Grok Code Fast 1 on Java APIs.',
+            claimId: 'agent_specs-119',
+            check: { statement: 'In a 2026 pilot, coding agents given Gherkin scenarios handled complex business logic as well as simple API scenarios.', verdict: 'False' },
+            badge: '2026 pilot, GPT-5, Claude Sonnet 4.5, two more',
+            aside: {
+                heading: 'Two variants, no comparison',
+                text: 'The pilot ran two variants: the agents wrote their own tests, or they got a human test suite up front. The abstract does not compare the two.',
+            },
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Gherkin scenarios completed with the end user: how far ahead of the best existing method was the generated software?',
+                min: 0, max: 50, low: 16.4, high: 16.4, unit: '%', claimId: 'agent_specs-118',
+                reveal: '16.4 percent, in AgileGen, one 2024 system with models that the row does not name.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team plans to write the acceptance criteria for a new API as Gherkin scenarios. To save a meeting, one colleague wants an agent to ask its own questions instead of completing the scenarios with the end user. Another plans to hand the scenarios to a coding agent and merge the API, business logic included, with no security review. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Skip the end user and let a questioning agent gather the criteria, because it gives the same software.',
+                claimId: 'agent_specs-118',
+                feedback: 'The finding "Gherkin scenarios completed with the end user against questioning agents" rules this out.',
+            },
+            {
+                text: 'Merge the generated API without a review, because Gherkin scenarios cover the complex business logic and the security.',
+                claimId: 'agent_specs-119',
+                feedback: 'The finding "Simple API scenarios against complex business logic" rules this out.',
+            },
+            {
+                text: 'Complete the Gherkin scenarios with the end user, and then check the complex business logic, the security and the code quality of what the agent builds yourself.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover a model that writes its own specification.',
+        seeLessonId: 'a-model-writing-its-own-spec',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.aModelWritingItsOwnSpec = {
+    id: 'a-model-writing-its-own-spec',
+    area: 'agent_specs',
+    title: 'A model writing its own spec',
+    claimIds: ['agent_specs-25', 'agent_specs-23', 'agent_specs-76', 'agent_specs-26'],
+    headings: {
+        idea: 'Can the Agent Write Its Own Spec?',
+        show: 'How Well Models Wrote Specifications',
+        apply: 'Writing the Spec',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you have learned that a specification helps an agent, and you are busy. Why not ask the agent to write the specification first, and then build to it? It saves you the dull part, and the agent has read the code, or so the thinking goes. This lesson looks at how well models write specifications, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'An agent that had to write its own specification gained nothing over an unaided baseline, only 56 percent of those specifications passed audit, and specification quality tracked the outcome, with Claude Opus 4.8 in 2026. Writing a specification is harder for a model than writing the code: the best of 15 models of 2026 passed 20.2 percent of repository-level executable specification tasks, and model-written formal specifications omitted input assumptions. Model-written postconditions are more often correct than complete, and the gap grows with repository dependencies and method complexity, for five 2026 models that the row does not name.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-804. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['An agent\'s own specification against an unaided baseline', 'No gain, 56 percent passed audit, and specification quality tracked the outcome', 'One 2026 study, Claude Opus 4.8'],
+                ['Writing the specification against writing the code', 'The best of 15 models passed 20.2 percent of repository-level executable specification tasks', '15 models of 2026, not named'],
+                ['Correct postconditions against complete postconditions', 'They held on correct code but missed many defective implementations', 'Five 2026 models not named, 420 tasks'],
+            ],
+            claimIds: ['agent_specs-25', 'agent_specs-23', 'agent_specs-76'],
+        },
+    },
+    // QUIZ-804. From the reader's own case (the agent writes its own specification), to how hard specifications are for models, to the shape of the failure.
+    findings: [
+        {
+            heading: 'An agent\'s own specification against an unaided baseline',
+            text: 'What happens when the agent writes its own specification before it builds? An agent that had to write its own specification gained nothing over an unaided baseline, and only 56 percent of those specifications passed audit. Specification quality tracked the outcome: specifications failed audit on 92 percent of unresolved instances, against 51 percent of resolved ones. A 2026 study found this with Claude Opus 4.8, and the usual failure was a specification that constrained only part of the behavior.',
+            claimId: 'agent_specs-25',
+            check: { statement: 'In a 2026 study with Claude Opus 4.8, a self-written specification gave the agent a clear gain.', verdict: 'False' },
+            badge: 'One 2026 study, Claude Opus 4.8',
+            withMyth: true,
+        },
+        {
+            heading: 'Writing the specification against writing the code',
+            text: 'Is this one agent\'s problem, or are specifications hard for models in general? Writing a specification is harder for a model than writing the code. The best of 15 models of 2026 passed 20.2 percent of repository-level executable specification tasks on CodeSpecBench, and model-written formal specifications omitted input assumptions. The row does not name the 15 models.',
+            claimId: 'agent_specs-23',
+            check: { statement: 'In 2026, the best of 15 unnamed models passed 20.2 percent of repository-level executable specification tasks.', verdict: 'True' },
+            badge: '15 models of 2026, not named',
+            aside: {
+                heading: 'Other specification tasks',
+                text: 'On 581 Verus tasks in 2026, Gemini 3.1 Pro reached 77.8 percent, against 51.1 to 57.8 percent for other frontier models. An LLM judge missed 26 percent of the specification failures. Across 30 LLMs in 2026, at most 8.6 percent of natural-language-to-TLA+ specifications were semantically correct.',
+            },
+        },
+        {
+            heading: 'Correct postconditions against complete postconditions',
+            text: 'What does a specification that constrains only part of the behavior look like? Model-written postconditions are more often correct than complete: they hold on correct code but miss many defective implementations. The gap grows with repository dependencies and method complexity. Five 2026 LLMs that the row does not name showed this on 420 Python and Java tasks from 121 projects, with completeness measured by defect discrimination. An older 2023 study, nl2postcond, found the postconditions of GPT-4-era models generally correct and able to discriminate some incorrect code.',
+            claimId: 'agent_specs-76',
+            check: { statement: 'In a 2026 study, models not named, model-written postconditions were more often complete than correct.', verdict: 'False' },
+            badge: 'Five 2026 models not named, 420 tasks',
+            aside: {
+                heading: 'A perfect score on an unusable contract',
+                text: 'A 2026 Lean study built a specification that scored 100 percent on positive test recall and negative test rejection while accepting 0 percent of required inputs. So a postcondition check can pass on an unusable input contract.',
+            },
+        },
+    ],
+    myth: {
+        claimId: 'agent_specs-26',
+        heading: 'The myth of the self-written spec',
+        text: 'The belief goes like this: an agent can be trusted to write the specification it then builds to. We searched the research for this belief and found it contradicted. An agent-written specification gave Claude Opus 4.8 no gain in 2026, the best 2026 model passed a fifth of repository-level specification tasks, and model-written formal specifications omitted assumptions. A 2026 study of 30 LLMs concludes that they do not produce reliable TLA+ specifications without expert oversight.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Repository-level executable specification tasks: what share did the best of 15 models of 2026 pass?',
+                min: 0, max: 100, low: 20.2, high: 20.2, unit: '%', claimId: 'agent_specs-23',
+                reveal: '20.2 percent, for the best of 15 models of 2026 that the row does not name.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team wants to save time: the coding agent writes its own specification, then builds to it. A colleague says that a model writes a specification more easily than code, so nobody needs to read it. To check the specification, the team plans to run the model\'s postconditions against the code that it already knows is correct. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Let the agent write its specification first, because a self-written specification lifts it over no specification at all.',
+                claimId: 'agent_specs-25',
+                feedback: 'The finding "An agent\'s own specification against an unaided baseline" rules this out.',
+            },
+            {
+                text: 'Skip the review of the model\'s specification, because a model writes a specification more easily than code.',
+                claimId: 'agent_specs-23',
+                feedback: 'The finding "Writing the specification against writing the code" rules this out.',
+            },
+            {
+                text: 'Accept the postconditions once they hold on the correct code, because that shows that they are complete.',
+                claimId: 'agent_specs-76',
+                feedback: 'The finding "Correct postconditions against complete postconditions" rules this out.',
+            },
+            {
+                text: 'Write the specification yourself or audit the model\'s draft, check that it constrains all of the behavior and states its input assumptions, and test its postconditions against defective code too.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-804. No seeLessonId: the next lesson, reviewing-a-requirements-document, is in QUIZ-805 and does not exist in this batch (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover how to review a requirements document.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz804Lessons = [exports.formalContractsInTheSpec, exports.gherkinScenariosAsAcceptanceCriteria, exports.aModelWritingItsOwnSpec];
