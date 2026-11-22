@@ -363,3 +363,10 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-797-11. Gap: the batch did not look at each page at 1280 px and
   375 px. The lessons use only the `table` and `lineup` graphics, which other
   areas draw. Plan Step 9 looks at every lesson of the area at both widths.
+- QUIZ-797-12. The fresh read found no overclaim and nine minor slips. The
+  fix changes these strings. The `-124` and `-110` reveals and checks now say
+  that the row does not name the models. The `-124` table row says that the
+  model ranking can change. The lesson 1 idea and the `-06` table row say
+  "predict agent success", the words of `-05`. The lesson 2 idea and ship-it
+  scenario say "a model or agent", and the scenario is now an issue, the
+  sample of `-07` and `-09`. The lesson 3 takeaway says "the model or agent".
