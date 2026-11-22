@@ -18,7 +18,7 @@ const [samplingReproducibility, tokensTraining, hallucinationFabrication, confid
 const retrievalGroup = (title, lessonIds) => ({ title, lessonIds });
 const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = context_retrieval_categories_js_1.CONTEXT_RETRIEVAL_CATEGORIES;
 const vibeGroup = (title, lessonIds) => ({ title, lessonIds });
-const [buildersSkills, , checkingUnreadCode] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
+const [buildersSkills, , checkingUnreadCode, , prototypeProduction] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -230,11 +230,15 @@ exports.lessonGroups = {
             'programming-knowledge-still-counts',
             'saying-what-you-want',
         ]),
-        // QUIZ-787. Lesson 12 opens this group in QUIZ-786.
         vibeGroup(checkingUnreadCode, [
             'cannot-read-cannot-check',
             'silent-failures',
             'checking-without-reading-the-code',
+        ]),
+        vibeGroup(prototypeProduction, [
+            'where-the-evidence-stops',
+            'the-production-readiness-cliff',
+            'non-coders-past-the-prototype',
         ]),
     ],
 };
