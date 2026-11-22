@@ -40,7 +40,7 @@ const [groundingSources, searchRanking, chunkingPreparation, contextSelection, l
 
 const vibeGroup = (title: VibeCodingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
-const [buildersSkills] = VIBE_CODING_CATEGORIES;
+const [buildersSkills, , checkingUnreadCode] = VIBE_CODING_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -252,6 +252,12 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'who-vibe-codes',
             'programming-knowledge-still-counts',
             'saying-what-you-want',
+        ]),
+        // QUIZ-787. Lesson 12 opens this group in QUIZ-786.
+        vibeGroup(checkingUnreadCode, [
+            'cannot-read-cannot-check',
+            'silent-failures',
+            'checking-without-reading-the-code',
         ]),
     ],
 };

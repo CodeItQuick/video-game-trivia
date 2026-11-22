@@ -292,3 +292,47 @@ The batches log each decision here, with the ticket id first.
   link (QUIZ-753-3).
 - QUIZ-783-9. No claim moved between lessons. Each lesson keeps the claims,
   the myth and the games of the plan table.
+- QUIZ-787-1. No claim moved. `-45` stays in lesson 13 and `-36` stays in
+  lesson 16, as the plan table says. Each lesson keeps its myth and games.
+- QUIZ-787-2. Lesson 13 puts the `-54` myth on the `-21` finding. The myth
+  boundary states the warned business users of `-21`, and the two rows share
+  source [20] (QUIZ-760-4). The gap guesser takes one round on `-22`, 32.5
+  percent, which is in the claim text.
+- QUIZ-787-3. Lesson 14 puts the `-20` myth on the `-19` finding, because
+  both rows cite [21] and [22]. The gap guesser takes three rounds: `-100`
+  "13 of 14" (slider 0 to 14), `-100` 90.1 percent, and `-74` 91 percent.
+  The "1 of 80" figure gets no round, because it is the point of the finding
+  and a slider from 0 to 80 for the value 1 is no guess.
+- QUIZ-787-4. `-100` names Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash
+  for the 450-script study only. The finding names them with that study and
+  says that the row does not name the models of the other studies
+  (QUIZ-756-2).
+- QUIZ-787-5. Lesson 15 orders its findings `-72`, `-75`, `-71`, `-101`. The
+  reader's own case is what people already check (`-72`), then the smallest
+  change, outputs on chosen inputs, then visible steps, then the largest
+  effect, how the query is shown. The `-101` round asks for 85 percent and
+  gives 48 percent, the start value, in the question.
+- QUIZ-787-6. Two badges failed the 8-word limit (`MAX_BADGE_WORDS`). The
+  `-72` badge drops the sample counts, which stay in the finding text, and
+  the `-71` badge writes "2023-2025".
+- QUIZ-787-7. Lesson 15 has no `seeLessonId`. The next lesson of its group,
+  `handing-the-check-to-a-tool`, is in QUIZ-788. Lesson 12, which opens the
+  group and links to lesson 13, is in QUIZ-786. The conductor adds both links
+  at the merge (QUIZ-753-3).
+- QUIZ-787-8. The domain build failed only on "practice-citations.ts or
+  folklore-claims.ts is stale" (QUIZ-548, CRLF). `npx tsc` and
+  `node ../scripts/check-lessons.mjs` in `domain/` both passed.
+- QUIZ-787-9. The fresh read found three overclaims in short strings. The
+  `-45` badge and table cell said "CS1 students", but the 2025 Replit study
+  is of "students", so both now say "Students". The `-72` badge and cell
+  left out the 8 ChatGPT users, so both now say "Analysts and users". The
+  `-71` check left out the years. It now says "from 2023 to 2025", and
+  "than raw code" replaces "than a chat reply with raw code" to stay inside
+  20 words.
+- QUIZ-787-10. The `silent-failures` ship-it applied `-74`, which holds for
+  domain-specific scientific code, to the reports of a scheduling tool. The
+  scenario now has a generated script that analyzes lab results, and the
+  `-74` option is about that analysis code. The `-100` round asks how often
+  deliveries had unresponsive controls, as the row counts them. The `-101`
+  round says "participants", not "non-experts", because the row found no
+  significant gap by expertise.

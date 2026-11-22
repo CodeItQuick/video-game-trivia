@@ -340,3 +340,328 @@ export const sayingWhatYouWant: Lesson = {
 };
 
 export const quiz783Lessons: readonly Lesson[] = [whoVibeCodes, programmingKnowledgeStillCounts, sayingWhatYouWant];
+
+// ---- QUIZ-787: lessons 13 to 15, Checking Unread Code. ----
+
+export const cannotReadCannotCheck: Lesson = {
+    id: 'cannot-read-cannot-check',
+    area: 'vibe_coding',
+    title: 'Cannot read it, cannot check it',
+    claimIds: ['vibe_coding-21', 'vibe_coding-22', 'vibe_coding-45', 'vibe_coding-54'],
+    headings: {
+        idea: 'Who Checks the Code Nobody Can Read?',
+        show: 'What Got Past the Checkers',
+        apply: 'Choosing Who Checks',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your sales team builds its own lead tracker with a vibe coding tool, and nobody on the team can read code. The plan says that the team will check the generated code itself, because everyone has been told that the AI makes mistakes. It is a comforting plan, and it fits on one slide. This lesson looks at whether people who cannot read code, or who are only learning to, can check what the AI writes, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly, in a 2025 survey study with the models not named. Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes, in one 2025 study of 32 CS1 students with the models not named. Novices given an AI assistant often hand it the whole task and rarely verify the solution, in a 2024 study with ChatGPT and a 2025 study in Replit, with no model named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-787. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['People who cannot program, warned that the AI errs', 'Still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly', 'Business users, 2025, models not named'],
+                ['Beginning programmers reading code that they did not write', 'Understood what the code does in only 32.5 percent of task instances, with automation bias among the causes', '32 CS1 students, 2025, models not named'],
+                ['Novices who hand the whole task to the assistant', 'Often hand over the whole task and rarely verify the solution', 'Students, ChatGPT 2024 and Replit 2025'],
+            ],
+            claimIds: ['vibe_coding-21', 'vibe_coding-22', 'vibe_coding-45'],
+        },
+    },
+    // QUIZ-787. From the reader's own case (people who cannot program), to beginners who can read a little, to what novices do with the assistant.
+    findings: [
+        {
+            heading: 'People who cannot program, warned that the AI errs',
+            text: 'Can a person who cannot program check the code that the AI writes for them? People who cannot program cannot reliably verify AI-generated code. Business users who were warned that the AI errs still missed critical flaws, many of them needing no technical knowledge, and step-by-step reformatting helped only partly. A 2025 survey study of marketing and sales professionals found this, with consistent results for beginners who judged generated code and edited prompts in 2024 and 2025. The row does not name the models.',
+            claimId: 'vibe_coding-21',
+            check: { statement: 'In a 2025 study, business users warned that the AI errs still missed critical flaws.', verdict: 'True' },
+            badge: 'Business users, 2025, models not named',
+            withMyth: true,
+        },
+        {
+            heading: 'Beginning programmers reading code that they did not write',
+            text: 'So does a little programming knowledge fix the problem? Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, and automation bias was among the causes. One 2025 study of 32 CS1 students on 160 task instances found this, and the row does not name the models. It measured code that the students did not write, not their own AI-assisted code.',
+            claimId: 'vibe_coding-22',
+            check: { statement: 'In one 2025 study, beginning programmers understood what LLM-generated code does in most task instances.', verdict: 'False' },
+            badge: '32 CS1 students, 2025, models not named',
+        },
+        {
+            heading: 'Novices who hand the whole task to the assistant',
+            text: 'What do novices do when they get an AI assistant? Novices given an AI assistant often hand it the whole task and rarely verify the solution that it returns. In a 2024 study of 15 CS1 students with ChatGPT, about a third of cases pasted the full task. The second source is a 2025 think-aloud study of students in Replit. The row names ChatGPT and Replit, which are products, but no model.',
+            claimId: 'vibe_coding-45',
+            check: { statement: 'In a 2024 study with ChatGPT, novices often handed the assistant the whole task.', verdict: 'True' },
+            badge: 'Students, ChatGPT 2024 and Replit 2025',
+        },
+    ],
+    myth: {
+        claimId: 'vibe_coding-54',
+        heading: 'The myth of the warned builder',
+        text: 'The belief goes like this: a builder who knows that AI-generated code is often wrong will catch its errors. We searched the research for this belief and found it contradicted. Business users who were repeatedly warned that the AI errs still missed critical flaws in 2025. A 2026 survey of 162 vibe coders found risk awareness spread across all groups, while the capacity to verify stayed experience-dependent.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Beginning programmers read code that an LLM generated. In what share of task instances did they understand what it does?',
+                min: 0, max: 100, low: 32.5, high: 32.5, unit: 'percent', claimId: 'vibe_coding-22',
+                reveal: '32.5 percent of task instances, for 32 CS1 students in one 2025 study.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your sales team builds an internal tool with a vibe coding tool. Nobody on the team can read code, and two junior developers help out. The plan is to warn everyone that the AI makes mistakes, let the team check the generated code, and let the juniors sign it off. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Warn the sales team that the AI errs and let them check the code, because the warning makes them catch the flaws.',
+                claimId: 'vibe_coding-21',
+                feedback: 'The finding "People who cannot program, warned that the AI errs" rules this out.',
+            },
+            {
+                text: 'Let the junior developers sign off on the code, because beginning programmers understand what generated code does.',
+                claimId: 'vibe_coding-22',
+                feedback: 'The finding "Beginning programmers reading code that they did not write" rules this out.',
+            },
+            {
+                text: 'Let the juniors paste the whole task into the assistant, because novices check the solution that it returns.',
+                claimId: 'vibe_coding-45',
+                feedback: 'The finding "Novices who hand the whole task to the assistant" rules this out.',
+            },
+            {
+                text: 'Do not rely on a read of the code by people who cannot read it: give that check to someone who can, and add checks that need no reading of the code.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the defects that make no noise at all.',
+        seeLessonId: 'silent-failures',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const silentFailures: Lesson = {
+    id: 'silent-failures',
+    area: 'vibe_coding',
+    title: 'Silent failures',
+    claimIds: ['vibe_coding-19', 'vibe_coding-100', 'vibe_coding-74', 'vibe_coding-20'],
+    headings: {
+        idea: 'Nothing Crashed, So It Works?',
+        show: 'Where the Failures Hid',
+        apply: 'Looking for Quiet Defects',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team ships an internal tool built with a coding agent, and nothing has crashed in a month. There are no error pages and no angry messages, and the users say that they like it. Silence feels like success, and it is very restful. This lesson looks at the defects that make no noise, in case reports and studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'The most consequential defects in deployed AI-built tools are silent, plausible but incomplete or incorrect outputs rather than crashes, in two 2026 single-case reports with the models not named. A generated web app can look right and still fail in behavior: 13 of 14 coding systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure, in 2026 studies, with Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash named in one of them. Generated code that runs can still be scientifically wrong: LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct, in one 2026 evaluation with the models not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-787. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Silent defects against crashes in deployed tools', 'The most consequential defects were plausible but incomplete or incorrect outputs, not crashes', 'Two single-case reports, 2026, models not named'],
+                ['How a generated web app looks against how it behaves', '13 of 14 systems scored lower on behavior than on visual match, and every app in a four-app study held a silent failure', 'Coding systems and scripts, 2026, three models named'],
+                ['Code that runs against code that is scientifically right', '91 percent passed the parser, yet only 1 of 80 scripts for the most complex prompt was fully correct', 'Eight models, 2026, models not named'],
+            ],
+            claimIds: ['vibe_coding-19', 'vibe_coding-100', 'vibe_coding-74'],
+        },
+    },
+    // QUIZ-787. From the reader's own case (a deployed tool that has not crashed), to apps that look right, to code that runs but is wrong.
+    findings: [
+        {
+            heading: 'Silent defects against crashes in deployed tools',
+            text: 'What does the worst defect in an AI-built tool look like? The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes. In one of two 2026 single-case reports, a clinician-built app passed all 78 automated cases and scored 92 on usability, yet an independent review corrected 17 expected results and found a privacy breach. In the other, a research catalog built with a coding agent failed silently. Each report is a single case, and the row does not name the models.',
+            claimId: 'vibe_coding-19',
+            check: { statement: 'In a 2026 case report, review corrected 17 expected results in an app that passed all 78 automated cases.', verdict: 'True' },
+            badge: 'Two single-case reports, 2026, models not named',
+            withMyth: true,
+        },
+        {
+            heading: 'How a generated web app looks against how it behaves',
+            text: 'Can you trust a generated web app that looks right? A generated web app can look right and still fail in behavior. In 2026 studies, 13 of 14 coding systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure. A third 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash found that about 85 percent ran and about 45 percent of those failed silently. The row does not name the models behind the coding systems of the other studies.',
+            claimId: 'vibe_coding-100',
+            check: { statement: 'In a 2026 study, 13 of 14 coding systems scored lower on behavior than on visual match.', verdict: 'True' },
+            badge: 'Coding systems and scripts, 2026, three models named',
+        },
+        {
+            heading: 'Code that runs against code that is scientifically right',
+            text: 'Does code that runs at least get the science right? Generated code that runs can still be scientifically wrong. LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct. One 2026 molecular dynamics evaluation of eight state-of-the-art models found this, on domain-specific scientific code, and the row does not name the models. A 2025 benchmark of open-source LLMs that write scientific analysis code found frequent failures and misleading results, and in a 2026 chart study many failures showed only after rendering.',
+            claimId: 'vibe_coding-74',
+            check: { statement: 'In a 2026 evaluation, every LAMMPS script that passed the parser was scientifically correct.', verdict: 'False' },
+            badge: 'Eight models, 2026, models not named',
+        },
+    ],
+    myth: {
+        claimId: 'vibe_coding-20',
+        heading: 'The myth of the liked and tested app',
+        text: 'The belief goes like this: if the users like the app and its tests pass, the app is correct. We searched the research for this belief and found it contradicted. In 2026 case reports, high usability scores and a fully passing automated suite coexisted with wrong clinical results, accessibility failures and a broken privacy claim. The worst agent-built failures produced plausible outputs.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Of 14 coding systems that built apps, how many scored lower on behavior than on visual match?',
+                min: 0, max: 14, low: 13, high: 13, unit: 'systems', claimId: 'vibe_coding-100',
+                reveal: '13 of 14 coding systems, in a 2026 study.',
+            },
+            {
+                question: 'In audited deliveries of generated apps, how often were there unresponsive controls?',
+                min: 0, max: 100, low: 90.1, high: 90.1, unit: 'percent', claimId: 'vibe_coding-100',
+                reveal: '90.1 percent of the time, in 2026 studies.',
+            },
+            {
+                question: 'LAMMPS input scripts came from eight LLMs. What share of them passed the parser?',
+                min: 0, max: 100, low: 91, high: 91, unit: 'percent', claimId: 'vibe_coding-74',
+                reveal: '91 percent, in one 2026 evaluation of eight models.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'A clinic team built a scheduling tool with a coding agent. Every automated test passes, the staff love it in a usability survey, the screens match the design, and the generated script that analyzes the lab results runs without errors. The team asks to deploy it now. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Deploy it, because the defects that matter in an AI-built tool show up as crashes, and it has not crashed.',
+                claimId: 'vibe_coding-19',
+                feedback: 'The finding "Silent defects against crashes in deployed tools" rules this out.',
+            },
+            {
+                text: 'Sign it off on the screenshots, because an app that matches the design also behaves as designed.',
+                claimId: 'vibe_coding-100',
+                feedback: 'The finding "How a generated web app looks against how it behaves" rules this out.',
+            },
+            {
+                text: 'Trust the lab result analysis, because generated analysis code that runs without errors gives correct results.',
+                claimId: 'vibe_coding-74',
+                feedback: 'The finding "Code that runs against code that is scientifically right" rules this out.',
+            },
+            {
+                text: 'Before you deploy, have someone compare the outputs with results that are known to be right, and use each control to see that it responds.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how a builder who does not read the code can still check it.',
+        seeLessonId: 'checking-without-reading-the-code',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const checkingWithoutReadingTheCode: Lesson = {
+    id: 'checking-without-reading-the-code',
+    area: 'vibe_coding',
+    title: 'Checking without reading the code',
+    claimIds: ['vibe_coding-72', 'vibe_coding-75', 'vibe_coding-71', 'vibe_coding-101'],
+    headings: {
+        idea: 'A Check for People Who Do Not Read Code',
+        show: 'Checks That Need No Reading',
+        apply: 'Checking What You Cannot Read',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that an analyst on your team asks a vibe coding tool for a sales report, and gets back a query that they cannot read. The usual advice is to read the code before you trust it, which is great advice for people who can. So what is left for everyone else, apart from hope? This lesson looks at the checks that need no reading of the code, in studies from 2022 to 2025.',
+    show: {
+        illustrative: false,
+        alt: 'People checking an AI-generated data analysis check the data as much as the code, comparing results with values they already know and inspecting intermediate tables, in small 2024 qualitative studies with Code Interpreter and ChatGPT, with no model named. Non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy, in a 2022 study with Codex candidates. Visible steps, helper columns and visual traces made errors easier to find than a chat reply with raw code, in four small studies from 2023 to 2025 with the models not named. With interactive step-by-step explanations of a generated query, accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods, in a 2024 study with the models not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-787. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Checking the data against checking the code', 'They compare results with values they already know and inspect intermediate tables', 'Analysts and users, 2024, Code Interpreter and ChatGPT'],
+                ['Outputs on chosen inputs against reading the program', 'Non-programmers matched expert annotators at 75 percent accuracy', 'Codex 2022, and 18 users 2025'],
+                ['Visible steps against a chat reply with raw code', 'Errors were easier to find with visible steps', 'Four small studies, 2023-2025, models not named'],
+                ['Interactive step explanations against earlier correction methods', 'Accuracy rose from 48 to 85 percent, against 56 and 67 percent', 'SQLucid, 2024, models not named'],
+            ],
+            claimIds: ['vibe_coding-72', 'vibe_coding-75', 'vibe_coding-71', 'vibe_coding-101'],
+        },
+    },
+    // QUIZ-787. From the reader's own case (what people check today), to the smallest change (outputs on chosen inputs), to visible steps, to the largest effect of how a query is shown.
+    findings: [
+        {
+            heading: 'Checking the data against checking the code',
+            text: 'What do people check when an AI hands them a data analysis? People who check an AI-generated data analysis check the data as much as the code. They compare results with values that they already know and inspect intermediate tables, and experienced analysts plan their checks systematically. A 2024 qualitative study of 22 analysts with Code Interpreter output of 2023 found this, with a 2024 formative study of 8 users of ChatGPT data analysis. Both samples are small and qualitative, and the row names the products but no model.',
+            claimId: 'vibe_coding-72',
+            check: { statement: 'In 2024 studies, people checking an AI data analysis compared results with values they already knew.', verdict: 'True' },
+            badge: 'Analysts and users, 2024, Code Interpreter and ChatGPT',
+        },
+        {
+            heading: 'Outputs on chosen inputs against reading the program',
+            text: 'Can you judge a program that you cannot read? Checking behavior on concrete inputs lets people judge programs that they cannot read. Non-programmers who chose between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy, in a 2022 text-to-SQL study with Codex candidates. In a 2025 study of 18 users, tests generated from prompt constraints and shown visually improved detection of issues in LLM data-wrangling scripts. The row does not name the model of the 2025 study.',
+            claimId: 'vibe_coding-75',
+            check: { statement: 'In a 2022 study, non-programmers who compared outputs on chosen inputs matched expert annotators at 75 percent accuracy.', verdict: 'True' },
+            badge: 'Codex 2022, and 18 users 2025',
+        },
+        {
+            heading: 'Visible steps against a chat reply with raw code',
+            text: 'Does it help to break the analysis into steps that you can see? Breaking AI-generated data analysis into visible steps helps people check it. Step-wise or phase-wise decomposition, helper columns and visual traces of the code made errors easier to find than a chat reply with raw code. Four small within-subjects studies from 2023 to 2025, with 18, 24, 12 and 18 people, used code generators of those years, and the row does not name the models. These were research prototypes, not commercial builders, and in a 2025 survey step formatting helped business users only partly.',
+            claimId: 'vibe_coding-71',
+            check: { statement: 'In four small studies from 2023 to 2025, visible steps made errors easier to find than raw code.', verdict: 'True' },
+            badge: 'Four small studies, 2023-2025, models not named',
+        },
+        {
+            heading: 'Interactive step explanations against earlier correction methods',
+            text: 'How much can the way a query is shown change the result? How a generated database query is shown decides how many errors non-experts catch. With interactive step-by-step explanations, accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods, with no significant gap by expertise. SQLucid, a 2024 user study with text-to-SQL models of that year, found this, and the row does not name the models. A 2024 study of 26 participants found existing error-handling mechanisms of limited help, and all of these were research prototypes.',
+            claimId: 'vibe_coding-101',
+            check: { statement: 'In a 2024 study, interactive step-by-step explanations raised accuracy from 48 to 85 percent.', verdict: 'True' },
+            badge: 'SQLucid, 2024, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Non-programmers picked between candidate SQL programs by their outputs on chosen inputs. At what accuracy did they match expert annotators?',
+                min: 0, max: 100, low: 75, high: 75, unit: 'percent', claimId: 'vibe_coding-75',
+                reveal: '75 percent, in a 2022 text-to-SQL study with Codex candidates.',
+            },
+            {
+                question: 'With interactive step-by-step explanations of a generated query, the accuracy of participants rose from 48 percent to what?',
+                min: 0, max: 100, low: 85, high: 85, unit: 'percent', claimId: 'vibe_coding-101',
+                reveal: '85 percent, in a 2024 user study with research prototypes.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'An operations analyst who cannot read SQL asks a vibe coding tool for a monthly sales report. The tool returns a chat reply with the raw query and a final table. Your team lead says that the only real check is to read the code line by line, so the report must wait for an engineer. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Look only at the code, because people who check an AI data analysis do not look at the data.',
+                claimId: 'vibe_coding-72',
+                feedback: 'The finding "Checking the data against checking the code" rules this out.',
+            },
+            {
+                text: 'Wait for an engineer, because nobody can judge a program that they cannot read.',
+                claimId: 'vibe_coding-75',
+                feedback: 'The finding "Outputs on chosen inputs against reading the program" rules this out.',
+            },
+            {
+                text: 'Keep the chat reply with the raw query, because visible steps do not make errors easier to find.',
+                claimId: 'vibe_coding-71',
+                feedback: 'The finding "Visible steps against a chat reply with raw code" rules this out.',
+            },
+            {
+                text: 'Ignore how the query is shown, because the presentation makes no difference to the errors that non-experts catch.',
+                claimId: 'vibe_coding-101',
+                feedback: 'The finding "Interactive step explanations against earlier correction methods" rules this out.',
+            },
+            {
+                text: 'Have the analyst compare the results with values that they already know, check the outputs on a few chosen inputs, and ask for the query in visible steps.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover a builder who hands the check to an AI testing tool.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz787Lessons: readonly Lesson[] = [cannotReadCannotCheck, silentFailures, checkingWithoutReadingTheCode];
