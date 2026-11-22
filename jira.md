@@ -30567,6 +30567,49 @@ part of the study each number counts.
 
 **Commit:** `. d Give the Vibe Coding source [17] one sample size`
 
+### QUIZ-794 · A gap guesser unit of "percent" reads as "50percent"
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the QUIZ-784 batch of E55 on 2026-11-22. `GapGuesser.vue`
+joins the guess and the unit with no space (`${guess}${round.unit}`, lines 54,
+55, 102 and 113). A round with `unit: 'percent'` therefore shows "50percent" on
+the slider, in its value text for screen readers, and in the answer line. On
+2026-11-22, 14 rounds in `domain/src/lessons/context_retrieval.ts` use that
+unit. E55 changed its own 28 rounds to `%`, as about 107 other rounds do.
+
+The cost: 14 shipped rounds show a malformed number to the reader and to a
+screen reader.
+
+**Value alone:** no gap guesser shows a number joined to a word.
+
+**Acceptance Criteria:**
+- No round in `domain/src/lessons/` has `unit: 'percent'`, or the component
+  puts a space before a unit that starts with a letter
+- The frontend lesson tests pass
+
+**Commit:** `. b Show the percent unit of the gap guesser with a sign`
+
+---
+
+### QUIZ-795 · writing-a-lesson does not state the 8-word badge limit
+**Type:** Process | **Priority:** P3
+**Discovered by:** E55 on 2026-11-22. `check-lessons.mjs` fails a finding badge
+of more than 8 words (`MAX_BADGE_WORDS`), but `writing-a-lesson` names no badge
+limit. Batch 1 and the QUIZ-784, QUIZ-785, QUIZ-787 and QUIZ-788 batches each
+wrote a badge over the limit, then cut it after the build failed. A read fix
+also added words to badges, which pushed two more over.
+
+The cost: one build failure and one rewrite for each badge, and a model note
+that the cut drops from the badge.
+
+**Value alone:** a lesson writer knows the badge limit before the build.
+
+**Acceptance Criteria:**
+- `writing-a-lesson` states the 8-word badge limit next to the 20-word check
+  limit, with the rule for which note to drop when a badge does not fit
+- The skill names `MAX_BADGE_WORDS` as the source of the limit
+
+**Commit:** `. p State the badge limit in writing-a-lesson`
+
 ---
 
 ## Summary Table
@@ -31349,3 +31392,5 @@ part of the study each number counts.
 | QUIZ-791 | Write the deployment and accessibility lessons                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
 | QUIZ-792 | Two Vibe Coding claim counts on disk are stale                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
 | QUIZ-793 | Two Vibe Coding rows give one study two sample sizes                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-794 | A gap guesser unit of "percent" reads as "50percent"                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-795 | writing-a-lesson does not state the 8-word badge limit                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
