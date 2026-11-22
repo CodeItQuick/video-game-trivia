@@ -370,3 +370,54 @@ The batches log each decision here, with the ticket id first.
   "predict agent success", the words of `-05`. The lesson 2 idea and ship-it
   scenario say "a model or agent", and the scenario is now an issue, the
   sample of `-07` and `-09`. The lesson 3 takeaway says "the model or agent".
+- QUIZ-798-1. The worktree started at `d59f4fc8`, not at `0349e4a2`. The tree
+  was clean and the branch held no work, so the branch moved to `0349e4a2`
+  before the first edit.
+- QUIZ-798-2. Lesson 4 takes the bins "The first one did better" and "The
+  first one did not win out". The `-105` row states no significant drop, so
+  its card takes the second bin (QUIZ-758-1). The `-126` row has two
+  directions, so its card takes the first clause, static quality proxies.
+- QUIZ-798-3. Lesson 4 orders its findings `-105`, `-106`, `-126`. The generic
+  line is the case of the reader. Guidance for the task comes next, and the
+  limit of rich quality content comes last.
+- QUIZ-798-4. The `-106` row names gpt-5, claude-4.5 and gemini-2.5 for the
+  2026 figures only. The finding gives the models with those figures, and the
+  badge says "models partly named".
+- QUIZ-798-5. The lesson 5 detective case is illustrative. The `-108` clue
+  supports a wrong suspect, the model, and the clue that both teams use the
+  same model rules it out (QUIZ-762-2). The recap is a table of two rows.
+- QUIZ-798-6. The lesson 6 round on `-127` takes the lower bound 99, with
+  "at the least" in the question and "or more" in the reveal (QUIZ-755-2).
+  The range 10 to 100 covers almost all of the slider, so it is no guess. The
+  `-13` round takes 86.4 to 88.0 as one range and maps no value to a model.
+- QUIZ-798-7. `-13` and `-109` stay in lesson 6. `-13` grades a rule that the
+  specification carries, and the plan half of `-109` is not taught. Lesson 6
+  orders its findings `-127`, `-128`, `-109`, `-13`.
+- QUIZ-798-8. The `-128` row names Llama 3.1 70B only as the baseline. The
+  badge says "Llama 3.1 70B baseline, direction only", because the row keys
+  the direction, not a size.
+- QUIZ-798-9. Lesson 6 has no `seeLessonId`. The chain names
+  `agents-rarely-ask`, which QUIZ-799 writes on another branch, and the build
+  fails a `seeLessonId` that names no lesson. The merge of QUIZ-799 adds the
+  link (QUIZ-753-3).
+- QUIZ-798-10. The read of each sentence against its row found two slips. The
+  `-126` aside now says "defensive coding against tests", the words of the
+  row. The `-128` finding now names the 2024 methods as "in-context and
+  refinement methods".
+- QUIZ-798-11. Gap: in the full domain run, `lesson-check.test.ts`, "have no
+  problems", failed on the 5000 ms time limit. Alone, with a longer limit, it
+  passed in 11.4 s and found no problem. In two full runs,
+  `folklore-questioner.test.ts`, "builds one question per folklore claim that
+  has supported company", also failed on the limit, and alone it passed in
+  1.6 s. The batch did not change the limit.
+  No ticket went into `jira.md`, because this batch does not own that file.
+- QUIZ-798-12. Gap: the batch did not look at each page at 1280 px and 375 px.
+  The lessons use the `table`, `lineup` and detective pages, which other areas
+  draw. Plan Step 9 looks at every lesson of the area at both widths.
+- QUIZ-798-13. A fresh read found two slips, and the fix changes these
+  strings. The lesson 4 `show.alt` now gives the null result to the 2026
+  study of five models, and the instability to the second 2026 study of three
+  models. The lesson 5 `-107` aside now names the setting, eight models on
+  ambiguous or under-specified tasks. It also says that this study is not the
+  2026 study of five models in lesson 4. The `-105` finding already said "five
+  LLMs", so it did not change.

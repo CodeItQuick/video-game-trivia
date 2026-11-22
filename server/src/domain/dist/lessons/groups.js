@@ -270,6 +270,9 @@ exports.lessonGroups = {
             'what-an-issue-needs-for-an-agent',
             'the-shape-of-a-spec',
             'the-right-detail-not-more-detail',
+            'generic-and-specific-quality-instructions',
+            'security-starts-with-a-clear-task',
+            'constraints-a-spec-can-carry',
         ]),
     ],
 };
