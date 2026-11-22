@@ -291,3 +291,303 @@ export const callsThatDependOnCalls: Lesson = {
 };
 
 export const quiz811Lessons: readonly Lesson[] = [fewerToolsInFrontOfTheModel, whatMakesOneCallHarder, callsThatDependOnCalls];
+
+// ---- QUIZ-815: lessons 13 to 15, Structured Output & Schemas and Caching & Reuse. ----
+
+export const pickingAnOutputFormat: Lesson = {
+    id: 'picking-an-output-format',
+    area: 'llm_apis',
+    title: 'Picking an output format',
+    claimIds: ['llm_apis-53', 'llm_apis-57', 'llm_apis-55'],
+    headings: {
+        idea: 'Which Output Format Should You Ask For?',
+        show: 'What Each Format Choice Did',
+        apply: 'Picking the Format',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team asks a small local model to solve word problems and to return each answer in a strict JSON contract, with no format prompt. Your spot checks show the right answers, so you assume that the output works too. A second job pulls flat rows out of documents, and it returns JSON as well, because JSON is the format that everyone knows. This lesson looks at what the output format does to an answer that is otherwise right, in studies from 2024 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'With no format prompt, 7B to 9B models scored 0 percent on a strict JSON contract while solving up to 85 percent of the math, and GPT-4o failed by wrapping the JSON in a markdown fence, in one 2026 study that does not name the 7B to 9B models. Format-following success varied widely by output shape, and lists and composite objects failed most, with success from 0 to 100 percent across tasks, in 2024 tests of Gemini 1.5 Pro and a 4-bit Llama 3 8B. CSV and TSV did well on flat tabular extraction, while validated or constrained JSON suited tasks that need schema compliance, in one 2026 study that does not name the models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-815. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A correct answer against a usable one', 'With no format prompt, 7B to 9B models scored 0 percent on a strict JSON contract, and GPT-4o wrapped the JSON in a markdown fence', 'One study, 2026, GPT-4o, others not named'],
+                ['Lists and composite objects against other output shapes', 'Lists and composite objects failed most, with success from 0 to 100 percent across tasks', 'Gemini 1.5 Pro and 4-bit Llama 3 8B, 2024'],
+                ['CSV and TSV against JSON for flat tables', 'CSV and TSV did well on flat tabular extraction, and validated or constrained JSON suited tasks that need schema compliance', 'One study, 2026, models not named'],
+            ],
+            claimIds: ['llm_apis-53', 'llm_apis-57', 'llm_apis-55'],
+        },
+    },
+    // QUIZ-815. From the reader's own case (a right answer in the wrong form), to the shapes that fail, to the choice of format.
+    findings: [
+        {
+            heading: 'A correct answer against a usable one',
+            text: 'Is a correct answer enough? A correct answer can be unusable. With no format prompt, 7B to 9B models scored 0 percent on a strict JSON contract while solving up to 85 percent of the math, and GPT-4o failed by wrapping the JSON in a markdown fence. One 2026 study on GSM8K and MATH found this, and the row names GPT-4o but not the 7B to 9B models.',
+            claimId: 'llm_apis-53',
+            check: { statement: 'In one 2026 study, 7B to 9B models with no format prompt scored 0 percent on a strict JSON contract.', verdict: 'True' },
+            badge: 'One study, 2026, GPT-4o, others not named',
+            aside: {
+                heading: 'What a format prompt did',
+                text: 'In the same 2026 study, an optimized system prompt reached 84 to 87 percent output accuracy. The row does not say which models reached that figure.',
+            },
+        },
+        {
+            heading: 'Lists and composite objects against other output shapes',
+            text: 'Does one output shape follow its format as well as another? Format-following success varies widely by output shape: lists and composite objects failed most, with success from 0 to 100 percent across tasks. Tests of Gemini 1.5 Pro and a 4-bit Llama 3 8B in 2024 found this. Over 24 experiments, the average was 82.55 percent.',
+            claimId: 'llm_apis-57',
+            check: { statement: 'In 2024 tests of Gemini 1.5 Pro and a 4-bit Llama 3 8B, lists and composite objects failed least.', verdict: 'False' },
+            badge: 'Gemini 1.5 Pro, 4-bit Llama 3 8B, 2024',
+        },
+        {
+            heading: 'CSV and TSV against JSON for flat tables',
+            text: 'So which format should the answer come in? JSON is not always the most efficient output format: CSV and TSV did well on flat tabular extraction, while validated or constrained JSON suited tasks that need schema compliance. One 2026 study found this on local open models and commercial lightweight models, and it measured correctness, latency and tokens. The row does not name the models.',
+            claimId: 'llm_apis-55',
+            check: { statement: 'In one 2026 study, models not named, JSON was the most efficient format for flat tabular extraction.', verdict: 'False' },
+            badge: 'One study, 2026, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'With no format prompt, 7B to 9B models faced a strict JSON contract on math problems: what did they score on the contract?',
+                min: 0, max: 100, low: 0, high: 0, unit: '%', claimId: 'llm_apis-53',
+                reveal: '0 percent, while they solved up to 85 percent of the math, in one 2026 study that does not name the models.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team runs a 7B local model with no format prompt, and it must return each math answer in a strict JSON contract. Your spot checks only look at whether the answer is right. The output holds lists inside objects, and a second job extracts flat tables in JSON too. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Ship it, because the model gets the answers right, so the JSON contract takes care of itself.',
+                claimId: 'llm_apis-53',
+                feedback: 'The finding "A correct answer against a usable one" rules this out.',
+            },
+            {
+                text: 'Test one output shape only, because a list or a composite object follows the format as well as any other shape.',
+                claimId: 'llm_apis-57',
+                feedback: 'The finding "Lists and composite objects against other output shapes" rules this out.',
+            },
+            {
+                text: 'Keep JSON for the flat tables too, because JSON is always the most efficient output format.',
+                claimId: 'llm_apis-55',
+                feedback: 'The finding "CSV and TSV against JSON for flat tables" rules this out.',
+            },
+            {
+                text: 'Add a format prompt, parse every output against the contract, test each output shape that you use, and try CSV or TSV for flat tables while you keep validated JSON where the schema matters.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the latency of constrained decoding or the repair of broken JSON.',
+        seeLessonId: 'the-speed-and-repair-of-structured-output',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const theSpeedAndRepairOfStructuredOutput: Lesson = {
+    id: 'the-speed-and-repair-of-structured-output',
+    area: 'llm_apis',
+    title: 'The speed and repair of structured output',
+    claimIds: ['llm_apis-54', 'llm_apis-129', 'llm_apis-127'],
+    headings: {
+        idea: 'What Does Structured Output Cost in Time?',
+        show: 'What Each Engine and Fix Did',
+        apply: 'Serving Structured Output',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team serves a 7B model on its own machines and turns on constrained decoding, so that every answer fits the schema. The answers now arrive slowly, and somebody says that constrained decoding is always slow, so it must go. Some generations also stop early and leave half a JSON object, and the code calls the model again each time. This lesson looks at what structured output costs in time, and how a broken output gets repaired, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Constrained decoding added 3.6 to 8.2 times the latency of unconstrained generation on 7B to 9B models, in one 2026 study with local serving that does not name the models. Optimized grammar engines brought the overhead of constrained decoding near zero in end-to-end serving, in two 2024 and 2025 engine studies that do not name the models. A generation that stopped early often left incomplete JSON, and simple deterministic repair rules reached 100 percent parse success at sub-millisecond cost, in one 2026 study that does not name the models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-815. The recap after the findings, in their order. -54 and -129 point in opposite directions, so the table draws no bars (log entry 253).
+            rows: [
+                ['Constrained decoding against unconstrained generation on local serving', 'Added 3.6 to 8.2 times the latency on 7B to 9B models', 'One study, 2026, 7B to 9B, not named'],
+                ['An optimized grammar engine against unoptimized local serving', 'Optimized grammar engines brought the overhead near zero in end-to-end serving', 'Two studies, 2024 and 2025, models not named'],
+                ['Repair rules against a broken JSON output', 'Simple deterministic repair rules reached 100 percent parse success at sub-millisecond cost', 'One study, 2026, models not named'],
+            ],
+            claimIds: ['llm_apis-54', 'llm_apis-129', 'llm_apis-127'],
+        },
+    },
+    // QUIZ-815. From the reader's own case (a slow local engine), to the engine that removes the cost, to the fix for an output that breaks.
+    findings: [
+        {
+            heading: 'Constrained decoding against unconstrained generation on local serving',
+            text: 'How much time does constrained decoding add? Constrained decoding added 3.6 to 8.2 times the latency of unconstrained generation on 7B to 9B models. One 2026 study found this with local serving, and the row does not name the models. The study did not time provider-hosted structured output.',
+            claimId: 'llm_apis-54',
+            check: { statement: 'In one 2026 study with local serving, constrained decoding added 3.6 to 8.2 times the latency.', verdict: 'True' },
+            badge: 'One study, 2026, 7B to 9B, not named',
+        },
+        {
+            heading: 'An optimized grammar engine against unoptimized local serving',
+            text: 'Is that slowdown a property of constrained decoding itself? The overhead of constrained decoding depends on the engine: optimized grammar engines brought it near zero in end-to-end serving. Two engine studies from 2024 and 2025 found this, with up to 100 times faster grammar execution and 40 percent lower time per output token. The row does not name the models, and it sets this against the unoptimized local serving of the first finding.',
+            claimId: 'llm_apis-129',
+            check: { statement: 'In two 2024 and 2025 engine studies, optimized grammar engines left constrained decoding overhead unchanged.', verdict: 'False' },
+            badge: 'Two studies, 2024 and 2025, models not named',
+        },
+        {
+            heading: 'Repair rules against a broken JSON output',
+            text: 'What happens when a generation stops early? It often leaves incomplete JSON, and simple deterministic repair rules reached 100 percent parse success at sub-millisecond cost. One 2026 study of early-exit decoding in an educational feedback service found this. The row does not name the models.',
+            claimId: 'llm_apis-127',
+            check: { statement: 'In one 2026 study, simple deterministic repair rules reached 100 percent parse success on incomplete JSON.', verdict: 'True' },
+            badge: 'One study, 2026, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Constrained decoding on 7B to 9B models with local serving: how many times the latency of unconstrained generation did it add?',
+                min: 1, max: 10, low: 3.6, high: 8.2, unit: ' times', claimId: 'llm_apis-54',
+                reveal: '3.6 to 8.2 times, in one 2026 study that does not name the models.',
+            },
+            {
+                question: 'Simple deterministic repair rules on the incomplete JSON of generations that stopped early: what parse success did they reach?',
+                min: 0, max: 100, low: 100, high: 100, unit: '%', claimId: 'llm_apis-127',
+                reveal: '100 percent, at sub-millisecond cost, in one 2026 study.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team plans to serve a 7B model on an unoptimized local engine with constrained decoding, and nobody timed it before the launch. A colleague says that constrained decoding is slow on every engine, so it must go. Some generations stop early and leave incomplete JSON, and the code calls the model again each time. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Treat constrained decoding as free, and skip a timing of it on your own serving.',
+                claimId: 'llm_apis-54',
+                feedback: 'The finding "Constrained decoding against unconstrained generation on local serving" rules this out.',
+            },
+            {
+                text: 'Drop constrained decoding everywhere, because its overhead is the same on every engine.',
+                claimId: 'llm_apis-129',
+                feedback: 'The finding "An optimized grammar engine against unoptimized local serving" rules this out.',
+            },
+            {
+                text: 'Call the model again for each incomplete JSON output, because broken JSON cannot be repaired.',
+                claimId: 'llm_apis-127',
+                feedback: 'The finding "Repair rules against a broken JSON output" rules this out.',
+            },
+            {
+                text: 'Time constrained decoding on your own serving, try an optimized grammar engine before you drop it, and run deterministic repair rules on incomplete JSON before you call the model again.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how a provider caches the prompt of a call.',
+        seeLessonId: 'prompt-caching-at-the-provider',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const promptCachingAtTheProvider: Lesson = {
+    id: 'prompt-caching-at-the-provider',
+    area: 'llm_apis',
+    title: 'Prompt caching at the provider',
+    claimIds: ['llm_apis-35', 'llm_apis-36', 'llm_apis-37'],
+    headings: {
+        idea: 'Does Prompt Caching Pay Off?',
+        show: 'What Each Cache Choice Did',
+        apply: 'Caching the Prompt',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your agent sends the same 10,000-token system prompt on every call, with the date and the user name at its top. The bill climbs, and the first token takes a while to arrive. A colleague proposes to compress each prompt for its query, because fewer tokens must cost less. This lesson looks at what prompt caching at the provider does, and what defeats it, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Provider prompt caching cut agent API costs by 41 to 80 percent and time to first token by 13 to 31 percent, in 2026 tests on OpenAI, Anthropic and Google that do not name the models. Putting dynamic content at the end of the system prompt and excluding dynamic tool results gave more consistent savings than caching the full context, in one 2026 study across three providers that does not name the models. Query-aware prompt compression changed the prompt prefix on every call and so defeated prefix caching, and it cost 40.1 percent more than no optimization, in one 2026 study on the Claude Sonnet 4.6 API.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-815. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Provider prompt caching against no caching', 'Agent API costs cut by 41 to 80 percent, and time to first token by 13 to 31 percent', 'Three providers, 2026, models not named'],
+                ['A cache boundary before the dynamic content against caching the full context', 'Dynamic content at the end and dynamic tool results left out gave more consistent savings', 'One study, 2026, three providers, models not named'],
+                ['Query-aware compression against no optimization', 'It defeated prefix caching and cost 40.1 percent more on a public agent benchmark', 'One study, 2026, Claude Sonnet 4.6'],
+            ],
+            claimIds: ['llm_apis-35', 'llm_apis-36', 'llm_apis-37'],
+        },
+    },
+    // QUIZ-815. From the reader's own case (whether caching pays), to where the cache ends, to the fix that defeats it.
+    findings: [
+        {
+            heading: 'Provider prompt caching against no caching',
+            text: 'Does prompt caching at the provider pay off for an agent? Provider prompt caching cut agent API costs by 41 to 80 percent and time to first token by 13 to 31 percent. Tests on OpenAI, Anthropic and Google in 2026 found this, over 500 sessions with 10,000-token system prompts, and the row does not name the models. Research systems from 2023 and a 2026 Sonnet 4.6 study agree on the direction. The savings start only above the provider cache minimum.',
+            claimId: 'llm_apis-35',
+            check: { statement: 'In 2026 tests on three providers, prompt caching cut agent API costs by 41 to 80 percent.', verdict: 'True' },
+            badge: 'Three providers, 2026, models not named',
+        },
+        {
+            heading: 'A cache boundary before the dynamic content against caching the full context',
+            text: 'Where should the cached part of the prompt end? Where the cache boundary sits matters: putting dynamic content at the end of the system prompt and excluding dynamic tool results gave more consistent savings than caching the full context. Caching the full context could increase latency. One 2026 study across three providers found this, with provider-specific differences, and the row does not name the models.',
+            claimId: 'llm_apis-36',
+            check: { statement: 'In one 2026 study, caching the full context gave more consistent savings than a placed cache boundary.', verdict: 'False' },
+            badge: 'One study, 2026, three providers, models not named',
+        },
+        {
+            heading: 'Query-aware compression against no optimization',
+            text: 'What about compressing the prompt for each query? Query-aware prompt compression changes the prompt prefix on every call and so defeats prefix caching: on a public agent benchmark it cost 40.1 percent more than no optimization. One 2026 study found this on the Claude Sonnet 4.6 API.',
+            claimId: 'llm_apis-37',
+            check: { statement: 'In one 2026 study on Claude Sonnet 4.6, query-aware compression cost 40.1 percent less than no optimization.', verdict: 'False' },
+            badge: 'One study, 2026, Claude Sonnet 4.6',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Provider prompt caching for agents with 10,000-token system prompts: by how many percent did it cut API costs?',
+                min: 0, max: 100, low: 41, high: 80, unit: '%', claimId: 'llm_apis-35',
+                reveal: 'By 41 to 80 percent, in 2026 tests on OpenAI, Anthropic and Google that do not name the models.',
+            },
+            {
+                question: 'Query-aware prompt compression on a public agent benchmark: how many percent more did it cost than no optimization?',
+                min: 0, max: 100, low: 40.1, high: 40.1, unit: '%', claimId: 'llm_apis-37',
+                reveal: '40.1 percent more, in one 2026 study on the Claude Sonnet 4.6 API.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your agent sends the same 10,000-token system prompt on every call, with the date and the user name at its top, and it caches the full context, tool results included. Some on the team want to turn caching off, because the savings look small. Another colleague wants to add query-aware compression to every prompt. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Turn provider caching off, because the savings on cost and on time to first token are small.',
+                claimId: 'llm_apis-35',
+                feedback: 'The finding "Provider prompt caching against no caching" rules this out.',
+            },
+            {
+                text: 'Keep the dynamic content at the top, and cache the full context, dynamic tool results included.',
+                claimId: 'llm_apis-36',
+                feedback: 'The finding "A cache boundary before the dynamic content against caching the full context" rules this out.',
+            },
+            {
+                text: 'Add query-aware compression to every prompt, because fewer tokens always cost less.',
+                claimId: 'llm_apis-37',
+                feedback: 'The finding "Query-aware compression against no optimization" rules this out.',
+            },
+            {
+                text: 'Keep provider caching on for prompts above the cache minimum, move the dynamic content to the end of the system prompt, leave dynamic tool results out of the cache, and do not compress the prefix for each query.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-815. No seeLessonId: the next lesson of the group, what-breaks-a-prefix-cache-hit, comes in QUIZ-816 (QUIZ-753-3). The coding-agent bill of agentic_coding-145 goes in notCovered with no link (QUIZ-756-1).
+    bossFight: {
+        notCovered: 'This lesson does not cover what breaks a prefix cache hit, or how compression raised the bill of a coding agent.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz815Lessons: readonly Lesson[] = [pickingAnOutputFormat, theSpeedAndRepairOfStructuredOutput, promptCachingAtTheProvider];
