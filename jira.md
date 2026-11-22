@@ -30545,6 +30545,28 @@ of the count that they give.
 
 **Commit:** `. d Correct the stale Vibe Coding claim counts`
 
+### QUIZ-793 · Two Vibe Coding rows give one study two sample sizes
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the fresh read of the QUIZ-790 lessons on 2026-11-22. Rows
+`vibe_coding-10` and `vibe_coding-51` describe source [17] as a 2026 study of
+85 surveyed users. Row `vibe_coding-09` describes the same source [17] as a
+2026 mixed-methods study of 124 users. Each lesson copies its row, so the
+lesson `where-the-evidence-stops` now gives two sample sizes for one study.
+
+The cost: a reader sees two numbers for one study and cannot tell which is true.
+A question keyed on either row can state the wrong sample.
+
+**Value alone:** the three rows give source [17] one sample size, or say which
+part of the study each number counts.
+
+**Acceptance Criteria:**
+- Rows `-09`, `-10` and `-51` agree on the sample of source [17], from a read
+  of the source
+- Each lesson string that gives the sample matches the corrected row
+- The domain build exits 0
+
+**Commit:** `. d Give the Vibe Coding source [17] one sample size`
+
 ---
 
 ## Summary Table
@@ -31326,3 +31348,4 @@ of the count that they give.
 | QUIZ-790 | Write the evidence limit, readiness cliff and non-coder lessons                                                               | E55 Vibe Coding Lessons                      | P3 | No        |
 | QUIZ-791 | Write the deployment and accessibility lessons                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
 | QUIZ-792 | Two Vibe Coding claim counts on disk are stale                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-793 | Two Vibe Coding rows give one study two sample sizes                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
