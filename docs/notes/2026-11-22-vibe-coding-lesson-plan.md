@@ -322,3 +322,13 @@ The batches log each decision here, with the ticket id first.
   merge.
 - QUIZ-786-9. No claim moved between lessons. Each lesson keeps the claims and
   the games of the plan table.
+- QUIZ-786-10. The fresh read found that the `-99` cell, badge and alt named
+  WorkstreamBench alone, while the row has three sources. They now name all
+  three: 18 agents and GPT models in 2026, and ChatGPT in 2025.
+- QUIZ-786-11. The fresh read found that the `-96` badge gave 2024 models to
+  2025 studies that name none, and that the alt gave all four models to both
+  2024 studies. The badge now says "2024 and 2025 studies", and the alt gives
+  the four models to Design2Code and GPT-4o alone to the second 2024 study.
+- QUIZ-786-12. Minor fixes from the same read in `what-a-working-build-needs`:
+  the Java aside and the round 2 reveal carry the year 2026, and the idea says
+  "some generated apps", not "a working app", to keep the hedge of `-65`.

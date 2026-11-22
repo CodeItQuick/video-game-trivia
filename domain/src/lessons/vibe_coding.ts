@@ -357,7 +357,7 @@ export const itBuildsButDoesItDoTheJob: Lesson = {
     idea: 'Suppose that a coding agent hands you an Android app, and the build log is all green. You install it, tap the main button, and nothing useful happens. A green build feels like a finish line, and it is a very convincing one. This lesson looks at the gap between a generated project that builds or runs and one that does the job, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'A successful build hides whether a generated mobile app works: the best of 12 LLMs, GPT-5, made 18.8 percent of 101 Android apps functionally correct in 2025, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task, across eight LLMs not named, in 2026. A generated game that runs is often not the game that was asked for, and game rules and ending conditions are the hardest parts, in 2026 benchmarks with the models not named. Turning a mockup into a web page fails mostly on the visual elements, and interaction fails more than layout, in 2024 studies with GPT-4V, GPT-4o, Gemini and Claude models, and 2025 studies with the models not named. Agents that build a whole spreadsheet model fall short of professional modeling standards, and the result degrades once it chains more than a few calculations, with 18 agents of 2026 not named.',
+        alt: 'A successful build hides whether a generated mobile app works: the best of 12 LLMs, GPT-5, made 18.8 percent of 101 Android apps functionally correct in 2025, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task, across eight LLMs not named, in 2026. A generated game that runs is often not the game that was asked for, and game rules and ending conditions are the hardest parts, in 2026 benchmarks with the models not named. Turning a mockup into a web page fails mostly on the visual elements, and interaction fails more than layout, in Design2Code, 2024, with GPT-4V, GPT-4o, Gemini and Claude models, a 2024 GPT-4o study, and 2025 studies with the models not named. Agents that build a whole spreadsheet model fall short of professional modeling standards, and the result degrades once it chains more than a few calculations, in 2026 and 2025 studies of 18 agents, GPT models and ChatGPT.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -366,7 +366,7 @@ export const itBuildsButDoesItDoTheJob: Lesson = {
                 ['A mobile app that builds against one that completes the task', 'The build hides it: 18.8 percent of Android apps functionally correct at best, and OpenHarmony apps built in 95 to 100 percent of tasks but completed 48 to 58 percent', 'GPT-5 and 11 other LLMs 2025, eight LLMs 2026'],
                 ['A game that runs against the game that was asked for', 'Running is well ahead of meeting the specification, and rules and endings are hardest', 'Game benchmarks, 2026, models not named'],
                 ['A web page from a mockup: elements, layout and interaction', 'Fails mostly on the elements, and interaction fails more than layout', 'GPT-4V, GPT-4o, Gemini and Claude models 2024, 2025 studies'],
-                ['A spreadsheet model with more than a few chained calculations', 'Short of professional standards, and degrades past a few chained calculations', '18 agents, 2026, models not named'],
+                ['A spreadsheet model with more than a few chained calculations', 'Short of professional standards, and degrades past a few chained calculations', '18 agents and GPT models 2026, ChatGPT 2025'],
             ],
             claimIds: ['vibe_coding-98', 'vibe_coding-97', 'vibe_coding-96', 'vibe_coding-99'],
         },
@@ -396,14 +396,14 @@ export const itBuildsButDoesItDoTheJob: Lesson = {
             text: 'What goes wrong when a model turns a screenshot or a mockup into a web page? It fails mostly on the visual elements themselves, and interaction fails more than layout. Models omit, distort and misplace elements, and they generate interactive behavior worse than the static page. Design2Code tested GPT-4V, GPT-4o, Gemini and Claude models of 2024 on 484 real web pages, and judges found GPT-4V pages fit to replace the original in 49 percent of cases. Interaction2Code, with 127 pages and 374 interactions, and FullFront are 2025 sources of the row, which does not name their models.',
             claimId: 'vibe_coding-96',
             check: { statement: 'In 2024 and 2025 studies, generated web pages handled interaction better than the static page.', verdict: 'False' },
-            badge: 'Web pages from mockups, 2024 models, 2025 studies',
+            badge: 'Web pages from mockups, 2024 and 2025 studies',
         },
         {
             heading: 'A spreadsheet model with more than a few chained calculations',
             text: 'What happens when the request is a whole financial model? Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations. WorkstreamBench tested 18 agents on end-to-end finance spreadsheet tasks in 2026, and the row does not name their models. A 2026 study of GPT models and a 2025 evaluation of ChatGPT on spreadsheet modeling assessments are the other sources of the row.',
             claimId: 'vibe_coding-99',
             check: { statement: 'In 2026, agents that built a whole finance spreadsheet model met professional modeling standards.', verdict: 'False' },
-            badge: 'Finance spreadsheets, 18 agents, 2026, models not named',
+            badge: '18 agents and GPT models 2026, ChatGPT 2025',
         },
     ],
     gapGuesser: {
@@ -470,7 +470,7 @@ export const whatAWorkingBuildNeeds: Lesson = {
         apply: 'Handing Over a Generated App',
         close: 'Boss fight',
     },
-    idea: 'Suppose that a coding agent builds a complete app for a client, and it runs on the machine where the agent built it. You zip it up, send it over, and wait for the thank-you email. Instead you get a stack trace. This lesson looks at one signal that predicts whether a generated app works, and at why a working app fails on another machine, in studies of 2026.',
+    idea: 'Suppose that a coding agent builds a complete app for a client, and it runs on the machine where the agent built it. You zip it up, send it over, and wait for the thank-you email. Instead you get a stack trace. This lesson looks at one signal that predicts whether a generated app works, and at why some generated apps fail on another machine, in studies of 2026.',
     show: {
         illustrative: false,
         alt: 'Self-testing during generation predicts whether a generated application works, with a Pearson correlation of 0.72 against end-to-end accuracy, across 16 frontier models of 2026 not named, and the finding is correlational. A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code, in one 2026 study of 300 artifacts from three coding agents not named.',
@@ -502,7 +502,7 @@ export const whatAWorkingBuildNeeds: Lesson = {
             badge: '300 artifacts, three coding agents, 2026',
             aside: {
                 heading: 'By language',
-                text: 'Java artifacts ran out of the box at 44 percent. The row gives no rate for Python or JavaScript alone.',
+                text: 'Java artifacts ran out of the box at 44 percent in the 2026 study. The row gives no rate for Python or JavaScript alone.',
             },
         },
     ],
@@ -517,7 +517,7 @@ export const whatAWorkingBuildNeeds: Lesson = {
             {
                 question: 'In one 2026 study of 300 artifacts from coding agents, what share ran out of the box in a clean environment?',
                 min: 0, max: 100, low: 68.3, high: 68.3, unit: 'percent', claimId: 'vibe_coding-65',
-                reveal: '68.3 percent of artifacts, across Python, JavaScript and Java.',
+                reveal: '68.3 percent of artifacts, across Python, JavaScript and Java, in 2026.',
             },
         ],
     },
