@@ -370,3 +370,50 @@ The batches log each decision here, with the ticket id first.
   "predict agent success", the words of `-05`. The lesson 2 idea and ship-it
   scenario say "a model or agent", and the scenario is now an issue, the
   sample of `-07` and `-09`. The lesson 3 takeaway says "the model or agent".
+- QUIZ-807-1. The worktree started at `d59f4fc8` on `main`, not at `0349e4a2`.
+  The tree was clean, so `git checkout -B quiz-807-agent-specs 0349e4a2` put
+  the new branch on the stated base before any edit.
+- QUIZ-807-2. The worktree has no Spec-Driven Workflow group, because
+  QUIZ-806 opens it in parallel. This batch adds the group with lessons 31 to
+  33 only. The merge must put lesson 30 first in the group, and must grow the
+  group-title and reading-order literals of `domain/tests/lessons.test.ts`
+  once.
+- QUIZ-807-3. Lesson 31 takes one gap guesser round, on the 58 percent of
+  `-59`. The 92 percent is the other side of the same pair, and the question
+  names first versions as the baseline without the figure.
+- QUIZ-807-4. The lesson 31 myth `-60` goes on the `-58` finding. Its boundary
+  states the 41 turns and the planning and review costs of the `-58` sources
+  [52] and [53]. The `-58` finding leaves out the 41 turns, so the figure
+  appears once, in the myth.
+- QUIZ-807-5. Lesson 32 orders its findings `-46`, `-50`, `-49`, `-47`. The
+  effort setting is the smallest change to the case of the reader. A cheaper
+  model comes next, then the format that helps a weaker model, and the limit
+  for frontier agents comes last.
+- QUIZ-807-6. The lesson 32 myth `-45` goes on the `-49` finding. The myth
+  boundary names the study of `-49` as the contradiction, and it shares
+  source [48] with `-49`. The myth leaves out the 19 of 22 tasks, because the
+  `-47` finding states them.
+- QUIZ-807-7. The `-49` row names Sonnet 4.6, GPT-5 and Gemini Flash among six
+  models. The finding names these three and says that the row does not name
+  the other three (QUIZ-756-2). The `-50` row says "Sonnet" with no version,
+  so the `-50` strings keep "Sonnet".
+- QUIZ-807-8. The lesson 32 gap guesser takes the 89 percent of `-46` and the
+  1,000 to 10,000 lines of `-47`. Both are in the claim text.
+- QUIZ-807-9. The `-03` row names the model families Claude Sonnet and Haiku
+  with no version. The finding names the families and says that the row names
+  no model version.
+- QUIZ-807-10. The `-51` remedy refers to "the loss" of the transfer that the
+  contested row `-10` grades. The finding keeps the words "much of the loss"
+  and gives no size for the loss, because `-10` is not a lesson claim.
+- QUIZ-807-11. Lesson 33 has no `seeLessonId`. Its next lesson,
+  `when-the-spec-and-the-code-drift`, comes in QUIZ-808, and the build fails a
+  `seeLessonId` that names no lesson (QUIZ-753-3). QUIZ-808 or the merge adds
+  the link.
+- QUIZ-807-12. The sentence read changed three short strings. The `-50`
+  table cell now names Sonnet and Gemini Flash with the self-validation
+  figures. The `-04` table cell now says "single-agent ceiling", the words of
+  the row. The `-45` myth now says "A 2026 controlled study contradicts it",
+  the words of its boundary.
+- QUIZ-807-13. Gap: the batch did not look at each page at 1280 px and 375 px.
+  The lessons use only the `table` graphic, which other areas draw. Plan Step 9
+  looks at every lesson of the area at both widths.
