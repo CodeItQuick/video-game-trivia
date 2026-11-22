@@ -346,7 +346,9 @@ The batches log each decision here, with the ticket id first.
   integration. The `-09` and `-08` clues add context and point to no suspect.
 - QUIZ-790-3. `-09` says 124 users and `-51` says 85 surveyed users for what
   is likely the same 2026 study. Each finding keeps the count of its own row,
-  and the lesson does not join them.
+  and the lesson does not join them. QUIZ-793 read the source: a survey of 85
+  users plus 31 hackathon and 8 practitioner interviews, 124 people in all.
+  Row `-09` and lesson 22 now give the parts.
 - QUIZ-790-4. Lesson 23 takes two gap guesser rounds on `-35`, 71.47 and
   88.99 percent, both in the claim text. The `-12` figure of 6 percent is in
   the boundary only, so it stays in the finding text, after the guesser.

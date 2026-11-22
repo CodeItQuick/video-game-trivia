@@ -2301,7 +2301,7 @@ export const whereTheEvidenceStops: Lesson = {
         },
         {
             heading: 'Prototypes and interfaces against production and safety-critical use',
-            text: 'So where does the research stand on the step to production? The evidence for vibe coding is strongest for prototypes and user-interface work, and weakest for production, data-intensive and safety-critical use. For those uses, evidence on maintainability remains limited. A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025 and a 2026 mixed-methods study of 124 users found this. The row describes where evidence exists, not a measured failure rate, and it grades no model.',
+            text: 'So where does the research stand on the step to production? The evidence for vibe coding is strongest for prototypes and user-interface work, and weakest for production, data-intensive and safety-critical use. For those uses, evidence on maintainability remains limited. A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025 and a 2026 mixed-methods study of 85 surveyed users and 39 interviews found this. The row describes where evidence exists, not a measured failure rate, and it grades no model.',
             claimId: 'vibe_coding-09',
             check: { statement: 'A review to October 2025 found the evidence for vibe coding strongest for production use.', verdict: 'False' },
             badge: 'Review to October 2025, 2026 study',
@@ -2321,7 +2321,7 @@ export const whereTheEvidenceStops: Lesson = {
             },
             {
                 label: 'The review and the 2026 study', claimId: 'vibe_coding-09',
-                text: 'A multivocal review to October 2025 and a 2026 mixed-methods study of 124 users found the evidence for vibe coding strongest for prototypes and user-interface work, and weakest for production use. The row grades no model.',
+                text: 'A multivocal review to October 2025 and a 2026 mixed-methods study of 85 surveyed users and 39 interviews found the evidence for vibe coding strongest for prototypes and user-interface work, and weakest for production use. The row grades no model.',
             },
             {
                 label: 'The 2025 practitioner accounts', claimId: 'vibe_coding-08',
