@@ -52,7 +52,7 @@ const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCr
 
 const apisGroup = (title: LLMApisCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
-const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming] = LLM_APIS_CATEGORIES;
+const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming, failuresMaintenance] = LLM_APIS_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -389,6 +389,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'where-the-server-wait-comes-from',
             'the-long-tail-of-output',
             'what-streaming-fixes',
+            'not-waiting-on-each-tool-call',
+        ]),
+        apisGroup(failuresMaintenance, [
+            'rate-limits-and-retries',
+            'retrying-without-doing-it-twice',
         ]),
     ],
 };

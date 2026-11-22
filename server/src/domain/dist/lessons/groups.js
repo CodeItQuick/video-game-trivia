@@ -24,7 +24,7 @@ const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, 
 const specsGroup = (title, lessonIds) => ({ title, lessonIds });
 const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
 const apisGroup = (title, lessonIds) => ({ title, lessonIds });
-const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
+const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming, failuresMaintenance] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -360,6 +360,11 @@ exports.lessonGroups = {
             'where-the-server-wait-comes-from',
             'the-long-tail-of-output',
             'what-streaming-fixes',
+            'not-waiting-on-each-tool-call',
+        ]),
+        apisGroup(failuresMaintenance, [
+            'rate-limits-and-retries',
+            'retrying-without-doing-it-twice',
         ]),
     ],
 };
