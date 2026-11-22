@@ -31133,7 +31133,8 @@ own worktree on `quiz-808-agent-specs`, and merge it into
 ---
 
 ### QUIZ-809 · The Agent Specs research log counts the bank at 40 questions
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** pass 11 in the research log of `docs/research/practice/agent_specs.md`, a count check with no research: 400 questions, and 111 strong or moderate claims key a question. `validate-ledger.mjs` passes, and the domain build exits 0.
 **Discovered by:** the Reverse Engineering scan of E56 on 2026-11-22. Pass 10
 of the research log in `docs/research/practice/agent_specs.md` says "40 of 40
 questions" and "73 keyable claims". On 2026-11-22 the bank holds 400
@@ -31973,5 +31974,5 @@ whatever other work runs on the machine.
 | QUIZ-806 | Write the elicitation, formal logic and practitioner lessons                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |
 | QUIZ-807 | Write the upstream effort, model choice and spec transfer lessons                                                                                          | E56 Agent Specs & Planning Lessons           | P3 | No        |
 | QUIZ-808 | Write the spec drift and spec tool lessons                                                                                                                 | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-809 | The Agent Specs research log counts the bank at 40 questions                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-809 | The Agent Specs research log counts the bank at 40 questions                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
 | QUIZ-810 | The lesson-check test passes the 5 second timeout under load                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |

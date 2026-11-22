@@ -188,6 +188,7 @@ before the run. Four neighbours already own parts of the subject:
 | 8 | 2026-11-11 | L3 | 5 | QUIZ-479. Acceptance Criteria & Tests: 11 keyable claims, 1 folklore row |
 | 9 | 2026-11-11 | L3 | 4 | QUIZ-479, re-sliced. Spec Content & Structure stood at 14, under the gate: 5 keyable claims |
 | 10 | 2026-11-11 | L4 | 0 | mapping pass for QUIZ-480: 40 of 40 questions key a strong or moderate claim, 73 keyable claims uncovered |
+| 11 | 2026-11-22 | L4 | 0 | QUIZ-809. Count check, no research: the bank holds 400 questions, and 111 strong or moderate claims key a question (`claims-without-lesson.mjs agent_specs`, before E56). Pass 10 counted the bank at 40 |
 
 Both passes ran in one session on the day QUIZ-329 was filed, because the
 ticket names L2 as its target. Pass 2 aimed at practitioner belief: the
