@@ -1294,6 +1294,313 @@ export const checkingWithoutReadingTheCode: Lesson = {
 
 export const quiz787Lessons: readonly Lesson[] = [cannotReadCannotCheck, silentFailures, checkingWithoutReadingTheCode];
 
+// ---- QUIZ-788: lessons 16 to 18, Checking Unread Code and Iteration & Repair. ----
+
+export const handingTheCheckToATool: Lesson = {
+    id: 'handing-the-check-to-a-tool',
+    area: 'vibe_coding',
+    title: 'Handing the check to a tool',
+    claimIds: ['vibe_coding-36', 'vibe_coding-76', 'vibe_coding-73'],
+    headings: {
+        idea: 'Who Checks the App You Did Not Read?',
+        show: 'What Each Checker Caught',
+        apply: 'Handing Over the Check',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you built a small web app with prompts, and you do not read its code. Somebody has to check that it works, and the obvious candidate is another tool: an AI tester, an evaluator or an accessibility checker. Why not let one machine grade the homework of another and get on with your day? This lesson looks at what happens when a builder hands the check to a tool, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Whether a generated app counts as working depends on who checks: pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts, in two 2026 web application benchmarks with frontier models that the row does not name. Every vision-language model tested performed poorly at finding the annotated bugs in 102 AI-generated web apps in 2026, and a 2025 agent tester\'s bug reports on 120 websites were 85 percent false positives. In a 2026 analysis, 300 UIs from three commercial models held 541 semantic violations that syntactic accessibility checkers cannot see, and a 2025 evaluation of ChatGPT and Claude output found semantic structure barriers that persisted.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-788. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['One app, different checkers, different verdicts', 'Pairwise agreement from 31.8 to 93.6 percent, and 99 percent with human experts only for a purpose-built evaluator', 'Two web app benchmarks, 2026, frontier models'],
+                ['An AI testing agent against the annotated bugs', 'Every vision-language model tested did poorly, and 85 percent of an agent tester\'s bug reports were false positives', '102 generated apps 2026, 120 websites 2025'],
+                ['Automated accessibility checks against screen reader users', '541 semantic violations in 300 UIs that syntactic checkers cannot see', '300 UIs 2026, ChatGPT and Claude 2025'],
+            ],
+            claimIds: ['vibe_coding-36', 'vibe_coding-76', 'vibe_coding-73'],
+        },
+    },
+    // QUIZ-788. From the reader's own case (which checker decides), to an AI testing agent, to the limit of a check that a tool already runs.
+    findings: [
+        {
+            heading: 'One app, different checkers, different verdicts',
+            text: 'Does it matter which checker says that the app works? Whether a generated app counts as working depends on who checks. Pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts. Two 2026 end-to-end web application benchmarks with frontier models found this, and the row does not name the models.',
+            claimId: 'vibe_coding-36',
+            check: { statement: 'In two 2026 benchmarks, every evaluator agreed on whether a generated web app worked.', verdict: 'False' },
+            badge: 'Two web app benchmarks, 2026, frontier models',
+        },
+        {
+            heading: 'An AI testing agent against the annotated bugs',
+            text: 'So can an AI testing agent do the check for you? Handing the check of a generated web app to an AI testing agent is not yet reliable. Every vision-language model tested performed poorly at finding the annotated bugs in 102 AI-generated web apps, and an agent tester\'s bug reports on 120 websites were 85 percent false positives. The sources are a 2026 benchmark with mainstream vision-language models, which the row does not name, and a 2025 agent-based tester on human-built academic websites. Whether a model can check its own work is a different question, and this row does not answer it.',
+            claimId: 'vibe_coding-76',
+            check: { statement: 'In a 2025 study, 85 percent of an agent tester\'s bug reports on 120 websites were false positives.', verdict: 'True' },
+            badge: '102 generated apps 2026, 120 websites 2025',
+        },
+        {
+            heading: 'Automated accessibility checks against screen reader users',
+            text: 'What about a check that a tool already automates, such as accessibility? A generated interface can pass automated accessibility checks and still fail screen reader users. In a 2026 analysis, 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see. In a 2025 evaluation of ChatGPT and Claude output, expert review found semantic structure barriers that persisted. The row covers models of 2025 to 2026, and it names ChatGPT and Claude, products, with no model version.',
+            claimId: 'vibe_coding-73',
+            check: { statement: 'In a 2026 analysis, 300 generated UIs held 541 semantic violations that syntactic checkers cannot see.', verdict: 'True' },
+            badge: '300 UIs 2026, ChatGPT and Claude 2025',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'In two 2026 web app benchmarks, what percent agreement with human experts did a purpose-built evaluator reach?',
+                min: 0, max: 100, low: 99, high: 99, unit: 'percent', claimId: 'vibe_coding-36',
+                reveal: '99 percent agreement with human experts, in two 2026 end-to-end web application benchmarks with frontier models.',
+            },
+            {
+                question: 'An agent tester checked 120 human-built websites for bugs. Guess the percent of its reports that flagged no real bug.',
+                min: 0, max: 100, low: 85, high: 85, unit: 'percent', claimId: 'vibe_coding-76',
+                reveal: '85 percent false positives, for a 2025 agent-based tester on 120 human-built academic websites.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'You built a web app for your team with prompts, and you do not read its code. Your plan is to let an AI testing agent find the bugs, to call the app working when any evaluator says so, and to ship once an automated accessibility checker passes. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Call the app working when any evaluator says that it works. Evaluators agree on that.',
+                claimId: 'vibe_coding-36',
+                feedback: 'The finding "One app, different checkers, different verdicts" rules this out.',
+            },
+            {
+                text: 'Fix every bug that the AI testing agent reports, and trust it to find the rest.',
+                claimId: 'vibe_coding-76',
+                feedback: 'The finding "An AI testing agent against the annotated bugs" rules this out.',
+            },
+            {
+                text: 'Ship once the automated accessibility checker passes, because a pass means that screen reader users can use the app.',
+                claimId: 'vibe_coding-73',
+                feedback: 'The finding "Automated accessibility checks against screen reader users" rules this out.',
+            },
+            {
+                text: 'Treat each tool verdict as a lead: confirm the reported bugs by hand, know which evaluator gave the verdict, and add a screen reader test or an expert review.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the loop of prompting and repair that follows a failed check.',
+        seeLessonId: 'a-loop-not-one-prompt',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const aLoopNotOnePrompt: Lesson = {
+    id: 'a-loop-not-one-prompt',
+    area: 'vibe_coding',
+    title: 'A loop, not one prompt',
+    claimIds: ['vibe_coding-33', 'vibe_coding-92', 'vibe_coding-86', 'vibe_coding-34'],
+    headings: {
+        idea: 'Where Did the One-Sentence App Go?',
+        show: 'What a Session Holds',
+        apply: 'Planning for the Loop',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you watch a demo where someone types one sentence and a finished app appears. Then you try it yourself, and an hour later you are still at the keyboard, asking the model to fix the thing that it just broke. Did you do it wrong, or did the demo leave something out? This lesson looks at what a vibe coding session looks like in practice, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt, in a review of 47 sources to October 2025 and two 2025 studies of recorded sessions, with the models not named. Most prompting is repair: 61 percent of the prompts of 19 students on Replit in 2025 were debugging requests, and in 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026 modification and debugging persisted across turns. As a project grows, builders manage the context of the model on purpose: in sessions from 2025 to 2026 they start new sessions and keep plans in files, and in one 108,000-line build of 2026 agents lost coherence across sessions until project knowledge was written down.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-788. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['One prompt against a loop of generation and revision', 'An iterative loop of generation, evaluation and revision', 'Review of 47 sources to October 2025, models not named'],
+                ['New features against repair in the prompts', '61 percent of student prompts were debugging requests, and repair persisted across turns', 'Replit students 2025, IDE sessions 2025 to 2026, models not named'],
+                ['One long session against written project knowledge', 'New sessions to refresh context, plans in files, and lost coherence until knowledge was written down', 'IDE sessions 2025 to 2026, one 2026 build'],
+            ],
+            claimIds: ['vibe_coding-33', 'vibe_coding-92', 'vibe_coding-86'],
+        },
+    },
+    // QUIZ-788. From the reader's own case (what a session is), to what the turns hold, to what changes as the project grows.
+    findings: [
+        {
+            heading: 'One prompt against a loop of generation and revision',
+            text: 'What does a vibe coding session actually look like? Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt. A multivocal review of 47 sources to October 2025 found this, with two 2025 qualitative studies of recorded sessions. The row does not name the models.',
+            claimId: 'vibe_coding-33',
+            check: { statement: 'In a review of 47 sources to October 2025, vibe coding in practice was a single prompt, not a loop.', verdict: 'False' },
+            badge: '47 sources to October 2025, models not named',
+            withMyth: true,
+        },
+        {
+            heading: 'New features against repair in the prompts',
+            text: 'So what fills all those turns in the loop? Most prompting in a vibe coding session is repair, not new features. Of the prompts of 19 students who thought aloud on Replit in 2025, 61 percent were debugging requests. In 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026, modification and debugging persisted across consecutive turns once the opening turns had framed the task. The row does not name the models.',
+            claimId: 'vibe_coding-92',
+            check: { statement: 'In a 2025 Replit study, 61 percent of the students\' prompts were debugging requests.', verdict: 'True' },
+            badge: 'Students 2025, sessions 2025 to 2026, no model',
+        },
+        {
+            heading: 'One long session against written project knowledge',
+            text: 'What changes as the project grows? As a project grows, builders manage the context of the model on purpose. In 11,579 real IDE chat sessions from 899 developers, in Cursor and GitHub Copilot from 2025 to 2026, developers started new sessions to refresh context and kept plans in persistent files. In one 108,000-line build, a 2026 experience report of 283 sessions by one developer, agents lost coherence across sessions until project knowledge was written down. The row names the products but no model.',
+            claimId: 'vibe_coding-86',
+            check: { statement: 'In a 2026 report on one 108,000-line build, agents kept coherence across sessions with no written project knowledge.', verdict: 'False' },
+            badge: 'IDE sessions 2025 to 2026, one 2026 build',
+        },
+    ],
+    myth: {
+        claimId: 'vibe_coding-34',
+        heading: 'The myth of the one-prompt app',
+        text: 'The belief goes like this: vibe coding means one prompt that produces the finished app. We searched the research for this belief and found it contradicted. The review names one-shot prompting as the common framing and finds an iterative loop in the evidence, and recorded sessions show cycles of prompting, testing and repair, in 2025.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Students thought aloud while they vibe coded on Replit. What share of their prompts were debugging requests?',
+                min: 0, max: 100, low: 61, high: 61, unit: 'percent', claimId: 'vibe_coding-92',
+                reveal: '61 percent, for 19 students on Replit in 2025. The row does not name the models.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team starts a vibe coding pilot to build an internal tool that will grow over some months. The plan budgets one prompt for each feature, spends nearly all the prompting time on new features, and keeps the whole build in one long chat session. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep one prompt for each feature. A good prompt produces the finished feature in one go.',
+                claimId: 'vibe_coding-33',
+                feedback: 'The finding "One prompt against a loop of generation and revision" rules this out.',
+            },
+            {
+                text: 'Keep nearly all the prompting time for new features, because repair takes few prompts.',
+                claimId: 'vibe_coding-92',
+                feedback: 'The finding "New features against repair in the prompts" rules this out.',
+            },
+            {
+                text: 'Keep the whole build in one long session, with nothing written down, as the project grows.',
+                claimId: 'vibe_coding-86',
+                feedback: 'The finding "One long session against written project knowledge" rules this out.',
+            },
+            {
+                text: 'Plan for cycles of generation, checking and repair, leave room for many debugging prompts, and write the plan and project knowledge into files as the tool grows.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover when asking the model again stops working.',
+        seeLessonId: 'when-re-prompting-stops-working',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const whenRePromptingStopsWorking: Lesson = {
+    id: 'when-re-prompting-stops-working',
+    area: 'vibe_coding',
+    title: 'When re-prompting stops working',
+    claimIds: ['vibe_coding-90', 'vibe_coding-88', 'vibe_coding-25', 'vibe_coding-26'],
+    headings: {
+        idea: 'Ask Again, or Stop Asking?',
+        show: 'When Asking Again Helped',
+        apply: 'Deciding When to Stop',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that the model gives you broken code, so you ask again. It gives you different broken code, so you ask again, with a little more detail this time. Somewhere around the tenth try, you start to wonder whether you are coding or pulling the lever of a slot machine. This lesson looks at when asking again works and when it stops working, in studies from 2022 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'On small, well-specified exercises, a person who rewords the request or gives feedback recovers most first-attempt failures: Codex-based Copilot in 2022 solved about half of 166 CS1 problems first time and 60 percent of the rest after changes, and ChatGPT in 2023 went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts, with researchers writing the feedback. When a generated program is wrong, novices add detail to the request instead of starting over or reading the code, with a code model of 2023 and GPT-4o mini in 2026. Persistent unhelpful responses drive builders to give up: 17 of 26 participants abandoned ChatGPT in a complex web task in one 2024 study.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-788. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Rewording on small exercises against whole apps', 'Most first-attempt failures recovered: 60 percent of the rest for Copilot, 75.5 to 97.3 percent for ChatGPT', 'Copilot 2022, ChatGPT 2023, small exercises'],
+                ['Adding detail against starting over or reading the code', 'Novices added detail instead of starting over or tracing the code and the failing tests', 'Novices, a 2023 model and GPT-4o mini 2026'],
+                ['Persistent unhelpful responses and giving up', '17 of 26 participants abandoned the tool, and unhelpful responses raised the likelihood by a factor of 11', 'One 2024 study, ChatGPT, complex web task'],
+            ],
+            claimIds: ['vibe_coding-90', 'vibe_coding-88', 'vibe_coding-25'],
+        },
+    },
+    // QUIZ-788. From the reader's own case (when asking again works), to what novices do when it fails, to the limit on a complex task.
+    findings: [
+        {
+            heading: 'Rewording on small exercises against whole apps',
+            text: 'When does asking again actually work? On small, well-specified exercises, a person who rewords the request or gives feedback recovers most first-attempt failures. Codex-based Copilot in 2022 solved about half of 166 CS1 problems first time and 60 percent of the rest after natural-language changes. ChatGPT in 2023 went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts. The researchers, not novices, wrote the feedback, and the gain holds for small exercises, not for whole apps or complex web tasks.',
+            claimId: 'vibe_coding-90',
+            check: { statement: 'In a 2023 study, ChatGPT went from 75.5 to 97.3 percent of 184 exercises within seven attempts.', verdict: 'True' },
+            badge: 'Copilot 2022, ChatGPT 2023, small exercises',
+        },
+        {
+            heading: 'Adding detail against starting over or reading the code',
+            text: 'So what do novices do when the program is wrong? When a generated program is wrong, novices add detail to the request instead of starting over or reading the code. Beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests. The sources are 120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026.',
+            claimId: 'vibe_coding-88',
+            check: { statement: 'In 2023 and 2026 studies, novices with a failing prompt started over instead of adding detail.', verdict: 'False' },
+            badge: 'Novices, a 2023 model and GPT-4o mini 2026',
+        },
+        {
+            heading: 'Persistent unhelpful responses and giving up',
+            text: 'And what happens when the answers stay unhelpful on a bigger task? Persistent unhelpful responses drive builders to give up. In a complex web task, 17 of 26 participants abandoned ChatGPT, and unhelpful responses raised the likelihood of abandonment by a factor of 11. This is one 2024 study with ChatGPT of that year, and the row names the product but no model version.',
+            claimId: 'vibe_coding-25',
+            check: { statement: 'In one 2024 study, 17 of 26 participants abandoned ChatGPT in a complex web task.', verdict: 'True' },
+            badge: 'One 2024 study, ChatGPT, complex web task',
+            withMyth: true,
+        },
+    ],
+    myth: {
+        claimId: 'vibe_coding-26',
+        heading: 'The myth of re-prompting until it works',
+        text: 'The belief goes like this: when the AI is stuck, re-prompting until it works will get there. We searched the research for this belief and found it contradicted. Repeated prompts often restate an earlier intent, regeneration is experienced as rolling the dice, unhelpful responses drive abandonment, and models degrade when they extend their own code, in studies from 2024 to 2026.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'ChatGPT tried 184 bioinformatics exercises in 2023, with feedback from researchers. Within seven attempts, what share did it solve?',
+                min: 0, max: 100, low: 97.3, high: 97.3, unit: 'percent', claimId: 'vibe_coding-90',
+                reveal: '97.3 percent, up from 75.5 percent, with the researchers writing the feedback.',
+            },
+            {
+                question: 'In a complex web task in 2024, how many of 26 participants abandoned ChatGPT?',
+                min: 0, max: 26, low: 17, high: 17, unit: ' participants', claimId: 'vibe_coding-25',
+                reveal: '17 of 26 participants, in one 2024 study with ChatGPT of that year.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'A colleague who cannot program builds a complex web tool with ChatGPT, and the answers keep coming back unhelpful. Their plan is to keep re-prompting, adding more detail to the same request each time, because rewording fixed their small exercises in a course. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Tell them that rewording a request never helps, so they must stop asking the model at all.',
+                claimId: 'vibe_coding-90',
+                feedback: 'The finding "Rewording on small exercises against whole apps" rules this out.',
+            },
+            {
+                text: 'Let them keep adding detail to the same failing request, rather than start a fresh one or read the code.',
+                claimId: 'vibe_coding-88',
+                feedback: 'The finding "Adding detail against starting over or reading the code" rules this out.',
+            },
+            {
+                text: 'Expect them to push through, because unhelpful answers rarely make builders give up.',
+                claimId: 'vibe_coding-25',
+                feedback: 'The finding "Persistent unhelpful responses and giving up" rules this out.',
+            },
+            {
+                text: 'Split the tool into small, well-specified pieces, start a fresh prompt when a request keeps failing, and ask someone who can read the code and the failing tests to look.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover whether an explanation of the error helps the model fix it.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz788Lessons: readonly Lesson[] = [handingTheCheckToATool, aLoopNotOnePrompt, whenRePromptingStopsWorking];
+
 // ---- QUIZ-790: lessons 22 to 24, Prototype to Production. ----
 
 export const whereTheEvidenceStops: Lesson = {

@@ -18,7 +18,7 @@ const [samplingReproducibility, tokensTraining, hallucinationFabrication, confid
 const retrievalGroup = (title, lessonIds) => ({ title, lessonIds });
 const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = context_retrieval_categories_js_1.CONTEXT_RETRIEVAL_CATEGORIES;
 const vibeGroup = (title, lessonIds) => ({ title, lessonIds });
-const [buildersSkills, wholeAppGeneration, checkingUnreadCode, , prototypeProduction] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
+const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, prototypeProduction] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -242,6 +242,11 @@ exports.lessonGroups = {
             'cannot-read-cannot-check',
             'silent-failures',
             'checking-without-reading-the-code',
+            'handing-the-check-to-a-tool',
+        ]),
+        vibeGroup(iterationRepair, [
+            'a-loop-not-one-prompt',
+            'when-re-prompting-stops-working',
         ]),
         vibeGroup(prototypeProduction, [
             'where-the-evidence-stops',
