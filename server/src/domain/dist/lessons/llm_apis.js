@@ -384,7 +384,7 @@ exports.howTheWaitFeels = {
         apply: 'Designing the Wait',
         close: 'Boss fight',
     },
-    idea: 'Suppose that your chat assistant shows a blank screen until the answer arrives. The team sets one goal: get the first token out faster, whatever it costs. Every second shaved off goes on a slide, and the slide gets a round of applause. This lesson looks at how the wait for an answer feels to the user, in studies from 2024 to 2026.',
+    idea: 'Suppose that your chat assistant shows a blank screen until the answer arrives. The team sets one goal: get the first token out faster, whatever it costs. Every second shaved off goes on a slide, and the slide gets a round of applause. This lesson looks at how the wait for an answer feels to the user, in studies from 2022 to 2026.',
     show: {
         illustrative: false,
         alt: 'Users who waited 2 seconds for the first token rated outputs as less thoughtful and useful than users who waited 9 or 20 seconds, and their interaction behavior did not change, in one controlled 2026 experiment on knowledge tasks with a model that the row does not name. Waiting-time satisfaction depended on end-to-end latency and response length in non-linear ways, in 2,189 ratings from 178 crowd workers in an emulated 2025 interface. Visible feedback during the wait, such as a typing indicator or conversational fillers, reduced perceived latency and its harm to satisfaction, in three 2024 and 2025 studies of LLM-powered chatbots and agents, with models that the row does not name.',
@@ -494,7 +494,7 @@ exports.outputTokensSetTheTime = {
             // QUIZ-820. The recap after the findings, one card for each finding, in their order. The rows point in opposite directions, so the bins state each row (QUIZ-758-1).
             cards: [
                 { label: 'What drives the time of a call: the tokens read, against the tokens generated', bin: 1, result: 'The tokens generated drove the time, in studies from 2022 to 2026, with Qwen2.5-14B named and the other models not.' },
-                { label: 'Finishing sooner: a large model with few tokens, against a small model at length', bin: 0, result: 'The large model with few tokens can finish sooner, with comparable accuracy, in one 2026 study of vision-language models not named.' },
+                { label: 'Finishing sooner: a large model with few tokens, against a small model at length', bin: 0, result: 'The large model can finish sooner, with comparable accuracy, only when it answers in few tokens and the small one answers at length, in one 2026 study of vision-language models not named.' },
                 { label: 'The best model size and prompt style: under a strict output budget, against no budget', bin: 2, result: 'The best choice differed, in 2025 tests of about 30 LLMs that the row does not name.' },
             ],
         },
@@ -517,7 +517,7 @@ exports.outputTokensSetTheTime = {
         },
         {
             heading: 'A strict output budget against no budget',
-            text: 'So can you pick the best model and prompt once, and keep them? Under a strict output-length budget, the best model size and prompt style differ from the best choice without a budget. Tests of about 30 LLMs on common reasoning datasets in 2025 found this, with token budgets mapped to device latency, and the row does not name the models. A choice made on a benchmark with no budget does not carry over to a strict one.',
+            text: 'So can you pick the best model and prompt once, and keep them? Under a strict output-length budget, the best model size and prompt style differ from the best choice without a budget. Tests of about 30 LLMs on common reasoning datasets in 2025 found this, with token budgets mapped to device latency, and the row does not name the models. So a choice made on a benchmark with no budget can be the wrong choice under a strict one.',
             claimId: 'llm_apis-112',
             check: { statement: 'In 2025 tests of about 30 LLMs, a strict output budget left the best model size unchanged.', verdict: 'False' },
             badge: 'About 30 LLMs, 2025, not named',
