@@ -378,7 +378,7 @@ exports.whatPredictsSkillWithTheTools = {
             text: 'So what do the students who succeed do differently? Planning before prompting marks the students who succeed with an AI coding assistant. High-resilience students planned significantly more and worked in a reflective cycle, high computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers. The sources are 50 senior students in 2025, 52 eighth graders with an AI coding assistant in 2026, and 21 observed novices with 2023 tools, and a 2025 log study of 2,376 ChatGPT interactions found reflection and evaluation rare. The row mostly does not name the models.',
             claimId: 'vibe_coding-85',
             check: { statement: 'In studies of 2023 to 2026, struggling students used an AI coding assistant reactively for answers.', verdict: 'True' },
-            badge: 'Students, 2023 to 2026, models mostly not named',
+            badge: 'Students and novices, 2023 to 2026',
         },
         {
             heading: 'How good the app looks against the skill to check it',
@@ -406,12 +406,12 @@ exports.whatPredictsSkillWithTheTools = {
             },
             {
                 label: 'The 2026 survey', claimId: 'vibe_coding-02',
-                text: 'In a 2026 survey of 162 vibe coders, builders perceived quality similarly whatever their experience, but their capacity to verify differed.',
+                text: 'In a 2026 survey of 162 vibe coders, non-coders, novices and professional developers alike perceived quality similarly, but their capacity to verify differed.',
             },
         ],
         suspects: ['Their overall AI literacy', 'How good they rated their own apps', 'How deliberately they planned and used the assistant'],
         culprit: 2,
-        solution: 'How deliberately they planned and used the assistant. Both groups had the same AI literacy score and rated their apps the same, which rules out those two. In studies of 2023 to 2026, successful students planned before prompting and used the assistant to understand code, and struggling students used it reactively for answers.',
+        solution: 'How deliberately they planned and used the assistant. Both groups had the same AI literacy score and rated their apps the same, which rules out those two. In studies of 2023 to 2026, high-resilience students planned before prompting, and students strong in computational thinking used the assistant to understand code, and struggling students used it reactively for answers.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -548,15 +548,15 @@ exports.aWholeAppFromASpec = {
     idea: 'Suppose that a founder hands a coding agent a one-page brief for a customer app and plans to ship whatever comes back. The demos make it look like a solved problem: type the idea, get the app. Demos, of course, show the takes that worked. This lesson looks at how often models build a whole working app from a specification, in benchmarks from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Building a working website from scratch failed most functional tests for the leading 2025 pairings: Bolt.diy on DeepSeek-R1 passed 27.8 percent of test cases, and Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time. Building a whole working application from a specification remained unreliable for frontier models in four 2026 benchmarks: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent. Given a precise authoritative specification and large budgets, 2026 frontier agents, gpt-5.3-codex and claude-opus-4.6 among them, solved up to 19 of 22 standards-driven tasks of 1,000 to 10,000 lines.',
+        alt: 'Building a working website from scratch failed most functional tests for the leading 2025 pairings: the best agent and model passed 27.8 percent of test cases, and Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time. Building a whole working application from a specification remained unreliable for frontier models in four 2026 benchmarks: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent. Given a precise authoritative specification and large budgets, 2026 frontier agents, gpt-5.3-codex and claude-opus-4.6 among them, solved up to 19 of 22 standards-driven tasks of 1,000 to 10,000 lines.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-784. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['A website from scratch with 2025 agents and models', 'Most functional tests failed: 27.8 percent of test cases passed, and 25.1 percent of sequential tasks solved first time', 'WebGen-Bench and Web-Bench, 2025'],
-                ['Frontier models on a whole app from a specification', 'Still unreliable: best 61.8 percent of held-out workflows, 46 percent fully correct first time', 'Four 2026 benchmarks, Claude Opus 4.6 and GPT-5.2'],
-                ['A precise authoritative specification and a large budget', 'Up to 19 of 22 standards-driven tasks, and 56 percent of programs reimplemented from behavior', 'SWE-AGI and MirrorCode, 2026'],
+                ['Frontier models on a whole app from a specification', 'Still unreliable: best 61.8 percent of held-out workflows, 46 percent fully correct first time', 'Four 2026 benchmarks, Opus 4.6 and GPT-5.2 leading in one'],
+                ['A precise authoritative specification and a large budget', 'Up to 19 of 22 standards-driven tasks, and the best reimplemented programs from behavior alone at 56 percent', 'SWE-AGI and MirrorCode, 2026'],
             ],
             claimIds: ['vibe_coding-41', 'vibe_coding-13', 'vibe_coding-63'],
         },
@@ -565,7 +565,7 @@ exports.aWholeAppFromASpec = {
     findings: [
         {
             heading: 'A website from scratch with 2025 agents and models',
-            text: 'What happens when you ask an agent for a working website from nothing? Building a working website from scratch failed most functional tests for the leading 2025 pairings. The best agent and model, Bolt.diy on DeepSeek-R1, passed 27.8 percent of test cases, and Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time. The sources are WebGen-Bench and Web-Bench, with 50 projects of 20 tasks each, both from 2025.',
+            text: 'What happens when you ask an agent for a working website from nothing? Building a working website from scratch failed most functional tests for the leading 2025 pairings. The best agent and model passed 27.8 percent of test cases, and Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time. The sources are WebGen-Bench, which tested Bolt.diy on DeepSeek-R1, and Web-Bench, with 50 projects of 20 tasks each, both from 2025.',
             claimId: 'vibe_coding-41',
             check: { statement: 'In 2025 benchmarks, the best agent and model passed most functional test cases for a website from scratch.', verdict: 'False' },
             badge: 'WebGen-Bench and Web-Bench, 2025',
@@ -591,7 +591,7 @@ exports.aWholeAppFromASpec = {
             {
                 question: 'In a 2025 benchmark, what share of the test cases for a website from scratch did the best agent and model pass?',
                 min: 0, max: 100, low: 27.8, high: 27.8, unit: '%', claimId: 'vibe_coding-41',
-                reveal: '27.8 percent of test cases, for Bolt.diy on DeepSeek-R1 in 2025.',
+                reveal: '27.8 percent of test cases, for the best agent and model in 2025.',
             },
             {
                 question: 'Across 16 frontier models in 2026, what share of held-out workflows did the best one reach for a whole app?',

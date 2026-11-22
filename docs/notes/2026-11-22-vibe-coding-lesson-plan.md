@@ -333,3 +333,20 @@ The batches log each decision here, with the ticket id first.
   because the unit `percent` has no leading space. 107 rounds in other areas
   use `%`, so lesson 6 takes `%`. Lessons 1 and 3 of QUIZ-783 keep `percent`
   and show the same slip. This batch leaves them as they are.
+- QUIZ-784-11. The fresh read failed two short strings of lesson 6. The `-13`
+  sources cell gave Opus 4.6 and GPT-5.2 to all four benchmarks, and the row
+  ties them to ViBench only, so the cell now reads "Opus 4.6 and GPT-5.2
+  leading in one". The `-63` result cell now uses the words of the row, "the
+  best reimplemented programs from behavior alone at 56 percent".
+- QUIZ-784-12. QUIZ-784-5 read too much into the `-41` boundary. It names
+  Bolt.diy on DeepSeek-R1 as the pairing that WebGen-Bench tested, not as the
+  best one. The finding, the alt text and the reveal now say "the best agent
+  and model", and the finding says that WebGen-Bench tested Bolt.diy on
+  DeepSeek-R1.
+- QUIZ-784-13. The fresh read also changed three strings of lesson 4. The
+  `-85` badge reads "Students and novices, 2023 to 2026". With "models mostly
+  not named" it has 9 words, over the badge limit of 8, so the finding text
+  alone carries the model note. The detective solution names high-resilience
+  students for the planning and students strong in computational thinking for
+  the use of the assistant, as `-85` does. The `-02` clue names non-coders,
+  novices and professional developers, the groups of its row.
