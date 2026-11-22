@@ -24,7 +24,7 @@ const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, 
 const specsGroup = (title, lessonIds) => ({ title, lessonIds });
 const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
 const apisGroup = (title, lessonIds) => ({ title, lessonIds });
-const [toolCallingSelection, structuredOutputSchemas] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
+const [toolCallingSelection, structuredOutputSchemas, cachingReuse] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -333,6 +333,11 @@ exports.lessonGroups = {
             'a-valid-output-can-be-wrong',
             'what-constrained-decoding-fixes',
             'the-schema-is-a-prompt-too',
+            'picking-an-output-format',
+            'the-speed-and-repair-of-structured-output',
+        ]),
+        apisGroup(cachingReuse, [
+            'prompt-caching-at-the-provider',
         ]),
     ],
 };

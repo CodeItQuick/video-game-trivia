@@ -551,3 +551,39 @@ The batches log each decision here, with the ticket id first.
   worktree, and the conductor resolves the overlap at merge.
 - QUIZ-814-9. The look at each page at 1280 px and 375 px did not run in this
   batch, as in QUIZ-811-10. The tests, the build and the snapshot ran.
+- QUIZ-815-1. Does `-127` move to lesson 13? No. It grades the repair of an
+  output that stopped early, which sits with the speed of the output in
+  lesson 14. Lesson 13 keeps the choice of format only.
+- QUIZ-815-2. Which value does the lesson 13 gap round take from `-53`? The 0
+  percent on the strict JSON contract, not the 85 percent of the math. The 0
+  is the surprise, and the reveal gives the 85 with it. The 84 to 87 percent
+  of the optimized system prompt is in the boundary only, so it goes in an
+  aside on the finding.
+- QUIZ-815-3. How do the findings name the models? `-53` names GPT-4o and
+  says that the row does not name the 7B to 9B models. `-57` names Gemini 1.5
+  Pro and a 4-bit Llama 3 8B, with 2024. `-35` names the three providers and
+  says that the row does not name the models, and it gives "a 2026 Sonnet 4.6
+  study" only for the direction, as the boundary does. `-37` names Claude
+  Sonnet 4.6. `-54`, `-55`, `-127`, `-129` and `-36` name no model, and each
+  finding says so (QUIZ-756-2).
+- QUIZ-815-4. Where does "one study" go? On `-53`, `-54`, `-55`, `-127`,
+  `-36` and `-37`, whose boundaries say "One study" or "One 2026 study". `-129`
+  says "two engine studies", as its boundary does. `-35` says "tests on" the
+  three providers, because its boundary gives no study count (log entry 148).
+- QUIZ-815-5. Lesson 14 draws no bars. `-54` and `-129` point in opposite
+  directions, so the recap is a table (log entry 253).
+- QUIZ-815-6. The `-37` cache hit rate near 0.83 below about 3,500 tokens is
+  in the boundary only. The lesson leaves it out, because the finding reads
+  whole without it.
+- QUIZ-815-7. Lesson 14 links to lesson 15, the first lesson of Caching &
+  Reuse, inside this batch. Lesson 15 sets no `seeLessonId`: its next lesson,
+  `what-breaks-a-prefix-cache-hit`, comes in QUIZ-816 (QUIZ-753-3). Its
+  `notCovered` names the coding-agent bill of `agentic_coding-145`, with no
+  link (QUIZ-756-1).
+- QUIZ-815-8. In this worktree, the `llm_apis` group-title literal holds three
+  groups, and Structured Output & Schemas holds lessons 13 and 14 only. The
+  conductor merges the groups of QUIZ-813 and QUIZ-814 at merge.
+- QUIZ-815-9. The full build stopped on "practice-citations.ts or
+  folklore-claims.ts is stale" (CRLF). `npx tsc` and `check-lessons.mjs` ran
+  in its place and passed. The look at each page at 1280 px and 375 px did not
+  run in this batch.
