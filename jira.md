@@ -62,6 +62,7 @@
 | E41 | Prompting Lesson Order | Group the Prompting lessons under their six categories, then put them in a reading order. Complete 2026-11-09 |
 | E42 | Agents & Tool Use Lesson Order | Group the Agents & Tool Use lessons under their six categories, then put them in a reading order, as E41 did for Prompting. Complete 2026-11-09 |
 | E55 | Vibe Coding Lessons | Write a lesson for each Vibe Coding claim that keys a question, 84 claims in 26 lessons under five groups, as E54 did for Context & Retrieval. |
+| E56 | Agent Specs & Planning Lessons | Write a lesson for each Agent Specs & Planning claim that keys a question, 111 claims in 35 lessons under six groups, as E55 did for Vibe Coding. |
 
 ---
 
@@ -30667,6 +30668,493 @@ flake can be fixed or tied to QUIZ-301.
 
 ---
 
+## E56 — Agent Specs & Planning Lessons
+
+Filed on 2026-11-22, after E55. The user asked for lessons for the Agent
+Specs & Planning branch, the same way as E55, with this backlog as the
+record.
+
+**The measure.** `claims-without-lesson.mjs agent_specs` lists 111 claims,
+and the area has no lesson. The contested rows `-10`, `-48` and `-83` are in
+no lesson as a finding. All 111 listed claims go into 35 lessons under the
+six categories, in 12 batches. Each of the 14 folklore rows is the myth of
+one lesson. `docs/notes/2026-11-22-agent-specs-lesson-plan.md` holds the lessons,
+the claims, the myths, the games and the boss count of each lesson, the
+reading order and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the model generation or year of its row.
+The plan lists 45 rows that name no model, 8 that name some models, 8 that
+name only a product or a tool and 5 that name only a model family. A badge
+holds at most 8 words, and a guess round uses the unit `%`. Forty-one claims
+key fewer than four questions, so the plan pairs them, and each lesson fills
+its five boss slots. The user reads each batch before its ticket is marked
+done (`writing-a-lesson`, step 8).
+
+**How the batches run.** QUIZ-797 opens the area and lands on
+`more-lessons-available` first, after a fresh agent read. Each later batch
+runs in its own git worktree on its own ticket branch, `quiz-<n>-agent-specs`,
+and merges into `more-lessons-available` with a real merge commit as soon as
+it is done. Each batch carries its rebuilt `server/src/domain/dist`, and the
+domain build runs again after each merge, so the merge result carries the
+rebuilt output. The claims script runs after each merge. A fresh agent reads
+each batch against its ledger rows. If the read finds a sentence that states
+more than its row, the batch fixes the sentence and a second read runs. If the
+second read still finds one, the work stops and the user gets a report.
+
+**Close.** QUIZ-808 closes the epic. The pass test runs over the whole area:
+the claims script prints 0, each lesson has a group and an `order` that
+`groups.ts` reads, and a fresh agent read finds no overclaim. Then
+`adversarial-pr-review` runs on the epic diff from its merge base. The tickets
+and the epic are marked done in the same change as `NOW.md`. The user gets one
+report.
+
+**Open decisions.** None. Every listed claim has a lesson.
+
+**Value:** an Agent Specs & Planning player can read a lesson before a
+sitting, and each question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-797 · Open the area, and write the issue, spec shape and detail lessons
+**Type:** Content | **Priority:** P2
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 1 What an issue needs for an agent, 2 The shape of a spec, and 3 The right detail, not more detail of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/agent_specs.ts`,
+with a marked section for each batch, and wire it into
+`domain/src/lessons/index.ts`. Add an `agent_specs` entry to
+`domain/src/lessons/groups.ts` built from `AGENT_SPECS_CATEGORIES`, add the
+four `agent_specs` tiers to `lessonBanks` in
+`domain/src/lessons/boss-fight.ts`, and set the per-area count literal in
+`server/tests/role-track.test.js`. Update the literals in
+`domain/tests/lessons.test.ts`. Check that `areaOf('agent-specs')` gives
+`agent_specs`, so that the branch lists its lessons. Commit the area opening
+on its own, and land this batch on `more-lessons-available` before any other
+batch branches from it.
+
+**Value alone:** Agent Specs & Planning gains three lessons, and the area
+exists for the parallel batches. The cost without it: the questions on these
+claims link to no lesson, and no other batch can start.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- The full test suite exits 0, and the branch lists the three lessons
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the issue, spec shape and detail lessons`
+
+---
+
+### QUIZ-798 · Write the quality instruction, task security and constraint lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 4 Generic and specific quality instructions, 5 Security starts with a clear task, and 6 Constraints a spec can carry of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-798-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the quality instruction, task security and constraint lessons`
+
+---
+
+### QUIZ-799 · Write the asking, silent guess and consistent output lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 7 Agents rarely ask, 8 A gap becomes a silent guess, and 9 Consistent output is not a clear task of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 7
+opens the Gaps & Clarification group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-799-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the asking, silent guess and consistent output lessons`
+
+---
+
+### QUIZ-800 · Write the asking payoff, question choice and requirements document lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 10 When asking pays off, 11 Which questions to ask, and 12 From questions to a requirements document of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-800-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the asking payoff, question choice and requirements document lessons`
+
+---
+
+### QUIZ-801 · Write the planning, unfollowed plan and bad plan lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 13 Planning before the code, 14 A plan the agent does not follow, and 15 A bad plan is worse than none of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 13
+opens the Plans & Decomposition group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-801-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the planning, unfollowed plan and bad plan lessons`
+
+---
+
+### QUIZ-802 · Write the adaptive plan, repository plan and independent test lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 16 Fixed plans and plans that adapt, 17 Planning a whole repository, and 18 Tests written apart from the code of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 18
+opens the Acceptance Criteria & Tests group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-802-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the adaptive plan, repository plan and independent test lessons`
+
+---
+
+### QUIZ-803 · Write the test instruction, regression suite and tests-as-spec lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 19 Telling the agent to write tests, 20 The regression suite as the definition of done, and 21 Tests as the specification of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-803-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the test instruction, regression suite and tests-as-spec lessons`
+
+---
+
+### QUIZ-804 · Write the formal contract, Gherkin and self-written spec lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 22 Formal contracts in the spec, 23 Gherkin scenarios as acceptance criteria, and 24 A model writing its own spec of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 24
+opens the Drafting & Reviewing Specs group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-804-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the formal contract, Gherkin and self-written spec lessons`
+
+---
+
+### QUIZ-805 · Write the document review, user story and model draft lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 25 Reviewing a requirements document, 26 Checking user stories, and 27 Drafting requirements with a model of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-805-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the document review, user story and model draft lessons`
+
+---
+
+### QUIZ-806 · Write the elicitation, formal logic and practitioner lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 28 Eliciting requirements with a model, 29 From requirements to formal logic, and 30 How experienced developers use specs of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 30
+opens the Spec-Driven Workflow group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-806-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the elicitation, formal logic and practitioner lessons`
+
+---
+
+### QUIZ-807 · Write the upstream effort, model choice and spec transfer lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 31 Spec-first work moves the effort, 32 The model behind the spec, and 33 One spec, two agents of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-807-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the upstream effort, model choice and spec transfer lessons`
+
+---
+
+### QUIZ-808 · Write the spec drift and spec tool lessons
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-797
+**Discovered by:** planning the Agent Specs & Planning lessons on 2026-11-22, after E55.
+
+Lessons 34 When the spec and the code drift, and 35 What spec-driven tools deliver of `docs/notes/2026-11-22-agent-specs-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-808-agent-specs`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Agent Specs & Planning gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+- The epic close runs after this batch merges: the claims script prints 0
+  for `agent_specs`, each of the 35 lessons has a group and an `order`, and a
+  fresh agent read of the whole area finds no overclaim
+- `adversarial-pr-review` runs on the E56 diff from its merge base, and each
+  surviving finding is fixed, filed or accepted by the user
+- QUIZ-797 to QUIZ-808 and E56 are marked done, with `Shipped:` notes, in the
+  same change as `NOW.md`
+- The user gets one report: the claims script result, the lesson and ticket
+  counts, and the read results
+
+**Commit:** `! C Add the spec drift and spec tool lessons`
+
+---
+
+### QUIZ-809 · The Agent Specs research log counts the bank at 40 questions
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the Reverse Engineering scan of E56 on 2026-11-22. Pass 10
+of the research log in `docs/research/practice/agent_specs.md` says "40 of 40
+questions" and "73 keyable claims". On 2026-11-22 the bank holds 400
+questions, and the claims script lists 111 keyable claims. QUIZ-792 found the
+same stale count in the Vibe Coding ledger.
+
+The cost: a reader who trusts the log plans a pass on a count that is ten
+times too small.
+
+**Value alone:** the log states the counts that are on disk, or dates the
+count that it gives.
+
+**Acceptance Criteria:**
+- The research log gives the current counts in a new pass row, or dates the
+  old counts
+- `validate-ledger.mjs` passes on the ledger
+- The domain build exits 0
+
+**Commit:** `. d Correct the stale Agent Specs claim counts`
+
+---
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -31450,3 +31938,16 @@ flake can be fixed or tied to QUIZ-301.
 | QUIZ-794 | A gap guesser unit of "percent" reads as "50percent"                                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
 | QUIZ-795 | writing-a-lesson does not state the 8-word badge limit                                                                                | E55 Vibe Coding Lessons                      | P3 | Yes       |
 | QUIZ-796 | A branch play-through in role-track.spec.ts failed once and passed on rerun                                                                                | E55 Vibe Coding Lessons                      | P3 | No        |
+| QUIZ-797 | Open the area, and write the issue, spec shape and detail lessons                                                                                          | E56 Agent Specs & Planning Lessons           | P2 | No        |
+| QUIZ-798 | Write the quality instruction, task security and constraint lessons                                                                                        | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-799 | Write the asking, silent guess and consistent output lessons                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-800 | Write the asking payoff, question choice and requirements document lessons                                                                                 | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-801 | Write the planning, unfollowed plan and bad plan lessons                                                                                                   | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-802 | Write the adaptive plan, repository plan and independent test lessons                                                                                      | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-803 | Write the test instruction, regression suite and tests-as-spec lessons                                                                                     | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-804 | Write the formal contract, Gherkin and self-written spec lessons                                                                                           | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-805 | Write the document review, user story and model draft lessons                                                                                              | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-806 | Write the elicitation, formal logic and practitioner lessons                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-807 | Write the upstream effort, model choice and spec transfer lessons                                                                                          | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-808 | Write the spec drift and spec tool lessons                                                                                                                 | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-809 | The Agent Specs research log counts the bank at 40 questions                                                                                               | E56 Agent Specs & Planning Lessons           | P3 | No        |
