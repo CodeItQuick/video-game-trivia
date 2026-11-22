@@ -299,7 +299,7 @@ exports.pickingAnOutputFormat = {
         apply: 'Picking the Format',
         close: 'Boss fight',
     },
-    idea: 'Suppose that your team asks a small local model to solve word problems and to return each answer in a strict JSON contract, with no format prompt. Your spot checks show the right answers, so you assume that the output works too. A second job pulls flat rows out of documents, and it returns JSON as well, because JSON is the format that everyone knows. This lesson looks at what the output format does to an answer that is otherwise right, in studies from 2024 and 2026.',
+    idea: 'Suppose that your team asks a small model to solve word problems and to return each answer in a strict JSON contract, with no format prompt. Your spot checks show the right answers, so you assume that the output works too. A second job pulls flat rows out of documents, and it returns JSON as well, because JSON is the format that everyone knows. This lesson looks at what the output format does to an answer that is otherwise right, in studies from 2024 and 2026.',
     show: {
         illustrative: false,
         alt: 'With no format prompt, 7B to 9B models scored 0 percent on a strict JSON contract while solving up to 85 percent of the math, and GPT-4o failed by wrapping the JSON in a markdown fence, in one 2026 study that does not name the 7B to 9B models. Format-following success varied widely by output shape, and lists and composite objects failed most, with success from 0 to 100 percent across tasks, in 2024 tests of Gemini 1.5 Pro and a 4-bit Llama 3 8B. CSV and TSV did well on flat tabular extraction, while validated or constrained JSON suited tasks that need schema compliance, in one 2026 study that does not name the models.',
@@ -339,7 +339,7 @@ exports.pickingAnOutputFormat = {
             heading: 'CSV and TSV against JSON for flat tables',
             text: 'So which format should the answer come in? JSON is not always the most efficient output format: CSV and TSV did well on flat tabular extraction, while validated or constrained JSON suited tasks that need schema compliance. One 2026 study found this on local open models and commercial lightweight models, and it measured correctness, latency and tokens. The row does not name the models.',
             claimId: 'llm_apis-55',
-            check: { statement: 'In one 2026 study, models not named, JSON was the most efficient format for flat tabular extraction.', verdict: 'False' },
+            check: { statement: 'In one 2026 study, models not named, JSON was always the most efficient output format.', verdict: 'False' },
             badge: 'One study, 2026, models not named',
         },
     ],
@@ -355,7 +355,7 @@ exports.pickingAnOutputFormat = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your team runs a 7B local model with no format prompt, and it must return each math answer in a strict JSON contract. Your spot checks only look at whether the answer is right. The output holds lists inside objects, and a second job extracts flat tables in JSON too. What do you do?',
+        scenario: 'Your team runs a 7B model with no format prompt, and it must return each math answer in a strict JSON contract. Your spot checks only look at whether the answer is right. The output holds lists inside objects, and a second job extracts flat tables in JSON too. What do you do?',
         hook: true,
         options: [
             {
@@ -407,7 +407,7 @@ exports.theSpeedAndRepairOfStructuredOutput = {
             rows: [
                 ['Constrained decoding against unconstrained generation on local serving', 'Added 3.6 to 8.2 times the latency on 7B to 9B models', 'One study, 2026, 7B to 9B, not named'],
                 ['An optimized grammar engine against unoptimized local serving', 'Optimized grammar engines brought the overhead near zero in end-to-end serving', 'Two studies, 2024 and 2025, models not named'],
-                ['Repair rules against a broken JSON output', 'Simple deterministic repair rules reached 100 percent parse success at sub-millisecond cost', 'One study, 2026, models not named'],
+                ['Repair rules against an incomplete JSON output', 'Simple deterministic repair rules reached 100 percent parse success at sub-millisecond cost', 'One study, 2026, models not named'],
             ],
             claimIds: ['llm_apis-54', 'llm_apis-129', 'llm_apis-127'],
         },
@@ -429,7 +429,7 @@ exports.theSpeedAndRepairOfStructuredOutput = {
             badge: 'Two studies, 2024 and 2025, models not named',
         },
         {
-            heading: 'Repair rules against a broken JSON output',
+            heading: 'Repair rules against an incomplete JSON output',
             text: 'What happens when a generation stops early? It often leaves incomplete JSON, and simple deterministic repair rules reached 100 percent parse success at sub-millisecond cost. One 2026 study of early-exit decoding in an educational feedback service found this. The row does not name the models.',
             claimId: 'llm_apis-127',
             check: { statement: 'In one 2026 study, simple deterministic repair rules reached 100 percent parse success on incomplete JSON.', verdict: 'True' },
@@ -469,7 +469,7 @@ exports.theSpeedAndRepairOfStructuredOutput = {
             {
                 text: 'Call the model again for each incomplete JSON output, because broken JSON cannot be repaired.',
                 claimId: 'llm_apis-127',
-                feedback: 'The finding "Repair rules against a broken JSON output" rules this out.',
+                feedback: 'The finding "Repair rules against an incomplete JSON output" rules this out.',
             },
             {
                 text: 'Time constrained decoding on your own serving, try an optimized grammar engine before you drop it, and run deterministic repair rules on incomplete JSON before you call the model again.',
