@@ -357,14 +357,14 @@ export const whatFailsOnTheWayLive: Lesson = {
     idea: 'Suppose that your team built a backend service from prompts, and it passes every functional test on a laptop. The plan is to put it live on Friday and enjoy a quiet weekend. What could go wrong between a green test run and a service that stays up? This lesson looks at two steps on the way live, deployment configuration and sustained load, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Deployment configuration is a weak step in going live: six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time in a 2025 benchmark, and seven models later resolved 52.9 to 75 percent of deployment tasks in a 2026 benchmark, with service readiness the largest failure stage, with the models not named. Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations, in two studies from one group in 2025 and 2026 with Bolt and other platforms, with the models not named. Human-written implementations showed the same aging, so functional tests miss it.',
+        alt: 'Deployment configuration is a weak step in going live: six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time in a 2025 benchmark, and seven models later resolved 52.9 to 75 percent of deployment tasks in a 2026 benchmark, with service readiness the largest failure stage, with the models not named. Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations, in two studies from one group in 2025 and 2026 with Bolt and other platforms, with the models not named. The 2026 study found the same aging in human-written implementations, so functional tests miss it.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-791. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Deployment configuration on the first attempt and later', 'Deployable templates on the first attempt 20.8 to 30.2 percent of the time, and 52.9 to 75 percent of deployment tasks resolved later, with service readiness the largest failure stage', 'Six LLMs, 2025, and seven models, 2026, models not named'],
-                ['Passing functional tests against running for two days', 'Memory grew steadily in most combinations in 48- to 50-hour runs, and human-written code showed the same aging', 'Two studies from one group, 2025 and 2026, Bolt and other platforms, models not named'],
+                ['Passing functional tests against running for two days', 'Memory grew steadily in most combinations in 48- to 50-hour runs, and the 2026 study found the same aging in human-written code', 'Two studies from one group, 2025 and 2026, Bolt and other platforms, models not named'],
             ],
             claimIds: ['vibe_coding-80', 'vibe_coding-79'],
         },
@@ -382,7 +382,7 @@ export const whatFailsOnTheWayLive: Lesson = {
             heading: 'Passing functional tests against running for two days',
             text: 'So once the service is up and passes its tests, is it done? Generated service applications that pass their functional tests degrade under sustained load. In 48- to 50-hour runs, memory grew steadily in most application and environment combinations. Two studies from one group found this in 2025 and 2026, with Bolt and other LLM generation platforms on BaxBench backend scenarios, and the row does not name the models. The 2026 study found the same aging patterns in human-written implementations, so the finding is that functional tests miss it, not that generated code ages worse.',
             claimId: 'vibe_coding-79',
-            check: { statement: 'In 2025 and 2026 studies, generated services aged worse under sustained load than human-written ones.', verdict: 'False' },
+            check: { statement: 'In a 2026 study, generated services aged worse under sustained load than human-written ones.', verdict: 'False' },
             badge: 'One group, 2025 and 2026, models not named',
         },
     ],
@@ -449,7 +449,7 @@ export const accessibilityOfGeneratedApps: Lesson = {
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-791. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Generated websites against accessibility checks', 'Mostly ship with failures: 84 percent of the ChatGPT-built sites had violations', 'GPT-3.5, 2024, and tools and builders to 2026'],
+                ['Generated websites against accessibility checks', 'Mostly ship with failures: 84 percent of the ChatGPT-built sites had violations', 'GPT-3.5, 2024, tools and builders, 2024 and 2025, and developer-built sites, 2026'],
                 ['Developers without accessibility training and the assistant', 'Rarely ask for accessible code, and skip the manual steps it suggests', 'GitHub Copilot, 2024 and 2025, one research group, no model named'],
                 ['An accessibility request in the prompt against a checked site', 'Fewer violations with ChatGPT and Claude, but semantic barriers persisted, and no gain across five design tools', 'Two 2025 evaluations against WCAG 2.1, no model version named'],
                 ['Jetpack Compose screens against other layout methods', 'Android screens carry faults too, and Compose screens were more accessible', 'One 2026 paper, ChatGPT, Sabiá and GitHub Copilot, no model version'],
@@ -464,7 +464,7 @@ export const accessibilityOfGeneratedApps: Lesson = {
             text: 'How accessible is a site built from prompts? Websites built from prompts mostly ship with accessibility failures. In a 2024 study with GPT-3.5, 84 percent of the ChatGPT-built sites from 88 developers had violations. Five AI design tools with 50 UIs in 2025, and three generative website builders tested with a screen reader in 2024, produced contrast, target size and screen reader problems. The LLM-built sites of 20 professional developers in 2026 had consistent structural failures, and the row does not name the models of the other studies.',
             claimId: 'vibe_coding-77',
             check: { statement: 'In a 2024 study with GPT-3.5, most ChatGPT-built sites had accessibility violations.', verdict: 'True' },
-            badge: 'GPT-3.5 in 2024, and tools to 2026',
+            badge: 'GPT-3.5 in 2024, and other studies to 2026',
         },
         {
             heading: 'Developers without accessibility training and the assistant',
@@ -482,7 +482,7 @@ export const accessibilityOfGeneratedApps: Lesson = {
         },
         {
             heading: 'Jetpack Compose screens against other layout methods',
-            text: 'Do native mobile apps escape the problem? Generated native Android screens carry accessibility faults too, and the layout toolkit matters. Across 702 issues in four studies, Jetpack Compose screens were more accessible than screens built with other layout methods. One 2026 paper with four studies of seven mobile UI types found this, with ChatGPT, Sabiá and GitHub Copilot, and the row names no model version.',
+            text: 'Do native mobile apps escape the problem? Generated native Android screens carry accessibility faults too, and the layout toolkit matters. Across 702 issues in four studies, Jetpack Compose screens were more accessible than screens built with other layout methods. One 2026 paper with four studies of seven mobile UI types found this, with ChatGPT, Sabiá and GitHub Copilot, and the row names no model version. The same paper found that explicit requests for accessibility often added problems.',
             claimId: 'vibe_coding-103',
             check: { statement: 'In one 2026 paper, generated Jetpack Compose screens were more accessible than screens from other layout methods.', verdict: 'True' },
             badge: 'One 2026 paper, Android, no model version',

@@ -314,3 +314,14 @@ The batches log each decision here, with the ticket id first.
   them, and the conductor merges the group and the test literals.
 - QUIZ-791-7. No claim moved between lessons. Neither lesson has a myth, as
   the plan table says.
+- QUIZ-791-8. The fresh read found that the `-77` table cell and badge dated
+  the design tools and website builders to 2026. The row dates them to 2025
+  and 2024, and only the sites of 20 professional developers to 2026. The cell
+  now gives each year, and the badge says "other studies to 2026".
+- QUIZ-791-9. Only the 2026 study of `-79` compared generated and
+  human-written code. The check, the alt text and the table row now give that
+  comparison to the 2026 study.
+- QUIZ-791-10. The `-103` finding now carries its boundary caveat that
+  explicit accessibility requests often added problems, as a fifth sentence.
+  This replaces QUIZ-791-4. The ship-it takeaway already recommends a test,
+  not a prompt line, so it stays.
