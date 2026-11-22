@@ -6,6 +6,8 @@ const context_retrieval_categories_js_1 = require("../context_retrieval_question
 const llm_evaluation_categories_js_1 = require("../llm_evaluation_questions/llm-evaluation-categories.js");
 const llm_fundamentals_categories_js_1 = require("../llm_fundamentals_questions/llm-fundamentals-categories.js");
 const prompting_categories_js_1 = require("../prompting_questions/prompting-categories.js");
+const vibe_coding_categories_js_1 = require("../vibe_coding_questions/vibe-coding-categories.js");
+const agent_specs_categories_js_1 = require("../agent_specs_questions/agent-specs-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
 const evaluationGroup = (title, lessonIds) => ({ title, lessonIds });
@@ -16,6 +18,10 @@ const fundamentalsGroup = (title, lessonIds) => ({ title, lessonIds });
 const [samplingReproducibility, tokensTraining, hallucinationFabrication, confidenceCalibration, selfCorrectionSycophancy, modelVersionsScale] = llm_fundamentals_categories_js_1.LLM_FUNDAMENTALS_CATEGORIES;
 const retrievalGroup = (title, lessonIds) => ({ title, lessonIds });
 const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = context_retrieval_categories_js_1.CONTEXT_RETRIEVAL_CATEGORIES;
+const vibeGroup = (title, lessonIds) => ({ title, lessonIds });
+const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, prototypeProduction] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
+const specsGroup = (title, lessonIds) => ({ title, lessonIds });
+const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -219,6 +225,93 @@ exports.lessonGroups = {
             // QUIZ-778
             'cutting-and-ordering-code-context',
             'documentation-for-an-unfamiliar-library',
+        ]),
+    ],
+    vibe_coding: [
+        vibeGroup(buildersSkills, [
+            'who-vibe-codes',
+            'programming-knowledge-still-counts',
+            'saying-what-you-want',
+            'what-predicts-skill-with-the-tools',
+            'who-leads-the-build',
+        ]),
+        vibeGroup(wholeAppGeneration, [
+            'a-whole-app-from-a-spec',
+            'benchmark-scores-do-not-carry-over',
+            'a-frontend-over-an-empty-backend',
+            'extending-code-versus-building-it',
+            'it-builds-but-does-it-do-the-job',
+            'what-a-working-build-needs',
+        ]),
+        vibeGroup(checkingUnreadCode, [
+            'checking-by-running-the-app',
+            'cannot-read-cannot-check',
+            'silent-failures',
+            'checking-without-reading-the-code',
+            'handing-the-check-to-a-tool',
+        ]),
+        vibeGroup(iterationRepair, [
+            'a-loop-not-one-prompt',
+            'when-re-prompting-stops-working',
+            'explaining-the-error',
+            'fixing-it-or-asking-again',
+            'where-the-waiting-sits',
+        ]),
+        vibeGroup(prototypeProduction, [
+            'where-the-evidence-stops',
+            'the-production-readiness-cliff',
+            'non-coders-past-the-prototype',
+            'what-fails-on-the-way-live',
+            'accessibility-of-generated-apps',
+        ]),
+    ],
+    agent_specs: [
+        specsGroup(specContentStructure, [
+            'what-an-issue-needs-for-an-agent',
+            'the-shape-of-a-spec',
+            'the-right-detail-not-more-detail',
+            'generic-and-specific-quality-instructions',
+            'security-starts-with-a-clear-task',
+            'constraints-a-spec-can-carry',
+        ]),
+        specsGroup(gapsClarification, [
+            'agents-rarely-ask',
+            'a-gap-becomes-a-silent-guess',
+            'consistent-output-is-not-a-clear-task',
+            'when-asking-pays-off',
+            'which-questions-to-ask',
+            'from-questions-to-a-requirements-document',
+        ]),
+        specsGroup(plansDecomposition, [
+            'planning-before-the-code',
+            'a-plan-the-agent-does-not-follow',
+            'a-bad-plan-is-worse-than-none',
+            'fixed-plans-and-plans-that-adapt',
+            'planning-a-whole-repository',
+        ]),
+        specsGroup(acceptanceCriteriaTests, [
+            'tests-written-apart-from-the-code',
+            'telling-the-agent-to-write-tests',
+            'the-regression-suite-as-done',
+            'tests-as-the-specification',
+            'formal-contracts-in-the-spec',
+            'gherkin-scenarios-as-acceptance-criteria',
+        ]),
+        specsGroup(draftingReviewingSpecs, [
+            'a-model-writing-its-own-spec',
+            'reviewing-a-requirements-document',
+            'checking-user-stories',
+            'drafting-requirements-with-a-model',
+            'eliciting-requirements-with-a-model',
+            'from-requirements-to-formal-logic',
+        ]),
+        specsGroup(specDrivenWorkflow, [
+            'how-experienced-developers-use-specs',
+            'spec-first-moves-the-effort',
+            'the-model-behind-the-spec',
+            'one-spec-two-agents',
+            'when-the-spec-and-the-code-drift',
+            'what-spec-driven-tools-deliver',
         ]),
     ],
 };

@@ -1987,7 +1987,7 @@ exports.citationsByStem = {
             "claimId": "vibe_coding-09",
             "claim": "The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use, where maintainability evidence remains limited",
             "grade": "moderate",
-            "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 124 users. Describes where evidence exists, not a measured failure rate",
+            "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 85 surveyed users and 39 interviews. Describes where evidence exists, not a measured failure rate",
             "role": "key",
             "sources": [
                 {
@@ -115556,7 +115556,7 @@ exports.citationsByStem = {
             "claimId": "vibe_coding-09",
             "claim": "The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use, where maintainability evidence remains limited",
             "grade": "moderate",
-            "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 124 users. Describes where evidence exists, not a measured failure rate",
+            "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 85 surveyed users and 39 interviews. Describes where evidence exists, not a measured failure rate",
             "role": "key",
             "sources": [
                 {
@@ -121342,7 +121342,7 @@ exports.citationsByStem = {
             "claimId": "vibe_coding-09",
             "claim": "The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use, where maintainability evidence remains limited",
             "grade": "moderate",
-            "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 124 users. Describes where evidence exists, not a measured failure rate",
+            "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 85 surveyed users and 39 interviews. Describes where evidence exists, not a measured failure rate",
             "role": "key",
             "sources": [
                 {
@@ -171193,7 +171193,7 @@ exports.citationsByStem = {
             "claimId": "vibe_coding-09",
             "claim": "The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use, where maintainability evidence remains limited",
             "grade": "moderate",
-            "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 124 users. Describes where evidence exists, not a measured failure rate",
+            "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 85 surveyed users and 39 interviews. Describes where evidence exists, not a measured failure rate",
             "role": "key",
             "sources": [
                 {
@@ -171257,7 +171257,7 @@ exports.citationsByStem = {
             "claimId": "vibe_coding-09",
             "claim": "The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use, where maintainability evidence remains limited",
             "grade": "moderate",
-            "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 124 users. Describes where evidence exists, not a measured failure rate",
+            "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 85 surveyed users and 39 interviews. Describes where evidence exists, not a measured failure rate",
             "role": "key",
             "sources": [
                 {

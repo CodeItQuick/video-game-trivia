@@ -21,6 +21,14 @@ import juniorRetrieval from '../context_retrieval_questions/junior.js';
 import midRetrieval from '../context_retrieval_questions/mid.js';
 import seniorRetrieval from '../context_retrieval_questions/senior.js';
 import staffRetrieval from '../context_retrieval_questions/staff.js';
+import juniorVibe from '../vibe_coding_questions/junior.js';
+import midVibe from '../vibe_coding_questions/mid.js';
+import seniorVibe from '../vibe_coding_questions/senior.js';
+import staffVibe from '../vibe_coding_questions/staff.js';
+import juniorSpecs from '../agent_specs_questions/junior.js';
+import midSpecs from '../agent_specs_questions/mid.js';
+import seniorSpecs from '../agent_specs_questions/senior.js';
+import staffSpecs from '../agent_specs_questions/staff.js';
 
 /** A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600. */
 export type BossQuestion = {
@@ -41,6 +49,8 @@ export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
     llm_evaluation: [...juniorEvaluation, ...midEvaluation, ...seniorEvaluation, ...staffEvaluation],
     llm_fundamentals: [...juniorFundamentals, ...midFundamentals, ...seniorFundamentals, ...staffFundamentals],
     context_retrieval: [...juniorRetrieval, ...midRetrieval, ...seniorRetrieval, ...staffRetrieval],
+    vibe_coding: [...juniorVibe, ...midVibe, ...seniorVibe, ...staffVibe],
+    agent_specs: [...juniorSpecs, ...midSpecs, ...seniorSpecs, ...staffSpecs],
 };
 
 /**

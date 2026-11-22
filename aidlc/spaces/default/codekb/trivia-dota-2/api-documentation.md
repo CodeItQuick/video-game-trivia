@@ -16,6 +16,8 @@ Every route is under `/api`. Identity comes from `resolvePlayer` in `server/src/
 
 `LessonSummary` is `{ id, title, questionCount, opening, minutes, group }`. `LessonView` is the `Lesson` type plus `claims` (`claimId`, `claim`, `grade`, `boundary`, `sources`), `questionCount`, `branchId` and `trackId`.
 
+`GET /api/lessons?area=vibe_coding` gives `[]` today, because no lesson has that area. The routes need no change for a new area.
+
 ### Track and Quiz Routes
 
 | Method and path | Purpose |
@@ -49,7 +51,7 @@ The branch id uses `-` and the area uses `_`. `RoleTrack.vue` builds `?lessons=`
 - `lessonGroups: Record<area, LessonGroup[]>`: `LessonGroup` is `{ title, lessonIds }`. The title is a category string of the area bank.
 - `lessonBanks: Record<area, RawQuestion[]>`: all four tiers of a bank.
 - `bossQuestions(lesson, citations, bank): BossQuestion[]`: at most 5.
-- `lessonProblems(lessons, citations, groups?): string[]`: empty means valid.
+- `lessonProblems(lessons, citations, groups?): string[]`: empty means valid. The rules are listed in `component-inventory.md`, "Lesson Check".
 - `claimsWithoutLesson(lessons, citations, area): string[]`: sorted ids of strong and moderate claims of the area that key a question and sit in no lesson.
 
 ## CLI Contracts
@@ -57,6 +59,6 @@ The branch id uses `-` and the area uses `_`. `RoleTrack.vue` builds `?lessons=`
 | Command | Effect |
 |---|---|
 | `node .claude/skills/writing-a-lesson/scripts/claims-without-lesson.mjs <area>` | Prints each untaught claim id, then `<area>: N claims have no lesson`. Exits 1 when the list is empty. Reads `server/src/domain/dist`, so it needs a domain build first |
-| `node scripts/check-lessons.mjs` | Prints each lesson problem to stderr and a count per area. Exits 1 on any problem |
-| `node scripts/generate-citations.mjs [--check]` | Writes or checks `domain/src/generated/` |
+| `node scripts/check-lessons.mjs` | Prints each lesson problem to stderr and the untaught claim count of each area that has lessons. Exits 1 on any problem. An area with no lesson, such as `vibe_coding` today, prints no count |
+| `node scripts/generate-citations.mjs [--check]` | Writes or checks `domain/src/generated/`. `vibe_coding` is in `ENABLED_AREAS` |
 | `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs [jira.md]` | Checks that each `### QUIZ-NNN · Title` ticket matches its summary table row and that each dependency resolves |

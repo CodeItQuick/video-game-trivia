@@ -3,6 +3,8 @@ import { CONTEXT_RETRIEVAL_CATEGORIES, type ContextRetrievalCategory } from '../
 import { LLM_EVALUATION_CATEGORIES, type LLMEvaluationCategory } from '../llm_evaluation_questions/llm-evaluation-categories.js';
 import { LLM_FUNDAMENTALS_CATEGORIES, type LLMFundamentalsCategory } from '../llm_fundamentals_questions/llm-fundamentals-categories.js';
 import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
+import { VIBE_CODING_CATEGORIES, type VibeCodingCategory } from '../vibe_coding_questions/vibe-coding-categories.js';
+import { AGENT_SPECS_CATEGORIES, type AgentSpecsCategory } from '../agent_specs_questions/agent-specs-categories.js';
 
 /**
  * The groups of an area's lessons, in reading order. QUIZ-584. One list holds
@@ -15,6 +17,8 @@ import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_quest
  * The How LLMs Work order is in `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md` (E53). Each
  * batch adds its lessons to their group, because a group names only lessons that exist.
  * The Context & Retrieval order is in `docs/notes/2026-11-21-context-retrieval-lesson-plan.md` (E54).
+ * The Vibe Coding order is in `docs/notes/2026-11-22-vibe-coding-lesson-plan.md` (E55).
+ * The Agent Specs & Planning order is in `docs/notes/2026-11-22-agent-specs-lesson-plan.md` (E56).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -35,6 +39,14 @@ const [samplingReproducibility, tokensTraining, hallucinationFabrication, confid
 const retrievalGroup = (title: ContextRetrievalCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
 const [groundingSources, searchRanking, chunkingPreparation, contextSelection, longContextPlacement, codeRepositoryContext] = CONTEXT_RETRIEVAL_CATEGORIES;
+
+const vibeGroup = (title: VibeCodingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, prototypeProduction] = VIBE_CODING_CATEGORIES;
+
+const specsGroup = (title: AgentSpecsCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = AGENT_SPECS_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -239,6 +251,93 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             // QUIZ-778
             'cutting-and-ordering-code-context',
             'documentation-for-an-unfamiliar-library',
+        ]),
+    ],
+    vibe_coding: [
+        vibeGroup(buildersSkills, [
+            'who-vibe-codes',
+            'programming-knowledge-still-counts',
+            'saying-what-you-want',
+            'what-predicts-skill-with-the-tools',
+            'who-leads-the-build',
+        ]),
+        vibeGroup(wholeAppGeneration, [
+            'a-whole-app-from-a-spec',
+            'benchmark-scores-do-not-carry-over',
+            'a-frontend-over-an-empty-backend',
+            'extending-code-versus-building-it',
+            'it-builds-but-does-it-do-the-job',
+            'what-a-working-build-needs',
+        ]),
+        vibeGroup(checkingUnreadCode, [
+            'checking-by-running-the-app',
+            'cannot-read-cannot-check',
+            'silent-failures',
+            'checking-without-reading-the-code',
+            'handing-the-check-to-a-tool',
+        ]),
+        vibeGroup(iterationRepair, [
+            'a-loop-not-one-prompt',
+            'when-re-prompting-stops-working',
+            'explaining-the-error',
+            'fixing-it-or-asking-again',
+            'where-the-waiting-sits',
+        ]),
+        vibeGroup(prototypeProduction, [
+            'where-the-evidence-stops',
+            'the-production-readiness-cliff',
+            'non-coders-past-the-prototype',
+            'what-fails-on-the-way-live',
+            'accessibility-of-generated-apps',
+        ]),
+    ],
+    agent_specs: [
+        specsGroup(specContentStructure, [
+            'what-an-issue-needs-for-an-agent',
+            'the-shape-of-a-spec',
+            'the-right-detail-not-more-detail',
+            'generic-and-specific-quality-instructions',
+            'security-starts-with-a-clear-task',
+            'constraints-a-spec-can-carry',
+        ]),
+        specsGroup(gapsClarification, [
+            'agents-rarely-ask',
+            'a-gap-becomes-a-silent-guess',
+            'consistent-output-is-not-a-clear-task',
+            'when-asking-pays-off',
+            'which-questions-to-ask',
+            'from-questions-to-a-requirements-document',
+        ]),
+        specsGroup(plansDecomposition, [
+            'planning-before-the-code',
+            'a-plan-the-agent-does-not-follow',
+            'a-bad-plan-is-worse-than-none',
+            'fixed-plans-and-plans-that-adapt',
+            'planning-a-whole-repository',
+        ]),
+        specsGroup(acceptanceCriteriaTests, [
+            'tests-written-apart-from-the-code',
+            'telling-the-agent-to-write-tests',
+            'the-regression-suite-as-done',
+            'tests-as-the-specification',
+            'formal-contracts-in-the-spec',
+            'gherkin-scenarios-as-acceptance-criteria',
+        ]),
+        specsGroup(draftingReviewingSpecs, [
+            'a-model-writing-its-own-spec',
+            'reviewing-a-requirements-document',
+            'checking-user-stories',
+            'drafting-requirements-with-a-model',
+            'eliciting-requirements-with-a-model',
+            'from-requirements-to-formal-logic',
+        ]),
+        specsGroup(specDrivenWorkflow, [
+            'how-experienced-developers-use-specs',
+            'spec-first-moves-the-effort',
+            'the-model-behind-the-spec',
+            'one-spec-two-agents',
+            'when-the-spec-and-the-code-drift',
+            'what-spec-driven-tools-deliver',
         ]),
     ],
 };

@@ -17,8 +17,6 @@ flowchart LR
   Public --> Server
 ```
 
-<!-- Text fallback: the ledgers and a skill script feed the citation generator, which writes into domain/src. The domain compiles to server/src/domain/dist. The lesson check, the claims script and the server read that output. The frontend builds into server/public, which the server serves. -->
-
 Text fallback: the ledgers and a skill script feed the citation generator. The domain compiles into the server folder, where the checks and the server read it. The frontend builds into `server/public`.
 
 ## Build Order
@@ -31,15 +29,21 @@ Text fallback: the ledgers and a skill script feed the citation generator. The d
 
 | Module | Imports |
 |---|---|
-| `lessons/index.ts` | each area lesson file |
-| `lessons/groups.ts` | `agentic-coding-categories`, `llm-evaluation-categories`, `llm-fundamentals-categories`, `prompting-categories` |
-| `lessons/boss-fight.ts` | 16 tier files (four areas, four tiers), `tiered-questioner` types, `lesson-view` types |
+| `lessons/index.ts` | the batch arrays or lesson consts of each area lesson file |
+| `lessons/groups.ts` | `agentic-coding-categories`, `context-retrieval-categories`, `llm-evaluation-categories`, `llm-fundamentals-categories`, `prompting-categories`, `vibe-coding-categories` |
+| `lessons/boss-fight.ts` | 24 tier files (six areas, four tiers), `tiered-questioner` types, `lesson-view` types |
 | `lessons/lesson-check.ts` | `lesson-view`, `groups`, `lesson-text` |
 | `lessons/lesson-view.ts` | `generated/practice-citations` types, `role-track` types, `lesson-text`, `groups` |
 | `server/src/app.js` | `domain/dist/lessons/index`, `lesson-view`, `boss-fight`, `generated/practice-citations`, `role-track`, `folklore` |
 | `frontend LessonPage.vue` | `lesson-steps`, `lesson-link`, `track-link`, `player-identity`, `auth-session`, the game and graphic views |
 
-A new lesson area adds one import to `index.ts`, one category import to `groups.ts`, and four tier imports to `boss-fight.ts`.
+A new lesson area, such as `agent_specs`, needs these edits and no others. The `vibe_coding` wiring is the latest example (`index.ts:28` and `:49-57`, `groups.ts:6`, `:41`, `:43` and `:250-287`, `boss-fight.ts:24-27` and `:48`):
+
+1. A new file `domain/src/lessons/<area>.ts` with one `quizNNNLessons` array per batch.
+2. `index.ts`: one import block of the batch arrays, and their spreads at the end of `allLessons`.
+3. `groups.ts`: one import of the category tuple and its type, a typed group helper, a destructure of the tuple, and one `<area>: [...]` entry.
+4. `boss-fight.ts`: four tier imports and one `lessonBanks` entry.
+5. The test literals in `code-quality-assessment.md`, "Lesson Tests That a New Area Must Update".
 
 ## Circular References
 
@@ -50,7 +54,8 @@ A new lesson area adds one import to `index.ts`, one category import to `groups.
 - `context_retrieval-17` and `-18` (effective window, needle test) key one question each. `llm_fundamentals-04` and `-05` grade the same subject and are retired in favor of this ledger.
 - Retrieval as a fix for made-up answers is graded in `context_retrieval`. Hallucination as a model property is graded in `llm_fundamentals`.
 - Multi-turn degradation stays in `prompting`, agent memory and rule files in `agentic_coding`, knowledge-base poisoning in `ai_security`, and tool retrieval in `llm_apis`.
-- `claimsWithoutLesson` treats a claim as taught when any lesson of any area names it, so a lesson in another area can hide a Context & Retrieval claim from the list.
+- `vibe_coding` owns the outcome of not reading generated code. The vulnerability rate stays in `security`, review findings in `ai_code_review`, productivity and skill atrophy in `ai_workflow`, per-line quality in `code_quality` and `prompting`, and agent loops and benchmark validity in `agentic_coding` (ledger header). `vibe_coding-48` and `-91` are retired as duplicates of `agentic_coding` and `llm_fundamentals` rows.
+- `claimsWithoutLesson` treats a claim as taught when any lesson of any area names it, so a lesson in another area can hide a claim from the list. No lesson names a `vibe_coding` claim today.
 
 ## Environment Dependencies
 

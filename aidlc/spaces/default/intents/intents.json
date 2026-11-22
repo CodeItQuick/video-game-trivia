@@ -14,5 +14,21 @@
     "scope": "mvp",
     "status": "in-flight",
     "request": "380015e2"
+  },
+  {
+    "uuid": "01a2026b-a00c-789c-a69f-93b87eb8216f",
+    "slug": "vibe-coding-lessons",
+    "dirName": "261122-vibe-coding-lessons",
+    "scope": "express",
+    "status": "complete",
+    "request": "d5781b1c"
+  },
+  {
+    "uuid": "01a202df-4f11-75be-bcf5-f4499d6f6d6e",
+    "slug": "agent-specs-lessons",
+    "dirName": "261122-agent-specs-lessons",
+    "scope": "express",
+    "status": "complete",
+    "request": "b1d06b3b"
   }
 ]

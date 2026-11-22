@@ -194,17 +194,17 @@ export const fewerMadeUpAnswersNotNone: Lesson = {
         rounds: [
             {
                 question: 'Commercial retrieval-based legal research tools hallucinated on what share of queries?',
-                min: 0, max: 100, low: 17, high: 33, unit: 'percent', claimId: 'context_retrieval-03',
+                min: 0, max: 100, low: 17, high: 33, unit: '%', claimId: 'context_retrieval-03',
                 reveal: '17 to 33 percent, for 2024 products built on GPT-4-era models.',
             },
             {
                 question: 'In healthcare studies, by how much did retrieval cut hallucinations?',
-                min: 0, max: 100, low: 30, high: 50, unit: 'percent', claimId: 'context_retrieval-04',
+                min: 0, max: 100, low: 30, high: 50, unit: '%', claimId: 'context_retrieval-04',
                 reveal: '30 to 50 percent, in one review of 44 studies from 2019 to 2025, mostly on GPT-3.5 and GPT-4 era models.',
             },
             {
                 question: 'With a curated guideline corpus, what share of pre-operative questions did GPT-4 with retrieval answer correctly?',
-                min: 0, max: 100, low: 96.4, high: 96.4, unit: 'percent', claimId: 'context_retrieval-71',
+                min: 0, max: 100, low: 96.4, high: 96.4, unit: '%', claimId: 'context_retrieval-71',
                 reveal: '96.4 percent, against 86.6 percent for human clinicians.',
             },
         ],
@@ -309,7 +309,7 @@ export const whenRetrievalMakesItWorse: Lesson = {
         rounds: [
             {
                 question: 'With perfect documents, up to what share of samples still failed with retrieval?',
-                min: 0, max: 50, low: 12.6, high: 12.6, unit: 'percent', claimId: 'context_retrieval-07',
+                min: 0, max: 50, low: 12.6, high: 12.6, unit: '%', claimId: 'context_retrieval-07',
                 reveal: 'Up to 12.6 percent of samples.',
             },
         ],
@@ -407,7 +407,7 @@ export const whenTheSourcesCannotAnswer: Lesson = {
         rounds: [
             {
                 question: 'In one 2026 study of five systems, adding web search to a model cut hedging language by up to what share?',
-                min: 0, max: 100, low: 60, high: 60, unit: 'percent', claimId: 'context_retrieval-142',
+                min: 0, max: 100, low: 60, high: 60, unit: '%', claimId: 'context_retrieval-142',
                 reveal: 'Up to 60 percent, and the confident language stayed.',
             },
         ],
@@ -612,7 +612,7 @@ export const checkingTheCitations: Lesson = {
         rounds: [
             {
                 question: 'On one 2024 benchmark, a fine-tuned GPT-3.5 judged whether a claim is supported. About what macro-F1 did it reach?',
-                min: 0, max: 100, low: 80, high: 80, unit: 'percent', claimId: 'context_retrieval-141',
+                min: 0, max: 100, low: 80, high: 80, unit: '%', claimId: 'context_retrieval-141',
                 reveal: 'About 80 percent macro-F1.',
             },
         ],
@@ -1118,7 +1118,7 @@ export const whatAnEmbeddingMisses: Lesson = {
         rounds: [
             {
                 question: 'On scientific literature, four 2025-era embedding models found the top-10 neighbors of each query. What share of those neighbors fell in the research agenda of the query?',
-                min: 0, max: 100, low: 15, high: 21, unit: 'percent', claimId: 'context_retrieval-34',
+                min: 0, max: 100, low: 15, high: 21, unit: '%', claimId: 'context_retrieval-34',
                 reveal: 'Only 15 to 21 percent, for four 2025-era models, among them Gemini and Qwen3 embeddings.',
             },
         ],
@@ -2220,7 +2220,7 @@ export const nearMissesHurtMost: Lesson = {
         rounds: [
             {
                 question: 'Retrieval pipelines put highly distracting passages in the top ranks. Over what share of queries had at least one in the top 10?',
-                min: 0, max: 100, low: 60, high: 60, unit: 'percent', claimId: 'context_retrieval-80',
+                min: 0, max: 100, low: 60, high: 60, unit: '%', claimId: 'context_retrieval-80',
                 reveal: 'Over 60 percent of queries had at least one in the top 10.',
             },
         ],
@@ -2519,7 +2519,7 @@ export const duplicatesAndDiversity: Lesson = {
         rounds: [
             {
                 question: 'In one 2026 controlled study, by how much did documents of diverse genres improve correctness?',
-                min: 0, max: 100, low: 17, high: 47, unit: 'percent', claimId: 'context_retrieval-125',
+                min: 0, max: 100, low: 17, high: 47, unit: '%', claimId: 'context_retrieval-125',
                 reveal: '17 to 47 percent, in one 2026 controlled study on a fictional QA set.',
             },
         ],
@@ -2824,7 +2824,7 @@ export const theAdvertisedWindowAndTheRealOne: Lesson = {
         rounds: [
             {
                 question: 'With every relevant fact retrieved, by how much did input length alone degrade performance?',
-                min: 0, max: 100, low: 13.9, high: 85, unit: 'percent', claimId: 'context_retrieval-19',
+                min: 0, max: 100, low: 13.9, high: 85, unit: '%', claimId: 'context_retrieval-19',
                 reveal: '13.9 to 85 percent, in one 2025 study of five open and closed models, including GPT-4o.',
             },
         ],
@@ -3362,7 +3362,7 @@ export const contextFromTheRestOfTheRepository: Lesson = {
         rounds: [
             {
                 question: 'For repository-level bugs, precise repository context raised repair by up to how many percent?',
-                min: 0, max: 300, low: 160, high: 160, unit: 'percent', claimId: 'context_retrieval-104',
+                min: 0, max: 300, low: 160, high: 160, unit: '%', claimId: 'context_retrieval-104',
                 reveal: 'Up to 160 percent, in one 2024 study on 124 repository-level bugs.',
             },
         ],
@@ -3471,7 +3471,7 @@ export const theWholeRepositoryIsTooMuch: Lesson = {
         rounds: [
             {
                 question: 'Retrieving cross-file context only when needed kept the quality of code completion. Up to how much did it cut inference time?',
-                min: 0, max: 100, low: 70, high: 70, unit: 'percent', claimId: 'context_retrieval-39',
+                min: 0, max: 100, low: 70, high: 70, unit: '%', claimId: 'context_retrieval-39',
                 reveal: 'Up to 70 percent, in two studies on 2024 and 2025 code models.',
             },
         ],
@@ -3579,7 +3579,7 @@ export const structureOverSimilarCode: Lesson = {
         rounds: [
             {
                 question: 'For repository-level code generation, retrieved similar code often added noise. Up to how much did it cut results?',
-                min: 0, max: 100, low: 15, high: 15, unit: 'percent', claimId: 'context_retrieval-88',
+                min: 0, max: 100, low: 15, high: 15, unit: '%', claimId: 'context_retrieval-88',
                 reveal: 'Up to 15 percent, in one 2025 study on 2024 code LLMs.',
             },
         ],
@@ -3693,7 +3693,7 @@ export const cuttingAndOrderingCodeContext: Lesson = {
             },
             {
                 question: 'In production for over 10,000 developers, by how much did combining dependency context with similar-code context raise completion acceptance?',
-                min: 0, max: 100, low: 18, high: 18, unit: 'percent', claimId: 'context_retrieval-91',
+                min: 0, max: 100, low: 18, high: 18, unit: '%', claimId: 'context_retrieval-91',
                 reveal: '18 percent, within a 200 ms budget, in one 2026 industrial report at Ant Group.',
             },
         ],

@@ -481,6 +481,12 @@ a short string, not in the finding text. Read these against the row once more:
 - A check statement holds at most 20 words (`MAX_STATEMENT_WORDS`). If the
   boundary does not fit, drop the model or a count, and keep the year and "one
   study" (log entry QUIZ-776-6).
+- A finding badge holds at most 8 words (`MAX_BADGE_WORDS` in
+  `domain/src/lessons/lesson-check.ts`). If the badge does not fit, drop a
+  sample count first, because the finding text keeps it. Keep the year and the
+  model, or "models not named". In E55, five batches wrote a badge over the
+  limit, and a read fix pushed two more over (log entries QUIZ-787-6 and
+  QUIZ-785-11, filed as QUIZ-795).
 - A myth adds no word beyond its own row, not even a framing word. A figure from
   another row is the common slip (log entries QUIZ-768-5 and QUIZ-775-4).
 
