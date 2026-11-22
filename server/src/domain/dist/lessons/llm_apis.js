@@ -302,7 +302,7 @@ exports.aSmallModelWithMoreTries = {
     idea: 'Suppose that your team sends every code task to the largest model that it can buy, and it asks once. The bill is high, but nobody argues with the top of the price list. A smaller model looks like a cheaper way to get worse code. This lesson looks at what a small model gets from more than one try, in studies from 2024 and 2025.',
     show: {
         illustrative: false,
-        alt: 'Under a matched compute budget, sampling a 13B code model five times and keeping the output that passes the unit tests beat one output from a 70B model by up to 15 percent, in 2024 tests of code models that the row names by size only, and without unit tests the ranking fell short of the large model. Sampling several answers from a small model and keeping the best one let a router cut cost by up to 60 percent with under a 1 percent quality drop, in one 2025 study with models that the row does not name.',
+        alt: 'Under a matched compute budget, sampling a 13B code model five times and keeping the output that passes the unit tests beat one output from a 70B model by up to 15 percent, in tests of 2024 code models that the row names by size only, and without unit tests the ranking fell short of the large model. Sampling several answers from a small model and keeping the best one let a router cut cost by up to 60 percent with under a 1 percent quality drop, in one 2025 study with models that the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -320,7 +320,7 @@ exports.aSmallModelWithMoreTries = {
             heading: 'Five tries of a 13B model against one try of a 70B model',
             text: 'What if the large model gets one try and the small model gets five? Under a matched compute budget, sampling a 13B code model five times and keeping the output that passes the unit tests beat one output from a 70B model by up to 15 percent. Tests of 2024 code models of several sizes on five tasks found this, and the row gives only the sizes, not the names of the models. The limit is the unit tests: without unit tests to select the winner, ranking the small model\'s outputs fell short of the large model.',
             claimId: 'llm_apis-74',
-            check: { statement: 'In 2024 tests, ranking a 13B model\'s outputs without unit tests beat one 70B output.', verdict: 'False' },
+            check: { statement: 'In tests of 2024 code models, ranking a 13B model\'s outputs without unit tests beat one 70B output.', verdict: 'False' },
             badge: '2024 code models, sizes only, not named',
             withMyth: true,
         },
@@ -390,7 +390,7 @@ exports.isTheBiggerModelBetter = {
         apply: 'Choosing a Model Size',
         close: 'Boss fight',
     },
-    idea: 'Suppose that your team picks a model for everyday work, such as summaries and short drafts. One colleague wants the top model, because bigger is better. Another wants the smallest model, because small is cheap and so it must be efficient. This lesson looks at what model size buys, in studies from 2025 and 2026.',
+    idea: 'Suppose that your team picks a model for everyday occupational tasks. One colleague wants the top model, because bigger is better. Another wants the smallest model, because small is cheap and so it must be efficient. This lesson looks at what model size buys, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
         alt: 'Smaller open models such as Gemma-3 and Phi-4 gave strong, reliable results on most everyday occupational tasks, while GPT-4o led at a much higher cost, in 2025 tests of eleven models judged by an LLM-based evaluation. Within one model family, the next larger model sometimes gave no gain or did worse on a task, in 2025 tests of 26 open models that the row does not name. The first increases in energy bought large gains, and the last few points of performance cost orders of magnitude more, in a 2026 study of 70 or more small models that the row does not name.',
@@ -493,9 +493,9 @@ exports.howMuchReasoningToPayFor = {
     findings: [
         {
             heading: 'Low against high reasoning effort on easy problems',
-            text: 'Does a higher reasoning effort pay off on an easy problem? Reasoning models spend far more tokens on easy problems without an accuracy gain: about 18 times the tokens on basic math, and GPT-5 and o-series models gained nothing from low to high reasoning effort. Three studies found this: one 2025 study of 53 models, another of 33 models, and a third of o1-mini against o3-mini. Hard problems still benefit, so the finding is about easy tasks.',
+            text: 'Does a higher reasoning effort pay off on an easy problem? Reasoning models spend far more tokens on easy problems without an accuracy gain: about 18 times the tokens on basic math, and GPT-5 and o-series models gained nothing from low to high reasoning effort. Three studies support this: one 2025 study of 53 models, another of 33 models, and a third of o1-mini against o3-mini. Hard problems still benefit, so the finding is about easy tasks.',
             claimId: 'llm_apis-32',
-            check: { statement: 'In three studies, GPT-5 and o-series models gained accuracy on easy problems from low to high effort.', verdict: 'False' },
+            check: { statement: 'In tests of reasoning models on easy problems, GPT-5 and o-series models gained accuracy from low to high effort.', verdict: 'False' },
             badge: 'Three studies, one from 2025, GPT-5, o-series',
         },
         {
