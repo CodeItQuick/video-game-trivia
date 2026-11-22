@@ -167,6 +167,7 @@ platform is. The ledger holds what happens when someone builds this way.
 | 6 | 2026-11-11 | L3 | 21 | QUIZ-466. Aimed at Iteration & Repair and Builders & Skills: 14 moderate claims (`-82` to `-95`), no folklore, no regrade. Each line reaches 18 keyable claims by hand count. 0.67 keyable claims a query |
 | 7 | 2026-11-11 | L3 | 29 | QUIZ-651. Aimed at Whole-App Generation, Checking Unread Code and Prototype to Production: 8 moderate claims (`-96` to `-103`), no folklore, no regrade. By hand count, Whole-App Generation reaches 18, Checking Unread Code 16 and Prototype to Production 16. 0.28 keyable claims a query |
 | 8 | 2026-11-11 | L4 | 0 | QUIZ-467. Mapping pass: 40 of 40 questions key a strong or moderate claim, 55 keyable claims uncovered. `-48` and `-91` retired as duplicates of `agentic_coding` and `llm_fundamentals` rows |
+| 9 | 2026-11-22 | L4 | 0 | QUIZ-792. Count check, no research: the bank holds 400 questions, and 84 strong or moderate claims key a question (`claims-without-lesson.mjs vibe_coding`, before E55). Pass 8 counted the bank at 40 |
 
 Both passes ran in one session on the day QUIZ-327 was filed, because the ticket
 names L2 as its target. Pass 2 aimed at practitioner belief: the misconception

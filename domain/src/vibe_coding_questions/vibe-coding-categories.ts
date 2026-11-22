@@ -13,8 +13,9 @@
  * prompting and repair goes, and whether the result can go to production.
  * Each one passes all three tests in CONTEXT.md.
  *
- * **Five and not six, because the ledger holds 29 keyable claims.** A sixth
- * line had no candidate with a keyable claim of its own.
+ * **Five and not six, because the ledger held 29 keyable claims on
+ * 2026-11-11.** A sixth line had no candidate with a keyable claim of its own.
+ * On 2026-11-22, 84 strong or moderate claims key a question in the 400.
  *
  * **Verification was renamed** Checking Unread Code. As a bare word it fails
  * ADR 0003: the ai_code_review bank owns Verification & Tests, which is what a
