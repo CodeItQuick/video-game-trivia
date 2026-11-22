@@ -11,13 +11,13 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson Registry
 - **Location**: `domain/src/lessons/index.ts`
-- **Responsibility**: `allLessons`, the ordered list of every lesson from the five area files (151 lessons). The batch areas are spread in as `...quizNNNLessons`.
-- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`. A Vibe Coding batch adds an import of its `quizNNNLessons` from `vibe_coding.ts` here.
+- **Responsibility**: `allLessons`, the ordered list of every lesson from the six area files (177 lessons). The batch areas are spread in as `...quizNNNLessons`.
+- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts` (`index.ts:28`). An Agent Specs batch adds an import of its `quizNNNLessons` from `agent_specs.ts` here.
 
 ### Lesson Groups
 - **Location**: `domain/src/lessons/groups.ts`
 - **Responsibility**: `lessonGroups`, the groups and reading order per area. Each group title is a bank category. Each area has a typed helper (for example `retrievalGroup`) and a destructure of its category tuple.
-- **Depends on**: the five `*-categories.ts` tuples. No `vibe_coding` entry exists.
+- **Depends on**: the six `*-categories.ts` tuples. The `vibe_coding` entry is last (`groups.ts:250-287`). No `agent_specs` entry exists.
 
 ### Lesson Check
 - **Location**: `domain/src/lessons/lesson-check.ts`
@@ -42,11 +42,11 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 ### Boss Fight
 - **Location**: `domain/src/lessons/boss-fight.ts`
 - **Responsibility**: `lessonBanks` (four tiers per lesson area) and `bossQuestions` (up to five keyed questions, round-robin by claim).
-- **Depends on**: the tier files of the five lesson areas (20 imports). No `vibe_coding` entry exists.
+- **Depends on**: the tier files of the six lesson areas (24 imports). The `vibe_coding` entry is last (`boss-fight.ts:48`). No `agent_specs` entry exists.
 
 ### Area Lesson Files
-- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`
-- **Responsibility**: lesson data. 26, 35, 24, 29 and 37 lessons. `context_retrieval.ts` is the latest shape (see `code-structure.md`, "Code Patterns"). No Vibe Coding lesson exists, and no lesson of any area names a `vibe_coding` claim.
+- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`
+- **Responsibility**: lesson data. 26, 35, 24, 29, 37 and 26 lessons. `vibe_coding.ts` is the latest shape: E55, nine batches, QUIZ-783 to QUIZ-791 (see `code-structure.md`, "Code Patterns"). No Agent Specs lesson exists, and no lesson of any area names an `agent_specs` claim.
 - **Depends on**: Lesson Schema.
 
 ### Context Retrieval Bank
@@ -75,6 +75,25 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
   - Checking Unread Code, 16: `-06`, `-19`, `-21`, `-22`, `-36`, `-45`, `-46`, `-53`, `-71` to `-76`, `-100`, `-101`.
   - Iteration & Repair, 16: `-07`, `-23` to `-25`, `-27`, `-33`, `-47`, `-49`, `-61`, `-82`, `-83`, `-86`, `-88` to `-90`, `-92`.
   - Prototype to Production, 16: `-08` to `-10`, `-12`, `-31`, `-35`, `-50` to `-52`, `-67`, `-77` to `-80`, `-102`, `-103`.
+- **Depends on**: nothing. Read by Citation Generator.
+
+### Agent Specs Bank
+- **Location**: `domain/src/agent_specs_questions/` (`junior.ts`, `mid.ts`, `senior.ts`, `staff.ts`, `agent-specs-categories.ts`), questioner `domain/src/questioners/agent-specs-questioner.ts`
+- **Responsibility**: 400 questions, 100 per tier, with two tags each. The first tag is a category from `AGENT_SPECS_CATEGORIES`: Spec Content & Structure (66), Gaps & Clarification (67), Plans & Decomposition (67), Acceptance Criteria & Tests (67), Drafting & Reviewing Specs (67), Spec-Driven Workflow (66). The categories file records the rejected lines (QUIZ-474). `AgentSpecsQuestioner` extends `TieredQuestioner`, and the factory maps `'agent-specs'` to it.
+- **Depends on**: nothing. Read by the Agent Specs questioner and Citation Generator.
+
+### Agent Specs Ledger
+- **Location**: `docs/research/practice/agent_specs.md`
+- **Responsibility**: 128 graded claims, `agent_specs-01` to `agent_specs-128`, maturity L4, 10 passes, last researched 2026-11-11. Sections: Claims ledger, Research log, Open gaps, Sources. The header draws the ADR 0003 line against `prompting`, `agentic_coding`, `ai_code_review` and `llm_fundamentals`.
+  - Grades: 6 strong (`-09`, `-14`, `-17`, `-29`, `-64`, `-98`), 105 moderate, 14 folklore, 3 contested (`-10`, `-48`, `-83`), none retired or unsupported.
+  - Folklore rows: `-08`, `-21`, `-22`, `-26`, `-33`, `-35`, `-41`, `-45`, `-60`, `-79`, `-80`, `-85`, `-104`, `-123`. They key distractors only.
+  - 111 keyable claims. Each keys 2 to 5 questions of one category: 6 key 2, 35 key 3, 67 key 4, 3 key 5. All 400 questions are keyed.
+  - Spec Content & Structure, 19: `-01`, `-02`, `-05` to `-07`, `-09`, `-13`, `-105` to `-111`, `-124` to `-128`.
+  - Gaps & Clarification, 18: `-14` to `-20`, `-81`, `-82`, `-84`, `-86` to `-93`.
+  - Plans & Decomposition, 17: `-29` to `-32`, `-34`, `-36`, `-37`, `-94` to `-103`.
+  - Acceptance Criteria & Tests, 18: `-24`, `-28`, `-38` to `-40`, `-42`, `-43`, `-112` to `-122`.
+  - Drafting & Reviewing Specs, 21: `-23`, `-25`, `-27`, `-61` to `-78`.
+  - Spec-Driven Workflow, 18: `-03`, `-04`, `-11`, `-12`, `-44`, `-46`, `-47`, `-49` to `-59`.
 - **Depends on**: nothing. Read by Citation Generator.
 
 ### Citation Generator
@@ -131,7 +150,7 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Role Tracks
 - **Location**: `domain/src/role-track.ts`, `frontend/src/features/role-track/RoleTrack.vue`
-- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero. The `vibe-coding` branch is on the AI-Assisted Developer track and depends on `prompting` (`role-track.ts:76`).
+- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero. The `vibe-coding` branch is on the AI-Assisted Developer track and depends on `prompting` (`role-track.ts:76`). The `agent-specs` branch is on the same track and depends on `agentic-coding` (`role-track.ts:79`).
 - **Depends on**: Questioner Factory (mutual import, QUIZ-132).
 
 ### Questioner Factory

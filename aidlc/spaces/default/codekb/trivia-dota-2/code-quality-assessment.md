@@ -21,10 +21,10 @@ The scans read files only. They ran no tests, builds or linters, so no pass or f
 
 ## Lesson Tests That a New Area Must Update
 
-- `domain/tests/lessons.test.ts:15` holds every lesson id in order as one literal (151 ids today).
-- `domain/tests/lessons.test.ts:21-25` holds the group-by-group reading order of each grouped area (QUIZ-782). A new grouped area adds one row.
-- `domain/tests/lessons.test.ts:66-91` is the per-area block pattern: the area ids, five boss questions per lesson, the group titles, `areaOf` of the branch, and a bank of 400.
-- `server/tests/role-track.test.js:78-79` holds the lesson count literal per branch: `{ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 29, retrieval: 37 }`. Vibe Coding adds `vibe: counts['vibe-coding']`.
+- `domain/tests/lessons.test.ts:15` holds every lesson id in order as one literal (177 ids today).
+- `domain/tests/lessons.test.ts:21-26` holds the group-by-group reading order of each grouped area (QUIZ-782), newest area first. A new grouped area adds one row at line 22.
+- `domain/tests/lessons.test.ts:95-119` (the `vibe_coding` block) is the latest per-area block pattern: the area ids, five boss questions per lesson, the group titles, `areaOf` of the branch, and a bank of 400.
+- `server/tests/role-track.test.js:78-79` holds the lesson count literal per branch: `{ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 29, retrieval: 37, vibe: 26 }`. Agent Specs adds an entry for `counts['agent-specs']`.
 - `domain/tests/boss-fight.test.ts:58` wants three or more boss questions per lesson.
 
 ## Technical Debt
@@ -40,7 +40,9 @@ The scans read files only. They ran no tests, builds or linters, so no pass or f
 9. **Circular import.** `questioner-factory.ts` and `role-track.ts` import each other. It is documented and safe today (QUIZ-132).
 10. **Shared stems.** QUIZ-247 is open: 47 cited stems are shared between banks, so a question can show another bank's evidence. Lesson boss fights filter by `c.area === lesson.area`, so they are not affected.
 11. **Stale counts in the Vibe Coding area.** `vibe-coding-categories.ts:16` says that the ledger holds 29 keyable claims. It holds 84. Research log pass 8 in `docs/research/practice/vibe_coding.md` says "40 of 40 questions". The bank holds 400, all keyed. A plan must count from the ledger rows.
-12. **Stale test name.** `domain/tests/lessons.test.ts:14` is named "lists the nine lessons in order". Its literal holds 151 ids.
+12. **Stale test name.** `domain/tests/lessons.test.ts:14` is named "lists the nine lessons in order". Its literal holds 177 ids.
+13. **Stale count in the Agent Specs area.** Research log pass 10 in `docs/research/practice/agent_specs.md` says "40 of 40 questions". The bank holds 400, all keyed by 111 claims. A plan must count from the ledger rows.
+14. **Thin keys in the Agent Specs area.** 41 of the 111 keyable claims key fewer than 4 questions, and 6 key only 2. A lesson needs claims whose keys add to 5 or more for the five boss questions that the per-area test pins.
 
 ## Security Notes
 

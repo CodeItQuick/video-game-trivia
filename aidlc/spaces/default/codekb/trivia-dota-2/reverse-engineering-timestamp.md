@@ -3,45 +3,45 @@
 ## Run Record
 
 - Date: 2026-11-22
-- Commit: 8aeb537c32f36e453e245744bbaee7f98851841f
-- Intent: vibe-coding-lessons
+- Commit: 5815850f6ea28f659d9998b088c2239f71350ecd
+- Intent: agent-specs-lessons
 
-Focused scan, Minimal depth, scope express, merged into a STALE store. The developer agent scanned and synthesized alone (collaborators off). No tests, builds or programs ran. The scan read the lesson system, the Vibe Coding bank and ledger, the lesson build check, the two test files that pin each lesson area, and the frontend lesson views. The prose of the 2026-11-21 run (intent `context-retrieval-lesson`, commit 5ab8416980f5b75e2d7436e121dd14cee97bd98e) is kept outside that area. Its deep paths that this run did not reread are now shallow, because they could not be verified again.
+Focused scan, Minimal depth, scope express, merged into a STALE store. The developer agent scanned alone. No tests, builds or programs ran, except the read-only script `claims-without-lesson.mjs agent_specs`. The scan read the Agent Specs bank, its questioner and its ledger, the lesson wiring in `index.ts`, `groups.ts` and `boss-fight.ts`, and the two test files that pin each lesson area. The prose of the earlier run (intent `vibe-coding-lessons`, commit 8aeb537c32f36e453e245744bbaee7f98851841f) is kept outside that area. Its deep paths are now shallow, because this run did not read them again.
 
 ## Scope of Analysis
 
 ```yaml
 scope_version: 1
 kind: partial
-intent: vibe-coding-lessons
-fingerprint: 354892cb511450cafdf2a3d13cdb4b6f65c9671c
+intent: agent-specs-lessons
+fingerprint: 979943799496a5bffe5f28280a61e457681ad32b
 analyzed:
   paths:
-    - domain/src/lessons/
-    - domain/src/vibe_coding_questions/
-    - docs/research/practice/vibe_coding.md
-    - scripts/check-lessons.mjs
+    - domain/src/agent_specs_questions/
+    - domain/src/questioners/agent-specs-questioner.ts
+    - docs/research/practice/agent_specs.md
+    - domain/src/lessons/index.ts
+    - domain/src/lessons/groups.ts
+    - domain/src/lessons/boss-fight.ts
     - domain/tests/lessons.test.ts
     - server/tests/role-track.test.js
-    - frontend/src/features/lessons/
   components:
-    - Lesson Schema
     - Lesson Registry
     - Lesson Groups
-    - Lesson Check
-    - Lesson Text
-    - Lesson View
     - Boss Fight
-    - Area Lesson Files
-    - Vibe Coding Bank
-    - Vibe Coding Ledger
-    - Lesson Build Check
-    - Lesson Steps
-    - Lesson Page
-    - Lesson List
+    - Agent Specs Bank
+    - Agent Specs Ledger
     - Area Lesson Tests
 shallow:
   paths:
+    - domain/src/lessons/
+    - domain/src/lessons/vibe_coding.ts
+    - domain/src/lessons/lesson-view.ts
+    - domain/src/vibe_coding_questions/
+    - docs/research/practice/vibe_coding.md
+    - scripts/check-lessons.mjs
+    - frontend/src/features/lessons/
+    - domain/src/agentic_coding_questions/agentic-coding-categories.ts
     - domain/src/context_retrieval_questions/context-retrieval-categories.ts
     - domain/src/questioners/context-retrieval-questioner.ts
     - docs/research/practice/context_retrieval.md

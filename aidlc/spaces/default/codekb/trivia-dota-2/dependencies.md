@@ -30,14 +30,14 @@ Text fallback: the ledgers and a skill script feed the citation generator. The d
 | Module | Imports |
 |---|---|
 | `lessons/index.ts` | the batch arrays or lesson consts of each area lesson file |
-| `lessons/groups.ts` | `agentic-coding-categories`, `context-retrieval-categories`, `llm-evaluation-categories`, `llm-fundamentals-categories`, `prompting-categories` |
-| `lessons/boss-fight.ts` | 20 tier files (five areas, four tiers), `tiered-questioner` types, `lesson-view` types |
+| `lessons/groups.ts` | `agentic-coding-categories`, `context-retrieval-categories`, `llm-evaluation-categories`, `llm-fundamentals-categories`, `prompting-categories`, `vibe-coding-categories` |
+| `lessons/boss-fight.ts` | 24 tier files (six areas, four tiers), `tiered-questioner` types, `lesson-view` types |
 | `lessons/lesson-check.ts` | `lesson-view`, `groups`, `lesson-text` |
 | `lessons/lesson-view.ts` | `generated/practice-citations` types, `role-track` types, `lesson-text`, `groups` |
 | `server/src/app.js` | `domain/dist/lessons/index`, `lesson-view`, `boss-fight`, `generated/practice-citations`, `role-track`, `folklore` |
 | `frontend LessonPage.vue` | `lesson-steps`, `lesson-link`, `track-link`, `player-identity`, `auth-session`, the game and graphic views |
 
-A new lesson area, such as `vibe_coding`, needs these edits and no others:
+A new lesson area, such as `agent_specs`, needs these edits and no others. The `vibe_coding` wiring is the latest example (`index.ts:28` and `:49-57`, `groups.ts:6`, `:41`, `:43` and `:250-287`, `boss-fight.ts:24-27` and `:48`):
 
 1. A new file `domain/src/lessons/<area>.ts` with one `quizNNNLessons` array per batch.
 2. `index.ts`: one import block of the batch arrays, and their spreads at the end of `allLessons`.

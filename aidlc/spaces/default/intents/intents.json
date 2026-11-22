@@ -22,5 +22,13 @@
     "scope": "express",
     "status": "complete",
     "request": "d5781b1c"
+  },
+  {
+    "uuid": "01a202df-4f11-75be-bcf5-f4499d6f6d6e",
+    "slug": "agent-specs-lessons",
+    "dirName": "261122-agent-specs-lessons",
+    "scope": "express",
+    "status": "in-flight",
+    "request": "b1d06b3b"
   }
 ]

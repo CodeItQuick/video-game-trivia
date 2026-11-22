@@ -94,7 +94,7 @@ sequenceDiagram
   S-->>B: lessons with status, branchId, trackId
 ```
 
-Text fallback: the list page asks for the summaries of one area, and the server adds the status of each lesson for this player. For `vibe_coding` the list is empty until the first batch ships.
+Text fallback: the list page asks for the summaries of one area, and the server adds the status of each lesson for this player. For `agent_specs` the list is empty until the first batch ships.
 
 Authoring and checking a lesson batch:
 

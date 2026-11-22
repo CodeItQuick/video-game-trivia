@@ -17,7 +17,7 @@
 - `src/questioners/`: one questioner per quiz. Most extend `TieredQuestioner`. `questioner-factory.ts` maps a type string to a constructor.
 - `src/lessons/`: the lesson system.
   - `lesson.ts`: types (`Lesson`, `Graphic`, `Game`, `GapGuesser`, `Detective`, `ShipIt`, `Finding`, `TruthCheck`, `StepKey`)
-  - `<area>.ts`: lesson data. `agentic_coding.ts` and `prompting.ts` export one const per lesson. `llm_evaluation.ts`, `llm_fundamentals.ts` and `context_retrieval.ts` also export one array per batch ticket, such as `quiz753Lessons`. `context_retrieval.ts` holds `quiz766Lessons` to `quiz778Lessons`. No `vibe_coding.ts` exists.
+  - `<area>.ts`: lesson data. `agentic_coding.ts` and `prompting.ts` export one const per lesson. `llm_evaluation.ts`, `llm_fundamentals.ts` and `context_retrieval.ts` also export one array per batch ticket, such as `quiz753Lessons`. `context_retrieval.ts` holds `quiz766Lessons` to `quiz778Lessons`. `vibe_coding.ts` holds `quiz783Lessons` to `quiz791Lessons`. No `agent_specs.ts` exists.
   - `index.ts`: `allLessons`, the ordered list of every lesson
   - `groups.ts`: `lessonGroups`, per area, built from the category tuple
   - `boss-fight.ts`: `lessonBanks` per area and `bossQuestions`
@@ -65,5 +65,5 @@
 - Domain functions are pure and take their data as arguments with defaults, for example `lessonProblems(lessons, citations, groups = lessonGroups)`. Tests inject small fixtures.
 - Server stores write to memory first, then to Postgres, and log a fallback on error.
 - An area is wired by hand in three lesson files, plus a bank import per tier in `boss-fight.ts`. The edits are listed in `dependencies.md`.
-- An area file opens with a comment that names its epic and plan note (`docs/notes/<date>-<area>-lesson-plan.md`). Each batch sits under a marker line, `// ---- QUIZ-766: lessons 1 to 3, Grounding in Sources. ----`, holds one `export const <camelCaseId>: Lesson` per lesson, and ends with `export const quizNNNLessons: readonly Lesson[] = [...]`. A batch holds three lessons, and the last batches of E54 held two.
+- An area file opens with a comment that names its epic and plan note (`docs/notes/<date>-<area>-lesson-plan.md`). Each batch sits under a marker line, `// ---- QUIZ-766: lessons 1 to 3, Grounding in Sources. ----`, holds one `export const <camelCaseId>: Lesson` per lesson, and ends with `export const quizNNNLessons: readonly Lesson[] = [...]`. A batch holds three lessons, and the last batches of E54 held two. `vibe_coding.ts` (E55) follows the same shape.
 - In `groups.ts`, a `// QUIZ-NNN` comment sits above the ids that each batch added to a group.
