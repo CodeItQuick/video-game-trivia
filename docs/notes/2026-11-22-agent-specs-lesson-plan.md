@@ -370,3 +370,43 @@ The batches log each decision here, with the ticket id first.
   "predict agent success", the words of `-05`. The lesson 2 idea and ship-it
   scenario say "a model or agent", and the scenario is now an issue, the
   sample of `-07` and `-09`. The lesson 3 takeaway says "the model or agent".
+- QUIZ-800-1. The worktree started at `d59f4fc8` on `main`, not at `0349e4a2`.
+  The tree was clean and the new branch had no commits. So
+  `git checkout -B quiz-800-agent-specs 0349e4a2` moved the branch to batch 1.
+- QUIZ-800-2. The worktree has no Gaps & Clarification group, because QUIZ-799
+  runs in parallel. So `groups.ts` adds the group with lessons 10 to 12 only.
+  At the merge, lessons 7 to 9 go before lesson 10 in the one group, and the
+  test literals take both batches.
+- QUIZ-800-3. Lesson 10 takes one gap guesser round, on the 74 percent of
+  `-17`, with `low` and `high` at 74. The question and the reveal keep "up
+  to". The GPT-4 figures of the boundary go in an aside, because the row
+  names a model only for them (log entry 195).
+- QUIZ-800-4. Lesson 10 orders its findings `-17`, `-18`, `-93`. The chance
+  to ask is the case of the reader. The instruction that tells the agent when
+  to ask comes next, and `-93`, the remedy for `-18`, comes last.
+- QUIZ-800-5. Lesson 11 orders its findings `-86`, `-19`, `-87`: the kind of
+  question, then which gaps matter, then how many questions. The `-87` round
+  uses 1.5 to 2.7 with the unit " times", and the reveal gives the 2025
+  tool-calling study with no model. The tau-Bench and NLP studies go in an
+  aside, because they are not code.
+- QUIZ-800-6. In the lesson 12 lineup, the `-91` and `-90` rows state "no
+  better". A bin "The second one did better" then gets no card. So the bins
+  are "The first one did better" and "The first one did not win out"
+  (QUIZ-760-2).
+- QUIZ-800-7. `-88` stays in lesson 12, not lesson 10. It compares a
+  checklist with clarifying questions as two inputs to the document. Lesson
+  12 orders its findings `-91`, `-90`, `-88`, so the step before the run that
+  did better comes last.
+- QUIZ-800-8. Lesson 12 has no `seeLessonId`. The next lesson,
+  `planning-before-the-code`, is not in this worktree, and the build fails a
+  link to no lesson. Batch 5 (QUIZ-801) adds the link (QUIZ-753-3).
+- QUIZ-800-9. Gap: the batch did not look at each page at 1280 px and 375 px.
+  The lessons use only the `table` and `lineup` graphics, which other areas
+  draw. Plan Step 9 looks at every lesson of the area at both widths.
+- QUIZ-800-10. Gap: the test suites failed on time, not on content. About 60
+  node processes ran on the machine. The domain test "have no problems" took
+  12 seconds against the 5-second default, and the server suite timed out in
+  other files. With `--testTimeout=60000`, the server and frontend suites
+  passed. The domain suite then failed one random game test, a different one
+  on each run, and no lesson test. The batch did not change a timeout or a
+  game test.
