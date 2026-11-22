@@ -326,8 +326,8 @@ export const whenASemanticCacheIsWrong: Lesson = {
             heading: 'One static threshold against similar queries that differ',
             text: 'Can you trust a hit when two queries look alike? Semantic caches with one static similarity threshold give no correctness guarantee. They return wrong answers when similar queries differ in a critical detail or in conversational context. Three 2025 studies found this on embedding caches in front of 2024 and 2025 models, and the row does not name the models.',
             claimId: 'llm_apis-38',
-            check: { statement: 'In three 2025 studies, models not named, one static threshold guaranteed correct semantic cache answers.', verdict: 'False' },
-            badge: 'Three 2025 studies, models not named',
+            check: { statement: 'In three 2025 studies of 2024 and 2025 models, one static threshold guaranteed correct semantic cache answers.', verdict: 'False' },
+            badge: 'Three 2025 studies, 2024 and 2025 models',
             withMyth: true,
         },
         {
@@ -519,7 +519,7 @@ export const cachesThatMatchMore: Lesson = {
             badge: 'One 2026 micro-benchmark, model not named',
             aside: {
                 heading: 'A small test',
-                text: 'The test was a CPU-only micro-benchmark on math and JSON variants, not a production service. So the 100 percent is the checked correctness of that benchmark.',
+                text: 'The test was a CPU-only micro-benchmark on math and JSON variants, over three seeds. So the 100 percent is the checked correctness of that benchmark.',
             },
         },
     ],
