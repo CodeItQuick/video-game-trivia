@@ -394,6 +394,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         apisGroup(failuresMaintenance, [
             'rate-limits-and-retries',
             'retrying-without-doing-it-twice',
+            'failures-you-do-not-see',
+            'when-the-model-is-retired',
         ]),
     ],
 };

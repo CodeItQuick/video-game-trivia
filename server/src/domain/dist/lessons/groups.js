@@ -365,6 +365,8 @@ exports.lessonGroups = {
         apisGroup(failuresMaintenance, [
             'rate-limits-and-retries',
             'retrying-without-doing-it-twice',
+            'failures-you-do-not-see',
+            'when-the-model-is-retired',
         ]),
     ],
 };
