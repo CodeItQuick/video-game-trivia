@@ -357,7 +357,7 @@ export const benchmarkScoresDoNotCarryOver: Lesson = {
     idea: 'Suppose that a model card shows a near-perfect score on a function-level coding benchmark, and your team wants to build a whole internal app from one prompt with that model. The logic seems clear: a model that writes correct functions writes a correct app. If only software were that tidy. This lesson looks at how coding scores carry over to whole applications and to specialized frameworks, in studies published from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation, in a 2026 benchmark, with the models not named. The model tier decides much of a whole-app outcome: across 13 frontier models in 2026, whole-repository pass@1 ran from 11.7 to 67.7 percent, and in a 2025 study with Gemini Pro and GPT-5, paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4. A model\'s general coding rank does not carry over to specialized frameworks: top general-domain models did not consistently lead across 12 application domains, and the best coding agent, Claude Code, reached 34.2 percent on domain-specific project tasks, in benchmarks published from 2024 to 2026.',
+        alt: 'Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation, in a 2026 benchmark, with the models not named. The model tier decides much of a whole-app outcome: across 13 frontier models in 2026, whole-repository pass@1 ran from 11.7 to 67.7 percent, and in a 2025 study with Gemini Pro and GPT-5, paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4. A model\'s general coding rank does not carry over to specialized frameworks: top general-domain models did not consistently lead across 12 application domains, in a benchmark published from 2024 to 2026, and Claude Code reached 34.2 percent on domain-specific project tasks, in a 2026 benchmark.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -391,8 +391,8 @@ export const benchmarkScoresDoNotCarryOver: Lesson = {
             heading: 'General coding rank against specialized frameworks',
             text: 'Then will the model with the top general coding rank lead in your framework too? A model\'s general coding rank does not carry over to specialized frameworks. Top general-domain models did not consistently lead across 12 application domains, and the best coding agent, Claude Code, reached 34.2 percent on domain-specific project tasks. The sources are a benchmark of ten LLMs published from 2024 to 2026, and a 2026 benchmark with Gemini 2.5 Pro among its models. Claude Code is a product, and the row does not name its model or the other models.',
             claimId: 'vibe_coding-81',
-            check: { statement: 'In benchmarks published from 2024 to 2026, top general-domain models led in every application domain.', verdict: 'False' },
-            badge: 'Ten LLMs, Gemini 2.5 Pro, 2024 to 2026',
+            check: { statement: 'In a benchmark published from 2024 to 2026, top general-domain models led in every application domain.', verdict: 'False' },
+            badge: 'LLMs 2024 to 2026, Gemini 2.5 Pro 2026',
         },
     ],
     myth: {
@@ -569,13 +569,13 @@ export const extendingCodeVersusBuildingIt: Lesson = {
     idea: 'Suppose that you have a working app, and you want one more feature. You can ask the model to add it to the code that you have, or to build the whole thing again with the feature in. Adding one feature to working code sounds like the easy option, and it often feels that way right up to the first error. This lesson looks at how models do when they extend code against when they build it, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Extending a stable reference codebase is easier for a model than building the same application from zero, in a 2026 benchmark, with the models not named. Errors compound when a model extends code that it generated itself: seven of nine models degraded in the Vibe-on-Vibe setting, with complete failure rates rising sharply, in the same 2026 study, whose models include Claude Opus 4.6 and GPT-5.2. Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks, in a 2025 benchmark with four leading models of 2025, not named.',
+        alt: 'Extending a stable reference codebase is easier for a model than building the same application from zero, in a 2026 benchmark, ViBench, whose models include Claude Opus 4.6 and GPT-5.2. Errors compound when a model extends code that it generated itself: seven of nine models degraded in the Vibe-on-Vibe setting, with complete failure rates rising sharply, in the same 2026 study.Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks, in a 2025 benchmark with four leading models of 2025, not named.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-785. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Extending a stable codebase against building from zero', 'Extending the stable reference codebase was easier', 'ViBench, 2026, models not named'],
+                ['Extending a stable codebase against building from zero', 'Extending the stable reference codebase was easier', 'ViBench 2026, Claude Opus 4.6 and GPT-5.2'],
                 ['A stable reference against code the model wrote itself', 'Errors compound: seven of nine models degraded, with complete failure rates rising sharply', 'Nine models, 2026, with Claude Opus 4.6 and GPT-5.2'],
                 ['A feature in an existing repository from a natural-language request', 'The best agent and model pairing succeeded on 29.94 percent of tasks', 'Four leading models of 2025, not named'],
             ],
@@ -586,10 +586,10 @@ export const extendingCodeVersusBuildingIt: Lesson = {
     findings: [
         {
             heading: 'Extending a stable codebase against building from zero',
-            text: 'Is it easier for a model to extend code or to build from zero? Extending a stable reference codebase is easier for a model than building the same application from zero. A 2026 vibe coding benchmark, ViBench, found this. The row does not name the models, and the codebase in this setting was a stable reference, not code that the model wrote.',
+            text: 'Is it easier for a model to extend code or to build from zero? Extending a stable reference codebase is easier for a model than building the same application from zero. A 2026 vibe coding benchmark, ViBench, found this, with models that include Claude Opus 4.6 and GPT-5.2. The codebase in this setting was a stable reference, not code that the model wrote.',
             claimId: 'vibe_coding-16',
             check: { statement: 'In a 2026 benchmark, models built an app from zero more easily than they extended a stable reference codebase.', verdict: 'False' },
-            badge: 'ViBench, 2026, models not named',
+            badge: 'ViBench 2026, Claude Opus 4.6 and GPT-5.2',
         },
         {
             heading: 'A stable reference against code the model wrote itself',
@@ -637,7 +637,7 @@ export const extendingCodeVersusBuildingIt: Lesson = {
                 feedback: 'The finding "A feature in an existing repository from a natural-language request" rules this out.',
             },
             {
-                text: 'Build new features on the stable reference app where you can, run its tests after each one, and expect most requests to need more rounds.',
+                text: 'Build new features on the stable reference app where you can, run its tests after each one, and expect most requests to fail on the first try.',
                 feedback: 'This answers each finding. It is our advice, not a tested recipe.',
             },
         ],

@@ -325,3 +325,18 @@ The batches log each decision here, with the ticket id first.
   overlap.
 - QUIZ-785-10. No claim moved between lessons. Each lesson keeps the claims,
   the myth and the games of the plan table.
+- QUIZ-785-11. The fresh read failed lesson 7 on two short strings. The `-81`
+  badge and the alt text gave the 2024 to 2026 range to both sources, but it
+  belongs to DomainCodeBench only, and KOCO-BENCH, with the Claude Code 34.2
+  percent, is 2026. The alt text now dates each source, and the check says "a
+  benchmark", not "benchmarks". The suggested badge "Ten LLMs 2024 to 2026,
+  Gemini 2.5 Pro 2026" has 9 words, over the limit of 8, so the badge drops
+  "Ten": "LLMs 2024 to 2026, Gemini 2.5 Pro 2026".
+- QUIZ-785-12. This reverses QUIZ-785-7. The `-16` boundary names the same
+  2026 ViBench study as `-15`, whose boundary names Claude Opus 4.6 and
+  GPT-5.2. The fresh read takes those names as the models of `-16`, so the
+  `-16` alt text, table cell, badge and finding name them, and the alt text no
+  longer says both "models not named" and the names.
+- QUIZ-785-13. The lesson 9 takeaway now says "expect most requests to fail
+  on the first try", which matches the 29.94 percent of `-17` more closely
+  than "need more rounds".
