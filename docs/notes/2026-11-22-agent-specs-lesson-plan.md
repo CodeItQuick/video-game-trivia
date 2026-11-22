@@ -411,3 +411,11 @@ The batches log each decision here, with the ticket id first.
   and `role-test-crediting.test.js`). With `--testTimeout=120000`, all tests
   passed. The cause is load on the machine from parallel batches, not this
   change.
+- QUIZ-805-14. A fresh read gave three findings, and a read of each row
+  confirmed all three. The `-72` boundary says "model not named in the
+  abstract" for the first study only, and it names no model for the second.
+  So the alt text, the finding text, the badge, the table cell, the check and
+  the reveal now say only what the row says. The `-65` table cell now reads
+  "GPT-4, and ten OpenAI and Anthropic models". The `-65` badge stays as it
+  is, because the longer text has 10 words, over the badge limit of 8. The
+  `-27` table cell now repeats its badge, "One benchmark, 2026, GPT-5.4 best".

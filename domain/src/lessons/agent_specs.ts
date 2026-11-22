@@ -346,8 +346,8 @@ export const reviewingARequirementsDocument: Lesson = {
             // QUIZ-805. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['An off-the-shelf model against expert reviewers of a requirements document', 'About half of the expert-identified issues found', 'Four studies, 2024 to 2026'],
-                ['The issues a model reviewer misses against the ones it catches', 'Necessity and correctness issues almost always missed, and GPT-4 could not cross-reference', '2024 and 2026, GPT-4 and ten more models'],
-                ['Agents reviewing a design proposal against the maintainers who reviewed it', 'The best, GPT-5.4, matched 44.4 percent of the critiques', 'One 2026 benchmark, RFCs of five projects'],
+                ['The issues a model reviewer misses against the ones it catches', 'Necessity and correctness issues almost always missed, and GPT-4 could not cross-reference', '2024 and 2026, GPT-4, and ten OpenAI and Anthropic models'],
+                ['Agents reviewing a design proposal against the maintainers who reviewed it', 'The best, GPT-5.4, matched 44.4 percent of the critiques', 'One benchmark, 2026, GPT-5.4 best'],
                 ['A newer or larger model against an older or smaller one', 'Not reliably better at reviewing or writing specifications', '2025 to 2026, DeepSeek r1, GPT-5 and others'],
             ],
             claimIds: ['agent_specs-64', 'agent_specs-65', 'agent_specs-27', 'agent_specs-67'],
@@ -550,7 +550,7 @@ export const draftingRequirementsWithAModel: Lesson = {
     idea: 'Suppose that you have a blank requirements template and a deadline on Friday. A model can fill the template in a minute, and it never complains about the section on non-functional requirements. The draft looks good, and that is exactly the part that should make you curious. This lesson looks at what a model draft of requirements, rewrites and design rationale is worth, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'A first-draft requirements document from an LLM is rated as good as, or better than, a junior or expert human draft, at a fraction of the time, with GPT-4, GPT-4o and others from 2023 to 2025. The quality of an LLM-drafted specification tracks the quality of what it drafts from, with GPT-4, Claude 3 and Gemini in 2026. LLM rewrites of requirement statements improve most of them, but not all, in two small 2026 studies that do not name the models. LLM-written design rationale covers most of what experts argue, recall 0.63 to 0.72, but precision is about 0.27, and 1.6 to 3.2 percent of the extra arguments were misleading, with five LLMs in 2025 that the row does not name.',
+        alt: 'A first-draft requirements document from an LLM is rated as good as, or better than, a junior or expert human draft, at a fraction of the time, with GPT-4, GPT-4o and others from 2023 to 2025. The quality of an LLM-drafted specification tracks the quality of what it drafts from, with GPT-4, Claude 3 and Gemini in 2026. LLM rewrites of requirement statements improve most of them, but not all, in two small 2026 studies, and the row does not name a model for either. LLM-written design rationale covers most of what experts argue, recall 0.63 to 0.72, but precision is about 0.27, and 1.6 to 3.2 percent of the extra arguments were misleading, with five LLMs in 2025 that the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -558,7 +558,7 @@ export const draftingRequirementsWithAModel: Lesson = {
             rows: [
                 ['A model\'s first-draft requirements document against a human draft', 'Rated as good as, or better than, a junior or expert draft, at a fraction of the time', '2023 to 2025, GPT-4, GPT-4o and others'],
                 ['A draft from detailed requirement descriptions against one from user stories alone', 'High-quality BDD scenarios from detailed descriptions, low-quality ones from user stories alone', 'Three studies, 2025 to 2026, GPT-4 and others'],
-                ['A model\'s rewrite of a requirement statement against the original', '70 percent of rewrites improved the story, 10 percent made it worse', 'Two small studies, 2026, models not named'],
+                ['A model\'s rewrite of a requirement statement against the original', '70 percent of rewrites improved the story, 10 percent made it worse', 'Two 2026 studies, the row names no model'],
                 ['Model-written design rationale against expert rationale', 'Recall 0.63 to 0.72, precision about 0.27, and 1.6 to 3.2 percent of the extra arguments misleading', '2025, five models not named'],
             ],
             claimIds: ['agent_specs-62', 'agent_specs-63', 'agent_specs-72', 'agent_specs-78'],
@@ -582,10 +582,10 @@ export const draftingRequirementsWithAModel: Lesson = {
         },
         {
             heading: 'A model\'s rewrite of a requirement statement against the original',
-            text: 'Can the model at least polish the statements that you already have? LLM rewrites of requirement statements improve most of them, but not all. Stakeholders rated rewrites of their own statements higher on intent, readability and unambiguity, and in expert review 70 percent of rewrites improved the story while 10 percent made it worse. Two small 2026 studies found this, one with 26 participants and 130 self-rated statements, and one Spanish-language pipeline on 100 stories with 30 paired expert reviews. The row does not name the models.',
+            text: 'Can the model at least polish the statements that you already have? LLM rewrites of requirement statements improve most of them, but not all. Stakeholders rated rewrites of their own statements higher on intent, readability and unambiguity, and in expert review 70 percent of rewrites improved the story while 10 percent made it worse. Two small 2026 studies found this, one with 26 participants and 130 self-rated statements, and one Spanish-language pipeline on 100 stories with 30 paired expert reviews. The abstract of the first study does not name the model, and the row does not name one for the second.',
             claimId: 'agent_specs-72',
-            check: { statement: 'In 2026 expert review, models not named, 10 percent of model rewrites made the story worse.', verdict: 'True' },
-            badge: 'Two small studies, 2026, models not named',
+            check: { statement: 'In a 2026 expert review, model not named in the row, 10 percent of model rewrites made the story worse.', verdict: 'True' },
+            badge: 'Two 2026 studies, the row names no model',
             aside: {
                 heading: 'Generated acceptance criteria',
                 text: 'In the Spanish-language pipeline, the generated acceptance criteria were correct in 86.7 percent. That study was small too.',
@@ -605,7 +605,7 @@ export const draftingRequirementsWithAModel: Lesson = {
             {
                 question: 'A model\'s rewrite of a requirement statement against the original: in expert review, what share of the rewrites improved the story?',
                 min: 0, max: 100, low: 70, high: 70, unit: '%', claimId: 'agent_specs-72',
-                reveal: '70 percent improved it, and 10 percent made it worse, in 2026 expert review, models not named.',
+                reveal: '70 percent improved it, and 10 percent made it worse, in 2026 expert review, and the row does not name the model.',
             },
             {
                 question: 'Model-written design rationale against expert rationale: what share of the extra arguments were misleading?',
