@@ -366,3 +366,51 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-790-9. Lesson 24 has no `seeLessonId`. The next lesson of its group,
   `what-fails-on-the-way-live`, is in QUIZ-791, so that batch adds the link
   (QUIZ-753-3). No claim moved between lessons.
+- QUIZ-785-1. Lesson 7 takes two gap guesser rounds: the top of the `-62`
+  range, 67.7 percent, and the `-81` figure, 34.2 percent. The `-62` range has
+  two ends, so the round asks for the highest value and its reveal gives the
+  lowest, 11.7 percent. Both values are in the claim text.
+- QUIZ-785-2. The `-64` myth sits on the `-43` finding. Its boundary states
+  the 45 percent figure of `-43`, and it shares source [40] with `-43`
+  (QUIZ-760-4).
+- QUIZ-785-3. Lesson 7 links to `what-a-benchmark-score-hides`, the Overlap
+  lesson of the plan, not to lesson 8. An Overlap link wins over the chain
+  (QUIZ-760-3). Lesson 8 links to lesson 9.
+- QUIZ-785-4. Model names: `-62` names Gemini Pro and GPT-5 for the 2025
+  study only, and not the 13 models of 2026. `-81` names Gemini 2.5 Pro among
+  its models, and Claude Code, a product. `-42` names OpenAI o1 for its 62
+  percent figure only. Each finding names these and says that the row does
+  not name the rest (QUIZ-756-2, QUIZ-757-3, log entry 195).
+- QUIZ-785-5. The Flask and Django detail is in the `-18` boundary, not in
+  the `-42` boundary. The `-42` finding leaves it out, and the lesson 8
+  ship-it scenario says "a convention-heavy framework" and names no framework.
+- QUIZ-785-6. Lesson 9 orders its findings `-16`, `-15`, `-17`: the reader's
+  choice to extend or rebuild, then code that the model wrote itself, then
+  the limit of a feature request in a real repository. This is a reorder
+  inside the lesson, not a move.
+- QUIZ-785-7. The `-16` boundary says only "the same 2026 ViBench study as
+  `-15`". The `-16` finding does not borrow the model names of `-15`, and
+  says that the row does not name the models.
+- QUIZ-785-8. Lesson 9 has no `seeLessonId`. The next lesson of its group,
+  `it-builds-but-does-it-do-the-job`, is in QUIZ-786 (QUIZ-753-3).
+- QUIZ-785-9. Lesson 6, which opens Whole-App Generation, is in QUIZ-784 and
+  not in this worktree. This batch adds the group with its three lessons, and
+  grows the group-title and boss-count literals. The merge resolves the
+  overlap.
+- QUIZ-785-10. No claim moved between lessons. Each lesson keeps the claims,
+  the myth and the games of the plan table.
+- QUIZ-785-11. The fresh read failed lesson 7 on two short strings. The `-81`
+  badge and the alt text gave the 2024 to 2026 range to both sources, but it
+  belongs to DomainCodeBench only, and KOCO-BENCH, with the Claude Code 34.2
+  percent, is 2026. The alt text now dates each source, and the check says "a
+  benchmark", not "benchmarks". The suggested badge "Ten LLMs 2024 to 2026,
+  Gemini 2.5 Pro 2026" has 9 words, over the limit of 8, so the badge drops
+  "Ten": "LLMs 2024 to 2026, Gemini 2.5 Pro 2026".
+- QUIZ-785-12. This reverses QUIZ-785-7. The `-16` boundary names the same
+  2026 ViBench study as `-15`, whose boundary names Claude Opus 4.6 and
+  GPT-5.2. The fresh read takes those names as the models of `-16`, so the
+  `-16` alt text, table cell, badge and finding name them, and the alt text no
+  longer says both "models not named" and the names.
+- QUIZ-785-13. The lesson 9 takeaway now says "expect most requests to fail
+  on the first try", which matches the 29.94 percent of `-17` more closely
+  than "need more rounds".
