@@ -426,3 +426,13 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-801-16. Gap: the batch did not look at each page at 1280 px and
   375 px. The lessons use only the `table` and `lineup` graphics, which other
   areas draw. Plan Step 9 looks at every lesson of the area at both widths.
+- QUIZ-801-17. A fresh read found four slips, and each one held against its
+  row. The `-29` table cell and badge now say "models partly named", because
+  the self-planning line names only "2023 models". The `-97` lineup card label
+  now carries the condition of the row, "that do not match the model's own
+  problem-solving strategy". The lesson 13 takeaway now says "search over
+  several plans rather than resample the code", because `-102` is a search,
+  not a retry after a failure. `checking-a-plan-and-stepping-in` covers plan
+  approval and stepping in, not periodic plan reminders, and no lesson covers
+  the reminders. So the `-32` aside lost its pointer sentence. This replaces
+  the pointer in QUIZ-801-7.

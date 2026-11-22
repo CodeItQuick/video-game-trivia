@@ -339,7 +339,7 @@ exports.planningBeforeTheCode = {
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-801. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['A plan before the code against code generated directly', 'The plan improved code generation, with model-written plans inside a pipeline', 'Three lines of work, GPT-4 and GPT-4o, 2023 and 2024'],
+                ['A plan before the code against code generated directly', 'The plan improved code generation, with model-written plans inside a pipeline', 'Three lines of work, models partly named, 2023 and 2024'],
                 ['A search over several plans against repeated samples of the code', '77.0 percent pass@200 against 60.6 percent on LiveCodeBench', 'Claude 3.5 Sonnet and other models, 2024'],
                 ['A plan from the real solution against the model\'s own plan', 'The ground-truth plan did better, and it is an upper bound', 'code-davinci-002, 2023, and models not named, 2026'],
                 ['The quality of the plan against the quality of the final code', 'Closely linked, and the average test pass rate was 29.84 percent', 'One study, 2026, seven models not named'],
@@ -354,7 +354,7 @@ exports.planningBeforeTheCode = {
             text: 'Does a plan step help, or does it only slow the model down? Producing a plan before the implementation improves code generation over generating the code directly. Three independent lines of work found this: self-planning gave up to 25.4 percent relative Pass@1 with 2023 models, a plan verified against visible tests gave up to 16.4 percent with GPT-4o in 2024, and GPT-4 planned repository edits in 2023. In each line, the model wrote the plan inside a pipeline, and reasoning models were not tested.',
             claimId: 'agent_specs-29',
             check: { statement: 'In three lines of work from 2023 and 2024, a plan before the code improved code generation.', verdict: 'True' },
-            badge: 'Three lines, 2023 to 2024, GPT-4 and GPT-4o',
+            badge: 'Three lines, 2023 to 2024, models partly named',
             aside: {
                 heading: 'A plan from an architecture document',
                 text: 'A 2026 case study of three experiments found that an architecture document improved the architectural conformance of a ReAct agent. An implementation plan made from that document further improved correctness and modularity. The abstract names no model.',
@@ -432,7 +432,7 @@ exports.planningBeforeTheCode = {
                 feedback: 'The finding "The quality of the plan against the quality of the final code" rules this out.',
             },
             {
-                text: 'Have a plan written before the code, put what you know of the solution into it, look at the plan before the code, and try several plans when one fails.',
+                text: 'Have a plan written before the code, put what you know of the solution into it, look at the plan before the code, and search over several plans rather than resample the code.',
                 feedback: 'This answers each finding. It is our advice, not a tested recipe.',
             },
         ],
@@ -488,7 +488,7 @@ exports.aPlanTheAgentDoesNotFollow = {
             withMyth: true,
             aside: {
                 heading: 'Reminders during the run',
-                text: 'Periodic plan reminders reduced plan violations across 21,120 SWE-agent trajectories in 2026. Another lesson covers that checkpoint during the run, under checking a plan and stepping in. In 2025 models, 18.5 percent of code was wrong although its chain of thought was correct.',
+                text: 'Periodic plan reminders reduced plan violations across 21,120 SWE-agent trajectories in 2026. In 2025 models, 18.5 percent of code was wrong although its chain of thought was correct.',
             },
         },
         {
@@ -573,7 +573,7 @@ exports.aBadPlanIsWorseThanNone = {
             // QUIZ-801. The recap after the findings, one card for each finding, in their order. The -96 card takes the form "B, against A", so the first bin gets a card (QUIZ-771-2).
             cards: [
                 { label: 'Performance: no plan, against a subpar plan', bin: 0, result: 'A subpar plan hurt performance more than no plan at all, across 21,120 SWE-agent trajectories, four models not named, 2026.' },
-                { label: 'Performance: a plan with extra early phases, against the same plan without them', bin: 1, result: 'Extra early phases can lower performance, mainly when they do not match the model\'s own strategy, in the same 2026 study, models not named.' },
+                { label: 'Performance: a plan with extra early phases that do not match the model\'s own problem-solving strategy, against the same plan without them', bin: 1, result: 'Extra early phases can lower performance, mainly when they do not match the model\'s own strategy, in the same 2026 study, models not named.' },
                 { label: 'Task outcome: spreadsheet users with a plan mode, against a no-plan baseline', bin: 2, result: 'Outcomes were similar, with less refinement and a better perception of the tool, in a 2026 study of 24 end users, model not named.' },
             ],
         },
