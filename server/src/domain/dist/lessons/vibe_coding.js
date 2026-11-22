@@ -69,12 +69,12 @@ exports.whoVibeCodes = {
         rounds: [
             {
                 question: 'In open-source coding agent sessions, in what share did the agent write virtually all committed code?',
-                min: 0, max: 100, low: 41, high: 41, unit: 'percent', claimId: 'vibe_coding-40',
+                min: 0, max: 100, low: 41, high: 41, unit: '%', claimId: 'vibe_coding-40',
                 reveal: '41 percent of sessions, in one 2026 dataset of almost 18,000 open-source sessions.',
             },
             {
                 question: 'In the same sessions, in what share did the human write all of the committed code?',
-                min: 0, max: 100, low: 25, high: 25, unit: 'percent', claimId: 'vibe_coding-40',
+                min: 0, max: 100, low: 25, high: 25, unit: '%', claimId: 'vibe_coding-40',
                 reveal: '25 percent of sessions, in the same 2026 dataset.',
             },
         ],
@@ -294,7 +294,7 @@ exports.sayingWhatYouWant = {
         rounds: [
             {
                 question: 'Across nine code models in 2024, Chinese instructions cut pass@1 by at least how many percent?',
-                min: 0, max: 50, low: 13, high: 13, unit: 'percent', claimId: 'vibe_coding-69',
+                min: 0, max: 50, low: 13, high: 13, unit: '%', claimId: 'vibe_coding-69',
                 reveal: 'At least 13 percent, across nine code models in 2024, on function-level benchmarks.',
             },
         ],
@@ -697,12 +697,12 @@ exports.benchmarkScoresDoNotCarryOver = {
         rounds: [
             {
                 question: 'Across 13 frontier models in 2026, what was the highest whole-repository pass@1?',
-                min: 0, max: 100, low: 67.7, high: 67.7, unit: 'percent', claimId: 'vibe_coding-62',
+                min: 0, max: 100, low: 67.7, high: 67.7, unit: '%', claimId: 'vibe_coding-62',
                 reveal: '67.7 percent, and the lowest was 11.7 percent, across 13 frontier models in one 2026 benchmark.',
             },
             {
                 question: 'On domain-specific project tasks in 2026, what score did the best coding agent, Claude Code, reach?',
-                min: 0, max: 100, low: 34.2, high: 34.2, unit: 'percent', claimId: 'vibe_coding-81',
+                min: 0, max: 100, low: 34.2, high: 34.2, unit: '%', claimId: 'vibe_coding-81',
                 reveal: '34.2 percent, on domain-specific project tasks in a 2026 benchmark.',
             },
         ],
@@ -901,7 +901,7 @@ exports.extendingCodeVersusBuildingIt = {
         rounds: [
             {
                 question: 'In a 2025 benchmark, on what share of feature tasks in existing repositories did the best agent and model pairing succeed?',
-                min: 0, max: 100, low: 29.94, high: 29.94, unit: 'percent', claimId: 'vibe_coding-17',
+                min: 0, max: 100, low: 29.94, high: 29.94, unit: '%', claimId: 'vibe_coding-17',
                 reveal: '29.94 percent of tasks, with two agent frameworks and four leading models of 2025.',
             },
         ],
@@ -1008,12 +1008,12 @@ exports.itBuildsButDoesItDoTheJob = {
         rounds: [
             {
                 question: 'In a 2025 benchmark of 101 generated Android apps, what share did the best of 12 LLMs make functionally correct?',
-                min: 0, max: 100, low: 18.8, high: 18.8, unit: 'percent', claimId: 'vibe_coding-98',
+                min: 0, max: 100, low: 18.8, high: 18.8, unit: '%', claimId: 'vibe_coding-98',
                 reveal: '18.8 percent, by GPT-5, the best of 12 LLMs in AppForge, 2025.',
             },
             {
                 question: 'In a 2026 benchmark, generated OpenHarmony apps built in 95 to 100 percent of tasks. In what share did they complete the task?',
-                min: 0, max: 100, low: 48, high: 58, unit: 'percent', claimId: 'vibe_coding-98',
+                min: 0, max: 100, low: 48, high: 58, unit: '%', claimId: 'vibe_coding-98',
                 reveal: '48 to 58 percent of tasks, across eight LLMs in OpenHarmony Bench, 2026.',
             },
         ],
@@ -1112,7 +1112,7 @@ exports.whatAWorkingBuildNeeds = {
             },
             {
                 question: 'In one 2026 study of 300 artifacts from coding agents, what share ran out of the box in a clean environment?',
-                min: 0, max: 100, low: 68.3, high: 68.3, unit: 'percent', claimId: 'vibe_coding-65',
+                min: 0, max: 100, low: 68.3, high: 68.3, unit: '%', claimId: 'vibe_coding-65',
                 reveal: '68.3 percent of artifacts, across Python, JavaScript and Java, in 2026.',
             },
         ],
@@ -1317,7 +1317,7 @@ exports.cannotReadCannotCheck = {
         rounds: [
             {
                 question: 'Beginning programmers read code that an LLM generated. In what share of task instances did they understand what it does?',
-                min: 0, max: 100, low: 32.5, high: 32.5, unit: 'percent', claimId: 'vibe_coding-22',
+                min: 0, max: 100, low: 32.5, high: 32.5, unit: '%', claimId: 'vibe_coding-22',
                 reveal: '32.5 percent of task instances, for 32 CS1 students in one 2025 study.',
             },
         ],
@@ -1421,12 +1421,12 @@ exports.silentFailures = {
             },
             {
                 question: 'In audited deliveries of generated apps, how often were there unresponsive controls?',
-                min: 0, max: 100, low: 90.1, high: 90.1, unit: 'percent', claimId: 'vibe_coding-100',
+                min: 0, max: 100, low: 90.1, high: 90.1, unit: '%', claimId: 'vibe_coding-100',
                 reveal: '90.1 percent of the time, in 2026 studies.',
             },
             {
                 question: 'LAMMPS input scripts came from eight LLMs. What share of them passed the parser?',
-                min: 0, max: 100, low: 91, high: 91, unit: 'percent', claimId: 'vibe_coding-74',
+                min: 0, max: 100, low: 91, high: 91, unit: '%', claimId: 'vibe_coding-74',
                 reveal: '91 percent, in one 2026 evaluation of eight models.',
             },
         ],
@@ -1527,12 +1527,12 @@ exports.checkingWithoutReadingTheCode = {
         rounds: [
             {
                 question: 'Non-programmers picked between candidate SQL programs by their outputs on chosen inputs. At what accuracy did they match expert annotators?',
-                min: 0, max: 100, low: 75, high: 75, unit: 'percent', claimId: 'vibe_coding-75',
+                min: 0, max: 100, low: 75, high: 75, unit: '%', claimId: 'vibe_coding-75',
                 reveal: '75 percent, in a 2022 text-to-SQL study with Codex candidates.',
             },
             {
                 question: 'With interactive step-by-step explanations of a generated query, the accuracy of participants rose from 48 percent to what?',
-                min: 0, max: 100, low: 85, high: 85, unit: 'percent', claimId: 'vibe_coding-101',
+                min: 0, max: 100, low: 85, high: 85, unit: '%', claimId: 'vibe_coding-101',
                 reveal: '85 percent, in a 2024 user study with research prototypes.',
             },
         ],
@@ -1632,12 +1632,12 @@ exports.handingTheCheckToATool = {
         rounds: [
             {
                 question: 'In two 2026 web app benchmarks, what percent agreement with human experts did a purpose-built evaluator reach?',
-                min: 0, max: 100, low: 99, high: 99, unit: 'percent', claimId: 'vibe_coding-36',
+                min: 0, max: 100, low: 99, high: 99, unit: '%', claimId: 'vibe_coding-36',
                 reveal: '99 percent agreement with human experts, in two 2026 end-to-end web application benchmarks with frontier models.',
             },
             {
                 question: 'An agent tester checked 120 human-built websites for bugs. Guess the percent of its reports that flagged no real bug.',
-                min: 0, max: 100, low: 85, high: 85, unit: 'percent', claimId: 'vibe_coding-76',
+                min: 0, max: 100, low: 85, high: 85, unit: '%', claimId: 'vibe_coding-76',
                 reveal: '85 percent false positives, for a 2025 agent-based tester on 120 human-built academic websites.',
             },
         ],
@@ -1736,7 +1736,7 @@ exports.aLoopNotOnePrompt = {
         rounds: [
             {
                 question: 'Students thought aloud while they vibe coded on Replit. What share of their prompts were debugging requests?',
-                min: 0, max: 100, low: 61, high: 61, unit: 'percent', claimId: 'vibe_coding-92',
+                min: 0, max: 100, low: 61, high: 61, unit: '%', claimId: 'vibe_coding-92',
                 reveal: '61 percent, for 19 students on Replit in 2025. The row does not name the models.',
             },
         ],
@@ -1835,7 +1835,7 @@ exports.whenRePromptingStopsWorking = {
         rounds: [
             {
                 question: 'ChatGPT tried 184 bioinformatics exercises in 2023, with feedback from researchers. Within seven attempts, what share did it solve?',
-                min: 0, max: 100, low: 97.3, high: 97.3, unit: 'percent', claimId: 'vibe_coding-90',
+                min: 0, max: 100, low: 97.3, high: 97.3, unit: '%', claimId: 'vibe_coding-90',
                 reveal: '97.3 percent, up from 75.5 percent, with the researchers writing the feedback.',
             },
             {
@@ -2181,12 +2181,12 @@ exports.whereTheWaitingSits = {
         rounds: [
             {
                 question: 'In 2025 live-streamed vibe coding sessions, with the models not named, builders spent over what share of session time waiting for the model?',
-                min: 0, max: 100, low: 20, high: 20, unit: 'percent', claimId: 'vibe_coding-07',
+                min: 0, max: 100, low: 20, high: 20, unit: '%', claimId: 'vibe_coding-07',
                 reveal: 'Over 20 percent of session time, in one 2025 study of 7 live-streamed sessions, with the models not named.',
             },
             {
                 question: 'For some participants in the same sessions, with the models not named, nearly what share of prompts repeated an earlier intent?',
-                min: 0, max: 100, low: 40, high: 40, unit: 'percent', claimId: 'vibe_coding-07',
+                min: 0, max: 100, low: 40, high: 40, unit: '%', claimId: 'vibe_coding-07',
                 reveal: 'Nearly 40 percent of prompts, for some participants in the same 2025 study.',
             },
         ],
@@ -2390,12 +2390,12 @@ exports.theProductionReadinessCliff = {
         rounds: [
             {
                 question: 'With deployment handled for it, for what share of real prompts from non-technical users did GPT-4o build and deploy working code?',
-                min: 0, max: 100, low: 71.47, high: 71.47, unit: 'percent', claimId: 'vibe_coding-35',
+                min: 0, max: 100, low: 71.47, high: 71.47, unit: '%', claimId: 'vibe_coding-35',
                 reveal: '71.47 percent, in one 2025 study with GPT-4o on a function-as-a-service platform.',
             },
             {
                 question: 'For the same prompts, for what share did humans build and deploy working code?',
-                min: 0, max: 100, low: 88.99, high: 88.99, unit: 'percent', claimId: 'vibe_coding-35',
+                min: 0, max: 100, low: 88.99, high: 88.99, unit: '%', claimId: 'vibe_coding-35',
                 reveal: '88.99 percent, in the same 2025 study.',
             },
         ],
@@ -2502,17 +2502,17 @@ exports.nonCodersPastThePrototype = {
         rounds: [
             {
                 question: 'Novices in an AI full-site generator finished onboarding, then task completion fell to 67 percent as the work moved to customization. To what share did it fall next?',
-                min: 0, max: 100, low: 33, high: 33, unit: 'percent', claimId: 'vibe_coding-67',
+                min: 0, max: 100, low: 33, high: 33, unit: '%', claimId: 'vibe_coding-67',
                 reveal: '33 percent, for twelve novices with Wix ADI in 2025.',
             },
             {
                 question: 'Builders who let the AI write freely took a maintenance task during an AI blackout. What share of them failed it?',
-                min: 0, max: 100, low: 77, high: 77, unit: 'percent', claimId: 'vibe_coding-50',
+                min: 0, max: 100, low: 77, high: 77, unit: '%', claimId: 'vibe_coding-50',
                 reveal: '77 percent, in a 2026 experiment with 78 AI-native learners in Cursor on Claude 3.5 Sonnet.',
             },
             {
                 question: 'Builders who worked with an explanation gate took the same task. What share of them failed it?',
-                min: 0, max: 100, low: 39, high: 39, unit: 'percent', claimId: 'vibe_coding-50',
+                min: 0, max: 100, low: 39, high: 39, unit: '%', claimId: 'vibe_coding-50',
                 reveal: '39 percent, in the same 2026 experiment in Cursor on Claude 3.5 Sonnet.',
             },
         ],
@@ -2604,12 +2604,12 @@ exports.whatFailsOnTheWayLive = {
         rounds: [
             {
                 question: 'On the first attempt, how often did six LLMs produce a deployable infrastructure template?',
-                min: 0, max: 100, low: 20.8, high: 30.2, unit: 'percent', claimId: 'vibe_coding-80',
+                min: 0, max: 100, low: 20.8, high: 30.2, unit: '%', claimId: 'vibe_coding-80',
                 reveal: '20.8 to 30.2 percent of the time, in a 2025 benchmark of 153 cloud scenarios.',
             },
             {
                 question: 'In a 2026 benchmark, what share of deployment tasks did seven models resolve?',
-                min: 0, max: 100, low: 52.9, high: 75, unit: 'percent', claimId: 'vibe_coding-80',
+                min: 0, max: 100, low: 52.9, high: 75, unit: '%', claimId: 'vibe_coding-80',
                 reveal: '52.9 to 75 percent of the tasks, in 136 Docker, Compose and Kubernetes tasks.',
             },
         ],
@@ -2705,7 +2705,7 @@ exports.accessibilityOfGeneratedApps = {
         rounds: [
             {
                 question: 'Of the ChatGPT-built sites from 88 developers, what share had accessibility violations?',
-                min: 0, max: 100, low: 84, high: 84, unit: 'percent', claimId: 'vibe_coding-77',
+                min: 0, max: 100, low: 84, high: 84, unit: '%', claimId: 'vibe_coding-77',
                 reveal: '84 percent, in a 2024 study with GPT-3.5.',
             },
         ],
