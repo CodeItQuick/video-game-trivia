@@ -551,7 +551,7 @@ export const aModelWritingItsOwnSpec: Lesson = {
             // QUIZ-804. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['An agent\'s own specification against an unaided baseline', 'No gain, 56 percent passed audit, and specification quality tracked the outcome', 'One 2026 study, Claude Opus 4.8'],
-                ['Writing the specification against writing the code', 'The best of 15 models passed 20.2 percent of repository-level specification tasks', '15 models of 2026, not named'],
+                ['Writing the specification against writing the code', 'The best of 15 models passed 20.2 percent of repository-level executable specification tasks', '15 models of 2026, not named'],
                 ['Correct postconditions against complete postconditions', 'They held on correct code but missed many defective implementations', 'Five 2026 models not named, 420 tasks'],
             ],
             claimIds: ['agent_specs-25', 'agent_specs-23', 'agent_specs-76'],

@@ -409,3 +409,7 @@ The batches log each decision here, with the ticket id first.
   server suites timed out at the default limits of 5 and 10 seconds. A rerun
   with `--testTimeout 60000`, and `--hookTimeout 60000` for the server,
   passed every test. No test changed for this.
+- QUIZ-804-12. The fresh read found no overclaim. The `-23` table cell in
+  lesson 24 said "repository-level specification tasks", and the row says
+  "repository-level executable specification tasks". The cell now keeps the
+  term of the row.
