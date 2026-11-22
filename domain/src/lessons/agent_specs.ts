@@ -37,7 +37,7 @@ export const whatAnIssueNeedsForAnAgent: Lesson = {
     findings: [
         {
             heading: 'A short real request against the curated benchmark issue',
-            text: 'What happens to the one-line request that people really send? Realistic user requests, which are short and omit most issue fields, cut resolution by 6.4 points on average against the curated benchmark issue, and they can reorder models. Of the fields, the desired behavior and the motivation carried the effect, while environment information and reproduction steps added tokens without measurable benefit. One 2026 preprint found this with seven contemporary LLMs on 381 task families from SWE-bench Verified and Pro, and the row does not name the models.',
+            text: 'What happens to the one-line request that people really send? Realistic user requests, which are short and omit most issue fields, cut resolution by 6.4 points on average against the curated benchmark issue, and they can reorder models. Of the fields, the desired behavior and the motivation carried the effect, while environment information and reproduction steps written in prose added tokens without measurable benefit. One 2026 preprint found this with seven contemporary LLMs on 381 task families from SWE-bench Verified and Pro, and the row does not name the models.',
             claimId: 'agent_specs-124',
             check: { statement: 'In one 2026 study, models not named, the environment information in an issue carried most of the effect.', verdict: 'False' },
             badge: 'One study, 2026, seven models not named',
@@ -454,7 +454,7 @@ export const securityStartsWithAClearTask: Lesson = {
         },
         {
             heading: 'The choice of model against the security guidance in the task',
-            text: 'So which lever is larger, the model or the guidance? For the security of generated code, the choice of model matters more than the security guidance written into the task. The guidance still reduced vulnerabilities, but the model had the largest effect. One 2025 study found this with several commercial LLMs on the top common weaknesses, and the row does not name them. It gives the direction, not a size, and a 2026 study agrees that the effect of security prompting varied by model and language.',
+            text: 'So which lever is larger, the model or the guidance? For the security of generated code, the choice of model matters more than the security guidance written into the task. One 2025 study found this with several commercial LLMs on the top common weaknesses, and the row does not name them. In that 2025 study, the guidance still reduced vulnerabilities, but the model had the largest effect. That study gives the direction, not a size, and a 2026 study agrees that the effect of security prompting varied by model and language.',
             claimId: 'agent_specs-108',
             check: { statement: 'In one 2025 study, models not named, the model mattered more than the security guidance in the task.', verdict: 'True' },
             badge: 'One study, 2025, commercial models not named',
@@ -1102,7 +1102,7 @@ export const whichQuestionsToAsk: Lesson = {
             badge: '2023 to 2026, only one study on code',
             aside: {
                 heading: 'The studies that were not code',
-                text: 'On tau-Bench in 2026, targeted asking gave plus 3.7 percent success for 0.3 extra steps. On NLP tasks in 2023, clarifying the best-chosen 10 percent doubled the gain of a random choice.',
+                text: 'On tau-Bench in 2026, clarification gave plus 3.7 percent success for 0.3 extra steps. On NLP tasks in 2023, clarifying the best-chosen 10 percent doubled the gain of a random choice.',
             },
         },
     ],
@@ -1256,7 +1256,7 @@ export const planningBeforeTheCode: Lesson = {
     idea: 'Suppose that you hand a coding model a task, and it starts to type code at once. It looks efficient, and nobody likes a colleague who calls a meeting before every commit. Or you ask it for a plan first, and then wonder whether the plan was worth the wait. This lesson looks at what a plan before the code does, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Producing a plan before the implementation improved code generation over generating the code directly, in three lines of work with 2023 models, GPT-4o in 2024 and GPT-4 in 2023, with model-written plans inside a pipeline. A search over several natural-language plans reached a pass@200 of 77.0 percent on LiveCodeBench with Claude 3.5 Sonnet in 2024, against 60.6 percent for repeated sampling of the code. A plan taken from the real solution beat the plan that the model wrote for itself, with code-davinci-002 in 2023 and seven LLMs that the row does not name in 2026. The quality of requirement understanding and of the plan was closely linked to final code performance, and the average test pass rate was 29.84 percent, in one 2026 study with seven LLMs that the row does not name.',
+        alt: 'Producing a plan before the implementation improved code generation over generating the code directly, in three lines of work with 2023 models, GPT-4o in 2024 and GPT-4 in 2023, with model-written plans inside a pipeline. A search over several natural-language plans reached a pass@200 of 77.0 percent on LiveCodeBench with Claude 3.5 Sonnet in 2024, against 60.6 percent for repeated sampling of the code. A plan taken from the real solution beat the plan that the model wrote for itself, with code-davinci-002 in 2023, and ground-truth requirement and plan artifacts added about 18 points absolute on new-feature tasks, with seven LLMs that the row does not name in 2026. The quality of requirement understanding and of the plan was closely linked to final code performance, and the average test pass rate was 29.84 percent, in one 2026 study with seven LLMs that the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -1264,7 +1264,7 @@ export const planningBeforeTheCode: Lesson = {
             rows: [
                 ['A plan before the code against code generated directly', 'The plan improved code generation, with model-written plans inside a pipeline', 'Three lines of work, models partly named, 2023 and 2024'],
                 ['A search over several plans against repeated samples of the code', '77.0 percent pass@200 against 60.6 percent on LiveCodeBench', 'Claude 3.5 Sonnet and other models, 2024'],
-                ['A plan from the real solution against the model\'s own plan', 'The ground-truth plan did better, and it is an upper bound', 'code-davinci-002, 2023, and models not named, 2026'],
+                ['A plan from the real solution against the model\'s own plan', 'The ground-truth plan beat self-planning in 2023, ground-truth artifacts added about 18 points in 2026, and both are an upper bound', 'code-davinci-002, 2023, and unnamed models, 2026'],
                 ['The quality of the plan against the quality of the final code', 'Closely linked, and the average test pass rate was 29.84 percent', 'One study, 2026, seven models not named'],
             ],
             claimIds: ['agent_specs-29', 'agent_specs-102', 'agent_specs-94', 'agent_specs-95'],
@@ -1698,7 +1698,7 @@ export const planningAWholeRepository: Lesson = {
     idea: 'Suppose that the task is no longer one function but a whole repository: a package migration that touches dozens of files, or a new project from an empty folder. You could just point the agent at it and say go. Or you could paste the entire codebase into the context and hope that it sorts things out. This lesson looks at what a plan for a whole repository does, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'For edits that span a repository, a dependency-aware plan of edits made 5 of 7 repositories build and pass validity checks, against 0 for baselines with the same context and no plan, in the GPT-4 era, 2023. A plan grounded in the repository\'s real symbols used under 5 percent of a 128K context window and matched GPT-4o given the whole repository in context, with GPT-4o and Qwen 2.5 Coder in 2025. For generation of a whole repository, an explicit multi-level plan beat free-form planning and unplanned agents in four 2025 and 2026 studies of author-built frameworks, and RPG, or ZeroRepo, gained 27.3 points of coverage and 35.8 points of test accuracy over Claude Code in 2025. End-to-end development agents fulfilled about half of the requirements on realistic projects, on one 2025 foundation model that the row does not name.',
+        alt: 'For edits that span a repository, a dependency-aware plan of edits made 5 of 7 repositories build and pass validity checks, against 0 for baselines with the same context and no plan, in the GPT-4 era, 2023. A plan grounded in the repository\'s real symbols used under 5 percent of a 128K context window and matched GPT-4o given the whole repository in context, with GPT-4o and Qwen 2.5 Coder in 2025. For generation of a whole repository, an explicit multi-level plan beat free-form planning and unplanned agents in four 2025 and 2026 studies of author-built frameworks, and the row gives gains of 27.3 points of coverage and 35.8 points of test accuracy over Claude Code. End-to-end development agents fulfilled about half of the requirements on realistic projects, on one 2025 foundation model that the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -1706,7 +1706,7 @@ export const planningAWholeRepository: Lesson = {
             rows: [
                 ['A dependency-aware edit plan, against the same context with no plan', '5 of 7 repositories built and passed validity checks, against 0', 'GPT-4 era, 2023'],
                 ['A plan grounded in real symbols, against the whole repository in context', 'Under 5 percent of a 128K window, and it matched GPT-4o with the whole repository', 'GPT-4o and Qwen 2.5 Coder, 2025'],
-                ['An explicit multi-level plan, against free-form planning and unplanned agents', 'Four studies agree on the direction, and one gained 27.3 points of coverage and 35.8 points of test accuracy over Claude Code', 'Four author-built frameworks, 2025 and 2026, the figures from RPG/ZeroRepo, 2025'],
+                ['An explicit multi-level plan, against free-form planning and unplanned agents', 'Four studies agree on the direction, and the row gives 27.3 points of coverage and 35.8 points of test accuracy over Claude Code', 'Four studies, 2025 and 2026, author-built frameworks'],
                 ['End-to-end agents, against the requirements of realistic projects', 'About half of the requirements fulfilled, with omitted requirements and weak self-verification as the bottleneck', 'One 2025 foundation model, not named'],
             ],
             claimIds: ['agent_specs-30', 'agent_specs-31', 'agent_specs-98', 'agent_specs-37'],
@@ -1730,13 +1730,13 @@ export const planningAWholeRepository: Lesson = {
         },
         {
             heading: 'An explicit multi-level plan, against free-form planning and unplanned agents',
-            text: 'What about a repository that does not exist yet? For generation of a whole repository, an explicit multi-level plan beats free-form planning and unplanned agents. The plan goes from capabilities to files to functions, as a graph or an architecture tree. Against Claude Code in 2025, RPG, or ZeroRepo, gained 27.3 points of coverage and 35.8 points of test accuracy, and the row also reports about ten times the passed tests of baselines. Four independent groups found this in 2025 and 2026, and each one tested an author-built framework against baselines.',
+            text: 'What about a repository that does not exist yet? For generation of a whole repository, an explicit multi-level plan beats free-form planning and unplanned agents. The plan goes from capabilities to files to functions, as a graph or an architecture tree. Against Claude Code, the row reports gains of 27.3 points of coverage and 35.8 points of test accuracy, and about ten times the passed tests of baselines. Four independent groups found this in 2025 and 2026, and each one tested an author-built framework against baselines.',
             claimId: 'agent_specs-98',
             check: { statement: 'In four 2025 and 2026 studies, free-form planning beat an explicit multi-level repository plan.', verdict: 'False' },
             badge: 'Four studies, 2025 and 2026, author-built frameworks',
             aside: {
                 heading: 'The four groups',
-                text: 'RPG, or ZeroRepo, compared against Claude Code in 2025. ProjectGen used a semantic architecture tree and reported 57 percent over baselines on DevBench in 2025. Repo0, with GPT-5 mini and DeepSeek V3.2, reported up to 20.08 coverage and 29.74 pass-rate points over RPG in 2026. CodeSpec, with DeepSeek-V4-Pro, scored above Claude Code on FeatureBench in 2026.',
+                text: 'RPG, or ZeroRepo, compared against Claude Code in 2025. ProjectGen used a semantic architecture tree and reported 57 percent over baselines on DevBench in 2025. Repo0, with GPT-5 mini and DeepSeek V3.2, reported up to 20.08 coverage and 29.74 pass-rate points over RPG in 2026. CodeSpec, with DeepSeek-V4-Pro, scored above Claude Code on FeatureBench in 2026. The row names no model for RPG or for ProjectGen.',
             },
         },
         {
@@ -1763,7 +1763,7 @@ export const planningAWholeRepository: Lesson = {
             {
                 question: 'An explicit multi-level plan for a new repository, against Claude Code: how many points of test accuracy did it gain?',
                 min: 0, max: 60, low: 35.8, high: 35.8, unit: ' points', claimId: 'agent_specs-98',
-                reveal: '35.8 points, for RPG, or ZeroRepo, against Claude Code in 2025, one of four studies of author-built frameworks.',
+                reveal: '35.8 points over Claude Code, as the row reports for four 2025 and 2026 studies of author-built frameworks.',
             },
         ],
     },
@@ -2248,9 +2248,9 @@ export const formalContractsInTheSpec: Lesson = {
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-804. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Preconditions and postconditions in a class-level spec against none', 'Pass@k rose significantly, more in Python than in C++, most for smaller models', 'One 2025 study, six models not named'],
+                ['Preconditions and postconditions in a class-level spec against none', 'Pass@k rose significantly, more in Python than in C++, most for smaller models', '2025, one system, six models not named'],
                 ['Contracts written down before the tests against tests written straight away', '9.8 points more bug detection and 2.5 points more branch coverage', 'Production bugs at Google, 2026, model not named'],
-                ['A correct formal specification against a structured natural-language one', 'From 85 to 95 percent on real issues, and the prose did not remove the patches with counterexamples', 'Claude Opus 4.8, SWE-bench Verified, 2026'],
+                ['A correct formal specification on real issues', 'From 85 to 95 percent on real issues, and the prose did not remove the patches with counterexamples', 'Claude Opus 4.8, SWE-bench Verified, 2026'],
                 ['A formal specification with a prose description against one without', 'No significant gain in verified code generation', '2025 preprint, one benchmark, models not named'],
             ],
             claimIds: ['agent_specs-117', 'agent_specs-43', 'agent_specs-24', 'agent_specs-116'],
@@ -2260,10 +2260,10 @@ export const formalContractsInTheSpec: Lesson = {
     findings: [
         {
             heading: 'Preconditions and postconditions in a class-level spec against none',
-            text: 'Where does a contract start? Writing explicit preconditions and postconditions into a class-level specification significantly raised pass@k when six LLMs built a medium-complexity system. The gain was larger in Python than in C++, and largest for the smaller models. One 2025 study in IEEE Access found this with six models that the row does not name, on one system. The abstract gives no effect size.',
+            text: 'Where does a contract start? Writing explicit preconditions and postconditions into a class-level specification significantly raised pass@k when six LLMs built a medium-complexity system. The gain was larger in Python than in C++, and largest for the smaller models. A 2025 study in IEEE Access found this with six models that the row does not name, on one system. The abstract gives no effect size.',
             claimId: 'agent_specs-117',
-            check: { statement: 'In one 2025 study, explicit preconditions and postconditions in a class-level specification raised pass@k most for the smaller models.', verdict: 'True' },
-            badge: 'One 2025 study, six models not named',
+            check: { statement: 'In a 2025 study, explicit preconditions and postconditions in a class-level specification raised pass@k most for the smaller models.', verdict: 'True' },
+            badge: '2025, one system, six models not named',
         },
         {
             heading: 'Contracts written down before the tests against tests written straight away',
@@ -2273,7 +2273,7 @@ export const formalContractsInTheSpec: Lesson = {
             badge: 'Production bugs at Google, 2026, model not named',
         },
         {
-            heading: 'A correct formal specification against a structured natural-language one',
+            heading: 'A correct formal specification on real issues',
             text: 'So what does a full formal specification buy? A correct formal specification lifted Claude Opus 4.8 from 85 to 95 percent on real issues, in a 2026 study of 500 SWE-bench Verified issues with formally verified correctness. A structured natural-language specification did not remove the test-passing patches that admitted counterexamples. In that study, a quarter of test-passing patches admitted counterexamples.',
             claimId: 'agent_specs-24',
             check: { statement: 'In 2026, a structured natural-language specification removed the test-passing patches that admitted counterexamples, with Claude Opus 4.8.', verdict: 'False' },
@@ -2328,7 +2328,7 @@ export const formalContractsInTheSpec: Lesson = {
             {
                 text: 'Keep the structured prose specification, because it already removes the patches that pass the tests and are still wrong.',
                 claimId: 'agent_specs-24',
-                feedback: 'The finding "A correct formal specification against a structured natural-language one" rules this out.',
+                feedback: 'The finding "A correct formal specification on real issues" rules this out.',
             },
             {
                 text: 'Add a long prose description to each formal specification, because it significantly improves verified code generation.',
@@ -2566,7 +2566,7 @@ export const reviewingARequirementsDocument: Lesson = {
             // QUIZ-805. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['An off-the-shelf model against expert reviewers of a requirements document', 'About half of the expert-identified issues found', 'Four studies, 2024 to 2026'],
-                ['The issues a model reviewer misses against the ones it catches', 'Necessity and correctness issues almost always missed, and GPT-4 could not cross-reference', '2024 and 2026, GPT-4, and ten OpenAI and Anthropic models'],
+                ['The issues a model reviewer misses against the ones it catches', 'Necessity and correctness issues almost always missed, and GPT-4 could not cross-reference', '2024, 2026, GPT-4, ten OpenAI and Anthropic models'],
                 ['Agents reviewing a design proposal against the maintainers who reviewed it', 'The best, GPT-5.4, matched 44.4 percent of the critiques', 'One benchmark, 2026, GPT-5.4 best'],
                 ['A newer or larger model against an older or smaller one', 'Not reliably better at reviewing or writing specifications', '2025 to 2026, DeepSeek r1, GPT-5 and others'],
             ],
@@ -2592,7 +2592,7 @@ export const reviewingARequirementsDocument: Lesson = {
             text: 'So which half slips past the model? The issues that LLM requirement reviewers miss are the ones that need engineering judgment or cross-referencing. Necessity and correctness issues were almost always missed, and GPT-4 could not cross-reference across a document. A 2026 study of ten OpenAI and Anthropic models and a 2024 study of zero-shot GPT-4 on one industrial requirements document found this. GPT-4 did best on incompleteness, with precision 0.61, and temperature changed the error profile only modestly.',
             claimId: 'agent_specs-65',
             check: { statement: 'In 2024, zero-shot GPT-4 cross-referenced requirements across one industrial document well.', verdict: 'False' },
-            badge: '2024 and 2026, GPT-4 and ten more models',
+            badge: '2024, 2026, GPT-4, ten OpenAI and Anthropic models',
         },
         {
             heading: 'Agents reviewing a design proposal against the maintainers who reviewed it',
@@ -2702,7 +2702,7 @@ export const checkingUserStories: Lesson = {
             heading: 'An LLM story checker against a rule-based checker',
             text: 'Then can a model check the stories one by one? On individual user stories, an LLM checker out-recalls a rule-based checker but raises more false positives, so neither suffices alone. In a 2026 study on 182 industrial stories, GPT-5-mini reached recall 0.81 against the best precision of 0.61 for AQUSA, the rule-based checker, while GPT-5 hallucinated and GPT-4 under-detected. In a 2025 study on 15 stories, DeepSeek reached recall 0.87 against AQUSA precision 0.87. A third study, from 2026, found LLM feedback on elicitation interview scripts broad but over-inclusive against human reviewers.',
             claimId: 'agent_specs-66',
-            check: { statement: 'In a 2026 study, GPT-5-mini out-recalled the rule-based checker AQUSA on 182 industrial stories.', verdict: 'True' },
+            check: { statement: 'In a 2026 study, GPT-5-mini reached recall 0.81 on 182 industrial user stories.', verdict: 'True' },
             badge: 'Three studies, 2025 to 2026, GPT-5-mini, DeepSeek',
         },
         {
@@ -2927,7 +2927,7 @@ export const elicitingRequirementsWithAModel: Lesson = {
             badge: 'ChatGPT-5 and DeepSeek-V3, small case studies, 2026',
             aside: {
                 heading: 'Where the baseline came from',
-                text: 'The transcript-only baseline method came from a 2025 study by the same research group, with ChatGPT-4 and DeepSeek-V3. That study found weak handling of ambiguity and categorization. The 37 and 33 percent start values are the 2026 results for ChatGPT-5 and DeepSeek-V3.',
+                text: 'The transcript-only baseline came from a 2025 study by the same research group, with ChatGPT-4 and DeepSeek-V3. That study found weak handling of ambiguity and categorization.',
             },
         },
     ],
@@ -3163,9 +3163,9 @@ export const howExperiencedDevelopersUseSpecs: Lesson = {
                 text: 'In studies from 2025 and 2026, experienced developers treated specifications as artifacts that they test and version alongside code.',
             },
         ],
-        suspects: ['The agent ignored the specifications', 'The team wrote specifications for too many changes', 'Implementation detail in the specifications, checked only at the end of a change'],
+        suspects: ['The agent ignored the specifications', 'The team wrote specifications for too many changes', 'Implementation detail in the specifications, checked mainly at the end of a change'],
         culprit: 2,
-        solution: 'Implementation detail in the specifications, checked only at the end of a change. The run logs rule out an agent that ignored the specifications, and the change list shows specifications for new features only, which rules out too many specifications. In a 2026 study, practitioners checked specifications mainly when a change was finished, and the authors say that implementation detail may make specifications decay.',
+        solution: 'Implementation detail in the specifications, checked mainly at the end of a change. The run logs rule out an agent that ignored the specifications, and the change list shows specifications for new features only, which rules out too many specifications. In a 2026 study, practitioners checked specifications mainly when a change was finished, and the authors say that implementation detail may make specifications decay.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -3218,14 +3218,14 @@ export const specFirstMovesTheEffort: Lesson = {
     idea: 'Suppose that your team switches to spec-first work with a coding agent. The pitch is simple: write the specification once, press the button, and go get a coffee while the agent builds. It sounds like the end of babysitting. This lesson looks at where the effort goes when a team works spec-first, in studies from 2026.',
     show: {
         illustrative: false,
-        alt: 'Spec-first work moved effort upstream rather than removing it: practitioners reported more reliable agent behavior with higher planning and review costs, and spec-driven projects made about twice as many documentation commits as feature commits, in a 2026 interview study and a 2026 practice report with Claude Code era tools that the row does not name as models. Agents compiled from first-version behavioral specifications succeeded 92 percent of the time, against 58 percent for evolved specifications, in one 2026 study whose abstract names no model.',
+        alt: 'Spec-first work moved effort upstream rather than removing it: practitioners reported more reliable agent behavior with higher planning and review costs, and spec-driven projects made about twice as many documentation commits as feature commits, in a 2026 interview study and a 2026 practice report with Claude Code era tools that the row does not name as models. Agents compiled from first-version behavioral specifications succeeded 92 percent of the time, against 58 percent for evolved specifications, in a 2026 study whose abstract names no model.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-807. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Reliable agent behavior against higher planning and review costs', 'More reliable behavior, higher planning and review costs, and about twice as many documentation commits as feature commits', 'Two 2026 sources, models not named'],
-                ['A first-version specification against an evolved one', '92 percent success for first versions, 58 percent for evolved ones', 'One 2026 study, models not named'],
+                ['A first-version specification against an evolved one', '92 percent success for first versions, 58 percent for evolved ones', '2026, 24 trials, models not named'],
             ],
             claimIds: ['agent_specs-58', 'agent_specs-59'],
         },
@@ -3242,10 +3242,10 @@ export const specFirstMovesTheEffort: Lesson = {
         },
         {
             heading: 'A first-version specification against an evolved one',
-            text: 'What happens when the specification has to change halfway through? Changing a specification is harder for the pipeline than writing the first one. Agents compiled from first-version behavioral specifications succeeded 92 percent of the time, against 58 percent for evolved specifications. One 2026 study found this in 24 trials on four deeply specified agents, with an author-built method, and the abstract names no model.',
+            text: 'What happens when the specification has to change halfway through? Changing a specification is harder for the pipeline than writing the first one. Agents compiled from first-version behavioral specifications succeeded 92 percent of the time, against 58 percent for evolved specifications. A 2026 study found this in 24 trials on four deeply specified agents, with an author-built method, and the abstract names no model.',
             claimId: 'agent_specs-59',
-            check: { statement: 'In one 2026 study, models not named, evolved specifications succeeded more often than first versions.', verdict: 'False' },
-            badge: 'One 2026 study, models not named',
+            check: { statement: 'In a 2026 study, models not named, evolved specifications succeeded more often than first versions.', verdict: 'False' },
+            badge: '2026, 24 trials, models not named',
             aside: {
                 heading: 'Regression safety after a change',
                 text: 'The same study also measured regression safety. Evolved runs still reached 97 percent regression safety.',
@@ -3263,7 +3263,7 @@ export const specFirstMovesTheEffort: Lesson = {
             {
                 question: 'Agents compiled from evolved behavioral specifications, against first versions: how often did the evolved ones succeed?',
                 min: 0, max: 100, low: 58, high: 58, unit: '%', claimId: 'agent_specs-59',
-                reveal: '58 percent, in one 2026 study whose abstract names no model.',
+                reveal: '58 percent, in a 2026 study whose abstract names no model.',
             },
         ],
     },
@@ -3309,13 +3309,13 @@ export const theModelBehindTheSpec: Lesson = {
     idea: 'Suppose that you spent a week on a detailed specification, and it is good. Now the question is who gets it: the frontier model, the cheaper mid-tier one, or whatever runs at the default setting. A good specification feels like it should make that choice unimportant. This lesson looks at how the model and its settings change what one fixed specification produces, in studies from 2026.',
     show: {
         illustrative: false,
-        alt: 'With the specification held fixed, raising reasoning effort from High to xHigh lifted first-try perfect runs from 28 to 89 percent and cut corrective prompts about five-fold, in one 2026 study of 90 runs whose row does not name the models. Mid-tier models consumed more tokens than frontier models for worse output in compile-and-debug loops, and self-validation fell from 100 percent on Sonnet to 0 percent on Gemini Flash, in one 2026 study of six models. In the same study, format barely changed quality on the strongest models, while code-proximate formats recovered most of the capability gap on weaker models. Frontier agents built systems of 1,000 to 10,000 lines from an authoritative standard and a fixed API scaffold, but success fell sharply on the most specification-intensive tasks, with gpt-5.3-codex and claude-opus-4.6 in 2026.',
+        alt: 'With the specification held fixed, raising reasoning effort from High to xHigh lifted first-try perfect runs from 28 to 89 percent and cut corrective prompts about five-fold, in a 2026 study of 90 runs whose row does not name the models. Mid-tier models consumed more tokens than frontier models for worse output in compile-and-debug loops, and self-validation fell from 100 percent on Sonnet to 0 percent on Gemini Flash, in one 2026 study of six models. In the same study, format barely changed quality on the strongest models, while code-proximate formats recovered most of the capability gap on weaker models. Frontier agents built systems of 1,000 to 10,000 lines from an authoritative standard and a fixed API scaffold, but success fell sharply on the most specification-intensive tasks, with gpt-5.3-codex and claude-opus-4.6 in 2026.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-807. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['High reasoning effort against xHigh on one fixed specification', 'First-try perfect runs rose from 28 to 89 percent, and corrective prompts fell about five-fold', 'One 2026 study, 90 runs, models not named'],
+                ['High reasoning effort against xHigh on one fixed specification', 'First-try perfect runs rose from 28 to 89 percent, and corrective prompts fell about five-fold', '2026, 90 runs, models not named'],
                 ['A cheaper mid-tier model against a frontier model on one specification', 'More tokens for worse output in compile-and-debug loops, and self-validation from 100 percent on Sonnet to 0 on Gemini Flash', 'One 2026 study, six models, 90 trials'],
                 ['A weaker model against the strongest models on the format of one specification', 'Format barely changed quality on the strongest models, and code-proximate formats recovered most of the gap on weaker ones', 'Same non-randomized 2026 study, six models'],
                 ['Specification-intensive tasks against the rest, for frontier agents', 'Systems of 1,000 to 10,000 lines, but success fell sharply on the most specification-intensive tasks', '2026, gpt-5.3-codex and claude-opus-4.6, MoonBit tasks'],
@@ -3327,10 +3327,10 @@ export const theModelBehindTheSpec: Lesson = {
     findings: [
         {
             heading: 'High reasoning effort against xHigh on one fixed specification',
-            text: 'What does the effort setting do when the specification stays the same? With the specification held fixed, raising reasoning effort from High to xHigh lifted first-try perfect runs from 28 to 89 percent and cut corrective prompts about five-fold. One 2026 study found this in 90 runs that built one application from one detailed specification. It covered several 2026 model generations and two harnesses, and the row does not name the models.',
+            text: 'What does the effort setting do when the specification stays the same? With the specification held fixed, raising reasoning effort from High to xHigh lifted first-try perfect runs from 28 to 89 percent and cut corrective prompts about five-fold. A 2026 study found this in 90 runs that built one application from one detailed specification. It covered several 2026 model generations and two harnesses, and the row does not name the models.',
             claimId: 'agent_specs-46',
-            check: { statement: 'In one 2026 study, models not named, raising effort from High to xHigh cut first-try perfect runs.', verdict: 'False' },
-            badge: 'One 2026 study, 90 runs, models not named',
+            check: { statement: 'In a 2026 study, models not named, raising effort from High to xHigh cut first-try perfect runs.', verdict: 'False' },
+            badge: '2026, 90 runs, models not named',
             aside: {
                 heading: 'A testing tool that added cost',
                 text: 'The same study also added a testing tool. It raised cost by 42 to 68 percent with no functional gain.',
@@ -3370,7 +3370,7 @@ export const theModelBehindTheSpec: Lesson = {
             {
                 question: 'Reasoning effort raised from High to xHigh on one fixed specification: what share of runs was perfect on the first try?',
                 min: 0, max: 100, low: 89, high: 89, unit: '%', claimId: 'agent_specs-46',
-                reveal: '89 percent, up from 28 percent, in one 2026 study whose row does not name the models.',
+                reveal: '89 percent, up from 28 percent, in a 2026 study whose row does not name the models.',
             },
             {
                 question: 'Frontier agents with an authoritative standard and a fixed API scaffold: how many lines were the systems that they built?',
@@ -3431,13 +3431,13 @@ export const oneSpecTwoAgents: Lesson = {
     idea: 'Suppose that one class is too big for one agent, so you split it: one agent takes half the methods, and a second agent takes the rest. To keep the context of each agent small, you trim the shared specification down. Then the two halves meet, and the fun begins. This lesson looks at what happens when one specification serves two agents, in studies from 2026.',
     show: {
         illustrative: false,
-        alt: 'When two agents each implemented part of one class, removing detail from the specification cut integration accuracy from 58 to 25 percent, against 89 to 56 percent for a single agent, in one 2026 study with Claude Sonnet and Haiku. Restoring the full specification recovered the single-agent ceiling of 89 percent, while reports of conflicts added no measurable benefit, in the same study. When a specification from one agent toolkit was consumed by another agent, rewriting it for the consumer recovered much of the loss, compression gave no universal benefit, and retrieval-based ingestion was the only strategy on the cost-quality frontier of both consuming agents, with Amazon Kiro, Google Gemini and GitHub Copilot on one migration task family in 2026.',
+        alt: 'When two agents each implemented part of one class, removing detail from the specification cut integration accuracy from 58 to 25 percent, against 89 to 56 percent for a single agent, in a 2026 study with Claude Sonnet and Haiku. Restoring the full specification recovered the single-agent ceiling of 89 percent, while reports of conflicts added no measurable benefit, in the same study. When a specification from one agent toolkit was consumed by another agent, rewriting it for the consumer recovered much of the loss, compression gave no universal benefit, and retrieval-based ingestion was the only strategy on the cost-quality frontier of both consuming agents, with Amazon Kiro, Google Gemini and GitHub Copilot on one migration task family in 2026.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-807. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Two agents on one class against a single agent, with detail removed', 'Integration accuracy fell from 58 to 25 percent, against 89 to 56 percent for one agent', 'One 2026 study, Claude Sonnet and Haiku'],
+                ['Two agents on one class against a single agent, with detail removed', 'Integration accuracy fell from 58 to 25 percent, against 89 to 56 percent for one agent', '2026, Claude Sonnet and Haiku'],
                 ['The full specification against reports of conflicts between the agents', 'The full specification recovered the single-agent ceiling of 89 percent, and conflict reports added no measurable benefit', 'Same 2026 study, Claude Sonnet and Haiku'],
                 ['A rewrite for the consuming agent against compression and retrieval', 'The rewrite recovered much of the loss, compression gave no universal benefit, and retrieval was on the cost-quality frontier', '2026, three toolkits, one migration task family'],
             ],
@@ -3448,10 +3448,10 @@ export const oneSpecTwoAgents: Lesson = {
     findings: [
         {
             heading: 'Two agents on one class against a single agent, with detail removed',
-            text: 'What does a thinner specification cost when two agents share one class? When two agents each implement part of one class, removing detail from the specification cut integration accuracy from 58 to 25 percent, against 89 to 56 percent for a single agent. The study splits the gap into coordination cost and information asymmetry. One 2026 study found this with Claude Sonnet and Haiku on 51 class-generation tasks over three runs, and the row names no model version.',
+            text: 'What does a thinner specification cost when two agents share one class? When two agents each implement part of one class, removing detail from the specification cut integration accuracy from 58 to 25 percent, against 89 to 56 percent for a single agent. The study splits the gap into coordination cost and information asymmetry. A 2026 study found this with Claude Sonnet and Haiku on 51 class-generation tasks over three runs, and the row names no model version.',
             claimId: 'agent_specs-03',
-            check: { statement: 'In one 2026 study, removing specification detail left two-agent integration accuracy unchanged.', verdict: 'False' },
-            badge: 'One 2026 study, Claude Sonnet and Haiku',
+            check: { statement: 'In a 2026 study, removing specification detail left two-agent integration accuracy unchanged.', verdict: 'False' },
+            badge: '2026, Claude Sonnet and Haiku',
         },
         {
             heading: 'The full specification against reports of conflicts between the agents',
@@ -3474,7 +3474,7 @@ export const oneSpecTwoAgents: Lesson = {
             {
                 question: 'Two agents on one class, with detail removed from the specification: integration accuracy fell from 58 percent to what?',
                 min: 0, max: 100, low: 25, high: 25, unit: '%', claimId: 'agent_specs-03',
-                reveal: '25 percent, in one 2026 study with Claude Sonnet and Haiku.',
+                reveal: '25 percent, in a 2026 study with Claude Sonnet and Haiku.',
             },
             {
                 question: 'The full specification restored for the two agents: what accuracy ceiling did it recover?',
@@ -3645,7 +3645,7 @@ export const whatSpecDrivenToolsDeliver: Lesson = {
             rows: [
                 ['Spec files before 2025 against a year later', 'From almost nothing to tens of thousands of public repositories, more often drafted by an AI tool and then curated than written by hand', '2026 census, public repositories, models not named'],
                 ['The top third of specification quality against the bottom third', '11.8 percent of commits on bug fixes, against 20.4 percent, a correlation only', '114 repositories, 2026, correlational, models not named'],
-                ['A pipeline with repository probing against one without', '0.15 more on a 1 to 5 judged quality score, 3.0 percent of the scale', 'One 2026 study, 128 runs, model not named'],
+                ['A pipeline with repository probing against one without', '0.15 more on a 1 to 5 judged quality score, 3.0 percent of the scale', '2026, 128 runs, model not named'],
             ],
             claimIds: ['agent_specs-57', 'agent_specs-12', 'agent_specs-11'],
         },
@@ -3675,7 +3675,7 @@ export const whatSpecDrivenToolsDeliver: Lesson = {
             text: 'Do the extra steps of a pipeline make the code better? Adding read-only repository probing to each phase of a spec-driven pipeline, specify, plan, tasks and implement, gave a small gain. That gain was 0.15 on a 1 to 5 judged quality score, 3.0 percent of the scale. A 2026 study found this over 128 runs on 32 features in five repositories, plus a 1.7 point gain on SWE-bench Lite. The abstract does not name the model, and an LLM judge scored the quality.',
             claimId: 'agent_specs-11',
             check: { statement: 'In a 2026 study, model not named, repository probing in each phase gave a small quality gain.', verdict: 'True' },
-            badge: 'One 2026 study, 128 runs, model not named',
+            badge: '2026, 128 runs, model not named',
         },
     ],
     gapGuesser: {

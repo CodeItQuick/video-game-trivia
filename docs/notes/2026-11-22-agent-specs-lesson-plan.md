@@ -948,3 +948,28 @@ The batches log each decision here, with the ticket id first.
   badge and table cell both say "One 2026 study, 128 runs, model not named".
   The `-52` finding now says "consistent with a 2026 study", the words of its
   row.
+
+- E56-read-1. The whole-area read listed 16 findings. Each boundary confirmed
+  its finding, so all 16 are fixed. The `-46`, `-117`, `-59`, `-03` and `-11`
+  boundaries never say "one study", so "One 2026 study" became "A 2026 study"
+  in the text, check, alt and reveal. The badges lead with the year and a
+  count from the boundary: "2026, 90 runs", "2025, one system", "2026, 24
+  trials", "2026, Claude Sonnet and Haiku" and "2026, 128 runs".
+- E56-read-2. The `-108` boundary says "One study", so that finding keeps
+  "One 2025 study". The fix moves the sentence on the guidance after that
+  sentence and opens it with "In that 2025 study", so that it does not read
+  against the 2026 study of `-105` in lesson 4.
+- E56-read-3. The `-70` claim text pairs 37 with ChatGPT-5 and 33 with
+  DeepSeek-V3, but no row says that these are 2026 results. The aside sentence
+  went, as the read asked, and the finding text keeps the pairs of the claim.
+- E56-read-4. The `-56` detective clue "only when a change was finished" stays.
+  It is a fact of the illustrative case, not of the row. The suspect and the
+  solution now say "mainly", the word of the row.
+- E56-read-5. The `-98` and `-94` table badges differed from their finding
+  badges before this read. Both table badges now copy the finding badge,
+  because the fix touched those rows.
+- E56-read-6. The `-124` text now says "reproduction steps written in prose".
+  The `-06` boundary gives that wording for the same source [161].
+- E56-read-7. Not fixed, because the read did not list it: the `-124` finding
+  badge "One study, 2026, seven models not named" differs from its table badge
+  "One 2026 study, seven models not named".
