@@ -2285,3 +2285,199 @@ export const nonCodersPastThePrototype: Lesson = {
 };
 
 export const quiz790Lessons: readonly Lesson[] = [whereTheEvidenceStops, theProductionReadinessCliff, nonCodersPastThePrototype];
+
+// ---- QUIZ-791: lessons 25 and 26, Prototype to Production. ----
+
+export const whatFailsOnTheWayLive: Lesson = {
+    id: 'what-fails-on-the-way-live',
+    area: 'vibe_coding',
+    title: 'What fails on the way live',
+    claimIds: ['vibe_coding-80', 'vibe_coding-79'],
+    headings: {
+        idea: 'The Tests Pass. Ship It Friday?',
+        show: 'What Failed on the Way Live',
+        apply: 'Going Live',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team built a backend service from prompts, and it passes every functional test on a laptop. The plan is to put it live on Friday and enjoy a quiet weekend. What could go wrong between a green test run and a service that stays up? This lesson looks at two steps on the way live, deployment configuration and sustained load, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Deployment configuration is a weak step in going live: six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time in a 2025 benchmark, and seven models later resolved 52.9 to 75 percent of deployment tasks in a 2026 benchmark, with service readiness the largest failure stage, with the models not named. Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations, in two studies from one group in 2025 and 2026 with Bolt and other platforms, with the models not named. The 2026 study found the same aging in human-written implementations, so functional tests miss it.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-791. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Deployment configuration on the first attempt and later', 'Deployable templates on the first attempt 20.8 to 30.2 percent of the time, and 52.9 to 75 percent of deployment tasks resolved later, with service readiness the largest failure stage', 'Six LLMs, 2025, and seven models, 2026, models not named'],
+                ['Passing functional tests against running for two days', 'Memory grew steadily in most combinations in 48- to 50-hour runs, and the 2026 study found the same aging in human-written code', 'Two studies from one group, 2025 and 2026, Bolt and other platforms, models not named'],
+            ],
+            claimIds: ['vibe_coding-80', 'vibe_coding-79'],
+        },
+    },
+    // QUIZ-791. From the reader's own case (the first step live, the deployment files), to what happens after the service is up.
+    findings: [
+        {
+            heading: 'Deployment configuration on the first attempt and later',
+            text: 'How well do models write the deployment files? Deployment configuration is a weak step in going live. Six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time, in DPIaC-Eval with 153 cloud scenarios in 2025. Seven models later resolved 52.9 to 75 percent of deployment tasks in FDE-Bench, with 136 Docker, Compose and Kubernetes tasks in 2026, and service readiness was the largest failure stage. The row does not name the models.',
+            claimId: 'vibe_coding-80',
+            check: { statement: 'In a 2025 benchmark, six LLMs produced deployable templates on the first attempt most of the time.', verdict: 'False' },
+            badge: 'Two benchmarks, 2025 and 2026, models not named',
+        },
+        {
+            heading: 'Passing functional tests against running for two days',
+            text: 'So once the service is up and passes its tests, is it done? Generated service applications that pass their functional tests degrade under sustained load. In 48- to 50-hour runs, memory grew steadily in most application and environment combinations. Two studies from one group found this in 2025 and 2026, with Bolt and other LLM generation platforms on BaxBench backend scenarios, and the row does not name the models. The 2026 study found the same aging patterns in human-written implementations, so the finding is that functional tests miss it, not that generated code ages worse.',
+            claimId: 'vibe_coding-79',
+            check: { statement: 'In a 2026 study, generated services aged worse under sustained load than human-written ones.', verdict: 'False' },
+            badge: 'One group, 2025 and 2026, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'On the first attempt, how often did six LLMs produce a deployable infrastructure template?',
+                min: 0, max: 100, low: 20.8, high: 30.2, unit: 'percent', claimId: 'vibe_coding-80',
+                reveal: '20.8 to 30.2 percent of the time, in a 2025 benchmark of 153 cloud scenarios.',
+            },
+            {
+                question: 'In a 2026 benchmark, what share of deployment tasks did seven models resolve?',
+                min: 0, max: 100, low: 52.9, high: 75, unit: 'percent', claimId: 'vibe_coding-80',
+                reveal: '52.9 to 75 percent of the tasks, in 136 Docker, Compose and Kubernetes tasks.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team built a backend service with a vibe coding platform, and it passes all of its functional tests. The plan is to ask the model for the Docker and Kubernetes files, run them once, and call the service ready for production. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Trust the first deployment files that the model writes, because generated infrastructure templates usually deploy on the first attempt.',
+                claimId: 'vibe_coding-80',
+                feedback: 'The finding "Deployment configuration on the first attempt and later" rules this out.',
+            },
+            {
+                text: 'Call the service ready, because passing its functional tests shows that it stays healthy under sustained load.',
+                claimId: 'vibe_coding-79',
+                feedback: 'The finding "Passing functional tests against running for two days" rules this out.',
+            },
+            {
+                text: 'Treat the deployment files as a draft, check that each service starts and becomes ready, and run a long load test that watches memory before you call it ready.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the accessibility of a generated app.',
+        seeLessonId: 'accessibility-of-generated-apps',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const accessibilityOfGeneratedApps: Lesson = {
+    id: 'accessibility-of-generated-apps',
+    area: 'vibe_coding',
+    title: 'Accessibility of generated apps',
+    claimIds: ['vibe_coding-77', 'vibe_coding-102', 'vibe_coding-78', 'vibe_coding-103'],
+    headings: {
+        idea: 'Who Can Use What You Built?',
+        show: 'Accessibility in Generated Apps',
+        apply: 'Shipping an Accessible App',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you build a booking site from prompts, and it looks great on your screen. Then a customer who uses a screen reader writes in to say that they cannot book anything. Did the model know about accessibility, and did anyone ask it to care? This lesson looks at the accessibility of generated websites and Android screens, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Websites built from prompts mostly ship with accessibility failures: 84 percent of ChatGPT-built sites from 88 developers had violations with GPT-3.5 in 2024, and AI design tools and website builders produced contrast, target size and screen reader problems in 2024 and 2025. Developers without accessibility training rarely ask an AI coding assistant for accessible code and skip the manual steps it suggests, with GitHub Copilot in 2024 and 2025, with no model named. Asking for accessibility in the prompt reduced violations with ChatGPT and Claude but semantic barriers persisted, and it did not improve compliance across five AI design tools, in 2025. Generated Android screens carry faults too, and Jetpack Compose screens were more accessible than other layout methods, in one 2026 paper with no model version named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-791. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Generated websites against accessibility checks', 'Mostly ship with failures: 84 percent of the ChatGPT-built sites had violations', 'GPT-3.5, 2024, tools and builders, 2024 and 2025, and developer-built sites, 2026'],
+                ['Developers without accessibility training and the assistant', 'Rarely ask for accessible code, and skip the manual steps it suggests', 'GitHub Copilot, 2024 and 2025, one research group, no model named'],
+                ['An accessibility request in the prompt against a checked site', 'Fewer violations with ChatGPT and Claude, but semantic barriers persisted, and no gain across five design tools', 'Two 2025 evaluations against WCAG 2.1, no model version named'],
+                ['Jetpack Compose screens against other layout methods', 'Android screens carry faults too, and Compose screens were more accessible', 'One 2026 paper, ChatGPT, Sabiá and GitHub Copilot, no model version'],
+            ],
+            claimIds: ['vibe_coding-77', 'vibe_coding-102', 'vibe_coding-78', 'vibe_coding-103'],
+        },
+    },
+    // QUIZ-791. From the reader's own case (a generated website), to one cause, to the prompt fix and its limit, to native mobile screens.
+    findings: [
+        {
+            heading: 'Generated websites against accessibility checks',
+            text: 'How accessible is a site built from prompts? Websites built from prompts mostly ship with accessibility failures. In a 2024 study with GPT-3.5, 84 percent of the ChatGPT-built sites from 88 developers had violations. Five AI design tools with 50 UIs in 2025, and three generative website builders tested with a screen reader in 2024, produced contrast, target size and screen reader problems. The LLM-built sites of 20 professional developers in 2026 had consistent structural failures, and the row does not name the models of the other studies.',
+            claimId: 'vibe_coding-77',
+            check: { statement: 'In a 2024 study with GPT-3.5, most ChatGPT-built sites had accessibility violations.', verdict: 'True' },
+            badge: 'GPT-3.5 in 2024, and other studies to 2026',
+        },
+        {
+            heading: 'Developers without accessibility training and the assistant',
+            text: 'Why do so many of those sites fail? One cause is the developer at the keyboard. Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps that it suggests, such as replacing placeholder alt text. A 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers, both by one research group, found this with GitHub Copilot. The row names GitHub Copilot, a product, but no model.',
+            claimId: 'vibe_coding-102',
+            check: { statement: 'In 2024 and 2025 studies, untrained developers usually replaced the placeholder alt text that the assistant suggested.', verdict: 'False' },
+            badge: 'GitHub Copilot, 2024 and 2025, one group',
+        },
+        {
+            heading: 'An accessibility request in the prompt against a checked site',
+            text: 'So can you just ask for accessibility in the prompt? Asking for accessibility in the prompt does not make a generated site accessible. With ChatGPT and Claude, the request reduced violations, but semantic barriers persisted. Across five AI design tools, the request did not improve compliance. Two 2025 evaluations against WCAG 2.1 found this, and the row names ChatGPT and Claude, products, but no model version.',
+            claimId: 'vibe_coding-78',
+            check: { statement: 'In 2025 evaluations, asking ChatGPT and Claude for accessibility removed the semantic barriers.', verdict: 'False' },
+            badge: 'ChatGPT, Claude and design tools, 2025',
+        },
+        {
+            heading: 'Jetpack Compose screens against other layout methods',
+            text: 'Do native mobile apps escape the problem? Generated native Android screens carry accessibility faults too, and the layout toolkit matters. Across 702 issues in four studies, Jetpack Compose screens were more accessible than screens built with other layout methods. One 2026 paper with four studies of seven mobile UI types found this, with ChatGPT, Sabiá and GitHub Copilot, and the row names no model version. The same paper found that explicit requests for accessibility often added problems.',
+            claimId: 'vibe_coding-103',
+            check: { statement: 'In one 2026 paper, generated Jetpack Compose screens were more accessible than screens from other layout methods.', verdict: 'True' },
+            badge: 'One 2026 paper, Android, no model version',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Of the ChatGPT-built sites from 88 developers, what share had accessibility violations?',
+                min: 0, max: 100, low: 84, high: 84, unit: 'percent', claimId: 'vibe_coding-77',
+                reveal: '84 percent, in a 2024 study with GPT-3.5.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team ships a booking site and an Android app, both generated with AI tools by developers with no accessibility training. The plan is to add "make it accessible" to each prompt, leave the developers to it, and skip any accessibility test before launch. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Skip the test, because a site built from prompts is accessible by default.',
+                claimId: 'vibe_coding-77',
+                feedback: 'The finding "Generated websites against accessibility checks" rules this out.',
+            },
+            {
+                text: 'Leave it to the developers, because they will ask the assistant for accessible code and follow the manual steps that it suggests.',
+                claimId: 'vibe_coding-102',
+                feedback: 'The finding "Developers without accessibility training and the assistant" rules this out.',
+            },
+            {
+                text: 'Keep the line in the prompt as the fix, because asking for accessibility makes a generated site accessible.',
+                claimId: 'vibe_coding-78',
+                feedback: 'The finding "An accessibility request in the prompt against a checked site" rules this out.',
+            },
+            {
+                text: 'Leave the Android app alone, because generated native screens carry no accessibility faults, whatever the layout toolkit.',
+                claimId: 'vibe_coding-103',
+                feedback: 'The finding "Jetpack Compose screens against other layout methods" rules this out.',
+            },
+            {
+                text: 'Test the site and the app with an accessibility checker and a screen reader before launch, fix what the test finds, and build the Android screens with Jetpack Compose.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the vulnerability rate of generated code, which the security area grades.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz791Lessons: readonly Lesson[] = [whatFailsOnTheWayLive, accessibilityOfGeneratedApps];

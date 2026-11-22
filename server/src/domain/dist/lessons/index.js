@@ -33,4 +33,5 @@ exports.allLessons = [
     ...vibe_coding_js_1.quiz788Lessons,
     ...vibe_coding_js_1.quiz789Lessons,
     ...vibe_coding_js_1.quiz790Lessons,
+    ...vibe_coding_js_1.quiz791Lessons,
 ];

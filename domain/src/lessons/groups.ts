@@ -278,6 +278,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'where-the-evidence-stops',
             'the-production-readiness-cliff',
             'non-coders-past-the-prototype',
+            'what-fails-on-the-way-live',
+            'accessibility-of-generated-apps',
         ]),
     ],
 };

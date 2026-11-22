@@ -255,6 +255,8 @@ exports.lessonGroups = {
             'where-the-evidence-stops',
             'the-production-readiness-cliff',
             'non-coders-past-the-prototype',
+            'what-fails-on-the-way-live',
+            'accessibility-of-generated-apps',
         ]),
     ],
 };
