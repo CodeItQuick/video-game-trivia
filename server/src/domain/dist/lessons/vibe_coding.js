@@ -357,9 +357,9 @@ exports.explainingTheError = {
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-789. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Short debugging requests against requests with context', 'Mostly short, with little context, and rarely refined', 'Students, 2023 GPT-3.5 era and 2025 ChatGPT'],
+                ['Short debugging requests against requests with context', 'Mostly short, with little context, and the 2025 ChatGPT users rarely refined them', 'Students, 2023 GPT-3.5 era and 2025 ChatGPT'],
                 ['A plain-language explanation against a faster fix', 'Felt clearer, and GPT-4 beat compiler messages in 1 of 6 tasks', 'GPT-4, 2024, and 103 participants, 2026'],
-                ['An expert-style explanation against a stock LLM explanation', 'Expert-shaped help sped repair, although students preferred the baseline', 'CS1 students, GPT-4 2024 and GPT-4o 2025'],
+                ['An expert-style explanation against a stock LLM explanation', 'Expert-shaped help sped repair, although 2025 students preferred the baseline', 'CS1 students, GPT-4 2024 and GPT-4o 2025'],
                 ['Queries that ask for a fix against queries that do not', 'More likely to end with runnable code, regardless of prior knowledge', 'One 2025 study, models not named'],
             ],
             claimIds: ['vibe_coding-82', 'vibe_coding-27', 'vibe_coding-83', 'vibe_coding-47'],
@@ -371,7 +371,7 @@ exports.explainingTheError = {
             heading: 'Short debugging requests against requests with context',
             text: 'What does a novice actually send when they ask an AI for debugging help? Novices who ask an AI for debugging help mostly send short requests with little context. Many debugging queries gave no description of the problem or of the intended behavior, and ChatGPT users wrote brief zero-shot prompts and rarely refined them. The sources are more than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester, in the GPT-3.5 era, and a 2025 lab study of 20 introductory students with ChatGPT, with no model version named. These were students on course tasks, not builders of whole apps.',
             claimId: 'vibe_coding-82',
-            check: { statement: 'In a 2023 semester, novices mostly sent long debugging requests full of context.', verdict: 'False' },
+            check: { statement: 'In a 2023 semester of the GPT-3.5 era, novices mostly sent long debugging requests full of context.', verdict: 'False' },
             badge: 'Students, 2023 GPT-3.5 era and 2025 ChatGPT',
         },
         {
@@ -390,14 +390,14 @@ exports.explainingTheError = {
             badge: 'CS1 students, GPT-4 2024 and GPT-4o 2025',
             aside: {
                 heading: 'What Moved Reruns and Failures More',
-                text: 'In the same two studies, the task itself affected reruns and failures more than the message style did. The message style still moved the repair, but it was not the largest effect on reruns and failures.',
+                text: 'In these studies, the task itself affected reruns and failures more than the message style did. The message style still moved the repair, but it was not the largest effect on reruns and failures.',
             },
         },
         {
             heading: 'Queries that ask for a fix against queries that do not',
             text: 'And what about asking the model to fix the error outright? Students building a frontend through an LLM alone were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge. One 2025 study found this, with students restricted to LLM-written code on a frontend framework. The row does not name or compare the models. It holds for runnable code at the end of that task, and it does not say that the code was correct.',
             claimId: 'vibe_coding-47',
-            check: { statement: 'In one 2025 study, fix requests helped only students with prior programming knowledge.', verdict: 'False' },
+            check: { statement: 'In one 2025 study, models not named, fix requests helped only students with prior programming knowledge.', verdict: 'False' },
             badge: 'One 2025 study, models not named',
         },
     ],
@@ -416,7 +416,7 @@ exports.explainingTheError = {
             { label: 'The message templates', text: 'The button of the faster group shaped each explanation like an expert\'s, and the button of the other group gave the stock explanation.' },
             {
                 label: 'The 2024 and 2026 studies', claimId: 'vibe_coding-27',
-                text: 'In 2024 and 2026 studies, a plain-language LLM explanation made novices feel that the error was clearer, without making them fix it faster.',
+                text: 'In a 2024 study with GPT-4 and a 2026 study with no model named, a plain-language LLM explanation made novices feel that the error was clearer, without making them fix it faster.',
             },
             {
                 label: 'The 2025 GPT-4o study', claimId: 'vibe_coding-83',
@@ -425,7 +425,7 @@ exports.explainingTheError = {
         ],
         suspects: ['A newer model', 'Help that felt clearer', 'Help shaped like an expert\'s explanation'],
         culprit: 2,
-        solution: 'Help shaped like an expert\'s explanation. Both buttons ran the same model, which rules out a newer model, and both groups found their help clear, which rules out clarity. In 2024 and 2026 studies, help that felt clearer did not make novices fix errors faster, and in 2024 and 2025 studies, expert-shaped help sped repair where a stock LLM explanation did not.',
+        solution: 'Help shaped like an expert\'s explanation. Both buttons ran the same model, which rules out a newer model, and both groups found their help clear, which rules out clarity. In a 2024 study with GPT-4 and a 2026 study with no model named, help that felt clearer did not make novices fix errors faster, and in 2024 and 2025 studies with GPT-4 and GPT-4o, expert-shaped help sped repair where a stock LLM explanation did not.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -478,13 +478,13 @@ exports.fixingItOrAskingAgain = {
     idea: 'Suppose that your vibe-coded app breaks, and the first fix from the AI does not work. The obvious next move is to paste the error back and ask again, and then again. At some point you start to wonder whether the tool fixes the code or only rearranges it. This lesson looks at when to keep asking the AI and when to fix the code yourself, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Novices given a task that the AI cannot solve outright loop on submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault, with GPT-4o in 2024 and ChatGPT in 2025. Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts and manual practice, in three 2025 sources with the models not named. Learners who meet a runnable bug in generated code tend to edit the code directly and succeed more often on the next attempt, while a wrong program caused by the prompt leads them to refine the prompt, in a 2026 course with the models not named. Builders move from prompting to manual editing as tasks get harder, and most edits are short last-mile repairs, often a single line, in 2025 with the models not named.',
+        alt: 'Novices given a task that the AI cannot solve outright loop on submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault, with GPT-4o in 2024, ChatGPT in 2025 and one 2025 study with the model not named. Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts and manual practice, in three 2025 sources with the models not named. Learners who meet a runnable bug in generated code tend to edit the code directly and succeed more often on the next attempt, while a wrong program caused by the prompt leads them to refine the prompt, in a 2026 course with the models not named. Builders move from prompting to manual editing as tasks get harder, and most edits are short last-mile repairs, often a single line, in 2025 with the models not named.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-789. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Diagnosing the fault against a loop of fix requests', 'A loop of submitting the wrong code and asking the AI to fix it', 'Novices, GPT-4o 2024 and ChatGPT 2025'],
+                ['Diagnosing the fault against a loop of fix requests', 'A loop of submitting the wrong code and asking the AI to fix it', 'Novices, GPT-4o 2024, ChatGPT 2025 and one 2025 study, model not named'],
                 ['Prompting alone against debugging by hand', 'A roll of the dice, and debugging pulls the builder back into programming', 'Three 2025 sources, models not named'],
                 ['A bug in the code against a bug in the prompt', 'Edit a runnable bug directly, refine the prompt for a wrong program', '917 students, 2026, models not named'],
                 ['Prompting on easy tasks against hand edits on hard ones', 'More hand edits as tasks get harder, mostly short, often one line', '355 students, 2025, models not named'],
@@ -496,16 +496,16 @@ exports.fixingItOrAskingAgain = {
     findings: [
         {
             heading: 'Diagnosing the fault against a loop of fix requests',
-            text: 'What happens when a novice meets a task that the AI cannot solve outright? Novices given such a task fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault. Three groups showed this: 37 students with ChatGPT in 2025, 30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging, and 2025 engineering students who could not find and fix bugs in generated MATLAB code. The 2025 ChatGPT study names no model version.',
+            text: 'What happens when a novice meets a task that the AI cannot solve outright? Novices given such a task fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault. Three groups showed this: 37 students with ChatGPT in 2025, 30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging, and 2025 engineering students who could not find and fix bugs in generated MATLAB code. The 2025 ChatGPT study names no model version, and the MATLAB study names no model.',
             claimId: 'vibe_coding-89',
             check: { statement: 'In 2024 and 2025 studies, novices facing a task the AI could not solve diagnosed the fault themselves.', verdict: 'False' },
-            badge: 'Novices, GPT-4o 2024 and ChatGPT 2025',
+            badge: 'GPT-4o 2024, ChatGPT 2025, one unnamed 2025',
         },
         {
             heading: 'Prompting alone against debugging by hand',
             text: 'So is asking again a reliable way to fix a vibe-coded app? Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts and manual practice. A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer who built a 3D simulator with Cursor found this. The row does not name the models.',
             claimId: 'vibe_coding-23',
-            check: { statement: 'In 2025 studies, prompting alone fixed vibe-coded apps reliably, with no need for programming concepts.', verdict: 'False' },
+            check: { statement: 'In 2025 studies, models not named, prompting alone reliably fixed vibe-coded apps without programming concepts.', verdict: 'False' },
             badge: 'Three 2025 sources, models not named',
             withMyth: true,
         },
@@ -513,14 +513,14 @@ exports.fixingItOrAskingAgain = {
             heading: 'A bug in the code against a bug in the prompt',
             text: 'Does it matter where the bug came from? Learners who meet a runnable bug in generated code tend to edit the code directly, and they succeed more often on the next attempt. A wrong program caused by the prompt leads them to refine the prompt instead. This comes from 2,636 sessions of 917 introductory students in a 2026 prompt-centered course with injected bugs, and the row does not name the models.',
             claimId: 'vibe_coding-61',
-            check: { statement: 'In a 2026 course, learners who met a runnable bug in generated code mostly refined the prompt.', verdict: 'False' },
+            check: { statement: 'In a 2026 course, models not named, learners who met a runnable bug in generated code mostly refined the prompt.', verdict: 'False' },
             badge: '917 students, 2026, models not named',
         },
         {
             heading: 'Prompting on easy tasks against hand edits on hard ones',
             text: 'And how big are the hand edits once they start? Builders move from prompting to manual editing as tasks get harder, and most of those edits are short last-mile repairs, often a single line. A study of 13,305 interactions from 355 introductory students in 2025 found this, and the row does not name the models. A 2025 framework analysis names the decision of when to edit by hand as a core vibe coding skill.',
             claimId: 'vibe_coding-24',
-            check: { statement: 'In a 2025 study, most hand edits were short last-mile repairs, often a single line.', verdict: 'True' },
+            check: { statement: 'In a 2025 study, models not named, most hand edits were short last-mile repairs, often a single line.', verdict: 'True' },
             badge: '355 students, 2025, models not named',
         },
     ],
@@ -539,20 +539,20 @@ exports.fixingItOrAskingAgain = {
             { label: 'The session logs', text: 'The first developer opened the code and changed one line. The second pasted the code back with "fix it" ten times.' },
             {
                 label: 'The 2026 course', claimId: 'vibe_coding-61',
-                text: 'In a 2026 course of 917 students, learners who met a runnable bug in generated code tended to edit it directly and succeeded more often on the next attempt.',
+                text: 'In a 2026 course of 917 students, with the models not named, learners who met a runnable bug in generated code tended to edit it directly and succeeded more often on the next attempt.',
             },
             {
                 label: 'The 2024 and 2025 novices', claimId: 'vibe_coding-89',
-                text: 'In 2024 and 2025 studies, novices looped on submitting the wrong code and asking the AI to fix it, instead of diagnosing the fault.',
+                text: 'In 2024 and 2025 studies, with GPT-4o in 2024, ChatGPT in 2025 and one 2025 study with no model named, novices looped on submitting the wrong code and asking the AI to fix it, instead of diagnosing the fault.',
             },
             {
                 label: 'The 2025 hand edits', claimId: 'vibe_coding-24',
-                text: 'In a 2025 study, most hand edits were short last-mile repairs, often a single line.',
+                text: 'In a 2025 study, with the models not named, most hand edits were short last-mile repairs, often a single line.',
             },
         ],
         suspects: ['A harder bug', 'A weaker model', 'Asking the AI again instead of editing the code'],
         culprit: 2,
-        solution: 'Asking the AI again instead of editing the code. The bug and the model were the same, which rules out the other two suspects. In a 2026 course, learners who edited a runnable bug directly succeeded more often on the next attempt, and in 2024 and 2025 studies, novices who looped on fix requests did not diagnose the fault.',
+        solution: 'Asking the AI again instead of editing the code. The bug and the model were the same, which rules out the other two suspects. In a 2026 course with the models not named, learners who edited a runnable bug directly succeeded more often on the next attempt, and in 2024 and 2025 studies with GPT-4o, ChatGPT and one model not named, novices who looped on fix requests did not diagnose the fault.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -612,7 +612,7 @@ exports.whereTheWaitingSits = {
             // QUIZ-789. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Waiting for the model in 2025 streamed sessions', 'Over 20 percent of session time waiting, and nearly 40 percent of prompts repeated for some', '7 streamed sessions, 2025, models not named'],
-                ['Waiting at the user in 2026 agent workloads', 'Agent turns complete quickly, and the gaps are user idle periods of minutes', 'GitHub Copilot traces and agent sessions, 2026'],
+                ['Waiting at the user in 2026 agent workloads', 'Agent turns complete quickly, and the gaps are user idle periods of minutes', 'GitHub Copilot traces and agent sessions, 2026, models not named'],
             ],
             claimIds: ['vibe_coding-07', 'vibe_coding-49'],
         },
@@ -623,27 +623,27 @@ exports.whereTheWaitingSits = {
             heading: 'Waiting for the model in 2025 streamed sessions',
             text: 'Where did the time go in a 2025 vibe coding session? Much of a vibe coding session is waiting and repetition. Builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent. One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts found this, and the row does not name the models. It is a small sample, and the tools are the ones that the streamers chose in 2025.',
             claimId: 'vibe_coding-07',
-            check: { statement: 'In one 2025 study, builders spent over 20 percent of session time waiting for the model.', verdict: 'True' },
+            check: { statement: 'In one 2025 study, models not named, builders spent over 20 percent of session time waiting for the model.', verdict: 'True' },
             badge: '7 streamed sessions, 2025, models not named',
         },
         {
             heading: 'Waiting at the user in 2026 agent workloads',
             text: 'So is the model still the one that keeps you waiting? In 2026 agent workloads the long waits sit at the user. Agent turns complete quickly, and the gaps between turns are user idle periods of minutes. This comes from production GitHub Copilot traces of 3.2 million users in June 2026 and from 4,300 Claude Code and Codex sessions in 2026, and the row names the tools but no model. It measured agent workloads, not the 2025 streamed chat sessions of the first finding.',
             claimId: 'vibe_coding-49',
-            check: { statement: 'In 2026 agent workloads, the long waits sat with the agent turns, not the user.', verdict: 'False' },
-            badge: 'GitHub Copilot traces and agent sessions, 2026',
+            check: { statement: 'In 2026 agent workloads, models not named, the long waits sat with the agent turns, not the user.', verdict: 'False' },
+            badge: 'GitHub Copilot and agent sessions, 2026, models unnamed',
         },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
         rounds: [
             {
-                question: 'In 2025 live-streamed vibe coding sessions, builders spent over what share of session time waiting for the model?',
+                question: 'In 2025 live-streamed vibe coding sessions, with the models not named, builders spent over what share of session time waiting for the model?',
                 min: 0, max: 100, low: 20, high: 20, unit: 'percent', claimId: 'vibe_coding-07',
-                reveal: 'Over 20 percent of session time, in one 2025 study of 7 live-streamed sessions.',
+                reveal: 'Over 20 percent of session time, in one 2025 study of 7 live-streamed sessions, with the models not named.',
             },
             {
-                question: 'For some participants in the same sessions, nearly what share of prompts repeated an earlier intent?',
+                question: 'For some participants in the same sessions, with the models not named, nearly what share of prompts repeated an earlier intent?',
                 min: 0, max: 100, low: 40, high: 40, unit: 'percent', claimId: 'vibe_coding-07',
                 reveal: 'Nearly 40 percent of prompts, for some participants in the same 2025 study.',
             },

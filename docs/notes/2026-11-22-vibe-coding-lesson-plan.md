@@ -326,3 +326,19 @@ The batches log each decision here, with the ticket id first.
   `server/tests/role-track.test.js` is 6. The merge resolves the overlap.
 - QUIZ-789-10. No claim moved between lessons. Each lesson keeps the claims,
   the myth and the games of the plan table.
+- QUIZ-789-11. The fresh read failed four short strings, and each one dropped
+  a model or a year of its row. The `-83` table cell ties the preference to
+  the 2025 students. The `-27` detective clue and solution name GPT-4 for
+  2024 and no model for 2026, and the solution names GPT-4 and GPT-4o for
+  `-83`.
+- QUIZ-789-12. `-89` has two 2025 sources: one with ChatGPT, and one of
+  MATLAB engineering students with no model named. The alt, the table cell,
+  the badge, the detective clue, the solution and the finding paragraph now
+  name all three sources. The badge reads "GPT-4o 2024, ChatGPT 2025, one
+  unnamed 2025", inside 8 words.
+- QUIZ-789-13. The `-82` table cell scopes "rarely refined" to the 2025
+  ChatGPT users, and the `-83` aside reads "In these studies".
+- QUIZ-789-14. Each check, clue, gap question, badge and cell that dropped
+  the "models not named" note of its row now carries it. The `-89` check
+  keeps its years and no model note, because the note takes it past 20
+  words (QUIZ-776-6).
