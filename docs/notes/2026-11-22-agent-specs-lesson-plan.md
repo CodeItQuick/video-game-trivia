@@ -1,0 +1,329 @@
+# Agent Specs & Planning lesson plan
+
+Written on 2026-11-22, for E56. The plan puts every Agent Specs & Planning
+claim that keys a question and has no lesson into one lesson. It copies the
+shape of `docs/notes/2026-11-22-vibe-coding-lesson-plan.md`. The batches run
+from QUIZ-797 to QUIZ-808, and QUIZ-809 records a stale count.
+
+## The measure
+
+`claims-without-lesson.mjs agent_specs` listed **111 claims** with no lesson
+on 2026-11-22. Agent Specs & Planning has no lesson yet, and no lesson of
+another area cites an `agent_specs` claim.
+
+**Seventeen rows are out before the list.** No lesson uses them as a finding:
+
+- `-10`, `-48` and `-83` are contested. A myth must be folklore, so none of
+  them can be the myth of a lesson. `-51` keys the remedy of `-10`, and
+  `-81` keys the defect type of `-83`.
+- The 14 folklore rows key no question, so the script does not list them.
+  Each one is the myth of one lesson, below.
+
+The ledger holds 128 rows: 6 strong, 105 moderate, 14 folklore and 3
+contested. All 111 listed claims go into a lesson. That gives **111 claims in
+35 lessons**, about 3.2 claims a lesson.
+
+## The lessons
+
+One mechanism a lesson, grouped by the six categories, in the order of
+`agent-specs-categories.ts`. Each claim sits in the group of the questions
+that it keys. A read of `tags[0]` in the four tier files on 2026-11-22 showed
+that each listed claim keys questions of one category only. The number gives
+the reading order, so `groups.ts` takes the lessons in table order. A folklore
+claim goes in as a myth only if its boundary contradicts the lesson claims
+directly. Each batch reads every row again before it writes, and it can move
+a claim to another lesson of the plan.
+
+The games column names the games that the claims can carry. "Gap" is a gap
+guesser, and its value is in the claim text, by a read on 2026-11-22. "Ship"
+is a ship-it with `hook: true`. "Boss" is the count of bank questions that
+the boss fight picks for the lesson, from `bossQuestions` in `boss-fight.ts`,
+with the count of distinct keyed questions in brackets.
+
+| # | Category | Id | Lesson | Claims | Myth | Games | Boss |
+|---|---|---|---|---|---|---|---|
+| 1 | Spec Content & Structure | `what-an-issue-needs-for-an-agent` | What an issue needs for an agent | -05, -06, -124 | | Gap (-124), Ship | 5 (12) |
+| 2 | Spec Content & Structure | `the-shape-of-a-spec` | The shape of a spec | -01, -02, -07, -09 | -79 | Lineup, Ship | 5 (14) |
+| 3 | Spec Content & Structure | `the-right-detail-not-more-detail` | The right detail, not more detail | -110, -111, -125 | -08 | Gap (-110, -111, -125), Ship | 5 (11) |
+| 4 | Spec Content & Structure | `generic-and-specific-quality-instructions` | Generic and specific quality instructions | -105, -106, -126 | | Lineup, Ship | 5 (10) |
+| 5 | Spec Content & Structure | `security-starts-with-a-clear-task` | Security starts with a clear task | -107, -108 | | Detective, Ship | 5 (7) |
+| 6 | Spec Content & Structure | `constraints-a-spec-can-carry` | Constraints a spec can carry | -127, -128, -109, -13 | | Gap (-13, -127), Ship | 5 (12) |
+| 7 | Gaps & Clarification | `agents-rarely-ask` | Agents rarely ask | -14, -15, -20 | -21 | Gap (-15), Ship | 5 (11) |
+| 8 | Gaps & Clarification | `a-gap-becomes-a-silent-guess` | A gap becomes a silent guess | -16, -89, -92 | -22 | Gap (-16, -89), Ship | 5 (11) |
+| 9 | Gaps & Clarification | `consistent-output-is-not-a-clear-task` | Consistent output is not a clear task | -84, -81, -82 | -85 | Detective, Ship | 5 (12) |
+| 10 | Gaps & Clarification | `when-asking-pays-off` | When asking pays off | -17, -18, -93 | | Gap (-17), Ship | 5 (11) |
+| 11 | Gaps & Clarification | `which-questions-to-ask` | Which questions to ask | -19, -86, -87 | | Gap (-19, -87), Ship | 5 (12) |
+| 12 | Gaps & Clarification | `from-questions-to-a-requirements-document` | From questions to a requirements document | -88, -90, -91 | | Lineup, Ship | 5 (10) |
+| 13 | Plans & Decomposition | `planning-before-the-code` | Planning before the code | -29, -94, -95, -102 | | Gap (-94, -95, -102), Ship | 5 (16) |
+| 14 | Plans & Decomposition | `a-plan-the-agent-does-not-follow` | A plan the agent does not follow | -32, -99, -36 | -33 | Gap (-32, -36), Ship | 5 (11) |
+| 15 | Plans & Decomposition | `a-bad-plan-is-worse-than-none` | A bad plan is worse than none | -96, -97, -103 | -104 | Lineup, Ship | 5 (12) |
+| 16 | Plans & Decomposition | `fixed-plans-and-plans-that-adapt` | Fixed plans and plans that adapt | -34, -100, -101 | -35 | Gap (-34, -100, -101), Ship | 5 (12) |
+| 17 | Plans & Decomposition | `planning-a-whole-repository` | Planning a whole repository | -98, -30, -31, -37 | | Gap (-98, -30, -31), Ship | 5 (16) |
+| 18 | Acceptance Criteria & Tests | `tests-written-apart-from-the-code` | Tests written apart from the code | -38, -120, -115 | | Gap (-38, -120), Ship | 5 (11) |
+| 19 | Acceptance Criteria & Tests | `telling-the-agent-to-write-tests` | Telling the agent to write tests | -40, -114, -121 | -41 | Detective, Ship | 5 (11) |
+| 20 | Acceptance Criteria & Tests | `the-regression-suite-as-done` | The regression suite as the definition of done | -122, -42, -28 | -123 | Gap (-122), Ship | 5 (12) |
+| 21 | Acceptance Criteria & Tests | `tests-as-the-specification` | Tests as the specification | -39, -112, -113 | | Gap (-112), Ship | 5 (12) |
+| 22 | Acceptance Criteria & Tests | `formal-contracts-in-the-spec` | Formal contracts in the spec | -24, -116, -117, -43 | | Gap (-24, -43), Ship | 5 (14) |
+| 23 | Acceptance Criteria & Tests | `gherkin-scenarios-as-acceptance-criteria` | Gherkin scenarios as acceptance criteria | -118, -119 | | Gap (-118), Ship | 5 (7) |
+| 24 | Drafting & Reviewing Specs | `a-model-writing-its-own-spec` | A model writing its own spec | -23, -25, -76 | -26 | Gap (-23), Ship | 5 (10) |
+| 25 | Drafting & Reviewing Specs | `reviewing-a-requirements-document` | Reviewing a requirements document | -64, -65, -27, -67 | -80 | Gap (-27), Ship | 5 (13) |
+| 26 | Drafting & Reviewing Specs | `checking-user-stories` | Checking user stories | -61, -66, -68 | | Gap (-68), Ship | 5 (9) |
+| 27 | Drafting & Reviewing Specs | `drafting-requirements-with-a-model` | Drafting requirements with a model | -62, -63, -72, -78 | | Gap (-72, -78), Ship | 5 (13) |
+| 28 | Drafting & Reviewing Specs | `eliciting-requirements-with-a-model` | Eliciting requirements with a model | -69, -70, -71 | | Gap (-70), Ship | 5 (10) |
+| 29 | Drafting & Reviewing Specs | `from-requirements-to-formal-logic` | From requirements to formal logic | -73, -74, -75, -77 | | Gap (-73, -74), Ship | 5 (12) |
+| 30 | Spec-Driven Workflow | `how-experienced-developers-use-specs` | How experienced developers use specs | -44, -55, -56 | | Detective, Ship | 5 (12) |
+| 31 | Spec-Driven Workflow | `spec-first-moves-the-effort` | Spec-first work moves the effort | -58, -59 | -60 | Gap (-59), Ship | 5 (8) |
+| 32 | Spec-Driven Workflow | `the-model-behind-the-spec` | The model behind the spec | -46, -47, -49, -50 | -45 | Gap (-46, -47), Ship | 5 (15) |
+| 33 | Spec-Driven Workflow | `one-spec-two-agents` | One spec, two agents | -03, -04, -51 | | Gap (-03, -04), Ship | 5 (9) |
+| 34 | Spec-Driven Workflow | `when-the-spec-and-the-code-drift` | When the spec and the code drift | -52, -53, -54 | | Gap (-54), Ship | 5 (12) |
+| 35 | Spec-Driven Workflow | `what-spec-driven-tools-deliver` | What spec-driven tools deliver | -11, -12, -57 | | Gap (-11, -12), Ship | 5 (10) |
+
+**Every lesson can carry a ship-it.** In each lesson, each finding rules out
+one tempting choice. The batch confirms this when it writes the options. If a
+lesson fails that test, it follows the no-`shipIt` rule of `writing-a-lesson`.
+
+**Every lesson fills a boss fight.** `bossQuestions` picks up to five
+questions, one for each claim before any claim gets a second.
+`domain/tests/boss-fight.test.ts` fails a boss fight with fewer than three.
+Each lesson above gets five, and the lowest distinct count is 7, for lessons
+5 and 23. So each lesson takes `bossFight`, with `headings.close` set to
+"Boss fight".
+
+**The page order.** Each lesson sets `order` from its games, as step 4 of
+`writing-a-lesson` says:
+
+- A lesson with a gap guesser takes `['idea', 'gapGuesser', 'findings',
+  'show', 'shipIt', 'close', 'sources']`.
+- A lesson with a detective case takes `['idea', 'findings', 'detective',
+  'show', 'shipIt', 'close', 'sources']`.
+- A lesson with a lineup takes `['idea', 'findings', 'show', 'shipIt',
+  'close', 'sources']`, with the lineup as its `show` graphic.
+
+**The ids are new.** No lesson in another area uses one of the 35 ids, by a
+read of `domain/src/lessons/` on 2026-11-22.
+
+**The coverage check.** The script listed these 111 ids on 2026-11-22. Each
+one is in the Claims column above exactly once:
+
+- Spec Content & Structure, 19: `-01`, `-02`, `-05`, `-06`, `-07`, `-09`,
+  `-13`, `-105`, `-106`, `-107`, `-108`, `-109`, `-110`, `-111`, `-124`,
+  `-125`, `-126`, `-127`, `-128`.
+- Gaps & Clarification, 18: `-14`, `-15`, `-16`, `-17`, `-18`, `-19`, `-20`,
+  `-81`, `-82`, `-84`, `-86`, `-87`, `-88`, `-89`, `-90`, `-91`, `-92`,
+  `-93`.
+- Plans & Decomposition, 17: `-29`, `-30`, `-31`, `-32`, `-34`, `-36`, `-37`,
+  `-94`, `-95`, `-96`, `-97`, `-98`, `-99`, `-100`, `-101`, `-102`, `-103`.
+- Acceptance Criteria & Tests, 18: `-24`, `-28`, `-38`, `-39`, `-40`, `-42`,
+  `-43`, `-112`, `-113`, `-114`, `-115`, `-116`, `-117`, `-118`, `-119`,
+  `-120`, `-121`, `-122`.
+- Drafting & Reviewing Specs, 21: `-23`, `-25`, `-27`, `-61`, `-62`, `-63`,
+  `-64`, `-65`, `-66`, `-67`, `-68`, `-69`, `-70`, `-71`, `-72`, `-73`,
+  `-74`, `-75`, `-76`, `-77`, `-78`.
+- Spec-Driven Workflow, 18: `-03`, `-04`, `-11`, `-12`, `-44`, `-46`, `-47`,
+  `-49`, `-50`, `-51`, `-52`, `-53`, `-54`, `-55`, `-56`, `-57`, `-58`,
+  `-59`.
+
+The 14 folklore rows are `-08`, `-21`, `-22`, `-26`, `-33`, `-35`, `-41`,
+`-45`, `-60`, `-79`, `-80`, `-85`, `-104` and `-123`, and each one is in the
+Myth column once.
+
+## The reading order of the groups
+
+The groups follow the order of the categories file, which its header calls the
+order that a player reads them in. The path starts with what a specification
+says and how it is laid out. Then it asks what the specification leaves out,
+and how the plan and the tests are made. It closes with who drafts and
+reviews the document, and with how a team runs spec-first work.
+
+Inside each group, the first lesson is the case that a developer meets first:
+
+- Spec Content & Structure opens with the fields of an issue. Then it shows
+  the shape of a specification and the detail that counts. It closes with
+  quality and security instructions, and with the constraints that a
+  specification carries alone.
+- Gaps & Clarification opens with the agent that does not ask. Then it shows
+  how a gap turns into a guess, and why consistent output does not prove a
+  clear task. It closes with when asking pays, which questions to ask, and
+  what the questions produce.
+- Plans & Decomposition opens with a plan before the code. Then it shows the
+  plan that the agent does not follow, and the bad plan. It closes with
+  plans that adapt, and with a plan for a whole repository.
+- Acceptance Criteria & Tests opens with tests written apart from the code.
+  Then it asks whether an instruction to write tests helps, and what the
+  regression suite does. It closes with tests and formal contracts as the
+  specification, and with Gherkin scenarios.
+- Drafting & Reviewing Specs opens with a model that writes its own
+  specification. Then it shows reviews of documents and user stories, and
+  drafts from a model. It closes with elicitation, and with translation into
+  formal logic.
+- Spec-Driven Workflow opens with how experienced developers use
+  specifications. Then it shows where the effort moves, which model takes
+  the specification, and a specification that passes between agents. It
+  closes with drift, and with what the tools deliver.
+
+## The batches
+
+Three lessons a batch, the upper limit that the skill sets, in plan order.
+Batch 12 holds two lessons. QUIZ-809 follows the last batch.
+
+| Batch | Ticket | Title | Lessons |
+|---|---|---|---|
+| 1 | QUIZ-797 | Open the area, and write the issue, spec shape and detail lessons | 1 What an issue needs for an agent, 2 The shape of a spec, 3 The right detail, not more detail |
+| 2 | QUIZ-798 | Write the quality instruction, task security and constraint lessons | 4 Generic and specific quality instructions, 5 Security starts with a clear task, 6 Constraints a spec can carry |
+| 3 | QUIZ-799 | Write the asking, silent guess and consistent output lessons | 7 Agents rarely ask, 8 A gap becomes a silent guess, 9 Consistent output is not a clear task |
+| 4 | QUIZ-800 | Write the asking payoff, question choice and requirements document lessons | 10 When asking pays off, 11 Which questions to ask, 12 From questions to a requirements document |
+| 5 | QUIZ-801 | Write the planning, unfollowed plan and bad plan lessons | 13 Planning before the code, 14 A plan the agent does not follow, 15 A bad plan is worse than none |
+| 6 | QUIZ-802 | Write the adaptive plan, repository plan and independent test lessons | 16 Fixed plans and plans that adapt, 17 Planning a whole repository, 18 Tests written apart from the code |
+| 7 | QUIZ-803 | Write the test instruction, regression suite and tests-as-spec lessons | 19 Telling the agent to write tests, 20 The regression suite as the definition of done, 21 Tests as the specification |
+| 8 | QUIZ-804 | Write the formal contract, Gherkin and self-written spec lessons | 22 Formal contracts in the spec, 23 Gherkin scenarios as acceptance criteria, 24 A model writing its own spec |
+| 9 | QUIZ-805 | Write the document review, user story and model draft lessons | 25 Reviewing a requirements document, 26 Checking user stories, 27 Drafting requirements with a model |
+| 10 | QUIZ-806 | Write the elicitation, formal logic and practitioner lessons | 28 Eliciting requirements with a model, 29 From requirements to formal logic, 30 How experienced developers use specs |
+| 11 | QUIZ-807 | Write the upstream effort, model choice and spec transfer lessons | 31 Spec-first work moves the effort, 32 The model behind the spec, 33 One spec, two agents |
+| 12 | QUIZ-808 | Write the spec drift and spec tool lessons | 34 When the spec and the code drift, 35 What spec-driven tools deliver |
+
+**Batch 1 opens the area.** It does this setup work in its own commit, before
+any other batch starts (`writing-a-lesson`, step 1, log entry E52-3):
+
+1. Add `domain/src/lessons/agent_specs.ts`, with `area: 'agent_specs'` on each
+   lesson, a header that names E56 and this plan, and a marked section for
+   each batch.
+2. Import the batch array in `domain/src/lessons/index.ts`, and spread it into
+   `allLessons`.
+3. Add an `agent_specs` entry to `lessonGroups` in `groups.ts`. Build it from
+   `AGENT_SPECS_CATEGORIES` in
+   `domain/src/agent_specs_questions/agent-specs-categories.ts`, with a typed
+   helper as the `vibe_coding` entry has. Add the plan path to the header
+   comment. Each batch adds its lessons to their groups.
+4. Add the four `agent_specs` tiers to `lessonBanks` in `boss-fight.ts`.
+   Without this entry, each boss fight of the area finds no question (log
+   entry E52-1).
+5. Add the branch to the per-area count in `server/tests/role-track.test.js`,
+   with the literal 3. Each later batch raises it by the size of the batch.
+6. Update the count literals in `domain/tests/lessons.test.ts`, and the
+   frontend snapshot, as step 7 of the skill says. Add an `agent_specs` case
+   to the group reading-order test, as QUIZ-783-1 did for `vibe_coding`.
+
+The branch already exists: `role-track.ts` declares the `agent-specs` branch,
+and `areaOf('agent-specs')` gives `agent_specs`. So the branch lists the
+lessons with no change to the track.
+
+**Batches that open a group.** Lessons 7, 13, 18, 24 and 30 each open a group,
+in batches 3, 5, 6, 8 and 10. Each of these batches grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts` (QUIZ-754-1).
+
+**After batch 1.** The bolt plan gives batch 1 a fresh agent read, and lands
+it on `more-lessons-available` before any parallel batch branches from it.
+Each later batch runs in its own worktree on `quiz-<n>-agent-specs`. It merges
+into `more-lessons-available` as soon as it is done, with a real merge commit,
+and the claims script runs after each merge.
+
+## Overlap with the lessons of other areas
+
+No lesson in another area cites an `agent_specs` claim. These lessons share a
+subject, so the related lesson names the other in its boss fight with
+`seeLessonId`, under the chain rules of `writing-a-lesson`:
+
+- Lesson 3 and `specific-is-not-the-same-as-long` in `prompting`. The `-08`
+  boundary gives the same belief for one prompt to `prompting-77`.
+- Lesson 14 and `checking-a-plan-and-stepping-in` in `agentic_coding`. The
+  `-32` boundary gives plan reminders during the run to `agentic_coding`.
+- Lesson 15 and `checking-a-plan-and-stepping-in`. The `-103` boundary gives
+  trust in an approved plan to `agentic_coding-79` and `-81`. Lesson 14 links
+  to lesson 15, so lesson 15 takes the Overlap link (QUIZ-760-3).
+
+## Rows that name no model
+
+The ledger requires a model generation in each row. Each listed row names a
+year, by one read of the claim and boundary columns on 2026-11-22. The oldest
+is `-115`, from 2018. These rows name only a year, a count of models or a
+tool, not a model, in their claim and boundary:
+
+`-11`, `-12`, `-18`, `-28`, `-32`, `-37`, `-38`, `-43`, `-44`, `-46`, `-52`,
+`-53`, `-54`, `-55`, `-56`, `-59`, `-69`, `-72`, `-77`, `-78`, `-81`,
+`-82`, `-91`, `-95`, `-96`, `-97`, `-99`, `-101`, `-103`, `-105`, `-107`,
+`-108`, `-109`, `-110`, `-112`, `-113`, `-114`, `-116`, `-117`, `-118`,
+`-120`, `-121`, `-124`, `-126` and `-127`.
+
+These rows name some models and only count or describe the rest: `-14`,
+`-20`, `-34`, `-42`, `-76`, `-90`, `-92` and `-94`. The finding names the named
+models and says that the row does not name the rest (QUIZ-756-2).
+
+These rows name a product or a tool, with no model version for the finding:
+`-15` (ChatGPT 3.5), `-16` (Claude Code, Codex and OpenCode), `-51` (Amazon
+Kiro, Google Gemini and GitHub Copilot), `-57` (17 named tools and Kiro),
+`-58` (Claude Code era tools), `-86` (Claude Code and OpenHands), `-88`
+(ChatGPT, Claude and Grok) and `-115` (Nopol, a repair tool from before
+LLMs). A product name is not a model (QUIZ-757-3). These rows name a model
+family with no version: `-03` and `-04` (Claude Sonnet and Haiku), and `-05`,
+`-06` and `-07` (Qwen and Gemma). Each sentence keeps the year of its row and
+names no model that the row does not name. Each batch reads its rows again,
+because E53 found that one read missed about 20 rows (QUIZ-756-2).
+
+## Risks
+
+- **A lesson states more than its row.** No script finds it. Each batch reads
+  every sentence against its row and boundary.
+- **Many rows name no model.** The lists above give 45 rows with no model, 8
+  with some models, 8 with only a product or a tool, and 5 with only a model
+  family. A finding
+  on such a row says which model the row does not name (QUIZ-757-3).
+- **Forty-one claims are thin.** They key fewer than four questions each:
+  `-02`, `-04`, `-63`, `-65`, `-73` and `-128` key two. The other 35 key
+  three: `-11`, `-12`,
+  `-13`, `-15`, `-25`, `-36`, `-47`, `-51`, `-52`, `-56`, `-59`, `-61`,
+  `-62`, `-66`, `-67`, `-68`, `-70`, `-71`, `-75`, `-76`, `-77`, `-90`,
+  `-91`, `-92`, `-93`, `-105`, `-108`, `-109`, `-111`, `-115`, `-116`,
+  `-117`, `-118`, `-121` and `-126`. Each lesson joins a thin claim
+  with others, so each boss fight still gets five questions. A batch that
+  moves a claim must count the boss questions again with `bossQuestions`.
+- **Three lessons hold two claims.** Lessons 5, 23 and 31 each hold two. Each
+  pair keys 7 or 8 distinct questions, so each lesson can carry a full boss
+  fight.
+- **One count on disk is stale.** Pass 10 of the ledger research log says "40
+  of 40 questions key a strong or moderate claim, 73 keyable claims
+  uncovered". The bank now holds 400 questions, and the script lists 111
+  keyable claims. No lesson repeats this count. QUIZ-809 records it, because
+  filing is not fixing.
+- **Some claims fit two lessons.** A batch can move each one:
+  - `-13` fits lesson 6 or lesson 2. It grades a citation on each line, a
+    rule in the structure of the specification.
+  - `-109` fits lesson 6 or lesson 17. Its boundary gives the plan half of
+    the study to Plans & Decomposition.
+  - `-88` fits lesson 12 or lesson 10. It grades a checklist against a
+    clarifying question.
+  - `-102` fits lesson 13 or lesson 16. It grades a search over
+    model-written plans.
+  - `-37` fits lesson 17 or lesson 13. It grades end-to-end agents whose
+    success depended on the decomposition.
+  - `-67` fits lesson 25 or lesson 24. It grades models that review or write
+    specifications.
+  - `-57` fits lesson 35 or lesson 30. It grades the spread of spec files in
+    public repositories.
+- **Rows point in opposite directions.** `-96` finds that a standard plan
+  helped and that a subpar plan hurt, and `-103` finds similar outcomes with
+  a plan mode. Lesson 15 sorts them in a lineup with an "almost the same"
+  bin (QUIZ-758-1). `-81` puts the defect type above model size, and `-82`
+  finds that redundancy absorbs a gap. Lesson 9 draws neither as bars (log
+  entry 253).
+- **A lineup can have one empty bin.** In lesson 2, every row finds that more
+  structure did better. One card then takes the form "B, against A", or the
+  bins state each row (QUIZ-771-2).
+- **A gap guesser value can sit in the boundary only.** `-09` (20 percent),
+  `-49` (33 to 100 percent), `-64` (47 percent), `-77` (55.4 to 98.5 percent), `-84` (68 and 80
+  percent), `-106` (57.6 percent) and `-107` (56 percent) carry their figures
+  in the boundary. So the table lists no gap guesser for them.
+- **The myth column is a guess.** Each myth needs a boundary that contradicts
+  the lesson claims directly, and a batch drops a myth that does not.
+  Thirteen myths share a source with a claim of their lesson. `-79` shares none with
+  lesson 2, but its questions are the `-09` questions, and its boundary
+  contradicts the rewrite of `-09`. `-104` shares source [122] with `-96` and
+  `-97`, and source [132] with `-103`.
+
+## Decisions for the user
+
+None. Every listed claim has a lesson, and no claim is a duplicate of a claim
+that a lesson of another area teaches.
+
+## Decision log
+
+The batches log each decision here, with the ticket id first.
