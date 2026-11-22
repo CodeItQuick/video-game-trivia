@@ -226,7 +226,7 @@ export const callsThatDependOnCalls: Lesson = {
             heading: 'The best of 14 models against multi-hop tool use',
             text: 'How far do the strongest models get on such chains? Multi-hop tool use, where each call needs the result of the one before, is unsolved: the best of 14 models, GPT-4o, reached 49.04 percent. A benchmark of 995 queries found this across five 2024 and 2025 families: LLaMA3.1, Qwen2.5, Gemini1.5, Claude3.5 and GPT. The row names GPT-4o and gives only the families of the other 13 models.',
             claimId: 'llm_apis-04',
-            check: { statement: 'In a 2025 benchmark, GPT-4o, the best of 14 models, solved most multi-hop queries.', verdict: 'False' },
+            check: { statement: 'On a benchmark of 2024 and 2025 model families, GPT-4o, the best of 14 models, solved most multi-hop queries.', verdict: 'False' },
             badge: '14 models, GPT-4o best, 2024 and 2025 families',
         },
         {
@@ -759,7 +759,7 @@ export const reasonFirstFormatSecond: Lesson = {
         },
         {
             heading: 'Closed-weight API models against open-weight models, and the prompt against the decoder',
-            text: 'Where is there a tax left to recover? Most recent closed-weight API models show little or no format tax. In open-weight models, most of the loss comes from the format instruction in the prompt rather than from the decoder. Tests of six open-weight and four API models in 2026 found this, and the row does not name the models. Decoupling reasoning from formatting recovered most of the loss.',
+            text: 'Where is there a tax left to recover? Most recent closed-weight API models show little or no format tax, although Claude Haiku and GPT-4o-mini still lost points in the tests of the format tax lesson. In open-weight models, most of the loss comes from the format instruction in the prompt rather than from the decoder. Tests of six open-weight and four API models in 2026 found this, and the row does not name the models. Decoupling reasoning from formatting recovered most of the loss.',
             claimId: 'llm_apis-58',
             check: { statement: 'In 2026 tests, the decoder caused most of the format loss in open-weight models.', verdict: 'False' },
             badge: 'Six open-weight, four API models, 2026, not named',
@@ -814,7 +814,7 @@ export const theSameFormatOnAnotherModel: Lesson = {
             // QUIZ-813. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Structured output on Gemini 2.5 Pro against GPT-5-Thinking', 'Gemini 2.5 Pro rose from 53 to 66 percent all-correct, and GPT-5-Thinking fell from 76 to 53 percent', '100 radiology cases'],
-                ['Causal analysis against coarse metrics on GPT-4o','No causal effect of structured output in 43 of 48 scenarios on GPT-4o', 'One study, 2025, GPT-4o'],
+                ['Causal analysis against coarse metrics on GPT-4o', 'No causal effect of structured output in 43 of 48 scenarios on GPT-4o', 'One study, 2025, GPT-4o'],
                 ['JSON output with a persona and urgency against each one alone', 'Pass@1 fell by up to 12.2 points beyond the additive prediction on GPT-4o-mini', 'HumanEval+, 2026, GPT-4o-mini'],
             ],
             claimIds: ['llm_apis-17', 'llm_apis-18', 'llm_apis-23'],
@@ -915,14 +915,14 @@ export const aValidOutputCanBeWrong: Lesson = {
     idea: 'Suppose that your pipeline asks a small model for a nested JSON answer, and every output now passes the schema check. The dashboard turns green, and the team celebrates. But the schema check asks only whether the shape fits, not whether the answer is right. This lesson looks at what a valid output can still get wrong, in studies from 2026.',
     show: {
         illustrative: false,
-        alt: 'Hard schema decoding on sub-3B models raised schema validity from 61.5 to 100 percent while answer accuracy fell from 19.7 to 11.0 percent, on Qwen2.5-0.5B, Qwen2.5-1.5B and SmolLM2-1.7B in 2026, and a 1B model in a second study. As nested output grew more complex, models put correct values in the wrong place before they got values wrong: DeepSeek-V4-Flash misplaced 35 percent of recalled values at the highest complexity, in six 2026 models from 7B to frontier. In the same tests, Qwen2.5-7B misplaced 74 percent.',
+        alt: 'Hard schema decoding on sub-3B models raised schema validity from 61.5 to 100 percent while answer accuracy fell from 19.7 to 11.0 percent, on Qwen2.5-0.5B, Qwen2.5-1.5B and SmolLM2-1.7B in 2026, and a 1B model in a second study. As nested output grew more complex, models put correct values in the wrong place before they got values wrong: DeepSeek-V4-Flash misplaced 35 percent of recalled values at the highest complexity, in 2026 tests of six models from 7B to frontier. In the same tests, Qwen2.5-7B misplaced 74 percent.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and year'],
             // QUIZ-814. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Schema validity against answer accuracy under hard schema decoding', 'Validity rose from 61.5 to 100 percent while accuracy fell from 19.7 to 11.0 percent', 'Qwen2.5-0.5B, Qwen2.5-1.5B, SmolLM2-1.7B, 2026'],
-                ['Values in the wrong place against wrong values in nested output', 'Misplaced values came first: 35 percent for DeepSeek-V4-Flash at the highest complexity, 74 percent for Qwen2.5-7B', 'Six 2026 models, 7B to frontier'],
+                ['Values in the wrong place against wrong values in nested output', 'Misplaced values came first: 35 percent for DeepSeek-V4-Flash at the highest complexity, 74 percent for Qwen2.5-7B', '2026 tests of six models, 7B to frontier'],
             ],
             claimIds: ['llm_apis-19', 'llm_apis-22'],
         },
@@ -939,10 +939,10 @@ export const aValidOutputCanBeWrong: Lesson = {
         },
         {
             heading: 'Values in the wrong place against wrong values in nested output',
-            text: 'So where does a valid output go wrong? As nested output grows more complex, models put correct values in the wrong place before they get values wrong. At the highest complexity, DeepSeek-V4-Flash misplaced 35 percent of the values that it recalled. In the same tests, Qwen2.5-7B misplaced 74 percent. Tests of six 2026 models from 7B to frontier found this, and the row names only these two models.',
+            text: 'So where does a valid output go wrong? As nested output grows more complex, models put correct values in the wrong place before they get values wrong. At the highest complexity, DeepSeek-V4-Flash misplaced 35 percent of the values that it recalled. In the same tests, Qwen2.5-7B misplaced 74 percent. 2026 tests of six models from 7B to frontier found this, and the row names only these two models.',
             claimId: 'llm_apis-22',
             check: { statement: 'In 2026 tests of six models, models got nested values wrong before they put values in the wrong place.', verdict: 'False' },
-            badge: 'Six 2026 models, 7B to frontier',
+            badge: '2026 tests of six models, 7B to frontier',
         },
     ],
     myth: {
@@ -1004,7 +1004,7 @@ export const whatConstrainedDecodingFixes: Lesson = {
         apply: 'Turning On Constrained Decoding',
         close: 'Boss fight',
     },
-    idea: 'Suppose that your model returns broken JSON now and then, and a library offers constrained decoding: the model can only emit tokens that fit the grammar. One flag, and the parse errors stop. It is tempting to think that the answers get better too. This lesson looks at what constrained decoding fixes and what it does not, in studies from 2025 and 2026.',
+    idea: 'Suppose that your model returns broken JSON now and then, and a library offers constrained decoding: the model can only emit tokens that fit the grammar. One flag, and the parse errors can stop. It is tempting to think that the answers get better too. This lesson looks at what constrained decoding fixes and what it does not, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
         alt: 'Constrained decoding took schema validity to 100 percent on small models but did not reliably raise semantic accuracy, in three 2026 studies on 0.5B to 8B open models. It rescued type-coercion failures but not instruction-semantic failures, in five 0.6B to 4B models in 2026. It helped base models and degraded instruction-tuned models on generation tasks, in 11 models in 2025. Plain JSON generation was more accurate than constrained-decoding JSON, in one 2026 benchmark on several open models. The rows do not name every model.',
@@ -1104,7 +1104,7 @@ export const theSchemaIsAPromptToo: Lesson = {
     idea: 'Suppose that your JSON schema came straight from the database: terse keys, and field descriptions that someone wrote a year ago. The prompt carries the instructions, so the schema only sets the shape, right? Nobody reviews the schema the way that they review the prompt. This lesson looks at what the words in a schema do to the answers, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'When schema field descriptions conflicted with the prompt, accuracy fell by 5 to 45 points, and Claude Haiku 4.5 fell from 52.5 to 7 percent, in one 2026 study of ten configurations from two vendors, including GPT-4.1, GPT-5.4 and GPT-5.5. Changing only the wording of schema keys changed accuracy under constrained decoding, upward for some models and downward for others, in 2026 tests of seven models that the source does not name. Rewriting a JSON schema so that a model can read it raised extraction accuracy by up to 64.7 percent and cut extraction errors by 92 percent within the first retry, in one 2025 industry study.',
+        alt: 'When schema field descriptions conflicted with the prompt, accuracy fell by 5 to 45 points, and Claude Haiku 4.5 fell from 52.5 to 7 percent, in one 2026 study of ten configurations from two vendors, including GPT-4.1, GPT-5.4 and GPT-5.5. Changing only the wording of schema keys changed accuracy under constrained decoding, upward for some models and downward for others, in 2026 tests of seven models that the row does not name. Rewriting a JSON schema so that a model can read it raised extraction accuracy by up to 64.7 percent and cut extraction errors by 92 percent within the first retry, in one 2025 industry study.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -1207,7 +1207,7 @@ export const pickingAnOutputFormat: Lesson = {
     idea: 'Suppose that your team asks a small model to solve word problems and to return each answer in a strict JSON contract, with no format prompt. Your spot checks show the right answers, so you assume that the output works too. A second job pulls flat rows out of documents, and it returns JSON as well, because JSON is the format that everyone knows. This lesson looks at what the output format does to an answer that is otherwise right, in studies from 2024 and 2026.',
     show: {
         illustrative: false,
-        alt: 'With no format prompt, 7B to 9B models scored 0 percent on a strict JSON contract while solving up to 85 percent of the math, and GPT-4o failed by wrapping the JSON in a markdown fence, in one 2026 study that does not name the 7B to 9B models. Format-following success varied widely by output shape, and lists and composite objects failed most, with success from 0 to 100 percent across tasks, in 2024 tests of Gemini 1.5 Pro and a 4-bit Llama 3 8B. CSV and TSV did well on flat tabular extraction, while validated or constrained JSON suited tasks that need schema compliance, in one 2026 study that does not name the models.',
+        alt: 'With no format prompt, 7B to 9B models scored 0 percent on a strict JSON contract while solving up to 85 percent of the math, and GPT-4o failed by wrapping the JSON in a markdown fence, in one 2026 study of 7B to 9B models that the row does not name. Format-following success varied widely by output shape, and lists and composite objects failed most, with success from 0 to 100 percent across tasks, in 2024 tests of Gemini 1.5 Pro and a 4-bit Llama 3 8B. CSV and TSV did well on flat tabular extraction, while validated or constrained JSON suited tasks that need schema compliance, in one 2026 study, with models that the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -1254,7 +1254,7 @@ export const pickingAnOutputFormat: Lesson = {
             {
                 question: 'With no format prompt, 7B to 9B models faced a strict JSON contract on math problems: what did they score on the contract?',
                 min: 0, max: 100, low: 0, high: 0, unit: '%', claimId: 'llm_apis-53',
-                reveal: '0 percent, while they solved up to 85 percent of the math, in one 2026 study that does not name the models.',
+                reveal: '0 percent, while they solved up to 85 percent of the math, in one 2026 study, with models that the row does not name.',
             },
         ],
     },
@@ -1285,7 +1285,7 @@ export const pickingAnOutputFormat: Lesson = {
         ],
     },
     bossFight: {
-        notCovered: 'This lesson does not cover the latency of constrained decoding or the repair of broken JSON.',
+        notCovered: 'This lesson does not cover the latency of constrained decoding or the repair of incomplete JSON.',
         seeLessonId: 'the-speed-and-repair-of-structured-output',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
@@ -1302,10 +1302,10 @@ export const theSpeedAndRepairOfStructuredOutput: Lesson = {
         apply: 'Serving Structured Output',
         close: 'Boss fight',
     },
-    idea: 'Suppose that your team serves a 7B model on its own machines and turns on constrained decoding, so that every answer fits the schema. The answers now arrive slowly, and somebody says that constrained decoding is always slow, so it must go. Some generations also stop early and leave half a JSON object, and the code calls the model again each time. This lesson looks at what structured output costs in time, and how a broken output gets repaired, in studies from 2024 to 2026.',
+    idea: 'Suppose that your team serves a 7B model on its own machines and turns on constrained decoding, so that every answer fits the schema. The answers now arrive slowly, and somebody says that constrained decoding is always slow, so it must go. Some generations also stop early and leave half a JSON object, and the code calls the model again each time. This lesson looks at what structured output costs in time, and how an output that stops early gets repaired, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Constrained decoding added 3.6 to 8.2 times the latency of unconstrained generation on 7B to 9B models, in one 2026 study with local serving that does not name the models. Optimized grammar engines brought the overhead of constrained decoding near zero in end-to-end serving, in two 2024 and 2025 engine studies that do not name the models. A generation that stopped early often left incomplete JSON, and simple deterministic repair rules reached 100 percent parse success at sub-millisecond cost, in one 2026 study that does not name the models.',
+        alt: 'Constrained decoding added 3.6 to 8.2 times the latency of unconstrained generation on 7B to 9B models, in one 2026 study with local serving, with models that the row does not name. Optimized grammar engines brought the overhead of constrained decoding near zero in end-to-end serving, in two 2024 and 2025 engine studies, with models that the row does not name. A generation that stopped early often left incomplete JSON, and simple deterministic repair rules reached 100 percent parse success at sub-millisecond cost, in one 2026 study, with models that the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -1348,7 +1348,7 @@ export const theSpeedAndRepairOfStructuredOutput: Lesson = {
             {
                 question: 'Constrained decoding on 7B to 9B models with local serving: how many times the latency of unconstrained generation did it add?',
                 min: 1, max: 10, low: 3.6, high: 8.2, unit: ' times', claimId: 'llm_apis-54',
-                reveal: '3.6 to 8.2 times, in one 2026 study that does not name the models.',
+                reveal: '3.6 to 8.2 times, in one 2026 study, with models that the row does not name.',
             },
             {
                 question: 'Simple deterministic repair rules on the incomplete JSON of generations that stopped early: what parse success did they reach?',
@@ -1373,7 +1373,7 @@ export const theSpeedAndRepairOfStructuredOutput: Lesson = {
                 feedback: 'The finding "An optimized grammar engine against unoptimized local serving" rules this out.',
             },
             {
-                text: 'Call the model again for each incomplete JSON output, because broken JSON cannot be repaired.',
+                text: 'Call the model again for each incomplete JSON output, because an incomplete JSON output cannot be repaired.',
                 claimId: 'llm_apis-127',
                 feedback: 'The finding "Repair rules against an incomplete JSON output" rules this out.',
             },
@@ -1404,7 +1404,7 @@ export const promptCachingAtTheProvider: Lesson = {
     idea: 'Suppose that your agent sends the same 10,000-token system prompt on every call, with the date and the user name at its top. The bill climbs, and the first token takes a while to arrive. A colleague proposes to compress each prompt for its query, because fewer tokens must cost less. This lesson looks at what prompt caching at the provider does, and what defeats it, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Provider prompt caching cut agent API costs by 41 to 80 percent and time to first token by 13 to 31 percent, in 2026 tests on OpenAI, Anthropic and Google that do not name the models. Putting dynamic content at the end of the system prompt and excluding dynamic tool results gave more consistent savings than caching the full context, in one 2026 study across three providers that does not name the models. Query-aware prompt compression changed the prompt prefix on every call and so defeated prefix caching, and it cost 40.1 percent more than no optimization, in one 2026 study on the Claude Sonnet 4.6 API.',
+        alt: 'Provider prompt caching cut agent API costs by 41 to 80 percent and time to first token by 13 to 31 percent, in 2026 tests on OpenAI, Anthropic and Google, with models that the row does not name. Putting dynamic content at the end of the system prompt and excluding dynamic tool results gave more consistent savings than caching the full context, in one 2026 study across three providers, with models that the row does not name. Query-aware prompt compression changed the prompt prefix on every call and so defeated prefix caching, and it cost 40.1 percent more than no optimization on a public agent benchmark, in one 2026 study on the Claude Sonnet 4.6 API.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -1447,7 +1447,7 @@ export const promptCachingAtTheProvider: Lesson = {
             {
                 question: 'Provider prompt caching for agents with 10,000-token system prompts: by how many percent did it cut API costs?',
                 min: 0, max: 100, low: 41, high: 80, unit: '%', claimId: 'llm_apis-35',
-                reveal: 'By 41 to 80 percent, in 2026 tests on OpenAI, Anthropic and Google that do not name the models.',
+                reveal: 'By 41 to 80 percent, in 2026 tests on OpenAI, Anthropic and Google, with models that the row does not name.',
             },
             {
                 question: 'Query-aware prompt compression on a public agent benchmark: how many percent more did it cost than no optimization?',
@@ -1507,7 +1507,7 @@ export const whatBreaksAPrefixCacheHit: Lesson = {
     idea: 'Suppose that your chat app trims the oldest turns once the context gets long. Your retrieval step pastes the same documents into many prompts, in a different order each time, after a different question. All that repeated text should be a gift to the prefix cache, so you expect hits everywhere. The dashboard disagrees. This lesson looks at what breaks a prefix cache hit, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Truncating the context, a technique widely used in industry, can cut the prefix cache hit ratio by half, in enterprise-scale use of an open KV cache layer with vLLM and SGLang reported in 2025, with models that the row does not name. Parts of a prompt differed by up to 756 times in how often they were reused from a prefix cache, in one 2026 study with open models that the row does not name. Exact-prefix caching reached a 3.3 percent token hit rate where segment reuse reached 63.9 percent, and selective recomputation cut time to first token 2.2 to 3.3 times, in a 2026 vLLM testbed and a 2024 study on six open models that the row does not name.',
+        alt: 'Truncating the context, a technique widely used in industry, can cut the prefix cache hit ratio by half, in enterprise-scale use of an open KV cache layer with vLLM and SGLang reported in 2025, with models that the row does not name. Parts of a prompt differed by up to 756 times in how often they were reused from a prefix cache, in one 2026 study with open models that the row does not name. On a retrieval-style workload, exact-prefix caching reached a 3.3 percent token hit rate where segment reuse reached 63.9 percent, and selective recomputation cut time to first token 2.2 to 3.3 times, in a 2026 vLLM testbed and a 2024 study on six open models that the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -1515,7 +1515,7 @@ export const whatBreaksAPrefixCacheHit: Lesson = {
             rows: [
                 ['Truncating the context against keeping it whole', 'Truncation can cut the prefix cache hit ratio by half', 'Enterprise use, vLLM and SGLang, 2025, models not named'],
                 ['One part of a prompt against another', 'Reuse from the prefix cache differed by up to 756 times between parts', 'One study, 2026, open models not named'],
-                ['Exact-prefix caching against segment reuse', 'A 3.3 percent token hit rate against 63.9 percent, and time to first token cut 2.2 to 3.3 times', '2026 vLLM testbed and 2024 study of six open models, not named'],
+                ['Exact-prefix caching against segment reuse', 'A 3.3 percent token hit rate against 63.9 percent on a retrieval-style workload, and time to first token cut 2.2 to 3.3 times', '2026 vLLM testbed and 2024 study of six open models, not named'],
             ],
             claimIds: ['llm_apis-116', 'llm_apis-117', 'llm_apis-119'],
         },
@@ -2231,7 +2231,7 @@ export const whatARouterDecidesOn: Lesson = {
         },
         {
             heading: 'Internal activations against surface features such as query length',
-            text: 'Is a long query a hard query for the model? A model\'s own notion of difficulty differs from human difficulty, and routers that read the internal activations of the model beat routers that read surface features such as query length. Two 2026 studies found this with open-weight encoders, one of them predicting the success of a closed model, and the row does not name the models. Cost fell by up to 70 percent on MATH in one study, and by 74 percent in the other.',
+            text: 'Is a long query a hard query for the model? A model\'s own notion of difficulty differs from human difficulty, and routers that read the internal activations of the model beat routers that read surface features such as query length. Two 2026 studies found this with open-weight encoders, one of them predicting the success of a closed model, and the row does not name the models. Cost fell by up to 70 percent on MATH in one study, and by up to 74 percent in the other.',
             claimId: 'llm_apis-64',
             check: { statement: 'In two 2026 studies, routers that read query length beat routers that read internal activations.', verdict: 'False' },
             badge: 'Two studies, 2026, models not named',
@@ -2401,7 +2401,7 @@ export const aSmallModelWithMoreTries: Lesson = {
         apply: 'Giving a Small Model More Tries',
         close: 'Boss fight',
     },
-    idea: 'Suppose that your team sends every code task to the largest model that it can buy, and it asks once. The bill is high, but nobody argues with the top of the price list. A smaller model looks like a cheaper way to get worse code. This lesson looks at what a small model gets from more than one try, in studies from 2024 and 2025.',
+    idea: 'Suppose that your team sends every code task to the largest model that it can buy, and it asks once. The bill is high, but nobody argues with the top of the price list. A smaller model looks like a cheaper way to get worse code. This lesson looks at what a small model gets from more than one try, in studies from 2024 to 2026.',
     show: {
         illustrative: false,
         alt: 'Under a matched compute budget, sampling a 13B code model five times and keeping the output that passes the unit tests beat one output from a 70B model by up to 15 percent, in tests of 2024 code models that the row names by size only, and without unit tests the ranking fell short of the large model. Sampling several answers from a small model and keeping the best one let a router cut cost by up to 60 percent with under a 1 percent quality drop, in one 2025 study with models that the row does not name.',
@@ -2516,7 +2516,7 @@ export const isTheBiggerModelBetter: Lesson = {
             text: 'Do you need the top model for everyday work? Smaller open models such as Gemma-3 and Phi-4 gave strong, reliable results on most everyday occupational tasks, while GPT-4o led at a much higher cost. Tests of eleven proprietary and open-weight models on ten tasks in 2025 found this, judged by an LLM-based evaluation, and the row names only these three models. Conceptual tasks challenged most models.',
             claimId: 'llm_apis-76',
             check: { statement: 'In 2025 tests of eleven models, smaller open models such as Gemma-3 failed most everyday tasks.', verdict: 'False' },
-            badge: 'Eleven 2025 models, Gemma-3, Phi-4, GPT-4o',
+            badge: 'Eleven models, 2025 tests, Gemma-3, Phi-4, GPT-4o',
         },
         {
             heading: 'The next larger model in a family against the one below it',
@@ -2866,7 +2866,7 @@ export const outputTokensSetTheTime: Lesson = {
             // QUIZ-820. The recap after the findings, one card for each finding, in their order. The rows point in opposite directions, so the bins state each row (QUIZ-758-1).
             cards: [
                 { label: 'What drives the time of a call: the tokens read, against the tokens generated', bin: 1, result: 'The tokens generated drove the time, in studies from 2022 to 2026, with Qwen2.5-14B named and the other models not.' },
-                { label: 'Finishing sooner: a large model with few tokens, against a small model at length', bin: 0, result: 'The large model can finish sooner, with comparable accuracy, only when it answers in few tokens and the small one answers at length, in one 2026 study of vision-language models not named.' },
+                { label: 'Finishing sooner: a large model with few tokens, against a small model at length', bin: 0, result: 'The large model can finish sooner, with comparable accuracy, when it answers in few tokens and the small one answers at length, in one 2026 study of vision-language models not named.' },
                 { label: 'The best model size and prompt style: under a strict output budget, against no budget', bin: 2, result: 'The best choice differed, in 2025 tests of about 30 LLMs that the row does not name.' },
             ],
         },
@@ -2882,7 +2882,7 @@ export const outputTokensSetTheTime: Lesson = {
         },
         {
             heading: 'A large model with few tokens against a small model at length',
-            text: 'Then surely the small model is the fast one? A large model that answers in few tokens can finish sooner than a small model that answers at length, with comparable accuracy. One 2026 study of vision-language models found this on simulated and real benchmarks, and the row does not name the models. The finding says can, not will: it needs the large model to answer in few tokens and the small one to answer at length.',
+            text: 'Then surely the small model is the fast one? A large model that answers in few tokens can finish sooner than a small model that answers at length, with comparable accuracy. One 2026 study of vision-language models found this on simulated and real benchmarks, and the row does not name the models. The finding says can, not will: it holds when the large model answers in few tokens and the small one answers at length.',
             claimId: 'llm_apis-109',
             check: { statement: 'In one 2026 study, a large model with short answers could finish sooner than a small model answering at length.', verdict: 'True' },
             badge: 'One study, 2026 vision-language models, not named',
@@ -2987,7 +2987,7 @@ export const whereTheServerWaitComesFrom: Lesson = {
     myth: {
         claimId: 'llm_apis-81',
         heading: 'The myth of the faster small model',
-        text: 'The belief goes like this: a smaller model always gives the user a faster response. The 2025 to 2026 serving trace named this as a common assumption and contradicted it. There, 8B and 70B models showed nearly the same user-perceived latency, and queuing often drove time to first token.',
+        text: 'The belief goes like this: a smaller model always gives the user a faster response. A 2026 serving-trace study named this as a common assumption and contradicted it. There, 8B and 70B models showed nearly the same user-perceived latency, and queuing often drove time to first token.',
     },
     detective: {
         heading: 'Detective case',
@@ -3019,7 +3019,7 @@ export const whereTheServerWaitComesFrom: Lesson = {
             {
                 text: 'Schedule each request by the output length that its features predict at arrival.',
                 claimId: 'llm_apis-69',
-                feedback: 'The finding "The features of a request against its output length" rules this out.',
+                feedback: 'The finding "The features of a request against its output length" argues against this, in one 2025 to 2026 trace.',
             },
             {
                 text: 'Call the problem solved, because SLO attainment and throughput went up.',
@@ -3461,13 +3461,13 @@ export const retryingWithoutDoingItTwice: Lesson = {
     idea: 'Suppose that your agent asks a tool to send an invoice, and the call times out. Did the invoice go out or not? The retry code assumes that it did not and sends it again, which is one way for a customer to get two invoices. This lesson looks at how to retry a tool call, or a whole provider, without doing the work twice, in studies from 2026.',
     show: {
         illustrative: false,
-        alt: 'Tool calls are not atomic: a timeout after dispatch led to duplicate actions when the call was retried, and verify-before-retry with idempotency keys reduced duplicates, in a 2026 simulated environment and a 2026 gateway failure catalog with models that the row does not name. Stateless failover between providers kept the service up but preserved almost none of the conversation history, while forwarding history preserved 99.2 percent, and retries against a fallback needed backoff with jitter, in 750 failover events in 2026 with models that the row does not name.',
+        alt: 'Tool calls are not atomic: a timeout after dispatch led to duplicate actions when the call was retried, and verify-before-retry with idempotency keys reduced duplicates, in a 2026 simulated environment with injected failures, with models that the row does not name. A 2026 gateway failure catalog found a streaming index collision that corrupted tool-call payloads. Stateless failover between providers kept the service up but preserved almost none of the conversation history, while forwarding history preserved 99.2 percent, and retries against a fallback needed backoff with jitter, in 750 failover events in 2026 with models that the row does not name.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-822. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Verify-before-retry with idempotency keys against a plain retry of a timed-out call', 'A plain retry after a timeout led to duplicate actions, and verify-before-retry with keys reduced them', 'Two 2026 sources, models not named'],
+                ['Verify-before-retry with idempotency keys against a plain retry of a timed-out call', 'A plain retry after a timeout led to duplicate actions, and verify-before-retry with keys reduced them', 'A 2026 simulated environment, models not named'],
                 ['Failover that forwards the history against stateless failover', 'Stateless failover kept almost none of the history, and forwarding kept 99.2 percent', '750 failover events, 2026, models not named'],
             ],
             claimIds: ['llm_apis-43', 'llm_apis-42'],
@@ -3477,10 +3477,10 @@ export const retryingWithoutDoingItTwice: Lesson = {
     findings: [
         {
             heading: 'Verify-before-retry with idempotency keys against a plain retry of a timed-out call',
-            text: 'When a tool call times out, did the action happen or not? Tool calls are not atomic: a timeout after dispatch leads to duplicate actions when the call is retried. Verify-before-retry with idempotency keys reduces the duplicates. Two 2026 sources back this, a simulated environment with injected failures and a gateway failure catalog, and the row does not name the models.',
+            text: 'When a tool call times out, did the action happen or not? Tool calls are not atomic: a timeout after dispatch leads to duplicate actions when the call is retried. Verify-before-retry with idempotency keys reduces the duplicates. A 2026 simulated environment with injected failures found this, and the row does not name the models. A 2026 gateway failure catalog adds a streaming index collision that corrupted tool-call payloads.',
             claimId: 'llm_apis-43',
             check: { statement: 'In a 2026 simulated environment, models not named, a retried timed-out tool call caused no duplicate actions.', verdict: 'False' },
-            badge: 'Two 2026 sources, models not named',
+            badge: 'A 2026 simulated environment, models not named',
             withMyth: true,
             aside: {
                 heading: 'A Payload Corrupted on the Way',
@@ -3936,7 +3936,7 @@ export const whatAnIntegrationCostsToKeep: Lesson = {
             {
                 text: 'Test only the model answers, because API, integration and configuration errors are rare.',
                 claimId: 'llm_apis-49',
-                feedback: 'In three coding tools, these errors were 37.3 percent of reported bugs, so do not assume that they are rare.',
+                feedback: 'In three coding tools, these errors were 37.3 percent of reported bugs, a share that the source does not measure in other apps.',
             },
             {
                 text: 'Count on public forum answers to resolve integration problems, as they do for established fields.',
