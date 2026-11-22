@@ -450,3 +450,40 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-811-10. The look at each page at 1280 px and 375 px did not run in this
   batch. The tests, the build and the snapshot ran. Step 9 of the bolt plan
   runs the look on the whole area.
+- QUIZ-818-1. Do `-67` and `-63` move? No. `-67` grades a cascade against the
+  strongest model, which is the lesson 22 mechanism of a cheap and an
+  expensive path. `-63` grades what a router chooses on, which is the lesson
+  23 mechanism. The plan table stays as it is.
+- QUIZ-818-2. In which order do the lesson 22 findings go? `-66`, `-30`,
+  `-115`, then `-67`: the reader's own traffic first, then routing itself,
+  then a finer choice per request, then what a cascade gives up. The
+  `claimIds` follow the finding order.
+- QUIZ-818-3. Which `-30` figures does lesson 22 give? Up to 98 percent, 40
+  percent of the GPT-4 cost, 58 percent and 45.8 percent. "Over 2 times" goes
+  out, because the boundary does not name what it is two times of (log entry
+  291). The row names a model era (GPT-4-era) and a product (Claude Code), so
+  the finding says that it names no model version (QUIZ-757-3). The claim
+  text holds no figure, so `-30` gets no gap round, as the plan table says.
+- QUIZ-818-4. Which value does the `-66` round take? 70, with "over" in the
+  question and the reveal (QUIZ-755-2). The latency pair 1,847 to 387 ms
+  stays in the finding text.
+- QUIZ-818-5. In which order do the lesson 23 findings go? `-31`, `-64`,
+  `-63`, then `-65`: the reader's own signal (raw confidence), a better
+  signal, a wider choice, then the limit of one setup. `-65` names
+  Mixtral-8x7B and GPT-4, and the finding says that the row does not name
+  the other Router-Bench models (QUIZ-756-2). The `-64` boundary maps 70
+  percent on MATH to one study and 74 percent to the other, and the finding
+  keeps that split.
+- QUIZ-818-6. Where does the `-80` myth go? On the `-60` finding. Its
+  boundary states the `-60` result and shares source [74] (QUIZ-760-4). The
+  `-60` round takes 10, with "more than" kept (QUIZ-755-2).
+- QUIZ-818-7. `-61` says "GPT-4-level quality". That is a quality level, not
+  a model, so the finding says that the row does not name the models.
+- QUIZ-818-8. Lesson 24 sets no `seeLessonId`. Its next lesson,
+  `a-small-model-with-more-tries`, comes in QUIZ-819, and that merge adds the
+  link (QUIZ-753-3). The link from lesson 21 to lesson 22 is the conductor's
+  at merge.
+- QUIZ-818-9. The worktree holds only lessons 1 to 3 and this batch, so the
+  `llm_apis` group-title literal is `['Tool Calling & Selection', 'Cost &
+  Model Selection']` and the reading-order row has two groups. The merge
+  adds the groups between them.
