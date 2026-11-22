@@ -370,3 +370,43 @@ The batches log each decision here, with the ticket id first.
   "predict agent success", the words of `-05`. The lesson 2 idea and ship-it
   scenario say "a model or agent", and the scenario is now an issue, the
   sample of `-07` and `-09`. The lesson 3 takeaway says "the model or agent".
+- QUIZ-808-1. The worktree started at `d59f4fc8` on `main`, not at
+  `0349e4a2`. The tree was clean, so the batch branch moved to `0349e4a2`
+  with `git checkout -B` before any edit.
+- QUIZ-808-2. The worktree had no Spec-Driven Workflow group. The batch adds
+  it to `groups.ts` with lessons 34 and 35 only, and adds its title to the
+  group-title literal. QUIZ-806 opens the same group in parallel, so the merge
+  joins the two lists in plan order.
+- QUIZ-808-3. Lesson 34 takes two gap guesser rounds, both on `-54`: 67 to 94
+  percent and 21 to 43 points. Both ranges are in the claim text.
+- QUIZ-808-4. Lesson 34 orders its findings `-52`, `-53`, `-54`. The old
+  document is the case of the reader. The pull toward the old design comes
+  next, and the limit of a model check on drift comes last.
+- QUIZ-808-5. The `-52` boundary agrees with "a 2026 study". Its sources are
+  [49] and [50], and [50] is the `-53` study. So the finding calls it "a 2026
+  study" and names no model, as both rows name none.
+- QUIZ-808-6. Lesson 35 orders its findings `-57`, `-12`, `-11`. The spread of
+  the practice is the case of the reader. The correlation with bug fixes comes
+  next, and the small gain of an extra pipeline step comes last.
+- QUIZ-808-7. Lesson 35 takes one round on `-12` (11.8 percent) and one round
+  on `-11` (0.15 points on the 1 to 5 score). The round on `-11` uses the
+  points, not the 3.0 percent, so that the guess is on the score scale.
+- QUIZ-808-8. The `-12` boundary gives r=0.61 from a second 2026 report. The
+  paragraph reads whole without it, so it goes in an aside of the `-12`
+  finding.
+- QUIZ-808-9. The `-57` row names 17 tools and Kiro, not a model. Its badge
+  and table row say "models not named" (QUIZ-757-3).
+- QUIZ-808-10. Lesson 35 has no `seeLessonId`. It is the last lesson of the
+  area, and the plan gives it no Overlap link. Its `notCovered` names the
+  subject of lesson 30, which is not in this worktree.
+- QUIZ-808-11. The batch read of each string against its row changed two
+  strings. The `-57` table row said "mostly drafted by an AI tool", and now
+  keeps "more often drafted by an AI tool and then curated than written by
+  hand". The `-54` aside now limits its confidence sentence to six of the
+  seven models.
+- QUIZ-808-12. Gap: the batch did not look at each page at 1280 px and
+  375 px. The lessons use only the `table` graphic. Plan Step 9 looks at
+  every lesson of the area at both widths.
+- QUIZ-808-13. Under load from the parallel batches, four tests timed out at
+  5 seconds in `domain/` and `server/`. They passed with `--testTimeout=60000`.
+  The batch changed no timeout in a test file.
