@@ -1,6 +1,6 @@
 # Technology Stack
 
-Versions are the ranges in each `package.json`. The scan did not read the lock files for resolved versions.
+Versions are the ranges in each `package.json`. The scan did not read the lock files for resolved versions. The 2026-11-22 focused scan did not reread the manifests, so the versions below are from the 2026-11-21 run.
 
 ## Languages
 

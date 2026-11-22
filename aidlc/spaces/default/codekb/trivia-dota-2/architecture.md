@@ -14,8 +14,8 @@ A modular monolith. One server process serves the API and the static client, and
 
 ```mermaid
 flowchart LR
-  Ledger[docs/research/practice/context_retrieval.md] --> Gen[scripts/generate-citations.mjs]
-  Bank[domain/src/context_retrieval_questions] --> Gen
+  Ledger[docs/research/practice/area ledger] --> Gen[scripts/generate-citations.mjs]
+  Bank[domain/src/area_questions] --> Gen
   Gen --> Cit[domain/src/generated/practice-citations.ts]
   Area[domain/src/lessons/area file] --> Index[lessons/index.ts allLessons]
   Index --> Check[lesson-check.ts via scripts/check-lessons.mjs]
@@ -33,9 +33,7 @@ flowchart LR
   Link[frontend/src/lesson-link.ts] --> UI
 ```
 
-<!-- Text fallback: the ledger and the bank produce the citations file. An area lesson file feeds allLessons. The lesson check reads lessons, citations and groups at build time. The view, the boss fight and the role tracks feed the server routes. The server writes progress and feeds the frontend lesson views, which read the URL through lesson-link.ts. -->
-
-Text fallback: the ledger and the bank produce the citations file. An area lesson file feeds `allLessons`. The check reads lessons, citations and groups. The view, the boss fight and the role tracks feed the server routes. The server writes progress and feeds the frontend.
+Text fallback: the ledger and the bank of an area produce the citations file. An area lesson file feeds `allLessons`. The check reads lessons, citations and groups. The view, the boss fight and the role tracks feed the server routes. The server writes progress and feeds the frontend.
 
 ### Data Flow
 
@@ -44,6 +42,7 @@ Text fallback: the ledger and the bank produce the citations file. An area lesso
 3. `bossQuestions` picks up to five questions from `lessonBanks[area]`, one for each claim before a second. It sorts the options so that the right answer (`c` in the bank) moves.
 4. `readingOrder` and `nextLessonOf` order the lessons of an area by `lessonGroups[area]`. An area with no groups lists its lessons in `allLessons` order under no heading.
 5. `GET /api/track` counts lessons per branch with `lessonCountFor(allLessons, areaOf(branch.id))`. The track page shows a Lessons link when the count is above zero.
+6. A new lesson area needs no route, schema or frontend change. `areaOf` maps the branch id to the area (`vibe-coding` to `vibe_coding`), and the frontend lesson views take the area from props and the API. The area-specific edits are listed in `dependencies.md`, "Internal Dependencies of the Lesson System".
 
 ### Key Design Decisions
 
@@ -78,8 +77,6 @@ sequenceDiagram
   S-->>B: recorded flag
 ```
 
-<!-- Text fallback: the lesson page loads the lesson view with its boss questions and next lesson, then posts progress. The last step sets completed true. -->
-
 Text fallback: the page loads the lesson view, then posts progress. The last step marks the lesson completed.
 
 Listing the lessons of a branch:
@@ -90,16 +87,14 @@ sequenceDiagram
   participant S as server/src/app.js
   participant D as domain dist lessons
   participant P as lesson-progress.js
-  B->>S: GET /api/lessons?area=context_retrieval
+  B->>S: GET /api/lessons?area=vibe_coding
   S->>D: lessonSummaries with groups
   S->>P: statusesFor player and lesson ids
   P-->>S: started, completed or null per id
   S-->>B: lessons with status, branchId, trackId
 ```
 
-<!-- Text fallback: the list page asks for the summaries of one area. The server joins each summary with the player's status and returns the branch and track ids. -->
-
-Text fallback: the list page asks for the summaries of one area, and the server adds the status of each lesson for this player.
+Text fallback: the list page asks for the summaries of one area, and the server adds the status of each lesson for this player. For `vibe_coding` the list is empty until the first batch ships.
 
 Authoring and checking a lesson batch:
 
@@ -114,7 +109,5 @@ flowchart TD
   F --> G[Look at pages at desktop and 375 px]
   G --> H[Stop for the user read]
 ```
-
-<!-- Text fallback: list the claims, write, register, build, fix breaches, read sentences against rows, look at pages, then stop for the user. -->
 
 Text fallback: list the claims, write, register, build, fix breaches, read sentences against rows, look at pages, then stop for the user.

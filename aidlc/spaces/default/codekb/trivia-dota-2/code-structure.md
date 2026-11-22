@@ -13,11 +13,11 @@
 
 ## Domain Layout
 
-- `src/<area>_questions/`: one bank per area. Four tier files (`junior.ts`, `mid.ts`, `senior.ts`, `staff.ts`) default-export a `RawQuestion[]`. A `<area>-categories.ts` exports the category tuple and its type.
+- `src/<area>_questions/`: one bank per area. Four tier files (`junior.ts`, `mid.ts`, `senior.ts`, `staff.ts`) default-export a `RawQuestion[]`. A `<area>-categories.ts` exports the category tuple and its type. Each question carries two tags: its category first, then a free tag.
 - `src/questioners/`: one questioner per quiz. Most extend `TieredQuestioner`. `questioner-factory.ts` maps a type string to a constructor.
 - `src/lessons/`: the lesson system.
   - `lesson.ts`: types (`Lesson`, `Graphic`, `Game`, `GapGuesser`, `Detective`, `ShipIt`, `Finding`, `TruthCheck`, `StepKey`)
-  - `<area>.ts`: lesson data. `agentic_coding.ts` and `prompting.ts` export one const per lesson. `llm_evaluation.ts` and `llm_fundamentals.ts` also export one array per batch ticket, such as `quiz753Lessons`
+  - `<area>.ts`: lesson data. `agentic_coding.ts` and `prompting.ts` export one const per lesson. `llm_evaluation.ts`, `llm_fundamentals.ts` and `context_retrieval.ts` also export one array per batch ticket, such as `quiz753Lessons`. `context_retrieval.ts` holds `quiz766Lessons` to `quiz778Lessons`. No `vibe_coding.ts` exists.
   - `index.ts`: `allLessons`, the ordered list of every lesson
   - `groups.ts`: `lessonGroups`, per area, built from the category tuple
   - `boss-fight.ts`: `lessonBanks` per area and `bossQuestions`
@@ -37,7 +37,7 @@
 ## Frontend Layout
 
 - `src/pages/GamePage.vue`: the screen state machine. A `currentPage` value and one `v-if` per screen.
-- `src/features/lessons/`: `LessonPage.vue`, `LessonList.vue`, `FolkloreList.vue`, game views (`LessonGame`, `GapGuesser`, `DetectiveCase`, `ShipItGame`, `TruthCheckView`, `BossFight`), `EvidenceBadges.vue`, `graphics/` (one component per graphic kind), `lesson-steps.ts`, `lesson-types.ts`.
+- `src/features/lessons/`: `LessonPage.vue`, `LessonList.vue`, `FolkloreList.vue`, game views (`LessonGame`, `GapGuesser`, `DetectiveCase`, `ShipItGame`, `TruthCheckView`, `BossFight`), `EvidenceBadges.vue`, `graphics/` (one component per graphic kind), `lesson-steps.ts`, `lesson-types.ts`. The folder names no area.
 - `src/features/role-track/RoleTrack.vue`: the track page, with a Lessons link per branch.
 - `src/features/game-over/WeakestTopicLessons.vue`: the results link to lessons.
 - `src/lesson-link.ts`, `src/track-link.ts`: URL readers.
@@ -64,5 +64,6 @@
 - Doc comments name the ticket that made each rule, such as `QUIZ-726`.
 - Domain functions are pure and take their data as arguments with defaults, for example `lessonProblems(lessons, citations, groups = lessonGroups)`. Tests inject small fixtures.
 - Server stores write to memory first, then to Postgres, and log a fallback on error.
-- An area is wired by hand in three lesson files, plus a bank import per tier in `boss-fight.ts`.
-- Batch lesson files group lessons under a comment line per ticket, `// ---- QUIZ-753: lessons 1 to 3, <category>. ----`, then export `quizNNNLessons`.
+- An area is wired by hand in three lesson files, plus a bank import per tier in `boss-fight.ts`. The edits are listed in `dependencies.md`.
+- An area file opens with a comment that names its epic and plan note (`docs/notes/<date>-<area>-lesson-plan.md`). Each batch sits under a marker line, `// ---- QUIZ-766: lessons 1 to 3, Grounding in Sources. ----`, holds one `export const <camelCaseId>: Lesson` per lesson, and ends with `export const quizNNNLessons: readonly Lesson[] = [...]`. A batch holds three lessons, and the last batches of E54 held two.
+- In `groups.ts`, a `// QUIZ-NNN` comment sits above the ids that each batch added to a group.

@@ -11,17 +11,22 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson Registry
 - **Location**: `domain/src/lessons/index.ts`
-- **Responsibility**: `allLessons`, the ordered list of every lesson from the four area files.
-- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`. A Context & Retrieval batch adds `context_retrieval.ts` here.
+- **Responsibility**: `allLessons`, the ordered list of every lesson from the five area files (151 lessons). The batch areas are spread in as `...quizNNNLessons`.
+- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`. A Vibe Coding batch adds an import of its `quizNNNLessons` from `vibe_coding.ts` here.
 
 ### Lesson Groups
 - **Location**: `domain/src/lessons/groups.ts`
-- **Responsibility**: `lessonGroups`, the groups and reading order per area. Each group title is a bank category.
-- **Depends on**: the four `*-categories.ts` tuples. No `context_retrieval` entry exists.
+- **Responsibility**: `lessonGroups`, the groups and reading order per area. Each group title is a bank category. Each area has a typed helper (for example `retrievalGroup`) and a destructure of its category tuple.
+- **Depends on**: the five `*-categories.ts` tuples. No `vibe_coding` entry exists.
 
 ### Lesson Check
 - **Location**: `domain/src/lessons/lesson-check.ts`
-- **Responsibility**: `lessonProblems` (every design rule as one message per breach) and `claimsWithoutLesson`. Limits: 900 words, 3 to 5 sentences a paragraph, one sentence per apply step, headline 10 words, statement 20 words, badge 8 words, three game rounds, two or more picked games.
+- **Responsibility**: `lessonProblems` (every design rule as one message per breach) and `claimsWithoutLesson`. The rules:
+  - Claims: a known id, not retired or unsupported, folklore only as the myth, every used claim in `claimIds`, and one lesson per claim inside an area.
+  - Values: each bars, game and gap guesser value is in its claim text, with or without thousands commas (QUIZ-780).
+  - Games: three game rounds with no tie, two or more picked games, a takeaway step, one ship-it option with no claim, a detective culprit that is a suspect, one claim per table row, and no empty lineup bin.
+  - Text: 900 words, 3 to 5 sentences a paragraph, one sentence per apply step, headlines of 10 words, statements of 20 words, badges of 8 words, asides of 5 sentences, and no bank question stem.
+  - Structure: an `order` that names each page once, both or neither of `apply` and `applyIntro`, exactly one of `close` and `bossFight`, and each lesson in exactly one group of its area.
 - **Depends on**: Lesson View (`claimsById`), Lesson Groups, Lesson Text.
 
 ### Lesson Text
@@ -31,17 +36,17 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson View
 - **Location**: `domain/src/lessons/lesson-view.ts`
-- **Responsibility**: `buildLessonView`, `readingOrder`, `nextLessonOf`, `lessonSummaries`, `lessonIndex`, `lessonCountFor`, `areaOf`, `claimsById`.
+- **Responsibility**: `buildLessonView`, `readingOrder`, `nextLessonOf`, `lessonSummaries`, `lessonIndex`, `lessonCountFor`, `areaOf`, `claimsById`. `areaOf` replaces `-` with `_`.
 - **Depends on**: generated citations, Role Tracks types, Lesson Groups, Lesson Text.
 
 ### Boss Fight
 - **Location**: `domain/src/lessons/boss-fight.ts`
 - **Responsibility**: `lessonBanks` (four tiers per lesson area) and `bossQuestions` (up to five keyed questions, round-robin by claim).
-- **Depends on**: the agentic coding, prompting, LLM evaluation and LLM fundamentals tier files. No `context_retrieval` entry exists.
+- **Depends on**: the tier files of the five lesson areas (20 imports). No `vibe_coding` entry exists.
 
 ### Area Lesson Files
-- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`
-- **Responsibility**: lesson data. 26, 35, 24 and 29 lessons.
+- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`
+- **Responsibility**: lesson data. 26, 35, 24, 29 and 37 lessons. `context_retrieval.ts` is the latest shape (see `code-structure.md`, "Code Patterns"). No Vibe Coding lesson exists, and no lesson of any area names a `vibe_coding` claim.
 - **Depends on**: Lesson Schema.
 
 ### Context Retrieval Bank
@@ -54,6 +59,24 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 - **Responsibility**: 146 graded claims with boundaries, sources and question keys. Sections: Claims ledger, Research log, Open gaps, Sources.
 - **Depends on**: nothing. Read by Citation Generator.
 
+### Vibe Coding Bank
+- **Location**: `domain/src/vibe_coding_questions/` (`junior.ts`, `mid.ts`, `senior.ts`, `staff.ts`, `vibe-coding-categories.ts`)
+- **Responsibility**: 400 questions, 100 per tier, with two tags each. The first tag is a category from `VIBE_CODING_CATEGORIES`: Builders & Skills, Whole-App Generation, Checking Unread Code, Iteration & Repair, Prototype to Production. Each category has 80 questions. The categories file records the rejected and renamed lines (QUIZ-461).
+- **Depends on**: nothing. Read by the Vibe Coding questioner and Citation Generator.
+
+### Vibe Coding Ledger
+- **Location**: `docs/research/practice/vibe_coding.md`
+- **Responsibility**: 103 graded claims, `vibe_coding-01` to `vibe_coding-103`, maturity L4, 8 passes, last researched 2026-11-11. Sections: Claims ledger, Research log, Open gaps, Sources. The header draws the ADR 0003 line against `security`, `ai_code_review`, `ai_workflow`, `code_quality`, `prompting` and `agentic_coding`.
+  - Grades: 1 strong (`-13`), 83 moderate, 11 folklore, 1 contested (`-32`), 7 retired (`-48`, `-55` to `-58`, `-60`, `-91`).
+  - Folklore rows: `-05`, `-11`, `-20`, `-26`, `-28`, `-30`, `-34`, `-54`, `-59`, `-64`, `-66`.
+  - 84 keyable claims. Each keys 4 or 5 questions of one category. All 400 questions are keyed.
+  - Builders & Skills, 17: `-01` to `-04`, `-29`, `-38` to `-40`, `-68` to `-70`, `-84`, `-85`, `-87`, `-93` to `-95`.
+  - Whole-App Generation, 19: `-13` to `-18`, `-37`, `-41` to `-44`, `-62`, `-63`, `-65`, `-81`, `-96` to `-99`.
+  - Checking Unread Code, 16: `-06`, `-19`, `-21`, `-22`, `-36`, `-45`, `-46`, `-53`, `-71` to `-76`, `-100`, `-101`.
+  - Iteration & Repair, 16: `-07`, `-23` to `-25`, `-27`, `-33`, `-47`, `-49`, `-61`, `-82`, `-83`, `-86`, `-88` to `-90`, `-92`.
+  - Prototype to Production, 16: `-08` to `-10`, `-12`, `-31`, `-35`, `-50` to `-52`, `-67`, `-77` to `-80`, `-102`, `-103`.
+- **Depends on**: nothing. Read by Citation Generator.
+
 ### Citation Generator
 - **Location**: `scripts/generate-citations.mjs`, output `domain/src/generated/practice-citations.ts` and `folklore-claims.ts`
 - **Responsibility**: inverts ledger keys into `citationsByStem`. `--check` fails the domain build when the output is stale.
@@ -61,7 +84,7 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson Build Check
 - **Location**: `scripts/check-lessons.mjs`
-- **Responsibility**: runs `lessonProblems` on the built domain and prints the untaught claim count per area that has lessons.
+- **Responsibility**: runs `lessonProblems` on the built domain, prints each problem to stderr, and prints the untaught claim count per area that has lessons. Exits 1 on any problem.
 - **Depends on**: `server/src/domain/dist`.
 
 ### Lesson Routes
@@ -86,12 +109,12 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson Page
 - **Location**: `frontend/src/features/lessons/LessonPage.vue` and its game, graphic and badge views
-- **Responsibility**: draws one step at a time, posts progress, links to the next lesson.
+- **Responsibility**: draws one step at a time, posts progress, links to the next lesson. Reads the area from the lesson it loads.
 - **Depends on**: Lesson Routes, Lesson Steps, `auth-session.ts`, `player-identity.ts`.
 
 ### Lesson List
 - **Location**: `frontend/src/features/lessons/LessonList.vue`, `FolkloreList.vue`
-- **Responsibility**: the cards of one area under group headings, with status.
+- **Responsibility**: the cards of one area under group headings, with status. The area is a prop.
 - **Depends on**: Lesson Routes, `GET /api/track`.
 
 ### Weakest Topic Lessons
@@ -99,11 +122,16 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 - **Responsibility**: on the results screen, links to the lesson group whose title equals a weakest topic tag.
 - **Depends on**: `GET /api/statistics`, `GET /api/lessons`.
 
+### Area Lesson Tests
+- **Location**: `domain/tests/lessons.test.ts`, `server/tests/role-track.test.js`
+- **Responsibility**: pin the lessons of each area as literals. The lines are listed in `code-quality-assessment.md`, "Lesson Tests That a New Area Must Update".
+- **Depends on**: Lesson Registry, Lesson Groups, Boss Fight, Lesson View, Lesson Routes.
+
 ## Platform
 
 ### Role Tracks
 - **Location**: `domain/src/role-track.ts`, `frontend/src/features/role-track/RoleTrack.vue`
-- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero.
+- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero. The `vibe-coding` branch is on the AI-Assisted Developer track and depends on `prompting` (`role-track.ts:76`).
 - **Depends on**: Questioner Factory (mutual import, QUIZ-132).
 
 ### Questioner Factory

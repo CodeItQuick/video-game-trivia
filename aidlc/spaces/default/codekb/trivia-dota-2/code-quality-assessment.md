@@ -1,6 +1,6 @@
 # Code Quality Assessment
 
-The scan read files only. It ran no tests, builds or linters, so no pass or fail result is recorded here.
+The scans read files only. They ran no tests, builds or linters, so no pass or fail result is recorded here.
 
 ## Summary
 
@@ -10,20 +10,21 @@ The scan read files only. It ran no tests, builds or linters, so no pass or fail
 | Build checks | good | The domain build fails on stale citations and on each lesson rule breach |
 | Linting | fair | ESLint at the root and in `domain/`. No lint script in `server/` or `frontend/` |
 | CI/CD | poor | No build or test pipeline. CI was skipped on purpose (QUIZ-044). The two workflows run Claude agents only |
-| Documentation | good | `README.md`, `CONTEXT.md`, three ADRs, plan notes, ticket ids in doc comments. Some build paths are wrong (below) |
+| Documentation | good | `README.md`, `CONTEXT.md`, three ADRs, plan notes, ticket ids in doc comments. Some build paths and counts are wrong (below) |
 
 ## Test Coverage
 
-- **Domain**: one test file per bank (`*-bank.test.ts`, including `context-retrieval-bank.test.ts`), plus `lessons.test.ts`, `lesson-check.test.ts`, `lesson-view.test.ts` and `boss-fight.test.ts` for the lesson system.
+- **Domain**: one test file per bank (`*-bank.test.ts`, including `context-retrieval-bank.test.ts` and `vibe-coding-bank.test.ts`), plus `lessons.test.ts`, `lesson-check.test.ts`, `lesson-view.test.ts` and `boss-fight.test.ts` for the lesson system.
 - **Server**: `lessons.test.js`, `lesson-progress.test.js` and `role-track.test.js` cover the lesson routes, the store and the per-branch lesson count.
 - **Frontend**: one test per lesson view, `lesson-steps.test.ts` with a snapshot, and `lesson-link.test.ts`.
-- **Coverage**: `coverage` scripts exist with `@vitest/coverage-v8`. The scan found no enforced threshold. The org default for scope mvp is an 80% line floor.
+- **Coverage**: `coverage` scripts exist with `@vitest/coverage-v8`. No threshold is enforced. The team rule is that line coverage must not go down before a merge.
 
 ## Lesson Tests That a New Area Must Update
 
-- `domain/tests/lessons.test.ts:15` holds every lesson id in order as one literal.
-- Per-area blocks in the same file check the area ids, the group titles and a boss fight of five per lesson.
-- `server/tests/role-track.test.js:78` holds the lesson count literal per branch: `{ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 29 }`.
+- `domain/tests/lessons.test.ts:15` holds every lesson id in order as one literal (151 ids today).
+- `domain/tests/lessons.test.ts:21-25` holds the group-by-group reading order of each grouped area (QUIZ-782). A new grouped area adds one row.
+- `domain/tests/lessons.test.ts:66-91` is the per-area block pattern: the area ids, five boss questions per lesson, the group titles, `areaOf` of the branch, and a bank of 400.
+- `server/tests/role-track.test.js:78-79` holds the lesson count literal per branch: `{ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 29, retrieval: 37 }`. Vibe Coding adds `vibe: counts['vibe-coding']`.
 - `domain/tests/boss-fight.test.ts:58` wants three or more boss questions per lesson.
 
 ## Technical Debt
@@ -38,6 +39,8 @@ The scan read files only. It ran no tests, builds or linters, so no pass or fail
 8. **Stray files.** `cpu_single_threaded.js`, `9-questions-example.md` and `domain/test-mbti-manual.js` are named only in `jira.md` and one plan in `docs/superpowers/plans/`. No code imports them.
 9. **Circular import.** `questioner-factory.ts` and `role-track.ts` import each other. It is documented and safe today (QUIZ-132).
 10. **Shared stems.** QUIZ-247 is open: 47 cited stems are shared between banks, so a question can show another bank's evidence. Lesson boss fights filter by `c.area === lesson.area`, so they are not affected.
+11. **Stale counts in the Vibe Coding area.** `vibe-coding-categories.ts:16` says that the ledger holds 29 keyable claims. It holds 84. Research log pass 8 in `docs/research/practice/vibe_coding.md` says "40 of 40 questions". The bank holds 400, all keyed. A plan must count from the ledger rows.
+12. **Stale test name.** `domain/tests/lessons.test.ts:14` is named "lists the nine lessons in order". Its literal holds 151 ids.
 
 ## Security Notes
 
@@ -45,3 +48,4 @@ The scan read files only. It ran no tests, builds or linters, so no pass or fail
 - `resolvePlayer` makes a verified token win over `?player_id=`. A GUID player can be named by anyone who knows the GUID. Nothing identifying is stored against a GUID (`server/src/auth.js`).
 - SQL uses tagged templates from `@neondatabase/serverless`, which bind parameters.
 - No secret is in the scanned source. `.env` and `.env.local` are ignored.
+- A new lesson area is static data. It adds no route, input or stored field.

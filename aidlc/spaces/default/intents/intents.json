@@ -14,5 +14,13 @@
     "scope": "mvp",
     "status": "in-flight",
     "request": "380015e2"
+  },
+  {
+    "uuid": "01a2026b-a00c-789c-a69f-93b87eb8216f",
+    "slug": "vibe-coding-lessons",
+    "dirName": "261122-vibe-coding-lessons",
+    "scope": "express",
+    "status": "in-flight",
+    "request": "d5781b1c"
   }
 ]
