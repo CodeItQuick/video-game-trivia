@@ -31209,6 +31209,8 @@ whatever other work runs on the machine.
 ---
 ## E57 — Building on LLM APIs Lessons
 
+**E57 is complete, 2026-11-22.** Building on LLM APIs has 40 lessons in six groups, in the reading order of the plan, and the claims script lists no claim without a lesson. A whole-area pass and two fresh reads fixed about 35 short strings (`b9078b82`). Each lesson draws at 375 px and 1280 px with no sideways scroll. The user read the lessons. The `adversarial-pr-review` left no finding. QUIZ-825 and QUIZ-826 stay open from the run: 11 of the 13 folklore rows are myths, because `-78` and `-82` key no question.
+
 Filed on 2026-11-22, after E56. The user asked for lessons for the Building
 on LLM APIs branch, the same way as Vibe Coding and Agent Specs & Planning,
 with this backlog as the record.
@@ -31264,7 +31266,8 @@ and each question on a lesson claim links to its lesson.
 ---
 
 ### QUIZ-811 · Open the area, and write the tool list, call load and dependent call lessons
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in commit `fc300d6e` on `more-lessons-available`. `fewer-tools-in-front-of-the-model`, `what-makes-one-call-harder`, `calls-that-depend-on-calls` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
 
@@ -31309,7 +31312,8 @@ claims link to no lesson, and no other batch can start.
 ---
 
 ### QUIZ-812 · Write the argument, tool failure and call form lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `cd725924` on `more-lessons-available`. `getting-the-arguments-right`, `when-a-tool-call-goes-wrong`, `how-the-call-is-made` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31342,7 +31346,8 @@ own worktree on `quiz-812-llm-apis`, and merge it into
 ---
 
 ### QUIZ-813 · Write the format tax, reason-first and model reversal lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `85971757` on `more-lessons-available`. `the-format-tax`, `reason-first-format-second`, `the-same-format-on-another-model` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31377,7 +31382,8 @@ own worktree on `quiz-813-llm-apis`, and merge it into
 ---
 
 ### QUIZ-814 · Write the valid output, constrained decoding and schema wording lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `995a128e` on `more-lessons-available`. `a-valid-output-can-be-wrong`, `what-constrained-decoding-fixes`, `the-schema-is-a-prompt-too` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31410,7 +31416,8 @@ own worktree on `quiz-814-llm-apis`, and merge it into
 ---
 
 ### QUIZ-815 · Write the output format, output speed and provider cache lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `d89f2461` on `more-lessons-available`. `picking-an-output-format`, `the-speed-and-repair-of-structured-output`, `prompt-caching-at-the-provider` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31445,7 +31452,8 @@ own worktree on `quiz-815-llm-apis`, and merge it into
 ---
 
 ### QUIZ-816 · Write the prefix hit, cache eviction and repeat traffic lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `cee44513` on `more-lessons-available`. `what-breaks-a-prefix-cache-hit`, `cache-memory-and-eviction`, `how-much-traffic-repeats` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31478,7 +31486,8 @@ own worktree on `quiz-816-llm-apis`, and merge it into
 ---
 
 ### QUIZ-817 · Write the wrong cache answer, similarity model and wider match lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `8aecec93` on `more-lessons-available`. `when-a-semantic-cache-is-wrong`, `choosing-the-similarity-model`, `caches-that-match-more` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31511,7 +31520,8 @@ own worktree on `quiz-817-llm-apis`, and merge it into
 ---
 
 ### QUIZ-818 · Write the routing, router signal and router limit lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `3232d674` on `more-lessons-available`. `routing-between-cheap-and-expensive-models`, `what-a-router-decides-on`, `routers-that-fall-short` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31546,7 +31556,8 @@ own worktree on `quiz-818-llm-apis`, and merge it into
 ---
 
 ### QUIZ-819 · Write the small model, model size and reasoning effort lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `e8250229` on `more-lessons-available`. `a-small-model-with-more-tries`, `is-the-bigger-model-better`, `how-much-reasoning-to-pay-for` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31579,7 +31590,8 @@ own worktree on `quiz-819-llm-apis`, and merge it into
 ---
 
 ### QUIZ-820 · Write the batch work, perceived wait and output token lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `21eeed4e` on `more-lessons-available`. `batching-the-work`, `how-the-wait-feels`, `output-tokens-set-the-time` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31614,7 +31626,8 @@ own worktree on `quiz-820-llm-apis`, and merge it into
 ---
 
 ### QUIZ-821 · Write the server wait, long tail and streaming lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `0fe83011` on `more-lessons-available`. `where-the-server-wait-comes-from`, `the-long-tail-of-output`, `what-streaming-fixes` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31647,7 +31660,8 @@ own worktree on `quiz-821-llm-apis`, and merge it into
 ---
 
 ### QUIZ-822 · Write the parallel tool call, rate limit and safe retry lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `ec1450ae` on `more-lessons-available`. `not-waiting-on-each-tool-call`, `rate-limits-and-retries`, `retrying-without-doing-it-twice` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31682,7 +31696,8 @@ own worktree on `quiz-822-llm-apis`, and merge it into
 ---
 
 ### QUIZ-823 · Write the silent failure and model retirement lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `0062ba8c` on `more-lessons-available`. `failures-you-do-not-see`, `when-the-model-is-retired` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -31715,7 +31730,8 @@ own worktree on `quiz-823-llm-apis`, and merge it into
 ---
 
 ### QUIZ-824 · Write the model upgrade and maintenance cost lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `814f63ba` on `more-lessons-available`. `an-upgrade-that-regresses`, `what-an-integration-costs-to-keep` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
 
 **Depends on:** QUIZ-811
 **Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
@@ -32608,19 +32624,19 @@ lesson, or the rule that it cannot is written in `writing-a-lesson`.
 | QUIZ-808 | Write the spec drift and spec tool lessons                                                                                    | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
 | QUIZ-809 | The Agent Specs research log counts the bank at 40 questions                                                                  | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
 | QUIZ-810 | The lesson-check test passes the 5 second timeout under load                                                                  | E56 Agent Specs & Planning Lessons           | P3 | No        |
-| QUIZ-811 | Open the area, and write the tool list, call load and dependent call lessons                                                  | E57 Building on LLM APIs Lessons             | P2 | No        |
-| QUIZ-812 | Write the argument, tool failure and call form lessons                                                                        | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-813 | Write the format tax, reason-first and model reversal lessons                                                                 | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-814 | Write the valid output, constrained decoding and schema wording lessons                                                       | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-815 | Write the output format, output speed and provider cache lessons                                                              | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-816 | Write the prefix hit, cache eviction and repeat traffic lessons                                                               | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-817 | Write the wrong cache answer, similarity model and wider match lessons                                                        | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-818 | Write the routing, router signal and router limit lessons                                                                     | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-819 | Write the small model, model size and reasoning effort lessons                                                                | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-820 | Write the batch work, perceived wait and output token lessons                                                                 | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-821 | Write the server wait, long tail and streaming lessons                                                                        | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-822 | Write the parallel tool call, rate limit and safe retry lessons                                                               | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-823 | Write the silent failure and model retirement lessons                                                                         | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-824 | Write the model upgrade and maintenance cost lessons                                                                          | E57 Building on LLM APIs Lessons             | P3 | No        |
+| QUIZ-811 | Open the area, and write the tool list, call load and dependent call lessons                                                  | E57 Building on LLM APIs Lessons             | P2 | Yes       |
+| QUIZ-812 | Write the argument, tool failure and call form lessons                                                                        | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-813 | Write the format tax, reason-first and model reversal lessons                                                                 | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-814 | Write the valid output, constrained decoding and schema wording lessons                                                       | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-815 | Write the output format, output speed and provider cache lessons                                                              | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-816 | Write the prefix hit, cache eviction and repeat traffic lessons                                                               | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-817 | Write the wrong cache answer, similarity model and wider match lessons                                                        | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-818 | Write the routing, router signal and router limit lessons                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-819 | Write the small model, model size and reasoning effort lessons                                                                | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-820 | Write the batch work, perceived wait and output token lessons                                                                 | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-821 | Write the server wait, long tail and streaming lessons                                                                        | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-822 | Write the parallel tool call, rate limit and safe retry lessons                                                               | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-823 | Write the silent failure and model retirement lessons                                                                         | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-824 | Write the model upgrade and maintenance cost lessons                                                                          | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-825 | The LLM APIs research log counts the bank at 40 questions                                                                     | E57 Building on LLM APIs Lessons             | P3 | No        |
 | QUIZ-826 | Two LLM APIs folklore rows cannot be the myth of a lesson                                                                     | E57 Building on LLM APIs Lessons             | P3 | No        |
