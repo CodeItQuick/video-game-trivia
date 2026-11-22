@@ -54,7 +54,7 @@ export const whatAnIssueNeedsForAnAgent: Lesson = {
             badge: '87 agents, Qwen and Gemma ablations, 2026',
         },
         {
-            heading: 'Bug report habits for humans against what agents use',
+            heading: 'Bug report habits for humans against what predicts agent success',
             text: 'What about the steps to reproduce, written in prose, that we teach people to write? Qualities long taught for bug reports written for humans, such as natural-language steps to reproduce and a readable description, contribute little to agent success or correlate with lower success. The same 2026 study of 87 repair agents found this. A second 2026 study agrees: reproduction steps written in prose added tokens without measurable benefit. The row names no model version.',
             claimId: 'agent_specs-06',
             check: { statement: 'In a 2026 study, natural-language steps to reproduce raised agent success on issues.', verdict: 'False' },
@@ -89,7 +89,7 @@ export const whatAnIssueNeedsForAnAgent: Lesson = {
             {
                 text: 'Put prose steps to reproduce and a long readable description at the core of every ticket, because what helps a human reader helps the agent.',
                 claimId: 'agent_specs-06',
-                feedback: 'The finding "Bug report habits for humans against what agents use" rules this out.',
+                feedback: 'The finding "Bug report habits for humans against what predicts agent success" rules this out.',
             },
             {
                 text: 'State the expected behavior and why it matters, and add a reproduction script, the location of the bug and any fix idea that you have.',
@@ -290,7 +290,7 @@ export const theRightDetailNotMoreDetail: Lesson = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your team argues about the specifications that it hands a coding agent. One side wants each specification much more complete and longer. The other side wants a bare user story, to save tokens. Nobody plans to list the edge cases. What do you do?',
+        scenario: 'Your team argues about the specifications that it hands a coding model or agent. One side wants each specification much more complete and longer. The other side wants a bare user story, to save tokens. Nobody plans to list the edge cases. What do you do?',
         hook: true,
         options: [
             {
