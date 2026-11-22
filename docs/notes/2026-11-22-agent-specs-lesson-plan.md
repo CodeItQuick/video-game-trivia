@@ -370,3 +370,58 @@ The batches log each decision here, with the ticket id first.
   "predict agent success", the words of `-05`. The lesson 2 idea and ship-it
   scenario say "a model or agent", and the scenario is now an issue, the
   sample of `-07` and `-09`. The lesson 3 takeaway says "the model or agent".
+- QUIZ-799-1. The worktree started at `d59f4fc8` on `main`, not at
+  `0349e4a2`. The tree was clean and the branch had no commits, so the batch
+  moved `quiz-799-agent-specs` to `0349e4a2` before any edit.
+- QUIZ-799-2. Lesson 7 takes one gap guesser round, on "more than 60 percent"
+  of `-15`. The value is a lower bound, so `low` and `high` are 60, and the
+  question and the reveal keep "more than" (QUIZ-755-2). The 35 to 52 percent
+  drop stays in the finding text.
+- QUIZ-799-3. Lesson 7 orders its findings `-15`, `-14`, `-20`. The unclear
+  ticket is the case of the reader. Whether the agent can tell that a task is
+  unclear comes next, and whether a stronger model fixes it comes last.
+- QUIZ-799-4. The lesson 7 myth `-21` goes on the `-14` finding. The myth
+  boundary states the figures of `-15` and `-14`, but it shares three sources
+  ([12], [13], [14]) with `-14` and one with `-15`. The belief "will ask" is
+  the decision to ask, which `-14` measures.
+- QUIZ-799-5. The `-15` row names ChatGPT 3.5 only. The finding and the badge
+  say "ChatGPT 3.5 among them" and that the row names no other model. The
+  `-14` and `-20` rows name only GPT-5-Coder, so the findings name it and say
+  that the rows do not name the rest (QUIZ-756-2).
+- QUIZ-799-6. The lesson 8 myth `-22` goes on the `-16` finding. It shares
+  source [17] with `-16`, and its boundary states the silent, plausible
+  commitments of the DevOps tasks of `-16`.
+- QUIZ-799-7. The `-16` row names Claude Code, Codex and OpenCode, which are
+  tools. The finding and the badge say that the row does not name the models
+  (QUIZ-757-3). The `-89` row names two of six backends, so the finding names
+  Claude-Sonnet-5 and GPT-5.6-Terra and says that the row names no other.
+- QUIZ-799-8. The `-92` figure of 53.60 percent belongs to "external factors,
+  mainly unclear requirements and missing context". The finding and the table
+  keep that whole label, and do not give the figure to unclear requirements
+  alone.
+- QUIZ-799-9. Lesson 9 takes a detective case, as the plan says, and a table
+  recap. `-81` and `-82` point in opposite directions, so the lesson draws
+  neither as bars (log entry 253). The case is illustrative. Three invented
+  clues rule out random variation and model size, and three claim clues
+  support the gap.
+- QUIZ-799-10. The lesson 9 myth `-85` goes on the `-84` finding. It shares
+  both sources ([102], [118]) with `-84`, and it is the direct negation of
+  `-84`.
+- QUIZ-799-11. The `-81` finding states the limit of the row. In the 2025
+  mutation study, larger models resisted the flaws better, so model size is
+  not irrelevant (log entry 18).
+- QUIZ-799-12. Lesson 9 sets no `seeLessonId`. The next lesson of the group,
+  `when-asking-pays-off`, comes in QUIZ-800, and the build fails a link to a
+  lesson that does not exist (QUIZ-753-3). QUIZ-800 adds the link.
+- QUIZ-799-13. The own read found two overclaims. The `-15` finding said
+  "writes code" in the present tense for a 2024 result, and it now says "Code
+  models wrote code". The `-81` finding said "minor flaws" for the larger
+  models, and it now keeps the words of the boundary.
+- QUIZ-799-14. Gap: the batch did not look at each page at 1280 px and
+  375 px. The lessons use only the `table` graphic and a detective case,
+  which other areas draw. Plan Step 9 looks at every lesson of the area at
+  both widths.
+- QUIZ-799-15. Gap: while other batches ran on the same machine, the first
+  test of some domain and server files failed with "Test timed out in
+  5000ms". With `--testTimeout=60000`, the domain, server and frontend suites
+  passed in full. The batch changed no timeout and no test setup.
