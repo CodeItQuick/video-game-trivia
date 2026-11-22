@@ -52,7 +52,7 @@ const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCr
 
 const apisGroup = (title: LLMApisCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
-const [toolCallingSelection] = LLM_APIS_CATEGORIES;
+const [toolCallingSelection, , , , , failuresMaintenance] = LLM_APIS_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -351,6 +351,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'fewer-tools-in-front-of-the-model',
             'what-makes-one-call-harder',
             'calls-that-depend-on-calls',
+        ]),
+        apisGroup(failuresMaintenance, [
+            // QUIZ-823
+            'failures-you-do-not-see',
+            'when-the-model-is-retired',
         ]),
     ],
 };

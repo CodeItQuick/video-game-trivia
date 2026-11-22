@@ -291,3 +291,219 @@ export const callsThatDependOnCalls: Lesson = {
 };
 
 export const quiz811Lessons: readonly Lesson[] = [fewerToolsInFrontOfTheModel, whatMakesOneCallHarder, callsThatDependOnCalls];
+
+// ---- QUIZ-823: lessons 37 to 38, Failures & Maintenance. ----
+
+export const failuresYouDoNotSee: Lesson = {
+    id: 'failures-you-do-not-see',
+    area: 'llm_apis',
+    title: 'Failures you do not see',
+    claimIds: ['llm_apis-46', 'llm_apis-45', 'llm_apis-107', 'llm_apis-106'],
+    headings: {
+        idea: 'Is a Green Dashboard Proof?',
+        show: 'Where Each Failure Hid',
+        apply: 'Watching for Hidden Failures',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your dashboard shows every call to the model as a success, and the error rate sits at a proud zero. Some weeks the answers still look odd, and nobody can say why. A green dashboard feels like proof, so the team moves on to the next ticket. This lesson looks at failures that a status code does not show, in incident data up to 2024 and in studies from 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Public LLM service failures showed weekly and monthly periodicity, with Claude failing more often and ChatGPT taking longer to recover, in incident data up to 2024 on eight services from three providers. Commercial gateways silently substituted models, truncated output and deviated from announced pricing, and the most severe failures returned HTTP 200, in a 2026 measurement of ten gateways that names no model. Behind an enterprise API gateway, identity and SDK choices changed runtime behavior and private deployments made faults harder to localize, in one 2026 study that names no model. In self-hosted open models, most reliability failures came from the deployment stack rather than the model, in 705 failures reported in 2026 in the DeepSeek, Llama and Qwen ecosystems.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-823. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Outages on a schedule against outages at random', 'Failures showed weekly and monthly periodicity, Claude failed more often, and ChatGPT took longer to recover', 'Eight services, data up to 2024, models not named'],
+                ['What a gateway returns against what it did', 'Gateways silently substituted models, truncated output and deviated from announced pricing, and the most severe failures returned HTTP 200', 'Ten gateways, 2026, models not named'],
+                ['The identity and SDK behind an enterprise gateway', 'They changed runtime behavior, and private deployments made faults harder to localize', 'One study, 2026, models not named'],
+                ['The deployment stack against the self-hosted model', 'Most reliability failures came from the deployment stack', '705 failures, 2026, DeepSeek, Llama and Qwen ecosystems'],
+            ],
+            claimIds: ['llm_apis-46', 'llm_apis-45', 'llm_apis-107', 'llm_apis-106'],
+        },
+    },
+    // QUIZ-823. From the reader's own case (the provider), to the layers between the app and the model, to a model the team hosts.
+    findings: [
+        {
+            heading: 'Outages on a schedule against outages at random',
+            text: 'Can you plan for a provider outage, or does it strike at random? Public LLM service failures show weekly and monthly periodicity, with Claude failing more often and ChatGPT taking longer to recover. Incident data on eight services from three providers, up to 2024, showed this, and the row names the services, not the models. Provider behavior will have changed since then.',
+            claimId: 'llm_apis-46',
+            check: { statement: 'In incident data up to 2024, ChatGPT failed more often than Claude.', verdict: 'False' },
+            badge: 'Eight services, to 2024, models not named',
+        },
+        {
+            heading: 'What a commercial gateway returns against what it did',
+            text: 'What does a gateway between you and the provider do to your calls? Commercial LLM API gateways silently substituted models, truncated output and deviated from announced pricing, and the most severe gateway failures returned HTTP 200. A 2026 measurement of ten commercial gateways found this, with a catalog of five failures, and the row does not name the models. So on these gateways, a success code did not show that the answer came whole from the model that you asked for.',
+            claimId: 'llm_apis-45',
+            check: { statement: 'In a 2026 study of ten gateways, the most severe failures returned HTTP 200.', verdict: 'True' },
+            badge: 'Ten gateways, 2026, models not named',
+        },
+        {
+            heading: 'The identity and SDK behind an enterprise gateway',
+            text: 'And if your company puts its own API gateway in front of the model? Behind an enterprise API management layer, identity and SDK choices changed runtime behavior, and private deployments made faults harder to localize. One 2026 study of production LLM services found this, and the row does not name the models.',
+            claimId: 'llm_apis-107',
+            check: { statement: 'In one 2026 study, the SDK choice behind an enterprise gateway left runtime behavior unchanged.', verdict: 'False' },
+            badge: 'One study, 2026, models not named',
+        },
+        {
+            heading: 'The deployment stack against the self-hosted model',
+            text: 'What if you host an open model yourself? In self-hosted open models, most reliability failures came from the deployment stack rather than from the model. 705 user-reported failures in the DeepSeek, Llama and Qwen ecosystems in 2026 showed this, and the row names the families, not the model versions. The finding covers open models that a team hosts, not a hosted API.',
+            claimId: 'llm_apis-106',
+            check: { statement: 'In 705 failures reported in 2026, most self-hosted failures came from the model itself.', verdict: 'False' },
+            badge: '705 reported failures, 2026, model families only',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'Your app calls a hosted model through a commercial gateway that resells access at a lower price. For a week, users report answers that stop mid-sentence and read as if a weaker model wrote them. Your monitoring shows no failed call. Find the cause.',
+        illustrative: true,
+        clues: [
+            { label: 'The status codes', text: 'Every call in that week returned HTTP 200.' },
+            { label: 'The provider', text: 'The status page of the provider shows no incident in that week, and a direct call to the provider returns full answers.' },
+            { label: 'The hosting', text: 'The team hosts no model. It calls a hosted model through the gateway.' },
+            {
+                label: 'The outage data up to 2024', claimId: 'llm_apis-46',
+                text: 'In incident data up to 2024 on eight public LLM services, failures showed weekly and monthly periodicity.',
+            },
+            {
+                label: 'The 2026 gateway study', claimId: 'llm_apis-45',
+                text: 'In a 2026 measurement of ten commercial gateways, gateways silently substituted models and truncated output, and the most severe failures returned HTTP 200.',
+            },
+            {
+                label: 'The 2026 self-hosting study', claimId: 'llm_apis-106',
+                text: 'In 705 user-reported failures in 2026, most failures of self-hosted open models came from the deployment stack.',
+            },
+        ],
+        suspects: ['An outage at the provider', 'The deployment stack of a self-hosted model', 'The gateway between the app and the provider'],
+        culprit: 2,
+        solution: 'The gateway between the app and the provider. The provider shows no incident and returns full answers to a direct call, which rules out an outage. The team hosts no model, which rules out a self-hosted deployment stack. In a 2026 measurement of ten gateways, gateways silently substituted models and truncated output, and the most severe failures returned HTTP 200.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your app calls a hosted model through a commercial gateway, and the monitoring counts each call with HTTP 200 as a success. The team treats provider outages as random, and plans nothing for them. A second team runs the model behind the company API gateway with another identity and SDK than the ones that it tested with. A third team self-hosts an open model, and looks for the cause of each failure in the model first. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Treat provider outages as random events, with no pattern to plan around.',
+                claimId: 'llm_apis-46',
+                feedback: 'The finding "Outages on a schedule against outages at random" rules this out.',
+            },
+            {
+                text: 'Count each HTTP 200 from the gateway as a success, because a gateway failure always returns an error code.',
+                claimId: 'llm_apis-45',
+                feedback: 'The finding "What a commercial gateway returns against what it did" rules this out.',
+            },
+            {
+                text: 'Test with one identity and SDK and deploy with another, because they do not change runtime behavior behind the gateway.',
+                claimId: 'llm_apis-107',
+                feedback: 'The finding "The identity and SDK behind an enterprise gateway" rules this out.',
+            },
+            {
+                text: 'Look in the self-hosted model first when it fails, because most reliability failures come from the model.',
+                claimId: 'llm_apis-106',
+                feedback: 'The finding "The deployment stack against the self-hosted model" rules this out.',
+            },
+            {
+                text: 'Check the content and the model of each answer, not only the status code, plan for outages that recur, test with the identity and SDK of production, and look at the deployment stack first when you self-host.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the retirement of a model that an integration calls.',
+        seeLessonId: 'when-the-model-is-retired',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const whenTheModelIsRetired: Lesson = {
+    id: 'when-the-model-is-retired',
+    area: 'llm_apis',
+    title: 'When the model is retired',
+    claimIds: ['llm_apis-101', 'llm_apis-102'],
+    headings: {
+        idea: 'What Happens When a Model Retires?',
+        show: 'How the Migrations Went',
+        apply: 'Moving Off a Retired Model',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your app names its model in a string in the code, and the provider sends a notice that the model retires in a few months. Nothing breaks today, so the ticket sinks quietly down the backlog. The day after the shutdown, the calls start to fail. This lesson looks at how applications moved off retired models, in commits from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'An estimated 82 percent of migrations away from a retired model were committed after its shutdown date, after the application had started failing, and model identifiers were hard-coded in 94 percent of migrating applications, in 5,139 commits matched to OpenAI, Anthropic and Google retirements from 2024 to 2026, with models that the row does not name. Migrating took a median of 6 added lines in prompt-only applications and nearly 700 in fine-tuned ones, and only 8 percent of migrations switched provider, in the same GitHub study.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-823. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Migrating before the shutdown date against after it', 'An estimated 82 percent migrated after the shutdown date, and 94 percent hard-coded the model identifier', '5,139 commits, 2024 to 2026, models not named'],
+                ['Prompt-only applications against fine-tuned ones', 'A median of 6 added lines against nearly 700, and only 8 percent switched provider', 'GitHub study, 2024 to 2026, models not named'],
+            ],
+            claimIds: ['llm_apis-101', 'llm_apis-102'],
+        },
+    },
+    // QUIZ-823. From the reader's own case (when to migrate), to the size of the migration.
+    findings: [
+        {
+            heading: 'Migrating before the shutdown date against after it',
+            text: 'When do teams move off a retired model? An estimated 82 percent of migrations were committed after the shutdown date, after the application had started failing, and model identifiers were hard-coded in 94 percent of migrating applications. An analysis of 5,139 commits matched to OpenAI, Anthropic and Google retirements from 2024 to 2026 found this, and the row names the providers, not the models.',
+            claimId: 'llm_apis-101',
+            check: { statement: 'In commits from 2024 to 2026, most migrations off a retired model came before the shutdown date.', verdict: 'False' },
+            badge: '5,139 commits, 2024 to 2026, models not named',
+            aside: {
+                heading: 'Notice and abstraction',
+                text: 'In the same commits, a provider-abstraction layer did not lower the share of late migrations. Longer notice did: 13 percent were late under a one-year notice, against 89 percent under 60 to 114 days.',
+            },
+        },
+        {
+            heading: 'Prompt-only applications against fine-tuned ones',
+            text: 'How large is the migration itself? Migrating off a retired model took a median of 6 added lines in prompt-only applications and nearly 700 in fine-tuned ones, and only 8 percent of migrations switched provider. The same 2024 to 2026 GitHub study of OpenAI, Anthropic and Google retirements found this, and the row does not name the models.',
+            claimId: 'llm_apis-102',
+            check: { statement: 'In a 2024 to 2026 GitHub study, most migrations off a retired model switched provider.', verdict: 'False' },
+            badge: 'GitHub study, 2024 to 2026, models not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Migrations away from a retired model: what estimated share was committed after the shutdown date?',
+                min: 0, max: 100, low: 82, high: 82, unit: '%', claimId: 'llm_apis-101',
+                reveal: 'An estimated 82 percent, after the application had started failing, in commits from 2024 to 2026.',
+            },
+            {
+                question: 'Migrations off a retired model: what share switched to another provider?',
+                min: 0, max: 100, low: 8, high: 8, unit: '%', claimId: 'llm_apis-102',
+                reveal: 'Only 8 percent, in a 2024 to 2026 GitHub study of OpenAI, Anthropic and Google retirements.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your prompt-only app hard-codes the identifier of its model, and the provider announced that the model retires in 90 days. The team plans to migrate when the shutdown date comes. A colleague says that the migration means a large rewrite, so the team should put it off as long as it can. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Wait for the shutdown date, because the app keeps working until the migration lands.',
+                claimId: 'llm_apis-101',
+                feedback: 'The finding "Migrating before the shutdown date against after it" rules this out.',
+            },
+            {
+                text: 'Put the migration off, because moving a prompt-only app off a retired model takes a large rewrite.',
+                claimId: 'llm_apis-102',
+                feedback: 'The finding "Prompt-only applications against fine-tuned ones" rules this out.',
+            },
+            {
+                text: 'Track the retirement notice of each model that you call, and migrate the prompt-only app before the shutdown date, with a small change in mind.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-823. No seeLessonId: the next lesson of the group, an-upgrade-that-regresses, comes in QUIZ-824 (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover an upgrade to a newer model that regresses.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz823Lessons: readonly Lesson[] = [failuresYouDoNotSee, whenTheModelIsRetired];

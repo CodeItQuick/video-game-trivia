@@ -450,3 +450,34 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-811-10. The look at each page at 1280 px and 375 px did not run in this
   batch. The tests, the build and the snapshot ran. Step 9 of the bolt plan
   runs the look on the whole area.
+- QUIZ-823-1. In which order do the lesson 37 findings go? `-46`, `-45`,
+  `-107`, then `-106`: the provider that the reader calls first, then the
+  layers between the app and the provider, then a model that the team hosts.
+  This is the order of the plan Claims column.
+- QUIZ-823-2. Which claims does the lesson 37 detective case use? `-45`
+  supports the culprit, the gateway. `-46` supports the outage suspect and
+  `-106` the self-hosted suspect, and an invented clue rules out each one
+  (QUIZ-762-2). The case is illustrative. `-107` stays out of the case,
+  because the case has no enterprise gateway.
+- QUIZ-823-3. How do the lesson 37 findings name the models? `-46` names the
+  services Claude and ChatGPT, not models, and its finding says so. `-106`
+  names the DeepSeek, Llama and Qwen families, not versions. `-45` and `-107`
+  name no model. Only `-107` says "one study", as its boundary does.
+- QUIZ-823-4. Lesson 37 takes a table recap, not a lineup, because the four
+  rows compare different kinds of pairs (QUIZ-757-1).
+- QUIZ-823-5. Where do the `-101` boundary figures go? The 13 and 89 percent
+  and the abstraction layer go in an aside on the `-101` finding, with no gap
+  round, as the Risks section says. The gap rounds are 82 percent on `-101`
+  and 8 percent on `-102`, both in the claim text.
+- QUIZ-823-6. Does the lesson 38 ship-it offer the abstraction layer as an
+  option? No. The `-101` boundary refutes it, but `-101` already refutes the
+  wait for the shutdown date, and the takeaway does not claim that a layer or
+  a config value helps.
+- QUIZ-823-7. Lesson 38 sets no `seeLessonId`. Its next lesson,
+  `an-upgrade-that-regresses`, comes in QUIZ-824, and that merge adds the
+  link (QUIZ-753-3). Lesson 37 links to lesson 38. Batch 12 adds the link
+  from lesson 36 to lesson 37 at merge.
+- QUIZ-823-8. This worktree opens the Failures & Maintenance group, so it
+  grows the group-title literal to two titles and the boss counts to five.
+  Batch 12 also opens the group, and the conductor resolves the overlap at
+  merge.
