@@ -31781,6 +31781,36 @@ count that it gives.
 **Commit:** `. d Correct the stale LLM APIs claim counts`
 
 ---
+
+### QUIZ-826 · Two LLM APIs folklore rows cannot be the myth of a lesson
+**Type:** Bug | **Priority:** P3
+**Discovered by:** E57 batches QUIZ-813 and QUIZ-819 on 2026-11-22. The E57
+plan made each of the 13 folklore rows of `docs/research/practice/llm_apis.md`
+the myth of one lesson (Requirements Q2, answer A). The domain build refused
+two of them: `the-format-tax: unknown claim llm_apis-82` and
+`is-the-bigger-model-better: unknown claim llm_apis-78`. `check-lessons.mjs`
+reads the known claims from the generated citations, and a folklore row is
+known only when it keys a distractor. The other 11 folklore rows key a
+distractor. `-78` and `-82` key no question. Both batches dropped the myth
+and logged it (QUIZ-813-1, QUIZ-819-1). The plan note also says that all 13
+folklore rows key no question, which is wrong for 11 of them.
+
+The cost: lessons 7 and 26 ship with no myth, so E57 meets FR1.2 for 11 of
+its 13 folklore rows. The same gap waits for any area whose folklore row keys
+no question.
+
+**Value alone:** a folklore row that keys no question can be the myth of a
+lesson, or the rule that it cannot is written in `writing-a-lesson`.
+
+**Acceptance Criteria:**
+- Either `check-lessons.mjs` accepts a folklore row of the area ledger as a
+  myth, or `writing-a-lesson` says that a myth must key a distractor
+- If the check changes, lessons 7 and 26 carry the `-82` and `-78` myths
+- The domain build exits 0
+
+**Commit:** `! B Accept a folklore row that keys no question as a myth`
+
+---
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -32593,3 +32623,4 @@ count that it gives.
 | QUIZ-823 | Write the silent failure and model retirement lessons                                                                         | E57 Building on LLM APIs Lessons             | P3 | No        |
 | QUIZ-824 | Write the model upgrade and maintenance cost lessons                                                                          | E57 Building on LLM APIs Lessons             | P3 | No        |
 | QUIZ-825 | The LLM APIs research log counts the bank at 40 questions                                                                     | E57 Building on LLM APIs Lessons             | P3 | No        |
+| QUIZ-826 | Two LLM APIs folklore rows cannot be the myth of a lesson                                                                     | E57 Building on LLM APIs Lessons             | P3 | No        |
