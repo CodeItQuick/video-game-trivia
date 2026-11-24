@@ -438,6 +438,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'fast-work-in-code-you-do-not-know',
             'ai-explanations-as-onboarding',
             'explanations-that-do-more',
+            'tools-for-a-new-codebase',
+            'where-novices-look-with-ai-help',
+            'asking-the-ai-instead-of-a-teammate',
         ]),
     ],
 };

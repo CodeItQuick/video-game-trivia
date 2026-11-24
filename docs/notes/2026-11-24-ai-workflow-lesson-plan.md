@@ -73,7 +73,7 @@ references of the lesson claims.
 | 22 | Comprehension & Onboarding | `fast-work-in-code-you-do-not-know` | Fast work in code you do not know | -12, -17, -78 | | Gap (-12), Ship | 5 (11) |
 | 23 | Comprehension & Onboarding | `ai-explanations-as-onboarding` | AI explanations as onboarding | -18, -74, -122, -79 | | Lineup, Ship | 5 (16) |
 | 24 | Comprehension & Onboarding | `explanations-that-do-more` | Explanations that do more | -43, -44, -75, -121 | | Gap (-75, -121), Ship | 5 (14) |
-| 25 | Comprehension & Onboarding | `tools-for-a-new-codebase` | Tools for a new codebase | -76, -117, -118 | | Lineup, Ship | 5 (10) |
+| 25 | Comprehension & Onboarding | `tools-for-a-new-codebase` | Tools for a new codebase | -76, -117, -118 | | Detective, Ship | 5 (10) |
 | 26 | Comprehension & Onboarding | `where-novices-look-with-ai-help` | Where novices look with AI help | -45, -119, -120 | | Detective, Ship | 5 (11) |
 | 27 | Comprehension & Onboarding | `asking-the-ai-instead-of-a-teammate` | Asking the AI instead of a teammate | -42, -73, -72 | | Detective, Ship | 5 (11) |
 | 28 | Comprehension & Onboarding | `newcomers-juniors-and-agents` | Newcomers, juniors and agents | -19, -77 | -20 | Lineup, Ship | 5 (7) |
@@ -835,3 +835,49 @@ The batches log each decision here, with the ticket id first.
   limit of 8. The finding text keeps the review. The `-18` lineup card says
   that the row does not name the models. The `-12` and `-79` checks now give
   their years.
+- QUIZ-836-1. Which group does this worktree open? Comprehension & Onboarding,
+  with lessons 25 to 27 only. Lesson 22 opens the group in QUIZ-835, so the
+  conductor merges the two group entries and the group-title literal
+  (QUIZ-816-1).
+- QUIZ-836-2. What does the `show` page of lesson 25 draw? A table recap, not
+  a lineup. The `-117` boundary names no group without the tool, so its card
+  has no stated pair, and a lineup recap needs a card for each finding
+  (QUIZ-757-1). The lesson then needs a second game, so it takes a detective
+  case on `-76` with two illustrative clues, and the plan table now says
+  "Detective, Ship" for lesson 25.
+- QUIZ-836-3. Are the detective cases of lessons 26 and 27 illustrative? Yes.
+  Each case adds two invented clues that rule out the wrong suspects. In lesson
+  27, the claim clue `-72` (choice by checkability, more than by deadline)
+  helps to rule out the deadline suspect.
+- QUIZ-836-4. Which model does each finding name? None of the nine rows names a
+  model version. `-119` names ChatGPT, so its finding says that the row names
+  no model version. `-42` and `-73` name ChatGPT and Copilot as products, so
+  the findings say that the row does not name the models (QUIZ-757-3).
+- QUIZ-836-5. Step 5 read: the `-45` table cell "looked at other parts of the
+  code" stated more than "changes where novices look", and the `-42` source
+  cell named ChatGPT and Copilot for all three samples, where the row names
+  them for the interviews only. Both cells now keep the words of the row.
+- QUIZ-836-6. The `-42` badge says "Developer studies", not a count: the
+  boundary gives two samples and 13 interviews, and a sum of 161 developers is
+  a figure that no row states.
+- QUIZ-836-7. Where does each lesson link? 25 to 26 and 26 to 27, inside the
+  batch. Lesson 27 sets no `seeLessonId`, because lesson 28 is in QUIZ-837, so
+  that merge adds it (QUIZ-753-3). The link from lesson 24 to lesson 25 is a
+  cross-batch link for the conductor.
+- QUIZ-836-8. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both.
+  `lesson-check.test.ts` passed on the first run with `--testTimeout=60000`, so
+  no rerun was needed (QUIZ-810).
+- QUIZ-836-9. Fixes after the fresh read. The `-73` ship-it scenario and option
+  now speak of a reported loss, because the row grades perceptions only. The
+  `-117` recap cell names the case study and the experiment, and its check says
+  "one 2025 study with 10 developers". The lesson 25 idea, scenario and option
+  name an open-source project, the population of `-117`. The `-120` detective
+  solution says what the students did when the grader graded, not that it led
+  them to it.
+- QUIZ-836-10. Fixes after the second read. The lesson 25 detective asks for
+  the aid that a study found slower than a flow-tracing agent, and its solution
+  says that `-76` compared two AI tools, not AI against none. The `-117` check
+  names the case study and the experiment. The `-42` strings date the samples
+  2025 to 2026 and the interview tools 2023, where the old strings said 2023 to
+  2026. The lesson 26 idea names novice programmers and students.
