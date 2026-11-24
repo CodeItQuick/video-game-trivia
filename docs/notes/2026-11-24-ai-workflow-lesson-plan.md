@@ -515,3 +515,10 @@ The batches log each decision here, with the ticket id first.
   option, the scenario, the alt text and the check compare semesters, not
   ChatGPT code against answer-site code, and the date is "the semesters during
   2023".
+- QUIZ-833-12. A second read, approved by the user, found ten more strings.
+  Each `show.alt` sentence now carries the model note of its row (`-93`,
+  `-112`, `-94`, `-37`, `-14`). The `-34` badge and table cell read "One
+  trial, 2024 to 2025, ChatGPT". The `-115` text says that the row draws on
+  the two studies. The `-94` check, ship-it option and detective solution say
+  "reported" use. The `-93` check, scenario and option compare each unit of
+  copying in the 2023 semesters with earlier semesters.

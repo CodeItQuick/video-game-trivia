@@ -331,7 +331,7 @@ exports.whatStudentsKeepAfterwards = {
     idea: 'Suppose that you teach an introductory programming course, and this term the students may use a chat assistant. The marks on the weekly tasks go up, the class looks busier, and fewer students ask for help at the desk. It is tempting to call that more learning and go home early. This lesson looks at what students keep afterwards when they code with ChatGPT, in studies of students from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'In one 2026 study of 55 undergraduates, students with ChatGPT-4.5 scored 89 against 69 percent on introductory C tasks, against students with web search, but recalled less afterwards. In a first-year object-oriented course with 182 students and 2023 to 2024 ChatGPT, ChatGPT use on practical assignments made no significant difference to assignment grades or midterm results. Over seven weeks in 2025, ChatGPT support raised the motivation and engagement of 83 sophomores but made no difference to programming knowledge. After ChatGPT arrived, in the semesters during 2023, presumed plagiarism in one introductory course rose, and final-exam losses stayed proportional to the amount plagiarized.',
+        alt: 'In one 2026 study of 55 undergraduates, students with ChatGPT-4.5 scored 89 against 69 percent on introductory C tasks, against students with web search, but recalled less afterwards. In a first-year object-oriented course with 182 students and 2023 to 2024 ChatGPT, ChatGPT use on practical assignments made no significant difference to assignment grades or midterm results. Over seven weeks in 2025, ChatGPT support raised the motivation and engagement of 83 sophomores but made no difference to programming knowledge, and the row does not name the model. After ChatGPT arrived, in the semesters during 2023, presumed plagiarism in one introductory course rose, and final-exam losses stayed proportional to the amount plagiarized, in the ChatGPT 3.5 era.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides on one measure. Which side was higher?',
@@ -372,13 +372,13 @@ exports.whatStudentsKeepAfterwards = {
             heading: 'Copied work before ChatGPT against copied work after it',
             text: 'And what if a student copies the work from ChatGPT? After ChatGPT arrived, presumed plagiarism in an introductory programming course rose and moved from answer sites to ChatGPT. Final-exam losses stayed proportional to the amount plagiarized, and the loss for each unit of plagiarism did not change between semesters. One large course gave this result, compared across semesters before and during 2023, in the ChatGPT 3.5 era. The plagiarism is inferred from markers, not confirmed.',
             claimId: 'ai_workflow-93',
-            check: { statement: 'In one course, in 2023 against earlier semesters, copying from ChatGPT cost less on the final exam.', verdict: 'False' },
+            check: { statement: 'In one course, each unit of copying in 2023 cost less on the final exam than in earlier semesters.', verdict: 'False' },
             badge: 'One course, 2023, ChatGPT 3.5 era',
         },
     ],
     shipIt: {
         heading: 'Ship it',
-        scenario: 'You teach an introductory programming course, and the students may now use ChatGPT on the tasks. The plan reads the higher task scores as learning, and expects ChatGPT to lift grades and midterm results. It takes the livelier class as proof of more knowledge, and treats copying from ChatGPT as less costly on the final exam than copying was in the semesters before ChatGPT. What do you do?',
+        scenario: 'You teach an introductory programming course, and the students may now use ChatGPT on the tasks. The plan reads the higher task scores as learning, and expects ChatGPT to lift grades and midterm results. It takes the livelier class as proof of more knowledge, and assumes that each unit of copying in the 2023 semesters cost less on the final exam than in earlier semesters. What do you do?',
         hook: true,
         options: [
             {
@@ -397,7 +397,7 @@ exports.whatStudentsKeepAfterwards = {
                 feedback: 'The finding "Motivation and engagement against programming knowledge" rules this out.',
             },
             {
-                text: 'Treat copying from ChatGPT as less costly on the final exam than copying was in the semesters before ChatGPT.',
+                text: 'Assume that each unit of copying in the 2023 semesters cost less on the final exam than in earlier semesters.',
                 claimId: 'ai_workflow-93',
                 feedback: 'The finding "Copied work before ChatGPT against copied work after it" rules this out.',
             },
@@ -427,13 +427,13 @@ exports.theAssistantLearnersLikeBest = {
     idea: 'Suppose that you pick the AI tool for a programming course, and you run a quick poll of the students. One tool gives full solutions, the other gives only hints, and the poll is not close. The students love the tool with full solutions, use it every day, and their project scores look great. This lesson looks at the assistant that learners like best and what it does for them, in studies of students from 2021 to 2025.',
     show: {
         illustrative: false,
-        alt: 'In one three-arm randomized trial with 275 CS1 students in 2024 to 2025, learners rated ChatGPT, which gives full solutions, easier and more helpful than a hint-only tutor, and neither produced more learning than no AI. In surveys of 231 students in 2023 to 2024 and 855 students in 2025, how often students reported chatbot use did not predict better course results, and the link was negative or absent. In one engineering course, after generative AI became available, project scores rose and bunched near the top, so the same rubric told students apart less well, 2021 to 2022 against 2023 to 2025.',
+        alt: 'In one three-arm randomized trial with 275 CS1 students in 2024 to 2025, learners rated ChatGPT, which gives full solutions, easier and more helpful than a hint-only tutor, and neither produced more learning than no AI. In surveys of 231 students in 2023 to 2024 and 855 students in 2025, how often students reported chatbot use did not predict better course results, and the link was negative or absent, and the rows do not name the tools. In one engineering course, after generative AI became available, project scores rose and bunched near the top, so the same rubric told students apart less well, 2021 to 2022 against 2023 to 2025, and the rows do not name the tools.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-833. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['The tool that learners prefer against the tool that teaches more', 'Learners rated the full-solution assistant easier and more helpful, and neither tool produced more learning than no AI', 'One trial, 275 CS1 students, 2024 to 2025'],
+                ['The tool that learners prefer against the tool that teaches more', 'Learners rated the full-solution assistant easier and more helpful, and neither tool produced more learning than no AI', 'One trial, 2024 to 2025, ChatGPT'],
                 ['How often students use a chatbot against their course results', 'More reported use did not predict better results, and the link was negative or absent', 'Two surveys, 2023 to 2025, tools not named'],
                 ['Project scores before the tools against after them', 'Scores rose and bunched near the top, so the same rubric told students apart less well', 'One course, 2021 to 2025, tools not named'],
             ],
@@ -447,14 +447,14 @@ exports.theAssistantLearnersLikeBest = {
             text: 'Does the tool that students like best also teach them most? Learners rate an assistant that gives full solutions as easier and more helpful than a hint-only tutor, although neither one produces more learning than no AI. One three-arm randomized trial with 275 CS1 students found this in 2024 to 2025, with ChatGPT against a scaffolded tutor that withholds solutions. Only the hint-only tutor raised intrinsic motivation, and the authors call the preference a comfort trap. The row does not name the model behind ChatGPT.',
             claimId: 'ai_workflow-34',
             check: { statement: 'In one 2024 to 2025 trial, the full-solution assistant produced more learning than no AI.', verdict: 'False' },
-            badge: 'One trial, 275 CS1 students, 2024 to 2025',
+            badge: 'One trial, 2024 to 2025, ChatGPT',
             withMyth: true,
         },
         {
             heading: 'How often students use a chatbot against their course results',
             text: 'If the favorite tool does not show who learns, does the amount of use show it? How often students report using an AI chatbot does not predict better programming course results, and the link is negative or absent. A survey of 231 students in an object-oriented course found a negative correlation, with chatbots in 2023 to 2024. In a mandatory course of 855 students in 2025, usage and perceptions explained under 1 percent of final scores. Both surveys are cross-sectional and self-reported, so weaker students may simply use more, and the row does not name the tools.',
             claimId: 'ai_workflow-94',
-            check: { statement: 'In two surveys from 2023 to 2025, students who used a chatbot more got better results.', verdict: 'False' },
+            check: { statement: 'In two surveys from 2023 to 2025, students who reported more chatbot use got better results.', verdict: 'False' },
             badge: 'Two surveys, 2023 to 2025, tools not named',
         },
         {
@@ -488,7 +488,7 @@ exports.theAssistantLearnersLikeBest = {
         ],
         suspects: ['The full-solution tool taught section A more', 'Section A used its tool more, and more use gave better results', 'Learners rate a tool that gives full solutions as easier and more helpful'],
         culprit: 2,
-        solution: 'Learners rate a tool that gives full solutions as easier and more helpful. The final exam rules out more learning, and the chatbot surveys rule out more use as a route to better results. In one 2024 to 2025 trial, learners rated a full-solution assistant easier and more helpful than a hint-only tutor, and neither produced more learning than no AI.',
+        solution: 'Learners rate a tool that gives full solutions as easier and more helpful. The final exam rules out more learning and better results, and in the chatbot surveys, reported use did not predict better results. In one 2024 to 2025 trial, learners rated a full-solution assistant easier and more helpful than a hint-only tutor, and neither produced more learning than no AI.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -501,7 +501,7 @@ exports.theAssistantLearnersLikeBest = {
                 feedback: 'The finding "The tool that learners prefer against the tool that teaches more" rules this out.',
             },
             {
-                text: 'Read how often each student uses the chatbot as a sign of good course results.',
+                text: 'Read how often each student says that they use the chatbot as a sign of good course results.',
                 claimId: 'ai_workflow-94',
                 feedback: 'The finding "How often students use a chatbot against their course results" rules this out.',
             },
@@ -536,7 +536,7 @@ exports.howTheAssistantIsUsed = {
     idea: 'Suppose that your course gives every student an AI assistant, and the staff room argues about access. One side wants the tool switched off, and the other side wants it on for everyone, all day. Both sides take for granted that the presence of the tool decides what the students learn. This lesson looks at how the assistant is used, and at what guidance and exercises do to that use, in studies of learners from 2023 to 2025.',
     show: {
         illustrative: false,
-        alt: 'In late-2025 randomized experiments, three of six interaction patterns preserved learning. A GPT-4 tutor prompted to withhold answers largely removed the harm of plain chat, and the row gives no year for that result. In a 2024 study of 30 college students, students with guiding prompts for ChatGPT wrote and debugged code themselves, while unguided students pasted their code into ChatGPT. In 2023 to 2024 studies with GPT-era models, structured guidance cut random queries and the pasting of whole assignment questions, and direct LLM answers improved performance only marginally. In a 2025 quasi-experiment, students who taught a ChatGPT agent as a tutee gained more programming knowledge, and their error-correction skill did not improve.',
+        alt: 'In late-2025 randomized experiments, three of six interaction patterns preserved learning, and the row does not name the models. A GPT-4 tutor prompted to withhold answers largely removed the harm of plain chat, and the row gives no year for that result. In a 2024 study of 30 college students, students with guiding prompts for ChatGPT wrote and debugged code themselves, while unguided students pasted their code into ChatGPT. In 2023 to 2024 studies with GPT-era models, structured guidance cut random queries and the pasting of whole assignment questions, and direct LLM answers improved performance only marginally. In a 2025 quasi-experiment, students who taught a ChatGPT agent as a tutee gained more programming knowledge, and their error-correction skill did not improve.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides on one measure. Which side did better?',
@@ -568,7 +568,7 @@ exports.howTheAssistantIsUsed = {
         },
         {
             heading: 'Structured guidance on LLM use, and direct LLM answers',
-            text: 'Does guidance on how to use the tool change more than the questions? Structured guidance on how to use an LLM cut students\' random queries and the pasting of whole assignment questions. Direct LLM answers improved performance only marginally. A classroom study with 145 undergraduates and a controlled experiment with 356 online participants found this in 2023 to 2024, with GPT-era models that the row does not name.',
+            text: 'Does guidance on how to use the tool change more than the questions? Structured guidance on how to use an LLM cut students\' random queries and the pasting of whole assignment questions. Direct LLM answers improved performance only marginally. The row draws on a classroom study with 145 undergraduates and a controlled experiment with 356 online participants, 2023 to 2024, with GPT-era models that the row does not name.',
             claimId: 'ai_workflow-115',
             check: { statement: 'In 2023 to 2024 studies, direct LLM answers improved performance a lot.', verdict: 'False' },
             badge: '145 and 356 participants, 2023 to 2024, GPT-era',
