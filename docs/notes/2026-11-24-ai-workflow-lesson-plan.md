@@ -518,3 +518,8 @@ The batches log each decision here, with the ticket id first.
   and the solution, which now give the finding to the row and name both of
   its sources, the 2025 Microsoft study and the 2026 survey of 412
   professionals.
+- QUIZ-829-12. A second read, approved by the user, made four changes: the
+  `-87` badge names 2025 to 2026 Copilot, the `-81` opener asks what else rose
+  with the extra output (the row states no cost), the `-83` ship-it option and
+  scenario plan no measurement work (the row states no timing), and the `-82`
+  and `-47` badges and table cells say that the row does not name the tools.

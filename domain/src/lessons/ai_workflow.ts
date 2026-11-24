@@ -357,11 +357,11 @@ export const countingOutputInTelemetry: Lesson = {
             text: 'How does the same engineer compare with the tool and without it? Within the same engineer, weeks of heavy Copilot use completed about 40 percent more pull requests than weeks without it, at the same coding time. The returns diminished at high use. The data are 43 weeks of telemetry from 16,223 Microsoft engineers with 2025 to 2026 GitHub Copilot, and the row does not name the model. The study is observational, a preprint from the parent company of the vendor, and a pull request is only a proxy for output.',
             claimId: 'ai_workflow-87',
             check: { statement: 'In 2025 to 2026 Microsoft telemetry, the pull request gain grew at the same rate at the highest use.', verdict: 'False' },
-            badge: '16,223 Microsoft engineers, 2025 to 2026, observational',
+            badge: '16,223 Microsoft engineers, 2025 to 2026 Copilot, observational',
         },
         {
             heading: 'Code contributions against coordination time',
-            text: 'What does a project pay for the extra output? In open-source projects, Copilot use raised project-level code contributions by 5.9 percent, while coordination time rose 8 percent. Peripheral developers gained less output and more coordination time than core developers, and timely merges still rose overall. The data join GitHub Copilot usage data to public project data from 2022 to 2023, in a 2024 preprint, and the row does not name the model.',
+            text: 'What else rose along with the extra output? In open-source projects, Copilot use raised project-level code contributions by 5.9 percent, while coordination time rose 8 percent. Peripheral developers gained less output and more coordination time than core developers, and timely merges still rose overall. The data join GitHub Copilot usage data to public project data from 2022 to 2023, in a 2024 preprint, and the row does not name the model.',
             claimId: 'ai_workflow-81',
             check: { statement: 'In open-source projects with 2022 to 2023 Copilot, coordination time rose along with code contributions.', verdict: 'True' },
             badge: 'Open-source projects, 2022 to 2023 Copilot, preprint',
@@ -495,7 +495,7 @@ export const whyOneMeasureIsNotEnough: Lesson = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your company rolled out an AI assistant, and the board wants one number. The plan is one usefulness survey, with its average as the effect. It treats the measurement as a quick step at the end of the rollout, and it takes the gains that practitioners report as the measured cycle time and quality. What do you do?',
+        scenario: 'Your company rolled out an AI assistant, and the board wants one number. The plan is one usefulness survey, with its average as the effect. It plans no measurement work, because the positive impact will be easy to show. It also takes the gains that practitioners report as the measured cycle time and quality. What do you do?',
         hook: true,
         options: [
             {
@@ -504,7 +504,7 @@ export const whyOneMeasureIsNotEnough: Lesson = {
                 feedback: 'The finding "Survey answers against interviews, at one bank" rules this out.',
             },
             {
-                text: 'Leave the measurement to the end of the rollout, because the positive impact will be easy to show.',
+                text: 'Plan no measurement work, because the positive impact will be easy to show.',
                 claimId: 'ai_workflow-83',
                 feedback: 'The finding "Adopting the tool against measuring its impact" rules this out.',
             },
@@ -546,8 +546,8 @@ export const theTeamDecidesTheValue: Lesson = {
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-829. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Frequent users against infrequent users, in one team', 'Use followed how each developer saw the tool and responded to early failures, and pressure for quick gains undermined adoption', '54 developers in 27 teams, 2025, qualitative'],
-                ['The tool alone against team adoption and support', 'Team-level adoption, organizational support and peer learning decided the value', 'A Microsoft study, 2025, and 412 professionals, 2026'],
+                ['Frequent users against infrequent users, in one team', 'Use followed how each developer saw the tool and responded to early failures, and pressure for quick gains undermined adoption', '54 developers in 27 teams, 2025, qualitative, tools not named'],
+                ['The tool alone against team adoption and support', 'Team-level adoption, organizational support and peer learning decided the value', 'A Microsoft study, 2025, and 412 professionals, 2026, tools not named'],
                 ['Firms with more AI capabilities against firms with fewer', 'The gain from AI pair coding depended on data, skills upgrade and AI governance', 'Global firms, 2024, cross-sectional, tools not named'],
             ],
             claimIds: ['ai_workflow-82', 'ai_workflow-47', 'ai_workflow-85'],
@@ -560,14 +560,14 @@ export const theTeamDecidesTheValue: Lesson = {
             text: 'Why does one developer on a team use the tool often while another uses it rarely? Uneven use of AI tools inside a team follows how each developer sees the tool and responds to early failures. Pressure for quick gains without time to learn undermines adoption. Paired interviews with 54 developers in 27 teams, one frequent and one infrequent user from each, found this in 2025. The study is qualitative, and the row does not name the tools.',
             claimId: 'ai_workflow-82',
             check: { statement: 'In 2025 interviews in 27 teams, pressure for quick gains without time to learn undermined adoption.', verdict: 'True' },
-            badge: '54 developers in 27 teams, 2025, qualitative',
+            badge: '27 teams, 2025, qualitative, tools not named',
         },
         {
             heading: 'The tool alone against team adoption and support',
             text: 'What decides the value for the team as a whole? Team-level adoption, organizational support and peer learning decide how much value developers get from AI tools. The row grades this from two sources: a 2025 Microsoft study with more than 500 survey responses, interviews and observation, and a 2026 survey of 412 professionals. In the survey, governance maturity was the key moderator, with a Delta R squared of 0.14. The tools are from 2024 to 2026, and the row does not name them.',
             claimId: 'ai_workflow-47',
             check: { statement: 'In a 2025 Microsoft study and a 2026 survey, the tool alone decided the value that developers got.', verdict: 'False' },
-            badge: 'A Microsoft study, 2025, and 412 professionals, 2026',
+            badge: 'Microsoft study 2025, survey 2026, tools not named',
             withMyth: true,
         },
         {
