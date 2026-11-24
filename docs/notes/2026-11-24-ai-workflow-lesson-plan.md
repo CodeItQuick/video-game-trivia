@@ -512,3 +512,16 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-837-11. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both at
   the close.
+- QUIZ-837-12. A fresh read found six faults, and all six are fixed. `-40`
+  and `-41` now give the claim to the row and its two 2025 sources, not to
+  one survey. For `-09`, the alt text, the table cell and the badge give the
+  claim to the row, and the controlled study keeps only its mediated stress,
+  not the fatigue. The `-77` ship-it states the perception in the scenario,
+  and its feedback reports what juniors and seniors describe, because a
+  perception cannot rule out a staffing choice. `-65` varied by company, so
+  the `where-the-time-goes` ship-it says "every company". The `-19` badge
+  takes "others" as "One study, 2025 to 2026, Cursor and others". The
+  wording asked for has 9 words, and the build fails a badge over 8. So the
+  badge drops Claude Code, and the finding text keeps it. The `-40`
+  text puts "self-report" and "the row does not name the tools" in the
+  sources sentence, so the paragraph keeps 5 sentences.

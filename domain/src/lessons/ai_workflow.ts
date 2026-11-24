@@ -356,7 +356,7 @@ export const newcomersJuniorsAndAgents: Lesson = {
             text: 'Do newcomers stop arriving when a project adopts an agent? Open-source projects that adopted an AI coding agent showed no significant decline in newcomer inflow, onboarding or retention. One difference-in-differences study of 603 adopters against matched controls found this, with agents such as Cursor and Claude Code from 2025 to 2026. The row does not name the models, and it covers established projects only.',
             claimId: 'ai_workflow-19',
             check: { statement: 'In one 2025 to 2026 study, open-source projects that adopted an AI coding agent lost newcomers significantly.', verdict: 'False' },
-            badge: 'One study, 2025 to 2026, Cursor, Claude Code',
+            badge: 'One study, 2025 to 2026, Cursor and others',
             withMyth: true,
         },
         {
@@ -374,7 +374,7 @@ export const newcomersJuniorsAndAgents: Lesson = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your established open-source project and your company team both consider an AI coding agent. A maintainer wants to refuse the agent, because it will crowd newcomers out of the project. A team lead wants the opposite: seniors with the agent take every entry-level task, so that the juniors are spared the struggle. What do you do?',
+        scenario: 'Your established open-source project and your company team both consider an AI coding agent. A maintainer wants to refuse the agent, because it will crowd newcomers out of the project. A team lead wants seniors with the agent to take every entry-level task, so that the juniors are spared the struggle, although juniors and seniors in interviews describe the struggle as how juniors learn. What do you do?',
         hook: true,
         options: [
             {
@@ -385,7 +385,7 @@ export const newcomersJuniorsAndAgents: Lesson = {
             {
                 text: 'Give every entry-level task to the seniors and the agent, so that the juniors are spared the struggle.',
                 claimId: 'ai_workflow-77',
-                feedback: 'The finding "Juniors and seniors on entry-level tasks and generative AI" rules this out.',
+                feedback: 'In the finding "Juniors and seniors on entry-level tasks and generative AI", juniors and seniors describe this struggle as what juniors learned from. That is their perception, not a measure.',
             },
             {
                 text: 'Adopt the agent where it helps, watch the newcomer numbers, and keep some entry-level tasks for the juniors to learn from.',
@@ -472,7 +472,7 @@ export const whereTheTimeGoes: Lesson = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your team took up an AI assistant, and your manager plans the next quarter on the time that it saved. The plan keeps code review at its old share of the week, because the assistant only speeds up writing. It assumes a large cut in coding time that holds in every team, and it fills every saved hour with new feature work. What do you do?',
+        scenario: 'Your team took up an AI assistant, and your manager plans the next quarter on the time that it saved. The plan keeps code review at its old share of the week, because the assistant only speeds up writing. It assumes a large cut in coding time that holds in every company, and it fills every saved hour with new feature work. What do you do?',
         hook: true,
         options: [
             {
@@ -481,7 +481,7 @@ export const whereTheTimeGoes: Lesson = {
                 feedback: 'The finding "Writing code against reviewing AI output" rules this out.',
             },
             {
-                text: 'Plan on a large cut in coding time that is the same in every team.',
+                text: 'Plan on a large cut in coding time that is the same in every company.',
                 claimId: 'ai_workflow-65',
                 feedback: 'The finding "Copilot users against a control group in four companies" rules this out.',
             },
@@ -517,14 +517,14 @@ export const theVerificationLoad: Lesson = {
     idea: 'Suppose that your team finishes tasks faster with an AI assistant, and yet the developers look more tired at the end of each week. The dashboards say that everything goes well, so the complaints sound like noise. Is the speed free, or does someone pay for it later? This lesson looks at the verification load that comes with AI help, and at stress and burnout, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'Frequent AI users report faster task completion and more output, offset by a heavier code review load and persistent verification effort, while collaboration does not change, in two 2025 self-report studies, tools not named. AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks, in one controlled study of 60 participants with a single fixed 2025 to 2026 model that the row does not name. Adopting generative AI raises developer burnout through added job demands, and job resources and organizational support buffer the effect, in two cross-sectional 2025 surveys, tools not named.',
+        alt: 'Frequent AI users report faster task completion and more output, offset by a heavier code review load and persistent verification effort, while collaboration does not change, in two 2025 self-report studies, tools not named. AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks, by a row with two sources and a model that it does not name: in one controlled study of 60 participants, 2025 to 2026, a verification-load index partly mediated rising stress. Adopting generative AI raises developer burnout through added job demands, and job resources and organizational support buffer the effect, in two cross-sectional 2025 surveys, tools not named.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-837. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Faster tasks against a heavier review load', 'Faster task completion and more output, offset by a heavier code review load and persistent verification effort, with no change in collaboration', 'Two 2025 studies, self-report, tools not named'],
-                ['Less task time against a rising verification load', 'Task time fell while a verification load built up and raised stress and fatigue', 'One study, 60 participants, 2025 to 2026, model not named'],
+                ['Less task time against a rising verification load', 'Task time fell while a verification load built up and raised stress and fatigue. In one controlled study of 60 participants, a verification-load index partly mediated rising stress', 'Two sources, 2025 to 2026, model not named'],
                 ['AI adoption against burnout, with and without support', 'Adoption raised burnout through added job demands, and job resources and organizational support buffered the effect', 'Two 2025 surveys, cross-sectional, tools not named'],
             ],
             claimIds: ['ai_workflow-40', 'ai_workflow-09', 'ai_workflow-41'],
@@ -534,7 +534,7 @@ export const theVerificationLoad: Lesson = {
     findings: [
         {
             heading: 'Faster tasks against a heavier review load',
-            text: 'What do frequent AI users say about their own work? Frequent AI users report faster task completion and more output, offset by a heavier code review load and persistent verification effort, while collaboration does not change. A 2025 survey of 415 practitioners on the SPACE framework found this. A 2025 Microsoft mixed-methods study of more than 500 developers found less evidence of impact on collaboration than on efficiency and satisfaction. Both are self-report, and the row does not name the tools.',
+            text: 'What do frequent AI users say about their own work? Frequent AI users report faster task completion and more output, offset by a heavier code review load and persistent verification effort, while collaboration does not change. Two 2025 self-report sources back this, and the row does not name the tools. A survey of 415 practitioners on the SPACE framework is one. A Microsoft mixed-methods study of more than 500 developers found less evidence of impact on collaboration than on efficiency and satisfaction.',
             claimId: 'ai_workflow-40',
             check: { statement: 'In a 2025 survey, frequent AI users reported a lighter code review load.', verdict: 'False' },
             badge: 'Two 2025 studies, self-report, tools not named',
@@ -544,11 +544,11 @@ export const theVerificationLoad: Lesson = {
             text: 'Does the verification work only cost time, or does it also wear people down? AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks. One controlled study of 60 participants with a single fixed 2025 to 2026 model found 22 percent less time, and a verification-load index partly mediated the rising stress. The row does not name the model. A longitudinal survey found flow and cognitive load eroding while perceived productivity held.',
             claimId: 'ai_workflow-09',
             check: { statement: 'In one 2025 to 2026 controlled study, a verification-load index partly mediated rising stress.', verdict: 'True' },
-            badge: 'One study, 2025 to 2026, model not named',
+            badge: 'Two sources, 2025 to 2026, model not named',
         },
         {
             heading: 'AI adoption against burnout, with and without support',
-            text: 'Where does the load lead over a longer time? Adopting generative AI raises developer burnout through added job demands, and job resources and organizational support buffer the effect. A 2025 survey of 442 developers with structural equation modeling found this. In a 2025 survey of 683 technology professionals aged 21 to 35, AI use raised technology stress, then burnout, then turnover intention. Both surveys are cross-sectional, and the row does not name the tools.',
+            text: 'Where does the load lead over a longer time? Adopting generative AI raises developer burnout through added job demands, and job resources and organizational support buffer the effect. Two 2025 cross-sectional surveys back this: 442 developers with structural equation modeling, and 683 technology professionals aged 21 to 35, in whom AI use raised technology stress, then burnout, then turnover intention. The row does not name the tools.',
             claimId: 'ai_workflow-41',
             check: { statement: 'In a 2025 survey of 442 developers, job resources made the burnout effect of AI adoption stronger.', verdict: 'False' },
             badge: 'Two 2025 surveys, cross-sectional, tools not named',
