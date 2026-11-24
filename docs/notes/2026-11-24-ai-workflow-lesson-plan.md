@@ -500,3 +500,12 @@ The batches log each decision here, with the ticket id first.
   `groups.js` and `index.js` have a real change.
 - QUIZ-832-9. Skipped in this batch: step 8 of the skill and the draw check at
   375 px and 1280 px. The conductor runs both.
+- QUIZ-832-10. The fresh read found seven overclaims in short strings, and
+  each one is fixed. Two ship-it options stated a measured gain where the row
+  grades a preference or a perceived benefit (`-51`, `-108`, `-110`), and the
+  idea of lesson 13 stated a time saving that no row states. The `-11` option
+  applied a study of developers to students, so its feedback now names the
+  developers. Model notes ("not named") and populations (German developers,
+  one company, one rural university, "on 2023 assistants") were missing from
+  the `-68`, `-10`, `-51`, `-106` and `-116` badges, checks, alt text, table
+  cells and lineup results.
