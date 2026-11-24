@@ -509,3 +509,9 @@ The batches log each decision here, with the ticket id first.
   one company, one rural university, "on 2023 assistants") were missing from
   the `-68`, `-10`, `-51`, `-106` and `-116` badges, checks, alt text, table
   cells and lineup results.
+- QUIZ-832-11. The second read found two more short strings to fix. The `-68`
+  lineup card and the lesson 14 alt text put the 2024 Copilot evaluation into
+  the 2025 model experiment, so each one now gives the experiment and the
+  evaluation in two sentences, with the C and C++ lag of the evaluation. The
+  lesson 13 detective solution now names its population, German software
+  engineers.

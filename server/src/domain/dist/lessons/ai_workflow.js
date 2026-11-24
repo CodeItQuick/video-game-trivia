@@ -387,7 +387,7 @@ exports.whatDevelopersWantToDelegate = {
         ],
         suspects: ['The developers want no AI help at all', 'Company policy forbids the tool', 'The tool lacks the context of the project'],
         culprit: 2,
-        solution: 'The tool lacks the context of the project. The daily use for tests and docstrings rules out a dislike of all AI help, and the approved policy rules out the policy. The developers say that the suggestions do not know the service, and in the 2026 study, limited awareness of project context was the largest barrier.',
+        solution: 'The tool lacks the context of the project. The daily use for tests and docstrings rules out a dislike of all AI help, and the approved policy rules out the policy. The developers say that the suggestions do not know the service, and in the 2026 study of German software engineers, limited awareness of project context was the largest barrier.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -435,14 +435,14 @@ exports.nicheLanguagesAndOtherWork = {
     idea: 'Suppose that your team does not write the popular languages that every AI demo uses. You maintain a product in a niche modeling language, you migrate an old Java service to Python, and you write the requirements for the next release. Will an AI assistant help with any of that, or only with mainstream web code? This lesson looks at how AI help fits niche languages, translation and requirements work, in studies from 2021 to 2026.',
     show: {
         illustrative: false,
-        alt: 'AI coding help succeeded far more often in mainstream languages and frameworks than in niche ones, in a 2025 model experiment with models not named, and a 2024 Copilot field evaluation. In a niche agent-based modeling language, experts reported more benefit from an LLM assistant than novices, in 30 interviews in 2024 with GPT-era models. Even imperfect AI translations helped engineers translate Java to Python with fewer errors than working alone, in one study of 32 engineers with a 2021 code translation model. Generative AI cut task time for requirements engineering professionals at every complexity level, with 41 professionals at one company, 2026, tool not named, not randomized.',
+        alt: 'AI coding help succeeded far more often in mainstream languages and frameworks than in niche ones, in a 2025 model experiment, models not named. A 2024 Copilot field evaluation agrees, where C and C++ work lagged. In a niche agent-based modeling language, experts reported more benefit from an LLM assistant than novices, in 30 interviews in 2024 with GPT-era models. Even imperfect AI translations helped engineers translate Java to Python with fewer errors than working alone, in one study of 32 engineers with a 2021 code translation model. Generative AI cut task time for requirements engineering professionals at every complexity level, with 41 professionals at one company, 2026, tool not named, not randomized.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides on the measure that it names first. Which side did better?',
             bins: ['The first side did better', 'The second side did better'],
             // QUIZ-832. The recap after the findings, one card for each finding, in their order. Every row favors one side, so the -110 card takes the form "B, against A" (QUIZ-771-2).
             cards: [
-                { label: 'Success of AI coding help: mainstream languages and frameworks, against niche ones', bin: 0, result: 'Mainstream languages and frameworks succeeded far more often, in a 2025 model experiment with models not named, and a 2024 Copilot field evaluation.' },
+                { label: 'Success of AI coding help: mainstream languages and frameworks, against niche ones', bin: 0, result: 'Mainstream languages and frameworks succeeded far more often, in a 2025 model experiment, models not named. A 2024 Copilot field evaluation agrees, where C and C++ work lagged.' },
                 { label: 'Reported benefit from an LLM assistant in a niche language: novices, against experts', bin: 1, result: 'Experts reported more benefit and were more willing to adopt it, in 30 interviews in 2024, GPT-era models, perceived benefit only.' },
                 { label: 'Errors in Java to Python translation: engineers with imperfect AI translations, against engineers alone', bin: 0, result: 'The engineers with imperfect AI translations made fewer errors, in one study of 32 engineers with a 2021 code translation model.' },
                 { label: 'Task time in requirements engineering: with generative AI, against without', bin: 0, result: 'Generative AI cut task time at every complexity level, with 41 professionals at one company, 2026, tool not named, not randomized.' },
