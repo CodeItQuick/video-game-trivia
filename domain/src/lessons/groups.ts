@@ -407,6 +407,10 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
     ],
     ai_workflow: [
-        workflowGroup(productivityMeasurement, []),
+        workflowGroup(productivityMeasurement, [
+            'the-size-of-the-speed-gain',
+            'what-developers-think-they-gained',
+            'from-task-gains-to-shipped-work',
+        ]),
     ],
 };

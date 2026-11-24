@@ -442,3 +442,30 @@ claim is a duplicate of a claim that a lesson of another area teaches.
 ## Decision log
 
 The batches log each decision here, with the ticket id first.
+
+- QUIZ-828-1. Which commit opens the area? The wiring alone, as
+  `! f Open the AI-Assisted Workflow lesson area` (`0151f061`), because the
+  build and the tests pass with an empty `quiz828Lessons` array, as QUIZ-811 did.
+- QUIZ-828-2. What does the `show` page of lessons 1 to 3 draw? A table recap,
+  one row a finding with its badge. The plan names gap guessers and a ship-it
+  for each, and no lineup, and each lesson compares different kinds of pairs.
+- QUIZ-828-3. Which rounds does lesson 2 ask on `-06`? The forecast (24) and
+  the self-report afterwards (20), not the measured 19 percent slower. The
+  finding then shows the measured figure, so the gap between the guess and the
+  measure is the point of the page. Both values are in the claim text.
+- QUIZ-828-4. Where do the `-01` boundary trials go (55.8 percent with 2022
+  Copilot, about 21 percent with Google internal tools in 2024)? In an aside of
+  the `-01` finding, each figure with its tool and year. No game asks for them.
+- QUIZ-828-5. Which finding carries each myth? `-07` goes on `-06` and `-28` on
+  `-30`, as the plan names. `-07` states the sign error of the `-06` trial, and
+  `-28` (no model, no year) keeps the words of its row only.
+- QUIZ-828-6. Where does lesson 3 link? Nowhere yet. Lesson 4
+  (`counting-output-in-telemetry`) is in QUIZ-829, so that merge adds the
+  `seeLessonId` (QUIZ-753-3). `notCovered` names lines of code as a measure,
+  which `code_quality-84` keeps.
+- QUIZ-828-7. The `-32` finding says that "the row calls this consistent with
+  human review as the binding constraint", because the boundary states it as
+  "consistent with", not as a measured cause.
+- QUIZ-828-8. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both at
+  the close.
