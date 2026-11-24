@@ -3079,14 +3079,14 @@ exports.trustInTheAssistant = {
     idea: 'Suppose that your company puts a group of student interns on a legacy code base, next to its own developers, and everyone gets an AI coding assistant. One manager takes the high trust of the interns in the assistant as a sign that they judge its help well. Another manager plans a trust survey to tell who leans on the tool. This lesson looks at trust in the assistant, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Each card compares two sides on one measure. Across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant, higher trust went with worse discrimination between correct and incorrect suggestions. Students\' trust in Copilot rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot. Sustained use did not change how trustworthy developers found the generated code, in one trial at a large company with 2024 tools. For novices under time pressure, trust did not predict how much they followed the AI tool, in 27 novices, a 2026 preprint with tools that the row does not name.',
+        alt: 'Each card compares two sides on one measure. In a study of 432 undergraduates with a 2025 to 2026 chatbot, higher trust went with worse discrimination between correct and incorrect suggestions. Students\' trust in Copilot rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot. Sustained use did not change how trustworthy developers found the generated code, in one trial at a large company with 2024 tools. For novices under time pressure, trust did not predict how much they followed the AI tool, in 27 novices, a 2026 preprint with tools that the row does not name.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides on one measure. Which side scored higher?',
             bins: ['The first side scored higher', 'The second side scored higher', 'Neither side scored higher'],
             // QUIZ-838. The recap after the findings, one card for each finding, in their order. The -123 card takes its first clause (QUIZ-758-1).
             cards: [
-                { label: 'Telling correct suggestions from incorrect ones: students with higher trust, against students with lower trust', bin: 1, result: 'Higher trust went with worse discrimination, so more wrong suggestions were accepted, across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant.' },
+                { label: 'Telling correct suggestions from incorrect ones: students with higher trust, against students with lower trust', bin: 1, result: 'Higher trust went with worse discrimination, so more wrong suggestions were accepted, in 432 undergraduates with a 2025 to 2026 chatbot.' },
                 { label: 'Trust in Copilot: students after ten days, against the same students after one hour', bin: 0, result: 'Trust rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot.' },
                 { label: 'How trustworthy developers find the generated code over three weeks of sustained use', bin: 2, result: 'Sustained use did not change it, in one trial at a large company with 2024 tools.' },
                 { label: 'How much novices followed the AI tool: novices with higher trust, against novices with lower trust', bin: 2, result: 'Trust did not predict how much they followed it, in 27 novices under time pressure, a 2026 preprint with tools that the row does not name.' },
@@ -3097,10 +3097,10 @@ exports.trustInTheAssistant = {
     findings: [
         {
             heading: 'Students with higher trust against students with lower trust',
-            text: 'Is more trust in the assistant a good thing? Across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant, higher trust went with worse discrimination between correct and incorrect suggestions, so more wrong suggestions were accepted. The chatbot carried planted errors, and the row does not name the model. In the 2023 to 2024 class, 92 percent of students shown an incorrect answer got the question wrong. These were students, not professionals.',
+            text: 'Is more trust in the assistant a good thing? In a study of 432 undergraduates with a 2025 to 2026 chatbot, higher trust went with worse discrimination between correct and incorrect suggestions, so more wrong suggestions were accepted. The chatbot carried planted errors, and the row does not name the model. In the 2023 to 2024 class, 92 percent of students shown an incorrect answer got the question wrong. These were students, not professionals.',
             claimId: 'ai_workflow-16',
             check: { statement: 'In studies of undergraduates from 2023 to 2026, higher trust went with better discrimination.', verdict: 'False' },
-            badge: 'Undergraduates, 2023 to 2026, students not professionals',
+            badge: 'Students, 2023 to 2026, not professionals',
         },
         {
             heading: 'Students after ten days against after one hour',
