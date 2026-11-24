@@ -6,6 +6,7 @@ import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_quest
 import { VIBE_CODING_CATEGORIES, type VibeCodingCategory } from '../vibe_coding_questions/vibe-coding-categories.js';
 import { AGENT_SPECS_CATEGORIES, type AgentSpecsCategory } from '../agent_specs_questions/agent-specs-categories.js';
 import { LLM_APIS_CATEGORIES, type LLMApisCategory } from '../llm_apis_questions/llm-apis-categories.js';
+import { AI_WORKFLOW_CATEGORIES, type AIWorkflowCategory } from '../ai_workflow_questions/ai-workflow-categories.js';
 
 /**
  * The groups of an area's lessons, in reading order. QUIZ-584. One list holds
@@ -21,6 +22,7 @@ import { LLM_APIS_CATEGORIES, type LLMApisCategory } from '../llm_apis_questions
  * The Vibe Coding order is in `docs/notes/2026-11-22-vibe-coding-lesson-plan.md` (E55).
  * The Agent Specs & Planning order is in `docs/notes/2026-11-22-agent-specs-lesson-plan.md` (E56).
  * The Building on LLM APIs order is in `docs/notes/2026-11-22-llm-apis-lesson-plan.md` (E57).
+ * The AI-Assisted Workflow order is in `docs/notes/2026-11-24-ai-workflow-lesson-plan.md` (E58).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -53,6 +55,10 @@ const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCr
 const apisGroup = (title: LLMApisCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
 const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming, failuresMaintenance] = LLM_APIS_CATEGORIES;
+
+const workflowGroup = (title: AIWorkflowCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [productivityMeasurement] = AI_WORKFLOW_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -399,5 +405,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'an-upgrade-that-regresses',
             'what-an-integration-costs-to-keep',
         ]),
+    ],
+    ai_workflow: [
+        workflowGroup(productivityMeasurement, []),
     ],
 };

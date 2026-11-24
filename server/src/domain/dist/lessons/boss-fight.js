@@ -37,6 +37,10 @@ const junior_js_8 = __importDefault(require("../llm_apis_questions/junior.js"));
 const mid_js_8 = __importDefault(require("../llm_apis_questions/mid.js"));
 const senior_js_8 = __importDefault(require("../llm_apis_questions/senior.js"));
 const staff_js_8 = __importDefault(require("../llm_apis_questions/staff.js"));
+const junior_js_9 = __importDefault(require("../ai_workflow_questions/junior.js"));
+const mid_js_9 = __importDefault(require("../ai_workflow_questions/mid.js"));
+const senior_js_9 = __importDefault(require("../ai_workflow_questions/senior.js"));
+const staff_js_9 = __importDefault(require("../ai_workflow_questions/staff.js"));
 const BOSS_QUESTIONS = 5;
 /** The banks of each area that has lessons, every tier in one list. */
 exports.lessonBanks = {
@@ -48,6 +52,7 @@ exports.lessonBanks = {
     vibe_coding: [...junior_js_6.default, ...mid_js_6.default, ...senior_js_6.default, ...staff_js_6.default],
     agent_specs: [...junior_js_7.default, ...mid_js_7.default, ...senior_js_7.default, ...staff_js_7.default],
     llm_apis: [...junior_js_8.default, ...mid_js_8.default, ...senior_js_8.default, ...staff_js_8.default],
+    ai_workflow: [...junior_js_9.default, ...mid_js_9.default, ...senior_js_9.default, ...staff_js_9.default],
 };
 /**
  * Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim

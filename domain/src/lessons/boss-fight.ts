@@ -33,6 +33,10 @@ import juniorApis from '../llm_apis_questions/junior.js';
 import midApis from '../llm_apis_questions/mid.js';
 import seniorApis from '../llm_apis_questions/senior.js';
 import staffApis from '../llm_apis_questions/staff.js';
+import juniorWorkflow from '../ai_workflow_questions/junior.js';
+import midWorkflow from '../ai_workflow_questions/mid.js';
+import seniorWorkflow from '../ai_workflow_questions/senior.js';
+import staffWorkflow from '../ai_workflow_questions/staff.js';
 
 /** A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600. */
 export type BossQuestion = {
@@ -56,6 +60,7 @@ export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
     vibe_coding: [...juniorVibe, ...midVibe, ...seniorVibe, ...staffVibe],
     agent_specs: [...juniorSpecs, ...midSpecs, ...seniorSpecs, ...staffSpecs],
     llm_apis: [...juniorApis, ...midApis, ...seniorApis, ...staffApis],
+    ai_workflow: [...juniorWorkflow, ...midWorkflow, ...seniorWorkflow, ...staffWorkflow],
 };
 
 /**

@@ -9,6 +9,7 @@ const prompting_categories_js_1 = require("../prompting_questions/prompting-cate
 const vibe_coding_categories_js_1 = require("../vibe_coding_questions/vibe-coding-categories.js");
 const agent_specs_categories_js_1 = require("../agent_specs_questions/agent-specs-categories.js");
 const llm_apis_categories_js_1 = require("../llm_apis_questions/llm-apis-categories.js");
+const ai_workflow_categories_js_1 = require("../ai_workflow_questions/ai-workflow-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
 const evaluationGroup = (title, lessonIds) => ({ title, lessonIds });
@@ -25,6 +26,8 @@ const specsGroup = (title, lessonIds) => ({ title, lessonIds });
 const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
 const apisGroup = (title, lessonIds) => ({ title, lessonIds });
 const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming, failuresMaintenance] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
+const workflowGroup = (title, lessonIds) => ({ title, lessonIds });
+const [productivityMeasurement] = ai_workflow_categories_js_1.AI_WORKFLOW_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -370,5 +373,8 @@ exports.lessonGroups = {
             'an-upgrade-that-regresses',
             'what-an-integration-costs-to-keep',
         ]),
+    ],
+    ai_workflow: [
+        workflowGroup(productivityMeasurement, []),
     ],
 };
