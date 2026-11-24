@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz828Lessons = exports.fromTaskGainsToShippedWork = exports.whatDevelopersThinkTheyGained = exports.theSizeOfTheSpeedGain = void 0;
+exports.quiz832Lessons = exports.higherScoresWithoutMoreLearning = exports.nicheLanguagesAndOtherWork = exports.whatDevelopersWantToDelegate = exports.quiz828Lessons = exports.fromTaskGainsToShippedWork = exports.whatDevelopersThinkTheyGained = exports.theSizeOfTheSpeedGain = void 0;
 // The lessons of AI-Assisted Workflow, in twelve batches (E58). The plan is
 // docs/notes/2026-11-24-ai-workflow-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -316,3 +316,294 @@ exports.fromTaskGainsToShippedWork = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz828Lessons = [exports.theSizeOfTheSpeedGain, exports.whatDevelopersThinkTheyGained, exports.fromTaskGainsToShippedWork];
+// ---- QUIZ-832: lessons 13 to 15, Task & Setting Fit and Learning & Skill Formation. ----
+exports.whatDevelopersWantToDelegate = {
+    id: 'what-developers-want-to-delegate',
+    area: 'ai_workflow',
+    title: 'What developers want to delegate',
+    claimIds: ['ai_workflow-51', 'ai_workflow-108', 'ai_workflow-97'],
+    headings: {
+        idea: 'Where Does the Team Start?',
+        show: 'What Each Study Found',
+        apply: 'Planning the Rollout',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your company just bought AI assistant seats for every developer, and you must decide where the team starts. The vendor demo writes a whole feature, so the obvious start is the feature code. Yet a tool that nobody wants to use for a task saves no time on that task. This lesson looks at what developers want to delegate, who sees the benefit and what stands in the way, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'In a survey of 481 programmers on 2023 assistants, developers most wanted to delegate writing tests and natural-language artifacts such as docstrings, and named trust, company policy and missing project context as reasons not to use an assistant. Among German software engineers in 2026, experience level moderated the perceived benefit of generative AI, organization size shaped tool choice and intensity of use, and limited awareness of project context was the largest barrier. For data scientists, in one 2025 study, the acceptance and usefulness of AI code recommendations differed significantly between descriptive and predictive tasks. None of the rows names the models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-832. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['The tasks developers want to hand over', 'Writing tests and natural-language artifacts such as docstrings. Trust, company policy and missing project context are reasons not to use an assistant', 'Survey of 481 programmers, 2023 assistants, preferences only'],
+                ['Experience level, organization size and project context', 'Experience level moderated the perceived benefit, organization size shaped tool choice and intensity of use, and limited awareness of project context was the largest barrier', '18 interviews and 109 developers, 2026, tools not named'],
+                ['Descriptive tasks against predictive tasks in data science', 'The acceptance and usefulness of AI code recommendations differed significantly', 'One study, data scientists, 2025, model not named'],
+            ],
+            claimIds: ['ai_workflow-51', 'ai_workflow-108', 'ai_workflow-97'],
+        },
+    },
+    // QUIZ-832. From the reader's own case (what developers want to hand over), to who sees the benefit and what blocks it, to the limit of one figure across a kind of work.
+    findings: [
+        {
+            heading: 'The tasks developers want to hand over',
+            text: 'Which tasks do developers want to hand to an assistant? Developers most want to delegate writing tests and natural-language artifacts such as docstrings to an AI assistant. They name trust, company policy and missing project context as reasons not to use one. A survey of 481 programmers on five activities found this with 2023 assistants, and the row does not name the models. These are preferences, not measured gains.',
+            claimId: 'ai_workflow-51',
+            check: { statement: 'In a 2023 survey of 481 programmers, writing tests was among the tasks they most wanted to delegate.', verdict: 'True' },
+            badge: 'Survey of 481 programmers, 2023, preferences only',
+        },
+        {
+            heading: 'Experience level, organization size and project context',
+            text: 'Does every developer see the same benefit? Among German software engineers, experience level moderated the perceived benefit of generative AI. Organization size shaped the choice of tool and the intensity of use. Limited awareness of project context was the largest barrier, which agrees with the survey above on missing project context. The study ran 18 interviews and a survey of 109 developers in 2026, and the row does not name the tools.',
+            claimId: 'ai_workflow-108',
+            check: { statement: 'In a 2026 study of German developers, limited awareness of project context was the largest barrier.', verdict: 'True' },
+            badge: 'German developers, 2026, tools not named',
+        },
+        {
+            heading: 'Descriptive tasks against predictive tasks in data science',
+            text: 'Does one acceptance figure hold across a whole kind of work? For data scientists, the acceptance and usefulness of AI code recommendations differed significantly between descriptive and predictive tasks. Naming the data science step in the prompt also raised acceptance, and offering alternatives did not. One mixed-methods study with a research assistant interface found this in 2025, and the row does not name the model.',
+            claimId: 'ai_workflow-97',
+            check: { statement: 'In one 2025 study, data scientists accepted AI code recommendations at the same rate for descriptive and predictive tasks.', verdict: 'False' },
+            badge: 'One study, data scientists, 2025, model not named',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'Your company approved an AI assistant for all code last quarter. The usage logs now show that the developers of the large legacy service barely use it for their feature work. Find the main reason.',
+        illustrative: true,
+        clues: [
+            { label: 'The usage logs', text: 'The same developers use the assistant every day to write tests and docstrings.' },
+            { label: 'The policy', text: 'The company policy approved the assistant for all code, the legacy service included, last quarter.' },
+            { label: 'The team retro', text: 'In a retro, the developers said that the suggestions do not know the modules and conventions of the service.' },
+            {
+                label: 'The 2023 survey', claimId: 'ai_workflow-51',
+                text: 'In a survey of 481 programmers on 2023 assistants, developers named trust, company policy and missing project context as reasons not to use an assistant.',
+            },
+            {
+                label: 'The 2026 study', claimId: 'ai_workflow-108',
+                text: 'In a 2026 study of German software engineers, limited awareness of project context was the largest barrier.',
+            },
+        ],
+        suspects: ['The developers want no AI help at all', 'Company policy forbids the tool', 'The tool lacks the context of the project'],
+        culprit: 2,
+        solution: 'The tool lacks the context of the project. The daily use for tests and docstrings rules out a dislike of all AI help, and the approved policy rules out the policy. The developers say that the suggestions do not know the service, and in the 2026 study, limited awareness of project context was the largest barrier.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'You lead the rollout of an AI assistant. The plan starts with the core feature code and leaves tests and docstrings to people. It expects the same benefit at every experience level. For the data science team, it reports one acceptance figure across all of their tasks. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Start with the core feature code, and leave tests and docstrings to people.',
+                claimId: 'ai_workflow-51',
+                feedback: 'The finding "The tasks developers want to hand over" rules this out.',
+            },
+            {
+                text: 'Expect the same benefit from the tool at every experience level.',
+                claimId: 'ai_workflow-108',
+                feedback: 'The finding "Experience level, organization size and project context" rules this out.',
+            },
+            {
+                text: 'Judge the tool for the data science team by one acceptance figure across all of their tasks.',
+                claimId: 'ai_workflow-97',
+                feedback: 'The finding "Descriptive tasks against predictive tasks in data science" rules this out.',
+            },
+            {
+                text: 'Start with the tasks that developers want to hand over, give the tool the context of the project, and look at the benefit by experience level and by task type.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover where developers find the most value from the tool, or how AI help fares in niche languages.',
+        seeLessonId: 'niche-languages-and-other-work',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.nicheLanguagesAndOtherWork = {
+    id: 'niche-languages-and-other-work',
+    area: 'ai_workflow',
+    title: 'Niche languages and other work',
+    claimIds: ['ai_workflow-68', 'ai_workflow-110', 'ai_workflow-69', 'ai_workflow-106'],
+    headings: {
+        idea: 'Does AI Help Reach Your Corner of the Work?',
+        show: 'Which Side Did Better',
+        apply: 'Planning Beyond the Mainstream',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team does not write the popular languages that every AI demo uses. You maintain a product in a niche modeling language, you migrate an old Java service to Python, and you write the requirements for the next release. Will an AI assistant help with any of that, or only with mainstream web code? This lesson looks at how AI help fits niche languages, translation and requirements work, in studies from 2021 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'AI coding help succeeded far more often in mainstream languages and frameworks than in niche ones, in a 2025 model experiment and a 2024 Copilot field evaluation. In a niche agent-based modeling language, experts reported more benefit from an LLM assistant than novices, in 30 interviews in 2024 with GPT-era models. Even imperfect AI translations helped engineers translate Java to Python with fewer errors than working alone, in one study of 32 engineers with a 2021 code translation model. Generative AI cut task time for requirements engineering professionals at every complexity level, in one 2026 experiment with 41 professionals, not randomized.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides on the measure that it names first. Which side did better?',
+            bins: ['The first side did better', 'The second side did better'],
+            // QUIZ-832. The recap after the findings, one card for each finding, in their order. Every row favors one side, so the -110 card takes the form "B, against A" (QUIZ-771-2).
+            cards: [
+                { label: 'Success of AI coding help: mainstream languages and frameworks, against niche ones', bin: 0, result: 'Mainstream languages and frameworks succeeded far more often, in a 2025 model experiment and a 2024 Copilot field evaluation.' },
+                { label: 'Reported benefit from an LLM assistant in a niche language: novices, against experts', bin: 1, result: 'Experts reported more benefit and were more willing to adopt it, in 30 interviews in 2024, GPT-era models, perceived benefit only.' },
+                { label: 'Errors in Java to Python translation: engineers with imperfect AI translations, against engineers alone', bin: 0, result: 'The engineers with imperfect AI translations made fewer errors, in one study of 32 engineers with a 2021 code translation model.' },
+                { label: 'Task time in requirements engineering: with generative AI, against without', bin: 0, result: 'Generative AI cut task time at every complexity level, in one 2026 experiment with 41 professionals, tool not named, not randomized.' },
+            ],
+        },
+    },
+    // QUIZ-832. From the reader's own case (a language that is not mainstream), to who gains in it, to help that is not perfect, to work beyond code.
+    findings: [
+        {
+            heading: 'Mainstream languages and frameworks against niche ones',
+            text: 'Does AI coding help work as well in your language as in the popular ones? AI coding help succeeds far more often in mainstream languages and frameworks than in niche ones. A model experiment with thousands of algorithmic tasks and hundreds of framework-selection tasks found this with 2025 models, and it is not a developer study. The 2024 Copilot field evaluation agrees, where C and C++ work lagged. The row does not name the 2025 models.',
+            claimId: 'ai_workflow-68',
+            check: { statement: 'In a 2025 model experiment, AI coding help succeeded about as often in niche languages as in mainstream ones.', verdict: 'False' },
+            badge: 'Model experiment, 2025 models, and 2024 Copilot',
+        },
+        {
+            heading: 'Experts against novices in a niche language',
+            text: 'Who gets the most from an assistant in a niche language? In a niche agent-based modeling language, experts reported more benefit from an LLM assistant than novices, and they were more willing to adopt it. The authors trace the gap to the knowledge that novices lack. The study ran 30 interviews in 2024 with users of ChatGPT and of a purpose-built NetLogo assistant, on GPT-era models that the row does not name. It measured perceived benefit only.',
+            claimId: 'ai_workflow-110',
+            check: { statement: 'In 30 interviews from 2024, novices reported more benefit from an LLM assistant than experts in a niche language.', verdict: 'False' },
+            badge: '30 interviews, 2024, GPT-era models, perceived benefit',
+        },
+        {
+            heading: 'Imperfect AI translations against working alone',
+            text: 'What if the AI help is not good enough to trust as it is? Even imperfect AI translations helped engineers translate Java to Python with fewer errors than working alone. Several candidate translations changed the work more than better ones did. One study of 32 software engineers found this with a 2021 code translation model, before chat assistants, and the row does not name the model.',
+            claimId: 'ai_workflow-69',
+            check: { statement: 'In one study with a 2021 model, imperfect AI translations led engineers to more errors than working alone.', verdict: 'False' },
+            badge: 'One study, 32 engineers, 2021 translation model',
+        },
+        {
+            heading: 'Simple requirements tasks against complex ones',
+            text: 'Does the help reach work beyond code, such as requirements? Generative AI cut task time for requirements engineering professionals at every complexity level. It raised requirements quality mainly on the simpler tasks. An online experiment with 41 requirements engineering professionals at one manufacturing company found this in 2026, and the row does not name the tool. The experiment was not randomized.',
+            claimId: 'ai_workflow-106',
+            check: { statement: 'In a 2026 experiment at one company, generative AI cut requirements task time only on the simpler tasks.', verdict: 'False' },
+            badge: '41 professionals, one company, 2026, not randomized',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team maintains a product in a niche agent-based modeling language, migrates an old Java service to Python, and writes the requirements for the next release. The plan expects the same success from AI help in the niche language as in mainstream ones, and gives the assistant to the novices first. It holds back the AI translations until they are perfect, and uses generative AI only on the simple requirements tasks. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Expect AI coding help to succeed as often in the niche language as in mainstream ones.',
+                claimId: 'ai_workflow-68',
+                feedback: 'The finding "Mainstream languages and frameworks against niche ones" rules this out.',
+            },
+            {
+                text: 'Give the niche-language assistant to the novices first, because they have the most to gain.',
+                claimId: 'ai_workflow-110',
+                feedback: 'The finding "Experts against novices in a niche language" rules this out.',
+            },
+            {
+                text: 'Hold back the AI translations until the model gets them right.',
+                claimId: 'ai_workflow-69',
+                feedback: 'The finding "Imperfect AI translations against working alone" rules this out.',
+            },
+            {
+                text: 'Use generative AI only on the simple requirements tasks, because it saves time on nothing else.',
+                claimId: 'ai_workflow-106',
+                feedback: 'The finding "Simple requirements tasks against complex ones" rules this out.',
+            },
+            {
+                text: 'Expect less from AI help in the niche language and let the experts lead there, use imperfect translations as drafts, and use generative AI on requirements tasks of every complexity, with a check on the quality of the complex ones.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the quality of AI-written code, or what AI help does to what learners learn.',
+        seeLessonId: 'higher-scores-without-more-learning',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.higherScoresWithoutMoreLearning = {
+    id: 'higher-scores-without-more-learning',
+    area: 'ai_workflow',
+    title: 'Higher scores without more learning',
+    claimIds: ['ai_workflow-10', 'ai_workflow-11', 'ai_workflow-116', 'ai_workflow-15'],
+    headings: {
+        idea: 'Do Better Scores Mean More Learning?',
+        show: 'Which Side Did Better',
+        apply: 'Teaching With the Assistant',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you teach a programming course, and the students who use an AI assistant post the best exercise scores of the term. The gradebook looks great, and the students feel fast. But a score on an exercise and the knowledge in a head are two different things. This lesson looks at what AI help does to scores and to learning, in studies from 2023 to 2025 with students, novices and developers who learned a new library.',
+    show: {
+        illustrative: false,
+        alt: 'AI assistance raised exercise scores while knowledge gain and comprehension did not go up, in a meta-analysis, a randomized trial with 275 students using 2024 to 2025 ChatGPT and a within-subjects study with 2025 Copilot. Developers who learned a new library with an AI assistant scored lower on conceptual understanding, code reading and debugging, with no significant average speed gain, in randomized experiments with a late-2025 chat assistant, model not named. Novices with ChatGPT finished more problems and wrote more advanced code, while novices without it gained significantly more on the post-test, in one July 2024 study of 30 sophomores with ChatGPT that defaulted to GPT-4o.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares learners with AI help and learners without it, on the first measure that its study names. Which side did better?',
+            bins: ['With AI help did better', 'Without AI help did better'],
+            // QUIZ-832. The recap after the findings, one card for each finding, in their order. The -10 and -116 cards take their first clause (QUIZ-758-1), and each result gives the learning side.
+            cards: [
+                { label: 'Exercise scores: learners with AI help, against learners without', bin: 0, result: 'Exercise scores went up with AI help, while knowledge gain and comprehension did not, in studies with students, 2024 to 2025 ChatGPT and 2025 Copilot.' },
+                { label: 'Conceptual understanding of a new library: developers with an AI assistant, against developers without', bin: 1, result: 'The developers with the assistant scored lower, with no significant average speed gain, in randomized experiments with a late-2025 assistant, model not named.' },
+                { label: 'Problems finished: novices with ChatGPT, against novices without', bin: 0, result: 'Novices with ChatGPT finished more, while novices without it gained significantly more on the post-test, in one July 2024 study of 30 sophomores, GPT-4o.' },
+            ],
+        },
+    },
+    // QUIZ-832. From the reader's own case (the exercise scores), to learners who pick up a new library, to novices who finish more and learn less.
+    findings: [
+        {
+            heading: 'Exercise scores against knowledge gain',
+            text: 'Do higher exercise scores with AI help mean that the learners learned more? AI assistance raises task performance without raising learning: exercise scores go up while knowledge gain and comprehension do not. A meta-analysis of learning outcomes found g = 0.14, with an interval that crosses zero. A randomized trial with 275 students who used 2024 to 2025 ChatGPT, and a within-subjects study with 2025 Copilot in an unfamiliar codebase, agree. These are educational and graduate settings, so the row infers skill growth on the job.',
+            claimId: 'ai_workflow-10',
+            check: { statement: 'In studies with students, AI assistance raised exercise scores and knowledge gain alike.', verdict: 'False' },
+            badge: 'Students, 2024 to 2025 ChatGPT and 2025 Copilot',
+            withMyth: true,
+        },
+        {
+            heading: 'Learning a new library with an assistant against without one',
+            text: 'What if the learners are developers who pick up a new library? Developers who learned a new library with an AI assistant scored lower on conceptual understanding, code reading and debugging. They also had no significant average speed gain. Randomized experiments on an asynchronous Python library found this with a late-2025 chat assistant, and the row does not name the model. A programming-education quasi-experiment with 2023 to 2024 ChatGPT also found weaker long-term knowledge transfer under heavy reliance.',
+            claimId: 'ai_workflow-11',
+            check: { statement: 'In randomized experiments with a late-2025 assistant, developers who learned a new library with it scored higher on debugging.', verdict: 'False' },
+            badge: 'Randomized experiments, late-2025 assistant, model not named',
+        },
+        {
+            heading: 'Novices with ChatGPT against novices without it',
+            text: 'And the novices who finish more problems with the tool? Novices who solved programming problems with ChatGPT finished more and wrote more advanced code. Novices without it gained significantly more on the post-test. A randomized study with 30 sophomores at one rural university found this in July 2024, with ChatGPT that defaulted to GPT-4o. The study is small, and it agrees with the first finding.',
+            claimId: 'ai_workflow-116',
+            check: { statement: 'In a 2024 study of 30 sophomores, novices with ChatGPT gained more on the post-test.', verdict: 'False' },
+            badge: '30 sophomores, July 2024, GPT-4o in ChatGPT',
+        },
+    ],
+    myth: {
+        claimId: 'ai_workflow-15',
+        heading: 'The myth of the fast learner',
+        text: 'The belief goes like this: finishing a task faster with AI shows that the developer has learned the material. We searched the research for this belief and found it contradicted. Speed and comprehension decoupled in a 2025 Copilot study. Exercise scores rose without knowledge gain with 2024 to 2025 ChatGPT, and learning a new library with a late-2025 assistant impaired understanding.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'You teach a programming course. The plan grades learning by the exercise scores that the students reach with an AI assistant. In the final weeks, it teaches a new library through the assistant to save time. It also lets the novices solve all practice problems with ChatGPT, because they finish more with it. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Grade what the students learned by their exercise scores with AI help.',
+                claimId: 'ai_workflow-10',
+                feedback: 'The finding "Exercise scores against knowledge gain" rules this out.',
+            },
+            {
+                text: 'Teach the new library through the assistant, to save time on it.',
+                claimId: 'ai_workflow-11',
+                feedback: 'The finding "Learning a new library with an assistant against without one" rules this out.',
+            },
+            {
+                text: 'Let the novices solve all practice problems with ChatGPT, because they finish more with it.',
+                claimId: 'ai_workflow-116',
+                feedback: 'The finding "Novices with ChatGPT against novices without it" rules this out.',
+            },
+            {
+                text: 'Measure learning with a test that the students take without the assistant, and set some practice work that they do without it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-832. The next lesson, what-students-keep-afterwards, is in QUIZ-833, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover what students keep weeks after a course, or on-the-job skill growth of professional developers.',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz832Lessons = [exports.whatDevelopersWantToDelegate, exports.nicheLanguagesAndOtherWork, exports.higherScoresWithoutMoreLearning];

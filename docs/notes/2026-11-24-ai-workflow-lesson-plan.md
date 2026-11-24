@@ -469,3 +469,34 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-828-8. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both at
   the close.
+- QUIZ-832-1. Which groups does this worktree open? Task & Setting Fit (lessons
+  13 and 14) and Learning & Skill Formation (lesson 15). Lesson 8 opens Task &
+  Setting Fit in QUIZ-830, so the conductor resolves the overlap in
+  `groups.ts` and the group-title and boss-count literals at merge.
+- QUIZ-832-2. What does the detective case of lesson 13 accuse? Missing
+  project context, from `-51` and `-108`. Clues rule out the other two
+  suspects (a dislike of all AI help, and company policy). Trust is no suspect,
+  because no clue rules it out. The case is illustrative.
+- QUIZ-832-3. Which bins does the lesson 14 lineup take? "The first side did
+  better" and "The second side did better". Every row favors one side, so the
+  `-110` card takes the form "novices, against experts" (QUIZ-771-2).
+- QUIZ-832-4. Which clause does each lesson 15 lineup card take? The first
+  clause of its row (QUIZ-758-1): exercise scores (`-10`), understanding of a
+  new library (`-11`) and problems finished (`-116`). Each result also gives
+  the learning side, so the lineup does not read as a win for AI help.
+- QUIZ-832-5. Which finding carries the `-15` myth? `-10`. The myth boundary
+  states the `-10` findings (exercise scores with 2024 to 2025 ChatGPT, the
+  2025 Copilot study) and shares sources [12] and [14] with it (QUIZ-760-4).
+- QUIZ-832-6. Where does each lesson link? Lesson 13 to lesson 14, and lesson
+  14 to lesson 15 (the last lesson of a group links to the first lesson of the
+  next group). Lesson 15 sets no `seeLessonId`, because lesson 16 is in
+  QUIZ-833, so that merge adds it (QUIZ-753-3).
+- QUIZ-832-7. The step 5 read found one sentence that states more than its
+  row: the `-10` finding said "inferred, not measured", and the row says only
+  "inferred". The finding now says "the row infers skill growth on the job".
+- QUIZ-832-8. The domain build said that `practice-citations.ts` was stale.
+  `generate-citations.mjs` made a CRLF-only change, so neither generated file
+  is in the commit. Of the dist files, only `lessons/ai_workflow.js`,
+  `groups.js` and `index.js` have a real change.
+- QUIZ-832-9. Skipped in this batch: step 8 of the skill and the draw check at
+  375 px and 1280 px. The conductor runs both.
