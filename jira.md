@@ -64,6 +64,7 @@
 | E55 | Vibe Coding Lessons | Write a lesson for each Vibe Coding claim that keys a question, 84 claims in 26 lessons under five groups, as E54 did for Context & Retrieval. |
 | E56 | Agent Specs & Planning Lessons | Write a lesson for each Agent Specs & Planning claim that keys a question, 111 claims in 35 lessons under six groups, as E55 did for Vibe Coding. |
 | E57 | Building on LLM APIs Lessons | Write a lesson for each Building on LLM APIs claim that keys a question, 116 claims in 40 lessons under six groups, as E56 did for Agent Specs & Planning. |
+| E58 | AI-Assisted Workflow Lessons | Write a lesson for each AI-Assisted Workflow claim that keys a question, 113 claims in 35 lessons under five groups, as E57 did for Building on LLM APIs. |
 
 ---
 
@@ -31857,6 +31858,564 @@ bug, and each epic close pays a rerun to tell the difference.
 **Commit:** `! B Make the inert-background test wait for the open modal`
 
 ---
+
+## E58 — AI-Assisted Workflow Lessons
+
+Filed on 2026-11-24, after E57. The user asked for lessons for the
+AI-Assisted Workflow branch, the same way as the other lesson epics, with
+this backlog as the record.
+
+**The measure.** `claims-without-lesson.mjs ai_workflow` lists 113 claims,
+and the area has no lesson. No lesson of another area names an `ai_workflow`
+claim. The four contested rows `-05`, `-13`, `-21` and `-35` and the two
+retired rows `-22` and `-31` are in no lesson. All 113 listed claims go into
+35 lessons under the five categories, in 12 batches. Each of the 9 folklore
+rows keys a distractor, so each one is the myth of one lesson. Task & Setting
+Fit has no folklore row, so its seven lessons have no myth.
+`docs/notes/2026-11-24-ai-workflow-lesson-plan.md` holds the lessons, the
+claims, the myths, the games and the boss count of each lesson, the reading
+order, the links and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the tool, model generation or year and
+the population of its row. Many rows measure students, novices or learners,
+and no sentence applies such a finding to professional developers. The plan
+lists 58 rows that name no tool and no model, and the folklore row `-28`
+names no model and no year. A product such as Copilot or ChatGPT is not a
+model. A badge holds at most 8 words, and a guess round uses the unit `%`.
+Each claim keys three or four questions and each lesson holds two claims or
+more, so each lesson fills its five boss slots. A lesson states no finding
+that ADR 0003 gives to `code_quality`, `security`, `ai_code_review`,
+`prompting`, `agentic_coding` or `vibe_coding`. The user reads each batch
+before its ticket is marked done (`writing-a-lesson`, step 8).
+
+**How the batches run.** QUIZ-828 opens the area and lands on
+`more-lessons-available` first, after a fresh agent read. Each later batch
+runs in its own git worktree on its own ticket branch,
+`quiz-<n>-ai-workflow`, branched from the tip of `more-lessons-available`
+after QUIZ-828. Each batch checks its base commit before its first edit,
+because E56 worktrees started from `main`. It merges into
+`more-lessons-available` with a real merge commit as soon as it is done. Each
+batch carries its rebuilt `server/src/domain/dist`, and the domain build runs
+again after each merge, so the merge result carries the rebuilt output. The
+claims script runs after each merge. A fresh agent reads each batch against
+its ledger rows. If the read finds a sentence that states more than its row,
+the batch fixes the sentence and a second read runs. If the second read still
+finds one, the work stops and the user gets a report. QUIZ-810 is still open,
+so a test that times out under load is rerun with a longer timeout and
+logged, not changed.
+
+**Close.** QUIZ-840 closes the epic after the last batch merges. The pass
+test runs over the whole area: the claims script prints 0, each lesson has a
+group and an `order` that `groups.ts` reads, each lesson draws at 1280 px and
+375 px with no sideways scroll, and a fresh agent read finds no overclaim.
+Then `adversarial-pr-review` runs on the epic diff from its merge base. The
+tickets and the epic are marked done in the same change as `NOW.md`. The user
+gets one report.
+
+**Open decisions.** None. Every listed claim has a lesson, and every folklore
+row is a myth.
+
+**Value:** an AI-Assisted Workflow player can read a lesson before a sitting,
+and each question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-828 · Open the area, and write the gain size, self-estimate and production chain lessons
+**Type:** Content | **Priority:** P2
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 1 The size of the speed gain, 2 What developers think they gained, and 3 From task gains to shipped work of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/ai_workflow.ts`,
+with a marked section for each batch, and wire it into
+`domain/src/lessons/index.ts`. Add an `ai_workflow` entry to
+`domain/src/lessons/groups.ts` built from `AI_WORKFLOW_CATEGORIES`, add the
+four `ai_workflow` tiers to `lessonBanks` in
+`domain/src/lessons/boss-fight.ts`, and set the per-area count literal in
+`server/tests/role-track.test.js`. Update the literals in
+`domain/tests/lessons.test.ts`. Check that `areaOf('ai-workflow')` gives
+`ai_workflow`, so that the branch lists its lessons. Commit the area opening
+on its own, and land this batch on `more-lessons-available` before any other
+batch branches from it.
+
+**Value alone:** AI-Assisted Workflow gains three lessons, and the area
+exists for the parallel batches. The cost without it: the questions on these
+claims link to no lesson, and no other batch can start.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- The full test suite exits 0, and the branch lists the three lessons
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the gain size, self-estimate and production chain lessons`
+
+---
+
+### QUIZ-829 · Write the telemetry, measurement and team value lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 4 Counting output in telemetry, 5 Why one measure is not enough, and 6 The team decides the value of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-829-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the telemetry, measurement and team value lessons`
+
+---
+
+### QUIZ-830 · Write the adoption, expert slowdown and harder task lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 7 Who adopts the tool, and why, 8 Experts on code they know, and 9 When the task gets harder of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 8
+opens the Task & Setting Fit group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-830-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the adoption, expert slowdown and harder task lessons`
+
+---
+
+### QUIZ-831 · Write the handed-over task, interaction mode and known work lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 10 The tasks developers hand over, 11 Completion or chat, and 12 Faster at what you already know of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-831-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the handed-over task, interaction mode and known work lessons`
+
+---
+
+### QUIZ-832 · Write the delegation, niche setting and learning gap lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 13 What developers want to delegate, 14 Niche languages and other work, and 15 Higher scores without more learning of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 15
+opens the Learning & Skill Formation group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-832-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the delegation, niche setting and learning gap lessons`
+
+---
+
+### QUIZ-833 · Write the retention, preferred assistant and usage pattern lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 16 What students keep afterwards, 17 The assistant learners like best, and 18 How the assistant is used of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-833-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the retention, preferred assistant and usage pattern lessons`
+
+---
+
+### QUIZ-834 · Write the teaching structure, self-assessment and pair partner lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 19 Structure around the tool, 20 What learners think they learned, and 21 A human partner or an AI partner of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-834-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the teaching structure, self-assessment and pair partner lessons`
+
+---
+
+### QUIZ-835 · Write the unfamiliar code, onboarding explanation and richer explanation lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 22 Fast work in code you do not know, 23 AI explanations as onboarding, and 24 Explanations that do more of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 22
+opens the Comprehension & Onboarding group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Lesson 22 takes
+`seeLessonId: 'cannot-read-cannot-check'`, the Overlap link of the plan. Write the batch in its
+own worktree on `quiz-835-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the unfamiliar code, onboarding explanation and richer explanation lessons`
+
+---
+
+### QUIZ-836 · Write the codebase tool, novice reading and teammate question lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 25 Tools for a new codebase, 26 Where novices look with AI help, and 27 Asking the AI instead of a teammate of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-836-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the codebase tool, novice reading and teammate question lessons`
+
+---
+
+### QUIZ-837 · Write the newcomer, time shift and verification load lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 28 Newcomers, juniors and agents, 29 Where the time goes, and 30 The verification load of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 29
+opens the Workload & Reliance group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-837-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the newcomer, time shift and verification load lessons`
+
+---
+
+### QUIZ-838 · Write the added load, trust and code check lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 31 What adds to the load, 32 Trust in the assistant, and 33 How AI code gets checked of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-838-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the added load, trust and code check lessons`
+
+---
+
+### QUIZ-839 · Write the offloaded thinking and critical thinking lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Lessons 34 Handing the thinking to the AI, and 35 Confidence and critical thinking of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 35
+is the last lesson of the area, so it sets no `seeLessonId`. Write the batch in its
+own worktree on `quiz-839-ai-workflow`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** AI-Assisted Workflow gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the offloaded thinking and critical thinking lessons`
+
+---
+
+### QUIZ-840 · Close E58 with the pass test and the review
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-828
+**Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
+
+Run after the last batch merges into `more-lessons-available`. E57 put the
+close on its last batch ticket. E58 gives it its own ticket, because the
+close reads the whole area and not one batch.
+
+**Value alone:** the area is checked as one piece, and the epic closes on a
+record. The cost without it: each batch passes its own read, and nothing
+checks the links, the groups and the reading order across all 35 lessons.
+
+**Acceptance Criteria:**
+- QUIZ-829 to QUIZ-839 are merged into `more-lessons-available`
+- The claims script prints 0 for `ai_workflow`
+- Each of the 35 lessons has a group and an `order` that `groups.ts` reads
+- Each lesson draws at 1280 px and at 375 px, with no sideways scroll
+- A fresh agent read of the whole area finds no overclaim
+- `npm test`, `npm run build` in `domain/` and `npm run lint:domain` exit 0,
+  and domain line coverage does not go down from the baseline that the E58
+  Code Generation run recorded
+- `adversarial-pr-review` runs on the E58 diff from its merge base, and each
+  surviving finding is fixed, filed or accepted by the user
+- The user read the lessons
+- QUIZ-828 to QUIZ-840 and E58 are marked done, with `Shipped:` notes, in the
+  same change as `NOW.md`
+- The user gets one report: the claims script result, the lesson and ticket
+  counts, and the read results
+
+**Commit:** `. d Close E58 AI-Assisted Workflow Lessons`
+
+---
+
+### QUIZ-841 · The AI-Assisted Workflow categories comment and Open gaps give stale claim counts
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the Reverse Engineering scan of E58 on 2026-11-24.
+`domain/src/ai_workflow_questions/ai-workflow-categories.ts:16-17` says "Five
+and not six, because the ledger holds 22 keyable claims". The ledger
+`docs/research/practice/ai_workflow.md` now holds 113 keyable claims. Its
+Open gaps say "The 30 new rows key no question yet. Round 2 is where they
+first key", and "All 40 questions key a `strong` or `moderate` claim". On
+2026-11-24 the bank holds 400 questions, and all 113 keyable claims key them.
+Research log pass 7 says "40 of 40 questions" and "61 keyable claims
+uncovered", with no date on the count. QUIZ-809 and QUIZ-825 found the same
+stale counts in the Agent Specs and LLM APIs ledgers.
+
+The cost: a reader who trusts the comment or the Open gaps plans on a count
+that is five times too small, or looks for 30 claims that key no question.
+
+**Value alone:** the comment and the ledger state the counts that are on
+disk, or date the counts that they give.
+
+**Acceptance Criteria:**
+- The categories comment gives the current count, or dates the old count as
+  history, and the five lines stay
+- The Open gaps and the research log give the current counts in a new
+  paragraph or pass row, or date the old counts
+- `validate-ledger.mjs` passes on the ledger
+- The domain build exits 0
+
+**Commit:** `. d Correct the stale AI-Assisted Workflow claim counts`
+
+---
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -32671,3 +33230,17 @@ bug, and each epic close pays a rerun to tell the difference.
 | QUIZ-825 | The LLM APIs research log counts the bank at 40 questions                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-826 | Two LLM APIs folklore rows cannot be the myth of a lesson                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-827 | The inert-background end-to-end test fails under a full run                                                                   | E57 Building on LLM APIs Lessons             | P3 | No        |
+| QUIZ-828 | Open the area, and write the gain size, self-estimate and production chain lessons                                            | E58 AI-Assisted Workflow Lessons             | P2 | No        |
+| QUIZ-829 | Write the telemetry, measurement and team value lessons                                                                       | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-830 | Write the adoption, expert slowdown and harder task lessons                                                                   | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-831 | Write the handed-over task, interaction mode and known work lessons                                                           | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-832 | Write the delegation, niche setting and learning gap lessons                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-833 | Write the retention, preferred assistant and usage pattern lessons                                                            | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-834 | Write the teaching structure, self-assessment and pair partner lessons                                                        | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-835 | Write the unfamiliar code, onboarding explanation and richer explanation lessons                                              | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-836 | Write the codebase tool, novice reading and teammate question lessons                                                         | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-837 | Write the newcomer, time shift and verification load lessons                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-838 | Write the added load, trust and code check lessons                                                                            | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-839 | Write the offloaded thinking and critical thinking lessons                                                                    | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-840 | Close E58 with the pass test and the review                                                                                   | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-841 | The AI-Assisted Workflow categories comment and Open gaps give stale claim counts                                             | E58 AI-Assisted Workflow Lessons             | P3 | No        |
