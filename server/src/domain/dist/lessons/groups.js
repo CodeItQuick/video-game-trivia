@@ -395,6 +395,9 @@ exports.lessonGroups = {
         ]),
         workflowGroup(learningSkillFormation, [
             'higher-scores-without-more-learning',
+            'what-students-keep-afterwards',
+            'the-assistant-learners-like-best',
+            'how-the-assistant-is-used',
         ]),
     ],
 };

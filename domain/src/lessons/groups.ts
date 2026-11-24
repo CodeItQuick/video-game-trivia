@@ -427,6 +427,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
         workflowGroup(learningSkillFormation, [
             'higher-scores-without-more-learning',
+            'what-students-keep-afterwards',
+            'the-assistant-learners-like-best',
+            'how-the-assistant-is-used',
         ]),
     ],
 };
