@@ -514,3 +514,10 @@ The batches log each decision here, with the ticket id first.
   the `-91` alt name the tools or say that the models are not named. The `-53`
   alt and table cell name the observed lab sessions, and the detective
   solution keeps the "depended on" of `-114`.
+- QUIZ-834-12. A second read, approved by the user, gave the years 2023 and
+  2024 to the 234-undergraduate study only, in the `-57` card, check and
+  badge, and removed the repeated semester study clause from the `-57`
+  finding. The `-90` ship-it option no longer adds "push them to use it
+  more". The alt texts of lessons 19 and 20 name the tools of `-89`, `-53` and
+  `-114`, and the `-52` myth closes on "The research covers", as the `-56`
+  myth does.
