@@ -182,6 +182,7 @@ moves, and a claim with no generation is unusable.
 | 5 | 2026-11-01 | L3 | 3 | Aimed at Failures & Maintenance and Latency & Streaming: 17 keyable claims and 1 folklore row, `-98` to `-115` |
 | 6 | 2026-11-01 | L3 | 3 | Aimed at Caching & Reuse, batch cost and streamed tool calls: 16 keyable claims, `-116` to `-131`. Every line at the gate |
 | 7 | 2026-11-01 | L4 | 0 | Mapping pass: 40 of 40 questions key a `strong` or `moderate` claim, 77 keyable claims listed as uncovered by line |
+| 8 | 2026-11-24 | L4 | 0 | QUIZ-825. Count check, no research: the bank holds 400 questions, and 117 strong or moderate claims key a question (`claims-without-lesson.mjs llm_apis` listed 116 before E57, and `-01` sits in the Agents & Tool Use lesson `tool-selection`). Pass 7 counted the bank at 40 |
 
 ### Queries already run
 

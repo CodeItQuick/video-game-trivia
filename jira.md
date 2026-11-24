@@ -31773,7 +31773,8 @@ own worktree on `quiz-824-llm-apis`, and merge it into
 ---
 
 ### QUIZ-825 · The LLM APIs research log counts the bank at 40 questions
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24. Pass 8 of the research log in `docs/research/practice/llm_apis.md` gives the current counts: 400 questions, 117 strong or moderate claims that key a question. `validate-ledger.mjs` passes.
 **Discovered by:** the Reverse Engineering scan of E57 on 2026-11-22. Pass 7
 of the research log in `docs/research/practice/llm_apis.md` says "40 of 40
 questions key a `strong` or `moderate` claim, 77 keyable claims listed as
@@ -31825,6 +31826,27 @@ lesson, or the rule that it cannot is written in `writing-a-lesson`.
 - The domain build exits 0
 
 **Commit:** `! B Accept a folklore row that keys no question as a myth`
+
+### QUIZ-827 · The inert-background end-to-end test fails under a full run
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E57 Build and Test run on 2026-11-22. The root
+`npm test` failed one end-to-end test, "the result modals are real dialogs >
+the background is inert while it is open" in `e2e/accessibility.spec.ts:88`
+(45 passed, 1 failed, artifact `test-failed-1.png`). The same spec run alone
+passed 9 of 9 at once. E57 changed lesson data only, so the failure is timing,
+not the change. QUIZ-796 and QUIZ-810 are the same class in other tests.
+
+The cost: a full run that goes red on an unchanged modal reads as a product
+bug, and each epic close pays a rerun to tell the difference.
+
+**Value alone:** a red full run means a real defect.
+
+**Acceptance Criteria:**
+- The cause of the failure under a full run is named
+- The test passes in five full `npm test` runs in a row, with no longer
+  timeout as the only change
+
+**Commit:** `! B Make the inert-background test wait for the open modal`
 
 ---
 ## Summary Table
@@ -32638,5 +32660,6 @@ lesson, or the rule that it cannot is written in `writing-a-lesson`.
 | QUIZ-822 | Write the parallel tool call, rate limit and safe retry lessons                                                               | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-823 | Write the silent failure and model retirement lessons                                                                         | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-824 | Write the model upgrade and maintenance cost lessons                                                                          | E57 Building on LLM APIs Lessons             | P3 | Yes       |
-| QUIZ-825 | The LLM APIs research log counts the bank at 40 questions                                                                     | E57 Building on LLM APIs Lessons             | P3 | No        |
+| QUIZ-825 | The LLM APIs research log counts the bank at 40 questions                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-826 | Two LLM APIs folklore rows cannot be the myth of a lesson                                                                     | E57 Building on LLM APIs Lessons             | P3 | No        |
+| QUIZ-827 | The inert-background end-to-end test fails under a full run                                                                   | E57 Building on LLM APIs Lessons             | P3 | No        |
