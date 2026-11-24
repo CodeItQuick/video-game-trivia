@@ -32415,6 +32415,27 @@ disk, or date the counts that they give.
 
 **Commit:** `. d Correct the stale AI-Assisted Workflow claim counts`
 
+### QUIZ-842 · The role-track backend test fails under load
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the E58 batch runs on 2026-11-24.
+`server/tests/role-track.test.js` "GET /api/track > serves the backend
+developer track" failed once in four of the eleven parallel batch worktrees
+(QUIZ-829, QUIZ-835, QUIZ-837 and QUIZ-832). Each failure came while the
+frontend lesson suite or another worktree ran at the same time. One failing
+run took 21.6 s, and the same test passed in 1.6 s alone. No agent kept the
+error text. The test does not read the lesson data, so the batches did not
+cause it. QUIZ-810 and QUIZ-796 are the same class in other tests.
+
+The cost: a correct lesson batch fails its unit-scoped check on a busy
+machine, and each author must judge whether a rerun is safe.
+
+**Value alone:** the role-track test passes on a correct tree whatever other
+work runs on the machine, or it fails with a message that names the cause.
+
+**Acceptance Criteria:**
+- The cause of the slow run is named from a captured failure
+- The test passes three times in a row with two other test runs active
+
 ---
 ## Summary Table
 
@@ -33244,3 +33265,4 @@ disk, or date the counts that they give.
 | QUIZ-839 | Write the offloaded thinking and critical thinking lessons                                                                    | E58 AI-Assisted Workflow Lessons             | P3 | No        |
 | QUIZ-840 | Close E58 with the pass test and the review                                                                                   | E58 AI-Assisted Workflow Lessons             | P3 | No        |
 | QUIZ-841 | The AI-Assisted Workflow categories comment and Open gaps give stale claim counts                                             | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-842 | The role-track backend test fails under load                                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | No        |
