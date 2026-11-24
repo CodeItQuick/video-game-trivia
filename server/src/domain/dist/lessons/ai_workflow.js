@@ -324,7 +324,7 @@ exports.whoAdoptsTheToolAndWhy = {
     claimIds: ['ai_workflow-84', 'ai_workflow-99', 'ai_workflow-101', 'ai_workflow-103'],
     headings: {
         idea: 'Will the Engineers Pick It Up?',
-        show: 'What Drove Adoption, and What It Gave',
+        show: 'What Drove Adoption, and What Adopters Merged',
         apply: 'Running the Rollout',
         close: 'Boss fight',
     },
@@ -356,14 +356,14 @@ exports.whoAdoptsTheToolAndWhy = {
         },
         {
             heading: 'Trust in the output against adoption and use',
-            text: 'Does trust in the tool decide whether a developer means to use it? Developers\' trust in generative AI follows output quality, functional value and goal maintenance. Trust, together with cognitive style, predicts adoption intention and then reported use. A 2025 survey of 238 developers at GitHub and Microsoft found this with structural equation modeling, and the row does not name the tools. The data is self-report.',
+            text: 'Does trust in the tool predict whether a developer means to use it? Developers\' trust in generative AI follows output quality, functional value and goal maintenance. Trust, together with cognitive style, predicts adoption intention and then reported use. A 2025 survey of 238 developers at GitHub and Microsoft found this with structural equation modeling, and the row does not name the tools. The data is self-report.',
             claimId: 'ai_workflow-99',
             check: { statement: 'In a 2025 survey of 238 developers, trust in generative AI followed output quality.', verdict: 'True' },
             badge: '238 developers, 2025, tools not named, self-report',
         },
         {
             heading: 'Social networks and coding activity against demographics',
-            text: 'How does use spread through a large company, and what does it give? In a large rollout of command-line coding agents, first use spread mainly through social networks. Retention followed coding activity more than demographics, and adopters merged about 24 percent more pull requests. The rollout covered tens of thousands of Microsoft engineers over four months of early 2026, with Claude Code and GitHub Copilot CLI, and the row does not name the models. The source is a preprint, and merged pull requests are an output proxy.',
+            text: 'How does use spread through a large company, and how much did adopters merge? In a large rollout of command-line coding agents, first use spread mainly through social networks. Retention followed coding activity more than demographics, and adopters merged about 24 percent more pull requests. The rollout covered tens of thousands of Microsoft engineers over four months of early 2026, with Claude Code and GitHub Copilot CLI, and the row does not name the models. The source is a preprint, and merged pull requests are an output proxy.',
             claimId: 'ai_workflow-101',
             check: { statement: 'In an early-2026 rollout at Microsoft, first use of command-line coding agents spread mainly through social networks.', verdict: 'True' },
             badge: 'Microsoft engineers, early 2026, two CLI agents, preprint',
@@ -382,7 +382,7 @@ exports.whoAdoptsTheToolAndWhy = {
             {
                 question: 'Microsoft engineers who adopted command-line coding agents in early 2026: about how many percent more pull requests did they merge?',
                 min: 0, max: 100, low: 24, high: 24, unit: '%', claimId: 'ai_workflow-101',
-                reveal: 'About 24 percent more, in a rollout to tens of thousands of Microsoft engineers in early 2026.',
+                reveal: 'About 24 percent more, in a rollout to tens of thousands of Microsoft engineers in early 2026, with Claude Code and GitHub Copilot CLI, a preprint.',
             },
         ],
     },
@@ -437,7 +437,7 @@ exports.expertsOnCodeTheyKnow = {
     idea: 'Suppose that you know your codebase well, after years on a mature project. A vendor trial says that AI tools made developers much faster, so you expect the same speed-up. Experience plus AI sounds like the best of both worlds. This lesson looks at experts on code that they know, and at the tasks where the gains were measured, in studies from 2022 to 2025.',
     show: {
         illustrative: false,
-        alt: 'Experienced developers on mature open-source projects they knew well were 19 percent slower with early-2025 AI tools, in a study of 16 developers and 246 randomized tasks with Cursor and Claude 3.5 and 3.7 Sonnet. Measured speed-ups were largest on bounded greenfield tasks, 55.8 percent on a from-scratch HTTP server with 2022 Copilot, and smaller on complex enterprise tasks, about 21 percent with 2024 Google internal tools. In one 2024 enterprise trial of 96 Google engineers, developers who spent more hours a day on code-related work gained more speed from AI.',
+        alt: 'Experienced developers on mature open-source projects they knew well were 19 percent slower with early-2025 AI tools, in a study of 16 developers and 246 randomized tasks with Cursor and Claude 3.5 and 3.7 Sonnet. In a cross-study comparison, measured speed-ups were largest on bounded greenfield tasks, 55.8 percent on a from-scratch HTTP server with 2022 Copilot, and smaller on complex enterprise tasks, about 21 percent with a wide interval with 2024 Google internal tools. In one 2024 enterprise trial of 96 Google engineers, developers who spent more hours a day on code-related work gained more speed from AI.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -486,11 +486,11 @@ exports.expertsOnCodeTheyKnow = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your team of experienced developers maintains a complex enterprise codebase that each of you knows well. A vendor shows a trial in which developers built a small server from scratch much faster with AI, and your lead wants to plan on that gain. The lead also wants to give the tool first to the engineers who spend the fewest hours a day on code. What do you do?',
+        scenario: 'Your team of experienced developers maintains a complex enterprise codebase, and also a mature open-source project that each member knows well. A vendor shows a trial in which developers built a small server from scratch much faster with AI, and your lead wants to plan on that gain. The lead also wants to give the tool first to the engineers who spend the fewest hours a day on code. What do you do?',
         hook: true,
         options: [
             {
-                text: 'Expect your experienced developers to get faster on the code that they already know.',
+                text: 'Expect your experienced developers to get faster on the mature open-source project that they already know.',
                 claimId: 'ai_workflow-03',
                 feedback: 'The finding "Experienced developers on code they knew, with AI tools against without" rules this out.',
             },
@@ -583,9 +583,9 @@ exports.whenTheTaskGetsHarder = {
                 feedback: 'The finding "Easy tasks against hard tasks, and code outside the class" rules this out.',
             },
             {
-                text: 'Drop Stack Overflow for debugging, because ChatGPT gave better code on other tasks.',
+                text: 'Drop Stack Overflow for debugging, because ChatGPT gave better code on other tasks in a small 2023 student study.',
                 claimId: 'ai_workflow-109',
-                feedback: 'The finding "ChatGPT against Stack Overflow, by task type" rules this out.',
+                feedback: 'The finding "ChatGPT against Stack Overflow, by task type" rules this out, in a study that measured students.',
             },
             {
                 text: 'Give the assistant the simple, well-scoped parts, keep other sources for the debugging, and check its work more closely as the task gets harder.',

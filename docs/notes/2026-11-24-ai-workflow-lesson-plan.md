@@ -509,3 +509,11 @@ The batches log each decision here, with the ticket id first.
   CRLF-only changes, so neither file is in the commit (log entry E52-4).
 - QUIZ-830-10. Skipped in this batch: step 8 of the skill and the draw check
   at 375 px and 1280 px. The conductor runs both.
+- QUIZ-830-11. A fresh read found six overclaims, all in short strings. The
+  lesson 8 ship-it aimed `-03` at an enterprise codebase, so the scenario and
+  option 1 now name a mature open-source project. The lesson 9 ship-it option
+  on `-109` now names the small 2023 student study. The lesson 7 `-101` opener
+  and show heading stated what adoption gave, so they now ask what adopters
+  merged. The `-99` opener says "predict", not "decide". The lesson 8 alt
+  keeps "a cross-study comparison" and "with a wide interval" from `-04`. The
+  `-101` reveal names its tools and the preprint.
