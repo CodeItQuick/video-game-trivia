@@ -469,3 +469,36 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-828-8. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both at
   the close.
+- QUIZ-835-1. How many gap rounds does lesson 22 take? One, on the 12.5
+  percent of `-12`. The 34.9 percent of `-17` is in the boundary only, and
+  "more than doubled" is no value for a slider (QUIZ-757-2).
+- QUIZ-835-2. Does the `-18` finding give 83 against 57 percent? No. The
+  boundary does not say which side scored which, so the finding says only that
+  the study measured comprehension with quizzes (log entries 291 and 297).
+- QUIZ-835-3. Which bins does the lesson 23 lineup take? "Readers rated it
+  well" and "It fell short on the outcome". `-122` has no second side, and
+  `-74` and `-122` grade ratings while `-18` and `-79` grade outcomes, so the
+  bins split ratings from outcomes, which each row states (QUIZ-758-1).
+- QUIZ-835-4. What order do the lesson 24 findings take? `-43` (the reader's
+  own case, a tool against web search), then `-121` (the smallest change, more
+  explanations), `-75` (expert context) and `-44` (the largest change, a map
+  of the code). The gap rounds keep "about" for 7.7 and "up to" for 13 in the
+  question and the reveal.
+- QUIZ-835-5. The lesson 24 ship-it names first-year computing students and
+  new hires in its scenario, and the `-121` option names the students, because
+  `-121` is a study of first-year students (QUIZ-756-3).
+- QUIZ-835-6. Links: lesson 22 takes `cannot-read-cannot-check`, lesson 23
+  links to lesson 24, and lesson 24 sets none, because lesson 25 is in
+  QUIZ-836 (QUIZ-753-3). The link from lesson 21 to lesson 22 is a cross-batch
+  link, so the conductor adds it at the merge.
+- QUIZ-835-7. `groups.ts` destructures the categories with two holes
+  (`[productivityMeasurement, , , comprehensionOnboarding]`), so that the
+  batches that open Task & Setting Fit and Learning & Skill Formation fill
+  their own names. The conductor resolves the overlap at the merge.
+- QUIZ-835-8. The first build said that `practice-citations.ts` and
+  `folklore-claims.ts` were stale. `generate-citations.mjs` gave a CRLF-only
+  change, so the commit holds neither file (log entry E52-4).
+  `lesson-check.test.ts` ran with `--testTimeout=60000` and passed in 3.7
+  seconds (QUIZ-810).
+- QUIZ-835-9. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both.
