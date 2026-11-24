@@ -946,3 +946,67 @@ The batches log each decision here, with the ticket id first.
   controlled study and name the survey. The badge asked for has 9 words, so
   it reads "Controlled study 2025 to 2026, survey, model unnamed", and the
   table cell keeps "model not named".
+- QUIZ-838-1. Which group does this batch add? Workload & Reliance, with its
+  title in `groups.ts` and in the group-title literal, because lesson 29 opens
+  the group in QUIZ-837 on another branch. The merge resolves the overlap, as
+  E57 QUIZ-816-1 did.
+- QUIZ-838-2. Which rounds does lesson 31 ask? `-39` on the 19 percent fall in
+  original code output, with the 6.5 percent in the question, and `-96` on the
+  43 percent. Both values are in the claim text. The `show` page is a table
+  recap, because the plan names a gap guesser and no lineup.
+- QUIZ-838-3. What bins does the lesson 32 lineup take? "The first side scored
+  higher", "The second side scored higher" and "Neither side scored higher".
+  Each card names its measure first (QUIZ-761-2). `-29` ("does not change")
+  and `-123` ("did not predict", its first clause) take the third bin
+  (QUIZ-758-1, QUIZ-760-5).
+- QUIZ-838-4. In what order do the lesson 32 findings run? `-16` (more trust),
+  then `-124` (students over ten days), then `-29` (one company over three
+  weeks), then `-123`. The `-29` finding names both baselines, so the rise in
+  `-124` and the no change in `-29` do not read as a contradiction
+  (QUIZ-754-3). The `-124` boundary itself names `-29`.
+- QUIZ-838-5. Which finding carries the `-61` myth? `-63`. The myth boundary
+  states both `-62` and `-63` and shares their sources [80] and [81]. The plan
+  places the `-61` distractor beside the `-63` question (`staff.ts#80`), and
+  the myth's self-report point answers the `-63` finding question.
+- QUIZ-838-6. What does the lesson 33 detective case blame? The belief that
+  further checking is unnecessary. A task-count clue and the `-63` clue rule
+  out the number of tasks, and an early-finish clue rules out the deadline.
+  The case is illustrative, and the solution keeps "cross-sectional and
+  self-reported".
+- QUIZ-838-7. Where do the lessons link? 31 to 32 and 32 to 33. Lesson 33
+  sets no `seeLessonId`, because lesson 34 is in QUIZ-839, so that merge adds
+  it (QUIZ-753-3). The link from lesson 30 to 31 is cross-batch, so the
+  conductor adds it at the merge. `notCovered` names the quality of
+  AI-written code (lesson 31), trust as a review decision (lesson 32), and
+  review as a review task and security (lesson 33), each with no link.
+- QUIZ-838-8. `-59` stays in lesson 33, as the plan places it. Its finding
+  says that the row measured reliance while authoring, not a review task, to
+  keep the ADR 0003 boundary with `ai_code_review`.
+- QUIZ-838-9. `server/tests/role-track.test.js` failed once with "Hook timed
+  out in 10000ms" on the first `beforeEach`, which loads the app cold under
+  the load of parallel batches. It passed 9 of 9 on one rerun with
+  `--hookTimeout=60000`. This is the same class as QUIZ-810, and the test is
+  unchanged. `lesson-check.test.ts` passed on the first run with
+  `--testTimeout=60000`.
+- QUIZ-838-10. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both.
+- QUIZ-838-11. A fresh read found four faults, and the batch fixed them all.
+  The `-16` finding, badge, check, lineup card and `alt` gave the trust link
+  to the 432 undergraduates, but the boundary names two sources and does not
+  say which one measured it. So the text now gives the link to the row. The
+  `-16` ship-it option "coach the interns to trust more" was not refuted by a
+  correlational row. It now reads "take their high trust as a sign that they
+  judge well", and the idea and the scenario match it. The `-61` myth said
+  "the contradiction holds across 2025 to 2026 assistants", which states more
+  than the row. It now says "The studies used 2025 to 2026 assistants". The
+  `-29` heading and card said "against before", which the row does not state.
+  They now say "over three weeks of use".
+- QUIZ-838-12. A second read found four more faults, and the user approved
+  the fixes. The `-123` ship-it scenario had no deadline, and the row holds
+  only under time pressure, so the scenario and the check now name it. The
+  `-62`, `-63`, `-123` and `-96` short strings left out that the row does not
+  name the tools, so the badges, table cells, card result, `alt` and reveal
+  now say it. The detective case asked what "went wrong", which states a
+  cause that a cross-sectional row does not give, so it now asks what "went
+  with the weaker checking". The `-39` opener said "an AI tool", and the row
+  names GitHub Copilot, so it now names Copilot.

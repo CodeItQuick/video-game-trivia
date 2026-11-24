@@ -3007,11 +3007,318 @@ export const theVerificationLoad: Lesson = {
             },
         ],
     },
-    // QUIZ-837. The next lesson, what-adds-to-the-load, is in QUIZ-838, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover the review of AI output as a review task, or what else adds to the verification load.',
+        seeLessonId: 'what-adds-to-the-load',
     },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz837Lessons: readonly Lesson[] = [newcomersJuniorsAndAgents, whereTheTimeGoes, theVerificationLoad];
+
+// ---- QUIZ-838: lessons 31 to 33, Workload & Reliance. ----
+
+export const whatAddsToTheLoad: Lesson = {
+    id: 'what-adds-to-the-load',
+    area: 'ai_workflow',
+    title: 'What adds to the load',
+    claimIds: ['ai_workflow-39', 'ai_workflow-95', 'ai_workflow-96'],
+    headings: {
+        idea: 'Who Carries the Extra Work?',
+        show: 'Where the Load Came From',
+        apply: 'Planning for the Load',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your open-source project turns on an AI coding assistant for every contributor. The maintainers expect a lighter load, and a new agent even offers help before anyone asks for it. A release deadline is close, so you also want to know how much of the work goes to the AI. This lesson looks at what adds to the load of developers who work with AI tools, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'After GitHub Copilot arrived in open-source projects, core developers reviewed 6.5 percent more code and their own original code output fell 19 percent, in one panel study, a 2025 preprint. A proactive AI agent that starts helping from editor activity raised efficiency over prompt-only help but disrupted the workflow, and showing the agent\'s presence and context reduced the disruption, in a 2025 study with 18 participants and a model that the row does not name. Time pressure raised how much programming work developers offloaded to AI by 43 percent, a rise that usage counts and self-reports did not detect, in one study with 40 developers, a 2026 preprint with AI tools not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-838. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Core developers before and after Copilot arrived', 'Core developers reviewed 6.5 percent more code, and their own original code output fell 19 percent', 'One panel study, 2025 preprint, Copilot'],
+                ['A proactive agent against prompt-only help', 'Higher efficiency and a disrupted workflow. Showing the presence and context of the agent reduced the disruption', '18 participants, 2025, model not named'],
+                ['Time pressure against no time pressure', 'Offloaded work rose 43 percent, and usage counts and self-reports did not detect the rise', '40 developers, 2026 preprint, tools not named'],
+            ],
+            claimIds: ['ai_workflow-39', 'ai_workflow-95', 'ai_workflow-96'],
+        },
+    },
+    // QUIZ-838. From the reader's own case (the maintainers of a project), to an agent that adds interruptions, to the offloaded work that nobody sees.
+    findings: [
+        {
+            heading: 'Core developers before and after Copilot arrived',
+            text: 'What happens to the core developers of a project after GitHub Copilot arrives? After GitHub Copilot arrived in open-source projects, core developers reviewed 6.5 percent more code. Their own original code output fell 19 percent. One panel study of open-source projects around the Copilot launch found this in a 2025 preprint, and the row does not name the model.',
+            claimId: 'ai_workflow-39',
+            check: { statement: 'In one 2025 preprint, the original code output of core developers rose after Copilot arrived.', verdict: 'False' },
+            badge: 'One panel study, 2025 preprint, Copilot',
+        },
+        {
+            heading: 'A proactive agent against prompt-only help',
+            text: 'What if the assistant does not wait for a prompt? A proactive AI agent that starts helping from editor activity raised efficiency over prompt-only help, but it disrupted the workflow. Showing the agent\'s presence and context reduced the disruption. A within-subjects study with 18 participants found this in 2025, with an LLM design probe, and the row does not name the model. The study was small and short.',
+            claimId: 'ai_workflow-95',
+            check: { statement: 'In one 2025 study, showing the presence and context of a proactive agent reduced the disruption.', verdict: 'True' },
+            badge: '18 participants, 2025, model not named',
+        },
+        {
+            heading: 'Time pressure against no time pressure',
+            text: 'And when the deadline gets close, how much of the work goes to the AI? Time pressure raised how much programming work developers offloaded to AI by 43 percent. Usage counts and self-reports did not detect the rise. One controlled study with 40 developers found this with a counterfactual measure of offloaded steps, in a 2026 preprint, and the row does not name the AI tools.',
+            claimId: 'ai_workflow-96',
+            check: { statement: 'In one 2026 preprint, usage counts detected the rise in offloaded work under time pressure.', verdict: 'False' },
+            badge: '40 developers, 2026 preprint, tools not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'After GitHub Copilot arrived in open-source projects, core developers reviewed 6.5 percent more code. By how many percent did their own original code output fall?',
+                min: 0, max: 100, low: 19, high: 19, unit: '%', claimId: 'ai_workflow-39',
+                reveal: 'By 19 percent, in one panel study of open-source projects, a 2025 preprint.',
+            },
+            {
+                question: 'Developers worked under time pressure with AI tools. By how many percent did the programming work that they offloaded to AI rise?',
+                min: 0, max: 100, low: 43, high: 43, unit: '%', claimId: 'ai_workflow-96',
+                reveal: 'By 43 percent, in one controlled study with 40 developers, a 2026 preprint, AI tools not named.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your open-source project turns on an AI coding assistant for every contributor. The plan expects the core developers to write as much original code as before. A new agent will start to help from editor activity, with no sign of when it acts or what it reads. During the release crunch, usage counts and a survey will show how much work goes to the AI. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the original code targets of the core developers as they are, because the assistant takes work off them.',
+                claimId: 'ai_workflow-39',
+                feedback: 'The finding "Core developers before and after Copilot arrived" rules this out.',
+            },
+            {
+                text: 'Run the proactive agent with no sign of its presence or context, because it raises efficiency.',
+                claimId: 'ai_workflow-95',
+                feedback: 'The finding "A proactive agent against prompt-only help" rules this out.',
+            },
+            {
+                text: 'Track how much work goes to the AI during the crunch with usage counts and a survey.',
+                claimId: 'ai_workflow-96',
+                feedback: 'The finding "Time pressure against no time pressure" rules this out.',
+            },
+            {
+                text: 'Plan more review time for the core developers, show when the agent acts and what it reads, and do not trust usage counts or self-reports to show offloading under a deadline.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the rework, technical debt or quality of AI-written code.',
+        seeLessonId: 'trust-in-the-assistant',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const trustInTheAssistant: Lesson = {
+    id: 'trust-in-the-assistant',
+    area: 'ai_workflow',
+    title: 'Trust in the assistant',
+    claimIds: ['ai_workflow-16', 'ai_workflow-124', 'ai_workflow-29', 'ai_workflow-123'],
+    headings: {
+        idea: 'Should the Interns Trust the Assistant More?',
+        show: 'How Trust Moved',
+        apply: 'Working With Trust',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your company puts a group of student interns on a legacy code base, next to its own developers, and everyone gets an AI coding assistant. One manager takes the high trust of the interns in the assistant as a sign that they judge its help well. Another manager plans a trust survey to tell who leans on the tool. This lesson looks at trust in the assistant, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Each card compares two sides on one measure. Across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant, higher trust went with worse discrimination between correct and incorrect suggestions. Students\' trust in Copilot rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot. Sustained use did not change how trustworthy developers found the generated code, in one trial at a large company with 2024 tools. For novices under time pressure, trust did not predict how much they followed the AI tool, in 27 novices, a 2026 preprint with tools that the row does not name.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides on one measure. Which side scored higher?',
+            bins: ['The first side scored higher', 'The second side scored higher', 'Neither side scored higher'],
+            // QUIZ-838. The recap after the findings, one card for each finding, in their order. The -123 card takes its first clause (QUIZ-758-1).
+            cards: [
+                { label: 'Telling correct suggestions from incorrect ones: students with higher trust, against students with lower trust', bin: 1, result: 'Higher trust went with worse discrimination, so more wrong suggestions were accepted, across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant.' },
+                { label: 'Trust in Copilot: students after ten days, against the same students after one hour', bin: 0, result: 'Trust rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot.' },
+                { label: 'How trustworthy developers find the generated code over three weeks of sustained use', bin: 2, result: 'Sustained use did not change it, in one trial at a large company with 2024 tools.' },
+                { label: 'How much novices followed the AI tool: novices with higher trust, against novices with lower trust', bin: 2, result: 'Trust did not predict how much they followed it, in 27 novices under time pressure, a 2026 preprint with tools that the row does not name.' },
+            ],
+        },
+    },
+    // QUIZ-838. From the reader's own case (more trust), to how trust moves in students and in a company, to what trust does not predict.
+    findings: [
+        {
+            heading: 'Students with higher trust against students with lower trust',
+            text: 'Is more trust in the assistant a good thing? Across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant, higher trust went with worse discrimination between correct and incorrect suggestions, so more wrong suggestions were accepted. The chatbot carried planted errors, and the row does not name the model. In the 2023 to 2024 class, 92 percent of students shown an incorrect answer got the question wrong. These were students, not professionals.',
+            claimId: 'ai_workflow-16',
+            check: { statement: 'In studies of undergraduates from 2023 to 2026, higher trust went with better discrimination.', verdict: 'False' },
+            badge: 'Undergraduates, 2023 to 2026, students not professionals',
+        },
+        {
+            heading: 'Students after ten days against after one hour',
+            text: 'Does trust change as students keep working with the tool? Students\' trust in Copilot rose over ten days of work on a legacy code base. Incorrect suggestions were their main reason for trusting it less. A survey of 71 upper-division students after one hour and after ten days found this with 2025 GitHub Copilot, and the row does not name the model. The students were about to enter the workforce.',
+            claimId: 'ai_workflow-124',
+            check: { statement: 'In a 2025 survey of 71 students, trust in Copilot fell over ten days.', verdict: 'False' },
+            badge: '71 students, 2025 GitHub Copilot',
+        },
+        {
+            heading: 'Developers over three weeks of use',
+            text: 'Do weeks of use make developers at work trust the generated code more? Sustained use of AI coding tools raises how useful and enjoyable developers find them, but it does not change how trustworthy they find the generated code. One randomized trial with a three-week diary study at a large company found this with 2024 tools, and the row does not name the model. The student finding measured ten days on a legacy code base, and this one measured three weeks in a company.',
+            claimId: 'ai_workflow-29',
+            check: { statement: 'In one 2024 trial at a large company, weeks of use made developers trust the generated code more.', verdict: 'False' },
+            badge: 'One trial, one company, 2024 tools',
+        },
+        {
+            heading: 'Novices with higher trust against novices with lower trust',
+            text: 'Can a trust survey tell you who follows the tool? For novices programming under time pressure, trust in the AI tool did not predict how much they followed it. Following it went with stronger performance, and stronger performance raised trust. A preprint study of 27 novice programmers at two sites found this in 2026, with AI-driven development environments that the row does not name. The sample was small.',
+            claimId: 'ai_workflow-123',
+            check: { statement: 'In one 2026 preprint, under time pressure, the trust of novices predicted how much they followed the AI tool.', verdict: 'False' },
+            badge: '27 novices, 2026 preprint, tools not named',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your company puts student interns on a legacy code base, next to its own developers, and gives everyone an AI coding assistant. The interns work to a tight deadline. One manager takes the high trust of the interns in the assistant as a sign that they judge its suggestions well. The plan reads the trust of the interns after their first hour as fixed, and it expects weeks of use to make the developers trust the generated code more. A trust survey will tell who follows the tool. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Take the high trust of the interns in the assistant as a sign that they judge its suggestions well.',
+                claimId: 'ai_workflow-16',
+                feedback: 'The finding "Students with higher trust against students with lower trust" rules this out.',
+            },
+            {
+                text: 'Judge the trust of the interns in the assistant by a survey after their first hour.',
+                claimId: 'ai_workflow-124',
+                feedback: 'The finding "Students after ten days against after one hour" rules this out.',
+            },
+            {
+                text: 'Expect weeks of use to make the developers trust the generated code more.',
+                claimId: 'ai_workflow-29',
+                feedback: 'The finding "Developers over three weeks of use" rules this out.',
+            },
+            {
+                text: 'Use the trust survey to tell which novices follow the tool.',
+                claimId: 'ai_workflow-123',
+                feedback: 'The finding "Novices with higher trust against novices with lower trust" rules this out.',
+            },
+            {
+                text: 'Teach the interns to tell correct suggestions from incorrect ones, measure trust over days and weeks, and watch how people use the tool instead of asking how much they trust it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover trust as a review decision on AI output, or the acceptance of suggestions in pull requests.',
+        seeLessonId: 'how-ai-code-gets-checked',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const howAiCodeGetsChecked: Lesson = {
+    id: 'how-ai-code-gets-checked',
+    area: 'ai_workflow',
+    title: 'How AI code gets checked',
+    claimIds: ['ai_workflow-62', 'ai_workflow-63', 'ai_workflow-59', 'ai_workflow-61'],
+    headings: {
+        idea: 'Who Checks the AI Code?',
+        show: 'How Each Group Checked',
+        apply: 'Checking AI Code',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you lead a university research group, and its members, from students to staff, write analysis code with an AI assistant. Everyone says that they check the AI code, and everyone feels confident about it. The group also wants to replace human pair programming with an AI pair programmer, to save time. This lesson looks at how AI-written code gets checked, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'When researchers checked AI-written code, most simply ran it, automated tests and review by another person were rare, and less experienced programmers trusted the AI more than themselves, in 527 free-text accounts from a 2025 survey of researchers who code. Students who believed that further checking of AI code was unnecessary checked it line by line less and practised less without AI, and the number of tasks they handed to AI said nothing about their checking, in 294 students at one university in 2026, self-reported. Developers accepted an AI pair programmer\'s suggestions with less scrutiny than a human partner\'s, while knowledge transfer happened about as often, in one 2025 study with GitHub Copilot on one task.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-838. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Running the code against tests and a second reader', 'Most researchers simply ran the code, tests and review by another person were rare, and less experienced programmers trusted the AI more than themselves', '527 accounts, 2025 survey, tools not named'],
+                ['Students who see no need to check against the rest', 'They checked line by line less and practised less without AI, and the number of tasks handed to AI said nothing about their checking', '294 students, 2026, self-reported, tools not named'],
+                ['An AI pair programmer against a human partner', 'Less scrutiny of the AI suggestions, and knowledge transfer about as often', 'One study, 2025, GitHub Copilot, one task'],
+            ],
+            claimIds: ['ai_workflow-62', 'ai_workflow-63', 'ai_workflow-59'],
+        },
+    },
+    // QUIZ-838. From the reader's own case (how people check when nobody tells them), to what goes with less checking, to the partner who checks.
+    findings: [
+        {
+            heading: 'Running the code against tests and a second reader',
+            text: 'How do people check AI-written code when nobody tells them how? When researchers check AI-written code, most simply run it, and automated tests and review by another person are rare. Less experienced programmers trust the AI more than themselves. A 2025 survey of researchers who code, mostly at US universities, gave 527 free-text accounts, and the row does not name the AI tools. Use cases and checks varied little with experience, but confidence did, and these were not professional software teams.',
+            claimId: 'ai_workflow-62',
+            check: { statement: 'In a 2025 survey of researchers who code, most checked AI-written code with automated tests.', verdict: 'False' },
+            badge: '527 accounts, 2025 survey, tools not named',
+        },
+        {
+            heading: 'Students who see no need to check against the rest',
+            text: 'Does the amount that a student hands to the AI tell you how well they check? Students who believe that further checking of AI code is unnecessary check it line by line less, and they practise less without AI. The number of tasks that they hand to AI says nothing about their checking. A 2026 study of 294 computer-science students at one university found this, with robustness checks and 11 interviews, and the row does not name the AI tools. The data are cross-sectional and self-reported.',
+            claimId: 'ai_workflow-63',
+            check: { statement: 'In a 2026 study of 294 students, the number of tasks handed to AI predicted their checking.', verdict: 'False' },
+            badge: '294 students, 2026, self-reported, tools not named',
+            withMyth: true,
+        },
+        {
+            heading: 'An AI pair programmer against a human partner',
+            text: 'Can an AI pair programmer take the place of the human partner who checks your work? Developers accept an AI pair programmer\'s suggestions with less scrutiny than a human partner\'s. Knowledge transfer happens about as often. One 2025 study compared developer pairs without AI against single developers with GitHub Copilot on one task, and the row does not name the model. It measured reliance while authoring, not a review task.',
+            claimId: 'ai_workflow-59',
+            check: { statement: 'In one 2025 study, developers scrutinized Copilot suggestions less than the suggestions of a human partner.', verdict: 'True' },
+            badge: 'One study, 2025, GitHub Copilot, one task',
+        },
+    ],
+    myth: {
+        claimId: 'ai_workflow-61',
+        heading: 'The myth of the confident check',
+        text: 'The belief goes like this: a developer\'s confidence in how well they checked AI-written code reflects how well it was checked. We searched the research for this belief and found it contradicted. Among 527 researchers who code, confidence in their evaluation tracked trust in the tool and in themselves, not the check they used. Among 294 students, interviews showed checking that differed from the self-reported practice, including checks handed to another AI. The studies used 2025 to 2026 assistants.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'A student team in your group hands in AI-written analysis code, and the code gives wrong results. Every member says in the survey that they checked it. Find what most likely went with the weaker checking.',
+        illustrative: true,
+        clues: [
+            { label: 'The task count', text: 'The team handed about as many tasks to the AI as the other teams, whose code gave the right results.' },
+            { label: 'The deadline', text: 'The team finished a week before the deadline, and its logs show no rush at the end.' },
+            { label: 'The survey', text: 'In the survey, each member of the team said that further checking of AI code was unnecessary once the code ran.' },
+            {
+                label: 'The 2026 student study', claimId: 'ai_workflow-63',
+                text: 'In a 2026 study of 294 computer-science students, students who believed that further checking of AI code was unnecessary checked it line by line less, and the number of tasks handed to AI said nothing about their checking.',
+            },
+        ],
+        suspects: ['Too many tasks handed to the AI', 'Too little time before the deadline', 'The belief that further checking was unnecessary'],
+        culprit: 2,
+        solution: 'The belief that further checking was unnecessary. The team handed as many tasks to the AI as the teams with right results, and in one 2026 study the number of tasks said nothing about checking. The early finish rules out the deadline. In that study, students who believed that further checking was unnecessary checked line by line less, though the data were cross-sectional and self-reported.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your research group writes analysis code with an AI assistant. The plan leaves the least experienced members to judge AI code alone, and it rates how well each student checks by how many tasks they hand to the AI. To save time, an AI pair programmer will replace the human partner in pair programming. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Let the least experienced members judge AI code alone, because they trust their own judgment most.',
+                claimId: 'ai_workflow-62',
+                feedback: 'The finding "Running the code against tests and a second reader" rules this out.',
+            },
+            {
+                text: 'Rate how well each student checks AI code by how many tasks they hand to the AI.',
+                claimId: 'ai_workflow-63',
+                feedback: 'The finding "Students who see no need to check against the rest" rules this out.',
+            },
+            {
+                text: 'Replace the human partner with an AI pair programmer, and expect the same scrutiny of each suggestion.',
+                claimId: 'ai_workflow-59',
+                feedback: 'The finding "An AI pair programmer against a human partner" rules this out.',
+            },
+            {
+                text: 'Add tests and a second reader for AI-written code, support the least experienced members in their checks, ask each student how they check, and keep a human partner where scrutiny matters.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-838. The next lesson, handing-the-thinking-to-the-ai, is in QUIZ-839, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover the review of AI output as a review task, or the security of generated code.',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz838Lessons: readonly Lesson[] = [whatAddsToTheLoad, trustInTheAssistant, howAiCodeGetsChecked];

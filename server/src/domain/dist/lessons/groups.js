@@ -414,6 +414,9 @@ exports.lessonGroups = {
         workflowGroup(workloadReliance, [
             'where-the-time-goes',
             'the-verification-load',
+            'what-adds-to-the-load',
+            'trust-in-the-assistant',
+            'how-ai-code-gets-checked',
         ]),
     ],
 };

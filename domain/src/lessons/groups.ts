@@ -446,6 +446,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         workflowGroup(workloadReliance, [
             'where-the-time-goes',
             'the-verification-load',
+            'what-adds-to-the-load',
+            'trust-in-the-assistant',
+            'how-ai-code-gets-checked',
         ]),
     ],
 };
