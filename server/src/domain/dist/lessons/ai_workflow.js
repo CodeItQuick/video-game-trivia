@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz838Lessons = exports.howAiCodeGetsChecked = exports.trustInTheAssistant = exports.whatAddsToTheLoad = exports.quiz837Lessons = exports.theVerificationLoad = exports.whereTheTimeGoes = exports.newcomersJuniorsAndAgents = exports.quiz836Lessons = exports.askingTheAiInsteadOfATeammate = exports.whereNovicesLookWithAiHelp = exports.toolsForANewCodebase = exports.quiz835Lessons = exports.explanationsThatDoMore = exports.aiExplanationsAsOnboarding = exports.fastWorkInCodeYouDoNotKnow = exports.quiz834Lessons = exports.aHumanPartnerOrAnAiPartner = exports.whatLearnersThinkTheyLearned = exports.structureAroundTheTool = exports.quiz833Lessons = exports.howTheAssistantIsUsed = exports.theAssistantLearnersLikeBest = exports.whatStudentsKeepAfterwards = exports.quiz832Lessons = exports.higherScoresWithoutMoreLearning = exports.nicheLanguagesAndOtherWork = exports.whatDevelopersWantToDelegate = exports.quiz831Lessons = exports.fasterAtWhatYouAlreadyKnow = exports.completionOrChat = exports.theTasksDevelopersHandOver = exports.quiz830Lessons = exports.whenTheTaskGetsHarder = exports.expertsOnCodeTheyKnow = exports.whoAdoptsTheToolAndWhy = exports.quiz829Lessons = exports.theTeamDecidesTheValue = exports.whyOneMeasureIsNotEnough = exports.countingOutputInTelemetry = exports.quiz828Lessons = exports.fromTaskGainsToShippedWork = exports.whatDevelopersThinkTheyGained = exports.theSizeOfTheSpeedGain = void 0;
+exports.quiz839Lessons = exports.confidenceAndCriticalThinking = exports.handingTheThinkingToTheAi = exports.quiz838Lessons = exports.howAiCodeGetsChecked = exports.trustInTheAssistant = exports.whatAddsToTheLoad = exports.quiz837Lessons = exports.theVerificationLoad = exports.whereTheTimeGoes = exports.newcomersJuniorsAndAgents = exports.quiz836Lessons = exports.askingTheAiInsteadOfATeammate = exports.whereNovicesLookWithAiHelp = exports.toolsForANewCodebase = exports.quiz835Lessons = exports.explanationsThatDoMore = exports.aiExplanationsAsOnboarding = exports.fastWorkInCodeYouDoNotKnow = exports.quiz834Lessons = exports.aHumanPartnerOrAnAiPartner = exports.whatLearnersThinkTheyLearned = exports.structureAroundTheTool = exports.quiz833Lessons = exports.howTheAssistantIsUsed = exports.theAssistantLearnersLikeBest = exports.whatStudentsKeepAfterwards = exports.quiz832Lessons = exports.higherScoresWithoutMoreLearning = exports.nicheLanguagesAndOtherWork = exports.whatDevelopersWantToDelegate = exports.quiz831Lessons = exports.fasterAtWhatYouAlreadyKnow = exports.completionOrChat = exports.theTasksDevelopersHandOver = exports.quiz830Lessons = exports.whenTheTaskGetsHarder = exports.expertsOnCodeTheyKnow = exports.whoAdoptsTheToolAndWhy = exports.quiz829Lessons = exports.theTeamDecidesTheValue = exports.whyOneMeasureIsNotEnough = exports.countingOutputInTelemetry = exports.quiz828Lessons = exports.fromTaskGainsToShippedWork = exports.whatDevelopersThinkTheyGained = exports.theSizeOfTheSpeedGain = void 0;
 // The lessons of AI-Assisted Workflow, in twelve batches (E58). The plan is
 // docs/notes/2026-11-24-ai-workflow-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -3261,10 +3261,178 @@ exports.howAiCodeGetsChecked = {
             },
         ],
     },
-    // QUIZ-838. The next lesson, handing-the-thinking-to-the-ai, is in QUIZ-839, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover the review of AI output as a review task, or the security of generated code.',
+        seeLessonId: 'handing-the-thinking-to-the-ai',
     },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz838Lessons = [exports.whatAddsToTheLoad, exports.trustInTheAssistant, exports.howAiCodeGetsChecked];
+// ---- QUIZ-839: lessons 34 to 35, Workload & Reliance. ----
+exports.handingTheThinkingToTheAi = {
+    id: 'handing-the-thinking-to-the-ai',
+    area: 'ai_workflow',
+    title: 'Handing the thinking to the AI',
+    claimIds: ['ai_workflow-70', 'ai_workflow-125', 'ai_workflow-126'],
+    headings: {
+        idea: 'Does the Chat Only Type Faster?',
+        show: 'Who Handed What to the AI',
+        apply: 'Watching What Goes to the AI',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team now has an AI chat inside the IDE, and the lead says that nothing changed in how people work. The developers still read the code, find the bug and check the fix, and the chat only types faster. It is a comfortable story, and nobody has to change a process for it. This lesson looks at what developers and students hand to the AI, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'In real IDE chat sessions, developers handed diagnosis, comprehension and validation to the AI instead of engaging with the code directly, in 74,998 messages by 899 developers with Cursor and GitHub Copilot, 2025 to 2026, committed to public repositories, models not named. With AI help, students entered tasks through the AI first, copied its output across and debugged through the AI, while students without it relied on documentation, templates and trial and error, in a 2026 study of 157 undergraduates, assistants not named. Generative AI use by novice developers raised cognitive offloading without a significant direct effect on job satisfaction, in a 2026 survey of 96 working developers, tools not named.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides on one measure. Which side handed more to the AI?',
+            bins: ['The first side handed more to the AI', 'The second side handed more to the AI'],
+            // QUIZ-839. The recap after the findings, one card for each finding, in their order. Every row points the same way, so the second card takes the form "B, against A" (QUIZ-771-2).
+            cards: [
+                { label: 'Diagnosis, comprehension and validation: what developers did in real IDE chat sessions, against engaging with the code directly', bin: 0, result: 'Developers handed these to the AI instead of engaging with the code directly, in sessions by 899 developers with Cursor and GitHub Copilot, 2025 to 2026, models not named.' },
+                { label: 'The way into a task: undergraduates without AI help, against undergraduates with it', bin: 1, result: 'Students with AI help entered tasks through the AI first, and students without it relied on documentation, templates and trial and error, in one 2026 study, assistants not named.' },
+                { label: 'Cognitive offloading: novice developers with more generative AI use, against those with less', bin: 0, result: 'Generative AI use raised cognitive offloading, with no significant direct effect on job satisfaction, in a 2026 survey of 96 novice developers, tools not named.' },
+            ],
+        },
+    },
+    // QUIZ-839. From the reader's own case (the IDE chat at work), to the same habit in students, to whether more AI use shows up in job satisfaction.
+    findings: [
+        {
+            heading: 'Handing diagnosis to the AI, against working on the code directly',
+            text: 'What do developers in fact do in an IDE chat? In real IDE chat sessions, developers hand diagnosis, comprehension and validation to the AI instead of engaging with the code directly. Then they refine the output step by step. The study read 74,998 messages from 11,579 sessions by 899 developers with Cursor and GitHub Copilot, committed to public repositories from 2025 to 2026, and the row does not name the models. The study is descriptive: it shows what the developers did.',
+            claimId: 'ai_workflow-70',
+            check: { statement: 'In one 2025 to 2026 study of Cursor and Copilot chat sessions, developers handed validation to the AI.', verdict: 'True' },
+            badge: '899 developers, 2025 to 2026, models not named',
+        },
+        {
+            heading: 'Students with AI help, against students without it',
+            text: 'Does the habit start before the job? With AI help, students entered tasks through the AI first, copied its output across and debugged through the AI. Students without AI help relied on documentation, templates and trial and error. A survey of 157 undergraduates and a quasi-experiment with 20 of them found this in 2026, and the row does not name the LLM assistants. These are students, not professionals, but the result agrees with the IDE chat study.',
+            claimId: 'ai_workflow-125',
+            check: { statement: 'In a 2026 study, undergraduates without AI help relied on documentation, templates and trial and error.', verdict: 'True' },
+            badge: '157 undergraduates, 2026, assistants not named',
+        },
+        {
+            heading: 'Offloading against job satisfaction and critical thinking',
+            text: 'Does more AI use show up in job satisfaction? Generative AI use by novice developers raised cognitive offloading, without a significant direct effect on job satisfaction. AI literacy strengthened the link between offloading and critical thinking. A survey of 96 working developers with under four years of experience found this in 2026, and the row does not name the tools. The survey is cross-sectional and self-reported.',
+            claimId: 'ai_workflow-126',
+            check: { statement: 'In a 2026 survey of novice developers, AI use had a significant direct effect on job satisfaction.', verdict: 'False' },
+            badge: '96 novice developers, 2026, tools not named',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team has an AI chat inside the IDE, and the lead says that the developers still diagnose and check every change themselves. The team also mentors undergraduates on a course project, and expects them to start each task from the documentation. The plan expects the developers with under four years of experience who use the AI more to offload no more of their thinking, and watches job satisfaction to track it. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Trust that the developers diagnose and check the code themselves, and use the chat only to write it.',
+                claimId: 'ai_workflow-70',
+                feedback: 'The finding "Handing diagnosis to the AI, against working on the code directly" rules this out.',
+            },
+            {
+                text: 'Expect the undergraduates with AI help to start each task from the documentation.',
+                claimId: 'ai_workflow-125',
+                feedback: 'The finding "Students with AI help, against students without it" rules this out.',
+            },
+            {
+                text: 'Expect novice developers who use generative AI more to offload no more of their thinking.',
+                claimId: 'ai_workflow-126',
+                feedback: 'The finding "Offloading against job satisfaction and critical thinking" rules this out.',
+            },
+            {
+                text: 'Ask developers and students to show their own diagnosis and checks, and do not read job satisfaction scores as a direct measure of how much they offload to the AI.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the plans and constraints that developers write for the AI, or how confidence in the AI relates to critical thinking.',
+        seeLessonId: 'confidence-and-critical-thinking',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.confidenceAndCriticalThinking = {
+    id: 'confidence-and-critical-thinking',
+    area: 'ai_workflow',
+    title: 'Confidence and critical thinking',
+    claimIds: ['ai_workflow-127', 'ai_workflow-128', 'ai_workflow-60'],
+    headings: {
+        idea: 'Do Confident Users Check Harder?',
+        show: 'Where the Thinking Went',
+        apply: 'Keeping the Thinking Human',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your company rolls out a generative AI assistant, and a survey shows that the staff trust it a lot. The rollout team takes this as good news: confident users, they say, think hard about what the tool gives them. The students on the company course already use AI every day, so their experience will protect them too. This lesson looks at confidence, trust and critical thinking with generative AI, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Knowledge workers with more confidence in generative AI enacted less critical thinking on AI-assisted tasks, and those with more self-confidence enacted more, in a 2025 study of 319 knowledge workers, tools not named. STEM students who trusted generative AI and used it routinely reported lower cognitive engagement in coursework, and prior experience with AI did not protect them, in a 2026 study of 299 students, tools not named. Adding a human peer to a human-AI pair cut reliance on AI-generated code, in a 2026 within-subjects study with 20 participants, model not named.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides on one measure. Which side was higher on it?',
+            bins: ['The first side was higher', 'The second side was higher'],
+            // QUIZ-839. The recap after the findings, one card for each finding, in their order. Each card names its measure first (QUIZ-761-2).
+            cards: [
+                { label: 'Critical thinking on AI-assisted tasks: knowledge workers with more confidence in generative AI, against those with less', bin: 1, result: 'More confidence in generative AI went with less critical thinking, in a 2025 study of 319 knowledge workers, tools not named.' },
+                { label: 'Reported cognitive engagement in coursework: STEM students who trusted generative AI and used it routinely, against other STEM students', bin: 1, result: 'Trust and routine use went with lower reported engagement, and prior AI experience did not protect, in a 2026 study of 299 STEM students, tools not named.' },
+                { label: 'Reliance on AI-generated code: a human-AI pair, against the same pair with a human peer added', bin: 0, result: 'Adding a human peer cut reliance on AI-generated code, in a 2026 within-subjects study with 20 participants, model not named.' },
+            ],
+        },
+    },
+    // QUIZ-839. From the reader's own case (confidence in the tool), to trust and experience in students, to one change that cut reliance.
+    findings: [
+        {
+            heading: 'Confidence in the AI against confidence in yourself',
+            text: 'Does confidence in the tool make people think more critically about its output? Knowledge workers with more confidence in generative AI enact less critical thinking on AI-assisted tasks. Those with more self-confidence enact more. A 2025 study of 319 knowledge workers with 936 examples found this, and the row does not name the generative AI tools. The sample is not developers only, and the data is self-report, so the row bounds reliance in general.',
+            claimId: 'ai_workflow-127',
+            check: { statement: 'In a 2025 study, knowledge workers with more confidence in generative AI enacted more critical thinking.', verdict: 'False' },
+            badge: '319 knowledge workers, 2025, tools not named',
+        },
+        {
+            heading: 'Trust and routine use against prior experience',
+            text: 'Does experience with AI protect a student? STEM students who trusted generative AI and used it routinely reported lower cognitive engagement in coursework. Prior experience with AI did not protect them. Students with higher risk tolerance and self-efficacy were more affected. The 2026 study was cross-sectional, with 299 STEM students at five North American universities, and the row does not name the tools.',
+            claimId: 'ai_workflow-128',
+            check: { statement: 'In a 2026 study, prior experience with AI protected STEM students from lower cognitive engagement.', verdict: 'False' },
+            badge: '299 STEM students, 2026, tools not named',
+        },
+        {
+            heading: 'A human-AI pair against a pair with a human peer added',
+            text: 'So what can you add to the work, if not more trust? Adding a human peer to a human-AI pair cut reliance on AI-generated code. It also raised collaborative learning and social presence. A within-subjects study with 20 participants found this in 2026, and the row does not name the model. The effect was strongest when the AI was shared, which raised the felt responsibility to understand a suggestion before using it.',
+            claimId: 'ai_workflow-60',
+            check: { statement: 'In a 2026 study with 20 participants, a human peer added to a human-AI pair cut reliance on AI-generated code.', verdict: 'True' },
+            badge: '20 participants, 2026, model not named',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your company rolls out a generative AI assistant to its knowledge workers and to the STEM students on its course. The rollout team reads high confidence in the tool as a sign that people think critically about its output. It expects the students with prior AI experience to stay engaged, and it drops human pairing in AI-assisted coding because each person now has an AI partner. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Read high confidence in the AI tool as a sign that people think critically about its output.',
+                claimId: 'ai_workflow-127',
+                feedback: 'The finding "Confidence in the AI against confidence in yourself" rules this out.',
+            },
+            {
+                text: 'Count on prior experience with AI to keep the STEM students engaged in their coursework.',
+                claimId: 'ai_workflow-128',
+                feedback: 'The finding "Trust and routine use against prior experience" rules this out.',
+            },
+            {
+                text: 'Drop human pairing in AI-assisted coding, because a human peer adds nothing to a human-AI pair.',
+                claimId: 'ai_workflow-60',
+                feedback: 'The finding "A human-AI pair against a pair with a human peer added" rules this out.',
+            },
+            {
+                text: 'Expect less critical thinking where confidence in the AI is high, do not count on prior AI experience to keep students engaged, and keep a human peer in AI-assisted coding.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-839. The last lesson of the area, with no Overlap link, so it sets no seeLessonId (plan, links section).
+    bossFight: {
+        notCovered: 'This lesson does not cover the overconfidence of assistant users about the security of generated code, or trust in AI output as a review decision.',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz839Lessons = [exports.handingTheThinkingToTheAi, exports.confidenceAndCriticalThinking];

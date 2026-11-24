@@ -449,6 +449,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'what-adds-to-the-load',
             'trust-in-the-assistant',
             'how-ai-code-gets-checked',
+            'handing-the-thinking-to-the-ai',
+            'confidence-and-critical-thinking',
         ]),
     ],
 };

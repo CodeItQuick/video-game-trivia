@@ -1010,3 +1010,64 @@ The batches log each decision here, with the ticket id first.
   cause that a cross-sectional row does not give, so it now asks what "went
   with the weaker checking". The `-39` opener said "an AI tool", and the row
   names GitHub Copilot, so it now names Copilot.
+- QUIZ-839-1. Which bins does the lineup of lesson 34 take? "The first side
+  handed more to the AI" and "The second side handed more to the AI". All
+  three rows point the same way, so the `-125` card takes the form "B, against
+  A" (QUIZ-771-2). The `-126` card takes its first clause, offloading, and the
+  job satisfaction result stays in the finding text (QUIZ-758-1).
+- QUIZ-839-2. Which bins does the lineup of lesson 35 take? "The first side
+  was higher" and "The second side was higher", with each card label naming
+  its measure first (QUIZ-761-2). `-127` and `-128` point to the second side,
+  and `-60` (reliance, a human-AI pair against a pair with a peer) to the
+  first, so neither bin is empty.
+- QUIZ-839-3. What population does each finding keep? `-70` stays 899
+  developers in public repositories, `-125` undergraduates ("students, not
+  professionals"), `-126` working developers with under four years of
+  experience, `-127` knowledge workers ("not developers only"), `-128` STEM
+  students, and `-60` "20 participants", because its boundary names no
+  population. The ship-it scenarios name the same populations: undergraduates
+  on a course project in lesson 34, STEM students on a company course in
+  lesson 35.
+- QUIZ-839-4. Which rows name a model? None of the six. `-70` names Cursor and
+  GitHub Copilot as products, so its finding says that the row does not name
+  the models (QUIZ-757-3). The other five say "tools not named" or "model not
+  named", with their year.
+- QUIZ-839-5. Does the `-126` finding state a direction for AI literacy? No.
+  The row says that AI literacy "strengthened the link" between offloading and
+  critical thinking, and it does not give the sign of that link. So the
+  takeaway of lesson 34 does not advise AI literacy training.
+- QUIZ-839-6. Where do the lessons link? Lesson 34 links to lesson 35 (the
+  chain). Lesson 35 is the last lesson of the area with no Overlap link, so it
+  sets no `seeLessonId`. Its `notCovered` names the `security` and
+  `ai_code_review` subjects, which have no lessons (QUIZ-756-1). Lesson 34
+  names the plans and constraints that `agent_specs` keeps (`-70` boundary),
+  with no link, because the chain to lesson 35 wins.
+- QUIZ-839-7. This batch opens the Workload & Reliance group in `groups.ts`
+  with lessons 34 and 35 only. Lesson 29 opens the same group in another
+  worktree, so the merge puts lessons 29 to 33 before them.
+- QUIZ-839-8. The domain build reported `practice-citations.ts` and
+  `folklore-claims.ts` as stale. `generate-citations.mjs` changed CRLF only, so
+  neither file is committed (log entry 341). Of `server/src/domain/dist`, only
+  `lessons/ai_workflow.js`, `lessons/groups.js` and `lessons/index.js` carry a
+  change under `--ignore-cr-at-eol`.
+- QUIZ-839-9. `role-track.test.js` failed once on its first run, which took
+  13 seconds under load, and passed on two reruns in about 2 seconds. The
+  failing case did not print, so the cause is not confirmed. No test changed.
+- QUIZ-839-10. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both.
+- QUIZ-839-11. A fresh read found five places that stated more than their
+  rows. The `-126` ship-it option now states offloading that rises with use,
+  which the row refutes, because "no significant direct effect on job
+  satisfaction" does not refute watching satisfaction. The lesson 34 takeaway,
+  scenario and finding opener now speak of job satisfaction as the row does.
+  The lesson 35 takeaway names each of `-127`, `-128` and `-60`, and its
+  opener and scenario use "confidence" and "think critically", the terms of
+  `-127`. The lesson 34 `alt` text now keeps "models not named" and
+  "assistants not named".
+- QUIZ-839-12. A second read, approved by the user, found five more places.
+  The `-70` check now names one study and its tools. Lesson 34 says that
+  confidence "relates to" critical thinking, because `-127` is a
+  self-report study and states no cause. Its takeaway and scenario treat job satisfaction as no
+  direct measure of offloading, with no "harm" that `-126` does not state.
+  Lesson 35 limits the dropped pairing to AI-assisted coding, the setting of
+  `-60`. The lesson 34 `alt` text gets a missing space.

@@ -417,6 +417,8 @@ exports.lessonGroups = {
             'what-adds-to-the-load',
             'trust-in-the-assistant',
             'how-ai-code-gets-checked',
+            'handing-the-thinking-to-the-ai',
+            'confidence-and-critical-thinking',
         ]),
     ],
 };
