@@ -469,3 +469,40 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-828-8. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both at
   the close.
+- QUIZ-833-1. Which bins do the lineups of lessons 16 and 18 take? Lesson 16
+  takes "The first one was higher", "The second one was higher" and "No
+  significant difference", because `-92` states no significant difference and
+  `-93` states a rise in plagiarism, which "did better" does not fit. Lesson
+  18 takes "did better" bins. In each lesson every row points the same way, so
+  one card takes the form "B, against A" (`-33` in lesson 16, `-115` in lesson
+  18, QUIZ-771-2).
+- QUIZ-833-2. Which clause does a card of a row with two directions take? The
+  first clause (QUIZ-758-1): task scores for `-33`, motivation and engagement
+  for `-112`, plagiarism for `-93`, knowledge for `-111`. The finding text
+  carries the second clause.
+- QUIZ-833-3. What is the second side of the `-111` and `-115` cards? The rows
+  name none. `-111` is a quasi-experiment, so its card says "against the
+  comparison group". `-115` says "cut", so its card says "students with no
+  guidance". Both cards state no figure.
+- QUIZ-833-4. The `-14` boundary names a 2026 field study on code quality and
+  effort. The lesson leaves it out, because `code_quality` keeps the quality of
+  AI-written code. The GPT-4 tutor goes with its own result only (log entry
+  195), and the general finding says that the row does not name the models.
+- QUIZ-833-5. Where does the contested `-13` go? Lesson 16 names its subject
+  in `notCovered` as one that the research contests, with no direction, as the
+  plan Risks say.
+- QUIZ-833-6. The detective case of lesson 17 is illustrative. The exam and
+  usage clues are invented, `-94` rules out more use, and `-34` gives the
+  culprit. `-37` stays out of the case and carries its own finding.
+- QUIZ-833-7. Where do the lessons link? 16 to 17 and 17 to 18. Lesson 19
+  (`structure-around-the-tool`) is in QUIZ-834, so lesson 18 sets no
+  `seeLessonId`, and that merge adds it (QUIZ-753-3). Lesson 15 is in
+  QUIZ-832, so the conductor adds the 15 to 16 link at merge.
+- QUIZ-833-8. This worktree adds the Learning & Skill Formation group with
+  lessons 16 to 18 only. QUIZ-832 adds lesson 15 to the same group in another
+  worktree, and the conductor resolves the overlap at merge.
+- QUIZ-833-9. `npm --prefix domain run build` first failed on a stale
+  `practice-citations.ts`. `node scripts/generate-citations.mjs` gave no
+  content change (CRLF only), so neither generated file is committed.
+- QUIZ-833-10. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both.
