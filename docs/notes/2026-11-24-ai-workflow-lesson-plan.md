@@ -507,3 +507,14 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-829-10. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both at
   the close.
+- QUIZ-829-11. A fresh read found seven overclaims, each fixed inside its row:
+  the `-87` check ("kept growing" became "grew at the same rate", shortened to
+  19 words for `MAX_STATEMENT_WORDS`), the `-102` table cell (a time order
+  became "institutionalized tool access more than"), the `-82` opener ("every
+  day" and "drops it" became "often" and "rarely"), the `-27` myth heading
+  ("pays for itself" added a return on cost) and close ("the contradiction
+  holds" became "the sources cover"), the `-100` opener ("happier" became
+  "more motivated"), and `-47` in the finding, the check, the detective clue
+  and the solution, which now give the finding to the row and name both of
+  its sources, the 2025 Microsoft study and the 2026 survey of 412
+  professionals.

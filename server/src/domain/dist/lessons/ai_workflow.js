@@ -350,7 +350,7 @@ exports.countingOutputInTelemetry = {
             heading: 'Heavy-use weeks against weeks without the tool, for one engineer',
             text: 'How does the same engineer compare with the tool and without it? Within the same engineer, weeks of heavy Copilot use completed about 40 percent more pull requests than weeks without it, at the same coding time. The returns diminished at high use. The data are 43 weeks of telemetry from 16,223 Microsoft engineers with 2025 to 2026 GitHub Copilot, and the row does not name the model. The study is observational, a preprint from the parent company of the vendor, and a pull request is only a proxy for output.',
             claimId: 'ai_workflow-87',
-            check: { statement: 'In 2025 to 2026 telemetry of Microsoft engineers, the pull request gain kept growing at the highest use.', verdict: 'False' },
+            check: { statement: 'In 2025 to 2026 Microsoft telemetry, the pull request gain grew at the same rate at the highest use.', verdict: 'False' },
             badge: '16,223 Microsoft engineers, 2025 to 2026, observational',
         },
         {
@@ -362,7 +362,7 @@ exports.countingOutputInTelemetry = {
         },
         {
             heading: 'Hours and motivation against monthly pull requests',
-            text: 'Do fewer hours and happier engineers mean more shipped work? In one enterprise Copilot rollout, engineers reported more motivation and perceived skill, and they worked fewer hours. Monthly pull requests and lines of code did not rise significantly, and the authors call this an efficiency-throughput gap. One field study at one company found it, with surveys, Copilot usage data and engineering metrics, published in 2026. The row names GitHub Copilot and does not name the model.',
+            text: 'Do fewer hours and more motivated engineers mean more shipped work? In one enterprise Copilot rollout, engineers reported more motivation and perceived skill, and they worked fewer hours. Monthly pull requests and lines of code did not rise significantly, and the authors call this an efficiency-throughput gap. One field study at one company found it, with surveys, Copilot usage data and engineering metrics, published in 2026. The row names GitHub Copilot and does not name the model.',
             claimId: 'ai_workflow-100',
             check: { statement: 'In one company rollout of Copilot, monthly pull requests rose significantly as hours fell.', verdict: 'False' },
             badge: 'One company, GitHub Copilot, published 2026',
@@ -437,7 +437,7 @@ exports.whyOneMeasureIsNotEnough = {
             rows: [
                 ['Survey answers against interviews, at one bank', 'Developers disagreed on usefulness in the survey, and named long-term factors such as expertise and ownership of work in interviews', 'One bank, 2025, assistants not named'],
                 ['Adopting the tool against measuring its impact', 'Organizations named the difficulty of measuring the positive impact as a key adoption challenge', 'Seven European companies, 2025, ChatGPT and Copilot era'],
-                ['Reported gains against objective measurement', 'Practitioners reported gains while objective measurement stayed rare, and tool access came before training or governance', 'Practitioner survey, 2025, preprint, tools not named'],
+                ['Reported gains against objective measurement', 'Practitioners reported gains while objective measurement stayed rare, and organizations institutionalized tool access more than training or governance', 'Practitioner survey, 2025, preprint, tools not named'],
             ],
             claimIds: ['ai_workflow-46', 'ai_workflow-83', 'ai_workflow-102'],
         },
@@ -549,16 +549,16 @@ exports.theTeamDecidesTheValue = {
     findings: [
         {
             heading: 'Frequent users against infrequent users, in one team',
-            text: 'Why does one developer on a team use the tool every day while another drops it? Uneven use of AI tools inside a team follows how each developer sees the tool and responds to early failures. Pressure for quick gains without time to learn undermines adoption. Paired interviews with 54 developers in 27 teams, one frequent and one infrequent user from each, found this in 2025. The study is qualitative, and the row does not name the tools.',
+            text: 'Why does one developer on a team use the tool often while another uses it rarely? Uneven use of AI tools inside a team follows how each developer sees the tool and responds to early failures. Pressure for quick gains without time to learn undermines adoption. Paired interviews with 54 developers in 27 teams, one frequent and one infrequent user from each, found this in 2025. The study is qualitative, and the row does not name the tools.',
             claimId: 'ai_workflow-82',
             check: { statement: 'In 2025 interviews in 27 teams, pressure for quick gains without time to learn undermined adoption.', verdict: 'True' },
             badge: '54 developers in 27 teams, 2025, qualitative',
         },
         {
             heading: 'The tool alone against team adoption and support',
-            text: 'What decides the value for the team as a whole? Team-level adoption, organizational support and peer learning decide how much value developers get from AI tools. A Microsoft study found this in 2025, with more than 500 survey responses, interviews and observation. In a survey of 412 professionals in 2026, governance maturity was the key moderator, with a Delta R squared of 0.14. The tools are from 2024 to 2026, and the row does not name them.',
+            text: 'What decides the value for the team as a whole? Team-level adoption, organizational support and peer learning decide how much value developers get from AI tools. The row grades this from two sources: a 2025 Microsoft study with more than 500 survey responses, interviews and observation, and a 2026 survey of 412 professionals. In the survey, governance maturity was the key moderator, with a Delta R squared of 0.14. The tools are from 2024 to 2026, and the row does not name them.',
             claimId: 'ai_workflow-47',
-            check: { statement: 'A 2025 Microsoft study found that the tool alone decides how much value developers get.', verdict: 'False' },
+            check: { statement: 'In a 2025 Microsoft study and a 2026 survey, the tool alone decided the value that developers got.', verdict: 'False' },
             badge: 'A Microsoft study, 2025, and 412 professionals, 2026',
             withMyth: true,
         },
@@ -572,8 +572,8 @@ exports.theTeamDecidesTheValue = {
     ],
     myth: {
         claimId: 'ai_workflow-27',
-        heading: 'The myth of the license that pays for itself',
-        text: 'The belief goes like this: buying AI coding licenses delivers productivity gains without changes to the workflow. We searched the research for this belief and found it contradicted. A practitioner article names it a myth, and a meta-analysis finds enterprise gains smaller than lab gains. A Microsoft survey of more than 500 developers found the value depending on team adoption, organizational support and peer learning, and a survey of 412 professionals found governance maturity moderating the gain. The contradiction holds across 2024 to 2026 assistants.',
+        heading: 'The myth of the license that works without a workflow change',
+        text: 'The belief goes like this: buying AI coding licenses delivers productivity gains without changes to the workflow. We searched the research for this belief and found it contradicted. A practitioner article names it a myth, and a meta-analysis finds enterprise gains smaller than lab gains. A Microsoft survey of more than 500 developers found the value depending on team adoption, organizational support and peer learning, and a survey of 412 professionals found governance maturity moderating the gain. The sources cover 2024 to 2026 assistants.',
     },
     detective: {
         heading: 'Detective case',
@@ -588,13 +588,13 @@ exports.theTeamDecidesTheValue = {
                 text: 'In 2025 interviews with 54 developers in 27 teams, uneven use followed how each developer saw the tool and responded to early failures, and pressure for quick gains without time to learn undermined adoption.',
             },
             {
-                label: 'The 2025 Microsoft study', claimId: 'ai_workflow-47',
-                text: 'A 2025 Microsoft study found that team-level adoption, organizational support and peer learning decide how much value developers get from AI tools.',
+                label: 'The 2025 and 2026 studies', claimId: 'ai_workflow-47',
+                text: 'From a 2025 Microsoft study with more than 500 survey responses, interviews and observation, and a 2026 survey of 412 professionals: team-level adoption, organizational support and peer learning decide how much value developers get from AI tools.',
             },
         ],
         suspects: ['The tool or its licenses', 'The experience of the developers', 'How each team took up the tool, with support and time to learn'],
         culprit: 2,
-        solution: 'How each team took up the tool, with support and time to learn. Both teams got the same tool and licenses, which rules out the tool, and both have the same mix of experience, which rules out the people. In 2025 studies, pressure for quick gains undermined adoption, and team adoption, support and peer learning decided the value.',
+        solution: 'How each team took up the tool, with support and time to learn. Both teams got the same tool and licenses, which rules out the tool, and both have the same mix of experience, which rules out the people. In a 2025 interview study, pressure for quick gains undermined adoption. A 2025 Microsoft study and a 2026 survey of 412 professionals give the row that team adoption, support and peer learning decide the value.',
     },
     shipIt: {
         heading: 'Ship it',
