@@ -469,3 +469,36 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-828-8. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both at
   the close.
+- QUIZ-836-1. Which group does this worktree open? Comprehension & Onboarding,
+  with lessons 25 to 27 only. Lesson 22 opens the group in QUIZ-835, so the
+  conductor merges the two group entries and the group-title literal
+  (QUIZ-816-1).
+- QUIZ-836-2. What does the lineup of lesson 25 sort? Three pairs from
+  different studies, with the bins "The first one came out ahead" and "The
+  second one came out ahead" (QUIZ-754-2). "Did better" does not fit the
+  trust row `-118`, so the bins say "came out ahead". `-117` names no second
+  side, so its card takes "newcomers without it", the comparison that "helped"
+  implies.
+- QUIZ-836-3. Are the detective cases of lessons 26 and 27 illustrative? Yes.
+  Each case adds two invented clues that rule out the wrong suspects. In lesson
+  27, the claim clue `-72` (choice by checkability, more than by deadline)
+  helps to rule out the deadline suspect.
+- QUIZ-836-4. Which model does each finding name? None of the nine rows names a
+  model version. `-119` names ChatGPT, so its finding says that the row names
+  no model version. `-42` and `-73` name ChatGPT and Copilot as products, so
+  the findings say that the row does not name the models (QUIZ-757-3).
+- QUIZ-836-5. Step 5 read: the `-45` table cell "looked at other parts of the
+  code" stated more than "changes where novices look", and the `-42` source
+  cell named ChatGPT and Copilot for all three samples, where the row names
+  them for the interviews only. Both cells now keep the words of the row.
+- QUIZ-836-6. The `-42` badge says "Developer studies", not a count: the
+  boundary gives two samples and 13 interviews, and a sum of 161 developers is
+  a figure that no row states.
+- QUIZ-836-7. Where does each lesson link? 25 to 26 and 26 to 27, inside the
+  batch. Lesson 27 sets no `seeLessonId`, because lesson 28 is in QUIZ-837, so
+  that merge adds it (QUIZ-753-3). The link from lesson 24 to lesson 25 is a
+  cross-batch link for the conductor.
+- QUIZ-836-8. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both.
+  `lesson-check.test.ts` passed on the first run with `--testTimeout=60000`, so
+  no rerun was needed (QUIZ-810).
