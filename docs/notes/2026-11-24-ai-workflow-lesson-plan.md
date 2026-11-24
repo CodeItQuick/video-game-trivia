@@ -1,0 +1,444 @@
+# AI-Assisted Workflow lesson plan
+
+Written on 2026-11-24, for E58. The plan puts every AI-Assisted Workflow
+claim that keys a question and has no lesson into one lesson. It copies the
+shape of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The batches run
+from QUIZ-828 to QUIZ-839. QUIZ-840 closes the epic, and QUIZ-841 records the
+stale counts.
+
+## The measure
+
+`claims-without-lesson.mjs ai_workflow` listed **113 claims** with no lesson
+on 2026-11-24. AI-Assisted Workflow has no lesson yet. No lesson of another
+area names an `ai_workflow` claim.
+
+The ledger `docs/research/practice/ai_workflow.md` holds 128 rows: 3 strong,
+110 moderate, 9 folklore, 4 contested and 2 retired. **Fifteen rows are out
+before the list.** No lesson in this plan uses them as a finding:
+
+- The four contested rows `-05`, `-13`, `-21` and `-35`. A myth must be
+  folklore, so a contested row cannot be the myth of a lesson. They key no
+  question.
+- The two retired rows `-22` and `-31`. QUIZ-493 gave both findings to
+  `ai_code_review` under ADR 0003. They key no question.
+- The nine folklore rows. Each one keys a distractor, so each one is the myth
+  of one lesson, below. The script lists no folklore row.
+
+All 113 listed claims go into a lesson. That gives **113 claims in 35
+lessons**, about 3.2 claims a lesson.
+
+## The lessons
+
+One mechanism a lesson, grouped by the five categories, in the order of
+`ai-workflow-categories.ts`. Each claim sits in the group of the questions
+that it keys. The developer scan of 2026-11-24 found that each keyable claim
+keys questions of one category only. The number gives the reading order, so
+`groups.ts` takes the lessons in table order. A folklore claim goes in as a
+myth only if its boundary contradicts the lesson claims directly. Each batch
+reads every row again before it writes, and it can move a claim to another
+lesson of the plan.
+
+The games column names the games that the claims can carry. "Gap" is a gap
+guesser, and its value is in the claim text, by a read on 2026-11-24. "Ship"
+is a ship-it with `hook: true`. "Lineup" is a lineup graphic in `show`.
+"Detective" is a detective case. "Boss" is the count of bank questions that
+the boss fight picks for the lesson, with the count of distinct keyed
+questions in brackets, from the `Questions` column of the ledger. Each
+question keys one claim, so the distinct count is the sum of the key
+references of the lesson claims.
+
+| # | Category | Id | Lesson | Claims | Myth | Games | Boss |
+|---|---|---|---|---|---|---|---|
+| 1 | Productivity & Measurement | `the-size-of-the-speed-gain` | The size of the speed gain | -01, -02, -49 | | Gap (-01, -49), Ship | 5 (12) |
+| 2 | Productivity & Measurement | `what-developers-think-they-gained` | What developers think they gained | -06, -26, -64 | -07 | Gap (-06), Ship | 5 (12) |
+| 3 | Productivity & Measurement | `from-task-gains-to-shipped-work` | From task gains to shipped work | -30, -32, -86 | -28 | Gap (-30, -32), Ship | 5 (11) |
+| 4 | Productivity & Measurement | `counting-output-in-telemetry` | Counting output in telemetry | -87, -100, -81 | | Gap (-87, -81), Ship | 5 (11) |
+| 5 | Productivity & Measurement | `why-one-measure-is-not-enough` | Why one measure is not enough | -46, -83, -102 | | Detective, Ship | 5 (11) |
+| 6 | Productivity & Measurement | `the-team-decides-the-value` | The team decides the value | -47, -85, -82 | -27 | Detective, Ship | 5 (10) |
+| 7 | Productivity & Measurement | `who-adopts-the-tool-and-why` | Who adopts the tool, and why | -84, -99, -101, -103 | | Gap (-101), Ship | 5 (13) |
+| 8 | Task & Setting Fit | `experts-on-code-they-know` | Experts on code they know | -03, -04, -48 | | Gap (-03), Ship | 5 (12) |
+| 9 | Task & Setting Fit | `when-the-task-gets-harder` | When the task gets harder | -23, -80, -109 | | Lineup, Ship | 5 (11) |
+| 10 | Task & Setting Fit | `the-tasks-developers-hand-over` | The tasks developers hand over | -24, -66, -107, -98 | | Lineup, Ship | 5 (13) |
+| 11 | Task & Setting Fit | `completion-or-chat` | Completion or chat | -25, -50, -105 | | Lineup, Ship | 5 (10) |
+| 12 | Task & Setting Fit | `faster-at-what-you-already-know` | Faster at what you already know | -67, -71, -104 | | Lineup, Ship | 5 (11) |
+| 13 | Task & Setting Fit | `what-developers-want-to-delegate` | What developers want to delegate | -51, -108, -97 | | Detective, Ship | 5 (10) |
+| 14 | Task & Setting Fit | `niche-languages-and-other-work` | Niche languages and other work | -68, -110, -69, -106 | | Lineup, Ship | 5 (13) |
+| 15 | Learning & Skill Formation | `higher-scores-without-more-learning` | Higher scores without more learning | -10, -11, -116 | -15 | Lineup, Ship | 5 (10) |
+| 16 | Learning & Skill Formation | `what-students-keep-afterwards` | What students keep afterwards | -33, -92, -112, -93 | | Lineup, Ship | 5 (12) |
+| 17 | Learning & Skill Formation | `the-assistant-learners-like-best` | The assistant learners like best | -34, -94, -37 | -54 | Detective, Ship | 5 (9) |
+| 18 | Learning & Skill Formation | `how-the-assistant-is-used` | How the assistant is used | -14, -113, -115, -111 | | Lineup, Ship | 5 (14) |
+| 19 | Learning & Skill Formation | `structure-around-the-tool` | Structure around the tool | -36, -89, -91, -38 | | Lineup, Ship | 5 (14) |
+| 20 | Learning & Skill Formation | `what-learners-think-they-learned` | What learners think they learned | -53, -90, -114 | -52 | Detective, Ship | 5 (11) |
+| 21 | Learning & Skill Formation | `a-human-partner-or-an-ai-partner` | A human partner or an AI partner | -57, -58, -55 | -56 | Lineup, Ship | 5 (10) |
+| 22 | Comprehension & Onboarding | `fast-work-in-code-you-do-not-know` | Fast work in code you do not know | -12, -17, -78 | | Gap (-12), Ship | 5 (11) |
+| 23 | Comprehension & Onboarding | `ai-explanations-as-onboarding` | AI explanations as onboarding | -18, -74, -122, -79 | | Lineup, Ship | 5 (16) |
+| 24 | Comprehension & Onboarding | `explanations-that-do-more` | Explanations that do more | -43, -44, -75, -121 | | Gap (-75, -121), Ship | 5 (14) |
+| 25 | Comprehension & Onboarding | `tools-for-a-new-codebase` | Tools for a new codebase | -76, -117, -118 | | Lineup, Ship | 5 (10) |
+| 26 | Comprehension & Onboarding | `where-novices-look-with-ai-help` | Where novices look with AI help | -45, -119, -120 | | Detective, Ship | 5 (11) |
+| 27 | Comprehension & Onboarding | `asking-the-ai-instead-of-a-teammate` | Asking the AI instead of a teammate | -42, -73, -72 | | Detective, Ship | 5 (11) |
+| 28 | Comprehension & Onboarding | `newcomers-juniors-and-agents` | Newcomers, juniors and agents | -19, -77 | -20 | Lineup, Ship | 5 (7) |
+| 29 | Workload & Reliance | `where-the-time-goes` | Where the time goes | -08, -65, -88 | | Gap (-65), Ship | 5 (12) |
+| 30 | Workload & Reliance | `the-verification-load` | The verification load | -09, -40, -41 | | Detective, Ship | 5 (12) |
+| 31 | Workload & Reliance | `what-adds-to-the-load` | What adds to the load | -39, -95, -96 | | Gap (-39, -96), Ship | 5 (11) |
+| 32 | Workload & Reliance | `trust-in-the-assistant` | Trust in the assistant | -16, -29, -124, -123 | | Lineup, Ship | 5 (14) |
+| 33 | Workload & Reliance | `how-ai-code-gets-checked` | How AI code gets checked | -62, -63, -59 | -61 | Detective, Ship | 5 (11) |
+| 34 | Workload & Reliance | `handing-the-thinking-to-the-ai` | Handing the thinking to the AI | -70, -125, -126 | | Lineup, Ship | 5 (10) |
+| 35 | Workload & Reliance | `confidence-and-critical-thinking` | Confidence and critical thinking | -127, -128, -60 | | Lineup, Ship | 5 (10) |
+
+**Every lesson can carry a ship-it.** In each lesson, each finding rules out
+one tempting choice. The batch confirms this when it writes the options. If a
+lesson fails that test, it follows the no-`shipIt` rule of `writing-a-lesson`.
+
+**Every lesson fills a boss fight.** `bossQuestions` picks up to five
+questions, one for each claim before any claim gets a second.
+`domain/tests/boss-fight.test.ts` fails a boss fight with fewer than three.
+52 listed claims key three questions and 61 key four, and each lesson holds
+two claims or more. So each lesson keys seven questions or more. The lowest
+count is 7, for lesson 28. The distinct counts of each group add up to 80,
+the size of each category in the bank. Each lesson takes `bossFight`, with
+`headings.close` set to "Boss fight".
+
+**The page order.** Each lesson sets `order` from its games, as step 4 of
+`writing-a-lesson` says:
+
+- A lesson with a gap guesser takes `['idea', 'gapGuesser', 'findings',
+  'show', 'shipIt', 'close', 'sources']`.
+- A lesson with a detective case takes `['idea', 'findings', 'detective',
+  'show', 'shipIt', 'close', 'sources']`.
+- A lesson with a lineup takes `['idea', 'findings', 'show', 'shipIt',
+  'close', 'sources']`, with the lineup as its `show` graphic.
+
+**The ids are new.** No lesson in another area uses one of the 35 ids, by a
+search of `domain/src/lessons/` on 2026-11-24.
+
+**The coverage check.** The script listed these 113 ids on 2026-11-24. Each
+one is in the Claims column above exactly once:
+
+- Productivity & Measurement, 22: `-01`, `-02`, `-06`, `-26`, `-30`, `-32`,
+  `-46`, `-47`, `-49`, `-64`, `-81` to `-87` and `-99` to `-103`.
+- Task & Setting Fit, 23: `-03`, `-04`, `-23` to `-25`, `-48`, `-50`, `-51`,
+  `-66` to `-69`, `-71`, `-80`, `-97`, `-98` and `-104` to `-110`.
+- Learning & Skill Formation, 24: `-10`, `-11`, `-14`, `-33`, `-34`, `-36` to
+  `-38`, `-53`, `-55`, `-57`, `-58`, `-89` to `-94` and `-111` to `-116`.
+- Comprehension & Onboarding, 22: `-12`, `-17` to `-19`, `-42` to `-45`,
+  `-72` to `-79` and `-117` to `-122`.
+- Workload & Reliance, 22: `-08`, `-09`, `-16`, `-29`, `-39` to `-41`, `-59`,
+  `-60`, `-62`, `-63`, `-65`, `-70`, `-88`, `-95`, `-96` and `-123` to
+  `-128`.
+
+**The myths.** The 9 folklore rows are `-07`, `-15`, `-20`, `-27`, `-28`,
+`-52`, `-54`, `-56` and `-61`. Each one keys one distractor or more, by its
+Questions column on 2026-11-24, so the build can read it as a myth (QUIZ-826).
+Each one is in the Myth column once, on the lesson whose claim its
+distractors sit beside:
+
+- `-07` distracts `junior.ts#1` and `staff.ts#2`, which key `-06` (lesson 2).
+- `-28` distracts `staff.ts#3`, which keys `-30` (lesson 3).
+- `-27` distracts `mid.ts#13` and `staff.ts#47`, which key `-47` (lesson 6).
+- `-15` distracts `mid.ts#7` and `staff.ts#5`, which key `-11` (lesson 15).
+- `-54` distracts `junior.ts#19`, which keys `-34` (lesson 17).
+- `-52` distracts `mid.ts#17`, `staff.ts#72` and `senior.ts#91`, which key
+  `-53` (lesson 20).
+- `-56` distracts `staff.ts#55` and `staff.ts#92`, which key `-58` and `-57`
+  (lesson 21).
+- `-20` distracts the four questions that key `-19` (lesson 28).
+- `-61` distracts `staff.ts#80`, which keys `-63` (lesson 33).
+
+No folklore row is left out. Task & Setting Fit has no folklore row, so
+lessons 8 to 14 have no myth.
+
+## The reading order of the groups
+
+The groups follow the order of the categories file, which its header calls the
+order that a player reads them in. The path starts with the size of the gain
+and how a team measures it. Then it asks which tasks and settings gain, and
+what happens to learning. It closes with the understanding of the code and of
+newcomers, and with where the time and the reliance go.
+
+Inside each group, the first lesson is the case that a developer meets first:
+
+- Productivity & Measurement opens with the size of the speed gain in trials.
+  Then it shows what developers think they gained, and how the task gain
+  shrinks on the way to shipped work. It continues with output in telemetry
+  and with why one measure is not enough. It closes with the team that
+  decides the value, and with who adopts the tool.
+- Task & Setting Fit opens with experts who worked on code they knew. Then it
+  shows harder tasks, and the tasks that developers hand over. It continues
+  with completion against chat, and with speed on known work. It closes with
+  what developers want to delegate, and with niche languages and other work.
+- Learning & Skill Formation opens with higher scores and no more learning.
+  Then it shows what students keep afterwards, and the assistant that
+  learners like best. It continues with how the assistant is used, and with
+  the structure around the tool. It closes with what learners think they
+  learned, and with a human partner against an AI partner.
+- Comprehension & Onboarding opens with fast work in unfamiliar code. Then it
+  shows AI explanations as onboarding, explanations that do more, and tools
+  for a new codebase. It continues with where novices look with AI help. It
+  closes with questions that go to the AI and not to a teammate, and with
+  newcomers, juniors and agents.
+- Workload & Reliance opens with where the time goes. Then it shows the
+  verification load, and what adds to the load. It continues with trust in
+  the assistant, and with how AI code gets checked. It closes with the
+  thinking that goes to the AI, and with confidence and critical thinking.
+
+## The batches
+
+Three lessons a batch, the upper limit that the skill sets, in plan order.
+Batch 12 holds two lessons. QUIZ-840 closes the epic after the last batch.
+
+| Batch | Ticket | Title | Lessons |
+|---|---|---|---|
+| 1 | QUIZ-828 | Open the area, and write the gain size, self-estimate and production chain lessons | 1 The size of the speed gain, 2 What developers think they gained, 3 From task gains to shipped work |
+| 2 | QUIZ-829 | Write the telemetry, measurement and team value lessons | 4 Counting output in telemetry, 5 Why one measure is not enough, 6 The team decides the value |
+| 3 | QUIZ-830 | Write the adoption, expert slowdown and harder task lessons | 7 Who adopts the tool, and why, 8 Experts on code they know, 9 When the task gets harder |
+| 4 | QUIZ-831 | Write the handed-over task, interaction mode and known work lessons | 10 The tasks developers hand over, 11 Completion or chat, 12 Faster at what you already know |
+| 5 | QUIZ-832 | Write the delegation, niche setting and learning gap lessons | 13 What developers want to delegate, 14 Niche languages and other work, 15 Higher scores without more learning |
+| 6 | QUIZ-833 | Write the retention, preferred assistant and usage pattern lessons | 16 What students keep afterwards, 17 The assistant learners like best, 18 How the assistant is used |
+| 7 | QUIZ-834 | Write the teaching structure, self-assessment and pair partner lessons | 19 Structure around the tool, 20 What learners think they learned, 21 A human partner or an AI partner |
+| 8 | QUIZ-835 | Write the unfamiliar code, onboarding explanation and richer explanation lessons | 22 Fast work in code you do not know, 23 AI explanations as onboarding, 24 Explanations that do more |
+| 9 | QUIZ-836 | Write the codebase tool, novice reading and teammate question lessons | 25 Tools for a new codebase, 26 Where novices look with AI help, 27 Asking the AI instead of a teammate |
+| 10 | QUIZ-837 | Write the newcomer, time shift and verification load lessons | 28 Newcomers, juniors and agents, 29 Where the time goes, 30 The verification load |
+| 11 | QUIZ-838 | Write the added load, trust and code check lessons | 31 What adds to the load, 32 Trust in the assistant, 33 How AI code gets checked |
+| 12 | QUIZ-839 | Write the offloaded thinking and critical thinking lessons | 34 Handing the thinking to the AI, 35 Confidence and critical thinking |
+
+**Batch 1 opens the area.** It does this setup work in its own commit, before
+any other batch starts (`writing-a-lesson`, step 1, log entry E52-3). The line
+numbers come from the developer scan of 2026-11-24:
+
+1. Add `domain/src/lessons/ai_workflow.ts`, with `area: 'ai_workflow'` on
+   each lesson, a header that names E58 and this plan, and a marked section
+   for each batch (`// ---- QUIZ-NNN: lessons X to Y, <category>. ----`).
+2. Import the batch array in `domain/src/lessons/index.ts` (the import block
+   near line 30), and spread it into `allLessons` before its closing `];`.
+3. Add an `ai_workflow` entry to `lessonGroups` in `groups.ts`. Import
+   `AI_WORKFLOW_CATEGORIES` and `AIWorkflowCategory` from
+   `domain/src/ai_workflow_questions/ai-workflow-categories.ts`, add a typed
+   helper and a destructure as the `llm_apis` entry has (lines 8, 53 and 55),
+   and add the entry last, before `};`. Add the plan path to the header
+   comment (line 23). Each batch adds its lessons to their groups.
+4. Add the four `ai_workflow` tier imports and the `lessonBanks` entry in
+   `boss-fight.ts` (lines 32 to 35 and 58). Without this entry, each boss
+   fight of the area finds no question (log entry E52-1).
+5. Add `workflow: counts['ai-workflow']` to the per-area count in
+   `server/tests/role-track.test.js` (lines 78 and 79), with the literal 0
+   in the setup commit and 3 after batch 1. Each later batch raises it by the
+   size of the batch.
+6. Update the literals in `domain/tests/lessons.test.ts`: the ordered id list
+   (line 15), an `ai_workflow` row in the group reading-order table (line 22),
+   and a new per-area block after the `llm_apis` block (after line 175), with
+   the ids, the boss counts, the group titles, `areaOf('ai-workflow')` and a
+   bank length of 400. Update the frontend snapshot, as step 7 of the skill
+   says.
+
+The branch already exists: `role-track.ts` declares the `ai-workflow` branch
+on the AI-Assisted Developer track, and `areaOf('ai-workflow')` gives
+`ai_workflow` (`lesson-view.ts:36-38`). So the branch lists the lessons with
+no change to the track.
+
+**Batches that open a group.** Lessons 8, 15, 22 and 29 each open a group, in
+batches 3, 5, 8 and 10. Each of these batches grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts` (QUIZ-754-1). Batch 1
+opens the first group, Productivity & Measurement.
+
+**After batch 1.** Batch 1 gets a fresh agent read, and lands on
+`more-lessons-available` before any parallel batch branches from it. Each
+later batch runs in its own worktree on `quiz-<n>-ai-workflow`. It merges
+into `more-lessons-available` as soon as it is done, with a real merge commit,
+and the claims script runs after each merge. E56 found that a new worktree
+started from `main`. So each batch checks its base commit before its first
+edit.
+
+## The links between lessons
+
+The schema holds one `seeLessonId`. Each lesson links to the next lesson of
+its group, under the chain rules of `writing-a-lesson`:
+
+- The last lesson of a group links to the first lesson of the next group:
+  7 to 8, 14 to 15, 21 to 22 and 28 to 29.
+- Lesson 22 takes the Overlap link `cannot-read-cannot-check`, below, which
+  wins over the chain. So lesson 22 does not link to lesson 23.
+- Lesson 35 is the last lesson of the area, and it has no Overlap link. So it
+  sets no `seeLessonId`.
+- A batch whose next lesson is on another branch leaves the link out, and the
+  merge of the next batch adds it (QUIZ-753-3).
+
+## Overlap with the lessons of other areas
+
+The ledger header gives other subjects to other ledgers (ADR 0003). A lesson
+states no finding on these subjects:
+
+- **`code_quality`** keeps the quality of AI-written code: defect density,
+  complexity, smells and maintainability (`code_quality-29`, `-84`, `-104`).
+  `-39`, `-47` and `-85` each name a quality finding in their boundary that
+  stays there, and `-49` gives its maintainability result to `prompting-27`.
+  The lesson gives only the time, output or adoption finding of the row. `code_quality` has no lessons, so a lesson
+  names the subject in `notCovered`, with no link (QUIZ-756-1).
+- **`security`** keeps the security of generated code and the overconfidence
+  of assistant users about it (`security-48`, `-68`, `-75`, `-135`). `-47` and
+  `-98` name a security subject in their boundary that stays there.
+  `security` has no lessons.
+- **`ai_code_review`** keeps the review of AI output as a review task,
+  suggestion acceptance and pull request outcomes, and trust as a review
+  decision. `-22` and `-31` are retired for it. This ledger keeps reliance
+  while authoring (`-16`, `-29`, `-59`). `-64` says that the meaning of
+  acceptance stays with `ai_code_review`. `ai_code_review` has no lessons.
+- **`vibe_coding`** gives productivity, time saved and skill atrophy to this
+  ledger (`vibe_coding.md:32`). `vibe_coding-22` grades novices who
+  understood generated code in 32.5 percent of task instances, and the lesson
+  `cannot-read-cannot-check` in `vibe_coding.ts` teaches it. Its boundary says
+  that comprehension of one's own AI-assisted code belongs here. Lesson 22
+  (`-12`, `-17`, `-78`) is the closest subject. So lesson 22 takes
+  `seeLessonId: 'cannot-read-cannot-check'`. The link does not replace the
+  `seeLessonId` of `cannot-read-cannot-check` (QUIZ-754-4). Lesson 22 does not
+  state the 32.5 percent.
+- **`prompting`** keeps prompt wording. `prompting-20` to `-23`, `-25`, `-28`
+  and `-31` are retired as duplicates of rows here, and `prompting-24` moved
+  here as `-32`. Lessons 18 and 19 grade guidance and prompts that a course
+  gives to learners (`-89`, `-113`, `-115`). They state no finding on prompt
+  wording.
+- **`agentic_coding`** keeps agent loops, guardrails and delegation, by the
+  categories file. `-19` keeps the effect of agent adoption on newcomers, and
+  `-101` keeps adoption and output only. Lessons 7 and 28 state no finding on
+  agent behavior.
+- **`agent_specs`** keeps the plans and constraints that developers write for
+  the AI (`-70` boundary). Lesson 34 states no finding on them.
+
+## Rows that name no model
+
+The ledger header says that each claim names its model generation, in the
+claim or in the boundary. A read of the claim and boundary columns of all 128
+rows on 2026-11-24 sorts them into three sets. A "model" here is a named model
+with a version, such as GPT-4o or Claude 3.7 Sonnet. A product such as
+Copilot, ChatGPT or Cursor is not a model (QUIZ-757-3).
+
+These keyable rows name a model version: `-03` (Claude 3.5 and 3.7 Sonnet in
+Cursor), `-14` (a GPT-4 tutor), `-33` (ChatGPT-4.5), `-43` (GPT-3.5-turbo),
+`-50` (a GPT-3 chat interface), `-57` (GPT-3.5 Turbo and Claude 3 Opus), `-74`
+(GPT-3), `-116` (ChatGPT that defaults to GPT-4o) and `-122` (GPT-3). The
+folklore row `-56` also names GPT-3.5 Turbo and Claude 3 Opus.
+
+Most other rows name only a product, a vendor tool, a family or an era, with
+a year: for example 2022 Copilot (`-01`, `-04`, `-78`), 2024 Google internal
+tools (`-01`, `-04`, `-48`), watsonx Code Assistant (`-103`), Claude Code and
+GitHub Copilot CLI (`-101`), "ChatGPT-era" (`-73`, `-83`, `-84`, `-90`) or
+"GPT-era" (`-110`, `-115`). Such a finding gives the product and the year, and
+says that the row does not name the model.
+
+These 58 rows name no tool and no model at all. Each one names a year, a
+count or a population:
+
+`-06`, `-07`, `-09`, `-18`, `-20`, `-22`, `-26`, `-27`, `-28`, `-29`, `-30`,
+`-31`, `-32`, `-36`, `-37`, `-38`, `-40`, `-41`, `-44`, `-45`, `-46`, `-47`,
+`-48`, `-51`, `-52`, `-53`, `-55`, `-60`, `-61`, `-62`, `-63`, `-69`, `-72`,
+`-76`, `-77`, `-82`, `-85`, `-88`, `-91`, `-94`, `-95`, `-96`, `-97`, `-98`,
+`-99`, `-102`, `-106`, `-107`, `-108`, `-117`, `-118`, `-120`, `-121`, `-123`,
+`-125`, `-126`, `-127` and `-128`.
+
+The developer scan counted 59 rows that name no model by name. This read
+counts 58. `-48` is in the list above because its boundary says "2024
+internal tools", and `-01` names the same trial with Google. The scan and this
+read can sort one row of a family or a vendor differently. Each batch reads
+its rows again, because E53 found that one read missed about 20 rows
+(QUIZ-756-2).
+
+A finding on such a row says that the row does not name the model, and keeps
+the year of its row. If a row names a model only for its figure, the model
+goes with the figure and not with the general finding (log entry 195). If a
+row names a model but no year, the finding gives the year that its source was
+published (log entry 304).
+
+**One folklore row names no model and no year:** `-28`. It cites one
+practitioner article for the claim that developers spend about 14 percent of
+their time on code. A myth adds no word beyond its own row, so the myth text
+of lesson 3 gives no year and no model.
+
+## Risks
+
+- **A lesson states more than its row.** No script finds it. Each batch reads
+  every sentence against its row and boundary.
+- **Student and education studies are not professional studies.** Many rows
+  measure students, novices or learners, and their boundaries say so. A
+  lesson sentence never applies such a finding to professional developers.
+  These keyable rows measure students, novices, learners or a mixed sample:
+  `-10`, `-11`, `-12`, `-16`, `-17`, `-33`, `-34`, `-36`, `-37`, `-43`,
+  `-45`, `-53`, `-55`, `-57`, `-58`, `-63`, `-74`, `-89`, `-90`, `-91`,
+  `-92`, `-93`, `-94`, `-109`, `-111` to `-116`, `-119` to `-125` and
+  `-128`. `-62` measures researchers who code, `-64` scientists who program,
+  and `-127` knowledge workers in general. Most rows of Learning & Skill
+  Formation measure learners. `-38` measures early-career engineers
+  at work, so lesson 19 keeps its population apart from the course rows. The
+  `-10` boundary says that on-the-job skill growth is inferred. The `-38`
+  boundary says "Do not key a number from it", so no game asks for its 25 or
+  41 percent.
+- **Many rows name no model.** The lists above give 58 rows with no tool and
+  no model, and many more that name only a product or an era. A finding on
+  such a row says that the row does not name the model (QUIZ-757-3).
+- **One folklore row has no model and no year.** `-28` breaks the rule of its
+  own ledger header and rests on one article with one citation. The myth text
+  of lesson 3 keeps the words of its row only. This plan files no ticket for
+  it, because a folklore row keys a distractor only and the myth text adds no
+  year.
+- **Contested and retired rows are in no lesson.** `-05`, `-13`, `-21` and
+  `-35` are contested, and `-22` and `-31` are retired. The build refuses a
+  retired claim, and a contested row is not folklore, so none of them can be a
+  finding or a myth. `-35` bears on lesson 20 (`-114` agrees with it), and
+  `-13` on lesson 16. A lesson that needs either subject names it in
+  `notCovered` and states no direction.
+- **The overlap under ADR 0003.** See the section above. A boundary that names
+  a quality, security, review or agent finding keeps it out of the lesson.
+- **Two counts on disk are stale.** `ai-workflow-categories.ts:16-17` says
+  "Five and not six, because the ledger holds 22 keyable claims". The ledger
+  now holds 113 keyable claims. The ledger Open gaps say "The 30 new rows key
+  no question yet. Round 2 is where they first key", and "All 40 questions
+  key a `strong` or `moderate` claim". The bank holds 400 questions, and all
+  113 keyable claims key them. Research log pass 7 says "40 of 40 questions"
+  and "61 keyable claims uncovered", which is history with no date of its
+  own. No lesson repeats a stale count. QUIZ-841 records them, because filing
+  is not fixing.
+- **Some claims fit two lessons.** A batch can move each one:
+  - `-48` fits lesson 8 or lesson 1. It grades the enterprise trial that gives
+    the 21 percent of `-01`, and hours of code work as a moderator.
+  - `-81` fits lesson 4 or lesson 3. It grades output and coordination in
+    open-source projects.
+  - `-101` fits lesson 7 or lesson 4. It grades adoption and merged pull
+    requests.
+  - `-93` fits lesson 16 or lesson 15. It grades exam losses after ChatGPT.
+  - `-79` fits lesson 23 or lesson 27. It grades shared ChatGPT conversations
+    in issue threads.
+  - `-59` fits lesson 33 or lesson 21. It grades scrutiny of an AI pair
+    against a human pair, and it keys Workload & Reliance questions.
+  - `-60` fits lesson 35 or lesson 21. It grades a human peer added to a
+    human-AI pair.
+- **Rows point in opposite directions.** `-03` finds experienced developers
+  19 percent slower, and `-01` and `-49` find gains. The `-03` boundary calls
+  its setting the opposite of the greenfield tasks, so lesson 8 names the
+  setting and lesson 1 states no slowdown. `-12` and `-17` find faster work
+  with no better understanding, and `-43` and `-119` find better
+  understanding with AI help. Each lineup with such rows takes bins that each
+  row states (QUIZ-758-1).
+- **A gap guesser value can sit in the boundary only.** `-04` (55.8 and 21
+  percent), `-09` (22 percent), `-17` (34.9 percent), `-18` (83 and 57
+  percent), `-23` (89.3 and 43.4 percent), `-33` (89 and 69 percent), `-38`
+  (25 and 41 percent), `-44` (79 percent) and `-66` (50 and 70 percent) carry
+  figures in the boundary. The table lists no gap guesser round on those
+  figures.
+- **A lineup can have one empty bin.** In lessons 15, 16 and 32, the rows can
+  point the same way. One card then takes the form "B, against A", or the
+  bins state each row (QUIZ-771-2).
+- **The myth column is a read of the Questions column.** Each myth needs a
+  boundary that contradicts the lesson claims directly, and a batch drops a
+  myth that does not. `-15` shares sources [11], [12] and [14] with `-10` and
+  `-11`. `-54` shares [12] with `-34`. `-20` shares [17] with `-19`. `-61`
+  shares [80] and [81] with `-62` and `-63`.
+- **QUIZ-810 is open.** `lesson-check.test.ts` can pass its 5 second timeout
+  under the load of parallel batches. A batch reruns it with
+  `--testTimeout=60000` and logs the rerun. It does not change the test.
+
+## Decisions for the user
+
+None. Every listed claim has a lesson, every folklore row is a myth, and no
+claim is a duplicate of a claim that a lesson of another area teaches.
+
+## Decision log
+
+The batches log each decision here, with the ticket id first.
