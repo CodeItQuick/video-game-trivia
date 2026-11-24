@@ -509,3 +509,9 @@ The batches log each decision here, with the ticket id first.
   name an open-source project, the population of `-117`. The `-120` detective
   solution says what the students did when the grader graded, not that it led
   them to it.
+- QUIZ-836-10. Fixes after the second read. The lesson 25 detective asks for
+  the aid that a study found slower than a flow-tracing agent, and its solution
+  says that `-76` compared two AI tools, not AI against none. The `-117` check
+  names the case study and the experiment. The `-42` strings date the samples
+  2025 to 2026 and the interview tools 2023, where the old strings said 2023 to
+  2026. The lesson 26 idea names novice programmers and students.

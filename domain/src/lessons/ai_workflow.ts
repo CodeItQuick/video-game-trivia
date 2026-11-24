@@ -363,7 +363,7 @@ export const toolsForANewCodebase: Lesson = {
             heading: 'Newcomer plans with a project-specific question tool',
             text: 'What about the first issue that a newcomer picks up? A project-specific LLM question-answering tool helped developers new to an open-source project write better plans for resolving real issues. A case study on two open-source projects and an experiment with 10 developers found this in 2025. The authors built the tool, and the row does not name the model. The sample is small.',
             claimId: 'ai_workflow-117',
-            check: { statement: 'In one 2025 study with 10 developers, a project-specific question tool helped newcomers plan real issues.', verdict: 'True' },
+            check: { statement: 'In a 2025 case study and experiment, a project-specific tool helped open-source newcomers write better plans.', verdict: 'True' },
             badge: 'Ten developers, 2025, author-built tool, model not named',
         },
         {
@@ -376,7 +376,7 @@ export const toolsForANewCodebase: Lesson = {
     ],
     detective: {
         heading: 'Detective case',
-        case: 'A newcomer to your open-source project needs two days to answer how a request flows across the codebase, and still feels unsure of the flow. The project gave them three AI aids: a plain AI question-answering tool, a project-specific tool for planning issues, and AI-written code tours. Find the aid that a study ties to slower answers on such a question.',
+        case: 'A newcomer to your open-source project needs two days to answer how a request flows across the codebase, and still feels unsure of the flow. The project gave them three AI aids: a plain AI question-answering tool, a project-specific tool for planning issues, and AI-written code tours. Find the aid that a study found slower than a flow-tracing agent on such questions.',
         illustrative: true,
         clues: [
             { label: 'The planning tool', text: 'The newcomer used the planning tool only to plan an issue, and its log shows no use for the flow question.' },
@@ -388,7 +388,7 @@ export const toolsForANewCodebase: Lesson = {
         ],
         suspects: ['The plain AI question-answering tool', 'The project-specific planning tool', 'The AI-written code tours'],
         culprit: 0,
-        solution: 'The plain AI question-answering tool. The newcomer used neither the planning tool nor a tour for the flow question, which rules both out. In one 2025 lab study, a flow-tracing agent helped developers answer cross-codebase questions faster than a plain AI question-answering tool, and left them more familiar with the flow.',
+        solution: 'The plain AI question-answering tool. The newcomer used neither the planning tool nor a tour for the flow question, which rules both out. In one 2025 lab study, a flow-tracing agent helped developers answer cross-codebase questions faster than a plain AI question-answering tool, and left them more familiar with the flow. The study compared two AI tools, not AI against none.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -434,7 +434,7 @@ export const whereNovicesLookWithAiHelp: Lesson = {
         apply: 'Adding AI Help to a Course',
         close: 'Boss fight',
     },
-    idea: 'Suppose that you teach a course for novice programmers, and next term AI help goes into three exercises. Students will get AI help on code summaries, on compiler errors and on the grading of their plain-English explanations. More help sounds like more learning, and the first results already show longer summaries. This lesson looks at what AI help changes in how novices read and explain code, in studies of students from 2025 and 2026.',
+    idea: 'Suppose that you teach a course for novice programmers, and next term AI help goes into three exercises. Students will get AI help on code summaries, on compiler errors and on the grading of their plain-English explanations. More help sounds like more learning, and the first results already show longer summaries. This lesson looks at what AI help changes in how novices read and explain code, in studies of novice programmers and students from 2025 and 2026.',
     show: {
         illustrative: false,
         alt: 'AI help during code summarization changed where novices looked in the code and lengthened their summaries without changing summary quality, in one 2026 eye-tracking study of novice programmers with a model that the row does not name. ChatGPT-enhanced error feedback improved students\' understanding of compiler error messages and the precision of their fixes over seven weeks, in one 2026 controlled experiment in an undergraduate C and C++ course. When an LLM graded code explanations by generating code from them, some students stopped describing purpose and recited the code line by line, and some misconceptions were reinforced, in 177 attempts from 21 students in 2025, with an LLM that the row does not name.',
@@ -538,7 +538,7 @@ export const askingTheAiInsteadOfATeammate: Lesson = {
         apply: 'Keeping the Team in the Loop',
         close: 'Boss fight',
     },
-    idea: 'Suppose that the juniors on your team stopped asking the seniors questions in the team channel. The seniors call it a win, with fewer interruptions, and the AI answers at any hour without a sigh. Before the team celebrates, you want to know which questions moved and what went with them. This lesson looks at the questions that developers take to the AI instead of a teammate, and at how juniors choose AI help, in studies from 2023 to 2026.',
+    idea: 'Suppose that the juniors on your team stopped asking the seniors questions in the team channel. The seniors call it a win, with fewer interruptions, and the AI answers at any hour without a sigh. Before the team celebrates, you want to know which questions moved and what went with them. This lesson looks at the questions that developers take to the AI instead of a teammate, and at how juniors choose AI help, in studies from 2025 to 2026, and interviews with 2023 ChatGPT and Copilot.',
     show: {
         illustrative: false,
         alt: 'Developers turned to generative AI instead of teammates for low-level technical questions, and still sought colleagues for context, mentorship and social connection, in experience sampling of 30 industrial developers and a survey of 131 more in 2025 to 2026, and 13 interviews in agile teams with 2023 ChatGPT and Copilot. Practitioners reported that consulting AI instead of colleagues weakens peer learning, mentoring and team communication, in three interview studies from 2025 to 2026 with ChatGPT-era and Copilot-era assistants, as perceptions and not measured outcomes. Junior developers chose between AI help and manual work by whether they could check the result, more than by deadline or task complexity, in 2026 interviews with 13 interns and junior developers, with assistants that the row does not name.',
@@ -547,7 +547,7 @@ export const askingTheAiInsteadOfATeammate: Lesson = {
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-836. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Low-level questions against context and mentorship', 'Low-level technical questions go to the AI, and context, mentorship and social connection still go to colleagues', 'Developer studies, 2023 to 2026, models not named'],
+                ['Low-level questions against context and mentorship', 'Low-level technical questions go to the AI, and context, mentorship and social connection still go to colleagues', 'Developer studies, 2025 to 2026, and interviews with 2023 ChatGPT and Copilot'],
                 ['Questions to the AI against peer learning', 'Practitioners report weaker peer learning, mentoring and team communication', 'Three interview studies, 2025 to 2026, ChatGPT era'],
                 ['Checking the result against the deadline', 'Juniors choose AI help by whether they can check the result, more than by deadline or task complexity', '13 juniors, 2026, a preprint, assistants not named'],
             ],
@@ -560,8 +560,8 @@ export const askingTheAiInsteadOfATeammate: Lesson = {
             heading: 'Low-level questions against context and mentorship',
             text: 'Which questions go to the AI and which go to a teammate? Developers turn to generative AI instead of teammates for low-level technical questions. They still go to colleagues for context, mentorship and social connection. Experience sampling of 30 industrial developers and a survey of 131 more found this in 2025 to 2026, and 13 interviews in agile teams with 2023 ChatGPT and Copilot found the shift changing the learning loop of the team. The row does not name the models.',
             claimId: 'ai_workflow-42',
-            check: { statement: 'In studies from 2023 to 2026, developers stopped going to colleagues for mentorship.', verdict: 'False' },
-            badge: 'Developer studies, 2023 to 2026, models not named',
+            check: { statement: 'In studies from 2025 to 2026, developers stopped going to colleagues for mentorship.', verdict: 'False' },
+            badge: 'Developer studies, 2025 to 2026, models not named',
         },
         {
             heading: 'Questions to the AI against peer learning',
@@ -591,12 +591,12 @@ export const askingTheAiInsteadOfATeammate: Lesson = {
             },
             {
                 label: 'The developer studies', claimId: 'ai_workflow-42',
-                text: 'In studies from 2023 to 2026, developers turned to generative AI instead of teammates for low-level technical questions, and still sought colleagues for context, mentorship and social connection.',
+                text: 'In studies from 2025 to 2026, and interviews with 2023 ChatGPT and Copilot, developers turned to generative AI instead of teammates for low-level technical questions, and still sought colleagues for context, mentorship and social connection.',
             },
         ],
         suspects: ['The juniors stopped asking anyone for help', 'Low-level questions moved to the AI, and the rest still go to the seniors', 'A deadline crunch left no time for questions'],
         culprit: 1,
-        solution: 'Low-level questions moved to the AI. The juniors still book time with the seniors, which rules out an end to all questions, and the quarter had no deadline, which rules out a crunch. In studies from 2023 to 2026, developers took low-level technical questions to generative AI and still went to colleagues for context and mentorship.',
+        solution: 'Low-level questions moved to the AI. The juniors still book time with the seniors, which rules out an end to all questions, and the quarter had no deadline, which rules out a crunch. In studies from 2025 to 2026, and interviews with 2023 ChatGPT and Copilot, developers took low-level technical questions to generative AI and still went to colleagues for context and mentorship.',
     },
     shipIt: {
         heading: 'Ship it',
