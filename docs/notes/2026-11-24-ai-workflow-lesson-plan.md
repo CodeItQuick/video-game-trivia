@@ -469,3 +469,41 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-828-8. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both at
   the close.
+- QUIZ-829-1. What does the `show` page of lessons 4 to 6 draw? A table recap,
+  one row a finding with its badge. The plan names no lineup, and the rows of
+  each lesson compare different kinds of pairs.
+- QUIZ-829-2. Which rounds does lesson 4 ask? About 40 percent more pull
+  requests (`-87`) and the 5.9 percent rise in code contributions (`-81`). Both
+  values are in the claim text. The 8 percent rise in coordination time stays
+  on the finding page, so the finding shows the cost beside the guessed gain.
+- QUIZ-829-3. In what order do the findings of lesson 4 run? `-87`, `-81`,
+  `-100`: the reader's own case (pull requests per engineer), then the cost
+  that the output count leaves out, then the limit of hours and surveys as a
+  measure of throughput. The claimIds follow that order.
+- QUIZ-829-4. The `-87` finding says that the study is observational, a
+  preprint from the parent company of the vendor, and that a pull request is
+  only a proxy for output, because the boundary says all three. The engineer
+  fixed effects and the seven robustness tests stay out, because the paragraph
+  reads whole without them.
+- QUIZ-829-5. The detective case of lesson 5 is illustrative. Two invented
+  clues (almost every developer answered, every team uses the same assistant)
+  rule out the two wrong suspects, and the `-46` and `-83` clues point to the
+  culprit. `-102` stays out of the case and carries a ship-it option.
+- QUIZ-829-6. The `-102` finding states the reported quality gains as a report
+  of practitioners only, as the row does. It states no quality finding of its
+  own, so the `code_quality` overlap holds.
+- QUIZ-829-7. Which finding carries the `-27` myth? The `-47` finding, because
+  the `-27` boundary names the Microsoft survey and the survey of 412
+  professionals of `-47`, and the two rows share sources [52] and [63]. The
+  myth text keeps the words of its own row.
+- QUIZ-829-8. In what order do the findings of lesson 6 run? `-82`, `-47`,
+  `-85`: two developers in one team, then the team and the organization, then
+  the capabilities of the firm. The claimIds follow that order.
+- QUIZ-829-9. Where do the lessons link? Lesson 4 to lesson 5, and lesson 5 to
+  lesson 6, in the chain of the group. Lesson 6 sets no `seeLessonId`, because
+  lesson 7 (`who-adopts-the-tool-and-why`) is in QUIZ-830, and that merge adds
+  it (QUIZ-753-3). Lesson 3 gets no link from this batch, because the
+  conductor adds the cross-batch link at the merge.
+- QUIZ-829-10. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both at
+  the close.
