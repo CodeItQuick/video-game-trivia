@@ -27,7 +27,7 @@ const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCr
 const apisGroup = (title, lessonIds) => ({ title, lessonIds });
 const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming, failuresMaintenance] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
 const workflowGroup = (title, lessonIds) => ({ title, lessonIds });
-const [productivityMeasurement, taskSettingFit, learningSkillFormation, comprehensionOnboarding] = ai_workflow_categories_js_1.AI_WORKFLOW_CATEGORIES;
+const [productivityMeasurement, taskSettingFit, learningSkillFormation, comprehensionOnboarding, workloadReliance] = ai_workflow_categories_js_1.AI_WORKFLOW_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -409,6 +409,11 @@ exports.lessonGroups = {
             'tools-for-a-new-codebase',
             'where-novices-look-with-ai-help',
             'asking-the-ai-instead-of-a-teammate',
+            'newcomers-juniors-and-agents',
+        ]),
+        workflowGroup(workloadReliance, [
+            'where-the-time-goes',
+            'the-verification-load',
         ]),
     ],
 };

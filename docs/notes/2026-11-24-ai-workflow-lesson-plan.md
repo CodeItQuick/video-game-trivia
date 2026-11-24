@@ -881,3 +881,68 @@ The batches log each decision here, with the ticket id first.
   names the case study and the experiment. The `-42` strings date the samples
   2025 to 2026 and the interview tools 2023, where the old strings said 2023 to
   2026. The lesson 26 idea names novice programmers and students.
+- QUIZ-837-1. What does the lineup of lesson 28 sort? Two cards, one a
+  finding, under bins that each row states: "No significant decline" for
+  `-19` and "Described as a loss for juniors" for `-77`. The two rows measure
+  different kinds of outcome, a causal study of projects and the perceptions
+  of juniors and seniors, so no bin pair of the form "A did better" fits
+  (QUIZ-758-1). The plan names a lineup, so the lesson keeps it.
+- QUIZ-837-2. Which finding of lesson 28 carries the myth `-20`? The `-19`
+  finding, because `-20` names `-19` as the study that contradicts it and
+  shares source [17].
+- QUIZ-837-3. Which rounds does lesson 29 ask on `-65`? The share of time
+  spent coding (about 3) and cycle time (8). Both values are in the claim
+  text. The 17 percent of one company is in the boundary only, so it goes in
+  an aside of the `-65` finding, with no game.
+- QUIZ-837-4. Where do the figures of the `-08` and `-09` boundaries go? In
+  their findings (82 percent of 95 engineers, 22 percent less time), with no
+  game, as the plan names. The rows name no model, and each finding says so.
+- QUIZ-837-5. What does the detective case of lesson 30 find? The load of
+  checking AI output, against longer tasks and a change in collaboration.
+  Two invented team clues rule out the wrong suspects, `-09` and `-40` point
+  to the culprit, and the case is marked illustrative. `-41` stays in its
+  finding and the table, because no clue needs it.
+- QUIZ-837-6. In what order do the findings of lesson 30 go? `-40` (what
+  frequent users report), then `-09` (the controlled study of the load),
+  then `-41` (burnout and what buffers it), by build and not by plan order.
+  `claimIds` follows the finding order.
+- QUIZ-837-7. Where do the lessons link? Lesson 28 to lesson 29 (the last of
+  its group to the first of the next) and lesson 29 to lesson 30. Lesson 30
+  links nowhere yet. Lesson 31 is in QUIZ-838, so that merge adds the
+  `seeLessonId` (QUIZ-753-3).
+- QUIZ-837-8. Which groups does this batch open? Comprehension & Onboarding,
+  with lesson 28 only, and Workload & Reliance. Lessons 22 to 27 of the first
+  group are in QUIZ-835 and QUIZ-836, so the merge resolves the group lists
+  and the destructure of `AI_WORKFLOW_CATEGORIES` in `groups.ts`.
+- QUIZ-837-9. A first build said that `practice-citations.ts` and
+  `folklore-claims.ts` were stale. `generate-citations.mjs` rewrote them with
+  CRLF changes only, so the commit carries neither file (log entry 341).
+- QUIZ-837-10. Three badges lost the year or the model note in the first
+  draft. The read put them back within 8 words: `-19` keeps Cursor and Claude
+  Code, `-77` says that the assistants are not named, and `-09` keeps 2025 to
+  2026 and drops the sample count, which the finding text keeps.
+- QUIZ-837-11. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both at
+  the close.
+- QUIZ-837-12. A fresh read found six faults, and all six are fixed. `-40`
+  and `-41` now give the claim to the row and its two 2025 sources, not to
+  one survey. For `-09`, the alt text, the table cell and the badge give the
+  claim to the row, and the controlled study keeps only its mediated stress,
+  not the fatigue. The `-77` ship-it states the perception in the scenario,
+  and its feedback reports what juniors and seniors describe, because a
+  perception cannot rule out a staffing choice. `-65` varied by company, so
+  the `where-the-time-goes` ship-it says "every company". The `-19` badge
+  takes "others" as "One study, 2025 to 2026, Cursor and others". The
+  wording asked for has 9 words, and the build fails a badge over 8. So the
+  badge drops Claude Code, and the finding text keeps it. The `-40`
+  text puts "self-report" and "the row does not name the tools" in the
+  sources sentence, so the paragraph keeps 5 sentences.
+- QUIZ-837-13. A second read found five faults, and the user approved the
+  fixes. The `-40` and `-41` checks now name both 2025 sources. The `-88`
+  ship-it states the reported overheads in the scenario, and its feedback
+  reports what the 21 interviews say, because a qualitative report cannot
+  rule out a plan. The `-08` badge, table cell and alt text say that the
+  models are not named. The `-09` badge and table cell date only the
+  controlled study and name the survey. The badge asked for has 9 words, so
+  it reads "Controlled study 2025 to 2026, survey, model unnamed", and the
+  table cell keeps "model not named".

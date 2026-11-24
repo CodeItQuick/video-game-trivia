@@ -58,7 +58,7 @@ const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSel
 
 const workflowGroup = (title: AIWorkflowCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
-const [productivityMeasurement, taskSettingFit, learningSkillFormation, comprehensionOnboarding] = AI_WORKFLOW_CATEGORIES;
+const [productivityMeasurement, taskSettingFit, learningSkillFormation, comprehensionOnboarding, workloadReliance] = AI_WORKFLOW_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -441,6 +441,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'tools-for-a-new-codebase',
             'where-novices-look-with-ai-help',
             'asking-the-ai-instead-of-a-teammate',
+            'newcomers-juniors-and-agents',
+        ]),
+        workflowGroup(workloadReliance, [
+            'where-the-time-goes',
+            'the-verification-load',
         ]),
     ],
 };
