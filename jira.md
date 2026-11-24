@@ -31861,6 +31861,8 @@ bug, and each epic close pays a rerun to tell the difference.
 
 ## E58 — AI-Assisted Workflow Lessons
 
+**E58 is complete, 2026-11-24.** AI-Assisted Workflow has 35 lessons in five groups, in the reading order of the plan, and the claims script lists no claim without a lesson. The whole-area read fixed one overclaim (`94ce0b37`). Each lesson draws at 375 px and 1280 px with no sideways scroll. The user read the lessons. The `adversarial-pr-review` left no finding. QUIZ-841 and QUIZ-842 stay open from the run.
+
 Filed on 2026-11-24, after E57. The user asked for lessons for the
 AI-Assisted Workflow branch, the same way as the other lesson epics, with
 this backlog as the record.
@@ -31924,7 +31926,8 @@ and each question on a lesson claim links to its lesson.
 ---
 
 ### QUIZ-828 · Open the area, and write the gain size, self-estimate and production chain lessons
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in `0151f061` (the area opening), `e4493b61` and `a0cc0ba6` on `more-lessons-available`. `the-size-of-the-speed-gain`, `what-developers-think-they-gained`, `from-task-gains-to-shipped-work` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
 
 Lessons 1 The size of the speed gain, 2 What developers think they gained, and 3 From task gains to shipped work of `docs/notes/2026-11-24-ai-workflow-lesson-plan.md`. The plan table names the claims, the myth and the
@@ -31968,7 +31971,8 @@ claims link to no lesson, and no other batch can start.
 ---
 
 ### QUIZ-829 · Write the telemetry, measurement and team value lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `7ec1a5e0` on `more-lessons-available`. `counting-output-in-telemetry`, `why-one-measure-is-not-enough`, `the-team-decides-the-value` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32002,7 +32006,8 @@ own worktree on `quiz-829-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-830 · Write the adoption, expert slowdown and harder task lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `4daecfed` on `more-lessons-available`. `who-adopts-the-tool-and-why`, `experts-on-code-they-know`, `when-the-task-gets-harder` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32038,7 +32043,8 @@ own worktree on `quiz-830-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-831 · Write the handed-over task, interaction mode and known work lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `8fa94e22` on `more-lessons-available`. `the-tasks-developers-hand-over`, `completion-or-chat`, `faster-at-what-you-already-know` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32072,7 +32078,8 @@ own worktree on `quiz-831-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-832 · Write the delegation, niche setting and learning gap lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `fc7abfa7` on `more-lessons-available`. `what-developers-want-to-delegate`, `niche-languages-and-other-work`, `higher-scores-without-more-learning` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32108,7 +32115,8 @@ own worktree on `quiz-832-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-833 · Write the retention, preferred assistant and usage pattern lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `4efa222f` on `more-lessons-available`. `what-students-keep-afterwards`, `the-assistant-learners-like-best`, `how-the-assistant-is-used` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32142,7 +32150,8 @@ own worktree on `quiz-833-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-834 · Write the teaching structure, self-assessment and pair partner lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `36a4df54` on `more-lessons-available`. `structure-around-the-tool`, `what-learners-think-they-learned`, `a-human-partner-or-an-ai-partner` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32176,7 +32185,8 @@ own worktree on `quiz-834-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-835 · Write the unfamiliar code, onboarding explanation and richer explanation lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `b115ccbf` on `more-lessons-available`. `fast-work-in-code-you-do-not-know`, `ai-explanations-as-onboarding`, `explanations-that-do-more` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32213,7 +32223,8 @@ own worktree on `quiz-835-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-836 · Write the codebase tool, novice reading and teammate question lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `df95165d` on `more-lessons-available`. `tools-for-a-new-codebase`, `where-novices-look-with-ai-help`, `asking-the-ai-instead-of-a-teammate` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32247,7 +32258,8 @@ own worktree on `quiz-836-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-837 · Write the newcomer, time shift and verification load lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `bb492c81` on `more-lessons-available`. `newcomers-juniors-and-agents`, `where-the-time-goes`, `the-verification-load` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32283,7 +32295,8 @@ own worktree on `quiz-837-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-838 · Write the added load, trust and code check lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `f19ddce0` on `more-lessons-available`. `what-adds-to-the-load`, `trust-in-the-assistant`, `how-ai-code-gets-checked` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32317,7 +32330,8 @@ own worktree on `quiz-838-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-839 · Write the offloaded thinking and critical thinking lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 in merge `f039d4c6` on `more-lessons-available`. `handing-the-thinking-to-the-ai`, `confidence-and-critical-thinking` in `domain/src/lessons/ai_workflow.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`94ce0b37`). The user read the area on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -32352,7 +32366,8 @@ own worktree on `quiz-839-ai-workflow`, and merge it into
 ---
 
 ### QUIZ-840 · Close E58 with the pass test and the review
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24 on `more-lessons-available`. `claims-without-lesson.mjs ai_workflow` prints 0. The whole-area read found one overclaim, on `-16`, fixed in `94ce0b37`. All 308 step pages draw at 1280 px and 375 px with no sideways scroll. `npm test`, the domain build and `npm run lint:domain` pass, and domain line coverage is 97.78 percent against the 97.72 percent baseline. `adversarial-pr-review` left no finding. The user read the lessons on 2026-11-24.
 
 **Depends on:** QUIZ-828
 **Discovered by:** planning the AI-Assisted Workflow lessons on 2026-11-24, after E57.
@@ -33251,18 +33266,18 @@ work runs on the machine, or it fails with a message that names the cause.
 | QUIZ-825 | The LLM APIs research log counts the bank at 40 questions                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-826 | Two LLM APIs folklore rows cannot be the myth of a lesson                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-827 | The inert-background end-to-end test fails under a full run                                                                   | E57 Building on LLM APIs Lessons             | P3 | No        |
-| QUIZ-828 | Open the area, and write the gain size, self-estimate and production chain lessons                                            | E58 AI-Assisted Workflow Lessons             | P2 | No        |
-| QUIZ-829 | Write the telemetry, measurement and team value lessons                                                                       | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-830 | Write the adoption, expert slowdown and harder task lessons                                                                   | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-831 | Write the handed-over task, interaction mode and known work lessons                                                           | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-832 | Write the delegation, niche setting and learning gap lessons                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-833 | Write the retention, preferred assistant and usage pattern lessons                                                            | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-834 | Write the teaching structure, self-assessment and pair partner lessons                                                        | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-835 | Write the unfamiliar code, onboarding explanation and richer explanation lessons                                              | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-836 | Write the codebase tool, novice reading and teammate question lessons                                                         | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-837 | Write the newcomer, time shift and verification load lessons                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-838 | Write the added load, trust and code check lessons                                                                            | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-839 | Write the offloaded thinking and critical thinking lessons                                                                    | E58 AI-Assisted Workflow Lessons             | P3 | No        |
-| QUIZ-840 | Close E58 with the pass test and the review                                                                                   | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-828 | Open the area, and write the gain size, self-estimate and production chain lessons                                            | E58 AI-Assisted Workflow Lessons             | P2 | Yes       |
+| QUIZ-829 | Write the telemetry, measurement and team value lessons                                                                       | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-830 | Write the adoption, expert slowdown and harder task lessons                                                                   | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-831 | Write the handed-over task, interaction mode and known work lessons                                                           | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-832 | Write the delegation, niche setting and learning gap lessons                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-833 | Write the retention, preferred assistant and usage pattern lessons                                                            | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-834 | Write the teaching structure, self-assessment and pair partner lessons                                                        | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-835 | Write the unfamiliar code, onboarding explanation and richer explanation lessons                                              | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-836 | Write the codebase tool, novice reading and teammate question lessons                                                         | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-837 | Write the newcomer, time shift and verification load lessons                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-838 | Write the added load, trust and code check lessons                                                                            | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-839 | Write the offloaded thinking and critical thinking lessons                                                                    | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
+| QUIZ-840 | Close E58 with the pass test and the review                                                                                   | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-841 | The AI-Assisted Workflow categories comment and Open gaps give stale claim counts                                             | E58 AI-Assisted Workflow Lessons             | P3 | No        |
 | QUIZ-842 | The role-track backend test fails under load                                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | No        |
