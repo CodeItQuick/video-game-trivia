@@ -350,7 +350,7 @@ exports.fastWorkInCodeYouDoNotKnow = {
             heading: 'Task completeness against explaining the code afterwards',
             text: 'Can you explain the code that you just produced with an assistant? Developers who used an assistant were less able to explain it, by 12.5 percent on technical questions, while their task completeness more than doubled. The study had 69 participants, students and professionals, with a 2024 to 2025 Copilot-class assistant, and the row does not name the model. A second study of 21 developers on change tasks in 2025 to 2026 found the AI-steered developers fastest and least comprehending.',
             claimId: 'ai_workflow-12',
-            check: { statement: 'In a study of 69 participants, assistant users explained their own code better on technical questions.', verdict: 'False' },
+            check: { statement: 'In a 2024 to 2025 study of 69 participants, assistant users explained their own code better on technical questions.', verdict: 'False' },
             badge: '69 participants, Copilot-class assistant, 2024 to 2025',
         },
         {
@@ -432,7 +432,7 @@ exports.aiExplanationsAsOnboarding = {
             bins: ['Readers rated it well', 'It fell short on the outcome'],
             // QUIZ-835. The recap after the findings, one card for each finding, in their order. The bins split ratings from outcomes, which each row states.
             cards: [
-                { label: 'Quiz comprehension in onboarding: AI explanations alone, against expert-curated material', bin: 1, result: 'Expert-curated material produced better comprehension, in one industrial study of 2025 to 2026.' },
+                { label: 'Quiz comprehension in onboarding: AI explanations alone, against expert-curated material', bin: 1, result: 'Expert-curated material produced better comprehension, in one industrial study of 2025 to 2026. The row does not name the models.' },
                 { label: 'Student ratings: LLM-written explanations, against explanations by students', bin: 0, result: 'Rated easier to understand and more accurate, in one 2023 course with GPT-3.' },
                 { label: 'Student ratings of helpfulness: LLM explanations in a course e-book', bin: 0, result: 'Most students rated them helpful, in one 2022 course with GPT-3. The row grades perceived help.' },
                 { label: 'Resolving the issue: explanation requests, against other ChatGPT conversations shared in issues', bin: 1, result: 'Among the least helpful, in 686 conversations from 2023 to 2024.' },
@@ -446,7 +446,7 @@ exports.aiExplanationsAsOnboarding = {
             text: 'Can AI-generated explanations replace the material that experts put together? AI-generated explanations alone are a weak onboarding aid, and expert-curated material produces better comprehension. One industrial study on a 30,000-line legacy system in 2025 to 2026 measured this with quizzes. A systematic review of 31 studies, with 2022 to 2024 models, found AI code explanations often inaccurate or unclear. The row does not name the models.',
             claimId: 'ai_workflow-18',
             check: { statement: 'In one 2025 to 2026 industrial study, expert-curated material gave better comprehension than AI explanations alone.', verdict: 'True' },
-            badge: 'Industrial study, 2025 to 2026, and a review',
+            badge: 'Industrial study, 2025 to 2026, models not named',
         },
         {
             heading: 'LLM-written explanations against explanations by students',
@@ -456,7 +456,7 @@ exports.aiExplanationsAsOnboarding = {
             badge: 'One course, about 1,000 students, 2023, GPT-3',
         },
         {
-            heading: 'Helpfulness rated by students against measured comprehension',
+            heading: 'Helpfulness ratings against use across snippets',
             text: 'Do students who like the explanations use them for every snippet? Most students rated LLM-generated code explanations in a course e-book helpful. How much they used them varied with code complexity, snippet length and explanation type. The data came from one web development course in 2022, with GPT-3 explanations and utility ratings from students. The row grades perceived help, not measured comprehension.',
             claimId: 'ai_workflow-122',
             check: { statement: 'In one 2022 web development course, most students rated the GPT-3 explanations helpful.', verdict: 'True' },
@@ -466,13 +466,13 @@ exports.aiExplanationsAsOnboarding = {
             heading: 'Explanation requests against other ChatGPT conversations in issues',
             text: 'What happens when developers ask ChatGPT to explain code in a real project? In real issue threads, ChatGPT conversations that asked for code explanations were among the least helpful for resolving the issue. The study read 686 developer conversations with ChatGPT shared in GitHub issues, from 2023 to 2024, and judged helpfulness from the issue thread. Only 62 percent of all the conversations helped. The row does not name the model.',
             claimId: 'ai_workflow-79',
-            check: { statement: 'In 686 ChatGPT conversations shared in GitHub issues, explanation requests were among the most helpful.', verdict: 'False' },
+            check: { statement: 'In 686 ChatGPT conversations from 2023 to 2024 in GitHub issues, explanation requests were among the most helpful.', verdict: 'False' },
             badge: '686 shared conversations, 2023 to 2024 ChatGPT',
         },
     ],
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your team must onboard a new developer to a large legacy system, and the plan drops the expert-written guide for an AI chat assistant. A colleague wants to ban AI explanations, because students write better ones. The new developer says that the explanations feel helpful, and the plan takes that as proof of understanding. When an issue stalls, the plan asks ChatGPT to explain the code in the thread. What do you do?',
+        scenario: 'Your team must onboard a new developer to a large legacy system, and the plan drops the expert-written guide for an AI chat assistant. A colleague wants to ban AI explanations, because students write better ones. The new developer says that the explanations feel helpful, so the plan expects them to use the explanations the same way for every snippet. When an issue stalls, the plan asks ChatGPT to explain the code in the thread. What do you do?',
         hook: true,
         options: [
             {
@@ -486,9 +486,9 @@ exports.aiExplanationsAsOnboarding = {
                 feedback: 'The finding "LLM-written explanations against explanations by students" rules this out.',
             },
             {
-                text: 'Take a helpful rating from the new developer as proof that they understand the code.',
+                text: 'Expect the new developer to use the AI explanations the same way for every snippet.',
                 claimId: 'ai_workflow-122',
-                feedback: 'The finding "Helpfulness rated by students against measured comprehension" measured ratings, not comprehension, so a rating is no proof of understanding.',
+                feedback: 'The finding "Helpfulness ratings against use across snippets" rules this out.',
             },
             {
                 text: 'Ask ChatGPT to explain the code whenever an issue stalls, and expect that to resolve the issue.',
@@ -583,7 +583,7 @@ exports.explanationsThatDoMore = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your team writes the help for newcomers to a large C and C++ codebase, from first-year computing students on placement to new hires. The plan sends them to web search, not to an LLM tool. Where they do use an LLM, the plan gives one generic explanation for each snippet, to keep the load low, and adds plain ChatGPT comments with no project context. A colleague says that a map of the code adds nothing when a chat can answer. What do you do?',
+        scenario: 'Your team writes the help on short code-understanding tasks for newcomers to a C and C++ codebase, from first-year computing students on placement to new hires. The plan sends them to web search, not to an LLM tool. Where they do use an LLM, the plan gives one generic explanation for each snippet, to keep the load low, and adds plain ChatGPT comments with no project context. A colleague says that a map of the code adds nothing when a chat can answer. What do you do?',
         hook: true,
         options: [
             {

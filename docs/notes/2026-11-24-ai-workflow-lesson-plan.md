@@ -510,3 +510,15 @@ The batches log each decision here, with the ticket id first.
   `-122` ship-it feedback says that the finding measured ratings, not
   comprehension, because the row shows no gap between the two. The `-43` alt
   text says "on short tasks".
+- QUIZ-835-11. A second read, approved by the user. `-122` does not refute
+  "a helpful rating is proof of understanding", so its ship-it option now
+  expects the same use for every snippet, which the row refutes (use varied
+  with code complexity, snippet length and explanation type). Its heading is
+  now "Helpfulness ratings against use across snippets", and the scenario sets
+  up the new option. The lesson 24 scenario drops "large" and names short
+  code-understanding tasks, the condition of `-43`. The `-18` badge is
+  "Industrial study, 2025 to 2026, models not named", because the asked
+  wording "Industrial study and review, ..." counts 10 words against the
+  limit of 8. The finding text keeps the review. The `-18` lineup card says
+  that the row does not name the models. The `-12` and `-79` checks now give
+  their years.
