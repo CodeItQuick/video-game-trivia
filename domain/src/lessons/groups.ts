@@ -411,6 +411,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'the-size-of-the-speed-gain',
             'what-developers-think-they-gained',
             'from-task-gains-to-shipped-work',
+            'counting-output-in-telemetry',
+            'why-one-measure-is-not-enough',
+            'the-team-decides-the-value',
         ]),
     ],
 };
