@@ -354,7 +354,7 @@ export const whatAddsToTheLoad: Lesson = {
     findings: [
         {
             heading: 'Core developers before and after Copilot arrived',
-            text: 'What happens to the core developers of a project when its contributors get an AI tool? After GitHub Copilot arrived in open-source projects, core developers reviewed 6.5 percent more code. Their own original code output fell 19 percent. One panel study of open-source projects around the Copilot launch found this in a 2025 preprint, and the row does not name the model.',
+            text: 'What happens to the core developers of a project after GitHub Copilot arrives? After GitHub Copilot arrived in open-source projects, core developers reviewed 6.5 percent more code. Their own original code output fell 19 percent. One panel study of open-source projects around the Copilot launch found this in a 2025 preprint, and the row does not name the model.',
             claimId: 'ai_workflow-39',
             check: { statement: 'In one 2025 preprint, the original code output of core developers rose after Copilot arrived.', verdict: 'False' },
             badge: 'One panel study, 2025 preprint, Copilot',
@@ -385,7 +385,7 @@ export const whatAddsToTheLoad: Lesson = {
             {
                 question: 'Developers worked under time pressure with AI tools. By how many percent did the programming work that they offloaded to AI rise?',
                 min: 0, max: 100, low: 43, high: 43, unit: '%', claimId: 'ai_workflow-96',
-                reveal: 'By 43 percent, in one controlled study with 40 developers, a 2026 preprint.',
+                reveal: 'By 43 percent, in one controlled study with 40 developers, a 2026 preprint, AI tools not named.',
             },
         ],
     },
@@ -436,7 +436,7 @@ export const trustInTheAssistant: Lesson = {
     idea: 'Suppose that your company puts a group of student interns on a legacy code base, next to its own developers, and everyone gets an AI coding assistant. One manager takes the high trust of the interns in the assistant as a sign that they judge its help well. Another manager plans a trust survey to tell who leans on the tool. This lesson looks at trust in the assistant, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Each card compares two sides on one measure. Across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant, higher trust went with worse discrimination between correct and incorrect suggestions. Students\' trust in Copilot rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot. Sustained use did not change how trustworthy developers found the generated code, in one trial at a large company with 2024 tools. For novices under time pressure, trust did not predict how much they followed the AI tool, in 27 novices, a 2026 preprint.',
+        alt: 'Each card compares two sides on one measure. Across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant, higher trust went with worse discrimination between correct and incorrect suggestions. Students\' trust in Copilot rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot. Sustained use did not change how trustworthy developers found the generated code, in one trial at a large company with 2024 tools. For novices under time pressure, trust did not predict how much they followed the AI tool, in 27 novices, a 2026 preprint with tools that the row does not name.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides on one measure. Which side scored higher?',
@@ -446,7 +446,7 @@ export const trustInTheAssistant: Lesson = {
                 { label: 'Telling correct suggestions from incorrect ones: students with higher trust, against students with lower trust', bin: 1, result: 'Higher trust went with worse discrimination, so more wrong suggestions were accepted, across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant.' },
                 { label: 'Trust in Copilot: students after ten days, against the same students after one hour', bin: 0, result: 'Trust rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot.' },
                 { label: 'How trustworthy developers find the generated code over three weeks of sustained use', bin: 2, result: 'Sustained use did not change it, in one trial at a large company with 2024 tools.' },
-                { label: 'How much novices followed the AI tool: novices with higher trust, against novices with lower trust', bin: 2, result: 'Trust did not predict how much they followed it, in 27 novices under time pressure, a 2026 preprint.' },
+                { label: 'How much novices followed the AI tool: novices with higher trust, against novices with lower trust', bin: 2, result: 'Trust did not predict how much they followed it, in 27 novices under time pressure, a 2026 preprint with tools that the row does not name.' },
             ],
         },
     },
@@ -477,13 +477,13 @@ export const trustInTheAssistant: Lesson = {
             heading: 'Novices with higher trust against novices with lower trust',
             text: 'Can a trust survey tell you who follows the tool? For novices programming under time pressure, trust in the AI tool did not predict how much they followed it. Following it went with stronger performance, and stronger performance raised trust. A preprint study of 27 novice programmers at two sites found this in 2026, with AI-driven development environments that the row does not name. The sample was small.',
             claimId: 'ai_workflow-123',
-            check: { statement: 'In one 2026 preprint, the trust of novices predicted how much they followed the AI tool.', verdict: 'False' },
+            check: { statement: 'In one 2026 preprint, under time pressure, the trust of novices predicted how much they followed the AI tool.', verdict: 'False' },
             badge: '27 novices, 2026 preprint, tools not named',
         },
     ],
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your company puts student interns on a legacy code base, next to its own developers, and gives everyone an AI coding assistant. One manager takes the high trust of the interns in the assistant as a sign that they judge its suggestions well. The plan reads the trust of the interns after their first hour as fixed, and it expects weeks of use to make the developers trust the generated code more. A trust survey will tell who follows the tool. What do you do?',
+        scenario: 'Your company puts student interns on a legacy code base, next to its own developers, and gives everyone an AI coding assistant. The interns work to a tight deadline. One manager takes the high trust of the interns in the assistant as a sign that they judge its suggestions well. The plan reads the trust of the interns after their first hour as fixed, and it expects weeks of use to make the developers trust the generated code more. A trust survey will tell who follows the tool. What do you do?',
         hook: true,
         options: [
             {
@@ -539,8 +539,8 @@ export const howAiCodeGetsChecked: Lesson = {
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-838. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Running the code against tests and a second reader', 'Most researchers simply ran the code, tests and review by another person were rare, and less experienced programmers trusted the AI more than themselves', '527 accounts from researchers, 2025 survey'],
-                ['Students who see no need to check against the rest', 'They checked line by line less and practised less without AI, and the number of tasks handed to AI said nothing about their checking', '294 students, one university, 2026, self-reported'],
+                ['Running the code against tests and a second reader', 'Most researchers simply ran the code, tests and review by another person were rare, and less experienced programmers trusted the AI more than themselves', '527 accounts, 2025 survey, tools not named'],
+                ['Students who see no need to check against the rest', 'They checked line by line less and practised less without AI, and the number of tasks handed to AI said nothing about their checking', '294 students, 2026, self-reported, tools not named'],
                 ['An AI pair programmer against a human partner', 'Less scrutiny of the AI suggestions, and knowledge transfer about as often', 'One study, 2025, GitHub Copilot, one task'],
             ],
             claimIds: ['ai_workflow-62', 'ai_workflow-63', 'ai_workflow-59'],
@@ -553,14 +553,14 @@ export const howAiCodeGetsChecked: Lesson = {
             text: 'How do people check AI-written code when nobody tells them how? When researchers check AI-written code, most simply run it, and automated tests and review by another person are rare. Less experienced programmers trust the AI more than themselves. A 2025 survey of researchers who code, mostly at US universities, gave 527 free-text accounts, and the row does not name the AI tools. Use cases and checks varied little with experience, but confidence did, and these were not professional software teams.',
             claimId: 'ai_workflow-62',
             check: { statement: 'In a 2025 survey of researchers who code, most checked AI-written code with automated tests.', verdict: 'False' },
-            badge: '527 accounts from researchers, 2025 survey',
+            badge: '527 accounts, 2025 survey, tools not named',
         },
         {
             heading: 'Students who see no need to check against the rest',
             text: 'Does the amount that a student hands to the AI tell you how well they check? Students who believe that further checking of AI code is unnecessary check it line by line less, and they practise less without AI. The number of tasks that they hand to AI says nothing about their checking. A 2026 study of 294 computer-science students at one university found this, with robustness checks and 11 interviews, and the row does not name the AI tools. The data are cross-sectional and self-reported.',
             claimId: 'ai_workflow-63',
             check: { statement: 'In a 2026 study of 294 students, the number of tasks handed to AI predicted their checking.', verdict: 'False' },
-            badge: '294 students, one university, 2026, self-reported',
+            badge: '294 students, 2026, self-reported, tools not named',
             withMyth: true,
         },
         {
@@ -578,7 +578,7 @@ export const howAiCodeGetsChecked: Lesson = {
     },
     detective: {
         heading: 'Detective case',
-        case: 'A student team in your group hands in AI-written analysis code, and the code gives wrong results. Every member says in the survey that they checked it. Find what most likely went wrong with the checking.',
+        case: 'A student team in your group hands in AI-written analysis code, and the code gives wrong results. Every member says in the survey that they checked it. Find what most likely went with the weaker checking.',
         illustrative: true,
         clues: [
             { label: 'The task count', text: 'The team handed about as many tasks to the AI as the other teams, whose code gave the right results.' },

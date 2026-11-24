@@ -524,3 +524,12 @@ The batches log each decision here, with the ticket id first.
   than the row. It now says "The studies used 2025 to 2026 assistants". The
   `-29` heading and card said "against before", which the row does not state.
   They now say "over three weeks of use".
+- QUIZ-838-12. A second read found four more faults, and the user approved
+  the fixes. The `-123` ship-it scenario had no deadline, and the row holds
+  only under time pressure, so the scenario and the check now name it. The
+  `-62`, `-63`, `-123` and `-96` short strings left out that the row does not
+  name the tools, so the badges, table cells, card result, `alt` and reveal
+  now say it. The detective case asked what "went wrong", which states a
+  cause that a cross-sectional row does not give, so it now asks what "went
+  with the weaker checking". The `-39` opener said "an AI tool", and the row
+  names GitHub Copilot, so it now names Copilot.
