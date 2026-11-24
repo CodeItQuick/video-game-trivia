@@ -507,3 +507,10 @@ The batches log each decision here, with the ticket id first.
   not make, and the lesson 21 idea called the `-58` novices students.
 - QUIZ-834-10. Skipped in this batch: step 8 of the skill and the draw check at
   375 px and 1280 px. The conductor runs both.
+- QUIZ-834-11. A fresh read found seven places that stated more than a row
+  or left out its tool. The `-53` and `-57` findings now give the finding to
+  the row and list the studies that support it, and the `-57` check and card
+  name both student studies. The `-36` and `-89` badges, the `-89` card and
+  the `-91` alt name the tools or say that the models are not named. The `-53`
+  alt and table cell name the observed lab sessions, and the detective
+  solution keeps the "depended on" of `-114`.
