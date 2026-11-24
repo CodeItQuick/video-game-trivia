@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz833Lessons = exports.howTheAssistantIsUsed = exports.theAssistantLearnersLikeBest = exports.whatStudentsKeepAfterwards = exports.quiz832Lessons = exports.higherScoresWithoutMoreLearning = exports.nicheLanguagesAndOtherWork = exports.whatDevelopersWantToDelegate = exports.quiz831Lessons = exports.fasterAtWhatYouAlreadyKnow = exports.completionOrChat = exports.theTasksDevelopersHandOver = exports.quiz830Lessons = exports.whenTheTaskGetsHarder = exports.expertsOnCodeTheyKnow = exports.whoAdoptsTheToolAndWhy = exports.quiz829Lessons = exports.theTeamDecidesTheValue = exports.whyOneMeasureIsNotEnough = exports.countingOutputInTelemetry = exports.quiz828Lessons = exports.fromTaskGainsToShippedWork = exports.whatDevelopersThinkTheyGained = exports.theSizeOfTheSpeedGain = void 0;
+exports.quiz834Lessons = exports.aHumanPartnerOrAnAiPartner = exports.whatLearnersThinkTheyLearned = exports.structureAroundTheTool = exports.quiz833Lessons = exports.howTheAssistantIsUsed = exports.theAssistantLearnersLikeBest = exports.whatStudentsKeepAfterwards = exports.quiz832Lessons = exports.higherScoresWithoutMoreLearning = exports.nicheLanguagesAndOtherWork = exports.whatDevelopersWantToDelegate = exports.quiz831Lessons = exports.fasterAtWhatYouAlreadyKnow = exports.completionOrChat = exports.theTasksDevelopersHandOver = exports.quiz830Lessons = exports.whenTheTaskGetsHarder = exports.expertsOnCodeTheyKnow = exports.whoAdoptsTheToolAndWhy = exports.quiz829Lessons = exports.theTeamDecidesTheValue = exports.whyOneMeasureIsNotEnough = exports.countingOutputInTelemetry = exports.quiz828Lessons = exports.fromTaskGainsToShippedWork = exports.whatDevelopersThinkTheyGained = exports.theSizeOfTheSpeedGain = void 0;
 // The lessons of AI-Assisted Workflow, in twelve batches (E58). The plan is
 // docs/notes/2026-11-24-ai-workflow-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -1764,10 +1764,311 @@ exports.howTheAssistantIsUsed = {
             },
         ],
     },
-    // QUIZ-833. The next lesson, structure-around-the-tool, is in QUIZ-834, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover the structure that a course builds around the tool, or the wording of prompts.',
+        seeLessonId: 'structure-around-the-tool',
     },
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz833Lessons = [exports.whatStudentsKeepAfterwards, exports.theAssistantLearnersLikeBest, exports.howTheAssistantIsUsed];
+// ---- QUIZ-834: lessons 19 to 21, Learning & Skill Formation. ----
+exports.structureAroundTheTool = {
+    id: 'structure-around-the-tool',
+    area: 'ai_workflow',
+    title: 'Structure around the tool',
+    claimIds: ['ai_workflow-36', 'ai_workflow-89', 'ai_workflow-91', 'ai_workflow-38'],
+    headings: {
+        idea: 'What Goes Around the Chatbot?',
+        show: 'What Each Structure Did',
+        apply: 'Planning the Course',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you run a Python course for novices, and the department now allows an AI chatbot in every lab. The easy plan is to let the students use it as they like and see what happens. Your company also takes on early-career engineers this year, and it plans to hand them agentic coding assistants on day one. This lesson looks at the structure that courses and teams put around the tool, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'A structured teaching design around a generative AI tool produced better programming learning than open use of the same kind of tool, in two student studies of 2025 and 2026 that do not name the models. Process-oriented metacognitive prompts with AI help improved novices\' planning, debugging and task performance, in two randomized trials of 2026 in Python courses, with customized ChatGPT and an AI agent. A generative AI hint tool with graded scaffolds raised novices\' coding scores over teaching-assistant support, in one 2025 Python course study, with a purpose-built tool, model not named. Early-career engineers who adopted agentic coding assistants without structured mentorship took longer to reach competency than before AI, in one 2025 to 2026 quasi-experiment that does not name the tools.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides on one outcome. Which side did better?',
+            bins: ['The first one did better', 'The second one did better'],
+            // QUIZ-834. The recap after the findings, one card for each finding, in their order. The -38 card takes its first clause (QUIZ-758-1).
+            cards: [
+                { label: 'Programming learning: a structured teaching design around the tool, against open use of the same kind of tool', bin: 0, result: 'The structured design did better, in two student studies of 2025 and 2026 that do not name the models.' },
+                { label: 'Planning, debugging and task performance: AI help with metacognitive prompts, against a control', bin: 0, result: 'The prompts improved planning, debugging and task performance, in two randomized trials of 2026 with novices in Python courses, with customized ChatGPT and an unnamed AI agent.' },
+                { label: 'Coding scores: graded AI hints, against teaching-assistant support', bin: 0, result: 'The hint tool raised coding scores, in one 2025 Python course study with a model that the row does not name.' },
+                { label: 'Time to competency: new engineers with agentic assistants and no mentorship, against the pre-AI baseline', bin: 1, result: 'Without mentorship, the engineers took longer than the pre-AI baseline, in one 2025 to 2026 quasi-experiment that does not name the tools.' },
+            ],
+        },
+    },
+    // QUIZ-834. From the reader's own case (the course design), to a prompt added to the help, to a hint tool against human help, to new engineers at work.
+    findings: [
+        {
+            heading: 'A structured teaching design against open use of the tool',
+            text: 'Does it matter what the course builds around the chatbot? A structured teaching design around a generative AI tool produces better programming learning than open use of the same kind of tool. One 2025 study compared mind maps with a chatbot against a plain chatbot, with 111 seventh-grade students. A 2026 study ran a structured framework for seven weeks with 124 undergraduates, and the row gives Hedges g of 0.80 on higher-order thinking and 0.36 on programming logic. The row does not name the models.',
+            claimId: 'ai_workflow-36',
+            check: { statement: 'In two student studies of 2025 and 2026, open use of an AI tool beat a structured teaching design.', verdict: 'False' },
+            badge: 'Two student studies, 2025–2026, models not named',
+        },
+        {
+            heading: 'AI help with metacognitive prompts against a control',
+            text: 'What if the help itself asks the learner to plan and check? Process-oriented metacognitive prompts delivered alongside AI help improved novices\' planning, debugging and task performance in Python courses. Two randomized trials in 2026 found this. In one, 40 students used customized ChatGPT with or without the prompts, and the row does not name the model. In the other, 122 undergraduates worked with an AI agent that prompted from their activity logs, against a control.',
+            claimId: 'ai_workflow-89',
+            check: { statement: 'In two 2026 trials, metacognitive prompts with AI help improved the debugging of novices in Python courses.', verdict: 'True' },
+            badge: 'Two randomized trials, 2026, customized ChatGPT, agent',
+        },
+        {
+            heading: 'Graded AI hints against teaching-assistant support',
+            text: 'Can a hint tool stand in for a teaching assistant? A generative AI hint tool with graded scaffolds, from flowcharts to full solutions, raised novices\' coding scores over teaching-assistant support. Concept understanding was comparable, and extraneous cognitive load was lower. One controlled study in a Python course in 2025 found this with a purpose-built tool, and the row does not name the model. The comparison is against human assistance, not against no help.',
+            claimId: 'ai_workflow-91',
+            check: { statement: 'In one 2025 Python course study, graded AI hints raised coding scores over teaching-assistant support.', verdict: 'True' },
+            badge: 'One controlled study, 2025, model not named',
+        },
+        {
+            heading: 'New engineers with agentic assistants against the pre-AI baseline',
+            text: 'What about new engineers at work, outside a course? Early-career engineers who adopted agentic coding assistants without structured mentorship took longer to reach competency than before AI. A structured mentorship program cut that time. One 14-month quasi-experiment in a 200-engineer organization from 2025 to 2026 found this, and the row does not name the tools. The study was not randomized, and the authors call the effect sizes preliminary.',
+            claimId: 'ai_workflow-38',
+            check: { statement: 'In one 2025 to 2026 study, new engineers without mentorship reached competency faster with agentic assistants.', verdict: 'False' },
+            badge: 'One quasi-experiment, 2025 to 2026, tools not named',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'You run a Python course for novices, and your company also takes on early-career engineers this year. The plan gives the students open use of a chatbot, with no teaching design and no prompts to plan or check their work. It uses teaching assistants in place of an AI hint tool, and it gives the new engineers agentic assistants with no mentorship. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Let the students use the chatbot as they like, with no teaching design around it.',
+                claimId: 'ai_workflow-36',
+                feedback: 'The finding "A structured teaching design against open use of the tool" rules this out.',
+            },
+            {
+                text: 'Leave out the prompts that ask the novices to plan and check their work.',
+                claimId: 'ai_workflow-89',
+                feedback: 'The finding "AI help with metacognitive prompts against a control" rules this out.',
+            },
+            {
+                text: 'Use teaching-assistant support in place of a hint tool with graded scaffolds, to raise coding scores.',
+                claimId: 'ai_workflow-91',
+                feedback: 'The finding "Graded AI hints against teaching-assistant support" rules this out.',
+            },
+            {
+                text: 'Give the new engineers agentic assistants and no structured mentorship.',
+                claimId: 'ai_workflow-38',
+                feedback: 'The finding "New engineers with agentic assistants against the pre-AI baseline" rules this out.',
+            },
+            {
+                text: 'Put a structure around the tool: a teaching design, prompts to plan and check, graded hints, and mentorship for new engineers.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how one learner interacts with an AI tutor, or the wording of a prompt.',
+        seeLessonId: 'what-learners-think-they-learned',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.whatLearnersThinkTheyLearned = {
+    id: 'what-learners-think-they-learned',
+    area: 'ai_workflow',
+    title: 'What learners think they learned',
+    claimIds: ['ai_workflow-53', 'ai_workflow-90', 'ai_workflow-114', 'ai_workflow-52'],
+    headings: {
+        idea: 'Did the Students Learn What They Think?',
+        show: 'What Learners Believed and What Predicted Their Results',
+        apply: 'Judging What Was Learned',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you teach an introductory programming course, and your students use an LLM every week. At the end of term, you want to know what they learned, and a short survey looks like the cheap way to find out. The students who like the tool most also look like the keenest learners. This lesson looks at what learners think they learned with an AI assistant, and at what predicts how well they use it, in studies from 2023 to 2024.',
+    show: {
+        illustrative: false,
+        alt: 'Learners who use an LLM overestimate what it did for them, and struggling novices finish with an illusion of competence, in university coding classes and observed novice lab sessions, 2023 to 2024, models not named. Novices with higher self-efficacy, lower fear of failure or higher prior grades used AI less or later and rated it less useful, in one correlational 2024 study with ChatGPT-era tools. How well learners solve programming problems with ChatGPT depends on their AI literacy and their knowledge of the language, not on how much they intend to use it, in one 2024 quasi-experiment on Python graphing tasks, with ChatGPT.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-834. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['What learners think the LLM did against what it did', 'The self-perceived learning benefit exceeded the measured benefit, and struggling novices finished with an illusion of competence', 'University coding classes and observed novice lab sessions, 2023 to 2024'],
+                ['Light AI users against heavy AI users in an introductory course', 'Novices with higher self-efficacy, lower fear of failure or higher prior grades used AI less or later and rated it less useful', 'One semester study, 2024, ChatGPT-era tools, correlational'],
+                ['AI literacy and language knowledge against the intention to use', 'Problem solving with ChatGPT depended on AI literacy and knowledge of the language, not on the intention to use it', 'One quasi-experiment, 2024, ChatGPT, learners'],
+            ],
+            claimIds: ['ai_workflow-53', 'ai_workflow-90', 'ai_workflow-114'],
+        },
+    },
+    // QUIZ-834. From the reader's own case (the self-report), to who uses the AI and how they rate it, to what decides the result.
+    findings: [
+        {
+            heading: 'What learners think the LLM did against what it did',
+            text: 'How far can you trust the learner\'s own sense of the gain? Learners who use an LLM overestimate what it did for them: the self-perceived learning benefit exceeds the measured benefit. Struggling novices finish with an illusion of competence. One paper with three studies in university coding classes, with 2023 to 2024 LLMs, and 21 observed lab sessions with novices, with 2023 generative AI tools, support this. These are students, not professionals, and the row does not name the models.',
+            claimId: 'ai_workflow-53',
+            check: { statement: 'In university coding classes, the self-perceived learning benefit of an LLM fell below the measured benefit.', verdict: 'False' },
+            badge: 'Coding classes, 2023 to 2024 LLMs, students',
+            withMyth: true,
+        },
+        {
+            heading: 'Light AI users against heavy AI users in an introductory course',
+            text: 'Who uses the AI most, and who rates it highest? Novices with higher self-efficacy, lower fear of failure or higher prior grades used AI less or later in problem solving, and rated it less useful. Their self-regulation strategies did not predict their AI use. One repeated-measures study across a semester of introductory programming found this in 2024, with ChatGPT-era tools, and the row does not name the models. The study is correlational, so the higher grades of light users likely reflect prior ability.',
+            claimId: 'ai_workflow-90',
+            check: { statement: 'In one 2024 course study, the self-regulation strategies of novices predicted their AI use.', verdict: 'False' },
+            badge: 'One semester study, 2024, ChatGPT-era tools',
+        },
+        {
+            heading: 'AI literacy and language knowledge against the intention to use',
+            text: 'So what decides how well a learner solves problems with ChatGPT? How well learners solve programming problems with ChatGPT depends on their AI literacy and their knowledge of the programming language. It does not depend on how much they intend to use it. A quasi-experiment on Python graphing tasks in 2024 found this with ChatGPT, and the row does not name the model. These are learners, not professionals.',
+            claimId: 'ai_workflow-114',
+            check: { statement: 'In one 2024 study, how much learners intended to use ChatGPT decided how well they solved problems.', verdict: 'False' },
+            badge: 'One quasi-experiment, 2024, ChatGPT, learners',
+        },
+    ],
+    myth: {
+        claimId: 'ai_workflow-52',
+        heading: 'The myth of the reliable self-report',
+        text: 'The belief goes like this: a learner\'s own sense of how much an AI assistant taught them is a reliable guide to what they learned. We searched the research for this belief and found it contradicted. In a paper with three studies of coding classes, the self-perceived learning benefit of an LLM exceeded the measured one, and struggling novices with 2023 generative AI finished with the belief that they had done better than they had. An operating-systems course found a calibration gap behind correct-looking code, and a semester-long grounded theory found readiness perceived above independent capability. The research covers 2023 to 2026 chat assistants.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'Two students finish an introductory Python course that allowed ChatGPT. Student A used it from the first week, rated it very useful, and expects a top grade. Student B used it less and later, and rated it less useful, but B solved more of the final graphing tasks with ChatGPT. Find what explains the better result of B.',
+        illustrative: true,
+        clues: [
+            { label: 'The start-of-term survey', text: 'At the start of term, A and B both said that they intended to use ChatGPT often.' },
+            { label: 'The habits survey', text: 'A and B gave almost the same answers about their self-regulation strategies.' },
+            { label: 'The prerequisite', text: 'B came into the course with higher grades in the prerequisite course, and scored higher on a short AI literacy quiz.' },
+            {
+                label: 'The 2024 ChatGPT study', claimId: 'ai_workflow-114',
+                text: 'In one 2024 quasi-experiment on Python graphing tasks, how well learners solved problems with ChatGPT depended on their AI literacy and their knowledge of the language, not on how much they intended to use it.',
+            },
+            {
+                label: 'The 2024 semester study', claimId: 'ai_workflow-90',
+                text: 'In one 2024 study of an introductory course, novices with higher prior grades used AI less or later and rated it less useful, and their self-regulation strategies did not predict their AI use.',
+            },
+            {
+                label: 'The coding class studies', claimId: 'ai_workflow-53',
+                text: 'In university coding classes with 2023 to 2024 LLMs, the self-perceived learning benefit of the LLM exceeded the measured benefit.',
+            },
+        ],
+        suspects: ['How much each student intended to use ChatGPT', 'Better self-regulation strategies', 'More knowledge of Python and more AI literacy'],
+        culprit: 2,
+        solution: 'More knowledge of Python and more AI literacy. Both students meant to use ChatGPT often, and the 2024 quasi-experiment found that the intention did not decide the result, which rules out the first suspect. Both gave the same answers about self-regulation, which rules out the second. In the same quasi-experiment, how well learners solved problems with ChatGPT depended on AI literacy and knowledge of the language. The high rating of A fits the coding class studies, where the self-perceived benefit exceeded the measured one.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'You teach an introductory programming course in which the students use ChatGPT. To grade what they learned, you plan to ask each student how much the AI taught them. You also plan to push the students who rate the AI least useful to use it more, and to ask the whole class to commit to more use. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Grade what each student learned from their own rating of what the AI taught them.',
+                claimId: 'ai_workflow-53',
+                feedback: 'The finding "What learners think the LLM did against what it did" rules this out.',
+            },
+            {
+                text: 'Treat the students who rate the AI least useful as the weakest in the class.',
+                claimId: 'ai_workflow-90',
+                feedback: 'The finding "Light AI users against heavy AI users in an introductory course" rules this out.',
+            },
+            {
+                text: 'Raise problem solving with ChatGPT through a class commitment to use it more.',
+                claimId: 'ai_workflow-114',
+                feedback: 'The finding "AI literacy and language knowledge against the intention to use" rules this out.',
+            },
+            {
+                text: 'Test what the students can do on their own, and teach the language and the AI literacy that their results with ChatGPT depend on.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover whether prior knowledge helps learners keep what they practiced with an assistant, which the research contests.',
+        seeLessonId: 'a-human-partner-or-an-ai-partner',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.aHumanPartnerOrAnAiPartner = {
+    id: 'a-human-partner-or-an-ai-partner',
+    area: 'ai_workflow',
+    title: 'A human partner or an AI partner',
+    claimIds: ['ai_workflow-57', 'ai_workflow-58', 'ai_workflow-55', 'ai_workflow-56'],
+    headings: {
+        idea: 'Can the AI Be the Partner?',
+        show: 'What Each Partner Did',
+        apply: 'Staffing the Course',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your programming course is short of staff next term, and someone proposes a cheap fix: an AI assistant for everything. It can be the pair partner of each student, and it can write the feedback on lab work too. On paper, nobody has to wait for a human again. This lesson looks at a human partner against an AI partner, and at human feedback against AI feedback, in studies of students and novices from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Pairing with an AI assistant raised student performance and motivation over working alone, but gave less sense of collaboration and social presence than a human partner, with GPT-3.5 Turbo in 2023, Claude 3 Opus in 2024, and Copilot and ChatGPT. Novices who programmed with GitHub Copilot did better at first but lost more of that advantage on a retest a week later than novices who paired with a person, in one small 2026 study. Instructor feedback raised lab scores more than AI-generated feedback on the same rubric, in one randomized 2024 study in a Java course that does not name the LLM.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides on one outcome. Which side did better?',
+            bins: ['The first one did better', 'The second one did better'],
+            // QUIZ-834. The recap after the findings, one card for each finding, in their order. The -57 card takes its first clause (QUIZ-758-1).
+            cards: [
+                { label: 'Student performance and motivation: pairing with an AI assistant, against working alone', bin: 0, result: 'Pairing with AI did better, in two student studies, one with GPT-3.5 Turbo in 2023 and Claude 3 Opus in 2024, one with Copilot and ChatGPT.' },
+                { label: 'The advantage kept on a retest a week later: novices with Copilot, against novices with a human partner', bin: 1, result: 'The novices with a human partner kept more, in one small 2026 study with GitHub Copilot.' },
+                { label: 'Lab scores: instructor feedback, against AI-generated feedback on the same rubric', bin: 0, result: 'Instructor feedback raised lab scores more, in one randomized 2024 study in a Java course, LLM not named.' },
+            ],
+        },
+    },
+    // QUIZ-834. From the reader's own case (an AI partner against no partner), to the AI partner against a human one, to the feedback on lab work.
+    findings: [
+        {
+            heading: 'An AI pair partner against working alone',
+            text: 'Is an AI partner better than no partner at all? Pairing with an AI assistant raised student performance and motivation over working alone, but gave less sense of collaboration and social presence than a human partner. The row draws on a study of 234 undergraduates over two years, with GPT-3.5 Turbo in 2023 and Claude 3 Opus in 2024 and no difference between the models, and a semester study of 39 students with Copilot and ChatGPT. In the semester study, pairs with AI scored highest and solo students with AI lowest. Students turned to the AI for syntax and to the human for ideas.',
+            claimId: 'ai_workflow-57',
+            check: { statement: 'In two student studies, pairing with an AI assistant lowered performance against working alone.', verdict: 'False' },
+            badge: 'Students, GPT-3.5 Turbo, Claude 3 Opus, Copilot, ChatGPT',
+            withMyth: true,
+        },
+        {
+            heading: 'Copilot against a human partner, a week later',
+            text: 'But does the early gain last? Novices who programmed with Copilot did better at first, but lost more of that advantage on a retest a week later than novices who paired with a person. The emotional effect of the human partner was also more positive. One study of 22 participants under time pressure found this in 2026 with GitHub Copilot, and the row does not name the model. It is a small study.',
+            claimId: 'ai_workflow-58',
+            check: { statement: 'In one small 2026 study, novices with Copilot kept more of their advantage a week later.', verdict: 'False' },
+            badge: 'One small study, 2026, GitHub Copilot',
+        },
+        {
+            heading: 'Instructor feedback against AI-generated feedback',
+            text: 'What about the feedback on lab work? Instructor feedback on programming work raised lab scores more than AI-generated feedback on the same rubric, and students rated it more useful. The gains held after control for initial knowledge. One randomized study in a Java course found this in 2024, and the row does not name the LLM. These are students, not professionals.',
+            claimId: 'ai_workflow-55',
+            check: { statement: 'In one 2024 Java course study, AI feedback raised lab scores more than instructor feedback.', verdict: 'False' },
+            badge: 'One randomized study, 2024, LLM not named',
+        },
+    ],
+    myth: {
+        claimId: 'ai_workflow-56',
+        heading: 'The myth of the AI pair partner',
+        text: 'The belief goes like this: an AI assistant can replace a human pair-programming partner. We searched the research for this belief and found it contradicted. Human pairs gave the most collaboration and social presence, and novices paired with Copilot lost more of their first advantage on a one-week retest. Developers also scrutinized the suggestions of Copilot less than those of a human partner. The research covers GPT-3.5 Turbo, Claude 3 Opus and Copilot, from 2023 to 2026.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your programming course for undergraduates is short of staff next term. One proposal drops pair work and the AI assistant, so that each student works alone. Another replaces each human pair partner with Copilot, because novices with it did better at first. A third replaces instructor feedback on lab work with AI-generated feedback on the same rubric. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Have each student work alone, with no AI assistant and no partner.',
+                claimId: 'ai_workflow-57',
+                feedback: 'The finding "An AI pair partner against working alone" rules this out.',
+            },
+            {
+                text: 'Replace each human pair partner with Copilot, because novices with it do better at first.',
+                claimId: 'ai_workflow-58',
+                feedback: 'The finding "Copilot against a human partner, a week later" rules this out.',
+            },
+            {
+                text: 'Replace instructor feedback on lab work with AI-generated feedback on the same rubric.',
+                claimId: 'ai_workflow-55',
+                feedback: 'The finding "Instructor feedback against AI-generated feedback" rules this out.',
+            },
+            {
+                text: 'Give the students an AI assistant over work alone, but keep human pair partners and instructor feedback, and test again a week later.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-834. The next lesson, fast-work-in-code-you-do-not-know, is in QUIZ-835, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover how developers at work scrutinize an AI pair, or a human peer added to a human-AI pair.',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz834Lessons = [exports.structureAroundTheTool, exports.whatLearnersThinkTheyLearned, exports.aHumanPartnerOrAnAiPartner];

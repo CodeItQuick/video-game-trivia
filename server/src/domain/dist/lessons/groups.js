@@ -398,6 +398,9 @@ exports.lessonGroups = {
             'what-students-keep-afterwards',
             'the-assistant-learners-like-best',
             'how-the-assistant-is-used',
+            'structure-around-the-tool',
+            'what-learners-think-they-learned',
+            'a-human-partner-or-an-ai-partner',
         ]),
     ],
 };
