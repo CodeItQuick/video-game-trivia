@@ -525,3 +525,12 @@ The batches log each decision here, with the ticket id first.
   badge drops Claude Code, and the finding text keeps it. The `-40`
   text puts "self-report" and "the row does not name the tools" in the
   sources sentence, so the paragraph keeps 5 sentences.
+- QUIZ-837-13. A second read found five faults, and the user approved the
+  fixes. The `-40` and `-41` checks now name both 2025 sources. The `-88`
+  ship-it states the reported overheads in the scenario, and its feedback
+  reports what the 21 interviews say, because a qualitative report cannot
+  rule out a plan. The `-08` badge, table cell and alt text say that the
+  models are not named. The `-09` badge and table cell date only the
+  controlled study and name the survey. The badge asked for has 9 words, so
+  it reads "Controlled study 2025 to 2026, survey, model unnamed", and the
+  table cell keeps "model not named".

@@ -407,13 +407,13 @@ exports.whereTheTimeGoes = {
     idea: 'Suppose that your team took up an AI assistant last year, and your manager asks where the saved time went. The tickets close a little faster, but the calendar looks as full as before. Somebody suggests that the team now spends its days reading code that it did not write. This lesson looks at how the time of developers shifts with AI help, in studies from 2022 to 2026.',
     show: {
         illustrative: false,
-        alt: 'With AI assistants, developer time shifts from writing code toward reviewing, verifying and correcting AI output: a 2022 Copilot study found more time reviewing than writing, and in a 2025 to 2026 cohort of 95 engineers, 82 percent reported less time writing code. Across four companies with a control group, Copilot users cut the share of time spent coding by about 3 percent on average, with ticket size down 16 percent and cycle time down 8 percent, and the benefit varied by company, with 2023 to 2024 Copilot. Professionals who use generative AI report that freed time is partly absorbed by rising expectations and by learning and verification overheads, leaving them faster but not freer, in 21 interviews in Romania in 2026, tools not named.',
+        alt: 'With AI assistants, developer time shifts from writing code toward reviewing, verifying and correcting AI output: a 2022 Copilot study found more time reviewing than writing, and in a 2025 to 2026 cohort of 95 engineers, 82 percent reported less time writing code, models not named. Across four companies with a control group, Copilot users cut the share of time spent coding by about 3 percent on average, with ticket size down 16 percent and cycle time down 8 percent, and the benefit varied by company, with 2023 to 2024 Copilot. Professionals who use generative AI report that freed time is partly absorbed by rising expectations and by learning and verification overheads, leaving them faster but not freer, in 21 interviews in Romania in 2026, tools not named.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-837. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Writing code against reviewing AI output', 'Time shifts from writing code toward reviewing, verifying and correcting AI output', '2022 Copilot study, and 95 engineers, 2025 to 2026'],
+                ['Writing code against reviewing AI output', 'Time shifts from writing code toward reviewing, verifying and correcting AI output', '2022 Copilot study, and 95 engineers, 2025 to 2026, models not named'],
                 ['Copilot users against a control group in four companies', 'The share of time spent coding fell about 3 percent on average, ticket size 16 percent and cycle time 8 percent, and the benefit varied by company', 'Four companies, 2023 to 2024 Copilot'],
                 ['Freed time against rising expectations', 'Freed time is partly absorbed by rising expectations and by learning and verification overheads, faster but not freer', '21 interviews, Romania, 2026, tools not named'],
             ],
@@ -427,7 +427,7 @@ exports.whereTheTimeGoes = {
             text: 'Where does the working day go once the assistant writes part of the code? With AI assistants, developer time shifts from writing code toward reviewing, verifying and correcting AI output. A 2022 Copilot study found more time spent reviewing than writing. In a longitudinal cohort of 95 engineers from 2025 to 2026, 82 percent reported less time writing code and a shift from creation to verification. The row does not name the models.',
             claimId: 'ai_workflow-08',
             check: { statement: 'In a 2025 to 2026 cohort of 95 engineers, most reported more time writing code.', verdict: 'False' },
-            badge: '95 engineers, 2025 to 2026, and 2022 Copilot',
+            badge: '2022 Copilot, 2025 to 2026, others not named',
         },
         {
             heading: 'Copilot users against a control group in four companies',
@@ -465,7 +465,7 @@ exports.whereTheTimeGoes = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your team took up an AI assistant, and your manager plans the next quarter on the time that it saved. The plan keeps code review at its old share of the week, because the assistant only speeds up writing. It assumes a large cut in coding time that holds in every company, and it fills every saved hour with new feature work. What do you do?',
+        scenario: 'Your team took up an AI assistant, and your manager plans the next quarter on the time that it saved. The plan keeps code review at its old share of the week, because the assistant only speeds up writing. It assumes a large cut in coding time that holds in every company, and it fills every saved hour with new feature work, although professionals in interviews report that learning and verification overheads absorb part of the freed time. What do you do?',
         hook: true,
         options: [
             {
@@ -481,7 +481,7 @@ exports.whereTheTimeGoes = {
             {
                 text: 'Fill every saved hour with new feature work, and plan no time for learning or for checking AI output.',
                 claimId: 'ai_workflow-88',
-                feedback: 'The finding "Freed time against rising expectations" rules this out.',
+                feedback: 'In the finding "Freed time against rising expectations", professionals report that learning and verification overheads absorb part of the freed time. That is their report, not a measure.',
             },
             {
                 text: 'Plan more time for review and verification, measure the shift in your own teams, and keep time for learning before you raise the targets.',
@@ -516,7 +516,7 @@ exports.theVerificationLoad = {
             // QUIZ-837. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Faster tasks against a heavier review load', 'Faster task completion and more output, offset by a heavier code review load and persistent verification effort, with no change in collaboration', 'Two 2025 studies, self-report, tools not named'],
-                ['Less task time against a rising verification load', 'Task time fell while a verification load built up and raised stress and fatigue. In one controlled study of 60 participants, a verification-load index partly mediated rising stress', 'Two sources, 2025 to 2026, model not named'],
+                ['Less task time against a rising verification load', 'Task time fell while a verification load built up and raised stress and fatigue. In one controlled study of 60 participants, a verification-load index partly mediated rising stress', 'Controlled study 2025 to 2026, survey, model not named'],
                 ['AI adoption against burnout, with and without support', 'Adoption raised burnout through added job demands, and job resources and organizational support buffered the effect', 'Two 2025 surveys, cross-sectional, tools not named'],
             ],
             claimIds: ['ai_workflow-40', 'ai_workflow-09', 'ai_workflow-41'],
@@ -528,7 +528,7 @@ exports.theVerificationLoad = {
             heading: 'Faster tasks against a heavier review load',
             text: 'What do frequent AI users say about their own work? Frequent AI users report faster task completion and more output, offset by a heavier code review load and persistent verification effort, while collaboration does not change. Two 2025 self-report sources back this, and the row does not name the tools. A survey of 415 practitioners on the SPACE framework is one. A Microsoft mixed-methods study of more than 500 developers found less evidence of impact on collaboration than on efficiency and satisfaction.',
             claimId: 'ai_workflow-40',
-            check: { statement: 'In a 2025 survey, frequent AI users reported a lighter code review load.', verdict: 'False' },
+            check: { statement: 'In two 2025 self-report studies, frequent AI users reported a lighter code review load.', verdict: 'False' },
             badge: 'Two 2025 studies, self-report, tools not named',
         },
         {
@@ -536,13 +536,13 @@ exports.theVerificationLoad = {
             text: 'Does the verification work only cost time, or does it also wear people down? AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks. One controlled study of 60 participants with a single fixed 2025 to 2026 model found 22 percent less time, and a verification-load index partly mediated the rising stress. The row does not name the model. A longitudinal survey found flow and cognitive load eroding while perceived productivity held.',
             claimId: 'ai_workflow-09',
             check: { statement: 'In one 2025 to 2026 controlled study, a verification-load index partly mediated rising stress.', verdict: 'True' },
-            badge: 'Two sources, 2025 to 2026, model not named',
+            badge: 'Controlled study 2025 to 2026, survey, model unnamed',
         },
         {
             heading: 'AI adoption against burnout, with and without support',
             text: 'Where does the load lead over a longer time? Adopting generative AI raises developer burnout through added job demands, and job resources and organizational support buffer the effect. Two 2025 cross-sectional surveys back this: 442 developers with structural equation modeling, and 683 technology professionals aged 21 to 35, in whom AI use raised technology stress, then burnout, then turnover intention. The row does not name the tools.',
             claimId: 'ai_workflow-41',
-            check: { statement: 'In a 2025 survey of 442 developers, job resources made the burnout effect of AI adoption stronger.', verdict: 'False' },
+            check: { statement: 'In two 2025 surveys, job resources made the burnout effect of AI adoption stronger.', verdict: 'False' },
             badge: 'Two 2025 surveys, cross-sectional, tools not named',
         },
     ],
