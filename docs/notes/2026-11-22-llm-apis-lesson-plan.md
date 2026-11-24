@@ -21,8 +21,9 @@ a finding:
   claims of its own area.
 - `-24` is contested. A myth must be folklore, so it cannot be the myth of a
   lesson. It keys no question.
-- The 13 folklore rows key no question, so the script does not list them.
-  Each one is the myth of one lesson, below.
+- The script lists no folklore row. 11 of the 13 folklore rows key a
+  distractor and are the myth of one lesson each, below. `-78` and `-82`
+  key no question, so the build cannot read them as myths (QUIZ-826).
 
 The ledger holds 131 rows: 8 strong, 109 moderate, 13 folklore and 1
 contested. All 116 listed claims go into a lesson. That gives **116 claims in
@@ -134,8 +135,8 @@ one is in the Claims column above exactly once:
 
 The 13 folklore rows are `-13`, `-20`, `-26`, `-33`, `-40`, `-44`, `-75`,
 `-78`, `-80`, `-81`, `-82`, `-90` and `-100`, and each one except `-78` is
-in the Myth column once. `-78` keys no question, so the build cannot read it
-as a myth (QUIZ-819-1).
+in the Myth column once. `-78` and `-82` key no question, so the build
+cannot read them as myths (QUIZ-813-1, QUIZ-819-1, QUIZ-826).
 
 ## The reading order of the groups
 

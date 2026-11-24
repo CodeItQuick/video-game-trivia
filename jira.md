@@ -31800,7 +31800,8 @@ count that it gives.
 ---
 
 ### QUIZ-826 · Two LLM APIs folklore rows cannot be the myth of a lesson
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24. `writing-a-lesson` says that a myth must key a distractor, and why the build fails a folklore row that keys none. The plan note says that `-78` and `-82` key no question. Lessons 7 and 26 keep no myth, by the choice of the doc fix over a check change.
 **Discovered by:** E57 batches QUIZ-813 and QUIZ-819 on 2026-11-22. The E57
 plan made each of the 13 folklore rows of `docs/research/practice/llm_apis.md`
 the myth of one lesson (Requirements Q2, answer A). The domain build refused
@@ -32661,5 +32662,5 @@ bug, and each epic close pays a rerun to tell the difference.
 | QUIZ-823 | Write the silent failure and model retirement lessons                                                                         | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-824 | Write the model upgrade and maintenance cost lessons                                                                          | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-825 | The LLM APIs research log counts the bank at 40 questions                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
-| QUIZ-826 | Two LLM APIs folklore rows cannot be the myth of a lesson                                                                     | E57 Building on LLM APIs Lessons             | P3 | No        |
+| QUIZ-826 | Two LLM APIs folklore rows cannot be the myth of a lesson                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
 | QUIZ-827 | The inert-background end-to-end test fails under a full run                                                                   | E57 Building on LLM APIs Lessons             | P3 | No        |
