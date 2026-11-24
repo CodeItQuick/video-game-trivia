@@ -330,24 +330,24 @@ export const toolsForANewCodebase: Lesson = {
     claimIds: ['ai_workflow-76', 'ai_workflow-117', 'ai_workflow-118'],
     headings: {
         idea: 'What Helps in a New Codebase?',
-        show: 'Which Side Came Out Ahead',
+        show: 'What Each Tool Did for Newcomers',
         apply: 'Onboarding With AI Tools',
         close: 'Boss fight',
     },
-    idea: 'Suppose that a new developer joins your team next week, and the codebase has almost no documentation. The obvious plan is to hand them a general AI chat tool and let them ask it anything. A senior developer can also ask an AI to write tours of the code, which saves a week of writing that nobody wanted to do anyway. This lesson looks at the AI tools that help developers in a codebase that is new to them, in studies from 2025 and 2026.',
+    idea: 'Suppose that a new developer joins your open-source project next week, and the codebase has almost no documentation. The obvious plan is to hand them a general AI chat tool and let them ask it anything. A senior developer can also ask an AI to write tours of the code, which saves a week of writing that nobody wanted to do anyway. This lesson looks at the AI tools that help developers in a codebase that is new to them, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
         alt: 'An AI agent that traces program flow and returns annotated traces helped developers answer cross-codebase questions faster than a plain AI question-answering tool, and left them more familiar with the flow, in one 2025 lab study with a research tool on 2024 to 2025 models that the row does not name. A project-specific LLM question-answering tool helped developers new to an open-source project write better plans for real issues, in a 2025 case study and an experiment with 10 developers, with an author-built tool and a model that the row does not name. Developers who debugged an unfamiliar codebase with LLM-written code tours trusted the descriptions that they believed a human wrote more than the ones that they believed were AI-generated, in a 2026 think-aloud study of 26 developers, with open-weight LLMs that the row does not name.',
         graphic: {
-            kind: 'lineup',
-            prompt: 'Each card compares two sides for a developer in a codebase that is new to them. Which side came out ahead?',
-            bins: ['The first one came out ahead', 'The second one came out ahead'],
-            // QUIZ-836. The recap after the findings, one card for each finding, in their order.
-            cards: [
-                { label: 'Cross-codebase questions: a plain AI question-answering tool, against an agent that traces program flow', bin: 1, result: 'The flow-tracing agent helped developers answer faster and left them more familiar with the flow, in one 2025 lab study, models not named.' },
-                { label: 'Plans for real issues: newcomers with a project-specific question tool, against newcomers without it', bin: 0, result: 'The tool helped newcomers to an open-source project write better plans, in a 2025 experiment with 10 developers, model not named.' },
-                { label: 'Trust in a code tour: a tour believed to be written by a human, against one believed to be AI-generated', bin: 0, result: 'Developers trusted the descriptions that they believed a human wrote more, in a 2026 study of 26 developers, models not named.' },
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-836. The recap after the findings, in their order, and each row carries the badge of its claim. The -117 row names no second side, so the recap is a table and not a lineup (QUIZ-836-2).
+            rows: [
+                ['A flow-tracing agent against a plain AI question tool', 'The agent helped developers answer cross-codebase questions faster, and left them more familiar with the flow', 'One lab study, 2025, models not named'],
+                ['Newcomer plans with a project-specific question tool', 'The tool helped developers new to an open-source project write better plans for real issues', 'A 2025 case study and an experiment with 10 developers, model not named'],
+                ['Tours believed human-written against tours believed AI-generated', 'Developers trusted the descriptions that they believed a human wrote more', '26 developers, 2026, a preprint, models not named'],
             ],
+            claimIds: ['ai_workflow-76', 'ai_workflow-117', 'ai_workflow-118'],
         },
     },
     // QUIZ-836. From the reader's own case (a question that crosses the codebase), to the first issue, to the tour that someone hands the newcomer.
@@ -363,7 +363,7 @@ export const toolsForANewCodebase: Lesson = {
             heading: 'Newcomer plans with a project-specific question tool',
             text: 'What about the first issue that a newcomer picks up? A project-specific LLM question-answering tool helped developers new to an open-source project write better plans for resolving real issues. A case study on two open-source projects and an experiment with 10 developers found this in 2025. The authors built the tool, and the row does not name the model. The sample is small.',
             claimId: 'ai_workflow-117',
-            check: { statement: 'In a 2025 experiment with 10 developers, a project-specific question tool helped newcomers plan real issues.', verdict: 'True' },
+            check: { statement: 'In one 2025 study with 10 developers, a project-specific question tool helped newcomers plan real issues.', verdict: 'True' },
             badge: 'Ten developers, 2025, author-built tool, model not named',
         },
         {
@@ -374,9 +374,25 @@ export const toolsForANewCodebase: Lesson = {
             badge: '26 developers, 2026, a preprint, models not named',
         },
     ],
+    detective: {
+        heading: 'Detective case',
+        case: 'A newcomer to your open-source project needs two days to answer how a request flows across the codebase, and still feels unsure of the flow. The project gave them three AI aids: a plain AI question-answering tool, a project-specific tool for planning issues, and AI-written code tours. Find the aid that a study ties to slower answers on such a question.',
+        illustrative: true,
+        clues: [
+            { label: 'The planning tool', text: 'The newcomer used the planning tool only to plan an issue, and its log shows no use for the flow question.' },
+            { label: 'The code tours', text: 'No code tour covers the request path, so the newcomer opened none of them for this question.' },
+            {
+                label: 'The 2025 lab study', claimId: 'ai_workflow-76',
+                text: 'In one 2025 lab study, an AI agent that traced program flow helped developers answer cross-codebase questions faster than a plain AI question-answering tool, and left them more familiar with the flow.',
+            },
+        ],
+        suspects: ['The plain AI question-answering tool', 'The project-specific planning tool', 'The AI-written code tours'],
+        culprit: 0,
+        solution: 'The plain AI question-answering tool. The newcomer used neither the planning tool nor a tour for the flow question, which rules both out. In one 2025 lab study, a flow-tracing agent helped developers answer cross-codebase questions faster than a plain AI question-answering tool, and left them more familiar with the flow.',
+    },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'A new developer joins your team next week, on a codebase with almost no documentation. The plan gives them a general AI chat tool for every question, from how a request flows through the code to how to plan their first issue. A senior developer asks an AI to write tours of the code, and the plan expects the newcomer to trust them as much as tours that a person wrote. What do you do?',
+        scenario: 'A new developer joins your open-source project next week, on a codebase with almost no documentation. The plan gives them a general AI chat tool for every question, from how a request flows through the code to how to plan their first issue. A senior developer asks an AI to write tours of the code, and the plan expects the newcomer to trust them as much as tours that a person wrote. What do you do?',
         hook: true,
         options: [
             {
@@ -385,7 +401,7 @@ export const toolsForANewCodebase: Lesson = {
                 feedback: 'The finding "A flow-tracing agent against a plain AI question tool" rules this out.',
             },
             {
-                text: 'Let the newcomer plan the first issue with no project-specific tool, because such a tool does not change the plan.',
+                text: 'Let the newcomer to the open-source project plan the first issue with no project-specific tool, because such a tool does not change the plan.',
                 claimId: 'ai_workflow-117',
                 feedback: 'The finding "Newcomer plans with a project-specific question tool" rules this out.',
             },
@@ -404,7 +420,7 @@ export const toolsForANewCodebase: Lesson = {
         notCovered: 'This lesson does not cover how novices read and explain code with AI help.',
         seeLessonId: 'where-novices-look-with-ai-help',
     },
-    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const whereNovicesLookWithAiHelp: Lesson = {
@@ -476,7 +492,7 @@ export const whereNovicesLookWithAiHelp: Lesson = {
         ],
         suspects: ['The AI help on code summaries', 'The ChatGPT error feedback', 'The LLM grader that generates code from the explanations'],
         culprit: 2,
-        solution: 'The LLM grader that generates code from the explanations. The summaries still describe what the code is for, which rules out the summary help, and the explanation exercise has no compile step, which rules out the error feedback. In one 2025 study of 21 students, an LLM grader of this kind led some students to recite the code line by line.',
+        solution: 'The LLM grader that generates code from the explanations. The summaries still describe what the code is for, which rules out the summary help, and the explanation exercise has no compile step, which rules out the error feedback. In one 2025 study of 21 students, when an LLM grader of this kind graded explanations, some students recited the code line by line.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -584,7 +600,7 @@ export const askingTheAiInsteadOfATeammate: Lesson = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your team lead wants the juniors to ask the AI everything, from how a library call works to the context of the product and their career. The plan says that the team loses nothing in learning or mentoring. It also expects the juniors to use AI help on whichever tasks have the tightest deadline. What do you do?',
+        scenario: 'Your team lead wants the juniors to ask the AI everything, from how a library call works to the context of the product and their career. The plan says that nobody on the team will report a loss in learning or mentoring. It also expects the juniors to use AI help on whichever tasks have the tightest deadline. What do you do?',
         hook: true,
         options: [
             {
@@ -593,9 +609,9 @@ export const askingTheAiInsteadOfATeammate: Lesson = {
                 feedback: 'The finding "Low-level questions against context and mentorship" rules this out.',
             },
             {
-                text: 'Expect no cost to peer learning, mentoring or team communication when the questions go to the AI.',
+                text: 'Expect the team to report no loss in peer learning, mentoring or team communication when the questions go to the AI.',
                 claimId: 'ai_workflow-73',
-                feedback: 'The finding "Questions to the AI against peer learning" rules this out.',
+                feedback: 'The finding "Questions to the AI against peer learning" rules this out, because practitioners reported such a loss.',
             },
             {
                 text: 'Expect the juniors to pick AI help by the deadline or the complexity of the task.',

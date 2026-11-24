@@ -73,7 +73,7 @@ references of the lesson claims.
 | 22 | Comprehension & Onboarding | `fast-work-in-code-you-do-not-know` | Fast work in code you do not know | -12, -17, -78 | | Gap (-12), Ship | 5 (11) |
 | 23 | Comprehension & Onboarding | `ai-explanations-as-onboarding` | AI explanations as onboarding | -18, -74, -122, -79 | | Lineup, Ship | 5 (16) |
 | 24 | Comprehension & Onboarding | `explanations-that-do-more` | Explanations that do more | -43, -44, -75, -121 | | Gap (-75, -121), Ship | 5 (14) |
-| 25 | Comprehension & Onboarding | `tools-for-a-new-codebase` | Tools for a new codebase | -76, -117, -118 | | Lineup, Ship | 5 (10) |
+| 25 | Comprehension & Onboarding | `tools-for-a-new-codebase` | Tools for a new codebase | -76, -117, -118 | | Detective, Ship | 5 (10) |
 | 26 | Comprehension & Onboarding | `where-novices-look-with-ai-help` | Where novices look with AI help | -45, -119, -120 | | Detective, Ship | 5 (11) |
 | 27 | Comprehension & Onboarding | `asking-the-ai-instead-of-a-teammate` | Asking the AI instead of a teammate | -42, -73, -72 | | Detective, Ship | 5 (11) |
 | 28 | Comprehension & Onboarding | `newcomers-juniors-and-agents` | Newcomers, juniors and agents | -19, -77 | -20 | Lineup, Ship | 5 (7) |
@@ -473,12 +473,12 @@ The batches log each decision here, with the ticket id first.
   with lessons 25 to 27 only. Lesson 22 opens the group in QUIZ-835, so the
   conductor merges the two group entries and the group-title literal
   (QUIZ-816-1).
-- QUIZ-836-2. What does the lineup of lesson 25 sort? Three pairs from
-  different studies, with the bins "The first one came out ahead" and "The
-  second one came out ahead" (QUIZ-754-2). "Did better" does not fit the
-  trust row `-118`, so the bins say "came out ahead". `-117` names no second
-  side, so its card takes "newcomers without it", the comparison that "helped"
-  implies.
+- QUIZ-836-2. What does the `show` page of lesson 25 draw? A table recap, not
+  a lineup. The `-117` boundary names no group without the tool, so its card
+  has no stated pair, and a lineup recap needs a card for each finding
+  (QUIZ-757-1). The lesson then needs a second game, so it takes a detective
+  case on `-76` with two illustrative clues, and the plan table now says
+  "Detective, Ship" for lesson 25.
 - QUIZ-836-3. Are the detective cases of lessons 26 and 27 illustrative? Yes.
   Each case adds two invented clues that rule out the wrong suspects. In lesson
   27, the claim clue `-72` (choice by checkability, more than by deadline)
@@ -502,3 +502,10 @@ The batches log each decision here, with the ticket id first.
   batch) and the draw check at 375 px and 1280 px. The conductor runs both.
   `lesson-check.test.ts` passed on the first run with `--testTimeout=60000`, so
   no rerun was needed (QUIZ-810).
+- QUIZ-836-9. Fixes after the fresh read. The `-73` ship-it scenario and option
+  now speak of a reported loss, because the row grades perceptions only. The
+  `-117` recap cell names the case study and the experiment, and its check says
+  "one 2025 study with 10 developers". The lesson 25 idea, scenario and option
+  name an open-source project, the population of `-117`. The `-120` detective
+  solution says what the students did when the grader graded, not that it led
+  them to it.

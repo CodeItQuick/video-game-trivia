@@ -2220,6 +2220,7 @@ exports[`lessonSteps > keeps the steps and their order of every lesson 1`] = `
     "findings:0",
     "findings:1",
     "findings:2",
+    "detective",
     "show",
     "shipIt",
     "close",
