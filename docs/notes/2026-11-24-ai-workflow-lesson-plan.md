@@ -507,3 +507,10 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-831-10. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both at
   the close.
+- QUIZ-831-11. A fresh read found seven strings that stated more than their
+  row, and each one now keeps the words of its row. The `-24` text and check
+  give the finding to both sources, and the `-107` card names both ratings. The
+  `-66` card names GitHub Copilot, and the `-25` check and badge name the
+  Copilot field study. The `-105` option and takeaway apply only to chats that
+  developers share. The `-71` text drops "one study". The `-104` option says
+  "rarely discard", which "often discarded" refutes.

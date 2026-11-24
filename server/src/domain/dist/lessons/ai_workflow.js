@@ -339,8 +339,8 @@ exports.theTasksDevelopersHandOver = {
             // QUIZ-831. The recap after the findings, one card for each finding, in their order. Two cards take the form "B, against A", so each bin gets a card (QUIZ-771-2).
             cards: [
                 { label: 'Reported value: monotonous, repetitive and structured tasks, against other tasks', bin: 0, result: 'Developers found AI assistants most valuable on monotonous, repetitive and structured tasks, in a 2025 Copilot field study and a review of 39 studies to 2024. These are reported gains, not measured speed.' },
-                { label: 'Reported time savings: complex multi-file or proprietary work, against documentation and boilerplate', bin: 1, result: 'Reported savings concentrate in documentation, autocompletion, boilerplate and test generation, and shrink on complex multi-file or proprietary work, at one company in 2024 and in a 2026 survey of 65 developers.' },
-                { label: 'Rated reliability: documentation, against complex code generation and debugging', bin: 0, result: 'Practitioners rated documentation the most reliable use and complex code generation and debugging the hardest, in a 2025 survey of 72 practitioners, tools not named.' },
+                { label: 'Reported time savings: complex multi-file or proprietary work, against documentation and boilerplate', bin: 1, result: 'Reported savings concentrate in documentation, autocompletion, boilerplate and test generation, and shrink on complex multi-file or proprietary work, with GitHub Copilot at one company in 2024 and in a 2026 survey of 65 developers.' },
+                { label: 'Practitioner ratings, most reliable against hardest: documentation, against complex code generation and debugging', bin: 0, result: 'Practitioners rated documentation the most reliable use and complex code generation and debugging the hardest, in a 2025 survey of 72 practitioners, tools not named.' },
                 { label: 'Reliance on AI: security-critical or system-defining work, against low-complexity, low-accountability tasks', bin: 1, result: 'Developers relied on AI mainly for low-complexity, low-accountability tasks and limited it in security-critical or system-defining work, in 11 interviews in 2026, tools not named.' },
             ],
         },
@@ -349,9 +349,9 @@ exports.theTasksDevelopersHandOver = {
     findings: [
         {
             heading: 'Monotonous and structured tasks against other tasks',
-            text: 'Where do developers say that an AI assistant helps them most? Developers find AI assistants most valuable on monotonous, repetitive and structured tasks. A 2025 field study with Copilot found this, and a systematic review of 39 studies to 2024 lists the automation of trivial and repetitive tasks among the most reported gains. Both measure satisfaction and reported gains, not measured speed, and the row does not name the models.',
+            text: 'Where do developers say that an AI assistant helps them most? In a 2025 Copilot field study and a systematic review of 39 studies to 2024, developers find AI assistants most valuable on monotonous, repetitive and structured tasks. The review lists the automation of trivial and repetitive tasks among the most reported gains. Both measure satisfaction and reported gains, not measured speed, and the row does not name the models.',
             claimId: 'ai_workflow-24',
-            check: { statement: 'In a 2025 Copilot field study, developers found AI assistants most valuable on monotonous, repetitive tasks.', verdict: 'True' },
+            check: { statement: 'In a 2025 Copilot field study and a review to 2024, developers found AI most valuable on repetitive tasks.', verdict: 'True' },
             badge: 'Copilot study 2025, review to 2024, self-report',
         },
         {
@@ -453,8 +453,8 @@ exports.completionOrChat = {
             heading: 'Inline completion against chat, by task complexity',
             text: 'So which mode do you pick for a task? The best interaction mode depends on task complexity: inline completion wins on simple work, and chat wins on complex work. Mixing both in one task reduces the benefit. A controlled study with 60 participants and one fixed model from 2025 to 2026 found this, with a 2025 Copilot field study, and the row does not name the model.',
             claimId: 'ai_workflow-25',
-            check: { statement: 'In a controlled study of 60 participants, chat won on simple work and completion on complex work.', verdict: 'False' },
-            badge: '60 participants, one unnamed model, 2025 to 2026',
+            check: { statement: 'In a controlled study and a 2025 Copilot field study, chat won on simple work.', verdict: 'False' },
+            badge: '60 participants, unnamed model, Copilot field study',
         },
         {
             heading: 'Implementation and maintenance against other activities in shared chats',
@@ -480,12 +480,12 @@ exports.completionOrChat = {
                 feedback: 'The finding "Inline completion against chat, by task complexity" rules this out.',
             },
             {
-                text: 'Expect most chat use to be long conversations of many turns about work other than implementation.',
+                text: 'Expect the chats that developers share on GitHub to run long, over many turns, about work other than implementation.',
                 claimId: 'ai_workflow-105',
                 feedback: 'The finding "Implementation and maintenance against other activities in shared chats" rules this out.',
             },
             {
-                text: 'Use inline completion for simple work and chat for complex work, keep to one mode inside a task, and expect short chats about the code.',
+                text: 'Use inline completion for simple work and chat for complex work, keep to one mode inside a task, and expect the chats that developers share to be short and about the code.',
                 feedback: 'This answers each finding. It is our advice, not a tested recipe.',
             },
         ],
@@ -534,7 +534,7 @@ exports.fasterAtWhatYouAlreadyKnow = {
         },
         {
             heading: 'Guidance against ready-to-use code from ChatGPT',
-            text: 'Does a chat tool change that picture? Professional engineers use ChatGPT more often for guidance on how to solve a task, or to learn a topic, than to generate ready-to-use code. One study observed 24 professionals over one week of their own work with ChatGPT in 2023, and the row does not name the model. The sample is small, and the period is short. This row measures a chat tool, and the finding before it measures a code assistant.',
+            text: 'Does a chat tool change that picture? Professional engineers use ChatGPT more often for guidance on how to solve a task, or to learn a topic, than to generate ready-to-use code. 24 professionals were observed over one week of their own work with ChatGPT in 2023, and the row does not name the model. The sample is small, and the period is short. This row measures a chat tool, and the finding before it measures a code assistant.',
             claimId: 'ai_workflow-71',
             check: { statement: 'Over one week in 2023, 24 professionals used ChatGPT mostly to generate ready-to-use code.', verdict: 'False' },
             badge: '24 professionals, one week, 2023 ChatGPT',
@@ -563,7 +563,7 @@ exports.fasterAtWhatYouAlreadyKnow = {
                 feedback: 'The finding "Guidance against ready-to-use code from ChatGPT" rules this out.',
             },
             {
-                text: 'Expect heavy use of the LLM for requirements gathering, and expect the team to keep most of the code that it generates.',
+                text: 'Expect heavy use of the LLM for requirements gathering, and expect the team to rarely discard the code that it generates.',
                 claimId: 'ai_workflow-104',
                 feedback: 'The finding "Implementation and debugging against requirements and collaborative work" rules this out.',
             },
