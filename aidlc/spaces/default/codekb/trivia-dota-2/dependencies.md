@@ -30,14 +30,14 @@ Text fallback: the ledgers and a skill script feed the citation generator. The d
 | Module | Imports |
 |---|---|
 | `lessons/index.ts` | the batch arrays or lesson consts of each area lesson file |
-| `lessons/groups.ts` | `agentic-coding-categories`, `context-retrieval-categories`, `llm-evaluation-categories`, `llm-fundamentals-categories`, `prompting-categories`, `vibe-coding-categories` |
-| `lessons/boss-fight.ts` | 24 tier files (six areas, four tiers), `tiered-questioner` types, `lesson-view` types |
+| `lessons/groups.ts` | `agentic-coding-categories`, `context-retrieval-categories`, `llm-evaluation-categories`, `llm-fundamentals-categories`, `prompting-categories`, `vibe-coding-categories`, `agent-specs-categories` |
+| `lessons/boss-fight.ts` | 28 tier files (seven areas, four tiers), `tiered-questioner` types, `lesson-view` types |
 | `lessons/lesson-check.ts` | `lesson-view`, `groups`, `lesson-text` |
 | `lessons/lesson-view.ts` | `generated/practice-citations` types, `role-track` types, `lesson-text`, `groups` |
 | `server/src/app.js` | `domain/dist/lessons/index`, `lesson-view`, `boss-fight`, `generated/practice-citations`, `role-track`, `folklore` |
 | `frontend LessonPage.vue` | `lesson-steps`, `lesson-link`, `track-link`, `player-identity`, `auth-session`, the game and graphic views |
 
-A new lesson area, such as `agent_specs`, needs these edits and no others. The `vibe_coding` wiring is the latest example (`index.ts:28` and `:49-57`, `groups.ts:6`, `:41`, `:43` and `:250-287`, `boss-fight.ts:24-27` and `:48`):
+A new lesson area, such as `llm_apis`, needs these edits and no others. The `agent_specs` wiring is the latest example (`index.ts:29` and `:59-70`, `groups.ts:7`, `:21`, `:47`, `:49` and `:294-342`, `boss-fight.ts:28-31` and `:53`):
 
 1. A new file `domain/src/lessons/<area>.ts` with one `quizNNNLessons` array per batch.
 2. `index.ts`: one import block of the batch arrays, and their spreads at the end of `allLessons`.
@@ -55,7 +55,9 @@ A new lesson area, such as `agent_specs`, needs these edits and no others. The `
 - Retrieval as a fix for made-up answers is graded in `context_retrieval`. Hallucination as a model property is graded in `llm_fundamentals`.
 - Multi-turn degradation stays in `prompting`, agent memory and rule files in `agentic_coding`, knowledge-base poisoning in `ai_security`, and tool retrieval in `llm_apis`.
 - `vibe_coding` owns the outcome of not reading generated code. The vulnerability rate stays in `security`, review findings in `ai_code_review`, productivity and skill atrophy in `ai_workflow`, per-line quality in `code_quality` and `prompting`, and agent loops and benchmark validity in `agentic_coding` (ledger header). `vibe_coding-48` and `-91` are retired as duplicates of `agentic_coding` and `llm_fundamentals` rows.
-- `claimsWithoutLesson` treats a claim as taught when any lesson of any area names it, so a lesson in another area can hide a claim from the list. No lesson names a `vibe_coding` claim today.
+- `llm_apis` owns the single tool call, structured output, caching, cost and model choice, latency and streaming, and failures of a running integration (ledger header, `llm-apis-categories.ts`). It leaves temperature and model drift to `llm_fundamentals`, prompt wording to `prompting`, retrieval as a technique to `context_retrieval`, the agent loop to `agentic_coding`, attacks to `ai_security` and eval design to `llm_evaluation`.
+- `agentic_coding-26`, `-28`, `-30` and the folklore row `-31` duplicate `llm_apis-01`, `-02`, `-08` and `-13` (`agentic_coding.md:307-309`). `agentic_coding-145` grades the prompt-cache share of an agent bill, next to `llm_apis` Caching & Reuse. `llm_fundamentals` cedes cost and latency to `llm_apis` (`llm-fundamentals-categories.ts:56`).
+- `claimsWithoutLesson` treats a claim as taught when any lesson of any area names it, so a lesson in another area can hide a claim from the list. No lesson names a `vibe_coding` claim. One lesson of another area names an `llm_apis` claim: `tool-selection` (`agentic_coding.ts:20-25`) names `llm_apis-01`, so `claims-without-lesson.mjs llm_apis` counts 116 untaught claims, not 117.
 
 ## Environment Dependencies
 

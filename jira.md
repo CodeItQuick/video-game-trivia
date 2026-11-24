@@ -63,6 +63,7 @@
 | E42 | Agents & Tool Use Lesson Order | Group the Agents & Tool Use lessons under their six categories, then put them in a reading order, as E41 did for Prompting. Complete 2026-11-09 |
 | E55 | Vibe Coding Lessons | Write a lesson for each Vibe Coding claim that keys a question, 84 claims in 26 lessons under five groups, as E54 did for Context & Retrieval. |
 | E56 | Agent Specs & Planning Lessons | Write a lesson for each Agent Specs & Planning claim that keys a question, 111 claims in 35 lessons under six groups, as E55 did for Vibe Coding. |
+| E57 | Building on LLM APIs Lessons | Write a lesson for each Building on LLM APIs claim that keys a question, 116 claims in 40 lessons under six groups, as E56 did for Agent Specs & Planning. |
 
 ---
 
@@ -31206,6 +31207,656 @@ whatever other work runs on the machine.
 - The full `npm test` passes twice in a row with two other test runs active
 
 ---
+## E57 — Building on LLM APIs Lessons
+
+**E57 is complete, 2026-11-22.** Building on LLM APIs has 40 lessons in six groups, in the reading order of the plan, and the claims script lists no claim without a lesson. A whole-area pass and two fresh reads fixed about 35 short strings (`b9078b82`). Each lesson draws at 375 px and 1280 px with no sideways scroll. The user read the lessons. The `adversarial-pr-review` left no finding. QUIZ-825 and QUIZ-826 stay open from the run: 11 of the 13 folklore rows are myths, because `-78` and `-82` key no question.
+
+Filed on 2026-11-22, after E56. The user asked for lessons for the Building
+on LLM APIs branch, the same way as Vibe Coding and Agent Specs & Planning,
+with this backlog as the record.
+
+**The measure.** `claims-without-lesson.mjs llm_apis` lists 116 claims,
+and the area has no lesson. `llm_apis-01` stays in the Agents & Tool Use
+lesson `tool-selection`, so the script leaves it out. The contested row `-24`
+is in no lesson as a finding. All 116 listed claims go into 40 lessons under
+the six categories, in 14 batches. Each of the 13 folklore rows is the myth of
+one lesson. `docs/notes/2026-11-22-llm-apis-lesson-plan.md` holds the lessons,
+the claims, the myths, the games and the boss count of each lesson, the
+reading order, the links and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the model generation or year of its row.
+The plan lists 83 rows that name no model, 19 that name only a product, a
+provider, a family or an engine, and 9 that name some models and count the
+rest. Four folklore rows, `-13`, `-20`, `-40` and `-44`, name no model and no
+year. A badge holds at most 8 words, and a guess round uses the unit `%`.
+Each claim keys three or four questions and each lesson holds two claims or
+more, so each lesson fills its five boss slots. The user reads each batch
+before its ticket is marked done (`writing-a-lesson`, step 8).
+
+**How the batches run.** QUIZ-811 opens the area and lands on
+`more-lessons-available` first, after a fresh agent read. Each later batch
+runs in its own git worktree on its own ticket branch, `quiz-<n>-llm-apis`,
+branched from the tip of `more-lessons-available` after QUIZ-811. Each batch
+checks its base commit before its first edit, because E56 worktrees started
+from `main`. It merges into `more-lessons-available` with a real merge commit
+as soon as it is done. Each batch carries its rebuilt `server/src/domain/dist`,
+and the domain build runs again after each merge, so the merge result carries
+the rebuilt output. The claims script runs after each merge. A fresh agent
+reads each batch against its ledger rows. If the read finds a sentence that
+states more than its row, the batch fixes the sentence and a second read runs.
+If the second read still finds one, the work stops and the user gets a
+report. QUIZ-810 is still open, so a test that times out under load is rerun
+with a longer timeout and logged, not changed.
+
+**Close.** QUIZ-824 closes the epic. The pass test runs over the whole area:
+the claims script prints 0, each lesson has a group and an `order` that
+`groups.ts` reads, and a fresh agent read finds no overclaim. Then
+`adversarial-pr-review` runs on the epic diff from its merge base. The tickets
+and the epic are marked done in the same change as `NOW.md`. The user gets one
+report.
+
+**Open decisions.** None. Every listed claim has a lesson.
+
+**Value:** a Building on LLM APIs player can read a lesson before a sitting,
+and each question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-811 · Open the area, and write the tool list, call load and dependent call lessons
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in commit `fc300d6e` on `more-lessons-available`. `fewer-tools-in-front-of-the-model`, `what-makes-one-call-harder`, `calls-that-depend-on-calls` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 1 Fewer tools in front of the model, 2 What makes one call harder, and 3 Calls that depend on calls of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/llm_apis.ts`,
+with a marked section for each batch, and wire it into
+`domain/src/lessons/index.ts`. Add an `llm_apis` entry to
+`domain/src/lessons/groups.ts` built from `LLM_APIS_CATEGORIES`, add the
+four `llm_apis` tiers to `lessonBanks` in
+`domain/src/lessons/boss-fight.ts`, and set the per-area count literal in
+`server/tests/role-track.test.js`. Update the literals in
+`domain/tests/lessons.test.ts`. Check that `areaOf('llm-apis')` gives
+`llm_apis`, so that the branch lists its lessons. Commit the area opening
+on its own, and land this batch on `more-lessons-available` before any other
+batch branches from it. Lesson 1 takes `seeLessonId: 'tool-selection'`, the
+Overlap link of the plan.
+
+**Value alone:** Building on LLM APIs gains three lessons, and the area
+exists for the parallel batches. The cost without it: the questions on these
+claims link to no lesson, and no other batch can start.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- The full test suite exits 0, and the branch lists the three lessons
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the tool list, call load and dependent call lessons`
+
+---
+
+### QUIZ-812 · Write the argument, tool failure and call form lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `cd725924` on `more-lessons-available`. `getting-the-arguments-right`, `when-a-tool-call-goes-wrong`, `how-the-call-is-made` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 4 Getting the arguments right, 5 When a tool call goes wrong, and 6 How the call is made of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-812-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the argument, tool failure and call form lessons`
+
+---
+
+### QUIZ-813 · Write the format tax, reason-first and model reversal lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `85971757` on `more-lessons-available`. `the-format-tax`, `reason-first-format-second`, `the-same-format-on-another-model` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 7 The format tax, 8 Reason first, format second, and 9 The same format on another model of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 7
+opens the Structured Output & Schemas group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-813-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the format tax, reason-first and model reversal lessons`
+
+---
+
+### QUIZ-814 · Write the valid output, constrained decoding and schema wording lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `995a128e` on `more-lessons-available`. `a-valid-output-can-be-wrong`, `what-constrained-decoding-fixes`, `the-schema-is-a-prompt-too` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 10 A valid output can be wrong, 11 What constrained decoding fixes, and 12 The schema is a prompt too of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-814-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the valid output, constrained decoding and schema wording lessons`
+
+---
+
+### QUIZ-815 · Write the output format, output speed and provider cache lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `d89f2461` on `more-lessons-available`. `picking-an-output-format`, `the-speed-and-repair-of-structured-output`, `prompt-caching-at-the-provider` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 13 Picking an output format, 14 The speed and repair of structured output, and 15 Prompt caching at the provider of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 15
+opens the Caching & Reuse group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-815-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the output format, output speed and provider cache lessons`
+
+---
+
+### QUIZ-816 · Write the prefix hit, cache eviction and repeat traffic lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `cee44513` on `more-lessons-available`. `what-breaks-a-prefix-cache-hit`, `cache-memory-and-eviction`, `how-much-traffic-repeats` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 16 What breaks a prefix cache hit, 17 Cache memory and eviction, and 18 How much traffic repeats of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-816-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the prefix hit, cache eviction and repeat traffic lessons`
+
+---
+
+### QUIZ-817 · Write the wrong cache answer, similarity model and wider match lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `8aecec93` on `more-lessons-available`. `when-a-semantic-cache-is-wrong`, `choosing-the-similarity-model`, `caches-that-match-more` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 19 When a semantic cache is wrong, 20 Choosing the similarity model, and 21 Caches that match more of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-817-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the wrong cache answer, similarity model and wider match lessons`
+
+---
+
+### QUIZ-818 · Write the routing, router signal and router limit lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `3232d674` on `more-lessons-available`. `routing-between-cheap-and-expensive-models`, `what-a-router-decides-on`, `routers-that-fall-short` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 22 Routing between cheap and expensive models, 23 What a router decides on, and 24 Routers that fall short of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 22
+opens the Cost & Model Selection group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-818-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the routing, router signal and router limit lessons`
+
+---
+
+### QUIZ-819 · Write the small model, model size and reasoning effort lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `e8250229` on `more-lessons-available`. `a-small-model-with-more-tries`, `is-the-bigger-model-better`, `how-much-reasoning-to-pay-for` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 25 A small model with more tries, 26 Is the bigger model better?, and 27 How much reasoning to pay for of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-819-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the small model, model size and reasoning effort lessons`
+
+---
+
+### QUIZ-820 · Write the batch work, perceived wait and output token lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `21eeed4e` on `more-lessons-available`. `batching-the-work`, `how-the-wait-feels`, `output-tokens-set-the-time` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 28 Batching the work, 29 How the wait feels, and 30 Output tokens set the time of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 29
+opens the Latency & Streaming group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-820-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the batch work, perceived wait and output token lessons`
+
+---
+
+### QUIZ-821 · Write the server wait, long tail and streaming lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `0fe83011` on `more-lessons-available`. `where-the-server-wait-comes-from`, `the-long-tail-of-output`, `what-streaming-fixes` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 31 Where the server wait comes from, 32 The long tail of output, and 33 What streaming fixes of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-821-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the server wait, long tail and streaming lessons`
+
+---
+
+### QUIZ-822 · Write the parallel tool call, rate limit and safe retry lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `ec1450ae` on `more-lessons-available`. `not-waiting-on-each-tool-call`, `rate-limits-and-retries`, `retrying-without-doing-it-twice` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 34 Not waiting on each tool call, 35 Rate limits and retries, and 36 Retrying without doing it twice of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 35
+opens the Failures & Maintenance group, so the batch grows the group-title and
+boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-822-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the parallel tool call, rate limit and safe retry lessons`
+
+---
+
+### QUIZ-823 · Write the silent failure and model retirement lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `0062ba8c` on `more-lessons-available`. `failures-you-do-not-see`, `when-the-model-is-retired` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 37 Failures you do not see, and 38 When the model is retired of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-823-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the silent failure and model retirement lessons`
+
+---
+
+### QUIZ-824 · Write the model upgrade and maintenance cost lessons
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-22 in merge `814f63ba` on `more-lessons-available`. `an-upgrade-that-regresses`, `what-an-integration-costs-to-keep` in `domain/src/lessons/llm_apis.ts`. A fresh agent read passed it after at most one fix round, and the whole-area pass (`b9078b82`) fixed the rest. The user read the area on 2026-11-22.
+
+**Depends on:** QUIZ-811
+**Discovered by:** planning the Building on LLM APIs lessons on 2026-11-22, after E56.
+
+Lessons 39 An upgrade that regresses, and 40 What an integration costs to keep of `docs/notes/2026-11-22-llm-apis-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-824-llm-apis`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Building on LLM APIs gains two lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the model generation or year of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+- The epic close runs after this batch merges: the claims script prints 0
+  for `llm_apis`, each of the 40 lessons has a group and an `order`, and a
+  fresh agent read of the whole area finds no overclaim
+- `adversarial-pr-review` runs on the E57 diff from its merge base, and each
+  surviving finding is fixed, filed or accepted by the user
+- QUIZ-811 to QUIZ-824 and E57 are marked done, with `Shipped:` notes, in the
+  same change as `NOW.md`
+- The user gets one report: the claims script result, the lesson and ticket
+  counts, and the read results
+
+**Commit:** `! C Add the model upgrade and maintenance cost lessons`
+
+---
+
+### QUIZ-825 · The LLM APIs research log counts the bank at 40 questions
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24. Pass 8 of the research log in `docs/research/practice/llm_apis.md` gives the current counts: 400 questions, 117 strong or moderate claims that key a question. `validate-ledger.mjs` passes.
+**Discovered by:** the Reverse Engineering scan of E57 on 2026-11-22. Pass 7
+of the research log in `docs/research/practice/llm_apis.md` says "40 of 40
+questions key a `strong` or `moderate` claim, 77 keyable claims listed as
+uncovered by line". On 2026-11-22 the bank holds 400 questions, and 117
+strong or moderate claims key them. The paragraph "After E30" in the same
+ledger gives the current count, but the pass table does not. QUIZ-809 found
+the same stale count in the Agent Specs ledger.
+
+The cost: a reader who trusts the pass table plans a pass on a count that is
+ten times too small.
+
+**Value alone:** the log states the counts that are on disk, or dates the
+count that it gives.
+
+**Acceptance Criteria:**
+- The research log gives the current counts in a new pass row, or dates the
+  old counts
+- `validate-ledger.mjs` passes on the ledger
+- The domain build exits 0
+
+**Commit:** `. d Correct the stale LLM APIs claim counts`
+
+---
+
+### QUIZ-826 · Two LLM APIs folklore rows cannot be the myth of a lesson
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-24. `writing-a-lesson` says that a myth must key a distractor, and why the build fails a folklore row that keys none. The plan note says that `-78` and `-82` key no question. Lessons 7 and 26 keep no myth, by the choice of the doc fix over a check change.
+**Discovered by:** E57 batches QUIZ-813 and QUIZ-819 on 2026-11-22. The E57
+plan made each of the 13 folklore rows of `docs/research/practice/llm_apis.md`
+the myth of one lesson (Requirements Q2, answer A). The domain build refused
+two of them: `the-format-tax: unknown claim llm_apis-82` and
+`is-the-bigger-model-better: unknown claim llm_apis-78`. `check-lessons.mjs`
+reads the known claims from the generated citations, and a folklore row is
+known only when it keys a distractor. The other 11 folklore rows key a
+distractor. `-78` and `-82` key no question. Both batches dropped the myth
+and logged it (QUIZ-813-1, QUIZ-819-1). The plan note also says that all 13
+folklore rows key no question, which is wrong for 11 of them.
+
+The cost: lessons 7 and 26 ship with no myth, so E57 meets FR1.2 for 11 of
+its 13 folklore rows. The same gap waits for any area whose folklore row keys
+no question.
+
+**Value alone:** a folklore row that keys no question can be the myth of a
+lesson, or the rule that it cannot is written in `writing-a-lesson`.
+
+**Acceptance Criteria:**
+- Either `check-lessons.mjs` accepts a folklore row of the area ledger as a
+  myth, or `writing-a-lesson` says that a myth must key a distractor
+- If the check changes, lessons 7 and 26 carry the `-82` and `-78` myths
+- The domain build exits 0
+
+**Commit:** `! B Accept a folklore row that keys no question as a myth`
+
+### QUIZ-827 · The inert-background end-to-end test fails under a full run
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E57 Build and Test run on 2026-11-22. The root
+`npm test` failed one end-to-end test, "the result modals are real dialogs >
+the background is inert while it is open" in `e2e/accessibility.spec.ts:88`
+(45 passed, 1 failed, artifact `test-failed-1.png`). The same spec run alone
+passed 9 of 9 at once. E57 changed lesson data only, so the failure is timing,
+not the change. QUIZ-796 and QUIZ-810 are the same class in other tests.
+
+On 2026-11-24, three full end-to-end runs with `--trace retain-on-failure`
+passed 46 of 46 each, so no trace exists yet. The first failure message was
+not kept. A read of `QuestionHistory.vue` finds no gap: the modal content is
+visible only when the dialog is open, and `showModal()` makes it modal at the
+same moment. So the failure can also be a timeout in `openHistory` under load,
+not the inert check. The next run that fails must keep its message and trace.
+
+The cost: a full run that goes red on an unchanged modal reads as a product
+bug, and each epic close pays a rerun to tell the difference.
+
+**Value alone:** a red full run means a real defect.
+
+**Acceptance Criteria:**
+- The cause of the failure under a full run is named
+- The test passes in five full `npm test` runs in a row, with no longer
+  timeout as the only change
+
+**Commit:** `! B Make the inert-background test wait for the open modal`
+
+---
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -32003,3 +32654,20 @@ whatever other work runs on the machine.
 | QUIZ-808 | Write the spec drift and spec tool lessons                                                                                    | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
 | QUIZ-809 | The Agent Specs research log counts the bank at 40 questions                                                                  | E56 Agent Specs & Planning Lessons           | P3 | Yes       |
 | QUIZ-810 | The lesson-check test passes the 5 second timeout under load                                                                  | E56 Agent Specs & Planning Lessons           | P3 | No        |
+| QUIZ-811 | Open the area, and write the tool list, call load and dependent call lessons                                                  | E57 Building on LLM APIs Lessons             | P2 | Yes       |
+| QUIZ-812 | Write the argument, tool failure and call form lessons                                                                        | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-813 | Write the format tax, reason-first and model reversal lessons                                                                 | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-814 | Write the valid output, constrained decoding and schema wording lessons                                                       | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-815 | Write the output format, output speed and provider cache lessons                                                              | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-816 | Write the prefix hit, cache eviction and repeat traffic lessons                                                               | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-817 | Write the wrong cache answer, similarity model and wider match lessons                                                        | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-818 | Write the routing, router signal and router limit lessons                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-819 | Write the small model, model size and reasoning effort lessons                                                                | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-820 | Write the batch work, perceived wait and output token lessons                                                                 | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-821 | Write the server wait, long tail and streaming lessons                                                                        | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-822 | Write the parallel tool call, rate limit and safe retry lessons                                                               | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-823 | Write the silent failure and model retirement lessons                                                                         | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-824 | Write the model upgrade and maintenance cost lessons                                                                          | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-825 | The LLM APIs research log counts the bank at 40 questions                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-826 | Two LLM APIs folklore rows cannot be the myth of a lesson                                                                     | E57 Building on LLM APIs Lessons             | P3 | Yes       |
+| QUIZ-827 | The inert-background end-to-end test fails under a full run                                                                   | E57 Building on LLM APIs Lessons             | P3 | No        |

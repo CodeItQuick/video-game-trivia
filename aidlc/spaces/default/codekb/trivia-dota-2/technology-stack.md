@@ -1,6 +1,6 @@
 # Technology Stack
 
-Versions are the ranges in each `package.json`. The scan did not read the lock files for resolved versions. The 2026-11-22 focused scan did not reread the manifests, so the versions below are from the 2026-11-21 run.
+Versions are the ranges in each `package.json`. The scan did not read the lock files for resolved versions. The 2026-11-22 focused scans (`agent-specs-lessons`, `llm-apis-lessons`) did not reread the manifests, so the versions below are from the 2026-11-21 run. The `llm-apis-lessons` scan found no new library.
 
 ## Languages
 

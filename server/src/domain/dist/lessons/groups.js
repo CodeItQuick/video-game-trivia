@@ -8,6 +8,7 @@ const llm_fundamentals_categories_js_1 = require("../llm_fundamentals_questions/
 const prompting_categories_js_1 = require("../prompting_questions/prompting-categories.js");
 const vibe_coding_categories_js_1 = require("../vibe_coding_questions/vibe-coding-categories.js");
 const agent_specs_categories_js_1 = require("../agent_specs_questions/agent-specs-categories.js");
+const llm_apis_categories_js_1 = require("../llm_apis_questions/llm-apis-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
 const evaluationGroup = (title, lessonIds) => ({ title, lessonIds });
@@ -22,6 +23,8 @@ const vibeGroup = (title, lessonIds) => ({ title, lessonIds });
 const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, prototypeProduction] = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
 const specsGroup = (title, lessonIds) => ({ title, lessonIds });
 const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
+const apisGroup = (title, lessonIds) => ({ title, lessonIds });
+const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming, failuresMaintenance] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -312,6 +315,60 @@ exports.lessonGroups = {
             'one-spec-two-agents',
             'when-the-spec-and-the-code-drift',
             'what-spec-driven-tools-deliver',
+        ]),
+    ],
+    llm_apis: [
+        apisGroup(toolCallingSelection, [
+            'fewer-tools-in-front-of-the-model',
+            'what-makes-one-call-harder',
+            'calls-that-depend-on-calls',
+            'getting-the-arguments-right',
+            'when-a-tool-call-goes-wrong',
+            'how-the-call-is-made',
+        ]),
+        apisGroup(structuredOutputSchemas, [
+            'the-format-tax',
+            'reason-first-format-second',
+            'the-same-format-on-another-model',
+            'a-valid-output-can-be-wrong',
+            'what-constrained-decoding-fixes',
+            'the-schema-is-a-prompt-too',
+            'picking-an-output-format',
+            'the-speed-and-repair-of-structured-output',
+        ]),
+        apisGroup(cachingReuse, [
+            'prompt-caching-at-the-provider',
+            'what-breaks-a-prefix-cache-hit',
+            'cache-memory-and-eviction',
+            'how-much-traffic-repeats',
+            'when-a-semantic-cache-is-wrong',
+            'choosing-the-similarity-model',
+            'caches-that-match-more',
+        ]),
+        apisGroup(costModelSelection, [
+            'routing-between-cheap-and-expensive-models',
+            'what-a-router-decides-on',
+            'routers-that-fall-short',
+            'a-small-model-with-more-tries',
+            'is-the-bigger-model-better',
+            'how-much-reasoning-to-pay-for',
+            'batching-the-work',
+        ]),
+        apisGroup(latencyStreaming, [
+            'how-the-wait-feels',
+            'output-tokens-set-the-time',
+            'where-the-server-wait-comes-from',
+            'the-long-tail-of-output',
+            'what-streaming-fixes',
+            'not-waiting-on-each-tool-call',
+        ]),
+        apisGroup(failuresMaintenance, [
+            'rate-limits-and-retries',
+            'retrying-without-doing-it-twice',
+            'failures-you-do-not-see',
+            'when-the-model-is-retired',
+            'an-upgrade-that-regresses',
+            'what-an-integration-costs-to-keep',
         ]),
     ],
 };

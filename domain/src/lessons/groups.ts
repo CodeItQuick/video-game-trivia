@@ -5,6 +5,7 @@ import { LLM_FUNDAMENTALS_CATEGORIES, type LLMFundamentalsCategory } from '../ll
 import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
 import { VIBE_CODING_CATEGORIES, type VibeCodingCategory } from '../vibe_coding_questions/vibe-coding-categories.js';
 import { AGENT_SPECS_CATEGORIES, type AgentSpecsCategory } from '../agent_specs_questions/agent-specs-categories.js';
+import { LLM_APIS_CATEGORIES, type LLMApisCategory } from '../llm_apis_questions/llm-apis-categories.js';
 
 /**
  * The groups of an area's lessons, in reading order. QUIZ-584. One list holds
@@ -19,6 +20,7 @@ import { AGENT_SPECS_CATEGORIES, type AgentSpecsCategory } from '../agent_specs_
  * The Context & Retrieval order is in `docs/notes/2026-11-21-context-retrieval-lesson-plan.md` (E54).
  * The Vibe Coding order is in `docs/notes/2026-11-22-vibe-coding-lesson-plan.md` (E55).
  * The Agent Specs & Planning order is in `docs/notes/2026-11-22-agent-specs-lesson-plan.md` (E56).
+ * The Building on LLM APIs order is in `docs/notes/2026-11-22-llm-apis-lesson-plan.md` (E57).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -47,6 +49,10 @@ const [buildersSkills, wholeAppGeneration, checkingUnreadCode, iterationRepair, 
 const specsGroup = (title: AgentSpecsCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
 const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = AGENT_SPECS_CATEGORIES;
+
+const apisGroup = (title: LLMApisCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming, failuresMaintenance] = LLM_APIS_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -338,6 +344,60 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'one-spec-two-agents',
             'when-the-spec-and-the-code-drift',
             'what-spec-driven-tools-deliver',
+        ]),
+    ],
+    llm_apis: [
+        apisGroup(toolCallingSelection, [
+            'fewer-tools-in-front-of-the-model',
+            'what-makes-one-call-harder',
+            'calls-that-depend-on-calls',
+            'getting-the-arguments-right',
+            'when-a-tool-call-goes-wrong',
+            'how-the-call-is-made',
+        ]),
+        apisGroup(structuredOutputSchemas, [
+            'the-format-tax',
+            'reason-first-format-second',
+            'the-same-format-on-another-model',
+            'a-valid-output-can-be-wrong',
+            'what-constrained-decoding-fixes',
+            'the-schema-is-a-prompt-too',
+            'picking-an-output-format',
+            'the-speed-and-repair-of-structured-output',
+        ]),
+        apisGroup(cachingReuse, [
+            'prompt-caching-at-the-provider',
+            'what-breaks-a-prefix-cache-hit',
+            'cache-memory-and-eviction',
+            'how-much-traffic-repeats',
+            'when-a-semantic-cache-is-wrong',
+            'choosing-the-similarity-model',
+            'caches-that-match-more',
+        ]),
+        apisGroup(costModelSelection, [
+            'routing-between-cheap-and-expensive-models',
+            'what-a-router-decides-on',
+            'routers-that-fall-short',
+            'a-small-model-with-more-tries',
+            'is-the-bigger-model-better',
+            'how-much-reasoning-to-pay-for',
+            'batching-the-work',
+        ]),
+        apisGroup(latencyStreaming, [
+            'how-the-wait-feels',
+            'output-tokens-set-the-time',
+            'where-the-server-wait-comes-from',
+            'the-long-tail-of-output',
+            'what-streaming-fixes',
+            'not-waiting-on-each-tool-call',
+        ]),
+        apisGroup(failuresMaintenance, [
+            'rate-limits-and-retries',
+            'retrying-without-doing-it-twice',
+            'failures-you-do-not-see',
+            'when-the-model-is-retired',
+            'an-upgrade-that-regresses',
+            'what-an-integration-costs-to-keep',
         ]),
     ],
 };
