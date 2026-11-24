@@ -527,6 +527,16 @@ exports[`lessonSteps > keeps the steps and their order of every lesson 1`] = `
     "close",
     "sources",
   ],
+  "confidence-and-critical-thinking": [
+    "idea",
+    "findings:0",
+    "findings:1",
+    "findings:2",
+    "show",
+    "shipIt",
+    "close",
+    "sources",
+  ],
   "consistent-output-is-not-a-clear-task": [
     "idea",
     "findings:0",
@@ -896,6 +906,16 @@ exports[`lessonSteps > keeps the steps and their order of every lesson 1`] = `
   "handing-the-check-to-a-tool": [
     "idea",
     "gapGuesser",
+    "findings:0",
+    "findings:1",
+    "findings:2",
+    "show",
+    "shipIt",
+    "close",
+    "sources",
+  ],
+  "handing-the-thinking-to-the-ai": [
+    "idea",
     "findings:0",
     "findings:1",
     "findings:2",
