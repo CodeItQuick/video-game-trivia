@@ -2635,6 +2635,85 @@ every lint run shows, so a real warning is easier to miss.
 
 **Commit:** `. e Give the domain ESLint config a module type`
 
+### QUIZ-843 · Split the generated citations file into one file per area
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** a line count that the user asked for on 2026-11-24.
+`scripts/generate-citations.mjs` writes all 21 areas into
+`domain/src/generated/practice-citations.ts`. The file has 208,142 lines and
+11.4 MB. The compiled copy in `server/src/domain/dist/` has the same size, and
+both copies are in git. The cost: every ledger change rewrites one 11 MB file,
+so the diff of one area is in the same file as the other 20 areas. An editor
+or a review tool must open the whole file to show that diff.
+
+The line count for each area on 2026-11-24, from the `area` field of each
+entry:
+
+| Area | Lines |
+|---|---|
+| `ai_code_review` | 12,817 |
+| `ai_governance` | 12,185 |
+| `prompting` | 11,682 |
+| 15 other areas | 6,767 to 11,386 |
+| `frontend` | 392 |
+
+Each area is below the 20,000-line maximum, so one file for each area meets
+the target. No area needs a second split.
+
+**Plan:**
+1. Change the generator. It writes one file for each area to
+   `domain/src/generated/citations/<area>.ts`. Each file exports one
+   `Record<string, PracticeCitation[]>` and imports the types with
+   `import type`.
+2. Keep `practice-citations.ts` as the entry point. It keeps the four types
+   and builds `citationsByStem` from the area files with object spread, in
+   the order of `ENABLED_AREAS`. The 2 source files and the 5 test files that
+   import `citationsByStem` from this path do not change.
+3. Keep the result for a stem that two areas share (QUIZ-247). Today the last
+   area in `ENABLED_AREAS` wins, because `merged.set` overwrites. Object spread
+   in the same order gives the same result.
+4. Make `--check` compare each area file and the entry file. It also fails on
+   a file in `generated/citations/` that no enabled area writes, for example
+   after an area is removed.
+5. Make the generator fail when a file has more than 20,000 lines, and name
+   the area. This stops a bank from growing past the target without a signal.
+6. Rebuild the domain. Delete the old 208,142-line file from
+   `server/src/domain/dist/generated/`, and commit the new compiled files.
+
+**Risk:** `citationsByStem` keys come out in a new order. Today the keys are
+sorted by stem across all areas. After the split, they are sorted inside each
+area and grouped by area. Before step 2, search the code and the tests for
+`Object.keys(citationsByStem)`, `Object.entries(citationsByStem)` and
+`Object.values(citationsByStem)`. If an assert depends on the order, keep a
+global sort in the entry file.
+
+**Value alone:** no generated file has more than 20,000 lines, and a ledger
+change rewrites only the file of its area.
+
+**Acceptance Criteria:**
+- No file in `domain/src/generated/` or `server/src/domain/dist/generated/`
+  has more than 20,000 lines
+- `citationsByStem` has the same 21 areas, the same stems and the same
+  citations as before the split. A one-time script compares a JSON dump from
+  before and after, and the two dumps are equal when keys are sorted
+- `npm run generate:citations -- --check` passes, and fails when one area
+  file changes by hand
+- The tests, the TypeScript build and `npm run lint:domain` pass
+
+**Commit:** `^ r Split the generated citations into one file per area`
+
+**Shipped:** 2026-11-24. `scripts/generate-citations.mjs` writes 21 files to
+`domain/src/generated/citations/`, and the entry file merges them and sorts
+the keys by stem. The order risk was real: `gradedClaims()` keeps the last
+citation for each claim id, so the entry keeps the global sort. The largest
+file is `ai_code_review.ts` with 13,627 lines, and the entry file has 94 lines.
+The total grew from 208,142 to 209,690 lines, because a stem that two areas
+share is in both area files. A dump of the compiled `citationsByStem` before
+and after is byte-identical, with 7,886 stems in the same order. `--check`
+failed on a hand edit of `agile.ts` and on a stray `removed_area.ts`, and a
+regenerate deleted the stray file. Tests: domain 943, server 358, frontend
+1,356 passed. `npm run build` in `domain/` and `npm run lint:domain` pass. The
+e2e suite did not run, because the served data is identical.
+
 ---
 
 ## E3 — Question Banks
@@ -33281,3 +33360,4 @@ work runs on the machine, or it fails with a message that names the cause.
 | QUIZ-840 | Close E58 with the pass test and the review                                                                                   | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-841 | The AI-Assisted Workflow categories comment and Open gaps give stale claim counts                                             | E58 AI-Assisted Workflow Lessons             | P3 | No        |
 | QUIZ-842 | The role-track backend test fails under load                                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-843 | Split the generated citations file into one file per area                                                                     | E2 Tech Debt                                 | P3 | Yes       |
