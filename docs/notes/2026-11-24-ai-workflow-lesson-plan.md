@@ -506,3 +506,12 @@ The batches log each decision here, with the ticket id first.
   content change (CRLF only), so neither generated file is committed.
 - QUIZ-833-10. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both.
+- QUIZ-833-11. A fresh read found seven strings that stated more than their
+  rows, and each one now keeps to its row. `-115`: the card names
+  "students without structured guidance", the badge names the GPT-era models,
+  and the finding heading sets guidance and direct answers side by side, not
+  against each other. `-14`: the GPT-4 tutor result has no year, because the
+  row dates only the three-of-six result to late 2025. `-93`: the ship-it
+  option, the scenario, the alt text and the check compare semesters, not
+  ChatGPT code against answer-site code, and the date is "the semesters during
+  2023".

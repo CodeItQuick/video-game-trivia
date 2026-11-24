@@ -331,7 +331,7 @@ exports.whatStudentsKeepAfterwards = {
     idea: 'Suppose that you teach an introductory programming course, and this term the students may use a chat assistant. The marks on the weekly tasks go up, the class looks busier, and fewer students ask for help at the desk. It is tempting to call that more learning and go home early. This lesson looks at what students keep afterwards when they code with ChatGPT, in studies of students from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'In one 2026 study of 55 undergraduates, students with ChatGPT-4.5 scored 89 against 69 percent on introductory C tasks, against students with web search, but recalled less afterwards. In a first-year object-oriented course with 182 students and 2023 to 2024 ChatGPT, ChatGPT use on practical assignments made no significant difference to assignment grades or midterm results. Over seven weeks in 2025, ChatGPT support raised the motivation and engagement of 83 sophomores but made no difference to programming knowledge. After ChatGPT arrived in 2023, presumed plagiarism in one introductory course rose, and final-exam losses stayed proportional to the amount plagiarized.',
+        alt: 'In one 2026 study of 55 undergraduates, students with ChatGPT-4.5 scored 89 against 69 percent on introductory C tasks, against students with web search, but recalled less afterwards. In a first-year object-oriented course with 182 students and 2023 to 2024 ChatGPT, ChatGPT use on practical assignments made no significant difference to assignment grades or midterm results. Over seven weeks in 2025, ChatGPT support raised the motivation and engagement of 83 sophomores but made no difference to programming knowledge. After ChatGPT arrived, in the semesters during 2023, presumed plagiarism in one introductory course rose, and final-exam losses stayed proportional to the amount plagiarized.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides on one measure. Which side was higher?',
@@ -372,13 +372,13 @@ exports.whatStudentsKeepAfterwards = {
             heading: 'Copied work before ChatGPT against copied work after it',
             text: 'And what if a student copies the work from ChatGPT? After ChatGPT arrived, presumed plagiarism in an introductory programming course rose and moved from answer sites to ChatGPT. Final-exam losses stayed proportional to the amount plagiarized, and the loss for each unit of plagiarism did not change between semesters. One large course gave this result, compared across semesters before and during 2023, in the ChatGPT 3.5 era. The plagiarism is inferred from markers, not confirmed.',
             claimId: 'ai_workflow-93',
-            check: { statement: 'In one 2023 course, copying from ChatGPT cost less on the final exam than earlier copying.', verdict: 'False' },
+            check: { statement: 'In one course, in 2023 against earlier semesters, copying from ChatGPT cost less on the final exam.', verdict: 'False' },
             badge: 'One course, 2023, ChatGPT 3.5 era',
         },
     ],
     shipIt: {
         heading: 'Ship it',
-        scenario: 'You teach an introductory programming course, and the students may now use ChatGPT on the tasks. The plan reads the higher task scores as learning, and expects ChatGPT to lift grades and midterm results. It takes the livelier class as proof of more knowledge, and treats code copied from ChatGPT as less harmful than code copied from answer sites. What do you do?',
+        scenario: 'You teach an introductory programming course, and the students may now use ChatGPT on the tasks. The plan reads the higher task scores as learning, and expects ChatGPT to lift grades and midterm results. It takes the livelier class as proof of more knowledge, and treats copying from ChatGPT as less costly on the final exam than copying was in the semesters before ChatGPT. What do you do?',
         hook: true,
         options: [
             {
@@ -397,7 +397,7 @@ exports.whatStudentsKeepAfterwards = {
                 feedback: 'The finding "Motivation and engagement against programming knowledge" rules this out.',
             },
             {
-                text: 'Treat code copied from ChatGPT as less costly on the final exam than code copied from answer sites.',
+                text: 'Treat copying from ChatGPT as less costly on the final exam than copying was in the semesters before ChatGPT.',
                 claimId: 'ai_workflow-93',
                 feedback: 'The finding "Copied work before ChatGPT against copied work after it" rules this out.',
             },
@@ -536,16 +536,16 @@ exports.howTheAssistantIsUsed = {
     idea: 'Suppose that your course gives every student an AI assistant, and the staff room argues about access. One side wants the tool switched off, and the other side wants it on for everyone, all day. Both sides take for granted that the presence of the tool decides what the students learn. This lesson looks at how the assistant is used, and at what guidance and exercises do to that use, in studies of learners from 2023 to 2025.',
     show: {
         illustrative: false,
-        alt: 'In late-2025 randomized experiments, three of six interaction patterns preserved learning, and a GPT-4 tutor prompted to withhold answers largely removed the harm of plain chat. In a 2024 study of 30 college students, students with guiding prompts for ChatGPT wrote and debugged code themselves, while unguided students pasted their code into ChatGPT. In 2023 to 2024 studies with GPT-era models, structured guidance cut random queries and the pasting of whole assignment questions, and direct LLM answers improved performance only marginally. In a 2025 quasi-experiment, students who taught a ChatGPT agent as a tutee gained more programming knowledge, and their error-correction skill did not improve.',
+        alt: 'In late-2025 randomized experiments, three of six interaction patterns preserved learning. A GPT-4 tutor prompted to withhold answers largely removed the harm of plain chat, and the row gives no year for that result. In a 2024 study of 30 college students, students with guiding prompts for ChatGPT wrote and debugged code themselves, while unguided students pasted their code into ChatGPT. In 2023 to 2024 studies with GPT-era models, structured guidance cut random queries and the pasting of whole assignment questions, and direct LLM answers improved performance only marginally. In a 2025 quasi-experiment, students who taught a ChatGPT agent as a tutee gained more programming knowledge, and their error-correction skill did not improve.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides on one measure. Which side did better?',
             bins: ['The first one did better', 'The second one did better'],
             // QUIZ-833. The recap after the findings, one card for each finding, in their order. Every row points the same way, so the third card takes the form "B, against A" (QUIZ-771-2). The last row has two directions, so its card takes the first clause (QUIZ-758-1).
             cards: [
-                { label: 'Learning kept: a GPT-4 tutor prompted to withhold answers, against plain chat', bin: 0, result: 'The tutor largely removed the harm of plain chat, in late-2025 randomized experiments.' },
+                { label: 'Learning kept: a GPT-4 tutor prompted to withhold answers, against plain chat', bin: 0, result: 'The tutor largely removed the harm of plain chat. The row gives no year for this result.' },
                 { label: 'Writing and debugging code themselves: students with guiding prompts for ChatGPT, against unguided students', bin: 0, result: 'Guided students wrote and debugged code themselves, and unguided students pasted their code into ChatGPT, in a 2024 study of 30 college students.' },
-                { label: 'Fewer random queries and pasted assignment questions: students with no guidance, against students with structured guidance', bin: 1, result: 'Structured guidance cut random queries and the pasting of whole questions, in 2023 to 2024 studies with GPT-era models.' },
+                { label: 'Fewer random queries and pasted assignment questions: students without structured guidance, against students with it', bin: 1, result: 'Structured guidance cut random queries and the pasting of whole questions, in 2023 to 2024 studies with GPT-era models.' },
                 { label: 'Programming knowledge: students who taught a ChatGPT tutee, against the comparison group', bin: 0, result: 'They gained more programming knowledge, and their error-correction skill did not improve, in a 2025 quasi-experiment.' },
             ],
         },
@@ -567,11 +567,11 @@ exports.howTheAssistantIsUsed = {
             badge: '30 college students, 2024, ChatGPT, small',
         },
         {
-            heading: 'Structured guidance on LLM use against direct LLM answers',
+            heading: 'Structured guidance on LLM use, and direct LLM answers',
             text: 'Does guidance on how to use the tool change more than the questions? Structured guidance on how to use an LLM cut students\' random queries and the pasting of whole assignment questions. Direct LLM answers improved performance only marginally. A classroom study with 145 undergraduates and a controlled experiment with 356 online participants found this in 2023 to 2024, with GPT-era models that the row does not name.',
             claimId: 'ai_workflow-115',
             check: { statement: 'In 2023 to 2024 studies, direct LLM answers improved performance a lot.', verdict: 'False' },
-            badge: '145 undergraduates and 356 participants, 2023 to 2024',
+            badge: '145 and 356 participants, 2023 to 2024, GPT-era',
         },
         {
             heading: 'Teaching a ChatGPT tutee against error-correction skill',
@@ -599,7 +599,7 @@ exports.howTheAssistantIsUsed = {
             {
                 text: 'Skip guidance on how to use the LLM, and expect its direct answers to raise performance a lot.',
                 claimId: 'ai_workflow-115',
-                feedback: 'The finding "Structured guidance on LLM use against direct LLM answers" rules this out.',
+                feedback: 'The finding "Structured guidance on LLM use, and direct LLM answers" rules this out.',
             },
             {
                 text: 'Count on the students who teach a ChatGPT agent to improve their error correction too.',
