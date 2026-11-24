@@ -514,3 +514,11 @@ The batches log each decision here, with the ticket id first.
   Copilot field study. The `-105` option and takeaway apply only to chats that
   developers share. The `-71` text drops "one study". The `-104` option says
   "rarely discard", which "often discarded" refutes.
+- QUIZ-831-12. A second read found more short strings that dropped a year, a
+  tool or a condition of their row, and the user approved eight fixes. The
+  `-25` and `-66` badges and the `-50` and `-25` checks now give the years and
+  the tools of their rows. The `-66` option and scenario now say "report",
+  because the row grades reported savings. The `-104` card and check name
+  ChatGPT-era tools. The `-107` and `-98` checks say "tools not named". The
+  `-98` part of the takeaway now names the practice as the interviewed
+  developers did it (log entry 133).
