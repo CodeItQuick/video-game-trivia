@@ -782,3 +782,56 @@ The batches log each decision here, with the ticket id first.
   more". The alt texts of lessons 19 and 20 name the tools of `-89`, `-53` and
   `-114`, and the `-52` myth closes on "The research covers", as the `-56`
   myth does.
+- QUIZ-835-1. How many gap rounds does lesson 22 take? One, on the 12.5
+  percent of `-12`. The 34.9 percent of `-17` is in the boundary only, and
+  "more than doubled" is no value for a slider (QUIZ-757-2).
+- QUIZ-835-2. Does the `-18` finding give 83 against 57 percent? No. The
+  boundary does not say which side scored which, so the finding says only that
+  the study measured comprehension with quizzes (log entries 291 and 297).
+- QUIZ-835-3. Which bins does the lesson 23 lineup take? "Readers rated it
+  well" and "It fell short on the outcome". `-122` has no second side, and
+  `-74` and `-122` grade ratings while `-18` and `-79` grade outcomes, so the
+  bins split ratings from outcomes, which each row states (QUIZ-758-1).
+- QUIZ-835-4. What order do the lesson 24 findings take? `-43` (the reader's
+  own case, a tool against web search), then `-121` (the smallest change, more
+  explanations), `-75` (expert context) and `-44` (the largest change, a map
+  of the code). The gap rounds keep "about" for 7.7 and "up to" for 13 in the
+  question and the reveal.
+- QUIZ-835-5. The lesson 24 ship-it names first-year computing students and
+  new hires in its scenario, and the `-121` option names the students, because
+  `-121` is a study of first-year students (QUIZ-756-3).
+- QUIZ-835-6. Links: lesson 22 takes `cannot-read-cannot-check`, lesson 23
+  links to lesson 24, and lesson 24 sets none, because lesson 25 is in
+  QUIZ-836 (QUIZ-753-3). The link from lesson 21 to lesson 22 is a cross-batch
+  link, so the conductor adds it at the merge.
+- QUIZ-835-7. `groups.ts` destructures the categories with two holes
+  (`[productivityMeasurement, , , comprehensionOnboarding]`), so that the
+  batches that open Task & Setting Fit and Learning & Skill Formation fill
+  their own names. The conductor resolves the overlap at the merge.
+- QUIZ-835-8. The first build said that `practice-citations.ts` and
+  `folklore-claims.ts` were stale. `generate-citations.mjs` gave a CRLF-only
+  change, so the commit holds neither file (log entry E52-4).
+  `lesson-check.test.ts` ran with `--testTimeout=60000` and passed in 3.7
+  seconds (QUIZ-810).
+- QUIZ-835-9. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both.
+- QUIZ-835-10. A fresh read found five places that state more than the row
+  or leave out a limit. The `-75` heading and table cell now give the plain
+  ChatGPT side to the preference only, not to the 13 percent. The `-121`
+  round asks for open-ended comprehension accuracy and names the preprint and
+  the unnamed model. The `-44` badge and cell say "models not named". The
+  `-122` ship-it feedback says that the finding measured ratings, not
+  comprehension, because the row shows no gap between the two. The `-43` alt
+  text says "on short tasks".
+- QUIZ-835-11. A second read, approved by the user. `-122` does not refute
+  "a helpful rating is proof of understanding", so its ship-it option now
+  expects the same use for every snippet, which the row refutes (use varied
+  with code complexity, snippet length and explanation type). Its heading is
+  now "Helpfulness ratings against use across snippets", and the scenario sets
+  up the new option. The lesson 24 scenario drops "large" and names short
+  code-understanding tasks, the condition of `-43`. The `-18` badge is
+  "Industrial study, 2025 to 2026, models not named", because the asked
+  wording "Industrial study and review, ..." counts 10 words against the
+  limit of 8. The finding text keeps the review. The `-18` lineup card says
+  that the row does not name the models. The `-12` and `-79` checks now give
+  their years.

@@ -27,7 +27,7 @@ const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCr
 const apisGroup = (title, lessonIds) => ({ title, lessonIds });
 const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming, failuresMaintenance] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
 const workflowGroup = (title, lessonIds) => ({ title, lessonIds });
-const [productivityMeasurement, taskSettingFit, learningSkillFormation] = ai_workflow_categories_js_1.AI_WORKFLOW_CATEGORIES;
+const [productivityMeasurement, taskSettingFit, learningSkillFormation, comprehensionOnboarding] = ai_workflow_categories_js_1.AI_WORKFLOW_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -401,6 +401,11 @@ exports.lessonGroups = {
             'structure-around-the-tool',
             'what-learners-think-they-learned',
             'a-human-partner-or-an-ai-partner',
+        ]),
+        workflowGroup(comprehensionOnboarding, [
+            'fast-work-in-code-you-do-not-know',
+            'ai-explanations-as-onboarding',
+            'explanations-that-do-more',
         ]),
     ],
 };
