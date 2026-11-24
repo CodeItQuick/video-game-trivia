@@ -320,3 +320,292 @@ export const fromTaskGainsToShippedWork: Lesson = {
 };
 
 export const quiz828Lessons: readonly Lesson[] = [theSizeOfTheSpeedGain, whatDevelopersThinkTheyGained, fromTaskGainsToShippedWork];
+
+// ---- QUIZ-837: lessons 28 to 30, Comprehension & Onboarding and Workload & Reliance. ----
+
+export const newcomersJuniorsAndAgents: Lesson = {
+    id: 'newcomers-juniors-and-agents',
+    area: 'ai_workflow',
+    title: 'Newcomers, juniors and agents',
+    claimIds: ['ai_workflow-19', 'ai_workflow-77', 'ai_workflow-20'],
+    headings: {
+        idea: 'Who Takes the Easy Issues Now?',
+        show: 'What Each Row Found',
+        apply: 'Keeping Room for Newcomers',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your open-source project plans to adopt an AI coding agent, and a maintainer worries about the people who send their first pull request. If the agent fixes the easy issues, where do the next contributors start? Inside your company, a team lead asks the same question about the junior developers. This lesson looks at what happens to newcomers and juniors when generative AI joins the work, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Open-source projects that adopted an AI coding agent showed no significant decline in newcomer inflow, onboarding or retention, in one difference-in-differences study of 603 established projects against matched controls, with agents such as Cursor and Claude Code from 2025 to 2026. Juniors and seniors describe generative AI absorbing entry-level tasks into senior-plus-AI workflows, which removes the productive struggle that juniors learned from, in two 2026 interview studies, perceptions only, assistants not named.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card names one outcome for newcomers or juniors. What did the row find?',
+            bins: ['No significant decline', 'Described as a loss for juniors'],
+            // QUIZ-837. The recap after the findings, one card for each finding, in their order. The two rows measure different kinds of outcome, so each bin states one row (QUIZ-758-1).
+            cards: [
+                { label: 'Newcomer inflow, onboarding and retention: open-source projects that adopted an AI coding agent, against matched controls', bin: 0, result: 'No significant decline, in one 2025 to 2026 study of 603 established projects, with agents such as Cursor and Claude Code.' },
+                { label: 'The productive struggle of juniors: entry-level tasks absorbed into senior-plus-AI workflows', bin: 1, result: 'Juniors and seniors described the struggle that juniors learned from as removed, in two 2026 interview studies, perceptions only.' },
+            ],
+        },
+    },
+    // QUIZ-837. From the reader's own case (the open-source project that adopts an agent), to the juniors inside a company.
+    findings: [
+        {
+            heading: 'Projects that adopted an AI coding agent against matched controls',
+            text: 'Do newcomers stop arriving when a project adopts an agent? Open-source projects that adopted an AI coding agent showed no significant decline in newcomer inflow, onboarding or retention. One difference-in-differences study of 603 adopters against matched controls found this, with agents such as Cursor and Claude Code from 2025 to 2026. The row does not name the models, and it covers established projects only.',
+            claimId: 'ai_workflow-19',
+            check: { statement: 'In one 2025 to 2026 study, open-source projects that adopted an AI coding agent lost newcomers significantly.', verdict: 'False' },
+            badge: 'One study, 2025 to 2026, Cursor, Claude Code',
+            withMyth: true,
+        },
+        {
+            heading: 'Juniors and seniors on entry-level tasks and generative AI',
+            text: 'What about the juniors inside a company? Juniors and seniors describe generative AI absorbing entry-level tasks into senior-plus-AI workflows. In their account, this removes the productive struggle that juniors learned from. Fourteen interviews with juniors and seniors in South Korea in 2026, a preprint, and a 2026 interview study of 13 juniors name the same paradox. These are perceptions only, and the rows do not name the assistants.',
+            claimId: 'ai_workflow-77',
+            check: { statement: 'In 2026 interviews, juniors and seniors described generative AI absorbing entry-level tasks into senior-plus-AI workflows.', verdict: 'True' },
+            badge: 'Two 2026 interview studies, assistants not named',
+        },
+    ],
+    myth: {
+        claimId: 'ai_workflow-20',
+        heading: 'The myth of the crowded-out newcomer',
+        text: 'The belief goes like this: AI coding agents crowd newcomers out of open-source projects. We searched the research for this belief and found it contradicted by a causal study on 2025 to 2026 agents. The source names the belief as a growing concern before it tests it.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your established open-source project and your company team both consider an AI coding agent. A maintainer wants to refuse the agent, because it will crowd newcomers out of the project. A team lead wants the opposite: seniors with the agent take every entry-level task, so that the juniors are spared the struggle. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Refuse the agent in the project, because it will drive newcomers away.',
+                claimId: 'ai_workflow-19',
+                feedback: 'The finding "Projects that adopted an AI coding agent against matched controls" rules this out.',
+            },
+            {
+                text: 'Give every entry-level task to the seniors and the agent, so that the juniors are spared the struggle.',
+                claimId: 'ai_workflow-77',
+                feedback: 'The finding "Juniors and seniors on entry-level tasks and generative AI" rules this out.',
+            },
+            {
+                text: 'Adopt the agent where it helps, watch the newcomer numbers, and keep some entry-level tasks for the juniors to learn from.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how an agent behaves in a project, or how long juniors take to reach competency.',
+        seeLessonId: 'where-the-time-goes',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const whereTheTimeGoes: Lesson = {
+    id: 'where-the-time-goes',
+    area: 'ai_workflow',
+    title: 'Where the time goes',
+    claimIds: ['ai_workflow-08', 'ai_workflow-65', 'ai_workflow-88'],
+    headings: {
+        idea: 'Where Did the Saved Time Go?',
+        show: 'How the Time Shifted',
+        apply: 'Planning the Week',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team took up an AI assistant last year, and your manager asks where the saved time went. The tickets close a little faster, but the calendar looks as full as before. Somebody suggests that the team now spends its days reading code that it did not write. This lesson looks at how the time of developers shifts with AI help, in studies from 2022 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'With AI assistants, developer time shifts from writing code toward reviewing, verifying and correcting AI output: a 2022 Copilot study found more time reviewing than writing, and in a 2025 to 2026 cohort of 95 engineers, 82 percent reported less time writing code. Across four companies with a control group, Copilot users cut the share of time spent coding by about 3 percent on average, with ticket size down 16 percent and cycle time down 8 percent, and the benefit varied by company, with 2023 to 2024 Copilot. Professionals who use generative AI report that freed time is partly absorbed by rising expectations and by learning and verification overheads, leaving them faster but not freer, in 21 interviews in Romania in 2026, tools not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-837. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Writing code against reviewing AI output', 'Time shifts from writing code toward reviewing, verifying and correcting AI output', '2022 Copilot study, and 95 engineers, 2025 to 2026'],
+                ['Copilot users against a control group in four companies', 'The share of time spent coding fell about 3 percent on average, ticket size 16 percent and cycle time 8 percent, and the benefit varied by company', 'Four companies, 2023 to 2024 Copilot'],
+                ['Freed time against rising expectations', 'Freed time is partly absorbed by rising expectations and by learning and verification overheads, faster but not freer', '21 interviews, Romania, 2026, tools not named'],
+            ],
+            claimIds: ['ai_workflow-08', 'ai_workflow-65', 'ai_workflow-88'],
+        },
+    },
+    // QUIZ-837. From the reader's own case (the shape of the working day), to the measured size of the shift, to where the freed time goes.
+    findings: [
+        {
+            heading: 'Writing code against reviewing AI output',
+            text: 'Where does the working day go once the assistant writes part of the code? With AI assistants, developer time shifts from writing code toward reviewing, verifying and correcting AI output. A 2022 Copilot study found more time spent reviewing than writing. In a longitudinal cohort of 95 engineers from 2025 to 2026, 82 percent reported less time writing code and a shift from creation to verification. The row does not name the models.',
+            claimId: 'ai_workflow-08',
+            check: { statement: 'In a 2025 to 2026 cohort of 95 engineers, most reported more time writing code.', verdict: 'False' },
+            badge: '95 engineers, 2025 to 2026, and 2022 Copilot',
+        },
+        {
+            heading: 'Copilot users against a control group in four companies',
+            text: 'How large is the shift when you measure it? Across four companies, Copilot users cut the share of time spent coding by about 3 percent on average. Ticket size fell 16 percent and cycle time fell 8 percent, and the benefit varied by company. Engineering-platform data with a control group gave this result, with Copilot from 2023 to 2024, and the row does not name the model.',
+            claimId: 'ai_workflow-65',
+            check: { statement: 'In four companies with 2023 to 2024 Copilot, the benefit was the same in each company.', verdict: 'False' },
+            badge: 'Four companies, control group, 2023 to 2024 Copilot',
+            aside: {
+                heading: 'One company of the four',
+                text: 'One of the four companies moved up to 17 percent of effort from maintenance to product work. That figure is the top of one company, not the average of the four. The benefit of the tool varied by company.',
+            },
+        },
+        {
+            heading: 'Freed time against rising expectations',
+            text: 'So does the saved time come back to you? Professionals who use generative AI report that freed time is partly absorbed by rising expectations and by learning and verification overheads. That leaves them faster but not freer, by their own report. The study ran 21 interviews with experienced AI users and developers in Romania in 2026, and the row does not name the tools. It is qualitative, so it gives what people report, not a size.',
+            claimId: 'ai_workflow-88',
+            check: { statement: 'In 21 interviews in 2026, professionals reported that rising expectations absorbed part of their freed time.', verdict: 'True' },
+            badge: '21 interviews, Romania, 2026, tools not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Copilot users in four companies, against a control group: by about how many percent did they cut the share of time spent coding?',
+                min: 0, max: 50, low: 3, high: 3, unit: '%', claimId: 'ai_workflow-65',
+                reveal: 'By about 3 percent on average, with 2023 to 2024 Copilot, and the benefit varied by company.',
+            },
+            {
+                question: 'In the same four companies, by how many percent did cycle time fall?',
+                min: 0, max: 50, low: 8, high: 8, unit: '%', claimId: 'ai_workflow-65',
+                reveal: 'By 8 percent, and ticket size fell 16 percent.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team took up an AI assistant, and your manager plans the next quarter on the time that it saved. The plan keeps code review at its old share of the week, because the assistant only speeds up writing. It assumes a large cut in coding time that holds in every team, and it fills every saved hour with new feature work. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep review and verification at their old share of the week, because AI help only speeds up writing.',
+                claimId: 'ai_workflow-08',
+                feedback: 'The finding "Writing code against reviewing AI output" rules this out.',
+            },
+            {
+                text: 'Plan on a large cut in coding time that is the same in every team.',
+                claimId: 'ai_workflow-65',
+                feedback: 'The finding "Copilot users against a control group in four companies" rules this out.',
+            },
+            {
+                text: 'Fill every saved hour with new feature work, and plan no time for learning or for checking AI output.',
+                claimId: 'ai_workflow-88',
+                feedback: 'The finding "Freed time against rising expectations" rules this out.',
+            },
+            {
+                text: 'Plan more time for review and verification, measure the shift in your own teams, and keep time for learning before you raise the targets.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the stress and fatigue that the verification load brings, or the quality of AI-written code.',
+        seeLessonId: 'the-verification-load',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const theVerificationLoad: Lesson = {
+    id: 'the-verification-load',
+    area: 'ai_workflow',
+    title: 'The verification load',
+    claimIds: ['ai_workflow-40', 'ai_workflow-09', 'ai_workflow-41'],
+    headings: {
+        idea: 'Is the Speed Free?',
+        show: 'What the Load Did',
+        apply: 'Carrying the Load',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team finishes tasks faster with an AI assistant, and yet the developers look more tired at the end of each week. The dashboards say that everything goes well, so the complaints sound like noise. Is the speed free, or does someone pay for it later? This lesson looks at the verification load that comes with AI help, and at stress and burnout, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Frequent AI users report faster task completion and more output, offset by a heavier code review load and persistent verification effort, while collaboration does not change, in two 2025 self-report studies, tools not named. AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks, in one controlled study of 60 participants with a single fixed 2025 to 2026 model that the row does not name. Adopting generative AI raises developer burnout through added job demands, and job resources and organizational support buffer the effect, in two cross-sectional 2025 surveys, tools not named.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-837. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Faster tasks against a heavier review load', 'Faster task completion and more output, offset by a heavier code review load and persistent verification effort, with no change in collaboration', 'Two 2025 studies, self-report, tools not named'],
+                ['Less task time against a rising verification load', 'Task time fell while a verification load built up and raised stress and fatigue', 'One study, 60 participants, 2025 to 2026, model not named'],
+                ['AI adoption against burnout, with and without support', 'Adoption raised burnout through added job demands, and job resources and organizational support buffered the effect', 'Two 2025 surveys, cross-sectional, tools not named'],
+            ],
+            claimIds: ['ai_workflow-40', 'ai_workflow-09', 'ai_workflow-41'],
+        },
+    },
+    // QUIZ-837. From the reader's own case (what frequent users report), to the controlled study of the load, to burnout and what buffers it.
+    findings: [
+        {
+            heading: 'Faster tasks against a heavier review load',
+            text: 'What do frequent AI users say about their own work? Frequent AI users report faster task completion and more output, offset by a heavier code review load and persistent verification effort, while collaboration does not change. A 2025 survey of 415 practitioners on the SPACE framework found this. A 2025 Microsoft mixed-methods study of more than 500 developers found less evidence of impact on collaboration than on efficiency and satisfaction. Both are self-report, and the row does not name the tools.',
+            claimId: 'ai_workflow-40',
+            check: { statement: 'In a 2025 survey, frequent AI users reported a lighter code review load.', verdict: 'False' },
+            badge: 'Two 2025 studies, self-report, tools not named',
+        },
+        {
+            heading: 'Less task time against a rising verification load',
+            text: 'Does the verification work only cost time, or does it also wear people down? AI assistance cuts task time while a verification load builds up and raises stress and fatigue across tasks. One controlled study of 60 participants with a single fixed 2025 to 2026 model found 22 percent less time, and a verification-load index partly mediated the rising stress. The row does not name the model. A longitudinal survey found flow and cognitive load eroding while perceived productivity held.',
+            claimId: 'ai_workflow-09',
+            check: { statement: 'In one 2025 to 2026 controlled study, a verification-load index partly mediated rising stress.', verdict: 'True' },
+            badge: 'One study, 2025 to 2026, model not named',
+        },
+        {
+            heading: 'AI adoption against burnout, with and without support',
+            text: 'Where does the load lead over a longer time? Adopting generative AI raises developer burnout through added job demands, and job resources and organizational support buffer the effect. A 2025 survey of 442 developers with structural equation modeling found this. In a 2025 survey of 683 technology professionals aged 21 to 35, AI use raised technology stress, then burnout, then turnover intention. Both surveys are cross-sectional, and the row does not name the tools.',
+            claimId: 'ai_workflow-41',
+            check: { statement: 'In a 2025 survey of 442 developers, job resources made the burnout effect of AI adoption stronger.', verdict: 'False' },
+            badge: 'Two 2025 surveys, cross-sectional, tools not named',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'Your team adopted an AI assistant three months ago. Tasks close faster, but more developers say that they feel stressed and tired by the end of the week. Find what changed.',
+        illustrative: true,
+        clues: [
+            { label: 'The task times', text: 'Tasks close faster than before the assistant, so the work on each task is shorter, not longer.' },
+            { label: 'The team work', text: 'The team pairs, meets and reviews together as often as it did before the assistant.' },
+            { label: 'The review queue', text: 'Each developer now checks every AI change line by line, and the review queue grew each month.' },
+            {
+                label: 'The 2025 to 2026 controlled study', claimId: 'ai_workflow-09',
+                text: 'In one controlled study, AI assistance cut task time, and a verification-load index partly mediated rising stress.',
+            },
+            {
+                label: 'The 2025 studies of frequent users', claimId: 'ai_workflow-40',
+                text: 'Frequent AI users reported a heavier code review load and persistent verification effort, while collaboration did not change.',
+            },
+        ],
+        suspects: ['Longer tasks', 'A change in how the team works together', 'The load of checking AI output'],
+        culprit: 2,
+        solution: 'The load of checking AI output. Tasks close faster, which rules out longer tasks, and the team works together as before, which rules out a change in collaboration. In one controlled study, the verification load partly mediated rising stress.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your company rolls out an AI assistant to every team. The plan counts each hour saved on tasks as free time, keeps the code review effort as it is, and raises the targets with no added support. Its author says that faster work can only lower the pressure on the team. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Plan no extra code review effort, because frequent AI users report only gains.',
+                claimId: 'ai_workflow-40',
+                feedback: 'The finding "Faster tasks against a heavier review load" rules this out.',
+            },
+            {
+                text: 'Count each hour saved on tasks as free time, with no cost in checking AI output.',
+                claimId: 'ai_workflow-09',
+                feedback: 'The finding "Less task time against a rising verification load" rules this out.',
+            },
+            {
+                text: 'Raise the demands with no added resources or support, because AI adoption has no link to burnout.',
+                claimId: 'ai_workflow-41',
+                feedback: 'The finding "AI adoption against burnout, with and without support" rules this out.',
+            },
+            {
+                text: 'Budget time for review and verification, watch for stress and fatigue, and pair the rollout with job resources and organizational support.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-837. The next lesson, what-adds-to-the-load, is in QUIZ-838, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover the review of AI output as a review task, or what else adds to the verification load.',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz837Lessons: readonly Lesson[] = [newcomersJuniorsAndAgents, whereTheTimeGoes, theVerificationLoad];
