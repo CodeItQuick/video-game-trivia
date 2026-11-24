@@ -514,3 +514,12 @@ The batches log each decision here, with the ticket id first.
   failing case did not print, so the cause is not confirmed. No test changed.
 - QUIZ-839-10. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both.
+- QUIZ-839-11. A fresh read found five places that stated more than their
+  rows. The `-126` ship-it option now states offloading that rises with use,
+  which the row refutes, because "no significant direct effect on job
+  satisfaction" does not refute watching satisfaction. The lesson 34 takeaway,
+  scenario and finding opener now speak of job satisfaction as the row does.
+  The lesson 35 takeaway names each of `-127`, `-128` and `-60`, and its
+  opener and scenario use "confidence" and "think critically", the terms of
+  `-127`. The lesson 34 `alt` text now keeps "models not named" and
+  "assistants not named".
