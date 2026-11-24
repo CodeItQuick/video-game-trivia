@@ -337,14 +337,14 @@ export const whoAdoptsTheToolAndWhy: Lesson = {
     idea: 'Suppose that your company buys an AI coding tool for every engineer, and you run the rollout. The tool works, so you expect the engineers to pick it up on their own. A memo goes out, the licences go live, and you sit back to wait for the gain. This lesson looks at who adopts the tool and why, and at who gains from it, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Early adoption of generative AI by software engineers was driven mainly by compatibility with existing workflows, in a 2023 survey of 100 and 183 engineers with ChatGPT-era tools. Trust followed output quality, functional value and goal maintenance, and trust with cognitive style predicted adoption intention and then reported use, in a 2025 survey of 238 developers at GitHub and Microsoft, tools not named. In an early-2026 rollout of Claude Code and GitHub Copilot CLI at Microsoft, first use spread mainly through social networks, retention followed coding activity more than demographics, and adopters merged about 24 percent more pull requests. In a 2024 IBM deployment of watsonx Code Assistant, developers often reported a net productivity increase, but not every user experienced the benefit.',
+        alt: 'Early adoption of generative AI by software engineers was driven mainly by compatibility with existing workflows, in a 2023 survey of 100 and 183 engineers with ChatGPT-era tools. Trust followed output quality, functional value and goal maintenance, and trust with cognitive style predicted adoption intention and then reported use, in a 2025 survey of 238 developers at GitHub and Microsoft, tools not named. In an early-2026 rollout of Claude Code and GitHub Copilot CLI at Microsoft, first use spread mainly through social networks, retention followed coding activity more than demographics, and adopters merged about 24 percent more pull requests, in a preprint. In a 2024 IBM deployment of watsonx Code Assistant, developers often reported a net productivity increase, but not every user experienced the benefit.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
             // QUIZ-830. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Compatibility with the workflow against perceived usefulness', 'Compatibility with existing workflows drove early adoption more than perceived usefulness or social factors', 'Survey of 100 and 183 engineers, 2023, ChatGPT-era tools'],
-                ['Trust in the output against adoption and use', 'Trust followed output quality, functional value and goal maintenance, and with cognitive style predicted adoption intention and reported use', '238 developers at GitHub and Microsoft, 2025, self-report'],
+                ['Trust in the output against adoption and use', 'Trust followed output quality, functional value and goal maintenance, and with cognitive style predicted adoption intention and reported use', '238 developers at GitHub and Microsoft, 2025, tools not named, self-report'],
                 ['Social networks and coding activity against demographics', 'First use spread mainly through social networks, retention followed coding activity, and adopters merged about 24 percent more pull requests', 'Microsoft engineers, early 2026, Claude Code and GitHub Copilot CLI, a preprint'],
                 ['Users who gained against users who did not', 'Developers often reported a net productivity increase, but not every user experienced the benefit', '669 IBM developers, 2024, watsonx Code Assistant, perceived'],
             ],
@@ -394,7 +394,7 @@ export const whoAdoptsTheToolAndWhy: Lesson = {
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your company buys an AI coding tool for every engineer, and you run the rollout. The plan sells the tool on its usefulness in a memo, and leaves the current workflow as it is. Nobody checks whether the engineers trust what the tool writes. Licences stay with groups chosen by demographics, and the plan expects every user to report a gain. What do you do?',
+        scenario: 'Your company buys an AI coding tool for every engineer, and you run the rollout. The plan sells the tool on its usefulness in a memo, and leaves the current workflow as it is. Nobody checks whether the engineers trust what the tool writes. The plan expects demographics to show who keeps using the tool, and the memo to spread first use. It also expects every user to report a gain. What do you do?',
         hook: true,
         options: [
             {
@@ -408,7 +408,7 @@ export const whoAdoptsTheToolAndWhy: Lesson = {
                 feedback: 'The finding "Trust in the output against adoption and use" rules this out.',
             },
             {
-                text: 'Keep the licences for groups chosen by demographics, and spread the word by memo only.',
+                text: 'Expect demographics, not coding activity, to show who keeps using the tool, and expect the memo alone to spread first use.',
                 claimId: 'ai_workflow-101',
                 feedback: 'The finding "Social networks and coding activity against demographics" rules this out.',
             },
@@ -444,7 +444,7 @@ export const expertsOnCodeTheyKnow: Lesson = {
     idea: 'Suppose that you know your codebase well, after years on a mature project. A vendor trial says that AI tools made developers much faster, so you expect the same speed-up. Experience plus AI sounds like the best of both worlds. This lesson looks at experts on code that they know, and at the tasks where the gains were measured, in studies from 2022 to 2025.',
     show: {
         illustrative: false,
-        alt: 'Experienced developers on mature open-source projects they knew well were 19 percent slower with early-2025 AI tools, in a study of 16 developers and 246 randomized tasks with Cursor and Claude 3.5 and 3.7 Sonnet. In a cross-study comparison, measured speed-ups were largest on bounded greenfield tasks, 55.8 percent on a from-scratch HTTP server with 2022 Copilot, and smaller on complex enterprise tasks, about 21 percent with a wide interval with 2024 Google internal tools. In one 2024 enterprise trial of 96 Google engineers, developers who spent more hours a day on code-related work gained more speed from AI.',
+        alt: 'Experienced developers on mature open-source projects they knew well were 19 percent slower with early-2025 AI tools, in a study of 16 developers and 246 randomized tasks with Cursor and Claude 3.5 and 3.7 Sonnet. In a cross-study comparison, measured speed-ups were largest on bounded greenfield tasks, 55.8 percent on a from-scratch HTTP server with 2022 Copilot, and smaller on complex enterprise tasks, about 21 percent with a wide interval with 2024 Google internal tools, and the two designs differ in more than task type. In one 2024 enterprise trial of 96 Google engineers, developers who spent more hours a day on code-related work gained more speed from AI.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -475,7 +475,7 @@ export const expertsOnCodeTheyKnow: Lesson = {
         },
         {
             heading: 'More hours a day on code against fewer',
-            text: 'Inside an enterprise, who gains the most speed? In an enterprise trial, developers who spent more hours a day on code-related work gained more speed from AI. The trial randomized 96 Google engineers on one enterprise task, with 2024 internal tools, and the row does not name the models. It is the same trial that gives the 21 percent with a wide interval.',
+            text: 'Inside an enterprise, who gains more speed from AI? In an enterprise trial, developers who spent more hours a day on code-related work gained more speed from AI. The trial randomized 96 Google engineers on one enterprise task, with 2024 internal tools, and the row does not name the models. It is the same trial that gives the 21 percent with a wide interval.',
             claimId: 'ai_workflow-48',
             check: { statement: 'In a 2024 trial of 96 Google engineers, those with more daily hours on code-related work gained less speed.', verdict: 'False' },
             badge: 'One trial, 96 Google engineers, 2024 internal tools',

@@ -517,3 +517,10 @@ The batches log each decision here, with the ticket id first.
   merged. The `-99` opener says "predict", not "decide". The lesson 8 alt
   keeps "a cross-study comparison" and "with a wide interval" from `-04`. The
   `-101` reveal names its tools and the preprint.
+- QUIZ-830-12. A second read found that the lesson 7 ship-it aimed `-101` at
+  licence allocation, which the row does not measure. The scenario and the
+  option now state retention by demographics and first use by memo. The `-99`
+  table cell adds "tools not named", and the lesson 7 alt adds "a preprint"
+  to `-101`. The lesson 8 `-48` opener asks who gains more speed from AI, not
+  the most. The lesson 8 alt adds that the two `-04` designs differ in more
+  than task type.
