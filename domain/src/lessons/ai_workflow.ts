@@ -630,11 +630,300 @@ export const theTeamDecidesTheValue: Lesson = {
             },
         ],
     },
-    // QUIZ-829. The next lesson, who-adopts-the-tool-and-why, is in QUIZ-830, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover the quality or the security of AI-written code, or who adopts the tool and why.',
+        seeLessonId: 'who-adopts-the-tool-and-why',
     },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz829Lessons: readonly Lesson[] = [countingOutputInTelemetry, whyOneMeasureIsNotEnough, theTeamDecidesTheValue];
+
+// ---- QUIZ-830: lessons 7 to 9, Productivity & Measurement and Task & Setting Fit. ----
+
+export const whoAdoptsTheToolAndWhy: Lesson = {
+    id: 'who-adopts-the-tool-and-why',
+    area: 'ai_workflow',
+    title: 'Who adopts the tool, and why',
+    claimIds: ['ai_workflow-84', 'ai_workflow-99', 'ai_workflow-101', 'ai_workflow-103'],
+    headings: {
+        idea: 'Will the Engineers Pick It Up?',
+        show: 'What Drove Adoption, and What Adopters Merged',
+        apply: 'Running the Rollout',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your company buys an AI coding tool for every engineer, and you run the rollout. The tool works, so you expect the engineers to pick it up on their own. A memo goes out, the licences go live, and you sit back to wait for the gain. This lesson looks at who adopts the tool and why, and at who gains from it, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Early adoption of generative AI by software engineers was driven mainly by compatibility with existing workflows, in a 2023 survey of 100 and 183 engineers with ChatGPT-era tools. Trust followed output quality, functional value and goal maintenance, and trust with cognitive style predicted adoption intention and then reported use, in a 2025 survey of 238 developers at GitHub and Microsoft, tools not named. In an early-2026 rollout of Claude Code and GitHub Copilot CLI at Microsoft, first use spread mainly through social networks, retention followed coding activity more than demographics, and adopters merged about 24 percent more pull requests, in a preprint. In a 2024 IBM deployment of watsonx Code Assistant, developers often reported a net productivity increase, but not every user experienced the benefit.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-830. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Compatibility with the workflow against perceived usefulness', 'Compatibility with existing workflows drove early adoption more than perceived usefulness or social factors', 'Survey of 100 and 183 engineers, 2023, ChatGPT-era tools'],
+                ['Trust in the output against adoption and use', 'Trust followed output quality, functional value and goal maintenance, and with cognitive style predicted adoption intention and reported use', '238 developers at GitHub and Microsoft, 2025, tools not named, self-report'],
+                ['Social networks and coding activity against demographics', 'First use spread mainly through social networks, retention followed coding activity, and adopters merged about 24 percent more pull requests', 'Microsoft engineers, early 2026, Claude Code and GitHub Copilot CLI, a preprint'],
+                ['Users who gained against users who did not', 'Developers often reported a net productivity increase, but not every user experienced the benefit', '669 IBM developers, 2024, watsonx Code Assistant, perceived'],
+            ],
+            claimIds: ['ai_workflow-84', 'ai_workflow-99', 'ai_workflow-101', 'ai_workflow-103'],
+        },
+    },
+    // QUIZ-830. From the reader's own case (the first pick-up), to the trust that leads to use, to how use spreads and what it gives, to the limit that not every user gains.
+    findings: [
+        {
+            heading: 'Compatibility with the workflow against perceived usefulness',
+            text: 'What makes an engineer pick up the tool in the first place? Early adoption of generative AI by software engineers was driven mainly by compatibility with existing workflows, more than by perceived usefulness or social factors. A survey of 100 engineers built the model, and 183 more validated it with structural equation modeling, in 2023 with ChatGPT-era tools. The row does not name the models, and it covers early adoption only.',
+            claimId: 'ai_workflow-84',
+            check: { statement: 'In a 2023 survey of engineers, perceived usefulness drove early adoption more than compatibility with existing workflows.', verdict: 'False' },
+            badge: '100 and 183 engineers, 2023, ChatGPT era',
+        },
+        {
+            heading: 'Trust in the output against adoption and use',
+            text: 'Does trust in the tool predict whether a developer means to use it? Developers\' trust in generative AI follows output quality, functional value and goal maintenance. Trust, together with cognitive style, predicts adoption intention and then reported use. A 2025 survey of 238 developers at GitHub and Microsoft found this with structural equation modeling, and the row does not name the tools. The data is self-report.',
+            claimId: 'ai_workflow-99',
+            check: { statement: 'In a 2025 survey of 238 developers, trust in generative AI followed output quality.', verdict: 'True' },
+            badge: '238 developers, 2025, tools not named, self-report',
+        },
+        {
+            heading: 'Social networks and coding activity against demographics',
+            text: 'How does use spread through a large company, and how much did adopters merge? In a large rollout of command-line coding agents, first use spread mainly through social networks. Retention followed coding activity more than demographics, and adopters merged about 24 percent more pull requests. The rollout covered tens of thousands of Microsoft engineers over four months of early 2026, with Claude Code and GitHub Copilot CLI, and the row does not name the models. The source is a preprint, and merged pull requests are an output proxy.',
+            claimId: 'ai_workflow-101',
+            check: { statement: 'In an early-2026 rollout at Microsoft, first use of command-line coding agents spread mainly through social networks.', verdict: 'True' },
+            badge: 'Microsoft engineers, early 2026, two CLI agents, preprint',
+        },
+        {
+            heading: 'Users who gained against users who did not',
+            text: 'Does every user gain once the tool is in place? In an enterprise deployment of an LLM code assistant, developers often reported a net productivity increase, but not every user experienced the benefit. Surveys of two cohorts of 669 IBM developers and 15 usability sessions found this, with watsonx Code Assistant in 2024. The row does not name the model, and the result is perceived productivity.',
+            claimId: 'ai_workflow-103',
+            check: { statement: 'In a 2024 IBM deployment of watsonx Code Assistant, every user reported a net productivity increase.', verdict: 'False' },
+            badge: '669 IBM developers, 2024, watsonx Code Assistant',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Microsoft engineers who adopted command-line coding agents in early 2026: about how many percent more pull requests did they merge?',
+                min: 0, max: 100, low: 24, high: 24, unit: '%', claimId: 'ai_workflow-101',
+                reveal: 'About 24 percent more, in a rollout to tens of thousands of Microsoft engineers in early 2026, with Claude Code and GitHub Copilot CLI, a preprint.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your company buys an AI coding tool for every engineer, and you run the rollout. The plan sells the tool on its usefulness in a memo, and leaves the current workflow as it is. Nobody checks whether the engineers trust what the tool writes. The plan expects demographics to show who keeps using the tool, and the memo to spread first use. It also expects every user to report a gain. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Sell the tool on its usefulness, and let the fit with the current workflow wait.',
+                claimId: 'ai_workflow-84',
+                feedback: 'The finding "Compatibility with the workflow against perceived usefulness" rules this out.',
+            },
+            {
+                text: 'Push adoption with a launch campaign, and ignore whether the engineers trust the output.',
+                claimId: 'ai_workflow-99',
+                feedback: 'The finding "Trust in the output against adoption and use" rules this out.',
+            },
+            {
+                text: 'Expect demographics, not coding activity, to show who keeps using the tool, and expect the memo alone to spread first use.',
+                claimId: 'ai_workflow-101',
+                feedback: 'The finding "Social networks and coding activity against demographics" rules this out.',
+            },
+            {
+                text: 'Expect every user to report a gain once the tool is in place.',
+                claimId: 'ai_workflow-103',
+                feedback: 'The finding "Users who gained against users who did not" rules this out.',
+            },
+            {
+                text: 'Fit the tool into the current workflow, let it spread through teammates, watch the quality of its output, and ask each user whether it helps them.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how coding agents behave, or the quality of the code that the tool writes.',
+        seeLessonId: 'experts-on-code-they-know',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const expertsOnCodeTheyKnow: Lesson = {
+    id: 'experts-on-code-they-know',
+    area: 'ai_workflow',
+    title: 'Experts on code they know',
+    claimIds: ['ai_workflow-03', 'ai_workflow-04', 'ai_workflow-48'],
+    headings: {
+        idea: 'Experience Plus AI, Twice as Fast?',
+        show: 'Where the Gains Were Measured',
+        apply: 'Planning for Your Own Codebase',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you know your codebase well, after years on a mature project. A vendor trial says that AI tools made developers much faster, so you expect the same speed-up. Experience plus AI sounds like the best of both worlds. This lesson looks at experts on code that they know, and at the tasks where the gains were measured, in studies from 2022 to 2025.',
+    show: {
+        illustrative: false,
+        alt: 'Experienced developers on mature open-source projects they knew well were 19 percent slower with early-2025 AI tools, in a study of 16 developers and 246 randomized tasks with Cursor and Claude 3.5 and 3.7 Sonnet. In a cross-study comparison, measured speed-ups were largest on bounded greenfield tasks, 55.8 percent on a from-scratch HTTP server with 2022 Copilot, and smaller on complex enterprise tasks, about 21 percent with a wide interval with 2024 Google internal tools, and the two designs differ in more than task type. In one 2024 enterprise trial of 96 Google engineers, developers who spent more hours a day on code-related work gained more speed from AI.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sources and year'],
+            // QUIZ-830. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Experienced developers on code they knew, with AI tools against without', '19 percent slower with AI tools', '16 developers, 246 randomized tasks, 2025, Cursor with Claude 3.5 and 3.7 Sonnet'],
+                ['Bounded greenfield tasks against complex enterprise tasks', 'Largest speed-ups on greenfield tasks, smaller on enterprise tasks', 'Cross-study comparison, 2022 Copilot and 2024 Google internal tools'],
+                ['More hours a day on code against fewer', 'Developers with more hours a day on code-related work gained more speed', 'One trial, 96 Google engineers, 2024 internal tools'],
+            ],
+            claimIds: ['ai_workflow-03', 'ai_workflow-04', 'ai_workflow-48'],
+        },
+    },
+    // QUIZ-830. From the reader's own case (an expert on a known codebase), to the task type where gains were measured, to who gains more inside one enterprise trial.
+    findings: [
+        {
+            heading: 'Experienced developers on code they knew, with AI tools against without',
+            text: 'What happens when experts use the tool on code that they know well? Experienced developers who worked on mature open-source projects they knew well were 19 percent slower with early-2025 AI tools. A study of 16 developers and 246 randomized tasks found this, with Cursor and Claude 3.5 and 3.7 Sonnet, from February to June 2025. The row calls this setting the opposite of the greenfield tasks of the trials that found gains. A student study with 2023-era assistants also found that experienced participants could take longer.',
+            claimId: 'ai_workflow-03',
+            check: { statement: 'In a 2025 study with Claude 3.5 and 3.7 Sonnet, experienced developers on known projects were faster.', verdict: 'False' },
+            badge: '16 developers, 2025, Claude 3.5 and 3.7 Sonnet',
+        },
+        {
+            heading: 'Bounded greenfield tasks against complex enterprise tasks',
+            text: 'So where were the large gains measured? Measured speed-ups are largest on bounded greenfield tasks and smaller on complex enterprise tasks. A cross-study comparison gives 55.8 percent on a from-scratch HTTP server with 2022 Copilot, and about 21 percent, with a wide interval, on an enterprise task with 2024 Google internal tools. The row does not name the models, and the two designs differ in more than task type.',
+            claimId: 'ai_workflow-04',
+            check: { statement: 'In a cross-study comparison, speed-ups were smaller on bounded greenfield tasks than on complex enterprise tasks.', verdict: 'False' },
+            badge: 'Cross-study comparison, 2022 Copilot, 2024 Google tools',
+        },
+        {
+            heading: 'More hours a day on code against fewer',
+            text: 'Inside an enterprise, who gains more speed from AI? In an enterprise trial, developers who spent more hours a day on code-related work gained more speed from AI. The trial randomized 96 Google engineers on one enterprise task, with 2024 internal tools, and the row does not name the models. It is the same trial that gives the 21 percent with a wide interval.',
+            claimId: 'ai_workflow-48',
+            check: { statement: 'In a 2024 trial of 96 Google engineers, those with more daily hours on code-related work gained less speed.', verdict: 'False' },
+            badge: 'One trial, 96 Google engineers, 2024 internal tools',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Experienced developers on mature open-source projects that they knew well used early-2025 AI tools. How many percent slower were they?',
+                min: 0, max: 100, low: 19, high: 19, unit: '%', claimId: 'ai_workflow-03',
+                reveal: '19 percent slower, in a 2025 study of 16 developers with Cursor and Claude 3.5 and 3.7 Sonnet.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team of experienced developers maintains a complex enterprise codebase, and also a mature open-source project that each member knows well. A vendor shows a trial in which developers built a small server from scratch much faster with AI, and your lead wants to plan on that gain. The lead also wants to give the tool first to the engineers who spend the fewest hours a day on code. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Expect your experienced developers to get faster on the mature open-source project that they already know.',
+                claimId: 'ai_workflow-03',
+                feedback: 'The finding "Experienced developers on code they knew, with AI tools against without" rules this out.',
+            },
+            {
+                text: 'Plan your complex enterprise work on the gain from the from-scratch task.',
+                claimId: 'ai_workflow-04',
+                feedback: 'The finding "Bounded greenfield tasks against complex enterprise tasks" rules this out.',
+            },
+            {
+                text: 'Give the tool first to the engineers who spend the fewest hours a day on code.',
+                claimId: 'ai_workflow-48',
+                feedback: 'The finding "More hours a day on code against fewer" rules this out.',
+            },
+            {
+                text: 'Measure the speed on your own codebase before you plan on a gain, and expect it to differ by task and by developer.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the quality of the code that AI writes, or how the accuracy of the assistant changes as a task gets harder.',
+        seeLessonId: 'when-the-task-gets-harder',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const whenTheTaskGetsHarder: Lesson = {
+    id: 'when-the-task-gets-harder',
+    area: 'ai_workflow',
+    title: 'When the task gets harder',
+    claimIds: ['ai_workflow-80', 'ai_workflow-23', 'ai_workflow-109'],
+    headings: {
+        idea: 'Hand It the Hard One Too?',
+        show: 'Which Side Did Better',
+        apply: 'Matching the Task to the Tool',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a chat assistant helped you all week on small fixes, and now a hard bug lands on your desk. It reaches into three other classes and needs a feel for the whole project. The assistant was right every time so far, so why not hand it this one too? This lesson looks at what happens to AI help as the task gets harder, in studies from 2023 to 2024.',
+    show: {
+        illustrative: false,
+        alt: 'Three cards. ChatGPT helped most on simple, well-scoped issues and less on complex issues that need project-specific understanding, in 686 shared conversations with 2023 to 2024 ChatGPT. Assistant accuracy fell sharply on harder tasks: 2024 Copilot scored 89.3 percent on easy and 43.4 percent on hard LeetCode problems. Against Stack Overflow, ChatGPT gave better code on algorithmic and library tasks, in a small 2023 student study, a preprint, and Stack Overflow did better on debugging.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides of one study. Which side did better?',
+            bins: ['The first one did better', 'The second one did better'],
+            // QUIZ-830. The recap after the findings, one card for each finding, in their order. Every row favors its first side, so the -23 card takes the form "B, against A" (QUIZ-771-2). The -109 card takes its first clause (QUIZ-758-1).
+            cards: [
+                { label: 'Help from ChatGPT: simple, well-scoped issues, against complex project-specific issues', bin: 0, result: 'ChatGPT helped most on simple, well-scoped issues, in 686 shared conversations with 2023 to 2024 ChatGPT.' },
+                { label: 'Assistant accuracy: hard tasks, against easy tasks', bin: 1, result: 'Accuracy fell sharply on hard tasks: 89.3 percent on easy and 43.4 percent on hard LeetCode problems, with 2024 Copilot.' },
+                { label: 'Code on algorithmic and library tasks: ChatGPT, against Stack Overflow', bin: 0, result: 'ChatGPT gave better code, in a small 2023 student study, a preprint. Stack Overflow did better on debugging.' },
+            ],
+        },
+    },
+    // QUIZ-830. From the reader's own case (a chat assistant on a real project), to how far accuracy falls with difficulty, to the task types where the old route did better.
+    findings: [
+        {
+            heading: 'Simple, well-scoped issues against complex project-specific issues',
+            text: 'Where does a chat assistant help on a real project? ChatGPT helps most with code generation and library recommendations on simple, well-scoped issues. It helps less on complex issues that need project-specific understanding. A study of 686 conversations that developers shared, with 2023 to 2024 ChatGPT, found this, and the row does not name the model. The study is observational and limited to the conversations that developers chose to share, and larger projects and experienced developers benefited more.',
+            claimId: 'ai_workflow-80',
+            check: { statement: 'In 686 shared conversations with 2023 to 2024 ChatGPT, it helped most on complex, project-specific issues.', verdict: 'False' },
+            badge: '686 shared conversations, 2023 to 2024 ChatGPT',
+        },
+        {
+            heading: 'Easy tasks against hard tasks, and code outside the class',
+            text: 'How far does the accuracy fall as the task gets harder? AI assistant accuracy falls sharply as a task gets harder or depends on code outside the immediate class. Four 2023 assistants were tested on 100 real Java methods, and the row does not name the models. With 2024 Copilot on 2,033 LeetCode problems, accuracy was 89.3 percent on easy problems and 43.4 percent on hard ones.',
+            claimId: 'ai_workflow-23',
+            check: { statement: 'With 2024 Copilot on LeetCode problems, accuracy on hard problems matched accuracy on easy ones.', verdict: 'False' },
+            badge: 'Four 2023 assistants and 2024 Copilot',
+        },
+        {
+            heading: 'ChatGPT against Stack Overflow, by task type',
+            text: 'Does a chat assistant beat the old route to an answer? Against Stack Overflow, ChatGPT gave better code on algorithmic and library tasks, and it was faster only on the algorithmic ones. Stack Overflow did better on debugging. An exploratory user study with two groups of students of similar ability found this with 2023 ChatGPT, and the row does not name the model. It is a small preprint, not randomized, and it measured students, not professional developers.',
+            claimId: 'ai_workflow-109',
+            check: { statement: 'In a 2023 student study, Stack Overflow did better than ChatGPT on debugging.', verdict: 'True' },
+            badge: 'Students, 2023 ChatGPT, small preprint, not randomized',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team plans to hand a hard bug in a large legacy service to an AI chat assistant. The bug depends on code in several other classes and needs knowledge of the project. The plan expects the same accuracy as on the small fixes, and it drops Stack Overflow for debugging because the assistant writes better code. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Expect the chat assistant to help most on this complex issue that needs project-specific understanding.',
+                claimId: 'ai_workflow-80',
+                feedback: 'The finding "Simple, well-scoped issues against complex project-specific issues" rules this out.',
+            },
+            {
+                text: 'Expect the same accuracy on a hard task that depends on other classes as on a small fix.',
+                claimId: 'ai_workflow-23',
+                feedback: 'The finding "Easy tasks against hard tasks, and code outside the class" rules this out.',
+            },
+            {
+                text: 'Drop Stack Overflow for debugging, because ChatGPT gave better code on other tasks in a small 2023 student study.',
+                claimId: 'ai_workflow-109',
+                feedback: 'The finding "ChatGPT against Stack Overflow, by task type" rules this out, in a study that measured students.',
+            },
+            {
+                text: 'Give the assistant the simple, well-scoped parts, keep other sources for the debugging, and check its work more closely as the task gets harder.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-830. The next lesson, the-tasks-developers-hand-over, is in QUIZ-831, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover the quality or security of the code that the assistant writes, or which tasks developers hand over to the tool.',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz830Lessons: readonly Lesson[] = [whoAdoptsTheToolAndWhy, expertsOnCodeTheyKnow, whenTheTaskGetsHarder];

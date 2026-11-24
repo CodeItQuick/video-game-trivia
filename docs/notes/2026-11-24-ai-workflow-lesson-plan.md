@@ -523,3 +523,58 @@ The batches log each decision here, with the ticket id first.
   with the extra output (the row states no cost), the `-83` ship-it option and
   scenario plan no measurement work (the row states no timing), and the `-82`
   and `-47` badges and table cells say that the row does not name the tools.
+- QUIZ-830-1. Which base did the batch start from? The worktree started on
+  `main` (`a3e9106b`), so the branch `quiz-830-ai-workflow` was cut from
+  `e4493b61`, as E56 warned.
+- QUIZ-830-2. In which order do the findings of lesson 7 go? `-84` (what
+  starts early adoption), `-99` (trust to intention and use), `-101` (how use
+  spreads, and the 24 percent), then `-103` (not every user gains) as the
+  limit. The show page is a table recap, because the rows compare different
+  kinds of pairs.
+- QUIZ-830-3. How many gap guesser rounds does lesson 7 take? One, on the
+  "about 24 percent" of `-101`, with "about" kept in the question and the
+  reveal. No other row of the lesson carries a figure in its claim text.
+- QUIZ-830-4. In which order do the findings of lesson 8 go? `-03` first,
+  because the expert on a known codebase is the reader's case. Then `-04`,
+  which gives the 55.8 and 21 percent from its boundary with their tools, and
+  `-48` last. No game asks for a boundary figure. The `-03` finding gives
+  its boundary note that the setting is the opposite of the greenfield trials.
+- QUIZ-830-5. The `-03` gap guesser asks "how many percent slower", which
+  gives the direction away. The slider holds no negative value that matches
+  the claim text, so the round asks for the size only.
+- QUIZ-830-6. What does the lineup of lesson 9 hold? Bins "The first one did
+  better" and "The second one did better", one card a finding. Every row
+  favors its first side, so the `-23` card takes the form "hard tasks,
+  against easy tasks" in bin 1 (QUIZ-771-2). The `-109` card takes its first
+  clause, better code on algorithmic and library tasks (QUIZ-758-1).
+- QUIZ-830-7. In which order do the findings of lesson 9 go? `-80` (a chat
+  assistant on a real project, the reader's case), `-23` (how far accuracy
+  falls), then `-109` (a student study where the old route did better on
+  debugging). The `-109` finding says that it measured students, as the
+  Risks section requires.
+- QUIZ-830-8. Where do the lessons link? 7 to 8 and 8 to 9, inside the
+  batch. Lesson 9 sets no `seeLessonId`, because lesson 10
+  (`the-tasks-developers-hand-over`) is in QUIZ-831 (QUIZ-753-3). Lesson 7
+  sits after lesson 3 in `groups.ts` here, and the merge of QUIZ-829 puts
+  lessons 4 to 6 between them. Lesson 3 links to nothing yet, and the
+  QUIZ-829 merge adds its link.
+- QUIZ-830-9. The build reported `practice-citations.ts` and
+  `folklore-claims.ts` as stale. `generate-citations.mjs` rewrote both with
+  CRLF-only changes, so neither file is in the commit (log entry E52-4).
+- QUIZ-830-10. Skipped in this batch: step 8 of the skill and the draw check
+  at 375 px and 1280 px. The conductor runs both.
+- QUIZ-830-11. A fresh read found six overclaims, all in short strings. The
+  lesson 8 ship-it aimed `-03` at an enterprise codebase, so the scenario and
+  option 1 now name a mature open-source project. The lesson 9 ship-it option
+  on `-109` now names the small 2023 student study. The lesson 7 `-101` opener
+  and show heading stated what adoption gave, so they now ask what adopters
+  merged. The `-99` opener says "predict", not "decide". The lesson 8 alt
+  keeps "a cross-study comparison" and "with a wide interval" from `-04`. The
+  `-101` reveal names its tools and the preprint.
+- QUIZ-830-12. A second read found that the lesson 7 ship-it aimed `-101` at
+  licence allocation, which the row does not measure. The scenario and the
+  option now state retention by demographics and first use by memo. The `-99`
+  table cell adds "tools not named", and the lesson 7 alt adds "a preprint"
+  to `-101`. The lesson 8 `-48` opener asks who gains more speed from AI, not
+  the most. The lesson 8 alt adds that the two `-04` designs differ in more
+  than task type.
