@@ -513,3 +513,14 @@ The batches log each decision here, with the ticket id first.
   `--testTimeout=60000`.
 - QUIZ-838-10. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both.
+- QUIZ-838-11. A fresh read found four faults, and the batch fixed them all.
+  The `-16` finding, badge, check, lineup card and `alt` gave the trust link
+  to the 432 undergraduates, but the boundary names two sources and does not
+  say which one measured it. So the text now gives the link to the row. The
+  `-16` ship-it option "coach the interns to trust more" was not refuted by a
+  correlational row. It now reads "take their high trust as a sign that they
+  judge well", and the idea and the scenario match it. The `-61` myth said
+  "the contradiction holds across 2025 to 2026 assistants", which states more
+  than the row. It now says "The studies used 2025 to 2026 assistants". The
+  `-29` heading and card said "against before", which the row does not state.
+  They now say "over three weeks of use".

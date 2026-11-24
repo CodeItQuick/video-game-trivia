@@ -433,19 +433,19 @@ export const trustInTheAssistant: Lesson = {
         apply: 'Working With Trust',
         close: 'Boss fight',
     },
-    idea: 'Suppose that your company puts a group of student interns on a legacy code base, next to its own developers, and everyone gets an AI coding assistant. One manager wants the interns to trust the assistant more, so that they take its help. Another manager plans a trust survey to tell who leans on the tool. This lesson looks at trust in the assistant, in studies from 2023 to 2026.',
+    idea: 'Suppose that your company puts a group of student interns on a legacy code base, next to its own developers, and everyone gets an AI coding assistant. One manager takes the high trust of the interns in the assistant as a sign that they judge its help well. Another manager plans a trust survey to tell who leans on the tool. This lesson looks at trust in the assistant, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Each card compares two sides on one measure. Higher trust in an AI coding assistant went with worse discrimination between its correct and incorrect suggestions, in 432 undergraduates with a 2025 to 2026 chatbot. Students\' trust in Copilot rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot. Sustained use did not change how trustworthy developers found the generated code, in one trial at a large company with 2024 tools. For novices under time pressure, trust did not predict how much they followed the AI tool, in 27 novices, a 2026 preprint.',
+        alt: 'Each card compares two sides on one measure. Across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant, higher trust went with worse discrimination between correct and incorrect suggestions. Students\' trust in Copilot rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot. Sustained use did not change how trustworthy developers found the generated code, in one trial at a large company with 2024 tools. For novices under time pressure, trust did not predict how much they followed the AI tool, in 27 novices, a 2026 preprint.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides on one measure. Which side scored higher?',
             bins: ['The first side scored higher', 'The second side scored higher', 'Neither side scored higher'],
             // QUIZ-838. The recap after the findings, one card for each finding, in their order. The -123 card takes its first clause (QUIZ-758-1).
             cards: [
-                { label: 'Telling correct suggestions from incorrect ones: students with higher trust, against students with lower trust', bin: 1, result: 'Higher trust went with worse discrimination, so more wrong suggestions were accepted, in 432 undergraduates, 2025 to 2026, model not named.' },
+                { label: 'Telling correct suggestions from incorrect ones: students with higher trust, against students with lower trust', bin: 1, result: 'Higher trust went with worse discrimination, so more wrong suggestions were accepted, across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant.' },
                 { label: 'Trust in Copilot: students after ten days, against the same students after one hour', bin: 0, result: 'Trust rose over ten days of work on a legacy code base, in 71 students with 2025 GitHub Copilot.' },
-                { label: 'How trustworthy developers find the generated code: after three weeks of use, against before', bin: 2, result: 'Sustained use did not change it, in one trial at a large company with 2024 tools.' },
+                { label: 'How trustworthy developers find the generated code over three weeks of sustained use', bin: 2, result: 'Sustained use did not change it, in one trial at a large company with 2024 tools.' },
                 { label: 'How much novices followed the AI tool: novices with higher trust, against novices with lower trust', bin: 2, result: 'Trust did not predict how much they followed it, in 27 novices under time pressure, a 2026 preprint.' },
             ],
         },
@@ -454,10 +454,10 @@ export const trustInTheAssistant: Lesson = {
     findings: [
         {
             heading: 'Students with higher trust against students with lower trust',
-            text: 'Is more trust in the assistant a good thing? Higher trust in an AI coding assistant goes with worse discrimination between its correct and incorrect suggestions, so more wrong suggestions are accepted. A study of 432 undergraduates found this with a 2025 to 2026 chatbot that carried planted errors, and the row does not name the model. In a 2023 to 2024 class with a GPT-based assistant, 92 percent of students shown an incorrect answer got the question wrong. These were students, not professionals.',
+            text: 'Is more trust in the assistant a good thing? Across 432 undergraduates with a 2025 to 2026 chatbot and a 2023 to 2024 class with a GPT-based assistant, higher trust went with worse discrimination between correct and incorrect suggestions, so more wrong suggestions were accepted. The chatbot carried planted errors, and the row does not name the model. In the 2023 to 2024 class, 92 percent of students shown an incorrect answer got the question wrong. These were students, not professionals.',
             claimId: 'ai_workflow-16',
-            check: { statement: 'In a 2025 to 2026 study of undergraduates, higher trust went with better discrimination of suggestions.', verdict: 'False' },
-            badge: '432 undergraduates, 2025 to 2026, model not named',
+            check: { statement: 'In studies of undergraduates from 2023 to 2026, higher trust went with better discrimination.', verdict: 'False' },
+            badge: 'Undergraduates, 2023 to 2026, students not professionals',
         },
         {
             heading: 'Students after ten days against after one hour',
@@ -467,7 +467,7 @@ export const trustInTheAssistant: Lesson = {
             badge: '71 students, 2025 GitHub Copilot',
         },
         {
-            heading: 'Company developers after three weeks against before',
+            heading: 'Developers over three weeks of use',
             text: 'Do weeks of use make developers at work trust the generated code more? Sustained use of AI coding tools raises how useful and enjoyable developers find them, but it does not change how trustworthy they find the generated code. One randomized trial with a three-week diary study at a large company found this with 2024 tools, and the row does not name the model. The student finding measured ten days on a legacy code base, and this one measured three weeks in a company.',
             claimId: 'ai_workflow-29',
             check: { statement: 'In one 2024 trial at a large company, weeks of use made developers trust the generated code more.', verdict: 'False' },
@@ -483,11 +483,11 @@ export const trustInTheAssistant: Lesson = {
     ],
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your company puts student interns on a legacy code base, next to its own developers, and gives everyone an AI coding assistant. One manager wants the interns to trust the assistant more. The plan reads the trust of the interns after their first hour as fixed, and it expects weeks of use to make the developers trust the generated code more. A trust survey will tell who follows the tool. What do you do?',
+        scenario: 'Your company puts student interns on a legacy code base, next to its own developers, and gives everyone an AI coding assistant. One manager takes the high trust of the interns in the assistant as a sign that they judge its suggestions well. The plan reads the trust of the interns after their first hour as fixed, and it expects weeks of use to make the developers trust the generated code more. A trust survey will tell who follows the tool. What do you do?',
         hook: true,
         options: [
             {
-                text: 'Coach the interns to trust the assistant more, so that they take more of its suggestions.',
+                text: 'Take the high trust of the interns in the assistant as a sign that they judge its suggestions well.',
                 claimId: 'ai_workflow-16',
                 feedback: 'The finding "Students with higher trust against students with lower trust" rules this out.',
             },
@@ -499,7 +499,7 @@ export const trustInTheAssistant: Lesson = {
             {
                 text: 'Expect weeks of use to make the developers trust the generated code more.',
                 claimId: 'ai_workflow-29',
-                feedback: 'The finding "Company developers after three weeks against before" rules this out.',
+                feedback: 'The finding "Developers over three weeks of use" rules this out.',
             },
             {
                 text: 'Use the trust survey to tell which novices follow the tool.',
@@ -574,7 +574,7 @@ export const howAiCodeGetsChecked: Lesson = {
     myth: {
         claimId: 'ai_workflow-61',
         heading: 'The myth of the confident check',
-        text: 'The belief goes like this: a developer\'s confidence in how well they checked AI-written code reflects how well it was checked. We searched the research for this belief and found it contradicted. Among 527 researchers who code, confidence in their evaluation tracked trust in the tool and in themselves, not the check they used. Among 294 students, interviews showed checking that differed from the self-reported practice, including checks handed to another AI. The contradiction holds across 2025 to 2026 assistants.',
+        text: 'The belief goes like this: a developer\'s confidence in how well they checked AI-written code reflects how well it was checked. We searched the research for this belief and found it contradicted. Among 527 researchers who code, confidence in their evaluation tracked trust in the tool and in themselves, not the check they used. Among 294 students, interviews showed checking that differed from the self-reported practice, including checks handed to another AI. The studies used 2025 to 2026 assistants.',
     },
     detective: {
         heading: 'Detective case',
