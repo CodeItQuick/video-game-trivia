@@ -121,7 +121,7 @@ exports.whatDevelopersThinkTheyGained = {
     idea: 'Suppose that your team used an AI coding tool for a quarter, and now you must report whether it paid off. The quickest way is a survey: ask everyone how much faster they feel. The tool dashboard also shows a healthy acceptance rate, so the report almost writes itself. This lesson looks at what developers think they gained and what the measures show, in studies from 2022 to 2025.',
     show: {
         illustrative: false,
-        alt: 'In one trial on early-2025 tools, developers forecast 24 percent faster, reported 20 percent faster afterwards, and were measured 19 percent slower, with models that the row does not name. Two years of IDE telemetry from 800 developers, with 2023 to 2025 in-IDE assistants, found that AI users produce substantially more code and delete significantly more of it, while their self-reports show little change. Perceived productivity follows accepted code and is highest among inexperienced users and those who skip tests, review and version control, in a 2025 study of 868 scientists who program. A 2022 GitHub Copilot study found that the acceptance rate drove perceived productivity.',
+        alt: 'In one trial on early-2025 tools, developers forecast 24 percent faster, reported 20 percent faster afterwards, and were measured 19 percent slower, with models that the row does not name. Two years of IDE telemetry from 800 developers, with 2023 to 2025 in-IDE assistants, found that AI users produce substantially more code and delete significantly more of it, while their self-reports show little change. Perceived productivity follows accepted code and is highest among inexperienced users and those who skip tests, review and version control, in two studies: 868 scientists who program (2025) and a GitHub Copilot study (2022). In the Copilot study, the acceptance rate drove perceived productivity more than how long completions persisted.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -129,7 +129,7 @@ exports.whatDevelopersThinkTheyGained = {
             rows: [
                 ['The forecast speed-up against the measured one', 'Forecast 24 percent faster, reported 20 percent faster, measured 19 percent slower', 'One trial, early-2025 tools, models not named'],
                 ['What telemetry counts against what developers report', 'More code produced and more code deleted, with little change in self-reports', '800 developers, 2023 to 2025 in-IDE assistants'],
-                ['Accepted code against perceived productivity', 'Perceived productivity follows accepted code, and is highest among inexperienced users and those who skip tests, review and version control', '868 scientists who program, 2025. The acceptance rate alone: a 2022 Copilot study'],
+                ['Accepted code against perceived productivity', 'Perceived productivity follows accepted code, and is highest among inexperienced users and those who skip tests, review and version control', '868 scientists who program, 2025, and a 2022 Copilot study (acceptance rate over persistence)'],
             ],
             claimIds: ['ai_workflow-06', 'ai_workflow-26', 'ai_workflow-64'],
         },
@@ -153,9 +153,9 @@ exports.whatDevelopersThinkTheyGained = {
         },
         {
             heading: 'Accepted code against perceived productivity',
-            text: 'Does a high acceptance rate at least show who gains? Perceived productivity with an AI assistant follows how much generated code is accepted. It is highest among inexperienced users and those who skip tests, review and version control. A 2025 study of 868 scientists who program, mostly with general-purpose chat tools, found this, and the row does not name the models. A GitHub Copilot study from 2022 also found that the acceptance rate drove perceived productivity more than how long completions persisted.',
+            text: 'Does a high acceptance rate at least show who gains? Perceived productivity with an AI assistant follows how much generated code is accepted. It is highest among inexperienced users and those who skip tests, review and version control. The row draws on a 2025 study of 868 scientists who program, mostly with general-purpose chat tools, and a 2022 GitHub Copilot study, and it does not name the models. In the Copilot study, the acceptance rate drove perceived productivity more than how long completions persisted.',
             claimId: 'ai_workflow-64',
-            check: { statement: 'In a 2025 study of scientists who program, perceived productivity was lowest among inexperienced users.', verdict: 'False' },
+            check: { statement: 'In the studies behind this row, perceived productivity was lowest among inexperienced users.', verdict: 'False' },
             badge: '868 scientists, 2025, and a 2022 Copilot study',
         },
     ],
