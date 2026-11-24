@@ -337,7 +337,7 @@ export const handingTheThinkingToTheAi: Lesson = {
     idea: 'Suppose that your team now has an AI chat inside the IDE, and the lead says that nothing changed in how people work. The developers still read the code, find the bug and check the fix, and the chat only types faster. It is a comfortable story, and nobody has to change a process for it. This lesson looks at what developers and students hand to the AI, in studies from 2025 and 2026.',
     show: {
         illustrative: false,
-        alt: 'In real IDE chat sessions, developers handed diagnosis, comprehension and validation to the AI instead of engaging with the code directly, in 74,998 messages by 899 developers with Cursor and GitHub Copilot, 2025 to 2026, committed to public repositories, models not named. With AI help, students entered tasks through the AI first, copied its output across and debugged through the AI, while students without it relied on documentation, templates and trial and error, in a 2026 study of 157 undergraduates, assistants not named.Generative AI use by novice developers raised cognitive offloading without a significant direct effect on job satisfaction, in a 2026 survey of 96 working developers, tools not named.',
+        alt: 'In real IDE chat sessions, developers handed diagnosis, comprehension and validation to the AI instead of engaging with the code directly, in 74,998 messages by 899 developers with Cursor and GitHub Copilot, 2025 to 2026, committed to public repositories, models not named. With AI help, students entered tasks through the AI first, copied its output across and debugged through the AI, while students without it relied on documentation, templates and trial and error, in a 2026 study of 157 undergraduates, assistants not named. Generative AI use by novice developers raised cognitive offloading without a significant direct effect on job satisfaction, in a 2026 survey of 96 working developers, tools not named.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides on one measure. Which side handed more to the AI?',
@@ -356,7 +356,7 @@ export const handingTheThinkingToTheAi: Lesson = {
             heading: 'Handing diagnosis to the AI, against working on the code directly',
             text: 'What do developers in fact do in an IDE chat? In real IDE chat sessions, developers hand diagnosis, comprehension and validation to the AI instead of engaging with the code directly. Then they refine the output step by step. The study read 74,998 messages from 11,579 sessions by 899 developers with Cursor and GitHub Copilot, committed to public repositories from 2025 to 2026, and the row does not name the models. The study is descriptive: it shows what the developers did.',
             claimId: 'ai_workflow-70',
-            check: { statement: 'In IDE chat sessions of 2025 to 2026, developers handed validation of the code to the AI.', verdict: 'True' },
+            check: { statement: 'In one 2025 to 2026 study of Cursor and Copilot chat sessions, developers handed validation to the AI.', verdict: 'True' },
             badge: '899 developers, 2025 to 2026, models not named',
         },
         {
@@ -376,7 +376,7 @@ export const handingTheThinkingToTheAi: Lesson = {
     ],
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your team has an AI chat inside the IDE, and the lead says that the developers still diagnose and check every change themselves. The team also mentors undergraduates on a course project, and expects them to start each task from the documentation. The plan expects the developers with under four years of experience to offload no more of their thinking as they use the AI more, and it watches their job satisfaction scores to catch any harm. What do you do?',
+        scenario: 'Your team has an AI chat inside the IDE, and the lead says that the developers still diagnose and check every change themselves. The team also mentors undergraduates on a course project, and expects them to start each task from the documentation. The plan expects the developers with under four years of experience who use the AI more to offload no more of their thinking, and watches job satisfaction to track it. What do you do?',
         hook: true,
         options: [
             {
@@ -395,13 +395,13 @@ export const handingTheThinkingToTheAi: Lesson = {
                 feedback: 'The finding "Offloading against job satisfaction and critical thinking" rules this out.',
             },
             {
-                text: 'Ask developers and students to show their own diagnosis and checks, and do not expect job satisfaction to change directly with how much they use the AI.',
+                text: 'Ask developers and students to show their own diagnosis and checks, and do not read job satisfaction scores as a direct measure of how much they offload to the AI.',
                 feedback: 'This answers each finding. It is our advice, not a tested recipe.',
             },
         ],
     },
     bossFight: {
-        notCovered: 'This lesson does not cover the plans and constraints that developers write for the AI, or how confidence in the AI changes critical thinking.',
+        notCovered: 'This lesson does not cover the plans and constraints that developers write for the AI, or how confidence in the AI relates to critical thinking.',
         seeLessonId: 'confidence-and-critical-thinking',
     },
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
@@ -460,7 +460,7 @@ export const confidenceAndCriticalThinking: Lesson = {
     ],
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your company rolls out a generative AI assistant to its knowledge workers and to the STEM students on its course. The rollout team reads high confidence in the tool as a sign that people think critically about its output. It expects the students with prior AI experience to stay engaged, and it drops human pairing because each person now has an AI partner. What do you do?',
+        scenario: 'Your company rolls out a generative AI assistant to its knowledge workers and to the STEM students on its course. The rollout team reads high confidence in the tool as a sign that people think critically about its output. It expects the students with prior AI experience to stay engaged, and it drops human pairing in AI-assisted coding because each person now has an AI partner. What do you do?',
         hook: true,
         options: [
             {
@@ -474,7 +474,7 @@ export const confidenceAndCriticalThinking: Lesson = {
                 feedback: 'The finding "Trust and routine use against prior experience" rules this out.',
             },
             {
-                text: 'Drop human pairing, because a human peer adds nothing to a human-AI pair.',
+                text: 'Drop human pairing in AI-assisted coding, because a human peer adds nothing to a human-AI pair.',
                 claimId: 'ai_workflow-60',
                 feedback: 'The finding "A human-AI pair against a pair with a human peer added" rules this out.',
             },

@@ -523,3 +523,10 @@ The batches log each decision here, with the ticket id first.
   opener and scenario use "confidence" and "think critically", the terms of
   `-127`. The lesson 34 `alt` text now keeps "models not named" and
   "assistants not named".
+- QUIZ-839-12. A second read, approved by the user, found five more places.
+  The `-70` check now names one study and its tools. Lesson 34 says that
+  confidence "relates to" critical thinking, because `-127` is a
+  self-report study and states no cause. Its takeaway and scenario treat job satisfaction as no
+  direct measure of offloading, with no "harm" that `-126` does not state.
+  Lesson 35 limits the dropped pairing to AI-assisted coding, the setting of
+  `-60`. The lesson 34 `alt` text gets a missing space.
