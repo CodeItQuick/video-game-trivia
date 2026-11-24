@@ -578,3 +578,56 @@ The batches log each decision here, with the ticket id first.
   to `-101`. The lesson 8 `-48` opener asks who gains more speed from AI, not
   the most. The lesson 8 alt adds that the two `-04` designs differ in more
   than task type.
+- QUIZ-831-1. Which base does the batch start from? The worktree started at
+  `a3e9106b` on `main`, so the branch `quiz-831-ai-workflow` was cut from
+  `e4493b61`, the QUIZ-828 commit, as the plan says (E56).
+- QUIZ-831-2. Does this batch open Task & Setting Fit in `groups.ts`? Yes. Lesson
+  8 opens the group in QUIZ-830 on another branch, so this batch adds the group
+  with its title and grows the group-title and boss-count literals. The
+  conductor resolves the overlap at the merge (E57 QUIZ-816-1).
+- QUIZ-831-3. How do the lineups get a card in each bin? Every row of the three
+  lessons points one way when each card is "A, against B". One card in each
+  lesson takes the form "B, against A" (`-66` and `-98` in lesson 10, `-25` in
+  lesson 11, `-71` in lesson 12), which states the same direction (QUIZ-771-2).
+- QUIZ-831-4. Which clause of `-25` gets the card? The first clause, inline
+  completion on simple work, in the form "Benefit on simple work: chat, against
+  inline completion" (QUIZ-758-1). The mixing clause stays in the finding text.
+- QUIZ-831-5. What are the lineup bins? Lesson 10 uses "The first kind of work"
+  and "The second kind of work", and each card label names its measure first
+  (reported value, reported time savings, rated reliability, reliance), because
+  all four rows are self-report on different measures (QUIZ-761-2). Lesson 11
+  uses "came out ahead", because `-105` states a share and not a better result.
+  Lesson 12 asks which use developers reported more often, which each row states.
+- QUIZ-831-6. Lesson 12 holds `-67` (a code assistant used to go faster on known
+  work) and `-71` (ChatGPT used for guidance more than ready code). A reader can
+  see a contradiction, so the `-71` finding names the tool of each row
+  (QUIZ-754-3).
+- QUIZ-831-7. Where do the descriptive rows point in the ship-it? `-67`, `-71`,
+  `-98` and `-104` state what developers do, not what works. Their options say
+  "Expect ...", not an action that the row does not name (log entries 174 and
+  196).
+- QUIZ-831-8. Where does lesson 12 link? Nowhere yet. Lesson 13
+  (`what-developers-want-to-delegate`) is in QUIZ-832, so that merge adds the
+  `seeLessonId` (QUIZ-753-3). Lessons 10 and 11 link to 11 and 12.
+- QUIZ-831-9. The domain build reported `practice-citations.ts` and
+  `folklore-claims.ts` stale. `node scripts/generate-citations.mjs` fixed it, and
+  `git diff --ignore-cr-at-eol` showed no content change, so neither file is in
+  the commit (log entries 341 and E52-4).
+- QUIZ-831-10. Skipped in this batch: step 8 of the skill (the user reads the
+  batch) and the draw check at 375 px and 1280 px. The conductor runs both at
+  the close.
+- QUIZ-831-11. A fresh read found seven strings that stated more than their
+  row, and each one now keeps the words of its row. The `-24` text and check
+  give the finding to both sources, and the `-107` card names both ratings. The
+  `-66` card names GitHub Copilot, and the `-25` check and badge name the
+  Copilot field study. The `-105` option and takeaway apply only to chats that
+  developers share. The `-71` text drops "one study". The `-104` option says
+  "rarely discard", which "often discarded" refutes.
+- QUIZ-831-12. A second read found more short strings that dropped a year, a
+  tool or a condition of their row, and the user approved eight fixes. The
+  `-25` and `-66` badges and the `-50` and `-25` checks now give the years and
+  the tools of their rows. The `-66` option and scenario now say "report",
+  because the row grades reported savings. The `-104` card and check name
+  ChatGPT-era tools. The `-107` and `-98` checks say "tools not named". The
+  `-98` part of the takeaway now names the practice as the interviewed
+  developers did it (log entry 133).

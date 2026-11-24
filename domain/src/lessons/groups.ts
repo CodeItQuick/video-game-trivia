@@ -419,6 +419,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         workflowGroup(taskSettingFit, [
             'experts-on-code-they-know',
             'when-the-task-gets-harder',
+            'the-tasks-developers-hand-over',
+            'completion-or-chat',
+            'faster-at-what-you-already-know',
         ]),
     ],
 };

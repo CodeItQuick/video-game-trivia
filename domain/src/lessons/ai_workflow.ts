@@ -919,11 +919,280 @@ export const whenTheTaskGetsHarder: Lesson = {
             },
         ],
     },
-    // QUIZ-830. The next lesson, the-tasks-developers-hand-over, is in QUIZ-831, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
     bossFight: {
         notCovered: 'This lesson does not cover the quality or security of the code that the assistant writes, or which tasks developers hand over to the tool.',
+        seeLessonId: 'the-tasks-developers-hand-over',
     },
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz830Lessons: readonly Lesson[] = [whoAdoptsTheToolAndWhy, expertsOnCodeTheyKnow, whenTheTaskGetsHarder];
+
+// ---- QUIZ-831: lessons 10 to 12, Task & Setting Fit. ----
+
+export const theTasksDevelopersHandOver: Lesson = {
+    id: 'the-tasks-developers-hand-over',
+    area: 'ai_workflow',
+    title: 'The tasks developers hand over',
+    claimIds: ['ai_workflow-24', 'ai_workflow-66', 'ai_workflow-107', 'ai_workflow-98'],
+    headings: {
+        idea: 'Where Do You Point the Tool First?',
+        show: 'Which Kind of Work Came Out Ahead',
+        apply: 'Choosing the First Tasks',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team gets an AI coding assistant, and the lead asks where to point it first. One developer says to start with the hardest work, because that is where the hours go. Another wants it on the security module, because a second pair of eyes never hurts. This lesson looks at the tasks that developers hand to AI and where they report the gains, in studies up to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Developers found AI assistants most valuable on monotonous, repetitive and structured tasks, in a 2025 Copilot field study and a review of 39 studies to 2024. Reported time savings concentrate in documentation, autocompletion, boilerplate and test generation, and shrink on complex multi-file or proprietary work and on planning and requirements, at one company with Copilot in 2024 and in a 2026 survey of 65 developers. In a 2025 survey of 72 practitioners, documentation was rated the most reliable use and complex code generation and debugging the hardest. In 11 interviews in 2026, developers relied on AI mainly for low-complexity, low-accountability tasks and limited it in security-critical or system-defining work. All four are self-reports, and the rows do not name the models.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two kinds of work, by what developers reported. Which kind came out ahead on the measure that the card names?',
+            bins: ['The first kind of work', 'The second kind of work'],
+            // QUIZ-831. The recap after the findings, one card for each finding, in their order. Two cards take the form "B, against A", so each bin gets a card (QUIZ-771-2).
+            cards: [
+                { label: 'Reported value: monotonous, repetitive and structured tasks, against other tasks', bin: 0, result: 'Developers found AI assistants most valuable on monotonous, repetitive and structured tasks, in a 2025 Copilot field study and a review of 39 studies to 2024. These are reported gains, not measured speed.' },
+                { label: 'Reported time savings: complex multi-file or proprietary work, against documentation and boilerplate', bin: 1, result: 'Reported savings concentrate in documentation, autocompletion, boilerplate and test generation, and shrink on complex multi-file or proprietary work, with GitHub Copilot at one company in 2024 and in a 2026 survey of 65 developers.' },
+                { label: 'Practitioner ratings, most reliable against hardest: documentation, against complex code generation and debugging', bin: 0, result: 'Practitioners rated documentation the most reliable use and complex code generation and debugging the hardest, in a 2025 survey of 72 practitioners, tools not named.' },
+                { label: 'Reliance on AI: security-critical or system-defining work, against low-complexity, low-accountability tasks', bin: 1, result: 'Developers relied on AI mainly for low-complexity, low-accountability tasks and limited it in security-critical or system-defining work, in 11 interviews in 2026, tools not named.' },
+            ],
+        },
+    },
+    // QUIZ-831. From the reader's own case (where developers find the tool useful), to where the time savings sit, to which uses they trust, to where they hold back on purpose.
+    findings: [
+        {
+            heading: 'Monotonous and structured tasks against other tasks',
+            text: 'Where do developers say that an AI assistant helps them most? In a 2025 Copilot field study and a systematic review of 39 studies to 2024, developers find AI assistants most valuable on monotonous, repetitive and structured tasks. The review lists the automation of trivial and repetitive tasks among the most reported gains. Both measure satisfaction and reported gains, not measured speed, and the row does not name the models.',
+            claimId: 'ai_workflow-24',
+            check: { statement: 'In a 2025 Copilot field study and a review to 2024, developers found AI most valuable on repetitive tasks.', verdict: 'True' },
+            badge: 'Copilot study 2025, review to 2024, self-report',
+        },
+        {
+            heading: 'Documentation and boilerplate against complex multi-file work',
+            text: 'So where do the reported time savings sit? Reported AI time savings concentrate in documentation, autocompletion, boilerplate and test generation. They shrink on complex multi-file or proprietary work, and on planning and requirements. At one company in 2024, GitHub Copilot on large proprietary code bases gave reported savings of up to 50 percent on documentation, and it was weak on C and C++ across several files. In a 2026 survey of 65 developers with a review, more than 70 percent reported that they halved the time for boilerplate and documentation, and the row does not name the models.',
+            claimId: 'ai_workflow-66',
+            check: { statement: 'At one company in 2024, Copilot gave its largest reported savings on C and C++ work across several files.', verdict: 'False' },
+            badge: 'Reported, GitHub Copilot one company 2024, survey 2026',
+        },
+        {
+            heading: 'Documentation against complex code generation and debugging',
+            text: 'Which uses do practitioners trust most? Practitioners rate documentation as the most reliable use of generative AI, and complex code generation and debugging as the hardest. The more proficient practitioners also use it for debugging and code review. A 2025 survey of 72 practitioners who use generative AI found this, in a preprint, and the row does not name the tools or the models. It is self-report.',
+            claimId: 'ai_workflow-107',
+            check: { statement: 'In a 2025 survey of 72 practitioners, tools not named, complex code generation was rated the most reliable use.', verdict: 'False' },
+            badge: '72 practitioners, 2025 preprint, tools not named',
+        },
+        {
+            heading: 'Low-accountability tasks against security-critical work',
+            text: 'And where do developers hold back on purpose? Developers rely on AI mainly for low-complexity, low-accountability tasks. They deliberately limit it in security-critical or system-defining work, because they hold responsibility for correctness themselves. Eleven interviews with developers who work in teams found this in 2026, and the row does not name the tools. It is self-report, and it says nothing about what AI code does to security.',
+            claimId: 'ai_workflow-98',
+            check: { statement: 'In 11 interviews in 2026, tools not named, developers deliberately limited AI in security-critical work.', verdict: 'True' },
+            badge: '11 interviews, 2026, tools not named',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team gets an AI coding assistant. The lead plans to skip the routine work and point it first at complex code generation and debugging in the large proprietary C++ code base, where the lead expects developers to report the largest time savings. The lead also expects the developers to hand the security module to it as readily as anything else. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Skip the monotonous and repetitive tasks, because developers find the assistant least useful there.',
+                claimId: 'ai_workflow-24',
+                feedback: 'The finding "Monotonous and structured tasks against other tasks" rules this out.',
+            },
+            {
+                text: 'Expect developers to report the largest time savings on complex multi-file work in the proprietary code base.',
+                claimId: 'ai_workflow-66',
+                feedback: 'The finding "Documentation and boilerplate against complex multi-file work" rules this out.',
+            },
+            {
+                text: 'Start with complex code generation and debugging, because practitioners rate them the most reliable uses.',
+                claimId: 'ai_workflow-107',
+                feedback: 'The finding "Documentation against complex code generation and debugging" rules this out.',
+            },
+            {
+                text: 'Expect the developers to hand the security-critical module to the assistant as readily as routine tasks.',
+                claimId: 'ai_workflow-98',
+                feedback: 'The finding "Low-accountability tasks against security-critical work" rules this out.',
+            },
+            {
+                text: 'Start with documentation, boilerplate and repetitive tasks, keep the security-critical and system-defining work with the developers, as the interviewed developers did, and measure the time on your own tasks.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the security of AI-written code, or which interaction mode, completion or chat, fits a task.',
+        seeLessonId: 'completion-or-chat',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const completionOrChat: Lesson = {
+    id: 'completion-or-chat',
+    area: 'ai_workflow',
+    title: 'Completion or chat',
+    claimIds: ['ai_workflow-50', 'ai_workflow-25', 'ai_workflow-105'],
+    headings: {
+        idea: 'Which Way of Asking Is Faster?',
+        show: 'Which Side Came Out Ahead',
+        apply: 'Choosing the Mode',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team argues about how to use its AI assistant. Half the team wants inline completion in the editor, the other half types every request into a chat window, and a few still search the web for each answer. Each side says that its way is faster for all work. This lesson looks at completion against chat, in studies from 2022 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Both an autocomplete assistant and a chat assistant raised productivity on Python tasks over coding with a web browser alone, in one small study of 24 programmers with 2022 to 2023 Copilot autocomplete and a GPT-3 chat interface. The best interaction mode depends on task complexity: inline completion wins on simple work and chat on complex work, and mixing both in one task reduces the benefit, in a controlled study of 60 participants with one fixed 2025 to 2026 model that the row does not name, and a 2025 Copilot field study. Developer conversations with ChatGPT shared on GitHub are mostly one to three turns and serve implementation and maintenance far more than other activities, in 2,547 shared links from May 2023 to June 2024.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides on the measure that it names. Which side came out ahead?',
+            bins: ['The first side came out ahead', 'The second side came out ahead'],
+            // QUIZ-831. The recap after the findings, one card for each finding, in their order. The -25 card takes its first clause in the form "B, against A" (QUIZ-758-1, QUIZ-771-2).
+            cards: [
+                { label: 'Productivity on Python tasks: an autocomplete or a chat assistant, against a web browser alone', bin: 0, result: 'Both assistants raised productivity over a web browser alone, in one small study of 24 programmers with 2022 to 2023 Copilot autocomplete and a GPT-3 chat interface.' },
+                { label: 'Benefit on simple work: chat, against inline completion', bin: 1, result: 'Inline completion won on simple work and chat on complex work, in a controlled study of 60 participants with one fixed 2025 to 2026 model, and a 2025 Copilot field study.' },
+                { label: 'Share of shared ChatGPT conversations: implementation and maintenance, against other activities', bin: 0, result: 'Shared conversations served implementation and maintenance far more than other activities, in 2,547 links from May 2023 to June 2024. Only shared conversations count.' },
+            ],
+        },
+    },
+    // QUIZ-831. From the reader's own case (does either assistant beat the browser), to which mode fits which task, to what chat use looks like when developers choose it.
+    findings: [
+        {
+            heading: 'Autocomplete and chat assistants against a web browser alone',
+            text: 'Does either kind of assistant help at all? Both an autocomplete assistant and a chat assistant raised productivity on Python tasks over coding with a web browser alone. Each one produced its own usage pattern. One small study of 24 programmers found this, with 2022 to 2023 Copilot autocomplete and a chat interface on GPT-3.',
+            claimId: 'ai_workflow-50',
+            check: { statement: 'In one small 2022 to 2023 study of 24 programmers, only the GPT-3 chat assistant beat a web browser alone.', verdict: 'False' },
+            badge: '24 programmers, Copilot, GPT-3 chat, 2022 to 2023',
+        },
+        {
+            heading: 'Inline completion against chat, by task complexity',
+            text: 'So which mode do you pick for a task? The best interaction mode depends on task complexity: inline completion wins on simple work, and chat wins on complex work. Mixing both in one task reduces the benefit. A controlled study with 60 participants and one fixed model from 2025 to 2026 found this, with a 2025 Copilot field study, and the row does not name the model.',
+            claimId: 'ai_workflow-25',
+            check: { statement: 'In a 2025 to 2026 controlled study and a 2025 Copilot field study, chat won on simple work.', verdict: 'False' },
+            badge: 'Unnamed model 2025 to 2026, Copilot study 2025',
+        },
+        {
+            heading: 'Implementation and maintenance against other activities in shared chats',
+            text: 'What does chat use look like when developers choose it themselves? Developer conversations with ChatGPT shared on GitHub are short and task-focused, mostly one to three turns. They serve implementation and maintenance far more than other activities, and code generation and code modification were the most common tasks. The study read 2,547 shared conversation links from May 2023 to June 2024, and the row does not name the model. It is observational, and it covers only the conversations that developers chose to share.',
+            claimId: 'ai_workflow-105',
+            check: { statement: 'In 2,547 shared ChatGPT conversations from 2023 to 2024, most ran to one to three turns.', verdict: 'True' },
+            badge: '2,547 shared ChatGPT conversations, 2023 to 2024',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team sets one rule for its AI assistant. One colleague wants to keep the web browser alone, because an assistant adds nothing. Another wants chat for every task, simple or complex, with free switches to completion inside each task. The plan also budgets for long chat sessions of many turns about work other than the code. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Keep the web browser alone, because an assistant adds nothing on coding tasks.',
+                claimId: 'ai_workflow-50',
+                feedback: 'The finding "Autocomplete and chat assistants against a web browser alone" rules this out.',
+            },
+            {
+                text: 'Use chat for every task, and switch between completion and chat freely inside one task.',
+                claimId: 'ai_workflow-25',
+                feedback: 'The finding "Inline completion against chat, by task complexity" rules this out.',
+            },
+            {
+                text: 'Expect the chats that developers share on GitHub to run long, over many turns, about work other than implementation.',
+                claimId: 'ai_workflow-105',
+                feedback: 'The finding "Implementation and maintenance against other activities in shared chats" rules this out.',
+            },
+            {
+                text: 'Use inline completion for simple work and chat for complex work, keep to one mode inside a task, and expect the chats that developers share to be short and about the code.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover why developers use an assistant, to go faster or to explore a solution.',
+        seeLessonId: 'faster-at-what-you-already-know',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const fasterAtWhatYouAlreadyKnow: Lesson = {
+    id: 'faster-at-what-you-already-know',
+    area: 'ai_workflow',
+    title: 'Faster at what you already know',
+    claimIds: ['ai_workflow-67', 'ai_workflow-71', 'ai_workflow-104'],
+    headings: {
+        idea: 'What Do You Ask the Tool To Do?',
+        show: 'Which Use Came First',
+        apply: 'Planning the Uses',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your manager reads that AI tools write code, and plans to give the tool new kinds of work. It will brainstorm the designs, gather the requirements with the client, and write code that ships as it is. The plan sounds bold, and it assumes that developers already use the tool this way. This lesson looks at what developers in fact use AI tools for, in studies from 2022 and 2023.',
+    show: {
+        illustrative: false,
+        alt: 'Developers use a code assistant mostly to go faster on what they already know how to do, and much less to explore or brainstorm a solution, in a grounded theory of 20 programmers with 2022 Copilot and a 2023 survey of 410 developers. Professional engineers used ChatGPT more often for guidance on how to solve a task or to learn a topic than to generate ready-to-use code, in 24 professionals observed over one week in 2023. Early adopters used LLMs heavily for implementation and debugging and little for requirements gathering and collaborative work, and often discarded the generated code, in 16 interviews from early to mid 2023 with ChatGPT-era tools.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two uses of an AI tool. Which use did developers report more often?',
+            bins: ['The first use', 'The second use'],
+            // QUIZ-831. The recap after the findings, one card for each finding, in their order. The -71 card takes the form "B, against A", so each bin gets a card (QUIZ-771-2).
+            cards: [
+                { label: 'A code assistant: going faster on known work, against exploring a solution', bin: 0, result: 'Developers used the assistant mostly to go faster on what they already knew, in 20 programmers with 2022 Copilot and a 2023 survey of 410 developers.' },
+                { label: 'ChatGPT at work: ready-to-use code, against guidance on how to solve a task', bin: 1, result: 'The engineers used ChatGPT more often for guidance or to learn a topic, in 24 professionals over one week in 2023.' },
+                { label: 'Early LLM use: implementation and debugging, against requirements gathering', bin: 0, result: 'Early adopters used LLMs heavily for implementation and debugging and little for requirements gathering, in 16 interviews from 2023 with ChatGPT-era tools.' },
+            ],
+        },
+    },
+    // QUIZ-831. From the reader's own case (the code assistant in the editor), to chat at work, to where the tool sees little use and what happens to its code.
+    findings: [
+        {
+            heading: 'Known work against exploration with a code assistant',
+            text: 'What do you reach for the assistant to do? Developers use a code assistant mostly to go faster on what they already know how to do, and much less to explore or brainstorm a solution. A grounded theory of 20 programmers with 2022 Copilot found an acceleration mode and an exploration mode. In a 2023 survey of 410 developers, developers used assistants to save keystrokes, finish faster and recall syntax, and less to brainstorm. The row does not name the models.',
+            claimId: 'ai_workflow-67',
+            check: { statement: 'In a 2023 survey of 410 developers, assistants were used mostly to brainstorm.', verdict: 'False' },
+            badge: 'Copilot 2022, survey of 410 in 2023',
+        },
+        {
+            heading: 'Guidance against ready-to-use code from ChatGPT',
+            text: 'Does a chat tool change that picture? Professional engineers use ChatGPT more often for guidance on how to solve a task, or to learn a topic, than to generate ready-to-use code. 24 professionals were observed over one week of their own work with ChatGPT in 2023, and the row does not name the model. The sample is small, and the period is short. This row measures a chat tool, and the finding before it measures a code assistant.',
+            claimId: 'ai_workflow-71',
+            check: { statement: 'Over one week in 2023, 24 professionals used ChatGPT mostly to generate ready-to-use code.', verdict: 'False' },
+            badge: '24 professionals, one week, 2023 ChatGPT',
+        },
+        {
+            heading: 'Implementation and debugging against requirements and collaborative work',
+            text: 'Where does the tool see little use, and what happens to its code? Early adopters used LLMs heavily for implementation and debugging, and little for requirements gathering and collaborative work. They often discarded the generated code. Sixteen interviews with professionals who used LLM tools in early to mid 2023 found this, with ChatGPT-era tools, and the row does not name the models. It is self-report.',
+            claimId: 'ai_workflow-104',
+            check: { statement: 'In 16 interviews from 2023 with ChatGPT-era tools, early adopters used LLMs heavily for requirements gathering.', verdict: 'False' },
+            badge: '16 interviews, 2023, ChatGPT-era tools',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your manager plans the rollout of an AI tool on three expectations. Developers will use the code assistant mostly to explore new designs. Engineers will use the chat tool mostly to produce code that ships as it is. The tool will also take over requirements gathering, and the team will keep the code that it generates. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Expect developers to use the code assistant mostly to explore and brainstorm new designs.',
+                claimId: 'ai_workflow-67',
+                feedback: 'The finding "Known work against exploration with a code assistant" rules this out.',
+            },
+            {
+                text: 'Expect the engineers to use ChatGPT mostly to generate code that is ready to use.',
+                claimId: 'ai_workflow-71',
+                feedback: 'The finding "Guidance against ready-to-use code from ChatGPT" rules this out.',
+            },
+            {
+                text: 'Expect heavy use of the LLM for requirements gathering, and expect the team to rarely discard the code that it generates.',
+                claimId: 'ai_workflow-104',
+                feedback: 'The finding "Implementation and debugging against requirements and collaborative work" rules this out.',
+            },
+            {
+                text: 'Plan for the tool to speed up known work and to give guidance, keep requirements and collaborative work with the team, and expect developers to discard the generated code often.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    // QUIZ-831. The next lesson, what-developers-want-to-delegate, is in QUIZ-832, so the merge of that batch adds the seeLessonId (QUIZ-753-3).
+    bossFight: {
+        notCovered: 'This lesson does not cover what developers say that they want to delegate to AI.',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz831Lessons: readonly Lesson[] = [theTasksDevelopersHandOver, completionOrChat, fasterAtWhatYouAlreadyKnow];
