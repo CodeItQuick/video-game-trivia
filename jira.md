@@ -31837,6 +31837,13 @@ the background is inert while it is open" in `e2e/accessibility.spec.ts:88`
 passed 9 of 9 at once. E57 changed lesson data only, so the failure is timing,
 not the change. QUIZ-796 and QUIZ-810 are the same class in other tests.
 
+On 2026-11-24, three full end-to-end runs with `--trace retain-on-failure`
+passed 46 of 46 each, so no trace exists yet. The first failure message was
+not kept. A read of `QuestionHistory.vue` finds no gap: the modal content is
+visible only when the dialog is open, and `showModal()` makes it modal at the
+same moment. So the failure can also be a timeout in `openHistory` under load,
+not the inert check. The next run that fails must keep its message and trace.
+
 The cost: a full run that goes red on an unchanged modal reads as a product
 bug, and each epic close pays a rerun to tell the difference.
 
