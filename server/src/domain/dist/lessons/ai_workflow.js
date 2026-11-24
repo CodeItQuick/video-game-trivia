@@ -488,7 +488,7 @@ exports.aiExplanationsAsOnboarding = {
             {
                 text: 'Take a helpful rating from the new developer as proof that they understand the code.',
                 claimId: 'ai_workflow-122',
-                feedback: 'The finding "Helpfulness rated by students against measured comprehension" rules this out.',
+                feedback: 'The finding "Helpfulness rated by students against measured comprehension" measured ratings, not comprehension, so a rating is no proof of understanding.',
             },
             {
                 text: 'Ask ChatGPT to explain the code whenever an issue stalls, and expect that to resolve the issue.',
@@ -521,7 +521,7 @@ exports.explanationsThatDoMore = {
     idea: 'Suppose that a plain chat assistant explains code to your newcomers, and the results are fine but not great. You could give up on AI explanations, or you could ask what a better explanation looks like. Some tools add expert context, some give several explanations at once, and some draw a map of the code. This lesson looks at explanations that do more than one plain answer, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'An LLM explanation tool helped with code-understanding tasks more than web search, and the benefit differed between students and professionals, in a 2023 study of 32 participants with a GPT-3.5-turbo plugin and a 2026 study of intro-programming students. Several LLM explanations that each stress a different aspect of a program raised open-ended comprehension accuracy by about 7.7 percent over one generic explanation, with no rise in cognitive load, in a randomized 2026 preprint with 971 first-year computing students. Code comments from an LLM guided by expert context improved developer comprehension by up to 13 percent, in one 2025 study on C and C++ files. Pairing LLM explanations with an interactive visual map of the code improved comprehension over a chat-only assistant, in two studies of author-built tools from 2025 and 2026, with 16 and 15 participants.',
+        alt: 'An LLM explanation tool helped with code-understanding tasks more than web search, and the benefit differed between students and professionals, on short tasks, in a 2023 study of 32 participants with a GPT-3.5-turbo plugin and a 2026 study of intro-programming students. Several LLM explanations that each stress a different aspect of a program raised open-ended comprehension accuracy by about 7.7 percent over one generic explanation, with no rise in cognitive load, in a randomized 2026 preprint with 971 first-year computing students. Code comments from an LLM guided by expert context improved developer comprehension by up to 13 percent, in one 2025 study on C and C++ files. Pairing LLM explanations with an interactive visual map of the code improved comprehension over a chat-only assistant, in two studies of author-built tools from 2025 and 2026, with 16 and 15 participants.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sources and year'],
@@ -529,8 +529,8 @@ exports.explanationsThatDoMore = {
             rows: [
                 ['An LLM explanation tool against web search', 'The tool helped more with code-understanding tasks, and the benefit differed between students and professionals', '32 participants, GPT-3.5-turbo, 2023, and students, 2026'],
                 ['Several focused explanations against one generic explanation', 'Open-ended comprehension accuracy rose by about 7.7 percent, with no rise in cognitive load', '971 first-year students, 2026 preprint, model not named'],
-                ['Comments guided by expert context against plain ChatGPT comments', 'Developer comprehension improved by up to 13 percent, and developers preferred the guided comments for most snippets', 'One study, C and C++, 2025, 2024 LLMs'],
-                ['LLM explanations with a visual code map against chat only', 'Comprehension improved over a chat-only assistant', 'Two studies, 2025 and 2026, author-built tools'],
+                ['Comments guided by expert context', 'Developer comprehension improved by up to 13 percent. Developers preferred the guided comments to plain ChatGPT comments for most snippets.', 'One study, C and C++, 2025, 2024 LLMs'],
+                ['LLM explanations with a visual code map against chat only', 'Comprehension improved over a chat-only assistant', '2025 and 2026, author-built tools, models not named'],
             ],
             claimIds: ['ai_workflow-43', 'ai_workflow-121', 'ai_workflow-75', 'ai_workflow-44'],
         },
@@ -552,7 +552,7 @@ exports.explanationsThatDoMore = {
             badge: '971 first-year students, 2026 preprint, model not named',
         },
         {
-            heading: 'Comments guided by expert context against plain ChatGPT comments',
+            heading: 'Comments guided by expert context',
             text: 'What if the explanation sits in the code as a comment? Code comments generated by an LLM guided by expert context improved developer comprehension by up to 13 percent. Developers preferred them to plain ChatGPT comments for most snippets. One study on C and C++ files with a human-subject evaluation found this in 2025, with a pipeline built on 2024 LLMs that the row does not name. The gain belongs to the guided pipeline, not to an unguided chat assistant.',
             claimId: 'ai_workflow-75',
             check: { statement: 'In one 2025 study on C and C++ files, developers preferred plain ChatGPT comments for most snippets.', verdict: 'False' },
@@ -563,16 +563,16 @@ exports.explanationsThatDoMore = {
             text: 'Does a picture of the code add anything to the words? Pairing LLM explanations with an interactive visual map of the code improves comprehension over a chat-only assistant. A within-subjects study with 16 participants in 2026 compared it with a widely used chat assistant. In a 2025 user study with 15 developers, a hierarchical code map cut reliance on reading LLM responses by 79 percent. Both tools are author-built, and the models are not named.',
             claimId: 'ai_workflow-44',
             check: { statement: 'In a 2026 study of 16 participants, a visual code map with LLM explanations improved comprehension over chat alone.', verdict: 'True' },
-            badge: 'Two studies, 2025 and 2026, author-built tools',
+            badge: '2025 and 2026, author-built tools, models not named',
         },
     ],
     gapGuesser: {
         heading: 'Gap guesser',
         rounds: [
             {
-                question: 'Students got several LLM explanations, each on a different aspect of a program, in place of one generic explanation. By about how many percent did their comprehension accuracy rise?',
+                question: 'Students got several LLM explanations, each on a different aspect of a program, in place of one generic explanation. By about how many percent did their open-ended comprehension accuracy rise?',
                 min: 0, max: 50, low: 7.7, high: 7.7, unit: '%', claimId: 'ai_workflow-121',
-                reveal: 'By about 7.7 percent, in a randomized 2026 study with 971 first-year computing students.',
+                reveal: 'By about 7.7 percent in open-ended comprehension accuracy, in a randomized 2026 preprint with 971 first-year computing students. The row does not name the model.',
             },
             {
                 question: 'Code comments came from an LLM guided by expert context. By up to how many percent did developer comprehension improve?',
@@ -599,7 +599,7 @@ exports.explanationsThatDoMore = {
             {
                 text: 'Add plain ChatGPT comments with no expert context to the code.',
                 claimId: 'ai_workflow-75',
-                feedback: 'The finding "Comments guided by expert context against plain ChatGPT comments" rules this out.',
+                feedback: 'The finding "Comments guided by expert context" rules this out.',
             },
             {
                 text: 'Keep the assistant to chat only, with no visual map of the code.',

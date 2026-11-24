@@ -502,3 +502,11 @@ The batches log each decision here, with the ticket id first.
   seconds (QUIZ-810).
 - QUIZ-835-9. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both.
+- QUIZ-835-10. A fresh read found five places that state more than the row
+  or leave out a limit. The `-75` heading and table cell now give the plain
+  ChatGPT side to the preference only, not to the 13 percent. The `-121`
+  round asks for open-ended comprehension accuracy and names the preprint and
+  the unnamed model. The `-44` badge and cell say "models not named". The
+  `-122` ship-it feedback says that the finding measured ratings, not
+  comprehension, because the row shows no gap between the two. The `-43` alt
+  text says "on short tasks".
