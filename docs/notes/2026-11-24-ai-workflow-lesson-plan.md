@@ -469,3 +469,41 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-828-8. Skipped in this batch: step 8 of the skill (the user reads the
   batch) and the draw check at 375 px and 1280 px. The conductor runs both at
   the close.
+- QUIZ-834-1. This worktree opens Learning & Skill Formation in `groups.ts`,
+  with the destructure `[productivityMeasurement, , learningSkillFormation]`.
+  QUIZ-832 opens the same group with lesson 15, and the conductor resolves the
+  overlap at merge, as E57 QUIZ-816-1 did.
+- QUIZ-834-2. Which card of lesson 19 fills the second bin? `-38`, on its
+  first clause (without mentorship, against the pre-AI baseline), because the
+  three course rows all favor the first side (QUIZ-758-1, QUIZ-771-2). The
+  `-38` finding states no 25 or 41 percent, because its boundary says "Do not
+  key a number from it" and calls the effect sizes preliminary.
+- QUIZ-834-3. The `-36` finding gives Hedges g 0.80 and 0.36 to the row, not
+  to the 2026 study alone, because the boundary puts the figures after both
+  studies (log entry 188).
+- QUIZ-834-4. The lesson 20 detective case is illustrative. Its culprit is
+  prior knowledge of the language and AI literacy (`-114`). `-90` rules out
+  self-regulation, and an invented clue gives both students the same intention,
+  which `-114` rules out. `-53` explains the high rating of student A, not the
+  result.
+- QUIZ-834-5. Which finding of lesson 21 carries the myth `-56`? `-57`, because
+  the myth boundary states its finding first (human pairs gave the most
+  collaboration) and shares two of its sources, [75] and [78] (QUIZ-760-4).
+- QUIZ-834-6. Where does lesson 21 link? Nowhere yet. Lesson 22
+  (`fast-work-in-code-you-do-not-know`) is in QUIZ-835, so that merge adds the
+  `seeLessonId` (QUIZ-753-3). Lessons 19 and 20 chain inside the batch. The
+  link from lesson 18 to lesson 19 belongs to QUIZ-833.
+- QUIZ-834-7. Lesson 20 names the contested row `-35` subject (prior knowledge
+  and what learners keep) in `notCovered` with no direction, as the Risks
+  section asks. Lesson 21 names the subjects of `-59` and `-60` in
+  `notCovered`, because they key Workload & Reliance questions.
+- QUIZ-834-8. The `-57` badge writes "2023–2024" as one token, because "2023
+  to 2024" with both model names runs to 9 words, over `MAX_BADGE_WORDS`.
+  QUIZ-795 is the open ticket on that limit.
+- QUIZ-834-9. The sentence read changed five short strings: the `-53` check
+  and detective clue said "rated" where the row says "self-perceived", the
+  detective solution said "no guide" where the row says "overestimate", the
+  `-57` lineup result gave the semester study a solo comparison that it does
+  not make, and the lesson 21 idea called the `-58` novices students.
+- QUIZ-834-10. Skipped in this batch: step 8 of the skill and the draw check at
+  375 px and 1280 px. The conductor runs both.
