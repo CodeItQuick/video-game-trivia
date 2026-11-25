@@ -11,13 +11,13 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson Registry
 - **Location**: `domain/src/lessons/index.ts`
-- **Responsibility**: `allLessons`, the ordered list of every lesson from the seven area files (212 lessons). The batch areas are spread in as `...quizNNNLessons`.
-- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts` (`index.ts:29`, spreads at `:59-70`). An LLM APIs batch adds an import of its `quizNNNLessons` from `llm_apis.ts` here.
+- **Responsibility**: `allLessons`, the ordered list of every lesson from the eight area files (252 lessons). The batch areas are spread in as `...quizNNNLessons`.
+- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`, `llm_apis.ts` (`index.ts:30`, spreads at `:72-85`, `];` at `:86`). An AI-Assisted Workflow batch adds an import of its `quizNNNLessons` from `ai_workflow.ts` here.
 
 ### Lesson Groups
 - **Location**: `domain/src/lessons/groups.ts`
-- **Responsibility**: `lessonGroups`, the groups and reading order per area. Each group title is a bank category. Each area has a typed helper (for example `retrievalGroup`) and a destructure of its category tuple.
-- **Depends on**: the seven `*-categories.ts` tuples. The `agent_specs` entry is last (`groups.ts:294-342`, helper `specsGroup` at `:47`, destructure at `:49`). No `llm_apis` entry exists.
+- **Responsibility**: `lessonGroups`, the groups and reading order per area. Each group title is a bank category. Each area has a typed helper (for example `apisGroup`) and a destructure of its category tuple.
+- **Depends on**: the eight `*-categories.ts` tuples. The `llm_apis` entry is last (`groups.ts:349-402`, import at `:8`, plan-note doc line at `:23`, helper `apisGroup` at `:53`, destructure at `:55`). No `ai_workflow` entry exists.
 
 ### Lesson Check
 - **Location**: `domain/src/lessons/lesson-check.ts`
@@ -36,17 +36,17 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson View
 - **Location**: `domain/src/lessons/lesson-view.ts`
-- **Responsibility**: `buildLessonView`, `readingOrder`, `nextLessonOf`, `lessonSummaries`, `lessonIndex`, `lessonCountFor`, `areaOf`, `claimsById`. `areaOf` replaces `-` with `_`.
+- **Responsibility**: `buildLessonView`, `readingOrder`, `nextLessonOf`, `lessonSummaries`, `lessonIndex`, `lessonCountFor`, `areaOf`, `claimsById`. `areaOf` replaces `-` with `_` (`lesson-view.ts:36-38`).
 - **Depends on**: generated citations, Role Tracks types, Lesson Groups, Lesson Text.
 
 ### Boss Fight
 - **Location**: `domain/src/lessons/boss-fight.ts`
-- **Responsibility**: `lessonBanks` (four tiers per lesson area) and `bossQuestions` (up to five keyed questions, round-robin by claim).
-- **Depends on**: the tier files of the seven lesson areas (28 imports). The `agent_specs` entry is last (`boss-fight.ts:53`). No `llm_apis` entry exists.
+- **Responsibility**: `lessonBanks` (four tiers per lesson area) and `bossQuestions` (up to five keyed questions, round-robin by claim, filtered to the lesson area).
+- **Depends on**: the tier files of the eight lesson areas (32 imports, the `llm_apis` four at `:32-35`). The `llm_apis` entry is last (`boss-fight.ts:58`, `};` at `:59`). No `ai_workflow` entry exists.
 
 ### Area Lesson Files
-- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`
-- **Responsibility**: lesson data. 26, 35, 24, 29, 37, 26 and 35 lessons. `agent_specs.ts` is the latest shape: E56, twelve batches, QUIZ-797 to QUIZ-808 (see `code-structure.md`, "Code Patterns"). No LLM APIs lesson exists. One lesson of another area names an `llm_apis` claim: `tool-selection` in `agentic_coding.ts` names `llm_apis-01`.
+- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`, `llm_apis.ts`
+- **Responsibility**: lesson data. 26, 35, 24, 29, 37, 26, 35 and 40 lessons. `llm_apis.ts` is the latest shape: E57, fourteen batches, QUIZ-811 to QUIZ-824 (see `code-structure.md`, "Code Patterns"). No AI-Assisted Workflow lesson exists, and no lesson of any area names an `ai_workflow` claim. One lesson of another area names an `llm_apis` claim: `tool-selection` in `agentic_coding.ts` names `llm_apis-01`.
 - **Depends on**: Lesson Schema.
 
 ### Context Retrieval Bank
@@ -103,16 +103,28 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### LLM APIs Ledger
 - **Location**: `docs/research/practice/llm_apis.md`
-- **Responsibility**: 131 graded claims, `llm_apis-01` to `llm_apis-131`, maturity L4, 7 passes, last researched 2026-11-01. Sections: Claims ledger, Research log, Open gaps, Sources. The header draws the ADR 0003 line against `llm_fundamentals`, `prompting`, `context_retrieval`, `agentic_coding` and `ai_security`.
-  - Grades: 8 strong (`-01`, `-02`, `-15`, `-28`, `-30`, `-32`, `-35`, `-51`), 109 moderate, 13 folklore, 1 contested (`-24`), none retired or unsupported.
-  - Folklore rows: `-13`, `-20`, `-26`, `-33`, `-40`, `-44`, `-75`, `-78`, `-80`, `-81`, `-82`, `-90`, `-100`. They key distractors only. The contested row keys nothing.
-  - 117 keyable claims. Each keys 3 or 4 questions of one category: 68 key 3, 49 key 4. All 400 questions are keyed.
-  - Tool Calling & Selection, 21: `-01` to `-12`, `-92` to `-97`, `-124`, `-128`, `-131`. Folklore `-13`.
-  - Structured Output & Schemas, 22: `-14` to `-19`, `-21` to `-23`, `-50` to `-59`, `-127`, `-129`, `-130`. Folklore `-20`, `-82`.
-  - Caching & Reuse, 19: `-35` to `-39`, `-83` to `-89`, `-91`, `-116` to `-121`. Folklore `-40`, `-90`.
-  - Cost & Model Selection, 19: `-30` to `-32`, `-34`, `-60` to `-67`, `-74`, `-76`, `-77`, `-79`, `-115`, `-122`, `-123`. Folklore `-33`, `-75`, `-78`, `-80`.
-  - Latency & Streaming, 19: `-25`, `-27` to `-29`, `-68` to `-73`, `-108` to `-114`, `-125`, `-126`. Folklore `-26`, `-81`.
-  - Failures & Maintenance, 17: `-41` to `-43`, `-45` to `-49`, `-98`, `-99`, `-101` to `-107`. Folklore `-44`, `-100`.
+- **Responsibility**: 131 graded claims, `llm_apis-01` to `llm_apis-131`, maturity L4, 7 passes, last researched 2026-11-01. The header draws the ADR 0003 line against `llm_fundamentals`, `prompting`, `context_retrieval`, `agentic_coding` and `ai_security`.
+  - Grades: 8 strong, 109 moderate, 13 folklore, 1 contested (`-24`), none retired or unsupported.
+  - 117 keyable claims in six categories of 17 to 22 claims. Each keys 3 or 4 questions of one category. All 400 questions are keyed.
+  - E57 taught them in 40 lessons (`domain/src/lessons/llm_apis.ts`). The per-category claim ids are in the `llm-apis-lessons` scan record (`aidlc/spaces/default/intents/261122-llm-apis-lessons/inception/reverse-engineering/developer-scan.md`).
+- **Depends on**: nothing. Read by Citation Generator.
+
+### AI Workflow Bank
+- **Location**: `domain/src/ai_workflow_questions/` (`junior.ts`, `mid.ts`, `senior.ts`, `staff.ts`, `ai-workflow-categories.ts`), questioner `domain/src/questioners/ai-workflow-questioner.ts`
+- **Responsibility**: 400 questions, 100 per tier, each tier file a default export (`aiWorkflowJuniorQuestions` and so on). Each question has two tags. The first tag is a category from `AI_WORKFLOW_CATEGORIES` (`ai-workflow-categories.ts:70-76`): Productivity & Measurement, Task & Setting Fit, Learning & Skill Formation, Comprehension & Onboarding, Workload & Reliance. Each category has 80 questions. The categories file records the rejected lines (QUIZ-410). `AIWorkflowQuestioner` extends `TieredQuestioner`, and the factory maps `'ai-workflow'` to it (`questioner-factory.ts:63`).
+- **Depends on**: nothing. Read by the AI Workflow questioner and Citation Generator.
+
+### AI Workflow Ledger
+- **Location**: `docs/research/practice/ai_workflow.md`
+- **Responsibility**: 128 graded claims, `ai_workflow-01` to `ai_workflow-128`, maturity L4, 8 passes, last researched 2026-11-09. Sections: Claims ledger, Research log, Open gaps, Sources. The header draws the ADR 0003 line against `code_quality`, `security`, `ai_code_review` and `prompting`, and says that this ledger owns measured productivity, learning, self-estimates and where developer time goes.
+  - Grades: 3 strong (`-01`, `-02`, `-10`), 110 moderate, 9 folklore, 4 contested (`-05`, `-13`, `-21`, `-35`), 2 retired (`-22`, `-31`), none unsupported.
+  - Folklore rows, by the category they distract: Productivity & Measurement `-07`, `-27`, `-28`. Learning & Skill Formation `-15`, `-52`, `-54`, `-56`. Comprehension & Onboarding `-20`. Workload & Reliance `-61`. They key distractors only. The contested rows key nothing.
+  - 113 keyable claims. Each keys 3 or 4 questions of one category: 52 key 3, 61 key 4. All 400 questions are keyed.
+  - Productivity & Measurement, 22: `-01`, `-02`, `-06`, `-26`, `-30`, `-32`, `-46`, `-47`, `-49`, `-64`, `-81` to `-87`, `-99` to `-103`.
+  - Task & Setting Fit, 23: `-03`, `-04`, `-23` to `-25`, `-48`, `-50`, `-51`, `-66` to `-69`, `-71`, `-80`, `-97`, `-98`, `-104` to `-110`.
+  - Learning & Skill Formation, 24: `-10`, `-11`, `-14`, `-33`, `-34`, `-36` to `-38`, `-53`, `-55`, `-57`, `-58`, `-89` to `-94`, `-111` to `-116`.
+  - Comprehension & Onboarding, 22: `-12`, `-17` to `-19`, `-42` to `-45`, `-72` to `-79`, `-117` to `-122`.
+  - Workload & Reliance, 22: `-08`, `-09`, `-16`, `-29`, `-39` to `-41`, `-59`, `-60`, `-62`, `-63`, `-65`, `-70`, `-88`, `-95`, `-96`, `-123` to `-128`.
 - **Depends on**: nothing. Read by Citation Generator.
 
 ### Citation Generator
@@ -169,7 +181,7 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Role Tracks
 - **Location**: `domain/src/role-track.ts`, `frontend/src/features/role-track/RoleTrack.vue`
-- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero. The `vibe-coding` branch is on the AI-Assisted Developer track and depends on `prompting` (`role-track.ts:76`). The `agent-specs` branch is on the same track and depends on `agentic-coding` (`role-track.ts:79`). The `llm-apis` branch depends on `llm-fundamentals` (`role-track.ts:77`), and `agentic-coding` depends on it.
+- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero. The `ai-workflow` branch is on the AI-Assisted Developer track and depends on `prompting` (`role-track.ts:75`), and no branch depends on it. The `vibe-coding` branch depends on `prompting` (`role-track.ts:76`). The `llm-apis` branch depends on `llm-fundamentals` (`role-track.ts:77`), and `agentic-coding` depends on it. The `agent-specs` branch depends on `agentic-coding` (`role-track.ts:79`).
 - **Depends on**: Questioner Factory (mutual import, QUIZ-132).
 
 ### Questioner Factory
