@@ -677,3 +677,30 @@ The batches log each decision here, with the ticket id first.
   lesson, `models-judging-code`, is in QUIZ-852, and that merge adds the link
   (QUIZ-753-3). `setting-up-the-reviewer` links to
   `starting-from-an-ai-review`, the first lesson of the next group.
+- QUIZ-852-1. Which bins does the `models-judging-code` lineup take? Three:
+  the two sides and "Not significantly better", because `-48` states "not
+  significantly better" (QUIZ-758-1). `-110` and `-13` both favor the side
+  that the row names first, so the `-110` card takes the form "B, against A"
+  and each bin gets a card (QUIZ-771-2).
+- QUIZ-852-2. Does `models-judging-code` give the 68.5 and 63.9 percent of
+  `-110`? Yes, in the finding and the lineup result, each with its model. The
+  figures are in the boundary only, so no gap guesser asks for them, and the
+  lesson keeps the L order of the plan.
+- QUIZ-852-3. What does `models-judging-code` say about the contested `-77`?
+  Only its subject, in `notCovered`, with no direction. `-48` gives its own
+  finding, and the lesson uses no figure from the `-77` boundary.
+- QUIZ-852-4. Which figure of `-115` takes the second gap round? 0.043, the F1
+  on diffs over 150 lines, on a slider from 0 to 1 with no unit. The F1 is not
+  a percentage. The injected and real pair stays in the finding text.
+- QUIZ-852-5. Where does the near-zero recall on performance bugs of `-115`
+  go? In an aside, because the finding paragraph reads whole without it.
+- QUIZ-852-6. Does `-49` stay in `false-alarms-and-filters`, or move to
+  `ai-reviewers-on-real-pull-requests`? It stays. The lesson mechanism is raw
+  reports against filtered ones, and `-49` is the raw side.
+- QUIZ-852-7. Does `-96` keep "reported by the teams that built them"? Yes, in
+  the finding, the badge, the check and the gap reveal, because the boundary
+  states it.
+- QUIZ-852-8. `false-alarms-and-filters` sets no `seeLessonId`. Its next
+  lesson, `comments-that-lead-to-change`, is in QUIZ-853, and that merge adds
+  the link (QUIZ-753-3). The link from `starting-from-an-ai-review` to
+  `models-judging-code` also comes at merge time.

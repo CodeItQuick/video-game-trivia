@@ -2304,8 +2304,289 @@ export const startingFromAnAiReview: Lesson = {
     },
     bossFight: {
         notCovered: 'This lesson does not settle whether an AI reviewer shortens review in general, because the studies point both ways, and it does not cover AI reviewers that read the whole repository or the vulnerability outcome of a review.',
+        seeLessonId: 'models-judging-code',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz851Lessons: readonly Lesson[] = [whenASuggestionGetsUsed, settingUpTheReviewer, startingFromAnAiReview];
+
+// ---- QUIZ-852: lessons 25 to 27, AI Reviewers. ----
+
+export const modelsJudgingCode: Lesson = {
+    id: 'models-judging-code',
+    area: 'ai_code_review',
+    title: 'Models judging code',
+    claimIds: ['ai_code_review-110', 'ai_code_review-13', 'ai_code_review-48'],
+    headings: {
+        idea: 'Can a Model Grade the Code?',
+        show: 'Which Side Did Better',
+        apply: 'Setting Up a Model as Judge',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a model writes a change, and you want a second model to say whether the change is correct before a person looks at it. That sounds like a cheap first pass. You give the judge the diff, you ask it to explain each defect and propose a fix, and you pick a judge from another model family to be safe. How far can you trust its verdict? This lesson looks at models that judge code, in studies from 2025 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Three cards. LLM reviewers judged correctly whether generated code was correct only about two times in three, and worse without the problem description. Overall, GPT-4o was at 68.5 and Gemini 2.0 Flash at 63.9 percent on 492 generated code blocks in 2025. LLMs often misclassified correct code as defective, and prompts that require an explanation and a fix raised the misjudgment rate, for several 2025 models in one study. A reviewer from another model family was not significantly better than the same model in a fresh session, with three 2026 reviewer models.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card compares two sides of one row. Which side did better?',
+            bins: ['The first one did better', 'The second one did better', 'Not significantly better'],
+            // QUIZ-852. The recap after the findings, one card for each finding, in their order. The -110 card takes the form "B, against A" so that each bin gets a card (QUIZ-771-2). The -48 card takes its first clause (QUIZ-758-1).
+            cards: [
+                { label: 'Judging generated code: without the problem description, against with it', bin: 1, result: 'The judges did worse without the problem description. Overall, GPT-4o was at 68.5 and Gemini 2.0 Flash at 63.9 percent on 492 code blocks in 2025.' },
+                { label: 'Judging correct code: a prompt without that requirement, against a prompt that asks for an explanation and a fix', bin: 0, result: 'The prompt that asks for an explanation and a fix raised the misjudgment rate, for several 2025 models in one study.' },
+                { label: 'Reviewing generated code: a reviewer from another model family, against the same model in a fresh session', bin: 2, result: 'The other family was not significantly better, in 900 review sessions with three 2026 reviewer models.' },
+            ],
+        },
+    },
+    // QUIZ-852. From the reader's own case (can a model grade the code at all), to what the prompt does to the verdict, to the choice of the reviewer model.
+    findings: [
+        {
+            heading: 'A model verdict on generated code, with and without the problem description',
+            text: 'How often does a model judge generated code correctly? LLM reviewers judge whether generated code is correct only about two times in three, and they do worse without the problem description. On 492 generated code blocks in 2025, GPT-4o was at 68.5 percent and Gemini 2.0 Flash at 63.9 percent. A second source in the row found that ChatGPT struggled to comment as a human reviewer would.',
+            claimId: 'ai_code_review-110',
+            check: { statement: 'In a 2025 study, GPT-4o judged the correctness of generated code at 68.5 percent.', verdict: 'True' },
+            badge: 'GPT-4o and Gemini 2.0 Flash, 2025',
+        },
+        {
+            heading: 'A plain prompt against a prompt for an explanation and a fix',
+            text: 'Does a more demanding prompt make the judge more careful? LLMs asked whether code meets a natural-language requirement often misclassify correct code as defective. Prompts that require an explanation and a fix raise the misjudgment rate. The row is one study on widely used benchmarks with several 2025 models, and it does not name the models.',
+            claimId: 'ai_code_review-13',
+            check: { statement: 'In one study of several 2025 models, asking for an explanation and a fix lowered the misjudgment rate.', verdict: 'False' },
+            badge: 'Several 2025 models, one study',
+        },
+        {
+            heading: 'A reviewer from another model family against the same model in a fresh session',
+            text: 'Does a judge from another model family catch more? A second model that reviews generated code helps only in some pairings. A reviewer from another model family was not significantly better than the same model in a fresh session, and a weaker reviewer lowered the pass rate of a stronger model. The row draws on 900 review sessions with three 2026 reviewer models from two developers, and on Claude and Codex on 116 LiveCodeBench tasks in 2026. The studies do not separate the strength of the reviewer from its model family.',
+            claimId: 'ai_code_review-48',
+            check: { statement: 'In 2026 studies, a reviewer from another model family was significantly better than a fresh same-model session.', verdict: 'False' },
+            badge: 'Three 2026 reviewer models, Claude and Codex',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team plans a model judge for generated changes. The judge gets only the diff, and the prompt asks it to explain each defect and write a fix. The team picks a judge from another model family, because a different family must catch more. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Give the judge only the diff, because the code alone shows whether it is correct.',
+                claimId: 'ai_code_review-110',
+                feedback: 'The finding "A model verdict on generated code, with and without the problem description" rules this out.',
+            },
+            {
+                text: 'Ask the judge to explain each defect and write a fix, so that its verdict is more careful.',
+                claimId: 'ai_code_review-13',
+                feedback: 'The finding "A plain prompt against a prompt for an explanation and a fix" rules this out.',
+            },
+            {
+                text: 'Pick a judge from another model family, because a different family catches more.',
+                claimId: 'ai_code_review-48',
+                feedback: 'The finding "A reviewer from another model family against the same model in a fresh session" rules this out.',
+            },
+            {
+                text: 'Give the judge the problem description, treat its verdict as one signal that a person checks, and test a reviewer pairing on your own code before you rely on it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how AI reviewers do on real pull requests.',
+        seeLessonId: 'ai-reviewers-on-real-pull-requests',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const aiReviewersOnRealPullRequests: Lesson = {
+    id: 'ai-reviewers-on-real-pull-requests',
+    area: 'ai_code_review',
+    title: 'AI reviewers on real pull requests',
+    claimIds: ['ai_code_review-114', 'ai_code_review-115'],
+    headings: {
+        idea: 'Can the Bot Take the First Review?',
+        show: 'What AI Reviewers Find on Real Changes',
+        apply: 'Using an AI Reviewer',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team adds an AI reviewer to every pull request. The vendor page shows a high score on a review benchmark, and the bot comments within a minute. Some of us start to merge when the bot is quiet, even on a large change. Is a quiet bot a clean change? This lesson looks at AI reviewers on real pull requests, in studies from 2025 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'AI reviewers found a minority of the issues that human reviewers flag: eight frontier models found 15 to 31 percent on 350 annotated real pull requests in 2026, and more repository context made them worse. AI review quality collapsed as the diff grew: F1 fell from 0.657 on diffs under 10 lines to 0.043 on diffs over 150, and the best model scored 0.847 on injected bugs against 0.066 on real ones, for five 2026 models including Claude Sonnet 4.6 and GPT-5.4 mini, in one study.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Models and years'],
+            // QUIZ-852. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['AI reviewers against human reviewers', 'Found 15 to 31 percent of the issues that human reviewers flag, and more repository context made them worse', 'Eight frontier models on 350 pull requests (2026), models not named'],
+                ['Small diffs against large ones, injected bugs against real ones', 'F1 fell from 0.657 under 10 lines to 0.043 over 150 lines, and 0.847 on injected bugs against 0.066 on real ones', 'Five 2026 models including Claude Sonnet 4.6 and GPT-5.4 mini, one study'],
+            ],
+            claimIds: ['ai_code_review-114', 'ai_code_review-115'],
+        },
+    },
+    // QUIZ-852. From the reader's own case (what share of the issues the bot finds), to where its quality falls, and why a benchmark score overstates it.
+    findings: [
+        {
+            heading: 'AI reviewers against human reviewers on real pull requests',
+            text: 'How much of what a human reviewer flags does an AI reviewer find? AI reviewers find a minority of the issues that human reviewers flag. Eight frontier models found 15 to 31 percent on 350 annotated real pull requests in 2026, and more repository context made them worse. A second study of 1,000 verified pull requests in 2025 found that mainstream review tools and LLMs underperformed. The row does not name the models.',
+            claimId: 'ai_code_review-114',
+            check: { statement: 'In 2026, eight frontier models found most of the issues that human reviewers flagged.', verdict: 'False' },
+            badge: 'Eight frontier models, 2026, not named',
+        },
+        {
+            heading: 'Small diffs against large diffs, and injected bugs against real ones',
+            text: 'Does the AI review hold up on a large change? AI review quality collapses as the diff grows. F1 fell from 0.657 on diffs under 10 lines to 0.043 on diffs over 150 lines. Synthetic bugs overstate the quality, and the best model scored 0.847 on injected bugs against 0.066 on real ones. The row is one study of five 2026 models, including Claude Sonnet 4.6 and GPT-5.4 mini, on 150 samples, and a third-party benchmark confirmed it.',
+            claimId: 'ai_code_review-115',
+            check: { statement: 'In one 2026 study, AI review F1 fell to 0.043 on diffs over 150 lines.', verdict: 'True' },
+            badge: 'Five 2026 models, one study',
+            aside: {
+                heading: 'Performance bugs',
+                text: 'The row also reports that recall on performance bugs was near zero. The lesson on code that passes and runs slow covers how such code looks.',
+            },
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Eight frontier models reviewed 350 real pull requests in 2026: what percent of the issues that human reviewers flagged did they find?',
+                min: 0, max: 100, low: 15, high: 31, unit: '%', claimId: 'ai_code_review-114',
+                reveal: 'They found 15 to 31 percent, and the row does not name the models.',
+            },
+            {
+                question: 'Five 2026 models reviewed diffs of different sizes in one study: what F1 did they score on diffs over 150 lines? (1 is perfect.)',
+                min: 0, max: 1, low: 0.043, high: 0.043, unit: '', claimId: 'ai_code_review-115',
+                reveal: 'F1 was 0.043 on diffs over 150 lines, against 0.657 on diffs under 10 lines.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team adds an AI reviewer to every pull request. The plan lets a quiet bot stand in for a human review, and it trusts the bot on large diffs because the vendor shows a high score on injected bugs. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Let the AI reviewer stand in for the human review, because it finds most of what a human flags.',
+                claimId: 'ai_code_review-114',
+                feedback: 'The finding "AI reviewers against human reviewers on real pull requests" rules this out.',
+            },
+            {
+                text: 'Trust the AI review on a large diff, because the tool scored high on injected bugs.',
+                claimId: 'ai_code_review-115',
+                feedback: 'The finding "Small diffs against large diffs, and injected bugs against real ones" rules this out.',
+            },
+            {
+                text: 'Keep the human review on every pull request, keep changes small, and read a quiet bot as no evidence that a change is clean.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the vulnerabilities that AI reviewers miss, which the security ledger grades, or how many of their reports are false alarms.',
+        seeLessonId: 'false-alarms-and-filters',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const falseAlarmsAndFilters: Lesson = {
+    id: 'false-alarms-and-filters',
+    area: 'ai_code_review',
+    title: 'False alarms and filters',
+    claimIds: ['ai_code_review-49', 'ai_code_review-97', 'ai_code_review-96'],
+    headings: {
+        idea: 'Do You Fix Every Bug the Bot Reports?',
+        show: 'Raw Reports Against Filtered Ones',
+        apply: 'Filtering the Reports',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that an AI reviewer posts a list of defects on your pull request. Each report reads with confidence, and each one names a line. You can fix them all, ignore them all, or find a way to sort the real ones from the noise. Which one costs you less? This lesson looks at false alarms from AI reviewers, and at filters that teams put in front of them, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Defect reports from LLM reviewers carried many false alarms: about half of the bugs that Copilot code review raised in two professional space projects in 2026 were confirmed, and an adversarial pipeline with 2026 frontier models discarded about 80 percent of model-proposed defects. Combining an LLM with static analysis removed 94 to 98 percent of the false alarms of an enterprise analyzer at Tencent in 2026, with several 2025 models in one study. Industrial AI reviewers that filter their own comments, BitsAI-CR at ByteDance and RovoDev at Atlassian, reached about 75 percent precision, as reported by the teams that built them.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Tools, models and years'],
+            // QUIZ-852. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Raw AI defect reports against confirmed bugs', 'About half of the bugs that Copilot review raised were confirmed, and a pipeline discarded about 80 percent of model-proposed defects', 'Copilot code review and 2026 frontier models'],
+                ['A static analyzer alone against one with an LLM filter', 'Removed 94 to 98 percent of the false alarms, with high recall, at seconds and cents per alarm', 'Tencent, several 2025 models, one study (2026)'],
+                ['Industrial reviewers that filter their own comments', 'About 75 percent precision, code changed after 38.7 percent of comments, about a third fewer human-written comments', 'BitsAI-CR (2025) and RovoDev (2026), reported by their builders'],
+            ],
+            claimIds: ['ai_code_review-49', 'ai_code_review-97', 'ai_code_review-96'],
+        },
+    },
+    // QUIZ-852. From the reader's own case (raw reports from an AI reviewer), to a filter on a static analyzer, to reviewers that filter their own comments.
+    findings: [
+        {
+            heading: 'Raw AI defect reports against confirmed bugs',
+            text: 'How many of the defects that an AI reviewer reports are real? Defect reports from LLM reviewers carry many false alarms. About half of the bugs that Copilot code review raised in two professional space projects in 2026 were confirmed. An adversarial pipeline with 2026 frontier models discarded about 80 percent of the defects that the models proposed, over a 31-day campaign. A third source found that mainstream 2024 LLMs detected poorly whether an issue was present at all.',
+            claimId: 'ai_code_review-49',
+            check: { statement: 'In two 2026 projects, about half of the bugs that Copilot code review raised were confirmed.', verdict: 'True' },
+            badge: 'Copilot review and 2026 frontier models',
+        },
+        {
+            heading: 'A static analyzer alone against one with an LLM filter',
+            text: 'Can a model sort the alarms of another tool? Combining an LLM with static analysis removed 94 to 98 percent of the false alarms of a static analyzer in industry, while it kept high recall. The cost was seconds and cents per alarm, and each false alarm had cost 10 to 20 minutes of manual inspection. The row is one study of 433 alarms from an enterprise analyzer at Tencent in 2026, with several 2025 models that it does not name.',
+            claimId: 'ai_code_review-97',
+            check: { statement: 'In one 2026 study at Tencent, an LLM removed 94 to 98 percent of static analyzer false alarms.', verdict: 'True' },
+            badge: 'Tencent, several 2025 models, one study',
+            aside: {
+                heading: 'A second study of static warnings',
+                text: 'The row also cites a 2024 study that inspected 9,547 static warnings with an LLM. It reports 81 percent precision and 94.6 percent recall. The row does not name the model of that study.',
+            },
+        },
+        {
+            heading: 'Industrial reviewers that filter their own comments',
+            text: 'What does an AI reviewer that filters its own comments deliver? Industrial AI reviewers that filter their own comments for precision reached about 75 percent precision. The code changed after 38.7 percent of the comments, and the reviewers cut human-written comments by about a third. The row draws on BitsAI-CR at ByteDance in 2025 and RovoDev at Atlassian over one year in 2026, and the teams that built them reported both. The row does not name the models.',
+            claimId: 'ai_code_review-96',
+            check: { statement: 'Teams that built BitsAI-CR and RovoDev reported about 75 percent precision for their AI reviewers.', verdict: 'True' },
+            badge: 'BitsAI-CR and RovoDev, reported by builders',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'An LLM sorted the alarms of an enterprise static analyzer at Tencent in 2026: what percent of the false alarms did it remove?',
+                min: 0, max: 100, low: 94, high: 98, unit: '%', claimId: 'ai_code_review-97',
+                reveal: 'It removed 94 to 98 percent of the false alarms, with several 2025 models in one study.',
+            },
+            {
+                question: 'Two industrial AI reviewers that filter their own comments, BitsAI-CR and RovoDev, in one row: after what percent of the comments did the code change?',
+                min: 0, max: 100, low: 38.7, high: 38.7, unit: '%', claimId: 'ai_code_review-96',
+                reveal: 'The code changed after 38.7 percent of the comments.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team gets defect reports from an AI reviewer and alarms from a static analyzer. The plan is to fix each AI report as a confirmed bug, to inspect each static alarm by hand, and to treat each comment of a filtered AI reviewer as correct. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Fix each defect that the AI reviewer reports, because each report is a confirmed bug.',
+                claimId: 'ai_code_review-49',
+                feedback: 'The finding "Raw AI defect reports against confirmed bugs" rules this out.',
+            },
+            {
+                text: 'Inspect each static analyzer alarm by hand, because no model can sort the false ones out.',
+                claimId: 'ai_code_review-97',
+                feedback: 'The finding "A static analyzer alone against one with an LLM filter" rules this out.',
+            },
+            {
+                text: 'Treat each comment of a filtered AI reviewer as correct, because the filter removes the false ones.',
+                claimId: 'ai_code_review-96',
+                feedback: 'The finding "Industrial reviewers that filter their own comments" rules this out.',
+            },
+            {
+                text: 'Put a filter between the reports and the developers, and confirm each reported defect before you fix it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover which AI review comments lead developers to change the code, or the vulnerabilities that a reviewer misses, which the security ledger grades.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz852Lessons: readonly Lesson[] = [modelsJudgingCode, aiReviewersOnRealPullRequests, falseAlarmsAndFilters];

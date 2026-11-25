@@ -458,6 +458,9 @@ exports.lessonGroups = {
         ]),
         reviewGroup(aiReviewers, [
             'starting-from-an-ai-review',
+            'models-judging-code',
+            'ai-reviewers-on-real-pull-requests',
+            'false-alarms-and-filters',
         ]),
         reviewGroup(pullRequestOutcomes, []),
     ],
