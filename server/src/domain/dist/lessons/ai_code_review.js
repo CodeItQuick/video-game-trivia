@@ -308,7 +308,7 @@ exports.whenASuggestionGetsUsed = {
             heading: 'Workflow boundaries against the middle of a task',
             text: 'Does the moment that a suggestion arrives change whether you use it? When a suggestion arrives decides whether it is used. Proactive suggestions at workflow boundaries drew 52 percent engagement, and mid-task ones were dismissed 62 percent of the time. The row adds that hiding suggestions likely to be rejected saves verification time. It draws on 229 proactive interventions for 15 developers in a production IDE in 2026, and on Copilot telemetry from 535 programmers in 2023, and it does not name the models.',
             claimId: 'ai_code_review-84',
-            check: { statement: 'In a 2026 IDE study, proactive suggestions in the middle of a task were dismissed 62 percent of the time.', verdict: 'True' },
+            check: { statement: 'In the row from a 2026 IDE study and 2023 Copilot telemetry, 62 percent of mid-task suggestions were dismissed.', verdict: 'True' },
             badge: '2026 IDE, 2023 Copilot, models not named',
         },
         {
@@ -328,7 +328,7 @@ exports.whenASuggestionGetsUsed = {
                 reveal: 'Over 75 percent of the suggestions were discarded. The row does not name the models.',
             },
             {
-                question: 'Proactive suggestions at workflow boundaries, in a 2026 production IDE study: how many percent drew engagement?',
+                question: 'Proactive suggestions at workflow boundaries, in a row from a 2026 IDE study and 2023 Copilot telemetry: how many percent drew engagement?',
                 min: 0, max: 100, low: 52, high: 52, unit: '%', claimId: 'ai_code_review-84',
                 reveal: '52 percent of the suggestions at workflow boundaries drew engagement.',
             },
@@ -416,7 +416,7 @@ exports.settingUpTheReviewer = {
         },
         {
             heading: 'Debugging the AI first against calibrated reliance',
-            text: 'Can you teach reviewers when to trust the AI by showing its weak spots first? Showing people an AI\'s weaknesses early, by having them debug it first, lowered their reliance across the board instead of calibrating it. One study found this with 234 participants on a non-code prediction task in 2024. The row does not name the model. So expect lower reliance on the AI everywhere, not a sharper sense of when to trust it.',
+            text: 'Can you teach reviewers when to trust the AI by showing its weak spots first? Showing people an AI\'s weaknesses early, by having them debug it first, lowered their reliance across the board instead of calibrating it. One study found this with 234 participants on a non-code prediction task in 2024, and the row does not name the model. In that study, reliance dropped across the board. It did not become sharper about when to trust the AI.',
             claimId: 'ai_code_review-85',
             check: { statement: 'In one 2024 prediction study, debugging the AI first calibrated reliance on it.', verdict: 'False' },
             badge: 'One 2024 non-code study, model not named',
@@ -502,7 +502,7 @@ exports.startingFromAnAiReview = {
             heading: 'Resolved comments against closure time',
             text: 'If the team resolves most AI comments, do pull requests close faster? In one industrial deployment, 73.8 percent of LLM review comments were resolved. Yet the average pull request closure time rose from 5 hours 52 minutes to 8 hours 20 minutes. The deployment covered 4,335 pull requests in three projects at one company, with a 2024 tool built on Qodo PR Agent, and the row does not name the model. The trend varied by project.',
             claimId: 'ai_code_review-27',
-            check: { statement: 'At one company in 2024, pull requests closed faster after the LLM reviewer was deployed.', verdict: 'False' },
+            check: { statement: 'At one company, with a 2024 tool, pull requests closed faster after the LLM reviewer was deployed.', verdict: 'False' },
             badge: 'One company, 2024 Qodo-based tool, model not named',
         },
     ],
@@ -520,7 +520,7 @@ exports.startingFromAnAiReview = {
                 reveal: 'Reviews slowed by over 5 percent, with fine-tuned Llama models.',
             },
             {
-                question: 'LLM review comments in one 2024 industrial deployment: how many percent were resolved?',
+                question: 'LLM review comments in one industrial deployment of a 2024 tool: how many percent were resolved?',
                 min: 0, max: 100, low: 73.8, high: 73.8, unit: '%', claimId: 'ai_code_review-27',
                 reveal: '73.8 percent of the comments were resolved, in 4,335 pull requests at one company.',
             },

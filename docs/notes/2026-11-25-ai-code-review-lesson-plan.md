@@ -490,9 +490,9 @@ The batches log each decision here, with the ticket id first.
   mapping. `-25` takes one round on "over 75", with "over" kept in the
   question and the reveal (QUIZ-755-2).
 - QUIZ-851-2. Which source of `-84` gives each clause? The boundary does not
-  map them. The lesson gives the proactive figures to the 2026 IDE study,
-  because only that source names proactive interventions, and it gives the
-  row to both sources otherwise.
+  map them. The lesson gives the 52 and 62 percent figures to the row, with
+  both sources named, and to neither source alone. A fresh read found that
+  the first draft gave them to the 2026 IDE study only.
 - QUIZ-851-3. How does the lineup of `setting-up-the-reviewer` take `-85`,
   which has no second side? Its card sets the two outcomes that the claim
   names, "calibrated it" against "lowered it across the board", under the
