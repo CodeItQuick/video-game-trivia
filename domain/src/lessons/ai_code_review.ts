@@ -489,8 +489,8 @@ export const whoStaysAccountable: Lesson = {
             rows: [
                 ['Accountable change against a change with no owner', 'Reviewers judge by bounded scope, a stated rationale, validation beyond CI and an owner after merge', 'Interviews 2025, survey 2026, self-report'],
                 ['How the description is written, against how reviewers respond', 'Associated with engagement, response speed and the merge', 'AIDev, five 2025 agents'],
-                ['Descriptions that match the diff against ones that do not', 'Accepted 28.3 against 80.0 percent, and 3.5 times slower to merge', 'One study, five 2025 agents'],
-                ['Rejected with inline feedback against rejected with none', '84.2 percent closed without inline feedback in one study, and missing engagement is a rejection pattern', 'Two sources, AIDev, 2025 agents'],
+                ['Descriptions that claim changes the diff does not contain', 'Accepted 28.3 against 80.0 percent, and 3.5 times slower to merge', 'One study, five 2025 agents'],
+                ['Rejected with inline feedback against rejected with none', '84.2 percent closed without inline feedback in one study, and missing engagement is a rejection pattern', 'Two sources, 2025 agents'],
             ],
             claimIds: ['ai_code_review-51', 'ai_code_review-117', 'ai_code_review-94', 'ai_code_review-118'],
         },
@@ -513,7 +513,7 @@ export const whoStaysAccountable: Lesson = {
             badge: 'AIDev, five 2025 agents',
         },
         {
-            heading: 'Descriptions that match the diff against ones that do not',
+            heading: 'Descriptions that claim changes the diff does not contain',
             text: 'What if the description claims a change that the diff does not contain? Agent pull request descriptions sometimes do this, and such pull requests are accepted far less often: 28.3 against 80.0 percent, and 3.5 times slower to merge. One study found this in 23,247 agentic pull requests from five 2025 agents. Only 1.7 percent showed high inconsistency, and unimplemented claims were 45.4 percent of those.',
             claimId: 'ai_code_review-94',
             check: { statement: 'In one study of five 2025 agents, most descriptions claimed changes that the diff did not contain.', verdict: 'False' },
@@ -524,7 +524,7 @@ export const whoStaysAccountable: Lesson = {
             text: 'When an agent pull request is rejected, does anyone say why in the code? Most rejected agent pull requests are closed without any inline reviewer feedback, 84.2 percent in one study. Missing reviewer engagement is itself a named rejection pattern. The row draws on 12,433 AIDev pull requests in one source and 600 analyzed rejections in another, both on 2025 agents.',
             claimId: 'ai_code_review-118',
             check: { statement: 'In one study of 2025 agents, most rejected agent pull requests got inline reviewer feedback.', verdict: 'False' },
-            badge: 'Two sources, AIDev, 2025 agents',
+            badge: 'Two sources, 2025 agents',
         },
     ],
     myth: {
@@ -538,7 +538,7 @@ export const whoStaysAccountable: Lesson = {
             {
                 question: 'Agent pull requests whose description claimed changes that the diff did not contain, five 2025 agents: how many percent were accepted?',
                 min: 0, max: 100, low: 28.3, high: 28.3, unit: '%', claimId: 'ai_code_review-94',
-                reveal: '28.3 percent were accepted, against 80.0 percent of the consistent ones.',
+                reveal: '28.3 percent were accepted. The other agent pull requests were accepted at 80.0 percent.',
             },
             {
                 question: 'Rejected agent pull requests, in one study of 2025 agents: how many percent were closed without any inline reviewer feedback?',
@@ -565,10 +565,10 @@ export const whoStaysAccountable: Lesson = {
             {
                 text: 'Take the list of changes in the description on trust, and do not check it against the diff.',
                 claimId: 'ai_code_review-94',
-                feedback: 'The finding "Descriptions that match the diff against ones that do not" rules this out.',
+                feedback: 'The finding "Descriptions that claim changes the diff does not contain" rules this out.',
             },
             {
-                text: 'If the change is wrong, close it with no inline comment, because missing feedback plays no part in why agent pull requests fail.',
+                text: 'If the change is wrong, close it with no inline comment, because missing feedback is not a rejection pattern for agent pull requests.',
                 claimId: 'ai_code_review-118',
                 feedback: 'The finding "Rejected with inline feedback against rejected with none" rules this out.',
             },
