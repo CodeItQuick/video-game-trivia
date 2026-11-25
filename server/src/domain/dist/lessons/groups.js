@@ -449,7 +449,11 @@ exports.lessonGroups = {
             'repeat-reviewers-and-ownership',
             'who-stays-accountable',
         ]),
-        reviewGroup(trustAcceptance, []),
+        reviewGroup(trustAcceptance, [
+            'what-acceptance-measures',
+            'explanations-and-summaries',
+            'cheaper-to-check',
+        ]),
         reviewGroup(aiReviewers, []),
         reviewGroup(pullRequestOutcomes, []),
     ],

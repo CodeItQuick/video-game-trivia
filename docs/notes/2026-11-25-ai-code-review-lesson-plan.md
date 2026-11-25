@@ -613,3 +613,38 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-849-7. `who-stays-accountable` sets no `seeLessonId`. Its next lesson,
   `what-acceptance-measures`, is in QUIZ-850, and that merge adds the link
   (QUIZ-753-3).
+- QUIZ-850-1. Which figure of `-107` takes the gap guesser? 34.2 percent,
+  with 18.4 percent named in the question as the start. The claim gives the
+  pair with its sides, before and after the filter. The row lists three
+  samples, so the lesson gives the figure to the row, not to one study (log
+  entry 188).
+- QUIZ-850-2. Where does `-108` stay? In lesson 19, as the plan puts it. It
+  grades fast acceptance, which is a reading of the acceptance rate. The
+  finding and the ship-it feedback say that it measured students, with an
+  association only.
+- QUIZ-850-3. Which bins does the lesson 20 lineup take? Three: "The first one
+  did better", "The second one did better" and "The first one gave no overall
+  gain". `-20` states no benefit, so it gets a bin of its own (QUIZ-758-1).
+  The `-76` card takes the form "simpler, against more complex" so that the
+  first bin has a card (QUIZ-771-2).
+- QUIZ-850-4. What baseline does the `-109` card name? "Without one". The row
+  says that an incorrect summary "worsens" bug detection and names no other
+  side. This is the closest reading of "worsens", and the fresh read can
+  change it.
+- QUIZ-850-5. Which order do the lesson 21 findings take? `-74`, `-23`, `-82`:
+  a highlight is the smallest change, a check by execution is larger, and
+  `-82` states the general rule on the cost of a check. `-82` is maze tasks,
+  not code, so it comes last and says so.
+- QUIZ-850-6. Every row of lesson 21 favors one aid, so the `-74` card takes
+  the form "no highlight, against a highlight of likely edits" (QUIZ-771-2).
+  The card compares against no highlight, not against the least-sure
+  highlight, because the row states each against no benefit, not against the
+  other.
+- QUIZ-850-7. `cheaper-to-check` sets no `seeLessonId`. Its next lesson,
+  `when-a-suggestion-gets-used`, is in QUIZ-851, and that merge adds the link
+  (QUIZ-753-3). Lesson 19 names the AI workflow trust lessons in `notCovered`
+  with no link, because the plan gives it no Overlap link.
+- QUIZ-850-8. The domain build reported the generated citations as stale on
+  this Windows worktree. `node scripts/generate-citations.mjs` gave no content
+  change under `git diff --ignore-cr-at-eol`, so the batch commits neither
+  file (log entries 341 and E52-4).
