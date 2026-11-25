@@ -333,8 +333,8 @@ export const whyAgentPullRequestsMerge: Lesson = {
             heading: 'A merge forecast from the description and metadata',
             text: 'Can you tell at creation whether an agent pull request will merge? Whether it will merge can be predicted at creation from its description and metadata. The small, expensive tail of review effort can be predicted from patch size and file types. On 33,707 AIDev pull requests, a review-effort model reached an AUC of 0.96, and acceptance models in a second source scored above an F1 of 0.95. Comment counts and time to merge were only modestly predictable, and the row names 2025 agents but no models.',
             claimId: 'ai_code_review-54',
-            check: { statement: 'In 2025 AIDev studies, the merge of an agent pull request was predictable at creation.', verdict: 'True' },
-            badge: '2025 agents, AUC 0.96, models not named',
+            check: { statement: 'In 2025 studies, the merge of an agent pull request was predictable at creation.', verdict: 'True' },
+            badge: '2025 agents, three sources, models not named',
             aside: {
                 heading: 'Agent Identity Against Repository Context',
                 text: 'A third source of the row predicts merges at 82 percent accuracy from 31,284 pull requests. In that source, the agent identity added almost nothing. The repository context was the strongest signal.',
@@ -557,7 +557,7 @@ export const pullRequestsThatStall: Lesson = {
                 feedback: 'The finding "Less experienced developers against experienced ones" rules this out.',
             },
             {
-                text: 'If the authentication change stalls, blame its security topic, and leave its size and wording as they are.',
+                text: 'If the authentication change is rejected, blame its security topic, and leave its size and wording as they are.',
                 claimId: 'ai_code_review-53',
                 feedback: 'The finding "Security-related agent pull requests against other agent pull requests" rules this out.',
             },
