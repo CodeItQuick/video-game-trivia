@@ -433,7 +433,11 @@ exports.lessonGroups = {
             'harder-and-wider-tasks',
             'passing-but-slow',
         ]),
-        reviewGroup(verificationTests, []),
+        reviewGroup(verificationTests, [
+            'passing-tests-are-not-proof',
+            'tests-that-inherit-the-bug',
+            'asking-it-to-check-its-own-code',
+        ]),
         reviewGroup(humanReview, []),
         reviewGroup(trustAcceptance, []),
         reviewGroup(aiReviewers, []),

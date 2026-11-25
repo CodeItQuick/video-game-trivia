@@ -508,3 +508,29 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-845-8. `passing-but-slow` sets no `seeLessonId`. Its next lesson,
   `passing-tests-are-not-proof`, is in QUIZ-846, and that merge adds the link
   (QUIZ-753-3).
+- QUIZ-846-1. Which finding of `passing-tests-are-not-proof` carries the
+  myth `-39`? `-08`. The myth boundary states its benchmark and property test
+  results, and it shares [11] and [13] with `-08`.
+- QUIZ-846-2. Which figure of `-08` takes the gap guesser? 28.9 percent, the
+  single value in the claim, as an upper bound ("up to"). The 18 to 23 percent
+  of the boundary stays in the finding text, with StarCoder and CodeLlama.
+- QUIZ-846-3. The `-69` round takes "over 99 percent" as 99, with "over" kept
+  in the question and the reveal (QUIZ-755-2). The 100 to 66 percent pass
+  rates sit in the boundary, so they stay in the finding text.
+- QUIZ-846-4. `-09` names no model for [15] and [16], and the Claude Code
+  product for [14]. The lesson says that the row does not name the models, and
+  gives "2025 to 2026" only to the [14] suites, as the boundary does.
+- QUIZ-846-5. Which finding of `asking-it-to-check-its-own-code` carries the
+  myth `-40`? `-14`. Its boundary says that the detection result bears on
+  self-review, and the myth shares [20] with it. The finding order starts with
+  `-14`, the reader's own case of a review of its own code.
+- QUIZ-846-6. `-12` names "seven 2025 models" but not their names. The `-10`
+  boundary names the models of the same source [21], but the lesson does not
+  borrow them for `-12` (QUIZ-844-5, QUIZ-756-2).
+- QUIZ-846-7. `asking-it-to-check-its-own-code` takes the Overlap link
+  `checking-its-own-work`, and does not repeat the figures of
+  `llm_fundamentals-32`. `tests-that-inherit-the-bug` links to it inside the
+  batch.
+- QUIZ-846-8. Each lesson takes a ship-it. Each finding rules out one option,
+  and lesson 8 states "the code may already hold a bug" in the scenario, the
+  condition of `-73` (QUIZ-756-4).
