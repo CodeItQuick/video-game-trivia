@@ -83,7 +83,7 @@ describe('GET /api/track lessonCount', () => {
         const counts = Object.fromEntries(branches.map(branch => [branch.id, branch.lessonCount]));
 
         expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'], evaluation: counts['llm-evaluation'], fundamentals: counts['llm-fundamentals'], retrieval: counts['context-retrieval'], vibe: counts['vibe-coding'], specs: counts['agent-specs'], apis: counts['llm-apis'], workflow: counts['ai-workflow'], review: counts['ai-code-review'] })
-            .toEqual({ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 29, retrieval: 37, vibe: 26, specs: 35, apis: 40, workflow: 35, review: 9 });
+            .toEqual({ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 29, retrieval: 37, vibe: 26, specs: 35, apis: 40, workflow: 35, review: 12 });
     });
 });
 

@@ -534,3 +534,31 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-846-8. Each lesson takes a ship-it. Each finding rules out one option,
   and lesson 8 states "the code may already hold a bug" in the scenario, the
   condition of `-73` (QUIZ-756-4).
+- QUIZ-847-1. Which figure of `-66` takes the gap guesser? 11 percent, the
+  GPT-4o readability result after ten rounds. The question gives "over 80
+  percent" as the start, because the round asks for the end value only.
+- QUIZ-847-2. Does `-11` give its figures to one study? No. The general
+  finding goes with GPT-3.5 and GPT-4 in 2023, and the bias of
+  self-generated tests goes with the 2025 study, whose models the row does
+  not name.
+- QUIZ-847-3. `-66` keeps its boundary "analyzer findings, not confirmed
+  failures" in an aside, and the aside says that PythonSecurityEval names a
+  benchmark and that the row counts warnings, not vulnerabilities (ADR 0003).
+- QUIZ-847-4. `-68` is the myth of `coverage-is-not-strength`, on the `-67`
+  finding. Its boundary states the `-67` measure (high coverage, low mutation
+  score), and both rows cite [95], [96] and [97].
+- QUIZ-847-5. `-67` takes two gap rounds, about 35 and 4 percent. Both values
+  are in the claim text. The finding text defines a mutation score in one
+  sentence, which reports no finding.
+- QUIZ-847-6. `-71` gives its 86 percent to the row, not to one source,
+  because the boundary does not map the figure to [100] or [101]. [100] names
+  its models but no year, so the lesson gives 2026, the year that the source
+  was published (log entry 304).
+- QUIZ-847-7. `-106` names the TestGen-LLM tool, not a model. The lesson says
+  that the row does not name the model (QUIZ-757-3). Its 73 percent and the
+  73 percent of `-72` come from different Meta deployments, so no sentence
+  joins them.
+- QUIZ-847-8. `generated-tests-that-do-not-run` sets no `seeLessonId`. Its
+  next lesson, `how-closely-reviewers-look`, is in QUIZ-848, and that merge
+  adds the link (QUIZ-753-3). The link from `asking-it-to-check-its-own-code`
+  goes to `checking-its-own-work`, so no merge adds a link into lesson 10.
