@@ -461,7 +461,11 @@ exports.lessonGroups = {
             'models-judging-code',
             'ai-reviewers-on-real-pull-requests',
             'false-alarms-and-filters',
+            'comments-that-lead-to-change',
+            'ai-suggestions-against-human-ones',
         ]),
-        reviewGroup(pullRequestOutcomes, []),
+        reviewGroup(pullRequestOutcomes, [
+            'who-reviews-agent-pull-requests',
+        ]),
     ],
 };

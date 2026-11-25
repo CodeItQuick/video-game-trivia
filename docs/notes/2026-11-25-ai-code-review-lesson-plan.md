@@ -704,3 +704,34 @@ The batches log each decision here, with the ticket id first.
   lesson, `comments-that-lead-to-change`, is in QUIZ-853, and that merge adds
   the link (QUIZ-753-3). The link from `starting-from-an-ai-review` to
   `models-judging-code` also comes at merge time.
+- QUIZ-853-1. Does `-95` give its two overall rates, 8.1 and 7.2 percent?
+  No. The boundary does not say which company gave which rate, so the lesson
+  says only that few generated comments were accepted overall (log entries
+  291 and 297). The gap guesser takes two rounds, 18 and 5, which are in the
+  claim text.
+- QUIZ-853-2. How does the lesson name RevMate in `-95`? As "the RevMate
+  tool", with "the row does not name the model", because a product is not a
+  model (QUIZ-757-3).
+- QUIZ-853-3. Does `-98` state the LLM judge agreement of 0.44 to 0.62? No.
+  The figure grades automated judges, a tangent to the resolution rate, and
+  the paragraph reads whole without it.
+- QUIZ-853-4. Does `-29` keep "adopted ones add more complexity and size"?
+  Yes, as the row states it and no more. The plan gives the complexity
+  outcome to `code_quality`, so the lesson adds no figure or cause to it.
+- QUIZ-853-5. Which finding takes the myth `-46`? The `-31` finding. The
+  `-46` boundary states the 23-point lower merge rate of `-31` and shares its
+  source [48] (QUIZ-760-4). The myth sits after the gap guesser, so it shows
+  no figure before the guess.
+- QUIZ-853-6. Where does the non-random selection of `-31` go? In an aside
+  on the `-31` finding, because the paragraph reads whole without it.
+- QUIZ-853-7. Lesson 29 links to lesson 30, the last lesson of AI Reviewers
+  to the first lesson of Pull Request Outcomes. Lesson 30 sets no
+  `seeLessonId`. Its next lesson, `why-agent-pull-requests-merge`, is in
+  QUIZ-854, and that merge adds the link (QUIZ-753-3).
+- QUIZ-853-8. The detective case of lesson 30 is illustrative. Three of its
+  clues state `-60` and one states `-32`. The `-60` clues rule out the two
+  wrong suspects: merged pull requests doubled, and merge and revert rates
+  held steady.
+- QUIZ-853-9. The group-title literal did not change. QUIZ-844-1 already
+  declared all six groups, so lesson 30 adds an id to Pull Request Outcomes
+  only.
