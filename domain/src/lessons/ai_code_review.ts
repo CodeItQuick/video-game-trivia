@@ -798,9 +798,9 @@ export const askingItToCheckItsOwnCode: Lesson = {
         },
         {
             heading: 'Logic errors against syntax and name errors',
-            text: 'If you give the model the test failures, which errors does it fix least? Logic errors are the hardest class for a model to self-repair. About 45 percent of assertion failures were repaired, against much higher rates for syntax and name errors. One preprint measured seven 2025 models on HumanEval and MBPP, and this row does not name them.',
+            text: 'If you give the model the test failures, which errors does it fix least? Logic errors are the hardest class for a model to self-repair. About 45 percent of assertion failures were repaired, against much higher rates for syntax and name errors. One preprint measured the same seven 2025 models on HumanEval and MBPP.',
             claimId: 'ai_code_review-12',
-            check: { statement: 'In one 2025 preprint, models repaired about 45 percent of assertion failures.', verdict: 'True' },
+            check: { statement: 'In one preprint on seven 2025 models, about 45 percent of assertion failures were repaired.', verdict: 'True' },
             badge: 'Seven 2025 models, one preprint',
         },
     ],
@@ -2950,7 +2950,7 @@ export const whyAgentPullRequestsMerge: Lesson = {
             heading: 'Agent pull requests against human ones in the same repositories',
             text: 'Do agent pull requests merge as often as the ones that people write? Agent-authored pull requests merge less often than human ones in the same repositories. They do worst on bug-fix and performance tasks, and best on documentation and CI. The agents were Codex, Copilot, Cursor, Claude Code and Devin in 2025, and the row does not name the models behind these products. All three sources of the row use the AIDev dataset.',
             claimId: 'ai_code_review-33',
-            check: { statement: 'In 2025 AIDev studies, agent pull requests merged more often than human ones in the same repositories.', verdict: 'False' },
+            check: { statement: 'In AIDev studies of 2025 agents, agent pull requests merged more often than human ones in the same repositories.', verdict: 'False' },
             badge: '2025 agents on AIDev, models not named',
             aside: {
                 heading: 'Outside the AIDev Dataset',
@@ -2961,7 +2961,7 @@ export const whyAgentPullRequestsMerge: Lesson = {
             heading: 'The reasons behind rejected agent pull requests',
             text: 'When an agent pull request is rejected, what went wrong? Rejected agent pull requests fail in repetitive, predictable ways. Most of them fail for an incomplete implementation, a mismatch with the specification or inadequate tests. The row draws on 1,779 rejected pull requests, 306 rejected fixes and 12,433 agent pull requests, all from 2025 agents that it does not name.',
             claimId: 'ai_code_review-35',
-            check: { statement: 'In 2025 studies, rejected agent pull requests mostly failed for random, one-off reasons.', verdict: 'False' },
+            check: { statement: 'In studies of 2025 agents, rejected agent pull requests mostly failed for random, one-off reasons.', verdict: 'False' },
             badge: '2025 agents, three samples, models not named',
         },
         {
@@ -2975,7 +2975,7 @@ export const whyAgentPullRequestsMerge: Lesson = {
             heading: 'A merge forecast from the description and metadata',
             text: 'Can you tell at creation whether an agent pull request will merge? Whether it will merge can be predicted at creation from its description and metadata. The small, expensive tail of review effort can be predicted from patch size and file types. On 33,707 AIDev pull requests, a review-effort model reached an AUC of 0.96, and acceptance models in a second source scored above an F1 of 0.95. Comment counts and time to merge were only modestly predictable, and the row names 2025 agents but no models.',
             claimId: 'ai_code_review-54',
-            check: { statement: 'In 2025 studies, the merge of an agent pull request was predictable at creation.', verdict: 'True' },
+            check: { statement: 'In studies of 2025 agents, the merge of an agent pull request was predictable at creation.', verdict: 'True' },
             badge: '2025 agents, three sources, models not named',
             aside: {
                 heading: 'Agent Identity Against Repository Context',
@@ -3053,7 +3053,7 @@ export const mergedIsNotCorrect: Lesson = {
             heading: 'A merge outcome against a correct fix',
             text: 'Does a merge tell you that the agent got the code right? A merge outcome does not measure whether agent code is correct. Only 35.7 percent of rejections were clear agent failures, and repository popularity moved the merge rate from 91.58 to 60.05 percent. Merged fixes often did not deliver. The row draws on 9,799 human-reviewed pull requests, 2.7 million pull requests and re-executed performance fixes, all from 2025 agents that it does not name.',
             claimId: 'ai_code_review-34',
-            check: { statement: 'In 2025 studies, the merge outcome of an agent pull request measured whether its code was correct.', verdict: 'False' },
+            check: { statement: 'In studies of 2025 agents, the merge outcome of an agent pull request measured whether its code was correct.', verdict: 'False' },
             badge: '2025 agents, three samples, models not named',
             withMyth: true,
         },
@@ -3153,14 +3153,14 @@ export const pullRequestsThatStall: Lesson = {
             heading: 'Less experienced developers against experienced ones',
             text: 'Does it matter who opens the AI-assisted pull request? AI-assisted pull requests from less experienced developers are larger, and they draw 4.52 times more review comments than those from experienced developers. They are accepted 31 percent less often, and they stay open 5.16 times longer. One study found this in 22,953 pull requests from 1,719 AIDev contributors with 2025 agents, and the row does not name the models.',
             claimId: 'ai_code_review-57',
-            check: { statement: 'In one 2025 AIDev study, AI-assisted pull requests from less experienced developers stayed open longer.', verdict: 'True' },
+            check: { statement: 'In one AIDev study of 2025 agents, AI-assisted pull requests from less experienced developers stayed open longer.', verdict: 'True' },
             badge: 'One study, 2025 agents, models not named',
         },
         {
             heading: 'Security-related agent pull requests against other agent pull requests',
             text: 'What if the agent pull request touches security? Agent pull requests that touch security merge less often and wait longer for review than other agent pull requests. Their rejection tracks complexity and verbosity rather than the security topic. One study found this in 1,293 confirmed security-related pull requests of 33,000 in AIDev, with 2025 agents.',
             claimId: 'ai_code_review-53',
-            check: { statement: 'In one 2025 AIDev study, the rejection of security-related agent pull requests tracked their security topic.', verdict: 'False' },
+            check: { statement: 'In one AIDev study of 2025 agents, the rejection of security-related agent pull requests tracked their security topic.', verdict: 'False' },
             badge: 'One study, 2025 agents, security pull requests',
             aside: {
                 heading: 'Review and Merge, Not Vulnerabilities',
@@ -3179,7 +3179,7 @@ export const pullRequestsThatStall: Lesson = {
             {
                 question: 'In the same study, how many times longer did those pull requests stay open?',
                 min: 0, max: 10, low: 5.16, high: 5.16, unit: ' times', claimId: 'ai_code_review-57',
-                reveal: 'They stayed open 5.16 times longer, in the same 2025 study.',
+                reveal: 'They stayed open 5.16 times longer, in the same study.',
             },
         ],
     },
@@ -3258,7 +3258,7 @@ export const revertsAndFollowUpFixes: Lesson = {
         },
         {
             heading: 'Side effects against plain functional errors',
-            text: 'When somebody reverts an agent change, what went wrong? Agent changes are reverted mostly for unintended side effects and overengineering rather than for plain functional errors. The row gives 22.3, 22.1 and 17.7 percent of 500 reverting commits for these reasons. The researchers analyzed the 500 reverting commits by hand, from five 2025 agents in one study, and the row does not name the models. The study gives the reasons for a revert, not how often an agent change is reverted.',
+            text: 'When somebody reverts an agent change, what went wrong? Agent changes are reverted mostly for unintended side effects and overengineering rather than for plain functional errors. The row gives 22.3, 22.1 and 17.7 percent of 500 reverting commits, but it does not say which reason has which share. The researchers analyzed the 500 reverting commits by hand, from five 2025 agents in one study, and the row does not name the models. The study gives the reasons for a revert, not how often an agent change is reverted.',
             claimId: 'ai_code_review-100',
             check: { statement: 'In one study of five 2025 agents, plain functional errors were the main reason for reverts.', verdict: 'False' },
             badge: 'Five 2025 agents, one study',
