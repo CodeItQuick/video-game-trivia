@@ -285,7 +285,7 @@ export const howCloselyReviewersLook: Lesson = {
         apply: 'Reading the Generated Lines',
         close: 'Boss fight',
     },
-    idea: 'Suppose that a teammate opens a pull request, and part of it came from an AI assistant. The author accepted each suggestion, and you approved the change after a read that felt careful. A week later, a bug turns up in the generated lines. How closely did anyone look at them? This lesson looks at how closely programmers look at generated code, in eye tracking studies from 2022 to 2026.',
+    idea: 'Suppose that a teammate opens a pull request, and part of it came from an AI assistant. The author accepted each suggestion, and you approved the change after a read that felt careful, but a week later a bug turns up in the generated lines. How closely did anyone look at them? This lesson looks at how closely programmers look at generated code. It uses eye tracking studies from 2022 to 2025 and a review study from 2026.',
     show: {
         illustrative: false,
         alt: 'Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at, in eye tracking of 21 participants with the Copilot product in 2022 and 33 participants with a 2025 suggestion tool. Without a label, developers often fail to recognize that code came from an LLM, and a provenance label raised their attention and workload rather than the thoroughness of their review, in eye tracking of 28 participants on Copilot code in 2024 and a 2026 review study. The rows do not name the models.',
@@ -314,7 +314,7 @@ export const howCloselyReviewersLook: Lesson = {
             heading: 'Code with a provenance label against code without one',
             text: 'Do you know which code came from a model, and does a label help? Without a label, developers often fail to recognize that code came from an LLM. A provenance label raised their attention and workload rather than the thoroughness of their review. The row draws on eye tracking of 28 participants who validated Copilot code in 2024, where awareness also raised performance and search. It also draws on a Wizard-of-Oz review study in 2026, where thoroughness did not change but fixation time rose, and the row does not name the models.',
             claimId: 'ai_code_review-92',
-            check: { statement: 'In studies from 2024 and 2026, a provenance label made reviews of generated code more thorough.', verdict: 'False' },
+            check: { statement: 'In a 2026 review study, a provenance label made reviews of generated code more thorough.', verdict: 'False' },
             badge: 'Copilot 2024, a 2026 study, models not named',
         },
     ],
@@ -450,7 +450,7 @@ export const judgingGeneratedCode: Lesson = {
         apply: 'Judging the Output',
         close: 'Boss fight',
     },
-    idea: 'Suppose that an assistant generates a set of test assertions for your code. You read each one, decide whether it is right, and feel sure about each verdict. A new teammate in a first programming course reads generated code for the team too. How well do people judge generated code by reading it? This lesson looks at programmers and beginners who judged generated code, in studies from 2024 to 2026.',
+    idea: 'Suppose that an assistant generates a set of test assertions for your code. You read each one, decide whether it is right, and feel sure about each verdict. A new teammate in a first programming course reads generated code for the team too. How well do people judge generated code by reading it? This lesson looks at programmers and beginners who judged generated code, in studies from 2025 and 2026, and in a study of code from a 2023 model.',
     show: {
         illustrative: false,
         alt: 'Programmers judged incorrect LLM-generated assertions far worse than correct ones, 49 against 74 percent accuracy, with the same confidence in both, in a 2026 controlled experiment with 86 Python programmers. CS1 students understood the generated implementation on only 32.5 percent of tasks, and automation bias was one of the named barriers, in a 2025 study of 32 CS1 students and a study of 120 beginners on code from a 2023 model. The rows do not name the models.',
