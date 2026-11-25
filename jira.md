@@ -33064,6 +33064,10 @@ The E59 plan also found that `ai_code_review-93` and `vibe_coding-22` grade
 the same 32 CS1 students and the same 32.5 percent figure. No ledger names
 the pair.
 
+The E59 area read found that `-16` and `-25` describe one study, [26],
+two ways: "a 2025 suggestion tool with 33 participants" against "33
+developers in [26], 2025-26".
+
 The cost: a reader who trusts the Open gaps plans on one keyable claim too
 many, and looks for a sixteenth Human Review claim that is not there. A
 reader of either ledger does not know that the other ledger grades the same
@@ -33077,6 +33081,7 @@ counts that it gives, and it names the duplicated pair.
   counts as history
 - The overlap line of the ledger header records that `-93` and
   `vibe_coding-22` grade the same 32 CS1 students and the same 32.5 percent
+- `-16` and `-25` describe [26] with one year and one population
 - `validate-ledger.mjs` passes on the ledger
 - The domain build exits 0
 
