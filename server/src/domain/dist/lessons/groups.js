@@ -434,6 +434,9 @@ exports.lessonGroups = {
         reviewGroup(humanReview, []),
         reviewGroup(trustAcceptance, []),
         reviewGroup(aiReviewers, []),
-        reviewGroup(pullRequestOutcomes, []),
+        reviewGroup(pullRequestOutcomes, [
+            'reverts-and-follow-up-fixes',
+            'the-cost-after-merge',
+        ]),
     ],
 };

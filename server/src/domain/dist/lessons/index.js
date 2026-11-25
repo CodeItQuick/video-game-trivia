@@ -78,4 +78,5 @@ exports.allLessons = [
     ...ai_workflow_js_1.quiz838Lessons,
     ...ai_workflow_js_1.quiz839Lessons,
     ...ai_code_review_js_1.quiz844Lessons,
+    ...ai_code_review_js_1.quiz855Lessons,
 ];
