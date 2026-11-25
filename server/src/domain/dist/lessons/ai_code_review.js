@@ -282,7 +282,7 @@ exports.whatAcceptanceMeasures = {
     idea: 'Suppose that your team rolls out an AI completion tool, and a dashboard shows the acceptance rate each week. The rate climbs, and the lead calls the tool a success. You review the code that people accepted, and you wonder what the number says about that code. This lesson looks at what an acceptance rate measures, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Acceptance of an AI suggestion is a poor measure of its quality or of trust, and when acceptance was the reward for showing suggestions, suggestion quality fell, in Copilot telemetry from 2023, a review of trust research and a study of ChatGPT snippets. Whether a developer accepts a completion is predictable before the code exists: a filter that never saw the code nearly doubled acceptance, from 18.4 to 34.2 percent, with 2025 to 2026 completion models that the row does not name. Fast acceptance went with less critical engagement in one 2026 study of students, an association only. Developers revise trust decisions after accepting and keep about half, in 2023 studies of code completion.',
+        alt: 'Acceptance of an AI suggestion is a poor measure of its quality or of trust, and when acceptance was the reward for showing suggestions, suggestion quality fell, in Copilot telemetry from 2023, a review of trust research and a study of ChatGPT snippets. Whether a developer accepts a completion is predictable before the code exists: a filter that never saw the code nearly doubled acceptance, from 18.4 to 34.2 percent, with 2025 to 2026 completion models that the row does not name. Fast acceptance went with less critical engagement in one 2026 study of students, an association only. Developers revise trust decisions after accepting and keep about half, in a survey and observation of developers, and a 2023 study of code completion.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Tools and years'],
@@ -291,7 +291,7 @@ exports.whatAcceptanceMeasures = {
                 ['Acceptance against suggestion quality', 'A poor measure of quality or trust, and quality fell when acceptance was the reward', 'Copilot telemetry (2023), a review, ChatGPT snippets, models not named'],
                 ['The developer against the code, as a predictor of acceptance', 'Predictable before the code exists: a filter that never saw the code took acceptance from 18.4 to 34.2 percent', '2025 to 2026 completion models, not named'],
                 ['Fast acceptance against a longer look', 'More frequent accepts went with worse attention checks, an association only', 'Students, 2026, one study, tool not named'],
-                ['The first accept against the later decision', 'Developers revise trust decisions after accepting, and keep about half', '29 and 10 developers, 2023 code completion, models not named'],
+                ['The first accept against the later decision', 'Developers revise trust decisions after accepting, and keep about half', '29 and 10 developers, and 2023 code completion, models not named'],
             ],
             claimIds: ['ai_code_review-21', 'ai_code_review-107', 'ai_code_review-108', 'ai_code_review-22'],
         },
@@ -325,7 +325,7 @@ exports.whatAcceptanceMeasures = {
             text: 'Is an accept the end of the decision? Developers revise trust decisions after accepting a suggestion, and they keep about half. Their acceptance depends on the suggestion, their own expertise in the language and the file that they are in. The row draws on a survey and observation with 29 and 10 developers, and on mixed methods on 2023 code completion, and it does not name the models.',
             claimId: 'ai_code_review-22',
             check: { statement: 'In the studies behind this row, developers kept every trust decision that they made at acceptance.', verdict: 'False' },
-            badge: '29 and 10 developers, 2023 completion',
+            badge: '29 and 10 developers, and 2023 completion',
         },
     ],
     myth: {
@@ -425,7 +425,7 @@ exports.explanationsAndSummaries = {
             badge: 'GPT-4 and GPT-5.2, 2026',
         },
         {
-            heading: 'A correct summary against an incorrect one',
+            heading: 'An incorrect summary and bug detection',
             text: 'What if the summary is wrong? An incorrect AI summary of code substantially worsens a developer\'s bug detection, even though correct summaries help with summarizing. A controlled study with 47 participants on GitHub code in 2026 found this, and the row does not name the model. It is one study, and it agrees with the two findings before it.',
             claimId: 'ai_code_review-109',
             check: { statement: 'In one 2026 study, an incorrect AI summary of code improved a developer\'s bug detection.', verdict: 'False' },
@@ -455,7 +455,7 @@ exports.explanationsAndSummaries = {
             {
                 text: 'Start the bug hunt from the summary, and trust it where it reads clearly.',
                 claimId: 'ai_code_review-109',
-                feedback: 'The finding "A correct summary against an incorrect one" rules this out.',
+                feedback: 'The finding "An incorrect summary and bug detection" rules this out.',
             },
             {
                 text: 'Read and run the code, and treat each explanation and summary as a claim to check against it.',
@@ -508,7 +508,7 @@ exports.cheaperToCheck = {
         },
         {
             heading: 'Code you can run against code you only read',
-            text: 'Does it help to see the code run? Making AI code cheaper to validate by execution reduces over- and under-reliance and improves correct evaluation. The aids were live runtime values and tests that clarify intent. The row draws on 17 participants with a 2023 assistant, and on 15 programmers with four 2023 models, and it does not name the models.',
+            text: 'Does it help to see the code run? Making AI code cheaper to validate by execution reduces over- and under-reliance and improves correct evaluation. The aids were live runtime values, or tests that clarify intent. The row draws on 17 participants with a 2023 assistant, and on 15 programmers with four 2023 models, and it does not name the models.',
             claimId: 'ai_code_review-23',
             check: { statement: 'With 2023 assistants, live runtime values or tests improved correct evaluation of AI code.', verdict: 'True' },
             badge: 'Two small 2023 samples, models not named',
