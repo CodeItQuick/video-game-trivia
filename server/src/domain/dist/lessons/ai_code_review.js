@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz844Lessons = exports.wrongAnswersThatRun = exports.inventedAndMisusedApis = exports.recurringBugPatterns = void 0;
+exports.quiz851Lessons = exports.startingFromAnAiReview = exports.settingUpTheReviewer = exports.whenASuggestionGetsUsed = exports.quiz844Lessons = exports.wrongAnswersThatRun = exports.inventedAndMisusedApis = exports.recurringBugPatterns = void 0;
 // The lessons of Reviewing AI-Generated Code, in twelve batches (E59). The plan is
 // docs/notes/2026-11-25-ai-code-review-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -267,3 +267,294 @@ exports.wrongAnswersThatRun = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz844Lessons = [exports.recurringBugPatterns, exports.inventedAndMisusedApis, exports.wrongAnswersThatRun];
+// ---- QUIZ-851: lessons 22 to 24, Trust & Acceptance and AI Reviewers. ----
+exports.whenASuggestionGetsUsed = {
+    id: 'when-a-suggestion-gets-used',
+    area: 'ai_code_review',
+    title: 'When a suggestion gets used',
+    claimIds: ['ai_code_review-25', 'ai_code_review-84', 'ai_code_review-83'],
+    headings: {
+        idea: 'How Much of What It Shows Do You Use?',
+        show: 'What Decides the Use of a Suggestion',
+        apply: 'Reading the Use of Suggestions',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team turns on an inline AI assistant, and a manager asks how much of its code the team uses. The tool logs every suggestion that it shows. It can also pop up a suggestion at any moment, and it can attach a comment that explains the code. So how much of what it shows gets used, and what decides it? This lesson looks at when a suggestion gets used, in studies from 2023 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Most inline AI suggestions go unused: over 75 percent of the suggestions that a developer looks at are discarded, in eye tracking on 33 developers in 2025 to 2026. When a suggestion arrives decides whether it is used: proactive suggestions at workflow boundaries drew 52 percent engagement, and mid-task ones were dismissed 62 percent of the time, in a 2026 production IDE study and 2023 Copilot telemetry. AI-generated comments attached to a code suggestion raise how much of the code programmers adopt, whatever their expertise, in one 2025 study of 173 programmers on JavaScript tasks. The rows do not name the models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sample and years'],
+            // QUIZ-851. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Suggestions used against suggestions discarded', 'Over 75 percent of the inline suggestions that a developer looks at are discarded', 'Eye tracking on 33 developers, 2025 to 2026, models not named'],
+                ['Workflow boundaries against the middle of a task', '52 percent engagement at workflow boundaries, and 62 percent of mid-task suggestions dismissed', '15 developers in a production IDE in 2026, and Copilot telemetry in 2023, models not named'],
+                ['A suggestion with comments against one without', 'Comments raise how much of the code programmers adopt, whatever their expertise', 'One 2025 study, 173 programmers, JavaScript, model not named'],
+            ],
+            claimIds: ['ai_code_review-25', 'ai_code_review-84', 'ai_code_review-83'],
+        },
+    },
+    // QUIZ-851. From the reader's own case (how much of what it shows gets used), to when a suggestion arrives, to what a comment on it changes.
+    findings: [
+        {
+            heading: 'Suggestions used against suggestions discarded',
+            text: 'How many of the suggestions that you look at do you use? Most inline AI suggestions go unused: over 75 percent of the suggestions that a developer looks at are discarded. The figure comes from eye tracking on 33 developers in 2025 to 2026. A survey of 410 developers adds that initial suggestions are not accepted at a high rate. The row does not name the tools or the models.',
+            claimId: 'ai_code_review-25',
+            check: { statement: 'In eye tracking from 2025 to 2026, developers used most of the inline AI suggestions that they looked at.', verdict: 'False' },
+            badge: '33 developers, 2025 to 2026, models not named',
+        },
+        {
+            heading: 'Workflow boundaries against the middle of a task',
+            text: 'Does the moment that a suggestion arrives change whether you use it? When a suggestion arrives decides whether it is used. Proactive suggestions at workflow boundaries drew 52 percent engagement, and mid-task ones were dismissed 62 percent of the time. The row adds that hiding suggestions likely to be rejected saves verification time. It draws on 229 proactive interventions for 15 developers in a production IDE in 2026, and on Copilot telemetry from 535 programmers in 2023, and it does not name the models.',
+            claimId: 'ai_code_review-84',
+            check: { statement: 'In a 2026 IDE study, proactive suggestions in the middle of a task were dismissed 62 percent of the time.', verdict: 'True' },
+            badge: '2026 IDE, 2023 Copilot, models not named',
+        },
+        {
+            heading: 'A suggestion with comments against one without',
+            text: 'Does a comment on a suggestion change how much of it you take? AI-generated comments attached to a code suggestion raise how much of the code programmers adopt, whatever their expertise. One study found this with 173 programmers on function-level JavaScript tasks in 2025. It measured adoption by code similarity, so it counts how much code was taken, not whether that code was right. The row does not name the model.',
+            claimId: 'ai_code_review-83',
+            check: { statement: 'In one 2025 study of 173 programmers, comments on a suggestion raised adoption only for novices.', verdict: 'False' },
+            badge: 'One 2025 JavaScript study, model not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Inline AI suggestions that a developer looked at, in eye tracking on 33 developers in 2025 to 2026: over how many percent were discarded?',
+                min: 0, max: 100, low: 75, high: 75, unit: '%', claimId: 'ai_code_review-25',
+                reveal: 'Over 75 percent of the suggestions were discarded. The row does not name the models.',
+            },
+            {
+                question: 'Proactive suggestions at workflow boundaries, in a 2026 production IDE study: how many percent drew engagement?',
+                min: 0, max: 100, low: 52, high: 52, unit: '%', claimId: 'ai_code_review-84',
+                reveal: '52 percent of the suggestions at workflow boundaries drew engagement.',
+            },
+            {
+                question: 'Proactive suggestions in the middle of a task, in the same row: how many percent were dismissed?',
+                min: 0, max: 100, low: 62, high: 62, unit: '%', claimId: 'ai_code_review-84',
+                reveal: '62 percent of the mid-task suggestions were dismissed.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team turns on an inline AI assistant. Your plan is to report each suggestion that it shows as help that the team used. You also plan to let it pop up suggestions in the middle of a task, and you expect its code comments to sway only the juniors. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Report each suggestion that the tool shows as code that the team used.',
+                claimId: 'ai_code_review-25',
+                feedback: 'The finding "Suggestions used against suggestions discarded" rules this out.',
+            },
+            {
+                text: 'Let the tool pop up suggestions in the middle of a task, as soon as each one is ready.',
+                claimId: 'ai_code_review-84',
+                feedback: 'The finding "Workflow boundaries against the middle of a task" rules this out.',
+            },
+            {
+                text: 'Expect the comments on a suggestion to sway only the juniors of the team.',
+                claimId: 'ai_code_review-83',
+                feedback: 'The finding "A suggestion with comments against one without" rules this out.',
+            },
+            {
+                text: 'Count the suggestions that the team keeps, show suggestions at the breaks between tasks, and read a commented suggestion as closely as any other.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover trust in the assistant while you write code, which the AI-Assisted Workflow lessons teach, or the time that AI tools save.',
+        seeLessonId: 'setting-up-the-reviewer',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.settingUpTheReviewer = {
+    id: 'setting-up-the-reviewer',
+    area: 'ai_code_review',
+    title: 'Setting up the reviewer',
+    claimIds: ['ai_code_review-38', 'ai_code_review-81', 'ai_code_review-85'],
+    headings: {
+        idea: 'Who Checks, and What Do They See First?',
+        show: 'How the Set-Up Moved the Check',
+        apply: 'Setting Up the Check',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you set up the step where your team checks the output of an AI. You choose who reviews, what the reviewer sees first, and how a new reviewer learns the tool. Each choice sounds like a detail of process. This lesson looks at three rows from 2021 to 2025 on how such a check is set up. All three measured non-code tasks, so they speak to the set-up of a review, not to code.',
+    show: {
+        illustrative: false,
+        alt: 'Three cards. Reviewers who are skeptical of AI catch its errors more reliably, and requiring a correction for each flagged error made people accept more incorrect suggestions, with 2,784 participants on a 2025 annotation task, not code. Making people commit to their own judgment before they see the AI answer reduces overreliance more than an explanation does, and people rate those designs least favorably, on non-code decision tasks in 2021 and 2025. Showing people an AI\'s weaknesses early, by having them debug it first, lowered their reliance across the board instead of calibrating it, in one 2024 study of 234 participants on a non-code prediction task. The rows do not name the models.',
+        graphic: {
+            kind: 'lineup',
+            prompt: 'Each card names a result and two sides. Which side does the study row name?',
+            bins: ['The first side', 'The second side'],
+            // QUIZ-851. The recap after the findings, one card for each finding, in their order. The -38 card takes its first clause (QUIZ-758-1). The -81 card takes the form "B, against A", so each bin gets a card (QUIZ-771-2).
+            cards: [
+                { label: 'Caught the AI\'s errors more reliably: skeptical reviewers, against less skeptical ones', bin: 0, result: 'Skeptical reviewers caught AI errors more reliably, with 2,784 participants on a 2025 annotation task, not code.' },
+                { label: 'Cut overreliance more: an explanation, against a commitment to your own judgment first', bin: 1, result: 'A commitment to one\'s own judgment first cut overreliance more than an explanation, on non-code decision tasks in 2021 and 2025.' },
+                { label: 'What debugging the AI first did to reliance: calibrated it, against lowered it across the board', bin: 1, result: 'Debugging the AI first lowered reliance across the board instead of calibrating it, in one 2024 study of 234 participants on a non-code prediction task.' },
+            ],
+        },
+    },
+    // QUIZ-851. From the reader's own case (who checks), to what the reviewer sees first, to how a new reviewer learns the tool.
+    findings: [
+        {
+            heading: 'Skeptical reviewers, and a correction for each flag',
+            text: 'Who should check the AI output? Reviewers who are skeptical of AI catch its errors more reliably. The same row finds that requiring a correction for each flagged error made people accept more incorrect suggestions. The study had 2,784 participants on an annotation task, not code, in 2025. It speaks to who reviews and how the review is set up, and the row does not name the model.',
+            claimId: 'ai_code_review-38',
+            check: { statement: 'On a 2025 annotation task, requiring a correction for each flagged error cut incorrect acceptances.', verdict: 'False' },
+            badge: '2,784 people, 2025 annotation task, model not named',
+        },
+        {
+            heading: 'Your own judgment first against an explanation',
+            text: 'What should a reviewer see first? Making people commit to their own judgment before they see the AI answer reduces overreliance more than an explanation does. People rate those designs least favorably. The row draws on non-code decision tasks: 199 participants in 2021, and two studies of 264 and 210 participants in 2025. It speaks to how a review is set up, not to code specifically, and it does not name the models.',
+            claimId: 'ai_code_review-81',
+            check: { statement: 'On decision tasks in 2021 and 2025, people rated the commit-first designs most favorably.', verdict: 'False' },
+            badge: 'Non-code tasks, 2021 and 2025, models not named',
+        },
+        {
+            heading: 'Debugging the AI first against calibrated reliance',
+            text: 'Can you teach reviewers when to trust the AI by showing its weak spots first? Showing people an AI\'s weaknesses early, by having them debug it first, lowered their reliance across the board instead of calibrating it. One study found this with 234 participants on a non-code prediction task in 2024. The row does not name the model. So expect lower reliance on the AI everywhere, not a sharper sense of when to trust it.',
+            claimId: 'ai_code_review-85',
+            check: { statement: 'In one 2024 prediction study, debugging the AI first calibrated reliance on it.', verdict: 'False' },
+            badge: 'One 2024 non-code study, model not named',
+        },
+    ],
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'You set up the check of AI output for your team. Your plan is to put the people who trust the AI most on the check, and to show each reviewer the AI answer and its explanation first. New reviewers will debug the AI first, so that they learn when to trust it. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Put the people who trust the AI most on the check, because they know it best.',
+                claimId: 'ai_code_review-38',
+                feedback: 'The finding "Skeptical reviewers, and a correction for each flag" rules this out.',
+            },
+            {
+                text: 'Show the AI answer and its explanation first, because an explanation cuts overreliance best.',
+                claimId: 'ai_code_review-81',
+                feedback: 'The finding "Your own judgment first against an explanation" rules this out.',
+            },
+            {
+                text: 'Have new reviewers debug the AI first, so that they learn when to trust it.',
+                claimId: 'ai_code_review-85',
+                feedback: 'The finding "Debugging the AI first against calibrated reliance" rules this out.',
+            },
+            {
+                text: 'Put skeptical reviewers on the check, and ask each one to record a judgment before the AI answer, even if the team likes that design less.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe, and the three rows measured non-code tasks.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover a study of code review itself, because its three rows measured non-code tasks, or the security outcome of a review.',
+        seeLessonId: 'starting-from-an-ai-review',
+    },
+    order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.startingFromAnAiReview = {
+    id: 'starting-from-an-ai-review',
+    area: 'ai_code_review',
+    title: 'Starting from an AI review',
+    claimIds: ['ai_code_review-15', 'ai_code_review-61', 'ai_code_review-27', 'ai_code_review-45'],
+    headings: {
+        idea: 'Does the AI Review Save You a Read?',
+        show: 'What an AI Review Changed',
+        apply: 'Placing the AI Review',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team adds an AI reviewer, and it posts its review before any person opens the pull request. The pitch is that it saves the human reviewer a first read. Its comments get resolved, and the dashboard looks good. Does the review get better, and does it get faster? This lesson looks at what happens when a review starts from an AI review, in studies from 2024 to 2025.',
+    show: {
+        illustrative: false,
+        alt: 'Starting from an LLM review anchors human reviewers on the flagged locations: they found more low-severity issues, no more high-severity ones, saved no time and gained no confidence, with 29 professional developers and a 2024 LLM reviewer. Showing AI-suggested fixes to reviewers slowed reviews by over 5 percent in a randomized safety trial at Meta in 2025 with fine-tuned Llama models, and showing them only to authors removed the slowdown. In one industrial deployment, 73.8 percent of LLM review comments were resolved, yet the average pull request closure time rose from 5 hours 52 minutes to 8 hours 20 minutes, at one company with a 2024 tool built on Qodo PR Agent.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Sample and years'],
+            // QUIZ-851. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['A review that starts from the AI against one that does not', 'Anchored on the flagged locations: more low-severity issues, no more high-severity ones, no time saved, no confidence gained', '29 professional developers, a 2024 LLM reviewer'],
+                ['AI fixes shown to reviewers against shown to authors', 'Reviews over 5 percent slower when reviewers saw the fixes, and no slowdown when only authors saw them', 'One randomized trial at Meta, 2025, fine-tuned Llama models'],
+                ['Resolved comments against closure time', '73.8 percent of comments resolved, and closure time up from 5 hours 52 minutes to 8 hours 20 minutes', '4,335 pull requests at one company, a 2024 tool built on Qodo PR Agent, model not named'],
+            ],
+            claimIds: ['ai_code_review-15', 'ai_code_review-61', 'ai_code_review-27'],
+        },
+    },
+    // QUIZ-851. From the reader's own case (the reviewer who opens the AI review first), to who sees the AI fixes, to what a resolved comment says about speed.
+    findings: [
+        {
+            heading: 'A review that starts from the AI against one that does not',
+            text: 'What changes when a reviewer opens the AI review first? Starting from an LLM review anchors human reviewers on the flagged locations. They found more low-severity issues and no more high-severity ones, and they saved no time and gained no confidence. A controlled experiment found this with 29 professional developers, over 50 hours of recorded reviews and a 2024 LLM reviewer. The row found no study of an agent-era reviewer that reads the whole repository, so the finding stands for 2024 LLM reviewers.',
+            claimId: 'ai_code_review-15',
+            check: { statement: 'With a 2024 LLM reviewer, 29 developers who started from its review found more high-severity issues.', verdict: 'False' },
+            badge: '29 professional developers, a 2024 LLM reviewer',
+            withMyth: true,
+        },
+        {
+            heading: 'AI fixes shown to reviewers against shown to authors',
+            text: 'Who should see the fixes that the AI suggests? Showing AI-suggested fixes to reviewers slowed reviews by over 5 percent in a randomized safety trial, and showing them only to authors removed the slowdown. This was one randomized trial at Meta in 2025, with fine-tuned Llama models. Who sees the AI output decides its cost.',
+            claimId: 'ai_code_review-61',
+            check: { statement: 'In a 2025 Meta trial, showing AI fixes only to authors still slowed reviews.', verdict: 'False' },
+            badge: 'One 2025 Meta trial, fine-tuned Llama models',
+        },
+        {
+            heading: 'Resolved comments against closure time',
+            text: 'If the team resolves most AI comments, do pull requests close faster? In one industrial deployment, 73.8 percent of LLM review comments were resolved. Yet the average pull request closure time rose from 5 hours 52 minutes to 8 hours 20 minutes. The deployment covered 4,335 pull requests in three projects at one company, with a 2024 tool built on Qodo PR Agent, and the row does not name the model. The trend varied by project.',
+            claimId: 'ai_code_review-27',
+            check: { statement: 'At one company in 2024, pull requests closed faster after the LLM reviewer was deployed.', verdict: 'False' },
+            badge: 'One company, 2024 Qodo-based tool, model not named',
+        },
+    ],
+    myth: {
+        claimId: 'ai_code_review-45',
+        heading: 'The myth of the AI reviewer that raises quality',
+        text: 'The belief goes like this: an AI code reviewer raises review quality. We searched the research for this belief and found it contradicted. Reviewers found no more high-severity issues, faster agent-era reviews did not improve quality, and agent-only review carried mostly low-signal comments.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'A 2025 randomized trial at Meta showed AI-suggested fixes to the reviewers: by over how many percent did reviews slow?',
+                min: 0, max: 50, low: 5, high: 5, unit: '%', claimId: 'ai_code_review-61',
+                reveal: 'Reviews slowed by over 5 percent, with fine-tuned Llama models.',
+            },
+            {
+                question: 'LLM review comments in one 2024 industrial deployment: how many percent were resolved?',
+                min: 0, max: 100, low: 73.8, high: 73.8, unit: '%', claimId: 'ai_code_review-27',
+                reveal: '73.8 percent of the comments were resolved, in 4,335 pull requests at one company.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team adds an AI reviewer that posts before any person reads the pull request. Your plan is to have reviewers start from its review, and to show its suggested fixes to the reviewers. You will report its resolved comments as proof of faster reviews. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Have reviewers start from the AI review, so that they find the serious issues sooner.',
+                claimId: 'ai_code_review-15',
+                feedback: 'The finding "A review that starts from the AI against one that does not" rules this out.',
+            },
+            {
+                text: 'Show the AI-suggested fixes to the reviewers, because more context costs nothing.',
+                claimId: 'ai_code_review-61',
+                feedback: 'The finding "AI fixes shown to reviewers against shown to authors" rules this out.',
+            },
+            {
+                text: 'Report a high share of resolved AI comments as proof that pull requests close faster.',
+                claimId: 'ai_code_review-27',
+                feedback: 'The finding "Resolved comments against closure time" rules this out.',
+            },
+            {
+                text: 'Have reviewers form their own view before they read the AI review, show the AI fixes to the authors, and track closure time beside resolved comments.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not settle whether an AI reviewer shortens review in general, because the studies point both ways, and it does not cover AI reviewers that read the whole repository or the vulnerability outcome of a review.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz851Lessons = [exports.whenASuggestionGetsUsed, exports.settingUpTheReviewer, exports.startingFromAnAiReview];

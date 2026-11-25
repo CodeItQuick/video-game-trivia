@@ -485,3 +485,32 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-844-7. `wrong-answers-that-run` sets no `seeLessonId`. Its next
   lesson, `a-different-defect-profile`, is in QUIZ-845, and that merge adds
   the link (QUIZ-753-3).
+- QUIZ-851-1. Which figures of `-84` take the gap guesser? 52 and 62, in two
+  rounds. The claim maps each figure to its side, so the rounds keep that
+  mapping. `-25` takes one round on "over 75", with "over" kept in the
+  question and the reveal (QUIZ-755-2).
+- QUIZ-851-2. Which source of `-84` gives each clause? The boundary does not
+  map them. The lesson gives the proactive figures to the 2026 IDE study,
+  because only that source names proactive interventions, and it gives the
+  row to both sources otherwise.
+- QUIZ-851-3. How does the lineup of `setting-up-the-reviewer` take `-85`,
+  which has no second side? Its card sets the two outcomes that the claim
+  names, "calibrated it" against "lowered it across the board", under the
+  bins "The first side" and "The second side". `-38` takes its first clause
+  (QUIZ-758-1), and `-81` takes the form "B, against A", so each bin gets a
+  card (QUIZ-771-2).
+- QUIZ-851-4. Does each sentence of `setting-up-the-reviewer` say that the
+  rows measured non-code tasks? Each finding, the alt text, each badge and
+  the takeaway feedback say so, because the plan Risks name `-38`, `-81` and
+  `-85` as non-code.
+- QUIZ-851-5. Where does `-45` sit in `starting-from-an-ai-review`? On the
+  `-15` finding, because the myth boundary states the `-15` result ("no more
+  high-severity issues") and shares its source [24].
+- QUIZ-851-6. How does `starting-from-an-ai-review` treat the contested `-28`
+  (an AI reviewer shortens review)? Each finding gives the time result of its
+  own row only, and `notCovered` says that the studies point both ways. The
+  lesson states no general direction.
+- QUIZ-851-7. `starting-from-an-ai-review` sets no `seeLessonId`. Its next
+  lesson, `models-judging-code`, is in QUIZ-852, and that merge adds the link
+  (QUIZ-753-3). `setting-up-the-reviewer` links to
+  `starting-from-an-ai-review`, the first lesson of the next group.

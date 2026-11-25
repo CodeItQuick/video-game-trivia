@@ -432,8 +432,13 @@ exports.lessonGroups = {
         ]),
         reviewGroup(verificationTests, []),
         reviewGroup(humanReview, []),
-        reviewGroup(trustAcceptance, []),
-        reviewGroup(aiReviewers, []),
+        reviewGroup(trustAcceptance, [
+            'when-a-suggestion-gets-used',
+            'setting-up-the-reviewer',
+        ]),
+        reviewGroup(aiReviewers, [
+            'starting-from-an-ai-review',
+        ]),
         reviewGroup(pullRequestOutcomes, []),
     ],
 };
