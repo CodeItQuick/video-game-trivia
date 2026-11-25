@@ -773,3 +773,24 @@ The batches log each decision here, with the ticket id first.
   this Windows worktree. `node scripts/generate-citations.mjs` ran, and
   `git diff --ignore-cr-at-eol` showed no content change, so neither file is
   committed (log entries 341 and E52-4).
+- QUIZ-855-1. Which figure of `-100` takes the gap round? 22.3 percent, asked
+  as the largest share of reasons, not as the share for side effects. The
+  claim lists three reasons and three figures, but it does not pair them, so
+  the lesson does not pair them either.
+- QUIZ-855-2. To whom does the lesson give the 0.7 and 7.6 percent of `-99`?
+  To the row. The boundary names two studies and does not say which one gave
+  each figure. The lesson keeps "The two studies count reverts differently".
+  A fresh read found that the rounds said "in a 2025 study", which put the
+  agent year on the study and named one study. The rounds now say "in the
+  row's studies of 2025 agents".
+- QUIZ-855-3. Does the lesson name a model for `-99` to `-103`? No. Codex,
+  Copilot and Devin are agent products (QUIZ-757-3), so each finding says
+  that the row does not name the models.
+- QUIZ-855-4. Where does the contested `-56` (churn over time) go? In the
+  `notCovered` of `reverts-and-follow-up-fixes`, with no direction, as the
+  plan Risks say.
+- QUIZ-855-5. What order do the findings of `the-cost-after-merge` take?
+  `-103` first, then `-102`: the merge comes before the maintenance after it.
+  `claimIds` follow the finding order, as batch 1 does.
+- QUIZ-855-6. `the-cost-after-merge` sets no `seeLessonId`. It is the last
+  lesson of the area, and the plan gives it no Overlap link.

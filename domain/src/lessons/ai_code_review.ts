@@ -3211,8 +3211,197 @@ export const pullRequestsThatStall: Lesson = {
     },
     bossFight: {
         notCovered: 'This lesson does not cover vulnerabilities in agent code, which the security ledger grades, or the reverts and follow-up fixes after a merge.',
+        seeLessonId: 'reverts-and-follow-up-fixes',
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
 export const quiz854Lessons: readonly Lesson[] = [whyAgentPullRequestsMerge, mergedIsNotCorrect, pullRequestsThatStall];
+
+// ---- QUIZ-855: lessons 34 to 35, Pull Request Outcomes. ----
+
+export const revertsAndFollowUpFixes: Lesson = {
+    id: 'reverts-and-follow-up-fixes',
+    area: 'ai_code_review',
+    title: 'Reverts and follow-up fixes',
+    claimIds: ['ai_code_review-99', 'ai_code_review-100', 'ai_code_review-101'],
+    headings: {
+        idea: 'Is a Merged Agent Change Finished?',
+        show: 'What Happens After an Agent Change Merges',
+        apply: 'Planning for the Revert',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team merged a pull request from a coding agent last week. The tests passed, a reviewer approved it, and somebody closed the ticket with a small cheer. Is the change finished, or will somebody revert it or fix it next month? This lesson looks at the reverts and the follow-up fixes of agent pull requests, in studies of 2025 agents.',
+    show: {
+        illustrative: false,
+        alt: 'How often agent changes are reverted depends on the agent: reverting commits appeared in 0.7 percent of Codex pull requests and 7.6 percent of Copilot ones, and one study put Codex below the human revert rate and Devin above it, in two studies of 2025 agents that count reverts differently. Agent changes are reverted mostly for unintended side effects and overengineering rather than for plain functional errors, in one study of 500 reverting commits from five 2025 agents. Merged agent code needs corrective fixes more often than human code, at 1.62 times the odds for verified follow-up fixes, with 2025 agents, and the effect is small. The rows do not name the models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Agents and years'],
+            // QUIZ-855. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['One agent against another on reverts', 'Reverting commits in 0.7 percent of Codex pull requests and 7.6 percent of Copilot ones, and one study put Codex below the human revert rate and Devin above it', '2025 agents, two studies, models not named'],
+                ['Side effects against plain functional errors', 'Reverted mostly for unintended side effects and overengineering, not for plain functional errors: 22.3, 22.1 and 17.7 percent of 500 reverting commits', 'Five 2025 agents, one study, models not named'],
+                ['Agent code against human code after merge', 'Verified follow-up fixes at 1.62 times the odds, and modestly higher corrective modification rates, a small effect', '2025 agents, three sources, models not named'],
+            ],
+            claimIds: ['ai_code_review-99', 'ai_code_review-100', 'ai_code_review-101'],
+        },
+    },
+    // QUIZ-855. From the reader's own case (how often a change comes back), to why it comes back, to the fixes after a merge that stays.
+    findings: [
+        {
+            heading: 'One agent against another on reverts',
+            text: 'Does every agent get reverted at the same rate? How often agent changes are reverted depends on the agent. Reverting commits appeared in 0.7 percent of Codex pull requests and 7.6 percent of Copilot ones, and one study put Codex below the human revert rate and Devin above it. The row draws on 33,580 pull requests from the AIDev dataset and 37,623 provenance-labelled pull requests, all from 2025 agents, and it does not name the models. The two studies count reverts differently.',
+            claimId: 'ai_code_review-99',
+            check: { statement: 'In two studies of 2025 agents, each agent was reverted at about the same rate.', verdict: 'False' },
+            badge: '2025 agents, two studies, models not named',
+        },
+        {
+            heading: 'Side effects against plain functional errors',
+            text: 'When somebody reverts an agent change, what went wrong? Agent changes are reverted mostly for unintended side effects and overengineering rather than for plain functional errors. The row gives 22.3, 22.1 and 17.7 percent of 500 reverting commits for these reasons. The researchers analyzed the 500 reverting commits by hand, from five 2025 agents in one study, and the row does not name the models. The study gives the reasons for a revert, not how often an agent change is reverted.',
+            claimId: 'ai_code_review-100',
+            check: { statement: 'In one study of five 2025 agents, plain functional errors were the main reason for reverts.', verdict: 'False' },
+            badge: 'Five 2025 agents, one study',
+        },
+        {
+            heading: 'Agent code against human code after merge',
+            text: 'If the change stays merged, does it need more work than human code? Merged agent code needs corrective fixes more often than human code. Verified follow-up fixes came at 1.62 times the odds, and corrective modification rates were modestly higher. The row draws on 6,774 merged agent pull requests, 182 repositories and over 200,000 code units, all from 2025 agents, and it does not name the models. One source finds agent code modified less overall, so the effect is in corrective work, and it is small.',
+            claimId: 'ai_code_review-101',
+            check: { statement: 'With 2025 agents, merged agent code needed corrective fixes more often than human code.', verdict: 'True' },
+            badge: '2025 agents, three sources, a small effect',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Pull requests from the Codex agent, in the row\'s studies of 2025 agents: in how many percent did a reverting commit appear?',
+                min: 0, max: 20, low: 0.7, high: 0.7, unit: '%', claimId: 'ai_code_review-99',
+                reveal: 'Reverting commits appeared in 0.7 percent of Codex pull requests. The row does not name the models.',
+            },
+            {
+                question: 'Pull requests from the Copilot agent, in the row\'s studies of 2025 agents: in how many percent did a reverting commit appear?',
+                min: 0, max: 20, low: 7.6, high: 7.6, unit: '%', claimId: 'ai_code_review-99',
+                reveal: 'Reverting commits appeared in 7.6 percent of Copilot pull requests. The two studies of the row count reverts differently.',
+            },
+            {
+                question: 'Of 500 reverting commits from five 2025 agents, how many percent does the largest share of reasons in the row hold?',
+                min: 0, max: 100, low: 22.3, high: 22.3, unit: '%', claimId: 'ai_code_review-100',
+                reveal: '22.3 percent is the largest share that the row gives. Unintended side effects and overengineering lead, ahead of plain functional errors.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team uses several coding agents, and their pull requests merge each week. Your plan is to expect the same revert rate from each agent, and to read the diffs for functional errors only. You also plan to close each ticket at the merge. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Expect the same revert rate from each agent, because an agent is an agent.',
+                claimId: 'ai_code_review-99',
+                feedback: 'The finding "One agent against another on reverts" rules this out.',
+            },
+            {
+                text: 'Read the agent diffs for functional errors only, because these cause most reverts.',
+                claimId: 'ai_code_review-100',
+                feedback: 'The finding "Side effects against plain functional errors" rules this out.',
+            },
+            {
+                text: 'Close the ticket at the merge, because merged agent code needs no more fixes than human code.',
+                claimId: 'ai_code_review-101',
+                feedback: 'The finding "Agent code against human code after merge" rules this out.',
+            },
+            {
+                text: 'Track the reverts of each agent, read each diff for side effects and overengineering, and plan time for fixes after the merge.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover whether agent code churns more over time, which the ledger does not settle, or how many defects a team ships per line.',
+        seeLessonId: 'the-cost-after-merge',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const theCostAfterMerge: Lesson = {
+    id: 'the-cost-after-merge',
+    area: 'ai_code_review',
+    title: 'The cost after merge',
+    claimIds: ['ai_code_review-103', 'ai_code_review-102'],
+    headings: {
+        idea: 'Is the Merge the Last Cost?',
+        show: 'What an Agent Pull Request Costs Later',
+        apply: 'Paying Less After the Merge',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that agent pull requests arrive faster than your team can review them. One idea is to skip review on the small ones, and to merge each one when the agent says that it is ready. It looks like the fast path, and nobody likes a review queue. But what does it cost at the merge, and in the months after it? This lesson looks at the merge conflicts and the later maintenance of agent pull requests, in studies from 2025 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Agent pull requests run into textual merge conflicts often: 27.67 percent of 107,000 simulated merges conflicted, in one dataset study of 142,000 agentic pull requests from 2025 to 2026 agents. Projects that review less pay more maintenance on agent code later: each 10-point rise in a project\'s no-review rate went with about 6 percent more agent maintenance burden, in one 2026 study of 182 repositories with 2025 agents, as an association only. The rows do not name the models.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Agents and years'],
+            // QUIZ-855. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Conflicts at the merge of agent pull requests', '27.67 percent of 107,000 simulated merges conflicted', '2025 to 2026 agents, one dataset study, models not named'],
+                ['Low-review projects against reviewed ones', 'Each 10-point rise in the no-review rate went with about 6 percent more agent maintenance burden, an association only', '182 repositories in 2026, 2025 agents, one study, models not named'],
+            ],
+            claimIds: ['ai_code_review-103', 'ai_code_review-102'],
+        },
+    },
+    // QUIZ-855. From the reader's own case (the merge itself), to the cost in the months after it.
+    findings: [
+        {
+            heading: 'Conflicts at the merge of agent pull requests',
+            text: 'Will an agent pull request merge cleanly into the current branch? Agent pull requests run into textual merge conflicts often. In a deterministic merge simulation, 27.67 percent of 107,000 simulated merges conflicted. The dataset held 142,000 agentic pull requests from 59,000 repositories, from 2025 to 2026 agents, and the row does not name the models. This is one dataset study, and its conflicts are textual conflicts in a simulation.',
+            claimId: 'ai_code_review-103',
+            check: { statement: 'In one dataset study of 2025 to 2026 agents, merge conflicts were rare for agent pull requests.', verdict: 'False' },
+            badge: '2025 to 2026 agents, one dataset study',
+        },
+        {
+            heading: 'Low-review projects against reviewed ones',
+            text: 'Does review of agent code change what the project pays later? Projects that review less pay more maintenance on agent code later. Each 10-point rise in a project\'s no-review rate went with about 6 percent more agent maintenance burden. The study tracked 182 repositories after merge in 2026, with 2025 agents, and the row does not name the models. This is one study and an association only, so it does not show that review causes the lower burden.',
+            claimId: 'ai_code_review-102',
+            check: { statement: 'In one 2026 study, projects that reviewed less agent code paid less maintenance on it later.', verdict: 'False' },
+            badge: '182 repositories, 2026, association only',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Of 107,000 simulated merges of agent pull requests, from 2025 to 2026 agents: how many percent conflicted?',
+                min: 0, max: 100, low: 27.67, high: 27.67, unit: '%', claimId: 'ai_code_review-103',
+                reveal: '27.67 percent of the simulated merges had a textual conflict. The row does not name the models.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Agent pull requests arrive faster than your team can review them. Your plan is to skip review on the small ones. You also plan to merge each one when the agent says that it is ready, with no check against the current branch. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Merge each agent pull request when it is ready, because merge conflicts are rare.',
+                claimId: 'ai_code_review-103',
+                feedback: 'The finding "Conflicts at the merge of agent pull requests" rules this out.',
+            },
+            {
+                text: 'Skip review on the small agent pull requests, because review has no tie to later maintenance.',
+                claimId: 'ai_code_review-102',
+                feedback: 'The finding "Low-review projects against reviewed ones" rules this out.',
+            },
+            {
+                text: 'Keep review on agent pull requests, and check each one for conflicts against the current branch before the merge.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover the repository quality costs of agents, which the Prompting ledger grades, or how many defects a team ships per line.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz855Lessons: readonly Lesson[] = [revertsAndFollowUpFixes, theCostAfterMerge];

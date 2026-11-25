@@ -504,6 +504,8 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'why-agent-pull-requests-merge',
             'merged-is-not-correct',
             'pull-requests-that-stall',
+            'reverts-and-follow-up-fixes',
+            'the-cost-after-merge',
         ]),
     ],
 };
