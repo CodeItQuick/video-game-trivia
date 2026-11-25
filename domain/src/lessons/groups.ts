@@ -465,7 +465,11 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'invented-and-misused-apis',
             'wrong-answers-that-run',
         ]),
-        reviewGroup(verificationTests, []),
+        reviewGroup(verificationTests, [
+            'passing-tests-are-not-proof',
+            'tests-that-inherit-the-bug',
+            'asking-it-to-check-its-own-code',
+        ]),
         reviewGroup(humanReview, []),
         reviewGroup(trustAcceptance, []),
         reviewGroup(aiReviewers, []),
