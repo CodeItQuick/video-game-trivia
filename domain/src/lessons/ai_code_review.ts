@@ -288,7 +288,7 @@ export const modelsJudgingCode: Lesson = {
     idea: 'Suppose that a model writes a change, and you want a second model to say whether the change is correct before a person looks at it. That sounds like a cheap first pass. You give the judge the diff, you ask it to explain each defect and propose a fix, and you pick a judge from another model family to be safe. How far can you trust its verdict? This lesson looks at models that judge code, in studies from 2025 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Three cards. LLM reviewers judged generated code correct only about two times in three, and worse without the problem description. Overall, GPT-4o was at 68.5 and Gemini 2.0 Flash at 63.9 percent on 492 generated code blocks in 2025. LLMs often misclassified correct code as defective, and prompts that require an explanation and a fix raised the misjudgment rate, for several 2025 models in one study. A reviewer from another model family was not significantly better than the same model in a fresh session, with three 2026 reviewer models.',
+        alt: 'Three cards. LLM reviewers judged correctly whether generated code was correct only about two times in three, and worse without the problem description. Overall, GPT-4o was at 68.5 and Gemini 2.0 Flash at 63.9 percent on 492 generated code blocks in 2025. LLMs often misclassified correct code as defective, and prompts that require an explanation and a fix raised the misjudgment rate, for several 2025 models in one study. A reviewer from another model family was not significantly better than the same model in a fresh session, with three 2026 reviewer models.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides of one row. Which side did better?',
@@ -401,7 +401,7 @@ export const aiReviewersOnRealPullRequests: Lesson = {
             badge: 'Five 2026 models, one study',
             aside: {
                 heading: 'Performance bugs',
-                text: 'The row also reports that recall on performance bugs was near zero. The row does not say which source measured it.The lesson on code that passes and runs slow covers how such code looks.',
+                text: 'The row also reports that recall on performance bugs was near zero. The lesson on code that passes and runs slow covers how such code looks.',
             },
         },
     ],
