@@ -31940,7 +31940,7 @@ bug, and each epic close pays a rerun to tell the difference.
 
 ## E58 — AI-Assisted Workflow Lessons
 
-**E58 is complete, 2026-11-24.** AI-Assisted Workflow has 35 lessons in five groups, in the reading order of the plan, and the claims script lists no claim without a lesson. The whole-area read fixed one overclaim (`94ce0b37`). Each lesson draws at 375 px and 1280 px with no sideways scroll. The user read the lessons. The `adversarial-pr-review` left no finding. QUIZ-841 and QUIZ-842 stay open from the run.
+**E58 is complete, 2026-11-24.** AI-Assisted Workflow has 35 lessons in five groups, in the reading order of the plan, and the claims script lists no claim without a lesson. The whole-area read fixed one overclaim (`94ce0b37`). Each lesson draws at 375 px and 1280 px with no sideways scroll. The user read the lessons. The `adversarial-pr-review` left no finding. QUIZ-841 and QUIZ-842 came from the run and closed on 2026-11-25.
 
 Filed on 2026-11-24, after E57. The user asked for lessons for the
 AI-Assisted Workflow branch, the same way as the other lesson epics, with
@@ -32511,7 +32511,8 @@ disk, or date the counts that they give.
 **Commit:** `. d Correct the stale AI-Assisted Workflow claim counts`
 
 ### QUIZ-842 · The role-track backend test fails under load
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25. The cause: the first test's `beforeEach` loads `src/app.js` and the domain build cold, inside the 10 s hook timeout. With `--hookTimeout=100` the first test failed with `Hook timed out in 100ms.` and the other 8 took 3 to 16 ms. A `beforeAll` in `server/tests/role-track.test.js` now loads the app once with a 60 s timeout. The same 100 ms run passes 9 of 9, and the test passed 3 runs in a row beside the frontend suite and the domain suite. Fifteen runs under load before the fix did not reproduce the 21.6 s failure, so the lost error text is assumed to be this hook timeout.
 **Discovered by:** the E58 batch runs on 2026-11-24.
 `server/tests/role-track.test.js` "GET /api/track > serves the backend
 developer track" failed once in four of the eleven parallel batch worktrees
@@ -33360,5 +33361,5 @@ work runs on the machine, or it fails with a message that names the cause.
 | QUIZ-839 | Write the offloaded thinking and critical thinking lessons                                                                    | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-840 | Close E58 with the pass test and the review                                                                                   | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-841 | The AI-Assisted Workflow categories comment and Open gaps give stale claim counts                                             | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
-| QUIZ-842 | The role-track backend test fails under load                                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-842 | The role-track backend test fails under load                                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-843 | Split the generated citations file into one file per area                                                                     | E2 Tech Debt                                 | P3 | Yes       |

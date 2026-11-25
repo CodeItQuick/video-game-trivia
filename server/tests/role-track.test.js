@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
 
 /**
@@ -6,6 +6,13 @@ import { readyApp } from './support/app.js';
  * assembled in the component that draws it.
  */
 let app;
+
+// QUIZ-842. The first load of the app and the domain build is slow on a busy
+// machine, and inside the first beforeEach it ran out the 10 s hook timeout.
+// Load it once here with a long timeout, so each beforeEach builds a warm app.
+beforeAll(async () => {
+    await readyApp();
+}, 60_000);
 
 beforeEach(async () => {
     app = (await readyApp()).fastify;
