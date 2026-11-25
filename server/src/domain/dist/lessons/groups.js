@@ -10,6 +10,7 @@ const vibe_coding_categories_js_1 = require("../vibe_coding_questions/vibe-codin
 const agent_specs_categories_js_1 = require("../agent_specs_questions/agent-specs-categories.js");
 const llm_apis_categories_js_1 = require("../llm_apis_questions/llm-apis-categories.js");
 const ai_workflow_categories_js_1 = require("../ai_workflow_questions/ai-workflow-categories.js");
+const ai_code_review_categories_js_1 = require("../ai_code_review_questions/ai-code-review-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
 const evaluationGroup = (title, lessonIds) => ({ title, lessonIds });
@@ -28,6 +29,8 @@ const apisGroup = (title, lessonIds) => ({ title, lessonIds });
 const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming, failuresMaintenance] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
 const workflowGroup = (title, lessonIds) => ({ title, lessonIds });
 const [productivityMeasurement, taskSettingFit, learningSkillFormation, comprehensionOnboarding, workloadReliance] = ai_workflow_categories_js_1.AI_WORKFLOW_CATEGORIES;
+const reviewGroup = (title, lessonIds) => ({ title, lessonIds });
+const [generatedCodeDefects, verificationTests, humanReview, trustAcceptance, aiReviewers, pullRequestOutcomes] = ai_code_review_categories_js_1.AI_CODE_REVIEW_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -420,5 +423,17 @@ exports.lessonGroups = {
             'handing-the-thinking-to-the-ai',
             'confidence-and-critical-thinking',
         ]),
+    ],
+    ai_code_review: [
+        reviewGroup(generatedCodeDefects, [
+            'recurring-bug-patterns',
+            'invented-and-misused-apis',
+            'wrong-answers-that-run',
+        ]),
+        reviewGroup(verificationTests, []),
+        reviewGroup(humanReview, []),
+        reviewGroup(trustAcceptance, []),
+        reviewGroup(aiReviewers, []),
+        reviewGroup(pullRequestOutcomes, []),
     ],
 };

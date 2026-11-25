@@ -37,6 +37,10 @@ import juniorWorkflow from '../ai_workflow_questions/junior.js';
 import midWorkflow from '../ai_workflow_questions/mid.js';
 import seniorWorkflow from '../ai_workflow_questions/senior.js';
 import staffWorkflow from '../ai_workflow_questions/staff.js';
+import juniorReview from '../ai_code_review_questions/junior.js';
+import midReview from '../ai_code_review_questions/mid.js';
+import seniorReview from '../ai_code_review_questions/senior.js';
+import staffReview from '../ai_code_review_questions/staff.js';
 
 /** A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600. */
 export type BossQuestion = {
@@ -61,6 +65,7 @@ export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
     agent_specs: [...juniorSpecs, ...midSpecs, ...seniorSpecs, ...staffSpecs],
     llm_apis: [...juniorApis, ...midApis, ...seniorApis, ...staffApis],
     ai_workflow: [...juniorWorkflow, ...midWorkflow, ...seniorWorkflow, ...staffWorkflow],
+    ai_code_review: [...juniorReview, ...midReview, ...seniorReview, ...staffReview],
 };
 
 /**

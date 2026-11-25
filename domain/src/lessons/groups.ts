@@ -7,6 +7,7 @@ import { VIBE_CODING_CATEGORIES, type VibeCodingCategory } from '../vibe_coding_
 import { AGENT_SPECS_CATEGORIES, type AgentSpecsCategory } from '../agent_specs_questions/agent-specs-categories.js';
 import { LLM_APIS_CATEGORIES, type LLMApisCategory } from '../llm_apis_questions/llm-apis-categories.js';
 import { AI_WORKFLOW_CATEGORIES, type AIWorkflowCategory } from '../ai_workflow_questions/ai-workflow-categories.js';
+import { AI_CODE_REVIEW_CATEGORIES, type AICodeReviewCategory } from '../ai_code_review_questions/ai-code-review-categories.js';
 
 /**
  * The groups of an area's lessons, in reading order. QUIZ-584. One list holds
@@ -23,6 +24,7 @@ import { AI_WORKFLOW_CATEGORIES, type AIWorkflowCategory } from '../ai_workflow_
  * The Agent Specs & Planning order is in `docs/notes/2026-11-22-agent-specs-lesson-plan.md` (E56).
  * The Building on LLM APIs order is in `docs/notes/2026-11-22-llm-apis-lesson-plan.md` (E57).
  * The AI-Assisted Workflow order is in `docs/notes/2026-11-24-ai-workflow-lesson-plan.md` (E58).
+ * The Reviewing AI-Generated Code order is in `docs/notes/2026-11-25-ai-code-review-lesson-plan.md` (E59).
  */
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
@@ -59,6 +61,10 @@ const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSel
 const workflowGroup = (title: AIWorkflowCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
 
 const [productivityMeasurement, taskSettingFit, learningSkillFormation, comprehensionOnboarding, workloadReliance] = AI_WORKFLOW_CATEGORIES;
+
+const reviewGroup = (title: AICodeReviewCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });
+
+const [generatedCodeDefects, verificationTests, humanReview, trustAcceptance, aiReviewers, pullRequestOutcomes] = AI_CODE_REVIEW_CATEGORIES;
 
 export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
     agentic_coding: [
@@ -452,5 +458,17 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
             'handing-the-thinking-to-the-ai',
             'confidence-and-critical-thinking',
         ]),
+    ],
+    ai_code_review: [
+        reviewGroup(generatedCodeDefects, [
+            'recurring-bug-patterns',
+            'invented-and-misused-apis',
+            'wrong-answers-that-run',
+        ]),
+        reviewGroup(verificationTests, []),
+        reviewGroup(humanReview, []),
+        reviewGroup(trustAcceptance, []),
+        reviewGroup(aiReviewers, []),
+        reviewGroup(pullRequestOutcomes, []),
     ],
 };

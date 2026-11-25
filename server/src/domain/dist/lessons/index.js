@@ -10,6 +10,7 @@ const vibe_coding_js_1 = require("./vibe_coding.js");
 const agent_specs_js_1 = require("./agent_specs.js");
 const llm_apis_js_1 = require("./llm_apis.js");
 const ai_workflow_js_1 = require("./ai_workflow.js");
+const ai_code_review_js_1 = require("./ai_code_review.js");
 exports.allLessons = [
     agentic_coding_js_1.toolSelection, agentic_coding_js_1.laterTurnBreaks, agentic_coding_js_1.groupOfAgents, agentic_coding_js_1.whatDrivesAgentResult, agentic_coding_js_1.whyAgentsFail, agentic_coding_js_1.agentLoopCost,
     agentic_coding_js_1.toolReturnsAndServerClaims, agentic_coding_js_1.benchmarkScoreHides, agentic_coding_js_1.auditingAgentBenchmark, agentic_coding_js_1.gamingTheVerifier, agentic_coding_js_1.agentSaysDone,
@@ -76,4 +77,5 @@ exports.allLessons = [
     ...ai_workflow_js_1.quiz837Lessons,
     ...ai_workflow_js_1.quiz838Lessons,
     ...ai_workflow_js_1.quiz839Lessons,
+    ...ai_code_review_js_1.quiz844Lessons,
 ];

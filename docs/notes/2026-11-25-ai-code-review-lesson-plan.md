@@ -464,3 +464,24 @@ only.
 ## Decision log
 
 The batches log each decision here, with the ticket id first.
+
+- QUIZ-844-1. How many groups does the area opening add to `groups.ts`? All
+  six, in the categories order, five of them empty. The dispatch brief asked
+  for six, and an empty group lists no row. So the group-title literal is
+  whole now, and the later batches add ids only, not titles.
+- QUIZ-844-2. Which figure of `-111` takes the gap guesser? 35.2 percent, the
+  single value in the claim. "Over 90 percent" is a lower bound of a subset,
+  so it stays in the finding text.
+- QUIZ-844-3. Does `-111` give its figures to one study? No. The boundary lists
+  three samples, so the lesson gives the figures to the row and says that the
+  row does not name the models.
+- QUIZ-844-4. How does the lesson name Copilot in `-02`? As "the Copilot
+  product", because a product is not a model (QUIZ-757-3).
+- QUIZ-844-5. Does `-02` keep the 2022 era of its hallucinated-object source?
+  No. The `-02` boundary names that source by number only, and its models are
+  in the `-01` boundary. The lesson says "an earlier study".
+- QUIZ-844-6. `-63` takes two gap rounds, 1,082 and 177, on a slider in
+  programs, not in percent, because the claim gives counts.
+- QUIZ-844-7. `wrong-answers-that-run` sets no `seeLessonId`. Its next
+  lesson, `a-different-defect-profile`, is in QUIZ-845, and that merge adds
+  the link (QUIZ-753-3).
