@@ -1,2 +1,3 @@
 scripts/hooks/* text eol=lf
 .gitmessage text eol=lf
+server/src/domain/dist/** text eol=lf
