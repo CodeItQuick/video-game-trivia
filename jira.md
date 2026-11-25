@@ -65,6 +65,7 @@
 | E56 | Agent Specs & Planning Lessons | Write a lesson for each Agent Specs & Planning claim that keys a question, 111 claims in 35 lessons under six groups, as E55 did for Vibe Coding. |
 | E57 | Building on LLM APIs Lessons | Write a lesson for each Building on LLM APIs claim that keys a question, 116 claims in 40 lessons under six groups, as E56 did for Agent Specs & Planning. |
 | E58 | AI-Assisted Workflow Lessons | Write a lesson for each AI-Assisted Workflow claim that keys a question, 113 claims in 35 lessons under five groups, as E57 did for Building on LLM APIs. |
+| E59 | Reviewing AI-Generated Code Lessons | Write a lesson for each Reviewing AI-Generated Code claim that keys a question, 97 claims in 35 lessons under six groups, as E58 did for AI-Assisted Workflow. |
 
 ---
 
@@ -32533,6 +32534,555 @@ work runs on the machine, or it fails with a message that names the cause.
 - The test passes three times in a row with two other test runs active
 
 ---
+
+## E59 — Reviewing AI-Generated Code Lessons
+
+Filed on 2026-11-25, after E58. The user asked for lessons for the Reviewing
+AI-Generated Code branch, the same way as the other lesson epics, with this
+backlog as the record.
+
+**The measure.** `claims-without-lesson.mjs ai_code_review` lists 97 claims,
+and the area has no lesson. No lesson of another area names an
+`ai_code_review` claim. The seven contested rows `-28`, `-37`, `-42`, `-56`,
+`-65`, `-77` and `-89` and the retired row `-24` are in no lesson. All 97
+listed claims go into 35 lessons under the six categories, in 12 batches. Each
+of the 13 folklore rows keys a distractor, so each one is the myth of one
+lesson. Generated Code Defects has no folklore row, so its six lessons have no
+myth. `docs/notes/2026-11-25-ai-code-review-lesson-plan.md` holds the
+lessons, the claims, the myths, the games and the boss count of each lesson,
+the reading order, the links and the risks.
+
+**Rules.** Each batch follows `writing-a-lesson`, so each lesson is in the
+build order from its first commit: a hook, a guess before any figure, one
+finding a page with its check and badge, asides, the table as a recap and a
+ship-it payoff. Each sentence keeps the tool, model generation or year and
+the population of its row. `-93` and `-108` measure students, and `-38`,
+`-81`, `-82` and `-85` measure tasks that are not code. No sentence applies
+such a finding to professional reviewers. A product such as Copilot, Claude
+Code or RevMate is not a model. A badge holds at most 8 words, and a guess
+round uses the unit `%`. Each lesson keys eight questions or more, so each
+lesson fills its five boss slots. A lesson states no finding that ADR 0003
+gives to `security`, `code_quality`, `prompting` or `ai_workflow`. Lesson 9
+links to `checking-its-own-work` for `-10`, and lesson 15 links to
+`cannot-read-cannot-check` for `-93`. The user reads each batch before its
+ticket is marked done (`writing-a-lesson`, step 8).
+
+**How the batches run.** QUIZ-844 opens the area and lands on
+`more-lessons-available` first, after a fresh agent read. Each later batch
+runs in its own git worktree on its own ticket branch,
+`quiz-<n>-ai-code-review`, branched from the tip of `more-lessons-available`
+after QUIZ-844. Each batch checks its base commit before its first edit,
+because E56 and E58 worktrees started from `main`. It merges into
+`more-lessons-available` with a real merge commit as soon as it is done. Each
+batch carries its rebuilt `server/src/domain/dist`, and the domain build runs
+again after each merge, so the merge result carries the rebuilt output. The
+claims script runs after each merge. A fresh agent reads each batch against
+its ledger rows. If the read finds a sentence that states more than its row,
+the batch fixes the sentence and a second read runs. If the second read still
+finds one, the work stops and the user gets a report. QUIZ-810 is still open,
+so a test that times out under load is rerun with a longer timeout and
+logged, not changed.
+
+**Close.** QUIZ-855 closes the epic after its batch merges, as E57 did on its
+last batch. The pass test runs over the whole area: the claims script prints
+0, each lesson has a group and an `order` that `groups.ts` reads, each lesson
+draws at 1280 px and 375 px with no sideways scroll, and a fresh agent read
+finds no overclaim. Then `adversarial-pr-review` runs on the epic diff from
+its merge base. The tickets and the epic are marked done in the same change
+as `NOW.md`. The user gets one report.
+
+**Open decisions.** None. Every listed claim has a lesson, and every folklore
+row is a myth. `-10` and `-93` each duplicate a claim of another area. Each
+one stays in this epic, because the build checks for one lesson a claim
+inside one area only.
+
+**Value:** a Reviewing AI-Generated Code player can read a lesson before a
+sitting, and each question on a lesson claim links to its lesson.
+
+---
+
+### QUIZ-844 · Open the area, and write the bug pattern, API and wrong answer lessons
+**Type:** Content | **Priority:** P2
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 1 Recurring bug patterns, 2 Invented and misused APIs, and 3 Wrong answers that run of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9.
+
+**This batch opens a new area.** Add `domain/src/lessons/ai_code_review.ts`,
+with a marked section for each batch, and wire it into
+`domain/src/lessons/index.ts`. Add an `ai_code_review` entry to
+`domain/src/lessons/groups.ts` built from `AI_CODE_REVIEW_CATEGORIES`, add
+the four `ai_code_review` tiers to `lessonBanks` in
+`domain/src/lessons/boss-fight.ts`, and set the per-area count literal in
+`server/tests/role-track.test.js`. Update the literals in
+`domain/tests/lessons.test.ts`. Check that `areaOf('ai-code-review')` gives
+`ai_code_review`, so that the branch lists its lessons. Commit the area
+opening on its own, and land this batch on `more-lessons-available` before
+any other batch branches from it.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons, and the
+area exists for the parallel batches. The cost without it: the questions on
+these claims link to no lesson, and no other batch can start.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- The full test suite exits 0, and the branch lists the three lessons
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the bug pattern, API and wrong answer lessons`
+
+---
+
+### QUIZ-845 · Write the defect profile, task size and efficiency lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 4 A different defect profile, 5 Harder and wider tasks, and 6 Passing but slow of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-845-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the defect profile, task size and efficiency lessons`
+
+---
+
+### QUIZ-846 · Write the test proof, inherited bug and self-check lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 7 Passing tests are not proof, 8 Tests that inherit the bug, and 9 Asking it to check its own code of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 7
+opens the Verification & Tests group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-846-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the test proof, inherited bug and self-check lessons`
+
+---
+
+### QUIZ-847 · Write the feedback, coverage and broken test lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 10 Feedback that fixes, 11 Coverage is not strength, and 12 Generated tests that do not run of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-847-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the feedback, coverage and broken test lessons`
+
+---
+
+### QUIZ-848 · Write the attention, reviewer bias and judgment lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 13 How closely reviewers look, 14 What sways a reviewer, and 15 Judging generated code of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 13
+opens the Human Review group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-848-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the attention, reviewer bias and judgment lessons`
+
+---
+
+### QUIZ-849 · Write the agent review, repeat reviewer and accountability lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 16 Reviewing agent pull requests, 17 Repeat reviewers and ownership, and 18 Who stays accountable of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-849-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the agent review, repeat reviewer and accountability lessons`
+
+---
+
+### QUIZ-850 · Write the acceptance, explanation and verification cost lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 19 What acceptance measures, 20 Explanations and summaries, and 21 Cheaper to check of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 19
+opens the Trust & Acceptance group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-850-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the acceptance, explanation and verification cost lessons`
+
+---
+
+### QUIZ-851 · Write the suggestion use, review setup and AI-first review lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 22 When a suggestion gets used, 23 Setting up the reviewer, and 24 Starting from an AI review of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 24
+opens the AI Reviewers group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-851-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the suggestion use, review setup and AI-first review lessons`
+
+---
+
+### QUIZ-852 · Write the model judge, real pull request and false alarm lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 25 Models judging code, 26 AI reviewers on real pull requests, and 27 False alarms and filters of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-852-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the model judge, real pull request and false alarm lessons`
+
+---
+
+### QUIZ-853 · Write the review comment, AI suggestion and reviewer coverage lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 28 Comments that lead to change, 29 AI suggestions against human ones, and 30 Who reviews agent pull requests of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 30
+opens the Pull Request Outcomes group, so the batch grows the group-title
+and boss-count literals of `domain/tests/lessons.test.ts`. Write the batch in its
+own worktree on `quiz-853-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the review comment, AI suggestion and reviewer coverage lessons`
+
+---
+
+### QUIZ-854 · Write the merge, merge proof and stalled pull request lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 31 Why agent pull requests merge, 32 Merged is not correct, and 33 Pull requests that stall of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Write the batch in its
+own worktree on `quiz-854-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**Value alone:** Reviewing AI-Generated Code gains three lessons. The cost without it: the questions on these claims link to no lesson.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- `npm run build` in `domain/` exits 0, and the lesson count tests are updated
+- A question on a lesson claim links to that lesson
+- Each lesson draws at desktop width and at 375 px, with no sideways scroll
+- A fresh agent reads the batch against its ledger rows
+- The claims script runs after the merge, and lists none of the batch claims
+- `writing-a-lesson` carries each gap that this run found
+- The user read the batch
+
+**Commit:** `! C Add the merge, merge proof and stalled pull request lessons`
+
+---
+
+### QUIZ-855 · Write the revert and post-merge cost lessons
+**Type:** Content | **Priority:** P3
+
+**Depends on:** QUIZ-844
+**Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
+
+Lessons 34 Reverts and follow-up fixes, and 35 The cost after merge of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
+games of each lesson. Follow `writing-a-lesson` from step 1 to step 9. Lesson 35
+is the last lesson of the area, so it sets no `seeLessonId`. Write the batch in its
+own worktree on `quiz-855-ai-code-review`, and merge it into
+`more-lessons-available` with a real merge commit.
+
+**This batch closes E59.** After it merges, and after QUIZ-845 to QUIZ-854
+merge, run the pass test over the whole area, as E57 did on its last batch.
+
+**Value alone:** Reviewing AI-Generated Code gains two lessons, and the area
+is checked as one piece. The cost without it: the questions on these claims
+link to no lesson, and nothing checks the links, the groups and the reading
+order across all 35 lessons.
+
+**Acceptance Criteria:**
+- Each claim row and boundary is read before the text, and no sentence states
+  more than its row
+- Each sentence keeps the tool, model generation or year and the population
+  of its row
+- Each lesson has `findings` and an `order`, and no page before a guess game
+  shows the figure that it asks for
+- A claim moves to another lesson of the plan only with a log line, and the
+  plan table is updated to match
+- A question on a lesson claim links to that lesson
+- A fresh agent reads the batch against its ledger rows
+- `writing-a-lesson` carries each gap that this run found
+- QUIZ-844 to QUIZ-854 are merged into `more-lessons-available`
+- The claims script prints 0 for `ai_code_review`
+- Each of the 35 lessons has a group and an `order` that `groups.ts` reads
+- Each lesson draws at 1280 px and at 375 px, with no sideways scroll
+- A fresh agent read of the whole area finds no overclaim
+- `npm test`, `npm run build` in `domain/` and `npm run lint:domain` exit 0,
+  and domain line coverage does not go down from the baseline that the E59
+  Code Generation run recorded
+- `adversarial-pr-review` runs on the E59 diff from its merge base, and each
+  surviving finding is fixed, filed or accepted by the user
+- The user read the lessons
+- QUIZ-844 to QUIZ-855 and E59 are marked done, with `Shipped:` notes, in the
+  same change as `NOW.md`
+- The user gets one report: the claims script result, the lesson and ticket
+  counts, and the read results
+
+**Commit:** `! C Add the revert and post-merge cost lessons`, then
+`. d Close E59 Reviewing AI-Generated Code Lessons`
+
+---
+
+### QUIZ-856 · The Reviewing AI-Generated Code Open gaps give stale claim counts
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the Reverse Engineering scan of E59 on 2026-11-25.
+The Open gaps of `docs/research/practice/ai_code_review.md` say "the 98
+keyable claims", "Twenty-two claims carry the ceiling of five" and "Human
+Review 16". The rows give 97 keyable claims, 23 claims at five keys and 15
+Human Review claims. The cause is the same in each case: QUIZ-493 retired
+`-24`, and it rewrote `junior.ts#9` to key `-92`, so `-92` reached five keys.
+Research log pass 9 says "40 of 40 questions" and "62 keyable claims
+uncovered", with a date of its own. QUIZ-809, QUIZ-825 and QUIZ-841 found
+the same stale counts in other ledgers.
+
+The E59 plan also found that `ai_code_review-93` and `vibe_coding-22` grade
+the same 32 CS1 students and the same 32.5 percent figure. No ledger names
+the pair.
+
+The cost: a reader who trusts the Open gaps plans on one keyable claim too
+many, and looks for a sixteenth Human Review claim that is not there. A
+reader of either ledger does not know that the other ledger grades the same
+students.
+
+**Value alone:** the ledger states the counts that are on disk, or dates the
+counts that it gives, and it names the duplicated pair.
+
+**Acceptance Criteria:**
+- The Open gaps give the current counts in a new paragraph, or date the old
+  counts as history
+- The overlap line of the ledger header records that `-93` and
+  `vibe_coding-22` grade the same 32 CS1 students and the same 32.5 percent
+- `validate-ledger.mjs` passes on the ledger
+- The domain build exits 0
+
+**Commit:** `. d Correct the stale Reviewing AI-Generated Code claim counts`
+
+---
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -33363,3 +33913,16 @@ work runs on the machine, or it fails with a message that names the cause.
 | QUIZ-841 | The AI-Assisted Workflow categories comment and Open gaps give stale claim counts                                             | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-842 | The role-track backend test fails under load                                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-843 | Split the generated citations file into one file per area                                                                     | E2 Tech Debt                                 | P3 | Yes       |
+| QUIZ-844 | Open the area, and write the bug pattern, API and wrong answer lessons                                                        | E59 Reviewing AI-Generated Code Lessons      | P2 | No        |
+| QUIZ-845 | Write the defect profile, task size and efficiency lessons                                                                    | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-846 | Write the test proof, inherited bug and self-check lessons                                                                    | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-847 | Write the feedback, coverage and broken test lessons                                                                          | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-848 | Write the attention, reviewer bias and judgment lessons                                                                       | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-849 | Write the agent review, repeat reviewer and accountability lessons                                                            | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-850 | Write the acceptance, explanation and verification cost lessons                                                               | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-851 | Write the suggestion use, review setup and AI-first review lessons                                                            | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-852 | Write the model judge, real pull request and false alarm lessons                                                              | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-853 | Write the review comment, AI suggestion and reviewer coverage lessons                                                         | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-854 | Write the merge, merge proof and stalled pull request lessons                                                                 | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-855 | Write the revert and post-merge cost lessons                                                                                  | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-856 | The Reviewing AI-Generated Code Open gaps give stale claim counts                                                             | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
