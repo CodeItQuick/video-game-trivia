@@ -485,3 +485,28 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-844-7. `wrong-answers-that-run` sets no `seeLessonId`. Its next
   lesson, `a-different-defect-profile`, is in QUIZ-845, and that merge adds
   the link (QUIZ-753-3).
+- QUIZ-848-1. Which claims give clues to the detective case of
+  `how-closely-reviewers-look`? `-16` only. A `-92` clue on the label works
+  against the culprit, because the label raised attention. Invented clues
+  rule out the skill of the reviewer and the size of the change, so the case
+  is illustrative.
+- QUIZ-848-2. Where does the myth `-41` sit? On the `-16` finding. Its
+  boundary states the `-16` result, and it shares [25] and [26]. The myth
+  text gives no year, because the years come from the `-16` row, not from
+  the `-41` boundary (QUIZ-768-5).
+- QUIZ-848-3. Which bins does the lineup of `what-sways-a-reviewer` take?
+  "The first one was accepted more" and "Acceptance did not change". `-18`
+  states no change, so it takes a bin of its own (QUIZ-758-1).
+- QUIZ-848-4. The gap guesser of `judging-generated-code` takes two rounds on
+  `-19`, 49 and 74 percent. The claim gives both values and names the side of
+  each.
+- QUIZ-848-5. `-17`, `-18` and `-19` name no model, and `-93` names only "a
+  2023 model" for one of its two sources. Each finding says that the row does
+  not name the model. The plan already lists these rows, so no ticket is
+  filed.
+- QUIZ-848-6. The contested rows `-37` and `-42` bear on the label finding
+  `-18`. `what-sways-a-reviewer` names the subject in `notCovered`, says that
+  the ledger keeps it contested, and states no direction.
+- QUIZ-848-7. The links: lesson 13 to 14, 14 to 15, and 15 to
+  `cannot-read-cannot-check`, the plan Overlap link. The link from lesson 12
+  to lesson 13 is added at merge (QUIZ-753-3).
