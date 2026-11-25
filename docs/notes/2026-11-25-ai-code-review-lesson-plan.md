@@ -485,3 +485,26 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-844-7. `wrong-answers-that-run` sets no `seeLessonId`. Its next
   lesson, `a-different-defect-profile`, is in QUIZ-845, and that merge adds
   the link (QUIZ-753-3).
+- QUIZ-845-1. Which figure of `-06` takes the gap guesser? 22.7 percent, the
+  single value in the claim. "More than 15 percent" is a lower bound, so it
+  stays in the finding text.
+- QUIZ-845-2. How does the lesson name the five assistants of `-06`? It says
+  that the row does not name the assistants or their models, because the
+  boundary only counts them.
+- QUIZ-845-3. Which figures of lesson 5 take the gap guesser? 43.4 percent of
+  `-62` (hard problems) and 20.73 percent of `-86` (GPT-4 on EvoCodeBench).
+  89.3 percent goes in the reveal. The `-86` boundary does not map its three
+  figures to its three sources, so the finding lists the sources without a
+  year for each figure, and the GPT-4 round gives no year.
+- QUIZ-845-4. `-87` does not map its 500 annotated failures to one source. The
+  check and the badge give the row years, 2024 to 2026, not one study.
+- QUIZ-845-5. `-88` takes two gap rounds: 3.12 times, on a slider from 0 to 10
+  in times, and about 62 percent, with "about" kept in the question and the
+  reveal. The most efficient model is not named in the row.
+- QUIZ-845-6. The contested rows `-65` (lesson 4) and `-89` (lesson 6) go in
+  `notCovered` as contested, with no direction.
+- QUIZ-845-7. Each of the three lessons keeps its ship-it: each finding rules
+  out one option, and the takeaway answers every finding.
+- QUIZ-845-8. `passing-but-slow` sets no `seeLessonId`. Its next lesson,
+  `passing-tests-are-not-proof`, is in QUIZ-846, and that merge adds the link
+  (QUIZ-753-3).
