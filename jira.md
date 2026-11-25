@@ -33082,6 +33082,28 @@ counts that it gives, and it names the duplicated pair.
 
 **Commit:** `. d Correct the stale Reviewing AI-Generated Code claim counts`
 
+### QUIZ-857 · Two game.test.ts tests failed once in a full domain run
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the QUIZ-846 merge of E59 on 2026-11-25.
+One full `npm --prefix domain test -- --run` failed two tests in
+`domain/tests/game.test.ts`. "plays a three-player game through GameRunner
+and logs a score" got no "now has n/n correct answers" line. "getLastQuestionDetails()
+carries citations for a researched bank" got `system_design-45` where it
+expected a `software_testing` id. The next full run passed 958 of 958, and
+five runs of `game.test.ts` alone passed 72 of 72. Both tests look like they
+depend on a random draw that the test does not control.
+
+The cost: a merge check fails with no change behind it, and the person
+reruns the suite and learns to ignore a red run.
+
+**Value alone:** the two tests control the draw, or the ticket records the
+seed or the input that fails.
+
+**Acceptance Criteria:**
+- The cause of each failure is named
+- Each test controls its random input, or the ticket says why it cannot
+- Fifty runs of `game.test.ts` in a row pass in `domain/`
+
 ---
 ## Summary Table
 
@@ -33926,3 +33948,4 @@ counts that it gives, and it names the duplicated pair.
 | QUIZ-854 | Write the merge, merge proof and stalled pull request lessons                                                                 | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
 | QUIZ-855 | Write the revert and post-merge cost lessons                                                                                  | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
 | QUIZ-856 | The Reviewing AI-Generated Code Open gaps give stale claim counts                                                             | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-857 | Two game.test.ts tests failed once in a full domain run                                                                       | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
