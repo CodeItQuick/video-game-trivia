@@ -32481,7 +32481,8 @@ checks the links, the groups and the reading order across all 35 lessons.
 ---
 
 ### QUIZ-841 · The AI-Assisted Workflow categories comment and Open gaps give stale claim counts
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25. The `ai-workflow-categories.ts` comment dates the count of 22 to QUIZ-410 and gives 113. A new Open gaps paragraph and pass 9 of the research log in `docs/research/practice/ai_workflow.md` give the counts on disk: 400 questions, and all 113 strong or moderate claims key a question. The pass 8 paragraph dates its count. `validate-ledger.mjs` passes, and the domain build exits 0.
 **Discovered by:** the Reverse Engineering scan of E58 on 2026-11-24.
 `domain/src/ai_workflow_questions/ai-workflow-categories.ts:16-17` says "Five
 and not six, because the ledger holds 22 keyable claims". The ledger
@@ -33358,6 +33359,6 @@ work runs on the machine, or it fails with a message that names the cause.
 | QUIZ-838 | Write the added load, trust and code check lessons                                                                            | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-839 | Write the offloaded thinking and critical thinking lessons                                                                    | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-840 | Close E58 with the pass test and the review                                                                                   | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
-| QUIZ-841 | The AI-Assisted Workflow categories comment and Open gaps give stale claim counts                                             | E58 AI-Assisted Workflow Lessons             | P3 | No        |
+| QUIZ-841 | The AI-Assisted Workflow categories comment and Open gaps give stale claim counts                                             | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-842 | The role-track backend test fails under load                                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | No        |
 | QUIZ-843 | Split the generated citations file into one file per area                                                                     | E2 Tech Debt                                 | P3 | Yes       |
