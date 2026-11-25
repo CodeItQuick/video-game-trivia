@@ -340,7 +340,7 @@ export const aDifferentDefectProfile: Lesson = {
             {
                 text: 'Merge now, and leave the flagged smells for a later change to clean up.',
                 claimId: 'ai_code_review-06',
-                feedback: 'The finding "Cleaned up later against left in place" rules this out.',
+                feedback: 'The finding "Cleaned up later against left in place" rules out trust that a later change removes every flagged issue.',
             },
             {
                 text: 'Look for repetition, unused constructs and leftover debugging code, and fix the flagged issues before the merge.',
@@ -376,7 +376,7 @@ export const harderAndWiderTasks: Lesson = {
             // QUIZ-845. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
                 ['Easy problems against hard problems', 'Suggestions accepted on 89.3 percent of easy LeetCode problems against 43.4 percent of hard ones', 'Copilot, 2024 to 2025, model not named'],
-                ['Competition problems against repository tasks', 'GPT-4 passed 20.73 percent of EvoCodeBench, GPT-5 37.57 percent of masked-file reconstructions, the best model 45.6 percent of class-level tasks', 'Models from 2024 to 2026, best model not named'],
+                ['Competition problems against repository tasks', 'GPT-4 passed 20.73 percent of EvoCodeBench. GPT-5 passed 37.57 percent of masked-file reconstructions with full context. The best model passed 45.6 percent of class-level tasks.', 'Models from 2024 to 2026, best model not named'],
                 ['Code inside the function against code outside it', 'Fails far more often when the task depends on code outside the class or function', 'Four tools in 2024, nine 2023 to 2024 models'],
                 ['Logic and dependency errors against syntax slips', '56.2 percent logic errors and 38.0 percent dependency errors, of 500 annotated class-level failures', 'Five frontier models, CodeGPT, CodeT5 and CodeLlama, 2024 to 2026'],
             ],
