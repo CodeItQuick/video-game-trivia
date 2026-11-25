@@ -282,15 +282,15 @@ exports.modelsJudgingCode = {
     idea: 'Suppose that a model writes a change, and you want a second model to say whether the change is correct before a person looks at it. That sounds like a cheap first pass. You give the judge the diff, you ask it to explain each defect and propose a fix, and you pick a judge from another model family to be safe. How far can you trust its verdict? This lesson looks at models that judge code, in studies from 2025 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Three cards. LLM reviewers judged generated code correct only about two times in three, and worse without the problem description: GPT-4o at 68.5 and Gemini 2.0 Flash at 63.9 percent on 492 generated code blocks in 2025. LLMs often misclassified correct code as defective, and prompts that require an explanation and a fix raised the misjudgment rate, for several 2025 models in one study. A reviewer from another model family was not significantly better than the same model in a fresh session, with three 2026 reviewer models.',
+        alt: 'Three cards. LLM reviewers judged generated code correct only about two times in three, and worse without the problem description. Overall, GPT-4o was at 68.5 and Gemini 2.0 Flash at 63.9 percent on 492 generated code blocks in 2025. LLMs often misclassified correct code as defective, and prompts that require an explanation and a fix raised the misjudgment rate, for several 2025 models in one study. A reviewer from another model family was not significantly better than the same model in a fresh session, with three 2026 reviewer models.',
         graphic: {
             kind: 'lineup',
             prompt: 'Each card compares two sides of one row. Which side did better?',
             bins: ['The first one did better', 'The second one did better', 'Not significantly better'],
             // QUIZ-852. The recap after the findings, one card for each finding, in their order. The -110 card takes the form "B, against A" so that each bin gets a card (QUIZ-771-2). The -48 card takes its first clause (QUIZ-758-1).
             cards: [
-                { label: 'Judging generated code: without the problem description, against with it', bin: 1, result: 'The judges did worse without the problem description. GPT-4o was at 68.5 and Gemini 2.0 Flash at 63.9 percent on 492 code blocks in 2025.' },
-                { label: 'Judging correct code: a plain prompt, against a prompt that asks for an explanation and a fix', bin: 0, result: 'The prompt that asks for an explanation and a fix raised the misjudgment rate, for several 2025 models in one study.' },
+                { label: 'Judging generated code: without the problem description, against with it', bin: 1, result: 'The judges did worse without the problem description. Overall, GPT-4o was at 68.5 and Gemini 2.0 Flash at 63.9 percent on 492 code blocks in 2025.' },
+                { label: 'Judging correct code: a prompt without that requirement, against a prompt that asks for an explanation and a fix', bin: 0, result: 'The prompt that asks for an explanation and a fix raised the misjudgment rate, for several 2025 models in one study.' },
                 { label: 'Reviewing generated code: a reviewer from another model family, against the same model in a fresh session', bin: 2, result: 'The other family was not significantly better, in 900 review sessions with three 2026 reviewer models.' },
             ],
         },
@@ -346,7 +346,7 @@ exports.modelsJudgingCode = {
         ],
     },
     bossFight: {
-        notCovered: 'This lesson does not cover whether a second model from another family catches what the first model missed, which the evidence leaves contested.',
+        notCovered: 'This lesson does not cover how AI reviewers do on real pull requests.',
         seeLessonId: 'ai-reviewers-on-real-pull-requests',
     },
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
@@ -394,7 +394,7 @@ exports.aiReviewersOnRealPullRequests = {
             badge: 'Five 2026 models, one study',
             aside: {
                 heading: 'Performance bugs',
-                text: 'The same study found that recall on performance bugs was near zero. That figure is for the five 2026 models of the study. The lesson on code that passes and runs slow covers how such code looks.',
+                text: 'The row also reports that recall on performance bugs was near zero. The row does not say which source measured it.The lesson on code that passes and runs slow covers how such code looks.',
             },
         },
     ],
@@ -489,7 +489,7 @@ exports.falseAlarmsAndFilters = {
         },
         {
             heading: 'Industrial reviewers that filter their own comments',
-            text: 'What does an AI reviewer that filters its own comments deliver? Industrial AI reviewers that filter their own comments for precision reached about 75 percent precision. Developers changed code after 38.7 percent of the comments, and the reviewers cut human-written comments by about a third. The row draws on BitsAI-CR at ByteDance in 2025 and RovoDev at Atlassian over one year in 2026, and the teams that built them reported both. The row does not name the models.',
+            text: 'What does an AI reviewer that filters its own comments deliver? Industrial AI reviewers that filter their own comments for precision reached about 75 percent precision. The code changed after 38.7 percent of the comments, and the reviewers cut human-written comments by about a third. The row draws on BitsAI-CR at ByteDance in 2025 and RovoDev at Atlassian over one year in 2026, and the teams that built them reported both. The row does not name the models.',
             claimId: 'ai_code_review-96',
             check: { statement: 'Teams that built BitsAI-CR and RovoDev reported about 75 percent precision for their AI reviewers.', verdict: 'True' },
             badge: 'BitsAI-CR and RovoDev, reported by builders',
@@ -504,9 +504,9 @@ exports.falseAlarmsAndFilters = {
                 reveal: 'It removed 94 to 98 percent of the false alarms, with several 2025 models in one study.',
             },
             {
-                question: 'Industrial AI reviewers that filter their own comments, BitsAI-CR and RovoDev: after what percent of their comments did developers change the code?',
+                question: 'Two industrial AI reviewers that filter their own comments, BitsAI-CR and RovoDev, in one row: after what percent of the comments did the code change?',
                 min: 0, max: 100, low: 38.7, high: 38.7, unit: '%', claimId: 'ai_code_review-96',
-                reveal: 'Developers changed code after 38.7 percent of the comments, as the teams that built the tools reported.',
+                reveal: 'The code changed after 38.7 percent of the comments.',
             },
         ],
     },
