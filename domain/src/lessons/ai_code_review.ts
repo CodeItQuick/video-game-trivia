@@ -288,13 +288,13 @@ export const feedbackThatFixes: Lesson = {
     idea: 'Suppose that a generated function fails, and you send it back to the model for a fix. The easy feedback is the model\'s own: ask it what went wrong, or let it write tests and repair against them. Other feedback takes more work, from an analyzer, a person or a written specification. Does the kind of feedback change the fix? This lesson looks at feedback for generated code, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Self-repair is limited by the quality of its feedback: feedback from a stronger model or an expert human unlocked gains that the model\'s own feedback did not, for GPT-3.5 and GPT-4 in 2023, and self-generated tests biased the repair in a 2025 study whose models the row does not name. Feeding static-analysis findings back to GPT-4o in 2025 cut readability violations from over 80 to 11 percent and reliability warnings from over 50 to 11 percent in ten rounds. In one 2026 study of Claude Opus 4.8 on 500 real issues, a correct formal specification lifted resolution from 85 to 95 percent, while an agent that wrote its own gained nothing and only 56 percent of its specifications passed audit.',
+        alt: 'Self-repair is limited by the quality of its feedback: feedback from a stronger model or an expert human unlocked gains that the model\'s own feedback did not, for GPT-3.5 and GPT-4 in 2023, and self-generated tests biased the repair on self-contained Python tasks, in a 2025 study whose models the row does not name. Feeding static-analysis findings back to GPT-4o in 2025 cut readability violations from over 80 to 11 percent and reliability warnings from over 50 to 11 percent in ten rounds. In one 2026 study of Claude Opus 4.8 on 500 real issues, a correct formal specification lifted resolution from 85 to 95 percent, while an agent that wrote its own gained nothing and only 56 percent of its specifications passed audit.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and years'],
             // QUIZ-847. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Its own feedback against feedback from outside', 'Feedback from a stronger model or an expert human unlocked gains that its own feedback did not, and self-generated tests biased the repair', 'GPT-3.5 and GPT-4 (2023), and a 2025 study, models not named'],
+                ['Its own feedback against feedback from outside', 'Feedback from a stronger model or an expert human unlocked gains that its own feedback did not, and self-generated tests biased the repair on self-contained Python tasks','GPT-3.5 and GPT-4 (2023), and a 2025 study, models not named'],
                 ['Analyzer warnings before and after ten rounds of feedback', 'Readability violations from over 80 to 11 percent, and reliability warnings from over 50 to 11 percent', 'GPT-4o (2025), and open models on C code (2024)'],
                 ['A correct specification against one the agent wrote', 'A correct formal specification lifted resolution from 85 to 95 percent, the agent\'s own gained nothing, and 56 percent of its own passed audit', 'Claude Opus 4.8, 2026, one study'],
             ],
@@ -318,7 +318,7 @@ export const feedbackThatFixes: Lesson = {
             badge: 'GPT-4o, 2025, and open models, 2024',
             aside: {
                 heading: 'Warnings, not failures',
-                text: 'The outcome in this row is a count of analyzer findings, not confirmed failures. PythonSecurityEval is the name of the benchmark, and the row counts readability and reliability warnings, not vulnerabilities. The row does not measure whether the code then gave the right output.',
+                text: 'The outcome in this row is a count of analyzer findings, not confirmed failures. PythonSecurityEval is the name of the benchmark, and the row counts readability and reliability warnings, not vulnerabilities. The row gives no figure for whether the code then gave the right output.',
             },
         },
         {
