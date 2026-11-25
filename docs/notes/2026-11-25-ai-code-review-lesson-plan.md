@@ -735,3 +735,41 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-853-9. The group-title literal did not change. QUIZ-844-1 already
   declared all six groups, so lesson 30 adds an id to Pull Request Outcomes
   only.
+- QUIZ-854-1. Which bins does the lineup of `why-agent-pull-requests-merge`
+  take? "The first side came out ahead" and "The second side came out ahead",
+  with the measure first in each card label (QUIZ-761-2). The four rows
+  measure different things (merge rate, rejection reasons, odds of a merge, a
+  forecast), so "did better" does not fit each card.
+- QUIZ-854-2. `-35` and `-54` state no second side in the claim. `-35` takes
+  "against other reasons" from its own "mostly". `-54` takes the pair that its
+  boundary measures, repository context against agent identity (QUIZ-759-1).
+- QUIZ-854-3. The AIDev caveat of `-33` and `-36` (one enterprise outside
+  AIDev, trends that flip under analysis choices) goes in one aside on the
+  `-33` finding, because both boundaries carry the same words.
+- QUIZ-854-4. The `[138]` part of the `-54` boundary (82 percent accuracy,
+  repository context the strongest signal) goes in an aside, not in the
+  finding text, because the finding reads whole without it.
+- QUIZ-854-5. `-34` gives three figures to three sources that the boundary
+  does not map. The lesson gives each figure to the row (log entry 188), and
+  the gap round takes 35.7, the first value.
+- QUIZ-854-6. `-52` names Claude Code, a product. The lesson says that the row
+  does not name the models (QUIZ-757-3). "567 Claude Code pull requests" is
+  the sample, so no sentence says that all 567 merged.
+- QUIZ-854-7. The myth `-47` sits on the `-34` finding with `withMyth`. Its
+  boundary shares [55] and [56] with `-34`, and it states the same question
+  (QUIZ-760-4).
+- QUIZ-854-8. `pull-requests-that-stall` orders its findings `-55`, `-57`,
+  `-53`, from the reader's case (a stuck review) to who opened it and what it
+  touches. The gap guesser takes two rounds on `-57`, 4.52 and 5.16 times,
+  on a slider from 0 to 10. 31 percent stays in the finding text.
+- QUIZ-854-9. `-53` grades the review and the merge of security-related pull
+  requests, not a vulnerability. An aside says so, and `notCovered` names the
+  security subject with no link (QUIZ-756-1).
+- QUIZ-854-10. `pull-requests-that-stall` sets no `seeLessonId`. Its next
+  lesson, `reverts-and-follow-up-fixes`, is in QUIZ-855, and that merge adds
+  the link (QUIZ-753-3). The link from lesson 30 to lesson 31 is added at the
+  QUIZ-853 merge.
+- QUIZ-854-11. The domain build reported the generated citations as stale on
+  this Windows worktree. `node scripts/generate-citations.mjs` ran, and
+  `git diff --ignore-cr-at-eol` showed no content change, so neither file is
+  committed (log entries 341 and E52-4).

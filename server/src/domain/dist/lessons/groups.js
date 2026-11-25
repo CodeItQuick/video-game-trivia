@@ -466,6 +466,9 @@ exports.lessonGroups = {
         ]),
         reviewGroup(pullRequestOutcomes, [
             'who-reviews-agent-pull-requests',
+            'why-agent-pull-requests-merge',
+            'merged-is-not-correct',
+            'pull-requests-that-stall',
         ]),
     ],
 };

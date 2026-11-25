@@ -501,6 +501,9 @@ export const lessonGroups: Readonly<Record<string, readonly LessonGroup[]>> = {
         ]),
         reviewGroup(pullRequestOutcomes, [
             'who-reviews-agent-pull-requests',
+            'why-agent-pull-requests-merge',
+            'merged-is-not-correct',
+            'pull-requests-that-stall',
         ]),
     ],
 };
