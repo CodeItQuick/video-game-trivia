@@ -587,3 +587,29 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-848-7. The links: lesson 13 to 14, 14 to 15, and 15 to
   `cannot-read-cannot-check`, the plan Overlap link. The link from lesson 12
   to lesson 13 is added at merge (QUIZ-753-3).
+- QUIZ-849-1. Which finding of `who-stays-accountable` carries the `-80` myth?
+  `-51`. The myth answers the question of `-51` (how reviewers judge an
+  AI-authored change) and of `-118` (why agent pull requests get rejected).
+  The skill then takes the finding whose source the myth shares, and `-80`
+  shares [72] with `-51` only (QUIZ-760-4).
+- QUIZ-849-2. What baseline does the 11.8 percent of `-30` take? None. The row
+  says "11.8 percent more rounds when reviewing AI-generated code" and names no
+  baseline, so the gap round, the finding and the table keep the row words.
+- QUIZ-849-3. Which ship-it option does `-116` rule out? An "expect" option,
+  "Run the review as for a human pull request, and expect the same social talk
+  and the same share of bot comments". The row is descriptive and states no
+  action (log entries 174 and 196).
+- QUIZ-849-4. The `repeat-reviewers-and-ownership` detective case is
+  illustrative. Its clues on pull request size and bugs after merge are
+  invented, and they rule out the two wrong suspects. The culprit uses the
+  `-58` words "as they gain experience", not "habituation" from the `-79`
+  folklore boundary.
+- QUIZ-849-5. `who-stays-accountable` takes two gap rounds, 28.3 (`-94`) and
+  84.2 (`-118`). The 80.0 percent and the 3.5 times stay in the finding text,
+  so a page before the guesser shows neither figure.
+- QUIZ-849-6. The three myths give the year that their sources were published
+  (2026). The `-78`, `-79` and `-80` boundaries name no agent, so a myth adds
+  no "2025 agents" from another row (QUIZ-768-5).
+- QUIZ-849-7. `who-stays-accountable` sets no `seeLessonId`. Its next lesson,
+  `what-acceptance-measures`, is in QUIZ-850, and that merge adds the link
+  (QUIZ-753-3).
