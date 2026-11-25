@@ -431,7 +431,11 @@ exports.lessonGroups = {
             'wrong-answers-that-run',
         ]),
         reviewGroup(verificationTests, []),
-        reviewGroup(humanReview, []),
+        reviewGroup(humanReview, [
+            'reviewing-agent-pull-requests',
+            'repeat-reviewers-and-ownership',
+            'who-stays-accountable',
+        ]),
         reviewGroup(trustAcceptance, []),
         reviewGroup(aiReviewers, []),
         reviewGroup(pullRequestOutcomes, []),

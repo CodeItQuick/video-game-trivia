@@ -271,3 +271,317 @@ export const wrongAnswersThatRun: Lesson = {
 };
 
 export const quiz844Lessons: readonly Lesson[] = [recurringBugPatterns, inventedAndMisusedApis, wrongAnswersThatRun];
+
+// ---- QUIZ-849: lessons 16 to 18, Human Review. ----
+
+export const reviewingAgentPullRequests: Lesson = {
+    id: 'reviewing-agent-pull-requests',
+    area: 'ai_code_review',
+    title: 'Reviewing agent pull requests',
+    claimIds: ['ai_code_review-07', 'ai_code_review-116', 'ai_code_review-30', 'ai_code_review-78'],
+    headings: {
+        idea: 'Does a Tidy Agent Pull Request Need Less From You?',
+        show: 'How People Review Agent Pull Requests',
+        apply: 'Reviewing the Agent Pull Request',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that a coding agent opens a pull request on your project, and it lands in your queue. The diff is tidy, the description is polite, and the build is green. An AI reviewer already left its comments, so you plan a quick pass and an approval. Does a tidy agent pull request need less from you? This lesson looks at how people review agent pull requests, in studies of 2025 agents.',
+    show: {
+        illustrative: false,
+        alt: 'Agent-authored pull requests miss reuse opportunities and carry more redundancy than human ones, while reviewers react to them with more neutral or positive sentiment, in one mining study on the AIDev dataset of 2025 agents. Reviews of agent pull requests are more analytic and less social than reviews of human ones, and draw proportionally more bot comments, in one study of 40,214 pull requests from five 2025 agents. Human reviewers give feedback that AI reviewers do not, on understanding, testing and knowledge transfer, and exchange 11.8 percent more rounds when reviewing AI-generated code, in two sources on 2025 agents.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Agents and sources'],
+            // QUIZ-849. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Agent pull requests against human ones, in code and reaction', 'Less reuse and more redundancy, with a more neutral or positive reaction from reviewers', 'One mining study, AIDev, 2025 agents'],
+                ['Reviews of agent pull requests against reviews of human ones', 'More analytic, less social, and proportionally more bot comments', 'One study, 40,214 pull requests, five 2025 agents'],
+                ['Human reviewers against AI reviewers on AI-generated code', 'Human feedback on understanding, testing and knowledge transfer that AI reviewers do not give, and 11.8 percent more rounds', 'Two sources, 2025 agents'],
+            ],
+            claimIds: ['ai_code_review-07', 'ai_code_review-116', 'ai_code_review-30'],
+        },
+    },
+    // QUIZ-849. From the reader's own case (the tidy diff and the reaction to it), to the shape of the review, to what a human reviewer adds.
+    findings: [
+        {
+            heading: 'Agent pull requests against human ones, in code and reaction',
+            text: 'Is a tidy agent pull request as lean as it looks? Agent-authored pull requests miss reuse opportunities and carry more redundancy than human ones. At the same time, reviewers react to them with more neutral or positive sentiment. One mining study on the AIDev dataset of 2025 agents found this. The row names the sentiment gap as the finding that a reviewer can act on.',
+            claimId: 'ai_code_review-07',
+            check: { statement: 'In one study of 2025 agents, agent pull requests carried less redundancy than human ones.', verdict: 'False' },
+            badge: 'One mining study, AIDev, 2025 agents',
+            withMyth: true,
+        },
+        {
+            heading: 'Reviews of agent pull requests against reviews of human ones',
+            text: 'Does the review itself change when an agent wrote the code? Reviews of agent pull requests are more analytic and less social than reviews of human ones. They also draw proportionally more bot comments. One study found this across 40,214 pull requests in 2,807 repositories, from five 2025 agents.',
+            claimId: 'ai_code_review-116',
+            check: { statement: 'In one study of five 2025 agents, reviews of agent pull requests were more social than reviews of human ones.', verdict: 'False' },
+            badge: 'One study, five 2025 agents',
+        },
+        {
+            heading: 'Human reviewers against AI reviewers on AI-generated code',
+            text: 'If an AI reviewer already commented, what does a human reviewer add? Human reviewers give feedback that AI reviewers do not, on understanding, testing and knowledge transfer. They also exchange 11.8 percent more rounds when they review AI-generated code. The row draws on one source across 300 projects, and on the review themes of 19,450 comments on agent pull requests in another. Both sources cover 2025 agents.',
+            claimId: 'ai_code_review-30',
+            check: { statement: 'With 2025 agents, AI reviewers gave the same feedback on understanding, testing and knowledge transfer as human reviewers.', verdict: 'False' },
+            badge: 'Two sources, 2025 agents',
+        },
+    ],
+    myth: {
+        claimId: 'ai_code_review-78',
+        heading: 'The myth of the tidy change that needs less review',
+        text: 'The belief goes like this: a tidy, plausible AI-generated change needs less review. We searched the research for this belief and found it contradicted. Agent pull requests carried more redundancy while reviewers reacted more positively. Repeat reviewers approved more and commented less while the pull requests did not get easier. The sources were published in 2026.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Human reviewers on AI-generated code, with 2025 agents: how many percent more rounds did they exchange?',
+                min: 0, max: 50, low: 11.8, high: 11.8, unit: '%', claimId: 'ai_code_review-30',
+                reveal: 'Human reviewers exchanged 11.8 percent more rounds when they reviewed AI-generated code.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'A coding agent opened a tidy pull request, and an AI reviewer already commented on it. Your plan is a quick pass and an approval, run the way you review a human pull request. You leave the questions on understanding and testing to the AI reviewer. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Approve it on a quick pass, because a tidy agent pull request carries no more redundancy than a human one.',
+                claimId: 'ai_code_review-07',
+                feedback: 'The finding "Agent pull requests against human ones, in code and reaction" rules this out.',
+            },
+            {
+                text: 'Run the review as for a human pull request, and expect the same social talk and the same share of bot comments.',
+                claimId: 'ai_code_review-116',
+                feedback: 'The finding "Reviews of agent pull requests against reviews of human ones" rules this out.',
+            },
+            {
+                text: 'Leave understanding, testing and knowledge transfer to the AI reviewer, because it covers what a human reviewer covers.',
+                claimId: 'ai_code_review-30',
+                feedback: 'The finding "Human reviewers against AI reviewers on AI-generated code" rules this out.',
+            },
+            {
+                text: 'Read the agent pull request for reuse and redundancy, and keep a human review of understanding, testing and knowledge transfer.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how repeat reviewers change over time, or why agent pull requests merge or get rejected.',
+        seeLessonId: 'repeat-reviewers-and-ownership',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const repeatReviewersAndOwnership: Lesson = {
+    id: 'repeat-reviewers-and-ownership',
+    area: 'ai_code_review',
+    title: 'Repeat reviewers and ownership',
+    claimIds: ['ai_code_review-58', 'ai_code_review-59', 'ai_code_review-79'],
+    headings: {
+        idea: 'Did You Learn to Trust the Agent?',
+        show: 'Who Reviews, and How Closely',
+        apply: 'Keeping the Review Honest',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that you reviewed agent pull requests every week for half a year. In the first month you read each diff line by line, and you left a long list of comments. Now you approve more of them, and you comment less. Is that because you learned to trust the agent, or because something else changed? This lesson looks at repeat reviewers and code ownership on agent pull requests, in studies of 2025 agents.',
+    show: {
+        illustrative: false,
+        alt: 'Repeat reviewers approve agent pull requests more often and leave fewer inline comments as they gain experience with them, while the pull requests do not get smaller, in one within-reviewer preprint on 400 reviewers and 11,429 reviews of 2025 agents, where approval rose from 30.1 to 36.8 percent. AI-co-authored pull requests merge faster and with less feedback than human ones, and about 80 percent of those from contributors with no prior ownership merge without explicit review, on the AIDev dataset extended with code ownership, 2025 agents.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Agents and sources'],
+            // QUIZ-849. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Repeat reviewers, early against later', 'More approvals and fewer inline comments with experience, while the pull requests do not get smaller', 'One preprint, 400 reviewers, 2025 agents'],
+                ['AI-co-authored pull requests against human ones, by ownership', 'Faster merges with less feedback, and about 80 percent from contributors with no prior ownership merge without explicit review', 'AIDev with code ownership, 2025 agents'],
+            ],
+            claimIds: ['ai_code_review-58', 'ai_code_review-59'],
+        },
+    },
+    // QUIZ-849. From the reader's own case (one reviewer over months), to the pull requests that no owner reviews.
+    findings: [
+        {
+            heading: 'Repeat reviewers, early against later',
+            text: 'What happens to a reviewer who sees agent pull requests again and again? Repeat reviewers approve agent pull requests more often and leave fewer inline comments as they gain experience with them. The pull requests do not get smaller over the same time. One within-reviewer preprint followed 400 reviewers and 11,429 reviews over seven months in the AIDev dataset of 2025 agents. Approval rose from 30.1 to 36.8 percent, while the approval of human pull requests fell.',
+            claimId: 'ai_code_review-58',
+            check: { statement: 'In one preprint on 2025 agents, the agent pull requests got smaller as reviewers approved more of them.', verdict: 'False' },
+            badge: 'One preprint, 400 reviewers, 2025 agents',
+            withMyth: true,
+        },
+        {
+            heading: 'AI-co-authored pull requests against human ones, by ownership',
+            text: 'Who checks an AI-co-authored pull request from someone who does not own the code? AI-co-authored pull requests merge faster and with less feedback than human ones. About 80 percent of those from contributors with no prior ownership merge without explicit review. The row draws on the AIDev dataset extended with code ownership, consistent with a second study, both on 2025 agents.',
+            claimId: 'ai_code_review-59',
+            check: { statement: 'With 2025 agents, most AI-co-authored pull requests from contributors with no prior ownership got an explicit review.', verdict: 'False' },
+            badge: 'AIDev with code ownership, 2025 agents',
+        },
+    ],
+    myth: {
+        claimId: 'ai_code_review-79',
+        heading: 'The myth of the reviewer who calibrates',
+        text: 'The belief goes like this: reviewers calibrate their trust in agent pull requests as their experience with them grows. We searched the research for this belief and found it contradicted. Rising approval, fewer inline comments and longer queue times fit habituation under workload better than calibration. The source was published in 2026.',
+    },
+    detective: {
+        heading: 'Detective case',
+        case: 'Over six months, the approval rate of your team on agent pull requests went up, and the inline comments went down. A teammate says that the agent got better and the team learned to trust it. Find the explanation that the clues leave standing.',
+        illustrative: true,
+        clues: [
+            { label: 'The pull requests', text: 'The agent pull requests in the queue are the same size as six months ago, and they touch the same parts of the code.' },
+            { label: 'The bug reports', text: 'The number of bugs found after merge in agent pull requests did not go down over the six months.' },
+            {
+                label: 'The 2026 preprint', claimId: 'ai_code_review-58',
+                text: 'In a preprint on 2025 agents, 400 repeat reviewers approved agent pull requests more often and left fewer inline comments as they gained experience, while the pull requests did not get smaller.',
+            },
+        ],
+        suspects: ['The agent pull requests got smaller', 'The agent got better, and the team learned to trust it', 'The reviewers approve more and comment less as they gain experience with agent pull requests'],
+        culprit: 2,
+        solution: 'The reviewers approve more and comment less as they gain experience with agent pull requests. The pull requests stayed the same size, which rules out smaller pull requests. The bugs found after merge did not go down, which rules out a better agent. In a preprint on 2025 agents, repeat reviewers approved more and left fewer inline comments while the pull requests did not get smaller.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team reviews agent pull requests every week. Your plan lets reviewers comment less on them as they gain experience with them. It also assumes that every AI-co-authored pull request gets an explicit review before it merges, whoever opens it. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Let reviewers comment less over time, because the agent pull requests get smaller as the months pass.',
+                claimId: 'ai_code_review-58',
+                feedback: 'The finding "Repeat reviewers, early against later" rules this out.',
+            },
+            {
+                text: 'Assume that each AI-co-authored pull request gets an explicit review, also from a contributor who does not own the code.',
+                claimId: 'ai_code_review-59',
+                feedback: 'The finding "AI-co-authored pull requests against human ones, by ownership" rules this out.',
+            },
+            {
+                text: 'Ask a code owner for an explicit review of each AI-co-authored pull request, and watch the approval and comment rates of repeat reviewers.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover who stays accountable for an agent pull request after merge, or why agent pull requests get rejected.',
+        seeLessonId: 'who-stays-accountable',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const whoStaysAccountable: Lesson = {
+    id: 'who-stays-accountable',
+    area: 'ai_code_review',
+    title: 'Who stays accountable',
+    claimIds: ['ai_code_review-51', 'ai_code_review-117', 'ai_code_review-94', 'ai_code_review-118', 'ai_code_review-80'],
+    headings: {
+        idea: 'Who Owns the Change After Merge?',
+        show: 'Owners, Descriptions and Rejections',
+        apply: 'Keeping a Human Accountable',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that an agent opens a pull request with a long, confident description. It lists five changes, CI is green, and nobody on the team owns the files that it touches. You can merge it, ask questions, or close it with no comment. Who stays accountable for this change once it merges? This lesson looks at accountability, pull request descriptions and rejections, in studies from 2025 and 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Reviewers judge an AI-authored change by whether a human stays accountable for it, through bounded scope, a stated rationale, validation beyond CI and an owner after merge, in 2025 interviews and a 2026 survey, self-report. How an agent writes its pull request description is associated with how reviewers engage, how fast they respond and whether the pull request merges, for five 2025 agents. Descriptions that claim changes the diff does not contain are accepted far less often, 28.3 against 80.0 percent, in one study of five 2025 agents. Most rejected agent pull requests are closed without any inline reviewer feedback, 84.2 percent in one study of 2025 agents.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Population and year'],
+            // QUIZ-849. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Accountable change against a change with no owner', 'Reviewers judge by bounded scope, a stated rationale, validation beyond CI and an owner after merge', 'Interviews 2025, survey 2026, self-report'],
+                ['How the description is written, against how reviewers respond', 'Associated with engagement, response speed and the merge', 'AIDev, five 2025 agents'],
+                ['Descriptions that match the diff against ones that do not', 'Accepted 28.3 against 80.0 percent, and 3.5 times slower to merge', 'One study, five 2025 agents'],
+                ['Rejected with inline feedback against rejected with none', '84.2 percent closed without inline feedback in one study, and missing engagement is a rejection pattern', 'Two sources, AIDev, 2025 agents'],
+            ],
+            claimIds: ['ai_code_review-51', 'ai_code_review-117', 'ai_code_review-94', 'ai_code_review-118'],
+        },
+    },
+    // QUIZ-849. From the reader's own case (accept the change or not), to the description, to the claims it makes, to the rejection.
+    findings: [
+        {
+            heading: 'Accountable change against a change with no owner',
+            text: 'What do reviewers look for before they accept an AI-authored change? Reviewers judge it by whether a human stays accountable for it: a bounded scope, a stated rationale, validation beyond CI and an owner after merge. The row adds that LLM review removes the reciprocity of peer accountability. It draws on 16 interviews and focus groups in 2025, and on a survey of 239 practitioners in 2026. This is self-report, not observed behavior.',
+            claimId: 'ai_code_review-51',
+            check: { statement: 'In 2025 interviews and a 2026 survey, reviewers judged an AI-authored change by CI results alone.', verdict: 'False' },
+            badge: 'Interviews 2025, survey 2026, self-report',
+            withMyth: true,
+        },
+        {
+            heading: 'How the description is written, against how reviewers respond',
+            text: 'Does the way an agent writes its description matter to the reviewer? How an agent writes its pull request description is associated with how reviewers engage, how fast they respond and whether the pull request merges. The row draws on AIDev pull requests from five 2025 agents, and on a study of description-to-diff inconsistency. It reports an association, not a cause.',
+            claimId: 'ai_code_review-117',
+            check: { statement: 'With five 2025 agents, how an agent wrote its description had no link to whether the pull request merged.', verdict: 'False' },
+            badge: 'AIDev, five 2025 agents',
+        },
+        {
+            heading: 'Descriptions that match the diff against ones that do not',
+            text: 'What if the description claims a change that the diff does not contain? Agent pull request descriptions sometimes do this, and such pull requests are accepted far less often: 28.3 against 80.0 percent, and 3.5 times slower to merge. One study found this in 23,247 agentic pull requests from five 2025 agents. Only 1.7 percent showed high inconsistency, and unimplemented claims were 45.4 percent of those.',
+            claimId: 'ai_code_review-94',
+            check: { statement: 'In one study of five 2025 agents, most descriptions claimed changes that the diff did not contain.', verdict: 'False' },
+            badge: 'One study, five 2025 agents',
+        },
+        {
+            heading: 'Rejected with inline feedback against rejected with none',
+            text: 'When an agent pull request is rejected, does anyone say why in the code? Most rejected agent pull requests are closed without any inline reviewer feedback, 84.2 percent in one study. Missing reviewer engagement is itself a named rejection pattern. The row draws on 12,433 AIDev pull requests in one source and 600 analyzed rejections in another, both on 2025 agents.',
+            claimId: 'ai_code_review-118',
+            check: { statement: 'In one study of 2025 agents, most rejected agent pull requests got inline reviewer feedback.', verdict: 'False' },
+            badge: 'Two sources, AIDev, 2025 agents',
+        },
+    ],
+    myth: {
+        claimId: 'ai_code_review-80',
+        heading: 'The myth of the rejection for AI authorship',
+        text: 'The belief goes like this: maintainers reject agent pull requests because an AI wrote them. We searched the research for this belief and found it contradicted. Rejections follow incomplete implementation, inadequate tests and workflow constraints. Surveyed reviewers said that AI authorship was not a categorical rejection signal. The sources were published in 2026.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Agent pull requests whose description claimed changes that the diff did not contain, five 2025 agents: how many percent were accepted?',
+                min: 0, max: 100, low: 28.3, high: 28.3, unit: '%', claimId: 'ai_code_review-94',
+                reveal: '28.3 percent were accepted, against 80.0 percent of the consistent ones.',
+            },
+            {
+                question: 'Rejected agent pull requests, in one study of 2025 agents: how many percent were closed without any inline reviewer feedback?',
+                min: 0, max: 100, low: 84.2, high: 84.2, unit: '%', claimId: 'ai_code_review-118',
+                reveal: '84.2 percent were closed without any inline reviewer feedback.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'An agent opened a pull request with a long description that lists five changes, and CI is green. Nobody owns the files that it touches. Your team either skims agent descriptions as noise or takes their list of changes on trust. If the change is wrong, the plan is to close it with no comment. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Merge it on the green CI run, with no human owner for the change after merge.',
+                claimId: 'ai_code_review-51',
+                feedback: 'The finding "Accountable change against a change with no owner" rules this out.',
+            },
+            {
+                text: 'Skim the description as noise, because how it is written has no link to how the review goes.',
+                claimId: 'ai_code_review-117',
+                feedback: 'The finding "How the description is written, against how reviewers respond" rules this out.',
+            },
+            {
+                text: 'Take the list of changes in the description on trust, and do not check it against the diff.',
+                claimId: 'ai_code_review-94',
+                feedback: 'The finding "Descriptions that match the diff against ones that do not" rules this out.',
+            },
+            {
+                text: 'If the change is wrong, close it with no inline comment, because missing feedback plays no part in why agent pull requests fail.',
+                claimId: 'ai_code_review-118',
+                feedback: 'The finding "Rejected with inline feedback against rejected with none" rules this out.',
+            },
+            {
+                text: 'Name a human owner and validate beyond CI, check each claim of the description against the diff, and leave inline feedback if you reject it.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover why agent pull requests merge, or what the acceptance of a suggestion measures.',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+
+export const quiz849Lessons: readonly Lesson[] = [reviewingAgentPullRequests, repeatReviewersAndOwnership, whoStaysAccountable];
