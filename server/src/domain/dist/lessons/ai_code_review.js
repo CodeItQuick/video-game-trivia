@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz844Lessons = exports.wrongAnswersThatRun = exports.inventedAndMisusedApis = exports.recurringBugPatterns = void 0;
+exports.quiz853Lessons = exports.whoReviewsAgentPullRequests = exports.aiSuggestionsAgainstHumanOnes = exports.commentsThatLeadToChange = exports.quiz844Lessons = exports.wrongAnswersThatRun = exports.inventedAndMisusedApis = exports.recurringBugPatterns = void 0;
 // The lessons of Reviewing AI-Generated Code, in twelve batches (E59). The plan is
 // docs/notes/2026-11-25-ai-code-review-lesson-plan.md. Each batch writes its
 // lessons in its own marked section and exports its own array.
@@ -267,3 +267,319 @@ exports.wrongAnswersThatRun = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 exports.quiz844Lessons = [exports.recurringBugPatterns, exports.inventedAndMisusedApis, exports.wrongAnswersThatRun];
+// ---- QUIZ-853: lessons 28 to 30, AI Reviewers and Pull Request Outcomes. ----
+exports.commentsThatLeadToChange = {
+    id: 'comments-that-lead-to-change',
+    area: 'ai_code_review',
+    title: 'Comments that lead to change',
+    claimIds: ['ai_code_review-26', 'ai_code_review-95', 'ai_code_review-113', 'ai_code_review-98'],
+    headings: {
+        idea: 'Does the Bot Earn Its Place?',
+        show: 'Which Bot Comments Lead to a Change',
+        apply: 'Setting Up the Review Bot',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team adds an AI review bot to its pull requests, and the bot starts to post comments. Some comments get a code change, and many get a polite nod and nothing else. You want the bot to earn its place, so you plan how it writes and how you judge it. Which comments lead to a change, and how do you tell that the bot helps? This lesson looks at AI review comments, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'Whether an AI review comment leads to a code change depends on its form: concise comments with an inline code suggestion are acted on, and long, complex ones are not, in 22,000 comments from 16 review actions and 54,791 comments from five 2025 agents. With RevMate at Mozilla and Ubisoft in 2024, generated comments about refactoring were accepted far more often than comments about functionality, about 18 against 5 percent, and few were accepted overall. On 4,532 AIDev agent pull requests in 2026, more review bot comments went with a longer time to resolve and a lower average relevance, as an association only. At Beko in 2026, whether developers acted on a bot comment reflected workflow pressure as much as comment quality, so resolution rates are a noisy measure of usefulness.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Tools and years'],
+            // QUIZ-853. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Short comments with code against long ones', 'Concise comments with an inline code suggestion are acted on, and long, complex ones are not', '16 review actions and five 2025 agents, models not named'],
+                ['Refactoring comments against functionality comments', 'About 18 against 5 percent accepted, and few accepted overall', 'RevMate at Mozilla and Ubisoft, 2024, one study'],
+                ['Many bot comments against few, on agent pull requests', 'More comments went with a longer time to resolve and lower average relevance', 'AIDev, 2026, one study, association only'],
+                ['Resolution rate against usefulness', 'Acting on a comment reflects workflow pressure as much as quality, so the rate is a noisy measure', 'Beko, 2026, one study, bot not named'],
+            ],
+            claimIds: ['ai_code_review-26', 'ai_code_review-95', 'ai_code_review-113', 'ai_code_review-98'],
+        },
+    },
+    // QUIZ-853. From the reader's own case (the form of one comment), to its subject, to the number of comments, to the limits of the measure.
+    findings: [
+        {
+            heading: 'Short comments with code against long ones',
+            text: 'Which AI review comments get acted on? Whether an AI review comment leads to a code change depends on its form. Concise comments that carry an inline code suggestion are acted on, and long, complex ones are not. The row draws on 22,000 comments from 16 review actions, in a study published in 2025, and on 54,791 comments from five 2025 agents. It does not name the models.',
+            claimId: 'ai_code_review-26',
+            check: { statement: 'In studies of 2025 tools, long and complex AI review comments led to a code change most often.', verdict: 'False' },
+            badge: '2025 review actions and agents, models not named',
+        },
+        {
+            heading: 'Refactoring comments against functionality comments',
+            text: 'Does the subject of a comment matter as well? Generated review comments about refactoring are accepted far more often than comments about functionality, about 18 against 5 percent. Few generated comments are accepted overall. One study found this with the RevMate tool at Mozilla and Ubisoft, on 587 patch reviews in 2024, and the row does not name the model. The accepted comments were as likely as human comments to lead to a revision.',
+            claimId: 'ai_code_review-95',
+            check: { statement: 'In one 2024 study of RevMate, most generated review comments were accepted.', verdict: 'False' },
+            badge: 'RevMate, 2024, one study, model not named',
+        },
+        {
+            heading: 'Many bot comments against few, on agent pull requests',
+            text: 'Is more feedback from the bot better? The more comments a review bot leaves on an agent pull request, the longer the pull request takes to resolve. The average relevance of the comments is also lower. One 2026 study found this in 7,416 reviewer-bot comments on 4,532 pull requests from the AIDev dataset, and the row does not name the bots or their models. The result is an association only, and comment quality itself showed no link to the outcome.',
+            claimId: 'ai_code_review-113',
+            check: { statement: 'In a 2026 AIDev study, more bot comments went with faster resolution of agent pull requests.', verdict: 'False' },
+            badge: 'AIDev, 2026, one study, association only',
+        },
+        {
+            heading: 'Resolution rate against usefulness',
+            text: 'Can you judge the bot by how often developers resolve its comments? Whether developers act on a review bot\'s comment reflects workflow pressure as much as the quality of the comment. So resolution rates are a noisy measure of usefulness. One 2026 study at Beko used 2,604 labelled bot comments and a director interview, and the row does not name the bot or its model.',
+            claimId: 'ai_code_review-98',
+            check: { statement: 'At Beko in 2026, the resolution rate of bot comments was a clean measure of usefulness.', verdict: 'False' },
+            badge: 'Beko, 2026, one study, bot not named',
+        },
+    ],
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Generated review comments about refactoring, with RevMate at Mozilla and Ubisoft in 2024: how many percent were accepted?',
+                min: 0, max: 100, low: 18, high: 18, unit: '%', claimId: 'ai_code_review-95',
+                reveal: 'About 18 percent of the refactoring comments were accepted.',
+            },
+            {
+                question: 'In the same 2024 study, generated review comments about functionality: how many percent were accepted?',
+                min: 0, max: 100, low: 5, high: 5, unit: '%', claimId: 'ai_code_review-95',
+                reveal: 'About 5 percent of the functionality comments were accepted.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team adds an AI review bot to its pull requests. The plan is to let it write long, full comments, to judge it by its functionality comments, and to let it comment as often as it likes on agent pull requests. You plan to measure its value by the share of its comments that developers resolve. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Let the bot write long, full comments, so that each one explains its point in depth.',
+                claimId: 'ai_code_review-26',
+                feedback: 'The finding "Short comments with code against long ones" rules this out.',
+            },
+            {
+                text: 'Judge the bot by its functionality comments, because developers accept those most often.',
+                claimId: 'ai_code_review-95',
+                feedback: 'The finding "Refactoring comments against functionality comments" rules this out.',
+            },
+            {
+                text: 'Let the bot comment as often as it likes, because more comments help the pull request along.',
+                claimId: 'ai_code_review-113',
+                feedback: 'The finding "Many bot comments against few, on agent pull requests" rules this out.',
+            },
+            {
+                text: 'Measure the value of the bot by the share of its comments that developers resolve.',
+                claimId: 'ai_code_review-98',
+                feedback: 'The finding "Resolution rate against usefulness" rules this out.',
+            },
+            {
+                text: 'Ask for short comments with an inline code suggestion, keep the count low, and judge the bot by more than its resolution rate.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover how often AI reviewer suggestions are adopted against human ones, or the false alarms of AI reviewers.',
+        seeLessonId: 'ai-suggestions-against-human-ones',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.aiSuggestionsAgainstHumanOnes = {
+    id: 'ai-suggestions-against-human-ones',
+    area: 'ai_code_review',
+    title: 'AI suggestions against human ones',
+    claimIds: ['ai_code_review-29', 'ai_code_review-50', 'ai_code_review-31', 'ai_code_review-46'],
+    headings: {
+        idea: 'A Colleague That Never Gets Tired?',
+        show: 'AI Reviewers Against Human Reviewers',
+        apply: 'Working With a Review Agent',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your team now has two kinds of reviewer: colleagues and a code review agent. The agent never gets tired, never sighs at a long diff, and answers in seconds. It is tempting to treat its suggestions as you treat a colleague\'s, and to let it take the small pull requests alone. How do its suggestions compare with human ones? This lesson looks at AI suggestions against human ones, in studies from 2025 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'In a 2026 study of 278,790 review conversations across 300 projects, suggestions from AI reviewers were adopted at a significantly lower rate than human suggestions, over half of the unadopted ones were incorrect or fixed another way, and adopted ones added more complexity and size. In 2025 interviews with 20 engineers about ChatGPT-4o reviews, engineers found LLM feedback less emotionally costly than peer feedback, but its excess detail raised their cognitive load, and they adopted it only as far as they trusted it and it had the context. On 3,109 AIDev pull requests from 2025 agents, pull requests reviewed only by code review agents merged at 45.2 percent against 68.37 percent for human-only review.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Data and years'],
+            // QUIZ-853. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['AI reviewer suggestions against human reviewer suggestions', 'Adopted at a significantly lower rate, over half of the unadopted ones incorrect or fixed another way, adopted ones add complexity and size', '278,790 review conversations, 300 projects, 2026, models not named'],
+                ['LLM feedback against peer feedback, as engineers tell it', 'Less emotionally costly, but excess detail raises cognitive load, and adopted only as far as trusted and given the context', '20 engineers, ChatGPT-4o, 2025, self-report'],
+                ['Agent-only review against human-only review', '45.2 percent merged against 68.37 percent, and 12 of 13 agents had an average signal ratio below 60 percent', '3,109 AIDev pull requests, 2025 agents'],
+            ],
+            claimIds: ['ai_code_review-29', 'ai_code_review-50', 'ai_code_review-31'],
+        },
+    },
+    // QUIZ-853. From the reader's own case (one suggestion), to how engineers take the feedback, to a pull request that only an agent reviews.
+    findings: [
+        {
+            heading: 'AI reviewer suggestions against human reviewer suggestions',
+            text: 'Does a suggestion from an AI reviewer land as often as one from a person? Suggestions from AI reviewers are adopted at a significantly lower rate than the suggestions of human reviewers. Over half of the unadopted ones are incorrect or fixed another way, and the adopted ones add more complexity and size. A 2026 study found this in 278,790 review conversations across 300 projects, and the row does not name the models. A second source adds that incorrect suggestions are the leading reason that the comments of 2025 agents stay unresolved.',
+            claimId: 'ai_code_review-29',
+            check: { statement: 'In a 2026 study, AI reviewer suggestions were adopted at a lower rate than human ones.', verdict: 'True' },
+            badge: '2026 study, 300 projects, models not named',
+        },
+        {
+            heading: 'LLM feedback against peer feedback, as engineers tell it',
+            text: 'How do engineers take review feedback from an LLM? Engineers find LLM review feedback less emotionally costly than peer feedback. Its excess detail raises their cognitive load, and they adopt it only as far as they trust it and it has the context. Interviews with 20 engineers about ChatGPT-4o reviews found this, in two 2025 studies by the same authors, so the two are not independent. The finding is self-report.',
+            claimId: 'ai_code_review-50',
+            check: { statement: 'In 2025 interviews on ChatGPT-4o reviews, engineers said its extra detail lowered their cognitive load.', verdict: 'False' },
+            badge: '20 engineers, ChatGPT-4o, 2025, self-report',
+        },
+        {
+            heading: 'Agent-only review against human-only review',
+            text: 'What happens when only an agent reviews the pull request? Pull requests reviewed only by code review agents merged at 45.2 percent, against 68.37 percent for human-only review. In the same data, 12 of 13 agents had an average signal ratio below 60 percent. The row draws on 3,109 pull requests from 2025 agents in the AIDev dataset, and it does not name the models.',
+            claimId: 'ai_code_review-31',
+            check: { statement: 'On 3,109 AIDev pull requests of 2025 agents, agent-only review merged more often than human-only review.', verdict: 'False' },
+            badge: 'AIDev, 2025 agents, 3,109 pull requests',
+            withMyth: true,
+            aside: {
+                heading: 'Not a random split',
+                text: 'The pull requests did not go to agent-only review at random. Outside AIDev, one enterprise saw merge and revert rates hold steady as automated review overtook human review. Another source finds that agent review and merge trends flip under equally defensible analysis choices.',
+            },
+        },
+    ],
+    myth: {
+        claimId: 'ai_code_review-46',
+        heading: 'The myth of the hands-off review agent',
+        text: 'The belief goes like this: code review agents can handle most pull requests without human involvement. We searched the research for this belief and found it contradicted. An industry claim of 80 percent is quoted in a 2026 study, and that study contradicts it with a 23-point lower merge rate and low-signal feedback. Another study finds AI suggestions adopted less and wrong more often than human ones.',
+    },
+    gapGuesser: {
+        heading: 'Gap guesser',
+        rounds: [
+            {
+                question: 'Pull requests of 2025 agents in the AIDev dataset, reviewed only by code review agents: how many percent merged?',
+                min: 0, max: 100, low: 45.2, high: 45.2, unit: '%', claimId: 'ai_code_review-31',
+                reveal: '45.2 percent merged after agent-only review.',
+            },
+            {
+                question: 'The same AIDev pull requests, reviewed only by humans: how many percent merged?',
+                min: 0, max: 100, low: 68.37, high: 68.37, unit: '%', claimId: 'ai_code_review-31',
+                reveal: '68.37 percent merged after human-only review.',
+            },
+        ],
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your team adds a code review agent beside its human reviewers. The plan is to adopt its suggestions as you adopt a colleague\'s, to ask it for the most detailed reviews it can write, and to let it review the small pull requests alone. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Adopt the agent\'s suggestions as you adopt a colleague\'s, because both are review suggestions.',
+                claimId: 'ai_code_review-29',
+                feedback: 'The finding "AI reviewer suggestions against human reviewer suggestions" rules this out.',
+            },
+            {
+                text: 'Ask the agent for the most detailed reviews it can write, so that nothing is missed.',
+                claimId: 'ai_code_review-50',
+                feedback: 'The finding "LLM feedback against peer feedback, as engineers tell it" rules this out.',
+            },
+            {
+                text: 'Let the agent review the small pull requests alone, with no human reviewer.',
+                claimId: 'ai_code_review-31',
+                feedback: 'The finding "Agent-only review against human-only review" rules this out.',
+            },
+            {
+                text: 'Check each agent suggestion before you adopt it, give the agent the context of the change, and keep a human reviewer on each pull request.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover who reviews agent pull requests across a project, or why such pull requests merge.',
+        seeLessonId: 'who-reviews-agent-pull-requests',
+    },
+    order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.whoReviewsAgentPullRequests = {
+    id: 'who-reviews-agent-pull-requests',
+    area: 'ai_code_review',
+    title: 'Who reviews agent pull requests',
+    claimIds: ['ai_code_review-32', 'ai_code_review-60'],
+    headings: {
+        idea: 'Is a Merge Proof That Someone Looked?',
+        show: 'Who Reviews Agent Pull Requests',
+        apply: 'Planning the Review',
+        close: 'Boss fight',
+    },
+    idea: 'Suppose that your project accepts pull requests from coding agents, and the list of merged changes grows every week. Each merged change went through review, or so everyone assumes. Nobody checks who the reviewer was, because a merge feels like proof that someone looked. Who reviews agent pull requests, and what happens to the reviewers when the count goes up? This lesson looks at the review of agent pull requests, in studies from 2024 to 2026.',
+    show: {
+        illustrative: false,
+        alt: 'On the AIDev dataset of 2024 to 2025 agents, most AI-generated pull requests received no human review, and the reviews they did receive were dominated by AI agents; one analysis found 75.8 percent without a recorded human review. At one company from 2024 to 2026, with 802 developers and 196,212 pull requests, an enterprise mandate doubled merged pull requests per engineer, roughly doubled each reviewer\'s load and moved most review to automation, while merge and revert rates held steady.',
+        graphic: {
+            kind: 'table',
+            columns: ['Finding', 'Result', 'Data and years'],
+            // QUIZ-853. The recap after the findings, in their order, and each row carries the badge of its claim.
+            rows: [
+                ['Human review against no human review, on AIDev', 'Most agent pull requests had no human review, and AI agents dominated the reviews they got', 'AIDev, 2024 to 2025 agents, three analyses'],
+                ['Before and after an enterprise AI mandate', 'Merged pull requests per engineer doubled, reviewer load roughly doubled, most review moved to automation, merge and revert rates held steady', 'One company, 2024 to 2026, one study'],
+            ],
+            claimIds: ['ai_code_review-32', 'ai_code_review-60'],
+        },
+    },
+    // QUIZ-853. From the reader's own case (an agent pull request in open source), to the reviewers of one company under a mandate.
+    findings: [
+        {
+            heading: 'Human review against no human review, on AIDev',
+            text: 'Who reviews an agent pull request in open source? Most AI-generated pull requests receive no human review, and the reviews that they do receive are dominated by AI agents. One analysis found 75.8 percent without a recorded human review. The row draws on three analyses of the AIDev dataset of 2024 to 2025 agents, which are not independent samples, and it does not name the models. Another study confirmed the pattern on AIDev with code ownership added.',
+            claimId: 'ai_code_review-32',
+            check: { statement: 'On AIDev, most pull requests from 2024 to 2025 agents had a human review.', verdict: 'False' },
+            badge: 'AIDev, 2024 to 2025 agents, three analyses',
+        },
+        {
+            heading: 'Before and after an enterprise AI mandate',
+            text: 'What happens to the reviewers when a company pushes AI adoption? Under an enterprise mandate, AI adoption doubled the merged pull requests per engineer and roughly doubled the load of each reviewer. It moved most review to automation, while merge and revert rates held steady. One study found this at one company, with 802 developers and 196,212 pull requests from 2024 to 2026 and mixed model generations. It is the one result on agent pull requests outside open source in the ledger.',
+            claimId: 'ai_code_review-60',
+            check: { statement: 'At one company from 2024 to 2026, an AI mandate roughly doubled the load of each reviewer.', verdict: 'True' },
+            badge: 'One company, 2024 to 2026, one study',
+        },
+    ],
+    detective: {
+        heading: 'Detective case',
+        case: 'Your company pushed AI adoption this year. The dashboard now shows that a person reviewed a smaller share of the pull requests than last year. Your manager asks why. Find the reason.',
+        illustrative: true,
+        clues: [
+            {
+                label: 'The pull request count', claimId: 'ai_code_review-60',
+                text: 'In a company study from 2024 to 2026, an AI mandate doubled the merged pull requests per engineer.',
+            },
+            {
+                label: 'The merge and revert rates', claimId: 'ai_code_review-60',
+                text: 'In the same company study, merge and revert rates held steady.',
+            },
+            {
+                label: 'The AIDev analyses', claimId: 'ai_code_review-32',
+                text: 'On AIDev, most pull requests from 2024 to 2025 agents had no human review, and AI agents dominated the reviews that they got.',
+            },
+            {
+                label: 'The review load', claimId: 'ai_code_review-60',
+                text: 'In the company study, the load of each reviewer roughly doubled, and most review moved to automation.',
+            },
+        ],
+        suspects: ['Fewer pull requests to review', 'Reviewers rejected more of the code', 'Most review moved to automation'],
+        culprit: 2,
+        solution: 'Most review moved to automation. The merged pull requests per engineer doubled, which rules out fewer pull requests, and merge and revert rates held steady, which rules out more rejections. In the company study, most review moved to automation, and on AIDev, AI agents dominated the reviews of agent pull requests.',
+    },
+    shipIt: {
+        heading: 'Ship it',
+        scenario: 'Your company asks every engineer to use AI agents, and the agent pull requests start to arrive. The plan is to take each merged agent pull request as reviewed by a person. It also plans no extra review capacity, because the merge and revert rates look steady. What do you do?',
+        hook: true,
+        options: [
+            {
+                text: 'Take each merged agent pull request as reviewed by a person.',
+                claimId: 'ai_code_review-32',
+                feedback: 'The finding "Human review against no human review, on AIDev" rules this out.',
+            },
+            {
+                text: 'Plan no extra review capacity, because the merge and revert rates look steady.',
+                claimId: 'ai_code_review-60',
+                feedback: 'The finding "Before and after an enterprise AI mandate" rules this out.',
+            },
+            {
+                text: 'Record who reviewed each agent pull request, and plan reviewer capacity for the added load.',
+                feedback: 'This answers each finding. It is our advice, not a tested recipe.',
+            },
+        ],
+    },
+    bossFight: {
+        notCovered: 'This lesson does not cover why agent pull requests merge, or whether a merged one is correct.',
+    },
+    order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
+};
+exports.quiz853Lessons = [exports.commentsThatLeadToChange, exports.aiSuggestionsAgainstHumanOnes, exports.whoReviewsAgentPullRequests];
