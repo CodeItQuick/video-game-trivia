@@ -329,12 +329,12 @@ export const revertsAndFollowUpFixes: Lesson = {
         heading: 'Gap guesser',
         rounds: [
             {
-                question: 'Pull requests from the Codex agent, in a 2025 study: in how many percent did a reverting commit appear?',
+                question: 'Pull requests from the Codex agent, in the row\'s studies of 2025 agents: in how many percent did a reverting commit appear?',
                 min: 0, max: 20, low: 0.7, high: 0.7, unit: '%', claimId: 'ai_code_review-99',
                 reveal: 'Reverting commits appeared in 0.7 percent of Codex pull requests. The row does not name the models.',
             },
             {
-                question: 'Pull requests from the Copilot agent, in a 2025 study: in how many percent did a reverting commit appear?',
+                question: 'Pull requests from the Copilot agent, in the row\'s studies of 2025 agents: in how many percent did a reverting commit appear?',
                 min: 0, max: 20, low: 7.6, high: 7.6, unit: '%', claimId: 'ai_code_review-99',
                 reveal: 'Reverting commits appeared in 7.6 percent of Copilot pull requests. The two studies of the row count reverts differently.',
             },

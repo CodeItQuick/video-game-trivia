@@ -492,6 +492,9 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-855-2. To whom does the lesson give the 0.7 and 7.6 percent of `-99`?
   To the row. The boundary names two studies and does not say which one gave
   each figure. The lesson keeps "The two studies count reverts differently".
+  A fresh read found that the rounds said "in a 2025 study", which put the
+  agent year on the study and named one study. The rounds now say "in the
+  row's studies of 2025 agents".
 - QUIZ-855-3. Does the lesson name a model for `-99` to `-103`? No. Codex,
   Copilot and Devin are agent products (QUIZ-757-3), so each finding says
   that the row does not name the models.
