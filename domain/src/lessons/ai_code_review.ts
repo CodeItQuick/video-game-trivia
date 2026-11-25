@@ -372,10 +372,10 @@ export const testsThatInheritTheBug: Lesson = {
         apply: 'Checking the Generated Tests',
         close: 'Boss fight',
     },
-    idea: 'Suppose that a model writes a function, and then you ask it for the tests. It is fast, and the report looks good. The tests and the code agree on every case. Is that agreement good news? This lesson looks at tests that a model writes from code, in studies from 2024 to 2026.',
+    idea: 'Suppose that a model writes a function, and then you ask it for the tests. It is fast, and the report looks good. The tests and the code agree on every case. Is that agreement good news? This lesson looks at tests that a model writes from code, in studies up to 2026.',
     show: {
         illustrative: false,
-        alt: 'Tests that an LLM writes for faulty code inherit the fault, so the code and its tests agree on the wrong behavior, in sources from 2024 to 2026 with models that the row does not name and the Claude Code product. Tests an LLM generates for changed code keep asserting the old behavior: over 99 percent of the failing new tests passed on the original program, for eight models in one 2026 study. When the code under test may already be buggy, coverage and mutation scores of LLM-generated tests stop predicting whether the tests find the real bug, in a replication across many 2025 to 2026 models.',
+        alt: 'Tests that an LLM writes for faulty code inherit the fault, so the code and its tests agree on the wrong behavior. The row does not name most of the models. Claude Code and five techniques produced incorrect or incomplete suites in 2025 to 2026. Tests an LLM generates for changed code keep asserting the old behavior: over 99 percent of the failing new tests passed on the original program, for eight models in one 2026 study. When the code under test may already be buggy, coverage and mutation scores of LLM-generated tests stop predicting whether the tests find the real bug, in a replication across many 2025 to 2026 models.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Models and years'],
@@ -406,7 +406,7 @@ export const testsThatInheritTheBug: Lesson = {
         },
         {
             heading: 'Coverage scores on buggy code against bug-free code',
-            text: 'Can coverage and mutation scores tell you whether the generated tests are good? When the code under test may already be buggy, the coverage and mutation scores of LLM-generated tests stop predicting whether the tests find the real bug. A replication measured many 2025 to 2026 models, and the row does not name them. In a regression setting with bug-free code, the same metrics stayed useful for comparing models. So the finding holds for code that may be buggy, not for a regression suite on bug-free code.',
+            text: 'Can coverage and mutation scores tell you whether the generated tests are good? When the code under test may already be buggy, the coverage and mutation scores of LLM-generated tests stop predicting whether the tests find the real bug. A replication measured many 2025 to 2026 models, and the row does not name them. In a regression setting with bug-free code, the same metrics stayed useful for comparing models.',
             claimId: 'ai_code_review-73',
             check: { statement: 'In a 2025 to 2026 replication, coverage predicted bug finding on code that may be buggy.', verdict: 'False' },
             badge: 'Many 2025 to 2026 models, not named',
