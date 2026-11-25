@@ -300,10 +300,10 @@ exports.commentsThatLeadToChange = {
     findings: [
         {
             heading: 'Short comments with code against long ones',
-            text: 'Which AI review comments get acted on? Whether an AI review comment leads to a code change depends on its form. Concise comments that carry an inline code suggestion are acted on, and long, complex ones are not. The row draws on 22,000 comments from 16 review actions, in a study published in 2025, and on 54,791 comments from five 2025 agents. It does not name the models.',
+            text: 'Which AI review comments get acted on? Whether an AI review comment leads to a code change depends on its form. Concise comments that carry an inline code suggestion are acted on, and long, complex ones are not. The row draws on 22,000 comments from 16 review actions, and on 54,791 comments from five 2025 agents. It does not name the models.',
             claimId: 'ai_code_review-26',
-            check: { statement: 'In studies of 2025 tools, long and complex AI review comments led to a code change most often.', verdict: 'False' },
-            badge: '2025 review actions and agents, models not named',
+            check: { statement: 'In two studies of AI review comments, long and complex comments led to a code change most often.', verdict: 'False' },
+            badge: '16 review actions, 2025 agents, models not named',
         },
         {
             heading: 'Refactoring comments against functionality comments',
@@ -473,7 +473,7 @@ exports.aiSuggestionsAgainstHumanOnes = {
             {
                 text: 'Let the agent review the small pull requests alone, with no human reviewer.',
                 claimId: 'ai_code_review-31',
-                feedback: 'The finding "Agent-only review against human-only review" rules this out.',
+                feedback: 'The finding "Agent-only review against human-only review" argues against this. The comparison is not a random split.',
             },
             {
                 text: 'Check each agent suggestion before you adopt it, give the agent the context of the change, and keep a human reviewer on each pull request.',
@@ -554,15 +554,15 @@ exports.whoReviewsAgentPullRequests = {
         ],
         suspects: ['Fewer pull requests to review', 'Reviewers rejected more of the code', 'Most review moved to automation'],
         culprit: 2,
-        solution: 'Most review moved to automation. The merged pull requests per engineer doubled, which rules out fewer pull requests, and merge and revert rates held steady, which rules out more rejections. In the company study, most review moved to automation, and on AIDev, AI agents dominated the reviews of agent pull requests.',
+        solution: 'Most review moved to automation. The merged pull requests per engineer doubled, which argues against fewer pull requests, and merge and revert rates held steady, which argues against more rejections. In the company study, most review moved to automation, and on AIDev, AI agents dominated the reviews of agent pull requests.',
     },
     shipIt: {
         heading: 'Ship it',
-        scenario: 'Your company asks every engineer to use AI agents, and the agent pull requests start to arrive. The plan is to take each merged agent pull request as reviewed by a person. It also plans no extra review capacity, because the merge and revert rates look steady. What do you do?',
+        scenario: 'Your company asks every engineer to use AI agents, and the agent pull requests start to arrive. The plan is to take each agent pull request as reviewed by a person. It also plans no extra review capacity, because the merge and revert rates look steady. What do you do?',
         hook: true,
         options: [
             {
-                text: 'Take each merged agent pull request as reviewed by a person.',
+                text: 'Take each agent pull request as reviewed by a person.',
                 claimId: 'ai_code_review-32',
                 feedback: 'The finding "Human review against no human review, on AIDev" rules this out.',
             },
