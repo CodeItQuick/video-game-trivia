@@ -59,7 +59,7 @@ const canHoldBossFight = (shipped: Lesson) => bossQuestions(shipped, citationsBy
 
 describe('the shipped game lessons with a close', () => {
     it('each has fewer than three boss questions', () => {
-        const closeLessons = allLessons.filter(shipped => pickedGames(shipped).length > 0 && shipped.close);
+        const closeLessons = allLessons.filter(shipped => pickedGames(shipped).length > 0).filter(shipped => shipped.close);
         expect(closeLessons.filter(canHoldBossFight).map(shipped => shipped.id)).toEqual([]);
     });
 });

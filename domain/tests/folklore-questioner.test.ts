@@ -19,9 +19,11 @@ describe('the claims behind the folklore hunt', () => {
         // Company is three strong or moderate claims from the same area:
         // SUPPORTED and SUPPORTED_PER_QUESTION in folklore-questioner.ts.
         const supportedIn = (area: string) => gradedClaims()
-            .filter(claim => claim.area === area && ['strong', 'moderate'].includes(claim.grade)).length;
+            .filter(claim => claim.area === area)
+            .filter(claim => ['strong', 'moderate'].includes(claim.grade)).length;
         const withCompany = gradedClaims()
-            .filter(claim => claim.grade === 'folklore' && supportedIn(claim.area) >= 3);
+            .filter(claim => claim.grade === 'folklore')
+            .filter(claim => supportedIn(claim.area) >= 3);
 
         expect(folkloreQuestions().map(question => question.answer(2)))
             .toEqual(withCompany.map(claim => claim.claim));

@@ -62,7 +62,7 @@ describe('llm_fundamentals lessons', () => {
     });
 
     it('links a question keyed by a lesson claim to that lesson', () => {
-        const keyed = citationsByStem[midFundamentals[1]!.question]!.find(c => c.role === 'key' && c.area === 'llm_fundamentals')!;
+        const keyed = citationsByStem[midFundamentals[1]!.question]!.filter(c => c.role === 'key').find(c => c.area === 'llm_fundamentals')!;
 
         expect(lessonIndex(allLessons)[keyed.claimId]).toEqual([{ id: 'one-run-is-one-draw', title: 'One run is one draw' }]);
     });

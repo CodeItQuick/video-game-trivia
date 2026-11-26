@@ -48,9 +48,9 @@ describe('Work Style question bank', () => {
         // Converted first because it is the only factor with a research note
         // behind its wording. The remaining eight convert as their notes land,
         // and reverseScored comes out of WorkStyleRawQuestion once they have.
-        const reversed = workStyleBank.filter(
-            q => q.factor === 'locus-of-control' && q.reverseScored,
-        );
+        const reversed = workStyleBank
+            .filter(q => q.factor === 'locus-of-control')
+            .filter(q => q.reverseScored);
         expect(reversed).toHaveLength(0);
     });
 });
