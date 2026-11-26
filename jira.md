@@ -32537,6 +32537,8 @@ work runs on the machine, or it fails with a message that names the cause.
 
 ## E59 — Reviewing AI-Generated Code Lessons
 
+**E59 is complete, 2026-11-26.** Reviewing AI-Generated Code has 35 lessons in six groups, in the reading order of the plan, and the claims script lists no claim without a lesson. The whole-area read fixed four problems (`b3e6d7c4`) and sent one ledger defect to QUIZ-856. Each lesson draws at 375 px and 1280 px with no sideways scroll. The full suite failed only on known flaky tests, and the user accepted that failure. The `adversarial-pr-review` left no finding. QUIZ-856 and QUIZ-857 came from the run and stay open.
+
 Filed on 2026-11-25, after E58. The user asked for lessons for the Reviewing
 AI-Generated Code branch, the same way as the other lesson epics, with this
 backlog as the record.
@@ -32602,7 +32604,8 @@ sitting, and each question on a lesson claim links to its lesson.
 ---
 
 ### QUIZ-844 · Open the area, and write the bug pattern, API and wrong answer lessons
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in `54374d9c` (the area opening) on `more-lessons-available`. `recurring-bug-patterns`, `invented-and-misused-apis`, `wrong-answers-that-run` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
 
 Lessons 1 Recurring bug patterns, 2 Invented and misused APIs, and 3 Wrong answers that run of `docs/notes/2026-11-25-ai-code-review-lesson-plan.md`. The plan table names the claims, the myth and the
@@ -32646,7 +32649,8 @@ these claims link to no lesson, and no other batch can start.
 ---
 
 ### QUIZ-845 · Write the defect profile, task size and efficiency lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `7025b532` on `more-lessons-available`. `a-different-defect-profile`, `harder-and-wider-tasks`, `passing-but-slow` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -32680,7 +32684,8 @@ own worktree on `quiz-845-ai-code-review`, and merge it into
 ---
 
 ### QUIZ-846 · Write the test proof, inherited bug and self-check lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `2f5140bc` on `more-lessons-available`. `passing-tests-are-not-proof`, `tests-that-inherit-the-bug`, `asking-it-to-check-its-own-code` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -32716,7 +32721,8 @@ own worktree on `quiz-846-ai-code-review`, and merge it into
 ---
 
 ### QUIZ-847 · Write the feedback, coverage and broken test lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `73128e77` on `more-lessons-available`. `feedback-that-fixes`, `coverage-is-not-strength`, `generated-tests-that-do-not-run` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -32750,7 +32756,8 @@ own worktree on `quiz-847-ai-code-review`, and merge it into
 ---
 
 ### QUIZ-848 · Write the attention, reviewer bias and judgment lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `99e8ff29` on `more-lessons-available`. `how-closely-reviewers-look`, `what-sways-a-reviewer`, `judging-generated-code` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -32786,7 +32793,8 @@ own worktree on `quiz-848-ai-code-review`, and merge it into
 ---
 
 ### QUIZ-849 · Write the agent review, repeat reviewer and accountability lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `5413447b` on `more-lessons-available`. `reviewing-agent-pull-requests`, `repeat-reviewers-and-ownership`, `who-stays-accountable` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -32820,7 +32828,8 @@ own worktree on `quiz-849-ai-code-review`, and merge it into
 ---
 
 ### QUIZ-850 · Write the acceptance, explanation and verification cost lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `4f674bcd` on `more-lessons-available`. `what-acceptance-measures`, `explanations-and-summaries`, `cheaper-to-check` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -32856,7 +32865,8 @@ own worktree on `quiz-850-ai-code-review`, and merge it into
 ---
 
 ### QUIZ-851 · Write the suggestion use, review setup and AI-first review lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `c39702eb` on `more-lessons-available`. `when-a-suggestion-gets-used`, `setting-up-the-reviewer`, `starting-from-an-ai-review` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -32892,7 +32902,8 @@ own worktree on `quiz-851-ai-code-review`, and merge it into
 ---
 
 ### QUIZ-852 · Write the model judge, real pull request and false alarm lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `f3e44b79` on `more-lessons-available`. `models-judging-code`, `ai-reviewers-on-real-pull-requests`, `false-alarms-and-filters` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -32926,7 +32937,8 @@ own worktree on `quiz-852-ai-code-review`, and merge it into
 ---
 
 ### QUIZ-853 · Write the review comment, AI suggestion and reviewer coverage lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `3e9a7c45` on `more-lessons-available`. `comments-that-lead-to-change`, `ai-suggestions-against-human-ones`, `who-reviews-agent-pull-requests` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -32962,7 +32974,8 @@ own worktree on `quiz-853-ai-code-review`, and merge it into
 ---
 
 ### QUIZ-854 · Write the merge, merge proof and stalled pull request lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `10dd32b7` on `more-lessons-available`. `why-agent-pull-requests-merge`, `merged-is-not-correct`, `pull-requests-that-stall` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -32996,7 +33009,8 @@ own worktree on `quiz-854-ai-code-review`, and merge it into
 ---
 
 ### QUIZ-855 · Write the revert and post-merge cost lessons
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-25 in merge `a3bce7dc` on `more-lessons-available`. `reverts-and-follow-up-fixes`, `the-cost-after-merge` in `domain/src/lessons/ai_code_review.ts`. A fresh agent read passed it after one fix round, and the whole-area read fixed the rest (`b3e6d7c4`). The user asked to close E59 on 2026-11-26. The pass test ran over the whole area: `claims-without-lesson.mjs ai_code_review` prints 0, each of the 35 lessons has a group and an `order` that `groups.ts` reads, and 672 step pages draw at 1280 px and 375 px with no sideways scroll. The whole-area read found five problems: `b3e6d7c4` fixes four, and the fifth is a ledger defect in QUIZ-856. The domain build and `npm run lint:domain` pass, and domain line coverage is 97.87 percent against the 97.81 percent baseline. `npm test` failed in each of four full runs, each time on a different known flaky test (QUIZ-810, QUIZ-551, QUIZ-723, QUIZ-796), and each failing file passed alone. The user accepted that failure on 2026-11-26. `adversarial-pr-review` left no finding.
 
 **Depends on:** QUIZ-844
 **Discovered by:** planning the Reviewing AI-Generated Code lessons on 2026-11-25, after E58.
@@ -33940,17 +33954,17 @@ seed or the input that fails.
 | QUIZ-841 | The AI-Assisted Workflow categories comment and Open gaps give stale claim counts                                             | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-842 | The role-track backend test fails under load                                                                                  | E58 AI-Assisted Workflow Lessons             | P3 | Yes       |
 | QUIZ-843 | Split the generated citations file into one file per area                                                                     | E2 Tech Debt                                 | P3 | Yes       |
-| QUIZ-844 | Open the area, and write the bug pattern, API and wrong answer lessons                                                        | E59 Reviewing AI-Generated Code Lessons      | P2 | No        |
-| QUIZ-845 | Write the defect profile, task size and efficiency lessons                                                                    | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-846 | Write the test proof, inherited bug and self-check lessons                                                                    | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-847 | Write the feedback, coverage and broken test lessons                                                                          | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-848 | Write the attention, reviewer bias and judgment lessons                                                                       | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-849 | Write the agent review, repeat reviewer and accountability lessons                                                            | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-850 | Write the acceptance, explanation and verification cost lessons                                                               | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-851 | Write the suggestion use, review setup and AI-first review lessons                                                            | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-852 | Write the model judge, real pull request and false alarm lessons                                                              | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-853 | Write the review comment, AI suggestion and reviewer coverage lessons                                                         | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-854 | Write the merge, merge proof and stalled pull request lessons                                                                 | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-855 | Write the revert and post-merge cost lessons                                                                                  | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-844 | Open the area, and write the bug pattern, API and wrong answer lessons                                                        | E59 Reviewing AI-Generated Code Lessons      | P2 | Yes       |
+| QUIZ-845 | Write the defect profile, task size and efficiency lessons                                                                    | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-846 | Write the test proof, inherited bug and self-check lessons                                                                    | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-847 | Write the feedback, coverage and broken test lessons                                                                          | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-848 | Write the attention, reviewer bias and judgment lessons                                                                       | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-849 | Write the agent review, repeat reviewer and accountability lessons                                                            | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-850 | Write the acceptance, explanation and verification cost lessons                                                               | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-851 | Write the suggestion use, review setup and AI-first review lessons                                                            | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-852 | Write the model judge, real pull request and false alarm lessons                                                              | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-853 | Write the review comment, AI suggestion and reviewer coverage lessons                                                         | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-854 | Write the merge, merge proof and stalled pull request lessons                                                                 | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-855 | Write the revert and post-merge cost lessons                                                                                  | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
 | QUIZ-856 | The Reviewing AI-Generated Code Open gaps give stale claim counts                                                             | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
 | QUIZ-857 | Two game.test.ts tests failed once in a full domain run                                                                       | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
