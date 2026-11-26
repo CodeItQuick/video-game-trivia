@@ -50,7 +50,7 @@ describe('the role test starts at all', () => {
     it('serves ten questions that are not blank', async () => {
         const sitting = await sitRoleTest(player, 10);
 
-        expect(sitting.asked.filter(stem => stem && stem.length > 0)).toHaveLength(10);
+        expect(sitting.asked.filter(Boolean)).toHaveLength(10);
     });
 });
 
