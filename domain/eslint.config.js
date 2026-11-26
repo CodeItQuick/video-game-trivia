@@ -2,6 +2,7 @@
 import { FlatCompat } from '@eslint/eslintrc';
 import js from '@eslint/js';
 import parser from '@typescript-eslint/parser';
+import aiFeedback from 'eslint-plugin-ai-feedback';
 
 const compat = new FlatCompat();
 
@@ -27,4 +28,5 @@ export default [
       'no-undef': 'off',
     },
   },
+  aiFeedback.configs['writing-tests'],
 ];
