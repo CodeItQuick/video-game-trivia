@@ -33063,7 +33063,8 @@ order across all 35 lessons.
 ---
 
 ### QUIZ-856 · The Reviewing AI-Generated Code Open gaps give stale claim counts
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-26. A new Open gaps paragraph and pass 10 of the research log in `docs/research/practice/ai_code_review.md` give the counts on disk: 400 questions over 97 keyable claims, 23 claims at five keys with `-92`, and Human Review 15. The pass 9 paragraphs date their counts as history. The overlap line names `-93` and `vibe_coding-22` as one study of 32 CS1 students. `-16` and `-25` describe [26] as 33 professional and student developers in a study published in 2026, from its abstract. `validate-ledger.mjs` passes, and the domain build exits 0 with the citations regenerated. QUIZ-858 holds the lesson text that still gives the old wording.
 **Discovered by:** the Reverse Engineering scan of E59 on 2026-11-25.
 The Open gaps of `docs/research/practice/ai_code_review.md` say "the 98
 keyable claims", "Twenty-two claims carry the ceiling of five" and "Human
@@ -33122,6 +33123,32 @@ seed or the input that fails.
 - The cause of each failure is named
 - Each test controls its random input, or the ticket says why it cannot
 - Fifty runs of `game.test.ts` in a row pass in `domain/`
+
+### QUIZ-858 · Two lessons still describe the [26] study the old way
+**Type:** Content | **Priority:** P3
+**Discovered by:** QUIZ-856 on 2026-11-26.
+QUIZ-856 changed rows `-16` and `-25` of
+`docs/research/practice/ai_code_review.md` to the words of the abstract of
+[26]: 33 professional and student developers, in a study published in 2026.
+The lessons still use the old row text. `how-closely-reviewers-look` says
+"33 participants with a 2025 suggestion tool" and "a suggestion tool (2025)",
+and its detective clue says "a suggestion tool in 2025".
+`when-a-suggestion-gets-used` says "33 developers in 2025 to 2026" in its
+alt text, table row, finding, badge and gap guesser.
+
+The cost: a lesson sentence states a year and a population that its row no
+longer states, which `writing-a-lesson` forbids.
+
+**Value alone:** both lessons describe [26] as the rows do.
+
+**Acceptance Criteria:**
+- Each sentence on [26] in `domain/src/lessons/ai_code_review.ts` keeps the
+  year and the population of its row
+- `npm run build` in `domain/` exits 0, and the lesson snapshot is updated
+- A fresh agent reads the changed sentences against `-16` and `-25`
+- The user reads the changed pages
+
+**Commit:** `. C Describe the eye tracking study as its rows do`
 
 ---
 ## Summary Table
@@ -33966,5 +33993,6 @@ seed or the input that fails.
 | QUIZ-853 | Write the review comment, AI suggestion and reviewer coverage lessons                                                         | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
 | QUIZ-854 | Write the merge, merge proof and stalled pull request lessons                                                                 | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
 | QUIZ-855 | Write the revert and post-merge cost lessons                                                                                  | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
-| QUIZ-856 | The Reviewing AI-Generated Code Open gaps give stale claim counts                                                             | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-856 | The Reviewing AI-Generated Code Open gaps give stale claim counts                                                             | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
 | QUIZ-857 | Two game.test.ts tests failed once in a full domain run                                                                       | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-858 | Two lessons still describe the [26] study the old way                                                                        | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |

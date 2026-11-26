@@ -1720,7 +1720,7 @@ exports.citations = {
             "claimId": "ai_code_review-16",
             "claim": "Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at",
             "grade": "moderate",
-            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on a 2025 suggestion tool with 33 participants in [26]. Two designs, one direction",
+            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. Two designs, one direction",
             "role": "key",
             "sources": [
                 {
@@ -2425,7 +2425,7 @@ exports.citations = {
             "claimId": "ai_code_review-25",
             "claim": "Most inline AI suggestions go unused: over 75 percent of the suggestions a developer looks at are discarded",
             "grade": "moderate",
-            "boundary": "Eye tracking on 33 developers in [26], 2025-26. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
+            "boundary": "Eye tracking on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
             "role": "key",
             "sources": [
                 {
@@ -3119,7 +3119,7 @@ exports.citations = {
             "claimId": "ai_code_review-16",
             "claim": "Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at",
             "grade": "moderate",
-            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on a 2025 suggestion tool with 33 participants in [26]. Two designs, one direction",
+            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. Two designs, one direction",
             "role": "key",
             "sources": [
                 {
@@ -4284,7 +4284,7 @@ exports.citations = {
             "claimId": "ai_code_review-16",
             "claim": "Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at",
             "grade": "moderate",
-            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on a 2025 suggestion tool with 33 participants in [26]. Two designs, one direction",
+            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. Two designs, one direction",
             "role": "key",
             "sources": [
                 {
@@ -4334,7 +4334,7 @@ exports.citations = {
             "claimId": "ai_code_review-25",
             "claim": "Most inline AI suggestions go unused: over 75 percent of the suggestions a developer looks at are discarded",
             "grade": "moderate",
-            "boundary": "Eye tracking on 33 developers in [26], 2025-26. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
+            "boundary": "Eye tracking on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
             "role": "key",
             "sources": [
                 {
@@ -5654,7 +5654,7 @@ exports.citations = {
             "claimId": "ai_code_review-16",
             "claim": "Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at",
             "grade": "moderate",
-            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on a 2025 suggestion tool with 33 participants in [26]. Two designs, one direction",
+            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. Two designs, one direction",
             "role": "key",
             "sources": [
                 {
@@ -5730,7 +5730,7 @@ exports.citations = {
             "claimId": "ai_code_review-25",
             "claim": "Most inline AI suggestions go unused: over 75 percent of the suggestions a developer looks at are discarded",
             "grade": "moderate",
-            "boundary": "Eye tracking on 33 developers in [26], 2025-26. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
+            "boundary": "Eye tracking on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
             "role": "key",
             "sources": [
                 {
@@ -6170,7 +6170,7 @@ exports.citations = {
             "claimId": "ai_code_review-16",
             "claim": "Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at",
             "grade": "moderate",
-            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on a 2025 suggestion tool with 33 participants in [26]. Two designs, one direction",
+            "boundary": "Eye tracking on Copilot with 21 participants in 2022 in [25], and on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. Two designs, one direction",
             "role": "key",
             "sources": [
                 {
@@ -7500,7 +7500,7 @@ exports.citations = {
             "claimId": "ai_code_review-25",
             "claim": "Most inline AI suggestions go unused: over 75 percent of the suggestions a developer looks at are discarded",
             "grade": "moderate",
-            "boundary": "Eye tracking on 33 developers in [26], 2025-26. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
+            "boundary": "Eye tracking on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
             "role": "key",
             "sources": [
                 {
@@ -12861,7 +12861,7 @@ exports.citations = {
             "claimId": "ai_code_review-25",
             "claim": "Most inline AI suggestions go unused: over 75 percent of the suggestions a developer looks at are discarded",
             "grade": "moderate",
-            "boundary": "Eye tracking on 33 developers in [26], 2025-26. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
+            "boundary": "Eye tracking on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate",
             "role": "key",
             "sources": [
                 {
