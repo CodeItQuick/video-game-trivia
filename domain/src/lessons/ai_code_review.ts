@@ -1160,16 +1160,16 @@ export const howCloselyReviewersLook: Lesson = {
         apply: 'Reading the Generated Lines',
         close: 'Boss fight',
     },
-    idea: 'Suppose that a teammate opens a pull request, and part of it came from an AI assistant. The author accepted each suggestion, and you approved the change after a read that felt careful, but a week later a bug turns up in the generated lines. How closely did anyone look at them? This lesson looks at how closely programmers look at generated code. It uses eye tracking studies from 2022 to 2025 and a review study from 2026.',
+    idea: 'Suppose that a teammate opens a pull request, and part of it came from an AI assistant. The author accepted each suggestion, and you approved the change after a read that felt careful, but a week later a bug turns up in the generated lines. How closely did anyone look at them? This lesson looks at how closely programmers look at generated code. It uses eye tracking studies from 2022 to 2026 and a review study from 2026.',
     show: {
         illustrative: false,
-        alt: 'Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at, in eye tracking of 21 participants with the Copilot product in 2022 and 33 participants with a 2025 suggestion tool. Without a label, developers often fail to recognize that code came from an LLM, and a provenance label raised their attention and workload rather than the thoroughness of their review, in eye tracking of 28 participants on Copilot code in 2024 and a 2026 review study. The rows do not name the models.',
+        alt: 'Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at, in eye tracking of 21 participants with the Copilot product in 2022 and 33 professional and student developers with an inline suggestion tool in a study published in 2026. Without a label, developers often fail to recognize that code came from an LLM, and a provenance label raised their attention and workload rather than the thoroughness of their review, in eye tracking of 28 participants on Copilot code in 2024 and a 2026 review study. The rows do not name the models.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Tools and years'],
             // QUIZ-848. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Generated code against human code, in eye tracking', 'Less visual attention to model-generated code, and about half of inline suggestions never looked at', 'Copilot (2022) and a suggestion tool (2025), models not named'],
+                ['Generated code against human code, in eye tracking', 'Less visual attention to model-generated code, and about half of inline suggestions never looked at', 'Copilot (2022) and a suggestion tool (2026 study), models not named'],
                 ['Code with a provenance label against code without one', 'Often not recognized as LLM code without a label. A label raised attention and workload, not thoroughness', 'Copilot (2024) and a 2026 review study, models not named'],
             ],
             claimIds: ['ai_code_review-16', 'ai_code_review-92'],
@@ -1179,10 +1179,10 @@ export const howCloselyReviewersLook: Lesson = {
     findings: [
         {
             heading: 'Generated code against human code, in eye tracking',
-            text: 'How much of your attention does generated code get? Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at. The row draws on eye tracking of 21 participants with the Copilot product in 2022, and of 33 participants with a 2025 suggestion tool. The two studies used two designs, and both point in one direction. The row does not name the models.',
+            text: 'How much of your attention does generated code get? Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at. The row draws on eye tracking of 21 participants with the Copilot product in 2022, and of 33 professional and student developers with an inline suggestion tool in a study published in 2026. The two studies used two designs, and both point in one direction. The row does not name the models.',
             claimId: 'ai_code_review-16',
-            check: { statement: 'In eye tracking studies from 2022 and 2025, programmers gave generated code more attention than human code.', verdict: 'False' },
-            badge: 'Eye tracking, 2022 and 2025, models not named',
+            check: { statement: 'In eye tracking studies from 2022 and 2026, programmers gave generated code more attention than human code.', verdict: 'False' },
+            badge: 'Eye tracking, 2022 and 2026, models not named',
             withMyth: true,
         },
         {
@@ -1208,12 +1208,12 @@ export const howCloselyReviewersLook: Lesson = {
             { label: 'The review comments', text: 'Every review comment sits on a hand-written line. The suggested lines, where the bug is, carry no comment, and the author accepted them as they came.' },
             {
                 label: 'The eye tracking studies', claimId: 'ai_code_review-16',
-                text: 'In eye tracking with the Copilot product in 2022 and a suggestion tool in 2025, programmers gave model-generated code less visual attention than human code, and about half of inline suggestions were never looked at.',
+                text: 'In eye tracking with the Copilot product in 2022 and a suggestion tool in a study published in 2026, programmers gave model-generated code less visual attention than human code, and about half of inline suggestions were never looked at.',
             },
         ],
         suspects: ['The skill of the reviewer', 'The size of the change', 'Less attention on the generated lines than on the hand-written ones'],
         culprit: 2,
-        solution: 'Less attention on the generated lines than on the hand-written ones. The reviewer found the same kind of bug in a hand-written change last month, which rules out skill, and the change was small, which rules out size. Every comment sits on a hand-written line. In eye tracking studies from 2022 and 2025, programmers gave model-generated code less visual attention, and about half of inline suggestions were never looked at.',
+        solution: 'Less attention on the generated lines than on the hand-written ones. The reviewer found the same kind of bug in a hand-written change last month, which rules out skill, and the change was small, which rules out size. Every comment sits on a hand-written line. In eye tracking studies from 2022 and 2026, programmers gave model-generated code less visual attention, and about half of inline suggestions were never looked at.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -2030,13 +2030,13 @@ export const whenASuggestionGetsUsed: Lesson = {
     idea: 'Suppose that your team turns on an inline AI assistant, and a manager asks how much of its code the team uses. The tool logs every suggestion that it shows. It can also pop up a suggestion at any moment, and it can attach a comment that explains the code. So how much of what it shows gets used, and what decides it? This lesson looks at when a suggestion gets used, in studies from 2023 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Most inline AI suggestions go unused: over 75 percent of the suggestions that a developer looks at are discarded, in eye tracking on 33 developers in 2025 to 2026. When a suggestion arrives decides whether it is used: proactive suggestions at workflow boundaries drew 52 percent engagement, and mid-task ones were dismissed 62 percent of the time, in a 2026 production IDE study and 2023 Copilot telemetry. AI-generated comments attached to a code suggestion raise how much of the code programmers adopt, whatever their expertise, in one 2025 study of 173 programmers on JavaScript tasks. The rows do not name the models.',
+        alt: 'Most inline AI suggestions go unused: over 75 percent of the suggestions that a developer looks at are discarded, in eye tracking on 33 professional and student developers in a study published in 2026. When a suggestion arrives decides whether it is used: proactive suggestions at workflow boundaries drew 52 percent engagement, and mid-task ones were dismissed 62 percent of the time, in a 2026 production IDE study and 2023 Copilot telemetry. AI-generated comments attached to a code suggestion raise how much of the code programmers adopt, whatever their expertise, in one 2025 study of 173 programmers on JavaScript tasks. The rows do not name the models.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Sample and years'],
             // QUIZ-851. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Suggestions used against suggestions discarded', 'Over 75 percent of the inline suggestions that a developer looks at are discarded', 'Eye tracking on 33 developers, 2025 to 2026, models not named'],
+                ['Suggestions used against suggestions discarded', 'Over 75 percent of the inline suggestions that a developer looks at are discarded', 'Eye tracking on 33 professional and student developers, 2026, models not named'],
                 ['Workflow boundaries against the middle of a task', '52 percent engagement at workflow boundaries, and 62 percent of mid-task suggestions dismissed', '15 developers in a production IDE in 2026, and Copilot telemetry in 2023, models not named'],
                 ['A suggestion with comments against one without', 'Comments raise how much of the code programmers adopt, whatever their expertise', 'One 2025 study, 173 programmers, JavaScript, model not named'],
             ],
@@ -2047,10 +2047,10 @@ export const whenASuggestionGetsUsed: Lesson = {
     findings: [
         {
             heading: 'Suggestions used against suggestions discarded',
-            text: 'How many of the suggestions that you look at do you use? Most inline AI suggestions go unused: over 75 percent of the suggestions that a developer looks at are discarded. The figure comes from eye tracking on 33 developers in 2025 to 2026. A survey of 410 developers adds that initial suggestions are not accepted at a high rate. The row does not name the tools or the models.',
+            text: 'How many of the suggestions that you look at do you use? Most inline AI suggestions go unused: over 75 percent of the suggestions that a developer looks at are discarded. The figure comes from eye tracking on 33 professional and student developers in a study published in 2026. A survey of 410 developers adds that initial suggestions are not accepted at a high rate. The row does not name the tools or the models.',
             claimId: 'ai_code_review-25',
-            check: { statement: 'In eye tracking from 2025 to 2026, developers used most of the inline AI suggestions that they looked at.', verdict: 'False' },
-            badge: '33 developers, 2025 to 2026, models not named',
+            check: { statement: 'In an eye tracking study published in 2026, developers used most of the inline AI suggestions that they looked at.', verdict: 'False' },
+            badge: '33 professional and student developers, 2026',
         },
         {
             heading: 'Workflow boundaries against the middle of a task',
@@ -2071,7 +2071,7 @@ export const whenASuggestionGetsUsed: Lesson = {
         heading: 'Gap guesser',
         rounds: [
             {
-                question: 'Inline AI suggestions that a developer looked at, in eye tracking on 33 developers in 2025 to 2026: over how many percent were discarded?',
+                question: 'Inline AI suggestions that a developer looked at, in eye tracking on 33 professional and student developers in a study published in 2026: over how many percent were discarded?',
                 min: 0, max: 100, low: 75, high: 75, unit: '%', claimId: 'ai_code_review-25',
                 reveal: 'Over 75 percent of the suggestions were discarded. The row does not name the models.',
             },
