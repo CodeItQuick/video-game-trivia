@@ -33125,7 +33125,8 @@ seed or the input that fails.
 - Fifty runs of `game.test.ts` in a row pass in `domain/`
 
 ### QUIZ-858 · Two lessons still describe the [26] study the old way
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-26 in `5f7f1d7a`. Fourteen strings in `how-closely-reviewers-look` and `when-a-suggestion-gets-used` in `domain/src/lessons/ai_code_review.ts` give [26] as 33 professional and student developers in a study published in 2026. The domain build, `npm run lint:domain`, the domain tests and the server tests pass, and `game.test.ts` failed once (QUIZ-857) and passed alone. The lesson snapshot holds none of these strings, so it did not change. A fresh agent read found no problem. The user read the two lessons on 2026-11-26. The end-to-end tests did not run, because the user's server held port 3000.
 **Discovered by:** QUIZ-856 on 2026-11-26.
 QUIZ-856 changed rows `-16` and `-25` of
 `docs/research/practice/ai_code_review.md` to the words of the abstract of
@@ -33995,4 +33996,4 @@ longer states, which `writing-a-lesson` forbids.
 | QUIZ-855 | Write the revert and post-merge cost lessons                                                                                  | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
 | QUIZ-856 | The Reviewing AI-Generated Code Open gaps give stale claim counts                                                             | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
 | QUIZ-857 | Two game.test.ts tests failed once in a full domain run                                                                       | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
-| QUIZ-858 | Two lessons still describe the [26] study the old way                                                                        | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
+| QUIZ-858 | Two lessons still describe the [26] study the old way                                                                        | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
