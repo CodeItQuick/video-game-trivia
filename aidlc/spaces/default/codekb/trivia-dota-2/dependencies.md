@@ -30,14 +30,14 @@ Text fallback: the ledgers and a skill script feed the citation generator. The d
 | Module | Imports |
 |---|---|
 | `lessons/index.ts` | the batch arrays or lesson consts of each area lesson file |
-| `lessons/groups.ts` | `agentic-coding-categories`, `context-retrieval-categories`, `llm-evaluation-categories`, `llm-fundamentals-categories`, `prompting-categories`, `vibe-coding-categories`, `agent-specs-categories`, `llm-apis-categories` |
-| `lessons/boss-fight.ts` | 32 tier files (eight areas, four tiers), `tiered-questioner` types, `lesson-view` types |
+| `lessons/groups.ts` | `agentic-coding-categories`, `context-retrieval-categories`, `llm-evaluation-categories`, `llm-fundamentals-categories`, `prompting-categories`, `vibe-coding-categories`, `agent-specs-categories`, `llm-apis-categories`, `ai-workflow-categories` |
+| `lessons/boss-fight.ts` | 36 tier files (nine areas, four tiers), `tiered-questioner` types, `lesson-view` types |
 | `lessons/lesson-check.ts` | `lesson-view`, `groups`, `lesson-text` |
 | `lessons/lesson-view.ts` | `generated/practice-citations` types, `role-track` types, `lesson-text`, `groups` |
 | `server/src/app.js` | `domain/dist/lessons/index`, `lesson-view`, `boss-fight`, `generated/practice-citations`, `role-track`, `folklore` |
 | `frontend LessonPage.vue` | `lesson-steps`, `lesson-link`, `track-link`, `player-identity`, `auth-session`, the game and graphic views |
 
-A new lesson area, such as `ai_workflow`, needs these edits and no others. The `llm_apis` wiring is the latest example (`index.ts:30` and `:72-85`, `groups.ts:8`, `:23`, `:53`, `:55` and `:349-402`, `boss-fight.ts:32-35` and `:58`):
+A new lesson area, such as `ai_code_review`, needs these edits and no others. The `ai_workflow` wiring is the latest example (`index.ts:31` and `:87-98`, `groups.ts:9`, `:25`, `:59`, `:61` and `:409-455`, `boss-fight.ts:36-39` and `:63`):
 
 1. A new file `domain/src/lessons/<area>.ts` with one `quizNNNLessons` array per batch.
 2. `index.ts`: one import block of the batch arrays, and their spreads at the end of `allLessons`.
@@ -58,7 +58,8 @@ A new lesson area, such as `ai_workflow`, needs these edits and no others. The `
 - `llm_apis` owns the single tool call, structured output, caching, cost and model choice, latency and streaming, and failures of a running integration (ledger header, `llm-apis-categories.ts`). It leaves temperature and model drift to `llm_fundamentals`, prompt wording to `prompting`, retrieval as a technique to `context_retrieval`, the agent loop to `agentic_coding`, attacks to `ai_security` and eval design to `llm_evaluation`.
 - `agentic_coding-26`, `-28`, `-30` and the folklore row `-31` duplicate `llm_apis-01`, `-02`, `-08` and `-13` (`agentic_coding.md:307-309`). `agentic_coding-145` grades the prompt-cache share of an agent bill, next to `llm_apis` Caching & Reuse. `llm_fundamentals` cedes cost and latency to `llm_apis` (`llm-fundamentals-categories.ts:56`).
 - `ai_workflow` owns measured productivity, learning, self-estimates and where developer time goes (ledger header). `code_quality` keeps the quality of AI-written code (`code_quality-29`, `-84`, `-104`), `security` keeps the security of generated code (`security-48`, `-68`, `-75`, `-135`), and `ai_code_review` keeps review of AI output, suggestion acceptance, pull request outcomes and trust as a review decision. `prompting-20` to `-23`, `-25`, `-28`, `-31` and `ai_code_review-24` are retired as duplicates of `ai_workflow` rows, and `ai_workflow-22` and `-31` are retired as duplicates of `ai_code_review` rows. `ai-workflow-categories.ts` also leaves agent loops to `agentic_coding`.
-- `claimsWithoutLesson` treats a claim as taught when any lesson of any area names it, so a lesson in another area can hide a claim from the list. No lesson names a `vibe_coding` or an `ai_workflow` claim. One lesson of another area names an `llm_apis` claim: `tool-selection` (`agentic_coding.ts:20-25`) names `llm_apis-01`.
+- `ai_code_review` owns the kind of defect in generated code, whether review finds it, trust and acceptance as review decisions, AI reviewers and pull request outcomes (ledger header). It names four neighbours: `security` keeps every claim whose outcome is a vulnerability (`security-40`, `-48`, `-68`, `-69`, `-75`, `-135`), `code_quality` keeps defect density and quality impact (`code_quality-29`, `-84`, `-104`), `prompting` keeps `prompting-26`, `-27` and `-30` (QUIZ-590 settles `prompting-73` to `-76` against `ai_code_review-06` and `-56`), and `ai_workflow` keeps where developer time goes (QUIZ-493). The Open gaps record that `ai_code_review-10` duplicates `llm_fundamentals-32`. `ai-code-review-categories.ts` also rejects lines that `vibe_coding`, `agentic_coding`, `llm_evaluation` and `llm_fundamentals` own. The ledger header does not name those four.
+- `claimsWithoutLesson` treats a claim as taught when any lesson of any area names it, so a lesson in another area can hide a claim from the list. No lesson names a `vibe_coding` or an `ai_code_review` claim. One lesson of another area names an `llm_apis` claim: `tool-selection` (`agentic_coding.ts:20-25`) names `llm_apis-01`.
 
 ## Environment Dependencies
 

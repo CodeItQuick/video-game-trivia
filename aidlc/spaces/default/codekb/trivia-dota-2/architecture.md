@@ -42,7 +42,7 @@ Text fallback: the ledger and the bank of an area produce the citations file. An
 3. `bossQuestions` picks up to five questions from `lessonBanks[area]`, one for each claim before a second. It sorts the options so that the right answer (`c` in the bank) moves.
 4. `readingOrder` and `nextLessonOf` order the lessons of an area by `lessonGroups[area]`. An area with no groups lists its lessons in `allLessons` order under no heading.
 5. `GET /api/track` counts lessons per branch with `lessonCountFor(allLessons, areaOf(branch.id))`. The track page shows a Lessons link when the count is above zero.
-6. A new lesson area needs no route, schema or frontend change. `areaOf` maps the branch id to the area (`ai-workflow` to `ai_workflow`), and the frontend lesson views take the area from props and the API. The area-specific edits are listed in `dependencies.md`, "Internal Dependencies of the Lesson System".
+6. A new lesson area needs no route, schema or frontend change. `areaOf` maps the branch id to the area (`ai-code-review` to `ai_code_review`), and the frontend lesson views take the area from props and the API. The area-specific edits are listed in `dependencies.md`, "Internal Dependencies of the Lesson System".
 
 ### Key Design Decisions
 
@@ -87,14 +87,14 @@ sequenceDiagram
   participant S as server/src/app.js
   participant D as domain dist lessons
   participant P as lesson-progress.js
-  B->>S: GET /api/lessons?area=ai_workflow
+  B->>S: GET /api/lessons?area=ai_code_review
   S->>D: lessonSummaries with groups
   S->>P: statusesFor player and lesson ids
   P-->>S: started, completed or null per id
   S-->>B: lessons with status, branchId, trackId
 ```
 
-Text fallback: the list page asks for the summaries of one area, and the server adds the status of each lesson for this player. For `ai_workflow` the list is empty until the first batch ships.
+Text fallback: the list page asks for the summaries of one area, and the server adds the status of each lesson for this player. For `ai_code_review` the list is empty until the first batch ships.
 
 Authoring and checking a lesson batch:
 

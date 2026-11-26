@@ -11,13 +11,13 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson Registry
 - **Location**: `domain/src/lessons/index.ts`
-- **Responsibility**: `allLessons`, the ordered list of every lesson from the eight area files (252 lessons). The batch areas are spread in as `...quizNNNLessons`.
-- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`, `llm_apis.ts` (`index.ts:30`, spreads at `:72-85`, `];` at `:86`). An AI-Assisted Workflow batch adds an import of its `quizNNNLessons` from `ai_workflow.ts` here.
+- **Responsibility**: `allLessons`, the ordered list of every lesson from the nine area files (287 lessons). The batch areas are spread in as `...quizNNNLessons`.
+- **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`, `llm_apis.ts`, `ai_workflow.ts` (the `ai_workflow` import at `index.ts:31`, its spreads at `:87-98`, `];` at `:99`). A Reviewing AI-Generated Code batch adds an import of its `quizNNNLessons` from `ai_code_review.ts` here.
 
 ### Lesson Groups
 - **Location**: `domain/src/lessons/groups.ts`
-- **Responsibility**: `lessonGroups`, the groups and reading order per area. Each group title is a bank category. Each area has a typed helper (for example `apisGroup`) and a destructure of its category tuple.
-- **Depends on**: the eight `*-categories.ts` tuples. The `llm_apis` entry is last (`groups.ts:349-402`, import at `:8`, plan-note doc line at `:23`, helper `apisGroup` at `:53`, destructure at `:55`). No `ai_workflow` entry exists.
+- **Responsibility**: `lessonGroups`, the groups and reading order per area. Each group title is a bank category. Each area has a typed helper (for example `workflowGroup`) and a destructure of its category tuple.
+- **Depends on**: the nine `*-categories.ts` tuples. The `ai_workflow` entry is last (`groups.ts:409-455`, `};` at `:456`, import at `:9`, plan-note doc line at `:25`, helper `workflowGroup` at `:59`, destructure at `:61`). No `ai_code_review` entry exists.
 
 ### Lesson Check
 - **Location**: `domain/src/lessons/lesson-check.ts`
@@ -42,11 +42,11 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 ### Boss Fight
 - **Location**: `domain/src/lessons/boss-fight.ts`
 - **Responsibility**: `lessonBanks` (four tiers per lesson area) and `bossQuestions` (up to five keyed questions, round-robin by claim, filtered to the lesson area).
-- **Depends on**: the tier files of the eight lesson areas (32 imports, the `llm_apis` four at `:32-35`). The `llm_apis` entry is last (`boss-fight.ts:58`, `};` at `:59`). No `ai_workflow` entry exists.
+- **Depends on**: the tier files of the nine lesson areas (36 imports, the `ai_workflow` four at `:36-39`). The `ai_workflow` entry is last (`boss-fight.ts:63`, `};` at `:64`). No `ai_code_review` entry exists.
 
 ### Area Lesson Files
-- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`, `llm_apis.ts`
-- **Responsibility**: lesson data. 26, 35, 24, 29, 37, 26, 35 and 40 lessons. `llm_apis.ts` is the latest shape: E57, fourteen batches, QUIZ-811 to QUIZ-824 (see `code-structure.md`, "Code Patterns"). No AI-Assisted Workflow lesson exists, and no lesson of any area names an `ai_workflow` claim. One lesson of another area names an `llm_apis` claim: `tool-selection` in `agentic_coding.ts` names `llm_apis-01`.
+- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`, `llm_apis.ts`, `ai_workflow.ts`
+- **Responsibility**: lesson data. 26, 35, 24, 29, 37, 26, 35, 40 and 35 lessons. `ai_workflow.ts` is the latest shape: E58, twelve batches, QUIZ-828 to QUIZ-839 (see `code-structure.md`, "Code Patterns"). No Reviewing AI-Generated Code lesson exists, and no lesson of any area names an `ai_code_review` claim. Two taught neighbours touch this area: `where-the-time-goes` (`ai_workflow.ts`) teaches `ai_workflow-08`, the row that replaced the retired `ai_code_review-24`. `checking-its-own-work` (`llm_fundamentals.ts`) teaches `llm_fundamentals-32`, which `ai_code_review-10` duplicates. One lesson of another area names an `llm_apis` claim: `tool-selection` in `agentic_coding.ts` names `llm_apis-01`.
 - **Depends on**: Lesson Schema.
 
 ### Context Retrieval Bank
@@ -125,6 +125,27 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
   - Learning & Skill Formation, 24: `-10`, `-11`, `-14`, `-33`, `-34`, `-36` to `-38`, `-53`, `-55`, `-57`, `-58`, `-89` to `-94`, `-111` to `-116`.
   - Comprehension & Onboarding, 22: `-12`, `-17` to `-19`, `-42` to `-45`, `-72` to `-79`, `-117` to `-122`.
   - Workload & Reliance, 22: `-08`, `-09`, `-16`, `-29`, `-39` to `-41`, `-59`, `-60`, `-62`, `-63`, `-65`, `-70`, `-88`, `-95`, `-96`, `-123` to `-128`.
+  - E58 taught them in 35 lessons (`domain/src/lessons/ai_workflow.ts`).
+- **Depends on**: nothing. Read by Citation Generator.
+
+### AI Code Review Bank
+- **Location**: `domain/src/ai_code_review_questions/` (`junior.ts`, `mid.ts`, `senior.ts`, `staff.ts`, `ai-code-review-categories.ts`), questioner `domain/src/questioners/ai-code-review-questioner.ts`
+- **Responsibility**: 400 questions, 100 per tier, each tier file a default export (`aiCodeReviewJuniorQuestions` and so on). Each question has two tags. The first tag is a category from `AI_CODE_REVIEW_CATEGORIES` (`ai-code-review-categories.ts:54-61`): Generated Code Defects (66), Verification & Tests (67), Human Review (67), Trust & Acceptance (67), AI Reviewers (67), Pull Request Outcomes (66). Each tier holds 16 to 18 questions of each category. The categories file records ten rejected lines (QUIZ-397). `AICodeReviewQuestioner` extends `TieredQuestioner`, and the factory maps `'ai-code-review'` to it (`questioner-factory.ts:68`).
+- **Depends on**: nothing. Read by the AI Code Review questioner and Citation Generator.
+
+### AI Code Review Ledger
+- **Location**: `docs/research/practice/ai_code_review.md`
+- **Responsibility**: 118 graded claims, `ai_code_review-01` to `ai_code_review-118`, maturity L4, 9 passes, last researched 2026-11-01. Sections: Claims ledger, Research log, Open gaps, Sources. The header says that every claim names the model generation it was measured on, and draws the ADR 0003 line against `security`, `code_quality`, `prompting` and `ai_workflow`.
+  - Grades: 9 strong (`-01`, `-02`, `-08`, `-09`, `-10`, `-62`, `-86`, `-88`, `-111`), 88 moderate, 13 folklore, 7 contested (`-28`, `-37`, `-42`, `-56`, `-65`, `-77`, `-89`), 1 retired (`-24`), none unsupported.
+  - Folklore rows, by the category they distract: Verification & Tests `-39`, `-40`, `-68`. Human Review `-41`, `-79`, `-80`. Trust & Acceptance `-43`, `-44`, `-75`. AI Reviewers `-45`. Pull Request Outcomes `-47`. `-46` spans AI Reviewers and Human Review, and `-78` spans Human Review and Pull Request Outcomes. Generated Code Defects has none. They key distractors only. The contested and retired rows key nothing.
+  - 97 keyable claims. Each keys questions of one category: 2 key 1 (`-22`, `-33`), 5 key 3 (`-48`, `-61`, `-97`, `-98`, `-113`), 67 key 4, 23 key 5. All 400 questions are keyed.
+  - Generated Code Defects, 16: `-01` to `-06`, `-62` to `-64`, `-86` to `-88`, `-90`, `-91`, `-111`, `-112`.
+  - Verification & Tests, 16: `-08` to `-12`, `-14`, `-66`, `-67`, `-69` to `-73`, `-104` to `-106`.
+  - Human Review, 15: `-07`, `-16` to `-19`, `-30`, `-51`, `-58`, `-59`, `-92` to `-94`, `-116` to `-118`.
+  - Trust & Acceptance, 16: `-20` to `-23`, `-25`, `-38`, `-74`, `-76`, `-81` to `-85`, `-107` to `-109`.
+  - AI Reviewers, 18: `-13`, `-15`, `-26`, `-27`, `-29`, `-31`, `-48` to `-50`, `-61`, `-95` to `-98`, `-110`, `-113` to `-115`.
+  - Pull Request Outcomes, 16: `-32` to `-36`, `-52` to `-55`, `-57`, `-60`, `-99` to `-103`.
+  - The claims that key five questions are in the `ai-review-lessons` scan record (`aidlc/spaces/default/intents/261125-ai-review-lessons/inception/reverse-engineering/developer-scan-trivia-dota-2.md`).
 - **Depends on**: nothing. Read by Citation Generator.
 
 ### Citation Generator
@@ -181,7 +202,7 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Role Tracks
 - **Location**: `domain/src/role-track.ts`, `frontend/src/features/role-track/RoleTrack.vue`
-- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero. The `ai-workflow` branch is on the AI-Assisted Developer track and depends on `prompting` (`role-track.ts:75`), and no branch depends on it. The `vibe-coding` branch depends on `prompting` (`role-track.ts:76`). The `llm-apis` branch depends on `llm-fundamentals` (`role-track.ts:77`), and `agentic-coding` depends on it. The `agent-specs` branch depends on `agentic-coding` (`role-track.ts:79`).
+- **Responsibility**: the two tracks and their branches. The track page shows a Lessons link when `lessonCount` is above zero. The `ai-code-review` branch is on the AI-Assisted Developer track and depends on `prompting` (`role-track.ts:74`), and no branch depends on it. The `ai-workflow` branch depends on `prompting` (`role-track.ts:75`), and no branch depends on it. The `vibe-coding` branch depends on `prompting` (`role-track.ts:76`). The `llm-apis` branch depends on `llm-fundamentals` (`role-track.ts:77`), and `agentic-coding` depends on it. The `agent-specs` branch depends on `agentic-coding` (`role-track.ts:79`).
 - **Depends on**: Questioner Factory (mutual import, QUIZ-132).
 
 ### Questioner Factory

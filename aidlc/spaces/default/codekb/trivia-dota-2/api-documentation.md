@@ -16,7 +16,7 @@ Every route is under `/api`. Identity comes from `resolvePlayer` in `server/src/
 
 `LessonSummary` is `{ id, title, questionCount, opening, minutes, group }`. `LessonView` is the `Lesson` type plus `claims` (`claimId`, `claim`, `grade`, `boundary`, `sources`), `questionCount`, `branchId` and `trackId`.
 
-`GET /api/lessons?area=ai_workflow` gives `[]` today, because no lesson has that area. `areaOf('ai-workflow')` is `ai_workflow`. The routes need no change for a new area. `GET /api/lessons?area=llm_apis` gives the 40 E57 lessons.
+`GET /api/lessons?area=ai_code_review` gives `[]` today, because no lesson has that area. `areaOf('ai-code-review')` is `ai_code_review`. The routes need no change for a new area. `GET /api/lessons?area=ai_workflow` gives the 35 E58 lessons.
 
 ### Track and Quiz Routes
 
@@ -58,7 +58,7 @@ The branch id uses `-` and the area uses `_`. `RoleTrack.vue` builds `?lessons=`
 
 | Command | Effect |
 |---|---|
-| `node .claude/skills/writing-a-lesson/scripts/claims-without-lesson.mjs <area>` | Prints each untaught claim id, then `<area>: N claims have no lesson`. Exits 1 when the list is empty. Reads `server/src/domain/dist`, so it needs a domain build first. `ai_workflow` printed "ai_workflow: 113 claims have no lesson" at commit 7e88bd15 |
-| `node scripts/check-lessons.mjs` | Prints each lesson problem to stderr and the untaught claim count of each area that has lessons. Exits 1 on any problem. An area with no lesson, such as `ai_workflow` today, prints no count |
-| `node scripts/generate-citations.mjs [--check]` | Writes or checks `domain/src/generated/`. `ai_workflow`, `llm_apis`, `vibe_coding` and `agent_specs` are in `ENABLED_AREAS` (`generate-citations.mjs:37`) |
+| `node .claude/skills/writing-a-lesson/scripts/claims-without-lesson.mjs <area>` | Prints each untaught claim id, then `<area>: N claims have no lesson`. Exits 1 when the list is empty. Reads `server/src/domain/dist`, so it needs a domain build first. `ai_code_review` printed "ai_code_review: 97 claims have no lesson" and exited 0 at commit 187e9661 |
+| `node scripts/check-lessons.mjs` | Prints each lesson problem to stderr and the untaught claim count of each area that has lessons. Exits 1 on any problem. An area with no lesson, such as `ai_code_review` today, prints no count |
+| `node scripts/generate-citations.mjs [--check]` | Writes or checks `domain/src/generated/`. `ai_code_review`, `ai_workflow`, `llm_apis`, `vibe_coding` and `agent_specs` are in `ENABLED_AREAS` (`generate-citations.mjs:44`) |
 | `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs [jira.md]` | Checks that each `### QUIZ-NNN · Title` ticket matches its summary table row and that each dependency resolves |
