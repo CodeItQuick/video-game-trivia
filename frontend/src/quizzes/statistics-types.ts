@@ -24,7 +24,8 @@ export interface ClaimSource {
   title: string;
   url: string;
   authors: string;
-  year: number | null;
+  // Absent when the ledger gives no year (QUIZ-861).
+  year?: number;
 }
 
 /**

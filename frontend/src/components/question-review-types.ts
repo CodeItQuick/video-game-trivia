@@ -3,7 +3,8 @@ export type CitationSource = {
   title: string;
   url: string;
   authors: string;
-  year: number | null;
+  // Absent when the ledger gives no year (QUIZ-861).
+  year?: number;
 };
 
 // One researched claim behind the question. `key` backs the correct answer;

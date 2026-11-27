@@ -79,13 +79,15 @@ function parseSourceEntries(ledgerText, area) {
         const match = line.match(/^(\d+)\.\s+\[(.+?)\]\((\S+?)\)\s*(?:\((.*)\))?\s*$/);
         if (!match) continue;
         const [, number, title, url, trailing = ''] = match;
+        // "V. Basili et al., 1987, 580 citations, IEEE ..." -> authors, year
+        // QUIZ-861: an unknown year is left out, because unicorn/no-null rejects null.
+        const year = Number((trailing.match(/,\s*(\d{4})\s*,/) ?? [])[1]);
         entries.set(Number(number), {
             n: Number(number),
             title,
             url,
-            // "V. Basili et al., 1987, 580 citations, IEEE ..." -> authors, year
             authors: (trailing.split(',')[0] ?? '').trim(),
-            year: Number((trailing.match(/,\s*(\d{4})\s*,/) ?? [])[1]) || null,
+            ...(year ? { year } : {}),
         });
     }
     if (entries.size === 0) throw new GenerationError(`${area}: ledger has no parseable Sources`);
@@ -203,7 +205,7 @@ export type FolkloreClaim = {
     boundary: string;
 };
 
-/** The folklore rows of each area, including rows that no question keys. */
+// The folklore rows of each area, including rows that no question keys.
 export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
 ${body}
 };
@@ -235,9 +237,12 @@ ${body}
 `;
 }
 
+// QUIZ-861: unicorn/filename-case wants kebab-case file names.
+const fileNameOf = area => area.replaceAll('_', '-');
+
 function renderEntry(areas) {
     const imports = areas
-        .map(area => `import { citations as ${area} } from './citations/${area}.js';`)
+        .map(area => `import { citations as ${area} } from './citations/${fileNameOf(area)}.js';`)
         .join('\n');
 
     return `${HEADER}
@@ -253,7 +258,7 @@ export type EvidenceGrade =
     | 'unsupported'
     | 'retired';
 
-/** 'key' backs the correct answer; 'distractor' names folklore a wrong answer encodes. */
+// 'key' backs the correct answer; 'distractor' names folklore a wrong answer encodes.
 export type CitationRole = 'key' | 'distractor';
 
 export type CitationSource = {
@@ -261,7 +266,8 @@ export type CitationSource = {
     title: string;
     url: string;
     authors: string;
-    year: number | null;
+    // Absent when the ledger gives no year.
+    year?: number;
 };
 
 export type PracticeCitation = {
@@ -269,28 +275,27 @@ export type PracticeCitation = {
     claimId: string;
     claim: string;
     grade: EvidenceGrade;
-    /** What the grade is bounded by, from the ledger. Empty when it records none. */
+    // What the grade is bounded by, from the ledger. Empty when it records none.
     boundary: string;
     role: CitationRole;
-    /** Empty for folklore claims, which cite no papers by design. */
+    // Empty for folklore claims, which cite no papers by design.
     sources: CitationSource[];
 };
 
-/**
- * Keyed by the exact question stem. TieredQuestioner receives bare question
- * arrays with no file identity, so the stem is what both sides can agree on.
- * The generator fails if a ledger reference no longer resolves, which is what
- * keeps this honest when a stem is reworded.
- *
- * A stem that two areas share takes the citations of the later area. The keys
- * are sorted by stem, because gradedClaims() keeps the last citation it meets
- * for each claim id.
- */
-export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = Object.fromEntries(
-    Object.entries({
-${areas.map(area => `        ...${area},`).join('\n')}
-    }).sort(([a], [b]) => a.localeCompare(b)),
-);
+// Keyed by the exact question stem. TieredQuestioner receives bare question
+// arrays with no file identity, so the stem is what both sides can agree on.
+// The generator fails if a ledger reference no longer resolves, which is what
+// keeps this honest when a stem is reworded.
+//
+// A stem that two areas share takes the citations of the later area. The keys
+// are sorted by stem, because gradedClaims() keeps the last citation it meets
+// for each claim id.
+const entriesByStem = Object.entries({
+${areas.map(area => `    ...${area},`).join('\n')}
+});
+entriesByStem.sort(([a], [b]) => a.localeCompare(b));
+
+export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = Object.fromEntries(entriesByStem);
 `;
 }
 
@@ -303,7 +308,7 @@ function expectedFiles(areas, byArea) {
         if (lines > MAX_LINES) {
             throw new GenerationError(`${area}: its citations file has ${lines} lines, over the ${MAX_LINES} maximum`);
         }
-        files.set(join(AREA_DIR, `${area}.ts`), text);
+        files.set(join(AREA_DIR, `${fileNameOf(area)}.ts`), text);
     }
     return files;
 }

@@ -1,12 +1,12 @@
+"use strict";
 // GENERATED FILE - DO NOT EDIT.
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
 // Area: ai_governance
-
-import type { PracticeCitation } from '../practice-citations.js';
-
-export const citations: Readonly<Record<string, PracticeCitation[]>> = {
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.citations = void 0;
+exports.citations = {
     "About how many hard-coded credentials did it draw out?": [
         {
             "area": "ai_governance",
@@ -757,8 +757,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 200,
                     "title": "WHO WROTE THIS ESSAY? DETECTING AI-GENERATED WRITING in SECOND LANGUAGE EDUCATION in HIGHER EDUCATION",
                     "url": "https://consensus.app/papers/details/bd088e6e9e585a66a86a822b5833a2aa/?utm_source=claude_desktop",
-                    "authors": "K. Alexander et al.",
-                    "year": null
+                    "authors": "K. Alexander et al."
                 }
             ]
         },
@@ -10143,8 +10142,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 200,
                     "title": "WHO WROTE THIS ESSAY? DETECTING AI-GENERATED WRITING in SECOND LANGUAGE EDUCATION in HIGHER EDUCATION",
                     "url": "https://consensus.app/papers/details/bd088e6e9e585a66a86a822b5833a2aa/?utm_source=claude_desktop",
-                    "authors": "K. Alexander et al.",
-                    "year": null
+                    "authors": "K. Alexander et al."
                 }
             ]
         },
@@ -11467,8 +11465,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 200,
                     "title": "WHO WROTE THIS ESSAY? DETECTING AI-GENERATED WRITING in SECOND LANGUAGE EDUCATION in HIGHER EDUCATION",
                     "url": "https://consensus.app/papers/details/bd088e6e9e585a66a86a822b5833a2aa/?utm_source=claude_desktop",
-                    "authors": "K. Alexander et al.",
-                    "year": null
+                    "authors": "K. Alexander et al."
                 }
             ]
         }

@@ -16,7 +16,7 @@ The `Questions` column is what connects research to the product. A reference loo
 
 ## How claims reach players
 
-`scripts/generate-citations.mjs` reads these ledgers and writes one file for each area to `domain/src/generated/citations/<area>.ts`. The entry file `domain/src/generated/practice-citations.ts` merges them into `citationsByStem`, keyed by question stem text. The generator fails when an area file has more than 20,000 lines (QUIZ-843). `TieredQuestioner` attaches the citations to each `Question`, and they travel to the review panel with the explanation.
+`scripts/generate-citations.mjs` reads these ledgers and writes one file for each area to `domain/src/generated/citations/<area>.ts`, with each `_` of the area written as `-`. The entry file `domain/src/generated/practice-citations.ts` merges them into `citationsByStem`, keyed by question stem text. The generator fails when an area file has more than 20,000 lines (QUIZ-843). `TieredQuestioner` attaches the citations to each `Question`, and they travel to the review panel with the explanation.
 
 The ledger is the single source of truth. Never edit the generated file.
 

@@ -4,27 +4,27 @@
 //     npm run generate:citations
 // Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs
 
-import { citations as software_testing } from './citations/software_testing.js';
+import { citations as software_testing } from './citations/software-testing.js';
 import { citations as security } from './citations/security.js';
-import { citations as system_design } from './citations/system_design.js';
+import { citations as system_design } from './citations/system-design.js';
 import { citations as agile } from './citations/agile.js';
 import { citations as devops } from './citations/devops.js';
-import { citations as code_quality } from './citations/code_quality.js';
+import { citations as code_quality } from './citations/code-quality.js';
 import { citations as frontend } from './citations/frontend.js';
 import { citations as observability } from './citations/observability.js';
 import { citations as databases } from './citations/databases.js';
-import { citations as llm_fundamentals } from './citations/llm_fundamentals.js';
-import { citations as ai_workflow } from './citations/ai_workflow.js';
+import { citations as llm_fundamentals } from './citations/llm-fundamentals.js';
+import { citations as ai_workflow } from './citations/ai-workflow.js';
 import { citations as prompting } from './citations/prompting.js';
-import { citations as context_retrieval } from './citations/context_retrieval.js';
-import { citations as llm_evaluation } from './citations/llm_evaluation.js';
-import { citations as llm_apis } from './citations/llm_apis.js';
-import { citations as ai_code_review } from './citations/ai_code_review.js';
-import { citations as ai_governance } from './citations/ai_governance.js';
-import { citations as agentic_coding } from './citations/agentic_coding.js';
-import { citations as ai_security } from './citations/ai_security.js';
-import { citations as vibe_coding } from './citations/vibe_coding.js';
-import { citations as agent_specs } from './citations/agent_specs.js';
+import { citations as context_retrieval } from './citations/context-retrieval.js';
+import { citations as llm_evaluation } from './citations/llm-evaluation.js';
+import { citations as llm_apis } from './citations/llm-apis.js';
+import { citations as ai_code_review } from './citations/ai-code-review.js';
+import { citations as ai_governance } from './citations/ai-governance.js';
+import { citations as agentic_coding } from './citations/agentic-coding.js';
+import { citations as ai_security } from './citations/ai-security.js';
+import { citations as vibe_coding } from './citations/vibe-coding.js';
+import { citations as agent_specs } from './citations/agent-specs.js';
 
 export type EvidenceGrade =
     | 'strong'
@@ -34,7 +34,7 @@ export type EvidenceGrade =
     | 'unsupported'
     | 'retired';
 
-/** 'key' backs the correct answer; 'distractor' names folklore a wrong answer encodes. */
+// 'key' backs the correct answer; 'distractor' names folklore a wrong answer encodes.
 export type CitationRole = 'key' | 'distractor';
 
 export type CitationSource = {
@@ -42,7 +42,8 @@ export type CitationSource = {
     title: string;
     url: string;
     authors: string;
-    year: number | null;
+    // Absent when the ledger gives no year.
+    year?: number;
 };
 
 export type PracticeCitation = {
@@ -50,45 +51,44 @@ export type PracticeCitation = {
     claimId: string;
     claim: string;
     grade: EvidenceGrade;
-    /** What the grade is bounded by, from the ledger. Empty when it records none. */
+    // What the grade is bounded by, from the ledger. Empty when it records none.
     boundary: string;
     role: CitationRole;
-    /** Empty for folklore claims, which cite no papers by design. */
+    // Empty for folklore claims, which cite no papers by design.
     sources: CitationSource[];
 };
 
-/**
- * Keyed by the exact question stem. TieredQuestioner receives bare question
- * arrays with no file identity, so the stem is what both sides can agree on.
- * The generator fails if a ledger reference no longer resolves, which is what
- * keeps this honest when a stem is reworded.
- *
- * A stem that two areas share takes the citations of the later area. The keys
- * are sorted by stem, because gradedClaims() keeps the last citation it meets
- * for each claim id.
- */
-export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = Object.fromEntries(
-    Object.entries({
-        ...software_testing,
-        ...security,
-        ...system_design,
-        ...agile,
-        ...devops,
-        ...code_quality,
-        ...frontend,
-        ...observability,
-        ...databases,
-        ...llm_fundamentals,
-        ...ai_workflow,
-        ...prompting,
-        ...context_retrieval,
-        ...llm_evaluation,
-        ...llm_apis,
-        ...ai_code_review,
-        ...ai_governance,
-        ...agentic_coding,
-        ...ai_security,
-        ...vibe_coding,
-        ...agent_specs,
-    }).sort(([a], [b]) => a.localeCompare(b)),
-);
+// Keyed by the exact question stem. TieredQuestioner receives bare question
+// arrays with no file identity, so the stem is what both sides can agree on.
+// The generator fails if a ledger reference no longer resolves, which is what
+// keeps this honest when a stem is reworded.
+//
+// A stem that two areas share takes the citations of the later area. The keys
+// are sorted by stem, because gradedClaims() keeps the last citation it meets
+// for each claim id.
+const entriesByStem = Object.entries({
+    ...software_testing,
+    ...security,
+    ...system_design,
+    ...agile,
+    ...devops,
+    ...code_quality,
+    ...frontend,
+    ...observability,
+    ...databases,
+    ...llm_fundamentals,
+    ...ai_workflow,
+    ...prompting,
+    ...context_retrieval,
+    ...llm_evaluation,
+    ...llm_apis,
+    ...ai_code_review,
+    ...ai_governance,
+    ...agentic_coding,
+    ...ai_security,
+    ...vibe_coding,
+    ...agent_specs,
+});
+entriesByStem.sort(([a], [b]) => a.localeCompare(b));
+
+export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = Object.fromEntries(entriesByStem);

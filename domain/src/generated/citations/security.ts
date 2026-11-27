@@ -77,8 +77,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 76,
                     "title": "\"You've Got Your Nice List of Bugs, Now What?\" Vulnerability Discovery and Management Processes in the Wild",
                     "url": "https://consensus.app/papers/details/4411a60b9f7a579ea87c151428dfb951/?utm_source=claude_desktop",
-                    "authors": "Noura Alomar et al.",
-                    "year": null
+                    "authors": "Noura Alomar et al."
                 }
             ]
         },
@@ -515,8 +514,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 115,
                     "title": "\"Threat modeling is very formal, it's very technical, and also very hard to do correctly\": Investigating Threat Modeling Practices in Open-Source Software Projects",
                     "url": "https://consensus.app/papers/details/d4ee1c1a5866506282b0e4b540a58ecf/?utm_source=claude_desktop",
-                    "authors": "Harjot Kaur et al.",
-                    "year": null
+                    "authors": "Harjot Kaur et al."
                 }
             ]
         }
@@ -562,8 +560,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 90,
                     "title": "Simulated Stress: A Case Study of the Effects of a Simulated Phishing Campaign on Employees' Perception, Stress and Self-Efficacy",
                     "url": "https://consensus.app/papers/details/c23aebe266ff53809221cdc25d8274e1/?utm_source=claude_desktop",
-                    "authors": "Markus Schöps et al.",
-                    "year": null
+                    "authors": "Markus Schöps et al."
                 }
             ]
         }
@@ -750,8 +747,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 102,
                     "title": "A Usability Study of Five Two-Factor Authentication Methods",
                     "url": "https://consensus.app/papers/details/cc03fdb7926c53a982709dfc742e636d/?utm_source=claude_desktop",
-                    "authors": "Ken Reese et al.",
-                    "year": null
+                    "authors": "Ken Reese et al."
                 }
             ]
         },
@@ -778,8 +774,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 115,
                     "title": "\"Threat modeling is very formal, it's very technical, and also very hard to do correctly\": Investigating Threat Modeling Practices in Open-Source Software Projects",
                     "url": "https://consensus.app/papers/details/d4ee1c1a5866506282b0e4b540a58ecf/?utm_source=claude_desktop",
-                    "authors": "Harjot Kaur et al.",
-                    "year": null
+                    "authors": "Harjot Kaur et al."
                 }
             ]
         }
@@ -823,8 +818,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 73,
                     "title": "On the Benefits of Bug Bounty Programs: A Study of Chromium Vulnerabilities",
                     "url": "https://consensus.app/papers/details/33ef3868136a5e5090e4ceb610cd2045/?utm_source=claude_desktop",
-                    "authors": "Amutheezan Sivagnanam et al.",
-                    "year": null
+                    "authors": "Amutheezan Sivagnanam et al."
                 }
             ]
         },
@@ -1233,8 +1227,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 28,
                     "title": "Evolution of Password Expiry in Companies: Measuring the Adoption of Recommendations by the German Federal Office for Information Security",
                     "url": "https://consensus.app/papers/details/dd45e9034fd752ed92a3e2dd9e392a34/?utm_source=claude_desktop",
-                    "authors": "Eva Gerlitz et al.",
-                    "year": null
+                    "authors": "Eva Gerlitz et al."
                 }
             ]
         },
@@ -1261,8 +1254,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 111,
                     "title": "Developers Deserve Security Warnings, Too: On the Effect of Integrated Security Advice on Cryptographic API Misuse",
                     "url": "https://consensus.app/papers/details/e2cd777307d35f39bbe95ebd3e8cf902/?utm_source=claude_desktop",
-                    "authors": "P. Gorski et al.",
-                    "year": null
+                    "authors": "P. Gorski et al."
                 },
                 {
                     "n": 112,
@@ -1448,8 +1440,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 103,
                     "title": "A Study of Multi-Factor and Risk-Based Authentication Availability",
                     "url": "https://consensus.app/papers/details/03c3fa3bdecd55d2ab57f3db0de02ab7/?utm_source=claude_desktop",
-                    "authors": "Anthony Gavazzi et al.",
-                    "year": null
+                    "authors": "Anthony Gavazzi et al."
                 }
             ]
         }
@@ -1528,8 +1519,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 103,
                     "title": "A Study of Multi-Factor and Risk-Based Authentication Availability",
                     "url": "https://consensus.app/papers/details/03c3fa3bdecd55d2ab57f3db0de02ab7/?utm_source=claude_desktop",
-                    "authors": "Anthony Gavazzi et al.",
-                    "year": null
+                    "authors": "Anthony Gavazzi et al."
                 }
             ]
         }
@@ -1547,8 +1537,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 28,
                     "title": "Evolution of Password Expiry in Companies: Measuring the Adoption of Recommendations by the German Federal Office for Information Security",
                     "url": "https://consensus.app/papers/details/dd45e9034fd752ed92a3e2dd9e392a34/?utm_source=claude_desktop",
-                    "authors": "Eva Gerlitz et al.",
-                    "year": null
+                    "authors": "Eva Gerlitz et al."
                 }
             ]
         },
@@ -2071,8 +2060,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 103,
                     "title": "A Study of Multi-Factor and Risk-Based Authentication Availability",
                     "url": "https://consensus.app/papers/details/03c3fa3bdecd55d2ab57f3db0de02ab7/?utm_source=claude_desktop",
-                    "authors": "Anthony Gavazzi et al.",
-                    "year": null
+                    "authors": "Anthony Gavazzi et al."
                 }
             ]
         }
@@ -2453,8 +2441,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 63,
                     "title": "Understanding security mistakes developers make: Qualitative analysis from Build It, Break It, Fix It",
                     "url": "https://consensus.app/papers/details/f874975787d158a6a2e548fdede8163a/?utm_source=claude_desktop",
-                    "authors": "Daniel Votipka et al.",
-                    "year": null
+                    "authors": "Daniel Votipka et al."
                 }
             ]
         },
@@ -2658,8 +2645,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 71,
                     "title": "An Empirical Study of Vulnerability Rewards Programs",
                     "url": "https://consensus.app/papers/details/588c8209b8be5132aae04e3ed8e2f0b6/?utm_source=claude_desktop",
-                    "authors": "Matthew Finifter et al.",
-                    "year": null
+                    "authors": "Matthew Finifter et al."
                 }
             ]
         }
@@ -2809,8 +2795,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 101,
                     "title": "Driving 2FA Adoption at Scale: Optimizing Two-Factor Authentication Notification Design Patterns",
                     "url": "https://consensus.app/papers/details/77747ca9e5fb55ffb1b7220bc19d137e/?utm_source=claude_desktop",
-                    "authors": "Maximilian Golla et al.",
-                    "year": null
+                    "authors": "Maximilian Golla et al."
                 }
             ]
         }
@@ -2847,8 +2832,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 23,
                     "title": "User Behaviors and Attitudes Under Password Expiration Policies",
                     "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
-                    "authors": "Hana Habib et al.",
-                    "year": null
+                    "authors": "Hana Habib et al."
                 }
             ]
         }
@@ -2977,8 +2961,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 23,
                     "title": "User Behaviors and Attitudes Under Password Expiration Policies",
                     "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
-                    "authors": "Hana Habib et al.",
-                    "year": null
+                    "authors": "Hana Habib et al."
                 }
             ]
         },
@@ -3463,8 +3446,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 76,
                     "title": "\"You've Got Your Nice List of Bugs, Now What?\" Vulnerability Discovery and Management Processes in the Wild",
                     "url": "https://consensus.app/papers/details/4411a60b9f7a579ea87c151428dfb951/?utm_source=claude_desktop",
-                    "authors": "Noura Alomar et al.",
-                    "year": null
+                    "authors": "Noura Alomar et al."
                 }
             ]
         },
@@ -3564,8 +3546,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 73,
                     "title": "On the Benefits of Bug Bounty Programs: A Study of Chromium Vulnerabilities",
                     "url": "https://consensus.app/papers/details/33ef3868136a5e5090e4ceb610cd2045/?utm_source=claude_desktop",
-                    "authors": "Amutheezan Sivagnanam et al.",
-                    "year": null
+                    "authors": "Amutheezan Sivagnanam et al."
                 }
             ]
         },
@@ -4070,8 +4051,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 111,
                     "title": "Developers Deserve Security Warnings, Too: On the Effect of Integrated Security Advice on Cryptographic API Misuse",
                     "url": "https://consensus.app/papers/details/e2cd777307d35f39bbe95ebd3e8cf902/?utm_source=claude_desktop",
-                    "authors": "P. Gorski et al.",
-                    "year": null
+                    "authors": "P. Gorski et al."
                 },
                 {
                     "n": 112,
@@ -4342,8 +4322,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 101,
                     "title": "Driving 2FA Adoption at Scale: Optimizing Two-Factor Authentication Notification Design Patterns",
                     "url": "https://consensus.app/papers/details/77747ca9e5fb55ffb1b7220bc19d137e/?utm_source=claude_desktop",
-                    "authors": "Maximilian Golla et al.",
-                    "year": null
+                    "authors": "Maximilian Golla et al."
                 }
             ]
         }
@@ -4563,8 +4542,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 71,
                     "title": "An Empirical Study of Vulnerability Rewards Programs",
                     "url": "https://consensus.app/papers/details/588c8209b8be5132aae04e3ed8e2f0b6/?utm_source=claude_desktop",
-                    "authors": "Matthew Finifter et al.",
-                    "year": null
+                    "authors": "Matthew Finifter et al."
                 }
             ]
         }
@@ -4657,8 +4635,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 90,
                     "title": "Simulated Stress: A Case Study of the Effects of a Simulated Phishing Campaign on Employees' Perception, Stress and Self-Efficacy",
                     "url": "https://consensus.app/papers/details/c23aebe266ff53809221cdc25d8274e1/?utm_source=claude_desktop",
-                    "authors": "Markus Schöps et al.",
-                    "year": null
+                    "authors": "Markus Schöps et al."
                 }
             ]
         }
@@ -4780,8 +4757,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 18,
                     "title": "Assessing the Efficacy of Security Awareness Training in Mitigating Phishing Attacks: A Review",
                     "url": "https://consensus.app/papers/details/8f15fb217be058818a72ff5f9474423e/?utm_source=claude_desktop",
-                    "authors": "2025",
-                    "year": null
+                    "authors": "2025"
                 }
             ]
         },
@@ -4846,8 +4822,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 90,
                     "title": "Simulated Stress: A Case Study of the Effects of a Simulated Phishing Campaign on Employees' Perception, Stress and Self-Efficacy",
                     "url": "https://consensus.app/papers/details/c23aebe266ff53809221cdc25d8274e1/?utm_source=claude_desktop",
-                    "authors": "Markus Schöps et al.",
-                    "year": null
+                    "authors": "Markus Schöps et al."
                 }
             ]
         }
@@ -4957,8 +4932,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 101,
                     "title": "Driving 2FA Adoption at Scale: Optimizing Two-Factor Authentication Notification Design Patterns",
                     "url": "https://consensus.app/papers/details/77747ca9e5fb55ffb1b7220bc19d137e/?utm_source=claude_desktop",
-                    "authors": "Maximilian Golla et al.",
-                    "year": null
+                    "authors": "Maximilian Golla et al."
                 }
             ]
         }
@@ -5056,8 +5030,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 103,
                     "title": "A Study of Multi-Factor and Risk-Based Authentication Availability",
                     "url": "https://consensus.app/papers/details/03c3fa3bdecd55d2ab57f3db0de02ab7/?utm_source=claude_desktop",
-                    "authors": "Anthony Gavazzi et al.",
-                    "year": null
+                    "authors": "Anthony Gavazzi et al."
                 }
             ]
         }
@@ -5279,8 +5252,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 115,
                     "title": "\"Threat modeling is very formal, it's very technical, and also very hard to do correctly\": Investigating Threat Modeling Practices in Open-Source Software Projects",
                     "url": "https://consensus.app/papers/details/d4ee1c1a5866506282b0e4b540a58ecf/?utm_source=claude_desktop",
-                    "authors": "Harjot Kaur et al.",
-                    "year": null
+                    "authors": "Harjot Kaur et al."
                 }
             ]
         }
@@ -5298,8 +5270,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 102,
                     "title": "A Usability Study of Five Two-Factor Authentication Methods",
                     "url": "https://consensus.app/papers/details/cc03fdb7926c53a982709dfc742e636d/?utm_source=claude_desktop",
-                    "authors": "Ken Reese et al.",
-                    "year": null
+                    "authors": "Ken Reese et al."
                 }
             ]
         },
@@ -5446,8 +5417,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 23,
                     "title": "User Behaviors and Attitudes Under Password Expiration Policies",
                     "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
-                    "authors": "Hana Habib et al.",
-                    "year": null
+                    "authors": "Hana Habib et al."
                 }
             ]
         }
@@ -5465,8 +5435,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 23,
                     "title": "User Behaviors and Attitudes Under Password Expiration Policies",
                     "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
-                    "authors": "Hana Habib et al.",
-                    "year": null
+                    "authors": "Hana Habib et al."
                 }
             ]
         },
@@ -6330,8 +6299,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 73,
                     "title": "On the Benefits of Bug Bounty Programs: A Study of Chromium Vulnerabilities",
                     "url": "https://consensus.app/papers/details/33ef3868136a5e5090e4ceb610cd2045/?utm_source=claude_desktop",
-                    "authors": "Amutheezan Sivagnanam et al.",
-                    "year": null
+                    "authors": "Amutheezan Sivagnanam et al."
                 }
             ]
         }
@@ -6440,8 +6408,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 28,
                     "title": "Evolution of Password Expiry in Companies: Measuring the Adoption of Recommendations by the German Federal Office for Information Security",
                     "url": "https://consensus.app/papers/details/dd45e9034fd752ed92a3e2dd9e392a34/?utm_source=claude_desktop",
-                    "authors": "Eva Gerlitz et al.",
-                    "year": null
+                    "authors": "Eva Gerlitz et al."
                 }
             ]
         },
@@ -6468,8 +6435,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 28,
                     "title": "Evolution of Password Expiry in Companies: Measuring the Adoption of Recommendations by the German Federal Office for Information Security",
                     "url": "https://consensus.app/papers/details/dd45e9034fd752ed92a3e2dd9e392a34/?utm_source=claude_desktop",
-                    "authors": "Eva Gerlitz et al.",
-                    "year": null
+                    "authors": "Eva Gerlitz et al."
                 }
             ]
         },
@@ -6552,8 +6518,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 63,
                     "title": "Understanding security mistakes developers make: Qualitative analysis from Build It, Break It, Fix It",
                     "url": "https://consensus.app/papers/details/f874975787d158a6a2e548fdede8163a/?utm_source=claude_desktop",
-                    "authors": "Daniel Votipka et al.",
-                    "year": null
+                    "authors": "Daniel Votipka et al."
                 }
             ]
         },
@@ -6745,8 +6710,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 23,
                     "title": "User Behaviors and Attitudes Under Password Expiration Policies",
                     "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
-                    "authors": "Hana Habib et al.",
-                    "year": null
+                    "authors": "Hana Habib et al."
                 }
             ]
         }
@@ -6920,8 +6884,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 23,
                     "title": "User Behaviors and Attitudes Under Password Expiration Policies",
                     "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
-                    "authors": "Hana Habib et al.",
-                    "year": null
+                    "authors": "Hana Habib et al."
                 }
             ]
         },
@@ -7005,8 +6968,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 102,
                     "title": "A Usability Study of Five Two-Factor Authentication Methods",
                     "url": "https://consensus.app/papers/details/cc03fdb7926c53a982709dfc742e636d/?utm_source=claude_desktop",
-                    "authors": "Ken Reese et al.",
-                    "year": null
+                    "authors": "Ken Reese et al."
                 }
             ]
         },
@@ -7768,8 +7730,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 18,
                     "title": "Assessing the Efficacy of Security Awareness Training in Mitigating Phishing Attacks: A Review",
                     "url": "https://consensus.app/papers/details/8f15fb217be058818a72ff5f9474423e/?utm_source=claude_desktop",
-                    "authors": "2025",
-                    "year": null
+                    "authors": "2025"
                 }
             ]
         },
@@ -7978,8 +7939,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 23,
                     "title": "User Behaviors and Attitudes Under Password Expiration Policies",
                     "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
-                    "authors": "Hana Habib et al.",
-                    "year": null
+                    "authors": "Hana Habib et al."
                 }
             ]
         }
@@ -7997,8 +7957,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 23,
                     "title": "User Behaviors and Attitudes Under Password Expiration Policies",
                     "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
-                    "authors": "Hana Habib et al.",
-                    "year": null
+                    "authors": "Hana Habib et al."
                 }
             ]
         }
@@ -8016,8 +7975,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 101,
                     "title": "Driving 2FA Adoption at Scale: Optimizing Two-Factor Authentication Notification Design Patterns",
                     "url": "https://consensus.app/papers/details/77747ca9e5fb55ffb1b7220bc19d137e/?utm_source=claude_desktop",
-                    "authors": "Maximilian Golla et al.",
-                    "year": null
+                    "authors": "Maximilian Golla et al."
                 }
             ]
         }
@@ -8196,8 +8154,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 71,
                     "title": "An Empirical Study of Vulnerability Rewards Programs",
                     "url": "https://consensus.app/papers/details/588c8209b8be5132aae04e3ed8e2f0b6/?utm_source=claude_desktop",
-                    "authors": "Matthew Finifter et al.",
-                    "year": null
+                    "authors": "Matthew Finifter et al."
                 }
             ]
         }
@@ -8767,8 +8724,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 63,
                     "title": "Understanding security mistakes developers make: Qualitative analysis from Build It, Break It, Fix It",
                     "url": "https://consensus.app/papers/details/f874975787d158a6a2e548fdede8163a/?utm_source=claude_desktop",
-                    "authors": "Daniel Votipka et al.",
-                    "year": null
+                    "authors": "Daniel Votipka et al."
                 }
             ]
         },
@@ -8932,8 +8888,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 18,
                     "title": "Assessing the Efficacy of Security Awareness Training in Mitigating Phishing Attacks: A Review",
                     "url": "https://consensus.app/papers/details/8f15fb217be058818a72ff5f9474423e/?utm_source=claude_desktop",
-                    "authors": "2025",
-                    "year": null
+                    "authors": "2025"
                 }
             ]
         },
@@ -8979,8 +8934,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 111,
                     "title": "Developers Deserve Security Warnings, Too: On the Effect of Integrated Security Advice on Cryptographic API Misuse",
                     "url": "https://consensus.app/papers/details/e2cd777307d35f39bbe95ebd3e8cf902/?utm_source=claude_desktop",
-                    "authors": "P. Gorski et al.",
-                    "year": null
+                    "authors": "P. Gorski et al."
                 },
                 {
                     "n": 112,
@@ -9071,8 +9025,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 63,
                     "title": "Understanding security mistakes developers make: Qualitative analysis from Build It, Break It, Fix It",
                     "url": "https://consensus.app/papers/details/f874975787d158a6a2e548fdede8163a/?utm_source=claude_desktop",
-                    "authors": "Daniel Votipka et al.",
-                    "year": null
+                    "authors": "Daniel Votipka et al."
                 }
             ]
         },
@@ -9229,8 +9182,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 102,
                     "title": "A Usability Study of Five Two-Factor Authentication Methods",
                     "url": "https://consensus.app/papers/details/cc03fdb7926c53a982709dfc742e636d/?utm_source=claude_desktop",
-                    "authors": "Ken Reese et al.",
-                    "year": null
+                    "authors": "Ken Reese et al."
                 }
             ]
         }
@@ -9491,8 +9443,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 76,
                     "title": "\"You've Got Your Nice List of Bugs, Now What?\" Vulnerability Discovery and Management Processes in the Wild",
                     "url": "https://consensus.app/papers/details/4411a60b9f7a579ea87c151428dfb951/?utm_source=claude_desktop",
-                    "authors": "Noura Alomar et al.",
-                    "year": null
+                    "authors": "Noura Alomar et al."
                 }
             ]
         }

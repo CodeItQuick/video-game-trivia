@@ -2452,8 +2452,7 @@ exports.citations = {
                     "n": 108,
                     "title": "Pareto-Dominant Clarification: Post-Training Coding LLMs via PPO-Lagrangian Budget Constraints",
                     "url": "https://consensus.app/papers/details/60b1f055c0fa5a7496812a3732a91eaa/?utm_source=claude_desktop",
-                    "authors": "Abhinav Rajput et al.",
-                    "year": null
+                    "authors": "Abhinav Rajput et al."
                 },
                 {
                     "n": 107,
@@ -4627,8 +4626,7 @@ exports.citations = {
                     "n": 112,
                     "title": "When and How Should an Agent Clarify? CIGAsk: Teaching LLMs to Clarify via Counterfactual Information Gain",
                     "url": "https://consensus.app/papers/details/330370f807ea5b6bafaab506372861bf/?utm_source=claude_desktop",
-                    "authors": "Yunxiang Li et al.",
-                    "year": null
+                    "authors": "Yunxiang Li et al."
                 }
             ]
         }
@@ -5609,8 +5607,7 @@ exports.citations = {
                     "n": 108,
                     "title": "Pareto-Dominant Clarification: Post-Training Coding LLMs via PPO-Lagrangian Budget Constraints",
                     "url": "https://consensus.app/papers/details/60b1f055c0fa5a7496812a3732a91eaa/?utm_source=claude_desktop",
-                    "authors": "Abhinav Rajput et al.",
-                    "year": null
+                    "authors": "Abhinav Rajput et al."
                 },
                 {
                     "n": 107,
@@ -6121,8 +6118,7 @@ exports.citations = {
                     "n": 112,
                     "title": "When and How Should an Agent Clarify? CIGAsk: Teaching LLMs to Clarify via Counterfactual Information Gain",
                     "url": "https://consensus.app/papers/details/330370f807ea5b6bafaab506372861bf/?utm_source=claude_desktop",
-                    "authors": "Yunxiang Li et al.",
-                    "year": null
+                    "authors": "Yunxiang Li et al."
                 }
             ]
         }
@@ -6779,8 +6775,7 @@ exports.citations = {
                     "n": 108,
                     "title": "Pareto-Dominant Clarification: Post-Training Coding LLMs via PPO-Lagrangian Budget Constraints",
                     "url": "https://consensus.app/papers/details/60b1f055c0fa5a7496812a3732a91eaa/?utm_source=claude_desktop",
-                    "authors": "Abhinav Rajput et al.",
-                    "year": null
+                    "authors": "Abhinav Rajput et al."
                 },
                 {
                     "n": 107,
@@ -8079,8 +8074,7 @@ exports.citations = {
                     "n": 108,
                     "title": "Pareto-Dominant Clarification: Post-Training Coding LLMs via PPO-Lagrangian Budget Constraints",
                     "url": "https://consensus.app/papers/details/60b1f055c0fa5a7496812a3732a91eaa/?utm_source=claude_desktop",
-                    "authors": "Abhinav Rajput et al.",
-                    "year": null
+                    "authors": "Abhinav Rajput et al."
                 },
                 {
                     "n": 107,
@@ -11721,8 +11715,7 @@ exports.citations = {
                     "n": 112,
                     "title": "When and How Should an Agent Clarify? CIGAsk: Teaching LLMs to Clarify via Counterfactual Information Gain",
                     "url": "https://consensus.app/papers/details/330370f807ea5b6bafaab506372861bf/?utm_source=claude_desktop",
-                    "authors": "Yunxiang Li et al.",
-                    "year": null
+                    "authors": "Yunxiang Li et al."
                 }
             ]
         }
@@ -12064,8 +12057,7 @@ exports.citations = {
                     "n": 112,
                     "title": "When and How Should an Agent Clarify? CIGAsk: Teaching LLMs to Clarify via Counterfactual Information Gain",
                     "url": "https://consensus.app/papers/details/330370f807ea5b6bafaab506372861bf/?utm_source=claude_desktop",
-                    "authors": "Yunxiang Li et al.",
-                    "year": null
+                    "authors": "Yunxiang Li et al."
                 }
             ]
         }

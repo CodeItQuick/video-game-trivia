@@ -9,7 +9,7 @@ export type FolkloreClaim = {
     boundary: string;
 };
 
-/** The folklore rows of each area, including rows that no question keys. */
+// The folklore rows of each area, including rows that no question keys.
 export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
     "software_testing": [
         {

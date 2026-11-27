@@ -358,8 +358,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 18,
                     "title": "Measuring the Effect of User-Perceived Load Metrics on Conversion Rate in the Context of TransferWise",
                     "url": "https://consensus.app/papers/details/23d81f1690ef57aeb04a85fb6b401e07/?utm_source=claude_desktop",
-                    "authors": "Oliver Viljamaa et al.",
-                    "year": null
+                    "authors": "Oliver Viljamaa et al."
                 },
                 {
                     "n": 40,

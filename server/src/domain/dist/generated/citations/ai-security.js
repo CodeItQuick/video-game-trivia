@@ -337,8 +337,7 @@ exports.citations = {
                     "n": 159,
                     "title": "AGENTQ: Quantization-Conditioned Backdoor Attacks on LLM Agents",
                     "url": "https://consensus.app/papers/details/86bfdca96f9e59abad76231278b4afcb/?utm_source=claude_desktop",
-                    "authors": "Xiao-Qun Liu et al.",
-                    "year": null
+                    "authors": "Xiao-Qun Liu et al."
                 }
             ]
         }
@@ -1347,8 +1346,7 @@ exports.citations = {
                     "n": 43,
                     "title": "Library Hallucinations in LLM-Generated Code: A Risk Analysis Grounded in Developer Queries",
                     "url": "https://consensus.app/papers/details/65483f0b95635369bc1a72dcecc79e0e/?utm_source=claude_desktop",
-                    "authors": "Lukas Twist et al.",
-                    "year": null
+                    "authors": "Lukas Twist et al."
                 },
                 {
                     "n": 44,
@@ -3519,8 +3517,7 @@ exports.citations = {
                     "n": 43,
                     "title": "Library Hallucinations in LLM-Generated Code: A Risk Analysis Grounded in Developer Queries",
                     "url": "https://consensus.app/papers/details/65483f0b95635369bc1a72dcecc79e0e/?utm_source=claude_desktop",
-                    "authors": "Lukas Twist et al.",
-                    "year": null
+                    "authors": "Lukas Twist et al."
                 },
                 {
                     "n": 44,
@@ -4904,8 +4901,7 @@ exports.citations = {
                     "n": 46,
                     "title": "Understanding and Enhancing Backdoor Persistency in LLM Agent Post-Training",
                     "url": "https://consensus.app/papers/details/4c90c04a50ed5d81bbef57b8b977bc12/?utm_source=claude_desktop",
-                    "authors": "Qiusi Zhan et al.",
-                    "year": null
+                    "authors": "Qiusi Zhan et al."
                 },
                 {
                     "n": 47,
@@ -5010,8 +5006,7 @@ exports.citations = {
                     "n": 148,
                     "title": "From Purity to Peril: Backdooring Merged Models From \"Harmless\" Benign Components",
                     "url": "https://consensus.app/papers/details/8b243894b28b590e9723f6b7943ba122/?utm_source=claude_desktop",
-                    "authors": "Lijin Wang et al.",
-                    "year": null
+                    "authors": "Lijin Wang et al."
                 },
                 {
                     "n": 149,
@@ -5243,8 +5238,7 @@ exports.citations = {
                     "n": 159,
                     "title": "AGENTQ: Quantization-Conditioned Backdoor Attacks on LLM Agents",
                     "url": "https://consensus.app/papers/details/86bfdca96f9e59abad76231278b4afcb/?utm_source=claude_desktop",
-                    "authors": "Xiao-Qun Liu et al.",
-                    "year": null
+                    "authors": "Xiao-Qun Liu et al."
                 }
             ]
         },
@@ -5702,8 +5696,7 @@ exports.citations = {
                     "n": 159,
                     "title": "AGENTQ: Quantization-Conditioned Backdoor Attacks on LLM Agents",
                     "url": "https://consensus.app/papers/details/86bfdca96f9e59abad76231278b4afcb/?utm_source=claude_desktop",
-                    "authors": "Xiao-Qun Liu et al.",
-                    "year": null
+                    "authors": "Xiao-Qun Liu et al."
                 }
             ]
         },
@@ -7095,8 +7088,7 @@ exports.citations = {
                     "n": 46,
                     "title": "Understanding and Enhancing Backdoor Persistency in LLM Agent Post-Training",
                     "url": "https://consensus.app/papers/details/4c90c04a50ed5d81bbef57b8b977bc12/?utm_source=claude_desktop",
-                    "authors": "Qiusi Zhan et al.",
-                    "year": null
+                    "authors": "Qiusi Zhan et al."
                 },
                 {
                     "n": 47,
@@ -7344,8 +7336,7 @@ exports.citations = {
                     "n": 46,
                     "title": "Understanding and Enhancing Backdoor Persistency in LLM Agent Post-Training",
                     "url": "https://consensus.app/papers/details/4c90c04a50ed5d81bbef57b8b977bc12/?utm_source=claude_desktop",
-                    "authors": "Qiusi Zhan et al.",
-                    "year": null
+                    "authors": "Qiusi Zhan et al."
                 },
                 {
                     "n": 47,
@@ -7683,8 +7674,7 @@ exports.citations = {
                     "n": 148,
                     "title": "From Purity to Peril: Backdooring Merged Models From \"Harmless\" Benign Components",
                     "url": "https://consensus.app/papers/details/8b243894b28b590e9723f6b7943ba122/?utm_source=claude_desktop",
-                    "authors": "Lijin Wang et al.",
-                    "year": null
+                    "authors": "Lijin Wang et al."
                 },
                 {
                     "n": 149,
@@ -7751,8 +7741,7 @@ exports.citations = {
                     "n": 43,
                     "title": "Library Hallucinations in LLM-Generated Code: A Risk Analysis Grounded in Developer Queries",
                     "url": "https://consensus.app/papers/details/65483f0b95635369bc1a72dcecc79e0e/?utm_source=claude_desktop",
-                    "authors": "Lukas Twist et al.",
-                    "year": null
+                    "authors": "Lukas Twist et al."
                 },
                 {
                     "n": 44,
@@ -8809,8 +8798,7 @@ exports.citations = {
                     "n": 148,
                     "title": "From Purity to Peril: Backdooring Merged Models From \"Harmless\" Benign Components",
                     "url": "https://consensus.app/papers/details/8b243894b28b590e9723f6b7943ba122/?utm_source=claude_desktop",
-                    "authors": "Lijin Wang et al.",
-                    "year": null
+                    "authors": "Lijin Wang et al."
                 },
                 {
                     "n": 149,
@@ -9711,8 +9699,7 @@ exports.citations = {
                     "n": 46,
                     "title": "Understanding and Enhancing Backdoor Persistency in LLM Agent Post-Training",
                     "url": "https://consensus.app/papers/details/4c90c04a50ed5d81bbef57b8b977bc12/?utm_source=claude_desktop",
-                    "authors": "Qiusi Zhan et al.",
-                    "year": null
+                    "authors": "Qiusi Zhan et al."
                 },
                 {
                     "n": 47,

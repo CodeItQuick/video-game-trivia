@@ -1,12 +1,12 @@
+"use strict";
 // GENERATED FILE - DO NOT EDIT.
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
 // Area: llm_apis
-
-import type { PracticeCitation } from '../practice-citations.js';
-
-export const citations: Readonly<Record<string, PracticeCitation[]>> = {
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.citations = void 0;
+exports.citations = {
     "About how many points did it lose in 2026?": [
         {
             "area": "llm_apis",
@@ -46,8 +46,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 95,
                     "title": "MeanCache: User-Centric Semantic Cache for Large Language Model Based Web Services",
                     "url": "https://consensus.app/papers/details/9f22d1b3895f5d068af2614ef00e4f7b/?utm_source=claude_desktop",
-                    "authors": "authors not returned",
-                    "year": null
+                    "authors": "authors not returned"
                 }
             ]
         }
@@ -1239,8 +1238,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 95,
                     "title": "MeanCache: User-Centric Semantic Cache for Large Language Model Based Web Services",
                     "url": "https://consensus.app/papers/details/9f22d1b3895f5d068af2614ef00e4f7b/?utm_source=claude_desktop",
-                    "authors": "authors not returned",
-                    "year": null
+                    "authors": "authors not returned"
                 }
             ]
         }
@@ -9188,8 +9186,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "n": 95,
                     "title": "MeanCache: User-Centric Semantic Cache for Large Language Model Based Web Services",
                     "url": "https://consensus.app/papers/details/9f22d1b3895f5d068af2614ef00e4f7b/?utm_source=claude_desktop",
-                    "authors": "authors not returned",
-                    "year": null
+                    "authors": "authors not returned"
                 }
             ]
         }

@@ -33214,7 +33214,8 @@ in `frontend/test`. The rules include `prefer-node-protocol`,
 - The tests and the domain build pass
 
 ### QUIZ-861 · Citation generator output passes lint
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-27. `scripts/generate-citations.mjs` leaves out `year` when the ledger gives none, writes `citations/<area>.ts` with each `_` as `-`, writes `//` comments, and sorts the stem entries in a statement that `no-array-sort` allows. `CitationSource.year` and the two frontend source types are now `year?: number`. The frontend reads `year` only in `v-if` tests, so a missing key shows as before. The API JSON now has no `year` key where it had `"year": null`. The old snake_case files are gone from `server/src/domain/dist/generated/citations/`. `domain/tests/generate-citations.test.ts` checks that a source with no year has no `year` key. `domain/src/generated/` reports 0 errors, and the domain errors went from 533 to 414. `npm run check:citations`, the domain, server and frontend tests, and the domain and frontend builds pass. The `interface-review` did not run, because the frontend change is two types and changes no rendered output. `docs/research/practice/README.md` gives the new file names.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `domain/src/generated/` holds 119 errors: 99 `no-null` from `"year": null`, 14
 `filename-case` for `citations/<area>.ts`, 5 comment style errors and 1
@@ -34272,7 +34273,7 @@ compare against the answer can fail.
 | QUIZ-858 | Two lessons still describe the [26] study the old way                                                                        | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
 | QUIZ-859 | Comment style auto-fix                                                                                                        | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-860 | Other safe auto-fixes                                                                                                         | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-861 | Citation generator output passes lint                                                                                         | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-861 | Citation generator output passes lint                                                                                         | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-862 | Kebab-case domain files with no folder change                                                                                 | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-863 | Kebab-case question folders and their files                                                                                   | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-864 | Kebab-case frontend test files                                                                                                | E60 Lint Error Fixes                         | P3 | No        |
