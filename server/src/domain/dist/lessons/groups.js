@@ -9,6 +9,8 @@ const prompting_categories_js_1 = require("../prompting_questions/prompting-cate
 const vibe_coding_categories_js_1 = require("../vibe_coding_questions/vibe-coding-categories.js");
 const agent_specs_categories_js_1 = require("../agent_specs_questions/agent-specs-categories.js");
 const llm_apis_categories_js_1 = require("../llm_apis_questions/llm-apis-categories.js");
+const ai_workflow_categories_js_1 = require("../ai_workflow_questions/ai-workflow-categories.js");
+const ai_code_review_categories_js_1 = require("../ai_code_review_questions/ai-code-review-categories.js");
 const promptingGroup = (title, lessonIds) => ({ title, lessonIds });
 const agenticGroup = (title, lessonIds) => ({ title, lessonIds });
 const evaluationGroup = (title, lessonIds) => ({ title, lessonIds });
@@ -25,6 +27,10 @@ const specsGroup = (title, lessonIds) => ({ title, lessonIds });
 const [specContentStructure, gapsClarification, plansDecomposition, acceptanceCriteriaTests, draftingReviewingSpecs, specDrivenWorkflow] = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
 const apisGroup = (title, lessonIds) => ({ title, lessonIds });
 const [toolCallingSelection, structuredOutputSchemas, cachingReuse, costModelSelection, latencyStreaming, failuresMaintenance] = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
+const workflowGroup = (title, lessonIds) => ({ title, lessonIds });
+const [productivityMeasurement, taskSettingFit, learningSkillFormation, comprehensionOnboarding, workloadReliance] = ai_workflow_categories_js_1.AI_WORKFLOW_CATEGORIES;
+const reviewGroup = (title, lessonIds) => ({ title, lessonIds });
+const [generatedCodeDefects, verificationTests, humanReview, trustAcceptance, aiReviewers, pullRequestOutcomes] = ai_code_review_categories_js_1.AI_CODE_REVIEW_CATEGORIES;
 exports.lessonGroups = {
     agentic_coding: [
         agenticGroup(loopsTools, [
@@ -369,6 +375,102 @@ exports.lessonGroups = {
             'when-the-model-is-retired',
             'an-upgrade-that-regresses',
             'what-an-integration-costs-to-keep',
+        ]),
+    ],
+    ai_workflow: [
+        workflowGroup(productivityMeasurement, [
+            'the-size-of-the-speed-gain',
+            'what-developers-think-they-gained',
+            'from-task-gains-to-shipped-work',
+            'counting-output-in-telemetry',
+            'why-one-measure-is-not-enough',
+            'the-team-decides-the-value',
+            'who-adopts-the-tool-and-why',
+        ]),
+        workflowGroup(taskSettingFit, [
+            'experts-on-code-they-know',
+            'when-the-task-gets-harder',
+            'the-tasks-developers-hand-over',
+            'completion-or-chat',
+            'faster-at-what-you-already-know',
+            'what-developers-want-to-delegate',
+            'niche-languages-and-other-work',
+        ]),
+        workflowGroup(learningSkillFormation, [
+            'higher-scores-without-more-learning',
+            'what-students-keep-afterwards',
+            'the-assistant-learners-like-best',
+            'how-the-assistant-is-used',
+            'structure-around-the-tool',
+            'what-learners-think-they-learned',
+            'a-human-partner-or-an-ai-partner',
+        ]),
+        workflowGroup(comprehensionOnboarding, [
+            'fast-work-in-code-you-do-not-know',
+            'ai-explanations-as-onboarding',
+            'explanations-that-do-more',
+            'tools-for-a-new-codebase',
+            'where-novices-look-with-ai-help',
+            'asking-the-ai-instead-of-a-teammate',
+            'newcomers-juniors-and-agents',
+        ]),
+        workflowGroup(workloadReliance, [
+            'where-the-time-goes',
+            'the-verification-load',
+            'what-adds-to-the-load',
+            'trust-in-the-assistant',
+            'how-ai-code-gets-checked',
+            'handing-the-thinking-to-the-ai',
+            'confidence-and-critical-thinking',
+        ]),
+    ],
+    ai_code_review: [
+        reviewGroup(generatedCodeDefects, [
+            'recurring-bug-patterns',
+            'invented-and-misused-apis',
+            'wrong-answers-that-run',
+            'a-different-defect-profile',
+            'harder-and-wider-tasks',
+            'passing-but-slow',
+        ]),
+        reviewGroup(verificationTests, [
+            'passing-tests-are-not-proof',
+            'tests-that-inherit-the-bug',
+            'asking-it-to-check-its-own-code',
+            'feedback-that-fixes',
+            'coverage-is-not-strength',
+            'generated-tests-that-do-not-run',
+        ]),
+        reviewGroup(humanReview, [
+            'how-closely-reviewers-look',
+            'what-sways-a-reviewer',
+            'judging-generated-code',
+            'reviewing-agent-pull-requests',
+            'repeat-reviewers-and-ownership',
+            'who-stays-accountable',
+        ]),
+        reviewGroup(trustAcceptance, [
+            'what-acceptance-measures',
+            'explanations-and-summaries',
+            'cheaper-to-check',
+            'when-a-suggestion-gets-used',
+            'setting-up-the-reviewer',
+        ]),
+        reviewGroup(aiReviewers, [
+            'starting-from-an-ai-review',
+            'models-judging-code',
+            'ai-reviewers-on-real-pull-requests',
+            'false-alarms-and-filters',
+            'comments-that-lead-to-change',
+            'ai-suggestions-against-human-ones',
+        ]),
+        reviewGroup(pullRequestOutcomes, [
+            'who-reviews-agent-pull-requests',
+            'why-agent-pull-requests-merge',
+            'merged-is-not-correct',
+            'pull-requests-that-stall',
+            'reverts-and-follow-up-fixes',
+            'the-cost-after-merge',
         ]),
     ],
 };

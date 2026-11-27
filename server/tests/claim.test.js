@@ -270,9 +270,7 @@ describe('deleting the Auth0 user', () => {
             },
             fetchImpl: async url => {
                 calls.push(url);
-                return url.endsWith('/oauth/token')
-                    ? { ok: true, json: async () => ({ access_token: 'mgmt' }) }
-                    : { ok: true };
+                return { ok: true, json: async () => ({ access_token: 'mgmt' }) };
             },
         });
 

@@ -16,8 +16,10 @@ exports.AI_WORKFLOW_CATEGORIES = void 0;
  * understanding of the code and to newcomers, and where the time and the
  * reliance go. Each one passes all three tests in CONTEXT.md.
  *
- * **Five and not six, because the ledger holds 22 keyable claims.** A sixth
- * line had no candidate with a keyable claim of its own.
+ * **Five and not six, because the ledger held 22 keyable claims when the
+ * lines were cut (QUIZ-410).** A sixth line had no candidate with a keyable
+ * claim of its own. On 2026-11-25 the ledger holds 113 keyable claims, and the
+ * five lines stay.
  *
  * **Productivity was renamed** Productivity & Measurement. As a bare word it
  * covered every line, since the speed by task type moved to Task & Setting

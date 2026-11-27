@@ -3,7 +3,7 @@
 - **Area:** `ai_code_review`
 - **Banks:** `domain/src/ai_code_review_questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
-- **Passes:** 9
+- **Passes:** 10
 - **Last researched:** 2026-11-01
 
 This area was opened on 2026-10-31 by QUIZ-317, for the Reviewing AI-Generated
@@ -43,6 +43,11 @@ on AI-generated code:
   `ai_workflow-31` and `-22` are retired as their duplicates. `ai_workflow`
   owns where developer time goes, so `-24` here is retired as a duplicate of
   `ai_workflow-08`.
+- **`-93` and `vibe_coding-22` grade the same 32 CS1 students** and the same
+  32.5 percent figure. QUIZ-856 recorded the pair on 2026-11-26. Neither row
+  is retired: `-93` grades how a beginner judges generated code under review,
+  and `vibe_coding-22` grades how a builder understands code that the builder
+  did not write.
 
 Definitional facts stay out: what a pull request, a hallucination or a code
 review agent is. The ledger holds what happens when a developer or a team
@@ -67,7 +72,7 @@ reviews generated code.
 | ai_code_review-13 | LLMs asked whether code meets a natural-language requirement often misclassify correct code as defective, and prompts that require an explanation and a fix raise the misjudgment rate | moderate | Widely used benchmarks and several 2025 models, one study | [22] | `mid.ts#3:key`, `mid.ts#41:key`, `staff.ts#59:key`, `senior.ts#97:key` |
 | ai_code_review-14 | Open LLMs performed very poorly at finding errors in the C code they had just generated, yet fixed much of it once given failing tests or analyzer reports | moderate | General-purpose open models in 2024. Consistent with `-10`. The detection result is the one that bears on self-review | [20] | `mid.ts#4:key`, `staff.ts#16:key`, `mid.ts#50:key`, `junior.ts#70:key` |
 | ai_code_review-15 | Starting from an LLM review anchors human reviewers on the flagged locations: they found more low-severity issues, no more high-severity ones, saved no time and gained no confidence | moderate | A controlled experiment with 29 professional developers and over 50 hours of recorded reviews, with an LLM reviewer of 2024 L3: a field experiment with RAG-based upfront reviews in [64] found the preference for the AI-led review varied with codebase familiarity and review risk. No study returned an agent-era reviewer that reads the whole repository, so the anchoring finding stands for 2024 LLM reviewers. | [24] | `mid.ts#5:key`, `staff.ts#7:key`, `junior.ts#59:key`, `staff.ts#79:key` |
-| ai_code_review-16 | Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at | moderate | Eye tracking on Copilot with 21 participants in 2022 in [25], and on a 2025 suggestion tool with 33 participants in [26]. Two designs, one direction | [25][26] | `junior.ts#7:key`, `junior.ts#35:key`, `senior.ts#53:key`, `staff.ts#71:key`, `staff.ts#89:key` |
+| ai_code_review-16 | Programmers give model-generated code less visual attention than human code, and about half of inline suggestions are never looked at | moderate | Eye tracking on Copilot with 21 participants in 2022 in [25], and on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. Two designs, one direction | [25][26] | `junior.ts#7:key`, `junior.ts#35:key`, `senior.ts#53:key`, `staff.ts#71:key`, `staff.ts#89:key` |
 | ai_code_review-17 | Higher code complexity raises the rate at which reviewers accept incorrect suggested revisions | moderate | A between-subjects experiment with 385 participants in 2026 in [27]. A systematic review of 40 studies in [28] ties automation bias to verification complexity outside software L3: no study returned a moderator by reviewer experience. The 385-participant experiment did not vary it, so the finding holds across its sample only. | [27][28] | `mid.ts#6:key`, `staff.ts#10:key`, `junior.ts#53:key`, `mid.ts#72:key`, `junior.ts#88:key` |
 | ai_code_review-18 | Labelling a suggested revision as AI-generated rather than human-written did not change how often reviewers accepted it | moderate | The same 385-participant experiment as `-17`. The label was varied with correctness held fixed | [27] | `mid.ts#7:key`, `mid.ts#35:key`, `staff.ts#53:key`, `junior.ts#73:key`, `staff.ts#90:key` |
 | ai_code_review-19 | Programmers judge incorrect LLM-generated assertions far worse than correct ones, 49 against 74 percent accuracy, with the same confidence in both | moderate | A controlled experiment with 86 Python programmers and a think-aloud follow-up, 2026 | [29] | `junior.ts#8:key`, `staff.ts#17:key`, `staff.ts#37:key`, `mid.ts#73:key` |
@@ -76,7 +81,7 @@ reviews generated code.
 | ai_code_review-22 | Developers revise trust decisions after accepting a suggestion and keep about half, and their acceptance depends on the suggestion, their own expertise in the language and the file they are in | moderate | Survey and observation with 29 and 10 developers in [35], and mixed methods on 2023 code completion in [36] | [35][36] | `mid.ts#9:key` |
 | ai_code_review-23 | Making AI code cheaper to validate by execution, through live runtime values or tests that clarify intent, reduces over- and under-reliance and improves correct evaluation | moderate | 17 participants with a 2023 assistant in [38], and 15 programmers plus four 2023 models in [37] | [37][38] | `mid.ts#10:key`, `staff.ts#22:key`, `mid.ts#57:key`, `senior.ts#75:key`, `junior.ts#91:key` |
 | ai_code_review-24 | AI assistance shifts developer time from writing code toward reviewing and verifying it | retired | Retired on 2026-11-09 by QUIZ-493 as a duplicate of `ai_workflow-08`, which owns the finding under ADR 0003. Kept so that the ID is never reused | [40][41] | — |
-| ai_code_review-25 | Most inline AI suggestions go unused: over 75 percent of the suggestions a developer looks at are discarded | moderate | Eye tracking on 33 developers in [26], 2025-26. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate | [26][39] | `junior.ts#10:key`, `junior.ts#38:key`, `senior.ts#56:key`, `mid.ts#76:key`, `senior.ts#96:key` |
+| ai_code_review-25 | Most inline AI suggestions go unused: over 75 percent of the suggestions a developer looks at are discarded | moderate | Eye tracking on 33 professional and student developers with an inline suggestion tool in a study published in 2026 in [26]. A survey of 410 developers in [39] reports that initial suggestions are not accepted at a high rate | [26][39] | `junior.ts#10:key`, `junior.ts#38:key`, `senior.ts#56:key`, `mid.ts#76:key`, `senior.ts#96:key` |
 | ai_code_review-26 | Whether an AI review comment leads to a code change depends on its form: concise comments carrying an inline code suggestion are acted on, and long, complex ones are not | moderate | 22,000 comments from 16 review actions in [42], and 54,791 comments from five 2025 agents in [43] | [42][43] | `senior.ts#5:key`, `junior.ts#41:key`, `senior.ts#61:key`, `mid.ts#94:key` |
 | ai_code_review-27 | In one industrial deployment, 73.8 percent of LLM review comments were resolved, yet the average pull request closure time rose from 5 hours 52 minutes to 8 hours 20 minutes | moderate | 4,335 pull requests in three projects at one company, a 2024 tool built on Qodo PR Agent. The trend varied by project | [44] | `senior.ts#6:key`, `mid.ts#42:key`, `staff.ts#60:key`, `junior.ts#93:key` |
 | ai_code_review-28 | Adding an AI reviewer shortens code review | contested | Longer closure times in an industrial deployment in [44], no time saved in a controlled experiment in [24], and reviews over 5 percent slower when reviewers saw AI fixes in a Meta trial in [83]. Faster review decisions after agent adoption across 1.02 million pull requests in [45], and a 23 percent cut in an A/B trial run by the vendor in [84]. Kept contested at L3: who sees the AI output, the setting and the era decide. Pass 6: one enterprise reviewer reported 30.8 percent shorter cycle time in [129] | [24][44][45][83][84][129] | — |
@@ -184,6 +189,7 @@ reviews generated code.
 | 7 | 2026-11-01 | L3 | 3 | 7 keyable claims, aimed at Verification & Tests, Trust & Acceptance and AI Reviewers |
 | 8 | 2026-11-01 | L3 | 3 | 8 keyable claims, every line at 16 or more |
 | 9 | 2026-11-01 | L4 | 0 | mapping pass: 40 of 40 questions key a strong or moderate claim, 62 keyable claims uncovered |
+| 10 | 2026-11-26 | L4 | 0 | QUIZ-856. Count check, no research: the bank holds 400 questions over 97 strong or moderate claims, and every one keys a question. Pass 9 counted the bank at 40 |
 
 ### Queries already run
 
@@ -221,7 +227,16 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
-**L4 is reached (pass 9), and E31 keyed the whole ledger.** The bank holds 400
+**The counts on 2026-11-26 (pass 10, QUIZ-856).** The bank holds 400
+questions over 97 keyable claims, 4.12 a claim, and every keyable claim keys a
+question. Twenty-three claims carry the ceiling of five: the 22 in the next
+paragraph and `-92`, which reached five when QUIZ-493 rewrote `junior.ts#9` to
+key it. Keyable claims by line: Generated Code Defects 16, Verification &
+Tests 16, Human Review 15, Trust & Acceptance 16, AI Reviewers 18 and Pull
+Request Outcomes 16. The counts in the paragraphs below are history from
+before QUIZ-493 retired `-24`.
+
+**L4 is reached (pass 9), and E31 keyed the whole ledger.** Before QUIZ-493, the bank held 400
 questions over the 98 keyable claims, 4.08 a claim, and no keyable claim is
 uncovered. Twenty-two claims carry the ceiling of five: `-02`, `-111`, `-09`,
 `-10`, `-67`, `-07`, `-16`, `-17`, `-18`, `-30`, `-93`, `-20`, `-21`, `-23`,

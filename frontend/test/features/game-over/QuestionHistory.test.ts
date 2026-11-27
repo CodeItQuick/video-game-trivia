@@ -19,8 +19,8 @@ describe('QuestionHistory lesson index', () => {
     const wrapper = await mountAndFlush(QuestionHistory, { show: true, sessionId: 's1', hostAddress: '' });
 
     expect({
-      text: wrapper.text().includes('First question?') && wrapper.text().includes('Second question?'),
+      shown: ['First question?', 'Second question?'].filter(stem => wrapper.text().includes(stem)),
       errorBanners: wrapper.findAll('.error-banner').length,
-    }).toEqual({ text: true, errorBanners: 0 });
+    }).toEqual({ shown: ['First question?', 'Second question?'], errorBanners: 0 });
   });
 });

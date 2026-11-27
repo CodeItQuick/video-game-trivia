@@ -11,7 +11,8 @@
     "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "check:schema": "node --env-file-if-exists=.env scripts/check-schema.mjs",
     "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",
-    "mutate": "stryker run --buildCommand \"\" --mutate"
+    "mutate": "stryker run --buildCommand \"\" --mutate",
+    "lint": "eslint tests"
   },
   "repository": {
     "type": "git",
@@ -38,6 +39,8 @@
     "@stryker-mutator/core": "^10.0.0",
     "@stryker-mutator/vitest-runner": "^10.0.0",
     "@vitest/coverage-v8": "^4.1.11",
+    "eslint": "^10.15.0",
+    "eslint-plugin-ai-feedback": "github:CodeItQuick/eslint-plugin-ai-feedback",
     "vitest": "^4.0.18"
   }
 }

@@ -36,7 +36,23 @@
     "slug": "llm-apis-lessons",
     "dirName": "261122-llm-apis-lessons",
     "scope": "express",
-    "status": "in-flight",
+    "status": "complete",
     "request": "01b8daf3"
+  },
+  {
+    "uuid": "01a20cfa-f896-7b94-af46-1fdd7973238b",
+    "slug": "ai-workflow-lessons",
+    "dirName": "261124-ai-workflow-lessons",
+    "scope": "express",
+    "status": "complete",
+    "request": "2794cd56"
+  },
+  {
+    "uuid": "01a21284-2e35-799c-ac81-62166ea5af94",
+    "slug": "ai-review-lessons",
+    "dirName": "261125-ai-review-lessons",
+    "scope": "express",
+    "status": "complete",
+    "request": "3ff85c40"
   }
 ]

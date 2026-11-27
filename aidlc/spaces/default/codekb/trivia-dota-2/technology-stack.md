@@ -1,6 +1,6 @@
 # Technology Stack
 
-Versions are the ranges in each `package.json`. The scan did not read the lock files for resolved versions. The 2026-11-22 focused scans (`agent-specs-lessons`, `llm-apis-lessons`) did not reread the manifests, so the versions below are from the 2026-11-21 run. The `llm-apis-lessons` scan found no new library.
+Versions are the ranges in each `package.json`. The scan did not read the lock files for resolved versions. The focused scans of 2026-11-22 (`agent-specs-lessons`, `llm-apis-lessons`), 2026-11-24 (`ai-workflow-lessons`) and 2026-11-25 (`ai-review-lessons`) did not reread the manifests, so the versions below are from the 2026-11-21 run. The two most recent scans found no new library.
 
 ## Languages
 

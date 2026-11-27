@@ -2,38 +2,48 @@
 
 ## Run Record
 
-- Date: 2026-11-22
-- Commit: cf4d359dee75fe7e5171650838473069084c0891
-- Intent: llm-apis-lessons
+- Date: 2026-11-25
+- Commit: 187e966106406fb5d0ac2764b00eeef067625633
+- Intent: ai-review-lessons
 
-Focused scan, Minimal depth, scope express, merged into a STALE store. The developer agent scanned alone and wrote the store files in place, as its brief said. No tests, builds or linters ran. The scan ran two read-only programs: `claims-without-lesson.mjs llm_apis` and a count of the ledger keys against the built `server/src/domain/dist/llm_apis_questions/`. The scan read the LLM APIs bank, its questioner and its ledger, the lesson wiring in `index.ts`, `groups.ts` and `boss-fight.ts`, and the two test files that pin each lesson area. The prose of the earlier run (intent `agent-specs-lessons`, commit 5815850f6ea28f659d9998b088c2239f71350ecd) is kept outside that area. Its deep paths are now shallow, because this run did not read all of them again.
+Focused scan, Minimal depth, merged into a STALE store. The developer agent scanned alone and wrote the store candidate into the staging directory, as its brief said. No tests, builds or linters ran. The scan ran one read-only program: `claims-without-lesson.mjs ai_code_review`, plus a count of the ledger rows and bank tags. The scan read the Reviewing AI-Generated Code bank, its questioner and its ledger, the lesson wiring in `index.ts`, `groups.ts` and `boss-fight.ts` as E58 left it, the shape of `ai_workflow.ts`, and the two test files that pin each lesson area. The prose of the earlier runs (latest: intent `ai-workflow-lessons`, commit 7e88bd15db9e626323d60980d12b5d28d78c00ee) is kept outside that area. Its deep paths that this run did not read again are now shallow. The prior block listed two build output folders under `shallow.paths`. They are left out of this block, because build output does not go in it.
 
 ## Scope of Analysis
 
 ```yaml
 scope_version: 1
 kind: partial
-intent: llm-apis-lessons
-fingerprint: 9a116c8af0d3e8a0cf02501407bf54325de73cda
+intent: ai-review-lessons
+fingerprint: 7170861da68d9306feed7076963364a85bd0edd5
 analyzed:
   paths:
-    - domain/src/llm_apis_questions/
-    - domain/src/questioners/llm-apis-questioner.ts
-    - docs/research/practice/llm_apis.md
+    - domain/src/ai_code_review_questions/
+    - domain/src/questioners/ai-code-review-questioner.ts
+    - docs/research/practice/ai_code_review.md
     - domain/src/lessons/index.ts
     - domain/src/lessons/groups.ts
     - domain/src/lessons/boss-fight.ts
+    - domain/src/lessons/ai_workflow.ts
     - domain/tests/lessons.test.ts
     - server/tests/role-track.test.js
   components:
     - Lesson Registry
     - Lesson Groups
     - Boss Fight
-    - LLM APIs Bank
-    - LLM APIs Ledger
+    - Area Lesson Files
+    - AI Code Review Bank
+    - AI Code Review Ledger
     - Area Lesson Tests
 shallow:
   paths:
+    - domain/src/ai_workflow_questions/
+    - domain/src/questioners/ai-workflow-questioner.ts
+    - docs/research/practice/ai_workflow.md
+    - domain/src/lessons/llm_apis.ts
+    - domain/src/lessons/llm_fundamentals.ts
+    - domain/src/llm_apis_questions/
+    - domain/src/questioners/llm-apis-questioner.ts
+    - docs/research/practice/llm_apis.md
     - domain/src/agent_specs_questions/
     - domain/src/questioners/agent-specs-questioner.ts
     - docs/research/practice/agent_specs.md
@@ -41,6 +51,8 @@ shallow:
     - domain/src/lessons/vibe_coding.ts
     - domain/src/lessons/lesson-view.ts
     - domain/src/vibe_coding_questions/
+    - domain/src/vibe_coding_questions/vibe-coding-categories.ts
+    - domain/src/prompting_questions/prompting-categories.ts
     - docs/research/practice/vibe_coding.md
     - scripts/check-lessons.mjs
     - frontend/src/features/lessons/
@@ -91,5 +103,4 @@ shallow:
     - domain/src/questioners/questioner-factory.ts
     - domain/src/llm_fundamentals_questions/llm-fundamentals-categories.ts
     - docs/research/practice/agentic_coding.md
-    - server/src/domain/dist/llm_apis_questions/
 ```

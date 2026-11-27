@@ -191,6 +191,7 @@ different results.
 | 6 | 2026-11-09 | L3 | 6 | QUIZ-415. Queries aimed at the three lines still below 16: 10 moderate claims (`-89` to `-98`). Every line at 16 or more. No folklore row and no regrade |
 | 7 | 2026-11-09 | L4 | 0 | QUIZ-416. Mapping pass: 40 of 40 questions key a strong or moderate claim, 61 keyable claims uncovered |
 | 8 | 2026-11-09 | L4 | 12 | QUIZ-593. Deepening pass aimed at every line below 21 keyable claims: 30 moderate claims (`-99` to `-128`), 5 to 6 a line. No folklore row and no regrade |
+| 9 | 2026-11-25 | L4 | 0 | QUIZ-841. Count check, no research: the bank holds 400 questions, and all 113 strong or moderate claims key a question. Pass 7 counted the bank at 40 |
 
 ### Queries already run
 
@@ -251,13 +252,17 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
+**The counts on 2026-11-25 (pass 9, QUIZ-841).** The bank holds 400
+questions, and all 113 keyable claims key a question. The counts in the
+pass 7 and pass 8 paragraphs below are history.
+
 **Pass 8 deepened every line to 21 or more (QUIZ-593).** Keyable claims by
 line, by hand count: Productivity & Measurement 22 (`-99` to `-103` added),
 Task & Setting Fit 23 (`-104` to `-110`), Learning & Skill Formation 24
 (`-111` to `-116`), Comprehension & Onboarding 22 (`-117` to `-122`),
 Workload & Reliance 22 (`-123` to `-128`). 113 keyable claims, 3 strong and
-110 moderate. Twelve queries gave 30 claims, 2.5 a query. The 30 new rows key
-no question yet. Round 2 is where they first key.
+110 moderate. Twelve queries gave 30 claims, 2.5 a query. At pass 8 the 30
+new rows keyed no question, and round 2 keyed them first.
 
 **Left to other ledgers or not graded at pass 8.** Agent adoption across
 GitHub projects is already a source in `agentic_coding`. Agent velocity

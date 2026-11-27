@@ -28,6 +28,8 @@ import {
 import { quiz783Lessons, quiz784Lessons, quiz785Lessons, quiz786Lessons, quiz787Lessons, quiz788Lessons, quiz789Lessons, quiz790Lessons, quiz791Lessons } from './vibe_coding.js';
 import { quiz797Lessons, quiz798Lessons, quiz799Lessons, quiz800Lessons, quiz801Lessons, quiz802Lessons, quiz803Lessons, quiz804Lessons, quiz805Lessons, quiz806Lessons, quiz807Lessons, quiz808Lessons } from './agent_specs.js';
 import { quiz811Lessons, quiz812Lessons, quiz813Lessons, quiz814Lessons, quiz815Lessons, quiz816Lessons, quiz817Lessons, quiz818Lessons, quiz819Lessons, quiz820Lessons, quiz821Lessons, quiz822Lessons, quiz823Lessons, quiz824Lessons } from './llm_apis.js';
+import { quiz828Lessons, quiz829Lessons, quiz830Lessons, quiz831Lessons, quiz832Lessons, quiz833Lessons, quiz834Lessons, quiz835Lessons, quiz836Lessons, quiz837Lessons, quiz838Lessons, quiz839Lessons } from './ai_workflow.js';
+import { quiz844Lessons, quiz845Lessons, quiz846Lessons, quiz847Lessons, quiz848Lessons, quiz849Lessons, quiz850Lessons, quiz851Lessons, quiz852Lessons, quiz853Lessons, quiz854Lessons, quiz855Lessons } from './ai_code_review.js';
 
 export const allLessons: readonly Lesson[] = [
     toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
@@ -83,4 +85,28 @@ export const allLessons: readonly Lesson[] = [
     ...quiz822Lessons,
     ...quiz823Lessons,
     ...quiz824Lessons,
+    ...quiz828Lessons,
+    ...quiz829Lessons,
+    ...quiz830Lessons,
+    ...quiz831Lessons,
+    ...quiz832Lessons,
+    ...quiz833Lessons,
+    ...quiz834Lessons,
+    ...quiz835Lessons,
+    ...quiz836Lessons,
+    ...quiz837Lessons,
+    ...quiz838Lessons,
+    ...quiz839Lessons,
+    ...quiz844Lessons,
+    ...quiz845Lessons,
+    ...quiz846Lessons,
+    ...quiz847Lessons,
+    ...quiz848Lessons,
+    ...quiz849Lessons,
+    ...quiz850Lessons,
+    ...quiz851Lessons,
+    ...quiz852Lessons,
+    ...quiz853Lessons,
+    ...quiz854Lessons,
+    ...quiz855Lessons,
 ];

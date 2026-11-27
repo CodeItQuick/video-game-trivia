@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Generates domain/src/generated/practice-citations.ts from the practice
-// evidence ledgers in docs/research/practice/.
+// Generates domain/src/generated/practice-citations.ts and one file for each
+// area under domain/src/generated/citations/ from the practice evidence
+// ledgers in docs/research/practice/. QUIZ-843: one file for all areas grew
+// to 208,142 lines, so each area has its own file and the entry file merges them.
 //
 // The ledger is the single source of truth: it holds the claim text, the
 // evidence grade and the source papers, and its `Questions` column already
@@ -21,7 +23,7 @@
 // Exits non-zero on any unresolvable reference, so a reworded question stem
 // breaks the build rather than silently dropping a citation at runtime.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -31,6 +33,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LEDGER_DIR = join(ROOT, 'docs/research/practice');
 const OUT_FILE = join(ROOT, 'domain/src/generated/practice-citations.ts');
 const FOLKLORE_FILE = join(ROOT, 'domain/src/generated/folklore-claims.ts');
+const AREA_DIR = join(ROOT, 'domain/src/generated/citations');
+
+// QUIZ-843: the most lines one generated file may hold. The largest area had
+// 12,817 lines on 2026-11-24. An area that passes this needs its own split.
+const MAX_LINES = 20000;
 
 // Areas whose citations reach players. Adding one here is the only code change
 // needed to roll out an area; everything else is derived from its ledger.
@@ -207,16 +214,36 @@ function indent(json, spaces) {
     return json.replace(/\n/g, `\n${' '.repeat(spaces)}`);
 }
 
-function render(areas, entries) {
+const HEADER = `// GENERATED FILE - DO NOT EDIT.
+// Produced by scripts/generate-citations.mjs from docs/research/practice/.
+// To change a claim, a grade or a source, edit the ledger and regenerate:
+//     npm run generate:citations`;
+
+function renderArea(area, entries) {
     const body = entries
         .map(([stem, citations]) => `    ${JSON.stringify(stem)}: ${indent(JSON.stringify(citations, null, 4), 4)},`)
         .join('\n');
 
-    return `// GENERATED FILE - DO NOT EDIT.
-// Produced by scripts/generate-citations.mjs from docs/research/practice/.
-// To change a claim, a grade or a source, edit the ledger and regenerate:
-//     npm run generate:citations
+    return `${HEADER}
+// Area: ${area}
+
+import type { PracticeCitation } from '../practice-citations.js';
+
+export const citations: Readonly<Record<string, PracticeCitation[]>> = {
+${body}
+};
+`;
+}
+
+function renderEntry(areas) {
+    const imports = areas
+        .map(area => `import { citations as ${area} } from './citations/${area}.js';`)
+        .join('\n');
+
+    return `${HEADER}
 // Areas included: ${areas.join(', ')}
+
+${imports}
 
 export type EvidenceGrade =
     | 'strong'
@@ -254,11 +281,39 @@ export type PracticeCitation = {
  * arrays with no file identity, so the stem is what both sides can agree on.
  * The generator fails if a ledger reference no longer resolves, which is what
  * keeps this honest when a stem is reworded.
+ *
+ * A stem that two areas share takes the citations of the later area. The keys
+ * are sorted by stem, because gradedClaims() keeps the last citation it meets
+ * for each claim id.
  */
-export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
-${body}
-};
+export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = Object.fromEntries(
+    Object.entries({
+${areas.map(area => `        ...${area},`).join('\n')}
+    }).sort(([a], [b]) => a.localeCompare(b)),
+);
 `;
+}
+
+/** path -> expected text for every file the generator owns. */
+function expectedFiles(areas, byArea) {
+    const files = new Map([[OUT_FILE, renderEntry(areas)], [FOLKLORE_FILE, renderFolklore(areas)]]);
+    for (const area of areas) {
+        const text = renderArea(area, [...byArea.get(area)].sort(([a], [b]) => a.localeCompare(b)));
+        const lines = text.split('\n').length;
+        if (lines > MAX_LINES) {
+            throw new GenerationError(`${area}: its citations file has ${lines} lines, over the ${MAX_LINES} maximum`);
+        }
+        files.set(join(AREA_DIR, `${area}.ts`), text);
+    }
+    return files;
+}
+
+/** Files in the area folder that no area writes, for example after an area is removed. */
+function strayAreaFiles(files) {
+    if (!existsSync(AREA_DIR)) return [];
+    return readdirSync(AREA_DIR)
+        .map(name => join(AREA_DIR, name))
+        .filter(path => !files.has(path));
 }
 
 function main(argv) {
@@ -267,12 +322,12 @@ function main(argv) {
     const checkOnly = argv.includes('--check');
     const dryRun = argv.includes('--dry-run');
 
-    const merged = new Map();
+    const byArea = new Map();
     let cited = 0;
 
     for (const area of areas) {
         const { byStem, perBank } = collectArea(area);
-        for (const [stem, citations] of byStem) merged.set(stem, citations);
+        byArea.set(area, byStem);
 
         console.log(`${area}:`);
         for (const [bank, indices] of [...perBank].sort()) {
@@ -282,30 +337,33 @@ function main(argv) {
         if (perBank.size === 0) console.log('  no question references in the ledger yet');
     }
 
-    const output = render(areas, [...merged].sort(([a], [b]) => a.localeCompare(b)));
-
-    const folklore = renderFolklore(areas);
+    const files = expectedFiles(areas, byArea);
+    const stray = strayAreaFiles(files);
 
     if (checkOnly) {
-        const current = existsSync(OUT_FILE) ? readFileSync(OUT_FILE, 'utf8') : '';
-        const currentFolklore = existsSync(FOLKLORE_FILE) ? readFileSync(FOLKLORE_FILE, 'utf8') : '';
-        if (current !== output || currentFolklore !== folklore) {
-            console.error('\npractice-citations.ts or folklore-claims.ts is stale. Run: npm run generate:citations');
+        const stale = [...files]
+            .filter(([path, text]) => !existsSync(path) || readFileSync(path, 'utf8') !== text)
+            .map(([path]) => path);
+        if (stale.length > 0 || stray.length > 0) {
+            for (const path of [...stale, ...stray]) console.error(`stale: ${path.replace(ROOT, '.')}`);
+            console.error('\nThe generated citations are stale. Run: npm run generate:citations');
             return 1;
         }
-        console.log(`\n${cited} questions cited, generated file is up to date`);
+        console.log(`\n${cited} questions cited, generated files are up to date`);
         return 0;
     }
+
+    const largest = Math.max(...[...files.values()].map(text => text.split('\n').length));
 
     if (dryRun) {
-        console.log(`\n${cited} questions cited, ${output.split('\n').length} lines (dry run, nothing written)`);
+        console.log(`\n${cited} questions cited, ${files.size} files, largest ${largest} lines (dry run, nothing written)`);
         return 0;
     }
 
-    mkdirSync(dirname(OUT_FILE), { recursive: true });
-    writeFileSync(OUT_FILE, output);
-    writeFileSync(FOLKLORE_FILE, folklore);
-    console.log(`\n${cited} questions cited -> ${OUT_FILE.replace(ROOT, '.')}`);
+    mkdirSync(AREA_DIR, { recursive: true });
+    for (const [path, text] of files) writeFileSync(path, text);
+    for (const path of stray) rmSync(path);
+    console.log(`\n${cited} questions cited -> ${files.size} files, largest ${largest} lines`);
     return 0;
 }
 

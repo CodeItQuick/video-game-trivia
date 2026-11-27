@@ -132,7 +132,7 @@ describe('the topics a returning player is offered', () => {
     });
 
     it('counts what the player can still be asked, not what the bank holds', async () => {
-        const player = `tag-counts-${Date.now()}`;
+        const player = 'tag-counts';
         const before = await offered(as(player));
 
         await sit(player);
@@ -143,7 +143,7 @@ describe('the topics a returning player is offered', () => {
     });
 
     it('gives an anonymous player the whole-bank counts', async () => {
-        const player = `tag-anon-${Date.now()}`;
+        const player = 'tag-anon';
         const before = await offered(anonymously);
 
         await sit(player);
@@ -152,7 +152,7 @@ describe('the topics a returning player is offered', () => {
     });
 
     it('still lists the most answerable topic first', async () => {
-        const player = `tag-order-${Date.now()}`;
+        const player = 'tag-order';
         await sit(player);
 
         const counts = (await offered(as(player))).tags.map(topic => topic.questions);

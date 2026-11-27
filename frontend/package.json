@@ -9,7 +9,8 @@
     "test": "vitest run --environment jsdom",
     "check:tokens": "node scripts/check-tokens.mjs",
     "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --environment jsdom",
-    "mutate": "stryker run --buildCommand \"\" --mutate"
+    "mutate": "stryker run --buildCommand \"\" --mutate",
+    "lint": "eslint test"
   },
   "dependencies": {
     "@auth0/auth0-vue": "^2.9.0",
@@ -26,10 +27,13 @@
     "@stryker-mutator/vitest-runner": "^10.0.0",
     "@types/node": "^24.10.4",
     "@types/prompt-sync": "^4.2.3",
+    "@typescript-eslint/parser": "^8.74.0",
     "@vitejs/plugin-vue": "^6.0.1",
     "@vitest/coverage-v8": "^4.0.16",
     "@vue/test-utils": "^2.4.6",
     "@vue/tsconfig": "^0.8.1",
+    "eslint": "^10.15.0",
+    "eslint-plugin-ai-feedback": "github:CodeItQuick/eslint-plugin-ai-feedback",
     "jsdom": "^28.1.0",
     "ts-node": "^10.9.2",
     "typescript": "~5.9.3",
