@@ -3,14 +3,14 @@ import { SignJWT, generateKeyPair, jwtVerify } from 'jose';
 import { createTokenVerifier, resolvePlayer, bearerToken } from '../src/auth.js';
 
 /**
- * QUIZ-135. `?player_id=` is whatever the caller typed, so any request can name
- * any player and read or extend their history. A verified token closes that; a
- * token that does not verify must be refused rather than quietly downgraded to
- * the query param, which would make a forged token better than no token.
- *
- * The tests sign against a locally generated key pair rather than reaching the
- * tenant, so they prove the rules without a network or a secret.
- */
+QUIZ-135. `?player_id=` is whatever the caller typed, so any request can name
+any player and read or extend their history. A verified token closes that; a
+token that does not verify must be refused rather than quietly downgraded to
+the query param, which would make a forged token better than no token.
+
+The tests sign against a locally generated key pair rather than reaching the
+tenant, so they prove the rules without a network or a secret.
+*/
 const ISSUER = 'https://tenant.example.com/';
 const AUDIENCE = 'https://quiz.example.com/api';
 
@@ -38,7 +38,9 @@ const token = async ({
         .setExpirationTime(expiresIn)
         .sign(key);
 
-/** A verifier that checks against the local key pair instead of a tenant. */
+/**
+A verifier that checks against the local key pair instead of a tenant.
+*/
 const localVerifier = () =>
     createTokenVerifier({
         verify: candidate =>

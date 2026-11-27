@@ -7,11 +7,11 @@ import { CODE_QUALITY_CATEGORIES } from '../code_quality_questions/code-quality-
 
 export class CodeQualityQuestioner extends TieredQuestioner {
     /**
-     * QUIZ-210. The subcategories a sitting can be drafted from. A bank that
-     * declares them offers these and not its descriptive tags, which is what
-     * makes the picker a choice between five things rather than eleven
-     * accidents.
-     */
+    QUIZ-210. The subcategories a sitting can be drafted from. A bank that
+    declares them offers these and not its descriptive tags, which is what
+    makes the picker a choice between five things rather than eleven
+    accidents.
+    */
     readonly categories: readonly string[] = CODE_QUALITY_CATEGORIES;
 
     constructor() {

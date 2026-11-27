@@ -10,17 +10,17 @@ const analytical_intuitive_1 = __importDefault(require("../leadership_questions/
 const task_people_1 = __importDefault(require("../leadership_questions/task_people"));
 const assertive_collaborative_1 = __importDefault(require("../leadership_questions/assertive_collaborative"));
 /**
- * Leadership & Communication Style questioner. Four bipolar dimensions, asked
- * in rotation so each contributes the same number of questions to the result:
- * - D/F (Directive / Facilitative)
- * - A/U (Analytical / Intuitive)
- * - T/P (Task-Focused / People-Focused)
- * - S/C (Assertive / Collaborative)
- *
- * Likert scoring is the MBTIQuestioner mechanism: four agree/disagree options
- * scored -3, -1, 1, 3, signed by which pole the question belongs to. There is
- * no correct answer and no mmr movement.
- */
+Leadership & Communication Style questioner. Four bipolar dimensions, asked
+in rotation so each contributes the same number of questions to the result:
+- D/F (Directive / Facilitative)
+- A/U (Analytical / Intuitive)
+- T/P (Task-Focused / People-Focused)
+- S/C (Assertive / Collaborative)
+
+Likert scoring is the MBTIQuestioner mechanism: four agree/disagree options
+scored -3, -1, 1, 3, signed by which pole the question belongs to. There is
+no correct answer and no mmr movement.
+*/
 class LeadershipQuestioner {
     totalQuestionsNeeded = 24;
     pools = {
@@ -76,9 +76,9 @@ class LeadershipQuestioner {
         }
     }
     /**
-     * Rotates through the four dimensions, taking the pole that has been asked
-     * least, so a sitting is balanced across dimensions and within each pair.
-     */
+    Rotates through the four dimensions, taking the pole that has been asked
+    least, so a sitting is balanced across dimensions and within each pair.
+    */
     selectNextPole() {
         const [first, second] = LeadershipQuestioner.DIMENSION_PAIRS[this.dimensionRotation % 4];
         this.dimensionRotation++;
@@ -171,16 +171,16 @@ class LeadershipQuestioner {
         return this.getStyleScores();
     }
     /**
-     * Raw dimension scores. Positive is the first pole of each pair:
-     * Directive, Analytical, Task-Focused, Assertive.
-     */
+    Raw dimension scores. Positive is the first pole of each pair:
+    Directive, Analytical, Task-Focused, Assertive.
+    */
     getStyleScores() {
         return { ...this.styleScores };
     }
     /**
-     * The four-letter style code, one letter per dimension. A tie resolves to
-     * the first pole, matching how MBTIQuestioner breaks a zero score.
-     */
+    The four-letter style code, one letter per dimension. A tie resolves to
+    the first pole, matching how MBTIQuestioner breaks a zero score.
+    */
     calculateLeadershipStyle() {
         const dVsF = this.styleScores.DF >= 0 ? 'D' : 'F';
         const aVsU = this.styleScores.AU >= 0 ? 'A' : 'U';

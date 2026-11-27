@@ -3,16 +3,20 @@ import type { WorkStyleQuestioner } from '../../src/questioners/work-style-quest
 import { WORK_STYLE_FACTORS } from '../../src/work_style_questions/work-style-question.js';
 
 /**
- * Driving a questioner through a sitting.
- *
- * Nothing here asserts. These play questions and report what was shown or
- * scored; what those values should be is the spec file's business.
- */
+Driving a questioner through a sitting.
 
-/** Chooses an answer index for whatever question the questioner is showing. */
+Nothing here asserts. These play questions and report what was shown or
+scored; what those values should be is the spec file's business.
+*/
+
+/**
+Chooses an answer index for whatever question the questioner is showing.
+*/
 export type AnswerStrategy<Q> = (questioner: Q) => number;
 
-/** Plays `count` questions, always answering the same index. */
+/**
+Plays `count` questions, always answering the same index.
+*/
 export function playAnswering(questioner: IQuestioner, count: number, answerIndex: number): void {
     for (let asked = 0; asked < count; asked++) {
         questioner.displayQuestionAndAnswers();
@@ -20,12 +24,16 @@ export function playAnswering(questioner: IQuestioner, count: number, answerInde
     }
 }
 
-/** Shows `count` questions without answering any, as a player who runs a bank dry. */
+/**
+Shows `count` questions without answering any, as a player who runs a bank dry.
+*/
 export function drawTimes(questioner: IQuestioner, count: number): void {
     for (let asked = 0; asked < count; asked++) questioner.displayQuestionAndAnswers();
 }
 
-/** Plays `count` questions, returning the category shown for each. */
+/**
+Plays `count` questions, returning the category shown for each.
+*/
 export function categoriesOver(questioner: IQuestioner, count: number): string[] {
     const categories: string[] = [];
 
@@ -43,26 +51,32 @@ const MBTI_PAIRS: ReadonlyArray<[string, string, string]> = [
     ['Judging', 'Perceiving', 'J/P'],
 ];
 
-/** The dimension pair a displayed MBTI category belongs to. */
+/**
+The dimension pair a displayed MBTI category belongs to.
+*/
 export function mbtiDimensionPair(category: string): string {
     const pair = MBTI_PAIRS.find(([one, other]) => category.includes(one) || category.includes(other));
     return pair ? pair[2] : 'unknown';
 }
 
-/** Answer index 3 is 'Mostly Agree' (+3); index 0 is 'Mostly Disagree' (-3). */
+/**
+Answer index 3 is 'Mostly Agree' (+3); index 0 is 'Mostly Disagree' (-3).
+*/
 export const MBTI_MOSTLY_AGREE = 3;
 export const MBTI_MOSTLY_DISAGREE = 0;
 
-/** The pole of each MBTI pair that a negative score names. */
+/**
+The pole of each MBTI pair that a negative score names.
+*/
 const MBTI_NEGATIVE_POLES = ['Introversion', 'Sensing', 'Feeling', 'Perceiving'];
 
 /**
- * A sitting that agrees only with the negative pole of every dimension.
- *
- * Answering uniformly cancels each dimension out, because both poles are asked
- * equally — so no uniform sitting can show that the four comparisons in
- * `calculateMBTIType` read the sign at all.
- */
+A sitting that agrees only with the negative pole of every dimension.
+
+Answering uniformly cancels each dimension out, because both poles are asked
+equally — so no uniform sitting can show that the four comparisons in
+`calculateMBTIType` read the sign at all.
+*/
 export function mbtiSittingFavouringNegativePoles(questioner: {
     totalQuestionsNeeded: number;
     displayQuestionAndAnswers(ordering?: number): unknown;
@@ -76,7 +90,9 @@ export function mbtiSittingFavouringNegativePoles(questioner: {
     }
 }
 
-/** Plays a sitting, returning the stem shown each time. */
+/**
+Plays a sitting, returning the stem shown each time.
+*/
 export function mbtiStems(questioner: {
     totalQuestionsNeeded: number;
     displayQuestionAndAnswers(ordering?: number): (string | undefined)[];
@@ -93,12 +109,16 @@ export function mbtiStems(questioner: {
 
 const SITTING = 99;
 
-/** Every factor a sitting scores, all at the same value. */
+/**
+Every factor a sitting scores, all at the same value.
+*/
 export function everyFactorAt(score: number): Record<string, number> {
     return Object.fromEntries(WORK_STYLE_FACTORS.map(factor => [factor, score]));
 }
 
-/** Plays a whole work-style sitting, returning the question text shown each time. */
+/**
+Plays a whole work-style sitting, returning the question text shown each time.
+*/
 export function playSitting(
     questioner: WorkStyleQuestioner,
     chooseAnswer: AnswerStrategy<WorkStyleQuestioner>,

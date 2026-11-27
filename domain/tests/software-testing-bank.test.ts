@@ -7,11 +7,11 @@ import { TESTING_CATEGORIES } from '../src/software_testing_questions/testing-ca
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-159. The Testing bank is the first one grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every question.
- * A question tagged outside the vocabulary is a topic nobody can pick, so it
- * fails here rather than going quietly missing from the picker.
- */
+QUIZ-159. The Testing bank is the first one grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every question.
+A question tagged outside the vocabulary is a topic nobody can pick, so it
+fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorTesterQuestions,
     ...midTesterQuestions,
@@ -57,12 +57,12 @@ describe('the Software Testing bank', () => {
 });
 
 /**
- * QUIZ-160. A sitting asks ten questions and a drafted topic narrows the bank
- * before the seen-question filter, so a category holding fewer than twenty is a
- * category a returning player cannot draft twice. The floor is asserted here
- * rather than left to the picker, because QUIZ-158 would hide the breakage by
- * offering the category as unpickable instead of failing.
- */
+QUIZ-160. A sitting asks ten questions and a drafted topic narrows the bank
+before the seen-question filter, so a category holding fewer than twenty is a
+category a returning player cannot draft twice. The floor is asserted here
+rather than left to the picker, because QUIZ-158 would hide the breakage by
+offering the category as unpickable instead of failing.
+*/
 describe('the floor under each Testing category', () => {
     // Ratcheted by each round of E16 to what that round actually achieved, so
     // the depth bought cannot be quietly spent later. QUIZ-177 dropped it to 17
@@ -96,15 +96,15 @@ describe('the floor under each Testing category', () => {
 });
 
 /**
- * QUIZ-166. `TieredQuestioner.poolToDrawFrom` picks a tier uniformly and then a
- * question uniformly inside it, so exposure is per tier and not per question.
- * The tiers hold roughly equal counts today and that is what keeps the draw
- * even. Let one reach 100 while another stays at 30 and every question in the
- * small tier becomes more than three times likelier to be asked, which quietly
- * turns the tier a player is rated into a different quiz.
- *
- * This guards the bank as it stands and fails loudly if authoring skews it.
- */
+QUIZ-166. `TieredQuestioner.poolToDrawFrom` picks a tier uniformly and then a
+question uniformly inside it, so exposure is per tier and not per question.
+The tiers hold roughly equal counts today and that is what keeps the draw
+even. Let one reach 100 while another stays at 30 and every question in the
+small tier becomes more than three times likelier to be asked, which quietly
+turns the tier a player is rated into a different quiz.
+
+This guards the bank as it stands and fails loudly if authoring skews it.
+*/
 describe('the balance between the four Testing tiers', () => {
     // A tenth is wide enough for the odd extra question a category needs and
     // narrow enough that a tier cannot quietly run ahead of the others.

@@ -10,22 +10,22 @@ import { AI_WORKFLOW_CATEGORIES, type AIWorkflowCategory } from '../ai_workflow_
 import { AI_CODE_REVIEW_CATEGORIES, type AICodeReviewCategory } from '../ai_code_review_questions/ai-code-review-categories.js';
 
 /**
- * The groups of an area's lessons, in reading order. QUIZ-584. One list holds
- * both the group and the order, so a new order is an edit here alone. An area
- * with no entry lists its lessons in `allLessons` order, under no heading.
- * The Prompting order and its reasons are in
- * `docs/notes/2026-11-08-prompting-lesson-plan.md`, "The reading order" (QUIZ-585), and
- * the Agents & Tool Use order in `docs/notes/2026-11-08-agentic-coding-lesson-plan.md` (QUIZ-588).
- * The Evaluating LLM Output order is in `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md` (E52).
- * The How LLMs Work order is in `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md` (E53). Each
- * batch adds its lessons to their group, because a group names only lessons that exist.
- * The Context & Retrieval order is in `docs/notes/2026-11-21-context-retrieval-lesson-plan.md` (E54).
- * The Vibe Coding order is in `docs/notes/2026-11-22-vibe-coding-lesson-plan.md` (E55).
- * The Agent Specs & Planning order is in `docs/notes/2026-11-22-agent-specs-lesson-plan.md` (E56).
- * The Building on LLM APIs order is in `docs/notes/2026-11-22-llm-apis-lesson-plan.md` (E57).
- * The AI-Assisted Workflow order is in `docs/notes/2026-11-24-ai-workflow-lesson-plan.md` (E58).
- * The Reviewing AI-Generated Code order is in `docs/notes/2026-11-25-ai-code-review-lesson-plan.md` (E59).
- */
+The groups of an area's lessons, in reading order. QUIZ-584. One list holds
+both the group and the order, so a new order is an edit here alone. An area
+with no entry lists its lessons in `allLessons` order, under no heading.
+The Prompting order and its reasons are in
+`docs/notes/2026-11-08-prompting-lesson-plan.md`, "The reading order" (QUIZ-585), and
+the Agents & Tool Use order in `docs/notes/2026-11-08-agentic-coding-lesson-plan.md` (QUIZ-588).
+The Evaluating LLM Output order is in `docs/notes/2026-11-13-llm-evaluation-lesson-plan.md` (E52).
+The How LLMs Work order is in `docs/notes/2026-11-15-llm-fundamentals-lesson-plan.md` (E53). Each
+batch adds its lessons to their group, because a group names only lessons that exist.
+The Context & Retrieval order is in `docs/notes/2026-11-21-context-retrieval-lesson-plan.md` (E54).
+The Vibe Coding order is in `docs/notes/2026-11-22-vibe-coding-lesson-plan.md` (E55).
+The Agent Specs & Planning order is in `docs/notes/2026-11-22-agent-specs-lesson-plan.md` (E56).
+The Building on LLM APIs order is in `docs/notes/2026-11-22-llm-apis-lesson-plan.md` (E57).
+The AI-Assisted Workflow order is in `docs/notes/2026-11-24-ai-workflow-lesson-plan.md` (E58).
+The Reviewing AI-Generated Code order is in `docs/notes/2026-11-25-ai-code-review-lesson-plan.md` (E59).
+*/
 export type LessonGroup = { title: string; lessonIds: readonly string[] };
 
 const promptingGroup = (title: PromptingCategory, lessonIds: string[]): LessonGroup => ({ title, lessonIds });

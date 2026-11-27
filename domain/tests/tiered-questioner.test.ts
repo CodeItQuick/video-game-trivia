@@ -361,10 +361,10 @@ describe('TieredQuestioner asking a requeued question first', () => {
 });
 
 /**
- * QUIZ-153. A branch sitting samples the whole bank instead of climbing to
- * where the player stops. The role test keeps the climb, because its
- * Junior-to-Staff result is only meaningful as a stall point.
- */
+QUIZ-153. A branch sitting samples the whole bank instead of climbing to
+where the player stops. The role test keeps the climb, because its
+Junior-to-Staff result is only meaningful as a stall point.
+*/
 describe('TieredQuestioner drawing every tier at random', () => {
     afterEach(() => vi.restoreAllMocks());
 

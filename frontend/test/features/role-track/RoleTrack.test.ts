@@ -6,10 +6,10 @@ import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support
 import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 
 /**
- * QUIZ-118. The page draws the role graph the server sends. It computes only
- * where each branch sits, from the edges, so a track with a new branch needs no
- * change here.
- */
+QUIZ-118. The page draws the role graph the server sends. It computes only
+where each branch sits, from the edges, so a track with a new branch needs no
+change here.
+*/
 const rating = (level: number, label: string, progress = 0, threshold = 2400) =>
   ({ level, label, progress, threshold });
 const UNPLAYED = rating(0, 'Not started', 0, 0);
@@ -32,7 +32,9 @@ const branch = (
   progress: { progress: reached.progress, complete: reached.progress >= reached.threshold && reached.threshold > 0 },
 });
 
-/** A branch whose quiz is not built yet: no questioner, so no rating and no progress. */
+/**
+A branch whose quiz is not built yet: no questioner, so no rating and no progress.
+*/
 const unbuiltBranch = (id: string, label: string, dependsOn: string[] = []) => ({
   id,
   label,
@@ -491,11 +493,11 @@ describe('RoleTrack – the 10-question role test', () => {
     expect(wrapper.find('#start-role-test').exists()).toBe(false);
   });
   /**
-   * QUIZ-162. A branch is where the subjects live, so the picker the lobby card
-   * offers belongs on a branch card too. The whole-role test keeps offering
-   * none: it draws across thirteen banks, and one bank's tag would narrow it to
-   * that branch while still calling itself a sitting across the role.
-   */
+  QUIZ-162. A branch is where the subjects live, so the picker the lobby card
+  offers belongs on a branch card too. The whole-role test keeps offering
+  none: it draws across thirteen banks, and one bank's tag would narrow it to
+  that branch while still calling itself a sitting across the role.
+  */
   describe('the topic picker on a branch', () => {
     // QUIZ-159. Only a bank grouped into categories offers a picker, so this
     // track carries the one converted bank beside an unconverted one.
@@ -518,7 +520,9 @@ describe('RoleTrack – the 10-question role test', () => {
       { gameInstanceMade: true, sessionId: 'sitting-10' },
     );
 
-    /** QUIZ-654. Opens the picker on a branch, which is when its topics load. */
+    /**
+    QUIZ-654. Opens the picker on a branch, which is when its topics load.
+    */
     const openTopics = async (wrapper: Awaited<ReturnType<typeof mountTrack>>, id: string) => {
       await wrapper.find(`#topics-toggle-branch-${id}`).trigger('click');
       await flushPromises();

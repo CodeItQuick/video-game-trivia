@@ -1,7 +1,7 @@
 /**
- * A seeded stand-in for `Math.random` (mulberry32). A spy that answers with it
- * makes a random draw repeat on every run, so a test of the draw cannot flake.
- */
+A seeded stand-in for `Math.random` (mulberry32). A spy that answers with it
+makes a random draw repeat on every run, so a test of the draw cannot flake.
+*/
 export function seededRandom(seed) {
     let state = seed;
     return () => {

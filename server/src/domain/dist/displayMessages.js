@@ -2,8 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DisplayMessages = void 0;
 /**
- * Responsibility: Given domain information, turns these into display information
- */
+Responsibility: Given domain information, turns these into display information
+*/
 class DisplayMessages {
     displayRewardPlayer(playerName, correctAnswers, totalAnswered, mmr) {
         return playerName + " now has " + correctAnswers + "/" + totalAnswered + " correct answers (MMR: " + mmr + ")";

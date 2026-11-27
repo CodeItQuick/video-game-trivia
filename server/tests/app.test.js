@@ -29,11 +29,11 @@ describe('API endpoints', () => {
     afterEach(() => vi.restoreAllMocks());
 
     /**
-     * Starts a sitting with Math.random() at 0. The draw then picks the easy
-     * tier (tiered-questioner.ts:189), the tier's first question (:138) and the
-     * answer ordering [0,1,2,4] (:130), so the answers keep bank order and
-     * answer_idx=3 is the correct one.
-     */
+    Starts a sitting with Math.random() at 0. The draw then picks the easy
+    tier (tiered-questioner.ts:189), the tier's first question (:138) and the
+    answer ordering [0,1,2,4] (:130), so the answers keep bank order and
+    answer_idx=3 is the correct one.
+    */
     async function startFixedSitting(questionerType) {
         vi.spyOn(Math, 'random').mockReturnValue(0);
         const res = await app.inject({ method: 'GET', url: `/api/?questioner_type=${questionerType}` });
@@ -465,7 +465,9 @@ describe('API endpoints', () => {
 const ORIGINAL_NODE_ENV = process.env.NODE_ENV;
 const DEV_ORIGIN = 'http://localhost:5173';
 
-/** Imports app.js with NODE_ENV set to `nodeEnv`, then restores the real value. */
+/**
+Imports app.js with NODE_ENV set to `nodeEnv`, then restores the real value.
+*/
 function buildAppWithNodeEnv(nodeEnv) {
     process.env.NODE_ENV = nodeEnv;
     const app = buildApp();
@@ -473,7 +475,9 @@ function buildAppWithNodeEnv(nodeEnv) {
     return app;
 }
 
-/** Imports app.js with NODE_ENV absent, as `npm start` leaves it. */
+/**
+Imports app.js with NODE_ENV absent, as `npm start` leaves it.
+*/
 function buildAppWithoutNodeEnv() {
     delete process.env.NODE_ENV;
     const app = buildApp();
@@ -481,7 +485,9 @@ function buildAppWithoutNodeEnv() {
     return app;
 }
 
-/** The origin app.js allows back, or undefined when CORS was not registered. */
+/**
+The origin app.js allows back, or undefined when CORS was not registered.
+*/
 async function allowedOrigin(app) {
     await app.ready();
     const res = await app.inject({
@@ -561,7 +567,9 @@ describe('GET /api/results', () => {
         if (ORIGINAL_API_KEY === undefined) delete process.env.RESULTS_API_KEY;
     });
 
-    /** The session ids the endpoint returns for a query, newest sitting first. */
+    /**
+    The session ids the endpoint returns for a query, newest sitting first.
+    */
     async function listedIds(query) {
         const res = await app.inject({
             method: 'GET',

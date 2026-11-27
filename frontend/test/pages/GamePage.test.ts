@@ -75,13 +75,17 @@ vi.mock('../../src/components/Navbar.vue', () => ({
 
 // ---------------------------------------------------------------------------
 
-/** GamePage reads `?track=` once, when it mounts. No param opens the first track. */
+/**
+GamePage reads `?track=` once, when it mounts. No param opens the first track.
+*/
 const mountMain = (search = '?track=backend-developer') => {
   window.history.replaceState(null, '', `/${search}`);
   return mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
 };
 
-/** The track is the only way into a sitting since QUIZ-298. */
+/**
+The track is the only way into a sitting since QUIZ-298.
+*/
 const startSitting = async (
   wrapper: ReturnType<typeof mountMain>,
   sessionId = 'session-42',

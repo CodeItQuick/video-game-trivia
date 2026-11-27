@@ -6,12 +6,12 @@ import judgingPerceivingQuestions from "../dev_personality_questions/judging_per
 import {IQuestioner} from "./questioner-interface.js";
 
 /**
- * MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
- * - E/I (Extraversion/Introversion)
- * - S/N (Sensing/Intuition)
- * - T/F (Thinking/Feeling)
- * - J/P (Judging/Perceiving)
- */
+MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
+- E/I (Extraversion/Introversion)
+- S/N (Sensing/Intuition)
+- T/F (Thinking/Feeling)
+- J/P (Judging/Perceiving)
+*/
 export class MBTIQuestioner implements IQuestioner {
     readonly totalQuestionsNeeded = 24;
 
@@ -79,9 +79,9 @@ export class MBTIQuestioner implements IQuestioner {
     }
 
     /**
-     * Selects the next category to ask from, ensuring equal distribution
-     * across all 4 MBTI dimensions (E/I, S/N, T/F, J/P)
-     */
+    Selects the next category to ask from, ensuring equal distribution
+    across all 4 MBTI dimensions (E/I, S/N, T/F, J/P)
+    */
     private selectNextCategory(): 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P' {
         const dimensionPairs: [string, string][] = [['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']];
         const [option1, option2] = dimensionPairs[this.dimensionRotation % 4] as ['E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P', 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'];
@@ -98,8 +98,8 @@ export class MBTIQuestioner implements IQuestioner {
     }
 
     /**
-     * Get a question from the specified category
-     */
+    Get a question from the specified category
+    */
     private getQuestionFromCategory(category: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'): Question | undefined {
         const categoryToPool: Record<string, Question[]> = {
             E: this.eQuestions, I: this.iQuestions,
@@ -233,17 +233,17 @@ export class MBTIQuestioner implements IQuestioner {
     }
 
     /**
-     * Get the raw MBTI dimension scores
-     * Positive scores indicate: Extraversion, Intuition, Thinking, Judging
-     * Negative scores indicate: Introversion, Sensing, Feeling, Perceiving
-     */
+    Get the raw MBTI dimension scores
+    Positive scores indicate: Extraversion, Intuition, Thinking, Judging
+    Negative scores indicate: Introversion, Sensing, Feeling, Perceiving
+    */
     public getMBTIScores(): { EI: number; NS: number; TF: number; JP: number } {
         return { ...this.mbtiScores };
     }
 
     /**
-     * Calculate MBTI type based on accumulated scores from question responses
-     */
+    Calculate MBTI type based on accumulated scores from question responses
+    */
     public calculateMBTIType(): string {
         const eVsI = this.mbtiScores.EI >= 0 ? 'E' : 'I';
         const nVsS = this.mbtiScores.NS >= 0 ? 'N' : 'S';

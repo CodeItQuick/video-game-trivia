@@ -1,6 +1,8 @@
 import type { Lesson } from './lesson.js';
 
-/** Invented tool names. The first 7 all search code. */
+/**
+Invented tool names. The first 7 all search code.
+*/
 const searchTools = [
     'search_code', 'grep_repo', 'find_symbol', 'code_lookup', 'scan_source', 'locate_text', 'query_codebase',
 ];

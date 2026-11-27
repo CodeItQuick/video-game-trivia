@@ -7,10 +7,10 @@ import { TESTING_CATEGORIES } from '../software_testing_questions/testing-catego
 
 export class SoftwareTestingQuestioner extends TieredQuestioner {
     /**
-     * QUIZ-159. The subcategories a sitting can be drafted from. A bank that
-     * declares them offers these and not its descriptive tags, which is what
-     * makes the picker a choice between six things rather than thirty.
-     */
+    QUIZ-159. The subcategories a sitting can be drafted from. A bank that
+    declares them offers these and not its descriptive tags, which is what
+    makes the picker a choice between six things rather than thirty.
+    */
     readonly categories: readonly string[] = TESTING_CATEGORIES;
 
     constructor() {

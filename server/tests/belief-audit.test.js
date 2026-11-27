@@ -4,14 +4,14 @@ import { playToGameOver, startSitting } from './support/sittings.js';
 import { seededRandom } from './support/random.js';
 
 /**
- * QUIZ-082. A finished run tells a player which of their wrong answers were
- * the widely held belief rather than the measured one.
- *
- * A sitting answers a fixed index against a shuffled ordering, so which
- * questions come out wrong varies. A test that needs entries, or none, seeds
- * the shuffle. These assert the audit's shape and its relationship to the run,
- * never a particular claim.
- */
+QUIZ-082. A finished run tells a player which of their wrong answers were
+the widely held belief rather than the measured one.
+
+A sitting answers a fixed index against a shuffled ordering, so which
+questions come out wrong varies. A test that needs entries, or none, seeds
+the shuffle. These assert the audit's shape and its relationship to the run,
+never a particular claim.
+*/
 // Seeded security sittings, read on 2026-11-02 with the spy after readyApp():
 // seed 1 audits 2 wrong answers, seed 44 audits none. A bank edit can move these.
 const SOME_FOLKLORE_WRONG = 1;

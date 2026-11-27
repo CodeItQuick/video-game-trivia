@@ -5,14 +5,14 @@ import { readyApp } from './support/app.js';
 const require = createRequire(import.meta.url);
 
 /**
- * QUIZ-136. A visitor sits the role test, likes the score, and registers. From
- * that moment the server knows them by their account, so without a claim the
- * sitting they just finished belongs to the GUID and the account starts empty.
- *
- * The tests reassign through the stores directly for the rules, and through the
- * route for the guard, because the route needs a verified token and the stores
- * do not.
- */
+QUIZ-136. A visitor sits the role test, likes the score, and registers. From
+that moment the server knows them by their account, so without a claim the
+sitting they just finished belongs to the GUID and the account starts empty.
+
+The tests reassign through the stores directly for the rules, and through the
+route for the guard, because the route needs a verified token and the stores
+do not.
+*/
 let handler;
 let nextPlayer = 0;
 let guid;
@@ -30,7 +30,9 @@ afterEach(() => vi.unstubAllEnvs());
 const answeredStore = () => require('../src/answered-questions').createAnsweredQuestions();
 const tierStore = () => require('../src/player-tier').createPlayerTier();
 
-/** A finished security sitting, as the results repository stores one. */
+/**
+A finished security sitting, as the results repository stores one.
+*/
 const securitySitting = (sessionId, playerId) => ({
     sessionId,
     questionerType: 'security',

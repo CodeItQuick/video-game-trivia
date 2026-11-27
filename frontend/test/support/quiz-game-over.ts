@@ -16,15 +16,17 @@ import MbtiGameOver from '../../src/quizzes/mbti/GameOver.vue';
 import WorkStyleGameOver from '../../src/quizzes/work-style/GameOver.vue';
 
 /**
- * A rank the wrapper shows while the final MMR is under `below`. The last rank
- * on a ladder has no ceiling and is written with `below: Infinity`.
- */
+A rank the wrapper shows while the final MMR is under `below`. The last rank
+on a ladder has no ceiling and is written with `below: Infinity`.
+*/
 export interface RankBand {
   below: number;
   rank: string;
 }
 
-/** A game-over wrapper that ranks a final MMR against a ladder of bands. */
+/**
+A game-over wrapper that ranks a final MMR against a ladder of bands.
+*/
 export interface RankedGameOver {
   id: string;
   component: Component;
@@ -32,7 +34,9 @@ export interface RankedGameOver {
   bands: RankBand[];
 }
 
-/** The MMR floor a ladder starts from, below which no band is defined. */
+/**
+The MMR floor a ladder starts from, below which no band is defined.
+*/
 export const LOWEST_MMR = 0;
 
 export const rankedGameOvers: RankedGameOver[] = [
@@ -168,20 +172,28 @@ export const rankedGameOvers: RankedGameOver[] = [
 ];
 
 /**
- * A game-over wrapper that fetches a finished sitting's profile instead of
- * ranking an MMR handed to it as a prop.
- */
+A game-over wrapper that fetches a finished sitting's profile instead of
+ranking an MMR handed to it as a prop.
+*/
 export interface ProfiledGameOver {
   id: string;
   component: Component;
   intro: string;
-  /** The message shown when the statistics request does not come back. */
+  /**
+  The message shown when the statistics request does not come back.
+  */
   errorMessage: string;
-  /** A statistics payload the wrapper renders something recognisable from. */
+  /**
+  A statistics payload the wrapper renders something recognisable from.
+  */
   profile: Record<string, unknown>;
-  /** Text the wrapper must show once that payload arrives. */
+  /**
+  Text the wrapper must show once that payload arrives.
+  */
   showsOnSuccess: string[];
-  /** What the wrapper shows in place of the result before the payload lands. */
+  /**
+  What the wrapper shows in place of the result before the payload lands.
+  */
   placeholder: string;
 }
 
@@ -216,10 +228,10 @@ export const profiledGameOvers: ProfiledGameOver[] = [
 ];
 
 /**
- * The two MMR values at the edges of one band: its floor and the highest value
- * still inside it. The bottom band starts at `LOWEST_MMR`; the open-ended top
- * band has no ceiling, so it is sampled at its floor and far above it instead.
- */
+The two MMR values at the edges of one band: its floor and the highest value
+still inside it. The bottom band starts at `LOWEST_MMR`; the open-ended top
+band has no ceiling, so it is sampled at its floor and far above it instead.
+*/
 export const edgesOf = (bands: RankBand[], index: number): number[] => {
   const floor = index === 0 ? LOWEST_MMR : bands[index - 1].below;
   const ceiling = bands[index].below;

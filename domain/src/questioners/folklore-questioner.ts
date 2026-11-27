@@ -3,22 +3,26 @@ import { IQuestioner } from './questioner-interface.js';
 import { citationsByStem, PracticeCitation, EvidenceGrade } from '../generated/practice-citations.js';
 
 /**
- * The folklore hunt. QUIZ-080.
- *
- * Four widely held claims about one area, three of them graded by the evidence
- * ledgers and one graded folklore. The player names the one the research does
- * not support.
- *
- * Nothing here is authored. Every claim, its grade and its sources come from
- * `docs/research/practice/` through the generated citations module, so an area
- * with no ledger contributes no questions and the mode cannot outrun the
- * research behind it.
- */
+The folklore hunt. QUIZ-080.
 
-/** Grades a claim can carry and still be offered as supported. */
+Four widely held claims about one area, three of them graded by the evidence
+ledgers and one graded folklore. The player names the one the research does
+not support.
+
+Nothing here is authored. Every claim, its grade and its sources come from
+`docs/research/practice/` through the generated citations module, so an area
+with no ledger contributes no questions and the mode cannot outrun the
+research behind it.
+*/
+
+/**
+Grades a claim can carry and still be offered as supported.
+*/
 const SUPPORTED: EvidenceGrade[] = ['strong', 'moderate'];
 
-/** Claims per question: one folklore and three supported. */
+/**
+Claims per question: one folklore and three supported.
+*/
 const SUPPORTED_PER_QUESTION = 3;
 
 const AREA_LABELS: Record<string, string> = {
@@ -32,15 +36,17 @@ const AREA_LABELS: Record<string, string> = {
     dsa: 'Data Structures & Algorithms'
 };
 
-/** The area's name for a player, or the raw key when a new ledger has no label yet. */
+/**
+The area's name for a player, or the raw key when a new ledger has no label yet.
+*/
 export function areaLabel(area: string): string {
     return AREA_LABELS[area] ?? area;
 }
 
 /**
- * Every claim the ledgers carry, once each. The generated module is keyed by
- * question stem, so one claim appears under every question it backs.
- */
+Every claim the ledgers carry, once each. The generated module is keyed by
+question stem, so one claim appears under every question it backs.
+*/
 export function gradedClaims(): PracticeCitation[] {
     const byId = new Map<string, PracticeCitation>();
     for (const citations of Object.values(citationsByStem)) {
@@ -59,13 +65,13 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 /**
- * One question per folklore claim, with three supported claims from the same
- * area beside it.
- *
- * Same area on purpose: four claims drawn from four areas would be told apart
- * by their subject rather than by their evidence, which is not the question
- * being asked.
- */
+One question per folklore claim, with three supported claims from the same
+area beside it.
+
+Same area on purpose: four claims drawn from four areas would be told apart
+by their subject rather than by their evidence, which is not the question
+being asked.
+*/
 export function folkloreQuestions(): Question[] {
     const claims = gradedClaims();
     const supportedByArea = new Map<string, PracticeCitation[]>();
@@ -97,10 +103,10 @@ export function folkloreQuestions(): Question[] {
 }
 
 /**
- * The questions of each area in turn, so two questions running never name the
- * same area. Their stems differ only by area, and a repeated stem reads as the
- * same question asked twice.
- */
+The questions of each area in turn, so two questions running never name the
+same area. Their stems differ only by area, and a repeated stem reads as the
+same question asked twice.
+*/
 export function interleaveByArea(questions: Question[]): Question[] {
     const byArea = new Map<string, Question[]>();
     for (const question of questions) {
@@ -119,7 +125,9 @@ export function interleaveByArea(questions: Question[]): Question[] {
     return ordered;
 }
 
-/** Every ordering of four answers, so the folklore claim lands in each slot equally often. */
+/**
+Every ordering of four answers, so the folklore claim lands in each slot equally often.
+*/
 function orderingsOf(slots: number[]): number[][] {
     if (slots.length <= 1) return [slots];
     return slots.flatMap((slot, index) => orderingsOf([
@@ -158,7 +166,9 @@ export class FolkloreQuestioner implements IQuestioner {
         return `The category is ${this.getCurrentCategory()}`;
     }
 
-    /** The area the claims came from, which is what the statistics break down by. */
+    /**
+    The area the claims came from, which is what the statistics break down by.
+    */
     public getCurrentCategory(): string {
         return this.currentQuestion?.tags()[0] ?? 'Evidence';
     }
@@ -168,7 +178,9 @@ export class FolkloreQuestioner implements IQuestioner {
         return { isCorrect, partialCredit: isCorrect ? 1.0 : 0 };
     }
 
-    /** No tiers to climb: every claim is as hard as the ledger made it. */
+    /**
+    No tiers to climb: every claim is as hard as the ledger made it.
+    */
     public onAnswerResult(): { resetCorrect: boolean; resetWrong: boolean } {
         return { resetCorrect: false, resetWrong: false };
     }

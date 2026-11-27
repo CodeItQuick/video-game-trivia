@@ -7,10 +7,10 @@ import { LLM_EVALUATION_CATEGORIES } from '../src/llm_evaluation_questions/llm-e
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-372. The topic picker reads the first tag of every question. A question
- * tagged outside the vocabulary is a topic nobody can pick, so it fails here
- * rather than going quietly missing from the picker.
- */
+QUIZ-372. The topic picker reads the first tag of every question. A question
+tagged outside the vocabulary is a topic nobody can pick, so it fails here
+rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,

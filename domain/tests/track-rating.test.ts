@@ -5,7 +5,9 @@ import { thresholdFor } from '../src/branch-rating.js';
 // A 400-top bank, which is twelve of the fourteen. Its threshold is 2,400.
 const THRESHOLD = thresholdFor(400);
 
-/** A branch with this much progress against the standard threshold. */
+/**
+A branch with this much progress against the standard threshold.
+*/
 const at = (progress: number, complete = progress >= THRESHOLD) =>
     ({ progress, threshold: THRESHOLD, complete });
 
@@ -34,9 +36,9 @@ describe('trackRating', () => {
     });
 
     /**
-     * The reason for the change. Rungs are quarters, so a mean of rungs moves in
-     * 25% steps. Progress holds a finer figure and the roll-up now reports it.
-     */
+    The reason for the change. Rungs are quarters, so a mean of rungs moves in
+    25% steps. Progress holds a finer figure and the roll-up now reports it.
+    */
     it('reports a figure between the rungs, which a mean of rungs could not', () => {
         expect(trackRating([at(600), at(300)]).score).toBe(19);
     });

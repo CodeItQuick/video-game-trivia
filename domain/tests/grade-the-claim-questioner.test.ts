@@ -8,11 +8,13 @@ import {
 import { drawTimes } from './support/sittings.js';
 
 /**
- * QUIZ-081. One claim, and the player says how well the evidence supports it.
- * The claims are the real ones from the ledgers, so these tests read the
- * generated data rather than a fixture.
- */
-/** GRADE_LABELS, src/questioners/grade-the-claim-questioner.ts:27-32. */
+QUIZ-081. One claim, and the player says how well the evidence supports it.
+The claims are the real ones from the ledgers, so these tests read the
+generated data rather than a fixture.
+*/
+/**
+GRADE_LABELS, src/questioners/grade-the-claim-questioner.ts:27-32.
+*/
 const GRADE_LABELS = [
     'Strong: replicated, and the finding holds',
     'Moderate: measured once or narrowly',

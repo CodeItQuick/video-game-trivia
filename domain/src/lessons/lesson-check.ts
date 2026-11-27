@@ -5,7 +5,9 @@ import { asidesOf, lessonWordCount, paragraphsOf, sentenceCount, wordCount } fro
 
 export { sentenceCount };
 
-/** At most 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. Every lesson is a game, so it has no floor. QUIZ-620. */
+/**
+At most 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. Every lesson is a game, so it has no floor. QUIZ-620.
+*/
 const MAX_WORDS = 900;
 const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 5;
@@ -15,7 +17,9 @@ const MAX_STATEMENT_WORDS = 20;
 const MAX_BADGE_WORDS = 8;
 const MIN_PICKED_GAMES = 2;
 
-/** The games a writer picks for a lesson. QUIZ-607. */
+/**
+The games a writer picks for a lesson. QUIZ-607.
+*/
 export function pickedGames(lesson: Lesson): string[] {
     return [
         lesson.game && 'roulette',
@@ -26,7 +30,9 @@ export function pickedGames(lesson: Lesson): string[] {
     ].filter((name): name is string => typeof name === 'string');
 }
 
-/** Every lesson carries the core and at least two picked games. The boss fight check is in boss-fight.test.ts. QUIZ-607. */
+/**
+Every lesson carries the core and at least two picked games. The boss fight check is in boss-fight.test.ts. QUIZ-607.
+*/
 function gameLessonProblems(lesson: Lesson): string[] {
     const { id } = lesson;
     const picked = pickedGames(lesson).length;
@@ -40,7 +46,9 @@ function gameLessonProblems(lesson: Lesson): string[] {
     ];
 }
 
-/** The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726. */
+/**
+The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726.
+*/
 export function stepKeysOf(lesson: Lesson): StepKey[] {
     const mythOnFinding = lesson.findings.some(finding => finding.withMyth);
     const keys: (StepKey | false)[] = [
@@ -51,7 +59,9 @@ export function stepKeysOf(lesson: Lesson): StepKey[] {
     return keys.filter((key): key is StepKey => key !== false);
 }
 
-/** An order names each page of the lesson once, and no page that the lesson does not have. QUIZ-725. */
+/**
+An order names each page of the lesson once, and no page that the lesson does not have. QUIZ-725.
+*/
 function orderProblems(lesson: Lesson): string[] {
     const keys = stepKeysOf(lesson);
     return [
@@ -75,7 +85,9 @@ function graphicsOf(lesson: Lesson): Graphic[] {
     return [lesson.show.graphic];
 }
 
-/** Every rule of the lesson design, as one message per breach. Empty means valid. */
+/**
+Every rule of the lesson design, as one message per breach. Empty means valid.
+*/
 export function lessonProblems(
     lessons: readonly Lesson[], citations: Citations, groups: Readonly<Record<string, readonly LessonGroup[]>> = lessonGroups,
 ): string[] {
@@ -204,7 +216,9 @@ export function lessonProblems(
     return [...problems, ...groupProblems(lessons, groups)];
 }
 
-/** Each finding has a short statement to judge at a glance and a short badge. QUIZ-599, QUIZ-602, QUIZ-726. */
+/**
+Each finding has a short statement to judge at a glance and a short badge. QUIZ-599, QUIZ-602, QUIZ-726.
+*/
 function findingProblems(lesson: Lesson): string[] {
     const { id } = lesson;
     const { findings } = lesson;
@@ -220,7 +234,9 @@ function findingProblems(lesson: Lesson): string[] {
     ];
 }
 
-/** Three rounds, no tie, and a value that is not illustrative is in the claim text, as a bars value is. QUIZ-595. */
+/**
+Three rounds, no tie, and a value that is not illustrative is in the claim text, as a bars value is. QUIZ-595.
+*/
 function gameProblems(id: string, game: Game, claimText: string | undefined): string[] {
     const problems: string[] = [];
     if (game.rounds.length !== GAME_ROUNDS) problems.push(`${id}: game has ${game.rounds.length} rounds, not ${GAME_ROUNDS}`);
@@ -237,9 +253,13 @@ function gameProblems(id: string, game: Game, claimText: string | undefined): st
     return problems;
 }
 
-/** The value as plain digits or with thousands commas, so 2500 matches "2,500". QUIZ-780. */
+/**
+The value as plain digits or with thousands commas, so 2500 matches "2,500". QUIZ-780.
+*/
 const hasValue = (text: string, value: number) => text.includes(String(value)) || text.includes(value.toLocaleString('en-US'));
-/** An answer that is a range inside the slider, with each end in the claim text. QUIZ-604. */
+/**
+An answer that is a range inside the slider, with each end in the claim text. QUIZ-604.
+*/
 function gapGuesserProblems(id: string, guesser: GapGuesser, byId: ReturnType<typeof claimsById>): string[] {
     return guesser.rounds.flatMap((round, index) => {
         const name = `${id}: gap guesser round ${index + 1}`;
@@ -254,7 +274,9 @@ function gapGuesserProblems(id: string, guesser: GapGuesser, byId: ReturnType<ty
     });
 }
 
-/** A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584. */
+/**
+A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584.
+*/
 function groupProblems(lessons: readonly Lesson[], groups: Readonly<Record<string, readonly LessonGroup[]>>): string[] {
     return Object.entries(groups).flatMap(([area, areaGroups]) => {
         const placed = areaGroups.flatMap(group => group.lessonIds);
@@ -268,7 +290,9 @@ function groupProblems(lessons: readonly Lesson[], groups: Readonly<Record<strin
     });
 }
 
-/** Sorted ids of the strong and moderate claims of an area that key a question and sit in no lesson. */
+/**
+Sorted ids of the strong and moderate claims of an area that key a question and sit in no lesson.
+*/
 export function claimsWithoutLesson(lessons: readonly Lesson[], citations: Citations, area: string): string[] {
     const taught = new Set(lessons.flatMap(l => l.claimIds));
     const missing = new Set<string>();

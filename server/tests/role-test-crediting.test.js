@@ -9,10 +9,10 @@ import { RIGHT_ON_A_ZERO_DRAW, sitQuestions, stemsOf } from './support/sittings.
 const require = createRequire(import.meta.url);
 
 /**
- * QUIZ-133. The role sitting draws from thirteen banks. Filing its answers
- * under `backend-developer` would credit none of the branches the player just
- * played, and a second sitting would repeat the same ten questions.
- */
+QUIZ-133. The role sitting draws from thirteen banks. Filing its answers
+under `backend-developer` would credit none of the branches the player just
+played, and a second sitting would repeat the same ten questions.
+*/
 let handler;
 let player;
 let nextPlayer = 0;
@@ -28,13 +28,17 @@ beforeEach(async () => {
 
 afterEach(() => vi.restoreAllMocks());
 
-/** Sits the role test as this player, answering `count` questions with `answerIndex`. */
+/**
+Sits the role test as this player, answering `count` questions with `answerIndex`.
+*/
 async function sitRoleTest(playerId, count, answerIndex = 1) {
     const { start, asked, answers } = await sitQuestions(handler.fastify, `questioner_type=backend-developer&player_id=${playerId}`, count, answerIndex);
     return { ...start, asked: stemsOf(asked), answers };
 }
 
-/** The branches of the Backend Developer track that have a bank. */
+/**
+The branches of the Backend Developer track that have a bank.
+*/
 function branchTypes() {
     const { backendDeveloperTrack, isBuilt } = require('../src/domain/dist/role-track');
     return backendDeveloperTrack.branches.filter(isBuilt).map(branch => branch.questionerType);
@@ -103,11 +107,11 @@ describe('crediting a role sitting to the banks it drew from', () => {
 });
 
 /**
- * QUIZ-154. A tier is a property of the climb, and the role test holds one
- * climb across thirteen banks. It used to be filed under the branch the last
- * question came from, so the role test wrote rows it could never read back and
- * overwrote branch tiers with a number from a different quiz.
- */
+QUIZ-154. A tier is a property of the climb, and the role test holds one
+climb across thirteen banks. It used to be filed under the branch the last
+question came from, so the role test wrote rows it could never read back and
+overwrote branch tiers with a number from a different quiz.
+*/
 describe('the tier a role sitting reaches', () => {
     const tiers = () => require('../src/player-tier').createPlayerTier();
 

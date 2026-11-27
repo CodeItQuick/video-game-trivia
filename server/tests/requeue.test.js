@@ -5,12 +5,12 @@ import { recordWrongAnswers } from './support/answered-questions.js';
 import { sitQuestions } from './support/sittings.js';
 
 /**
- * QUIZ-079. A question answered wrongly comes back, ahead of the unseen ones
- * in its tier, and leaves the queue once it is answered correctly.
- *
- * The app reaches its stores through require, so this file does too: an import
- * would build a second in-memory store and read an empty one.
- */
+QUIZ-079. A question answered wrongly comes back, ahead of the unseen ones
+in its tier, and leaves the queue once it is answered correctly.
+
+The app reaches its stores through require, so this file does too: an import
+would build a second in-memory store and read an empty one.
+*/
 const require = createRequire(import.meta.url);
 const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
 const { questionKey } = require('../src/question-key.js');
@@ -20,13 +20,13 @@ const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner
 const QUIZ = 'concurrency';
 
 /**
- * Questions from the tier a new player starts in. A requeued question stays in
- * its own tier, so one from `hard` would not be met until the player climbed.
- *
- * Only stems that appear once in the whole bank are used, because these tests
- * recognise a question by its stem and two questions may share one. That is
- * why `question-key.js` hashes the answers as well.
- */
+Questions from the tier a new player starts in. A requeued question stays in
+its own tier, so one from `hard` would not be met until the player climbed.
+
+Only stems that appear once in the whole bank are used, because these tests
+recognise a question by its stem and two questions may share one. That is
+why `question-key.js` hashes the answers as well.
+*/
 function easyQuestions(count) {
     const questioner = QuestionerFactory.create(QUIZ);
     const stems = bankQuestions(QUIZ).map(question => question.message());
@@ -45,14 +45,16 @@ beforeEach(async () => {
     player = `requeue-player-${nextPlayer}`;
 });
 
-/** Marks these questions as asked and answered wrongly, without playing. */
+/**
+Marks these questions as asked and answered wrongly, without playing.
+*/
 const alreadyGotWrong = questions =>
     recordWrongAnswers(answeredStore, player, QUIZ, questions.map(questionKey));
 
 /**
- * Sits this quiz as this player, answering `count` questions with `answerIndex`.
- * Answers the stems asked, in order, and the last answer payload.
- */
+Sits this quiz as this player, answering `count` questions with `answerIndex`.
+Answers the stems asked, in order, and the last answer payload.
+*/
 async function sitThisQuiz(count, answerIndex = 1) {
     const { asked, lastAnswer } = await sitQuestions(app, `questioner_type=${QUIZ}&player_id=${player}`, count, answerIndex);
     // The payload's question is the stem followed by its answers.

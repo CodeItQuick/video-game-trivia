@@ -7,11 +7,11 @@ import { SECURITY_CATEGORIES } from '../src/security_questions/security-categori
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-283. The security bank is the eighth one grouped into subcategories
- * worth choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-283. The security bank is the eighth one grouped into subcategories
+worth choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...securityAnalystQuestions,
     ...penetrationTesterQuestions,

@@ -34,11 +34,15 @@ class Question {
     explanation() {
         return this._explanation;
     }
-    /** The researched claims behind this question. Empty for most questions. */
+    /**
+    The researched claims behind this question. Empty for most questions.
+    */
     citations() {
         return [...this._citations];
     }
-    /** The scenario the question asks about, held apart so the stem stays one sentence. */
+    /**
+    The scenario the question asks about, held apart so the stem stays one sentence.
+    */
     setup() {
         return this._setup;
     }

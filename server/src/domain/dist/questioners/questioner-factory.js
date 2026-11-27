@@ -75,10 +75,10 @@ const QUESTIONERS = {
     'ai-assisted-developer': () => roleTest(role_track_js_1.aiAssistedDeveloperTrack),
 };
 /**
- * Ten questions across the whole role, built from the branches that have a
- * bank. A branch added without one is skipped rather than dispatched to the
- * developer fallback.
- */
+Ten questions across the whole role, built from the branches that have a
+bank. A branch added without one is skipped rather than dispatched to the
+developer fallback.
+*/
 function roleTest(track) {
     return new role_track_questioner_js_1.RoleTrackQuestioner(track.branches
         .filter(role_track_js_1.isBuilt)
@@ -88,12 +88,12 @@ function roleTest(track) {
     })));
 }
 /**
- * Every type the factory answers with something other than the fallback.
- *
- * `create` cannot report a miss, because the fallback is a real quiz: a typo
- * plays developer questions and looks like it worked. Anything that needs to
- * know whether a type exists asks this instead.
- */
+Every type the factory answers with something other than the fallback.
+
+`create` cannot report a miss, because the fallback is a real quiz: a typo
+plays developer questions and looks like it worked. Anything that needs to
+know whether a type exists asks this instead.
+*/
 exports.REGISTERED_QUESTIONER_TYPES = Object.keys(QUESTIONERS);
 class QuestionerFactory {
     static create(questionerType) {

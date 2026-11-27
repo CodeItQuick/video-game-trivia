@@ -7,11 +7,11 @@ import { AGENT_SPECS_CATEGORIES } from '../src/agent_specs_questions/agent-specs
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-475. The Agent Specs & Planning bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-475. The Agent Specs & Planning bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,

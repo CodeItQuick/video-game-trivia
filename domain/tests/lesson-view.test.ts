@@ -138,7 +138,9 @@ describe('lessonSummaries Agents & Tool Use groups', () => {
     });
 });
 
-/** QUIZ-657. The lesson after this one, along the order the list shows. */
+/**
+QUIZ-657. The lesson after this one, along the order the list shows.
+*/
 describe('nextLessonOf', () => {
     const first = { ...toolSelection, id: 'first', title: 'First' };
     const second = { ...toolSelection, id: 'second', title: 'Second' };

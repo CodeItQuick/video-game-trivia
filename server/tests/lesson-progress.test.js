@@ -10,7 +10,9 @@ afterEach(() => vi.unstubAllEnvs());
 const progressWithoutADatabase = () =>
     new PostgresLessonProgress({ connectionString: UNREACHABLE, logger: { error: () => {} } });
 
-/** QUIZ-658. Which lessons a player has completed. */
+/**
+QUIZ-658. Which lessons a player has completed.
+*/
 describe('InMemoryLessonProgress', () => {
     it('answers null for a lesson the player has not completed', async () => {
         const store = new InMemoryLessonProgress();
@@ -75,7 +77,9 @@ describe('InMemoryLessonProgress', () => {
     });
 });
 
-/** QUIZ-661. A guest's lessons follow them onto the account at sign-in. */
+/**
+QUIZ-661. A guest's lessons follow them onto the account at sign-in.
+*/
 describe('reassigning lesson progress', () => {
     it('moves the completed and started lessons of the guest onto the account', async () => {
         const store = new InMemoryLessonProgress();
@@ -112,7 +116,9 @@ describe('reassigning lesson progress', () => {
     });
 });
 
-/** QUIZ-659. The durable store, against a database that is never there. */
+/**
+QUIZ-659. The durable store, against a database that is never there.
+*/
 describe('PostgresLessonProgress', () => {
     it('keeps the lesson working when the start write fails', async () => {
         await expect(progressWithoutADatabase().markStarted('player-1', 'tool-selection')).resolves.toBe(undefined);

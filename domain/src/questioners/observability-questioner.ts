@@ -7,11 +7,11 @@ import { OBSERVABILITY_CATEGORIES } from '../observability_questions/observabili
 
 export class ObservabilityQuestioner extends TieredQuestioner {
     /**
-     * QUIZ-192. The subcategories a sitting can be drafted from. A bank that
-     * declares them offers these and not its descriptive tags, which is what
-     * makes the picker a choice between six things rather than fifteen
-     * accidents.
-     */
+    QUIZ-192. The subcategories a sitting can be drafted from. A bank that
+    declares them offers these and not its descriptive tags, which is what
+    makes the picker a choice between six things rather than fifteen
+    accidents.
+    */
     readonly categories: readonly string[] = OBSERVABILITY_CATEGORIES;
 
     constructor() {

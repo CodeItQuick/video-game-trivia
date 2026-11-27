@@ -4,7 +4,9 @@ import Navbar from '../../src/components/Navbar.vue';
 import { setAuth0Hook } from '../../src/auth';
 import { fakeAuth, LOGGED_OUT } from '../support/auth';
 
-/** QUIZ-134. The one control that is on every screen. */
+/**
+QUIZ-134. The one control that is on every screen.
+*/
 const ITEMS = [{ id: 'developer-quiz', label: 'Developer Quizzes' }];
 
 const mountNavbar = () => mount(Navbar, { props: { items: ITEMS, activeItem: 'developer-quiz' } });

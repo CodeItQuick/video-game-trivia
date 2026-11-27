@@ -12,19 +12,19 @@ const folderOf = Object.fromEntries(Object.entries(definitions)
   .map(([path, module]) => [Object.values(module)[0].id, path.slice(0, path.lastIndexOf('/'))]));
 
 /**
- * QUIZ-297. The check `lobby-smoke.spec.ts` used to make, without a browser.
- *
- * Three views resolve a definition with `quizDefinitionFor(props.questionerType)`,
- * which falls back to the first quiz in the registry.
- * A quiz the lookup misses does not fail: it silently renders the Developer
- * Quiz's results screen and its completion sentence, which reads as the wrong
- * quiz rather than as a bug.
- *
- * The smoke test caught that by starting all 16 quizzes the lobby listed.
- * QUIZ-298 leaves 13 startable, so a browser can no longer reach them all. The
- * fallback is a registry lookup, so this asserts it over all 20 — the unplaced
- * quizzes and the hidden ones included, which the lobby never reached either.
- */
+QUIZ-297. The check `lobby-smoke.spec.ts` used to make, without a browser.
+
+Three views resolve a definition with `quizDefinitionFor(props.questionerType)`,
+which falls back to the first quiz in the registry.
+A quiz the lookup misses does not fail: it silently renders the Developer
+Quiz's results screen and its completion sentence, which reads as the wrong
+quiz rather than as a bug.
+
+The smoke test caught that by starting all 16 quizzes the lobby listed.
+QUIZ-298 leaves 13 startable, so a browser can no longer reach them all. The
+fallback is a registry lookup, so this asserts it over all 20 — the unplaced
+quizzes and the hidden ones included, which the lobby never reached either.
+*/
 describe('every quiz resolves its own views', () => {
   it('answers to a questionerType no other quiz claims', () => {
     const types = quizRegistry.map(quiz => quiz.questionerType);

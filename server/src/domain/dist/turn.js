@@ -3,8 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Turn = void 0;
 const player_1 = require("./player");
 /**
- * Responsibility: Keeps track of current turn, and the player whose turn it is, and the number of players in game
- */
+Responsibility: Keeps track of current turn, and the player whose turn it is, and the number of players in game
+*/
 class Turn {
     players = new Array();
     currentPlayer = 0;

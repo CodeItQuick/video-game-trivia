@@ -6,10 +6,10 @@ import TieredStatisticsPanel from '../../src/components/TieredStatistics.vue';
 import SoftwareTestingStatistics from '../../src/quizzes/software-testing/Statistics.vue';
 
 /**
- * A statistics panel that breaks a sitting down by difficulty. Seven of the
- * eight render the shared panel since QUIZ-717, and since QUIZ-627 all eight
- * give each tier one name.
- */
+A statistics panel that breaks a sitting down by difficulty. Seven of the
+eight render the shared panel since QUIZ-717, and since QUIZ-627 all eight
+give each tier one name.
+*/
 export interface TieredStatistics {
   id: string;
   component: Component;
@@ -51,9 +51,9 @@ export const tieredStatistics: TieredStatistics[] = [
 ];
 
 /**
- * A finished sitting, with every section populated. Overrides replace a whole
- * field, so a test that wants an empty section passes an empty array for it.
- */
+A finished sitting, with every section populated. Overrides replace a whole
+field, so a test that wants an empty section passes an empty array for it.
+*/
 export const makeStats = (overrides: Partial<StatisticsData> = {}): StatisticsData => ({
   totalAttempts: 10,
   correctAnswers: 7,
@@ -76,17 +76,17 @@ export const makeStats = (overrides: Partial<StatisticsData> = {}): StatisticsDa
 });
 
 /**
- * A breakdown keyed by a tier the labels do not name. The cast is deliberate:
- * the payload comes from the server, so the panel has to survive a tier the
- * frontend has not been told about.
- */
+A breakdown keyed by a tier the labels do not name. The cast is deliberate:
+the payload comes from the server, so the panel has to survive a tier the
+frontend has not been told about.
+*/
 export const unknownDifficultyBreakdown = {
   legendary: { correct: 1, total: 1, percentage: 100 },
 } as StatisticsData['difficultyBreakdown'];
 
 /**
- * Mounts a statistics panel on `makeStats`. Every panel takes the same `stats`
- * prop, so the folklore, grade-the-claim and tiered specs mount them one way.
- */
+Mounts a statistics panel on `makeStats`. Every panel takes the same `stats`
+prop, so the folklore, grade-the-claim and tiered specs mount them one way.
+*/
 export const mountStatistics = (component: Component, overrides: Partial<StatisticsData> = {}) =>
   mount(component, { props: { stats: makeStats(overrides) } });

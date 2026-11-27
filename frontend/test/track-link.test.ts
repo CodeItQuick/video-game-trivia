@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { LINKABLE_TRACK_IDS, trackFromLocation } from '../src/track-link';
 
 /**
- * QUIZ-129. The whole app is one URL, so this param is the only thing that can
- * carry a link to a track. QUIZ-308: an id it does not recognise is reported
- * as unknown, so the page can say the link is broken.
- */
+QUIZ-129. The whole app is one URL, so this param is the only thing that can
+carry a link to a track. QUIZ-308: an id it does not recognise is reported
+as unknown, so the page can say the link is broken.
+*/
 describe('trackFromLocation', () => {
   it('reads the track a link names', () => {
     expect(trackFromLocation('?track=backend-developer')).toEqual({ kind: 'track', id: 'backend-developer' });

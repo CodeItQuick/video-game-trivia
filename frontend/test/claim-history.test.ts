@@ -3,10 +3,10 @@ import { claimHistory, forgetClaim } from '../src/claim-history';
 import { HOST } from './support/api';
 
 /**
- * QUIZ-136. The moment a player logs in the server knows them by their account,
- * so the history this browser holds has to be handed over or the sitting they
- * just finished stops being theirs.
- */
+QUIZ-136. The moment a player logs in the server knows them by their account,
+so the history this browser holds has to be handed over or the sitting they
+just finished stops being theirs.
+*/
 const okClaim = (claimed = true) =>
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
     ok: true,

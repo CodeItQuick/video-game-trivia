@@ -21,13 +21,19 @@ import {
     takeTurns,
 } from "./support/games.js";
 
-/** A player wins on their tenth answered question. */
+/**
+A player wins on their tenth answered question.
+*/
 const QUESTIONS_TO_WIN = 10;
 
-/** Player.mmr before any answer, domain/src/player.ts:6. */
+/**
+Player.mmr before any answer, domain/src/player.ts:6.
+*/
 const STARTING_MMR = 2000;
 
-/** The lowest and highest question MMR in a developer bank. */
+/**
+The lowest and highest question MMR in a developer bank.
+*/
 const JUNIOR_MMR = { min: 40, max: 60 };    // domain/src/dev_questions/junior_dev.ts
 const MID_MMR = { min: 145, max: 185 };     // domain/src/dev_questions/mid_level_dev.ts
 

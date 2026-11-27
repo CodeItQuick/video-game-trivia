@@ -7,11 +7,11 @@ import { AI_WORKFLOW_CATEGORIES } from '../src/ai_workflow_questions/ai-workflow
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-411. The AI-Assisted Workflow bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-411. The AI-Assisted Workflow bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,

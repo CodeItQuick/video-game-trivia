@@ -111,19 +111,19 @@ class Statistics {
         return this.attempts.reduce((sum, attempt) => sum + attempt.mmrChange, 0);
     }
     /**
-     * What this sitting is worth on a branch. QUIZ-149.
-     *
-     * A correct answer adds the question's own MMR and a wrong answer subtracts
-     * it, at face value both ways. This is not `getTotalMmrGained`, which
-     * reports the movement in the player's MMR and halves a penalty.
-     *
-     * Net because every tiered question offers four answers. Counting only the
-     * correct ones puts a quarter of a bank inside guessing range, which is
-     * more than most branch thresholds ask for.
-     *
-     * One sitting may be negative. The floor at zero belongs to stored
-     * progress, not to a single sitting.
-     */
+    What this sitting is worth on a branch. QUIZ-149.
+    
+    A correct answer adds the question's own MMR and a wrong answer subtracts
+    it, at face value both ways. This is not `getTotalMmrGained`, which
+    reports the movement in the player's MMR and halves a penalty.
+    
+    Net because every tiered question offers four answers. Counting only the
+    correct ones puts a quarter of a bank inside guessing range, which is
+    more than most branch thresholds ask for.
+    
+    One sitting may be negative. The floor at zero belongs to stored
+    progress, not to a single sitting.
+    */
     getNetMmr() {
         return this.attempts.reduce((sum, attempt) => sum + (attempt.correct ? attempt.questionMmr : -attempt.questionMmr), 0);
     }

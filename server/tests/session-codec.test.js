@@ -14,7 +14,9 @@ const silent = { info() {}, error() {} };
 beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0));
 afterEach(() => vi.restoreAllMocks());
 
-/** A sitting that has a player, one asked question and one recorded answer. */
+/**
+A sitting that has a player, one asked question and one recorded answer.
+*/
 function playedSession(questionerType) {
     const store = new SessionStore({ logger: silent });
     const session = store.create('id', questionerType);
@@ -69,10 +71,10 @@ describe('session codec', () => {
 });
 
 /**
- * A snapshot whose first question key names a question no bank holds, which is
- * what a deploy that rewords a stem leaves behind. The stem is part of the key,
- * so rewording one and deleting it are the same event to a snapshot.
- */
+A snapshot whose first question key names a question no bank holds, which is
+what a deploy that rewords a stem leaves behind. The stem is part of the key,
+so rewording one and deleting it are the same event to a snapshot.
+*/
 function snapshotOfARewordedBank(questionerType) {
     const encoded = encodeSession(playedSession(questionerType));
     const text = gunzipSync(Buffer.from(encoded, 'base64')).toString();

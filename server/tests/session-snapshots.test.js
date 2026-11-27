@@ -9,7 +9,9 @@ const {
     createSessionSnapshots
 } = require('../src/session-snapshots');
 
-/** A Postgres store pointed at nothing, with its fallback logging silenced. */
+/**
+A Postgres store pointed at nothing, with its fallback logging silenced.
+*/
 function snapshotsWithoutADatabase() {
     return new PostgresSessionSnapshots({
         connectionString: UNREACHABLE,

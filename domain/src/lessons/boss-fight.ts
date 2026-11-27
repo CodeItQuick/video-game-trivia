@@ -42,7 +42,9 @@ import midReview from '../ai_code_review_questions/mid.js';
 import seniorReview from '../ai_code_review_questions/senior.js';
 import staffReview from '../ai_code_review_questions/staff.js';
 
-/** A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600. */
+/**
+A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600.
+*/
 export type BossQuestion = {
     claimId: string;
     setup: string;
@@ -54,7 +56,9 @@ export type BossQuestion = {
 
 const BOSS_QUESTIONS = 5;
 
-/** The banks of each area that has lessons, every tier in one list. */
+/**
+The banks of each area that has lessons, every tier in one list.
+*/
 export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
     agentic_coding: [...juniorAgentic, ...midAgentic, ...seniorAgentic, ...staffAgentic],
     prompting: [...juniorPrompting, ...midPrompting, ...seniorPrompting, ...staffPrompting],
@@ -69,10 +73,10 @@ export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
 };
 
 /**
- * Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
- * gets one question before any claim gets a second. The options are sorted, so the right answer,
- * which a bank always stores as `c`, does not sit in one place.
- */
+Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
+gets one question before any claim gets a second. The options are sorted, so the right answer,
+which a bank always stores as `c`, does not sit in one place.
+*/
 export function bossQuestions(lesson: Lesson, citations: Citations, bank: readonly RawQuestion[]): BossQuestion[] {
     const keyed = (raw: RawQuestion, claimId: string) =>
         (citations[raw.question] ?? []).some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);

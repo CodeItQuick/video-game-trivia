@@ -7,11 +7,11 @@ import { AGILE_CATEGORIES } from '../src/agile_questions/agile-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-251. The agile bank is the sixth one grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every question.
- * A question tagged outside the vocabulary is a topic nobody can pick, so it
- * fails here rather than going quietly missing from the picker.
- */
+QUIZ-251. The agile bank is the sixth one grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every question.
+A question tagged outside the vocabulary is a topic nobody can pick, so it
+fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...teamMemberQuestions,
     ...scrumMasterQuestions,

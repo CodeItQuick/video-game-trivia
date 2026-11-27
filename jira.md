@@ -33179,7 +33179,8 @@ requirements, the scan with the error inventory, and the plan.
 the files of the story, and the tests and the build pass.
 
 ### QUIZ-859 · Comment style auto-fix
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-27. A config with only the two comment rules ran `--fix` on `domain` outside `src/generated/`, `server/tests` and `frontend/test`. 131 source files changed, plus the rebuilt `server/src/domain/dist`. The 1,633 changed lines hold the same text with the comment marks removed. The two rules now report errors only in `domain/src/generated/` (QUIZ-861). The errors went from 854 to 585 in `domain`, 324 to 253 in `server` and 159 to 120 in `frontend`. The tests and the domain build pass.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `unicorn/no-asterisk-prefix-in-documentation-comments` and
 `unicorn/single-line-block-comment-style` report 380 errors: 270 in `domain`
@@ -34249,7 +34250,7 @@ The other unicorn rules report errors in `domain/src/` production code
 | QUIZ-856 | The Reviewing AI-Generated Code Open gaps give stale claim counts                                                             | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
 | QUIZ-857 | Two game.test.ts tests failed once in a full domain run                                                                       | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
 | QUIZ-858 | Two lessons still describe the [26] study the old way                                                                        | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
-| QUIZ-859 | Comment style auto-fix                                                                                                        | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-859 | Comment style auto-fix                                                                                                        | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-860 | Other safe auto-fixes                                                                                                         | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-861 | Citation generator output passes lint                                                                                         | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-862 | Kebab-case domain files with no folder change                                                                                 | E60 Lint Error Fixes                         | P3 | No        |

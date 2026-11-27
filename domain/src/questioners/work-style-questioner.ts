@@ -31,8 +31,8 @@ const MIN_RAW_FACTOR_SCORE = QUESTIONS_PER_FACTOR * LOWEST_WEIGHT;
 const MAX_RAW_FACTOR_SCORE = QUESTIONS_PER_FACTOR * HIGHEST_WEIGHT;
 
 /**
- * Returns a shuffled copy of the input, leaving the input untouched.
- */
+Returns a shuffled copy of the input, leaving the input untouched.
+*/
 function shuffled<T>(items: T[]): T[] {
     const copy = [...items];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -43,16 +43,16 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 /**
- * Orders the whole bank into round-robin factor order, so a candidate never
- * sees two questions from the same factor in a row and cannot pattern-match a
- * factor and answer to a perceived ideal. The factor order is reshuffled each
- * round so the sequence is not identical between sittings.
- *
- * The input is read but never mutated — the per-factor lists are fresh arrays.
- *
- * Consecutive-factor collisions can only occur at a round boundary, so a round
- * whose first factor equals the previous round's last factor is rotated by one.
- */
+Orders the whole bank into round-robin factor order, so a candidate never
+sees two questions from the same factor in a row and cannot pattern-match a
+factor and answer to a perceived ideal. The factor order is reshuffled each
+round so the sequence is not identical between sittings.
+
+The input is read but never mutated — the per-factor lists are fresh arrays.
+
+Consecutive-factor collisions can only occur at a round boundary, so a round
+whose first factor equals the previous round's last factor is rotated by one.
+*/
 export function interleaveByFactor(bank: WorkStyleRawQuestion[]): WorkStyleRawQuestion[] {
     const remaining = new Map<WorkStyleFactorTag, WorkStyleRawQuestion[]>();
     for (const factor of WORK_STYLE_FACTORS) {
@@ -84,14 +84,14 @@ interface DrawnQuestion {
 }
 
 /**
- * A nine-factor work-style survey. Every candidate answers the whole bank —
- * all QUESTIONS_PER_FACTOR questions from each of the nine factors — so scores
- * are directly comparable between sittings; only the order varies.
- *
- * Unlike the technical quizzes there is no correct answer and no MMR: every
- * answer is weighted 1-5 and accumulated into its factor's raw score, then
- * normalised to 0-100 for display.
- */
+A nine-factor work-style survey. Every candidate answers the whole bank —
+all QUESTIONS_PER_FACTOR questions from each of the nine factors — so scores
+are directly comparable between sittings; only the order varies.
+
+Unlike the technical quizzes there is no correct answer and no MMR: every
+answer is weighted 1-5 and accumulated into its factor's raw score, then
+normalised to 0-100 for display.
+*/
 export class WorkStyleQuestioner implements IQuestioner {
     readonly totalQuestionsNeeded = QUESTIONS_PER_FACTOR * WORK_STYLE_FACTORS.length;
 
@@ -139,15 +139,15 @@ export class WorkStyleQuestioner implements IQuestioner {
     }
 
     /**
-     * Records the answer against its factor. Guess 0-4 maps to weight 1-5;
-     * reverse-scored questions are inverted so agreement counts against the
-     * factor. Partial credit is never zero, so every answer advances the game
-     * through Player.addPartialCredit rather than the penalty path.
-     *
-     * The guess is clamped to the scale: callers upstream validate against the
-     * six-answer multiple-choice range, which is wider than this scale, and an
-     * out-of-range weight would push a factor past its maximum raw score.
-     */
+    Records the answer against its factor. Guess 0-4 maps to weight 1-5;
+    reverse-scored questions are inverted so agreement counts against the
+    factor. Partial credit is never zero, so every answer advances the game
+    through Player.addPartialCredit rather than the penalty path.
+    
+    The guess is clamped to the scale: callers upstream validate against the
+    six-answer multiple-choice range, which is wider than this scale, and an
+    out-of-range weight would push a factor past its maximum raw score.
+    */
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
         const selected = Math.min(Math.max(guess, 0), LIKERT_OPTION_COUNT - 1);
         const weight = selected + LOWEST_WEIGHT;
@@ -208,9 +208,9 @@ export class WorkStyleQuestioner implements IQuestioner {
     }
 
     /**
-     * The nine-factor profile, each normalised from its raw 3-15 range to
-     * 0-100 so factors are comparable regardless of which questions were drawn.
-     */
+    The nine-factor profile, each normalised from its raw 3-15 range to
+    0-100 so factors are comparable regardless of which questions were drawn.
+    */
     public getPersonalityScores(): Record<string, number> | null {
         const range = MAX_RAW_FACTOR_SCORE - MIN_RAW_FACTOR_SCORE;
         return WORK_STYLE_FACTORS.reduce((profile, factor) => {

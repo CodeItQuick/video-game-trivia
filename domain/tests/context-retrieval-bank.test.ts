@@ -7,10 +7,10 @@ import { CONTEXT_RETRIEVAL_CATEGORIES } from '../src/context_retrieval_questions
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-359. The topic picker reads the first tag of every question. A question
- * tagged outside the vocabulary is a topic nobody can pick, so it fails here
- * rather than going quietly missing from the picker.
- */
+QUIZ-359. The topic picker reads the first tag of every question. A question
+tagged outside the vocabulary is a topic nobody can pick, so it fails here
+rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,

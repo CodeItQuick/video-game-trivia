@@ -1,6 +1,6 @@
 ﻿/**
- * The current Player, able to determine if they've won
- */
+The current Player, able to determine if they've won
+*/
 export class Player {
     public name: string;
     public mmr: number = 2000;  // Start at 2000 MMR (standard starting MMR)

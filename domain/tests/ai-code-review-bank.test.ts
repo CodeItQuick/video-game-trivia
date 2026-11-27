@@ -7,11 +7,11 @@ import { AI_CODE_REVIEW_CATEGORIES } from '../src/ai_code_review_questions/ai-co
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-398. The Reviewing AI-Generated Code bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-398. The Reviewing AI-Generated Code bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,

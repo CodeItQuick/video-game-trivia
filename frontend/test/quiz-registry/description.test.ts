@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { quizRegistry } from '../../src/quiz-registry/quiz-registry';
 
 /**
- * QUIZ-121. The field is only worth adding if every entry fills it, the three
- * hidden ones included: four views look a definition up by questionerType, and
- * a miss falls through to the developer entry.
- */
+QUIZ-121. The field is only worth adding if every entry fills it, the three
+hidden ones included: four views look a definition up by questionerType, and
+a miss falls through to the developer entry.
+*/
 describe('every quiz description', () => {
   for (const quiz of quizRegistry) {
     it(`exists and ends as a sentence for ${quiz.id}`, () => {

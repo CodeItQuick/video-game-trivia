@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.teamOfAgentsHelps = exports.whatOrchestrationCosts = exports.parallelAgentsOneRepo = exports.recoveringDriftedRun = exports.checkingPlanSteppingIn = exports.whoCatchesMisalignment = exports.stepByStepOrAllAtOnce = exports.howAgentsUseSkills = exports.agentMemoryKeeps = exports.rulesFadeInSession = exports.whatRuleFileDoes = exports.whatApprovalCovers = exports.monitorsAndConfinement = exports.enforceDoNotAsk = exports.agentsActUnsafely = exports.agentSaysDone = exports.gamingTheVerifier = exports.auditingAgentBenchmark = exports.benchmarkScoreHides = exports.toolReturnsAndServerClaims = exports.agentLoopCost = exports.whyAgentsFail = exports.whatDrivesAgentResult = exports.groupOfAgents = exports.laterTurnBreaks = exports.toolSelection = void 0;
-/** Invented tool names. The first 7 all search code. */
+/**
+Invented tool names. The first 7 all search code.
+*/
 const searchTools = [
     'search_code', 'grep_repo', 'find_symbol', 'code_lookup', 'scan_source', 'locate_text', 'query_codebase',
 ];

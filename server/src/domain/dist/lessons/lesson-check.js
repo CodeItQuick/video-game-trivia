@@ -9,7 +9,9 @@ const lesson_view_js_1 = require("./lesson-view.js");
 const groups_js_1 = require("./groups.js");
 const lesson_text_js_1 = require("./lesson-text.js");
 Object.defineProperty(exports, "sentenceCount", { enumerable: true, get: function () { return lesson_text_js_1.sentenceCount; } });
-/** At most 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. Every lesson is a game, so it has no floor. QUIZ-620. */
+/**
+At most 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. Every lesson is a game, so it has no floor. QUIZ-620.
+*/
 const MAX_WORDS = 900;
 const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 5;
@@ -18,7 +20,9 @@ const MAX_HEADLINE_WORDS = 10;
 const MAX_STATEMENT_WORDS = 20;
 const MAX_BADGE_WORDS = 8;
 const MIN_PICKED_GAMES = 2;
-/** The games a writer picks for a lesson. QUIZ-607. */
+/**
+The games a writer picks for a lesson. QUIZ-607.
+*/
 function pickedGames(lesson) {
     return [
         lesson.game && 'roulette',
@@ -28,7 +32,9 @@ function pickedGames(lesson) {
         lesson.shipIt && 'ship it',
     ].filter((name) => typeof name === 'string');
 }
-/** Every lesson carries the core and at least two picked games. The boss fight check is in boss-fight.test.ts. QUIZ-607. */
+/**
+Every lesson carries the core and at least two picked games. The boss fight check is in boss-fight.test.ts. QUIZ-607.
+*/
 function gameLessonProblems(lesson) {
     const { id } = lesson;
     const picked = pickedGames(lesson).length;
@@ -41,7 +47,9 @@ function gameLessonProblems(lesson) {
         ...(picked >= MIN_PICKED_GAMES ? [] : [`${id}: game lesson has ${picked} picked games, not ${MIN_PICKED_GAMES} or more`]),
     ];
 }
-/** The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726. */
+/**
+The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726.
+*/
 function stepKeysOf(lesson) {
     const mythOnFinding = lesson.findings.some(finding => finding.withMyth);
     const keys = [
@@ -51,7 +59,9 @@ function stepKeysOf(lesson) {
     ];
     return keys.filter((key) => key !== false);
 }
-/** An order names each page of the lesson once, and no page that the lesson does not have. QUIZ-725. */
+/**
+An order names each page of the lesson once, and no page that the lesson does not have. QUIZ-725.
+*/
 function orderProblems(lesson) {
     const keys = stepKeysOf(lesson);
     return [
@@ -73,7 +83,9 @@ function firstWords(paragraph) {
 function graphicsOf(lesson) {
     return [lesson.show.graphic];
 }
-/** Every rule of the lesson design, as one message per breach. Empty means valid. */
+/**
+Every rule of the lesson design, as one message per breach. Empty means valid.
+*/
 function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
     const byId = (0, lesson_view_js_1.claimsById)(citations);
     const stems = Object.keys(citations);
@@ -201,7 +213,9 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
     });
     return [...problems, ...groupProblems(lessons, groups)];
 }
-/** Each finding has a short statement to judge at a glance and a short badge. QUIZ-599, QUIZ-602, QUIZ-726. */
+/**
+Each finding has a short statement to judge at a glance and a short badge. QUIZ-599, QUIZ-602, QUIZ-726.
+*/
 function findingProblems(lesson) {
     const { id } = lesson;
     const { findings } = lesson;
@@ -216,7 +230,9 @@ function findingProblems(lesson) {
             .map(text => `${id}: aside "${firstWords(text)}" has ${(0, lesson_text_js_1.sentenceCount)(text)} sentences, over ${MAX_SENTENCES}`),
     ];
 }
-/** Three rounds, no tie, and a value that is not illustrative is in the claim text, as a bars value is. QUIZ-595. */
+/**
+Three rounds, no tie, and a value that is not illustrative is in the claim text, as a bars value is. QUIZ-595.
+*/
 function gameProblems(id, game, claimText) {
     const problems = [];
     if (game.rounds.length !== GAME_ROUNDS)
@@ -235,9 +251,13 @@ function gameProblems(id, game, claimText) {
     });
     return problems;
 }
-/** The value as plain digits or with thousands commas, so 2500 matches "2,500". QUIZ-780. */
+/**
+The value as plain digits or with thousands commas, so 2500 matches "2,500". QUIZ-780.
+*/
 const hasValue = (text, value) => text.includes(String(value)) || text.includes(value.toLocaleString('en-US'));
-/** An answer that is a range inside the slider, with each end in the claim text. QUIZ-604. */
+/**
+An answer that is a range inside the slider, with each end in the claim text. QUIZ-604.
+*/
 function gapGuesserProblems(id, guesser, byId) {
     return guesser.rounds.flatMap((round, index) => {
         const name = `${id}: gap guesser round ${index + 1}`;
@@ -251,7 +271,9 @@ function gapGuesserProblems(id, guesser, byId) {
         ];
     });
 }
-/** A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584. */
+/**
+A lesson of a grouped area sits in exactly one group, and a group names only lessons of its area. QUIZ-584.
+*/
 function groupProblems(lessons, groups) {
     return Object.entries(groups).flatMap(([area, areaGroups]) => {
         const placed = areaGroups.flatMap(group => group.lessonIds);
@@ -265,7 +287,9 @@ function groupProblems(lessons, groups) {
         ];
     });
 }
-/** Sorted ids of the strong and moderate claims of an area that key a question and sit in no lesson. */
+/**
+Sorted ids of the strong and moderate claims of an area that key a question and sit in no lesson.
+*/
 function claimsWithoutLesson(lessons, citations, area) {
     const taught = new Set(lessons.flatMap(l => l.claimIds));
     const missing = new Set();

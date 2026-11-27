@@ -4,9 +4,9 @@ import { readyApp } from './support/app.js';
 import { tierWithoutADatabase } from './support/player-tier.js';
 
 /**
- * QUIZ-119. The tier a player reached is already stored per quiz. The track
- * reads it back, in one query rather than one per branch.
- */
+QUIZ-119. The tier a player reached is already stored per quiz. The track
+reads it back, in one query rather than one per branch.
+*/
 const require = createRequire(import.meta.url);
 const { InMemoryPlayerTier } = require('../src/player-tier');
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
@@ -75,7 +75,9 @@ describe('GET /api/track ratings', () => {
 
     const find = (branches, id) => branches.find(branch => branch.id === id);
 
-    /** Plays one question of a quiz, which is what puts a tier in the store. */
+    /**
+    Plays one question of a quiz, which is what puts a tier in the store.
+    */
     const sit = async (playerId, questionerType, answerIndex = WRONG) => {
         const start = JSON.parse((await app.inject({
             method: 'GET', url: `/api/?questioner_type=${questionerType}&player_id=${playerId}`

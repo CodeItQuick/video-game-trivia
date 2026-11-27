@@ -6,9 +6,9 @@ const { topTierMmrFor } = require('../src/player-questioner');
 const { thresholdFor } = require('../src/domain/dist/branch-rating');
 
 /**
- * QUIZ-151. What completes a branch is six times the MMR of its bank's hardest
- * question, so the banks stay comparable without sharing a scale.
- */
+QUIZ-151. What completes a branch is six times the MMR of its bank's hardest
+question, so the banks stay comparable without sharing a scale.
+*/
 describe('topTierMmrFor', () => {
     it('reads the hardest question of a bank', () => {
         expect(topTierMmrFor('concurrency')).toBe(400);
@@ -26,11 +26,11 @@ describe('topTierMmrFor', () => {
     });
 
     /**
-     * `QuestionerFactory.create` cannot report a miss: an unknown type falls
-     * back to a real quiz. Without the registry check, a typo would take the
-     * developer bank's top tier as this branch's threshold and look like it
-     * worked, which is the trap the factory's own comment warns about.
-     */
+    `QuestionerFactory.create` cannot report a miss: an unknown type falls
+    back to a real quiz. Without the registry check, a typo would take the
+    developer bank's top tier as this branch's threshold and look like it
+    worked, which is the trap the factory's own comment warns about.
+    */
     it('answers zero for a type no questioner answers to', () => {
         expect(topTierMmrFor('code_quality')).toBe(0);
         expect(topTierMmrFor('not-a-quiz')).toBe(0);

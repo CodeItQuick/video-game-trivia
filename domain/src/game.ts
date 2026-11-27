@@ -8,8 +8,8 @@ import {IQuestioner} from "./questioners/questioner-interface.js";
 import {PracticeCitation} from "./generated/practice-citations.js";
 
 /**
- * Responsibility: Keeps track of the current game state
- */
+Responsibility: Keeps track of the current game state
+*/
 export class Game {
     private turn: Turn = new Turn();
     private questioner: IQuestioner;
@@ -201,7 +201,9 @@ export class Game {
         return this.statistics;
     }
 
-    /** The tier or dimension the next question comes from. QUIZ-075 stores it. */
+    /**
+    The tier or dimension the next question comes from. QUIZ-075 stores it.
+    */
     public getCurrentCategory(): string {
         return this.questioner.getCurrentCategory();
     }
@@ -214,7 +216,9 @@ export class Game {
         return this.questioner.getCurrentQuestion()?.setup() ?? '';
     }
 
-    /** The question on the table, for a caller that needs the whole of it. */
+    /**
+    The question on the table, for a caller that needs the whole of it.
+    */
     public getCurrentQuestion(): Question | undefined {
         return this.questioner.getCurrentQuestion();
     }
@@ -242,13 +246,13 @@ export class Game {
     }
 
     /**
-     * The bank the question on the table came from, or null when the sitting
-     * draws from one bank and the session already names it. QUIZ-133.
-     *
-     * Only the role-track sitting answers this, and it must: ten of its
-     * questions come from ten different banks, and filing all ten under
-     * `backend-developer` credits none of the branches the player just played.
-     */
+    The bank the question on the table came from, or null when the sitting
+    draws from one bank and the session already names it. QUIZ-133.
+    
+    Only the role-track sitting answers this, and it must: ten of its
+    questions come from ten different banks, and filing all ten under
+    `backend-developer` credits none of the branches the player just played.
+    */
     public getCurrentQuestionerType(): string | null {
         const questioner = this.questioner as { currentQuestionerType?: () => string | null };
         return typeof questioner.currentQuestionerType === 'function'

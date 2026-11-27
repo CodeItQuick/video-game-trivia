@@ -9,7 +9,9 @@ const {
     createAnsweredQuestions
 } = require('../src/answered-questions');
 
-/** A Postgres store pointed at nothing, with its fallback logging silenced. */
+/**
+A Postgres store pointed at nothing, with its fallback logging silenced.
+*/
 function answeredWithoutADatabase() {
     return new PostgresAnsweredQuestions({
         connectionString: UNREACHABLE,

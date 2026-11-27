@@ -5,10 +5,10 @@ import { setAuth0Hook } from '../../src/auth';
 import { fakeAuth, LOGGED_OUT } from '../support/auth';
 
 /**
- * QUIZ-137. The end of the role test is the only moment the visitor has
- * something to lose, so it is where the account is asked for. The score comes
- * first and the prompt second, and declining costs one click.
- */
+QUIZ-137. The end of the role test is the only moment the visitor has
+something to lose, so it is where the account is asked for. The score comes
+first and the prompt second, and declining costs one click.
+*/
 const mountGameOver = (finalMmr = 2600) => mount(GameOver, { props: { finalMmr } });
 
 

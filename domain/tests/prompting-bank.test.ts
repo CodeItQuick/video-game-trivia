@@ -7,11 +7,11 @@ import { PROMPTING_CATEGORIES } from '../src/prompting_questions/prompting-categ
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-333. The Prompting bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-333. The Prompting bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,

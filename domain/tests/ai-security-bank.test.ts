@@ -7,11 +7,11 @@ import { AI_SECURITY_CATEGORIES } from '../src/ai_security_questions/ai-security
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-449. The AI Security bank is grouped into subcategories worth choosing
- * between, and the topic picker reads the first tag of every question. A
- * question tagged outside the vocabulary is a topic nobody can pick, so it
- * fails here rather than going quietly missing from the picker.
- */
+QUIZ-449. The AI Security bank is grouped into subcategories worth choosing
+between, and the topic picker reads the first tag of every question. A
+question tagged outside the vocabulary is a topic nobody can pick, so it
+fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,

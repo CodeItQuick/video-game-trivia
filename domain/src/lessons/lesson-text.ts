@@ -1,9 +1,13 @@
 import type { Lesson } from './lesson.js';
 
-/** A sentence ending that is not one: the period of a known abbreviation. */
+/**
+A sentence ending that is not one: the period of a known abbreviation.
+*/
 const ABBREVIATION_END = /\b(?:et al|e\.g|i\.e|vs)\.$/;
 
-/** The rate of the read time on a lesson card. QUIZ-583. */
+/**
+The rate of the read time on a lesson card. QUIZ-583.
+*/
 const WORDS_PER_MINUTE = 200;
 
 export function wordCount(texts: string[]): number {
@@ -11,10 +15,10 @@ export function wordCount(texts: string[]): number {
 }
 
 /**
- * The rule: a sentence ends at `.`, `?` or `!`, with any closing quote or
- * bracket, followed by whitespace or the end. So `13.62` and `Llama-3.1-8B`
- * stay whole, and a period after `et al`, `e.g`, `i.e` or `vs` ends nothing.
- */
+The rule: a sentence ends at `.`, `?` or `!`, with any closing quote or
+bracket, followed by whitespace or the end. So `13.62` and `Llama-3.1-8B`
+stay whole, and a period after `et al`, `e.g`, `i.e` or `vs` ends nothing.
+*/
 export function sentencesOf(paragraph: string): string[] {
     const pieces = paragraph.trim().split(/(?<=[.?!]['"’”)]*)\s+/).filter(Boolean);
     const sentences: string[] = [];
@@ -33,7 +37,9 @@ export function sentenceCount(paragraph: string): number {
     return sentencesOf(paragraph).length;
 }
 
-/** The prose paragraphs of a lesson. The `apply` steps are a list, so they are not paragraphs. */
+/**
+The prose paragraphs of a lesson. The `apply` steps are a list, so they are not paragraphs.
+*/
 export function paragraphsOf(lesson: Lesson): string[] {
     return [
         lesson.idea,
@@ -44,12 +50,16 @@ export function paragraphsOf(lesson: Lesson): string[] {
     ];
 }
 
-/** The text of each aside on a finding. A box, so it is not a paragraph of 3 to 5 sentences. QUIZ-730. */
+/**
+The text of each aside on a finding. A box, so it is not a paragraph of 3 to 5 sentences. QUIZ-730.
+*/
 export function asidesOf(lesson: Lesson): string[] {
     return lesson.findings.flatMap(finding => (finding.aside ? [finding.aside.text] : []));
 }
 
-/** The words that the length rule counts: the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. */
+/**
+The words that the length rule counts: the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550.
+*/
 export function lessonWordCount(lesson: Lesson): number {
     return wordCount([...paragraphsOf(lesson), ...asidesOf(lesson), ...(lesson.apply ?? []).map(step => step.text)]);
 }

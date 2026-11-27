@@ -46,7 +46,9 @@ const mid_js_10 = __importDefault(require("../ai_code_review_questions/mid.js"))
 const senior_js_10 = __importDefault(require("../ai_code_review_questions/senior.js"));
 const staff_js_10 = __importDefault(require("../ai_code_review_questions/staff.js"));
 const BOSS_QUESTIONS = 5;
-/** The banks of each area that has lessons, every tier in one list. */
+/**
+The banks of each area that has lessons, every tier in one list.
+*/
 exports.lessonBanks = {
     agentic_coding: [...junior_js_1.default, ...mid_js_1.default, ...senior_js_1.default, ...staff_js_1.default],
     prompting: [...junior_js_2.default, ...mid_js_2.default, ...senior_js_2.default, ...staff_js_2.default],
@@ -60,10 +62,10 @@ exports.lessonBanks = {
     ai_code_review: [...junior_js_10.default, ...mid_js_10.default, ...senior_js_10.default, ...staff_js_10.default],
 };
 /**
- * Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
- * gets one question before any claim gets a second. The options are sorted, so the right answer,
- * which a bank always stores as `c`, does not sit in one place.
- */
+Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
+gets one question before any claim gets a second. The options are sorted, so the right answer,
+which a bank always stores as `c`, does not sit in one place.
+*/
 function bossQuestions(lesson, citations, bank) {
     const keyed = (raw, claimId) => (citations[raw.question] ?? []).some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
     const byClaim = lesson.claimIds.map(claimId => bank.filter(raw => keyed(raw, claimId)).map(raw => ({ raw, claimId })));

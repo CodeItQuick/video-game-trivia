@@ -21,7 +21,9 @@ export type LessonView = Lesson & {
     trackId: string | null;
 };
 
-/** The first citation seen for each claim id. */
+/**
+The first citation seen for each claim id.
+*/
 export function claimsById(citations: Citations): Map<string, PracticeCitation> {
     const byId = new Map<string, PracticeCitation>();
     for (const stemCitations of Object.values(citations)) {
@@ -32,7 +34,9 @@ export function claimsById(citations: Citations): Map<string, PracticeCitation> 
     return byId;
 }
 
-/** A branch id uses '-', a ledger area uses '_'. */
+/**
+A branch id uses '-', a ledger area uses '_'.
+*/
 export function areaOf(branchId: string): string {
     return branchId.replaceAll('-', '_');
 }
@@ -66,15 +70,15 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
 }
 
 /**
- * `opening` is the first sentence of the idea (QUIZ-582), and `minutes` the read time (QUIZ-583).
- * `group` is the heading the lesson sits under, or null for an area with no groups (QUIZ-584).
- */
+`opening` is the first sentence of the idea (QUIZ-582), and `minutes` the read time (QUIZ-583).
+`group` is the heading the lesson sits under, or null for an area with no groups (QUIZ-584).
+*/
 export type LessonSummary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null };
 
 /**
- * The lessons of one area in reading order, each with its group. QUIZ-657: the
- * list and the next-lesson link both read this, so they cannot disagree.
- */
+The lessons of one area in reading order, each with its group. QUIZ-657: the
+list and the next-lesson link both read this, so they cannot disagree.
+*/
 export function readingOrder(
     lessons: readonly Lesson[], area: string, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
 ): { lesson: Lesson; group: string | null }[] {
@@ -85,9 +89,9 @@ export function readingOrder(
 }
 
 /**
- * The lesson after this one in its area's reading order, or null for the last.
- * QUIZ-657. QUIZ-676: the last lesson ends the branch, so it never wraps.
- */
+The lesson after this one in its area's reading order, or null for the last.
+QUIZ-657. QUIZ-676: the last lesson ends the branch, so it never wraps.
+*/
 export function nextLessonOf(
     lessons: readonly Lesson[], lesson: Lesson, groups: readonly LessonGroup[] = lessonGroups[lesson.area] ?? [],
 ): { id: string; title: string } | null {
@@ -99,7 +103,9 @@ export function nextLessonOf(
     return next ? { id: next.id, title: next.title } : null;
 }
 
-/** The lessons of one area, as list rows in group order. Reuses the view's question count. */
+/**
+The lessons of one area, as list rows in group order. Reuses the view's question count.
+*/
 export function lessonSummaries(
     lessons: readonly Lesson[], area: string, citations: Citations, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
 ): LessonSummary[] {
@@ -113,7 +119,9 @@ export function lessonSummaries(
     }));
 }
 
-/** The lessons that teach each claim, in lesson order. */
+/**
+The lessons that teach each claim, in lesson order.
+*/
 export function lessonIndex(lessons: readonly Lesson[]): Record<string, { id: string; title: string }[]> {
     const index: Record<string, { id: string; title: string }[]> = {};
     for (const lesson of lessons) {

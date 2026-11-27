@@ -10,9 +10,9 @@ const {
 } = require('../src/schema-check');
 
 /**
- * A stand-in for the Neon client that answers `information_schema.columns` from
- * a list of `table.column` names. QUIZ-142.
- */
+A stand-in for the Neon client that answers `information_schema.columns` from
+a list of `table.column` names. QUIZ-142.
+*/
 function databaseHolding(columns) {
     return {
         query: async () => columns.map(name => {
@@ -22,12 +22,16 @@ function databaseHolding(columns) {
     };
 }
 
-/** A database that cannot be reached at all, which is not a schema fault. */
+/**
+A database that cannot be reached at all, which is not a schema fault.
+*/
 function unreachableDatabase() {
     return { query: async () => { throw new Error('fetch failed'); } };
 }
 
-/** Collects what the server logged, so a test can assert on the words. */
+/**
+Collects what the server logged, so a test can assert on the words.
+*/
 function recordingLogger() {
     const lines = [];
     return { lines, error: line => lines.push(line) };

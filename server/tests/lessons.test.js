@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
 
-/** QUIZ-539. A lesson is served from the domain build, with no player or token. */
+/**
+QUIZ-539. A lesson is served from the domain build, with no player or token.
+*/
 let app;
 
 beforeEach(async () => {
@@ -93,8 +95,8 @@ describe('GET /api/folklore', () => {
 });
 
 /**
- * QUIZ-658. The store is one per process, so each test names its own player.
- */
+QUIZ-658. The store is one per process, so each test names its own player.
+*/
 describe('lesson progress', () => {
     const complete = (lessonId, playerId, completed = true) =>
         app.inject({ method: 'POST', url: `/api/lessons/${lessonId}/progress?player_id=${playerId}`, payload: { completed } });

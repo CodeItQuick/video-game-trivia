@@ -1,8 +1,8 @@
 ﻿import {Player} from "./player";
 
 /**
- * Responsibility: Keeps track of current turn, and the player whose turn it is, and the number of players in game
- */
+Responsibility: Keeps track of current turn, and the player whose turn it is, and the number of players in game
+*/
 export class Turn {
     private players: Array<Player> = new Array<Player>();
     private currentPlayer: number = 0;

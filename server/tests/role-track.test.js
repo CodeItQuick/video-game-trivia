@@ -2,9 +2,9 @@ import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
 
 /**
- * QUIZ-118. The role and its branches, served from the domain graph rather than
- * assembled in the component that draws it.
- */
+QUIZ-118. The role and its branches, served from the domain graph rather than
+assembled in the component that draws it.
+*/
 let app;
 
 // QUIZ-842. The first load of the app and the domain build is slow on a busy

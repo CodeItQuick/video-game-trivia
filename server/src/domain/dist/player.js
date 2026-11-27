@@ -2,8 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Player = void 0;
 /**
- * The current Player, able to determine if they've won
- */
+The current Player, able to determine if they've won
+*/
 class Player {
     name;
     mmr = 2000; // Start at 2000 MMR (standard starting MMR)

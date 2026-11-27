@@ -7,11 +7,11 @@ import { LLM_FUNDAMENTALS_CATEGORIES } from '../src/llm_fundamentals_questions/l
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-346. The How LLMs Work bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-346. The How LLMs Work bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,

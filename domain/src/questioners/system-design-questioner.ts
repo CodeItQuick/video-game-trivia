@@ -7,10 +7,10 @@ import { SYSTEM_DESIGN_CATEGORIES } from '../system_design_questions/system-desi
 
 export class SystemDesignQuestioner extends TieredQuestioner {
     /**
-     * QUIZ-178. The subcategories a sitting can be drafted from. A bank that
-     * declares them offers these and not its descriptive tags, which is what
-     * makes the picker a choice between five things rather than six accidents.
-     */
+    QUIZ-178. The subcategories a sitting can be drafted from. A bank that
+    declares them offers these and not its descriptive tags, which is what
+    makes the picker a choice between five things rather than six accidents.
+    */
     readonly categories: readonly string[] = SYSTEM_DESIGN_CATEGORIES;
 
     constructor() {

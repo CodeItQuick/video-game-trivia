@@ -9,14 +9,14 @@ const require = createRequire(import.meta.url);
 const { bankQuestions } = require('../src/player-questioner.js');
 
 /**
- * QUIZ-074. A topic bank holds 40 questions and a sitting serves 10, so a
- * player with no memory meets the same questions on their second visit.
- * The bank is `frontend`, which still holds 40. It was `security` until
- * QUIZ-290 took that bank to 112 on 2026-09-15.
- *
- * The player is a GUID and nothing else. These tests use a fresh one per case,
- * because the in-memory store lives for the whole process.
- */
+QUIZ-074. A topic bank holds 40 questions and a sitting serves 10, so a
+player with no memory meets the same questions on their second visit.
+The bank is `frontend`, which still holds 40. It was `security` until
+QUIZ-290 took that bank to 112 on 2026-09-15.
+
+The player is a GUID and nothing else. These tests use a fresh one per case,
+because the in-memory store lives for the whole process.
+*/
 let handler;
 let player;
 let nextPlayer = 0;
@@ -29,7 +29,9 @@ beforeEach(async () => {
 
 afterEach(() => vi.restoreAllMocks());
 
-/** The start body, with the question, category and tags of each question asked. */
+/**
+The start body, with the question, category and tags of each question asked.
+*/
 const sittingSummary = ({ start, asked }) => ({
     ...start,
     asked: asked.map(payload => payload.question),
@@ -37,14 +39,16 @@ const sittingSummary = ({ start, asked }) => ({
     tags: asked.map(payload => payload.tags),
 });
 
-/** Starts a quiz as this player and answers `count` questions. */
+/**
+Starts a quiz as this player and answers `count` questions.
+*/
 const sitFor = async (playerId, questionerType, count) =>
     sittingSummary(await sitQuestions(handler.fastify, `questioner_type=${questionerType}&player_id=${playerId}`, count));
 
 /**
- * The same for a visitor with no GUID. The parameter is absent rather than the
- * string "null", which the server would read as a player id like any other.
- */
+The same for a visitor with no GUID. The parameter is absent rather than the
+string "null", which the server would read as a player id like any other.
+*/
 const sitAnonymously = async (questionerType, count) =>
     sittingSummary(await sitQuestions(handler.fastify, `questioner_type=${questionerType}`, count));
 
@@ -146,9 +150,9 @@ describe('a survey, which measures rather than teaches', () => {
 
 
 /**
- * QUIZ-076. The map is a view over the history above: coverage across every
- * sitting, with the accuracy of the current one beside it.
- */
+QUIZ-076. The map is a view over the history above: coverage across every
+sitting, with the accuracy of the current one beside it.
+*/
 const FRONTEND = bankQuestions('frontend');
 const FRONTEND_TAGS = [...new Set(FRONTEND.flatMap(question => question.tags()))].sort();
 const questionsHolding = tag => FRONTEND.filter(question => question.tags().includes(tag)).length;
@@ -206,9 +210,9 @@ describe('the per-tag mastery map', () => {
 
 
 /**
- * QUIZ-075. The tier is stored, and the questioner names it by its own label,
- * so the two are compared through the label the player actually reads.
- */
+QUIZ-075. The tier is stored, and the questioner names it by its own label,
+so the two are compared through the label the player actually reads.
+*/
 const tierStore = require('../src/player-tier.js').createPlayerTier();
 
 function labelFor(questionerType, tier) {

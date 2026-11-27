@@ -6,12 +6,14 @@ import { setAuth0Hook } from '../src/auth';
 import { fakeAuth } from './support/auth';
 
 /**
- * QUIZ-134. A checkout with no tenant must run the site, so every function here
- * is safe to call with nothing configured and answers "no account" rather than
- * throwing.
- */
+QUIZ-134. A checkout with no tenant must run the site, so every function here
+is safe to call with nothing configured and answers "no account" rather than
+throwing.
+*/
 
-/** The composable reads the plugin off the active instance, so it needs one. */
+/**
+The composable reads the plugin off the active instance, so it needs one.
+*/
 const sessionFrom = (): AuthSession => {
   let captured!: AuthSession;
   mount(defineComponent({

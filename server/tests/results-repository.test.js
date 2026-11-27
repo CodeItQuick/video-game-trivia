@@ -18,7 +18,9 @@ const SITTING = {
     statistics: { totalAttempts: 12, accuracyRate: 75 }
 };
 
-/** A Postgres repository pointed at nothing, with its fallback logging silenced. */
+/**
+A Postgres repository pointed at nothing, with its fallback logging silenced.
+*/
 function repositoryWithoutADatabase() {
     return new PostgresResultsRepository({
         connectionString: UNREACHABLE,
@@ -90,7 +92,9 @@ describe('PostgresResultsRepository with the database down', () => {
 const EARLIER = { ...SITTING, sessionId: 'session-0', completedAt: '2026-08-29T12:00:00.000Z' };
 const LATER = { ...SITTING, sessionId: 'session-2', playerName: 'Sam', questionerType: 'security', completedAt: '2026-08-31T12:00:00.000Z' };
 
-/** An in-memory repository holding three sittings across three days. */
+/**
+An in-memory repository holding three sittings across three days.
+*/
 async function threeSittings() {
     const repository = new InMemoryResultsRepository();
     await storeResults(repository, [SITTING, EARLIER, LATER]);
@@ -195,7 +199,9 @@ const BY_ALICE = {
 const ALSO_BY_ALICE = { ...BY_ALICE, sessionId: 'session-alice-2', completedAt: '2026-08-31T12:00:00.000Z' };
 const BY_BOB = { ...BY_ALICE, sessionId: 'session-bob-1', playerName: 'Bob', playerId: 'guid-bob' };
 
-/** A sitting finished before this ticket, or by a visitor with no id. */
+/**
+A sitting finished before this ticket, or by a visitor with no id.
+*/
 const ANONYMOUS = { ...BY_ALICE, sessionId: 'session-anon', playerId: undefined, playerName: 'Alice' };
 
 async function fourSittings() {

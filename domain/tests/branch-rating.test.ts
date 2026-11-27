@@ -11,7 +11,9 @@ import {
 // A 400-top bank, which is twelve of the fourteen. Its threshold is 2,400.
 const THRESHOLD = thresholdFor(400);
 
-/** A player who has been asked something here, with this much progress. */
+/**
+A player who has been asked something here, with this much progress.
+*/
 const after = (progress: number) => branchRating(progress, THRESHOLD, true);
 
 describe('thresholdFor', () => {
@@ -20,10 +22,10 @@ describe('thresholdFor', () => {
     });
 
     /**
-     * The reason the threshold is relative at all. The top tier is worth 400 in
-     * twelve banks and 2,000 in Code Quality, so a flat number would complete
-     * Code Quality on one correct answer and ask six of everywhere else.
-     */
+    The reason the threshold is relative at all. The top tier is worth 400 in
+    twelve banks and 2,000 in Code Quality, so a flat number would complete
+    Code Quality on one correct answer and ask six of everywhere else.
+    */
     it('scales with the bank, so an outlier scale asks the same work', () => {
         expect(thresholdFor(2000)).toBe(12000);
         expect(thresholdFor(400)).toBe(2400);
@@ -44,9 +46,9 @@ describe('branchRating', () => {
     });
 
     /**
-     * The distinction the floor at zero creates. A player who answered badly is
-     * at the bottom of the ladder; a player who never tried is not on it.
-     */
+    The distinction the floor at zero creates. A player who answered badly is
+    at the bottom of the ladder; a player who never tried is not on it.
+    */
     it('separates a player at the floor from one who never started', () => {
         expect(after(0).label).toBe('Junior');
         expect(branchRating(0, THRESHOLD, false).label).toBe('Not started');

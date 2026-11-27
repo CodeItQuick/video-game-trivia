@@ -7,11 +7,11 @@ import { DATABASES_CATEGORIES } from '../src/databases_questions/databases-categ
 import { categoryOf } from './support/categories.js';
 
 /**
- * QUIZ-268. The databases bank is the seventh one grouped into subcategories
- * worth choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-268. The databases bank is the seventh one grouped into subcategories
+worth choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...applicationDeveloperQuestions,
     ...backendEngineerQuestions,

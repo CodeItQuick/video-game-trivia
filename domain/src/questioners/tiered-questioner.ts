@@ -43,16 +43,16 @@ export class TieredQuestioner implements IQuestioner {
     private currentQuestion?: Question;
     private currentQuestionDifficulty: Difficulty = 'easy';
     /**
-     * Whether this sitting samples the whole bank instead of climbing. QUIZ-153.
-     *
-     * A branch sitting draws at random across the four tiers, so ten questions
-     * measure what a player knows across the spread rather than where they
-     * stop. The role test keeps the climb, because its Junior-to-Staff result
-     * is only meaningful as a stall point.
-     *
-     * A flag rather than a subclass: every bank is already its own subclass of
-     * this one, so a second hierarchy would mean fourteen more classes.
-     */
+    Whether this sitting samples the whole bank instead of climbing. QUIZ-153.
+    
+    A branch sitting draws at random across the four tiers, so ten questions
+    measure what a player knows across the spread rather than where they
+    stop. The role test keeps the climb, because its Junior-to-Staff result
+    is only meaningful as a stall point.
+    
+    A flag rather than a subclass: every bank is already its own subclass of
+    this one, so a second hierarchy would mean fourteen more classes.
+    */
     private drawsAtRandom = false;
     private readonly categoryLabels: CategoryLabels;
 
@@ -153,15 +153,15 @@ export class TieredQuestioner implements IQuestioner {
     }
 
     /**
-     * The tier this question comes from: the player's own, or the nearest one
-     * that still holds a question.
-     *
-     * A tier can empty inside one sitting, and QUIZ-074 lets a returning player
-     * arrive with it already empty. Without the walk, the pool answers a tuple
-     * of empty strings and the player is shown a blank question. The difficulty
-     * moves with the draw, so the category and the statistics say where the
-     * question actually came from.
-     */
+    The tier this question comes from: the player's own, or the nearest one
+    that still holds a question.
+    
+    A tier can empty inside one sitting, and QUIZ-074 lets a returning player
+    arrive with it already empty. Without the walk, the pool answers a tuple
+    of empty strings and the player is shown a blank question. The difficulty
+    moves with the draw, so the category and the statistics say where the
+    question actually came from.
+    */
     private poolToDrawFrom(): Question[] {
         const tiers: [Difficulty, Question[]][] = [
             ['easy', this.easy],
@@ -205,12 +205,12 @@ export class TieredQuestioner implements IQuestioner {
     }
 
     /**
-     * Starts this sitting at the tier a returning player reached. QUIZ-075.
-     *
-     * `onAnswerResult` already climbs and drops; only the memory was missing,
-     * so this stores its result rather than re-tuning it. A new player is
-     * never told a tier and starts at easy.
-     */
+    Starts this sitting at the tier a returning player reached. QUIZ-075.
+    
+    `onAnswerResult` already climbs and drops; only the memory was missing,
+    so this stores its result rather than re-tuning it. A new player is
+    never told a tier and starts at easy.
+    */
     public resumeAt(tier: Difficulty): void {
         // QUIZ-153. A random draw has nowhere to resume to, and honouring a
         // stored tier would say the sitting starts somewhere it does not.
@@ -219,28 +219,30 @@ export class TieredQuestioner implements IQuestioner {
     }
 
     /**
-     * Makes this sitting sample every tier instead of climbing. QUIZ-153.
-     *
-     * Set before the first question is drawn. The role test never calls it:
-     * `RoleTrackQuestioner` drives its branches through `resumeAt`, and a
-     * branch that ignored that would break the one climb the role test has.
-     */
+    Makes this sitting sample every tier instead of climbing. QUIZ-153.
+    
+    Set before the first question is drawn. The role test never calls it:
+    `RoleTrackQuestioner` drives its branches through `resumeAt`, and a
+    branch that ignored that would break the one climb the role test has.
+    */
     public drawEveryTierAtRandom(): void {
         this.drawsAtRandom = true;
     }
 
-    /** Whether this sitting samples at random rather than climbing. */
+    /**
+    Whether this sitting samples at random rather than climbing.
+    */
     public isRandomDraw(): boolean {
         return this.drawsAtRandom;
     }
 
     /**
-     * The questions to ask before the unseen ones. QUIZ-079.
-     *
-     * They stay in the tier they came from, so the category and the statistics
-     * still say where a question belongs, and a player who has not climbed to
-     * that tier does not meet it early.
-     */
+    The questions to ask before the unseen ones. QUIZ-079.
+    
+    They stay in the tier they came from, so the category and the statistics
+    still say where a question belongs, and a player who has not climbed to
+    that tier does not meet it early.
+    */
     public prioritise(questions: Question[]): void {
         this.prioritised = [...questions];
     }

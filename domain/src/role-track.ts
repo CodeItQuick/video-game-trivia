@@ -1,30 +1,34 @@
 import { REGISTERED_QUESTIONER_TYPES } from './questioners/questioner-factory.js';
 
 /**
- * A role is a graph of branches, and a branch is a quiz. QUIZ-118.
- *
- * Tags looked like the finer primitive and are not usable as one. They are free
- * strings authored per bank with no shared vocabulary, so 'Fundamentals' on the
- * DSA bank and on the frontend bank are unrelated, and `mastery-map.ts` keeps no
- * correctness for them between sittings. A branch keyed to a questionerType
- * reuses the player_tier store with no migration.
- */
+A role is a graph of branches, and a branch is a quiz. QUIZ-118.
+
+Tags looked like the finer primitive and are not usable as one. They are free
+strings authored per bank with no shared vocabulary, so 'Fundamentals' on the
+DSA bank and on the frontend bank are unrelated, and `mastery-map.ts` keeps no
+correctness for them between sittings. A branch keyed to a questionerType
+reuses the player_tier store with no migration.
+*/
 export type Branch = {
     id: string;
     label: string;
-    /** The quiz behind this branch, or null while no bank exists for it. */
+    /**
+    The quiz behind this branch, or null while no bank exists for it.
+    */
     questionerType: string | null;
     /**
-     * Branches worth sitting before this one. Drawn as a line and not enforced:
-     * a player who wants to start at System Design may.
-     */
+    Branches worth sitting before this one. Drawn as a line and not enforced:
+    a player who wants to start at System Design may.
+    */
     dependsOn: string[];
 };
 
 export type RoleTrack = {
     id: string;
     label: string;
-    /** In the recommended order, which comes after every dependency. QUIZ-655. */
+    /**
+    In the recommended order, which comes after every dependency. QUIZ-655.
+    */
     branches: Branch[];
 };
 
@@ -36,9 +40,9 @@ const branch = (
 ): Branch => ({ id, label, questionerType, dependsOn });
 
 /**
- * The first role. Every branch has a bank as of QUIZ-124 to QUIZ-127; a branch
- * added ahead of its bank carries a null type and renders as unbuilt.
- */
+The first role. Every branch has a bank as of QUIZ-124 to QUIZ-127; a branch
+added ahead of its bank carries a null type and renders as unbuilt.
+*/
 export const backendDeveloperTrack: RoleTrack = {
     id: 'backend-developer',
     label: 'Backend Developer',
@@ -58,9 +62,9 @@ export const backendDeveloperTrack: RoleTrack = {
 };
 
 /**
- * The second role, E24. Each branch carries a null type until its bank is
- * wired, so the graph is drawn whole from the start.
- */
+The second role, E24. Each branch carries a null type until its bank is
+wired, so the graph is drawn whole from the start.
+*/
 export const aiAssistedDeveloperTrack: RoleTrack = {
     id: 'ai-assisted-developer',
     label: 'AI-Assisted Developer',
@@ -84,22 +88,26 @@ export const aiAssistedDeveloperTrack: RoleTrack = {
 
 export const roleTracks: readonly RoleTrack[] = [backendDeveloperTrack, aiAssistedDeveloperTrack];
 
-/** The track with this id, or undefined. Callers answer 404 on undefined. */
+/**
+The track with this id, or undefined. Callers answer 404 on undefined.
+*/
 export function trackById(id: string): RoleTrack | undefined {
     return roleTracks.find(track => track.id === id);
 }
 
-/** True once a branch has a bank a player can sit. */
+/**
+True once a branch has a bank a player can sit.
+*/
 export function isBuilt(branch: Branch): boolean {
     return branch.questionerType !== null;
 }
 
 /**
- * Every reason this track cannot be drawn, as sentences. Empty means it is
- * sound. A branch naming a questionerType the factory does not dispatch is the
- * failure worth catching: the factory falls back to the developer bank, so the
- * node would play the wrong quiz and look like it worked.
- */
+Every reason this track cannot be drawn, as sentences. Empty means it is
+sound. A branch naming a questionerType the factory does not dispatch is the
+failure worth catching: the factory falls back to the developer bank, so the
+node would play the wrong quiz and look like it worked.
+*/
 export function trackProblems(track: RoleTrack): string[] {
     const problems: string[] = [];
     const ids = track.branches.map(branch => branch.id);

@@ -1,6 +1,6 @@
 ﻿/**
- * Responsibility: Given domain information, turns these into display information
- */
+Responsibility: Given domain information, turns these into display information
+*/
 export class DisplayMessages {
 
     public displayRewardPlayer(playerName: string, correctAnswers: number, totalAnswered: number, mmr: number) {
