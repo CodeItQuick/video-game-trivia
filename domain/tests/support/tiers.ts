@@ -19,8 +19,8 @@ export class OpenTieredQuestioner extends TieredQuestioner {
 Questions whose text names the tier they came from.
 */
 export function tierQuestions(tier: string, count: number, mmr = 100): RawQuestion[] {
-    return Array.from({ length: count }, (_, i) => ({
-        question: `${tier} question ${i}?`,
+    return Array.from({ length: count }, (_, index) => ({
+        question: `${tier} question ${index}?`,
         a: 'wrong1', b: 'wrong2', c: 'correct', d: 'partial',
         e: 'wrong3', f: 'wrong4',
         mmr,

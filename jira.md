@@ -33343,7 +33343,8 @@ The person must decide how these 53 sites change. Until then, the three lint
 commands cannot reach 0 errors.
 
 ### QUIZ-868 · Name replacements by hand plus an allowList
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-27. The abbreviations got full names by hand, with no auto-fix: `res` to `response` (59 in `server/tests`), `Idx` to `Index`, `i` and `j` to `index` and `swapIndex`, `acc` to `byCategory`, `props` to `properties`, `nodeEnv` to `nodeEnvironment`, `args` to `fetchArguments`, `parallelAgentsOneRepo` to `parallelAgentsOneRepository`, and `arr` to `pool`. The four `dev-questions/*-dev.ts` banks moved whole to `*-developer.ts`, and their variables are now `juniorDeveloperQuestions` and similar. `domain/eslint.config.js` adds an `allowList` with six terms for the user to check: `DevOpsQuestioner`, `DevOpsCategory`, `eVsI`, `jVsP`, `applicationDeveloperQuestions` and the file name `application-developer`. The last two are on the list because this version of the rule wants to shorten the full word "application" to "app". The rule reports 0 errors in all three packages. The domain (986), server (358) and frontend (1391) tests and the domain build pass.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `unicorn/name-replacements` reports about 117 errors: 43 in `domain`, 70 in
 `server/tests` (59 of them `res` in `app.test.js`) and 4 in `frontend/test`.
@@ -34297,7 +34298,7 @@ compare against the answer can fail.
 | QUIZ-865 | Await member access                                                                                                           | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-866 | No null in domain production code                                                                                             | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-867 | No null literal in tests                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
-| QUIZ-868 | Name replacements by hand plus an allowList                                                                                   | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-868 | Name replacements by hand plus an allowList                                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-869 | SonarJS errors                                                                                                                | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-870 | Shared bank-test pattern                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-871 | Array sort rules                                                                                                              | E60 Lint Error Fixes                         | P3 | No        |

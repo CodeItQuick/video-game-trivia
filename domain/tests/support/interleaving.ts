@@ -31,10 +31,10 @@ export function adjacentRepeatsAcross(attempts: number): string[] {
 
     for (let attempt = 0; attempt < attempts; attempt++) {
         const ordered = interleaveByFactor(workStyleBank);
-        for (let i = 1; i < ordered.length; i++) {
-            const previous = ordered[i - 1]?.factor;
-            const current = ordered[i]?.factor;
-            repeats.push(...(current === previous ? [`attempt ${attempt}, index ${i}: ${current}`] : []));
+        for (let index = 1; index < ordered.length; index++) {
+            const previous = ordered[index - 1]?.factor;
+            const current = ordered[index]?.factor;
+            repeats.push(...(current === previous ? [`attempt ${attempt}, index ${index}: ${current}`] : []));
         }
     }
     return repeats;

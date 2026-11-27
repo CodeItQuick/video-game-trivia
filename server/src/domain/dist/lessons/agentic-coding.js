@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.teamOfAgentsHelps = exports.whatOrchestrationCosts = exports.parallelAgentsOneRepo = exports.recoveringDriftedRun = exports.checkingPlanSteppingIn = exports.whoCatchesMisalignment = exports.stepByStepOrAllAtOnce = exports.howAgentsUseSkills = exports.agentMemoryKeeps = exports.rulesFadeInSession = exports.whatRuleFileDoes = exports.whatApprovalCovers = exports.monitorsAndConfinement = exports.enforceDoNotAsk = exports.agentsActUnsafely = exports.agentSaysDone = exports.gamingTheVerifier = exports.auditingAgentBenchmark = exports.benchmarkScoreHides = exports.toolReturnsAndServerClaims = exports.agentLoopCost = exports.whyAgentsFail = exports.whatDrivesAgentResult = exports.groupOfAgents = exports.laterTurnBreaks = exports.toolSelection = void 0;
+exports.teamOfAgentsHelps = exports.whatOrchestrationCosts = exports.parallelAgentsOneRepository = exports.recoveringDriftedRun = exports.checkingPlanSteppingIn = exports.whoCatchesMisalignment = exports.stepByStepOrAllAtOnce = exports.howAgentsUseSkills = exports.agentMemoryKeeps = exports.rulesFadeInSession = exports.whatRuleFileDoes = exports.whatApprovalCovers = exports.monitorsAndConfinement = exports.enforceDoNotAsk = exports.agentsActUnsafely = exports.agentSaysDone = exports.gamingTheVerifier = exports.auditingAgentBenchmark = exports.benchmarkScoreHides = exports.toolReturnsAndServerClaims = exports.agentLoopCost = exports.whyAgentsFail = exports.whatDrivesAgentResult = exports.groupOfAgents = exports.laterTurnBreaks = exports.toolSelection = void 0;
 /**
 Invented tool names. The first 7 all search code.
 */
@@ -2648,7 +2648,7 @@ exports.recoveringDriftedRun = {
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
-exports.parallelAgentsOneRepo = {
+exports.parallelAgentsOneRepository = {
     id: 'parallel-agents-in-one-repository',
     area: 'agentic_coding',
     title: 'Parallel agents in one repository',

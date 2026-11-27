@@ -438,7 +438,7 @@ describe('the shipped lessons', () => {
 });
 
 describe('lessonProblems groups', () => {
-    const groupsOf = (...lessonIds: string[][]) => ({ [valid.area]: lessonIds.map((ids, i) => ({ title: `G${i}`, lessonIds: ids })) });
+    const groupsOf = (...lessonIds: string[][]) => ({ [valid.area]: lessonIds.map((ids, index) => ({ title: `G${index}`, lessonIds: ids })) });
 
     it('reports a lesson in no group, a lesson in two, and an unknown id', () => {
         const other = { ...valid, id: 'other' };

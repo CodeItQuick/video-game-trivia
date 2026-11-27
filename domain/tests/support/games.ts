@@ -77,7 +77,7 @@ export function lastCategoryLogged(consoleWrapper: ConsoleWrapper): string | und
 Every answer index below `count` except `index`.
 */
 export function indicesOtherThan(index: number, count: number): number[] {
-    return Array.from({ length: count }, (_, i) => i).filter(i => i !== index);
+    return Array.from({ length: count }, (_, candidate) => candidate).filter(candidate => candidate !== index);
 }
 
 /**

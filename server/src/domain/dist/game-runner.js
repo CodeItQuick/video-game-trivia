@@ -11,10 +11,10 @@ const isNotANumber = (value) => Number.isNaN(Number(value));
 const gamePrompter = {
     async promptNames(numberOfPlayers) {
         const playerNames = [];
-        let playerIdx = 0;
+        let playerIndex = 0;
         while (playerNames.length < numberOfPlayers) {
-            playerNames.push(await (0, exports.prompt)(`What is the name of the ${playerIdx + 1} player? `));
-            playerIdx++;
+            playerNames.push(await (0, exports.prompt)(`What is the name of the ${playerIndex + 1} player? `));
+            playerIndex++;
         }
         return playerNames;
     },
@@ -51,9 +51,9 @@ class GameRunner {
             game.add(player);
         }
     }
-    static evaluateAnswer(game, answerIdx) {
-        console.log("ANSWER:", answerIdx);
-        const result = game.answerQuestion(answerIdx);
+    static evaluateAnswer(game, answerIndex) {
+        console.log("ANSWER:", answerIndex);
+        const result = game.answerQuestion(answerIndex);
         if (result.isCorrect) {
             game.correctAnswer();
         }
@@ -72,12 +72,12 @@ class GameRunner {
     static async takeTurnsIn(game, runner) {
         let isWinner = false;
         while (!isWinner) {
-            const answerIdx = await runner.promptAnswer(0, 4, "answer");
-            if (!answerIdx) {
+            const answerIndex = await runner.promptAnswer(0, 4, "answer");
+            if (!answerIndex) {
                 break;
             }
             game.askQuestion();
-            isWinner = GameRunner.evaluateAnswer(game, answerIdx);
+            isWinner = GameRunner.evaluateAnswer(game, answerIndex);
         }
         return isWinner;
     }

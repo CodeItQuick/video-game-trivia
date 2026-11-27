@@ -260,7 +260,7 @@ describe('deleting the Auth0 user', () => {
         const called = [];
         const deleted = await deleteAuth0User('auth0|abc', {
             env: { AUTH0_DOMAIN: 'tenant.example.com' },
-            fetchImpl: (...args) => { called.push(args); },
+            fetchImpl: (...fetchArguments) => { called.push(fetchArguments); },
         });
 
         expect(deleted).toBe(false);

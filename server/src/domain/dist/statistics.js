@@ -97,12 +97,12 @@ class Statistics {
                 breakdown[attempt.category].correct++;
             }
         });
-        return Object.entries(breakdown).reduce((acc, [category, stats]) => {
-            acc[category] = {
+        return Object.entries(breakdown).reduce((byCategory, [category, stats]) => {
+            byCategory[category] = {
                 ...stats,
                 percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
             };
-            return acc;
+            return byCategory;
         }, {});
     }
     getTotalMmrGained() {

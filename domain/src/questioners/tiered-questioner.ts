@@ -129,15 +129,15 @@ export class TieredQuestioner implements IQuestioner {
     public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
         this.currentQuestionIdxOrdering = Math.floor(Math.random() * this.randIdx.length);
 
-        const arr = this.poolToDrawFrom();
-        if (arr.length === 0) return ['', '', '', '', '', '', ''];
+        const pool = this.poolToDrawFrom();
+        if (pool.length === 0) return ['', '', '', '', '', '', ''];
 
         // A requeued question is asked before the tier's unseen ones, so it is
         // a second attempt at something explained rather than a lottery.
-        const requeuedIdx = arr.findIndex(question => this.prioritised.includes(question));
-        const questionIdx = requeuedIdx === -1 ? Math.floor(Math.random() * arr.length) : requeuedIdx;
-        this.currentQuestion = arr[questionIdx];
-        arr.splice(questionIdx, 1);
+        const requeuedIndex = pool.findIndex(question => this.prioritised.includes(question));
+        const questionIndex = requeuedIndex === -1 ? Math.floor(Math.random() * pool.length) : requeuedIndex;
+        this.currentQuestion = pool[questionIndex];
+        pool.splice(questionIndex, 1);
 
         const idxs = this.randIdx[this.currentQuestionIdxOrdering];
         const q = this.currentQuestion!;

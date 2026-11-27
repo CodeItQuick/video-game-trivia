@@ -18,7 +18,7 @@ interface MountOptions {
   questionerType?: 'developer' | 'mbti' | 'system-design' | 'devops' | 'agile' | 'security' | 'frontend' | 'code-quality' | 'software-testing' | 'work-style' | 'leadership' | 'folklore' | 'grade-the-claim' | 'databases' | 'api-design' | 'concurrency' | 'observability' | 'llm-fundamentals' | 'ai-workflow' | 'prompting' | 'context-retrieval' | 'llm-evaluation' | 'llm-apis' | 'ai-code-review' | 'ai-governance' | 'agentic-coding' | 'ai-security' | 'vibe-coding' | 'agent-specs';
 }
 
-const statisticsProps = ({
+const statisticsProperties = ({
   show = true,
   sessionId = SESSION,
   hostAddress = HOST,
@@ -26,9 +26,9 @@ const statisticsProps = ({
 }: MountOptions = {}) => ({ show, sessionId, hostAddress, questionerType });
 
 const mountStats = (options: MountOptions = {}) =>
-  mount(Statistics, { props: statisticsProps(options) });
+  mount(Statistics, { props: statisticsProperties(options) });
 
-const makeDevStats = (overrides: Record<string, unknown> = {}) => ({
+const makeDeveloperStats = (overrides: Record<string, unknown> = {}) => ({
   totalAttempts: 10,
   correctAnswers: 7,
   incorrectAnswers: 3,
@@ -62,9 +62,9 @@ const makeMBTIStats = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
-const mountStatsAndFlush = async (options: MountOptions = {}, stats: Record<string, unknown> = makeDevStats()) => {
+const mountStatsAndFlush = async (options: MountOptions = {}, stats: Record<string, unknown> = makeDeveloperStats()) => {
   mockFetchJson(stats);
-  return mountAndFlush(Statistics, statisticsProps(options));
+  return mountAndFlush(Statistics, statisticsProperties(options));
 };
 
 // ---------------------------------------------------------------------------
@@ -82,7 +82,7 @@ describe('Statistics – visibility', () => {
   });
 
   it('does not render the modal when show is false', () => {
-    mockFetchJson(makeDevStats());
+    mockFetchJson(makeDeveloperStats());
     const wrapper = mountStats({ show: false });
     expect(wrapper.find('#statistics-modal').exists()).toBe(false);
   });
@@ -94,7 +94,7 @@ describe('Statistics – visibility', () => {
 
 describe('Statistics – fetchStatistics URL', () => {
   beforeEach(() => {
-    mockFetchJson(makeDevStats());
+    mockFetchJson(makeDeveloperStats());
   });
 
   it('calls fetch once when show is true on mount', async () => {
@@ -221,33 +221,33 @@ describe('Statistics – developer overall performance section', () => {
   });
 
   it('renders the correct/total questions answered from the backend', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ correctAnswers: 7, totalAttempts: 10 }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ correctAnswers: 7, totalAttempts: 10 }));
     expect(wrapper.text()).toContain('7/10');
   });
 
   it('renders the accuracy rate from the backend', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ accuracyRate: 70 }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ accuracyRate: 70 }));
     expect(wrapper.text()).toContain('70.0%');
   });
 
   it('renders a positive MMR with a + prefix', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ totalMmrGained: 150 }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ totalMmrGained: 150 }));
     expect(wrapper.text()).toContain('+150');
   });
 
   it('renders a negative MMR without a + prefix', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ totalMmrGained: -50 }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ totalMmrGained: -50 }));
     expect(wrapper.text()).toContain('-50');
     expect(wrapper.text()).not.toContain('+-50');
   });
 
   it('applies the positive CSS class to a positive MMR value', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ totalMmrGained: 150 }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ totalMmrGained: 150 }));
     expect(wrapper.find('#mmr-value-positive').exists()).toBe(true);
   });
 
   it('applies the negative CSS class to a negative MMR value', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ totalMmrGained: -50 }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ totalMmrGained: -50 }));
     expect(wrapper.find('#mmr-value-negative').exists()).toBe(true);
   });
 });
@@ -289,14 +289,14 @@ describe('Statistics – developer difficulty breakdown', () => {
   });
 
   it('shows the score for each difficulty', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       difficultyBreakdown: { easy: { correct: 3, total: 3, percentage: 100 } },
     }));
     expect(wrapper.text()).toContain('3/3');
   });
 
   it('shows the percentage for each difficulty', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       difficultyBreakdown: { easy: { correct: 3, total: 3, percentage: 100 } },
     }));
     expect(wrapper.text()).toContain('100.0%');
@@ -319,26 +319,26 @@ describe('Statistics – developer strongest and weakest topics', () => {
   });
 
   it('renders the strongest topic tag name', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       strongestTopics: [{ tag: 'algorithms', correct: 4, total: 5, percentage: 80 }],
     }));
     expect(wrapper.text()).toContain('algorithms');
   });
 
   it('renders the weakest topic tag name', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       weakestTopics: [{ tag: 'databases', correct: 1, total: 3, percentage: 33 }],
     }));
     expect(wrapper.text()).toContain('databases');
   });
 
   it('does not show the strongest topics section when the list is empty', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ strongestTopics: [] }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ strongestTopics: [] }));
     expect(wrapper.text()).not.toContain('Your Strongest Topics');
   });
 
   it('does not show the weakest topics section when the list is empty', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ weakestTopics: [] }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ weakestTopics: [] }));
     expect(wrapper.text()).not.toContain('Areas for Improvement');
   });
 });
@@ -354,12 +354,12 @@ describe('Statistics – developer all topics section', () => {
   });
 
   it('does not show the all topics section when the list is empty', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ tagPerformance: [] }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ tagPerformance: [] }));
     expect(wrapper.text()).not.toContain('All Topics Covered');
   });
 
   it('renders each tag name in the all topics section', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagPerformance: [{ tag: 'algorithms', correct: 4, total: 5, percentage: 80 }],
     }));
     expect(wrapper.find('#chip-name-algorithms').text()).toBe('algorithms');
@@ -372,7 +372,7 @@ describe('Statistics – developer all topics section', () => {
 
 describe('Statistics – mastery map', () => {
   it('shows the map beside the quiz panel when the server sends one', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagMastery: [{ tag: 'algorithms', questions: 4, covered: 0, correct: 0, untouched: true }],
     }));
 
@@ -381,7 +381,7 @@ describe('Statistics – mastery map', () => {
   });
 
   it('shows no map for a survey, which has no bank to cover', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ tagMastery: null }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ tagMastery: null }));
 
     expect(wrapper.find('#tag-mastery-map').exists()).toBe(false);
   });
@@ -393,7 +393,7 @@ describe('Statistics – mastery map', () => {
 
 describe('Statistics – belief audit', () => {
   it('shows the audit when the server sends one', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       beliefAudit: [{
         question: 'A question',
         folklore: 'A belief nothing supports',
@@ -406,7 +406,7 @@ describe('Statistics – belief audit', () => {
   });
 
   it('shows no audit at all for a bank that cites no research', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ beliefAudit: null }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ beliefAudit: null }));
 
     expect(wrapper.find('#belief-audit').exists()).toBe(false);
   });
@@ -419,28 +419,28 @@ describe('Statistics – belief audit', () => {
 // The chip colours come from getPerformanceChipClass, src/quizzes/statistics-types.ts:118.
 describe('Statistics – performance CSS classes', () => {
   it('colours a topic chip sage at 80% or more', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagPerformance: [{ tag: 'algorithms', correct: 8, total: 10, percentage: 80 }],
     }));
     expect(wrapper.find('#topic-chip-algorithms').classes()).toContain('text-sage-hover');
   });
 
   it('colours a topic chip neutral from 60% to below 80%', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagPerformance: [{ tag: 'networking', correct: 6, total: 10, percentage: 60 }],
     }));
     expect(wrapper.find('#topic-chip-networking').classes()).toContain('text-text-primary');
   });
 
   it('colours a topic chip amber from 40% to below 60%', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagPerformance: [{ tag: 'security', correct: 4, total: 10, percentage: 40 }],
     }));
     expect(wrapper.find('#topic-chip-security').classes()).toContain('text-amber');
   });
 
   it('colours a topic chip error-red below 40%', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagPerformance: [{ tag: 'cloud', correct: 3, total: 10, percentage: 30 }],
     }));
     expect(wrapper.find('#topic-chip-cloud').classes()).toContain('text-error-text');
@@ -458,7 +458,7 @@ describe('Statistics – mbti personality type section', () => {
   });
 
   it('does not show the personality type section for developer quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' }, makeDevStats());
+    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' }, makeDeveloperStats());
     expect(wrapper.text()).not.toContain('Your Developer Personality Type');
   });
 
@@ -499,7 +499,7 @@ describe('Statistics – mbti dimension breakdown', () => {
   });
 
   it('does not show the personality dimensions section for developer quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' }, makeDevStats());
+    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' }, makeDeveloperStats());
     expect(wrapper.text()).not.toContain('Your Personality Dimensions');
   });
 
@@ -605,13 +605,13 @@ describe('Statistics – mbti strongest, weakest and all categories', () => {
 
 describe('Statistics - net MMR', () => {
   it('shows what the sitting earned when the server sends it', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ netMmr: 1650 }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ netMmr: 1650 }));
 
     expect(wrapper.find('#net-mmr-positive').text()).toContain('+1650');
   });
 
   it('shows a losing sitting as a loss rather than hiding it', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ netMmr: -300 }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ netMmr: -300 }));
 
     expect(wrapper.find('#net-mmr-negative').text()).toContain('-300');
   });
@@ -619,13 +619,13 @@ describe('Statistics - net MMR', () => {
   // Zero is a real result, not an absent one: it is what a sitting that won and
   // lost the same amount is worth.
   it('shows a net of zero rather than treating it as missing', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ netMmr: 0 }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ netMmr: 0 }));
 
     expect(wrapper.find('#net-mmr-positive').text()).toContain('+0');
   });
 
   it('shows nothing for a sitting the server sent no net for', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats());
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats());
 
     expect(wrapper.find('#net-mmr-positive').exists()).toBe(false);
     expect(wrapper.find('#net-mmr-negative').exists()).toBe(false);

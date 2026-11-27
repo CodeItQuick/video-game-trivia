@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const seniorDevQuestions = [
+const seniorDeveloperQuestions = [
     {
         setup: 'A team is modelling a claims system and keeps naming classes after database tables.',
         question: 'What is the primary goal of Domain-Driven Design?',
@@ -2381,4 +2381,4 @@ const seniorDevQuestions = [
             'metrics of the same kind still only answers the old questions.'
     }
 ];
-exports.default = seniorDevQuestions;
+exports.default = seniorDeveloperQuestions;

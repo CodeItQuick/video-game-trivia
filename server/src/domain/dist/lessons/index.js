@@ -16,7 +16,7 @@ exports.allLessons = [
     agentic_coding_js_1.toolReturnsAndServerClaims, agentic_coding_js_1.benchmarkScoreHides, agentic_coding_js_1.auditingAgentBenchmark, agentic_coding_js_1.gamingTheVerifier, agentic_coding_js_1.agentSaysDone,
     agentic_coding_js_1.agentsActUnsafely, agentic_coding_js_1.enforceDoNotAsk, agentic_coding_js_1.monitorsAndConfinement, agentic_coding_js_1.whatApprovalCovers, agentic_coding_js_1.whatRuleFileDoes,
     agentic_coding_js_1.rulesFadeInSession, agentic_coding_js_1.agentMemoryKeeps, agentic_coding_js_1.howAgentsUseSkills, agentic_coding_js_1.stepByStepOrAllAtOnce, agentic_coding_js_1.whoCatchesMisalignment,
-    agentic_coding_js_1.checkingPlanSteppingIn, agentic_coding_js_1.recoveringDriftedRun, agentic_coding_js_1.parallelAgentsOneRepo, agentic_coding_js_1.whatOrchestrationCosts, agentic_coding_js_1.teamOfAgentsHelps,
+    agentic_coding_js_1.checkingPlanSteppingIn, agentic_coding_js_1.recoveringDriftedRun, agentic_coding_js_1.parallelAgentsOneRepository, agentic_coding_js_1.whatOrchestrationCosts, agentic_coding_js_1.teamOfAgentsHelps,
     prompting_js_1.whenChainOfThoughtHelps, prompting_js_1.askingModernModelToReason, prompting_js_1.whatInsideChainMatters, prompting_js_1.samplingManyChains,
     prompting_js_1.statedReasonRealReason, prompting_js_1.canTrainingMakeFaithful, prompting_js_1.readingModelReasoning, prompting_js_1.howMuchFormatMovesModel,
     prompting_js_1.sameRequestDifferentWords, prompting_js_1.whatSensitivityDoesToScore, prompting_js_1.makingPromptLessFragile, prompting_js_1.wordingStructureThatHelp,

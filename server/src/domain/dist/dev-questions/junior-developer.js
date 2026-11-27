@@ -1,4 +1,6 @@
-const juniorDevQuestions = [
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const juniorDeveloperQuestions = [
     {
         setup: "Your ticket says 'add a filter to the list.' It does not say which fields to filter by.",
         question: "What's your first move?",
@@ -703,5 +705,4 @@ const juniorDevQuestions = [
             'being useful, which is the trade worth naming out loud.'
     }
 ];
-
-export default juniorDevQuestions;
+exports.default = juniorDeveloperQuestions;

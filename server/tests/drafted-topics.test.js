@@ -75,9 +75,9 @@ describe('the topics a player drafts', () => {
 
 describe('the topics a quiz offers', () => {
     it('names each tag of the bank with how many questions hold it', async () => {
-        const res = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+        const response =await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
 
-        const { tags, maxTags } = JSON.parse(res.body);
+        const { tags, maxTags } = JSON.parse(response.body);
         const bank = bankQuestions(QUIZ);
         const holding = tag => bank.filter(question => question.tags().includes(tag)).length;
         expect(tags.map(topic => topic.tag).sort()).toEqual([...new Set(bank.flatMap(question => question.tags()))].sort());
@@ -86,22 +86,22 @@ describe('the topics a quiz offers', () => {
     });
 
     it('lists the most common topic first', async () => {
-        const res = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+        const response =await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
 
-        const counts = JSON.parse(res.body).tags.map(tag => tag.questions);
+        const counts = JSON.parse(response.body).tags.map(tag => tag.questions);
         expect([...counts].sort((first, next) => next - first)).toEqual(counts);
     });
 
     it('offers none for a survey, which has no bank to draft from', async () => {
-        const res = await app.inject({ method: 'GET', url: '/api/tags?questioner_type=leadership' });
+        const response =await app.inject({ method: 'GET', url: '/api/tags?questioner_type=leadership' });
 
-        expect(JSON.parse(res.body).tags).toEqual([]);
+        expect(JSON.parse(response.body).tags).toEqual([]);
     });
 
     it('refuses a hidden quiz, the way starting one does', async () => {
-        const res = await app.inject({ method: 'GET', url: '/api/tags?questioner_type=mbti' });
+        const response =await app.inject({ method: 'GET', url: '/api/tags?questioner_type=mbti' });
 
-        expect(res.statusCode).toBe(404);
+        expect(response.statusCode).toBe(404);
     });
 
     /**
@@ -112,9 +112,9 @@ describe('the topics a quiz offers', () => {
     QUIZ-282 converted that bank on 2026-09-15.
     */
     it('offers the six categories of a converted bank, and not its tags', async () => {
-        const res = await app.inject({ method: 'GET', url: '/api/tags?questioner_type=software-testing' });
+        const response =await app.inject({ method: 'GET', url: '/api/tags?questioner_type=software-testing' });
 
-        const offered = JSON.parse(res.body).tags.map(topic => topic.tag);
+        const offered = JSON.parse(response.body).tags.map(topic => topic.tag);
         expect([...offered].sort()).toEqual([...TESTING_CATEGORIES].sort());
     });
 });
@@ -128,8 +128,8 @@ describe('the topics a returning player is offered', () => {
     The topics offered to an identity query; an empty one is a visitor with no GUID.
     */
     const offered = async (identity) => {
-        const res = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}${identity}` });
-        return JSON.parse(res.body);
+        const response =await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}${identity}` });
+        return JSON.parse(response.body);
     };
     const anonymously = '';
     const as = player => `&player_id=${player}`;

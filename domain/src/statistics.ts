@@ -151,12 +151,12 @@ export class Statistics {
             }
         });
 
-        return Object.entries(breakdown).reduce((acc, [category, stats]) => {
-            acc[category] = {
+        return Object.entries(breakdown).reduce((byCategory, [category, stats]) => {
+            byCategory[category] = {
                 ...stats,
                 percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
             };
-            return acc;
+            return byCategory;
         }, {} as { [key: string]: { correct: number; total: number; percentage: number } });
     }
 

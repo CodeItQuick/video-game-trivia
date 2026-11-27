@@ -62,8 +62,8 @@ describe('a session served by a second instance', () => {
     it('still refuses a session id that was never created', async () => {
         const app = await readyApp();
 
-        const res = await app.fastify.inject({ method: 'GET', url: '/api/ask-question?session_id=never' });
+        const response = await app.fastify.inject({ method: 'GET', url: '/api/ask-question?session_id=never' });
 
-        expect(res.statusCode).toBe(404);
+        expect(response.statusCode).toBe(404);
     });
 });

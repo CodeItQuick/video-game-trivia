@@ -159,8 +159,8 @@ const questionsHolding = tag => FRONTEND.filter(question => question.tags().incl
 const tagNames = tags => tags.map(tag => tag.tag).sort();
 
 async function masteryMap(sessionId) {
-    const res = await handler.fastify.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
-    return JSON.parse(res.body).tagMastery;
+    const response = await handler.fastify.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+    return JSON.parse(response.body).tagMastery;
 }
 
 describe('the per-tag mastery map', () => {

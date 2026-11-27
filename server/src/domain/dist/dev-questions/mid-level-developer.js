@@ -1,4 +1,6 @@
-const midLevelDevQuestions = [
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const midLevelDeveloperQuestions = [
     {
         setup: 'Your team is choosing a datastore and someone asks what actually separates the two families.',
         question: 'What is the main difference between SQL and NoSQL databases?',
@@ -2264,5 +2266,4 @@ const midLevelDevQuestions = [
             'reverses the terms.'
     }
 ];
-
-export default midLevelDevQuestions;
+exports.default = midLevelDeveloperQuestions;

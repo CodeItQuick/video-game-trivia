@@ -34,8 +34,8 @@ const STARTING_MMR = 2000;
 /**
 The lowest and highest question MMR in a developer bank.
 */
-const JUNIOR_MMR = { min: 40, max: 60 };    // domain/src/dev-questions/junior-dev.ts
-const MID_MMR = { min: 145, max: 185 };     // domain/src/dev-questions/mid-level-dev.ts
+const JUNIOR_MMR = { min: 40, max: 60 };    // domain/src/dev-questions/junior-developer.ts
+const MID_MMR = { min: 145, max: 185 };     // domain/src/dev-questions/mid-level-developer.ts
 
 const runner = {
     names: [] as string[],
@@ -207,8 +207,8 @@ describe('Questioner answer display', () => {
         const questioner = new Questioner();
         questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
-        const correctIdx = ordering.indexOf(2);
-        const answer = questioner.answer(correctIdx);
+        const correctIndex = ordering.indexOf(2);
+        const answer = questioner.answer(correctIndex);
         expect(answer.isCorrect).to.eq(true);
         expect(answer.partialCredit).to.eq(1);
     })
@@ -216,8 +216,8 @@ describe('Questioner answer display', () => {
         const questioner = new Questioner();
         questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
-        const wrongIdx = ordering.indexOf(0);
-        const answer = questioner.answer(wrongIdx);
+        const wrongIndex = ordering.indexOf(0);
+        const answer = questioner.answer(wrongIndex);
         expect(answer.isCorrect).to.eq(false);
         expect(answer.partialCredit).to.eq(0);
     })
@@ -225,8 +225,8 @@ describe('Questioner answer display', () => {
         const questioner = new Questioner();
         questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
-        const correctIdx = ordering.indexOf(2);
-        const wrongGuesses = indicesOtherThan(correctIdx, 4);
+        const correctIndex = ordering.indexOf(2);
+        const wrongGuesses = indicesOtherThan(correctIndex, 4);
 
         const scored = wrongGuesses.map(guess => {
             const answer = questioner.answer(guess);
@@ -387,8 +387,8 @@ describe('Game MMR', () => {
         const startingMmr = mmrOf(game);
 
         game.askQuestion();
-        const correctIdx = game.getLastQuestionDetails().correctAnswerIndex;
-        const [wrongGuess] = indicesOtherThan(correctIdx, 4);
+        const correctIndex = game.getLastQuestionDetails().correctAnswerIndex;
+        const [wrongGuess] = indicesOtherThan(correctIndex, 4);
         const result = game.answerQuestion(wrongGuess as number);
 
         expect(result.isCorrect).to.eq(false);

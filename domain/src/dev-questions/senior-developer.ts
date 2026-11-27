@@ -1,4 +1,4 @@
-const seniorDevQuestions: {setup: string; question: string; a: string; b: string; c: string; e:string; mmr: number; tags: string[]; explanation: string}[] = [
+const seniorDeveloperQuestions: {setup: string; question: string; a: string; b: string; c: string; e:string; mmr: number; tags: string[]; explanation: string}[] = [
     {
         setup: 'A team is modelling a claims system and keeps naming classes after database tables.',
         question: 'What is the primary goal of Domain-Driven Design?',
@@ -2380,4 +2380,4 @@ const seniorDevQuestions: {setup: string; question: string; a: string; b: string
     }
 ];
 
-export default seniorDevQuestions;
+export default seniorDeveloperQuestions;

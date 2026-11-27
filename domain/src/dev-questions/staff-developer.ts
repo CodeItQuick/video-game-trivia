@@ -1,4 +1,4 @@
-const staffDevQuestions = [
+const staffDeveloperQuestions = [
     {
         setup: 'Three teams disagree about a shared service boundary and each has a defensible position.',
         question: 'What is the primary responsibility of a staff engineer in cross-team architecture decisions?',
@@ -2322,4 +2322,4 @@ const staffDevQuestions = [
     }
 ];
 
-export default staffDevQuestions;
+export default staffDeveloperQuestions;

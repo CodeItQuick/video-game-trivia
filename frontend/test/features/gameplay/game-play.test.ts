@@ -30,14 +30,14 @@ interface MountOptions {
   questionerType?: 'developer' | 'mbti';
 }
 
-const gameplayProps = ({
+const gameplayProperties = ({
   sessionId = SESSION,
   hostAddress = HOST,
   questionerType = 'developer',
 }: MountOptions = {}) => ({ sessionId, hostAddress, questionerType });
 
 const mountGamePlay = (options: MountOptions = {}) =>
-  mount(GamePlay, { props: gameplayProps(options) });
+  mount(GamePlay, { props: gameplayProperties(options) });
 
 // A minimal ask-question response that causes the question UI to appear
 const makeAskResponse = (overrides: Record<string, unknown> = {}) => ({
@@ -74,7 +74,7 @@ const makeEndTurnResponse = (overrides: Record<string, unknown> = {}) => ({
 // Convenience: mount + flush the initial askQuestion call
 const mountGamePlayAndFlush = async (options: MountOptions = {}, askOverrides: Record<string, unknown> = {}) => {
   mockFetchSequence(makeAskResponse(askOverrides));
-  return mountAndFlush(GamePlay, gameplayProps(options));
+  return mountAndFlush(GamePlay, gameplayProperties(options));
 };
 
 // ---------------------------------------------------------------------------

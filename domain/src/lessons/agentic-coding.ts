@@ -2671,7 +2671,7 @@ export const recoveringDriftedRun: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const parallelAgentsOneRepo: Lesson = {
+export const parallelAgentsOneRepository: Lesson = {
     id: 'parallel-agents-in-one-repository',
     area: 'agentic_coding',
     title: 'Parallel agents in one repository',

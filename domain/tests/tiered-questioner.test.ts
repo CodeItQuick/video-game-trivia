@@ -18,8 +18,8 @@ import {
 import { seededRandom } from './support/random.js';
 
 const makeStubs = (n: number, mmr: number = 100): RawQuestion[] =>
-    Array.from({ length: n }, (_, i) => ({
-        question: `Question ${i}?`,
+    Array.from({ length: n }, (_, index) => ({
+        question: `Question ${index}?`,
         a: 'wrong1', b: 'wrong2', c: 'correct', d: 'partial',
         e: 'wrong3', f: 'wrong4',
         mmr,
@@ -219,8 +219,8 @@ describe('TieredQuestioner', () => {
         const q = makeQuestioner();
         q.displayQuestionAndAnswers();
         const ordering = q.getCurrentAnswerOrdering();
-        const correctIdx = ordering.indexOf(2);
-        expect(q.answer(correctIdx).isCorrect).toBe(true);
+        const correctIndex = ordering.indexOf(2);
+        expect(q.answer(correctIndex).isCorrect).toBe(true);
     });
 
     it('getCurrentQuestion() carries the explanation when the bank supplies one', () => {
@@ -267,8 +267,8 @@ describe('TieredQuestioner', () => {
         const q = makeQuestioner();
         q.displayQuestionAndAnswers();
         const ordering = q.getCurrentAnswerOrdering();
-        const correctIdx = ordering.indexOf(2);
-        const wrongGuesses = indicesOtherThan(correctIdx, 4);
+        const correctIndex = ordering.indexOf(2);
+        const wrongGuesses = indicesOtherThan(correctIndex, 4);
 
         const scored = wrongGuesses.map(guess => ({ guess, ...q.answer(guess) }));
 

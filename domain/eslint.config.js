@@ -33,4 +33,20 @@ export default [
     },
   },
   aiFeedback.configs['writing-tests'],
+  {
+    rules: {
+      // Domain terms, not abbreviations: DevOps, the MBTI letter pairs, and the
+      // full word "application" that the rule wants to shorten to "app".
+      'unicorn/name-replacements': ['error', {
+        allowList: {
+          DevOpsQuestioner: true,
+          DevOpsCategory: true,
+          eVsI: true,
+          jVsP: true,
+          applicationDeveloperQuestions: true,
+          'application-developer': true,
+        },
+      }],
+    },
+  },
 ];

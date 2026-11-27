@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const staffDevQuestions = [
+const staffDeveloperQuestions = [
     {
         setup: 'Three teams disagree about a shared service boundary and each has a defensible position.',
         question: 'What is the primary responsibility of a staff engineer in cross-team architecture decisions?',
@@ -2323,4 +2323,4 @@ const staffDevQuestions = [
             'requires someone to remember and apply it.'
     }
 ];
-exports.default = staffDevQuestions;
+exports.default = staffDeveloperQuestions;

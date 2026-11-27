@@ -101,9 +101,9 @@ class MBTIQuestioner {
         if (questionPool.length === 0) {
             return undefined;
         }
-        const randQuestionIdx = Math.floor(Math.random() * questionPool.length);
-        const question = questionPool[randQuestionIdx];
-        questionPool.splice(randQuestionIdx, 1);
+        const randomQuestionIndex = Math.floor(Math.random() * questionPool.length);
+        const question = questionPool[randomQuestionIndex];
+        questionPool.splice(randomQuestionIndex, 1);
         return question;
     }
     displayQuestionAndAnswers() {
