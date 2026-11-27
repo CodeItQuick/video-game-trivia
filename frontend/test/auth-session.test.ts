@@ -105,7 +105,7 @@ describe('startQuiz — carrying the account to the server', () => {
       json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 's-1' }),
     }));
 
-    await startQuiz('http://host', 'security');
+    await startQuiz('https://host', 'security');
 
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('/api/'));
   });
@@ -117,7 +117,7 @@ describe('startQuiz — carrying the account to the server', () => {
       json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 's-1' }),
     }));
 
-    await startQuiz('http://host', 'security', [], 'a-token');
+    await startQuiz('https://host', 'security', [], 'a-token');
 
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
       expect.stringContaining('/api/'),

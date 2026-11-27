@@ -5,6 +5,8 @@ import feelingThinkingQuestions from "../dev-personality-questions/feeling-think
 import judgingPerceivingQuestions from "../dev-personality-questions/judging-perceiving-questions";
 import {IQuestioner} from "./questioner-interface.js";
 
+type MbtiLetter = 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P';
+
 /**
 MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
 - E/I (Extraversion/Introversion)
@@ -26,7 +28,7 @@ export class MBTIQuestioner implements IQuestioner {
 
     
     private currentQuestion: Question | undefined;
-    private currentCategory: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P' | undefined;
+    private currentCategory: MbtiLetter | undefined;
 
     // Track question counts for equal distribution
     private questionCounts = {
@@ -82,9 +84,9 @@ export class MBTIQuestioner implements IQuestioner {
     Selects the next category to ask from, ensuring equal distribution
     across all 4 MBTI dimensions (E/I, S/N, T/F, J/P)
     */
-    private selectNextCategory(): 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P' {
+    private selectNextCategory(): MbtiLetter {
         const dimensionPairs: [string, string][] = [['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']];
-        const [option1, option2] = dimensionPairs[this.dimensionRotation % 4] as ['E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P', 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'];
+        const [option1, option2] = dimensionPairs[this.dimensionRotation % 4] as [MbtiLetter, MbtiLetter];
 
         this.dimensionRotation++;
 
@@ -99,7 +101,7 @@ export class MBTIQuestioner implements IQuestioner {
     /**
     Get a question from the specified category
     */
-    private getQuestionFromCategory(category: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'): Question | undefined {
+    private getQuestionFromCategory(category: MbtiLetter): Question | undefined {
         const categoryToPool: Record<string, Question[]> = {
             E: this.eQuestions, I: this.iQuestions,
             S: this.sQuestions, N: this.nQuestions,

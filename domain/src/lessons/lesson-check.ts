@@ -96,124 +96,190 @@ export function lessonProblems(
     const problems: string[] = [];
 
     for (const [index, lesson] of lessons.entries()) {
-        const { id } = lesson;
-
-        for (const claimId of lesson.claimIds) {
-            const claim = byId.get(claimId);
-            if (!claim) {
-                problems.push(`${id}: unknown claim ${claimId}`);
-                continue;
-            }
-            if (claim.grade === 'retired' || claim.grade === 'unsupported') {
-                problems.push(`${id}: claim ${claimId} is ${claim.grade}`);
-            }
-            if (claim.grade === 'folklore' && claimId !== lesson.myth?.claimId) {
-                problems.push(`${id}: folklore claim ${claimId} is not the myth`);
-            }
-        }
-
-        const used = [
-            ...graphicsOf(lesson).flatMap(g => (g.kind === 'bars' ? [g.claimId] : [])),
-            ...graphicsOf(lesson).flatMap(g => (g.kind === 'table' ? g.claimIds ?? [] : [])),
-            ...(lesson.myth ? [lesson.myth.claimId] : []),
-            ...(lesson.game ? [lesson.game.claimId] : []),
-            ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
-            ...(lesson.detective?.clues ?? []).flatMap(clue => (clue.claimId ? [clue.claimId] : [])),
-            ...(lesson.shipIt?.options ?? []).flatMap(option => (option.claimId ? [option.claimId] : [])),
-            ...lesson.findings.map(finding => finding.claimId),
-            ...(lesson.apply ?? []).flatMap(step => (step.claimId ? [step.claimId] : [])),
-        ];
-        for (const claimId of new Set(used)) {
-            if (!lesson.claimIds.includes(claimId)) problems.push(`${id}: ${claimId} is used but not in claimIds`);
-        }
-
-        if (lesson.myth) {
-            const mythClaim = byId.get(lesson.myth.claimId);
-            if (mythClaim && mythClaim.grade !== 'folklore') {
-                problems.push(`${id}: myth ${lesson.myth.claimId} is not folklore`);
-            }
-        }
-
-        for (const graphic of graphicsOf(lesson)) {
-            if (graphic.kind !== 'bars') continue;
-            const text = byId.get(graphic.claimId)?.claim;
-            if (text === undefined) continue;
-            for (const bar of graphic.bars) {
-                if (!hasValue(text, bar.value)) {
-                    problems.push(`${id}: bars value ${bar.value} is not in the text of ${graphic.claimId}`);
-                }
-            }
-        }
-
-        if (lesson.game) problems.push(...gameProblems(id, lesson.game, byId.get(lesson.game.claimId)?.claim));
-        if (lesson.gapGuesser) problems.push(...gapGuesserProblems(id, lesson.gapGuesser, byId));
-        const detective = lesson.detective;
-        if (detective && !detective.suspects[detective.culprit]) problems.push(`${id}: detective culprit ${detective.culprit} is not a suspect`);
-        const answers = lesson.shipIt?.options.filter(option => !option.claimId).length;
-        if (answers !== undefined && answers !== 1) problems.push(`${id}: ship it has ${answers} options with no claim, not 1`);
-
-        // One claim for each table row. QUIZ-729.
-        for (const graphic of graphicsOf(lesson)) {
-            if (graphic.kind !== 'table' || !graphic.claimIds) continue;
-            if (graphic.claimIds.length !== graphic.rows.length) problems.push(`${id}: table has ${graphic.claimIds.length} row claims for ${graphic.rows.length} rows`);
-        }
-
-        for (const graphic of graphicsOf(lesson)) {
-            if (graphic.kind !== 'lineup') continue;
-            for (const card of graphic.cards) {
-                if (!graphic.bins[card.bin]) problems.push(`${id}: lineup card "${card.label}" names bin ${card.bin}, which does not exist`);
-            }
-            graphic.bins.forEach((bin, index) => {
-                if (graphic.cards.every(card => card.bin !== index)) problems.push(`${id}: lineup bin "${bin}" has no card`);
-            });
-        }
-
-        const lessonStrings = stringsIn(lesson);
-        for (const stem of stems) {
-            if (lessonStrings.some(s => s.includes(stem))) {
-                problems.push(`${id}: text contains the question stem "${stem}"`);
-            }
-        }
-
-        // Every lesson is a game lesson. QUIZ-607, QUIZ-620.
-        problems.push(...gameLessonProblems(lesson));
-        problems.push(...orderProblems(lesson));
-        const words = lessonWordCount(lesson);
-        if (words > MAX_WORDS) {
-            problems.push(`${id}: ${words} words, over ${MAX_WORDS}`);
-        }
-
-        if (Boolean(lesson.apply) !== (lesson.applyIntro !== undefined)) problems.push(`${id}: needs both or neither of apply and applyIntro`);
-        if (Boolean(lesson.close) === Boolean(lesson.bossFight)) problems.push(`${id}: needs exactly one of close and bossFight`);
-        const seeLessonId = lesson.bossFight?.seeLessonId;
-        if (seeLessonId && lessons.every(other => other.id !== seeLessonId)) problems.push(`${id}: unknown lesson ${seeLessonId}`);
-
-        for (const paragraph of paragraphsOf(lesson)) {
-            const sentences = sentenceCount(paragraph);
-            if (sentences < MIN_SENTENCES || sentences > MAX_SENTENCES) {
-                problems.push(`${id}: ${sentences} sentences, outside ${MIN_SENTENCES} to ${MAX_SENTENCES}, in "${firstWords(paragraph)}"`);
-            }
-        }
-
-        for (const step of lesson.apply ?? []) {
-            const sentences = sentenceCount(step.text);
-            if (sentences !== 1) problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
-            const headlineWords = wordCount([step.headline ?? '']);
-            if (headlineWords > MAX_HEADLINE_WORDS) {
-                problems.push(`${id}: headline "${firstWords(step.headline ?? '')}" has ${headlineWords} words`);
-            }
-        }
-
-        problems.push(...findingProblems(lesson));
-
-        for (const claimId of lesson.claimIds) {
-            if (byId.get(claimId)?.area !== lesson.area) continue;
-            const other = lessons.slice(0, index).find(o => o.area === lesson.area && o.claimIds.includes(claimId));
-            if (other) problems.push(`${id}: claim ${claimId} is also in ${other.id}`);
-        }
+        problems.push(
+            ...claimGradeProblems(lesson, byId),
+            ...unlistedClaimProblems(lesson),
+            ...mythProblems(lesson, byId),
+            ...barsProblems(lesson, byId),
+            ...puzzleProblems(lesson, byId),
+            ...tableRowProblems(lesson),
+            ...lineupProblems(lesson),
+            ...stemProblems(lesson, stems),
+            // Every lesson is a game lesson. QUIZ-607, QUIZ-620.
+            ...gameLessonProblems(lesson),
+            ...orderProblems(lesson),
+            ...lengthProblems(lesson),
+            ...partProblems(lesson, lessons),
+            ...paragraphProblems(lesson),
+            ...applyStepProblems(lesson),
+            ...findingProblems(lesson),
+            ...repeatedClaimProblems(lesson, lessons.slice(0, index), byId),
+        );
     }
 
     return [...problems, ...groupProblems(lessons, groups)];
+}
+
+type ClaimsById = ReturnType<typeof claimsById>;
+
+function claimGradeProblems(lesson: Lesson, byId: ClaimsById): string[] {
+    const { id } = lesson;
+    const problems: string[] = [];
+    for (const claimId of lesson.claimIds) {
+        const claim = byId.get(claimId);
+        if (!claim) {
+            problems.push(`${id}: unknown claim ${claimId}`);
+            continue;
+        }
+        if (claim.grade === 'retired' || claim.grade === 'unsupported') {
+            problems.push(`${id}: claim ${claimId} is ${claim.grade}`);
+        }
+        if (claim.grade === 'folklore' && claimId !== lesson.myth?.claimId) {
+            problems.push(`${id}: folklore claim ${claimId} is not the myth`);
+        }
+    }
+    return problems;
+}
+
+function unlistedClaimProblems(lesson: Lesson): string[] {
+    const { id } = lesson;
+    const problems: string[] = [];
+    const used = [
+        ...graphicsOf(lesson).flatMap(g => (g.kind === 'bars' ? [g.claimId] : [])),
+        ...graphicsOf(lesson).flatMap(g => (g.kind === 'table' ? g.claimIds ?? [] : [])),
+        ...(lesson.myth ? [lesson.myth.claimId] : []),
+        ...(lesson.game ? [lesson.game.claimId] : []),
+        ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
+        ...(lesson.detective?.clues ?? []).flatMap(clue => (clue.claimId ? [clue.claimId] : [])),
+        ...(lesson.shipIt?.options ?? []).flatMap(option => (option.claimId ? [option.claimId] : [])),
+        ...lesson.findings.map(finding => finding.claimId),
+        ...(lesson.apply ?? []).flatMap(step => (step.claimId ? [step.claimId] : [])),
+    ];
+    for (const claimId of new Set(used)) {
+        if (!lesson.claimIds.includes(claimId)) problems.push(`${id}: ${claimId} is used but not in claimIds`);
+    }
+    return problems;
+}
+
+function mythProblems(lesson: Lesson, byId: ClaimsById): string[] {
+    if (!lesson.myth) return [];
+    const mythClaim = byId.get(lesson.myth.claimId);
+    return mythClaim && mythClaim.grade !== 'folklore' ? [`${lesson.id}: myth ${lesson.myth.claimId} is not folklore`] : [];
+}
+
+function barsProblems(lesson: Lesson, byId: ClaimsById): string[] {
+    const { id } = lesson;
+    const problems: string[] = [];
+    for (const graphic of graphicsOf(lesson)) {
+        if (graphic.kind !== 'bars') continue;
+        const text = byId.get(graphic.claimId)?.claim;
+        if (text === undefined) continue;
+        for (const bar of graphic.bars) {
+            if (!hasValue(text, bar.value)) {
+                problems.push(`${id}: bars value ${bar.value} is not in the text of ${graphic.claimId}`);
+            }
+        }
+    }
+    return problems;
+}
+
+function puzzleProblems(lesson: Lesson, byId: ClaimsById): string[] {
+    const { id } = lesson;
+    const problems: string[] = [];
+    if (lesson.game) problems.push(...gameProblems(id, lesson.game, byId.get(lesson.game.claimId)?.claim));
+    if (lesson.gapGuesser) problems.push(...gapGuesserProblems(id, lesson.gapGuesser, byId));
+    const detective = lesson.detective;
+    if (detective && !detective.suspects[detective.culprit]) problems.push(`${id}: detective culprit ${detective.culprit} is not a suspect`);
+    const answers = lesson.shipIt?.options.filter(option => !option.claimId).length;
+    if (answers !== undefined && answers !== 1) problems.push(`${id}: ship it has ${answers} options with no claim, not 1`);
+    return problems;
+}
+
+/**
+One claim for each table row. QUIZ-729.
+*/
+function tableRowProblems(lesson: Lesson): string[] {
+    const problems: string[] = [];
+    for (const graphic of graphicsOf(lesson)) {
+        if (graphic.kind !== 'table' || !graphic.claimIds) continue;
+        if (graphic.claimIds.length !== graphic.rows.length) problems.push(`${lesson.id}: table has ${graphic.claimIds.length} row claims for ${graphic.rows.length} rows`);
+    }
+    return problems;
+}
+
+function lineupProblems(lesson: Lesson): string[] {
+    const { id } = lesson;
+    const problems: string[] = [];
+    for (const graphic of graphicsOf(lesson)) {
+        if (graphic.kind !== 'lineup') continue;
+        for (const card of graphic.cards) {
+            if (!graphic.bins[card.bin]) problems.push(`${id}: lineup card "${card.label}" names bin ${card.bin}, which does not exist`);
+        }
+        graphic.bins.forEach((bin, index) => {
+            if (graphic.cards.every(card => card.bin !== index)) problems.push(`${id}: lineup bin "${bin}" has no card`);
+        });
+    }
+    return problems;
+}
+
+function stemProblems(lesson: Lesson, stems: readonly string[]): string[] {
+    const lessonStrings = stringsIn(lesson);
+    return stems
+        .filter(stem => lessonStrings.some(s => s.includes(stem)))
+        .map(stem => `${lesson.id}: text contains the question stem "${stem}"`);
+}
+
+function lengthProblems(lesson: Lesson): string[] {
+    const words = lessonWordCount(lesson);
+    return words > MAX_WORDS ? [`${lesson.id}: ${words} words, over ${MAX_WORDS}`] : [];
+}
+
+function partProblems(lesson: Lesson, lessons: readonly Lesson[]): string[] {
+    const { id } = lesson;
+    const problems: string[] = [];
+    if (Boolean(lesson.apply) !== (lesson.applyIntro !== undefined)) problems.push(`${id}: needs both or neither of apply and applyIntro`);
+    if (Boolean(lesson.close) === Boolean(lesson.bossFight)) problems.push(`${id}: needs exactly one of close and bossFight`);
+    const seeLessonId = lesson.bossFight?.seeLessonId;
+    if (seeLessonId && lessons.every(other => other.id !== seeLessonId)) problems.push(`${id}: unknown lesson ${seeLessonId}`);
+    return problems;
+}
+
+function paragraphProblems(lesson: Lesson): string[] {
+    const problems: string[] = [];
+    for (const paragraph of paragraphsOf(lesson)) {
+        const sentences = sentenceCount(paragraph);
+        if (sentences < MIN_SENTENCES || sentences > MAX_SENTENCES) {
+            problems.push(`${lesson.id}: ${sentences} sentences, outside ${MIN_SENTENCES} to ${MAX_SENTENCES}, in "${firstWords(paragraph)}"`);
+        }
+    }
+    return problems;
+}
+
+function applyStepProblems(lesson: Lesson): string[] {
+    const { id } = lesson;
+    const problems: string[] = [];
+    for (const step of lesson.apply ?? []) {
+        const sentences = sentenceCount(step.text);
+        if (sentences !== 1) problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
+        const headlineWords = wordCount([step.headline ?? '']);
+        if (headlineWords > MAX_HEADLINE_WORDS) {
+            problems.push(`${id}: headline "${firstWords(step.headline ?? '')}" has ${headlineWords} words`);
+        }
+    }
+    return problems;
+}
+
+/**
+A claim of the lesson's own area that an earlier lesson of that area also teaches.
+*/
+function repeatedClaimProblems(lesson: Lesson, earlier: readonly Lesson[], byId: ClaimsById): string[] {
+    const problems: string[] = [];
+    for (const claimId of lesson.claimIds) {
+        if (byId.get(claimId)?.area !== lesson.area) continue;
+        const other = earlier.find(o => o.area === lesson.area && o.claimIds.includes(claimId));
+        if (other) problems.push(`${lesson.id}: claim ${claimId} is also in ${other.id}`);
+    }
+    return problems;
 }
 
 /**

@@ -35,8 +35,6 @@ import { AISecurityQuestioner } from './ai-security-questioner.js';
 import { RoleTrackQuestioner } from './role-track-questioner.js';
 import { aiAssistedDeveloperTrack, backendDeveloperTrack, isBuilt, type RoleTrack } from '../role-track.js';
 
-export type QuestionerType = string;
-
 // Constructors rather than instances, so a bank is only loaded when a sitting
 // asks for it. An unlisted type still falls through to the developer bank, and
 // QUIZ-118 needs the list itself to catch a role branch that names a type
@@ -102,7 +100,7 @@ know whether a type exists asks this instead.
 export const REGISTERED_QUESTIONER_TYPES: readonly string[] = Object.keys(QUESTIONERS);
 
 export const QuestionerFactory = {
-    create(questionerType: QuestionerType): IQuestioner {
+    create(questionerType: string): IQuestioner {
         const make = QUESTIONERS[questionerType];
         return make ? make() : new Questioner();
     },

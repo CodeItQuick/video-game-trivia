@@ -139,7 +139,7 @@ describe('WorkStyleQuestioner', () => {
         const questioner = new WorkStyleQuestioner();
         questioner.displayQuestionAndAnswers();
         // The lowest option weighs 1 of 5: answer() in src/questioners/work-style-questioner.ts.
-        expect(questioner.answer(0).partialCredit).toBe(0.2);
+        expect(questioner.answer(0).partialCredit).toBeCloseTo(0.2, 10);
     });
 
     it('orders exactly five answer indices, 0 through 4', () => {

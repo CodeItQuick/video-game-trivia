@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 import { mount } from '@vue/test-utils';
 import GameOver from '../../src/quizzes/backend-developer/GameOver.vue';
 import { setAuth0Hook } from '../../src/auth';

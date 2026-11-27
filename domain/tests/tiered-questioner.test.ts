@@ -111,7 +111,7 @@ describe('TieredQuestioner', () => {
     it('displayQuestionAndAnswers() returns 7-element array with four answers and two empty slots', () => {
         const q = makeQuestioner();
         const result = q.displayQuestionAndAnswers();
-        expect(result.length).toBe(7);
+        expect(result).toHaveLength(7);
         expect(result[0]).toMatch(/^Question \d+\?$/); // a makeStubs stem
         expect(result[5]).toBe('');
         expect(result[6]).toBe('');

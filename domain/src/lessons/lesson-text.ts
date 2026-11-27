@@ -15,12 +15,13 @@ export function wordCount(texts: string[]): number {
 }
 
 /**
-The rule: a sentence ends at `.`, `?` or `!`, with any closing quote or
-bracket, followed by whitespace or the end. So `13.62` and `Llama-3.1-8B`
+The rule: a sentence ends at `.`, `?` or `!`, with up to four closing quotes
+or brackets, followed by whitespace or the end. So `13.62` and `Llama-3.1-8B`
 stay whole, and a period after `et al`, `e.g`, `i.e` or `vs` ends nothing.
+The bound of four keeps the look-behind linear.
 */
 export function sentencesOf(paragraph: string): string[] {
-    const pieces = paragraph.trim().split(/(?<=[.?!]['"’”)]*)\s+/).filter(Boolean);
+    const pieces = paragraph.trim().split(/(?<=[.?!]['"’”)]{0,4})\s+/).filter(Boolean);
     const sentences: string[] = [];
     let open = '';
     for (const piece of pieces) {

@@ -28,7 +28,7 @@ describe('GET /api/lessons/:id', () => {
     it('sends no boss questions for a lesson with a close', async () => {
         const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
 
-        expect(JSON.parse(response.body).questions).toBe(undefined);
+        expect(JSON.parse(response.body).questions).toBeUndefined();
     });
 
     // QUIZ-657. tool-selection is third of five in Agent Loops & Tools (groups.ts).

@@ -257,30 +257,20 @@ describe('Statistics – developer overall performance section', () => {
 // ---------------------------------------------------------------------------
 
 describe('Statistics – developer difficulty breakdown', () => {
-  it('shows the difficulty breakdown section for developer quiz', async () => {
+  // QUIZ-627: the tiers are difficulties, so no rank name reaches this panel.
+  it.each([
+    ['shows the difficulty breakdown section for developer quiz', 'Performance by Difficulty'],
+    ['maps "easy" to the Easy label', '🟢 Easy'],
+    ['maps "medium" to the Medium label', '🟡 Medium'],
+    ['maps "hard" to the Hard label', '🟠 Hard'],
+  ])('%s', async (_title, shown) => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Performance by Difficulty');
+    expect(wrapper.text()).toContain(shown);
   });
 
   it('does not show the difficulty breakdown for mbti quiz', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
     expect(wrapper.text()).not.toContain('Performance by Difficulty');
-  });
-
-  // QUIZ-627: the tiers are difficulties, so no rank name reaches this panel.
-  it('maps "easy" to the Easy label', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('🟢 Easy');
-  });
-
-  it('maps "medium" to the Medium label', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('🟡 Medium');
-  });
-
-  it('maps "hard" to the Hard label', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('🟠 Hard');
   });
 
   it('shows no rank name in the difficulty breakdown', async () => {
@@ -566,19 +556,9 @@ describe('Statistics – mbti dimension breakdown', () => {
 // ---------------------------------------------------------------------------
 
 describe('Statistics – mbti strongest, weakest and all categories', () => {
-  it('shows "Your Strongest Areas" for mbti quiz', async () => {
+  it.each(['Your Strongest Areas', 'Areas to Explore', 'All Question Categories'])('shows "%s" for mbti quiz', async (heading) => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).toContain('Your Strongest Areas');
-  });
-
-  it('shows "Areas to Explore" for mbti quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).toContain('Areas to Explore');
-  });
-
-  it('shows "All Question Categories" for mbti quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).toContain('All Question Categories');
+    expect(wrapper.text()).toContain(heading);
   });
 
   it('does not show "Your Strongest Topics" label for mbti quiz', async () => {

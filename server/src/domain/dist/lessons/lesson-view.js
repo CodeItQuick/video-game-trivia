@@ -94,7 +94,9 @@ function lessonIndex(lessons) {
     const index = {};
     for (const lesson of lessons) {
         for (const claimId of lesson.claimIds) {
-            (index[claimId] ??= []).push({ id: lesson.id, title: lesson.title });
+            const teaching = index[claimId] ?? [];
+            teaching.push({ id: lesson.id, title: lesson.title });
+            index[claimId] = teaching;
         }
     }
     return index;

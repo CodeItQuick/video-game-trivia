@@ -1,4 +1,6 @@
-﻿/**
+﻿const PENALTY_BY_DIFFICULTY: ReadonlyMap<string, number> = new Map([['easy', 25], ['medium', 50], ['hard', 75]]);
+
+/**
 Responsibility: Given domain information, turns these into display information
 */
 export class DisplayMessages {
@@ -8,7 +10,7 @@ export class DisplayMessages {
     }
 
     public displayPenaltyMessage(playerName: string, mmr: number, difficulty: string) {
-        const penaltyAmount = difficulty === 'easy' ? 25 : difficulty === 'medium' ? 50 : difficulty === 'hard' ? 75 : 100;
+        const penaltyAmount = PENALTY_BY_DIFFICULTY.get(difficulty) ?? 100;
         return playerName + " lost " + penaltyAmount + " MMR (Current MMR: " + mmr + ")";
     }
 

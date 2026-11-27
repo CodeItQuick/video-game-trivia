@@ -47,14 +47,21 @@ describe('QuestionerFactory', () => {
         expect(q).toBeInstanceOf(Questioner);
     });
 
-    it('developer questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('developer');
-        expect(q.totalQuestionsNeeded).toBe(10);
-    });
-
-    it('mbti questioner has totalQuestionsNeeded of 24', () => {
-        const q = QuestionerFactory.create('mbti');
-        expect(q.totalQuestionsNeeded).toBe(24);
+    it.each([
+        ['developer', 10],
+        ['mbti', 24],
+        ['system-design', 10],
+        ['devops', 10],
+        ['agile', 10],
+        ['frontend', 10],
+        ['code-quality', 10],
+        ['software-testing', 10],
+        ['work-style', 99],
+        ['leadership', 24],
+        ['folklore', 10],
+        ['grade-the-claim', 10],
+    ])('%s questioner has totalQuestionsNeeded of %i', (questionerType, needed) => {
+        expect(QuestionerFactory.create(questionerType).totalQuestionsNeeded).toBe(needed);
     });
 
     it('creates a SystemDesignQuestioner for system-design type', () => {
@@ -62,29 +69,14 @@ describe('QuestionerFactory', () => {
         expect(q).toBeInstanceOf(SystemDesignQuestioner);
     });
 
-    it('system-design questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('system-design');
-        expect(q.totalQuestionsNeeded).toBe(10);
-    });
-
     it('creates a DevOpsQuestioner for devops type', () => {
         const q = QuestionerFactory.create('devops');
         expect(q).toBeInstanceOf(DevOpsQuestioner);
     });
 
-    it('devops questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('devops');
-        expect(q.totalQuestionsNeeded).toBe(10);
-    });
-
     it('creates an AgileQuestioner for agile type', () => {
         const q = QuestionerFactory.create('agile');
         expect(q).toBeInstanceOf(AgileQuestioner);
-    });
-
-    it('agile questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('agile');
-        expect(q.totalQuestionsNeeded).toBe(10);
     });
 
     it('creates a SecurityQuestioner for questionerType "security"', () => {
@@ -95,11 +87,6 @@ describe('QuestionerFactory', () => {
     it('creates a FrontendQuestioner for frontend type', () => {
         const q = QuestionerFactory.create('frontend');
         expect(q).toBeInstanceOf(FrontendQuestioner);
-    });
-
-    it('frontend questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('frontend');
-        expect(q.totalQuestionsNeeded).toBe(10);
     });
 
     it('creates different SecurityQuestioner instances each time', () => {
@@ -113,28 +100,14 @@ describe('QuestionerFactory', () => {
         expect(q).toBeInstanceOf(CodeQualityQuestioner);
     });
 
-    it('code-quality questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('code-quality');
-        expect(q.totalQuestionsNeeded).toBe(10);
-    });
-
     it('creates a SoftwareTestingQuestioner for software-testing type', () => {
         const q = QuestionerFactory.create('software-testing');
         expect(q).toBeInstanceOf(SoftwareTestingQuestioner);
     });
 
-    it('software-testing questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('software-testing');
-        expect(q.totalQuestionsNeeded).toBe(10);
-    });
     it('creates a WorkStyleQuestioner for work-style type', () => {
         const q = QuestionerFactory.create('work-style');
         expect(q).toBeInstanceOf(WorkStyleQuestioner);
-    });
-
-    it('work-style questioner has totalQuestionsNeeded of 99', () => {
-        const q = QuestionerFactory.create('work-style');
-        expect(q.totalQuestionsNeeded).toBe(99);
     });
 
     it('creates a LeadershipQuestioner for leadership type', () => {
@@ -142,19 +115,9 @@ describe('QuestionerFactory', () => {
         expect(q).toBeInstanceOf(LeadershipQuestioner);
     });
 
-    it('leadership questioner has totalQuestionsNeeded of 24', () => {
-        const q = QuestionerFactory.create('leadership');
-        expect(q.totalQuestionsNeeded).toBe(24);
-    });
-
     it('creates a FolkloreQuestioner for folklore type', () => {
         const q = QuestionerFactory.create('folklore');
         expect(q).toBeInstanceOf(FolkloreQuestioner);
-    });
-
-    it('folklore questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('folklore');
-        expect(q.totalQuestionsNeeded).toBe(10);
     });
 
     it('creates a GradeTheClaimQuestioner for grade-the-claim type', () => {
@@ -162,10 +125,6 @@ describe('QuestionerFactory', () => {
         expect(q).toBeInstanceOf(GradeTheClaimQuestioner);
     });
 
-    it('grade-the-claim questioner has totalQuestionsNeeded of 10', () => {
-        const q = QuestionerFactory.create('grade-the-claim');
-        expect(q.totalQuestionsNeeded).toBe(10);
-    });
 
     it('creates a DatabasesQuestioner for databases type', () => {
         expect(QuestionerFactory.create('databases')).toBeInstanceOf(DatabasesQuestioner);

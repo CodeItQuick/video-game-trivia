@@ -33372,6 +33372,16 @@ in `frontend/test`. The scan lists each file and line.
 - Each error is fixed by hand, with no behavior change
 - The tests and the domain build pass
 
+**Blocked 2026-11-27:** 22 of the 23 errors that were left are fixed. The
+checks in `lessonProblems` moved into 16 small functions in the same order,
+`sentencesOf` allows up to four closing quotes after a full stop, and the
+repeated tests are now `it.each` tables with the same test count. One error
+is left: `sonarjs/no-empty-collection` on `UNDER_CONVERSION` in
+`server/tests/drafted-topics.test.js`. The set is empty on purpose, and the
+`converting-a-bank-to-categories` skill tells an author to add an area to it.
+A removal breaks that procedure. The person must decide whether the slot
+moves, or the skill changes.
+
 ### QUIZ-870 · Shared bank-test pattern
 **Type:** Refactor | **Priority:** P3
 **Discovered by:** the E60 lint scan on 2026-11-27.

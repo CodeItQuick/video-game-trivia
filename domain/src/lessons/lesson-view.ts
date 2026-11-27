@@ -126,7 +126,9 @@ export function lessonIndex(lessons: readonly Lesson[]): Record<string, { id: st
     const index: Record<string, { id: string; title: string }[]> = {};
     for (const lesson of lessons) {
         for (const claimId of lesson.claimIds) {
-            (index[claimId] ??= []).push({ id: lesson.id, title: lesson.title });
+            const teaching = index[claimId] ?? [];
+            teaching.push({ id: lesson.id, title: lesson.title });
+            index[claimId] = teaching;
         }
     }
     return index;

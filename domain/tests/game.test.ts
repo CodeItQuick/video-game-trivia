@@ -68,7 +68,7 @@ describe('Game turns', () => {
 
         const messages = consoleWrapper.getMessages();
         // display-messages.ts:7. The counts and the MMR depend on the draw.
-        expect(messages.join('\n')).to.match(/\w+ now has \d+\/\d+ correct answers \(MMR: \d+\)/);
+        expect(messages.join('\n')).to.match(/\w now has \d+\/\d+ correct answers \(MMR: \d+\)/);
     });
 
     it('logs a player that joins, with their player number', () => {

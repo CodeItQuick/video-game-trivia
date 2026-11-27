@@ -163,11 +163,18 @@ describe('RoleTrack', () => {
 
   // QUIZ-146. The track is a graph, not a ladder. A single centred line said
   // otherwise, and the "After ..." text it contradicted is the real edge.
-  it('draws no connecting line between the rows', async () => {
+  // QUIZ-298 removed the "← All quizzes" button. The track is the page the
+  // app opens on, so there is no page behind it to go back to.
+  it.each([
+    ['draws no connecting line between the rows', '.track-spine'],
+    ['offers no way to start a branch with no bank', '#start-branch-databases'],
+    ['says nothing about what an unbuilt branch measures', '#branch-databases .branch__measures'],
+    ['offers no way back, because there is nothing behind the track', '.track-back'],
+  ])('%s', async (_title, selector) => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('.track-spine').exists()).toBe(false);
+    expect(wrapper.find(selector).exists()).toBe(false);
   });
 
   it('states both parents of a branch that has two', async () => {
@@ -250,12 +257,6 @@ describe('RoleTrack', () => {
     expect(wrapper.text()).not.toContain('every question');
   });
 
-  it('offers no way to start a branch with no bank', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#start-branch-databases').exists()).toBe(false);
-  });
 
   it('invites a player back to climb a branch they have already sat', async () => {
     mockFetchJson(TRACK);
@@ -285,12 +286,6 @@ describe('RoleTrack', () => {
     expect(wrapper.find('#branch-concurrency').text()).toContain(concurrency.description);
   });
 
-  it('says nothing about what an unbuilt branch measures', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#branch-databases .branch__measures').exists()).toBe(false);
-  });
 
   it('shows one score for the role, with the coverage beside it', async () => {
     mockFetchJson(TRACK);
@@ -389,15 +384,6 @@ describe('RoleTrack', () => {
 
     expect(wrapper.text()).toContain('Failed to load the track.');
     expect(wrapper.find('.error-dismiss').exists()).toBe(true);
-  });
-
-  // QUIZ-298 removed the "← All quizzes" button. The track is the page the
-  // app opens on, so there is no page behind it to go back to.
-  it('offers no way back, because there is nothing behind the track', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('.track-back').exists()).toBe(false);
   });
 });
 
@@ -626,7 +612,7 @@ describe('RoleTrack – the 10-question role test', () => {
 
       expect(wrapper.find(`#topics-branch-${CONVERTED} p[aria-hidden="true"]`).text())
         .toBe('Struck-out topics have fewer than 10 questions left for you.');
-      expect(wrapper.find(`#topic-branch-${CONVERTED}-mocking`).attributes('title')).toBe(undefined);
+      expect(wrapper.find(`#topic-branch-${CONVERTED}-mocking`).attributes('title')).toBeUndefined();
     });
 
     it('shows no struck-out reason when every topic can fill a sitting', async () => {
