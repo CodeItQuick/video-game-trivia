@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import codeReviewerQuestions from '../src/code_quality_questions/code_reviewer.js';
-import cleanCoderQuestions from '../src/code_quality_questions/clean_coder.js';
-import softwareCraftspersonQuestions from '../src/code_quality_questions/software_craftsperson.js';
-import principalEngineerQuestions from '../src/code_quality_questions/principal_engineer.js';
-import { CODE_QUALITY_CATEGORIES } from '../src/code_quality_questions/code-quality-categories.js';
+import codeReviewerQuestions from '../src/code-quality-questions/code-reviewer.js';
+import cleanCoderQuestions from '../src/code-quality-questions/clean-coder.js';
+import softwareCraftspersonQuestions from '../src/code-quality-questions/software-craftsperson.js';
+import principalEngineerQuestions from '../src/code-quality-questions/principal-engineer.js';
+import { CODE_QUALITY_CATEGORIES } from '../src/code-quality-questions/code-quality-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

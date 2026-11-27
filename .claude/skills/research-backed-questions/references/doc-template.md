@@ -12,7 +12,7 @@ that table defensible.
 # <Factor Label>
 
 - **Factor tag:** `<factor-tag>`
-- **Bank file:** `domain/src/work_style_questions/<file>.ts`
+- **Bank file:** `domain/src/work-style-questions/<file>.ts`
 - **Researched:** YYYY-MM-DD
 - **Sources consulted:** N (see Sources)
 

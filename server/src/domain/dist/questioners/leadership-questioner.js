@@ -5,10 +5,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.LeadershipQuestioner = void 0;
 const question_1 = require("../question");
-const directive_facilitative_1 = __importDefault(require("../leadership_questions/directive_facilitative"));
-const analytical_intuitive_1 = __importDefault(require("../leadership_questions/analytical_intuitive"));
-const task_people_1 = __importDefault(require("../leadership_questions/task_people"));
-const assertive_collaborative_1 = __importDefault(require("../leadership_questions/assertive_collaborative"));
+const directive_facilitative_1 = __importDefault(require("../leadership-questions/directive-facilitative"));
+const analytical_intuitive_1 = __importDefault(require("../leadership-questions/analytical-intuitive"));
+const task_people_1 = __importDefault(require("../leadership-questions/task-people"));
+const assertive_collaborative_1 = __importDefault(require("../leadership-questions/assertive-collaborative"));
 /**
 Leadership & Communication Style questioner. Four bipolar dimensions, asked
 in rotation so each contributes the same number of questions to the result:

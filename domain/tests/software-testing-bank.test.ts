@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorTesterQuestions from '../src/software_testing_questions/junior_tester.js';
-import midTesterQuestions from '../src/software_testing_questions/mid_tester.js';
-import seniorTesterQuestions from '../src/software_testing_questions/senior_tester.js';
-import staffTesterQuestions from '../src/software_testing_questions/staff_tester.js';
-import { TESTING_CATEGORIES } from '../src/software_testing_questions/testing-categories.js';
+import juniorTesterQuestions from '../src/software-testing-questions/junior-tester.js';
+import midTesterQuestions from '../src/software-testing-questions/mid-tester.js';
+import seniorTesterQuestions from '../src/software-testing-questions/senior-tester.js';
+import staffTesterQuestions from '../src/software-testing-questions/staff-tester.js';
+import { TESTING_CATEGORIES } from '../src/software-testing-questions/testing-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

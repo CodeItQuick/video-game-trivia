@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/llm_fundamentals_questions/junior.js';
-import midQuestions from '../src/llm_fundamentals_questions/mid.js';
-import seniorQuestions from '../src/llm_fundamentals_questions/senior.js';
-import staffQuestions from '../src/llm_fundamentals_questions/staff.js';
-import { LLM_FUNDAMENTALS_CATEGORIES } from '../src/llm_fundamentals_questions/llm-fundamentals-categories.js';
+import juniorQuestions from '../src/llm-fundamentals-questions/junior.js';
+import midQuestions from '../src/llm-fundamentals-questions/mid.js';
+import seniorQuestions from '../src/llm-fundamentals-questions/senior.js';
+import staffQuestions from '../src/llm-fundamentals-questions/staff.js';
+import { LLM_FUNDAMENTALS_CATEGORIES } from '../src/llm-fundamentals-questions/llm-fundamentals-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

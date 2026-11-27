@@ -14,14 +14,14 @@ on-call practice, blameless postmortems and incident practice. Its research
 ticket asked for a graded claim on each of those five subjects, starting from
 zero.
 
-`domain/src/observability_questions/observability-categories.ts` already declares
+`domain/src/observability-questions/observability-categories.ts` already declares
 **SLOs & Error Budgets**, **Alerting & On-Call Load** and **Incident Response &
 Debugging**. That bank holds 400 questions, so those three lines carry 240 of
 them. `docs/research/practice/observability.md` grades roughly 24 claims across
 the same subjects, plus three folklore rows aimed at exactly those beliefs.
 
 The epic body defended the line by citing QUIZ-127, which drew the boundary as
-"`devops_questions` covers deployment and observability covers what happens after
+"`devops-questions` covers deployment and observability covers what happens after
 it". That boundary was written before observability was converted. Observability
 did not stay on its side of it, and no test noticed.
 

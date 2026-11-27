@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import applicationDeveloperQuestions from '../src/databases_questions/application_developer.js';
-import backendEngineerQuestions from '../src/databases_questions/backend_engineer.js';
-import databaseEngineerQuestions from '../src/databases_questions/database_engineer.js';
-import principalDataEngineerQuestions from '../src/databases_questions/principal_data_engineer.js';
-import { DATABASES_CATEGORIES } from '../src/databases_questions/databases-categories.js';
+import applicationDeveloperQuestions from '../src/databases-questions/application-developer.js';
+import backendEngineerQuestions from '../src/databases-questions/backend-engineer.js';
+import databaseEngineerQuestions from '../src/databases-questions/database-engineer.js';
+import principalDataEngineerQuestions from '../src/databases-questions/principal-data-engineer.js';
+import { DATABASES_CATEGORIES } from '../src/databases-questions/databases-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

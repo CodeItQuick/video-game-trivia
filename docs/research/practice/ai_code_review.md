@@ -1,7 +1,7 @@
 # Reviewing AI-Generated Code: Practice Evidence
 
 - **Area:** `ai_code_review`
-- **Banks:** `domain/src/ai_code_review_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/ai-code-review-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 10
 - **Last researched:** 2026-11-01

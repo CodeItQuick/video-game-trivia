@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { interleaveByFactor, WorkStyleQuestioner } from '../src/questioners/work-style-questioner.js';
-import { workStyleBank } from '../src/work_style_questions/index.js';
-import { WORK_STYLE_FACTORS } from '../src/work_style_questions/work-style-question.js';
+import { workStyleBank } from '../src/work-style-questions/index.js';
+import { WORK_STYLE_FACTORS } from '../src/work-style-questions/work-style-question.js';
 import { factorsPerWindow, adjacentRepeatsAcross, distinctOrderings } from "./support/interleaving.js";
 import {
     everyFactorAt, playSitting, favourTheFactor, opposeTheFactor, neutral,

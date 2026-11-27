@@ -1,7 +1,7 @@
 # AI-Assisted Workflow: Practice Evidence
 
 - **Area:** `ai_workflow`
-- **Banks:** `domain/src/ai_workflow_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/ai-workflow-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 8
 - **Last researched:** 2026-11-09

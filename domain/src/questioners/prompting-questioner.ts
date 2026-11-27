@@ -1,9 +1,9 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import juniorQuestions from '../prompting_questions/junior.js';
-import midQuestions from '../prompting_questions/mid.js';
-import seniorQuestions from '../prompting_questions/senior.js';
-import staffQuestions from '../prompting_questions/staff.js';
-import { PROMPTING_CATEGORIES } from '../prompting_questions/prompting-categories.js';
+import juniorQuestions from '../prompting-questions/junior.js';
+import midQuestions from '../prompting-questions/mid.js';
+import seniorQuestions from '../prompting-questions/senior.js';
+import staffQuestions from '../prompting-questions/staff.js';
+import { PROMPTING_CATEGORIES } from '../prompting-questions/prompting-categories.js';
 
 export class PromptingQuestioner extends TieredQuestioner {
     readonly categories: readonly string[] = PROMPTING_CATEGORIES;

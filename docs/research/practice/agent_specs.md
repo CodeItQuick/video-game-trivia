@@ -1,7 +1,7 @@
 # Agent Specs & Planning: Practice Evidence
 
 - **Area:** `agent_specs`
-- **Banks:** `domain/src/agent_specs_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/agent-specs-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 10
 - **Last researched:** 2026-11-11

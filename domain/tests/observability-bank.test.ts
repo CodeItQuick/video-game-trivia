@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import onCallDeveloperQuestions from '../src/observability_questions/on_call_developer.js';
-import serviceOwnerQuestions from '../src/observability_questions/service_owner.js';
-import sreQuestions from '../src/observability_questions/sre.js';
-import principalSreQuestions from '../src/observability_questions/principal_sre.js';
-import { OBSERVABILITY_CATEGORIES } from '../src/observability_questions/observability-categories.js';
+import onCallDeveloperQuestions from '../src/observability-questions/on-call-developer.js';
+import serviceOwnerQuestions from '../src/observability-questions/service-owner.js';
+import sreQuestions from '../src/observability-questions/sre.js';
+import principalSreQuestions from '../src/observability-questions/principal-sre.js';
+import { OBSERVABILITY_CATEGORIES } from '../src/observability-questions/observability-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

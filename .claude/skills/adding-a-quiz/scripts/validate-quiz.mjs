@@ -56,8 +56,8 @@ const field = (src, key) => src.match(new RegExp(key + ":\\s*'([^']*)'"))?.[1];
 function bankTiers(questionerSource) {
     const dirs = new Set();
     const files = [];
-    for (const m of questionerSource.matchAll(/from\s*["']\.\.?\/(\w+)\/([\w-]+)(?:\.js)?["']/g)) {
-        if (!m[1].endsWith('_questions')) continue;
+    for (const m of questionerSource.matchAll(/from\s*["']\.\.?\/([\w-]+)\/([\w-]+)(?:\.js)?["']/g)) {
+        if (!m[1].endsWith('-questions')) continue;
         dirs.add(m[1]);
         files.push([m[1], m[2]]);
     }
@@ -169,7 +169,7 @@ function checkQuiz(symbol) {
 
     const tiers = bankTiers(questionerSource);
     if (tiers.dirs.length === 0) {
-        notes.push('questioner imports no *_questions bank directly');
+        notes.push('questioner imports no *-questions bank directly');
         return { id, failures, notes };
     }
     // A likert survey re-exports its banks through an index, so count the

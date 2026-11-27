@@ -1,7 +1,7 @@
 # Agents & Tool Use: Practice Evidence
 
 - **Area:** `agentic_coding`
-- **Banks:** `domain/src/agentic_coding_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/agentic-coding-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 8
 - **Last researched:** 2026-11-08

@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/ai_code_review_questions/junior.js';
-import midQuestions from '../src/ai_code_review_questions/mid.js';
-import seniorQuestions from '../src/ai_code_review_questions/senior.js';
-import staffQuestions from '../src/ai_code_review_questions/staff.js';
-import { AI_CODE_REVIEW_CATEGORIES } from '../src/ai_code_review_questions/ai-code-review-categories.js';
+import juniorQuestions from '../src/ai-code-review-questions/junior.js';
+import midQuestions from '../src/ai-code-review-questions/mid.js';
+import seniorQuestions from '../src/ai-code-review-questions/senior.js';
+import staffQuestions from '../src/ai-code-review-questions/staff.js';
+import { AI_CODE_REVIEW_CATEGORIES } from '../src/ai-code-review-questions/ai-code-review-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

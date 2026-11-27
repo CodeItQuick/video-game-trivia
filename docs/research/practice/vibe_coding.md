@@ -1,7 +1,7 @@
 # Vibe Coding: Practice Evidence
 
 - **Area:** `vibe_coding`
-- **Banks:** `domain/src/vibe_coding_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/vibe-coding-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 8
 - **Last researched:** 2026-11-11

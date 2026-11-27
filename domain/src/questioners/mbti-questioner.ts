@@ -1,8 +1,8 @@
 import {Question} from "../question";
-import introExtraversionQuestions from "../dev_personality_questions/intro_extra_questions";
-import intuitionSensingQuestions from "../dev_personality_questions/intuition_sensing_questions";
-import feelingThinkingQuestions from "../dev_personality_questions/feeling_thinking_questions";
-import judgingPerceivingQuestions from "../dev_personality_questions/judging_perceiving_questions";
+import introExtraversionQuestions from "../dev-personality-questions/intro-extra-questions";
+import intuitionSensingQuestions from "../dev-personality-questions/intuition-sensing-questions";
+import feelingThinkingQuestions from "../dev-personality-questions/feeling-thinking-questions";
+import judgingPerceivingQuestions from "../dev-personality-questions/judging-perceiving-questions";
 import {IQuestioner} from "./questioner-interface.js";
 
 /**

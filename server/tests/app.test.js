@@ -8,8 +8,8 @@ import { storeResults } from './support/results.js';
 const require = createRequire(import.meta.url);
 
 // The first question of each bank. A draw fixed at 0 asks it first.
-const FIRST_JUNIOR_DEV = require('../src/domain/dist/dev_questions/junior_dev.js').default[0];
-const FIRST_JUNIOR_TESTER = require('../src/domain/dist/software_testing_questions/junior_tester.js').default[0];
+const FIRST_JUNIOR_DEV = require('../src/domain/dist/dev-questions/junior-dev.js').default[0];
+const FIRST_JUNIOR_TESTER = require('../src/domain/dist/software-testing-questions/junior-tester.js').default[0];
 
 // app.js:152 makes a session id with crypto.randomUUID().
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;

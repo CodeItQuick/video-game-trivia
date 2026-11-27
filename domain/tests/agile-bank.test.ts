@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import teamMemberQuestions from '../src/agile_questions/team_member.js';
-import scrumMasterQuestions from '../src/agile_questions/scrum_master.js';
-import agileCoachQuestions from '../src/agile_questions/agile_coach.js';
-import enterpriseCoachQuestions from '../src/agile_questions/enterprise_coach.js';
-import { AGILE_CATEGORIES } from '../src/agile_questions/agile-categories.js';
+import teamMemberQuestions from '../src/agile-questions/team-member.js';
+import scrumMasterQuestions from '../src/agile-questions/scrum-master.js';
+import agileCoachQuestions from '../src/agile-questions/agile-coach.js';
+import enterpriseCoachQuestions from '../src/agile-questions/enterprise-coach.js';
+import { AGILE_CATEGORIES } from '../src/agile-questions/agile-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

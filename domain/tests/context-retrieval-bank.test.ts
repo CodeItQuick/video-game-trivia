@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/context_retrieval_questions/junior.js';
-import midQuestions from '../src/context_retrieval_questions/mid.js';
-import seniorQuestions from '../src/context_retrieval_questions/senior.js';
-import staffQuestions from '../src/context_retrieval_questions/staff.js';
-import { CONTEXT_RETRIEVAL_CATEGORIES } from '../src/context_retrieval_questions/context-retrieval-categories.js';
+import juniorQuestions from '../src/context-retrieval-questions/junior.js';
+import midQuestions from '../src/context-retrieval-questions/mid.js';
+import seniorQuestions from '../src/context-retrieval-questions/senior.js';
+import staffQuestions from '../src/context-retrieval-questions/staff.js';
+import { CONTEXT_RETRIEVAL_CATEGORIES } from '../src/context-retrieval-questions/context-retrieval-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

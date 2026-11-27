@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/ai_workflow_questions/junior.js';
-import midQuestions from '../src/ai_workflow_questions/mid.js';
-import seniorQuestions from '../src/ai_workflow_questions/senior.js';
-import staffQuestions from '../src/ai_workflow_questions/staff.js';
-import { AI_WORKFLOW_CATEGORIES } from '../src/ai_workflow_questions/ai-workflow-categories.js';
+import juniorQuestions from '../src/ai-workflow-questions/junior.js';
+import midQuestions from '../src/ai-workflow-questions/mid.js';
+import seniorQuestions from '../src/ai-workflow-questions/senior.js';
+import staffQuestions from '../src/ai-workflow-questions/staff.js';
+import { AI_WORKFLOW_CATEGORIES } from '../src/ai-workflow-questions/ai-workflow-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

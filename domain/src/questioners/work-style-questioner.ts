@@ -1,13 +1,13 @@
 import { Question } from '../question.js';
 import { IQuestioner } from './questioner-interface.js';
-import { workStyleBank } from '../work_style_questions/index.js';
+import { workStyleBank } from '../work-style-questions/index.js';
 import {
     WorkStyleRawQuestion,
     WorkStyleFactorTag,
     WORK_STYLE_FACTORS,
     WORK_STYLE_FACTOR_LABELS,
     QUESTIONS_PER_FACTOR,
-} from '../work_style_questions/work-style-question.js';
+} from '../work-style-questions/work-style-question.js';
 
 // A five-point Likert scale: guess index 0-4 maps to weight 1-5.
 const LIKERT_SCALE_LABELS = [

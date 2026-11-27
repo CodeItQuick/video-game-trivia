@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import securityAnalystQuestions from '../src/security_questions/security_analyst.js';
-import penetrationTesterQuestions from '../src/security_questions/penetration_tester.js';
-import securityEngineerQuestions from '../src/security_questions/security_engineer.js';
-import cisoQuestions from '../src/security_questions/ciso.js';
-import { SECURITY_CATEGORIES } from '../src/security_questions/security-categories.js';
+import securityAnalystQuestions from '../src/security-questions/security-analyst.js';
+import penetrationTesterQuestions from '../src/security-questions/penetration-tester.js';
+import securityEngineerQuestions from '../src/security-questions/security-engineer.js';
+import cisoQuestions from '../src/security-questions/ciso.js';
+import { SECURITY_CATEGORIES } from '../src/security-questions/security-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

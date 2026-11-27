@@ -80,7 +80,7 @@ describe('TieredQuestioner', () => {
     });
 
     it('draws from the whole of an uneven tier, not the size of the smallest one', () => {
-        // dev_questions is easy 50 / medium 162 / hard 170 / extreme 167. A
+        // dev-questions is easy 50 / medium 162 / hard 170 / extreme 167. A
         // Math.min across the four truncated every tier to 50, hiding 349
         // questions from every player. A short easy tier must not cap medium.
         const questioner = new TieredQuestioner(
@@ -239,7 +239,7 @@ describe('TieredQuestioner', () => {
     });
 
     it('getCurrentQuestion() attaches researched citations by matching the question stem', () => {
-        // Verbatim stem from senior_tester.ts#2, which the software_testing
+        // Verbatim stem from senior-tester.ts#2, which the software_testing
         // ledger keys to claim -17. If the stem is reworded, the generator
         // fails the build before this test can go stale.
         const stem = 'What is the strongest case for changing it?';

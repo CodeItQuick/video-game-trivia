@@ -1,8 +1,8 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import apiConsumerQuestions from '../api_design_questions/api_consumer.js';
-import apiDeveloperQuestions from '../api_design_questions/api_developer.js';
-import apiDesignerQuestions from '../api_design_questions/api_designer.js';
-import principalApiArchitectQuestions from '../api_design_questions/principal_api_architect.js';
+import apiConsumerQuestions from '../api-design-questions/api-consumer.js';
+import apiDeveloperQuestions from '../api-design-questions/api-developer.js';
+import apiDesignerQuestions from '../api-design-questions/api-designer.js';
+import principalApiArchitectQuestions from '../api-design-questions/principal-api-architect.js';
 
 export class ApiDesignQuestioner extends TieredQuestioner {
     constructor() {

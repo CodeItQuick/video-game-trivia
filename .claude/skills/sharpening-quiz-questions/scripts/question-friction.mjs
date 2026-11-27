@@ -1,8 +1,8 @@
 // Friction gate for RawQuestion banks: how much a player must read before the
 // options make sense. See the Friction Budget section of SKILL.md.
 //
-//   node scripts/question-friction.mjs domain/src/software_testing_questions
-//   node scripts/question-friction.mjs domain/src/software_testing_questions/senior_tester.ts
+//   node scripts/question-friction.mjs domain/src/software-testing-questions
+//   node scripts/question-friction.mjs domain/src/software-testing-questions/senior-tester.ts
 //
 // Exits 1 when any question is flagged, so it can gate a commit.
 //
@@ -12,7 +12,7 @@
 // option the stem was never the thing under suspicion. This one measures the
 // other half: the words a player reads before an option means anything.
 //
-// The budget is not invented. It is read off junior_tester.ts and mid_tester.ts,
+// The budget is not invented. It is read off junior-tester.ts and mid-tester.ts,
 // the two files already in the short form and already comfortable to read:
 //
 //   junior_tester   setup avg 16.7   stem avg 5.0   combined max 26

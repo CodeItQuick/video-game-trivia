@@ -1,6 +1,6 @@
 ---
 name: adding-a-quiz
-description: Use when adding a new quiz to this app end to end, when a quiz starts from a track branch but plays the wrong questions or renders the developer quiz's results screens, or when a QUIZ- ticket says "domain + frontend" (QUIZ-024 Code Quality, QUIZ-048 Software Testing, QUIZ-025 Leadership). Covers domain/src/<topic>_questions, domain/src/questioners/questioner-factory.ts, domain/src/role-track.ts, frontend/src/quizzes/<topic>/ and frontend/src/quiz-registry/quiz-registry.ts. Also use when a quiz was added and the tests, the questioner-factory registration or the built server/src/domain/dist output turn out to be missing.
+description: Use when adding a new quiz to this app end to end, when a quiz starts from a track branch but plays the wrong questions or renders the developer quiz's results screens, or when a QUIZ- ticket says "domain + frontend" (QUIZ-024 Code Quality, QUIZ-048 Software Testing, QUIZ-025 Leadership). Covers domain/src/<topic>-questions, domain/src/questioners/questioner-factory.ts, domain/src/role-track.ts, frontend/src/quizzes/<topic>/ and frontend/src/quiz-registry/quiz-registry.ts. Also use when a quiz was added and the tests, the questioner-factory registration or the built server/src/domain/dist output turn out to be missing.
 ---
 
 # Adding a Quiz
@@ -50,7 +50,7 @@ directory before believing a ticket.
 - A `QUIZ-` ticket whose acceptance criteria say "Same structure as QUIZ-018"
 - A quiz starts from a branch but plays developer questions, or its Game Over
   screen looks like the developer one
-- A `<topic>_questions/` bank exists in `domain/src/` with no quiz in front of it
+- A `<topic>-questions/` bank exists in `domain/src/` with no quiz in front of it
 - Adding a Likert survey variant, which is the same process with a different
   questioner base and no `mmr`
 

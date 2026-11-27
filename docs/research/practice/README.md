@@ -6,7 +6,7 @@ Each `<area>.md` here is the evidence base behind one quiz area. A ledger holds:
 - **Research log** and **Open gaps** — what has been researched and what has not.
 - **Sources** — the numbered papers, with links.
 
-The `Questions` column is what connects research to the product. A reference looks like `senior_tester.ts#2:key`: bank file, 1-based question number, role.
+The `Questions` column is what connects research to the product. A reference looks like `senior-tester.ts#2:key`: bank file, 1-based question number, role.
 
 | Role | Meaning | Shown to players |
 |---|---|---|
@@ -52,7 +52,7 @@ Only `software_testing` is enabled today. To add another, no application code ch
 ## Notes for whoever renders this
 
 - **Folklore claims cite no papers.** Every `distractor`-role claim is graded `folklore` with an empty Sources cell. Render the claim and grade with no source list.
-- **The ledger does not record which option carried the folklore.** A reference is `senior_tester.ts#2:distractor`, with no letter, so nothing may say "option b encoded this".
+- **The ledger does not record which option carried the folklore.** A reference is `senior-tester.ts#2:distractor`, with no letter, so nothing may say "option b encoded this".
 - **Answers are shuffled before display**, so nothing may refer to an option by position.
 - **Most questions have no citations.** That is the normal case, not an error state.
 

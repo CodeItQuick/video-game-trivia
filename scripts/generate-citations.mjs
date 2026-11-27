@@ -6,7 +6,7 @@
 //
 // The ledger is the single source of truth: it holds the claim text, the
 // evidence grade and the source papers, and its `Questions` column already
-// maps claims to individual questions (`senior_tester.ts#2:key`). This script
+// maps claims to individual questions (`senior-tester.ts#2:key`). This script
 // inverts that mapping into something the runtime can look up.
 //
 //   node scripts/generate-citations.mjs                            # enabled areas
@@ -51,7 +51,7 @@ const QUESTION_STEM = /question:\s*'((?:[^'\\]|\\.)*)'/g;
 
 class GenerationError extends Error {}
 
-/** `- **Banks:** \`domain/src/x_questions/{a,b}.ts\`` -> ['.../a.ts', '.../b.ts'] */
+/** `- **Banks:** \`domain/src/x-questions/{a,b}.ts\`` -> ['.../a.ts', '.../b.ts'] */
 function bankFilesFrom(ledgerText, area) {
     const line = ledgerText.match(/^-\s+\*\*Banks:\*\*\s*(.+?)\s*$/m);
     if (!line) throw new GenerationError(`${area}: ledger has no "Banks:" line`);

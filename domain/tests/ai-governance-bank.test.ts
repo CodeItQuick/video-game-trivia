@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/ai_governance_questions/junior.js';
-import midQuestions from '../src/ai_governance_questions/mid.js';
-import seniorQuestions from '../src/ai_governance_questions/senior.js';
-import staffQuestions from '../src/ai_governance_questions/staff.js';
-import { AI_GOVERNANCE_CATEGORIES } from '../src/ai_governance_questions/ai-governance-categories.js';
+import juniorQuestions from '../src/ai-governance-questions/junior.js';
+import midQuestions from '../src/ai-governance-questions/mid.js';
+import seniorQuestions from '../src/ai-governance-questions/senior.js';
+import staffQuestions from '../src/ai-governance-questions/staff.js';
+import { AI_GOVERNANCE_CATEGORIES } from '../src/ai-governance-questions/ai-governance-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

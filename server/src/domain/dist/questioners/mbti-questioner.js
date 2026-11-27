@@ -5,10 +5,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MBTIQuestioner = void 0;
 const question_1 = require("../question");
-const intro_extra_questions_1 = __importDefault(require("../dev_personality_questions/intro_extra_questions"));
-const intuition_sensing_questions_1 = __importDefault(require("../dev_personality_questions/intuition_sensing_questions"));
-const feeling_thinking_questions_1 = __importDefault(require("../dev_personality_questions/feeling_thinking_questions"));
-const judging_perceiving_questions_1 = __importDefault(require("../dev_personality_questions/judging_perceiving_questions"));
+const intro_extra_questions_1 = __importDefault(require("../dev-personality-questions/intro-extra-questions"));
+const intuition_sensing_questions_1 = __importDefault(require("../dev-personality-questions/intuition-sensing-questions"));
+const feeling_thinking_questions_1 = __importDefault(require("../dev-personality-questions/feeling-thinking-questions"));
+const judging_perceiving_questions_1 = __importDefault(require("../dev-personality-questions/judging-perceiving-questions"));
 /**
 MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
 - E/I (Extraversion/Introversion)

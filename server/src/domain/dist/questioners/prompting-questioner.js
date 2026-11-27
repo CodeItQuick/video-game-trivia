@@ -5,11 +5,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PromptingQuestioner = void 0;
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
-const junior_js_1 = __importDefault(require("../prompting_questions/junior.js"));
-const mid_js_1 = __importDefault(require("../prompting_questions/mid.js"));
-const senior_js_1 = __importDefault(require("../prompting_questions/senior.js"));
-const staff_js_1 = __importDefault(require("../prompting_questions/staff.js"));
-const prompting_categories_js_1 = require("../prompting_questions/prompting-categories.js");
+const junior_js_1 = __importDefault(require("../prompting-questions/junior.js"));
+const mid_js_1 = __importDefault(require("../prompting-questions/mid.js"));
+const senior_js_1 = __importDefault(require("../prompting-questions/senior.js"));
+const staff_js_1 = __importDefault(require("../prompting-questions/staff.js"));
+const prompting_categories_js_1 = require("../prompting-questions/prompting-categories.js");
 class PromptingQuestioner extends tiered_questioner_js_1.TieredQuestioner {
     categories = prompting_categories_js_1.PROMPTING_CATEGORIES;
     constructor() {

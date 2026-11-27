@@ -1,8 +1,8 @@
 import {Question} from "../question";
-import directiveFacilitativeQuestions from "../leadership_questions/directive_facilitative";
-import analyticalIntuitiveQuestions from "../leadership_questions/analytical_intuitive";
-import taskPeopleQuestions from "../leadership_questions/task_people";
-import assertiveCollaborativeQuestions from "../leadership_questions/assertive_collaborative";
+import directiveFacilitativeQuestions from "../leadership-questions/directive-facilitative";
+import analyticalIntuitiveQuestions from "../leadership-questions/analytical-intuitive";
+import taskPeopleQuestions from "../leadership-questions/task-people";
+import assertiveCollaborativeQuestions from "../leadership-questions/assertive-collaborative";
 import {IQuestioner} from "./questioner-interface.js";
 
 type Pole = 'D' | 'F' | 'A' | 'U' | 'T' | 'P' | 'S' | 'C';

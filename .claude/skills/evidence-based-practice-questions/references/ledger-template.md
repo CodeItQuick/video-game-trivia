@@ -15,7 +15,7 @@ them. Do not rename `## Claims ledger`, `## Research log`, `## Open gaps` or
 # <Area>: Practice Evidence
 
 - **Area:** `devops`
-- **Banks:** `domain/src/devops_questions/{sre,platform,staff}.ts`
+- **Banks:** `domain/src/devops-questions/{sre,platform,staff}.ts`
 - **Maturity:** L1
 - **Passes:** 1
 - **Last researched:** YYYY-MM-DD

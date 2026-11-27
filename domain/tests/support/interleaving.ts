@@ -1,5 +1,5 @@
 import { interleaveByFactor } from '../../src/questioners/work-style-questioner.js';
-import { workStyleBank } from '../../src/work_style_questions/index.js';
+import { workStyleBank } from '../../src/work-style-questions/index.js';
 
 /**
 Measuring what `interleaveByFactor` produced.

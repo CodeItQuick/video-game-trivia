@@ -16,7 +16,7 @@ import { pathToFileURL } from 'node:url';
 
 /** Paths whose coverage says nothing about whether the code is tested. */
 const NOT_LOGIC = [
-    /_questions\//,     // question banks: arrays of literals
+    /-questions\//,   // question banks: arrays of literals
     /\/generated\//,    // generated citation tables
     /\/tests?\//,       // the tests and their support modules
     /\.definition\.ts$/, // one-statement quiz config objects

@@ -132,7 +132,7 @@ pipeline buys less than a person reading survivors.
   cannot tell you a reached file is tested, and in this repo it has already
   failed to.
 - **Read the logic-only figure.** Question banks and generated tables make the
-  headline meaningless. `weakest-covered.mjs` excludes `*_questions/`,
+  headline meaningless. `weakest-covered.mjs` excludes `*-questions/`,
   `generated/` and `tests/`.
 - **Never gate on a mutation score.** The cheapest way to raise it is a test
   that kills a mutant without asserting anything a reader would recognise.

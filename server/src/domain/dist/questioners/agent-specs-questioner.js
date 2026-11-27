@@ -5,11 +5,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AgentSpecsQuestioner = void 0;
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
-const junior_js_1 = __importDefault(require("../agent_specs_questions/junior.js"));
-const mid_js_1 = __importDefault(require("../agent_specs_questions/mid.js"));
-const senior_js_1 = __importDefault(require("../agent_specs_questions/senior.js"));
-const staff_js_1 = __importDefault(require("../agent_specs_questions/staff.js"));
-const agent_specs_categories_js_1 = require("../agent_specs_questions/agent-specs-categories.js");
+const junior_js_1 = __importDefault(require("../agent-specs-questions/junior.js"));
+const mid_js_1 = __importDefault(require("../agent-specs-questions/mid.js"));
+const senior_js_1 = __importDefault(require("../agent-specs-questions/senior.js"));
+const staff_js_1 = __importDefault(require("../agent-specs-questions/staff.js"));
+const agent_specs_categories_js_1 = require("../agent-specs-questions/agent-specs-categories.js");
 class AgentSpecsQuestioner extends tiered_questioner_js_1.TieredQuestioner {
     categories = agent_specs_categories_js_1.AGENT_SPECS_CATEGORIES;
     constructor() {

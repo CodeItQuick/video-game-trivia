@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import architectQuestions from '../src/system_design_questions/architect.js';
-import principalQuestions from '../src/system_design_questions/principal.js';
-import staffQuestions from '../src/system_design_questions/staff.js';
-import distinguishedQuestions from '../src/system_design_questions/distinguished.js';
-import { SYSTEM_DESIGN_CATEGORIES } from '../src/system_design_questions/system-design-categories.js';
+import architectQuestions from '../src/system-design-questions/architect.js';
+import principalQuestions from '../src/system-design-questions/principal.js';
+import staffQuestions from '../src/system-design-questions/staff.js';
+import distinguishedQuestions from '../src/system-design-questions/distinguished.js';
+import { SYSTEM_DESIGN_CATEGORIES } from '../src/system-design-questions/system-design-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

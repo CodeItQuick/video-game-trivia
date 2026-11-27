@@ -1,8 +1,8 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import uiDeveloperQuestions from '../frontend_questions/ui_developer.js';
-import frontendDeveloperQuestions from '../frontend_questions/frontend_developer.js';
-import seniorFrontendQuestions from '../frontend_questions/senior_frontend.js';
-import principalFrontendQuestions from '../frontend_questions/principal_frontend.js';
+import uiDeveloperQuestions from '../frontend-questions/ui-developer.js';
+import frontendDeveloperQuestions from '../frontend-questions/frontend-developer.js';
+import seniorFrontendQuestions from '../frontend-questions/senior-frontend.js';
+import principalFrontendQuestions from '../frontend-questions/principal-frontend.js';
 
 export class FrontendQuestioner extends TieredQuestioner {
     constructor() {

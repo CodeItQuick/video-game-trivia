@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/vibe_coding_questions/junior.js';
-import midQuestions from '../src/vibe_coding_questions/mid.js';
-import seniorQuestions from '../src/vibe_coding_questions/senior.js';
-import staffQuestions from '../src/vibe_coding_questions/staff.js';
-import { VIBE_CODING_CATEGORIES } from '../src/vibe_coding_questions/vibe-coding-categories.js';
+import juniorQuestions from '../src/vibe-coding-questions/junior.js';
+import midQuestions from '../src/vibe-coding-questions/mid.js';
+import seniorQuestions from '../src/vibe-coding-questions/senior.js';
+import staffQuestions from '../src/vibe-coding-questions/staff.js';
+import { VIBE_CODING_CATEGORIES } from '../src/vibe-coding-questions/vibe-coding-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

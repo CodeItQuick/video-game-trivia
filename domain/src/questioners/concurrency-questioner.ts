@@ -1,8 +1,8 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import concurrentNoviceQuestions from '../concurrency_questions/concurrent_novice.js';
-import concurrentDeveloperQuestions from '../concurrency_questions/concurrent_developer.js';
-import systemsEngineerQuestions from '../concurrency_questions/systems_engineer.js';
-import principalSystemsEngineerQuestions from '../concurrency_questions/principal_systems_engineer.js';
+import concurrentNoviceQuestions from '../concurrency-questions/concurrent-novice.js';
+import concurrentDeveloperQuestions from '../concurrency-questions/concurrent-developer.js';
+import systemsEngineerQuestions from '../concurrency-questions/systems-engineer.js';
+import principalSystemsEngineerQuestions from '../concurrency-questions/principal-systems-engineer.js';
 
 export class ConcurrencyQuestioner extends TieredQuestioner {
     constructor() {

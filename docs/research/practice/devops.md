@@ -1,7 +1,7 @@
 # Devops — Practice Evidence
 
 - **Area:** `devops`
-- **Banks:** `domain/src/devops_questions/{rookie,sre,platform,staff}.ts`
+- **Banks:** `domain/src/devops-questions/{rookie,sre,platform,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 11
 - **Last researched:** 2026-09-10
@@ -415,11 +415,11 @@ Still not reached, carried forward from pass 1:
 - **rookie.ts is in scope as of 2026-09-10 and is entirely unqueried.** QUIZ-231 added it to
   the `Banks:` line above. It was excluded when the bank held ten entry-tier questions; at 400 it
   holds a hundred, a quarter of the bank that could never key a claim or show a player a source.
-  `agile` made the same move for `team_member.ts`, on the reason that every candidate starts at the
+  `agile` made the same move for `team-member.ts`, on the reason that every candidate starts at the
   entry tier and most never leave it. Every claim this ledger holds was chosen for a senior rung, so
   the entry-rung half of each category is the gap QUIZ-235 and QUIZ-236 must not overlook.
 
-**Note on the bank:** `domain/src/devops_questions/` was revised on 2026-08-23 by
+**Note on the bank:** `domain/src/devops-questions/` was revised on 2026-08-23 by
 `sharpening-quiz-questions`, which converted 34 of 40 stems from definitional recall to scenarios.
 Question indices are unchanged and no `Questions` rows exist yet, so nothing in this ledger is
 invalidated. But several revised questions now assert practice claims rather than defining terms —

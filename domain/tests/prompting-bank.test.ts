@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/prompting_questions/junior.js';
-import midQuestions from '../src/prompting_questions/mid.js';
-import seniorQuestions from '../src/prompting_questions/senior.js';
-import staffQuestions from '../src/prompting_questions/staff.js';
-import { PROMPTING_CATEGORIES } from '../src/prompting_questions/prompting-categories.js';
+import juniorQuestions from '../src/prompting-questions/junior.js';
+import midQuestions from '../src/prompting-questions/mid.js';
+import seniorQuestions from '../src/prompting-questions/senior.js';
+import staffQuestions from '../src/prompting-questions/staff.js';
+import { PROMPTING_CATEGORIES } from '../src/prompting-questions/prompting-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

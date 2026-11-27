@@ -3,8 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.WorkStyleQuestioner = void 0;
 exports.interleaveByFactor = interleaveByFactor;
 const question_js_1 = require("../question.js");
-const index_js_1 = require("../work_style_questions/index.js");
-const work_style_question_js_1 = require("../work_style_questions/work-style-question.js");
+const index_js_1 = require("../work-style-questions/index.js");
+const work_style_question_js_1 = require("../work-style-questions/work-style-question.js");
 // A five-point Likert scale: guess index 0-4 maps to weight 1-5.
 const LIKERT_SCALE_LABELS = [
     'Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree'

@@ -101,7 +101,7 @@ export class TieredQuestioner implements IQuestioner {
         // Every tier loads whole. Tiers are drawn from independently and a
         // sitting asks 10 questions, so an uneven bank costs nothing; the
         // previous Math.min across all four truncated every tier to the
-        // smallest, which hid 349 of dev_questions' 552 from every player.
+        // smallest, which hid 349 of dev-questions' 552 from every player.
         this.easy    = this.loadQuestions(easyRaw,    100);
         this.medium  = this.loadQuestions(mediumRaw,  200);
         this.hard    = this.loadQuestions(hardRaw,    300);

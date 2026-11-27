@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/ai_security_questions/junior.js';
-import midQuestions from '../src/ai_security_questions/mid.js';
-import seniorQuestions from '../src/ai_security_questions/senior.js';
-import staffQuestions from '../src/ai_security_questions/staff.js';
-import { AI_SECURITY_CATEGORIES } from '../src/ai_security_questions/ai-security-categories.js';
+import juniorQuestions from '../src/ai-security-questions/junior.js';
+import midQuestions from '../src/ai-security-questions/mid.js';
+import seniorQuestions from '../src/ai-security-questions/senior.js';
+import staffQuestions from '../src/ai-security-questions/staff.js';
+import { AI_SECURITY_CATEGORIES } from '../src/ai-security-questions/ai-security-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

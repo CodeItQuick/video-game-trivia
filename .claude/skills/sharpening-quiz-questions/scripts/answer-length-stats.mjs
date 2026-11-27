@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Scans a domain/src/*_questions/*.ts file (RawQuestion format: question/a/b/c/d/e/f/mmr/tags,
+// Scans a domain/src/*-questions/*.ts file (RawQuestion format: question/a/b/c/d/e/f/mmr/tags,
 // one field per line) and reports word-count stats per answer slot, flagging questions where
 // the correct answer (c) is a length outlier vs the wrong answers (a, b, e). Length is the most
 // common "tell" that lets someone guess without knowing the material.

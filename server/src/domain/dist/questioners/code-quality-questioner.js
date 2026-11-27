@@ -5,11 +5,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CodeQualityQuestioner = void 0;
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
-const code_reviewer_js_1 = __importDefault(require("../code_quality_questions/code_reviewer.js"));
-const clean_coder_js_1 = __importDefault(require("../code_quality_questions/clean_coder.js"));
-const software_craftsperson_js_1 = __importDefault(require("../code_quality_questions/software_craftsperson.js"));
-const principal_engineer_js_1 = __importDefault(require("../code_quality_questions/principal_engineer.js"));
-const code_quality_categories_js_1 = require("../code_quality_questions/code-quality-categories.js");
+const code_reviewer_js_1 = __importDefault(require("../code-quality-questions/code-reviewer.js"));
+const clean_coder_js_1 = __importDefault(require("../code-quality-questions/clean-coder.js"));
+const software_craftsperson_js_1 = __importDefault(require("../code-quality-questions/software-craftsperson.js"));
+const principal_engineer_js_1 = __importDefault(require("../code-quality-questions/principal-engineer.js"));
+const code_quality_categories_js_1 = require("../code-quality-questions/code-quality-categories.js");
 class CodeQualityQuestioner extends tiered_questioner_js_1.TieredQuestioner {
     /**
     QUIZ-210. The subcategories a sitting can be drafted from. A bank that

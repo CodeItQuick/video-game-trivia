@@ -1,9 +1,9 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import architectQuestions from '../system_design_questions/architect.js';
-import principalQuestions from '../system_design_questions/principal.js';
-import staffQuestions from '../system_design_questions/staff.js';
-import distinguishedQuestions from '../system_design_questions/distinguished.js';
-import { SYSTEM_DESIGN_CATEGORIES } from '../system_design_questions/system-design-categories.js';
+import architectQuestions from '../system-design-questions/architect.js';
+import principalQuestions from '../system-design-questions/principal.js';
+import staffQuestions from '../system-design-questions/staff.js';
+import distinguishedQuestions from '../system-design-questions/distinguished.js';
+import { SYSTEM_DESIGN_CATEGORIES } from '../system-design-questions/system-design-categories.js';
 
 export class SystemDesignQuestioner extends TieredQuestioner {
     /**

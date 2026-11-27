@@ -1,7 +1,7 @@
 # AI Security: Practice Evidence
 
 - **Area:** `ai_security`
-- **Banks:** `domain/src/ai_security_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/ai-security-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 6
 - **Last researched:** 2026-11-11
@@ -15,7 +15,7 @@ security of code that a developer writes, and that includes code that an AI
 assistant wrote for the developer: the vulnerability rate of generated code,
 developer trust in an AI suggestion, AI code review that misses a vulnerability,
 and static tools run over generated code (`security-40`, `-48`, `-68`, `-75`,
-`-135`). Its six categories in `domain/src/security_questions/security-categories.ts`
+`-135`). Its six categories in `domain/src/security-questions/security-categories.ts`
 decide an outcome at the login, in the person, in the reviewer, in the tool, in
 the design and in the organisation. None of them is a system that runs a model.
 **This ledger owns attacks on a system that runs a model:** instructions that

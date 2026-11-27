@@ -25,10 +25,10 @@ views, one definition, one test. That is the intersection.
 ## Domain half — always first
 
 ```
-domain/src/<topic>_questions/<tier-1>.ts      10 questions
-domain/src/<topic>_questions/<tier-2>.ts      10 questions
-domain/src/<topic>_questions/<tier-3>.ts      10 questions
-domain/src/<topic>_questions/<tier-4>.ts      10 questions
+domain/src/<topic>-questions/<tier-1>.ts      10 questions
+domain/src/<topic>-questions/<tier-2>.ts      10 questions
+domain/src/<topic>-questions/<tier-3>.ts      10 questions
+domain/src/<topic>-questions/<tier-4>.ts      10 questions
 domain/src/questioners/<topic>-questioner.ts   extends TieredQuestioner
 domain/src/questioners/questioner-factory.ts   one `if` line + one import
 domain/tests/questioner-factory.test.ts       one case for the new type

@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/llm_evaluation_questions/junior.js';
-import midQuestions from '../src/llm_evaluation_questions/mid.js';
-import seniorQuestions from '../src/llm_evaluation_questions/senior.js';
-import staffQuestions from '../src/llm_evaluation_questions/staff.js';
-import { LLM_EVALUATION_CATEGORIES } from '../src/llm_evaluation_questions/llm-evaluation-categories.js';
+import juniorQuestions from '../src/llm-evaluation-questions/junior.js';
+import midQuestions from '../src/llm-evaluation-questions/mid.js';
+import seniorQuestions from '../src/llm-evaluation-questions/senior.js';
+import staffQuestions from '../src/llm-evaluation-questions/staff.js';
+import { LLM_EVALUATION_CATEGORIES } from '../src/llm-evaluation-questions/llm-evaluation-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

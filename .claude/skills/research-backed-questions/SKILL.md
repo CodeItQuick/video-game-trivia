@@ -1,6 +1,6 @@
 ---
 name: research-backed-questions
-description: Use when the work-style factor banks in domain/src/work_style_questions/ need to be checked against research — when asked whether an item actually measures its factor, when the evidence base for the nine-factor instrument needs documenting, or when authoring or revising work-style Likert items. Researches one factor at a time via the Consensus connector, writes a cited note to docs/research/work-style/, and flags items that do not hold up. Does not rewrite items.
+description: Use when the work-style factor banks in domain/src/work-style-questions/ need to be checked against research — when asked whether an item actually measures its factor, when the evidence base for the nine-factor instrument needs documenting, or when authoring or revising work-style Likert items. Researches one factor at a time via the Consensus connector, writes a cited note to docs/research/work-style/, and flags items that do not hold up. Does not rewrite items.
 ---
 
 # Research-Backed Work-Style Questions
@@ -20,8 +20,8 @@ items. Flagging and rewriting are separate passes because the first is
 evidence-driven and the second is craft — collapsing them produces confident
 rewrites resting on thin sources.
 
-**Scope: work-style only.** The technical banks (`dev_questions`,
-`security_questions`, and the rest) are out of scope. Peer-reviewed literature
+**Scope: work-style only.** The technical banks (`dev-questions`,
+`security-questions`, and the rest) are out of scope. Peer-reviewed literature
 cannot adjudicate what a unit test is, and forcing this skill onto those files
 produces weak citations attached to strong-sounding claims.
 
@@ -41,7 +41,7 @@ That is form, not substance — use `sharpening-quiz-questions`, which owns it.
 |---|---|
 | Does this item measure the construct? | Can the answer be guessed from form? |
 | Evidence from literature | Measurable tells in the file |
-| Work-style Likert banks only | Any `*_questions/` bank |
+| Work-style Likert banks only | Any `*-questions/` bank |
 | Flags, never rewrites | Rewrites |
 
 Run this one first. It decides what an item should be about; the other decides
@@ -60,7 +60,7 @@ These break silently. Check them before and after any edit, with
 - **Reverse-scored balance.** Every bank currently runs 3–4 reverse items of 11.
   Reverse items exist to cancel acquiescence bias; the ratio is a research
   question this skill should answer, not drift.
-- **`factor` matches the file.** `do_it_now.ts` holds only `factor: 'do-it-now'`.
+- **`factor` matches the file.** `do-it-now.ts` holds only `factor: 'do-it-now'`.
 - **`domain/src` is the source.** `server/src/domain/dist/` is build output and is
   never hand-edited; it changes by running `npm run build` in `domain/`.
 - **No schema change to `WorkStyleRawQuestion`.** Traceability lives in the

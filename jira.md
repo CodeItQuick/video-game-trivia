@@ -33250,7 +33250,8 @@ still guards it.
 - The tests and the domain build pass
 
 ### QUIZ-863 · Kebab-case question folders and their files
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-27. A one-off codemod ran `git mv` on the 27 `domain/src/<area>_questions/` folders and the 50 snake_case files in them, then rewrote only the exact old paths in 101 files: imports, the ledger `Banks:` lines, the ledger `Questions` references (for example `senior-tester.ts#2:key`), two `require` paths in `server/tests/`, two ADRs and the skills. A read of the diff found only paths from the map. By hand, the skill scripts `validate-quiz.mjs`, `append-questions.mjs`, `bank-grid.mjs` and `weakest-covered.mjs` match `-questions`, and the skills and `domain/CLAUDE.md` name `<area>-questions`. The old folders are gone from `server/src/domain/dist`, with eight orphan files in `dev_personality_questions/` that had no source. `answered_questions` and `server/src/answered-questions.js` did not change. The domain errors went from 403 to 274, with 0 `filename-case` errors. `check:citations` reports 7937 questions cited. The domain (985), server (358) and frontend (1391) tests and the domain build pass. `.claude/rules/research-backed-questions.md` and `.claude/settings.local.json` still name old paths, for the person to change.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `unicorn/filename-case` checks folder names too. It reports the 26
 `domain/src/<area>_questions/` folders, and then the snake_case files inside
@@ -34276,7 +34277,7 @@ compare against the answer can fail.
 | QUIZ-860 | Other safe auto-fixes                                                                                                         | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-861 | Citation generator output passes lint                                                                                         | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-862 | Kebab-case domain files with no folder change                                                                                 | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-863 | Kebab-case question folders and their files                                                                                   | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-863 | Kebab-case question folders and their files                                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-864 | Kebab-case frontend test files                                                                                                | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-865 | Await member access                                                                                                           | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-866 | No null in domain production code                                                                                             | E60 Lint Error Fixes                         | P3 | No        |

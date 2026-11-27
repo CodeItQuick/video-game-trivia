@@ -5,11 +5,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ContextRetrievalQuestioner = void 0;
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
-const junior_js_1 = __importDefault(require("../context_retrieval_questions/junior.js"));
-const mid_js_1 = __importDefault(require("../context_retrieval_questions/mid.js"));
-const senior_js_1 = __importDefault(require("../context_retrieval_questions/senior.js"));
-const staff_js_1 = __importDefault(require("../context_retrieval_questions/staff.js"));
-const context_retrieval_categories_js_1 = require("../context_retrieval_questions/context-retrieval-categories.js");
+const junior_js_1 = __importDefault(require("../context-retrieval-questions/junior.js"));
+const mid_js_1 = __importDefault(require("../context-retrieval-questions/mid.js"));
+const senior_js_1 = __importDefault(require("../context-retrieval-questions/senior.js"));
+const staff_js_1 = __importDefault(require("../context-retrieval-questions/staff.js"));
+const context_retrieval_categories_js_1 = require("../context-retrieval-questions/context-retrieval-categories.js");
 class ContextRetrievalQuestioner extends tiered_questioner_js_1.TieredQuestioner {
     categories = context_retrieval_categories_js_1.CONTEXT_RETRIEVAL_CATEGORIES;
     constructor() {

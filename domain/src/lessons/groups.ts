@@ -1,13 +1,13 @@
-import { AGENTIC_CODING_CATEGORIES, type AgenticCodingCategory } from '../agentic_coding_questions/agentic-coding-categories.js';
-import { CONTEXT_RETRIEVAL_CATEGORIES, type ContextRetrievalCategory } from '../context_retrieval_questions/context-retrieval-categories.js';
-import { LLM_EVALUATION_CATEGORIES, type LLMEvaluationCategory } from '../llm_evaluation_questions/llm-evaluation-categories.js';
-import { LLM_FUNDAMENTALS_CATEGORIES, type LLMFundamentalsCategory } from '../llm_fundamentals_questions/llm-fundamentals-categories.js';
-import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting_questions/prompting-categories.js';
-import { VIBE_CODING_CATEGORIES, type VibeCodingCategory } from '../vibe_coding_questions/vibe-coding-categories.js';
-import { AGENT_SPECS_CATEGORIES, type AgentSpecsCategory } from '../agent_specs_questions/agent-specs-categories.js';
-import { LLM_APIS_CATEGORIES, type LLMApisCategory } from '../llm_apis_questions/llm-apis-categories.js';
-import { AI_WORKFLOW_CATEGORIES, type AIWorkflowCategory } from '../ai_workflow_questions/ai-workflow-categories.js';
-import { AI_CODE_REVIEW_CATEGORIES, type AICodeReviewCategory } from '../ai_code_review_questions/ai-code-review-categories.js';
+import { AGENTIC_CODING_CATEGORIES, type AgenticCodingCategory } from '../agentic-coding-questions/agentic-coding-categories.js';
+import { CONTEXT_RETRIEVAL_CATEGORIES, type ContextRetrievalCategory } from '../context-retrieval-questions/context-retrieval-categories.js';
+import { LLM_EVALUATION_CATEGORIES, type LLMEvaluationCategory } from '../llm-evaluation-questions/llm-evaluation-categories.js';
+import { LLM_FUNDAMENTALS_CATEGORIES, type LLMFundamentalsCategory } from '../llm-fundamentals-questions/llm-fundamentals-categories.js';
+import { PROMPTING_CATEGORIES, type PromptingCategory } from '../prompting-questions/prompting-categories.js';
+import { VIBE_CODING_CATEGORIES, type VibeCodingCategory } from '../vibe-coding-questions/vibe-coding-categories.js';
+import { AGENT_SPECS_CATEGORIES, type AgentSpecsCategory } from '../agent-specs-questions/agent-specs-categories.js';
+import { LLM_APIS_CATEGORIES, type LLMApisCategory } from '../llm-apis-questions/llm-apis-categories.js';
+import { AI_WORKFLOW_CATEGORIES, type AIWorkflowCategory } from '../ai-workflow-questions/ai-workflow-categories.js';
+import { AI_CODE_REVIEW_CATEGORIES, type AICodeReviewCategory } from '../ai-code-review-questions/ai-code-review-categories.js';
 
 /**
 The groups of an area's lessons, in reading order. QUIZ-584. One list holds

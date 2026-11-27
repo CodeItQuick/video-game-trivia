@@ -7,7 +7,7 @@ import {Questioner} from "../src/questioners/questioner";
 import {MBTIQuestioner} from "../src/questioners/mbti-questioner.js";
 import {WorkStyleQuestioner} from "../src/questioners/work-style-questioner.js";
 import {TieredQuestioner} from "../src/questioners/tiered-questioner.js";
-import seniorTesterQuestions from "../src/software_testing_questions/senior_tester.js";
+import seniorTesterQuestions from "../src/software-testing-questions/senior-tester.js";
 import {
     answerCorrectly,
     answerWrongly,
@@ -34,8 +34,8 @@ const STARTING_MMR = 2000;
 /**
 The lowest and highest question MMR in a developer bank.
 */
-const JUNIOR_MMR = { min: 40, max: 60 };    // domain/src/dev_questions/junior_dev.ts
-const MID_MMR = { min: 145, max: 185 };     // domain/src/dev_questions/mid_level_dev.ts
+const JUNIOR_MMR = { min: 40, max: 60 };    // domain/src/dev-questions/junior-dev.ts
+const MID_MMR = { min: 145, max: 185 };     // domain/src/dev-questions/mid-level-dev.ts
 
 const runner = {
     names: [] as string[],
@@ -255,7 +255,7 @@ describe('Game question details', () => {
         const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet");
         game.askQuestion();
-        // dev_questions is in no ledger, so this is the empty case the UI must
+        // dev-questions is in no ledger, so this is the empty case the UI must
         // treat as normal rather than as a missing field.
         expect(game.getLastQuestionDetails().citations).to.deep.eq([]);
     })

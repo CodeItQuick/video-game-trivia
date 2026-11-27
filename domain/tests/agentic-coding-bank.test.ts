@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/agentic_coding_questions/junior.js';
-import midQuestions from '../src/agentic_coding_questions/mid.js';
-import seniorQuestions from '../src/agentic_coding_questions/senior.js';
-import staffQuestions from '../src/agentic_coding_questions/staff.js';
-import { AGENTIC_CODING_CATEGORIES } from '../src/agentic_coding_questions/agentic-coding-categories.js';
+import juniorQuestions from '../src/agentic-coding-questions/junior.js';
+import midQuestions from '../src/agentic-coding-questions/mid.js';
+import seniorQuestions from '../src/agentic-coding-questions/senior.js';
+import staffQuestions from '../src/agentic-coding-questions/staff.js';
+import { AGENTIC_CODING_CATEGORIES } from '../src/agentic-coding-questions/agentic-coding-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

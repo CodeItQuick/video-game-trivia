@@ -6,7 +6,7 @@ import { lessonGroups } from '../src/lessons/groups.js';
 import { bossQuestions, lessonBanks } from '../src/lessons/boss-fight.js';
 import { areaOf, lessonIndex } from '../src/lessons/lesson-view.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
-import midFundamentals from '../src/llm_fundamentals_questions/mid.js';
+import midFundamentals from '../src/llm-fundamentals-questions/mid.js';
 
 const toggleStates = () => (toolSelection.show.graphic as Extract<Graphic, { kind: 'toggle' }>).states;
 

@@ -5,11 +5,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ObservabilityQuestioner = void 0;
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
-const on_call_developer_js_1 = __importDefault(require("../observability_questions/on_call_developer.js"));
-const service_owner_js_1 = __importDefault(require("../observability_questions/service_owner.js"));
-const sre_js_1 = __importDefault(require("../observability_questions/sre.js"));
-const principal_sre_js_1 = __importDefault(require("../observability_questions/principal_sre.js"));
-const observability_categories_js_1 = require("../observability_questions/observability-categories.js");
+const on_call_developer_js_1 = __importDefault(require("../observability-questions/on-call-developer.js"));
+const service_owner_js_1 = __importDefault(require("../observability-questions/service-owner.js"));
+const sre_js_1 = __importDefault(require("../observability-questions/sre.js"));
+const principal_sre_js_1 = __importDefault(require("../observability-questions/principal-sre.js"));
+const observability_categories_js_1 = require("../observability-questions/observability-categories.js");
 class ObservabilityQuestioner extends tiered_questioner_js_1.TieredQuestioner {
     /**
     QUIZ-192. The subcategories a sitting can be drafted from. A bank that

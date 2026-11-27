@@ -1,6 +1,6 @@
 ---
 name: sharpening-quiz-questions
-description: Use when revising or authoring multiple-choice question banks in domain/src/*_questions/*.ts (RawQuestion format: a, b, c, e are displayed, c is the only correct answer, no partial credit). Use it especially when the correct answer is guessable from length, phrasing, or tone rather than knowledge, when questions read like a textbook quiz instead of a conversational self-assessment, or when distractors are all equally easy/hard to eliminate.
+description: Use when revising or authoring multiple-choice question banks in domain/src/*-questions/*.ts (RawQuestion format: a, b, c, e are displayed, c is the only correct answer, no partial credit). Use it especially when the correct answer is guessable from length, phrasing, or tone rather than knowledge, when questions read like a textbook quiz instead of a conversational self-assessment, or when distractors are all equally easy/hard to eliminate.
 ---
 
 # Sharpening Quiz Questions
@@ -13,7 +13,7 @@ Multiple-choice question banks written in one pass tend to leak the answer throu
 
 Take a flag near the boundary as a prompt to look, not a verdict. If `c` cannot be trimmed inside the shape the other options use (see Option Parallelism), leave the length alone and sharpen a distractor instead, or accept the flag. Contorting `c` to satisfy this gate is what breaks the other two.
 
-**Confirmed baseline:** running `scripts/answer-length-stats.mjs` against this repo's own `software_testing_questions/*.ts` files showed `c` and `d` averaging 2x the word count of the wrong answers, with every question flagged. This is the default failure mode, so assume it's present until measured otherwise.
+**Confirmed baseline:** running `scripts/answer-length-stats.mjs` against this repo's own `software-testing-questions/*.ts` files showed `c` and `d` averaging 2x the word count of the wrong answers, with every question flagged. This is the default failure mode, so assume it's present until measured otherwise.
 
 **Answer format:** a question carries exactly four answers: `a`, `b`, `c` and `e`, shuffled before display. `c` is the only correct one. There is no partial credit.
 
@@ -21,7 +21,7 @@ Take a flag near the boundary as a prompt to look, not a verdict. If `c` cannot 
 
 ## Scope
 
-**In:** the `RawQuestion` text in `domain/src/*_questions/*.ts`. That is the
+**In:** the `RawQuestion` text in `domain/src/*-questions/*.ts`. That is the
 stem, the options, the `explanation`, and `tags` when a tag is wrong.
 
 **Out:** everything else. This skill does not add or delete a question, does not
@@ -97,7 +97,7 @@ A gloss required by Hard Constraint 2 still belongs in the stem. Give it its own
 
 ## Short-Form Rules
 
-Some banks use the short form: **`setup` carries the scenario, `question` is one sentence, and every answer is one to three words.** `domain/src/software_testing_questions/junior_tester.ts` is the reference. Gate it with `scripts/short-form-stats.mjs`; the three prose gates above do not apply, because at three words voice, connector and length deviation stop existing.
+Some banks use the short form: **`setup` carries the scenario, `question` is one sentence, and every answer is one to three words.** `domain/src/software-testing-questions/junior-tester.ts` is the reference. Gate it with `scripts/short-form-stats.mjs`; the three prose gates above do not apply, because at three words voice, connector and length deviation stop existing.
 
 The failure mode this form actually has is **two options that mean the same thing**, so the question has no single answer. Five rules:
 
@@ -151,8 +151,8 @@ moved question silently re-points at someone else's claim.
 ### 6. Gate it
 
 ```bash
-node .claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs domain/src/<area>_questions
-node .claude/skills/sharpening-quiz-questions/scripts/question-friction.mjs domain/src/<area>_questions
+node .claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs domain/src/<area>-questions
+node .claude/skills/sharpening-quiz-questions/scripts/question-friction.mjs domain/src/<area>-questions
 node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md
 npm run generate:citations
 cd domain && npm test -- --run && npm run build && npm run lint
@@ -164,7 +164,7 @@ for a question having moved.
 
 ### Worked example
 
-`junior_tester.ts#3`, before:
+`junior-tester.ts#3`, before:
 
 ```
 question: 'Your test passes when you run it alone. In the suite it runs right
@@ -204,7 +204,7 @@ anything.
 | each option | 1-3 words, band spread at most 1 (`short-form-stats.mjs`) |
 | total displayed | at most 42 words |
 
-The budget is read off `junior_tester.ts` and `mid_tester.ts`, the two files
+The budget is read off `junior-tester.ts` and `mid-tester.ts`, the two files
 already in the short form and already comfortable to read, rather than chosen:
 their setups average 16.7 and 18.4 words, their stems 5.0 and 6.8, and their
 combined maximum is 26 and 31.
@@ -234,7 +234,7 @@ a one-sentence stem, then rewrite all four options.
 **Replace** — overwrite the index with a new question. Any one of these is enough:
 
 - The scenario needs its qualifiers to make sense. If a gloss is load-bearing and
-  cannot be cut, the question cannot reach the budget. `staff_tester.ts#4` spends
+  cannot be cut, the question cannot reach the budget. `staff-tester.ts#4` spends
   its opening sentence defining "race condition" before the scenario starts.
 - Two options stay defensible at three words. `short-form-stats.mjs` catches the
   synonym pairs it knows; a pair it does not know still ruins the question.
@@ -255,7 +255,7 @@ cell of the claim the old question keyed, and add the reference to the new one.
 Prompt every rewrite with all three. They are quoted from the bank rather than
 invented, and they are the three distinct shapes the converted files contain.
 
-**Shot 1 — symptom to cause.** `junior_tester.ts#3`, keys `software_testing-14`.
+**Shot 1 — symptom to cause.** `junior-tester.ts#3`, keys `software_testing-14`.
 The cause is named in two words, and the reader diagnoses rather than recalls.
 
 ```
@@ -266,7 +266,7 @@ a: 'Runner bug'            b: 'Timing jitter'         c: 'Leftover data'
 d: 'Overlapping assertions'  e: 'Duplicate coverage'  f: 'Missing dependency'
 ```
 
-**Shot 2 — folklore against the finding.** `junior_tester.ts#6`, keys `-42` with
+**Shot 2 — folklore against the finding.** `junior-tester.ts#6`, keys `-42` with
 `-44` as a distractor. The belief the evidence corrects goes in the `setup`, said
 by a teammate, and never inside `c`. The options are degrees of one comparison,
 so none of them can be eliminated on shape.
@@ -279,7 +279,7 @@ a: 'Close agreement'       b: 'Gradual convergence'   c: 'Rare agreement'
 d: 'Perfect inversion'     e: 'Exact proportions'     f: 'Universal adoption'
 ```
 
-**Shot 3 — calibration.** `mid_tester.ts#9`, keys `-45`. Six magnitudes on one
+**Shot 3 — calibration.** `mid-tester.ts#9`, keys `-45`. Six magnitudes on one
 scale. The player is not asked to recall a number, only to place their own
 estimate against the measurement, so a wrong answer says how far off they are.
 

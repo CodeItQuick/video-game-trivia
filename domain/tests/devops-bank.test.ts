@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import rookieQuestions from '../src/devops_questions/rookie.js';
-import sreQuestions from '../src/devops_questions/sre.js';
-import platformQuestions from '../src/devops_questions/platform.js';
-import staffQuestions from '../src/devops_questions/staff.js';
-import { DEVOPS_CATEGORIES } from '../src/devops_questions/devops-categories.js';
+import rookieQuestions from '../src/devops-questions/rookie.js';
+import sreQuestions from '../src/devops-questions/sre.js';
+import platformQuestions from '../src/devops-questions/platform.js';
+import staffQuestions from '../src/devops-questions/staff.js';
+import { DEVOPS_CATEGORIES } from '../src/devops-questions/devops-categories.js';
 import { categoryOf } from './support/categories.js';
 
 /**

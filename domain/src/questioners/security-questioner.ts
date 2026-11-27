@@ -1,9 +1,9 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import securityAnalystQuestions from '../security_questions/security_analyst.js';
-import penetrationTesterQuestions from '../security_questions/penetration_tester.js';
-import securityEngineerQuestions from '../security_questions/security_engineer.js';
-import cisoQuestions from '../security_questions/ciso.js';
-import { SECURITY_CATEGORIES } from '../security_questions/security-categories.js';
+import securityAnalystQuestions from '../security-questions/security-analyst.js';
+import penetrationTesterQuestions from '../security-questions/penetration-tester.js';
+import securityEngineerQuestions from '../security-questions/security-engineer.js';
+import cisoQuestions from '../security-questions/ciso.js';
+import { SECURITY_CATEGORIES } from '../security-questions/security-categories.js';
 
 export class SecurityQuestioner extends TieredQuestioner {
     readonly categories: readonly string[] = SECURITY_CATEGORIES;

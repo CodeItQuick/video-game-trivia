@@ -1,7 +1,7 @@
 # How LLMs Work: Practice Evidence
 
 - **Area:** `llm_fundamentals`
-- **Banks:** `domain/src/llm_fundamentals_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/llm-fundamentals-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 7
 - **Last researched:** 2026-11-01

@@ -11,7 +11,7 @@ starts the sitting.
 */
 const require = createRequire(import.meta.url);
 const { MAX_DRAFTED_TAGS, bankQuestions } = require('../src/player-questioner.js');
-const { TESTING_CATEGORIES } = require('../src/domain/dist/software_testing_questions/testing-categories');
+const { TESTING_CATEGORIES } = require('../src/domain/dist/software-testing-questions/testing-categories');
 
 const QUIZ = 'frontend';
 let app;
