@@ -4,7 +4,6 @@
   "scripts": {
     "start:server": "cd server && set NODE_ENV=dev && node --env-file-if-exists=.env --env-file-if-exists=.env.local ./src/app.js",
     "start:frontend": "cd frontend && set VITE_NODE_ENV=\"dev\" && npx vite",
-    "lint:domain": "cd domain && npm run lint",
     "test": "npm run test:domain && npm run test:server && npm run test:frontend && npm run e2e",
     "test:domain": "cd domain && npm test -- --run",
     "test:server": "cd server && npm test -- --run",
@@ -13,6 +12,7 @@
     "check:citations": "node ./scripts/generate-citations.mjs --check",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
+    "lint:domain": "cd domain && npm run lint",
     "lint:server": "cd server && npm run lint",
     "lint:frontend": "cd frontend && npm run lint"
   },

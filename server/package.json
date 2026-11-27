@@ -41,6 +41,8 @@
     "@vitest/coverage-v8": "^4.1.11",
     "eslint": "^10.15.0",
     "eslint-plugin-ai-feedback": "github:CodeItQuick/eslint-plugin-ai-feedback",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eslint-plugin-unicorn": "^80.0.0",
     "vitest": "^4.0.18"
   }
 }
