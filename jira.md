@@ -66,6 +66,7 @@
 | E57 | Building on LLM APIs Lessons | Write a lesson for each Building on LLM APIs claim that keys a question, 116 claims in 40 lessons under six groups, as E56 did for Agent Specs & Planning. |
 | E58 | AI-Assisted Workflow Lessons | Write a lesson for each AI-Assisted Workflow claim that keys a question, 113 claims in 35 lessons under five groups, as E57 did for Building on LLM APIs. |
 | E59 | Reviewing AI-Generated Code Lessons | Write a lesson for each Reviewing AI-Generated Code claim that keys a question, 97 claims in 35 lessons under six groups, as E58 did for AI-Assisted Workflow. |
+| E60 | Lint Error Fixes | Fix the 1,337 errors that the SonarJS and Unicorn recommended rules report in the domain, server and frontend lint, with no rule off and no behavior change. |
 
 ---
 
@@ -33152,6 +33153,257 @@ longer states, which `writing-a-lesson` forbids.
 **Commit:** `. C Describe the eye tracking study as its rows do`
 
 ---
+
+## E60 — Lint Error Fixes
+
+Filed on 2026-11-27. The user added `eslint-plugin-sonarjs` and
+`eslint-plugin-unicorn` with their `recommended` configs to the three lint
+configs. `npm run lint:domain` then reported 854 errors, `npm run lint:server`
+reported 324 and `npm run lint:frontend` reported 159: 1,337 errors in all.
+The goal is better code quality with no behavior change.
+
+**The measure.** Each of the three lint commands reports 0 errors. The warning
+count stays at 21 or less, because the team fixes errors and leaves warnings.
+
+**Rules.** No rule is turned off, and no `eslint-disable` comment is added.
+The only config change is the `allowList` of `unicorn/name-replacements`
+(QUIZ-868). A bare `eslint --fix` never runs, because the rule
+`unicorn/name-replacements` picks wrong names and the fixer edits generated
+files. The API JSON does not change. Each story runs its lint command, the
+tests of the packages that it touches and the domain build, and lands as one
+commit or more on `more-lessons-available`.
+`aidlc/spaces/default/intents/261127-lint-error-fixes/` holds the
+requirements, the scan with the error inventory, and the plan.
+
+**Pass criterion of each story.** The rules of the story report 0 errors in
+the files of the story, and the tests and the build pass.
+
+### QUIZ-859 · Comment style auto-fix
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`unicorn/no-asterisk-prefix-in-documentation-comments` and
+`unicorn/single-line-block-comment-style` report 380 errors: 270 in `domain`
+outside `src/generated/`, 71 in `server/tests` and 39 in `frontend/test`. Both
+rules are fixable.
+
+**Value alone:** 380 errors go away, and no comment text is lost.
+
+**Acceptance Criteria:**
+- The two rules report 0 errors outside `domain/src/generated/`
+- `git diff --stat` shows no deleted comment text
+- The tests and the domain build pass
+
+### QUIZ-860 · Other safe auto-fixes
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+About 116 errors come from fixable rules other than the comment rules and
+`unicorn/name-replacements`: about 57 in `domain`, 41 in `server/tests` and 18
+in `frontend/test`. The rules include `prefer-node-protocol`,
+`no-zero-fractions`, `new-for-builtins`, `numeric-separators-style`,
+`prefer-set-has`, `prefer-global-this`, `prefer-split-limit`,
+`no-useless-undefined`, `prefer-ternary`, `no-negated-array-predicate` and
+`prefer-direct-iteration`.
+
+**Value alone:** the fixable errors go away, and each change is read.
+
+**Acceptance Criteria:**
+- Each fixable rule other than `unicorn/name-replacements` reports 0 errors
+- A fix that changes behavior is reverted and done by hand
+- The tests and the domain build pass
+
+### QUIZ-861 · Citation generator output passes lint
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`domain/src/generated/` holds 119 errors: 99 `no-null` from `"year": null`, 14
+`filename-case` for `citations/<area>.ts`, 5 comment style errors and 1
+`no-array-sort`. `scripts/generate-citations.mjs` writes these files, and
+`npm run check:citations` fails the domain build when a file differs from a
+fresh run. So the fix goes into the generator.
+
+**Value alone:** the generated output passes lint, and the citations check
+still guards it.
+
+**Acceptance Criteria:**
+- The generator omits `year` when it is unknown, writes kebab-case file names,
+  uses `//` comments and gives `sort` a compare function
+- A test checks that a citation with no year has no `year` key
+- `npm run check:citations` passes, and `domain/src/generated/` reports 0
+  errors
+
+### QUIZ-862 · Kebab-case domain files with no folder change
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`unicorn/filename-case` reports 11 domain files that need no folder change:
+`src/consoleWrapper.ts`, `src/displayMessages.ts` and nine
+`src/lessons/<area>.ts` files.
+
+**Value alone:** 11 errors go away, and every import still resolves.
+
+**Acceptance Criteria:**
+- The 11 files are moved with `git mv` to kebab-case names
+- Every import in `domain/src`, `domain/tests`, `scripts/` and the skills uses
+  the new names
+- The tests and the domain build pass
+
+### QUIZ-863 · Kebab-case question folders and their files
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`unicorn/filename-case` checks folder names too. It reports the 26
+`domain/src/<area>_questions/` folders, and then the snake_case files inside
+them: about 135 errors. The paths also appear in the `Banks:` lines of the
+ledgers in `docs/research/practice/`, in `require` paths in `server/tests/`,
+in `scripts/`, in the skills and in the committed `server/src/domain/dist/`.
+
+**Value alone:** the bank folders pass lint, and every reader of a bank path
+still finds it.
+
+**Acceptance Criteria:**
+- The folders become `<area>-questions/`, and their snake_case files become
+  kebab-case, with `git mv`
+- Every import, `Banks:` line, `require` path, script and skill uses the new
+  paths
+- The old folders are gone from `server/src/domain/dist/`, and the domain is
+  rebuilt
+- The full domain and server tests and the domain build pass
+
+### QUIZ-864 · Kebab-case frontend test files
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`unicorn/filename-case` reports 25 frontend test files that carry the
+PascalCase names of Vue components, for example `LessonPage.test.ts`.
+
+**Value alone:** 25 errors go away, and each snapshot stays with its test.
+
+**Acceptance Criteria:**
+- The 25 test files and their snapshot files move with `git mv`
+- The Vue components keep their names
+- The frontend tests pass with the same test count
+
+### QUIZ-865 · Await member access
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`unicorn/no-await-expression-member` reports 49 errors: 44 in 10 files of
+`server/tests/` and 5 in `frontend/test/`.
+
+**Value alone:** 49 errors go away, and each test reads a named value.
+
+**Acceptance Criteria:**
+- Each test binds the awaited value, then reads the member
+- The rule reports 0 errors, and the server and frontend tests pass
+
+### QUIZ-866 · No null in domain production code
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`unicorn/no-null` reports 17 errors in hand-written `domain/src/` code, in
+`lesson-view.ts`, `role-track-questioner.ts`, `folklore-questioner.ts`,
+`grade-the-claim-questioner.ts`, `tiered-questioner.ts`, `branch-rating.ts`,
+`game.ts` and `work-style-questioner.ts`.
+
+**Value alone:** the domain uses one value for an absent value, and the API
+JSON does not change.
+
+**Acceptance Criteria:**
+- The 17 errors go away, with `undefined` or an optional field
+- Where the value reaches the API JSON, the server sends the value it sent
+  before
+- One test per changed function checks the new value
+- The domain and server tests and the domain build pass
+
+### QUIZ-867 · No null literal in tests
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`unicorn/no-null` reports 63 errors in tests: 12 in `domain/tests/`, 21 in
+`server/tests/` and 30 in `frontend/test/`. Most of them check values that
+`server/src` and the API JSON return as `null`.
+
+**Value alone:** 63 errors go away, and each test keeps its assertion.
+
+**Acceptance Criteria:**
+- A test that checks a `null` value uses `toBeNull()` or a similar matcher
+- The rule reports 0 errors in the tests, and the tests pass
+
+### QUIZ-868 · Name replacements by hand plus an allowList
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`unicorn/name-replacements` reports about 117 errors: 43 in `domain`, 70 in
+`server/tests` (59 of them `res` in `app.test.js`) and 4 in `frontend/test`.
+Its fixer picks wrong names, for example `DevOpsQuestioner` to
+`DevelopmentOpsQuestioner` and `eVsI` to `errorVsI`.
+
+**Value alone:** plain abbreviations get full names, and the domain terms keep
+their names.
+
+**Acceptance Criteria:**
+- Plain abbreviations are renamed by hand, with no auto-fix
+- The domain terms go into the `allowList` of the rule, and the
+  `**Shipped:**` note lists each term for the user to check
+- The rule reports 0 errors, and the tests and the domain build pass
+
+### QUIZ-869 · SonarJS errors
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+The SonarJS rules report 26 errors: 13 in `domain`, 5 in `server/tests` and 8
+in `frontend/test`. The scan lists each file and line.
+
+**Value alone:** the SonarJS rules report 0 errors.
+
+**Acceptance Criteria:**
+- Each error is fixed by hand, with no behavior change
+- The tests and the domain build pass
+
+### QUIZ-870 · Shared bank-test pattern
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+The 21 domain bank tests share one shape: `bank.map(categoryOf)` and an inner
+`countIn` arrow. The shape gives 42 errors from
+`unicorn/no-array-callback-reference` and
+`unicorn/consistent-function-scoping`.
+
+**Value alone:** 42 errors go away with one change of shape.
+
+**Acceptance Criteria:**
+- The 21 bank tests report 0 errors for the two rules
+- The domain tests pass with the same test count
+
+### QUIZ-871 · Array sort rules
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`unicorn/no-array-sort` and `unicorn/require-array-sort-compare` report about
+66 errors: 39 in hand-written `domain` code and 27 in `server/tests`.
+
+**Value alone:** each sort copies the array and states its order.
+
+**Acceptance Criteria:**
+- Each sort uses `toSorted` with a compare function
+- The two rules report 0 errors, and the tests and the domain build pass
+
+### QUIZ-872 · Function scope and assignment rules
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+`unicorn/consistent-function-scoping`, `unicorn/no-top-level-assignment-in-function`
+and `unicorn/no-this-outside-of-class` report about 55 errors in `domain`,
+`server/tests` and `frontend/test`.
+
+**Value alone:** the three rules report 0 errors.
+
+**Acceptance Criteria:**
+- Each helper moves to the scope that it uses
+- The tests and the domain build pass
+
+### QUIZ-873 · Remaining unicorn rules in domain
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 lint scan on 2026-11-27.
+The other unicorn rules report errors in `domain/src/` production code
+(`statistics.ts`, `mastery-map.ts`, `lesson-check.ts`, the questioners and
+`src/index.ts`) and in the empty `domain/test-mbti-manual.js`.
+
+**Value alone:** `npm run lint:domain` reports 0 errors.
+
+**Acceptance Criteria:**
+- Each remaining error in `domain` is fixed by hand
+- The tests and the domain build pass
+
+---
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -33997,3 +34249,18 @@ longer states, which `writing-a-lesson` forbids.
 | QUIZ-856 | The Reviewing AI-Generated Code Open gaps give stale claim counts                                                             | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
 | QUIZ-857 | Two game.test.ts tests failed once in a full domain run                                                                       | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
 | QUIZ-858 | Two lessons still describe the [26] study the old way                                                                        | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
+| QUIZ-859 | Comment style auto-fix                                                                                                        | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-860 | Other safe auto-fixes                                                                                                         | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-861 | Citation generator output passes lint                                                                                         | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-862 | Kebab-case domain files with no folder change                                                                                 | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-863 | Kebab-case question folders and their files                                                                                   | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-864 | Kebab-case frontend test files                                                                                                | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-865 | Await member access                                                                                                           | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-866 | No null in domain production code                                                                                             | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-867 | No null literal in tests                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-868 | Name replacements by hand plus an allowList                                                                                   | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-869 | SonarJS errors                                                                                                                | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-870 | Shared bank-test pattern                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-871 | Array sort rules                                                                                                              | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | No        |
