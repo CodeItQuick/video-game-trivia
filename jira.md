@@ -33272,7 +33272,8 @@ still finds it.
 - The full domain and server tests and the domain build pass
 
 ### QUIZ-864 · Kebab-case frontend test files
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-27. `git mv` moved the 25 PascalCase test files in `frontend/test/` to kebab-case, for example `LessonPage.test.ts` to `lesson-page.test.ts`. None of them had a snapshot file. The Vue components keep their names. `adding-a-quiz` (its `SKILL.md`, `file-checklist.md` and `validate-quiz.mjs`) and `.claude/writing-tests/project.md` name the new paths. The frontend errors went from 102 to 77, with 0 `filename-case` errors. The frontend tests pass with the same count, 1391.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `unicorn/filename-case` reports 25 frontend test files that carry the
 PascalCase names of Vue components, for example `LessonPage.test.ts`.
@@ -34278,7 +34279,7 @@ compare against the answer can fail.
 | QUIZ-861 | Citation generator output passes lint                                                                                         | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-862 | Kebab-case domain files with no folder change                                                                                 | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-863 | Kebab-case question folders and their files                                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-864 | Kebab-case frontend test files                                                                                                | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-864 | Kebab-case frontend test files                                                                                                | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-865 | Await member access                                                                                                           | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-866 | No null in domain production code                                                                                             | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-867 | No null literal in tests                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |

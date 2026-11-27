@@ -64,7 +64,7 @@ frontend/src/quizzes/<topic>/<topic>-quiz.definition.ts
 frontend/src/quizzes/<topic>/GameOver.vue               only if not tiered; see The views
 frontend/src/quizzes/<topic>/Statistics.vue             only if not tiered; see The views
 frontend/src/quiz-registry/quiz-registry.ts             import + array entry
-frontend/test/features/game-over/Statistics.test.ts     questionerType union
+frontend/test/features/game-over/statistics.test.ts     questionerType union
 ```
 
 Plus, for any quiz with a personality or profile result:

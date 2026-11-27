@@ -228,8 +228,8 @@ Each entry is the repository case behind a generic example in `SKILL.md`.
   `domain/tests/work-style-questioner.test.ts`.
 - **A title that disagrees with its code.** `role-track.spec.ts` promises
   "each startable" and checks one start button.
-- **Title models.** `frontend/test/features/role-track/RoleTrack.test.ts` and
-  `frontend/test/components/TagMasteryMap.test.ts`.
+- **Title models.** `frontend/test/features/role-track/role-track.test.ts` and
+  `frontend/test/components/tag-mastery-map.test.ts`.
 - **An object found with `includes`.** Two "not asked again" tests used
   `second.filter(q => first.includes(q))` until QUIZ-513 (`26d4720`), and
   both failed when they compared the stem text.

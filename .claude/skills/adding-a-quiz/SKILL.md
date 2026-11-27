@@ -14,7 +14,7 @@ never names (`work-style-factors.ts`), edited
 `frontend/test/features/lobby/GameLobby.test.ts` (deleted by QUIZ-299), and
 regenerated
 `server/public/assets/`. The other five quiz commits each edited
-`frontend/test/features/game-over/Statistics.test.ts`, which appears in no
+`frontend/test/features/game-over/statistics.test.ts`, which appears in no
 checklist. And the entire domain half — the bank, the questioner, the factory
 registration, the build into `server/src/domain/dist/` — lands in a *separate*
 commit that the doc reduces to "ensure the matching questioner exists".
@@ -35,7 +35,7 @@ reference. All four tickets are marked Done. Assume a bank fails the tag
 criterion until measured otherwise; it is the criterion that gets dropped,
 because a single tag renders fine.
 
-The same run reports that `Statistics.test.ts`'s `questionerType` union omits
+The same run reports that `statistics.test.ts`'s `questionerType` union omits
 `code-quality`, `software-testing` and `work-style` — the three most recent
 quizzes. The checklist item nobody has is the one that keeps being skipped.
 
@@ -177,7 +177,7 @@ produced.
 ### 3. Build the frontend half
 
 The definition, the two views, the registry entry, and the `questionerType`
-union in `frontend/test/features/game-over/Statistics.test.ts`. Add a shared
+union in `frontend/test/features/game-over/statistics.test.ts`. Add a shared
 `<topic>-factors.ts` only if both views need the same category vocabulary.
 
 ### 4. Validate
@@ -234,7 +234,7 @@ unreviewable one. Say which ones are failing and let that be its own change.
 - **Shipping 40 questions with one tag each.** It renders perfectly and quietly
   empties the strongest/weakest-topic sections. Four shipped banks did it, and
   every one of those tickets is marked Done.
-- **Forgetting `Statistics.test.ts`'s `questionerType` union.** It is a type
+- **Forgetting `statistics.test.ts`'s `questionerType` union.** It is a type
   annotation in a test helper, so nothing fails until someone writes a test for
   the new quiz — the three most recent quizzes are all missing from it.
 - **Naming a result field after the quiz.** `/api/statistics` carries

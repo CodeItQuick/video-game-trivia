@@ -22,7 +22,7 @@ if (!root) {
 const REGISTRY = path.join(root, 'frontend/src/quiz-registry/quiz-registry.ts');
 const FACTORY = path.join(root, 'domain/src/questioners/questioner-factory.ts');
 const FRONTEND_TESTS = [
-    path.join(root, 'frontend/test/features/game-over/Statistics.test.ts'),
+    path.join(root, 'frontend/test/features/game-over/statistics.test.ts'),
 ];
 const ROLE_TRACK = path.join(root, 'domain/src/role-track.ts');
 const FACTORY_TEST = path.join(root, 'domain/tests/questioner-factory.test.ts');
@@ -254,7 +254,7 @@ if (statisticsTest !== null) {
         })
         .filter((type) => type && !union.includes(`'${type}'`));
     if (absent.length) {
-        console.log(`WARN  frontend/test/features/game-over/Statistics.test.ts questionerType union omits: ${absent.join(', ')}`);
+        console.log(`WARN  frontend/test/features/game-over/statistics.test.ts questionerType union omits: ${absent.join(', ')}`);
     }
 }
 
