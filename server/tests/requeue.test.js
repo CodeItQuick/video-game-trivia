@@ -40,7 +40,8 @@ let player;
 let nextPlayer = 0;
 
 beforeEach(async () => {
-    app = (await readyApp()).fastify;
+    const ready = await readyApp();
+    app = ready.fastify;
     nextPlayer++;
     player = `requeue-player-${nextPlayer}`;
 });
@@ -75,14 +76,16 @@ describe('a question answered wrongly', () => {
             const { lastAnswer } = await sitThisQuiz(1, WRONG);
 
             expect(lastAnswer.correctAnswer).toBe(false);
-            expect((await answeredStore.wrongKeysFor(player, QUIZ)).size).toBe(1);
+            const wrongKeys = await answeredStore.wrongKeysFor(player, QUIZ);
+            expect(wrongKeys.size).toBe(1);
         });
 
         it('is not recorded when the answer is right', async () => {
             const { lastAnswer } = await sitThisQuiz(1, RIGHT);
 
             expect(lastAnswer.correctAnswer).toBe(true);
-            expect((await answeredStore.wrongKeysFor(player, QUIZ)).size).toBe(0);
+            const wrongKeys = await answeredStore.wrongKeysFor(player, QUIZ);
+            expect(wrongKeys.size).toBe(0);
         });
     });
 

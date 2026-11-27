@@ -19,13 +19,16 @@ const NO_FOLKLORE_WRONG = 44;
 let app;
 
 beforeEach(async () => {
-    app = (await readyApp()).fastify;
+    const ready = await readyApp();
+    app = ready.fastify;
 });
 
 afterEach(() => vi.restoreAllMocks());
 
-const statisticsOf = async (sessionId) =>
-    JSON.parse((await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` })).body);
+const statisticsOf = async (sessionId) => {
+    const response = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+    return JSON.parse(response.body);
+};
 
 describe('the belief audit', () => {
     it('lists no more entries than the run got wrong', async () => {
@@ -40,7 +43,7 @@ describe('the belief audit', () => {
         vi.spyOn(Math, 'random').mockImplementation(seededRandom(SOME_FOLKLORE_WRONG));
         const sessionId = await playToGameOver(app, 'security');
 
-        const audit = (await statisticsOf(sessionId)).beliefAudit;
+        const { beliefAudit: audit } = await statisticsOf(sessionId);
 
         expect(audit).not.toHaveLength(0);
         expect(audit).toEqual(audit.map(() => ({
@@ -55,18 +58,24 @@ describe('the belief audit', () => {
         vi.spyOn(Math, 'random').mockImplementation(seededRandom(NO_FOLKLORE_WRONG));
         const sessionId = await playToGameOver(app, 'security');
 
-        expect((await statisticsOf(sessionId)).beliefAudit).toEqual([]);
+        const stats = await statisticsOf(sessionId);
+
+        expect(stats.beliefAudit).toEqual([]);
     });
 
     it('says nothing at all about a bank that cites no research', async () => {
         const sessionId = await playToGameOver(app, 'developer');
 
-        expect((await statisticsOf(sessionId)).beliefAudit).toBeNull();
+        const stats = await statisticsOf(sessionId);
+
+        expect(stats.beliefAudit).toBeNull();
     });
 
     it('says nothing about a sitting with no answers yet', async () => {
         const sessionId = await startSitting(app, 'security');
 
-        expect((await statisticsOf(sessionId)).beliefAudit).toBeNull();
+        const stats = await statisticsOf(sessionId);
+
+        expect(stats.beliefAudit).toBeNull();
     });
 });

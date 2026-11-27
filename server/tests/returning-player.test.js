@@ -176,7 +176,8 @@ describe('the per-tag mastery map', () => {
     it('reads a tag the player has never met as a gap rather than a zero score', async () => {
         const first = await sitFor(player, 'frontend', 1);
 
-        const gap = (await masteryMap(first.sessionId)).find(tag => tag.untouched);
+        const tags = await masteryMap(first.sessionId);
+        const gap = tags.find(tag => tag.untouched);
 
         expect(gap).toMatchObject({ covered: 0, questions: questionsHolding(gap.tag) });
     });
@@ -185,7 +186,8 @@ describe('the per-tag mastery map', () => {
         const first = await sitFor(player, 'frontend', 10);
         const second = await sitFor(player, 'frontend', 1);
 
-        const covered = (await masteryMap(second.sessionId)).filter(tag => !tag.untouched);
+        const tags = await masteryMap(second.sessionId);
+        const covered = tags.filter(tag => !tag.untouched);
 
         const asked = [...new Set([...first.tags, ...second.tags].flat())].sort();
         expect(tagNames(covered)).toEqual(asked);

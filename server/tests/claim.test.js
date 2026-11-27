@@ -58,7 +58,9 @@ describe('moving a browser history onto an account', () => {
 
         await answered.reassign(guid, account);
 
-        expect((await answered.keysFor(guid, 'security')).size).toBe(0);
+        const keys = await answered.keysFor(guid, 'security');
+
+        expect(keys.size).toBe(0);
     });
 
     it('moves the wrong answers, so the requeue follows the player', async () => {
@@ -78,7 +80,9 @@ describe('moving a browser history onto an account', () => {
 
         await answered.reassign(guid, account);
 
-        expect((await answered.accuracyFor(account, ['security'])).security)
+        const accuracy = await answered.accuracyFor(account, ['security']);
+
+        expect(accuracy.security)
             .toEqual({ answered: 1, correct: 1 });
     });
 
@@ -231,7 +235,8 @@ describe('wiping an account', () => {
             results.forgetPlayer(account),
         ]);
 
-        expect((await answered.keysFor(account, 'security')).size).toBe(0);
+        const keys = await answered.keysFor(account, 'security');
+        expect(keys.size).toBe(0);
         expect(await tiers.tierFor(account, 'security')).toBeNull();
         expect(await results.findAll({ playerId: account, limit: 10, offset: 0 })).toEqual([]);
     });

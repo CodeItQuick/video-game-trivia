@@ -15,7 +15,8 @@ beforeAll(async () => {
 }, 60_000);
 
 beforeEach(async () => {
-    app = (await readyApp()).fastify;
+    const ready = await readyApp();
+    app = ready.fastify;
 });
 
 const track = async (query = '') =>
@@ -23,7 +24,8 @@ const track = async (query = '') =>
 
 describe('GET /api/track', () => {
     it('serves the backend developer track', async () => {
-        const body = JSON.parse((await track('?track=backend-developer')).body);
+        const response = await track('?track=backend-developer');
+        const body = JSON.parse(response.body);
 
         expect(body.id).toBe('backend-developer');
         expect(body.label).toBe('Backend Developer');
@@ -31,13 +33,15 @@ describe('GET /api/track', () => {
     });
 
     it('defaults to the backend developer track when none is named', async () => {
-        const body = JSON.parse((await track()).body);
+        const response = await track();
+        const body = JSON.parse(response.body);
 
         expect(body.id).toBe('backend-developer');
     });
 
     it('gives every branch the fields the page draws', async () => {
-        const body = JSON.parse((await track()).body);
+        const response = await track();
+        const body = JSON.parse(response.body);
 
         const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'progress', 'questionerType', 'rating'];
 
@@ -45,7 +49,8 @@ describe('GET /api/track', () => {
     });
 
     it('marks a branch as built exactly when it names a questioner', async () => {
-        const { branches } = JSON.parse((await track()).body);
+        const response = await track();
+        const { branches } = JSON.parse(response.body);
 
         const mismarked = branches.filter(branch => branch.built !== (branch.questionerType !== null));
 
@@ -53,7 +58,8 @@ describe('GET /api/track', () => {
     });
 
     it('has a bank behind every branch as of QUIZ-127', async () => {
-        const { branches } = JSON.parse((await track()).body);
+        const response = await track();
+        const { branches } = JSON.parse(response.body);
 
         // The unbuilt case is still real for a branch added ahead of its bank,
         // and is covered in domain/tests/role-track.test.ts rather than here.
@@ -61,7 +67,8 @@ describe('GET /api/track', () => {
     });
 
     it('names only branches of this track in dependsOn', async () => {
-        const { branches } = JSON.parse((await track()).body);
+        const response = await track();
+        const { branches } = JSON.parse(response.body);
         const ids = new Set(branches.map(branch => branch.id));
 
         const foreign = branches.flatMap(branch => branch.dependsOn).filter(required => !ids.has(required));
@@ -79,7 +86,8 @@ describe('GET /api/track', () => {
 
 describe('GET /api/track lessonCount', () => {
     it('counts the lessons of a branch on the AI track', async () => {
-        const { branches } = JSON.parse((await track('?track=ai-assisted-developer')).body);
+        const response = await track('?track=ai-assisted-developer');
+        const { branches } = JSON.parse(response.body);
         const counts = Object.fromEntries(branches.map(branch => [branch.id, branch.lessonCount]));
 
         expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'], evaluation: counts['llm-evaluation'], fundamentals: counts['llm-fundamentals'], retrieval: counts['context-retrieval'], vibe: counts['vibe-coding'], specs: counts['agent-specs'], apis: counts['llm-apis'], workflow: counts['ai-workflow'], review: counts['ai-code-review'] })
@@ -89,7 +97,8 @@ describe('GET /api/track lessonCount', () => {
 
 describe('GET /api/track lessonsCompleted', () => {
     const completedOn = async (playerId) => {
-        const { branches } = JSON.parse((await track(`?track=ai-assisted-developer&player_id=${playerId}`)).body);
+        const response = await track(`?track=ai-assisted-developer&player_id=${playerId}`);
+        const { branches } = JSON.parse(response.body);
         return Object.fromEntries(branches.map(branch => [branch.id, branch.lessonsCompleted]));
     };
 

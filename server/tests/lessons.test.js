@@ -7,7 +7,8 @@ QUIZ-539. A lesson is served from the domain build, with no player or token.
 let app;
 
 beforeEach(async () => {
-    app = (await readyApp()).fastify;
+    const ready = await readyApp();
+    app = ready.fastify;
 });
 
 describe('GET /api/lessons/:id', () => {

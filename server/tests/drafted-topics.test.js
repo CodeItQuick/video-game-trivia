@@ -17,15 +17,23 @@ const QUIZ = 'frontend';
 let app;
 
 beforeEach(async () => {
-    app = (await readyApp()).fastify;
+    const ready = await readyApp();
+    app = ready.fastify;
 });
 
-const start = async (query) =>
-    JSON.parse((await app.inject({ method: 'GET', url: `/api/?questioner_type=${QUIZ}${query}` })).body);
+const start = async (query) => {
+    const response = await app.inject({ method: 'GET', url: `/api/?questioner_type=${QUIZ}${query}` });
+    return JSON.parse(response.body);
+};
+
+const offeredTags = async () => {
+    const response = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+    return JSON.parse(response.body);
+};
 
 describe('the topics a player drafts', () => {
     it('are the only topics they are asked about', async () => {
-        const { tags } = JSON.parse((await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` })).body);
+        const { tags } = await offeredTags();
         const picked = tags[0].tag;
 
         const { asked } = await sitQuestions(app, `questioner_type=${QUIZ}&tags=${encodeURIComponent(picked)}`, 3);
@@ -40,7 +48,7 @@ describe('the topics a player drafts', () => {
     });
 
     it('stop at the limit, because an extra one comes from a URL and not from the picker', async () => {
-        const { tags } = JSON.parse((await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` })).body);
+        const { tags } = await offeredTags();
         const tooMany = tags.slice(0, MAX_DRAFTED_TAGS + 1).map(tag => tag.tag);
 
         const sitting = await start(`&tags=${tooMany.map(encodeURIComponent).join(',')}`);
@@ -132,7 +140,9 @@ describe('the topics a returning player is offered', () => {
     const sit = player => sitQuestions(app, `questioner_type=${QUIZ}&player_id=${player}`, 10);
 
     it('says how many questions a sitting asks, so a short topic can be shown as such', async () => {
-        expect((await offered(anonymously)).questionsNeeded).toBe(10);
+        const body = await offered(anonymously);
+
+        expect(body.questionsNeeded).toBe(10);
     });
 
     it('counts what the player can still be asked, not what the bank holds', async () => {
@@ -159,7 +169,8 @@ describe('the topics a returning player is offered', () => {
         const player = 'tag-order';
         await sit(player);
 
-        const counts = (await offered(as(player))).tags.map(topic => topic.questions);
+        const { tags } = await offered(as(player));
+        const counts = tags.map(topic => topic.questions);
 
         expect([...counts].sort((first, next) => next - first)).toEqual(counts);
     });
@@ -239,11 +250,11 @@ describe('a bank built for one request', () => {
     });
 
     it('is not narrowed for everyone by one player drafting a topic', async () => {
-        const before = JSON.parse((await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` })).body);
+        const before = await offeredTags();
 
         const { tags } = before;
         await start(`&tags=${encodeURIComponent(tags[0].tag)}&player_id=cache-check`);
-        const after = JSON.parse((await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` })).body);
+        const after = await offeredTags();
 
         expect(after).toEqual(before);
     });

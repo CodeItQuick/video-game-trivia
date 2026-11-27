@@ -21,7 +21,8 @@ for (const quiz of profiledGameOvers) {
   describe(`${quiz.id} game over`, () => {
     it('names the quiz that was completed', async () => {
       mockFetchJson(quiz.profile);
-      expect((await mountAndFetchProfile(quiz.component)).text()).toContain(quiz.intro);
+      const wrapper = await mountAndFetchProfile(quiz.component);
+      expect(wrapper.text()).toContain(quiz.intro);
     });
 
     it('asks the server for this sitting by id', async () => {
@@ -41,23 +42,27 @@ for (const quiz of profiledGameOvers) {
     for (const shown of quiz.showsOnSuccess) {
       it(`shows "${shown}" once the profile arrives`, async () => {
         mockFetchJson(quiz.profile);
-        expect((await mountAndFetchProfile(quiz.component)).text()).toContain(shown);
+        const wrapper = await mountAndFetchProfile(quiz.component);
+        expect(wrapper.text()).toContain(shown);
       });
     }
 
     it('shows a placeholder rather than a result for an empty profile', async () => {
       mockFetchJson({});
-      expect((await mountAndFetchProfile(quiz.component)).text()).toContain(quiz.placeholder);
+      const wrapper = await mountAndFetchProfile(quiz.component);
+      expect(wrapper.text()).toContain(quiz.placeholder);
     });
 
     it('explains a failed request instead of showing an empty result', async () => {
       mockFetchRejected();
-      expect((await mountAndFetchProfile(quiz.component)).text()).toContain(quiz.errorMessage);
+      const wrapper = await mountAndFetchProfile(quiz.component);
+      expect(wrapper.text()).toContain(quiz.errorMessage);
     });
 
     it('treats a server error as a failed request', async () => {
       mockFetchStatus(500);
-      expect((await mountAndFetchProfile(quiz.component)).text()).toContain(quiz.errorMessage);
+      const wrapper = await mountAndFetchProfile(quiz.component);
+      expect(wrapper.text()).toContain(quiz.errorMessage);
     });
 
     it('hides the result panel while the error is showing', async () => {

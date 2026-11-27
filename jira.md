@@ -33286,7 +33286,8 @@ PascalCase names of Vue components, for example `LessonPage.test.ts`.
 - The frontend tests pass with the same test count
 
 ### QUIZ-865 · Await member access
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-27. Each of the 49 hits now binds the awaited value to a name, then reads the member. 44 are in 10 files of `server/tests/` and 5 in `frontend/test/quizzes/profiled-game-over.test.ts`. `drafted-topics.test.js` got an `offeredTags` helper, and `track-rating.test.js` got a `trackFor` helper, for the four requests that each file made the same way. The rule reports 0 errors in both packages. The server (358) and frontend (1391) tests pass with the same counts.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `unicorn/no-await-expression-member` reports 49 errors: 44 in 10 files of
 `server/tests/` and 5 in `frontend/test/`.
@@ -34280,7 +34281,7 @@ compare against the answer can fail.
 | QUIZ-862 | Kebab-case domain files with no folder change                                                                                 | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-863 | Kebab-case question folders and their files                                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-864 | Kebab-case frontend test files                                                                                                | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-865 | Await member access                                                                                                           | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-865 | Await member access                                                                                                           | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-866 | No null in domain production code                                                                                             | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-867 | No null literal in tests                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-868 | Name replacements by hand plus an allowList                                                                                   | E60 Lint Error Fixes                         | P3 | No        |

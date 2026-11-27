@@ -51,7 +51,8 @@ describe('InMemoryAnsweredQuestions', () => {
         const answered = new InMemoryAnsweredQuestions();
         await answered.record('player-1', 'developer', 'q1');
 
-        (await answered.keysFor('player-1', 'developer')).add('q2');
+        const handedOut = await answered.keysFor('player-1', 'developer');
+        handedOut.add('q2');
 
         expect(await answered.keysFor('player-1', 'developer')).toEqual(new Set(['q1']));
     });
@@ -184,7 +185,9 @@ describe('forgetting a player', () => {
 
         await store.forget('alice');
 
-        expect((await store.keysFor('alice', 'security')).size).toBe(0);
+        const keys = await store.keysFor('alice', 'security');
+
+        expect(keys.size).toBe(0);
     });
 
     it('removes the answers they got wrong', async () => {
@@ -194,7 +197,9 @@ describe('forgetting a player', () => {
 
         await store.forget('alice');
 
-        expect((await store.wrongKeysFor('alice', 'security')).size).toBe(0);
+        const wrongKeys = await store.wrongKeysFor('alice', 'security');
+
+        expect(wrongKeys.size).toBe(0);
     });
 
     it('removes the graded count that accuracy is built on', async () => {
@@ -204,7 +209,9 @@ describe('forgetting a player', () => {
 
         await store.forget('alice');
 
-        expect((await store.accuracyFor('alice', ['security'])).security).toEqual({
+        const accuracy = await store.accuracyFor('alice', ['security']);
+
+        expect(accuracy.security).toEqual({
             answered: 0,
             correct: 0,
         });

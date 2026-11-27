@@ -51,7 +51,9 @@ describe('InMemoryResultsRepository', () => {
         await repository.save(SITTING);
         await repository.save({ ...SITTING, playerName: 'Sam' });
 
-        expect((await repository.findById('session-1')).playerName).toBe('Sam');
+        const found = await repository.findById('session-1');
+
+        expect(found.playerName).toBe('Sam');
     });
 });
 
@@ -215,7 +217,9 @@ describe('a finished result keyed to the player who sat it', () => {
         const repository = new InMemoryResultsRepository();
         await repository.save(BY_ALICE);
 
-        expect((await repository.findById('session-alice-1')).playerId).toBe('guid-alice');
+        const found = await repository.findById('session-alice-1');
+
+        expect(found.playerId).toBe('guid-alice');
     });
 
     it('lists only that player, newest first', async () => {
