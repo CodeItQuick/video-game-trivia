@@ -43,7 +43,7 @@ describe('GET /api/lessons/:id', () => {
     it('sends a null next lesson for the last lesson of an area', async () => {
         const response = await app.inject({ method: 'GET', url: '/api/lessons/what-makes-someone-good-at-prompting' });
 
-        expect(JSON.parse(response.body).nextLesson).toBe(null);
+        expect(JSON.parse(response.body).nextLesson).toBeNull();
     });
 
     it('answers 404 for a lesson that does not exist', async () => {
@@ -127,13 +127,13 @@ describe('lesson progress', () => {
     });
 
     it('shows an unopened lesson as neither', async () => {
-        expect(await statusOf('reader-7')).toBe(null);
+        expect(await statusOf('reader-7')).toBeNull();
     });
 
     it('keeps the completions of one player off the list of another', async () => {
         await complete('tool-selection', 'reader-3');
 
-        expect(await statusOf('reader-4')).toBe(null);
+        expect(await statusOf('reader-4')).toBeNull();
     });
 
     it('answers 404 for a lesson that does not exist', async () => {

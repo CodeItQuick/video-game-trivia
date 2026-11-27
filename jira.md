@@ -33330,6 +33330,18 @@ JSON does not change.
 - A test that checks a `null` value uses `toBeNull()` or a similar matcher
 - The rule reports 0 errors in the tests, and the tests pass
 
+**Blocked 2026-11-27:** QUIZ-866 removed 7 of the 63 errors, and three
+`toBe(null)` asserts in `server/tests/lessons.test.js` now use `toBeNull()`.
+Of the 53 errors left, no matcher can replace the `null`. The `null` is an
+input or a fixture that copies a production value: a database row
+(`completed_at`, `previous`), the API JSON (`branchId`, `trackId`, `group`,
+`nextLesson`, `status`), a parameter that accepts `null` (`setAuth0Hook`,
+`trackRating`, `accuracyOf`, `history.pushState`), or a `null` inside a
+`toEqual` object. A change to `undefined` makes a fixture differ from what the
+server sends, and a `JSON.parse('null')` only hides the literal from the rule.
+The person must decide how these 53 sites change. Until then, the three lint
+commands cannot reach 0 errors.
+
 ### QUIZ-868 · Name replacements by hand plus an allowList
 **Type:** Refactor | **Priority:** P3
 **Discovered by:** the E60 lint scan on 2026-11-27.
