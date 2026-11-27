@@ -98,14 +98,14 @@ describe('TieredQuestioner', () => {
         expect(q.totalQuestionsNeeded).toBe(10);
     });
 
-    it('getPersonalityType() returns null', () => {
+    it('getPersonalityType() returns undefined', () => {
         const q = makeQuestioner();
-        expect(q.getPersonalityType()).toBeNull();
+        expect(q.getPersonalityType()).toBeUndefined();
     });
 
-    it('getPersonalityScores() returns null', () => {
+    it('getPersonalityScores() returns undefined', () => {
         const q = makeQuestioner();
-        expect(q.getPersonalityScores()).toBeNull();
+        expect(q.getPersonalityScores()).toBeUndefined();
     });
 
     it('displayQuestionAndAnswers() returns 7-element array with four answers and two empty slots', () => {

@@ -164,7 +164,7 @@ class Game {
         return this.totalQuestionsNeeded;
     }
     /**
-    The bank the question on the table came from, or null when the sitting
+    The bank the question on the table came from, or undefined when the sitting
     draws from one bank and the session already names it. QUIZ-133.
     
     Only the role-track sitting answers this, and it must: ten of its
@@ -175,7 +175,7 @@ class Game {
         const questioner = this.questioner;
         return typeof questioner.currentQuestionerType === 'function'
             ? questioner.currentQuestionerType()
-            : null;
+            : undefined;
     }
     getPersonalityType() {
         return this.questioner.getPersonalityType() ?? '';

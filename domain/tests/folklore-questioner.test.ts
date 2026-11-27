@@ -129,8 +129,8 @@ describe('FolkloreQuestioner', () => {
     it('reports no personality, because it measures knowledge', () => {
         const questioner = new FolkloreQuestioner();
 
-        expect(questioner.getPersonalityType()).toBeNull();
-        expect(questioner.getPersonalityScores()).toBeNull();
+        expect(questioner.getPersonalityType()).toBeUndefined();
+        expect(questioner.getPersonalityScores()).toBeUndefined();
     });
 
     it('answers a blank question once the claims run out, rather than throwing', () => {

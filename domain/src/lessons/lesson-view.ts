@@ -17,8 +17,8 @@ export type LessonClaim = {
 export type LessonView = Lesson & {
     claims: LessonClaim[];
     questionCount: number;
-    branchId: string | null;
-    trackId: string | null;
+    branchId?: string;
+    trackId?: string;
 };
 
 /**
@@ -55,8 +55,8 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
         stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area)
     ).length;
 
-    let branchId: string | null = null;
-    let trackId: string | null = null;
+    let branchId: string | undefined;
+    let trackId: string | undefined;
     for (const track of tracks) {
         const branch = track.branches.find(b => areaOf(b.id) === lesson.area);
         if (branch) {
@@ -71,9 +71,9 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
 
 /**
 `opening` is the first sentence of the idea (QUIZ-582), and `minutes` the read time (QUIZ-583).
-`group` is the heading the lesson sits under, or null for an area with no groups (QUIZ-584).
+`group` is the heading the lesson sits under, or undefined for an area with no groups (QUIZ-584).
 */
-export type LessonSummary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null };
+export type LessonSummary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group?: string };
 
 /**
 The lessons of one area in reading order, each with its group. QUIZ-657: the
@@ -81,26 +81,26 @@ list and the next-lesson link both read this, so they cannot disagree.
 */
 export function readingOrder(
     lessons: readonly Lesson[], area: string, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
-): { lesson: Lesson; group: string | null }[] {
+): { lesson: Lesson; group?: string }[] {
     const ofArea = lessons.filter(lesson => lesson.area === area);
     return groups.length === 0
-        ? ofArea.map(lesson => ({ lesson, group: null }))
+        ? ofArea.map(lesson => ({ lesson }))
         : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
 }
 
 /**
-The lesson after this one in its area's reading order, or null for the last.
+The lesson after this one in its area's reading order, or undefined for the last.
 QUIZ-657. QUIZ-676: the last lesson ends the branch, so it never wraps.
 */
 export function nextLessonOf(
     lessons: readonly Lesson[], lesson: Lesson, groups: readonly LessonGroup[] = lessonGroups[lesson.area] ?? [],
-): { id: string; title: string } | null {
+): { id: string; title: string } | undefined {
     const ordered = readingOrder(lessons, lesson.area, groups).map(placed => placed.lesson);
     const position = ordered.findIndex(candidate => candidate.id === lesson.id);
     // A lesson no group lists is off the path, so it leads nowhere.
-    if (position === -1) return null;
+    if (position === -1) return undefined;
     const next = ordered[position + 1];
-    return next ? { id: next.id, title: next.title } : null;
+    return next ? { id: next.id, title: next.title } : undefined;
 }
 
 /**

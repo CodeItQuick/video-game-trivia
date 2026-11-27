@@ -39,7 +39,7 @@ class RoleTrackQuestioner {
     The branch the question on the table came from. QUIZ-133 records against it.
     */
     currentQuestionerType() {
-        return this.current?.questionerType ?? null;
+        return this.current?.questionerType;
     }
     /**
     The branches this sitting can draw from, so a caller can filter each one.
@@ -101,10 +101,10 @@ class RoleTrackQuestioner {
         return this.current?.questioner.getCurrentAnswerOrdering() ?? [0, 1, 2, 4];
     }
     getPersonalityType() {
-        return null;
+        return;
     }
     getPersonalityScores() {
-        return null;
+        return;
     }
 }
 exports.RoleTrackQuestioner = RoleTrackQuestioner;

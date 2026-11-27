@@ -122,9 +122,9 @@ describe('accuracyOf', () => {
         expect(accuracyOf({ answered: 10, correct: 7 })).toBe(70);
     });
 
-    it('answers null when nothing has been graded, which is not an accuracy of zero', () => {
-        expect(accuracyOf({ answered: 0, correct: 0 })).toBeNull();
-        expect(accuracyOf(null)).toBeNull();
-        expect(accuracyOf(undefined)).toBeNull();
+    it('answers undefined when nothing has been graded, which is not an accuracy of zero', () => {
+        expect(accuracyOf({ answered: 0, correct: 0 })).toBeUndefined();
+        expect(accuracyOf(null)).toBeUndefined();
+        expect(accuracyOf(undefined)).toBeUndefined();
     });
 });

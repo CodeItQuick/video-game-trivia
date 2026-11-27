@@ -233,7 +233,7 @@ class TieredQuestioner {
     getCurrentQuestionTags() { return this.currentQuestion?.tags?.() ?? []; }
     getCurrentQuestion() { return this.currentQuestion; }
     getCurrentAnswerOrdering() { return this.randIdx[this.currentQuestionIdxOrdering]; }
-    getPersonalityType() { return null; }
-    getPersonalityScores() { return null; }
+    getPersonalityType() { return; }
+    getPersonalityScores() { return; }
 }
 exports.TieredQuestioner = TieredQuestioner;

@@ -39,8 +39,8 @@ function buildLessonView(lesson, citations, tracks) {
     });
     // A stem counts once, and only when a listed claim carries the lesson's area.
     const questionCount = Object.values(citations).filter(stemCitations => stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area)).length;
-    let branchId = null;
-    let trackId = null;
+    let branchId;
+    let trackId;
     for (const track of tracks) {
         const branch = track.branches.find(b => areaOf(b.id) === lesson.area);
         if (branch) {
@@ -58,11 +58,11 @@ list and the next-lesson link both read this, so they cannot disagree.
 function readingOrder(lessons, area, groups = groups_js_1.lessonGroups[area] ?? []) {
     const ofArea = lessons.filter(lesson => lesson.area === area);
     return groups.length === 0
-        ? ofArea.map(lesson => ({ lesson, group: null }))
+        ? ofArea.map(lesson => ({ lesson }))
         : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
 }
 /**
-The lesson after this one in its area's reading order, or null for the last.
+The lesson after this one in its area's reading order, or undefined for the last.
 QUIZ-657. QUIZ-676: the last lesson ends the branch, so it never wraps.
 */
 function nextLessonOf(lessons, lesson, groups = groups_js_1.lessonGroups[lesson.area] ?? []) {
@@ -70,9 +70,9 @@ function nextLessonOf(lessons, lesson, groups = groups_js_1.lessonGroups[lesson.
     const position = ordered.findIndex(candidate => candidate.id === lesson.id);
     // A lesson no group lists is off the path, so it leads nowhere.
     if (position === -1)
-        return null;
+        return undefined;
     const next = ordered[position + 1];
-    return next ? { id: next.id, title: next.title } : null;
+    return next ? { id: next.id, title: next.title } : undefined;
 }
 /**
 The lessons of one area, as list rows in group order. Reuses the view's question count.

@@ -60,8 +60,8 @@ export class RoleTrackQuestioner implements IQuestioner {
     /**
     The branch the question on the table came from. QUIZ-133 records against it.
     */
-    public currentQuestionerType(): string | null {
-        return this.current?.questionerType ?? null;
+    public currentQuestionerType(): string | undefined {
+        return this.current?.questionerType;
     }
 
     /**
@@ -139,12 +139,12 @@ export class RoleTrackQuestioner implements IQuestioner {
         return this.current?.questioner.getCurrentAnswerOrdering() ?? [0, 1, 2, 4];
     }
 
-    public getPersonalityType(): string | null {
-        return null;
+    public getPersonalityType(): undefined {
+        return;
     }
 
-    public getPersonalityScores(): null {
-        return null;
+    public getPersonalityScores(): undefined {
+        return;
     }
 }
 

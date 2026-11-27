@@ -130,8 +130,8 @@ describe('GradeTheClaimQuestioner', () => {
         const questioner = new GradeTheClaimQuestioner();
 
         expect(questioner.onAnswerResult()).toEqual({ resetCorrect: false, resetWrong: false });
-        expect(questioner.getPersonalityType()).toBeNull();
-        expect(questioner.getPersonalityScores()).toBeNull();
+        expect(questioner.getPersonalityType()).toBeUndefined();
+        expect(questioner.getPersonalityScores()).toBeUndefined();
     });
 
     it('answers a blank question once the claims run out, rather than throwing', () => {

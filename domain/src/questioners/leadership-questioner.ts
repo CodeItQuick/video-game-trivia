@@ -191,11 +191,11 @@ export class LeadershipQuestioner implements IQuestioner {
         return { resetCorrect: false, resetWrong: false };
     }
 
-    public getPersonalityType(): string | null {
+    public getPersonalityType(): string | undefined {
         return this.calculateLeadershipStyle();
     }
 
-    public getPersonalityScores(): Record<string, number> | null {
+    public getPersonalityScores(): Record<string, number> | undefined {
         return this.getStyleScores();
     }
 

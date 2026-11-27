@@ -79,7 +79,7 @@ What the store knows about how a player has answered one quiz.
 export type AnswerRecord = { answered: number; correct: number };
 
 /**
-The percentage this record represents, or null when there is nothing to
+The percentage this record represents, or undefined when there is nothing to
 divide by. A player with no graded answers has no accuracy, which is not the
 same as an accuracy of zero.
 
@@ -87,8 +87,8 @@ No longer shown on the track: a correctness rate on a roadmap card stops
 being feedback about a sitting and becomes a label on a person. It is kept
 because the results screen still reports one sitting's own accuracy.
 */
-export function accuracyOf(record: AnswerRecord | null | undefined): number | null {
-    return !record || record.answered <= 0 ? null : Math.round((record.correct / record.answered) * 100);
+export function accuracyOf(record: AnswerRecord | null | undefined): number | undefined {
+    return !record || record.answered <= 0 ? undefined : Math.round((record.correct / record.answered) * 100);
 }
 
 export const TOP_LEVEL: Level = 4;

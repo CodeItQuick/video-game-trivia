@@ -618,7 +618,7 @@ fastify.get('/api/lessons', async function (request, reply) {
         ? await lessonProgress.statusesFor(identity.playerId, summaries.map(summary => summary.id))
         : {};
     reply.send({
-        lessons: summaries.map(summary => ({ ...summary, status: statuses[summary.id] ?? null })),
+        lessons: summaries.map(summary => ({ ...summary, group: summary.group ?? null, status: statuses[summary.id] ?? null })),
         branchId: branch?.id ?? null,
         trackId: track?.id ?? null
     });
@@ -652,8 +652,9 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
         ? { questions: bossQuestions(lesson, citationsByStem, lessonBanks[lesson.area] ?? []) }
         : {};
     // QUIZ-657, QUIZ-676. The next lesson in the reading order, or null for the last.
-    const nextLesson = nextLessonOf(allLessons, lesson);
-    reply.send({ ...buildLessonView(lesson, citationsByStem, roleTracks), ...bossFight, nextLesson });
+    const nextLesson = nextLessonOf(allLessons, lesson) ?? null;
+    const view = buildLessonView(lesson, citationsByStem, roleTracks);
+    reply.send({ ...view, branchId: view.branchId ?? null, trackId: view.trackId ?? null, ...bossFight, nextLesson });
 })
 /**
  * QUIZ-658, QUIZ-660. Records that a player opened a step page of a lesson,

@@ -741,7 +741,7 @@ describe('Game passthroughs to the questioner', () => {
         const game = new Game(new Questioner(), new ConsoleWrapper());
 
         expect(game.getPersonalityType()).to.eq('');
-        expect(game.getPersonalityScores()).to.eq(null);
+        expect(game.getPersonalityScores()).toBeUndefined();
     });
 
     it('hands the turn to the next player', () => {

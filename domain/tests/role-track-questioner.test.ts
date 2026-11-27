@@ -64,12 +64,12 @@ class SpyQuestioner implements IQuestioner {
         return 4;
     }
 
-    getPersonalityType(): null {
-        return null;
+    getPersonalityType(): undefined {
+        return;
     }
 
-    getPersonalityScores(): null {
-        return null;
+    getPersonalityScores(): undefined {
+        return;
     }
 }
 
@@ -127,7 +127,7 @@ describe('RoleTrackQuestioner — rotating across branches', () => {
     });
 
     it('names no branch before the first question is drawn', () => {
-        expect(sampler(['databases']).currentQuestionerType()).toBeNull();
+        expect(sampler(['databases']).currentQuestionerType()).toBeUndefined();
     });
 
     it('answers a blank question when the role has no built branch', () => {
@@ -216,7 +216,7 @@ describe('RoleTrackQuestioner — delegating the question on the table', () => {
     });
 
     it('is not a personality quiz', () => {
-        expect(sampler(['databases']).getPersonalityType()).toBeNull();
+        expect(sampler(['databases']).getPersonalityType()).toBeUndefined();
     });
 });
 

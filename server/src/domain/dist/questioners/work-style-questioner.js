@@ -161,7 +161,7 @@ class WorkStyleQuestioner {
     getPersonalityType() {
         const scores = this.getPersonalityScores();
         if (!scores)
-            return null;
+            return undefined;
         const strongest = work_style_question_js_1.WORK_STYLE_FACTORS.reduce((best, factor) => (scores[factor] ?? 0) > (scores[best] ?? 0) ? factor : best);
         return work_style_question_js_1.WORK_STYLE_FACTOR_LABELS[strongest];
     }

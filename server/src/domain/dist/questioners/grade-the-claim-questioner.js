@@ -123,8 +123,8 @@ class GradeTheClaimQuestioner {
     getCurrentQuestionMmr() { return this.currentQuestion?.mmr() ?? 100; }
     getCurrentQuestionTags() { return this.currentQuestion?.tags() ?? []; }
     getCurrentAnswerOrdering() { return this.currentOrdering; }
-    getPersonalityType() { return null; }
-    getPersonalityScores() { return null; }
+    getPersonalityType() { return; }
+    getPersonalityScores() { return; }
 }
 exports.GradeTheClaimQuestioner = GradeTheClaimQuestioner;
 /**

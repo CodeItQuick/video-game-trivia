@@ -197,9 +197,9 @@ export class WorkStyleQuestioner implements IQuestioner {
         return LIKERT_OPTION_COUNT;
     }
 
-    public getPersonalityType(): string | null {
+    public getPersonalityType(): string | undefined {
         const scores = this.getPersonalityScores();
-        if (!scores) return null;
+        if (!scores) return undefined;
 
         const strongest = WORK_STYLE_FACTORS.reduce((best, factor) =>
             (scores[factor] ?? 0) > (scores[best] ?? 0) ? factor : best
@@ -211,7 +211,7 @@ export class WorkStyleQuestioner implements IQuestioner {
     The nine-factor profile, each normalised from its raw 3-15 range to
     0-100 so factors are comparable regardless of which questions were drawn.
     */
-    public getPersonalityScores(): Record<string, number> | null {
+    public getPersonalityScores(): Record<string, number> | undefined {
         const range = MAX_RAW_FACTOR_SCORE - MIN_RAW_FACTOR_SCORE;
         return WORK_STYLE_FACTORS.reduce((profile, factor) => {
             const raw = this.rawScores[factor];

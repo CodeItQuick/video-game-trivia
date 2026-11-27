@@ -45,7 +45,7 @@ exports.UNPLAYED = {
     threshold: 0,
 };
 /**
-The percentage this record represents, or null when there is nothing to
+The percentage this record represents, or undefined when there is nothing to
 divide by. A player with no graded answers has no accuracy, which is not the
 same as an accuracy of zero.
 
@@ -54,7 +54,7 @@ being feedback about a sitting and becomes a label on a person. It is kept
 because the results screen still reports one sitting's own accuracy.
 */
 function accuracyOf(record) {
-    return !record || record.answered <= 0 ? null : Math.round((record.correct / record.answered) * 100);
+    return !record || record.answered <= 0 ? undefined : Math.round((record.correct / record.answered) * 100);
 }
 exports.TOP_LEVEL = 4;
 /**

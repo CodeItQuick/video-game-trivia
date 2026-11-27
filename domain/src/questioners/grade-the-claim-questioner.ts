@@ -144,8 +144,8 @@ export class GradeTheClaimQuestioner implements IQuestioner {
     public getCurrentQuestionMmr(): number { return this.currentQuestion?.mmr() ?? 100; }
     public getCurrentQuestionTags(): string[] { return this.currentQuestion?.tags() ?? []; }
     public getCurrentAnswerOrdering(): number[] { return this.currentOrdering; }
-    public getPersonalityType(): null { return null; }
-    public getPersonalityScores(): null { return null; }
+    public getPersonalityType(): undefined { return; }
+    public getPersonalityScores(): undefined { return; }
 }
 
 /**

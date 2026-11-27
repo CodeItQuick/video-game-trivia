@@ -33299,7 +33299,8 @@ PascalCase names of Vue components, for example `LessonPage.test.ts`.
 - The rule reports 0 errors, and the server and frontend tests pass
 
 ### QUIZ-866 · No null in domain production code
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-27. The 17 `null`s in `domain/src/` are now `undefined` or optional fields. `IQuestioner.getPersonalityType` and `getPersonalityScores` return `undefined` for a quiz with no personality, so the `mbti` and `leadership` questioners changed their return types too. `LessonView.branchId`, `trackId` and `LessonSummary.group` are optional. `server/src/app.js` adds `?? null` for `group` in `/api/lessons` and for `branchId`, `trackId` and `nextLesson` in `/api/lessons/:id`, so the API JSON does not change. The `personalityType` and `personalityScores` fields already mapped with `|| undefined`. The changed tests use `toBeUndefined()`, and one new test checks that a lesson in an area with no groups has no group. `unicorn/no-null` reports 0 errors in `domain/src/`. The domain (986) and server (358) tests and the domain build pass.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `unicorn/no-null` reports 17 errors in hand-written `domain/src/` code, in
 `lesson-view.ts`, `role-track-questioner.ts`, `folklore-questioner.ts`,
@@ -34282,7 +34283,7 @@ compare against the answer can fail.
 | QUIZ-863 | Kebab-case question folders and their files                                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-864 | Kebab-case frontend test files                                                                                                | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-865 | Await member access                                                                                                           | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-866 | No null in domain production code                                                                                             | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-866 | No null in domain production code                                                                                             | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-867 | No null literal in tests                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-868 | Name replacements by hand plus an allowList                                                                                   | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-869 | SonarJS errors                                                                                                                | E60 Lint Error Fixes                         | P3 | No        |

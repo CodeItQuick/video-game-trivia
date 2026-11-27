@@ -293,6 +293,6 @@ export class TieredQuestioner implements IQuestioner {
     public getCurrentQuestionTags(): string[] { return this.currentQuestion?.tags?.() ?? []; }
     public getCurrentQuestion(): Question | undefined { return this.currentQuestion; }
     public getCurrentAnswerOrdering(): number[] { return this.randIdx[this.currentQuestionIdxOrdering]; }
-    public getPersonalityType(): string | null { return null; }
-    public getPersonalityScores(): null { return null; }
+    public getPersonalityType(): undefined { return; }
+    public getPersonalityScores(): undefined { return; }
 }
