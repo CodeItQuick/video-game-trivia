@@ -802,7 +802,7 @@ export const benchmarkScoreHides: Lesson = {
             kind: 'bars',
             claimId: 'agentic_coding-01',
             unit: 'percent resolved',
-            bars: [{ label: 'SWE-bench issues', value: 74.4 }, { label: 'End-to-end feature tasks', value: 11.0 }],
+            bars: [{ label: 'SWE-bench issues', value: 74.4 }, { label: 'End-to-end feature tasks', value: 11 }],
             note: 'Claude 4.5 Opus on FeatureBench, 2026.',
         },
     },

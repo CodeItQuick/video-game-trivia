@@ -91,10 +91,9 @@ export class MBTIQuestioner implements IQuestioner {
         if (this.questionCounts[option1] <= this.questionCounts[option2]) {
             this.questionCounts[option1]++;
             return option1;
-        } else {
-            this.questionCounts[option2]++;
-            return option2;
         }
+        this.questionCounts[option2]++;
+        return option2;
     }
 
     /**

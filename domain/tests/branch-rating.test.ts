@@ -27,7 +27,7 @@ describe('thresholdFor', () => {
     Code Quality on one correct answer and ask six of everywhere else.
     */
     it('scales with the bank, so an outlier scale asks the same work', () => {
-        expect(thresholdFor(2000)).toBe(12000);
+        expect(thresholdFor(2000)).toBe(12_000);
         expect(thresholdFor(400)).toBe(2400);
     });
 

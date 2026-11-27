@@ -22,7 +22,7 @@ research behind it.
 /**
 Grades a claim can carry and still be offered as supported.
 */
-const SUPPORTED = ['strong', 'moderate'];
+const SUPPORTED = new Set(['strong', 'moderate']);
 /**
 Claims per question: one folklore and three supported.
 */
@@ -75,7 +75,7 @@ function folkloreQuestions() {
     const claims = gradedClaims();
     const supportedByArea = new Map();
     for (const claim of claims) {
-        if (!SUPPORTED.includes(claim.grade))
+        if (!SUPPORTED.has(claim.grade))
             continue;
         supportedByArea.set(claim.area, [...(supportedByArea.get(claim.area) ?? []), claim]);
     }
@@ -159,7 +159,7 @@ class FolkloreQuestioner {
     }
     answer(guess) {
         const isCorrect = this.currentOrdering[guess] === 2;
-        return { isCorrect, partialCredit: isCorrect ? 1.0 : 0 };
+        return { isCorrect, partialCredit: isCorrect ? 1 : 0 };
     }
     /**
     No tiers to climb: every claim is as hard as the ledger made it.

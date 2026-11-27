@@ -93,7 +93,7 @@ describe('LessonGame', () => {
   // QUIZ-701.
   it('moves the focus to the next control, then to the final score', async () => {
     const wrapper = mount(LessonGame, { props: { game: GAME }, attachTo: document.body });
-    const focused = () => document.activeElement?.className.split(' ')[0];
+    const focused = () => document.activeElement?.className.split(' ', 1)[0];
 
     await options(wrapper)[1]!.trigger('click');
     await flushPromises();

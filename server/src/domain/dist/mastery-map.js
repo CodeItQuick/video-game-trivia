@@ -16,7 +16,7 @@ reads as coverage with the current run's accuracy beside it.
 function masteryMap(bank, performance) {
     const correctByTag = new Map(performance.map(tag => [tag.tag, tag.correct]));
     const counts = new Map();
-    bank.forEach(question => {
+    for (const question of bank) {
         question.tags.forEach(tag => {
             const current = counts.get(tag) ?? { questions: 0, covered: 0 };
             current.questions++;
@@ -24,8 +24,8 @@ function masteryMap(bank, performance) {
                 current.covered++;
             counts.set(tag, current);
         });
-    });
-    return Array.from(counts.entries())
+    }
+    return Array.from(counts)
         .map(([tag, count]) => ({
         tag,
         questions: count.questions,

@@ -1,4 +1,4 @@
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 
@@ -13,11 +13,11 @@ session store while agreeing about the snapshots, the way two processes and
 one database do in production.
 */
 export function buildHandler() {
-    Object.keys(require.cache).forEach(key => {
+    for (const key of Object.keys(require.cache)) {
         if (key.includes('app.js') || key.includes('domain/dist')) {
             delete require.cache[key];
         }
-    });
+    }
     return require('../../src/app.js');
 }
 

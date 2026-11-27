@@ -582,7 +582,7 @@ export const constraintsASpecCanCarry: Lesson = {
             },
             {
                 question: 'A requirement citation on each generated line: what share of hallucinated code could automated detection catch?',
-                min: 0, max: 100, low: 86.4, high: 88.0, unit: '%', claimId: 'agent_specs-13',
+                min: 0, max: 100, low: 86.4, high: 88, unit: '%', claimId: 'agent_specs-13',
                 reveal: '86.4 and 88.0 percent, against 0 percent without the citation, with Claude Sonnet 4.6 and GLM-5-turbo in 2026.',
             },
         ],
@@ -1641,7 +1641,7 @@ export const fixedPlansAndPlansThatAdapt: Lesson = {
             },
             {
                 question: 'A phase planner with memory that replans when the agent is stuck: how many more points of SWE-bench Verified did it resolve?',
-                min: 0, max: 20, low: 2.8, high: 5.0, unit: ' points', claimId: 'agent_specs-100',
+                min: 0, max: 20, low: 2.8, high: 5, unit: ' points', claimId: 'agent_specs-100',
                 reveal: '2.8 to 5.0 points, with Claude Haiku 4.5 and DeepSeek-V4-Flash in 2026.',
             },
             {
@@ -3374,7 +3374,7 @@ export const theModelBehindTheSpec: Lesson = {
             },
             {
                 question: 'Frontier agents with an authoritative standard and a fixed API scaffold: how many lines were the systems that they built?',
-                min: 0, max: 20000, low: 1000, high: 10000, unit: ' lines', claimId: 'agent_specs-47',
+                min: 0, max: 20_000, low: 1000, high: 10_000, unit: ' lines', claimId: 'agent_specs-47',
                 reveal: '1,000 to 10,000 lines, in a 2026 study with gpt-5.3-codex and claude-opus-4.6.',
             },
         ],

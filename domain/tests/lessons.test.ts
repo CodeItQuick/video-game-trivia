@@ -55,10 +55,10 @@ describe('llm_fundamentals lessons', () => {
     });
 
     it('uses no contested or retired row as a claim or a myth', () => {
-        const left = ['37', '64', '01', '02', '03', '04', '05'].map(n => `llm_fundamentals-${n}`);
+        const left = new Set(['37', '64', '01', '02', '03', '04', '05'].map(n => `llm_fundamentals-${n}`));
         const used = fundamentals.flatMap(lesson => [...lesson.claimIds, lesson.myth?.claimId]);
 
-        expect(used.filter(claimId => left.includes(claimId))).toEqual([]);
+        expect(used.filter(claimId => left.has(claimId))).toEqual([]);
     });
 
     it('links a question keyed by a lesson claim to that lesson', () => {

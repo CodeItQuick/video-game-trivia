@@ -71,7 +71,7 @@ describe('the claims offered for grading', () => {
         const gradesPerQuestion = gradeQuestions().slice(0, 20).map(question =>
             new Set([0, 1, 2, 4].map(slot => question.answer(slot))).size);
 
-        expect(gradesPerQuestion).toEqual(Array(20).fill(4));
+        expect(gradesPerQuestion).toEqual(new Array(20).fill(4));
     });
 });
 

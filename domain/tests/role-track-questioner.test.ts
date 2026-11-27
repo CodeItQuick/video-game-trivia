@@ -45,7 +45,7 @@ class SpyQuestioner implements IQuestioner {
     }
 
     getCurrentQuestion() {
-        return undefined;
+        return;
     }
 
     getCurrentQuestionMmr(): number {

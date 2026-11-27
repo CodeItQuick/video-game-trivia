@@ -69,7 +69,7 @@ describe('Navbar – logged in', () => {
     await mountNavbar().find('#log-out').trigger('click');
 
     expect(auth.logout).toHaveBeenCalledWith({
-      logoutParams: { returnTo: window.location.origin },
+      logoutParams: { returnTo: globalThis.location.origin },
     });
   });
 });

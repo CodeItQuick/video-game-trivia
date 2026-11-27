@@ -139,10 +139,7 @@ export class LeadershipQuestioner implements IQuestioner {
     }
 
     public displayCategory(): string {
-        if (!this.currentPole) {
-            return "Leadership Question";
-        }
-        return `Leadership: ${LeadershipQuestioner.POLE_NAMES[this.currentPole]}`;
+        return this.currentPole ? `Leadership: ${LeadershipQuestioner.POLE_NAMES[this.currentPole]}` : "Leadership Question";
     }
 
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
@@ -183,8 +180,7 @@ export class LeadershipQuestioner implements IQuestioner {
     }
 
     public getCurrentCategory(): string {
-        if (!this.currentPole) return '';
-        return LeadershipQuestioner.POLE_NAMES[this.currentPole];
+        return this.currentPole ? LeadershipQuestioner.POLE_NAMES[this.currentPole] : '';
     }
 
     public getAnswerCount(): number {

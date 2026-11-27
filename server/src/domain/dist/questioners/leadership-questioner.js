@@ -119,10 +119,7 @@ class LeadershipQuestioner {
         ];
     }
     displayCategory() {
-        if (!this.currentPole) {
-            return "Leadership Question";
-        }
-        return `Leadership: ${LeadershipQuestioner.POLE_NAMES[this.currentPole]}`;
+        return this.currentPole ? `Leadership: ${LeadershipQuestioner.POLE_NAMES[this.currentPole]}` : "Leadership Question";
     }
     answer(guess) {
         const answerScores = [-3, -1, 1, 3];
@@ -154,9 +151,7 @@ class LeadershipQuestioner {
         return [0, 1, 2, 3, 4, 5];
     }
     getCurrentCategory() {
-        if (!this.currentPole)
-            return '';
-        return LeadershipQuestioner.POLE_NAMES[this.currentPole];
+        return this.currentPole ? LeadershipQuestioner.POLE_NAMES[this.currentPole] : '';
     }
     getAnswerCount() {
         return 4;

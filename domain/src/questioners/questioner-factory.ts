@@ -101,10 +101,9 @@ know whether a type exists asks this instead.
 */
 export const REGISTERED_QUESTIONER_TYPES: readonly string[] = Object.keys(QUESTIONERS);
 
-export class QuestionerFactory {
-    static create(questionerType: QuestionerType): IQuestioner {
+export const QuestionerFactory = {
+    create(questionerType: QuestionerType): IQuestioner {
         const make = QUESTIONERS[questionerType];
-        if (make) return make();
-        return new Questioner();
-    }
-}
+        return make ? make() : new Questioner();
+    },
+};

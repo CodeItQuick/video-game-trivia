@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);

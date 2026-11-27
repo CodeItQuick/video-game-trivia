@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
 import { seededRandom } from './support/random.js';
 import { RIGHT_ON_A_ZERO_DRAW, sitQuestions, stemsOf } from './support/sittings.js';
@@ -158,7 +158,7 @@ describe('a player who sits the role test twice', () => {
         const first = await sitRoleTest(player, 10, RIGHT_ON_A_ZERO_DRAW);
         const second = await sitRoleTest(player, 10, RIGHT_ON_A_ZERO_DRAW);
 
-        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array(10).fill(true));
+        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(new Array(10).fill(true));
         expect(second.asked.filter(stem => first.asked.includes(stem))).toEqual([]);
     });
 

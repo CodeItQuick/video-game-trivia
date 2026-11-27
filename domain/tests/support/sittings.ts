@@ -68,7 +68,7 @@ export const MBTI_MOSTLY_DISAGREE = 0;
 /**
 The pole of each MBTI pair that a negative score names.
 */
-const MBTI_NEGATIVE_POLES = ['Introversion', 'Sensing', 'Feeling', 'Perceiving'];
+const MBTI_NEGATIVE_POLES = new Set(['Introversion', 'Sensing', 'Feeling', 'Perceiving']);
 
 /**
 A sitting that agrees only with the negative pole of every dimension.
@@ -86,7 +86,7 @@ export function mbtiSittingFavouringNegativePoles(questioner: {
     for (let asked = 0; asked < questioner.totalQuestionsNeeded; asked++) {
         questioner.displayQuestionAndAnswers(0);
         const pole = questioner.getCurrentCategory();
-        questioner.answer(MBTI_NEGATIVE_POLES.includes(pole) ? MBTI_MOSTLY_AGREE : MBTI_MOSTLY_DISAGREE);
+        questioner.answer(MBTI_NEGATIVE_POLES.has(pole) ? MBTI_MOSTLY_AGREE : MBTI_MOSTLY_DISAGREE);
     }
 }
 

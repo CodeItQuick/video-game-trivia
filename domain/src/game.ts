@@ -189,8 +189,7 @@ export class Game {
     // Code Smell: middleman - but moving it would be worse
     public currentPlayerWon(): boolean {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) return false;
-        return currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
+        return currentPlayer === undefined ? false : currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
     }
 
     public currentPlayer(): Player | undefined {

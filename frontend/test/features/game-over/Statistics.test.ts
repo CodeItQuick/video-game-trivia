@@ -32,7 +32,7 @@ const makeDevStats = (overrides: Record<string, unknown> = {}) => ({
   totalAttempts: 10,
   correctAnswers: 7,
   incorrectAnswers: 3,
-  accuracyRate: 70.0,
+  accuracyRate: 70,
   totalMmrGained: 150,
   tagPerformance: [{ tag: 'algorithms', correct: 4, total: 5, percentage: 80 }],
   strongestTopics: [{ tag: 'algorithms', correct: 4, total: 5, percentage: 80 }],
@@ -226,7 +226,7 @@ describe('Statistics – developer overall performance section', () => {
   });
 
   it('renders the accuracy rate from the backend', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ accuracyRate: 70.0 }));
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({ accuracyRate: 70 }));
     expect(wrapper.text()).toContain('70.0%');
   });
 

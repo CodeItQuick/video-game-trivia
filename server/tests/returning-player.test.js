@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
 import { RIGHT_ON_A_ZERO_DRAW, sitQuestions, sitUntilRecycled, stemsOf } from './support/sittings.js';
 
@@ -49,8 +49,8 @@ const sitFor = async (playerId, questionerType, count) =>
 The same for a visitor with no GUID. The parameter is absent rather than the
 string "null", which the server would read as a player id like any other.
 */
-const sitAnonymously = async (questionerType, count) =>
-    sittingSummary(await sitQuestions(handler.fastify, `questioner_type=${questionerType}`, count));
+const sitAnonymously = async (count) =>
+    sittingSummary(await sitQuestions(handler.fastify, 'questioner_type=frontend', count));
 
 describe('a player who comes back', () => {
     // QUIZ-513. A wrong answer comes back by design (QUIZ-079), so the rule is
@@ -61,7 +61,7 @@ describe('a player who comes back', () => {
         const first = await sitQuestions(handler.fastify, query, 10, RIGHT_ON_A_ZERO_DRAW);
         const second = await sitQuestions(handler.fastify, query, 10, RIGHT_ON_A_ZERO_DRAW);
 
-        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array(10).fill(true));
+        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(new Array(10).fill(true));
         const firstStems = stemsOf(first.asked);
         expect(stemsOf(second.asked).filter(stem => firstStems.includes(stem))).toEqual([]);
     });
@@ -127,8 +127,8 @@ describe('a player without a GUID', () => {
     });
 
     it('starts fresh again on the next visit', async () => {
-        const first = await sitAnonymously('frontend', 10);
-        const second = await sitAnonymously('frontend', 0);
+        const first = await sitAnonymously(10);
+        const second = await sitAnonymously(0);
 
         expect(first.questionsRemaining).toBe(40);
         expect(second.questionsRemaining).toBe(40);
@@ -269,7 +269,7 @@ describe('a player who reached a tier', () => {
     it('is a stranger again without a GUID, with the whole bank to draw from', async () => {
         await sitFor(player, 'frontend', 10);
 
-        const stranger = await sitAnonymously('frontend', 1);
+        const stranger = await sitAnonymously(1);
 
         expect(EVERY_LABEL).toContain(stranger.categories[0]);
         expect(stranger.questionsRemaining).toBe(40);

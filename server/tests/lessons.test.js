@@ -100,39 +100,39 @@ QUIZ-658. The store is one per process, so each test names its own player.
 describe('lesson progress', () => {
     const complete = (lessonId, playerId, completed = true) =>
         app.inject({ method: 'POST', url: `/api/lessons/${lessonId}/progress?player_id=${playerId}`, payload: { completed } });
-    const statusOf = async (lessonId, playerId) => {
+    const statusOf = async (playerId) => {
         const response = await app.inject({ method: 'GET', url: `/api/lessons?area=agentic_coding&player_id=${playerId}` });
-        return JSON.parse(response.body).lessons.find(lesson => lesson.id === lessonId).status;
+        return JSON.parse(response.body).lessons.find(lesson => lesson.id === 'tool-selection').status;
     };
 
     it('shows a lesson as completed once the player reaches its last step', async () => {
         await complete('tool-selection', 'reader-1');
 
-        expect(await statusOf('tool-selection', 'reader-1')).toBe('completed');
+        expect(await statusOf('reader-1')).toBe('completed');
     });
 
     // QUIZ-660.
     it('shows a lesson as started when a step page before the last loads', async () => {
         await complete('tool-selection', 'reader-2', false);
 
-        expect(await statusOf('tool-selection', 'reader-2')).toBe('started');
+        expect(await statusOf('reader-2')).toBe('started');
     });
 
     it('shows a started lesson that is then completed as completed', async () => {
         await complete('tool-selection', 'reader-6', false);
         await complete('tool-selection', 'reader-6');
 
-        expect(await statusOf('tool-selection', 'reader-6')).toBe('completed');
+        expect(await statusOf('reader-6')).toBe('completed');
     });
 
     it('shows an unopened lesson as neither', async () => {
-        expect(await statusOf('tool-selection', 'reader-7')).toBe(null);
+        expect(await statusOf('reader-7')).toBe(null);
     });
 
     it('keeps the completions of one player off the list of another', async () => {
         await complete('tool-selection', 'reader-3');
 
-        expect(await statusOf('tool-selection', 'reader-4')).toBe(null);
+        expect(await statusOf('reader-4')).toBe(null);
     });
 
     it('answers 404 for a lesson that does not exist', async () => {

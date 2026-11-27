@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
 import { tierWithoutADatabase } from './support/player-tier.js';
 

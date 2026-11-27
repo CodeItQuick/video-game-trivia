@@ -124,9 +124,7 @@ class Game {
     // Code Smell: middleman - but moving it would be worse
     currentPlayerWon() {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined)
-            return false;
-        return currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
+        return currentPlayer === undefined ? false : currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
     }
     currentPlayer() {
         return this.turn.retrieveCurrentPlayer();

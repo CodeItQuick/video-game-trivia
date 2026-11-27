@@ -8,7 +8,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   // QUIZ-629. jsdom has no scrollIntoView, so the scroll test adds one.
   delete (Element.prototype as Partial<Element>).scrollIntoView;
-  window.location.hash = '';
+  globalThis.location.hash = '';
   localStorage.clear();
 });
 
@@ -129,7 +129,7 @@ describe('LessonList', () => {
     ] });
     const scrollIntoView = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoView;
-    window.location.hash = '#Personas%20%26%20Tone';
+    globalThis.location.hash = '#Personas%20%26%20Tone';
 
     await mountList();
 

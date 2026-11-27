@@ -84,10 +84,8 @@ class MBTIQuestioner {
             this.questionCounts[option1]++;
             return option1;
         }
-        else {
-            this.questionCounts[option2]++;
-            return option2;
-        }
+        this.questionCounts[option2]++;
+        return option2;
     }
     /**
     Get a question from the specified category

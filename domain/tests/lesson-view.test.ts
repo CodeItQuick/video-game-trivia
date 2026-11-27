@@ -93,7 +93,7 @@ describe('lessonCountFor', () => {
 describe('lessonSummaries read time', () => {
     // 201 words at 200 a minute rounds up to 2.
     it('rounds the minutes up', () => {
-        const lesson = { ...toolSelection, idea: Array(201).fill('word').join(' '), myth: undefined, applyIntro: '', apply: [], close: '' };
+        const lesson = { ...toolSelection, idea: new Array(201).fill('word').join(' '), myth: undefined, applyIntro: '', apply: [], close: '' };
 
         expect(lessonSummaries([lesson], 'agentic_coding', {})[0].minutes).toBe(2);
     });

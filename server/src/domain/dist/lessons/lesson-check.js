@@ -8,7 +8,8 @@ exports.claimsWithoutLesson = claimsWithoutLesson;
 const lesson_view_js_1 = require("./lesson-view.js");
 const groups_js_1 = require("./groups.js");
 const lesson_text_js_1 = require("./lesson-text.js");
-Object.defineProperty(exports, "sentenceCount", { enumerable: true, get: function () { return lesson_text_js_1.sentenceCount; } });
+var lesson_text_js_2 = require("./lesson-text.js");
+Object.defineProperty(exports, "sentenceCount", { enumerable: true, get: function () { return lesson_text_js_2.sentenceCount; } });
 /**
 At most 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. Every lesson is a game, so it has no floor. QUIZ-620.
 */
@@ -90,7 +91,7 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
     const byId = (0, lesson_view_js_1.claimsById)(citations);
     const stems = Object.keys(citations);
     const problems = [];
-    lessons.forEach((lesson, index) => {
+    for (const [index, lesson] of lessons.entries()) {
         const { id } = lesson;
         for (const claimId of lesson.claimIds) {
             const claim = byId.get(claimId);
@@ -163,7 +164,7 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
                     problems.push(`${id}: lineup card "${card.label}" names bin ${card.bin}, which does not exist`);
             }
             graphic.bins.forEach((bin, index) => {
-                if (!graphic.cards.some(card => card.bin === index))
+                if (graphic.cards.every(card => card.bin !== index))
                     problems.push(`${id}: lineup bin "${bin}" has no card`);
             });
         }
@@ -185,7 +186,7 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
         if (Boolean(lesson.close) === Boolean(lesson.bossFight))
             problems.push(`${id}: needs exactly one of close and bossFight`);
         const seeLessonId = lesson.bossFight?.seeLessonId;
-        if (seeLessonId && !lessons.some(other => other.id === seeLessonId))
+        if (seeLessonId && lessons.every(other => other.id !== seeLessonId))
             problems.push(`${id}: unknown lesson ${seeLessonId}`);
         for (const paragraph of (0, lesson_text_js_1.paragraphsOf)(lesson)) {
             const sentences = (0, lesson_text_js_1.sentenceCount)(paragraph);
@@ -210,7 +211,7 @@ function lessonProblems(lessons, citations, groups = groups_js_1.lessonGroups) {
             if (other)
                 problems.push(`${id}: claim ${claimId} is also in ${other.id}`);
         }
-    });
+    }
     return [...problems, ...groupProblems(lessons, groups)];
 }
 /**
@@ -295,8 +296,8 @@ function claimsWithoutLesson(lessons, citations, area) {
     const missing = new Set();
     for (const stemCitations of Object.values(citations)) {
         for (const c of stemCitations) {
-            const teachable = c.grade === 'strong' || c.grade === 'moderate';
-            if (c.area === area && c.role === 'key' && teachable && !taught.has(c.claimId))
+            const isTeachable = c.grade === 'strong' || c.grade === 'moderate';
+            if (c.area === area && c.role === 'key' && isTeachable && !taught.has(c.claimId))
                 missing.add(c.claimId);
         }
     }

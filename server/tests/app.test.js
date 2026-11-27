@@ -1,4 +1,4 @@
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { playToGameOver, startSitting } from './support/sittings.js';
 import { buildApp, buildHandler } from './support/app.js';
@@ -73,8 +73,7 @@ describe('API endpoints', () => {
     });
 
     describe('GET /api/ask-question', () => {
-        beforeEach(async () => {
-        });
+        beforeEach(async () => {});
 
         it('returns the drawn question and its category with the correct player name', async () => {
             const fixedSessionId = await startFixedSitting('developer');
@@ -287,8 +286,7 @@ describe('API endpoints', () => {
     });
 
     describe('GET /api/question-history', () => {
-        beforeEach(async () => {
-        });
+        beforeEach(async () => {});
 
         it('returns no reviews before any question is answered', async () => {
             const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });

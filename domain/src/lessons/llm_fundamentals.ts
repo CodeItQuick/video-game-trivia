@@ -1137,7 +1137,7 @@ export const packagesThatDoNotExist: Lesson = {
             },
             {
                 question: 'At what rates did five frontier models of late 2025 and early 2026 invent package names?',
-                min: 0, max: 30, low: 4.62, high: 6.10, unit: '%', claimId: 'llm_fundamentals-17',
+                min: 0, max: 30, low: 4.62, high: 6.1, unit: '%', claimId: 'llm_fundamentals-17',
                 reveal: '4.62 to 6.10 percent, across the five frontier models.',
             },
             {
@@ -1273,7 +1273,7 @@ export const codeForAnOldApi: Lesson = {
             },
             {
                 question: 'On an API whose behavior changed while its signature stayed the same, what percent did the models reach?',
-                min: 0, max: 100, low: 38.0, high: 38.0, unit: '%', claimId: 'llm_fundamentals-81',
+                min: 0, max: 100, low: 38, high: 38, unit: '%', claimId: 'llm_fundamentals-81',
                 reveal: '38.0 percent, on the same 2025 Rust benchmark.',
             },
         ],

@@ -135,7 +135,7 @@ export class TieredQuestioner implements IQuestioner {
         // A requeued question is asked before the tier's unseen ones, so it is
         // a second attempt at something explained rather than a lottery.
         const requeuedIdx = arr.findIndex(question => this.prioritised.includes(question));
-        const questionIdx = requeuedIdx >= 0 ? requeuedIdx : Math.floor(Math.random() * arr.length);
+        const questionIdx = requeuedIdx === -1 ? Math.floor(Math.random() * arr.length) : requeuedIdx;
         this.currentQuestion = arr[questionIdx];
         arr.splice(questionIdx, 1);
 
@@ -267,26 +267,26 @@ export class TieredQuestioner implements IQuestioner {
         // change which tier the next question is reported as coming from.
         if (this.drawsAtRandom) return { resetCorrect: false, resetWrong: false };
 
-        let resetCorrect = false;
-        let resetWrong = false;
+        let isResetCorrect = false;
+        let isResetWrong = false;
         if (consecutiveCorrect >= 2) {
             if (this.currentQuestionDifficulty === 'easy')   this.currentQuestionDifficulty = 'medium';
             else if (this.currentQuestionDifficulty === 'medium') this.currentQuestionDifficulty = 'hard';
             else if (this.currentQuestionDifficulty === 'hard')   this.currentQuestionDifficulty = 'extreme';
-            resetCorrect = true;
+            isResetCorrect = true;
         } else if (consecutiveWrong >= 3) {
             if (this.currentQuestionDifficulty === 'extreme') this.currentQuestionDifficulty = 'hard';
             else if (this.currentQuestionDifficulty === 'hard')   this.currentQuestionDifficulty = 'medium';
             else if (this.currentQuestionDifficulty === 'medium') this.currentQuestionDifficulty = 'easy';
-            resetWrong = true;
+            isResetWrong = true;
         }
-        return { resetCorrect, resetWrong };
+        return { resetCorrect: isResetCorrect, resetWrong: isResetWrong };
     }
 
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
         const guessedOriginalIndex = this.randIdx[this.currentQuestionIdxOrdering][guess];
         const isCorrect = guessedOriginalIndex === 2;
-        return { isCorrect, partialCredit: isCorrect ? 1.0 : 0 };
+        return { isCorrect, partialCredit: isCorrect ? 1 : 0 };
     }
 
     public getCurrentQuestionMmr(): number  { return this.currentQuestion?.mmr?.() ?? 100; }

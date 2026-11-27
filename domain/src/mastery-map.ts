@@ -43,16 +43,16 @@ export function masteryMap(bank: BankQuestion[], performance: TagPerformance[]):
     const correctByTag = new Map(performance.map(tag => [tag.tag, tag.correct]));
     const counts = new Map<string, { questions: number; covered: number }>();
 
-    bank.forEach(question => {
+    for (const question of bank) {
         question.tags.forEach(tag => {
             const current = counts.get(tag) ?? { questions: 0, covered: 0 };
             current.questions++;
             if (question.covered) current.covered++;
             counts.set(tag, current);
         });
-    });
+    }
 
-    return Array.from(counts.entries())
+    return Array.from(counts)
         .map(([tag, count]) => ({
             tag,
             questions: count.questions,

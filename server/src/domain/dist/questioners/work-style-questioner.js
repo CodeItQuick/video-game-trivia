@@ -49,7 +49,7 @@ function interleaveByFactor(bank) {
     const ordered = [];
     for (let round = 0; round < work_style_question_js_1.QUESTIONS_PER_FACTOR; round++) {
         const factorOrder = shuffled(work_style_question_js_1.WORK_STYLE_FACTORS);
-        const previousFactor = ordered[ordered.length - 1]?.factor;
+        const previousFactor = ordered.at(-1)?.factor;
         if (factorOrder[0] === previousFactor) {
             factorOrder.push(factorOrder.shift());
         }

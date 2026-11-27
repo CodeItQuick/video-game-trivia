@@ -18,7 +18,7 @@ research behind it.
 /**
 Grades a claim can carry and still be offered as supported.
 */
-const SUPPORTED: EvidenceGrade[] = ['strong', 'moderate'];
+const SUPPORTED: Set<EvidenceGrade> = new Set(['strong', 'moderate']);
 
 /**
 Claims per question: one folklore and three supported.
@@ -76,7 +76,7 @@ export function folkloreQuestions(): Question[] {
     const claims = gradedClaims();
     const supportedByArea = new Map<string, PracticeCitation[]>();
     for (const claim of claims) {
-        if (!SUPPORTED.includes(claim.grade)) continue;
+        if (!SUPPORTED.has(claim.grade)) continue;
         supportedByArea.set(claim.area, [...(supportedByArea.get(claim.area) ?? []), claim]);
     }
 
@@ -175,7 +175,7 @@ export class FolkloreQuestioner implements IQuestioner {
 
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
         const isCorrect = this.currentOrdering[guess] === 2;
-        return { isCorrect, partialCredit: isCorrect ? 1.0 : 0 };
+        return { isCorrect, partialCredit: isCorrect ? 1 : 0 };
     }
 
     /**

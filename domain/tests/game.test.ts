@@ -210,7 +210,7 @@ describe('Questioner answer display', () => {
         const correctIdx = ordering.indexOf(2);
         const answer = questioner.answer(correctIdx);
         expect(answer.isCorrect).to.eq(true);
-        expect(answer.partialCredit).to.eq(1.0);
+        expect(answer.partialCredit).to.eq(1);
     })
     it('scores the shown position of original answer a as wrong, with no credit', () => {
         const questioner = new Questioner();

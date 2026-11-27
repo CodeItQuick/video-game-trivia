@@ -85,7 +85,7 @@ export function bossQuestions(lesson: Lesson, citations: Citations, bank: readon
     const picked: { raw: RawQuestion; claimId: string }[] = [];
     for (let round = 0; picked.length < BOSS_QUESTIONS && byClaim.some(list => list.length > round); round++) {
         for (const candidate of byClaim.map(list => list[round])) {
-            if (candidate && picked.length < BOSS_QUESTIONS && !picked.some(p => p.raw === candidate.raw)) picked.push(candidate);
+            if (candidate && picked.length < BOSS_QUESTIONS && picked.every(p => p.raw !== candidate.raw)) picked.push(candidate);
         }
     }
 

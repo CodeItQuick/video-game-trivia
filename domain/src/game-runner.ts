@@ -3,6 +3,9 @@ import readline from 'node:readline';
 import {Game} from './game.js';
 import {ConsoleWrapper} from "./consoleWrapper";
 
+// prompt resolves a string, so this coerces it as the global isNaN did (QUIZ-874).
+const isNotANumber = (value: unknown) => Number.isNaN(Number(value));
+
 const gamePrompter = {
     async promptNames(numberOfPlayers: number) {
         const playerNames: string[] = [];
@@ -15,14 +18,14 @@ const gamePrompter = {
     },
     async promptNumber(lowerBound: number = 0, upperBound: number = 8, queryName: string = `players`) {
         let numberPrompt: number = NaN;
-        while (isNaN(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
+        while (isNotANumber(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
             numberPrompt = await prompt(`How many ${queryName}s in the game? Up to ${upperBound} ${queryName}s supported: `) as number;
         }
         return numberPrompt;
     },
     async promptAnswer(lowerBound: number = 0, upperBound: number = 8, queryName: string = `answers`) {
         let numberPrompt: number = NaN;
-        while (isNaN(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
+        while (isNotANumber(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
             numberPrompt = await prompt(`Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `) as number;
         }
         return numberPrompt;
@@ -52,7 +55,7 @@ export class GameRunner {
     }
 
     private static evaluateAnswer(game: Game, answerIdx: number): boolean {
-        console.log("ANSWER: ", answerIdx);
+        console.log("ANSWER:", answerIdx);
         const result = game.answerQuestion(answerIdx);
         if (result.isCorrect) {
             game.correctAnswer();
@@ -69,15 +72,15 @@ export class GameRunner {
     }
 
     public static async takeTurnsIn(game: Game, runner: any) {
-        let winner: boolean = false;
-        while (!winner) {
+        let isWinner: boolean = false;
+        while (!isWinner) {
             const answerIdx = await runner.promptAnswer(0, 4, "answer");
             if (!answerIdx) {
                 break;
             }
             game.askQuestion();
-            winner = GameRunner.evaluateAnswer(game, answerIdx);
+            isWinner = GameRunner.evaluateAnswer(game, answerIdx);
         }
-        return winner;
+        return isWinner;
     }
 }

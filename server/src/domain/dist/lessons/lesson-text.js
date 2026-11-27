@@ -29,10 +29,11 @@ function sentencesOf(paragraph) {
     let open = '';
     for (const piece of pieces) {
         open = open ? `${open} ${piece}` : piece;
-        if (!ABBREVIATION_END.test(piece)) {
-            sentences.push(open);
-            open = '';
+        if (ABBREVIATION_END.test(piece)) {
+            continue;
         }
+        sentences.push(open);
+        open = '';
     }
     return open ? [...sentences, open] : sentences;
 }

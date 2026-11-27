@@ -46,7 +46,7 @@ describe('interleaveByFactor', () => {
 
     it('puts all nine factors in each window of nine', () => {
         expect(factorsPerWindow(interleaveByFactor(workStyleBank)))
-            .toEqual(Array<number>(WINDOWS).fill(FACTORS));
+            .toEqual(new Array<number>(WINDOWS).fill(FACTORS));
     });
 
     it('never places two questions of the same factor back to back', () => {

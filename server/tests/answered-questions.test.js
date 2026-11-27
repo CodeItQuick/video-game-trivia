@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);
@@ -97,7 +97,7 @@ describe('InMemoryAnsweredQuestions', () => {
 
 describe('createAnsweredQuestions', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
-        vi.stubEnv('DATABASE_URL', undefined);
+        vi.stubEnv('DATABASE_URL');
 
         expect(createAnsweredQuestions()).toBeInstanceOf(InMemoryAnsweredQuestions);
     });

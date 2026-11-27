@@ -27,9 +27,7 @@ class Statistics {
         return this.attempts.filter(a => !a.correct).length;
     }
     getAccuracyRate() {
-        if (this.attempts.length === 0)
-            return 0;
-        return (this.getCorrectAnswers() / this.attempts.length) * 100;
+        return this.attempts.length === 0 ? 0 : (this.getCorrectAnswers() / this.attempts.length) * 100;
     }
     getTagPerformance() {
         const tagStats = new Map();
@@ -43,7 +41,7 @@ class Statistics {
                 tagStats.set(tag, current);
             });
         });
-        return Array.from(tagStats.entries())
+        return Array.from(tagStats)
             .map(([tag, stats]) => ({
             tag,
             correct: stats.correct,
@@ -78,7 +76,7 @@ class Statistics {
             }
             categoryMap.set(attempt.category, current);
         });
-        return Array.from(categoryMap.entries())
+        return Array.from(categoryMap)
             .map(([category, stats]) => ({
             category,
             correct: stats.correct,

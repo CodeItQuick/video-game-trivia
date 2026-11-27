@@ -6,6 +6,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.GameRunner = exports.prompt = void 0;
 const node_readline_1 = __importDefault(require("node:readline"));
 const game_js_1 = require("./game.js");
+// prompt resolves a string, so this coerces it as the global isNaN did (QUIZ-874).
+const isNotANumber = (value) => Number.isNaN(Number(value));
 const gamePrompter = {
     async promptNames(numberOfPlayers) {
         const playerNames = [];
@@ -18,14 +20,14 @@ const gamePrompter = {
     },
     async promptNumber(lowerBound = 0, upperBound = 8, queryName = `players`) {
         let numberPrompt = NaN;
-        while (isNaN(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
+        while (isNotANumber(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
             numberPrompt = await (0, exports.prompt)(`How many ${queryName}s in the game? Up to ${upperBound} ${queryName}s supported: `);
         }
         return numberPrompt;
     },
     async promptAnswer(lowerBound = 0, upperBound = 8, queryName = `answers`) {
         let numberPrompt = NaN;
-        while (isNaN(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
+        while (isNotANumber(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
             numberPrompt = await (0, exports.prompt)(`Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `);
         }
         return numberPrompt;
@@ -50,7 +52,7 @@ class GameRunner {
         }
     }
     static evaluateAnswer(game, answerIdx) {
-        console.log("ANSWER: ", answerIdx);
+        console.log("ANSWER:", answerIdx);
         const result = game.answerQuestion(answerIdx);
         if (result.isCorrect) {
             game.correctAnswer();
@@ -68,16 +70,16 @@ class GameRunner {
         return winner;
     }
     static async takeTurnsIn(game, runner) {
-        let winner = false;
-        while (!winner) {
+        let isWinner = false;
+        while (!isWinner) {
             const answerIdx = await runner.promptAnswer(0, 4, "answer");
             if (!answerIdx) {
                 break;
             }
             game.askQuestion();
-            winner = GameRunner.evaluateAnswer(game, answerIdx);
+            isWinner = GameRunner.evaluateAnswer(game, answerIdx);
         }
-        return winner;
+        return isWinner;
     }
 }
 exports.GameRunner = GameRunner;

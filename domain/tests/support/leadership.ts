@@ -19,7 +19,7 @@ const DIMENSION_OF: Record<string, string> = {
 /**
 The second pole of each dimension — the one a negative score names.
 */
-const SECOND_POLES = ['Facilitative', 'Intuitive', 'People-Focused', 'Collaborative'];
+const SECOND_POLES = new Set(['Facilitative', 'Intuitive', 'People-Focused', 'Collaborative']);
 
 /**
 Runs a sitting that agrees only with the second pole of every dimension.
@@ -33,7 +33,7 @@ export function sittingFavouringSecondPoles(questioner: LeadershipQuestioner): v
     for (let asked = 0; asked < questioner.totalQuestionsNeeded; asked++) {
         questioner.displayQuestionAndAnswers();
         const pole = questioner.getCurrentCategory();
-        questioner.answer(SECOND_POLES.includes(pole) ? MOSTLY_AGREE : MOSTLY_DISAGREE);
+        questioner.answer(SECOND_POLES.has(pole) ? MOSTLY_AGREE : MOSTLY_DISAGREE);
     }
 }
 

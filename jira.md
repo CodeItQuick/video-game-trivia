@@ -33195,7 +33195,8 @@ rules are fixable.
 - The tests and the domain build pass
 
 ### QUIZ-860 · Other safe auto-fixes
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-27. 26 fixable rules ran with `--fix` one at a time, with no `name-replacements`. A read of the diff found five changes to redo by hand. `Number.isNaN` in `game-runner.ts` does not coerce the typed string, so a helper keeps the old coercion (QUIZ-874). `no-negated-array-predicate` wrote `every(x => !(a === b))`, now `a !== b`. `prefer-export-from` moved an export to the end of `lesson-check.ts`, now back at the top. `no-unnecessary-parameters` left a blank line in `auth.test.js` and a template literal in `returning-player.test.js`. Three negated ternaries and one `new Set([])` that the fixes made were then fixed by hand. Only `name-replacements` is still fixable. The errors went from 585 to 533 in `domain` (outside two untracked scratch files), 253 to 214 in `server` and 120 to 102 in `frontend`. The tests and the domain build pass. One full domain run timed out on `lesson-check.test.ts` "have no problems", which passed alone and in the next full run.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 About 116 errors come from fixable rules other than the comment rules and
 `unicorn/name-replacements`: about 57 in `domain`, 41 in `server/tests` and 18
@@ -33403,6 +33404,25 @@ The other unicorn rules report errors in `domain/src/` production code
 **Acceptance Criteria:**
 - Each remaining error in `domain` is fixed by hand
 - The tests and the domain build pass
+
+### QUIZ-874 · The console game runner casts a typed answer string to a number
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-860 on 2026-11-27.
+In `domain/src/game-runner.ts`, `prompt` resolves the string that the player
+types. `promptNumber` and `promptAnswer` cast it `as number` and return the
+string. The `unicorn/prefer-number-properties` fix changed `isNaN` to
+`Number.isNaN`, which does not coerce a string. So the input `abc` then left
+the loop. QUIZ-860 kept the old coercion with a small helper. The returned
+value is still a string typed as a number.
+
+The cost: the type tells a reader that the answer is a number, and a strict
+compare against the answer can fail.
+
+**Value alone:** the two prompts return a number, or the type says string.
+
+**Acceptance Criteria:**
+- `promptNumber` and `promptAnswer` return the type that they declare
+- A test types a non-number answer and sees the prompt ask again
 
 ---
 ## Summary Table
@@ -34251,7 +34271,7 @@ The other unicorn rules report errors in `domain/src/` production code
 | QUIZ-857 | Two game.test.ts tests failed once in a full domain run                                                                       | E59 Reviewing AI-Generated Code Lessons      | P3 | No        |
 | QUIZ-858 | Two lessons still describe the [26] study the old way                                                                        | E59 Reviewing AI-Generated Code Lessons      | P3 | Yes       |
 | QUIZ-859 | Comment style auto-fix                                                                                                        | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-860 | Other safe auto-fixes                                                                                                         | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-860 | Other safe auto-fixes                                                                                                         | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-861 | Citation generator output passes lint                                                                                         | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-862 | Kebab-case domain files with no folder change                                                                                 | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-863 | Kebab-case question folders and their files                                                                                   | E60 Lint Error Fixes                         | P3 | No        |
@@ -34265,3 +34285,4 @@ The other unicorn rules report errors in `domain/src/` production code
 | QUIZ-871 | Array sort rules                                                                                                              | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                         | P3 | No        |

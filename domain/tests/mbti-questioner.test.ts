@@ -27,7 +27,7 @@ describe('MBTI Questioner', () => {
         questioner.displayQuestionAndAnswers();
         const answer0 = questioner.answer(0);
         expect(answer0.isCorrect).toBe(false);
-        expect(answer0.partialCredit).toBe(0.0);
+        expect(answer0.partialCredit).toBe(0);
         questioner.displayQuestionAndAnswers();
         const answer1 = questioner.answer(1);
         expect(answer1.isCorrect).toBe(false);
@@ -39,7 +39,7 @@ describe('MBTI Questioner', () => {
         questioner.displayQuestionAndAnswers();
         const answer3 = questioner.answer(3);
         expect(answer3.isCorrect).toBe(true);
-        expect(answer3.partialCredit).toBe(1.0);
+        expect(answer3.partialCredit).toBe(1);
     });
 
     it('should track MBTI dimension scores', () => {

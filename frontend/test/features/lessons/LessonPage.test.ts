@@ -223,7 +223,7 @@ describe('LessonPage', () => {
     await wrapper.find('.lesson-step-next').trigger('click', { button: 0 });
     await wrapper.find('.lesson-step-back').trigger('click', { button: 0 });
 
-    expect(window.location.search).toBe('?lesson=tool-selection&step=2');
+    expect(globalThis.location.search).toBe('?lesson=tool-selection&step=2');
     expect(wrapper.find('.lesson-step-count').text()).toBe('Step 2 of 8');
     expect(wrapper.findAll('.game-value').map(value => value.text())).toEqual(['(1%)', '(2%)']);
     expect(vi.mocked(fetch).mock.calls.filter(([url]) => !String(url).includes('/progress'))).toHaveLength(1);
@@ -233,8 +233,8 @@ describe('LessonPage', () => {
     mockFetchJson(GAME_LESSON);
     const wrapper = await mountLesson(2);
 
-    window.history.pushState(null, '', '?lesson=tool-selection&step=1');
-    window.dispatchEvent(new PopStateEvent('popstate'));
+    globalThis.history.pushState(null, '', '?lesson=tool-selection&step=1');
+    globalThis.dispatchEvent(new PopStateEvent('popstate'));
     await flushPromises();
 
     expect(wrapper.find('.lesson-step-count').text()).toBe('Step 1 of 8');
@@ -318,7 +318,7 @@ describe('LessonPage', () => {
 
     await mountLesson(8);
 
-    expect(progressPosts().map(([url, init]) => [String(url).split('?')[0], init?.method, init?.body]))
+    expect(progressPosts().map(([url, init]) => [String(url).split('?', 1)[0], init?.method, init?.body]))
       .toEqual([[`${HOST}/api/lessons/tool-selection/progress`, 'POST', '{"completed":true}']]);
   });
 

@@ -1,4 +1,4 @@
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
 import { sitQuestions } from './support/sittings.js';
@@ -181,8 +181,8 @@ categorised and hidden on purpose. Naming it here keeps that state legal and
 keeps the accident this test was written for illegal.
 */
 describe('the banks that offer a topic picker', () => {
-    const { readdirSync, readFileSync } = require('fs');
-    const { join } = require('path');
+    const { readdirSync, readFileSync } = require('node:fs');
+    const { join } = require('node:path');
     const { QuestionerFactory, REGISTERED_QUESTIONER_TYPES } = require('../src/domain/dist/questioners/questioner-factory');
 
     const QUIZZES = join(import.meta.dirname, '..', '..', 'frontend', 'src', 'quizzes');
@@ -217,11 +217,11 @@ describe('the banks that offer a topic picker', () => {
     QUIZ-474 and QUIZ-482.
     `ai-security` sat here between QUIZ-448 and QUIZ-456.
     */
-    const UNDER_CONVERSION = [];
+    const UNDER_CONVERSION = new Set();
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())
-            .toEqual(categorisedBanks().filter(type => !UNDER_CONVERSION.includes(type)));
+            .toEqual(categorisedBanks().filter(type => !UNDER_CONVERSION.has(type)));
     });
 });
 

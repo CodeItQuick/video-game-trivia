@@ -7,8 +7,7 @@ export class Turn {
     private players: Array<Player> = new Array<Player>();
     private currentPlayer: number = 0;
 
-    constructor() {
-    }
+    constructor() {}
 
     public addPlayer(name: string): void {
         this.players.push(new Player(name))

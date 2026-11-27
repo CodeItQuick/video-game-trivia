@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { topTierMmrFor } = require('../src/player-questioner');
@@ -18,7 +18,7 @@ describe('topTierMmrFor', () => {
     // single correct answer and ask six of everywhere else.
     it('follows an outlier scale rather than assuming 400', () => {
         expect(topTierMmrFor('code-quality')).toBe(2000);
-        expect(thresholdFor(topTierMmrFor('code-quality'))).toBe(12000);
+        expect(thresholdFor(topTierMmrFor('code-quality'))).toBe(12_000);
     });
 
     it('gives Fundamentals the same threshold as the other 400-top banks', () => {

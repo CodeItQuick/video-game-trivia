@@ -62,7 +62,7 @@ export function interleaveByFactor(bank: WorkStyleRawQuestion[]): WorkStyleRawQu
     const ordered: WorkStyleRawQuestion[] = [];
     for (let round = 0; round < QUESTIONS_PER_FACTOR; round++) {
         const factorOrder = shuffled(WORK_STYLE_FACTORS);
-        const previousFactor = ordered[ordered.length - 1]?.factor;
+        const previousFactor = ordered.at(-1)?.factor;
         if (factorOrder[0] === previousFactor) {
             factorOrder.push(factorOrder.shift() as WorkStyleFactorTag);
         }

@@ -88,8 +88,7 @@ being feedback about a sitting and becomes a label on a person. It is kept
 because the results screen still reports one sitting's own accuracy.
 */
 export function accuracyOf(record: AnswerRecord | null | undefined): number | null {
-    if (!record || record.answered <= 0) return null;
-    return Math.round((record.correct / record.answered) * 100);
+    return !record || record.answered <= 0 ? null : Math.round((record.correct / record.answered) * 100);
 }
 
 export const TOP_LEVEL: Level = 4;

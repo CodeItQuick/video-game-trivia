@@ -3,7 +3,7 @@ import { claimsById, type Citations } from './lesson-view.js';
 import { lessonGroups, type LessonGroup } from './groups.js';
 import { asidesOf, lessonWordCount, paragraphsOf, sentenceCount, wordCount } from './lesson-text.js';
 
-export { sentenceCount };
+export { sentenceCount } from './lesson-text.js';
 
 /**
 At most 4 minutes at about 220 words a minute. The count reads the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550. Every lesson is a game, so it has no floor. QUIZ-620.
@@ -95,7 +95,7 @@ export function lessonProblems(
     const stems = Object.keys(citations);
     const problems: string[] = [];
 
-    lessons.forEach((lesson, index) => {
+    for (const [index, lesson] of lessons.entries()) {
         const { id } = lesson;
 
         for (const claimId of lesson.claimIds) {
@@ -164,7 +164,7 @@ export function lessonProblems(
                 if (!graphic.bins[card.bin]) problems.push(`${id}: lineup card "${card.label}" names bin ${card.bin}, which does not exist`);
             }
             graphic.bins.forEach((bin, index) => {
-                if (!graphic.cards.some(card => card.bin === index)) problems.push(`${id}: lineup bin "${bin}" has no card`);
+                if (graphic.cards.every(card => card.bin !== index)) problems.push(`${id}: lineup bin "${bin}" has no card`);
             });
         }
 
@@ -186,7 +186,7 @@ export function lessonProblems(
         if (Boolean(lesson.apply) !== (lesson.applyIntro !== undefined)) problems.push(`${id}: needs both or neither of apply and applyIntro`);
         if (Boolean(lesson.close) === Boolean(lesson.bossFight)) problems.push(`${id}: needs exactly one of close and bossFight`);
         const seeLessonId = lesson.bossFight?.seeLessonId;
-        if (seeLessonId && !lessons.some(other => other.id === seeLessonId)) problems.push(`${id}: unknown lesson ${seeLessonId}`);
+        if (seeLessonId && lessons.every(other => other.id !== seeLessonId)) problems.push(`${id}: unknown lesson ${seeLessonId}`);
 
         for (const paragraph of paragraphsOf(lesson)) {
             const sentences = sentenceCount(paragraph);
@@ -211,7 +211,7 @@ export function lessonProblems(
             const other = lessons.slice(0, index).find(o => o.area === lesson.area && o.claimIds.includes(claimId));
             if (other) problems.push(`${id}: claim ${claimId} is also in ${other.id}`);
         }
-    });
+    }
 
     return [...problems, ...groupProblems(lessons, groups)];
 }
@@ -298,8 +298,8 @@ export function claimsWithoutLesson(lessons: readonly Lesson[], citations: Citat
     const missing = new Set<string>();
     for (const stemCitations of Object.values(citations)) {
         for (const c of stemCitations) {
-            const teachable = c.grade === 'strong' || c.grade === 'moderate';
-            if (c.area === area && c.role === 'key' && teachable && !taught.has(c.claimId)) missing.add(c.claimId);
+            const isTeachable = c.grade === 'strong' || c.grade === 'moderate';
+            if (c.area === area && c.role === 'key' && isTeachable && !taught.has(c.claimId)) missing.add(c.claimId);
         }
     }
     return [...missing].sort();

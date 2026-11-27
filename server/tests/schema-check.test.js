@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const {
@@ -16,7 +16,7 @@ a list of `table.column` names. QUIZ-142.
 function databaseHolding(columns) {
     return {
         query: async () => columns.map(name => {
-            const [table_name, column_name] = name.split('.');
+            const [table_name, column_name] = name.split('.', 2);
             return { table_name, column_name };
         })
     };

@@ -84,7 +84,7 @@ function roleTest(track) {
         .filter(role_track_js_1.isBuilt)
         .map(branch => ({
         questionerType: branch.questionerType,
-        questioner: QuestionerFactory.create(branch.questionerType),
+        questioner: exports.QuestionerFactory.create(branch.questionerType),
     })));
 }
 /**
@@ -95,12 +95,9 @@ plays developer questions and looks like it worked. Anything that needs to
 know whether a type exists asks this instead.
 */
 exports.REGISTERED_QUESTIONER_TYPES = Object.keys(QUESTIONERS);
-class QuestionerFactory {
-    static create(questionerType) {
+exports.QuestionerFactory = {
+    create(questionerType) {
         const make = QUESTIONERS[questionerType];
-        if (make)
-            return make();
-        return new questioner_js_1.Questioner();
-    }
-}
-exports.QuestionerFactory = QuestionerFactory;
+        return make ? make() : new questioner_js_1.Questioner();
+    },
+};

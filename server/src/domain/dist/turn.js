@@ -8,8 +8,7 @@ Responsibility: Keeps track of current turn, and the player whose turn it is, an
 class Turn {
     players = new Array();
     currentPlayer = 0;
-    constructor() {
-    }
+    constructor() { }
     addPlayer(name) {
         this.players.push(new player_1.Player(name));
     }

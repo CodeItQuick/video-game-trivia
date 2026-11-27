@@ -79,7 +79,7 @@ vi.mock('../../src/components/Navbar.vue', () => ({
 GamePage reads `?track=` once, when it mounts. No param opens the first track.
 */
 const mountMain = (search = '?track=backend-developer') => {
-  window.history.replaceState(null, '', `/${search}`);
+  globalThis.history.replaceState(null, '', `/${search}`);
   return mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
 };
 
@@ -343,7 +343,7 @@ describe('GamePage - replay starts the same quiz again', () => {
 
 describe('GamePage - the track link', () => {
   afterEach(() => {
-    window.history.replaceState(null, '', '/');
+    globalThis.history.replaceState(null, '', '/');
   });
 
   it('shows not found for a track id nothing serves, and no track', () => {

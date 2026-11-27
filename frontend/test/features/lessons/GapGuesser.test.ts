@@ -100,7 +100,7 @@ describe('GapGuesser', () => {
   // QUIZ-701.
   it('moves the focus to the next control, then to the slider, then to the total', async () => {
     const wrapper = mount(GapGuesser, { props: { guesser: GUESSER }, attachTo: document.body });
-    const focused = () => document.activeElement?.className.split(' ')[0];
+    const focused = () => document.activeElement?.className.split(' ', 1)[0];
 
     await guessAndLock(wrapper, 45);
     await flushPromises();

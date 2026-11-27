@@ -235,5 +235,5 @@ band has no ceiling, so it is sampled at its floor and far above it instead.
 export const edgesOf = (bands: RankBand[], index: number): number[] => {
   const floor = index === 0 ? LOWEST_MMR : bands[index - 1].below;
   const ceiling = bands[index].below;
-  return ceiling === Infinity ? [floor, floor + 10_000] : [floor, ceiling - 1];
+  return [floor, ceiling === Infinity ? floor + 10_000 : ceiling - 1];
 };

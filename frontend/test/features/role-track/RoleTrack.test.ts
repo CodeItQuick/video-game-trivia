@@ -245,7 +245,7 @@ describe('RoleTrack', () => {
     await wrapper.find('#start-branch-concurrency').trigger('click');
     await flushPromises();
 
-    const [, , notice] = wrapper.emitted('gameCreated')![0] as [string, string, string];
+    const notice = (wrapper.emitted('gameCreated')![0] as [string, string, string])[2];
     expect(notice).toContain('every question');
     expect(wrapper.text()).not.toContain('every question');
   });

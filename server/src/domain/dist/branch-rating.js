@@ -54,9 +54,7 @@ being feedback about a sitting and becomes a label on a person. It is kept
 because the results screen still reports one sitting's own accuracy.
 */
 function accuracyOf(record) {
-    if (!record || record.answered <= 0)
-        return null;
-    return Math.round((record.correct / record.answered) * 100);
+    return !record || record.answered <= 0 ? null : Math.round((record.correct / record.answered) * 100);
 }
 exports.TOP_LEVEL = 4;
 /**

@@ -23,7 +23,6 @@ beforeAll(async () => {
 });
 
 const token = async ({
-    subject = 'auth0|abc123',
     key = keys.privateKey,
     audience = AUDIENCE,
     issuer = ISSUER,
@@ -31,7 +30,7 @@ const token = async ({
 } = {}) =>
     new SignJWT({})
         .setProtectedHeader({ alg: 'RS256' })
-        .setSubject(subject)
+        .setSubject('auth0|abc123')
         .setIssuer(issuer)
         .setAudience(audience)
         .setIssuedAt()

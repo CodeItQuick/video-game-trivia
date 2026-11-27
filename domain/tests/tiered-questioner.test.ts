@@ -154,7 +154,7 @@ describe('TieredQuestioner', () => {
         climb(q, 1);
         const extreme = q.displayQuestionAndAnswers()[0];
 
-        expect([easy, medium, hard, extreme].map(stem => stem.split(' ')[0]))
+        expect([easy, medium, hard, extreme].map(stem => stem.split(' ', 1)[0]))
             .toEqual(['easy', 'medium', 'hard', 'extreme']);
     });
 
@@ -448,7 +448,7 @@ describe('TieredQuestioner drawing every tier at random', () => {
         questioner.drawEveryTierAtRandom();
 
         expect(drawStemsAndCategories(questioner, 5))
-            .toEqual(Array(5).fill({ stem: expect.stringMatching(/./), category: 'hard' }));
+            .toEqual(new Array(5).fill({ stem: expect.stringMatching(/./), category: 'hard' }));
     });
 
     it('answers a blank question only when the whole bank is spent', () => {
