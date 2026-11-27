@@ -1,4 +1,4 @@
-import { ConsoleWrapper } from '../../src/consoleWrapper.js';
+import { ConsoleWrapper } from '../../src/console-wrapper.js';
 import { Game } from '../../src/game.js';
 import { GameRunner } from '../../src/game-runner.js';
 import { Questioner } from '../../src/questioners/questioner.js';

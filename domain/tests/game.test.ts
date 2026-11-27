@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {GameRunner} from '../src/game-runner.js';
 import {Game} from "../src/game.js";
-import {ConsoleWrapper} from "../src/consoleWrapper.js";
+import {ConsoleWrapper} from "../src/console-wrapper.js";
 import {Question} from "../src/question";
 import {Questioner} from "../src/questioners/questioner";
 import {MBTIQuestioner} from "../src/questioners/mbti-questioner.js";
@@ -67,7 +67,7 @@ describe('Game turns', () => {
         await takeTurns(game, gameRunner, runner.answers.length);
 
         const messages = consoleWrapper.getMessages();
-        // displayMessages.ts:7. The counts and the MMR depend on the draw.
+        // display-messages.ts:7. The counts and the MMR depend on the draw.
         expect(messages.join('\n')).to.match(/\w+ now has \d+\/\d+ correct answers \(MMR: \d+\)/);
     });
 

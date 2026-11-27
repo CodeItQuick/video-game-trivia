@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../src/lessons/index.js';
 import type { Graphic } from '../src/lessons/lesson.js';
-import { toolSelection } from '../src/lessons/agentic_coding.js';
+import { toolSelection } from '../src/lessons/agentic-coding.js';
 import { lessonGroups } from '../src/lessons/groups.js';
 import { bossQuestions, lessonBanks } from '../src/lessons/boss-fight.js';
 import { areaOf, lessonIndex } from '../src/lessons/lesson-view.js';

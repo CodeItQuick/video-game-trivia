@@ -40,7 +40,7 @@ the numbers below are what the same commands report now.
 | `domain/src/statistics.ts` | 100% statements, 90% branches |
 | `leadership-questioner.ts` mutation score | 97.84%, 4 survivors, 0 uncovered |
 | `work-style-questioner.ts` mutation score | 81.54%, 12 survivors |
-| The three files still under 80% statements | `game-runner.ts`, `displayMessages.ts`, `game.ts` |
+| The three files still under 80% statements | `game-runner.ts`, `display-messages.ts`, `game.ts` |
 
 **Re-measured again 2026-08-30**, after a sweep of `domain` and `server`.
 

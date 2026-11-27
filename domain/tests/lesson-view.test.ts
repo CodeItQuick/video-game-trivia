@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { areaOf, buildLessonView, lessonCountFor, lessonIndex, lessonSummaries, nextLessonOf } from '../src/lessons/lesson-view.js';
-import { toolSelection } from '../src/lessons/agentic_coding.js';
+import { toolSelection } from '../src/lessons/agentic-coding.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
 import { roleTracks } from '../src/role-track.js';

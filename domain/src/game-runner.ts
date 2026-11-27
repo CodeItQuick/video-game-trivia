@@ -1,7 +1,7 @@
 import readline from 'node:readline';
 
 import {Game} from './game.js';
-import {ConsoleWrapper} from "./consoleWrapper";
+import {ConsoleWrapper} from "./console-wrapper";
 
 // prompt resolves a string, so this coerces it as the global isNaN did (QUIZ-874).
 const isNotANumber = (value: unknown) => Number.isNaN(Number(value));

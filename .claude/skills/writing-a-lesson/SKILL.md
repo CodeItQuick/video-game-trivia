@@ -137,7 +137,7 @@ The ledger is `docs/research/practice/<area>.md`. The script lists only `strong`
 and `moderate` claims with a `key` role, so it removes claims that key no question.
 
 If the area has no lesson yet, the first batch adds four things: a new
-`domain/src/lessons/<area>.ts` with `area: '<area>'` on each lesson, its import
+`domain/src/lessons/<area>.ts` (kebab-case, so `llm-apis.ts` for `llm_apis`) with `area: '<area>'` on each lesson, its import
 and entries in `domain/src/lessons/index.ts`, the four banks of the area in
 `lessonBanks` in `domain/src/lessons/boss-fight.ts`, and the per-area count
 literal in `server/tests/role-track.test.js`. Without the `lessonBanks` entry,

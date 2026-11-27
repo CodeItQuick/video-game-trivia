@@ -33234,7 +33234,8 @@ still guards it.
   errors
 
 ### QUIZ-862 · Kebab-case domain files with no folder change
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-27. `git mv` moved `src/consoleWrapper.ts` to `src/console-wrapper.ts`, `src/displayMessages.ts` to `src/display-messages.ts`, and the nine `src/lessons/<area>.ts` files with a `_` to the same name with `-`. The imports in `game.ts`, `game-runner.ts`, `lessons/index.ts`, `tests/game.test.ts`, `tests/lesson-view.test.ts`, `tests/lessons.test.ts` and `tests/support/games.ts` use the new names. The old files are gone from `server/src/domain/dist`. `verifying-tests` and `writing-a-lesson` name the new paths. The domain errors went from 414 to 403. The domain, server and frontend tests and the domain build pass.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `unicorn/filename-case` reports 11 domain files that need no folder change:
 `src/consoleWrapper.ts`, `src/displayMessages.ts` and nine
@@ -34274,7 +34275,7 @@ compare against the answer can fail.
 | QUIZ-859 | Comment style auto-fix                                                                                                        | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-860 | Other safe auto-fixes                                                                                                         | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-861 | Citation generator output passes lint                                                                                         | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-862 | Kebab-case domain files with no folder change                                                                                 | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-862 | Kebab-case domain files with no folder change                                                                                 | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-863 | Kebab-case question folders and their files                                                                                   | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-864 | Kebab-case frontend test files                                                                                                | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-865 | Await member access                                                                                                           | E60 Lint Error Fixes                         | P3 | No        |

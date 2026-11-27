@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Game = void 0;
 const turn_js_1 = require("./turn.js");
-const displayMessages_js_1 = require("./displayMessages.js");
+const display_messages_js_1 = require("./display-messages.js");
 const statistics_js_1 = require("./statistics.js");
 /**
 Responsibility: Keeps track of the current game state
@@ -22,7 +22,7 @@ class Game {
     lastQuestionExplanation = '';
     lastQuestionCitations = [];
     lastQuestionSetup = '';
-    constructor(questioner, consoleWrapper = console, displayMessages = new displayMessages_js_1.DisplayMessages()) {
+    constructor(questioner, consoleWrapper = console, displayMessages = new display_messages_js_1.DisplayMessages()) {
         this.questioner = questioner;
         this.console = consoleWrapper;
         this._displayMessages = displayMessages;
