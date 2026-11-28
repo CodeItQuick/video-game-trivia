@@ -4,7 +4,7 @@ import cleanCoderQuestions from '../src/code-quality-questions/clean-coder.js';
 import softwareCraftspersonQuestions from '../src/code-quality-questions/software-craftsperson.js';
 import principalEngineerQuestions from '../src/code-quality-questions/principal-engineer.js';
 import { CODE_QUALITY_CATEGORIES } from '../src/code-quality-questions/code-quality-categories.js';
-import { categoryOf } from './support/categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
 QUIZ-211. The code quality bank is the fourth one grouped into subcategories
@@ -53,7 +53,7 @@ describe('the Code Quality bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...CODE_QUALITY_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -79,9 +79,6 @@ describe('the floor under each Code Quality category', () => {
     // category to 19, QUIZ-219 to 36, QUIZ-220 to 48, QUIZ-221 to 62 and
     // QUIZ-222 to 80, where every category holds exactly a fifth of the bank.
     const QUESTIONS_PER_CATEGORY = 80;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = CODE_QUALITY_CATEGORIES.filter(

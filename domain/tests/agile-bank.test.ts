@@ -4,7 +4,7 @@ import scrumMasterQuestions from '../src/agile-questions/scrum-master.js';
 import agileCoachQuestions from '../src/agile-questions/agile-coach.js';
 import enterpriseCoachQuestions from '../src/agile-questions/enterprise-coach.js';
 import { AGILE_CATEGORIES } from '../src/agile-questions/agile-categories.js';
-import { categoryOf } from './support/categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
 QUIZ-251. The agile bank is the sixth one grouped into subcategories worth
@@ -52,7 +52,7 @@ describe('the agile bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...AGILE_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -67,9 +67,6 @@ describe('the floor under each agile category', () => {
     // QUIZ-262 to 42 with round 3, QUIZ-263 to 54 with round 4,
     // and QUIZ-264 to 66, where every category holds 66 or 67 of the 400.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = AGILE_CATEGORIES.filter(

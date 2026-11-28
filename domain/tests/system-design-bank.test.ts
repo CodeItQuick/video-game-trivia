@@ -4,7 +4,7 @@ import principalQuestions from '../src/system-design-questions/principal.js';
 import staffQuestions from '../src/system-design-questions/staff.js';
 import distinguishedQuestions from '../src/system-design-questions/distinguished.js';
 import { SYSTEM_DESIGN_CATEGORIES } from '../src/system-design-questions/system-design-categories.js';
-import { categoryOf } from './support/categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
 QUIZ-178. The architecture bank is the second one grouped into subcategories
@@ -52,7 +52,7 @@ describe('the System Design bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...SYSTEM_DESIGN_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -77,9 +77,6 @@ describe('the floor under each System Design category', () => {
     // was the whole of Scaling's evidence; QUIZ-183 took the thinnest category
     // to 21, QUIZ-184 to 34, QUIZ-185 to 47, QUIZ-186 to 61 and QUIZ-190 to 74.
     const QUESTIONS_PER_CATEGORY = 74;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = SYSTEM_DESIGN_CATEGORIES.filter(

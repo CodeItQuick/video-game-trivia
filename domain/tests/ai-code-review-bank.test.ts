@@ -4,7 +4,7 @@ import midQuestions from '../src/ai-code-review-questions/mid.js';
 import seniorQuestions from '../src/ai-code-review-questions/senior.js';
 import staffQuestions from '../src/ai-code-review-questions/staff.js';
 import { AI_CODE_REVIEW_CATEGORIES } from '../src/ai-code-review-questions/ai-code-review-categories.js';
-import { categoryOf } from './support/categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
 QUIZ-398. The Reviewing AI-Generated Code bank is grouped into subcategories worth
@@ -52,7 +52,7 @@ describe('the Reviewing AI-Generated Code bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...AI_CODE_REVIEW_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -66,9 +66,6 @@ describe('the floor under each Reviewing AI-Generated Code category', () => {
     // to 41 with round 3, QUIZ-408 to 53 with round 4, and QUIZ-409 to 66,
     // where every category holds 66 or 67 of the 400.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = AI_CODE_REVIEW_CATEGORIES.filter(

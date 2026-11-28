@@ -4,7 +4,7 @@ import serviceOwnerQuestions from '../src/observability-questions/service-owner.
 import sreQuestions from '../src/observability-questions/sre.js';
 import principalSreQuestions from '../src/observability-questions/principal-sre.js';
 import { OBSERVABILITY_CATEGORIES } from '../src/observability-questions/observability-categories.js';
-import { categoryOf } from './support/categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
 QUIZ-193. The observability bank is the third one grouped into subcategories
@@ -54,7 +54,7 @@ describe('the Observability bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...OBSERVABILITY_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -83,9 +83,6 @@ describe('the floor under each Observability category', () => {
     // it at four, which was Incident Response & Debugging as QUIZ-192 measured
     // it; QUIZ-201 took the thinnest to 16, QUIZ-202 to 28, QUIZ-203 to 40, QUIZ-204 to 52 and QUIZ-205 to 64.
     const QUESTIONS_PER_CATEGORY = 64;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = OBSERVABILITY_CATEGORIES.filter(

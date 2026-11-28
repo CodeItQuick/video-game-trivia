@@ -4,7 +4,7 @@ import midTesterQuestions from '../src/software-testing-questions/mid-tester.js'
 import seniorTesterQuestions from '../src/software-testing-questions/senior-tester.js';
 import staffTesterQuestions from '../src/software-testing-questions/staff-tester.js';
 import { TESTING_CATEGORIES } from '../src/software-testing-questions/testing-categories.js';
-import { categoryOf } from './support/categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
 QUIZ-159. The Testing bank is the first one grouped into subcategories worth
@@ -50,7 +50,7 @@ describe('the Software Testing bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...TESTING_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -71,9 +71,6 @@ describe('the floor under each Testing category', () => {
     const QUESTIONS_PER_CATEGORY = 63;
     const TIERS_PER_CATEGORY = 3;
 
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = TESTING_CATEGORIES.filter(

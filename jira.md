@@ -33363,7 +33363,8 @@ in `frontend/test`. The scan lists each file and line.
 - The tests and the domain build pass
 
 ### QUIZ-870 · Shared bank-test pattern
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-28. The 20 bank tests that had the shape import one `countIn` from `domain/tests/support/categories.ts`, next to `categoryOf`, in place of 20 copies inside a `describe`. `bank.map(categoryOf)` is now `bank.map(question => categoryOf(question))`. The 40 errors of the two rules in the bank tests are gone. The domain tests pass with the same count, 986.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 The 21 domain bank tests share one shape: `bank.map(categoryOf)` and an inner
 `countIn` arrow. The shape gives 42 errors from
@@ -34290,7 +34291,7 @@ compare against the answer can fail.
 | QUIZ-867 | No null literal in tests                                                                                                      | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-868 | Name replacements by hand plus an allowList                                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-869 | SonarJS errors                                                                                                                | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-870 | Shared bank-test pattern                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-870 | Shared bank-test pattern                                                                                                      | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-871 | Array sort rules                                                                                                              | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | No        |

@@ -4,7 +4,7 @@ import sreQuestions from '../src/devops-questions/sre.js';
 import platformQuestions from '../src/devops-questions/platform.js';
 import staffQuestions from '../src/devops-questions/staff.js';
 import { DEVOPS_CATEGORIES } from '../src/devops-questions/devops-categories.js';
-import { categoryOf } from './support/categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
 QUIZ-230. The DevOps bank is the fifth one grouped into subcategories worth
@@ -53,7 +53,7 @@ describe('the DevOps bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...DEVOPS_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -67,9 +67,6 @@ describe('the floor under each DevOps category', () => {
     // QUIZ-243 to 48, QUIZ-244 to 63, and QUIZ-245 to 80,
     // where every category holds exactly a fifth of the bank.
     const QUESTIONS_PER_CATEGORY = 80;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = DEVOPS_CATEGORIES.filter(

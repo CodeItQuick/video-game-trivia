@@ -4,7 +4,7 @@ import midQuestions from '../src/llm-fundamentals-questions/mid.js';
 import seniorQuestions from '../src/llm-fundamentals-questions/senior.js';
 import staffQuestions from '../src/llm-fundamentals-questions/staff.js';
 import { LLM_FUNDAMENTALS_CATEGORIES } from '../src/llm-fundamentals-questions/llm-fundamentals-categories.js';
-import { categoryOf } from './support/categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
 QUIZ-346. The How LLMs Work bank is grouped into subcategories worth
@@ -52,7 +52,7 @@ describe('the How LLMs Work bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...LLM_FUNDAMENTALS_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -66,9 +66,6 @@ describe('the floor under each How LLMs Work category', () => {
     // to 39 with round 3, QUIZ-356 to 52 with round 4, and QUIZ-357 to 66,
     // where every category holds 66 or 67 of the 400.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = LLM_FUNDAMENTALS_CATEGORIES.filter(

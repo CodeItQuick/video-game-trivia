@@ -4,7 +4,7 @@ import midQuestions from '../src/llm-evaluation-questions/mid.js';
 import seniorQuestions from '../src/llm-evaluation-questions/senior.js';
 import staffQuestions from '../src/llm-evaluation-questions/staff.js';
 import { LLM_EVALUATION_CATEGORIES } from '../src/llm-evaluation-questions/llm-evaluation-categories.js';
-import { categoryOf } from './support/categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
 QUIZ-372. The topic picker reads the first tag of every question. A question
@@ -51,7 +51,7 @@ describe('the evaluating LLM output bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...LLM_EVALUATION_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -65,9 +65,6 @@ describe('the floor under each evaluating LLM output category', () => {
     // round 3, QUIZ-382 to 54 with round 4 and QUIZ-383 to 66 with round 5,
     // where every category holds 66 or 67 of the 400.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = LLM_EVALUATION_CATEGORIES.filter(
