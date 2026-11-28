@@ -7,6 +7,7 @@ import {
     THRESHOLD_TOP_TIER_QUESTIONS,
     TOP_LEVEL,
 } from '../src/branch-rating.js';
+import { noAnswerRecord } from './fixtures/branch-rating.json';
 
 // A 400-top bank, which is twelve of the fourteen. Its threshold is 2,400.
 const THRESHOLD = thresholdFor(400);
@@ -124,7 +125,7 @@ describe('accuracyOf', () => {
 
     it('answers undefined when nothing has been graded, which is not an accuracy of zero', () => {
         expect(accuracyOf({ answered: 0, correct: 0 })).toBeUndefined();
-        expect(accuracyOf(null)).toBeUndefined();
+        expect(accuracyOf(noAnswerRecord)).toBeUndefined();
         expect(accuracyOf(undefined)).toBeUndefined();
     });
 });

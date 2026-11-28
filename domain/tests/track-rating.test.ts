@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { trackRating } from '../src/track-rating.js';
 import { thresholdFor } from '../src/branch-rating.js';
+import { branchWithNoBank } from './fixtures/track-rating.json';
 
 // A 400-top bank, which is twelve of the fourteen. Its threshold is 2,400.
 const THRESHOLD = thresholdFor(400);
@@ -17,7 +18,7 @@ const FINISHED = at(THRESHOLD);
 describe('trackRating', () => {
     it('scores a role with no rateable branch at zero rather than dividing by nothing', () => {
         expect(trackRating([])).toEqual({ score: 0, complete: 0, rateable: 0 });
-        expect(trackRating([null, null])).toEqual({ score: 0, complete: 0, rateable: 0 });
+        expect(trackRating([branchWithNoBank, branchWithNoBank])).toEqual({ score: 0, complete: 0, rateable: 0 });
     });
 
     it('scores a role nobody has sat at zero', () => {
@@ -44,7 +45,7 @@ describe('trackRating', () => {
     });
 
     it('counts a branch with no bank neither for nor against the player', () => {
-        expect(trackRating([FINISHED, null]))
+        expect(trackRating([FINISHED, branchWithNoBank]))
             .toEqual({ score: 100, complete: 1, rateable: 1 });
     });
 

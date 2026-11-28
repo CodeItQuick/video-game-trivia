@@ -4,6 +4,7 @@ import Statistics from '../../../src/features/game-over/Statistics.vue';
 import { HOST, SESSION } from '../../support/api';
 import { mockFetchJson } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
+import { surveyWithNoTagMastery, bankWithNoBeliefAudit } from '../../fixtures/api.json';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -371,7 +372,7 @@ describe('Statistics – mastery map', () => {
   });
 
   it('shows no map for a survey, which has no bank to cover', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ tagMastery: null }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats(surveyWithNoTagMastery));
 
     expect(wrapper.find('#tag-mastery-map').exists()).toBe(false);
   });
@@ -396,7 +397,7 @@ describe('Statistics – belief audit', () => {
   });
 
   it('shows no audit at all for a bank that cites no research', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ beliefAudit: null }));
+    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats(bankWithNoBeliefAudit));
 
     expect(wrapper.find('#belief-audit').exists()).toBe(false);
   });

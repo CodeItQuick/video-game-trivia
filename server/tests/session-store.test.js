@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { SessionStore } = require('../src/session-store');
+const { newDeveloperSession } = require('./fixtures/session-store.json');
 
 describe('SessionStore', () => {
     let store;
@@ -27,9 +28,7 @@ describe('SessionStore', () => {
 
             expect(store.get('abc')).toBe(created);
             // session-store.js:21-29 says what create() stores.
-            expect(created).toMatchObject({
-                questionerType: 'developer', winner: false, correctAnswer: null, reviews: [], createdAt: CREATED_AT
-            });
+            expect(created).toMatchObject({ ...newDeveloperSession, createdAt: CREATED_AT });
         });
 
         it('get returns undefined for an unknown id', () => {

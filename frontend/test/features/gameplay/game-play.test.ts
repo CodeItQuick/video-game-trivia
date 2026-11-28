@@ -4,6 +4,7 @@ import GamePlay from '../../../src/features/gameplay/GamePlay.vue';
 import { HOST, SESSION } from '../../support/api';
 import { mockFetchHolding, mockFetchSequence } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
+import { answerWithNoReview } from '../../fixtures/api.json';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -55,7 +56,7 @@ const makeAnswerResponse = (overrides: Record<string, unknown> = {}) => ({
   gameOver: false,
   currentPlayer: PLAYER,
   correctAnswer: true,
-  questionReview: null,
+  ...answerWithNoReview,
   currentPlayerCoins: 1,
   totalQuestionsAnswered: 1,
   currentPlayerMMR: 2100,

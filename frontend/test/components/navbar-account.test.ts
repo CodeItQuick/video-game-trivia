@@ -3,6 +3,7 @@ import { mount } from '@vue/test-utils';
 import Navbar from '../../src/components/Navbar.vue';
 import { setAuth0Hook } from '../../src/auth';
 import { fakeAuth, LOGGED_OUT } from '../support/auth';
+import { noAuth0Hook } from '../fixtures/auth.json';
 
 /**
 QUIZ-134. The one control that is on every screen.
@@ -12,7 +13,7 @@ const ITEMS = [{ id: 'developer-quiz', label: 'Developer Quizzes' }];
 const mountNavbar = () => mount(Navbar, { props: { items: ITEMS, activeItem: 'developer-quiz' } });
 
 
-afterEach(() => setAuth0Hook(null));
+afterEach(() => setAuth0Hook(noAuth0Hook));
 
 describe('Navbar – with no tenant configured', () => {
   it('offers no log in control, because there is nothing to log in to', () => {

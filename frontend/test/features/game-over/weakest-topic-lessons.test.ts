@@ -3,6 +3,7 @@ import WeakestTopicLessons from '../../../src/features/game-over/WeakestTopicLes
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchRejected } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
+import { unknownAreaListing } from '../../fixtures/api.json';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -50,7 +51,7 @@ describe('WeakestTopicLessons', () => {
   it('draws nothing when the area has no lessons', async () => {
     mockFetchByPath({
       '/api/statistics': { weakestTopics: [{ tag: 'Testing', correct: 0, total: 2, percentage: 0 }] },
-      '/api/lessons': { lessons: [], branchId: null, trackId: null },
+      '/api/lessons': unknownAreaListing,
     }, {});
 
     const wrapper = await mountLink('backend-developer');

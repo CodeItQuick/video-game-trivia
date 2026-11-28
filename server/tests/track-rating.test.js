@@ -9,6 +9,7 @@ reads it back, in one query rather than one per branch.
 */
 const require = createRequire(import.meta.url);
 const { InMemoryPlayerTier } = require('../src/player-tier');
+const { concurrencyHardDevopsUnsat, concurrencyUnsat, nothingRead } = require('./fixtures/track-rating.json');
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 
 describe('InMemoryPlayerTier.tiersFor', () => {
@@ -26,16 +27,14 @@ describe('InMemoryPlayerTier.tiersFor', () => {
         const tiers = new InMemoryPlayerTier();
         await tiers.record('player-1', 'concurrency', 'hard');
 
-        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual({
-            concurrency: 'hard', devops: null
-        });
+        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual(concurrencyHardDevopsUnsat);
     });
 
     it('keeps one player out of another player\'s ratings', async () => {
         const tiers = new InMemoryPlayerTier();
         await tiers.record('player-1', 'concurrency', 'extreme');
 
-        expect(await tiers.tiersFor('player-2', ['concurrency'])).toEqual({ concurrency: null });
+        expect(await tiers.tiersFor('player-2', ['concurrency'])).toEqual(concurrencyUnsat);
     });
 });
 
@@ -44,9 +43,7 @@ describe('PostgresPlayerTier.tiersFor', () => {
         const tiers = tierWithoutADatabase();
         await tiers.record('player-1', 'concurrency', 'extreme');
 
-        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual({
-            concurrency: null, devops: null
-        });
+        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual(nothingRead);
     });
 
     it('asks nothing when the caller asks about no quizzes', async () => {

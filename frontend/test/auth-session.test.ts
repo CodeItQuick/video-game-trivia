@@ -4,6 +4,7 @@ import { defineComponent, h } from 'vue';
 import { useAuthSession, type AuthSession } from '../src/auth-session';
 import { setAuth0Hook } from '../src/auth';
 import { fakeAuth } from './support/auth';
+import { noAuth0Hook } from './fixtures/auth.json';
 
 /**
 QUIZ-134. A checkout with no tenant must run the site, so every function here
@@ -26,7 +27,7 @@ const sessionFrom = (): AuthSession => {
 };
 
 afterEach(() => {
-  setAuth0Hook(null);
+  setAuth0Hook(noAuth0Hook);
   vi.unstubAllGlobals();
 });
 

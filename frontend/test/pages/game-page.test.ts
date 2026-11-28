@@ -2,6 +2,9 @@ import { afterEach, describe, it, expect, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import Main from '../../src/pages/GamePage.vue';
 import { startQuiz } from '../../src/start-quiz';
+import { signedOutToken } from '../fixtures/auth.json';
+import { noHistoryState } from '../fixtures/browser.json';
+import { startedSessionTwo, refusedStart } from '../fixtures/start-quiz.json';
 
 // QUIZ-628. "Play again" starts through the same call a branch
 // does. Mocked here, so a test says what the server answered.
@@ -79,7 +82,7 @@ vi.mock('../../src/components/Navbar.vue', () => ({
 GamePage reads `?track=` once, when it mounts. No param opens the first track.
 */
 const mountMain = (search = '?track=backend-developer') => {
-  globalThis.history.replaceState(null, '', `/${search}`);
+  globalThis.history.replaceState(noHistoryState,'', `/${search}`);
   return mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
 };
 
@@ -305,16 +308,16 @@ describe('GamePage - replay starts the same quiz again', () => {
   };
 
   it('starts the questioner just played, with no topic picks and no token', async () => {
-    vi.mocked(startQuiz).mockResolvedValue({ sessionId: 'session-2', error: null });
+    vi.mocked(startQuiz).mockResolvedValue(startedSessionTwo);
     const wrapper = mountMain();
     await playToGameOver(wrapper);
     await replay(wrapper);
 
-    expect(startQuiz).toHaveBeenCalledWith('http://localhost:3000', 'developer', [], null);
+    expect(startQuiz).toHaveBeenCalledWith('http://localhost:3000', 'developer', [], signedOutToken);
   });
 
   it('shows GamePlay on the new session of the same quiz', async () => {
-    vi.mocked(startQuiz).mockResolvedValue({ sessionId: 'session-2', error: null });
+    vi.mocked(startQuiz).mockResolvedValue(startedSessionTwo);
     const wrapper = mountMain();
     await playToGameOver(wrapper);
     await replay(wrapper);
@@ -327,7 +330,7 @@ describe('GamePage - replay starts the same quiz again', () => {
   });
 
   it('stays on the results and says why when the start is refused', async () => {
-    vi.mocked(startQuiz).mockResolvedValue({ sessionId: null, error: 'Failed to start game. Please try again.' });
+    vi.mocked(startQuiz).mockResolvedValue(refusedStart);
     const wrapper = mountMain();
     await playToGameOver(wrapper);
     await replay(wrapper);
@@ -343,7 +346,7 @@ describe('GamePage - replay starts the same quiz again', () => {
 
 describe('GamePage - the track link', () => {
   afterEach(() => {
-    globalThis.history.replaceState(null, '', '/');
+    globalThis.history.replaceState(noHistoryState,'', '/');
   });
 
   it('shows not found for a track id nothing serves, and no track', () => {

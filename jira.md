@@ -33318,7 +33318,8 @@ JSON does not change.
 - The domain and server tests and the domain build pass
 
 ### QUIZ-867 · No null literal in tests
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-28. The person chose JSON fixtures for the 53 `null`s that no matcher can replace. Each `null` input or expected object now comes from a named entry of a `.json` file: `domain/tests/fixtures/` (`track-rating`, `branch-rating`, `role-track`), `server/tests/fixtures/` (`branch-progress`, `claim`, `lesson-progress`, `lessons`, `session-store`, `track-rating`) and `frontend/test/fixtures/` (`auth`, `browser`, `api`, `start-quiz`, `lesson-graphics`). For example, `setAuth0Hook(noAuth0Hook)` and `claimHistory(HOST, signedOutToken)` read the signed-out state from `auth.json`. `server/tests/support/sittings.js` returns `answers.at(-1)` as `lastAnswer`, with no `let` set to `null`. No config changed, because Vitest imports JSON with no setting and no test file is in a `tsconfig`. Each assertion keeps its meaning. `unicorn/no-null` reports 0 errors in all three packages. The domain (986), server (358) and frontend (1391) tests pass.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `unicorn/no-null` reports 63 errors in tests: 12 in `domain/tests/`, 21 in
 `server/tests/` and 30 in `frontend/test/`. Most of them check values that
@@ -33329,18 +33330,6 @@ JSON does not change.
 **Acceptance Criteria:**
 - A test that checks a `null` value uses `toBeNull()` or a similar matcher
 - The rule reports 0 errors in the tests, and the tests pass
-
-**Blocked 2026-11-27:** QUIZ-866 removed 7 of the 63 errors, and three
-`toBe(null)` asserts in `server/tests/lessons.test.js` now use `toBeNull()`.
-Of the 53 errors left, no matcher can replace the `null`. The `null` is an
-input or a fixture that copies a production value: a database row
-(`completed_at`, `previous`), the API JSON (`branchId`, `trackId`, `group`,
-`nextLesson`, `status`), a parameter that accepts `null` (`setAuth0Hook`,
-`trackRating`, `accuracyOf`, `history.pushState`), or a `null` inside a
-`toEqual` object. A change to `undefined` makes a fixture differ from what the
-server sends, and a `JSON.parse('null')` only hides the literal from the rule.
-The person must decide how these 53 sites change. Until then, the three lint
-commands cannot reach 0 errors.
 
 ### QUIZ-868 · Name replacements by hand plus an allowList
 **Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
@@ -34307,7 +34296,7 @@ compare against the answer can fail.
 | QUIZ-864 | Kebab-case frontend test files                                                                                                | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-865 | Await member access                                                                                                           | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-866 | No null in domain production code                                                                                             | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-867 | No null literal in tests                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-867 | No null literal in tests                                                                                                      | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-868 | Name replacements by hand plus an allowList                                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-869 | SonarJS errors                                                                                                                | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-870 | Shared bank-test pattern                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |

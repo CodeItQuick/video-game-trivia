@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
 
 const require = createRequire(import.meta.url);
+const { anonymousPlayerId } = require('./fixtures/claim.json');
 
 /**
 QUIZ-136. A visitor sits the role test, likes the score, and registers. From
@@ -244,7 +245,7 @@ describe('wiping an account', () => {
     it('leaves a sitting that belongs to nobody alone', async () => {
         const { InMemoryResultsRepository } = require('../src/results-repository');
         const results = new InMemoryResultsRepository();
-        const anonymous = securitySitting('s-anon', null);
+        const anonymous = securitySitting('s-anon', anonymousPlayerId);
         await results.save(anonymous);
 
         await results.forgetPlayer(account);

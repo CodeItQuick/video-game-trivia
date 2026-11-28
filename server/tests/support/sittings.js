@@ -40,15 +40,13 @@ export async function sitQuestions(app, query, count, answerIndex = 1) {
 
     const asked = [];
     const answers = [];
-    let lastAnswer = null;
     for (let answered = 0; answered < count; answered++) {
         const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${start.sessionId}` });
         asked.push(JSON.parse(question.body));
         const result = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${start.sessionId}&answer_idx=${answerIndex}` });
-        lastAnswer = JSON.parse(result.body);
-        answers.push(lastAnswer);
+        answers.push(JSON.parse(result.body));
     }
-    return { start, asked, answers, lastAnswer };
+    return { start, asked, answers, lastAnswer: answers.at(-1) };
 }
 
 /**

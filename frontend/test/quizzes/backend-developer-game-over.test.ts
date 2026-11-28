@@ -3,6 +3,7 @@ import { mount } from '@vue/test-utils';
 import GameOver from '../../src/quizzes/backend-developer/GameOver.vue';
 import { setAuth0Hook } from '../../src/auth';
 import { fakeAuth, LOGGED_OUT } from '../support/auth';
+import { noAuth0Hook } from '../fixtures/auth.json';
 
 /**
 QUIZ-137. The end of the role test is the only moment the visitor has
@@ -12,7 +13,7 @@ first and the prompt second, and declining costs one click.
 const mountGameOver = (finalMmr = 2600) => mount(GameOver, { props: { finalMmr } });
 
 
-afterEach(() => setAuth0Hook(null));
+afterEach(() => setAuth0Hook(noAuth0Hook));
 
 describe('the role test result', () => {
   it('names the rating for the whole role', () => {

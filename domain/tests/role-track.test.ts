@@ -8,6 +8,7 @@ import {
     trackProblems,
 } from '../src/role-track.js';
 import type { Branch, RoleTrack } from '../src/role-track.js';
+import { branchWithNoBank } from './fixtures/role-track.json';
 
 const branchOf = (
     id: string,
@@ -31,7 +32,7 @@ describe('trackProblems', () => {
     });
 
     it('accepts a branch with no bank yet, because null is not a typo', () => {
-        expect(trackProblems(trackWith([branchOf('databases', null)]))).toEqual([]);
+        expect(trackProblems(trackWith([branchWithNoBank]))).toEqual([]);
     });
 
     it('reports a dependency on a branch outside the track', () => {

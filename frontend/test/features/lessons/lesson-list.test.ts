@@ -3,6 +3,7 @@ import LessonList from '../../../src/features/lessons/LessonList.vue';
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
+import { ungroupedLessons, unstartedLesson, unknownAreaListing } from '../../fixtures/api.json';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -13,10 +14,7 @@ afterEach(() => {
 });
 
 const LISTING = {
-  lessons: [
-    { id: 'tool-selection', title: 'How an agent chooses a tool', questionCount: 1, opening: 'Have you ever opened a drawer?', minutes: 4, group: null },
-    { id: 'other', title: 'Another lesson', questionCount: 3, opening: 'It starts here.', minutes: 5, group: null },
-  ],
+  lessons: ungroupedLessons,
   branchId: 'agentic-coding',
   trackId: 'ai-assisted-developer',
 };
@@ -70,7 +68,7 @@ describe('LessonList', () => {
 
   // QUIZ-679. Muted, and still said in words by the status line.
   it('mutes a completed card and leaves the others as they are', async () => {
-    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], status: null }] });
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], ...unstartedLesson }] });
 
     const wrapper = await mountList();
 
@@ -138,7 +136,7 @@ describe('LessonList', () => {
 
   // QUIZ-658. In words on the card, and on no other card.
   it('says Completed on a completed lesson and nothing on the others', async () => {
-    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], status: null }] });
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], ...unstartedLesson }] });
 
     const wrapper = await mountList();
 
@@ -183,7 +181,7 @@ describe('LessonList', () => {
   });
 
   it('leads with one Continue button to the first lesson not completed, and counts the completed', async () => {
-    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], status: null }] });
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], ...unstartedLesson }] });
 
     const wrapper = await mountList();
 
@@ -234,7 +232,7 @@ describe('LessonList', () => {
   });
 
   it('says there are no lessons and links back to the start', async () => {
-    mockFetchJson({ lessons: [], branchId: null, trackId: null });
+    mockFetchJson(unknownAreaListing);
 
     const wrapper = await mountList();
 

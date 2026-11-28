@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
+import { unknownArea } from './fixtures/lessons.json';
 
 /**
 QUIZ-539. A lesson is served from the domain build, with no player or token.
@@ -74,7 +75,7 @@ describe('GET /api/lessons?area=', () => {
     it('gives an empty list and nulls for an unknown area', async () => {
         const response = await app.inject({ method: 'GET', url: '/api/lessons?area=nope' });
 
-        expect(JSON.parse(response.body)).toEqual({ lessons: [], branchId: null, trackId: null });
+        expect(JSON.parse(response.body)).toEqual(unknownArea);
     });
 });
 

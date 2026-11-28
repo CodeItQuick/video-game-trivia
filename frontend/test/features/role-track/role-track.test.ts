@@ -4,6 +4,7 @@ import RoleTrack from '../../../src/features/role-track/RoleTrack.vue';
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
 import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
+import { unbuiltBranchStanding } from '../../fixtures/api.json';
 
 /**
 QUIZ-118. The page draws the role graph the server sends. It computes only
@@ -38,13 +39,8 @@ A branch whose quiz is not built yet: no questioner, so no rating and no progres
 const unbuiltBranch = (id: string, label: string, dependsOn: string[] = []) => ({
   id,
   label,
-  questionerType: null,
   dependsOn,
-  built: false,
-  lessonCount: 0,
-  lessonsCompleted: 0,
-  rating: null,
-  progress: null,
+  ...unbuiltBranchStanding,
 });
 
 const TRACK = {

@@ -4,6 +4,8 @@ import LessonPage from '../../../src/features/lessons/LessonPage.vue';
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchHolding, mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
+import { lastLesson } from '../../fixtures/api.json';
+import { noHistoryState } from '../../fixtures/browser.json';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -52,7 +54,7 @@ const LESSON = {
   questionCount: 1,
   branchId: 'agentic-coding',
   trackId: 'ai-assisted-developer',
-  nextLesson: null,
+  ...lastLesson,
 };
 
 const GAME = {
@@ -233,7 +235,7 @@ describe('LessonPage', () => {
     mockFetchJson(GAME_LESSON);
     const wrapper = await mountLesson(2);
 
-    globalThis.history.pushState(null, '', '?lesson=tool-selection&step=1');
+    globalThis.history.pushState(noHistoryState,'', '?lesson=tool-selection&step=1');
     globalThis.dispatchEvent(new PopStateEvent('popstate'));
     await flushPromises();
 
@@ -291,7 +293,7 @@ describe('LessonPage', () => {
 
   // QUIZ-676. The last lesson ends the branch, and the filled button goes back to the track.
   it('says the branch is finished on the last lesson of an area', async () => {
-    mockFetchJson({ ...GAME_LESSON, nextLesson: null });
+    mockFetchJson({ ...GAME_LESSON, ...lastLesson });
 
     const wrapper = await mountLesson(8);
 
