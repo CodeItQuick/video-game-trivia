@@ -33456,6 +33456,24 @@ The cost: E60 cannot close, because `npm run lint:server` and
 - Each remaining error in `server/tests` and `frontend/test` is fixed by hand
 - The server and frontend tests pass with the same counts
 
+### QUIZ-876 · Four new lint warnings from the helpers that QUIZ-872 moved
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E60 final check (Step 18) on 2026-11-28.
+QUIZ-872 moved `scoreFor` and `resultFor` to the module scope of
+`domain/tests/leadership-questioner.test.ts` and `domain/tests/mbti-questioner.test.ts`.
+The two files now hold helpers with the same names and different bodies, so
+`ai-feedback/writing-tests/no-same-name-helper` reports four new warnings.
+`npm run lint:domain` reports 15 warnings, and the E60 ceiling is 11.
+
+The cost: the E60 warning target fails, and the two copies can drift apart
+with no test to show it.
+
+**Value alone:** `npm run lint:domain` reports 11 warnings or fewer.
+
+**Acceptance Criteria:**
+- The two files do not hold same-name helpers with different bodies
+- The domain tests pass with the same count
+
 ---
 ## Summary Table
 
@@ -34319,3 +34337,4 @@ The cost: E60 cannot close, because `npm run lint:server` and
 | QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-875 | Remaining unicorn rules in server and frontend tests                                                                          | E60 Lint Error Fixes                         | P3 | Yes       |
+| QUIZ-876 | Four new lint warnings from the helpers that QUIZ-872 moved                                                                   | E60 Lint Error Fixes                         | P3 | No        |
