@@ -1,6 +1,6 @@
 ---
 name: writing-a-lesson
-description: Use when a bank needs its next batch of lessons in domain/src/lessons/<area>.ts, or when a QUIZ- ticket asks for a lesson batch. Also use when scripts/check-lessons.mjs reports claims with no lesson. Also use when the domain build fails a lesson on its word count, a paragraph or an apply step. Also use when a reviewer finds lesson text that states more than its ledger row.
+description: Use when a bank needs its next batch of lessons in domain/src/lessons/<area>.ts (kebab-case, so llm-apis.ts for llm_apis), or when a QUIZ- ticket asks for a lesson batch. Also use when scripts/check-lessons.mjs reports claims with no lesson. Also use when the domain build fails a lesson on its word count, a paragraph or an apply step. Also use when a reviewer finds lesson text that states more than its ledger row.
 ---
 
 # Writing a Lesson
@@ -61,7 +61,7 @@ a claim that the ledger does not grade goes to `evidence-based-practice-question
 
 ## Scope
 
-**In:** one batch of lessons for one area, in `domain/src/lessons/<area>.ts` and
+**In:** one batch of lessons for one area, in `domain/src/lessons/<area>.ts` (kebab-case: `llm-apis.ts` for `llm_apis`) and
 `domain/src/lessons/index.ts`, with the built `server/src/domain/dist` output.
 
 **Out:** `LessonPage.vue`, the track page and the lesson routes. These are
