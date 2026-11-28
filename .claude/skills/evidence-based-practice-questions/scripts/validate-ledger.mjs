@@ -195,7 +195,7 @@ const LEVEL = maturity => Number(String(maturity).replace(/^L/, '')) || 0;
 /**
  * The bank files a ledger declares in scope, from its own `Banks:` line:
  *
- *   - **Banks:** `domain/src/software-testing-questions/{mid,senior}_tester.ts`
+ *   - **Banks:** `domain/src/software-testing-questions/{mid,senior}-tester.ts`
  *
  * Scope is declared once, in the ledger, and read from here by both this
  * validator and scripts/generate-citations.mjs. A tier the ledger does not
