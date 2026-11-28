@@ -51,6 +51,8 @@ describe('PostgresPlayerTier.tiersFor', () => {
     });
 });
 
+const find = (branches, id) => branches.find(branch => branch.id === id);
+
 describe('GET /api/track ratings', () => {
     let app;
 
@@ -78,7 +80,6 @@ describe('GET /api/track ratings', () => {
         return body.branches;
     };
 
-    const find = (branches, id) => branches.find(branch => branch.id === id);
 
     /**
     Plays one question of a quiz, which is what puts a tier in the store.

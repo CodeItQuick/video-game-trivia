@@ -67,6 +67,13 @@ const GAME_LESSON = { ...LESSON, game: GAME, order: ['idea', 'game', 'show', 'fi
 
 const mountLesson = (step = 1) => mountAndFlush(LessonPage, { hostAddress: HOST, lessonId: 'tool-selection', step });
 
+const progressPosts = () => vi.mocked(fetch).mock.calls.filter(([url]) => String(url).includes('/progress'));
+
+const guessOnStepTwo = async (wrapper: Awaited<ReturnType<typeof mountLesson>>, guess: number) => {
+  await wrapper.find('.gap-slider').setValue(guess);
+  await wrapper.find('.gap-lock').trigger('click');
+};
+
 describe('LessonPage', () => {
   it('lists the graded steps, then shows the step without a claim as the takeaway', async () => {
     mockFetchJson(LESSON);
@@ -313,7 +320,6 @@ describe('LessonPage', () => {
   });
 
   // QUIZ-658. Eight steps with a game: the last is Sources.
-  const progressPosts = () => vi.mocked(fetch).mock.calls.filter(([url]) => String(url).includes('/progress'));
 
   it('records the lesson as completed when the last step page loads', async () => {
     mockFetchJson(GAME_LESSON);
@@ -535,10 +541,6 @@ describe('LessonPage findings', () => {
     ...FINDINGS_LESSON,
     gapGuesser: { heading: 'Gap Guesser', rounds: [{ question: 'Q', min: 0, max: 100, low: 76, high: 76, unit: ' points', claimId: 'agentic_coding-26', reveal: 'Up to 76 points.' }] },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'apply', 'close', 'sources'],
-  };
-  const guessOnStepTwo = async (wrapper: Awaited<ReturnType<typeof mountLesson>>, guess: number) => {
-    await wrapper.find('.gap-slider').setValue(guess);
-    await wrapper.find('.gap-lock').trigger('click');
   };
 
   it('shows the guess of the reader beside the figure on the finding page of its claim', async () => {

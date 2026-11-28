@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { SignJWT, generateKeyPair, jwtVerify } from 'jose';
 import { createTokenVerifier, resolvePlayer, bearerToken } from '../src/auth.js';
 
@@ -14,13 +14,8 @@ tenant, so they prove the rules without a network or a secret.
 const ISSUER = 'https://tenant.example.com/';
 const AUDIENCE = 'https://quiz.example.com/api';
 
-let keys;
-let otherKeys;
-
-beforeAll(async () => {
-    keys = await generateKeyPair('RS256');
-    otherKeys = await generateKeyPair('RS256');
-});
+const keys = await generateKeyPair('RS256');
+const otherKeys = await generateKeyPair('RS256');
 
 const token = async ({
     key = keys.privateKey,
@@ -165,9 +160,9 @@ describe('a request carrying no token', () => {
     });
 });
 
-describe('a server with no tenant configured', () => {
-    const unconfigured = () => createTokenVerifier({ env: {} });
+const unconfigured = () => createTokenVerifier({ env: {} });
 
+describe('a server with no tenant configured', () => {
     it('cannot check tokens', () => {
         expect(unconfigured().configured).toBe(false);
     });

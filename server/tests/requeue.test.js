@@ -35,29 +35,28 @@ function easyQuestions(count) {
     return questioner.easy.filter(question => appearsOnce(question.message())).slice(0, count);
 }
 
-let app;
-let player;
-let nextPlayer = 0;
+// A fresh app and a new player for each test, read through this holder.
+const state = { nextPlayer: 0 };
 
 beforeEach(async () => {
     const ready = await readyApp();
-    app = ready.fastify;
-    nextPlayer++;
-    player = `requeue-player-${nextPlayer}`;
+    state.app = ready.fastify;
+    state.nextPlayer++;
+    state.player = `requeue-player-${state.nextPlayer}`;
 });
 
 /**
 Marks these questions as asked and answered wrongly, without playing.
 */
 const alreadyGotWrong = questions =>
-    recordWrongAnswers(answeredStore, player, QUIZ, questions.map(questionKey));
+    recordWrongAnswers(answeredStore, state.player, QUIZ, questions.map(questionKey));
 
 /**
 Sits this quiz as this player, answering `count` questions with `answerIndex`.
 Answers the stems asked, in order, and the last answer payload.
 */
 async function sitThisQuiz(count, answerIndex = 1) {
-    const { asked, lastAnswer } = await sitQuestions(app, `questioner_type=${QUIZ}&player_id=${player}`, count, answerIndex);
+    const { asked, lastAnswer } = await sitQuestions(state.app, `questioner_type=${QUIZ}&player_id=${state.player}`, count, answerIndex);
     // The payload's question is the stem followed by its answers.
     return { asked: asked.map(payload => payload.question[0]), lastAnswer };
 }
@@ -76,7 +75,7 @@ describe('a question answered wrongly', () => {
             const { lastAnswer } = await sitThisQuiz(1, WRONG);
 
             expect(lastAnswer.correctAnswer).toBe(false);
-            const wrongKeys = await answeredStore.wrongKeysFor(player, QUIZ);
+            const wrongKeys = await answeredStore.wrongKeysFor(state.player, QUIZ);
             expect(wrongKeys.size).toBe(1);
         });
 
@@ -84,7 +83,7 @@ describe('a question answered wrongly', () => {
             const { lastAnswer } = await sitThisQuiz(1, RIGHT);
 
             expect(lastAnswer.correctAnswer).toBe(true);
-            const wrongKeys = await answeredStore.wrongKeysFor(player, QUIZ);
+            const wrongKeys = await answeredStore.wrongKeysFor(state.player, QUIZ);
             expect(wrongKeys.size).toBe(0);
         });
     });
@@ -102,9 +101,9 @@ describe('a question answered wrongly', () => {
         const [missed] = easyQuestions(1);
         await alreadyGotWrong([missed]);
 
-        await answeredStore.markAnswer(player, QUIZ, questionKey(missed), true);
+        await answeredStore.markAnswer(state.player, QUIZ, questionKey(missed), true);
 
-        expect(await answeredStore.wrongKeysFor(player, QUIZ)).not.toContain(questionKey(missed));
+        expect(await answeredStore.wrongKeysFor(state.player, QUIZ)).not.toContain(questionKey(missed));
     });
 
     it('is not filtered out as a question the player has already seen', async () => {

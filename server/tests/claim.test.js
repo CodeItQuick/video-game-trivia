@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
+import { tierStore } from './support/player-tier.js';
 
 const require = createRequire(import.meta.url);
 const { anonymousPlayerId } = require('./fixtures/claim.json');
@@ -14,22 +15,19 @@ The tests reassign through the stores directly for the rules, and through the
 route for the guard, because the route needs a verified token and the stores
 do not.
 */
-let handler;
-let nextPlayer = 0;
-let guid;
-let account;
+// A fresh app and a new guest and account for each test, read through this holder.
+const state = { nextPlayer: 0 };
 
 beforeEach(async () => {
-    handler = await readyApp();
-    nextPlayer++;
-    guid = `guid-${nextPlayer}`;
-    account = `auth0|account-${nextPlayer}`;
+    state.handler = await readyApp();
+    state.nextPlayer++;
+    state.guid = `guid-${state.nextPlayer}`;
+    state.account = `auth0|account-${state.nextPlayer}`;
 });
 
 afterEach(() => vi.unstubAllEnvs());
 
 const answeredStore = () => require('../src/answered-questions').createAnsweredQuestions();
-const tierStore = () => require('../src/player-tier').createPlayerTier();
 
 /**
 A finished security sitting, as the results repository stores one.
@@ -46,42 +44,42 @@ const securitySitting = (sessionId, playerId) => ({
 describe('moving a browser history onto an account', () => {
     it('moves the questions the browser answered', async () => {
         const answered = answeredStore();
-        await answered.record(guid, 'security', 'key-1');
+        await answered.record(state.guid, 'security', 'key-1');
 
-        await answered.reassign(guid, account);
+        await answered.reassign(state.guid, state.account);
 
-        expect([...(await answered.keysFor(account, 'security'))]).toEqual(['key-1']);
+        expect([...(await answered.keysFor(state.account, 'security'))]).toEqual(['key-1']);
     });
 
     it('leaves nothing behind on the browser', async () => {
         const answered = answeredStore();
-        await answered.record(guid, 'security', 'key-1');
+        await answered.record(state.guid, 'security', 'key-1');
 
-        await answered.reassign(guid, account);
+        await answered.reassign(state.guid, state.account);
 
-        const keys = await answered.keysFor(guid, 'security');
+        const keys = await answered.keysFor(state.guid, 'security');
 
         expect(keys.size).toBe(0);
     });
 
     it('moves the wrong answers, so the requeue follows the player', async () => {
         const answered = answeredStore();
-        await answered.record(guid, 'security', 'key-1');
-        await answered.markAnswer(guid, 'security', 'key-1', false);
+        await answered.record(state.guid, 'security', 'key-1');
+        await answered.markAnswer(state.guid, 'security', 'key-1', false);
 
-        await answered.reassign(guid, account);
+        await answered.reassign(state.guid, state.account);
 
-        expect([...(await answered.wrongKeysFor(account, 'security'))]).toEqual(['key-1']);
+        expect([...(await answered.wrongKeysFor(state.account, 'security'))]).toEqual(['key-1']);
     });
 
     it('moves the graded count, so the accuracy follows the player', async () => {
         const answered = answeredStore();
-        await answered.record(guid, 'security', 'key-1');
-        await answered.markAnswer(guid, 'security', 'key-1', true);
+        await answered.record(state.guid, 'security', 'key-1');
+        await answered.markAnswer(state.guid, 'security', 'key-1', true);
 
-        await answered.reassign(guid, account);
+        await answered.reassign(state.guid, state.account);
 
-        const accuracy = await answered.accuracyFor(account, ['security']);
+        const accuracy = await answered.accuracyFor(state.account, ['security']);
 
         expect(accuracy.security)
             .toEqual({ answered: 1, correct: 1 });
@@ -89,33 +87,33 @@ describe('moving a browser history onto an account', () => {
 
     it('keeps the answer the account already had when both hold the question', async () => {
         const answered = answeredStore();
-        await answered.record(account, 'security', 'shared');
-        await answered.markAnswer(account, 'security', 'shared', true);
-        await answered.record(guid, 'security', 'shared');
-        await answered.markAnswer(guid, 'security', 'shared', false);
+        await answered.record(state.account, 'security', 'shared');
+        await answered.markAnswer(state.account, 'security', 'shared', true);
+        await answered.record(state.guid, 'security', 'shared');
+        await answered.markAnswer(state.guid, 'security', 'shared', false);
 
-        await answered.reassign(guid, account);
+        await answered.reassign(state.guid, state.account);
 
-        expect(await answered.wrongKeysFor(account, 'security')).toEqual(new Set());
+        expect(await answered.wrongKeysFor(state.account, 'security')).toEqual(new Set());
     });
 
     it('moves the tiers the browser reached', async () => {
         const tiers = tierStore();
-        await tiers.record(guid, 'security', 'hard');
+        await tiers.record(state.guid, 'security', 'hard');
 
-        await tiers.reassign(guid, account);
+        await tiers.reassign(state.guid, state.account);
 
-        expect(await tiers.tierFor(account, 'security')).toBe('hard');
+        expect(await tiers.tierFor(state.account, 'security')).toBe('hard');
     });
 
     it('keeps the tier the account already reached', async () => {
         const tiers = tierStore();
-        await tiers.record(account, 'security', 'extreme');
-        await tiers.record(guid, 'security', 'easy');
+        await tiers.record(state.account, 'security', 'extreme');
+        await tiers.record(state.guid, 'security', 'easy');
 
-        await tiers.reassign(guid, account);
+        await tiers.reassign(state.guid, state.account);
 
-        expect(await tiers.tierFor(account, 'security')).toBe('extreme');
+        expect(await tiers.tierFor(state.account, 'security')).toBe('extreme');
     });
 
     it('moves the finished results', async () => {
@@ -125,44 +123,44 @@ describe('moving a browser history onto an account', () => {
             sessionId: 's-1',
             questionerType: 'security',
             playerName: 'Alice',
-            playerId: guid,
+            playerId: state.guid,
             completedAt: '2026-08-31T10:00:00.000Z',
             statistics: {},
         });
 
-        await results.reassign(guid, account);
+        await results.reassign(state.guid, state.account);
 
-        const found = await results.findAll({ playerId: account, limit: 10, offset: 0 });
+        const found = await results.findAll({ playerId: state.account, limit: 10, offset: 0 });
         expect(found.map(record => record.sessionId)).toEqual(['s-1']);
     });
 
     it('leaves another browser alone', async () => {
         const answered = answeredStore();
-        await answered.record(guid, 'security', 'mine');
-        await answered.record(`${guid}-other`, 'security', 'theirs');
+        await answered.record(state.guid, 'security', 'mine');
+        await answered.record(`${state.guid}-other`, 'security', 'theirs');
 
-        await answered.reassign(guid, account);
+        await answered.reassign(state.guid, state.account);
 
-        expect([...(await answered.keysFor(`${guid}-other`, 'security'))]).toEqual(['theirs']);
+        expect([...(await answered.keysFor(`${state.guid}-other`, 'security'))]).toEqual(['theirs']);
     });
 
     it('moves nothing the second time, because the first move emptied it', async () => {
         const answered = answeredStore();
-        await answered.record(guid, 'security', 'key-1');
-        await answered.reassign(guid, account);
+        await answered.record(state.guid, 'security', 'key-1');
+        await answered.reassign(state.guid, state.account);
 
-        await answered.reassign(guid, account);
+        await answered.reassign(state.guid, state.account);
 
-        expect([...(await answered.keysFor(account, 'security'))]).toEqual(['key-1']);
+        expect([...(await answered.keysFor(state.account, 'security'))]).toEqual(['key-1']);
     });
 });
 
 describe('the claim endpoint', () => {
     it('refuses a caller with no token, because anyone could move any history', async () => {
-        const response = await handler.fastify.inject({
+        const response = await state.handler.fastify.inject({
             method: 'POST',
             url: '/api/claim',
-            payload: { playerId: guid },
+            payload: { playerId: state.guid },
         });
 
         expect(response.statusCode).toBe(401);
@@ -177,18 +175,18 @@ describe('the claim endpoint', () => {
             method: 'POST',
             url: '/api/claim',
             headers: { authorization: 'Bearer not-a-jwt' },
-            payload: { playerId: guid },
+            payload: { playerId: state.guid },
         });
 
         expect(response.statusCode).toBe(401);
     });
 
     it('moves nothing when the server has no tenant, rather than moving it wrongly', async () => {
-        const response = await handler.fastify.inject({
+        const response = await state.handler.fastify.inject({
             method: 'POST',
             url: '/api/claim',
             headers: { authorization: 'Bearer anything' },
-            payload: { playerId: guid },
+            payload: { playerId: state.guid },
         });
 
         expect(response.statusCode).toBe(401);
@@ -201,7 +199,7 @@ describe('the claim endpoint', () => {
 
 describe('wiping an account', () => {
     it('refuses a caller with no token, so nobody can delete anyone', async () => {
-        const response = await handler.fastify.inject({ method: 'DELETE', url: '/api/me' });
+        const response = await state.handler.fastify.inject({ method: 'DELETE', url: '/api/me' });
 
         expect(response.statusCode).toBe(401);
     });
@@ -226,20 +224,20 @@ describe('wiping an account', () => {
         const { InMemoryResultsRepository } = require('../src/results-repository');
         const results = new InMemoryResultsRepository();
 
-        await answered.record(account, 'security', 'key-1');
-        await tiers.record(account, 'security', 'hard');
-        await results.save(securitySitting('s-1', account));
+        await answered.record(state.account, 'security', 'key-1');
+        await tiers.record(state.account, 'security', 'hard');
+        await results.save(securitySitting('s-1', state.account));
 
         await Promise.all([
-            answered.forget(account),
-            tiers.forget(account),
-            results.forgetPlayer(account),
+            answered.forget(state.account),
+            tiers.forget(state.account),
+            results.forgetPlayer(state.account),
         ]);
 
-        const keys = await answered.keysFor(account, 'security');
+        const keys = await answered.keysFor(state.account, 'security');
         expect(keys.size).toBe(0);
-        expect(await tiers.tierFor(account, 'security')).toBeNull();
-        expect(await results.findAll({ playerId: account, limit: 10, offset: 0 })).toEqual([]);
+        expect(await tiers.tierFor(state.account, 'security')).toBeNull();
+        expect(await results.findAll({ playerId: state.account, limit: 10, offset: 0 })).toEqual([]);
     });
 
     it('leaves a sitting that belongs to nobody alone', async () => {
@@ -248,7 +246,7 @@ describe('wiping an account', () => {
         const anonymous = securitySitting('s-anon', anonymousPlayerId);
         await results.save(anonymous);
 
-        await results.forgetPlayer(account);
+        await results.forgetPlayer(state.account);
 
         expect(await results.findById('s-anon')).toEqual(anonymous);
     });

@@ -310,22 +310,22 @@ describe('GamePlay – answerQuestion fetch', () => {
 // ---------------------------------------------------------------------------
 
 
-describe('GamePlay – endTurn fetch', () => {
-  // Answering advances on its own now: it calls end-turn and then re-asks.
-  const mountAndAnswer = async (endTurnOverrides: Record<string, unknown> = {}) => {
-    mockFetchSequence(
-      makeAskResponse(),
-      makeAnswerResponse(),
-      makeEndTurnResponse(endTurnOverrides),
-      makeAskResponse(), // re-asked once the turn ends
-    );
-    const wrapper = mountGamePlay();
-    await flushPromises();
-    await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
-    await flushPromises();
-    return wrapper;
-  };
+// Answering advances on its own now: it calls end-turn and then re-asks.
+const mountAndAnswer = async (endTurnOverrides: Record<string, unknown> = {}) => {
+  mockFetchSequence(
+    makeAskResponse(),
+    makeAnswerResponse(),
+    makeEndTurnResponse(endTurnOverrides),
+    makeAskResponse(), // re-asked once the turn ends
+  );
+  const wrapper = mountGamePlay();
+  await flushPromises();
+  await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
+  await flushPromises();
+  return wrapper;
+};
 
+describe('GamePlay – endTurn fetch', () => {
   it('calls the end-turn endpoint after an answer', async () => {
     await mountAndAnswer();
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('/api/end-turn'));
@@ -366,19 +366,19 @@ describe('GamePlay – endTurn fetch', () => {
 // gameOver emission
 // ---------------------------------------------------------------------------
 
-describe('GamePlay – gameOver event', () => {
-  const mountAndAnswerWithGameOver = async (overrides: Record<string, unknown> = {}) => {
-    mockFetchSequence(
-      makeAskResponse(),
-      makeAnswerResponse({ gameOver: true, currentPlayer: PLAYER, currentPlayerMMR: 3500, ...overrides }),
-    );
-    const wrapper = mountGamePlay();
-    await flushPromises();
-    await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
-    await flushPromises();
-    return wrapper;
-  };
+const mountAndAnswerWithGameOver = async (overrides: Record<string, unknown> = {}) => {
+  mockFetchSequence(
+    makeAskResponse(),
+    makeAnswerResponse({ gameOver: true, currentPlayer: PLAYER, currentPlayerMMR: 3500, ...overrides }),
+  );
+  const wrapper = mountGamePlay();
+  await flushPromises();
+  await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
+  await flushPromises();
+  return wrapper;
+};
 
+describe('GamePlay – gameOver event', () => {
   it('emits gameOver when the backend signals the game is over', async () => {
     const wrapper = await mountAndAnswerWithGameOver();
     expect(wrapper.emitted('gameOver')).toEqual([[3500, 1]]);

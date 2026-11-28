@@ -33391,7 +33391,8 @@ The 21 domain bank tests share one shape: `bank.map(categoryOf)` and an inner
 - The two rules report 0 errors, and the tests and the domain build pass
 
 ### QUIZ-872 · Function scope and assignment rules
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-28. Each helper that reads nothing of its `describe` moved to the scope it uses, in `domain/tests`, `server/tests` and `frontend/test`. The four copies of `focused` in the lesson game tests are one export of `frontend/test/support/focus.ts`, and the two copies of the tier store helper are `tierStore` in `server/tests/support/player-tier.js`. `mockFetchHolding` uses `Promise.withResolvers`. The eight server tests that set module `let`s in a `beforeEach` now set the fields of one `const` holder (`server.app`, or `state.player` and similar), and `auth.test.js` makes its two key pairs with a top-level `await`. The `runner` fake in `domain/tests/game.test.ts` reads `runner.names` in place of `this.names`. The three rules report 0 errors in all three packages. The domain (986), server (358) and frontend (1391) tests pass.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `unicorn/consistent-function-scoping`, `unicorn/no-top-level-assignment-in-function`
 and `unicorn/no-this-outside-of-class` report about 55 errors in `domain`,
@@ -34294,6 +34295,6 @@ compare against the answer can fail.
 | QUIZ-869 | SonarJS errors                                                                                                                | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-870 | Shared bank-test pattern                                                                                                      | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-871 | Array sort rules                                                                                                              | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                         | P3 | No        |

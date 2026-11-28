@@ -6,7 +6,8 @@ import { byCodeUnit } from './support/sorting.js';
 QUIZ-118. The role and its branches, served from the domain graph rather than
 assembled in the component that draws it.
 */
-let app;
+// A fresh app for each test, read through this holder.
+const server = {};
 
 // QUIZ-842. The first load of the app and the domain build is slow on a busy
 // machine, and inside the first beforeEach it ran out the 10 s hook timeout.
@@ -17,11 +18,11 @@ beforeAll(async () => {
 
 beforeEach(async () => {
     const ready = await readyApp();
-    app = ready.fastify;
+    server.app = ready.fastify;
 });
 
 const track = async (query = '') =>
-    await app.inject({ method: 'GET', url: `/api/track${query}` });
+    await server.app.inject({ method: 'GET', url: `/api/track${query}` });
 
 describe('GET /api/track', () => {
     it('serves the backend developer track', async () => {
@@ -96,17 +97,18 @@ describe('GET /api/track lessonCount', () => {
     });
 });
 
+const completedOn = async (playerId) => {
+    const response = await track(`?track=ai-assisted-developer&player_id=${playerId}`);
+    const { branches } = JSON.parse(response.body);
+    return Object.fromEntries(branches.map(branch => [branch.id, branch.lessonsCompleted]));
+};
+
 describe('GET /api/track lessonsCompleted', () => {
-    const completedOn = async (playerId) => {
-        const response = await track(`?track=ai-assisted-developer&player_id=${playerId}`);
-        const { branches } = JSON.parse(response.body);
-        return Object.fromEntries(branches.map(branch => [branch.id, branch.lessonsCompleted]));
-    };
 
     // QUIZ-662. Counted per branch, and only for the lessons that player completed.
     it('counts the lessons a player completed on the branch that teaches them', async () => {
-        await app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress?player_id=track-reader-1', payload: { completed: true } });
-        await app.inject({ method: 'POST', url: '/api/lessons/why-agents-fail/progress?player_id=track-reader-1', payload: { completed: false } });
+        await server.app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress?player_id=track-reader-1', payload: { completed: true } });
+        await server.app.inject({ method: 'POST', url: '/api/lessons/why-agents-fail/progress?player_id=track-reader-1', payload: { completed: false } });
 
         const counts = await completedOn('track-reader-1');
 

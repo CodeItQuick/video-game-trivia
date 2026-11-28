@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import ShipItGame from '../../../src/features/lessons/ShipItGame.vue';
 import type { ShipIt } from '../../../src/features/lessons/lesson-types';
+import { focused } from '../../support/focus';
 
 const SHIP_IT: ShipIt = {
   heading: 'Ship It',
@@ -45,7 +46,6 @@ describe('ShipItGame', () => {
   // QUIZ-701.
   it('moves the focus to the feedback of each pick', async () => {
     const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT }, attachTo: document.body });
-    const focused = () => document.activeElement?.className.split(' ', 1)[0];
 
     await optionNamed(wrapper, 'Ship it now.').trigger('click');
     await flushPromises();

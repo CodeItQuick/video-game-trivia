@@ -5,36 +5,37 @@ import { unknownArea } from './fixtures/lessons.json';
 /**
 QUIZ-539. A lesson is served from the domain build, with no player or token.
 */
-let app;
+// A fresh app for each test, read through this holder.
+const server = {};
 
 beforeEach(async () => {
     const ready = await readyApp();
-    app = ready.fastify;
+    server.app = ready.fastify;
 });
 
 describe('GET /api/lessons/:id', () => {
     it('serves the tool selection lesson with its question count', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
 
         expect(JSON.parse(response.body).questionCount).toBe(1);
     });
 
     it('sends the boss questions of a lesson with a boss fight, one for each claim', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/lessons/same-request-different-words' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/lessons/same-request-different-words' });
 
         expect(JSON.parse(response.body).questions.map(question => question.claimId))
             .toEqual(['prompting-19', 'prompting-107', 'prompting-108', 'prompting-109', 'prompting-110']);
     });
 
     it('sends no boss questions for a lesson with a close', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
 
         expect(JSON.parse(response.body).questions).toBeUndefined();
     });
 
     // QUIZ-657. tool-selection is third of five in Agent Loops & Tools (groups.ts).
     it('sends the next lesson in the reading order', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/lessons/tool-selection' });
 
         expect(JSON.parse(response.body).nextLesson)
             .toEqual({ id: 'tool-returns-and-server-claims', title: 'What a tool returns and what a server claims' });
@@ -42,13 +43,13 @@ describe('GET /api/lessons/:id', () => {
 
     // QUIZ-676. The last lesson ends the branch.
     it('sends a null next lesson for the last lesson of an area', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/lessons/what-makes-someone-good-at-prompting' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/lessons/what-makes-someone-good-at-prompting' });
 
         expect(JSON.parse(response.body).nextLesson).toBeNull();
     });
 
     it('answers 404 for a lesson that does not exist', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/lessons/nope' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/lessons/nope' });
 
         expect(response.statusCode).toBe(404);
     });
@@ -56,7 +57,7 @@ describe('GET /api/lessons/:id', () => {
 
 describe('GET /api/lesson-index', () => {
     it('lists the lessons that teach a claim', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/lesson-index' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/lesson-index' });
 
         expect(JSON.parse(response.body)['agentic_coding-26'])
             .toEqual([{ id: 'tool-selection', title: 'How an agent chooses a tool' }]);
@@ -65,7 +66,7 @@ describe('GET /api/lesson-index', () => {
 
 describe('GET /api/lessons?area=', () => {
     it('lists the lessons of the area with the track that owns it', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/lessons?area=agentic_coding' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/lessons?area=agentic_coding' });
         const body = JSON.parse(response.body);
 
         expect({ count: body.lessons.length, questionCount: body.lessons.find(lesson => lesson.id === 'tool-selection').questionCount, trackId: body.trackId })
@@ -73,7 +74,7 @@ describe('GET /api/lessons?area=', () => {
     });
 
     it('gives an empty list and nulls for an unknown area', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/lessons?area=nope' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/lessons?area=nope' });
 
         expect(JSON.parse(response.body)).toEqual(unknownArea);
     });
@@ -81,7 +82,7 @@ describe('GET /api/lessons?area=', () => {
 
 describe('GET /api/folklore', () => {
     it('serves the 14 folklore claims of agent_specs and the track', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/folklore?area=agent_specs' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/folklore?area=agent_specs' });
         const body = JSON.parse(response.body);
 
         expect(body.claims).toHaveLength(14);
@@ -90,7 +91,7 @@ describe('GET /api/folklore', () => {
     });
 
     it('serves no claims for an area outside the AI track', async () => {
-        const response = await app.inject({ method: 'GET', url: '/api/folklore?area=security' });
+        const response = await server.app.inject({ method: 'GET', url: '/api/folklore?area=security' });
 
         expect(JSON.parse(response.body)).toEqual({ claims: [], trackId: 'backend-developer' });
     });
@@ -99,14 +100,14 @@ describe('GET /api/folklore', () => {
 /**
 QUIZ-658. The store is one per process, so each test names its own player.
 */
-describe('lesson progress', () => {
-    const complete = (lessonId, playerId, completed = true) =>
-        app.inject({ method: 'POST', url: `/api/lessons/${lessonId}/progress?player_id=${playerId}`, payload: { completed } });
-    const statusOf = async (playerId) => {
-        const response = await app.inject({ method: 'GET', url: `/api/lessons?area=agentic_coding&player_id=${playerId}` });
-        return JSON.parse(response.body).lessons.find(lesson => lesson.id === 'tool-selection').status;
-    };
+const complete = (lessonId, playerId, completed = true) =>
+    server.app.inject({ method: 'POST', url: `/api/lessons/${lessonId}/progress?player_id=${playerId}`, payload: { completed } });
+const statusOf = async (playerId) => {
+    const response = await server.app.inject({ method: 'GET', url: `/api/lessons?area=agentic_coding&player_id=${playerId}` });
+    return JSON.parse(response.body).lessons.find(lesson => lesson.id === 'tool-selection').status;
+};
 
+describe('lesson progress', () => {
     it('shows a lesson as completed once the player reaches its last step', async () => {
         await complete('tool-selection', 'reader-1');
 
@@ -144,7 +145,7 @@ describe('lesson progress', () => {
     });
 
     it('records nothing for a caller with no player id', async () => {
-        const response = await app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress', payload: { completed: true } });
+        const response = await server.app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress', payload: { completed: true } });
 
         expect(JSON.parse(response.body)).toEqual({ recorded: false });
     });

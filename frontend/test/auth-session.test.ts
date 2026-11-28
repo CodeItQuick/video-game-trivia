@@ -12,6 +12,8 @@ is safe to call with nothing configured and answers "no account" rather than
 throwing.
 */
 
+const renderNothing = () => h('div');
+
 /**
 The composable reads the plugin off the active instance, so it needs one.
 */
@@ -20,7 +22,7 @@ const sessionFrom = (): AuthSession => {
   mount(defineComponent({
     setup() {
       captured = useAuthSession();
-      return () => h('div');
+      return renderNothing;
     },
   }));
   return captured;

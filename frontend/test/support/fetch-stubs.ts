@@ -27,8 +27,7 @@ Answers each call with the next response, then repeats the last one. Call
 what a component sees while a request is in flight.
 */
 export const mockFetchHolding = (responses: Record<string, unknown>[], held: number) => {
-  let release: () => void = () => {};
-  const gate = new Promise<void>((resolve) => { release = resolve; });
+  const { promise: gate, resolve: release } = Promise.withResolvers<void>();
   let call = 0;
   vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => {
     const body = responses[Math.min(call, responses.length - 1)];

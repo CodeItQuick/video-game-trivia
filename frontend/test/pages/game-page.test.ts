@@ -299,13 +299,13 @@ describe('GamePage - restart returns to the track', () => {
 // GameOver emits replay  =>  a new sitting of the same quiz. QUIZ-628.
 // ---------------------------------------------------------------------------
 
+const replay = async (wrapper: ReturnType<typeof mountMain>) => {
+  await wrapper.findComponent({ name: 'GameOver' }).vm.$emit('replay');
+  await flushPromises();
+};
+
 describe('GamePage - replay starts the same quiz again', () => {
   afterEach(() => vi.mocked(startQuiz).mockReset());
-
-  const replay = async (wrapper: ReturnType<typeof mountMain>) => {
-    await wrapper.findComponent({ name: 'GameOver' }).vm.$emit('replay');
-    await flushPromises();
-  };
 
   it('starts the questioner just played, with no topic picks and no token', async () => {
     vi.mocked(startQuiz).mockResolvedValue(startedSessionTwo);

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import BossFight from '../../../src/features/lessons/BossFight.vue';
 import type { BossQuestion } from '../../../src/features/lessons/lesson-types';
+import { focused } from '../../support/focus';
 
 const question = (n: number): BossQuestion => ({
   claimId: `p-${n}`,
@@ -125,7 +126,6 @@ describe('BossFight', () => {
   // QUIZ-701.
   it('moves the focus to the next control after each action', async () => {
     const wrapper = mount(BossFight, { props: { questions: [question(1), question(2)] }, attachTo: document.body });
-    const focused = () => document.activeElement?.className.split(' ', 1)[0];
 
     await answer(wrapper, 0);
     await flushPromises();

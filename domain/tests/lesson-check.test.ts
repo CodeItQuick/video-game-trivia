@@ -230,9 +230,9 @@ describe('lessonProblems with no apply page', () => {
 });
 
 // QUIZ-729.
-describe('lessonProblems table row claims', () => {
-    const table = (claimIds: string[]) => ({ ...valid, show: { ...valid.show, graphic: { kind: 'table' as const, columns: ['x'], rows: [['y'], ['z']], claimIds } } });
+const table = (claimIds: string[]) => ({ ...valid, show: { ...valid.show, graphic: { kind: 'table' as const, columns: ['x'], rows: [['y'], ['z']], claimIds } } });
 
+describe('lessonProblems table row claims', () => {
     it('accepts one claim of the lesson for each row', () => {
         expect(lessonProblems([table(['a-1', 'a-2'])], citations)).toEqual([]);
     });
@@ -243,10 +243,10 @@ describe('lessonProblems table row claims', () => {
     });
 });
 
-describe('lessonProblems lineup', () => {
-    const lineup = (cards: { label: string; bin: number; result: string }[]) =>
-        ({ ...valid, show: { ...valid.show, graphic: { kind: 'lineup' as const, prompt: 'Sort.', bins: ['Up', 'Down'], cards } } });
+const lineup = (cards: { label: string; bin: number; result: string }[]) =>
+    ({ ...valid, show: { ...valid.show, graphic: { kind: 'lineup' as const, prompt: 'Sort.', bins: ['Up', 'Down'], cards } } });
 
+describe('lessonProblems lineup', () => {
     it('accepts a lineup whose cards fill every bin', () => {
         expect(lessonProblems([lineup([{ label: 'A', bin: 0, result: 'r' }, { label: 'B', bin: 1, result: 'r' }])], citations)).toEqual([]);
     });
@@ -259,12 +259,12 @@ describe('lessonProblems lineup', () => {
     });
 });
 
-describe('lessonProblems apply headlines', () => {
-    const twoGraded = (first?: string, second?: string) => ({
-        ...valid,
-        apply: [{ text: 'Do it.', claimId: 'a-2', headline: first }, { text: 'Do that.', claimId: 'a-1', headline: second }, { text: 'Try it.' }],
-    });
+const twoGraded = (first?: string, second?: string) => ({
+    ...valid,
+    apply: [{ text: 'Do it.', claimId: 'a-2', headline: first }, { text: 'Do that.', claimId: 'a-1', headline: second }, { text: 'Try it.' }],
+});
 
+describe('lessonProblems apply headlines', () => {
     it('accepts headlines on every graded step and none on the ungraded one', () => {
         expect(lessonProblems([twoGraded('Short', 'Short')], citations)).toEqual([]);
     });
@@ -280,9 +280,9 @@ describe('lessonProblems apply headlines', () => {
     });
 });
 
-describe('lessonProblems game', () => {
-    const round = (a: number, b: number) => ({ task: 't', options: [{ text: 'A', value: a }, { text: 'B', value: b }] as [GameOption, GameOption] });
-    const game: Game = { heading: 'G', question: 'Q', unit: '%', finding: 'F', claimId: 'a-1', illustrative: true, rounds: [round(1, 2), round(3, 4), round(5, 6)] };
+const round = (a: number, b: number) => ({ task: 't', options: [{ text: 'A', value: a }, { text: 'B', value: b }] as [GameOption, GameOption] });
+
+describe('lessonProblems game', () => {    const game: Game = { heading: 'G', question: 'Q', unit: '%', finding: 'F', claimId: 'a-1', illustrative: true, rounds: [round(1, 2), round(3, 4), round(5, 6)] };
 
     it('accepts a valid game', () => {
         expect(lessonProblems([{ ...valid, game }], citations)).toEqual([]);
@@ -437,9 +437,9 @@ describe('the shipped lessons', () => {
     });
 });
 
-describe('lessonProblems groups', () => {
-    const groupsOf = (...lessonIds: string[][]) => ({ [valid.area]: lessonIds.map((ids, index) => ({ title: `G${index}`, lessonIds: ids })) });
+const groupsOf = (...lessonIds: string[][]) => ({ [valid.area]: lessonIds.map((ids, index) => ({ title: `G${index}`, lessonIds: ids })) });
 
+describe('lessonProblems groups', () => {
     it('reports a lesson in no group, a lesson in two, and an unknown id', () => {
         const other = { ...valid, id: 'other' };
 

@@ -387,10 +387,11 @@ describe('RoleTrack', () => {
 // The next step — QUIZ-656
 // ---------------------------------------------------------------------------
 
+const nextSteps = (wrapper: Awaited<ReturnType<typeof mountTrack>>) =>
+  wrapper.findAll('.branch--next').map(node => node.attributes('id'));
+
 describe('RoleTrack – the next step', () => {
   const STAFF = rating(4, 'Staff', 2400);
-  const nextSteps = (wrapper: Awaited<ReturnType<typeof mountTrack>>) =>
-    wrapper.findAll('.branch--next').map(node => node.attributes('id'));
 
   it('marks no next step before the player has a rung, so the role test keeps the accent', async () => {
     mockFetchJson({ ...TRACK, branches: [branch('fundamentals', 'Fundamentals', 'developer')] });
@@ -435,6 +436,14 @@ describe('RoleTrack – the next step', () => {
 // ---------------------------------------------------------------------------
 // The whole-role test — QUIZ-132
 // ---------------------------------------------------------------------------
+
+/**
+QUIZ-654. Opens the picker on a branch, which is when its topics load.
+*/
+const openTopics = async (wrapper: Awaited<ReturnType<typeof mountTrack>>, id: string) => {
+  await wrapper.find(`#topics-toggle-branch-${id}`).trigger('click');
+  await flushPromises();
+};
 
 describe('RoleTrack – the 10-question role test', () => {
   it('offers the test above the branch graph', async () => {
@@ -501,14 +510,6 @@ describe('RoleTrack – the 10-question role test', () => {
       },
       { gameInstanceMade: true, sessionId: 'sitting-10' },
     );
-
-    /**
-    QUIZ-654. Opens the picker on a branch, which is when its topics load.
-    */
-    const openTopics = async (wrapper: Awaited<ReturnType<typeof mountTrack>>, id: string) => {
-      await wrapper.find(`#topics-toggle-branch-${id}`).trigger('click');
-      await flushPromises();
-    };
 
     it('offers one on a branch whose bank has categories', async () => {
       withTopics();

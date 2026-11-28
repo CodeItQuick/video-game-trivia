@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import LessonGame from '../../../src/features/lessons/LessonGame.vue';
 import type { Game } from '../../../src/features/lessons/lesson-types';
+import { focused } from '../../support/focus';
 
 const GAME: Game = {
   heading: 'Paraphrase Roulette',
@@ -93,7 +94,6 @@ describe('LessonGame', () => {
   // QUIZ-701.
   it('moves the focus to the next control, then to the final score', async () => {
     const wrapper = mount(LessonGame, { props: { game: GAME }, attachTo: document.body });
-    const focused = () => document.activeElement?.className.split(' ', 1)[0];
 
     await options(wrapper)[1]!.trigger('click');
     await flushPromises();

@@ -324,13 +324,13 @@ describe('TieredQuestioner resuming a returning player', () => {
 });
 
 
+// The tiers are private, and a question can only be prioritised as itself,
+// so the bank is read through the questioner rather than rebuilt here.
+const tier = (questioner: TieredQuestioner, name: 'easy' | 'hard') =>
+    (questioner as unknown as Record<string, Question[]>)[name]!;
+
 // QUIZ-079. A wrong answer comes back ahead of the tier's unseen questions.
 describe('TieredQuestioner asking a requeued question first', () => {
-    // The tiers are private, and a question can only be prioritised as itself,
-    // so the bank is read through the questioner rather than rebuilt here.
-    const tier = (questioner: TieredQuestioner, name: 'easy' | 'hard') =>
-        (questioner as unknown as Record<string, Question[]>)[name]!;
-
     it('draws a requeued question before the unseen ones in its tier', () => {
         const questioner = questionerWithNamedTiers();
         const requeued = tier(questioner, 'easy')[7]!;

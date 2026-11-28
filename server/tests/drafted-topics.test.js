@@ -16,20 +16,21 @@ const { MAX_DRAFTED_TAGS, bankQuestions } = require('../src/player-questioner.js
 const { TESTING_CATEGORIES } = require('../src/domain/dist/software-testing-questions/testing-categories');
 
 const QUIZ = 'frontend';
-let app;
+// A fresh app for each test, read through this holder.
+const server = {};
 
 beforeEach(async () => {
     const ready = await readyApp();
-    app = ready.fastify;
+    server.app = ready.fastify;
 });
 
 const start = async (query) => {
-    const response = await app.inject({ method: 'GET', url: `/api/?questioner_type=${QUIZ}${query}` });
+    const response = await server.app.inject({ method: 'GET', url: `/api/?questioner_type=${QUIZ}${query}` });
     return JSON.parse(response.body);
 };
 
 const offeredTags = async () => {
-    const response = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+    const response = await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
     return JSON.parse(response.body);
 };
 
@@ -38,7 +39,7 @@ describe('the topics a player drafts', () => {
         const { tags } = await offeredTags();
         const picked = tags[0].tag;
 
-        const { asked } = await sitQuestions(app, `questioner_type=${QUIZ}&tags=${encodeURIComponent(picked)}`, 3);
+        const { asked } = await sitQuestions(server.app,`questioner_type=${QUIZ}&tags=${encodeURIComponent(picked)}`, 3);
 
         expect(asked.map(question => question.tags).filter(questionTags => !questionTags.includes(picked))).toEqual([]);
     });
@@ -77,7 +78,7 @@ describe('the topics a player drafts', () => {
 
 describe('the topics a quiz offers', () => {
     it('names each tag of the bank with how many questions hold it', async () => {
-        const response =await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+        const response =await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
 
         const { tags, maxTags } = JSON.parse(response.body);
         const bank = bankQuestions(QUIZ);
@@ -88,20 +89,20 @@ describe('the topics a quiz offers', () => {
     });
 
     it('lists the most common topic first', async () => {
-        const response =await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+        const response =await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
 
         const counts = JSON.parse(response.body).tags.map(tag => tag.questions);
         expect(counts.toSorted((first, next) => next - first)).toEqual(counts);
     });
 
     it('offers none for a survey, which has no bank to draft from', async () => {
-        const response =await app.inject({ method: 'GET', url: '/api/tags?questioner_type=leadership' });
+        const response =await server.app.inject({ method: 'GET', url: '/api/tags?questioner_type=leadership' });
 
         expect(JSON.parse(response.body).tags).toEqual([]);
     });
 
     it('refuses a hidden quiz, the way starting one does', async () => {
-        const response =await app.inject({ method: 'GET', url: '/api/tags?questioner_type=mbti' });
+        const response =await server.app.inject({ method: 'GET', url: '/api/tags?questioner_type=mbti' });
 
         expect(response.statusCode).toBe(404);
     });
@@ -114,7 +115,7 @@ describe('the topics a quiz offers', () => {
     QUIZ-282 converted that bank on 2026-09-15.
     */
     it('offers the six categories of a converted bank, and not its tags', async () => {
-        const response =await app.inject({ method: 'GET', url: '/api/tags?questioner_type=software-testing' });
+        const response =await server.app.inject({ method: 'GET', url: '/api/tags?questioner_type=software-testing' });
 
         const offered = JSON.parse(response.body).tags.map(topic => topic.tag);
         expect([...offered].toSorted(byCodeUnit)).toEqual([...TESTING_CATEGORIES].toSorted(byCodeUnit));
@@ -125,21 +126,24 @@ describe('the topics a quiz offers', () => {
 QUIZ-158. The picker offered every tag of the whole bank, so a player who had
 answered most of a topic could pick it and be refused after committing to it.
 */
-describe('the topics a returning player is offered', () => {
-    /**
-    The topics offered to an identity query; an empty one is a visitor with no GUID.
-    */
-    const offered = async (identity) => {
-        const response =await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}${identity}` });
-        return JSON.parse(response.body);
-    };
-    const anonymously = '';
-    const as = player => `&player_id=${player}`;
+/**
+The topics offered to an identity query; an empty one is a visitor with no GUID.
+*/
+const offered = async (identity) => {
+    const response =await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}${identity}` });
+    return JSON.parse(response.body);
+};
+const as = player => `&player_id=${player}`;
 
-    /**
-    Answers a whole sitting, so the player has ten questions behind them.
-    */
-    const sit = player => sitQuestions(app, `questioner_type=${QUIZ}&player_id=${player}`, 10);
+/**
+Answers a whole sitting, so the player has ten questions behind them.
+*/
+const sit = player => sitQuestions(server.app,`questioner_type=${QUIZ}&player_id=${player}`, 10);
+
+const totalQuestions = (body) => body.tags.reduce((sum, topic) => sum + topic.questions, 0);
+
+describe('the topics a returning player is offered', () => {
+    const anonymously = '';
 
     it('says how many questions a sitting asks, so a short topic can be shown as such', async () => {
         const body = await offered(anonymously);
@@ -154,8 +158,7 @@ describe('the topics a returning player is offered', () => {
         await sit(player);
         const after = await offered(as(player));
 
-        const total = (body) => body.tags.reduce((sum, topic) => sum + topic.questions, 0);
-        expect(total(after)).toBeLessThan(total(before));
+        expect(totalQuestions(after)).toBeLessThan(totalQuestions(before));
     });
 
     it('gives an anonymous player the whole-bank counts', async () => {
@@ -230,8 +233,8 @@ bank into the next request. These check that it does not.
 */
 describe('a bank built for one request', () => {
     it('reports the same topics however many times it is asked', async () => {
-        const first = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
-        const second = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+        const first = await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+        const second = await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
 
         expect(JSON.parse(second.body)).toEqual(JSON.parse(first.body));
     });

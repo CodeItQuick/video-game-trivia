@@ -43,13 +43,13 @@ const runner = {
     numPlayers: [] as number[],
     answers: [] as number[],
     promptNames(){
-        return this.names;
+        return runner.names;
     },
     promptNumber(){
-        return this.numPlayers.shift() || 1;
+        return runner.numPlayers.shift() || 1;
     },
     promptAnswer(){
-        return this.answers.shift() || 3;
+        return runner.answers.shift() || 3;
     },
     promptQuestion() {
         return new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);

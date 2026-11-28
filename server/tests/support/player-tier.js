@@ -10,3 +10,8 @@ A Postgres tier store pointed at nothing, with its fallback logging silenced.
 export function tierWithoutADatabase() {
     return new PostgresPlayerTier({ connectionString: UNREACHABLE, logger: { error: () => {} } });
 }
+
+/**
+The tier store the app would make now, read from the same environment.
+*/
+export const tierStore = () => require('../../src/player-tier').createPlayerTier();

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import GapGuesser from '../../../src/features/lessons/GapGuesser.vue';
 import type { GapGuesser as Guesser } from '../../../src/features/lessons/lesson-types';
+import { focused } from '../../support/focus';
 
 const GUESSER: Guesser = {
   heading: 'Gap Guesser',
@@ -100,7 +101,6 @@ describe('GapGuesser', () => {
   // QUIZ-701.
   it('moves the focus to the next control, then to the slider, then to the total', async () => {
     const wrapper = mount(GapGuesser, { props: { guesser: GUESSER }, attachTo: document.body });
-    const focused = () => document.activeElement?.className.split(' ', 1)[0];
 
     await guessAndLock(wrapper, 45);
     await flushPromises();

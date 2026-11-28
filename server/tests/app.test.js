@@ -332,15 +332,15 @@ describe('API endpoints', () => {
         });
     });
 
+    async function startSurvey() {
+        const startResponse = await app.inject({ method: 'GET', url: '/api/?questioner_type=work-style' });
+        const surveySessionId = JSON.parse(startResponse.body).sessionId;
+        return surveySessionId;
+    }
+
     describe('GET /api/statistics for a work-style survey', () => {
         // answer_idx is 1-based on the wire; 3 is the middle 'Neutral' choice.
         const NEUTRAL_ANSWER_IDX = 3;
-
-        async function startSurvey() {
-            const startResponse = await app.inject({ method: 'GET', url: '/api/?questioner_type=work-style' });
-            const surveySessionId = JSON.parse(startResponse.body).sessionId;
-            return surveySessionId;
-        }
 
         async function playFullSurvey() {
             const surveySessionId = await startSurvey();

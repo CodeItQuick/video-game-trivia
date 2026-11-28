@@ -2,6 +2,25 @@ import { describe, it, expect } from 'vitest';
 import { LeadershipQuestioner } from '../src/questioners/leadership-questioner.js';
 import { MOSTLY_AGREE, MOSTLY_DISAGREE, questionsPerDimension, questionsPerPole, sitting, sittingFavouringSecondPoles } from "./support/leadership.js";
 
+/**
+The Directive score of a first answer. The first question of every sitting is
+Directive, whose sign is positive, so the score is the raw weight.
+*/
+const scoreFor = (guess: number) => {
+    const questioner = new LeadershipQuestioner();
+    questioner.displayQuestionAndAnswers();
+    questioner.answer(guess);
+    return questioner.getStyleScores().DF;
+};
+
+/**
+The result of a first answer.
+*/
+const resultFor = (guess: number) => {
+    const questioner = new LeadershipQuestioner();
+    questioner.displayQuestionAndAnswers();
+    return questioner.answer(guess);
+};
 
 describe('LeadershipQuestioner', () => {
     it('asks 24 questions in a sitting', () => {
@@ -102,25 +121,11 @@ describe('LeadershipQuestioner', () => {
     });
 
     it('scores the four options on a symmetric scale', () => {
-        // The first question of every sitting is Directive, whose sign is
-        // positive, so the score is the raw weight.
-        const scoreFor = (guess: number) => {
-            const questioner = new LeadershipQuestioner();
-            questioner.displayQuestionAndAnswers();
-            questioner.answer(guess);
-            return questioner.getStyleScores().DF;
-        };
-
-        expect([0, 1, 2, 3].map(scoreFor)).toEqual([-3, -1, 1, 3]);
+        expect([0, 1, 2, 3].map(guess => scoreFor(guess))).toEqual([-3, -1, 1, 3]);
     });
 
     it('raises partial credit with agreement, and calls the agreeing half correct', () => {
-        const resultFor = (guess: number) => {
-            const questioner = new LeadershipQuestioner();
-            questioner.displayQuestionAndAnswers();
-            return questioner.answer(guess);
-        };
-        const results = [0, 1, 2, 3].map(resultFor);
+        const results = [0, 1, 2, 3].map(guess => resultFor(guess));
 
         expect(results.map(r => r.partialCredit)).toEqual([0, 1 / 3, 2 / 3, 1]);
         expect(results.map(r => r.isCorrect)).toEqual([false, false, true, true]);
