@@ -52,7 +52,7 @@ class GameRunner {
         }
     }
     static evaluateAnswer(game, answerIndex) {
-        console.log("ANSWER:", answerIndex);
+        console.log(`ANSWER:  ${answerIndex}`);
         const result = game.answerQuestion(answerIndex);
         if (result.isCorrect) {
             game.correctAnswer();

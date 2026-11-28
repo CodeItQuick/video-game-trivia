@@ -57,7 +57,7 @@ export class GameRunner {
     }
 
     private static evaluateAnswer(game: Game, answerIndex: number): boolean {
-        console.log("ANSWER:", answerIndex);
+        console.log(`ANSWER:  ${answerIndex}`);
         const result = game.answerQuestion(answerIndex);
         if (result.isCorrect) {
             game.correctAnswer();
