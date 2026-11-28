@@ -33457,7 +33457,8 @@ The cost: E60 cannot close, because `npm run lint:server` and
 - The server and frontend tests pass with the same counts
 
 ### QUIZ-876 · Four new lint warnings from the helpers that QUIZ-872 moved
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-28. The helpers have names of their own: `leadershipScoreFor` and `leadershipResultFor` in `leadership-questioner.test.ts`, and `mbtiScoreFor` and `mbtiResultFor` in `mbti-questioner.test.ts`. `npm run lint:domain` reports 0 errors and 11 warnings. The two files pass 40 tests, the same count as before.
 **Discovered by:** the E60 final check (Step 18) on 2026-11-28.
 QUIZ-872 moved `scoreFor` and `resultFor` to the module scope of
 `domain/tests/leadership-questioner.test.ts` and `domain/tests/mbti-questioner.test.ts`.
@@ -34356,5 +34357,5 @@ The cost: the "line coverage must not go down" check cannot be trusted for
 | QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-875 | Remaining unicorn rules in server and frontend tests                                                                          | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-876 | Four new lint warnings from the helpers that QUIZ-872 moved                                                                   | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-876 | Four new lint warnings from the helpers that QUIZ-872 moved                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-877 | Server line coverage reads lower in the main tree than in a clean worktree                                                    | E60 Lint Error Fixes                         | P3 | No        |

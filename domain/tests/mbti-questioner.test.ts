@@ -6,7 +6,7 @@ import {categoriesOver, mbtiDimensionPair, playAnswering, MBTI_MOSTLY_AGREE, mbt
 The Extraversion score of a first answer. The first question of every sitting
 is Extraversion, whose sign is positive, so the score is the raw weight.
 */
-const scoreFor = (guess: number) => {
+const mbtiScoreFor = (guess: number) => {
     const questioner = new MBTIQuestioner();
     questioner.displayQuestionAndAnswers();
     questioner.answer(guess);
@@ -16,7 +16,7 @@ const scoreFor = (guess: number) => {
 /**
 The result of a first answer.
 */
-const resultFor = (guess: number) => {
+const mbtiResultFor = (guess: number) => {
     const questioner = new MBTIQuestioner();
     questioner.displayQuestionAndAnswers();
     return questioner.answer(guess);
@@ -111,11 +111,11 @@ describe('MBTI Questioner', () => {
     });
 
     it('scores the four options on a symmetric scale', () => {
-        expect([0, 1, 2, 3].map(guess => scoreFor(guess))).toEqual([-3, -1, 1, 3]);
+        expect([0, 1, 2, 3].map(guess => mbtiScoreFor(guess))).toEqual([-3, -1, 1, 3]);
     });
 
     it('raises partial credit with agreement, and calls the agreeing half correct', () => {
-        const results = [0, 1, 2, 3].map(guess => resultFor(guess));
+        const results = [0, 1, 2, 3].map(guess => mbtiResultFor(guess));
 
         expect(results.map(r => r.partialCredit)).toEqual([0, 1 / 3, 2 / 3, 1]);
         expect(results.map(r => r.isCorrect)).toEqual([false, false, true, true]);

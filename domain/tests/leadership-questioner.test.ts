@@ -6,7 +6,7 @@ import { MOSTLY_AGREE, MOSTLY_DISAGREE, questionsPerDimension, questionsPerPole,
 The Directive score of a first answer. The first question of every sitting is
 Directive, whose sign is positive, so the score is the raw weight.
 */
-const scoreFor = (guess: number) => {
+const leadershipScoreFor = (guess: number) => {
     const questioner = new LeadershipQuestioner();
     questioner.displayQuestionAndAnswers();
     questioner.answer(guess);
@@ -16,7 +16,7 @@ const scoreFor = (guess: number) => {
 /**
 The result of a first answer.
 */
-const resultFor = (guess: number) => {
+const leadershipResultFor = (guess: number) => {
     const questioner = new LeadershipQuestioner();
     questioner.displayQuestionAndAnswers();
     return questioner.answer(guess);
@@ -121,11 +121,11 @@ describe('LeadershipQuestioner', () => {
     });
 
     it('scores the four options on a symmetric scale', () => {
-        expect([0, 1, 2, 3].map(guess => scoreFor(guess))).toEqual([-3, -1, 1, 3]);
+        expect([0, 1, 2, 3].map(guess => leadershipScoreFor(guess))).toEqual([-3, -1, 1, 3]);
     });
 
     it('raises partial credit with agreement, and calls the agreeing half correct', () => {
-        const results = [0, 1, 2, 3].map(guess => resultFor(guess));
+        const results = [0, 1, 2, 3].map(guess => leadershipResultFor(guess));
 
         expect(results.map(r => r.partialCredit)).toEqual([0, 1 / 3, 2 / 3, 1]);
         expect(results.map(r => r.isCorrect)).toEqual([false, false, true, true]);
