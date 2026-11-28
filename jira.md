@@ -33474,6 +33474,25 @@ with no test to show it.
 - The two files do not hold same-name helpers with different bodies
 - The domain tests pass with the same count
 
+### QUIZ-877 · Server line coverage reads lower in the main tree than in a clean worktree
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E60 final check (Step 18) on 2026-11-28.
+`npm run coverage` in `server/` reports 88.17% lines in the main working tree,
+against the E60 baseline of 88.33%. The drop is all in `src/auth.js` (86.36%
+to 81.81%). A clean worktree with the same `server/src`, `server/tests`,
+`server/src/domain/dist`, `.env` and `.env.local` reports 88.38%. So the
+source and the tests do not cause the drop. Something in the main tree that a
+worktree does not carry changes which `auth.js` statements count as run.
+
+The cost: the "line coverage must not go down" check cannot be trusted for
+`server`, and E60 cannot show that it kept the floor.
+
+**Value alone:** the cause is named, and one tree gives one number.
+
+**Acceptance Criteria:**
+- The cause of the difference is named
+- The main tree and a clean worktree report the same server line coverage
+
 ---
 ## Summary Table
 
@@ -34338,3 +34357,4 @@ with no test to show it.
 | QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-875 | Remaining unicorn rules in server and frontend tests                                                                          | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-876 | Four new lint warnings from the helpers that QUIZ-872 moved                                                                   | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-877 | Server line coverage reads lower in the main tree than in a clean worktree                                                    | E60 Lint Error Fixes                         | P3 | No        |
