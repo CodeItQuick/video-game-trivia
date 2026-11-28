@@ -1,9 +1,9 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import juniorQuestions from '../vibe_coding_questions/junior.js';
-import midQuestions from '../vibe_coding_questions/mid.js';
-import seniorQuestions from '../vibe_coding_questions/senior.js';
-import staffQuestions from '../vibe_coding_questions/staff.js';
-import { VIBE_CODING_CATEGORIES } from '../vibe_coding_questions/vibe-coding-categories.js';
+import juniorQuestions from '../vibe-coding-questions/junior.js';
+import midQuestions from '../vibe-coding-questions/mid.js';
+import seniorQuestions from '../vibe-coding-questions/senior.js';
+import staffQuestions from '../vibe-coding-questions/staff.js';
+import { VIBE_CODING_CATEGORIES } from '../vibe-coding-questions/vibe-coding-categories.js';
 
 export class VibeCodingQuestioner extends TieredQuestioner {
     readonly categories: readonly string[] = VIBE_CODING_CATEGORIES;

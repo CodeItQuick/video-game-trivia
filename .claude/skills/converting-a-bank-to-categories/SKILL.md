@@ -1,6 +1,6 @@
 ---
 name: converting-a-bank-to-categories
-description: Use when a bank in domain/src/<area>_questions/ carries free descriptive tags and needs subcategories a player can draft a sitting from — declaring <area>-categories.ts, retagging every question, guarding the tiers, and turning on topicsPickable. Also use when a bank declares categories but the lobby offers no picker, when server/tests/drafted-topics.test.js fails after categories are added, when a category-by-tier cell is empty, or when a depth epic needs its round size and per-round guards decided.
+description: Use when a bank in domain/src/<area>-questions/ carries free descriptive tags and needs subcategories a player can draft a sitting from — declaring <area>-categories.ts, retagging every question, guarding the tiers, and turning on topicsPickable. Also use when a bank declares categories but the lobby offers no picker, when server/tests/drafted-topics.test.js fails after categories are added, when a category-by-tier cell is empty, or when a depth epic needs its round size and per-round guards decided.
 ---
 
 # Converting a Bank to Categories
@@ -65,17 +65,17 @@ first is decided in step 1 and is the single most consequential choice here.
 ## Scope
 
 **In:** the vocabulary, the retag, the bank guard test, and the picker, for a
-tiered multiple-choice bank under `domain/src/<area>_questions/`.
+tiered multiple-choice bank under `domain/src/<area>-questions/`.
 
 **Out:** the authoring rounds that fill the grid. This skill decides the round
 *size* and the per-round guards, and writes no questions.
 
-**Never:** `work_style` and `dev_personality_questions` are Likert instruments
+**Never:** `work_style` and `dev-personality-questions` are Likert instruments
 where a category cannot narrow a sitting, and `general_questions` is trivia.
 
 ## Invariants
 
-Check with `node .claude/skills/converting-a-bank-to-categories/scripts/bank-grid.mjs domain/src/<area>_questions`.
+Check with `node .claude/skills/converting-a-bank-to-categories/scripts/bank-grid.mjs domain/src/<area>-questions`.
 
 - **Two tags a question, the category first.** Position is the contract:
   `claim-budget.mjs` and the topic picker both read `tags[0]`. A category in the
@@ -110,7 +110,7 @@ produced QUIZ-191: a bundle committed without the source that explains it.
 ### 1. Measure, and decide which comes first
 
 ```bash
-node .claude/skills/converting-a-bank-to-categories/scripts/bank-grid.mjs domain/src/<area>_questions
+node .claude/skills/converting-a-bank-to-categories/scripts/bank-grid.mjs domain/src/<area>-questions
 ls docs/research/practice/<area>.md
 ```
 
@@ -136,7 +136,7 @@ claims.
 ### 2. Read the neighbouring banks before you draw a line
 
 ```bash
-cat domain/src/*_questions/*-categories.ts
+cat domain/src/*-questions/*-categories.ts
 ```
 
 **Two banks may not both own a subject.** `CONTEXT.md` carries this under
@@ -190,12 +190,12 @@ and the ledger's research is aimed by it.
 
 Six files, taken from `git show --stat c128f72` and `2127a75`:
 
-- `domain/src/<area>_questions/<area>-categories.ts` — the list `as const`, plus
+- `domain/src/<area>-questions/<area>-categories.ts` — the list `as const`, plus
   a derived `type`, plus the rejected candidates in the file comment
 - `domain/src/questioners/<area>-questioner.ts` — `readonly categories` reading
   that list, about eight lines
 - the four tier files, retagged to two tags each
-- `server/tests/drafted-topics.test.js` — add the area to `UNDER_CONVERSION`
+- `server/tests/support/under-conversion.js` — add the area to `UNDER_CONVERSION`, which `server/tests/drafted-topics.test.js` reads
 - `server/src/domain/dist/**` — by `npm run build` in `domain`, never by hand
 - `jira.md` — the ticket's `Shipped:` note, carrying the grid
 
@@ -244,9 +244,9 @@ whole category onto its handful of claims in one sitting.
 
 ```bash
 S=.claude/skills/converting-a-bank-to-categories/scripts
-node $S/claim-usage.mjs docs/research/practice/<area>.md domain/src/<area>_questions   # aim: which claims have a free slot, per line
-node $S/append-questions.mjs domain/src/<area>_questions docs/research/practice/<area>.md round.json --apply   # refuses a stem any bank already uses
-node $S/level-answers.mjs domain/src/<area>_questions/<tier>.ts fixes.json --from <first index of this round> --apply
+node $S/claim-usage.mjs docs/research/practice/<area>.md domain/src/<area>-questions   # aim: which claims have a free slot, per line
+node $S/append-questions.mjs domain/src/<area>-questions docs/research/practice/<area>.md round.json --apply   # refuses a stem any bank already uses
+node $S/level-answers.mjs domain/src/<area>-questions/<tier>.ts fixes.json --from <first index of this round> --apply
 npm run generate:citations && node $S/citation-entry-diff.mjs --area <area>   # 0 changed, 0 removed, or stop
 ```
 
@@ -263,7 +263,8 @@ file is sorted by stem.
 ### 8. Turn the picker on, in one ticket
 
 Three files: `frontend/src/quizzes/<area>/<area>-quiz.definition.ts` gains
-`topicsPickable: true`, the area leaves `UNDER_CONVERSION`, and `jira.md` records
+`topicsPickable: true`, the area leaves `UNDER_CONVERSION` in
+`server/tests/support/under-conversion.js`, and `jira.md` records
 it. The picker has been one component shared by `GameLobby.vue` and
 `RoleTrack.vue` since QUIZ-162, so component work is a finding, not an
 expectation.

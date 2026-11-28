@@ -6,13 +6,16 @@ import {
     GRADE_LADDER,
 } from '../src/questioners/grade-the-claim-questioner.js';
 import { drawTimes } from './support/sittings.js';
+import { byCodeUnit, sortedCopy } from './support/sorting.js';
 
 /**
- * QUIZ-081. One claim, and the player says how well the evidence supports it.
- * The claims are the real ones from the ledgers, so these tests read the
- * generated data rather than a fixture.
- */
-/** GRADE_LABELS, src/questioners/grade-the-claim-questioner.ts:27-32. */
+QUIZ-081. One claim, and the player says how well the evidence supports it.
+The claims are the real ones from the ledgers, so these tests read the
+generated data rather than a fixture.
+*/
+/**
+GRADE_LABELS, src/questioners/grade-the-claim-questioner.ts:27-32.
+*/
 const GRADE_LABELS = [
     'Strong: replicated, and the finding holds',
     'Moderate: measured once or narrowly',
@@ -69,7 +72,7 @@ describe('the claims offered for grading', () => {
         const gradesPerQuestion = gradeQuestions().slice(0, 20).map(question =>
             new Set([0, 1, 2, 4].map(slot => question.answer(slot))).size);
 
-        expect(gradesPerQuestion).toEqual(Array(20).fill(4));
+        expect(gradesPerQuestion).toEqual(Array.from({ length: 20 }, () => 4));
     });
 });
 
@@ -80,7 +83,7 @@ describe('GradeTheClaimQuestioner', () => {
         const [stem, ...answers] = questioner.displayQuestionAndAnswers();
 
         expect(stem).toContain('How well does the evidence support');
-        expect([...answers.slice(0, 4)].sort()).toEqual([...GRADE_LABELS].sort());
+        expect(sortedCopy(answers.slice(0, 4), byCodeUnit)).toEqual(sortedCopy(GRADE_LABELS, byCodeUnit));
         expect(answers.slice(4)).toEqual(['', '']);
     });
 
@@ -128,8 +131,8 @@ describe('GradeTheClaimQuestioner', () => {
         const questioner = new GradeTheClaimQuestioner();
 
         expect(questioner.onAnswerResult()).toEqual({ resetCorrect: false, resetWrong: false });
-        expect(questioner.getPersonalityType()).toBeNull();
-        expect(questioner.getPersonalityScores()).toBeNull();
+        expect(questioner.getPersonalityType()).toBeUndefined();
+        expect(questioner.getPersonalityScores()).toBeUndefined();
     });
 
     it('answers a blank question once the claims run out, rather than throwing', () => {

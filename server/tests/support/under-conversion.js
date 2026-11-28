@@ -1,0 +1,14 @@
+/**
+Categorised on purpose and not yet pickable. `drafted-topics.test.js` reads it.
+Empty is the resting state: `system-design` was listed between QUIZ-178 and
+QUIZ-187, and `observability` between QUIZ-192 and QUIZ-206. Both left when
+round 1 of their epic made the picker honest, and `agile` between QUIZ-249 and
+QUIZ-260 for the same reason, and `security` between QUIZ-282 and QUIZ-291,
+`llm-fundamentals` between QUIZ-345 and QUIZ-353, and `context-retrieval`
+between QUIZ-358 and QUIZ-366, `ai-code-review` between QUIZ-397 and
+QUIZ-405, `prompting` between QUIZ-332 and QUIZ-340, `llm-apis` between
+QUIZ-384 and QUIZ-392, `llm-evaluation` between QUIZ-371 and QUIZ-379, and `agent-specs` between
+QUIZ-474 and QUIZ-482.
+`ai-security` sat here between QUIZ-448 and QUIZ-456.
+*/
+export const UNDER_CONVERSION = new Set();

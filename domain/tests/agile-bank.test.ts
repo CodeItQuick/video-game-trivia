@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import teamMemberQuestions from '../src/agile_questions/team_member.js';
-import scrumMasterQuestions from '../src/agile_questions/scrum_master.js';
-import agileCoachQuestions from '../src/agile_questions/agile_coach.js';
-import enterpriseCoachQuestions from '../src/agile_questions/enterprise_coach.js';
-import { AGILE_CATEGORIES } from '../src/agile_questions/agile-categories.js';
-import { categoryOf } from './support/categories.js';
+import teamMemberQuestions from '../src/agile-questions/team-member.js';
+import scrumMasterQuestions from '../src/agile-questions/scrum-master.js';
+import agileCoachQuestions from '../src/agile-questions/agile-coach.js';
+import enterpriseCoachQuestions from '../src/agile-questions/enterprise-coach.js';
+import { AGILE_CATEGORIES } from '../src/agile-questions/agile-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-251. The agile bank is the sixth one grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every question.
- * A question tagged outside the vocabulary is a topic nobody can pick, so it
- * fails here rather than going quietly missing from the picker.
- */
+QUIZ-251. The agile bank is the sixth one grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every question.
+A question tagged outside the vocabulary is a topic nobody can pick, so it
+fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...teamMemberQuestions,
     ...scrumMasterQuestions,
@@ -52,7 +52,7 @@ describe('the agile bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...AGILE_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -67,9 +67,6 @@ describe('the floor under each agile category', () => {
     // QUIZ-262 to 42 with round 3, QUIZ-263 to 54 with round 4,
     // and QUIZ-264 to 66, where every category holds 66 or 67 of the 400.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = AGILE_CATEGORIES.filter(

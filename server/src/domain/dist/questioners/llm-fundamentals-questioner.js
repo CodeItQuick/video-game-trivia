@@ -5,11 +5,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.LLMFundamentalsQuestioner = void 0;
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
-const junior_js_1 = __importDefault(require("../llm_fundamentals_questions/junior.js"));
-const mid_js_1 = __importDefault(require("../llm_fundamentals_questions/mid.js"));
-const senior_js_1 = __importDefault(require("../llm_fundamentals_questions/senior.js"));
-const staff_js_1 = __importDefault(require("../llm_fundamentals_questions/staff.js"));
-const llm_fundamentals_categories_js_1 = require("../llm_fundamentals_questions/llm-fundamentals-categories.js");
+const junior_js_1 = __importDefault(require("../llm-fundamentals-questions/junior.js"));
+const mid_js_1 = __importDefault(require("../llm-fundamentals-questions/mid.js"));
+const senior_js_1 = __importDefault(require("../llm-fundamentals-questions/senior.js"));
+const staff_js_1 = __importDefault(require("../llm-fundamentals-questions/staff.js"));
+const llm_fundamentals_categories_js_1 = require("../llm-fundamentals-questions/llm-fundamentals-categories.js");
 class LLMFundamentalsQuestioner extends tiered_questioner_js_1.TieredQuestioner {
     categories = llm_fundamentals_categories_js_1.LLM_FUNDAMENTALS_CATEGORIES;
     constructor() {

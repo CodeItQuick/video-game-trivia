@@ -25,6 +25,29 @@ Text fallback: the ledgers and a skill script feed the citation generator. The d
 2. `frontend`: `npm run build`, run by the server `start` and `dev` scripts.
 3. `server`: starts with the built domain and frontend.
 
+## Lint Dependencies
+
+Each package installs its own lint plugins. No package shares a config with another.
+
+| Package | Dev dependencies for lint | Config imports |
+|---|---|---|
+| domain | `@eslint/js`, `@eslint/eslintrc`, `@typescript-eslint/eslint-plugin`, `@typescript-eslint/parser`, `eslint-plugin-ai-feedback`, `eslint-plugin-sonarjs` (new), `eslint-plugin-unicorn` (new) | all seven |
+| server | `eslint`, `eslint-plugin-ai-feedback`, `eslint-plugin-sonarjs` (new), `eslint-plugin-unicorn` (new) | the three plugins |
+| frontend | `eslint`, `@typescript-eslint/parser`, `eslint-plugin-ai-feedback`, `eslint-plugin-sonarjs` (new), `eslint-plugin-unicorn` (new) | the parser and the three plugins |
+
+The new entries changed `domain/package-lock.json`, `server/package-lock.json` and `frontend/package-lock.json`. The root `package.json` runs each lint with `lint:domain`, `lint:server` and `lint:frontend`.
+
+### What a Folder Rename Reaches
+
+The kebab-case fix (batch B5 in `code-quality-assessment.md`) renames paths that other parts read:
+
+| Renamed path | Read by |
+|---|---|
+| `domain/src/<area>_questions/` (26 folders) | the questioners, `lessons/boss-fight.ts` (40 references), `lessons/groups.ts` (10), domain tests, the `Banks:` line of 22 ledgers in `docs/research/practice/` (parsed by `generate-citations.mjs:55-72`, which stops the build on a missing path), `server/tests/app.test.js:11-12`, `server/tests/drafted-topics.test.js:14`, plan notes, and the agent skills that name `<area>_questions` |
+| `domain/src/lessons/<area>.ts` (9 files) | `lessons/index.ts` and the domain tests |
+| `domain/src/generated/citations/<area>.ts` (14 files) | written by `generate-citations.mjs` from the area id (`:240`). A rename needs a generator change |
+| any domain path | the committed `server/src/domain/dist/`. `tsc` writes the new paths and leaves the old ones |
+
 ## Internal Dependencies of the Lesson System
 
 | Module | Imports |

@@ -1,9 +1,9 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import juniorQuestions from '../llm_apis_questions/junior.js';
-import midQuestions from '../llm_apis_questions/mid.js';
-import seniorQuestions from '../llm_apis_questions/senior.js';
-import staffQuestions from '../llm_apis_questions/staff.js';
-import { LLM_APIS_CATEGORIES } from '../llm_apis_questions/llm-apis-categories.js';
+import juniorQuestions from '../llm-apis-questions/junior.js';
+import midQuestions from '../llm-apis-questions/mid.js';
+import seniorQuestions from '../llm-apis-questions/senior.js';
+import staffQuestions from '../llm-apis-questions/staff.js';
+import { LLM_APIS_CATEGORIES } from '../llm-apis-questions/llm-apis-categories.js';
 
 export class LLMApisQuestioner extends TieredQuestioner {
     readonly categories: readonly string[] = LLM_APIS_CATEGORIES;

@@ -1,8 +1,8 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import easyQuestions from '../dev_questions/junior_dev.js';
-import mediumQuestions from '../dev_questions/mid_level_dev.js';
-import hardQuestions from '../dev_questions/senior_dev.js';
-import extremeQuestions from '../dev_questions/staff_dev.js';
+import easyQuestions from '../dev-questions/junior-developer.js';
+import mediumQuestions from '../dev-questions/mid-level-developer.js';
+import hardQuestions from '../dev-questions/senior-developer.js';
+import extremeQuestions from '../dev-questions/staff-developer.js';
 
 export class Questioner extends TieredQuestioner {
     constructor() {

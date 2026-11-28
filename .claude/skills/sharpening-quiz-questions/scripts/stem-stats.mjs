@@ -2,8 +2,8 @@
 // Measures the STEM (the `question:` field), not the answers.
 // See the Stem Rules section of SKILL.md. Companion to answer-length-stats.mjs.
 //
-//   node scripts/stem-stats.mjs domain/src/software_testing_questions
-//   node scripts/stem-stats.mjs domain/src/software_testing_questions/senior_tester.ts
+//   node scripts/stem-stats.mjs domain/src/software-testing-questions
+//   node scripts/stem-stats.mjs domain/src/software-testing-questions/senior-tester.ts
 //
 // Exits 1 when any stem is flagged, so it can gate a commit.
 

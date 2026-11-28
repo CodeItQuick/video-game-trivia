@@ -1,6 +1,6 @@
 ---
 name: evidence-based-practice-questions
-description: Use when the technical question banks in domain/src/*_questions/ should test evidence-based practice rather than tool vocabulary: when asked what the research actually supports about devops, testing or code quality practice, when building or deepening the evidence base for an area, or when authoring questions that measure how far a candidate's beliefs sit from the empirical findings. Researches one area one maturity level at a time via the Consensus connector, maintains a graded claims ledger in docs/research/practice/, and flags uncovered claims and folklore-backed questions. Does not author questions unless explicitly asked.
+description: Use when the technical question banks in domain/src/*-questions/ should test evidence-based practice rather than tool vocabulary: when asked what the research actually supports about devops, testing or code quality practice, when building or deepening the evidence base for an area, or when authoring questions that measure how far a candidate's beliefs sit from the empirical findings. Researches one area one maturity level at a time via the Consensus connector, maintains a graded claims ledger in docs/research/practice/, and flags uncovered claims and folklore-backed questions. Does not author questions unless explicitly asked.
 ---
 
 # Evidence-Based Practice Questions
@@ -8,7 +8,7 @@ description: Use when the technical question banks in domain/src/*_questions/ sh
 ## Overview
 
 The technical banks test whether a candidate can recall what a tool is. Of the
-40 `devops_questions` items, roughly four touch anything the research speaks to;
+40 `devops-questions` items, roughly four touch anything the research speaks to;
 the rest ask what a Kubernetes Pod or a Dockerfile is. Meanwhile the things
 actually known to predict delivery performance go untested.
 
@@ -56,7 +56,7 @@ full of references that resolve to nothing at runtime, which is the state
 `security`, `system_design`.
 
 **Out permanently:** `general_questions` (trivia), `work_style` (owned
-elsewhere), `dev_personality_questions` (MBTI).
+elsewhere), `dev-personality-questions` (MBTI).
 
 **Deferred pending an L1 pass:** `agile`.
 
@@ -99,7 +99,7 @@ Two bounds, and they are tighter than any other area:
   paper here the way you would treat a confident blog post, and grade
   `unsupported` sooner than in a mature area.
 
-The `Banks:` line names `domain/src/prompting_questions/` so a later pass has a
+The `Banks:` line names `domain/src/prompting-questions/` so a later pass has a
 target. Nothing is there yet, and `validate-ledger.mjs` skips a declared bank
 file that is not on disk for this reason.
 
@@ -157,7 +157,7 @@ what strong consistency measurably costs, and how coupling shows up in the
 maintenance bill. Expect the ledger to reach a minority of the bank by design.
 
 **`security` and `system_design` list all four of their tiers**, for the same
-reason `software_testing` lists `junior_tester.ts`: every candidate starts at the
+reason `software_testing` lists `junior-tester.ts`: every candidate starts at the
 entry tier and most never leave it.
 
 **Three areas now share one shape**, and it is worth naming rather than
@@ -194,7 +194,7 @@ pipeline cannot meaningfully hold a belief about what predicts delivery
 performance. For devops the in-scope files are `sre.ts`, `platform.ts` and
 `staff.ts` only.
 
-`software_testing` is the exception, and lists `junior_tester.ts` deliberately.
+`software_testing` is the exception, and lists `junior-tester.ts` deliberately.
 Every candidate starts on the entry tier and most never leave it, so excluding
 it meant the evidence base reached almost nobody. Entry-tier questions still
 have to key a `strong` or `moderate` claim like any other: the tier is in scope,

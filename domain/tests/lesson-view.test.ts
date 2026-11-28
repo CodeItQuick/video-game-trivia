@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { areaOf, buildLessonView, lessonCountFor, lessonIndex, lessonSummaries, nextLessonOf } from '../src/lessons/lesson-view.js';
-import { toolSelection } from '../src/lessons/agentic_coding.js';
+import { toolSelection } from '../src/lessons/agentic-coding.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
 import { roleTracks } from '../src/role-track.js';
@@ -40,10 +40,10 @@ describe('areaOf', () => {
 });
 
 describe('buildLessonView branch', () => {
-    it('gives null ids when the area has no branch', () => {
+    it('gives no ids when the area has no branch', () => {
         const view = buildLessonView(lessonOf('no_such_area', []), {}, roleTracks);
 
-        expect({ branchId: view.branchId, trackId: view.trackId }).toEqual({ branchId: null, trackId: null });
+        expect([view.branchId, view.trackId]).toEqual([undefined, undefined]);
     });
 
     it('finds the branch and track of the tool selection lesson on real data', () => {
@@ -93,7 +93,7 @@ describe('lessonCountFor', () => {
 describe('lessonSummaries read time', () => {
     // 201 words at 200 a minute rounds up to 2.
     it('rounds the minutes up', () => {
-        const lesson = { ...toolSelection, idea: Array(201).fill('word').join(' '), myth: undefined, applyIntro: '', apply: [], close: '' };
+        const lesson = { ...toolSelection, idea: Array.from({ length: 201 }, () => 'word').join(' '), myth: undefined, applyIntro: '', apply: [], close: '' };
 
         expect(lessonSummaries([lesson], 'agentic_coding', {})[0].minutes).toBe(2);
     });
@@ -117,6 +117,11 @@ describe('lessonSummaries groups', () => {
             .toEqual([['second', 'Later'], ['first', 'Earlier']]);
     });
 
+    it('gives no group to a lesson in an area with no groups', () => {
+        expect(lessonSummaries([first], 'agentic_coding', {}, []).map(s => [s.id, s.group]))
+            .toEqual([['first', undefined]]);
+    });
+
     it('puts the six Prompting groups in reading order on real data', () => {
         const titles = lessonSummaries(allLessons, 'prompting', citationsByStem).map(s => s.group);
 
@@ -138,7 +143,9 @@ describe('lessonSummaries Agents & Tool Use groups', () => {
     });
 });
 
-/** QUIZ-657. The lesson after this one, along the order the list shows. */
+/**
+QUIZ-657. The lesson after this one, along the order the list shows.
+*/
 describe('nextLessonOf', () => {
     const first = { ...toolSelection, id: 'first', title: 'First' };
     const second = { ...toolSelection, id: 'second', title: 'Second' };
@@ -151,11 +158,11 @@ describe('nextLessonOf', () => {
 
     // QUIZ-676. The last lesson ends the branch, so it does not go back to the first.
     it('leads the last lesson of an area nowhere', () => {
-        expect(nextLessonOf([first, second], first, groups)).toBe(null);
+        expect(nextLessonOf([first, second], first, groups)).toBeUndefined();
     });
 
     it('leads a lesson no group lists nowhere', () => {
-        expect(nextLessonOf([first, second, stray], stray, groups)).toBe(null);
+        expect(nextLessonOf([first, second, stray], stray, groups)).toBeUndefined();
     });
 
     it('follows allLessons order in an area with no groups', () => {

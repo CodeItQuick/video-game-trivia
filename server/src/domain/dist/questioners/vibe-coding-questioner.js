@@ -5,11 +5,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VibeCodingQuestioner = void 0;
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
-const junior_js_1 = __importDefault(require("../vibe_coding_questions/junior.js"));
-const mid_js_1 = __importDefault(require("../vibe_coding_questions/mid.js"));
-const senior_js_1 = __importDefault(require("../vibe_coding_questions/senior.js"));
-const staff_js_1 = __importDefault(require("../vibe_coding_questions/staff.js"));
-const vibe_coding_categories_js_1 = require("../vibe_coding_questions/vibe-coding-categories.js");
+const junior_js_1 = __importDefault(require("../vibe-coding-questions/junior.js"));
+const mid_js_1 = __importDefault(require("../vibe-coding-questions/mid.js"));
+const senior_js_1 = __importDefault(require("../vibe-coding-questions/senior.js"));
+const staff_js_1 = __importDefault(require("../vibe-coding-questions/staff.js"));
+const vibe_coding_categories_js_1 = require("../vibe-coding-questions/vibe-coding-categories.js");
 class VibeCodingQuestioner extends tiered_questioner_js_1.TieredQuestioner {
     categories = vibe_coding_categories_js_1.VIBE_CODING_CATEGORIES;
     constructor() {

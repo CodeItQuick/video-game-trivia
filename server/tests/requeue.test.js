@@ -1,16 +1,16 @@
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readyApp } from './support/app.js';
 import { recordWrongAnswers } from './support/answered-questions.js';
 import { sitQuestions } from './support/sittings.js';
 
 /**
- * QUIZ-079. A question answered wrongly comes back, ahead of the unseen ones
- * in its tier, and leaves the queue once it is answered correctly.
- *
- * The app reaches its stores through require, so this file does too: an import
- * would build a second in-memory store and read an empty one.
- */
+QUIZ-079. A question answered wrongly comes back, ahead of the unseen ones
+in its tier, and leaves the queue once it is answered correctly.
+
+The app reaches its stores through require, so this file does too: an import
+would build a second in-memory store and read an empty one.
+*/
 const require = createRequire(import.meta.url);
 const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
 const { questionKey } = require('../src/question-key.js');
@@ -20,41 +20,43 @@ const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner
 const QUIZ = 'concurrency';
 
 /**
- * Questions from the tier a new player starts in. A requeued question stays in
- * its own tier, so one from `hard` would not be met until the player climbed.
- *
- * Only stems that appear once in the whole bank are used, because these tests
- * recognise a question by its stem and two questions may share one. That is
- * why `question-key.js` hashes the answers as well.
- */
+Questions from the tier a new player starts in. A requeued question stays in
+its own tier, so one from `hard` would not be met until the player climbed.
+
+Only stems that appear once in the whole bank are used, because these tests
+recognise a question by its stem and two questions may share one. That is
+why `question-key.js` hashes the answers as well.
+*/
 function easyQuestions(count) {
     const questioner = QuestionerFactory.create(QUIZ);
     const stems = bankQuestions(QUIZ).map(question => question.message());
-    const appearsOnce = stem => stems.filter(other => other === stem).length === 1;
+    const isUnique = stem => stems.filter(other => other === stem).length === 1;
 
-    return questioner.easy.filter(question => appearsOnce(question.message())).slice(0, count);
+    return questioner.easy.filter(question => isUnique(question.message())).slice(0, count);
 }
 
-let app;
-let player;
-let nextPlayer = 0;
+// A fresh app and a new player for each test, read through this holder.
+const state = { nextPlayer: 0 };
 
 beforeEach(async () => {
-    app = (await readyApp()).fastify;
-    nextPlayer++;
-    player = `requeue-player-${nextPlayer}`;
+    const ready = await readyApp();
+    state.app = ready.fastify;
+    state.nextPlayer++;
+    state.player = `requeue-player-${state.nextPlayer}`;
 });
 
-/** Marks these questions as asked and answered wrongly, without playing. */
+/**
+Marks these questions as asked and answered wrongly, without playing.
+*/
 const alreadyGotWrong = questions =>
-    recordWrongAnswers(answeredStore, player, QUIZ, questions.map(questionKey));
+    recordWrongAnswers(answeredStore, state.player, QUIZ, questions.map(question => questionKey(question)));
 
 /**
- * Sits this quiz as this player, answering `count` questions with `answerIndex`.
- * Answers the stems asked, in order, and the last answer payload.
- */
+Sits this quiz as this player, answering `count` questions with `answerIndex`.
+Answers the stems asked, in order, and the last answer payload.
+*/
 async function sitThisQuiz(count, answerIndex = 1) {
-    const { asked, lastAnswer } = await sitQuestions(app, `questioner_type=${QUIZ}&player_id=${player}`, count, answerIndex);
+    const { asked, lastAnswer } = await sitQuestions(state.app, `questioner_type=${QUIZ}&player_id=${state.player}`, count, answerIndex);
     // The payload's question is the stem followed by its answers.
     return { asked: asked.map(payload => payload.question[0]), lastAnswer };
 }
@@ -73,14 +75,16 @@ describe('a question answered wrongly', () => {
             const { lastAnswer } = await sitThisQuiz(1, WRONG);
 
             expect(lastAnswer.correctAnswer).toBe(false);
-            expect((await answeredStore.wrongKeysFor(player, QUIZ)).size).toBe(1);
+            const wrongKeys = await answeredStore.wrongKeysFor(state.player, QUIZ);
+            expect(wrongKeys.size).toBe(1);
         });
 
         it('is not recorded when the answer is right', async () => {
             const { lastAnswer } = await sitThisQuiz(1, RIGHT);
 
             expect(lastAnswer.correctAnswer).toBe(true);
-            expect((await answeredStore.wrongKeysFor(player, QUIZ)).size).toBe(0);
+            const wrongKeys = await answeredStore.wrongKeysFor(state.player, QUIZ);
+            expect(wrongKeys.size).toBe(0);
         });
     });
 
@@ -97,9 +101,9 @@ describe('a question answered wrongly', () => {
         const [missed] = easyQuestions(1);
         await alreadyGotWrong([missed]);
 
-        await answeredStore.markAnswer(player, QUIZ, questionKey(missed), true);
+        await answeredStore.markAnswer(state.player, QUIZ, questionKey(missed), true);
 
-        expect(await answeredStore.wrongKeysFor(player, QUIZ)).not.toContain(questionKey(missed));
+        expect(await answeredStore.wrongKeysFor(state.player, QUIZ)).not.toContain(questionKey(missed));
     });
 
     it('is not filtered out as a question the player has already seen', async () => {

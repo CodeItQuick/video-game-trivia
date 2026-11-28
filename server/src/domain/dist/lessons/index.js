@@ -1,24 +1,24 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.allLessons = void 0;
-const agentic_coding_js_1 = require("./agentic_coding.js");
+const agentic_coding_js_1 = require("./agentic-coding.js");
 const prompting_js_1 = require("./prompting.js");
-const llm_evaluation_js_1 = require("./llm_evaluation.js");
-const llm_fundamentals_js_1 = require("./llm_fundamentals.js");
-const context_retrieval_js_1 = require("./context_retrieval.js");
-const vibe_coding_js_1 = require("./vibe_coding.js");
-const agent_specs_js_1 = require("./agent_specs.js");
-const llm_apis_js_1 = require("./llm_apis.js");
-const ai_workflow_js_1 = require("./ai_workflow.js");
-const ai_code_review_js_1 = require("./ai_code_review.js");
+const llm_evaluation_js_1 = require("./llm-evaluation.js");
+const llm_fundamentals_js_1 = require("./llm-fundamentals.js");
+const context_retrieval_js_1 = require("./context-retrieval.js");
+const vibe_coding_js_1 = require("./vibe-coding.js");
+const agent_specs_js_1 = require("./agent-specs.js");
+const llm_apis_js_1 = require("./llm-apis.js");
+const ai_workflow_js_1 = require("./ai-workflow.js");
+const ai_code_review_js_1 = require("./ai-code-review.js");
 exports.allLessons = [
     agentic_coding_js_1.toolSelection, agentic_coding_js_1.laterTurnBreaks, agentic_coding_js_1.groupOfAgents, agentic_coding_js_1.whatDrivesAgentResult, agentic_coding_js_1.whyAgentsFail, agentic_coding_js_1.agentLoopCost,
     agentic_coding_js_1.toolReturnsAndServerClaims, agentic_coding_js_1.benchmarkScoreHides, agentic_coding_js_1.auditingAgentBenchmark, agentic_coding_js_1.gamingTheVerifier, agentic_coding_js_1.agentSaysDone,
     agentic_coding_js_1.agentsActUnsafely, agentic_coding_js_1.enforceDoNotAsk, agentic_coding_js_1.monitorsAndConfinement, agentic_coding_js_1.whatApprovalCovers, agentic_coding_js_1.whatRuleFileDoes,
     agentic_coding_js_1.rulesFadeInSession, agentic_coding_js_1.agentMemoryKeeps, agentic_coding_js_1.howAgentsUseSkills, agentic_coding_js_1.stepByStepOrAllAtOnce, agentic_coding_js_1.whoCatchesMisalignment,
-    agentic_coding_js_1.checkingPlanSteppingIn, agentic_coding_js_1.recoveringDriftedRun, agentic_coding_js_1.parallelAgentsOneRepo, agentic_coding_js_1.whatOrchestrationCosts, agentic_coding_js_1.teamOfAgentsHelps,
+    agentic_coding_js_1.checkingPlanSteppingIn, agentic_coding_js_1.recoveringDriftedRun, agentic_coding_js_1.parallelAgentsOneRepository, agentic_coding_js_1.whatOrchestrationCosts, agentic_coding_js_1.teamOfAgentsHelps,
     prompting_js_1.whenChainOfThoughtHelps, prompting_js_1.askingModernModelToReason, prompting_js_1.whatInsideChainMatters, prompting_js_1.samplingManyChains,
-    prompting_js_1.statedReasonRealReason, prompting_js_1.canTrainingMakeFaithful, prompting_js_1.readingModelReasoning, prompting_js_1.howMuchFormatMovesModel,
+    prompting_js_1.statedReasonRealReason, prompting_js_1.trainingMakesFaithful, prompting_js_1.readingModelReasoning, prompting_js_1.howMuchFormatMovesModel,
     prompting_js_1.sameRequestDifferentWords, prompting_js_1.whatSensitivityDoesToScore, prompting_js_1.makingPromptLessFragile, prompting_js_1.wordingStructureThatHelp,
     prompting_js_1.choosingFewShotExamples, prompting_js_1.whatExamplesTeach, prompting_js_1.howManyExamples, prompting_js_1.howManyRulesPromptHolds, prompting_js_1.specificNotSameAsLong,
     prompting_js_1.promptsForCode, prompting_js_1.whatExpertPersonaDoes, prompting_js_1.whenPersonaHurts, prompting_js_1.personaWordingSimulatedPeople, prompting_js_1.politenessAndTone,

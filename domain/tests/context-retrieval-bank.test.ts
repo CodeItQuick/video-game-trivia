@@ -1,16 +1,16 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/context_retrieval_questions/junior.js';
-import midQuestions from '../src/context_retrieval_questions/mid.js';
-import seniorQuestions from '../src/context_retrieval_questions/senior.js';
-import staffQuestions from '../src/context_retrieval_questions/staff.js';
-import { CONTEXT_RETRIEVAL_CATEGORIES } from '../src/context_retrieval_questions/context-retrieval-categories.js';
-import { categoryOf } from './support/categories.js';
+import juniorQuestions from '../src/context-retrieval-questions/junior.js';
+import midQuestions from '../src/context-retrieval-questions/mid.js';
+import seniorQuestions from '../src/context-retrieval-questions/senior.js';
+import staffQuestions from '../src/context-retrieval-questions/staff.js';
+import { CONTEXT_RETRIEVAL_CATEGORIES } from '../src/context-retrieval-questions/context-retrieval-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-359. The topic picker reads the first tag of every question. A question
- * tagged outside the vocabulary is a topic nobody can pick, so it fails here
- * rather than going quietly missing from the picker.
- */
+QUIZ-359. The topic picker reads the first tag of every question. A question
+tagged outside the vocabulary is a topic nobody can pick, so it fails here
+rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,
@@ -51,7 +51,7 @@ describe('the context & retrieval bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...CONTEXT_RETRIEVAL_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -65,9 +65,6 @@ describe('the floor under each context & retrieval category', () => {
     // QUIZ-368 to 41 with round 3, QUIZ-369 to 54 with round 4, and QUIZ-370
     // to 66, where every category holds 66 or 67 of the 400.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = CONTEXT_RETRIEVAL_CATEGORIES.filter(

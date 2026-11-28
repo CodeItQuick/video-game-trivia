@@ -1,13 +1,14 @@
 import {describe, expect, it} from 'vitest';
 import {GameRunner} from '../src/game-runner.js';
 import {Game} from "../src/game.js";
-import {ConsoleWrapper} from "../src/consoleWrapper.js";
+import {ConsoleWrapper} from "../src/console-wrapper.js";
 import {Question} from "../src/question";
 import {Questioner} from "../src/questioners/questioner";
 import {MBTIQuestioner} from "../src/questioners/mbti-questioner.js";
 import {WorkStyleQuestioner} from "../src/questioners/work-style-questioner.js";
 import {TieredQuestioner} from "../src/questioners/tiered-questioner.js";
-import seniorTesterQuestions from "../src/software_testing_questions/senior_tester.js";
+import seniorTesterQuestions from "../src/software-testing-questions/senior-tester.js";
+import { sortedCopy } from './support/sorting.js';
 import {
     answerCorrectly,
     answerWrongly,
@@ -21,28 +22,34 @@ import {
     takeTurns,
 } from "./support/games.js";
 
-/** A player wins on their tenth answered question. */
+/**
+A player wins on their tenth answered question.
+*/
 const QUESTIONS_TO_WIN = 10;
 
-/** Player.mmr before any answer, domain/src/player.ts:6. */
+/**
+Player.mmr before any answer, domain/src/player.ts:6.
+*/
 const STARTING_MMR = 2000;
 
-/** The lowest and highest question MMR in a developer bank. */
-const JUNIOR_MMR = { min: 40, max: 60 };    // domain/src/dev_questions/junior_dev.ts
-const MID_MMR = { min: 145, max: 185 };     // domain/src/dev_questions/mid_level_dev.ts
+/**
+The lowest and highest question MMR in a developer bank.
+*/
+const JUNIOR_MMR = { min: 40, max: 60 };    // domain/src/dev-questions/junior-developer.ts
+const MID_MMR = { min: 145, max: 185 };     // domain/src/dev-questions/mid-level-developer.ts
 
 const runner = {
     names: [] as string[],
     numPlayers: [] as number[],
     answers: [] as number[],
     promptNames(){
-        return this.names;
+        return runner.names;
     },
     promptNumber(){
-        return this.numPlayers.shift() || 1;
+        return runner.numPlayers.shift() || 1;
     },
     promptAnswer(){
-        return this.answers.shift() || 3;
+        return runner.answers.shift() || 3;
     },
     promptQuestion() {
         return new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
@@ -56,13 +63,13 @@ describe('Game turns', () => {
         runner.numPlayers = [3];
         runner.answers = [4, 3, 3, 3, 3, 3, 3, 3];
 
-        const [gameRunner, game] = await GameRunner.main(consoleWrapper, runner);
+        const [gameRunner, game] = await GameRunner.main({ consoleWrapper, runner });
         await GameRunner.createNewGame(gameRunner, game);
         await takeTurns(game, gameRunner, runner.answers.length);
 
         const messages = consoleWrapper.getMessages();
-        // displayMessages.ts:7. The counts and the MMR depend on the draw.
-        expect(messages.join('\n')).to.match(/\w+ now has \d+\/\d+ correct answers \(MMR: \d+\)/);
+        // display-messages.ts:7. The counts and the MMR depend on the draw.
+        expect(messages.join('\n')).to.match(/\w now has \d+\/\d+ correct answers \(MMR: \d+\)/);
     });
 
     it('logs a player that joins, with their player number', () => {
@@ -201,17 +208,17 @@ describe('Questioner answer display', () => {
         const questioner = new Questioner();
         questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
-        const correctIdx = ordering.indexOf(2);
-        const answer = questioner.answer(correctIdx);
+        const correctIndex = ordering.indexOf(2);
+        const answer = questioner.answer(correctIndex);
         expect(answer.isCorrect).to.eq(true);
-        expect(answer.partialCredit).to.eq(1.0);
+        expect(answer.partialCredit).to.eq(1);
     })
     it('scores the shown position of original answer a as wrong, with no credit', () => {
         const questioner = new Questioner();
         questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
-        const wrongIdx = ordering.indexOf(0);
-        const answer = questioner.answer(wrongIdx);
+        const wrongIndex = ordering.indexOf(0);
+        const answer = questioner.answer(wrongIndex);
         expect(answer.isCorrect).to.eq(false);
         expect(answer.partialCredit).to.eq(0);
     })
@@ -219,8 +226,8 @@ describe('Questioner answer display', () => {
         const questioner = new Questioner();
         questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
-        const correctIdx = ordering.indexOf(2);
-        const wrongGuesses = indicesOtherThan(correctIdx, 4);
+        const correctIndex = ordering.indexOf(2);
+        const wrongGuesses = indicesOtherThan(correctIndex, 4);
 
         const scored = wrongGuesses.map(guess => {
             const answer = questioner.answer(guess);
@@ -249,7 +256,7 @@ describe('Game question details', () => {
         const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet");
         game.askQuestion();
-        // dev_questions is in no ledger, so this is the empty case the UI must
+        // dev-questions is in no ledger, so this is the empty case the UI must
         // treat as normal rather than as a missing field.
         expect(game.getLastQuestionDetails().citations).to.deep.eq([]);
     })
@@ -381,8 +388,8 @@ describe('Game MMR', () => {
         const startingMmr = mmrOf(game);
 
         game.askQuestion();
-        const correctIdx = game.getLastQuestionDetails().correctAnswerIndex;
-        const [wrongGuess] = indicesOtherThan(correctIdx, 4);
+        const correctIndex = game.getLastQuestionDetails().correctAnswerIndex;
+        const [wrongGuess] = indicesOtherThan(correctIndex, 4);
         const result = game.answerQuestion(wrongGuess as number);
 
         expect(result.isCorrect).to.eq(false);
@@ -699,7 +706,7 @@ describe('Game statistics recording', () => {
         game.correctAnswer();
 
         const recorded = game.getStatistics().getTagPerformance().map(entry => entry.tag);
-        expect(recorded).to.deep.eq([...tags].sort((a, b) => recorded.indexOf(a) - recorded.indexOf(b)));
+        expect(recorded).to.deep.eq(sortedCopy(tags, (a, b) => recorded.indexOf(a) - recorded.indexOf(b)));
         expect(recorded.length).to.be.greaterThan(0);
     });
 
@@ -735,7 +742,7 @@ describe('Game passthroughs to the questioner', () => {
         const game = new Game(new Questioner(), new ConsoleWrapper());
 
         expect(game.getPersonalityType()).to.eq('');
-        expect(game.getPersonalityScores()).to.eq(null);
+        expect(game.getPersonalityScores()).toBeUndefined();
     });
 
     it('hands the turn to the next player', () => {

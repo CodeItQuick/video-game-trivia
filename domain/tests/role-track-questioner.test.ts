@@ -8,9 +8,9 @@ import type { Difficulty } from '../src/questioners/tiered-questioner.js';
 import { IQuestioner } from '../src/questioners/questioner-interface.js';
 
 /**
- * A branch that records what was asked of it, so a test can say which branch
- * answered without reaching into a real bank. QUIZ-132.
- */
+A branch that records what was asked of it, so a test can say which branch
+answered without reaching into a real bank. QUIZ-132.
+*/
 class SpyQuestioner implements IQuestioner {
     readonly totalQuestionsNeeded = 10;
     public resumedAt: Difficulty[] = [];
@@ -45,7 +45,7 @@ class SpyQuestioner implements IQuestioner {
     }
 
     getCurrentQuestion() {
-        return undefined;
+        return;
     }
 
     getCurrentQuestionMmr(): number {
@@ -64,12 +64,12 @@ class SpyQuestioner implements IQuestioner {
         return 4;
     }
 
-    getPersonalityType(): null {
-        return null;
+    getPersonalityType(): undefined {
+        return;
     }
 
-    getPersonalityScores(): null {
-        return null;
+    getPersonalityScores(): undefined {
+        return;
     }
 }
 
@@ -78,7 +78,9 @@ const spyBranch = (questionerType: string): SampledBranch => ({
     questioner: new SpyQuestioner(questionerType),
 });
 
-/** No shuffle, so a test can name the order it expects. */
+/**
+No shuffle, so a test can name the order it expects.
+*/
 const inOrder = (branches: SampledBranch[]) => branches;
 
 const sampler = (types: string[]) =>
@@ -125,7 +127,7 @@ describe('RoleTrackQuestioner — rotating across branches', () => {
     });
 
     it('names no branch before the first question is drawn', () => {
-        expect(sampler(['databases']).currentQuestionerType()).toBeNull();
+        expect(sampler(['databases']).currentQuestionerType()).toBeUndefined();
     });
 
     it('answers a blank question when the role has no built branch', () => {
@@ -214,7 +216,7 @@ describe('RoleTrackQuestioner — delegating the question on the table', () => {
     });
 
     it('is not a personality quiz', () => {
-        expect(sampler(['databases']).getPersonalityType()).toBeNull();
+        expect(sampler(['databases']).getPersonalityType()).toBeUndefined();
     });
 });
 

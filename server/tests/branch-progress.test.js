@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);
@@ -8,17 +8,18 @@ const {
     InMemoryBranchProgress,
     PostgresBranchProgress
 } = require('../src/branch-progress');
+const { firstAnswerRight, firstAnswerWrong } = require('./fixtures/branch-progress.json');
 
 const progressWithoutADatabase = () =>
     new PostgresBranchProgress({ connectionString: UNREACHABLE, logger: { error: () => {} } });
 
 describe('progressDelta', () => {
     it('adds what a question is worth the first time it is answered right', () => {
-        expect(progressDelta({ correct: true, previous: null, questionMmr: 400 })).toBe(400);
+        expect(progressDelta(firstAnswerRight)).toBe(400);
     });
 
     it('subtracts what a question is worth the first time it is answered wrong', () => {
-        expect(progressDelta({ correct: false, previous: null, questionMmr: 400 })).toBe(-400);
+        expect(progressDelta(firstAnswerWrong)).toBe(-400);
     });
 
     // QUIZ-079 shows an explanation after a wrong answer and brings the question

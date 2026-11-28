@@ -1,27 +1,36 @@
 import {Question} from "../question";
-import directiveFacilitativeQuestions from "../leadership_questions/directive_facilitative";
-import analyticalIntuitiveQuestions from "../leadership_questions/analytical_intuitive";
-import taskPeopleQuestions from "../leadership_questions/task_people";
-import assertiveCollaborativeQuestions from "../leadership_questions/assertive_collaborative";
+import directiveFacilitativeQuestions from "../leadership-questions/directive-facilitative";
+import analyticalIntuitiveQuestions from "../leadership-questions/analytical-intuitive";
+import taskPeopleQuestions from "../leadership-questions/task-people";
+import assertiveCollaborativeQuestions from "../leadership-questions/assertive-collaborative";
 import {IQuestioner} from "./questioner-interface.js";
 
 type Pole = 'D' | 'F' | 'A' | 'U' | 'T' | 'P' | 'S' | 'C';
 type Dimension = 'DF' | 'AU' | 'TP' | 'SC';
 
 /**
- * Leadership & Communication Style questioner. Four bipolar dimensions, asked
- * in rotation so each contributes the same number of questions to the result:
- * - D/F (Directive / Facilitative)
- * - A/U (Analytical / Intuitive)
- * - T/P (Task-Focused / People-Focused)
- * - S/C (Assertive / Collaborative)
- *
- * Likert scoring is the MBTIQuestioner mechanism: four agree/disagree options
- * scored -3, -1, 1, 3, signed by which pole the question belongs to. There is
- * no correct answer and no mmr movement.
- */
+Leadership & Communication Style questioner. Four bipolar dimensions, asked
+in rotation so each contributes the same number of questions to the result:
+- D/F (Directive / Facilitative)
+- A/U (Analytical / Intuitive)
+- T/P (Task-Focused / People-Focused)
+- S/C (Assertive / Collaborative)
+
+Likert scoring is the MBTIQuestioner mechanism: four agree/disagree options
+scored -3, -1, 1, 3, signed by which pole the question belongs to. There is
+no correct answer and no mmr movement.
+*/
 export class LeadershipQuestioner implements IQuestioner {
-    readonly totalQuestionsNeeded = 24;
+    private static readonly DIMENSION_PAIRS: [Pole, Pole][] = [
+        ['D', 'F'], ['A', 'U'], ['T', 'P'], ['S', 'C'],
+    ];
+
+    private static readonly POLE_NAMES: Record<Pole, string> = {
+        D: 'Directive',    F: 'Facilitative',
+        A: 'Analytical',   U: 'Intuitive',
+        T: 'Task-Focused', P: 'People-Focused',
+        S: 'Assertive',    C: 'Collaborative',
+    };
 
     private pools: Record<Pole, Array<Question>> = {
         D: [], F: [], A: [], U: [], T: [], P: [], S: [], C: [],
@@ -42,16 +51,7 @@ export class LeadershipQuestioner implements IQuestioner {
         DF: 0, AU: 0, TP: 0, SC: 0,
     };
 
-    private static readonly DIMENSION_PAIRS: [Pole, Pole][] = [
-        ['D', 'F'], ['A', 'U'], ['T', 'P'], ['S', 'C'],
-    ];
-
-    private static readonly POLE_NAMES: Record<Pole, string> = {
-        D: 'Directive',    F: 'Facilitative',
-        A: 'Analytical',   U: 'Intuitive',
-        T: 'Task-Focused', P: 'People-Focused',
-        S: 'Assertive',    C: 'Collaborative',
-    };
+    readonly totalQuestionsNeeded = 24;
 
     constructor() {
         const standardAnswers: [string, string, string, string, string, string] = [
@@ -79,16 +79,16 @@ export class LeadershipQuestioner implements IQuestioner {
         for (const source of allSources) {
             for (const q of source) {
                 const question = new Question(q.question, standardAnswers, 100, q.tags);
-                const matchedTag = q.tags.find(tag => tag in tagToPole);
+                const matchedTag = q.tags.find(tag => Object.hasOwn(tagToPole, tag));
                 if (matchedTag) this.pools[tagToPole[matchedTag] as Pole].push(question);
             }
         }
     }
 
     /**
-     * Rotates through the four dimensions, taking the pole that has been asked
-     * least, so a sitting is balanced across dimensions and within each pair.
-     */
+    Rotates through the four dimensions, taking the pole that has been asked
+    least, so a sitting is balanced across dimensions and within each pair.
+    */
     private selectNextPole(): Pole {
         const [first, second] = LeadershipQuestioner.DIMENSION_PAIRS[this.dimensionRotation % 4] as [Pole, Pole];
 
@@ -103,9 +103,9 @@ export class LeadershipQuestioner implements IQuestioner {
         const pool = this.pools[pole];
         if (pool.length === 0) return undefined;
 
-        const randQuestionIdx = Math.floor(Math.random() * pool.length);
-        const question = pool[randQuestionIdx];
-        pool.splice(randQuestionIdx, 1);
+        const randomQuestionIndex = Math.floor(Math.random() * pool.length);
+        const question = pool[randomQuestionIndex];
+        pool.splice(randomQuestionIndex, 1);
 
         return question;
     }
@@ -139,10 +139,7 @@ export class LeadershipQuestioner implements IQuestioner {
     }
 
     public displayCategory(): string {
-        if (!this.currentPole) {
-            return "Leadership Question";
-        }
-        return `Leadership: ${LeadershipQuestioner.POLE_NAMES[this.currentPole]}`;
+        return this.currentPole ? `Leadership: ${LeadershipQuestioner.POLE_NAMES[this.currentPole]}` : "Leadership Question";
     }
 
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
@@ -183,8 +180,7 @@ export class LeadershipQuestioner implements IQuestioner {
     }
 
     public getCurrentCategory(): string {
-        if (!this.currentPole) return '';
-        return LeadershipQuestioner.POLE_NAMES[this.currentPole];
+        return this.currentPole ? LeadershipQuestioner.POLE_NAMES[this.currentPole] : '';
     }
 
     public getAnswerCount(): number {
@@ -195,26 +191,26 @@ export class LeadershipQuestioner implements IQuestioner {
         return { resetCorrect: false, resetWrong: false };
     }
 
-    public getPersonalityType(): string | null {
+    public getPersonalityType(): string | undefined {
         return this.calculateLeadershipStyle();
     }
 
-    public getPersonalityScores(): Record<string, number> | null {
+    public getPersonalityScores(): Record<string, number> | undefined {
         return this.getStyleScores();
     }
 
     /**
-     * Raw dimension scores. Positive is the first pole of each pair:
-     * Directive, Analytical, Task-Focused, Assertive.
-     */
+    Raw dimension scores. Positive is the first pole of each pair:
+    Directive, Analytical, Task-Focused, Assertive.
+    */
     public getStyleScores(): { DF: number; AU: number; TP: number; SC: number } {
         return { ...this.styleScores };
     }
 
     /**
-     * The four-letter style code, one letter per dimension. A tie resolves to
-     * the first pole, matching how MBTIQuestioner breaks a zero score.
-     */
+    The four-letter style code, one letter per dimension. A tie resolves to
+    the first pole, matching how MBTIQuestioner breaks a zero score.
+    */
     public calculateLeadershipStyle(): string {
         const dVsF = this.styleScores.DF >= 0 ? 'D' : 'F';
         const aVsU = this.styleScores.AU >= 0 ? 'A' : 'U';

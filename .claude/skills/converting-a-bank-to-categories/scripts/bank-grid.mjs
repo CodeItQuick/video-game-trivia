@@ -9,7 +9,7 @@
  * authoring round writes and when the picker may be turned on, so it is the one
  * number this skill refuses to leave to a reading.
  *
- *   node bank-grid.mjs domain/src/system_design_questions
+ *   node bank-grid.mjs domain/src/system-design-questions
  *
  * With no categories file, it reports the free first-tag vocabulary instead,
  * which is the state a bank is in before the retag.
@@ -72,11 +72,11 @@ const pad = (text, width) => String(text).padEnd(width);
 function main() {
     const dir = process.argv[2];
     if (!dir || !existsSync(dir)) {
-        console.error('usage: bank-grid.mjs domain/src/<area>_questions');
+        console.error('usage: bank-grid.mjs domain/src/<area>-questions');
         process.exit(2);
     }
 
-    const area = basename(dir).replace(/_questions$/, '');
+    const area = basename(dir).replace(/-questions$/, '');
     const tierFiles = rungOrder(area, tierFilesIn(dir));
     const rungs = tierFiles.map(file => file.replace(/\.ts$/, ''));
     const tags = tierFiles.map(file => firstTagsIn(join(dir, file)));

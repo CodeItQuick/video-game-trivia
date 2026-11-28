@@ -2,10 +2,30 @@ import {describe, expect, it} from 'vitest';
 import {MBTIQuestioner} from '../src/questioners/mbti-questioner.js';
 import {categoriesOver, mbtiDimensionPair, playAnswering, MBTI_MOSTLY_AGREE, mbtiSittingFavouringNegativePoles, mbtiStems} from './support/sittings.js';
 
+/**
+The Extraversion score of a first answer. The first question of every sitting
+is Extraversion, whose sign is positive, so the score is the raw weight.
+*/
+const mbtiScoreFor = (guess: number) => {
+    const questioner = new MBTIQuestioner();
+    questioner.displayQuestionAndAnswers();
+    questioner.answer(guess);
+    return questioner.getMBTIScores().EI;
+};
+
+/**
+The result of a first answer.
+*/
+const mbtiResultFor = (guess: number) => {
+    const questioner = new MBTIQuestioner();
+    questioner.displayQuestionAndAnswers();
+    return questioner.answer(guess);
+};
+
 describe('MBTI Questioner', () => {
     it('should rotate through dimension pairs (E/I, S/N, T/F, J/P)', () => {
         const categories = categoriesOver(new MBTIQuestioner(), 8);
-        const firstFour = categories.slice(0, 4).map(mbtiDimensionPair);
+        const firstFour = categories.slice(0, 4).map(category => mbtiDimensionPair(category));
 
         // The first four questions cover all four pairs before any repeats.
         expect(new Set(firstFour).size).toBe(4);
@@ -27,7 +47,7 @@ describe('MBTI Questioner', () => {
         questioner.displayQuestionAndAnswers();
         const answer0 = questioner.answer(0);
         expect(answer0.isCorrect).toBe(false);
-        expect(answer0.partialCredit).toBe(0.0);
+        expect(answer0.partialCredit).toBe(0);
         questioner.displayQuestionAndAnswers();
         const answer1 = questioner.answer(1);
         expect(answer1.isCorrect).toBe(false);
@@ -39,7 +59,7 @@ describe('MBTI Questioner', () => {
         questioner.displayQuestionAndAnswers();
         const answer3 = questioner.answer(3);
         expect(answer3.isCorrect).toBe(true);
-        expect(answer3.partialCredit).toBe(1.0);
+        expect(answer3.partialCredit).toBe(1);
     });
 
     it('should track MBTI dimension scores', () => {
@@ -91,25 +111,11 @@ describe('MBTI Questioner', () => {
     });
 
     it('scores the four options on a symmetric scale', () => {
-        // The first question of every sitting is Extraversion, whose sign is
-        // positive, so the score is the raw weight.
-        const scoreFor = (guess: number) => {
-            const questioner = new MBTIQuestioner();
-            questioner.displayQuestionAndAnswers();
-            questioner.answer(guess);
-            return questioner.getMBTIScores().EI;
-        };
-
-        expect([0, 1, 2, 3].map(scoreFor)).toEqual([-3, -1, 1, 3]);
+        expect([0, 1, 2, 3].map(guess => mbtiScoreFor(guess))).toEqual([-3, -1, 1, 3]);
     });
 
     it('raises partial credit with agreement, and calls the agreeing half correct', () => {
-        const resultFor = (guess: number) => {
-            const questioner = new MBTIQuestioner();
-            questioner.displayQuestionAndAnswers();
-            return questioner.answer(guess);
-        };
-        const results = [0, 1, 2, 3].map(resultFor);
+        const results = [0, 1, 2, 3].map(guess => mbtiResultFor(guess));
 
         expect(results.map(r => r.partialCredit)).toEqual([0, 1 / 3, 2 / 3, 1]);
         expect(results.map(r => r.isCorrect)).toEqual([false, false, true, true]);
@@ -138,7 +144,7 @@ describe('MBTI Questioner', () => {
         const questioner = new MBTIQuestioner();
         const categories = categoriesOver(questioner, 24);
 
-        expect(categories.map(mbtiDimensionPair).filter(pair => pair === 'E/I')).toHaveLength(6);
+        expect(categories.map(category => mbtiDimensionPair(category)).filter(pair => pair === 'E/I')).toHaveLength(6);
         expect(categories.filter(category => category.includes('Extraversion'))).toHaveLength(3);
         expect(categories.filter(category => category.includes('Introversion'))).toHaveLength(3);
     });

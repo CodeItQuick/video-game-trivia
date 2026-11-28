@@ -1,14 +1,15 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
 import { tierWithoutADatabase } from './support/player-tier.js';
 
 /**
- * QUIZ-119. The tier a player reached is already stored per quiz. The track
- * reads it back, in one query rather than one per branch.
- */
+QUIZ-119. The tier a player reached is already stored per quiz. The track
+reads it back, in one query rather than one per branch.
+*/
 const require = createRequire(import.meta.url);
 const { InMemoryPlayerTier } = require('../src/player-tier');
+const { concurrencyHardDevopsUnsat, concurrencyUnsat, nothingRead } = require('./fixtures/track-rating.json');
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 
 describe('InMemoryPlayerTier.tiersFor', () => {
@@ -26,16 +27,14 @@ describe('InMemoryPlayerTier.tiersFor', () => {
         const tiers = new InMemoryPlayerTier();
         await tiers.record('player-1', 'concurrency', 'hard');
 
-        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual({
-            concurrency: 'hard', devops: null
-        });
+        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual(concurrencyHardDevopsUnsat);
     });
 
     it('keeps one player out of another player\'s ratings', async () => {
         const tiers = new InMemoryPlayerTier();
         await tiers.record('player-1', 'concurrency', 'extreme');
 
-        expect(await tiers.tiersFor('player-2', ['concurrency'])).toEqual({ concurrency: null });
+        expect(await tiers.tiersFor('player-2', ['concurrency'])).toEqual(concurrencyUnsat);
     });
 });
 
@@ -44,15 +43,15 @@ describe('PostgresPlayerTier.tiersFor', () => {
         const tiers = tierWithoutADatabase();
         await tiers.record('player-1', 'concurrency', 'extreme');
 
-        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual({
-            concurrency: null, devops: null
-        });
+        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual(nothingRead);
     });
 
     it('asks nothing when the caller asks about no quizzes', async () => {
         expect(await tierWithoutADatabase().tiersFor('player-1', [])).toEqual({});
     });
 });
+
+const find = (branches, id) => branches.find(branch => branch.id === id);
 
 describe('GET /api/track ratings', () => {
     let app;
@@ -65,21 +64,31 @@ describe('GET /api/track ratings', () => {
 
     beforeEach(async () => {
         vi.spyOn(Math, 'random').mockReturnValue(0);
-        app = (await readyApp()).fastify;
+        const ready = await readyApp();
+        app = ready.fastify;
     });
 
     afterEach(() => vi.restoreAllMocks());
 
-    const branchesFor = async (query) =>
-        JSON.parse((await app.inject({ method: 'GET', url: `/api/track${query}` })).body).branches;
+    const trackFor = async (query) => {
+        const response = await app.inject({ method: 'GET', url: `/api/track${query}` });
+        return JSON.parse(response.body);
+    };
 
-    const find = (branches, id) => branches.find(branch => branch.id === id);
+    const branchesFor = async (query) => {
+        const body = await trackFor(query);
+        return body.branches;
+    };
 
-    /** Plays one question of a quiz, which is what puts a tier in the store. */
+
+    /**
+    Plays one question of a quiz, which is what puts a tier in the store.
+    */
     const sit = async (playerId, questionerType, answerIndex = WRONG) => {
-        const start = JSON.parse((await app.inject({
+        const response = await app.inject({
             method: 'GET', url: `/api/?questioner_type=${questionerType}&player_id=${playerId}`
-        })).body);
+        });
+        const start = JSON.parse(response.body);
         await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${start.sessionId}` });
         await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${start.sessionId}&answer_idx=${answerIndex}` });
     };
@@ -140,9 +149,7 @@ describe('GET /api/track ratings', () => {
     });
 
     it('rolls the branches up into one score for the role', async () => {
-        const body = JSON.parse((await app.inject({
-            method: 'GET', url: '/api/track?player_id=stranger'
-        })).body);
+        const body = await trackFor('?player_id=stranger');
 
         // All thirteen branches carry a bank as of QUIZ-127.
         expect(body.rating).toEqual({ score: 0, complete: 0, rateable: 11 });
@@ -155,9 +162,7 @@ describe('GET /api/track ratings', () => {
     it('scores the role between zero and a hundred after a sitting', async () => {
         await sit('climber', 'concurrency');
 
-        const body = JSON.parse((await app.inject({
-            method: 'GET', url: '/api/track?player_id=climber'
-        })).body);
+        const body = await trackFor('?player_id=climber');
 
         // One wrong answer earns nothing, so the roll-up is zero over eleven
         // thresholds (track-rating.ts:56).
@@ -169,9 +174,7 @@ describe('GET /api/track ratings', () => {
     it('finishes no branch on a single answer', async () => {
         await sit('climber', 'concurrency');
 
-        const body = JSON.parse((await app.inject({
-            method: 'GET', url: '/api/track?player_id=climber'
-        })).body);
+        const body = await trackFor('?player_id=climber');
 
         expect(body.rating.complete).toBe(0);
     });

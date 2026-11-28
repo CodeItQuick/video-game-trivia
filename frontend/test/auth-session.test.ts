@@ -4,27 +4,32 @@ import { defineComponent, h } from 'vue';
 import { useAuthSession, type AuthSession } from '../src/auth-session';
 import { setAuth0Hook } from '../src/auth';
 import { fakeAuth } from './support/auth';
+import { noAuth0Hook } from './fixtures/auth.json';
 
 /**
- * QUIZ-134. A checkout with no tenant must run the site, so every function here
- * is safe to call with nothing configured and answers "no account" rather than
- * throwing.
- */
+QUIZ-134. A checkout with no tenant must run the site, so every function here
+is safe to call with nothing configured and answers "no account" rather than
+throwing.
+*/
 
-/** The composable reads the plugin off the active instance, so it needs one. */
+const renderNothing = () => h('div');
+
+/**
+The composable reads the plugin off the active instance, so it needs one.
+*/
 const sessionFrom = (): AuthSession => {
   let captured!: AuthSession;
   mount(defineComponent({
     setup() {
       captured = useAuthSession();
-      return () => h('div');
+      return renderNothing;
     },
   }));
   return captured;
 };
 
 afterEach(() => {
-  setAuth0Hook(null);
+  setAuth0Hook(noAuth0Hook);
   vi.unstubAllGlobals();
 });
 
@@ -103,7 +108,7 @@ describe('startQuiz — carrying the account to the server', () => {
       json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 's-1' }),
     }));
 
-    await startQuiz('http://host', 'security');
+    await startQuiz('https://host', 'security');
 
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('/api/'));
   });
@@ -115,7 +120,7 @@ describe('startQuiz — carrying the account to the server', () => {
       json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 's-1' }),
     }));
 
-    await startQuiz('http://host', 'security', [], 'a-token');
+    await startQuiz('https://host', 'security', [], 'a-token');
 
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
       expect.stringContaining('/api/'),

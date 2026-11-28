@@ -1,11 +1,13 @@
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
+import { byCodeUnit } from './support/sorting.js';
 
 /**
- * QUIZ-118. The role and its branches, served from the domain graph rather than
- * assembled in the component that draws it.
- */
-let app;
+QUIZ-118. The role and its branches, served from the domain graph rather than
+assembled in the component that draws it.
+*/
+// A fresh app for each test, read through this holder.
+const server = {};
 
 // QUIZ-842. The first load of the app and the domain build is slow on a busy
 // machine, and inside the first beforeEach it ran out the 10 s hook timeout.
@@ -15,15 +17,17 @@ beforeAll(async () => {
 }, 60_000);
 
 beforeEach(async () => {
-    app = (await readyApp()).fastify;
+    const ready = await readyApp();
+    server.app = ready.fastify;
 });
 
 const track = async (query = '') =>
-    await app.inject({ method: 'GET', url: `/api/track${query}` });
+    await server.app.inject({ method: 'GET', url: `/api/track${query}` });
 
 describe('GET /api/track', () => {
     it('serves the backend developer track', async () => {
-        const body = JSON.parse((await track('?track=backend-developer')).body);
+        const response = await track('?track=backend-developer');
+        const body = JSON.parse(response.body);
 
         expect(body.id).toBe('backend-developer');
         expect(body.label).toBe('Backend Developer');
@@ -31,29 +35,36 @@ describe('GET /api/track', () => {
     });
 
     it('defaults to the backend developer track when none is named', async () => {
-        const body = JSON.parse((await track()).body);
+        const response = await track();
+        const body = JSON.parse(response.body);
 
         expect(body.id).toBe('backend-developer');
     });
 
     it('gives every branch the fields the page draws', async () => {
-        const body = JSON.parse((await track()).body);
+        const response = await track();
+        const body = JSON.parse(response.body);
 
         const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'progress', 'questionerType', 'rating'];
 
-        expect(body.branches.map(branch => Object.keys(branch).sort())).toEqual(body.branches.map(() => fields));
+        expect(body.branches.map(branch => Object.keys(branch).toSorted(byCodeUnit))).toEqual(body.branches.map(() => fields));
     });
 
     it('marks a branch as built exactly when it names a questioner', async () => {
-        const { branches } = JSON.parse((await track()).body);
+        const response = await track();
+        const { branches } = JSON.parse(response.body);
 
-        const mismarked = branches.filter(branch => branch.built !== (branch.questionerType !== null));
+        const mismarked = branches.filter(branch => {
+            const hasQuestioner = branch.questionerType !== null;
+            return branch.built !== hasQuestioner;
+        });
 
         expect(mismarked.map(branch => branch.id)).toEqual([]);
     });
 
     it('has a bank behind every branch as of QUIZ-127', async () => {
-        const { branches } = JSON.parse((await track()).body);
+        const response = await track();
+        const { branches } = JSON.parse(response.body);
 
         // The unbuilt case is still real for a branch added ahead of its bank,
         // and is covered in domain/tests/role-track.test.ts rather than here.
@@ -61,7 +72,8 @@ describe('GET /api/track', () => {
     });
 
     it('names only branches of this track in dependsOn', async () => {
-        const { branches } = JSON.parse((await track()).body);
+        const response = await track();
+        const { branches } = JSON.parse(response.body);
         const ids = new Set(branches.map(branch => branch.id));
 
         const foreign = branches.flatMap(branch => branch.dependsOn).filter(required => !ids.has(required));
@@ -79,7 +91,8 @@ describe('GET /api/track', () => {
 
 describe('GET /api/track lessonCount', () => {
     it('counts the lessons of a branch on the AI track', async () => {
-        const { branches } = JSON.parse((await track('?track=ai-assisted-developer')).body);
+        const response = await track('?track=ai-assisted-developer');
+        const { branches } = JSON.parse(response.body);
         const counts = Object.fromEntries(branches.map(branch => [branch.id, branch.lessonCount]));
 
         expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'], evaluation: counts['llm-evaluation'], fundamentals: counts['llm-fundamentals'], retrieval: counts['context-retrieval'], vibe: counts['vibe-coding'], specs: counts['agent-specs'], apis: counts['llm-apis'], workflow: counts['ai-workflow'], review: counts['ai-code-review'] })
@@ -87,16 +100,18 @@ describe('GET /api/track lessonCount', () => {
     });
 });
 
+const completedOn = async (playerId) => {
+    const response = await track(`?track=ai-assisted-developer&player_id=${playerId}`);
+    const { branches } = JSON.parse(response.body);
+    return Object.fromEntries(branches.map(branch => [branch.id, branch.lessonsCompleted]));
+};
+
 describe('GET /api/track lessonsCompleted', () => {
-    const completedOn = async (playerId) => {
-        const { branches } = JSON.parse((await track(`?track=ai-assisted-developer&player_id=${playerId}`)).body);
-        return Object.fromEntries(branches.map(branch => [branch.id, branch.lessonsCompleted]));
-    };
 
     // QUIZ-662. Counted per branch, and only for the lessons that player completed.
     it('counts the lessons a player completed on the branch that teaches them', async () => {
-        await app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress?player_id=track-reader-1', payload: { completed: true } });
-        await app.inject({ method: 'POST', url: '/api/lessons/why-agents-fail/progress?player_id=track-reader-1', payload: { completed: false } });
+        await server.app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress?player_id=track-reader-1', payload: { completed: true } });
+        await server.app.inject({ method: 'POST', url: '/api/lessons/why-agents-fail/progress?player_id=track-reader-1', payload: { completed: false } });
 
         const counts = await completedOn('track-reader-1');
 

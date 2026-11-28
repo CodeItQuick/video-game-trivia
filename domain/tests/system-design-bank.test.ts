@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import architectQuestions from '../src/system_design_questions/architect.js';
-import principalQuestions from '../src/system_design_questions/principal.js';
-import staffQuestions from '../src/system_design_questions/staff.js';
-import distinguishedQuestions from '../src/system_design_questions/distinguished.js';
-import { SYSTEM_DESIGN_CATEGORIES } from '../src/system_design_questions/system-design-categories.js';
-import { categoryOf } from './support/categories.js';
+import architectQuestions from '../src/system-design-questions/architect.js';
+import principalQuestions from '../src/system-design-questions/principal.js';
+import staffQuestions from '../src/system-design-questions/staff.js';
+import distinguishedQuestions from '../src/system-design-questions/distinguished.js';
+import { SYSTEM_DESIGN_CATEGORIES } from '../src/system-design-questions/system-design-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-178. The architecture bank is the second one grouped into subcategories
- * worth choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-178. The architecture bank is the second one grouped into subcategories
+worth choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...architectQuestions,
     ...principalQuestions,
@@ -52,34 +52,31 @@ describe('the System Design bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...SYSTEM_DESIGN_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
 });
 
 /**
- * QUIZ-179. The depth each round of E17 buys cannot be quietly spent later, so
- * the floor ratchets to what the last round achieved. It is asserted here
- * rather than left to the picker, because QUIZ-158 would hide the breakage by
- * offering the category as unpickable instead of failing.
- *
- * QUIZ-183 added the no-empty-cell rule below, in the same diff as the
- * questions that make it pass. It was deliberately left out of QUIZ-179,
- * because six of the twenty cells were empty then and a guard filed ahead of
- * the change would have left the suite red for three sittings. A guard ships
- * before the growth when it is already true, and inside the change when it is
- * not.
- */
+QUIZ-179. The depth each round of E17 buys cannot be quietly spent later, so
+the floor ratchets to what the last round achieved. It is asserted here
+rather than left to the picker, because QUIZ-158 would hide the breakage by
+offering the category as unpickable instead of failing.
+
+QUIZ-183 added the no-empty-cell rule below, in the same diff as the
+questions that make it pass. It was deliberately left out of QUIZ-179,
+because six of the twenty cells were empty then and a guard filed ahead of
+the change would have left the suite red for three sittings. A guard ships
+before the growth when it is already true, and inside the change when it is
+not.
+*/
 describe('the floor under each System Design category', () => {
     // Ratcheted by each round of E17 to what that round achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-179 filed it at five, which
     // was the whole of Scaling's evidence; QUIZ-183 took the thinnest category
     // to 21, QUIZ-184 to 34, QUIZ-185 to 47, QUIZ-186 to 61 and QUIZ-190 to 74.
     const QUESTIONS_PER_CATEGORY = 74;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = SYSTEM_DESIGN_CATEGORIES.filter(
@@ -106,15 +103,15 @@ describe('the floor under each System Design category', () => {
 });
 
 /**
- * QUIZ-179, following QUIZ-166. `TieredQuestioner.poolToDrawFrom` picks a tier
- * uniformly and then a question uniformly inside it, so exposure is per tier
- * and not per question. The tiers hold ten each today and that is what keeps
- * the draw even. Let one reach 100 while another stays at 30 and every question
- * in the small tier becomes more than three times likelier to be asked, which
- * quietly turns the tier a player is rated into a different quiz.
- *
- * This guards the bank as it stands and fails loudly if a round skews it.
- */
+QUIZ-179, following QUIZ-166. `TieredQuestioner.poolToDrawFrom` picks a tier
+uniformly and then a question uniformly inside it, so exposure is per tier
+and not per question. The tiers hold ten each today and that is what keeps
+the draw even. Let one reach 100 while another stays at 30 and every question
+in the small tier becomes more than three times likelier to be asked, which
+quietly turns the tier a player is rated into a different quiz.
+
+This guards the bank as it stands and fails loudly if a round skews it.
+*/
 describe('the balance between the four System Design tiers', () => {
     // A tenth is wide enough for the odd extra question a category needs and
     // narrow enough that a tier cannot quietly run ahead of the others.

@@ -1,6 +1,6 @@
 ﻿/**
- * Tracks player performance statistics during the game
- */
+Tracks player performance statistics during the game
+*/
 export interface QuestionAttempt {
     question: string;
     category: string; // Changed from difficulty to category to support both quiz types
@@ -8,13 +8,13 @@ export interface QuestionAttempt {
     correct: boolean;
     mmrChange: number;
     /**
-     * What the question itself is worth, before any penalty rule. QUIZ-149.
-     *
-     * `mmrChange` is the movement in the player's own MMR, which halves a
-     * penalty and prorates partial credit. The branch progress in E13 needs the
-     * question's face value instead, so it is recorded rather than inferred
-     * back out of `mmrChange` through a formula that can change.
-     */
+    What the question itself is worth, before any penalty rule. QUIZ-149.
+    
+    `mmrChange` is the movement in the player's own MMR, which halves a
+    penalty and prorates partial credit. The branch progress in E13 needs the
+    question's face value instead, so it is recorded rather than inferred
+    back out of `mmrChange` through a formula that can change.
+    */
     questionMmr: number;
 }
 
@@ -35,11 +35,31 @@ export interface CategoryPerformance {
 export class Statistics {
     private attempts: QuestionAttempt[] = [];
 
+    private getCategoriesInFirstSeenOrder(): CategoryPerformance[] {
+        const categoryMap = new Map<string, { correct: number; total: number }>();
+
+        for (const attempt of this.attempts) {
+            const current = categoryMap.get(attempt.category) || { correct: 0, total: 0 };
+            current.total++;
+            if (attempt.correct) {
+                current.correct++;
+            }
+            categoryMap.set(attempt.category, current);
+        }
+
+        return Array.from(categoryMap, ([category, stats]) => ({
+            category,
+            correct: stats.correct,
+            total: stats.total,
+            percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
+        }));
+    }
+
     public recordAttempt(
         question: string,
         category: string, // Can be difficulty level or MBTI dimension
         tags: string[],
-        correct: boolean,
+        isCorrect: boolean,
         mmrChange: number,
         questionMmr: number = Math.abs(mmrChange)
     ): void {
@@ -47,7 +67,7 @@ export class Statistics {
             question,
             category,
             tags,
-            correct,
+            correct: isCorrect,
             mmrChange,
             questionMmr
         });
@@ -70,95 +90,64 @@ export class Statistics {
     }
 
     public getAccuracyRate(): number {
-        if (this.attempts.length === 0) return 0;
-        return (this.getCorrectAnswers() / this.attempts.length) * 100;
+        return this.attempts.length === 0 ? 0 : (this.getCorrectAnswers() / this.attempts.length) * 100;
     }
 
     public getTagPerformance(): TagPerformance[] {
         const tagStats = new Map<string, { correct: number; total: number }>();
 
-        this.attempts.forEach(attempt => {
-            attempt.tags.forEach(tag => {
+        for (const attempt of this.attempts) {
+            for (const tag of attempt.tags) {
                 const current = tagStats.get(tag) || { correct: 0, total: 0 };
                 current.total++;
                 if (attempt.correct) {
                     current.correct++;
                 }
                 tagStats.set(tag, current);
-            });
-        });
+            }
+        }
 
-        return Array.from(tagStats.entries())
-            .map(([tag, stats]) => ({
-                tag,
-                correct: stats.correct,
-                total: stats.total,
-                percentage: (stats.correct / stats.total) * 100
-            }))
-            .sort((a, b) => b.total - a.total); // Sort by frequency
+        const performance = Array.from(tagStats, ([tag, stats]) => ({
+            tag,
+            correct: stats.correct,
+            total: stats.total,
+            percentage: (stats.correct / stats.total) * 100
+        }));
+        performance.sort((a, b) => b.total - a.total); // Sort by frequency
+        return performance;
     }
 
     // QUIZ-626. Above half right is a strength and half or below is not, so a
     // topic sits in one list only and a 0% topic is never called strong.
     public getStrongestTopics(limit: number = 3): TagPerformance[] {
-        return this.getTagPerformance()
+        const strong = this.getTagPerformance()
             .filter(tp => tp.total >= 2) // Minimum 2 questions to be considered
-            .filter(tp => tp.percentage > 50)
-            .sort((a, b) => b.percentage - a.percentage)
-            .slice(0, limit);
+            .filter(tp => tp.percentage > 50);
+        strong.sort((a, b) => b.percentage - a.percentage);
+        return strong.slice(0, limit);
     }
 
     public getWeakestTopics(limit: number = 3): TagPerformance[] {
-        return this.getTagPerformance()
+        const weak = this.getTagPerformance()
             .filter(tp => tp.total >= 2) // Minimum 2 questions to be considered
-            .filter(tp => tp.percentage <= 50)
-            .sort((a, b) => a.percentage - b.percentage)
-            .slice(0, limit);
+            .filter(tp => tp.percentage <= 50);
+        weak.sort((a, b) => a.percentage - b.percentage);
+        return weak.slice(0, limit);
     }
 
     public getCategoryBreakdown(): CategoryPerformance[] {
-        const categoryMap = new Map<string, { correct: number; total: number }>();
-
-        this.attempts.forEach(attempt => {
-            const current = categoryMap.get(attempt.category) || { correct: 0, total: 0 };
-            current.total++;
-            if (attempt.correct) {
-                current.correct++;
-            }
-            categoryMap.set(attempt.category, current);
-        });
-
-        return Array.from(categoryMap.entries())
-            .map(([category, stats]) => ({
-                category,
-                correct: stats.correct,
-                total: stats.total,
-                percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
-            }))
-            .sort((a, b) => b.total - a.total); // Sort by frequency
+        const breakdown = this.getCategoriesInFirstSeenOrder();
+        breakdown.sort((a, b) => b.total - a.total); // Sort by frequency
+        return breakdown;
     }
 
     // Legacy method for backward compatibility with developer quiz
     public getDifficultyBreakdown(): { [key: string]: { correct: number; total: number; percentage: number } } {
-        const breakdown: { [key: string]: { correct: number; total: number } } = {};
-
-        this.attempts.forEach(attempt => {
-            if (!breakdown[attempt.category]) {
-                breakdown[attempt.category] = { correct: 0, total: 0 };
-            }
-            breakdown[attempt.category].total++;
-            if (attempt.correct) {
-                breakdown[attempt.category].correct++;
-            }
-        });
-
-        return Object.entries(breakdown).reduce((acc, [category, stats]) => {
-            acc[category] = {
-                ...stats,
-                percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
-            };
-            return acc;
-        }, {} as { [key: string]: { correct: number; total: number; percentage: number } });
+        const byCategory: { [key: string]: { correct: number; total: number; percentage: number } } = {};
+        for (const { category, correct, total, percentage } of this.getCategoriesInFirstSeenOrder()) {
+            byCategory[category] = { correct, total, percentage };
+        }
+        return byCategory;
     }
 
     public getTotalMmrGained(): number {
@@ -166,19 +155,19 @@ export class Statistics {
     }
 
     /**
-     * What this sitting is worth on a branch. QUIZ-149.
-     *
-     * A correct answer adds the question's own MMR and a wrong answer subtracts
-     * it, at face value both ways. This is not `getTotalMmrGained`, which
-     * reports the movement in the player's MMR and halves a penalty.
-     *
-     * Net because every tiered question offers four answers. Counting only the
-     * correct ones puts a quarter of a bank inside guessing range, which is
-     * more than most branch thresholds ask for.
-     *
-     * One sitting may be negative. The floor at zero belongs to stored
-     * progress, not to a single sitting.
-     */
+    What this sitting is worth on a branch. QUIZ-149.
+    
+    A correct answer adds the question's own MMR and a wrong answer subtracts
+    it, at face value both ways. This is not `getTotalMmrGained`, which
+    reports the movement in the player's MMR and halves a penalty.
+    
+    Net because every tiered question offers four answers. Counting only the
+    correct ones puts a quarter of a bank inside guessing range, which is
+    more than most branch thresholds ask for.
+    
+    One sitting may be negative. The floor at zero belongs to stored
+    progress, not to a single sitting.
+    */
     public getNetMmr(): number {
         return this.attempts.reduce(
             (sum, attempt) => sum + (attempt.correct ? attempt.questionMmr : -attempt.questionMmr),

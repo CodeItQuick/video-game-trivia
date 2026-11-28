@@ -2,11 +2,11 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Game = void 0;
 const turn_js_1 = require("./turn.js");
-const displayMessages_js_1 = require("./displayMessages.js");
+const display_messages_js_1 = require("./display-messages.js");
 const statistics_js_1 = require("./statistics.js");
 /**
- * Responsibility: Keeps track of the current game state
- */
+Responsibility: Keeps track of the current game state
+*/
 class Game {
     turn = new turn_js_1.Turn();
     questioner;
@@ -22,7 +22,7 @@ class Game {
     lastQuestionExplanation = '';
     lastQuestionCitations = [];
     lastQuestionSetup = '';
-    constructor(questioner, consoleWrapper = console, displayMessages = new displayMessages_js_1.DisplayMessages()) {
+    constructor(questioner, consoleWrapper = console, displayMessages = new display_messages_js_1.DisplayMessages()) {
         this.questioner = questioner;
         this.console = consoleWrapper;
         this._displayMessages = displayMessages;
@@ -124,9 +124,7 @@ class Game {
     // Code Smell: middleman - but moving it would be worse
     currentPlayerWon() {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined)
-            return false;
-        return currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
+        return currentPlayer === undefined ? false : currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
     }
     currentPlayer() {
         return this.turn.retrieveCurrentPlayer();
@@ -134,7 +132,9 @@ class Game {
     getStatistics() {
         return this.statistics;
     }
-    /** The tier or dimension the next question comes from. QUIZ-075 stores it. */
+    /**
+    The tier or dimension the next question comes from. QUIZ-075 stores it.
+    */
     getCurrentCategory() {
         return this.questioner.getCurrentCategory();
     }
@@ -144,7 +144,9 @@ class Game {
     getCurrentQuestionSetup() {
         return this.questioner.getCurrentQuestion()?.setup() ?? '';
     }
-    /** The question on the table, for a caller that needs the whole of it. */
+    /**
+    The question on the table, for a caller that needs the whole of it.
+    */
     getCurrentQuestion() {
         return this.questioner.getCurrentQuestion();
     }
@@ -162,18 +164,18 @@ class Game {
         return this.totalQuestionsNeeded;
     }
     /**
-     * The bank the question on the table came from, or null when the sitting
-     * draws from one bank and the session already names it. QUIZ-133.
-     *
-     * Only the role-track sitting answers this, and it must: ten of its
-     * questions come from ten different banks, and filing all ten under
-     * `backend-developer` credits none of the branches the player just played.
-     */
+    The bank the question on the table came from, or undefined when the sitting
+    draws from one bank and the session already names it. QUIZ-133.
+    
+    Only the role-track sitting answers this, and it must: ten of its
+    questions come from ten different banks, and filing all ten under
+    `backend-developer` credits none of the branches the player just played.
+    */
     getCurrentQuestionerType() {
         const questioner = this.questioner;
         return typeof questioner.currentQuestionerType === 'function'
             ? questioner.currentQuestionerType()
-            : null;
+            : undefined;
     }
     getPersonalityType() {
         return this.questioner.getPersonalityType() ?? '';

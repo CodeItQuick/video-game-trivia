@@ -2,20 +2,38 @@
 
 ## Run Record
 
-- Date: 2026-11-25
-- Commit: 187e966106406fb5d0ac2764b00eeef067625633
-- Intent: ai-review-lessons
+- Date: 2026-11-27
+- Commit: 9ef46cc32aa85bced1b6f53a892e8a0a8fb487e2
+- Intent: lint-error-fixes
 
-Focused scan, Minimal depth, merged into a STALE store. The developer agent scanned alone and wrote the store candidate into the staging directory, as its brief said. No tests, builds or linters ran. The scan ran one read-only program: `claims-without-lesson.mjs ai_code_review`, plus a count of the ledger rows and bank tags. The scan read the Reviewing AI-Generated Code bank, its questioner and its ledger, the lesson wiring in `index.ts`, `groups.ts` and `boss-fight.ts` as E58 left it, the shape of `ai_workflow.ts`, and the two test files that pin each lesson area. The prose of the earlier runs (latest: intent `ai-workflow-lessons`, commit 7e88bd15db9e626323d60980d12b5d28d78c00ee) is kept outside that area. Its deep paths that this run did not read again are now shallow. The prior block listed two build output folders under `shallow.paths`. They are left out of this block, because build output does not go in it.
+Focused scan of the lint area, Minimal depth, merged into a STALE store (prior intent `ai-review-lessons`, commit 187e966106406fb5d0ac2764b00eeef067625633). The developer agent scanned alone and wrote the store candidate into the staging directory. The scan ran the three lint commands read-only with a scratch summary formatter. It ran no tests, no builds and no `--fix`. The source includes the uncommitted lint setup on branch `more-lessons-available` (sonarjs and unicorn in the three configs and manifests). The analyzed paths below are linted file by file. The question bank folders and `domain/src/generated/` under `domain/src/` were counted for lint hits only. The prior deep paths are now shallow, and the prose of the earlier runs is kept outside the lint area.
 
 ## Scope of Analysis
 
 ```yaml
 scope_version: 1
 kind: partial
-intent: ai-review-lessons
-fingerprint: 7170861da68d9306feed7076963364a85bd0edd5
+intent: lint-error-fixes
+fingerprint: 9e2c54079eff202ea5a7e5bb732faa6730906c19
 analyzed:
+  paths:
+    - domain/eslint.config.js
+    - domain/package.json
+    - domain/src/
+    - domain/tests/
+    - domain/test-mbti-manual.js
+    - server/eslint.config.mjs
+    - server/tests/
+    - frontend/eslint.config.mjs
+    - frontend/test/
+  components:
+    - Domain Lint Config
+    - Server Test Lint Config
+    - Frontend Test Lint Config
+    - Domain Test Suite
+    - Server Test Suite
+    - Frontend Test Suite
+shallow:
   paths:
     - domain/src/ai_code_review_questions/
     - domain/src/questioners/ai-code-review-questioner.ts
@@ -26,16 +44,6 @@ analyzed:
     - domain/src/lessons/ai_workflow.ts
     - domain/tests/lessons.test.ts
     - server/tests/role-track.test.js
-  components:
-    - Lesson Registry
-    - Lesson Groups
-    - Boss Fight
-    - Area Lesson Files
-    - AI Code Review Bank
-    - AI Code Review Ledger
-    - Area Lesson Tests
-shallow:
-  paths:
     - domain/src/ai_workflow_questions/
     - domain/src/questioners/ai-workflow-questioner.ts
     - docs/research/practice/ai_workflow.md
@@ -65,7 +73,6 @@ shallow:
     - server/migrations/010_lesson_progress.sql
     - frontend/src/lesson-link.ts
     - frontend/src/features/game-over/WeakestTopicLessons.vue
-    - domain/package.json
     - domain/tsconfig.json
     - server/package.json
     - server/vercel.json
@@ -79,21 +86,19 @@ shallow:
     - domain/src/generated/
     - domain/src/role-track.ts
     - domain/src/question.ts
-    - domain/tests/
     - domain/tests/vibe-coding-bank.test.ts
     - server/src/app.js
     - server/src/
     - server/migrations/
-    - server/tests/
     - frontend/src/pages/GamePage.vue
     - frontend/src/features/role-track/RoleTrack.vue
     - frontend/src/
-    - frontend/test/
     - e2e/
     - scripts/generate-citations.mjs
     - .claude/skills/writing-a-lesson/SKILL.md
     - .claude/skills/maintaining-the-backlog/
     - docs/
+    - docs/research/practice/
     - jira.md
     - NOW.md
     - README.md

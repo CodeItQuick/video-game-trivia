@@ -1,16 +1,17 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { claimHistory, forgetClaim } from '../src/claim-history';
 import { HOST } from './support/api';
+import { signedOutToken } from './fixtures/auth.json';
 
 /**
- * QUIZ-136. The moment a player logs in the server knows them by their account,
- * so the history this browser holds has to be handed over or the sitting they
- * just finished stops being theirs.
- */
-const okClaim = (claimed = true) =>
+QUIZ-136. The moment a player logs in the server knows them by their account,
+so the history this browser holds has to be handed over or the sitting they
+just finished stops being theirs.
+*/
+const okClaim = (isClaimed = true) =>
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
     ok: true,
-    json: () => Promise.resolve({ claimed }),
+    json: () => Promise.resolve({ claimed: isClaimed }),
   }));
 
 beforeEach(() => {
@@ -27,7 +28,7 @@ describe('claiming a browser history', () => {
   it('does nothing when nobody is logged in', async () => {
     okClaim();
 
-    expect(await claimHistory(HOST, null)).toBe(false);
+    expect(await claimHistory(HOST, signedOutToken)).toBe(false);
     expect(vi.mocked(fetch)).not.toHaveBeenCalled();
   });
 

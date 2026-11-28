@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/ai_workflow_questions/junior.js';
-import midQuestions from '../src/ai_workflow_questions/mid.js';
-import seniorQuestions from '../src/ai_workflow_questions/senior.js';
-import staffQuestions from '../src/ai_workflow_questions/staff.js';
-import { AI_WORKFLOW_CATEGORIES } from '../src/ai_workflow_questions/ai-workflow-categories.js';
-import { categoryOf } from './support/categories.js';
+import juniorQuestions from '../src/ai-workflow-questions/junior.js';
+import midQuestions from '../src/ai-workflow-questions/mid.js';
+import seniorQuestions from '../src/ai-workflow-questions/senior.js';
+import staffQuestions from '../src/ai-workflow-questions/staff.js';
+import { AI_WORKFLOW_CATEGORIES } from '../src/ai-workflow-questions/ai-workflow-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-411. The AI-Assisted Workflow bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-411. The AI-Assisted Workflow bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,
@@ -52,7 +52,7 @@ describe('the AI-Assisted Workflow bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...AI_WORKFLOW_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -70,9 +70,6 @@ describe('the floor under each AI-Assisted Workflow category', () => {
     // QUIZ-421 raised it to 65, the size of the same two lines after round 4.
     // QUIZ-422 raised it to 80, the size of every line after round 5.
     const QUESTIONS_PER_CATEGORY = 80;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = AI_WORKFLOW_CATEGORIES.filter(

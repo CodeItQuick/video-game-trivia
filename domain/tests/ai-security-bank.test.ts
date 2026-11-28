@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/ai_security_questions/junior.js';
-import midQuestions from '../src/ai_security_questions/mid.js';
-import seniorQuestions from '../src/ai_security_questions/senior.js';
-import staffQuestions from '../src/ai_security_questions/staff.js';
-import { AI_SECURITY_CATEGORIES } from '../src/ai_security_questions/ai-security-categories.js';
-import { categoryOf } from './support/categories.js';
+import juniorQuestions from '../src/ai-security-questions/junior.js';
+import midQuestions from '../src/ai-security-questions/mid.js';
+import seniorQuestions from '../src/ai-security-questions/senior.js';
+import staffQuestions from '../src/ai-security-questions/staff.js';
+import { AI_SECURITY_CATEGORIES } from '../src/ai-security-questions/ai-security-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-449. The AI Security bank is grouped into subcategories worth choosing
- * between, and the topic picker reads the first tag of every question. A
- * question tagged outside the vocabulary is a topic nobody can pick, so it
- * fails here rather than going quietly missing from the picker.
- */
+QUIZ-449. The AI Security bank is grouped into subcategories worth choosing
+between, and the topic picker reads the first tag of every question. A
+question tagged outside the vocabulary is a topic nobody can pick, so it
+fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,
@@ -52,7 +52,7 @@ describe('the AI Security bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...AI_SECURITY_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -69,9 +69,6 @@ describe('the floor under each AI Security category', () => {
     // QUIZ-460 raised it to 66, the size of Injection Defenses and
     // Hallucinated Packages at 400.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = AI_SECURITY_CATEGORIES.filter(

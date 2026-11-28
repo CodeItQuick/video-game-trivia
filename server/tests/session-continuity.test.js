@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
 
 const require = createRequire(import.meta.url);
@@ -8,9 +8,9 @@ const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner
 afterEach(() => vi.restoreAllMocks());
 
 /**
- * The first developer question as a draw at Math.random() 0 shows it: easy[0],
- * in the answer ordering [0,1,2,4] (tiered-questioner.ts:130-150).
- */
+The first developer question as a draw at Math.random() 0 shows it: easy[0],
+in the answer ordering [0,1,2,4] (tiered-questioner.ts:130-150).
+*/
 function firstDeveloperQuestionDrawnAtZero() {
     const [drawn] = QuestionerFactory.create('developer').easy;
     return [drawn.message(), drawn.answer(0), drawn.answer(1), drawn.answer(2), drawn.answer(4), '', ''];
@@ -62,8 +62,8 @@ describe('a session served by a second instance', () => {
     it('still refuses a session id that was never created', async () => {
         const app = await readyApp();
 
-        const res = await app.fastify.inject({ method: 'GET', url: '/api/ask-question?session_id=never' });
+        const response = await app.fastify.inject({ method: 'GET', url: '/api/ask-question?session_id=never' });
 
-        expect(res.statusCode).toBe(404);
+        expect(response.statusCode).toBe(404);
     });
 });

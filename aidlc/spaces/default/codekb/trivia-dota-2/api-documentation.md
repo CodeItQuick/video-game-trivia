@@ -16,7 +16,11 @@ Every route is under `/api`. Identity comes from `resolvePlayer` in `server/src/
 
 `LessonSummary` is `{ id, title, questionCount, opening, minutes, group }`. `LessonView` is the `Lesson` type plus `claims` (`claimId`, `claim`, `grade`, `boundary`, `sources`), `questionCount`, `branchId` and `trackId`.
 
-`GET /api/lessons?area=ai_code_review` gives `[]` today, because no lesson has that area. `areaOf('ai-code-review')` is `ai_code_review`. The routes need no change for a new area. `GET /api/lessons?area=ai_workflow` gives the 35 E58 lessons.
+`areaOf('ai-code-review')` is `ai_code_review`. The routes need no change for a new area. `GET /api/lessons?area=ai_workflow` gives the 35 E58 lessons.
+
+### Null in the Contract
+
+The lesson routes send `null` for an absent value: `status`, `branchId` and `trackId` above, and a citation source `year` (`year: number | null`, written by `scripts/generate-citations.mjs:88` and `:264`). The frontend tests stub these nulls. The unicorn/no-null fix (batch B6 in `code-quality-assessment.md`) must keep or change this contract on purpose. `JSON.stringify` drops a key whose value is `undefined`, so a client then sees no key in place of `null`.
 
 ### Track and Quiz Routes
 
@@ -43,7 +47,7 @@ Every route is under `/api`. Identity comes from `resolvePlayer` in `server/src/
 | `?folklore=<area>` | The folklore list |
 | `?track=<id>` | A role track (`frontend/src/track-link.ts`) |
 
-The branch id uses `-` and the area uses `_`. `RoleTrack.vue` builds `?lessons=` with `branch.id.replace(/-/g, '_')`, and the domain uses `areaOf`.
+The branch id uses `-` and the area uses `_`. `RoleTrack.vue` builds `?lessons=` with `branch.id.replace(/-/g, '_')`, and the domain uses `areaOf`. The area id in the URL is data, not a file path, so the kebab-case renames do not change it.
 
 ## Domain Module Contracts (`domain/src/lessons/`)
 
@@ -59,6 +63,7 @@ The branch id uses `-` and the area uses `_`. `RoleTrack.vue` builds `?lessons=`
 | Command | Effect |
 |---|---|
 | `node .claude/skills/writing-a-lesson/scripts/claims-without-lesson.mjs <area>` | Prints each untaught claim id, then `<area>: N claims have no lesson`. Exits 1 when the list is empty. Reads `server/src/domain/dist`, so it needs a domain build first. `ai_code_review` printed "ai_code_review: 97 claims have no lesson" and exited 0 at commit 187e9661 |
-| `node scripts/check-lessons.mjs` | Prints each lesson problem to stderr and the untaught claim count of each area that has lessons. Exits 1 on any problem. An area with no lesson, such as `ai_code_review` today, prints no count |
-| `node scripts/generate-citations.mjs [--check]` | Writes or checks `domain/src/generated/`. `ai_code_review`, `ai_workflow`, `llm_apis`, `vibe_coding` and `agent_specs` are in `ENABLED_AREAS` (`generate-citations.mjs:44`) |
+| `node scripts/check-lessons.mjs` | Prints each lesson problem to stderr and the untaught claim count of each area that has lessons. Exits 1 on any problem |
+| `node scripts/generate-citations.mjs [--check]` | Writes or checks `domain/src/generated/`. `ai_code_review`, `ai_workflow`, `llm_apis`, `vibe_coding` and `agent_specs` are in `ENABLED_AREAS` (`generate-citations.mjs:44`). It reads each ledger's `Banks:` line as file paths and stops on a path that does not exist |
 | `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs [jira.md]` | Checks that each `### QUIZ-NNN · Title` ticket matches its summary table row and that each dependency resolves |
+| `npm run lint:domain`, `npm run lint:server`, `npm run lint:frontend` (root) | ESLint per package. Exit 1 on any error. Domain lints `src/` and `tests/`. Server lints `tests/`. Frontend lints `test/` |

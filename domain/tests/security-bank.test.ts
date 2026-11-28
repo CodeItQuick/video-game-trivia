@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import securityAnalystQuestions from '../src/security_questions/security_analyst.js';
-import penetrationTesterQuestions from '../src/security_questions/penetration_tester.js';
-import securityEngineerQuestions from '../src/security_questions/security_engineer.js';
-import cisoQuestions from '../src/security_questions/ciso.js';
-import { SECURITY_CATEGORIES } from '../src/security_questions/security-categories.js';
-import { categoryOf } from './support/categories.js';
+import securityAnalystQuestions from '../src/security-questions/security-analyst.js';
+import penetrationTesterQuestions from '../src/security-questions/penetration-tester.js';
+import securityEngineerQuestions from '../src/security-questions/security-engineer.js';
+import cisoQuestions from '../src/security-questions/ciso.js';
+import { SECURITY_CATEGORIES } from '../src/security-questions/security-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-283. The security bank is the eighth one grouped into subcategories
- * worth choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-283. The security bank is the eighth one grouped into subcategories
+worth choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...securityAnalystQuestions,
     ...penetrationTesterQuestions,
@@ -52,7 +52,7 @@ describe('the security bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...SECURITY_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -64,9 +64,6 @@ describe('the floor under each security category', () => {
     // the whole of Passwords & Authentication after the retag, and QUIZ-290
     // raised it to 18 with round 1, and QUIZ-292 to 30 with round 2, QUIZ-293 to 42 with round 3, QUIZ-294 to 54 with round 4, and QUIZ-295 to 66, where every category holds 66 to 67 of the 400.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = SECURITY_CATEGORIES.filter(

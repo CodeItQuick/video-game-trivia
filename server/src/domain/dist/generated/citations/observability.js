@@ -801,8 +801,7 @@ exports.citations = {
                     "n": 69,
                     "title": "Measuring the Quality of Experience of Web users",
                     "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/",
-                    "authors": "Bocchi et al.",
-                    "year": null
+                    "authors": "Bocchi et al."
                 }
             ]
         }
@@ -2555,8 +2554,7 @@ exports.citations = {
                     "n": 44,
                     "title": "Mach: A Pluggable Metrics Storage Engine for the Age of Observability",
                     "url": "https://consensus.app/papers/details/ccb509c7b6115e4fbb8000c7c5354ca5/",
-                    "authors": "Solleza et al.",
-                    "year": null
+                    "authors": "Solleza et al."
                 }
             ]
         }
@@ -2752,8 +2750,7 @@ exports.citations = {
                     "n": 81,
                     "title": "Log2: A Cost-Aware Logging Mechanism for Performance Diagnosis",
                     "url": "https://consensus.app/papers/details/548fa73105725e7789f11b8d1be0122d/",
-                    "authors": "Ding et al.",
-                    "year": null
+                    "authors": "Ding et al."
                 }
             ]
         }
@@ -3443,8 +3440,7 @@ exports.citations = {
                     "n": 69,
                     "title": "Measuring the Quality of Experience of Web users",
                     "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/",
-                    "authors": "Bocchi et al.",
-                    "year": null
+                    "authors": "Bocchi et al."
                 }
             ]
         }
@@ -3481,8 +3477,7 @@ exports.citations = {
                     "n": 81,
                     "title": "Log2: A Cost-Aware Logging Mechanism for Performance Diagnosis",
                     "url": "https://consensus.app/papers/details/548fa73105725e7789f11b8d1be0122d/",
-                    "authors": "Ding et al.",
-                    "year": null
+                    "authors": "Ding et al."
                 }
             ]
         }
@@ -3538,8 +3533,7 @@ exports.citations = {
                     "n": 81,
                     "title": "Log2: A Cost-Aware Logging Mechanism for Performance Diagnosis",
                     "url": "https://consensus.app/papers/details/548fa73105725e7789f11b8d1be0122d/",
-                    "authors": "Ding et al.",
-                    "year": null
+                    "authors": "Ding et al."
                 }
             ]
         }
@@ -3633,8 +3627,7 @@ exports.citations = {
                     "n": 46,
                     "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
                     "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
-                    "authors": "Dogga et al.",
-                    "year": null
+                    "authors": "Dogga et al."
                 },
                 {
                     "n": 45,
@@ -3773,8 +3766,7 @@ exports.citations = {
                     "n": 69,
                     "title": "Measuring the Quality of Experience of Web users",
                     "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/",
-                    "authors": "Bocchi et al.",
-                    "year": null
+                    "authors": "Bocchi et al."
                 }
             ]
         }
@@ -3977,8 +3969,7 @@ exports.citations = {
                     "n": 44,
                     "title": "Mach: A Pluggable Metrics Storage Engine for the Age of Observability",
                     "url": "https://consensus.app/papers/details/ccb509c7b6115e4fbb8000c7c5354ca5/",
-                    "authors": "Solleza et al.",
-                    "year": null
+                    "authors": "Solleza et al."
                 }
             ]
         }
@@ -4091,8 +4082,7 @@ exports.citations = {
                     "n": 46,
                     "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
                     "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
-                    "authors": "Dogga et al.",
-                    "year": null
+                    "authors": "Dogga et al."
                 }
             ]
         }
@@ -4207,8 +4197,7 @@ exports.citations = {
                     "n": 44,
                     "title": "Mach: A Pluggable Metrics Storage Engine for the Age of Observability",
                     "url": "https://consensus.app/papers/details/ccb509c7b6115e4fbb8000c7c5354ca5/",
-                    "authors": "Solleza et al.",
-                    "year": null
+                    "authors": "Solleza et al."
                 }
             ]
         }
@@ -4430,8 +4419,7 @@ exports.citations = {
                     "n": 46,
                     "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
                     "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
-                    "authors": "Dogga et al.",
-                    "year": null
+                    "authors": "Dogga et al."
                 },
                 {
                     "n": 45,
@@ -4532,8 +4520,7 @@ exports.citations = {
                     "n": 46,
                     "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
                     "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
-                    "authors": "Dogga et al.",
-                    "year": null
+                    "authors": "Dogga et al."
                 },
                 {
                     "n": 45,
@@ -4781,8 +4768,7 @@ exports.citations = {
                     "n": 46,
                     "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
                     "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
-                    "authors": "Dogga et al.",
-                    "year": null
+                    "authors": "Dogga et al."
                 }
             ]
         }
@@ -4800,8 +4786,7 @@ exports.citations = {
                     "n": 69,
                     "title": "Measuring the Quality of Experience of Web users",
                     "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/",
-                    "authors": "Bocchi et al.",
-                    "year": null
+                    "authors": "Bocchi et al."
                 }
             ]
         }
@@ -5085,8 +5070,7 @@ exports.citations = {
                     "n": 46,
                     "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
                     "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
-                    "authors": "Dogga et al.",
-                    "year": null
+                    "authors": "Dogga et al."
                 },
                 {
                     "n": 45,
@@ -5379,8 +5363,7 @@ exports.citations = {
                     "n": 81,
                     "title": "Log2: A Cost-Aware Logging Mechanism for Performance Diagnosis",
                     "url": "https://consensus.app/papers/details/548fa73105725e7789f11b8d1be0122d/",
-                    "authors": "Ding et al.",
-                    "year": null
+                    "authors": "Ding et al."
                 }
             ]
         }
@@ -5851,8 +5834,7 @@ exports.citations = {
                     "n": 44,
                     "title": "Mach: A Pluggable Metrics Storage Engine for the Age of Observability",
                     "url": "https://consensus.app/papers/details/ccb509c7b6115e4fbb8000c7c5354ca5/",
-                    "authors": "Solleza et al.",
-                    "year": null
+                    "authors": "Solleza et al."
                 }
             ]
         }
@@ -5889,8 +5871,7 @@ exports.citations = {
                     "n": 46,
                     "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
                     "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
-                    "authors": "Dogga et al.",
-                    "year": null
+                    "authors": "Dogga et al."
                 }
             ]
         }
@@ -6345,8 +6326,7 @@ exports.citations = {
                     "n": 46,
                     "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
                     "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
-                    "authors": "Dogga et al.",
-                    "year": null
+                    "authors": "Dogga et al."
                 }
             ]
         }
@@ -6922,8 +6902,7 @@ exports.citations = {
                     "n": 46,
                     "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
                     "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
-                    "authors": "Dogga et al.",
-                    "year": null
+                    "authors": "Dogga et al."
                 }
             ]
         }
@@ -7411,8 +7390,7 @@ exports.citations = {
                     "n": 69,
                     "title": "Measuring the Quality of Experience of Web users",
                     "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/",
-                    "authors": "Bocchi et al.",
-                    "year": null
+                    "authors": "Bocchi et al."
                 }
             ]
         }

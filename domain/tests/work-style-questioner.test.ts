@@ -1,12 +1,13 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { interleaveByFactor, WorkStyleQuestioner } from '../src/questioners/work-style-questioner.js';
-import { workStyleBank } from '../src/work_style_questions/index.js';
-import { WORK_STYLE_FACTORS } from '../src/work_style_questions/work-style-question.js';
+import { workStyleBank } from '../src/work-style-questions/index.js';
+import { WORK_STYLE_FACTORS } from '../src/work-style-questions/work-style-question.js';
 import { factorsPerWindow, adjacentRepeatsAcross, distinctOrderings } from "./support/interleaving.js";
 import {
     everyFactorAt, playSitting, favourTheFactor, opposeTheFactor, neutral,
     aboveTheScale, belowTheScale, favourPatienceOnly,
 } from "./support/sittings.js";
+import { byCodeUnit, sortedCopy } from './support/sorting.js';
 
 const SITTING = 99;
 const FACTORS = 9;
@@ -23,8 +24,10 @@ describe('interleaveByFactor', () => {
     it('orders only questions that exist in the bank', () => {
         const ordered = interleaveByFactor(workStyleBank);
 
-        expect([...new Set(ordered.map(q => q.question))].sort())
-            .toEqual([...new Set(workStyleBank.map(q => q.question))].sort());
+        const orderedStems = new Set(ordered.map(q => q.question));
+        const bankStems = new Set(workStyleBank.map(q => q.question));
+
+        expect(sortedCopy(orderedStems, byCodeUnit)).toEqual(sortedCopy(bankStems, byCodeUnit));
     });
 
     it('returns a permutation of the bank, not just the same set', () => {
@@ -34,8 +37,8 @@ describe('interleaveByFactor', () => {
         const ordered = interleaveByFactor(workStyleBank);
 
         expect(ordered).not.toContain(undefined);
-        expect(ordered.map(q => q.question).sort())
-            .toEqual(workStyleBank.map(q => q.question).sort());
+        expect(sortedCopy(ordered.map(q => q.question), byCodeUnit))
+            .toEqual(sortedCopy(workStyleBank.map(q => q.question), byCodeUnit));
     });
 
     it('leaves the bank untouched', () => {
@@ -46,7 +49,7 @@ describe('interleaveByFactor', () => {
 
     it('puts all nine factors in each window of nine', () => {
         expect(factorsPerWindow(interleaveByFactor(workStyleBank)))
-            .toEqual(Array<number>(WINDOWS).fill(FACTORS));
+            .toEqual(Array.from({ length: WINDOWS }, () => FACTORS));
     });
 
     it('never places two questions of the same factor back to back', () => {
@@ -139,7 +142,7 @@ describe('WorkStyleQuestioner', () => {
         const questioner = new WorkStyleQuestioner();
         questioner.displayQuestionAndAnswers();
         // The lowest option weighs 1 of 5: answer() in src/questioners/work-style-questioner.ts.
-        expect(questioner.answer(0).partialCredit).toBe(0.2);
+        expect(questioner.answer(0).partialCredit).toBeCloseTo(0.2, 10);
     });
 
     it('orders exactly five answer indices, 0 through 4', () => {
@@ -188,7 +191,7 @@ describe('WorkStyleQuestioner', () => {
         playSitting(questioner, neutral);
 
         const scores = questioner.getPersonalityScores() as Record<string, number>;
-        expect(Object.keys(scores).sort()).toEqual([...WORK_STYLE_FACTORS].sort());
+        expect(sortedCopy(Object.keys(scores), byCodeUnit)).toEqual(sortedCopy(WORK_STYLE_FACTORS, byCodeUnit));
     });
 
     it('names the strongest factor as the personality type', () => {
@@ -216,6 +219,6 @@ describe('WorkStyleQuestioner', () => {
         const second = new WorkStyleQuestioner().getDrawnQuestionTexts();
 
         expect(first.join('|')).not.toBe(second.join('|'));
-        expect([...first].sort()).toEqual([...second].sort());
+        expect(sortedCopy(first, byCodeUnit)).toEqual(sortedCopy(second, byCodeUnit));
     });
 });

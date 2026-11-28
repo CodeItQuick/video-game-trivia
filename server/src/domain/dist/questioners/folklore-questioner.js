@@ -8,20 +8,24 @@ exports.interleaveByArea = interleaveByArea;
 const question_js_1 = require("../question.js");
 const practice_citations_js_1 = require("../generated/practice-citations.js");
 /**
- * The folklore hunt. QUIZ-080.
- *
- * Four widely held claims about one area, three of them graded by the evidence
- * ledgers and one graded folklore. The player names the one the research does
- * not support.
- *
- * Nothing here is authored. Every claim, its grade and its sources come from
- * `docs/research/practice/` through the generated citations module, so an area
- * with no ledger contributes no questions and the mode cannot outrun the
- * research behind it.
- */
-/** Grades a claim can carry and still be offered as supported. */
-const SUPPORTED = ['strong', 'moderate'];
-/** Claims per question: one folklore and three supported. */
+The folklore hunt. QUIZ-080.
+
+Four widely held claims about one area, three of them graded by the evidence
+ledgers and one graded folklore. The player names the one the research does
+not support.
+
+Nothing here is authored. Every claim, its grade and its sources come from
+`docs/research/practice/` through the generated citations module, so an area
+with no ledger contributes no questions and the mode cannot outrun the
+research behind it.
+*/
+/**
+Grades a claim can carry and still be offered as supported.
+*/
+const SUPPORTED = new Set(['strong', 'moderate']);
+/**
+Claims per question: one folklore and three supported.
+*/
 const SUPPORTED_PER_QUESTION = 3;
 const AREA_LABELS = {
     software_testing: 'Software Testing',
@@ -33,48 +37,54 @@ const AREA_LABELS = {
     frontend: 'Frontend',
     dsa: 'Data Structures & Algorithms'
 };
-/** The area's name for a player, or the raw key when a new ledger has no label yet. */
+/**
+The area's name for a player, or the raw key when a new ledger has no label yet.
+*/
 function areaLabel(area) {
     return AREA_LABELS[area] ?? area;
 }
 /**
- * Every claim the ledgers carry, once each. The generated module is keyed by
- * question stem, so one claim appears under every question it backs.
- */
+Every claim the ledgers carry, once each. The generated module is keyed by
+question stem, so one claim appears under every question it backs.
+*/
 function gradedClaims() {
     const byId = new Map();
     for (const citations of Object.values(practice_citations_js_1.citationsByStem)) {
         for (const citation of citations)
             byId.set(citation.claimId, citation);
     }
-    return [...byId.values()];
+    return Array.from(byId, ([, citation]) => citation);
 }
 function shuffled(items) {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
         const swap = Math.floor(Math.random() * (index + 1));
-        [copy[index], copy[swap]] = [copy[swap], copy[index]];
+        const held = copy[index];
+        copy[index] = copy[swap];
+        copy[swap] = held;
     }
     return copy;
 }
 /**
- * One question per folklore claim, with three supported claims from the same
- * area beside it.
- *
- * Same area on purpose: four claims drawn from four areas would be told apart
- * by their subject rather than by their evidence, which is not the question
- * being asked.
- */
+One question per folklore claim, with three supported claims from the same
+area beside it.
+
+Same area on purpose: four claims drawn from four areas would be told apart
+by their subject rather than by their evidence, which is not the question
+being asked.
+*/
 function folkloreQuestions() {
     const claims = gradedClaims();
     const supportedByArea = new Map();
     for (const claim of claims) {
-        if (!SUPPORTED.includes(claim.grade))
+        if (!SUPPORTED.has(claim.grade))
             continue;
         supportedByArea.set(claim.area, [...(supportedByArea.get(claim.area) ?? []), claim]);
     }
     const questions = [];
-    for (const folklore of claims.filter(claim => claim.grade === 'folklore')) {
+    for (const folklore of claims) {
+        if (folklore.grade !== 'folklore')
+            continue;
         const pool = supportedByArea.get(folklore.area) ?? [];
         if (pool.length < SUPPORTED_PER_QUESTION)
             continue;
@@ -88,17 +98,17 @@ function folkloreQuestions() {
     return questions;
 }
 /**
- * The questions of each area in turn, so two questions running never name the
- * same area. Their stems differ only by area, and a repeated stem reads as the
- * same question asked twice.
- */
+The questions of each area in turn, so two questions running never name the
+same area. Their stems differ only by area, and a repeated stem reads as the
+same question asked twice.
+*/
 function interleaveByArea(questions) {
     const byArea = new Map();
     for (const question of questions) {
         const area = question.tags()[0] ?? '';
         byArea.set(area, [...(byArea.get(area) ?? []), question]);
     }
-    const queues = shuffled([...byArea.values()].map(area => shuffled(area)));
+    const queues = shuffled(Array.from(byArea.values(), area => shuffled(area)));
     const ordered = [];
     while (queues.some(queue => queue.length > 0)) {
         for (const queue of queues) {
@@ -109,7 +119,9 @@ function interleaveByArea(questions) {
     }
     return ordered;
 }
-/** Every ordering of four answers, so the folklore claim lands in each slot equally often. */
+/**
+Every ordering of four answers, so the folklore claim lands in each slot equally often.
+*/
 function orderingsOf(slots) {
     if (slots.length <= 1)
         return [slots];
@@ -143,15 +155,19 @@ class FolkloreQuestioner {
     displayCategory() {
         return `The category is ${this.getCurrentCategory()}`;
     }
-    /** The area the claims came from, which is what the statistics break down by. */
+    /**
+    The area the claims came from, which is what the statistics break down by.
+    */
     getCurrentCategory() {
         return this.currentQuestion?.tags()[0] ?? 'Evidence';
     }
     answer(guess) {
         const isCorrect = this.currentOrdering[guess] === 2;
-        return { isCorrect, partialCredit: isCorrect ? 1.0 : 0 };
+        return { isCorrect, partialCredit: isCorrect ? 1 : 0 };
     }
-    /** No tiers to climb: every claim is as hard as the ledger made it. */
+    /**
+    No tiers to climb: every claim is as hard as the ledger made it.
+    */
     onAnswerResult() {
         return { resetCorrect: false, resetWrong: false };
     }
@@ -160,7 +176,7 @@ class FolkloreQuestioner {
     getCurrentQuestionMmr() { return this.currentQuestion?.mmr() ?? 100; }
     getCurrentQuestionTags() { return this.currentQuestion?.tags() ?? []; }
     getCurrentAnswerOrdering() { return this.currentOrdering; }
-    getPersonalityType() { return null; }
-    getPersonalityScores() { return null; }
+    getPersonalityType() { return; }
+    getPersonalityScores() { return; }
 }
 exports.FolkloreQuestioner = FolkloreQuestioner;

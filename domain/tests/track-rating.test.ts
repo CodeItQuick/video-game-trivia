@@ -1,13 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import { trackRating } from '../src/track-rating.js';
 import { thresholdFor } from '../src/branch-rating.js';
+import { branchWithNoBank } from './fixtures/track-rating.json';
 
 // A 400-top bank, which is twelve of the fourteen. Its threshold is 2,400.
 const THRESHOLD = thresholdFor(400);
 
-/** A branch with this much progress against the standard threshold. */
-const at = (progress: number, complete = progress >= THRESHOLD) =>
-    ({ progress, threshold: THRESHOLD, complete });
+/**
+A branch with this much progress against the standard threshold.
+*/
+const at = (progress: number, isComplete = progress >= THRESHOLD) =>
+    ({ progress, threshold: THRESHOLD, complete: isComplete });
 
 const UNSTARTED = at(0);
 const FINISHED = at(THRESHOLD);
@@ -15,7 +18,7 @@ const FINISHED = at(THRESHOLD);
 describe('trackRating', () => {
     it('scores a role with no rateable branch at zero rather than dividing by nothing', () => {
         expect(trackRating([])).toEqual({ score: 0, complete: 0, rateable: 0 });
-        expect(trackRating([null, null])).toEqual({ score: 0, complete: 0, rateable: 0 });
+        expect(trackRating([branchWithNoBank, branchWithNoBank])).toEqual({ score: 0, complete: 0, rateable: 0 });
     });
 
     it('scores a role nobody has sat at zero', () => {
@@ -34,15 +37,15 @@ describe('trackRating', () => {
     });
 
     /**
-     * The reason for the change. Rungs are quarters, so a mean of rungs moves in
-     * 25% steps. Progress holds a finer figure and the roll-up now reports it.
-     */
+    The reason for the change. Rungs are quarters, so a mean of rungs moves in
+    25% steps. Progress holds a finer figure and the roll-up now reports it.
+    */
     it('reports a figure between the rungs, which a mean of rungs could not', () => {
         expect(trackRating([at(600), at(300)]).score).toBe(19);
     });
 
     it('counts a branch with no bank neither for nor against the player', () => {
-        expect(trackRating([FINISHED, null]))
+        expect(trackRating([FINISHED, branchWithNoBank]))
             .toEqual({ score: 100, complete: 1, rateable: 1 });
     });
 

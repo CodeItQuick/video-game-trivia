@@ -1,0 +1,4 @@
+{
+  "toolSelectionNotDone": { "tool-selection": null },
+  "toolSelectionCompletedOnly": { "tool-selection": "completed", "why-agents-fail": null }
+}

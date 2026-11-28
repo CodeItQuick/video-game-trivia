@@ -32,9 +32,9 @@ export interface IQuestioner {
     // Total questions needed to complete one quiz session.
     readonly totalQuestionsNeeded: number;
 
-    // Personality results — null for non-personality quizzes.
-    getPersonalityType(): string | null;
+    // Personality results — undefined for non-personality quizzes.
+    getPersonalityType(): string | undefined;
     // Personality/profile scores keyed by dimension or factor.
     // MBTI: { EI, NS, TF, JP }. Work Style: nine factor slugs.
-    getPersonalityScores(): Record<string, number> | null;
+    getPersonalityScores(): Record<string, number> | undefined;
 }

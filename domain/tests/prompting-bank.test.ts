@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/prompting_questions/junior.js';
-import midQuestions from '../src/prompting_questions/mid.js';
-import seniorQuestions from '../src/prompting_questions/senior.js';
-import staffQuestions from '../src/prompting_questions/staff.js';
-import { PROMPTING_CATEGORIES } from '../src/prompting_questions/prompting-categories.js';
-import { categoryOf } from './support/categories.js';
+import juniorQuestions from '../src/prompting-questions/junior.js';
+import midQuestions from '../src/prompting-questions/mid.js';
+import seniorQuestions from '../src/prompting-questions/senior.js';
+import staffQuestions from '../src/prompting-questions/staff.js';
+import { PROMPTING_CATEGORIES } from '../src/prompting-questions/prompting-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-333. The Prompting bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-333. The Prompting bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,
@@ -52,7 +52,7 @@ describe('the Prompting bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...PROMPTING_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -64,9 +64,6 @@ describe('the floor under each Prompting category', () => {
     // the whole of Personas & Tone after the retag, and QUIZ-339 raised it to
     // 16 with round 1. Each later round raises it to the new minimum.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = PROMPTING_CATEGORIES.filter(

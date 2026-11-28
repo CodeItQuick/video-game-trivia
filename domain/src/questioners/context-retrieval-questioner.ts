@@ -1,9 +1,9 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import juniorQuestions from '../context_retrieval_questions/junior.js';
-import midQuestions from '../context_retrieval_questions/mid.js';
-import seniorQuestions from '../context_retrieval_questions/senior.js';
-import staffQuestions from '../context_retrieval_questions/staff.js';
-import { CONTEXT_RETRIEVAL_CATEGORIES } from '../context_retrieval_questions/context-retrieval-categories.js';
+import juniorQuestions from '../context-retrieval-questions/junior.js';
+import midQuestions from '../context-retrieval-questions/mid.js';
+import seniorQuestions from '../context-retrieval-questions/senior.js';
+import staffQuestions from '../context-retrieval-questions/staff.js';
+import { CONTEXT_RETRIEVAL_CATEGORIES } from '../context-retrieval-questions/context-retrieval-categories.js';
 
 export class ContextRetrievalQuestioner extends TieredQuestioner {
     readonly categories: readonly string[] = CONTEXT_RETRIEVAL_CATEGORIES;

@@ -5,8 +5,8 @@
 // exactly the way a length outlier is. See the Option Parallelism section of
 // SKILL.md. Companion to answer-length-stats.mjs and stem-stats.mjs.
 //
-//   node scripts/option-parallelism.mjs domain/src/software_testing_questions
-//   node scripts/option-parallelism.mjs domain/src/software_testing_questions/senior_tester.ts
+//   node scripts/option-parallelism.mjs domain/src/software-testing-questions
+//   node scripts/option-parallelism.mjs domain/src/software-testing-questions/senior-tester.ts
 //
 // Exits 1 when any question is flagged, so it can gate a commit.
 //

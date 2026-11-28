@@ -25,10 +25,10 @@ views, one definition, one test. That is the intersection.
 ## Domain half — always first
 
 ```
-domain/src/<topic>_questions/<tier-1>.ts      10 questions
-domain/src/<topic>_questions/<tier-2>.ts      10 questions
-domain/src/<topic>_questions/<tier-3>.ts      10 questions
-domain/src/<topic>_questions/<tier-4>.ts      10 questions
+domain/src/<topic>-questions/<tier-1>.ts      10 questions
+domain/src/<topic>-questions/<tier-2>.ts      10 questions
+domain/src/<topic>-questions/<tier-3>.ts      10 questions
+domain/src/<topic>-questions/<tier-4>.ts      10 questions
 domain/src/questioners/<topic>-questioner.ts   extends TieredQuestioner
 domain/src/questioners/questioner-factory.ts   one `if` line + one import
 domain/tests/questioner-factory.test.ts       one case for the new type
@@ -64,7 +64,7 @@ frontend/src/quizzes/<topic>/<topic>-quiz.definition.ts
 frontend/src/quizzes/<topic>/GameOver.vue               only if not tiered; see The views
 frontend/src/quizzes/<topic>/Statistics.vue             only if not tiered; see The views
 frontend/src/quiz-registry/quiz-registry.ts             import + array entry
-frontend/test/features/game-over/Statistics.test.ts     questionerType union
+frontend/test/features/game-over/statistics.test.ts     questionerType union
 ```
 
 Plus, for any quiz with a personality or profile result:

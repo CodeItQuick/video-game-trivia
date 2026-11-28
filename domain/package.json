@@ -23,6 +23,8 @@
     "@vitest/coverage-v8": "^4.0.16",
     "@vue/tsconfig": "^0.8.1",
     "eslint-plugin-ai-feedback": "github:CodeItQuick/eslint-plugin-ai-feedback",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eslint-plugin-unicorn": "^80.0.0",
     "ts-node": "^10.9.2",
     "typescript": "~5.9.3",
     "vitest": "4.0.16"

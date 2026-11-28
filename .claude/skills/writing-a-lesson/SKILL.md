@@ -1,6 +1,6 @@
 ---
 name: writing-a-lesson
-description: Use when a bank needs its next batch of lessons in domain/src/lessons/<area>.ts, or when a QUIZ- ticket asks for a lesson batch. Also use when scripts/check-lessons.mjs reports claims with no lesson. Also use when the domain build fails a lesson on its word count, a paragraph or an apply step. Also use when a reviewer finds lesson text that states more than its ledger row.
+description: Use when a bank needs its next batch of lessons in domain/src/lessons/<area>.ts (kebab-case, so llm-apis.ts for llm_apis), or when a QUIZ- ticket asks for a lesson batch. Also use when scripts/check-lessons.mjs reports claims with no lesson. Also use when the domain build fails a lesson on its word count, a paragraph or an apply step. Also use when a reviewer finds lesson text that states more than its ledger row.
 ---
 
 # Writing a Lesson
@@ -61,7 +61,7 @@ a claim that the ledger does not grade goes to `evidence-based-practice-question
 
 ## Scope
 
-**In:** one batch of lessons for one area, in `domain/src/lessons/<area>.ts` and
+**In:** one batch of lessons for one area, in `domain/src/lessons/<area>.ts` (kebab-case: `llm-apis.ts` for `llm_apis`) and
 `domain/src/lessons/index.ts`, with the built `server/src/domain/dist` output.
 
 **Out:** `LessonPage.vue`, the track page and the lesson routes. These are
@@ -137,7 +137,7 @@ The ledger is `docs/research/practice/<area>.md`. The script lists only `strong`
 and `moderate` claims with a `key` role, so it removes claims that key no question.
 
 If the area has no lesson yet, the first batch adds four things: a new
-`domain/src/lessons/<area>.ts` with `area: '<area>'` on each lesson, its import
+`domain/src/lessons/<area>.ts` (kebab-case, so `llm-apis.ts` for `llm_apis`) with `area: '<area>'` on each lesson, its import
 and entries in `domain/src/lessons/index.ts`, the four banks of the area in
 `lessonBanks` in `domain/src/lessons/boss-fight.ts`, and the per-area count
 literal in `server/tests/role-track.test.js`. Without the `lessonBanks` entry,

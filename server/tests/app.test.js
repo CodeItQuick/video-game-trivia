@@ -1,4 +1,4 @@
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { playToGameOver, startSitting } from './support/sittings.js';
 import { buildApp, buildHandler } from './support/app.js';
@@ -8,8 +8,8 @@ import { storeResults } from './support/results.js';
 const require = createRequire(import.meta.url);
 
 // The first question of each bank. A draw fixed at 0 asks it first.
-const FIRST_JUNIOR_DEV = require('../src/domain/dist/dev_questions/junior_dev.js').default[0];
-const FIRST_JUNIOR_TESTER = require('../src/domain/dist/software_testing_questions/junior_tester.js').default[0];
+const FIRST_JUNIOR_DEV = require('../src/domain/dist/dev-questions/junior-developer.js').default[0];
+const FIRST_JUNIOR_TESTER = require('../src/domain/dist/software-testing-questions/junior-tester.js').default[0];
 
 // app.js:152 makes a session id with crypto.randomUUID().
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -22,66 +22,65 @@ describe('API endpoints', () => {
         app = buildApp();
         await app.ready();
 
-        const res = await app.inject({ method: 'GET', url: '/api/' });
-        sessionId = JSON.parse(res.body).sessionId;
+        const response =await app.inject({ method: 'GET', url: '/api/' });
+        sessionId = JSON.parse(response.body).sessionId;
     });
 
     afterEach(() => vi.restoreAllMocks());
 
     /**
-     * Starts a sitting with Math.random() at 0. The draw then picks the easy
-     * tier (tiered-questioner.ts:189), the tier's first question (:138) and the
-     * answer ordering [0,1,2,4] (:130), so the answers keep bank order and
-     * answer_idx=3 is the correct one.
-     */
+    Starts a sitting with Math.random() at 0. The draw then picks the easy
+    tier (tiered-questioner.ts:189), the tier's first question (:138) and the
+    answer ordering [0,1,2,4] (:130), so the answers keep bank order and
+    answer_idx=3 is the correct one.
+    */
     async function startFixedSitting(questionerType) {
         vi.spyOn(Math, 'random').mockReturnValue(0);
-        const res = await app.inject({ method: 'GET', url: `/api/?questioner_type=${questionerType}` });
-        return JSON.parse(res.body).sessionId;
+        const response =await app.inject({ method: 'GET', url: `/api/?questioner_type=${questionerType}` });
+        return JSON.parse(response.body).sessionId;
     }
 
     describe('GET /api/', () => {
         it('returns 200 with a valid sessionId and developer questionerType by default', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/' });
-            expect(res.statusCode).toBe(200);
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: '/api/' });
+            expect(response.statusCode).toBe(200);
+            const body = JSON.parse(response.body);
             expect(body.gameInstanceMade).toBe(true);
             expect(body.sessionId).toMatch(UUID);
             expect(body.questionerType).toBe('developer');
         });
 
         it('returns the asked-for questionerType', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/?questioner_type=security' });
-            expect(res.statusCode).toBe(200);
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: '/api/?questioner_type=security' });
+            expect(response.statusCode).toBe(200);
+            const body = JSON.parse(response.body);
             expect(body.questionerType).toBe('security');
         });
 
         // QUIZ-108. The card is gone from the lobby, and a saved URL still
         // carries the type, so the refusal has to be here as well.
         it('refuses to start a hidden quiz', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/?questioner_type=mbti' });
-            expect(res.statusCode).toBe(404);
-            expect(JSON.parse(res.body)).toEqual({ error: 'Quiz not available' });
+            const response =await app.inject({ method: 'GET', url: '/api/?questioner_type=mbti' });
+            expect(response.statusCode).toBe(404);
+            expect(JSON.parse(response.body)).toEqual({ error: 'Quiz not available' });
         });
 
         it('creates a unique sessionId on each call', async () => {
-            const res1 = await app.inject({ method: 'GET', url: '/api/' });
-            const res2 = await app.inject({ method: 'GET', url: '/api/' });
-            expect(JSON.parse(res1.body).sessionId).not.toBe(JSON.parse(res2.body).sessionId);
+            const firstResponse = await app.inject({ method: 'GET', url: '/api/' });
+            const secondResponse = await app.inject({ method: 'GET', url: '/api/' });
+            expect(JSON.parse(firstResponse.body).sessionId).not.toBe(JSON.parse(secondResponse.body).sessionId);
         });
     });
 
     describe('GET /api/ask-question', () => {
-        beforeEach(async () => {
-        });
+        beforeEach(async () => {});
 
         it('returns the drawn question and its category with the correct player name', async () => {
             const fixedSessionId = await startFixedSitting('developer');
 
-            const res = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${fixedSessionId}` });
-            expect(res.statusCode).toBe(200);
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${fixedSessionId}` });
+            expect(response.statusCode).toBe(200);
+            const body = JSON.parse(response.body);
             expect(body.currentPlayer).toBe('player');
             // questioner.ts labels the easy tier.
             expect(body.category).toBe('The category is Junior Developer');
@@ -94,15 +93,15 @@ describe('API endpoints', () => {
         });
 
         it('returns 400 with an error message when session_id is missing', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/ask-question' });
-            expect(res.statusCode).toBe(400);
-            expect(JSON.parse(res.body).error).toBe('session_id is required');
+            const response =await app.inject({ method: 'GET', url: '/api/ask-question' });
+            expect(response.statusCode).toBe(400);
+            expect(JSON.parse(response.body).error).toBe('session_id is required');
         });
 
         it('returns 404 with an error message when session_id is unknown', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/ask-question?session_id=unknown' });
-            expect(res.statusCode).toBe(404);
-            expect(JSON.parse(res.body).error).toBe('Session not found');
+            const response =await app.inject({ method: 'GET', url: '/api/ask-question?session_id=unknown' });
+            expect(response.statusCode).toBe(404);
+            expect(JSON.parse(response.body).error).toBe('Session not found');
         });
     });
 
@@ -112,9 +111,9 @@ describe('API endpoints', () => {
         });
 
         it('increments totalQuestionsAnswered to 1 after answering', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-            expect(res.statusCode).toBe(200);
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+            expect(response.statusCode).toBe(200);
+            const body = JSON.parse(response.body);
             expect(body.totalQuestionsAnswered).toBe(1);
             expect(body.currentPlayer).toBe('player');
             expect(body.gameOver).toBe(false);
@@ -128,35 +127,35 @@ describe('API endpoints', () => {
 
             beforeEach(async () => {
                 vi.spyOn(Math, 'random').mockReturnValue(0);
-                const res = await app.inject({ method: 'GET', url: '/api/' });
-                fixedSessionId = JSON.parse(res.body).sessionId;
+                const response =await app.inject({ method: 'GET', url: '/api/' });
+                fixedSessionId = JSON.parse(response.body).sessionId;
             });
 
             afterEach(() => vi.restoreAllMocks());
 
             it('returns correctAnswer true for the right answer', async () => {
-                const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=3` });
-                expect(JSON.parse(res.body).correctAnswer).toBe(true);
+                const response =await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=3` });
+                expect(JSON.parse(response.body).correctAnswer).toBe(true);
             });
 
             it('returns correctAnswer false for a wrong answer', async () => {
-                const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=1` });
-                expect(JSON.parse(res.body).correctAnswer).toBe(false);
+                const response =await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=1` });
+                expect(JSON.parse(response.body).correctAnswer).toBe(false);
             });
 
             it('returns the MMR less half the question\'s worth after a wrong answer', async () => {
                 await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${fixedSessionId}` });
 
-                const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=1` });
+                const response =await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=1` });
                 // player.ts:34 deducts half the question's mmr from the starting 2000.
-                expect(JSON.parse(res.body).currentPlayerMMR).toBe(2000 - FIRST_JUNIOR_DEV.mmr / 2);
+                expect(JSON.parse(response.body).currentPlayerMMR).toBe(2000 - FIRST_JUNIOR_DEV.mmr / 2);
             });
 
             it('returns questionReview with the question text and answers', async () => {
                 await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${fixedSessionId}` });
 
-                const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=1` });
-                expect(JSON.parse(res.body).questionReview).toMatchObject({
+                const response =await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=1` });
+                expect(JSON.parse(response.body).questionReview).toMatchObject({
                     questionText: FIRST_JUNIOR_DEV.question,
                     answers: [FIRST_JUNIOR_DEV.a, FIRST_JUNIOR_DEV.b, FIRST_JUNIOR_DEV.c, FIRST_JUNIOR_DEV.e],
                     // game.ts:173. The correct answer, original index 2, shows third.
@@ -175,14 +174,14 @@ describe('API endpoints', () => {
             const explainedSessionId = await startFixedSitting('software-testing');
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${explainedSessionId}` });
 
-            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${explainedSessionId}&answer_idx=1` });
+            const response =await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${explainedSessionId}&answer_idx=1` });
 
-            expect(JSON.parse(res.body).questionReview.explanation).toBe(FIRST_JUNIOR_TESTER.explanation);
+            expect(JSON.parse(response.body).questionReview.explanation).toBe(FIRST_JUNIOR_TESTER.explanation);
         });
 
         it('returns a citations array on questionReview, empty for an unresearched bank', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+            const body = JSON.parse(response.body);
 
             // This session runs the developer bank, which is in no ledger. The
             // field must still be present: an absent array and an empty one
@@ -191,21 +190,21 @@ describe('API endpoints', () => {
         });
 
         it('returns an error payload when answer_idx is out of range', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=10` });
-            expect(res.statusCode).toBe(200);
-            expect(JSON.parse(res.body).error).toBe('Wrong Input');
+            const response =await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=10` });
+            expect(response.statusCode).toBe(200);
+            expect(JSON.parse(response.body).error).toBe('Wrong Input');
         });
 
         it('returns 400 with an error message when session_id is missing', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/answer-question?answer_idx=1' });
-            expect(res.statusCode).toBe(400);
-            expect(JSON.parse(res.body).error).toBe('session_id is required');
+            const response =await app.inject({ method: 'GET', url: '/api/answer-question?answer_idx=1' });
+            expect(response.statusCode).toBe(400);
+            expect(JSON.parse(response.body).error).toBe('session_id is required');
         });
 
         it('returns 404 with an error message when session_id is unknown', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/answer-question?session_id=unknown&answer_idx=1' });
-            expect(res.statusCode).toBe(404);
-            expect(JSON.parse(res.body).error).toBe('Session not found');
+            const response =await app.inject({ method: 'GET', url: '/api/answer-question?session_id=unknown&answer_idx=1' });
+            expect(response.statusCode).toBe(404);
+            expect(JSON.parse(response.body).error).toBe('Session not found');
         });
     });
 
@@ -218,9 +217,9 @@ describe('API endpoints', () => {
         });
 
         it('returns the correct player name and retains answered question count', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/end-turn?session_id=${sessionId}` });
-            expect(res.statusCode).toBe(200);
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/end-turn?session_id=${sessionId}` });
+            expect(response.statusCode).toBe(200);
+            const body = JSON.parse(response.body);
             expect(body.currentPlayer).toBe('player');
             expect(body.totalQuestionsAnswered).toBe(1);
             // player.ts:34 deducts half the question's mmr from the starting 2000.
@@ -228,15 +227,15 @@ describe('API endpoints', () => {
         });
 
         it('returns 400 with an error message when session_id is missing', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/end-turn' });
-            expect(res.statusCode).toBe(400);
-            expect(JSON.parse(res.body).error).toBe('session_id is required');
+            const response =await app.inject({ method: 'GET', url: '/api/end-turn' });
+            expect(response.statusCode).toBe(400);
+            expect(JSON.parse(response.body).error).toBe('session_id is required');
         });
 
         it('returns 404 with an error message when session_id is unknown', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/end-turn?session_id=unknown' });
-            expect(res.statusCode).toBe(404);
-            expect(JSON.parse(res.body).error).toBe('Session not found');
+            const response =await app.inject({ method: 'GET', url: '/api/end-turn?session_id=unknown' });
+            expect(response.statusCode).toBe(404);
+            expect(JSON.parse(response.body).error).toBe('Session not found');
         });
     });
 
@@ -249,58 +248,57 @@ describe('API endpoints', () => {
         });
 
         it('returns totalAttempts of 1 after one question answered', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
-            expect(res.statusCode).toBe(200);
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+            expect(response.statusCode).toBe(200);
+            const body = JSON.parse(response.body);
             expect(body.totalAttempts).toBe(1);
         });
 
         it('returns correctAnswers and incorrectAnswers that sum to totalAttempts', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+            const body = JSON.parse(response.body);
             expect(body.correctAnswers + body.incorrectAnswers).toBe(body.totalAttempts);
         });
 
         it('returns an accuracyRate of 0 after one wrong answer', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
-            expect(JSON.parse(res.body).accuracyRate).toBe(0);
+            const response =await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+            expect(JSON.parse(response.body).accuracyRate).toBe(0);
         });
 
         it('returns developer questionerType for a developer session', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+            const body = JSON.parse(response.body);
             expect(body.questionerType).toBe('developer');
             expect(body.personalityType).toBeUndefined();
         });
 
         it('returns 400 with an error message when session_id is missing', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/statistics' });
-            expect(res.statusCode).toBe(400);
-            expect(JSON.parse(res.body).error).toBe('session_id is required');
+            const response =await app.inject({ method: 'GET', url: '/api/statistics' });
+            expect(response.statusCode).toBe(400);
+            expect(JSON.parse(response.body).error).toBe('session_id is required');
         });
 
         it('returns 404 with an error message when session_id is unknown', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/statistics?session_id=unknown' });
-            expect(res.statusCode).toBe(404);
-            expect(JSON.parse(res.body).error).toBe('Session not found');
+            const response =await app.inject({ method: 'GET', url: '/api/statistics?session_id=unknown' });
+            expect(response.statusCode).toBe(404);
+            expect(JSON.parse(response.body).error).toBe('Session not found');
         });
     });
 
     describe('GET /api/question-history', () => {
-        beforeEach(async () => {
-        });
+        beforeEach(async () => {});
 
         it('returns no reviews before any question is answered', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
-            expect(res.statusCode).toBe(200);
-            expect(JSON.parse(res.body).reviews).toEqual([]);
+            const response =await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
+            expect(response.statusCode).toBe(200);
+            expect(JSON.parse(response.body).reviews).toEqual([]);
         });
 
         it('returns one review per answered question, in answer order', async () => {
             const stems = await playTurns(app, sessionId, 3, 1);
 
-            const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
-            const { reviews } = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
+            const { reviews } = JSON.parse(response.body);
             expect(reviews).toHaveLength(3);
             expect(reviews.map(review => review.questionText)).toEqual(stems);
         });
@@ -310,8 +308,8 @@ describe('API endpoints', () => {
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${fixedSessionId}` });
             await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${fixedSessionId}&answer_idx=2` });
 
-            const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${fixedSessionId}` });
-            const [review] = JSON.parse(res.body).reviews;
+            const response =await app.inject({ method: 'GET', url: `/api/question-history?session_id=${fixedSessionId}` });
+            const [review] = JSON.parse(response.body).reviews;
             expect(review).toMatchObject({
                 answers: [FIRST_JUNIOR_DEV.a, FIRST_JUNIOR_DEV.b, FIRST_JUNIOR_DEV.c, FIRST_JUNIOR_DEV.e],
                 // answer_idx is 1-based on the wire, 0-based in the review.
@@ -322,27 +320,27 @@ describe('API endpoints', () => {
         });
 
         it('returns 400 with an error message when session_id is missing', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/question-history' });
-            expect(res.statusCode).toBe(400);
-            expect(JSON.parse(res.body).error).toBe('session_id is required');
+            const response =await app.inject({ method: 'GET', url: '/api/question-history' });
+            expect(response.statusCode).toBe(400);
+            expect(JSON.parse(response.body).error).toBe('session_id is required');
         });
 
         it('returns 404 with an error message when session_id is unknown', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/question-history?session_id=unknown' });
-            expect(res.statusCode).toBe(404);
-            expect(JSON.parse(res.body).error).toBe('Session not found');
+            const response =await app.inject({ method: 'GET', url: '/api/question-history?session_id=unknown' });
+            expect(response.statusCode).toBe(404);
+            expect(JSON.parse(response.body).error).toBe('Session not found');
         });
     });
+
+    async function startSurvey() {
+        const startResponse = await app.inject({ method: 'GET', url: '/api/?questioner_type=work-style' });
+        const surveySessionId = JSON.parse(startResponse.body).sessionId;
+        return surveySessionId;
+    }
 
     describe('GET /api/statistics for a work-style survey', () => {
         // answer_idx is 1-based on the wire; 3 is the middle 'Neutral' choice.
         const NEUTRAL_ANSWER_IDX = 3;
-
-        async function startSurvey() {
-            const startRes = await app.inject({ method: 'GET', url: '/api/?questioner_type=work-style' });
-            const surveySessionId = JSON.parse(startRes.body).sessionId;
-            return surveySessionId;
-        }
 
         async function playFullSurvey() {
             const surveySessionId = await startSurvey();
@@ -353,15 +351,15 @@ describe('API endpoints', () => {
         it('needs 99 questions to finish', async () => {
             const surveySessionId = await startSurvey();
 
-            const res = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${surveySessionId}` });
-            expect(JSON.parse(res.body).totalQuestionsNeeded).toBe(99);
+            const response =await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${surveySessionId}` });
+            expect(JSON.parse(response.body).totalQuestionsNeeded).toBe(99);
         });
 
         it('asks a question from a named factor once a player exists', async () => {
             const surveySessionId = await startSurvey();
 
-            const res = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${surveySessionId}` });
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${surveySessionId}` });
+            const body = JSON.parse(response.body);
             expect(body.category).toContain('Work Style');
             expect(body.tags).toHaveLength(1);
         });
@@ -369,8 +367,8 @@ describe('API endpoints', () => {
         it('returns a nine-factor profile scored at 50 for a fully neutral sitting', async () => {
             const surveySessionId = await playFullSurvey();
 
-            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${surveySessionId}` });
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/statistics?session_id=${surveySessionId}` });
+            const body = JSON.parse(response.body);
 
             expect(body.questionerType).toBe('work-style');
             expect(Object.keys(body.personalityScores)).toHaveLength(9);
@@ -384,13 +382,13 @@ describe('API endpoints', () => {
         it('does not award MMR for a survey', async () => {
             const surveySessionId = await playFullSurvey();
 
-            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${surveySessionId}` });
-            expect(JSON.parse(res.body).totalMmrGained).toBe(0);
+            const response =await app.inject({ method: 'GET', url: `/api/statistics?session_id=${surveySessionId}` });
+            expect(JSON.parse(response.body).totalMmrGained).toBe(0);
         });
 
         it('omits the work-style profile for a developer session', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
-            const body = JSON.parse(res.body);
+            const response =await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+            const body = JSON.parse(response.body);
             expect(body.personalityScores).toBeUndefined();
             expect(body.personalityType).toBeUndefined();
         });
@@ -402,10 +400,10 @@ describe('API endpoints', () => {
         it('returns the stored result for a finished sitting', async () => {
             const finishedSessionId = await playToGameOver(app, 'developer');
 
-            const res = await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
+            const response =await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
 
-            expect(res.statusCode).toBe(200);
-            const body = JSON.parse(res.body);
+            expect(response.statusCode).toBe(200);
+            const body = JSON.parse(response.body);
             expect(body.sessionId).toBe(finishedSessionId);
             expect(body.questionerType).toBe('developer');
             // QUIZ-144. Nothing collects a name, so nothing is stored against
@@ -419,7 +417,7 @@ describe('API endpoints', () => {
             const finishedSessionId = await playToGameOver(app, 'developer');
             const live = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${finishedSessionId}` });
 
-            const res = await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
+            const response =await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
 
             // QUIZ-076, QUIZ-077 and QUIZ-082. None of the three is stored:
             // the map reads the player's whole history, the rank reads every
@@ -427,31 +425,31 @@ describe('API endpoints', () => {
             // result already carries. A stored result is a record of one
             // sitting.
             const { tagMastery, cohort, beliefAudit, ...reported } = JSON.parse(live.body);
-            expect(JSON.parse(res.body).statistics).toEqual(reported);
+            expect(JSON.parse(response.body).statistics).toEqual(reported);
         });
 
         it('leaves the mastery map out of the stored result', async () => {
             const finishedSessionId = await playToGameOver(app, 'developer');
 
-            const res = await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
+            const response =await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
 
-            expect(JSON.parse(res.body).statistics.tagMastery).toBeUndefined();
+            expect(JSON.parse(response.body).statistics.tagMastery).toBeUndefined();
         });
 
         it('returns 404 for an unknown session id', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/results/unknown' });
+            const response =await app.inject({ method: 'GET', url: '/api/results/unknown' });
 
-            expect(res.statusCode).toBe(404);
-            expect(JSON.parse(res.body).error).toBe('Result not found');
+            expect(response.statusCode).toBe(404);
+            expect(JSON.parse(response.body).error).toBe('Result not found');
         });
 
         it('returns 404 while the session is still in progress', async () => {
             const unfinishedSessionId = await startSitting(app, 'developer');
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${unfinishedSessionId}` });
 
-            const res = await app.inject({ method: 'GET', url: `/api/results/${unfinishedSessionId}` });
+            const response =await app.inject({ method: 'GET', url: `/api/results/${unfinishedSessionId}` });
 
-            expect(res.statusCode).toBe(404);
+            expect(response.statusCode).toBe(404);
         });
     });
 });
@@ -465,31 +463,37 @@ describe('API endpoints', () => {
 const ORIGINAL_NODE_ENV = process.env.NODE_ENV;
 const DEV_ORIGIN = 'http://localhost:5173';
 
-/** Imports app.js with NODE_ENV set to `nodeEnv`, then restores the real value. */
-function buildAppWithNodeEnv(nodeEnv) {
-    process.env.NODE_ENV = nodeEnv;
+/**
+Imports app.js with NODE_ENV set to `nodeEnvironment`, then restores the real value.
+*/
+function buildAppWithNodeEnvironment(nodeEnvironment) {
+    process.env.NODE_ENV = nodeEnvironment;
     const app = buildApp();
     process.env.NODE_ENV = ORIGINAL_NODE_ENV;
     return app;
 }
 
-/** Imports app.js with NODE_ENV absent, as `npm start` leaves it. */
-function buildAppWithoutNodeEnv() {
+/**
+Imports app.js with NODE_ENV absent, as `npm start` leaves it.
+*/
+function buildAppWithoutNodeEnvironment() {
     delete process.env.NODE_ENV;
     const app = buildApp();
     process.env.NODE_ENV = ORIGINAL_NODE_ENV;
     return app;
 }
 
-/** The origin app.js allows back, or undefined when CORS was not registered. */
+/**
+The origin app.js allows back, or undefined when CORS was not registered.
+*/
 async function allowedOrigin(app) {
     await app.ready();
-    const res = await app.inject({
+    const response =await app.inject({
         method: 'GET',
         url: '/api/',
         headers: { origin: DEV_ORIGIN }
     });
-    return res.headers['access-control-allow-origin'];
+    return response.headers['access-control-allow-origin'];
 }
 
 describe('boot', () => {
@@ -498,30 +502,30 @@ describe('boot', () => {
     });
 
     it('builds the app when NODE_ENV is not set', () => {
-        expect(() => buildAppWithoutNodeEnv()).not.toThrow();
+        expect(() => buildAppWithoutNodeEnvironment()).not.toThrow();
     });
 
     it('serves requests when NODE_ENV is not set', async () => {
-        const app = buildAppWithoutNodeEnv();
+        const app = buildAppWithoutNodeEnvironment();
         await app.ready();
-        const res = await app.inject({ method: 'GET', url: '/api/' });
-        expect(res.statusCode).toBe(200);
+        const response =await app.inject({ method: 'GET', url: '/api/' });
+        expect(response.statusCode).toBe(200);
     });
 
     it('does not allow the dev frontend origin when NODE_ENV is not set', async () => {
-        expect(await allowedOrigin(buildAppWithoutNodeEnv())).toBeUndefined();
+        expect(await allowedOrigin(buildAppWithoutNodeEnvironment())).toBeUndefined();
     });
 
     it('allows the dev frontend origin when NODE_ENV is dev', async () => {
-        expect(await allowedOrigin(buildAppWithNodeEnv('dev'))).toBe('http://localhost:5173');
+        expect(await allowedOrigin(buildAppWithNodeEnvironment('dev'))).toBe('http://localhost:5173');
     });
 
     it('tolerates whitespace around dev', async () => {
-        expect(await allowedOrigin(buildAppWithNodeEnv(' dev\n'))).toBe('http://localhost:5173');
+        expect(await allowedOrigin(buildAppWithNodeEnvironment(' dev\n'))).toBe('http://localhost:5173');
     });
 
     it('does not allow the dev frontend origin in production', async () => {
-        expect(await allowedOrigin(buildAppWithNodeEnv('production'))).toBeUndefined();
+        expect(await allowedOrigin(buildAppWithNodeEnvironment('production'))).toBeUndefined();
     });
 });
 
@@ -561,31 +565,33 @@ describe('GET /api/results', () => {
         if (ORIGINAL_API_KEY === undefined) delete process.env.RESULTS_API_KEY;
     });
 
-    /** The session ids the endpoint returns for a query, newest sitting first. */
+    /**
+    The session ids the endpoint returns for a query, newest sitting first.
+    */
     async function listedIds(query) {
-        const res = await app.inject({
+        const response =await app.inject({
             method: 'GET',
             url: `/api/results${query}`,
             headers: { 'x-api-key': API_KEY }
         });
-        return JSON.parse(res.body).results.map(record => record.sessionId);
+        return JSON.parse(response.body).results.map(record => record.sessionId);
     }
 
     it('returns 401 without an api key', async () => {
-        const res = await app.inject({ method: 'GET', url: '/api/results' });
+        const response =await app.inject({ method: 'GET', url: '/api/results' });
 
-        expect(res.statusCode).toBe(401);
-        expect(JSON.parse(res.body).error).toBe('Unauthorized');
+        expect(response.statusCode).toBe(401);
+        expect(JSON.parse(response.body).error).toBe('Unauthorized');
     });
 
     it('returns 401 for the wrong api key', async () => {
-        const res = await app.inject({
+        const response =await app.inject({
             method: 'GET',
             url: '/api/results',
             headers: { 'x-api-key': 'wrong' }
         });
 
-        expect(res.statusCode).toBe(401);
+        expect(response.statusCode).toBe(401);
     });
 
     it('lists every sitting newest first', async () => {
@@ -593,13 +599,13 @@ describe('GET /api/results', () => {
     });
 
     it('reports a default page size of 20', async () => {
-        const res = await app.inject({
+        const response =await app.inject({
             method: 'GET',
             url: '/api/results',
             headers: { 'x-api-key': API_KEY }
         });
 
-        expect(JSON.parse(res.body).limit).toBe(20);
+        expect(JSON.parse(response.body).limit).toBe(20);
     });
 
     it('filters by quiz type', async () => {
@@ -628,12 +634,12 @@ describe('GET /api/results', () => {
     });
 
     it('caps an oversized page at 100', async () => {
-        const res = await app.inject({
+        const response =await app.inject({
             method: 'GET',
             url: '/api/results?limit=5000',
             headers: { 'x-api-key': API_KEY }
         });
 
-        expect(JSON.parse(res.body).limit).toBe(100);
+        expect(JSON.parse(response.body).limit).toBe(100);
     });
 });

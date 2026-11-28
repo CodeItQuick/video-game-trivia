@@ -5,11 +5,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.LLMApisQuestioner = void 0;
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
-const junior_js_1 = __importDefault(require("../llm_apis_questions/junior.js"));
-const mid_js_1 = __importDefault(require("../llm_apis_questions/mid.js"));
-const senior_js_1 = __importDefault(require("../llm_apis_questions/senior.js"));
-const staff_js_1 = __importDefault(require("../llm_apis_questions/staff.js"));
-const llm_apis_categories_js_1 = require("../llm_apis_questions/llm-apis-categories.js");
+const junior_js_1 = __importDefault(require("../llm-apis-questions/junior.js"));
+const mid_js_1 = __importDefault(require("../llm-apis-questions/mid.js"));
+const senior_js_1 = __importDefault(require("../llm-apis-questions/senior.js"));
+const staff_js_1 = __importDefault(require("../llm-apis-questions/staff.js"));
+const llm_apis_categories_js_1 = require("../llm-apis-questions/llm-apis-categories.js");
 class LLMApisQuestioner extends tiered_questioner_js_1.TieredQuestioner {
     categories = llm_apis_categories_js_1.LLM_APIS_CATEGORIES;
     constructor() {

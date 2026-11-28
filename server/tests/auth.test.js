@@ -1,29 +1,23 @@
-import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { SignJWT, generateKeyPair, jwtVerify } from 'jose';
 import { createTokenVerifier, resolvePlayer, bearerToken } from '../src/auth.js';
 
 /**
- * QUIZ-135. `?player_id=` is whatever the caller typed, so any request can name
- * any player and read or extend their history. A verified token closes that; a
- * token that does not verify must be refused rather than quietly downgraded to
- * the query param, which would make a forged token better than no token.
- *
- * The tests sign against a locally generated key pair rather than reaching the
- * tenant, so they prove the rules without a network or a secret.
- */
+QUIZ-135. `?player_id=` is whatever the caller typed, so any request can name
+any player and read or extend their history. A verified token closes that; a
+token that does not verify must be refused rather than quietly downgraded to
+the query param, which would make a forged token better than no token.
+
+The tests sign against a locally generated key pair rather than reaching the
+tenant, so they prove the rules without a network or a secret.
+*/
 const ISSUER = 'https://tenant.example.com/';
 const AUDIENCE = 'https://quiz.example.com/api';
 
-let keys;
-let otherKeys;
-
-beforeAll(async () => {
-    keys = await generateKeyPair('RS256');
-    otherKeys = await generateKeyPair('RS256');
-});
+const keys = await generateKeyPair('RS256');
+const otherKeys = await generateKeyPair('RS256');
 
 const token = async ({
-    subject = 'auth0|abc123',
     key = keys.privateKey,
     audience = AUDIENCE,
     issuer = ISSUER,
@@ -31,22 +25,24 @@ const token = async ({
 } = {}) =>
     new SignJWT({})
         .setProtectedHeader({ alg: 'RS256' })
-        .setSubject(subject)
+        .setSubject('auth0|abc123')
         .setIssuer(issuer)
         .setAudience(audience)
         .setIssuedAt()
         .setExpirationTime(expiresIn)
         .sign(key);
 
-/** A verifier that checks against the local key pair instead of a tenant. */
+/**
+A verifier that checks against the local key pair instead of a tenant.
+*/
 const localVerifier = () =>
     createTokenVerifier({
         verify: candidate =>
             jwtVerify(candidate, keys.publicKey, { issuer: ISSUER, audience: AUDIENCE }),
     });
 
-const request = (headers = {}, query = {}) => ({ headers, query });
-const withToken = (value, query = {}) => request({ authorization: `Bearer ${value}` }, query);
+const request = ({ headers = {}, query = {} } = {}) => ({ headers, query });
+const withToken = (value, query = {}) => request({ headers: { authorization: `Bearer ${value}` }, query });
 
 describe('reading the bearer token off a request', () => {
     it('finds the token', () => {
@@ -54,7 +50,7 @@ describe('reading the bearer token off a request', () => {
     });
 
     it('accepts the scheme in any case, because clients differ', () => {
-        expect(bearerToken(request({ authorization: 'bearer abc' }))).toBe('abc');
+        expect(bearerToken(request({ headers: { authorization: 'bearer abc' } }))).toBe('abc');
     });
 
     it('finds nothing when there is no header', () => {
@@ -62,11 +58,11 @@ describe('reading the bearer token off a request', () => {
     });
 
     it('ignores a scheme that is not bearer', () => {
-        expect(bearerToken(request({ authorization: 'Basic abc' }))).toBeNull();
+        expect(bearerToken(request({ headers: { authorization: 'Basic abc' } }))).toBeNull();
     });
 
     it('ignores a header with no token after the scheme', () => {
-        expect(bearerToken(request({ authorization: 'Bearer' }))).toBeNull();
+        expect(bearerToken(request({ headers: { authorization: 'Bearer' } }))).toBeNull();
     });
 });
 
@@ -146,7 +142,7 @@ describe('a request carrying a token that does not verify', () => {
 
 describe('a request carrying no token', () => {
     it('keeps the GUID, because the anonymous path is unchanged', async () => {
-        const identity = await resolvePlayer(request({}, { player_id: 'a-guid' }), localVerifier());
+        const identity = await resolvePlayer(request({ query: { player_id: 'a-guid' } }), localVerifier());
 
         expect(identity.playerId).toBe('a-guid');
     });
@@ -164,9 +160,9 @@ describe('a request carrying no token', () => {
     });
 });
 
-describe('a server with no tenant configured', () => {
-    const unconfigured = () => createTokenVerifier({ env: {} });
+const unconfigured = () => createTokenVerifier({ env: {} });
 
+describe('a server with no tenant configured', () => {
     it('cannot check tokens', () => {
         expect(unconfigured().configured).toBe(false);
     });

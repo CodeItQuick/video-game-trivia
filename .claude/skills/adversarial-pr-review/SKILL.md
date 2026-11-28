@@ -78,7 +78,7 @@ Exclude these paths from the hunt, and name each exclusion in the report:
   bundles. These are generated. `npm run build` in `domain/` checks that the
   citations file is up to date.
 - Lockfiles and snapshots.
-- `domain/src/*_questions/*.ts` and `domain/src/lessons/**`. Their keys and
+- `domain/src/*-questions/*.ts` and `domain/src/lessons/**`. Their keys and
   claims have their own reviews in `keying-a-bank-to-its-ledger` and
   `writing-a-lesson`. Name them once in the report and move on.
 - `docs/research/**` and `jira.md`. These are documents, not code.

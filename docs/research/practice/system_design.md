@@ -1,7 +1,7 @@
 # System Design — Practice Evidence
 
 - **Area:** `system_design`
-- **Banks:** `domain/src/system_design_questions/{architect,staff,principal,distinguished}.ts`
+- **Banks:** `domain/src/system-design-questions/{architect,staff,principal,distinguished}.ts`
 - **Maturity:** L4
 - **Passes:** 7
 - **Last researched:** 2026-09-08

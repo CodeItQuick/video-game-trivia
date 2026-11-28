@@ -1,7 +1,7 @@
 # Prompting: Practice Evidence
 
 - **Area:** `prompting`
-- **Banks:** `domain/src/prompting_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/prompting-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 7
 - **Last researched:** 2026-11-01

@@ -2,15 +2,15 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.trackRating = trackRating;
 /**
- * The roll-up over one track's branches. A null standing is a branch with no
- * bank and is left out of both sums; an unstarted branch contributes zero
- * progress against its full threshold, so the score falls when the role grows a
- * branch nobody has sat.
- *
- * The score is capped at 100. Progress keeps rising after a branch is finished,
- * so without the cap a player who kept answering would read as more than a
- * whole role.
- */
+The roll-up over one track's branches. A null standing is a branch with no
+bank and is left out of both sums; an unstarted branch contributes zero
+progress against its full threshold, so the score falls when the role grows a
+branch nobody has sat.
+
+The score is capped at 100. Progress keeps rising after a branch is finished,
+so without the cap a player who kept answering would read as more than a
+whole role.
+*/
 function trackRating(standings) {
     const rateable = standings.filter((standing) => standing !== null);
     if (rateable.length === 0)

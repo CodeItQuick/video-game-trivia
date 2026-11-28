@@ -1,8 +1,40 @@
 # Component Inventory
 
-Each heading below is a component name. The Scope of Analysis block in `reverse-engineering-timestamp.md` uses these names verbatim.
+Each heading below is a component name. The Scope of Analysis block in `reverse-engineering-timestamp.md` uses these names verbatim. The `lint-error-fixes` scan (2026-11-27) analyzed the six components under "Lint Setup". The other sections come from earlier scans.
 
-## Lesson System (deep coverage)
+## Lint Setup
+
+### Domain Lint Config
+- **Location**: `domain/eslint.config.js`, `domain/package.json` (`lint`, `lint:fix`), root `npm run lint:domain`
+- **Responsibility**: lints all of `domain/` with `@eslint/js` recommended, `@typescript-eslint/recommended`, sonarjs recommended, unicorn recommended and ai-feedback `writing-tests`. A `**/*.ts` block turns off `no-console`, `no-explicit-any` and `explicit-function-return-type`, and sets `no-unused-expressions` to warn. A `**/*.test.ts` block turns off `no-undef`. No `ignores` entry, so `src/generated/` is linted. 854 errors (366 fixable) and 11 warnings on 2026-11-27.
+- **Depends on**: eslint 10.15.0, eslint-plugin-sonarjs 4.2.3, eslint-plugin-unicorn 80.0.0, eslint-plugin-ai-feedback 1.1.0, `@typescript-eslint` ^8.56.0.
+
+### Server Test Lint Config
+- **Location**: `server/eslint.config.mjs`, `server/package.json` (`lint`: `eslint tests`), root `npm run lint:server`
+- **Responsibility**: lints `server/tests/` only with sonarjs, unicorn and ai-feedback `writing-tests`. 324 errors (118 fixable) and 5 warnings on 2026-11-27.
+- **Depends on**: eslint ^10.15.0 and the three plugins.
+
+### Frontend Test Lint Config
+- **Location**: `frontend/eslint.config.mjs`, `frontend/package.json` (`lint`: `eslint test`), root `npm run lint:frontend`
+- **Responsibility**: lints `frontend/test/` only. Sets the TypeScript parser for `**/*.ts`, then sonarjs, unicorn and ai-feedback `writing-tests`. 159 errors (61 fixable) and 5 warnings on 2026-11-27.
+- **Depends on**: eslint ^10.15.0, `@typescript-eslint/parser` ^8.74.0 and the three plugins.
+
+### Domain Test Suite
+- **Location**: `domain/tests/`, `domain/tests/support/`
+- **Responsibility**: Vitest tests of the domain. The 21 `*-bank.test.ts` files share one shape: `bank.map(categoryOf)` near line 55 and an inner `countIn` arrow near line 70. That shape gives 42 lint errors (batch B9a). The other heavy files are `tiered-questioner.test.ts` (18 errors) and `work-style-questioner.test.ts` (18).
+- **Depends on**: the domain source.
+
+### Server Test Suite
+- **Location**: `server/tests/`, `server/tests/support/`
+- **Responsibility**: Vitest tests of the routes and the stores. Some tests `require` built domain files by path (`app.test.js:11-12`, `drafted-topics.test.js:14`). The heavy lint files are `app.test.js` (65 errors, 59 of them `res`) and `drafted-topics.test.js` (49).
+- **Depends on**: `server/src/`, `server/src/domain/dist/`.
+
+### Frontend Test Suite
+- **Location**: `frontend/test/`, `frontend/test/support/`
+- **Responsibility**: Vitest and `@vue/test-utils` tests of the views. 25 files take the PascalCase name of their component. `support/fetch-stubs.ts` stubs the API JSON, nulls included. The heavy lint files are `features/role-track/RoleTrack.test.ts` (16 errors) and `pages/GamePage.test.ts` (12).
+- **Depends on**: `frontend/src/`.
+
+## Lesson System
 
 ### Lesson Schema
 - **Location**: `domain/src/lessons/lesson.ts`
@@ -11,13 +43,13 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson Registry
 - **Location**: `domain/src/lessons/index.ts`
-- **Responsibility**: `allLessons`, the ordered list of every lesson from the nine area files (287 lessons). The batch areas are spread in as `...quizNNNLessons`.
+- **Responsibility**: `allLessons`, the ordered list of every lesson from the area files (287 lessons at commit 187e9661). The batch areas are spread in as `...quizNNNLessons`.
 - **Depends on**: `agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`, `llm_apis.ts`, `ai_workflow.ts` (the `ai_workflow` import at `index.ts:31`, its spreads at `:87-98`, `];` at `:99`). A Reviewing AI-Generated Code batch adds an import of its `quizNNNLessons` from `ai_code_review.ts` here.
 
 ### Lesson Groups
 - **Location**: `domain/src/lessons/groups.ts`
 - **Responsibility**: `lessonGroups`, the groups and reading order per area. Each group title is a bank category. Each area has a typed helper (for example `workflowGroup`) and a destructure of its category tuple.
-- **Depends on**: the nine `*-categories.ts` tuples. The `ai_workflow` entry is last (`groups.ts:409-455`, `};` at `:456`, import at `:9`, plan-note doc line at `:25`, helper `workflowGroup` at `:59`, destructure at `:61`). No `ai_code_review` entry exists.
+- **Depends on**: the nine `*-categories.ts` tuples. The `ai_workflow` entry is last at commit 187e9661 (`groups.ts:409-455`, `};` at `:456`, import at `:9`, plan-note doc line at `:25`, helper `workflowGroup` at `:59`, destructure at `:61`).
 
 ### Lesson Check
 - **Location**: `domain/src/lessons/lesson-check.ts`
@@ -27,6 +59,7 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
   - Games: three game rounds with no tie, two or more picked games, a takeaway step, one ship-it option with no claim, a detective culprit that is a suspect, one claim per table row, and no empty lineup bin.
   - Text: 900 words, 3 to 5 sentences a paragraph, one sentence per apply step, headlines of 10 words, statements of 20 words, badges of 8 words, asides of 5 sentences, and no bank question stem.
   - Structure: an `order` that names each page once, both or neither of `apply` and `applyIntro`, exactly one of `close` and `bossFight`, and each lesson in exactly one group of its area.
+  - Lint: 30 errors on 2026-11-27, the most of any hand-written domain file, including sonarjs/cognitive-complexity at line 86.
 - **Depends on**: Lesson View (`claimsById`), Lesson Groups, Lesson Text.
 
 ### Lesson Text
@@ -36,17 +69,17 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Lesson View
 - **Location**: `domain/src/lessons/lesson-view.ts`
-- **Responsibility**: `buildLessonView`, `readingOrder`, `nextLessonOf`, `lessonSummaries`, `lessonIndex`, `lessonCountFor`, `areaOf`, `claimsById`. `areaOf` replaces `-` with `_` (`lesson-view.ts:36-38`).
+- **Responsibility**: `buildLessonView`, `readingOrder`, `nextLessonOf`, `lessonSummaries`, `lessonIndex`, `lessonCountFor`, `areaOf`, `claimsById`. `areaOf` replaces `-` with `_` (`lesson-view.ts:36-38`). Five `null` values on 2026-11-27 (unicorn/no-null).
 - **Depends on**: generated citations, Role Tracks types, Lesson Groups, Lesson Text.
 
 ### Boss Fight
 - **Location**: `domain/src/lessons/boss-fight.ts`
 - **Responsibility**: `lessonBanks` (four tiers per lesson area) and `bossQuestions` (up to five keyed questions, round-robin by claim, filtered to the lesson area).
-- **Depends on**: the tier files of the nine lesson areas (36 imports, the `ai_workflow` four at `:36-39`). The `ai_workflow` entry is last (`boss-fight.ts:63`, `};` at `:64`). No `ai_code_review` entry exists.
+- **Depends on**: the tier files of the lesson areas (36 imports at commit 187e9661, the `ai_workflow` four at `:36-39`). The file holds 40 `_questions/` path references on 2026-11-27, so the folder renames reach it.
 
 ### Area Lesson Files
-- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`, `llm_apis.ts`, `ai_workflow.ts`
-- **Responsibility**: lesson data. 26, 35, 24, 29, 37, 26, 35, 40 and 35 lessons. `ai_workflow.ts` is the latest shape: E58, twelve batches, QUIZ-828 to QUIZ-839 (see `code-structure.md`, "Code Patterns"). No Reviewing AI-Generated Code lesson exists, and no lesson of any area names an `ai_code_review` claim. Two taught neighbours touch this area: `where-the-time-goes` (`ai_workflow.ts`) teaches `ai_workflow-08`, the row that replaced the retired `ai_code_review-24`. `checking-its-own-work` (`llm_fundamentals.ts`) teaches `llm_fundamentals-32`, which `ai_code_review-10` duplicates. One lesson of another area names an `llm_apis` claim: `tool-selection` in `agentic_coding.ts` names `llm_apis-01`.
+- **Location**: `domain/src/lessons/agentic_coding.ts`, `prompting.ts`, `llm_evaluation.ts`, `llm_fundamentals.ts`, `context_retrieval.ts`, `vibe_coding.ts`, `agent_specs.ts`, `llm_apis.ts`, `ai_workflow.ts`, and `ai_code_review.ts` (exists on 2026-11-27)
+- **Responsibility**: lesson data. 26, 35, 24, 29, 37, 26, 35, 40 and 35 lessons at commit 187e9661. `ai_workflow.ts` is the latest shape that a scan read: E58, twelve batches, QUIZ-828 to QUIZ-839 (see `code-structure.md`, "Code Patterns"). Two taught neighbours touch the Reviewing AI-Generated Code area: `where-the-time-goes` (`ai_workflow.ts`) teaches `ai_workflow-08`, the row that replaced the retired `ai_code_review-24`. `checking-its-own-work` (`llm_fundamentals.ts`) teaches `llm_fundamentals-32`, which `ai_code_review-10` duplicates. One lesson of another area names an `llm_apis` claim: `tool-selection` in `agentic_coding.ts` names `llm_apis-01`. All nine snake_case file names fail unicorn/filename-case.
 - **Depends on**: Lesson Schema.
 
 ### Context Retrieval Bank
@@ -149,8 +182,8 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 - **Depends on**: nothing. Read by Citation Generator.
 
 ### Citation Generator
-- **Location**: `scripts/generate-citations.mjs`, output `domain/src/generated/practice-citations.ts` and `folklore-claims.ts`
-- **Responsibility**: inverts ledger keys into `citationsByStem`. `--check` fails the domain build when the output is stale.
+- **Location**: `scripts/generate-citations.mjs`, output `domain/src/generated/practice-citations.ts`, `folklore-claims.ts` and `citations/<area>.ts`
+- **Responsibility**: inverts ledger keys into `citationsByStem`. `--check` fails the domain build when the output is stale. It writes `year: ... || null` (`:88`), the source of 99 domain no-null errors, and names each `citations/<area>.ts` file by its snake_case area id (`:240`). 119 domain lint errors sit in its output.
 - **Depends on**: ledgers, banks, `.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs`.
 
 ### Lesson Build Check
@@ -207,12 +240,12 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 
 ### Questioner Factory
 - **Location**: `domain/src/questioners/questioner-factory.ts`, `tiered-questioner.ts`, one questioner per quiz (for example `context-retrieval-questioner.ts`)
-- **Responsibility**: builds the questioner for a type string. `TieredQuestioner` serves tiered banks with citations.
+- **Responsibility**: builds the questioner for a type string. `TieredQuestioner` serves tiered banks with citations. On 2026-11-27 the questioners hold 10 no-null errors and many of the domain name-replacements errors (for example `DevOpsQuestioner`, `correctIdx`).
 - **Depends on**: banks, generated citations, Role Tracks.
 
 ### Game Engine
 - **Location**: `domain/src/game.ts`, `game-runner.ts`, `player.ts`, `turn.ts`, `question.ts`, `statistics.ts`, `mastery-map.ts`, `branch-rating.ts`, `track-rating.ts`, `belief-audit.ts`, `folklore.ts`
-- **Responsibility**: a sitting, its score and its statistics.
+- **Responsibility**: a sitting, its score and its statistics. `statistics.ts` holds 22 lint errors on 2026-11-27 (array iteration rules and no-array-sort).
 - **Depends on**: Questioner Factory.
 
 ### Session and Player Stores

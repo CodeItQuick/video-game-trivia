@@ -1,6 +1,6 @@
 ---
 name: adding-a-quiz
-description: Use when adding a new quiz to this app end to end, when a quiz starts from a track branch but plays the wrong questions or renders the developer quiz's results screens, or when a QUIZ- ticket says "domain + frontend" (QUIZ-024 Code Quality, QUIZ-048 Software Testing, QUIZ-025 Leadership). Covers domain/src/<topic>_questions, domain/src/questioners/questioner-factory.ts, domain/src/role-track.ts, frontend/src/quizzes/<topic>/ and frontend/src/quiz-registry/quiz-registry.ts. Also use when a quiz was added and the tests, the questioner-factory registration or the built server/src/domain/dist output turn out to be missing.
+description: Use when adding a new quiz to this app end to end, when a quiz starts from a track branch but plays the wrong questions or renders the developer quiz's results screens, or when a QUIZ- ticket says "domain + frontend" (QUIZ-024 Code Quality, QUIZ-048 Software Testing, QUIZ-025 Leadership). Covers domain/src/<topic>-questions, domain/src/questioners/questioner-factory.ts, domain/src/role-track.ts, frontend/src/quizzes/<topic>/ and frontend/src/quiz-registry/quiz-registry.ts. Also use when a quiz was added and the tests, the questioner-factory registration or the built server/src/domain/dist output turn out to be missing.
 ---
 
 # Adding a Quiz
@@ -14,7 +14,7 @@ never names (`work-style-factors.ts`), edited
 `frontend/test/features/lobby/GameLobby.test.ts` (deleted by QUIZ-299), and
 regenerated
 `server/public/assets/`. The other five quiz commits each edited
-`frontend/test/features/game-over/Statistics.test.ts`, which appears in no
+`frontend/test/features/game-over/statistics.test.ts`, which appears in no
 checklist. And the entire domain half — the bank, the questioner, the factory
 registration, the build into `server/src/domain/dist/` — lands in a *separate*
 commit that the doc reduces to "ensure the matching questioner exists".
@@ -35,7 +35,7 @@ reference. All four tickets are marked Done. Assume a bank fails the tag
 criterion until measured otherwise; it is the criterion that gets dropped,
 because a single tag renders fine.
 
-The same run reports that `Statistics.test.ts`'s `questionerType` union omits
+The same run reports that `statistics.test.ts`'s `questionerType` union omits
 `code-quality`, `software-testing` and `work-style` — the three most recent
 quizzes. The checklist item nobody has is the one that keeps being skipped.
 
@@ -50,7 +50,7 @@ directory before believing a ticket.
 - A `QUIZ-` ticket whose acceptance criteria say "Same structure as QUIZ-018"
 - A quiz starts from a branch but plays developer questions, or its Game Over
   screen looks like the developer one
-- A `<topic>_questions/` bank exists in `domain/src/` with no quiz in front of it
+- A `<topic>-questions/` bank exists in `domain/src/` with no quiz in front of it
 - Adding a Likert survey variant, which is the same process with a different
   questioner base and no `mmr`
 
@@ -97,7 +97,7 @@ tickets nobody updated, and filing new ones, belongs to the other.
 
 ## Scope
 
-**In:** any quiz served by a `QuestionerType`, tiered or Likert, from the bank
+**In:** any quiz served by a `questionerType` string, tiered or Likert, from the bank
 files through to the built `server/src/domain/dist/` output.
 
 **Out permanently:** the wording of questions (the two skills above), and
@@ -118,7 +118,7 @@ every quiz, or `... . <quiz-id>` for the one being built.
 
 - **`questionerType` in the definition matches the string in
   `QuestionerFactory.create` exactly.** It is not type-checked —
-  `QuestionerType` is `string` — so a typo compiles, falls through the default,
+  `questionerType` is a plain `string` — so a typo compiles, falls through the default,
   and serves developer questions under the new quiz's name.
 - **The definition is both imported and pushed into `quizRegistry`.** An import
   with no array entry compiles, ships, and displays nothing.
@@ -177,7 +177,7 @@ produced.
 ### 3. Build the frontend half
 
 The definition, the two views, the registry entry, and the `questionerType`
-union in `frontend/test/features/game-over/Statistics.test.ts`. Add a shared
+union in `frontend/test/features/game-over/statistics.test.ts`. Add a shared
 `<topic>-factors.ts` only if both views need the same category vocabulary.
 
 ### 4. Validate
@@ -234,7 +234,7 @@ unreviewable one. Say which ones are failing and let that be its own change.
 - **Shipping 40 questions with one tag each.** It renders perfectly and quietly
   empties the strongest/weakest-topic sections. Four shipped banks did it, and
   every one of those tickets is marked Done.
-- **Forgetting `Statistics.test.ts`'s `questionerType` union.** It is a type
+- **Forgetting `statistics.test.ts`'s `questionerType` union.** It is a type
   annotation in a test helper, so nothing fails until someone writes a test for
   the new quiz — the three most recent quizzes are all missing from it.
 - **Naming a result field after the quiz.** `/api/statistics` carries

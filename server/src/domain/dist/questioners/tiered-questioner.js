@@ -4,6 +4,9 @@ exports.TieredQuestioner = void 0;
 const question_js_1 = require("../question.js");
 const practice_citations_js_1 = require("../generated/practice-citations.js");
 class TieredQuestioner {
+    // Original answer positions that reach the player: a, b, c, e. Position 2
+    // (c) is the correct answer. Slots 3 and 5 are empty in a tiered bank.
+    static DISPLAYED_ANSWER_INDEXES = [0, 1, 2, 4];
     easy = [];
     medium = [];
     hard = [];
@@ -17,22 +20,19 @@ class TieredQuestioner {
     currentQuestion;
     currentQuestionDifficulty = 'easy';
     /**
-     * Whether this sitting samples the whole bank instead of climbing. QUIZ-153.
-     *
-     * A branch sitting draws at random across the four tiers, so ten questions
-     * measure what a player knows across the spread rather than where they
-     * stop. The role test keeps the climb, because its Junior-to-Staff result
-     * is only meaningful as a stall point.
-     *
-     * A flag rather than a subclass: every bank is already its own subclass of
-     * this one, so a second hierarchy would mean fourteen more classes.
-     */
+    Whether this sitting samples the whole bank instead of climbing. QUIZ-153.
+    
+    A branch sitting draws at random across the four tiers, so ten questions
+    measure what a player knows across the spread rather than where they
+    stop. The role test keeps the climb, because its Junior-to-Staff result
+    is only meaningful as a stall point.
+    
+    A flag rather than a subclass: every bank is already its own subclass of
+    this one, so a second hierarchy would mean fourteen more classes.
+    */
     drawsAtRandom = false;
     categoryLabels;
     totalQuestionsNeeded = 10;
-    // Original answer positions that reach the player: a, b, c, e. Position 2
-    // (c) is the correct answer. Slots 3 and 5 are empty in a tiered bank.
-    static DISPLAYED_ANSWER_INDEXES = [0, 1, 2, 4];
     // Every ordering of the four displayed answers, so c lands in each slot equally often.
     randIdx = [
         [0, 1, 2, 4],
@@ -65,7 +65,7 @@ class TieredQuestioner {
         // Every tier loads whole. Tiers are drawn from independently and a
         // sitting asks 10 questions, so an uneven bank costs nothing; the
         // previous Math.min across all four truncated every tier to the
-        // smallest, which hid 349 of dev_questions' 552 from every player.
+        // smallest, which hid 349 of dev-questions' 552 from every player.
         this.easy = this.loadQuestions(easyRaw, 100);
         this.medium = this.loadQuestions(mediumRaw, 200);
         this.hard = this.loadQuestions(hardRaw, 300);
@@ -82,39 +82,16 @@ class TieredQuestioner {
         // never "stem was reworded".
         practice_citations_js_1.citationsByStem[raw.question] ?? [], raw.setup ?? ''));
     }
-    displayQuestionAndAnswers() {
-        this.currentQuestionIdxOrdering = Math.floor(Math.random() * this.randIdx.length);
-        const arr = this.poolToDrawFrom();
-        if (arr.length === 0)
-            return ['', '', '', '', '', '', ''];
-        // A requeued question is asked before the tier's unseen ones, so it is
-        // a second attempt at something explained rather than a lottery.
-        const requeuedIdx = arr.findIndex(question => this.prioritised.includes(question));
-        const questionIdx = requeuedIdx >= 0 ? requeuedIdx : Math.floor(Math.random() * arr.length);
-        this.currentQuestion = arr[questionIdx];
-        arr.splice(questionIdx, 1);
-        const idxs = this.randIdx[this.currentQuestionIdxOrdering];
-        const q = this.currentQuestion;
-        return [
-            q.message(),
-            q.answer(idxs[0]),
-            q.answer(idxs[1]),
-            q.answer(idxs[2]),
-            q.answer(idxs[3]),
-            '',
-            ''
-        ];
-    }
     /**
-     * The tier this question comes from: the player's own, or the nearest one
-     * that still holds a question.
-     *
-     * A tier can empty inside one sitting, and QUIZ-074 lets a returning player
-     * arrive with it already empty. Without the walk, the pool answers a tuple
-     * of empty strings and the player is shown a blank question. The difficulty
-     * moves with the draw, so the category and the statistics say where the
-     * question actually came from.
-     */
+    The tier this question comes from: the player's own, or the nearest one
+    that still holds a question.
+    
+    A tier can empty inside one sitting, and QUIZ-074 lets a returning player
+    arrive with it already empty. Without the walk, the pool answers a tuple
+    of empty strings and the player is shown a blank question. The difficulty
+    moves with the draw, so the category and the statistics say where the
+    question actually came from.
+    */
     poolToDrawFrom() {
         const tiers = [
             ['easy', this.easy],
@@ -141,20 +118,44 @@ class TieredQuestioner {
             return picked[1];
         }
         const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
-        const byDistance = [...tiers].sort((left, right) => Math.abs(tiers.indexOf(left) - start) - Math.abs(tiers.indexOf(right) - start));
+        const byDistance = [...tiers];
+        byDistance.sort((left, right) => Math.abs(tiers.indexOf(left) - start) - Math.abs(tiers.indexOf(right) - start));
         const found = byDistance.find(([, questions]) => questions.length > 0);
         if (!found)
             return [];
         this.currentQuestionDifficulty = found[0];
         return found[1];
     }
+    displayQuestionAndAnswers() {
+        this.currentQuestionIdxOrdering = Math.floor(Math.random() * this.randIdx.length);
+        const pool = this.poolToDrawFrom();
+        if (pool.length === 0)
+            return ['', '', '', '', '', '', ''];
+        // A requeued question is asked before the tier's unseen ones, so it is
+        // a second attempt at something explained rather than a lottery.
+        const requeuedIndex = pool.findIndex(question => this.prioritised.includes(question));
+        const questionIndex = requeuedIndex === -1 ? Math.floor(Math.random() * pool.length) : requeuedIndex;
+        this.currentQuestion = pool[questionIndex];
+        pool.splice(questionIndex, 1);
+        const idxs = this.randIdx[this.currentQuestionIdxOrdering];
+        const q = this.currentQuestion;
+        return [
+            q.message(),
+            q.answer(idxs[0]),
+            q.answer(idxs[1]),
+            q.answer(idxs[2]),
+            q.answer(idxs[3]),
+            '',
+            ''
+        ];
+    }
     /**
-     * Starts this sitting at the tier a returning player reached. QUIZ-075.
-     *
-     * `onAnswerResult` already climbs and drops; only the memory was missing,
-     * so this stores its result rather than re-tuning it. A new player is
-     * never told a tier and starts at easy.
-     */
+    Starts this sitting at the tier a returning player reached. QUIZ-075.
+    
+    `onAnswerResult` already climbs and drops; only the memory was missing,
+    so this stores its result rather than re-tuning it. A new player is
+    never told a tier and starts at easy.
+    */
     resumeAt(tier) {
         // QUIZ-153. A random draw has nowhere to resume to, and honouring a
         // stored tier would say the sitting starts somewhere it does not.
@@ -163,26 +164,28 @@ class TieredQuestioner {
         this.currentQuestionDifficulty = tier;
     }
     /**
-     * Makes this sitting sample every tier instead of climbing. QUIZ-153.
-     *
-     * Set before the first question is drawn. The role test never calls it:
-     * `RoleTrackQuestioner` drives its branches through `resumeAt`, and a
-     * branch that ignored that would break the one climb the role test has.
-     */
+    Makes this sitting sample every tier instead of climbing. QUIZ-153.
+    
+    Set before the first question is drawn. The role test never calls it:
+    `RoleTrackQuestioner` drives its branches through `resumeAt`, and a
+    branch that ignored that would break the one climb the role test has.
+    */
     drawEveryTierAtRandom() {
         this.drawsAtRandom = true;
     }
-    /** Whether this sitting samples at random rather than climbing. */
+    /**
+    Whether this sitting samples at random rather than climbing.
+    */
     isRandomDraw() {
         return this.drawsAtRandom;
     }
     /**
-     * The questions to ask before the unseen ones. QUIZ-079.
-     *
-     * They stay in the tier they came from, so the category and the statistics
-     * still say where a question belongs, and a player who has not climbed to
-     * that tier does not meet it early.
-     */
+    The questions to ask before the unseen ones. QUIZ-079.
+    
+    They stay in the tier they came from, so the category and the statistics
+    still say where a question belongs, and a player who has not climbed to
+    that tier does not meet it early.
+    */
     prioritise(questions) {
         this.prioritised = [...questions];
     }
@@ -200,38 +203,54 @@ class TieredQuestioner {
         // change which tier the next question is reported as coming from.
         if (this.drawsAtRandom)
             return { resetCorrect: false, resetWrong: false };
-        let resetCorrect = false;
-        let resetWrong = false;
+        let isResetCorrect = false;
+        let isResetWrong = false;
         if (consecutiveCorrect >= 2) {
-            if (this.currentQuestionDifficulty === 'easy')
-                this.currentQuestionDifficulty = 'medium';
-            else if (this.currentQuestionDifficulty === 'medium')
-                this.currentQuestionDifficulty = 'hard';
-            else if (this.currentQuestionDifficulty === 'hard')
-                this.currentQuestionDifficulty = 'extreme';
-            resetCorrect = true;
+            switch (this.currentQuestionDifficulty) {
+                case 'easy': {
+                    this.currentQuestionDifficulty = 'medium';
+                    break;
+                }
+                case 'medium': {
+                    this.currentQuestionDifficulty = 'hard';
+                    break;
+                }
+                case 'hard': {
+                    this.currentQuestionDifficulty = 'extreme';
+                    break;
+                }
+            }
+            isResetCorrect = true;
         }
         else if (consecutiveWrong >= 3) {
-            if (this.currentQuestionDifficulty === 'extreme')
-                this.currentQuestionDifficulty = 'hard';
-            else if (this.currentQuestionDifficulty === 'hard')
-                this.currentQuestionDifficulty = 'medium';
-            else if (this.currentQuestionDifficulty === 'medium')
-                this.currentQuestionDifficulty = 'easy';
-            resetWrong = true;
+            switch (this.currentQuestionDifficulty) {
+                case 'extreme': {
+                    this.currentQuestionDifficulty = 'hard';
+                    break;
+                }
+                case 'hard': {
+                    this.currentQuestionDifficulty = 'medium';
+                    break;
+                }
+                case 'medium': {
+                    this.currentQuestionDifficulty = 'easy';
+                    break;
+                }
+            }
+            isResetWrong = true;
         }
-        return { resetCorrect, resetWrong };
+        return { resetCorrect: isResetCorrect, resetWrong: isResetWrong };
     }
     answer(guess) {
         const guessedOriginalIndex = this.randIdx[this.currentQuestionIdxOrdering][guess];
         const isCorrect = guessedOriginalIndex === 2;
-        return { isCorrect, partialCredit: isCorrect ? 1.0 : 0 };
+        return { isCorrect, partialCredit: isCorrect ? 1 : 0 };
     }
     getCurrentQuestionMmr() { return this.currentQuestion?.mmr?.() ?? 100; }
     getCurrentQuestionTags() { return this.currentQuestion?.tags?.() ?? []; }
     getCurrentQuestion() { return this.currentQuestion; }
     getCurrentAnswerOrdering() { return this.randIdx[this.currentQuestionIdxOrdering]; }
-    getPersonalityType() { return null; }
-    getPersonalityScores() { return null; }
+    getPersonalityType() { return; }
+    getPersonalityScores() { return; }
 }
 exports.TieredQuestioner = TieredQuestioner;

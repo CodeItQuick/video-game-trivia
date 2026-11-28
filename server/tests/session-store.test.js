@@ -1,8 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { SessionStore } = require('../src/session-store');
+const { newDeveloperSession } = require('./fixtures/session-store.json');
 
 describe('SessionStore', () => {
     let store;
@@ -27,9 +28,7 @@ describe('SessionStore', () => {
 
             expect(store.get('abc')).toBe(created);
             // session-store.js:21-29 says what create() stores.
-            expect(created).toMatchObject({
-                questionerType: 'developer', winner: false, correctAnswer: null, reviews: [], createdAt: CREATED_AT
-            });
+            expect(created).toMatchObject({ ...newDeveloperSession, createdAt: CREATED_AT });
         });
 
         it('get returns undefined for an unknown id', () => {
@@ -54,7 +53,7 @@ describe('SessionStore', () => {
         const EIGHT_HOURS = 28_800_000;
 
         // With no ttl, the store reads SESSION_TTL_MS. Unset, the default holds.
-        beforeEach(() => vi.stubEnv('SESSION_TTL_MS', undefined));
+        beforeEach(() => vi.stubEnv('SESSION_TTL_MS'));
 
         it('keeps a session that is not yet eight hours old', () => {
             const s = new SessionStore({ cleanupInterval: 99_999_999 });

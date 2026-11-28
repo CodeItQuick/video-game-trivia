@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks the structural invariants of the work-style factor banks in
-// domain/src/work_style_questions/. These are the constraints a research-driven
+// domain/src/work-style-questions/. These are the constraints a research-driven
 // rewrite breaks silently: the questioner asks every item in every bank, so an
 // off-by-one item count changes the score range for that factor only.
 //
@@ -22,7 +22,7 @@ const flag = (name, fallback) => {
     return i !== -1 ? parseFloat(args[i + 1]) : fallback;
 };
 const dir = args.find((a) => !a.startsWith('--') && !/^[\d.]+$/.test(a))
-    ?? 'domain/src/work_style_questions';
+    ?? 'domain/src/work-style-questions';
 
 const MIN_REVERSE = flag('min-reverse', 3);
 const MAX_REVERSE = flag('max-reverse', 7);
@@ -58,7 +58,7 @@ function parseItems(filePath) {
     return items;
 }
 
-// 'do_it_now.ts' holds factor 'do-it-now'.
+// 'do-it-now.ts' holds factor 'do-it-now'.
 const factorForFile = (file) => basename(file, '.ts').replace(/_/g, '-');
 
 const STOPWORDS = new Set([

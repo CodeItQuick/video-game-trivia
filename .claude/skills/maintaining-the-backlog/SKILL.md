@@ -179,7 +179,7 @@ they hide the real ones.
 For each ticket whose status is in question, look:
 
 ```bash
-ls domain/src/<area>_questions/ frontend/src/quizzes/<topic>/
+ls domain/src/<area>-questions/ frontend/src/quizzes/<topic>/
 node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs . <quiz-id>
 git log --oneline --all -- <a path the ticket names>
 ```

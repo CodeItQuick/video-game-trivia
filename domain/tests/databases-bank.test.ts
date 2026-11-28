@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import applicationDeveloperQuestions from '../src/databases_questions/application_developer.js';
-import backendEngineerQuestions from '../src/databases_questions/backend_engineer.js';
-import databaseEngineerQuestions from '../src/databases_questions/database_engineer.js';
-import principalDataEngineerQuestions from '../src/databases_questions/principal_data_engineer.js';
-import { DATABASES_CATEGORIES } from '../src/databases_questions/databases-categories.js';
-import { categoryOf } from './support/categories.js';
+import applicationDeveloperQuestions from '../src/databases-questions/application-developer.js';
+import backendEngineerQuestions from '../src/databases-questions/backend-engineer.js';
+import databaseEngineerQuestions from '../src/databases-questions/database-engineer.js';
+import principalDataEngineerQuestions from '../src/databases-questions/principal-data-engineer.js';
+import { DATABASES_CATEGORIES } from '../src/databases-questions/databases-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-268. The databases bank is the seventh one grouped into subcategories
- * worth choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-268. The databases bank is the seventh one grouped into subcategories
+worth choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...applicationDeveloperQuestions,
     ...backendEngineerQuestions,
@@ -52,7 +52,7 @@ describe('the databases bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...DATABASES_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -67,9 +67,6 @@ describe('the floor under each databases category', () => {
     // QUIZ-279 to 41 with round 3, QUIZ-280 to 52 with round 4,
     // and QUIZ-281 to 65, where every category holds 65 to 69 of the 400.
     const QUESTIONS_PER_CATEGORY = 65;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = DATABASES_CATEGORIES.filter(

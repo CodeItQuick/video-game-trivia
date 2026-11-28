@@ -1,6 +1,6 @@
-import {ConsoleWrapper} from "./consoleWrapper.js";
+import {ConsoleWrapper} from "./console-wrapper.js";
 import {Turn} from "./turn.js";
-import {DisplayMessages} from "./displayMessages.js";
+import {DisplayMessages} from "./display-messages.js";
 import {Player} from "./player.js";
 import {Question} from "./question.js";
 import {Statistics} from "./statistics.js";
@@ -8,8 +8,8 @@ import {IQuestioner} from "./questioners/questioner-interface.js";
 import {PracticeCitation} from "./generated/practice-citations.js";
 
 /**
- * Responsibility: Keeps track of the current game state
- */
+Responsibility: Keeps track of the current game state
+*/
 export class Game {
     private turn: Turn = new Turn();
     private questioner: IQuestioner;
@@ -189,8 +189,7 @@ export class Game {
     // Code Smell: middleman - but moving it would be worse
     public currentPlayerWon(): boolean {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) return false;
-        return currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
+        return currentPlayer === undefined ? false : currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
     }
 
     public currentPlayer(): Player | undefined {
@@ -201,7 +200,9 @@ export class Game {
         return this.statistics;
     }
 
-    /** The tier or dimension the next question comes from. QUIZ-075 stores it. */
+    /**
+    The tier or dimension the next question comes from. QUIZ-075 stores it.
+    */
     public getCurrentCategory(): string {
         return this.questioner.getCurrentCategory();
     }
@@ -214,7 +215,9 @@ export class Game {
         return this.questioner.getCurrentQuestion()?.setup() ?? '';
     }
 
-    /** The question on the table, for a caller that needs the whole of it. */
+    /**
+    The question on the table, for a caller that needs the whole of it.
+    */
     public getCurrentQuestion(): Question | undefined {
         return this.questioner.getCurrentQuestion();
     }
@@ -242,25 +245,25 @@ export class Game {
     }
 
     /**
-     * The bank the question on the table came from, or null when the sitting
-     * draws from one bank and the session already names it. QUIZ-133.
-     *
-     * Only the role-track sitting answers this, and it must: ten of its
-     * questions come from ten different banks, and filing all ten under
-     * `backend-developer` credits none of the branches the player just played.
-     */
-    public getCurrentQuestionerType(): string | null {
-        const questioner = this.questioner as { currentQuestionerType?: () => string | null };
+    The bank the question on the table came from, or undefined when the sitting
+    draws from one bank and the session already names it. QUIZ-133.
+    
+    Only the role-track sitting answers this, and it must: ten of its
+    questions come from ten different banks, and filing all ten under
+    `backend-developer` credits none of the branches the player just played.
+    */
+    public getCurrentQuestionerType(): string | undefined {
+        const questioner = this.questioner as { currentQuestionerType?: () => string | undefined };
         return typeof questioner.currentQuestionerType === 'function'
             ? questioner.currentQuestionerType()
-            : null;
+            : undefined;
     }
 
     public getPersonalityType(): string {
         return this.questioner.getPersonalityType() ?? '';
     }
 
-    public getPersonalityScores(): Record<string, number> | null {
+    public getPersonalityScores(): Record<string, number> | undefined {
         return this.questioner.getPersonalityScores();
     }
 }

@@ -16,14 +16,14 @@ Always run all three (test → build → lint) after any change.
 ## Architecture
 
 - **Questioners** (`src/*-questioner.ts`) — one class per quiz topic, all implement `questioner-interface.ts`. Created via `questioner-factory.ts` (factory pattern).
-- **Question directories** (`src/*_questions/`) — JSON arrays of questions tiered by level (junior / senior / staff / etc.).
+- **Question directories** (`src/*-questions/`) — JSON arrays of questions tiered by level (junior / senior / staff / etc.).
 - **Game engine** (`src/game.ts`, `src/game-runner.ts`) — turn-based logic, penalty box, coin system.
 - **Player / Turn / Statistics** (`src/player.ts`, `src/turn.ts`, `src/statistics.ts`) — state models.
 
 ## Adding a New Quiz Topic
 
 1. Create `src/<topic>-questioner.ts` implementing `questioner-interface.ts`.
-2. Create `src/<topic>_questions/` with tiered question JSON files.
+2. Create `src/<topic>-questions/` with tiered question JSON files.
 3. Register the new questioner in `questioner-factory.ts`.
 4. Add a corresponding quiz definition in `frontend/src/quizzes/<topic>/`.
 

@@ -1,21 +1,24 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);
 const { InMemoryLessonProgress, PostgresLessonProgress, createLessonProgress } = require('../src/lesson-progress');
+const { toolSelectionNotDone, toolSelectionCompletedOnly } = require('./fixtures/lesson-progress.json');
 
 afterEach(() => vi.unstubAllEnvs());
 
 const progressWithoutADatabase = () =>
     new PostgresLessonProgress({ connectionString: UNREACHABLE, logger: { error: () => {} } });
 
-/** QUIZ-658. Which lessons a player has completed. */
+/**
+QUIZ-658. Which lessons a player has completed.
+*/
 describe('InMemoryLessonProgress', () => {
     it('answers null for a lesson the player has not completed', async () => {
         const store = new InMemoryLessonProgress();
 
-        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual({ 'tool-selection': null });
+        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual(toolSelectionNotDone);
     });
 
     it('answers completed for a lesson the player completed', async () => {
@@ -24,7 +27,7 @@ describe('InMemoryLessonProgress', () => {
         await store.markCompleted('player-1', 'tool-selection');
 
         expect(await store.statusesFor('player-1', ['tool-selection', 'why-agents-fail']))
-            .toEqual({ 'tool-selection': 'completed', 'why-agents-fail': null });
+            .toEqual(toolSelectionCompletedOnly);
     });
 
     // QUIZ-660.
@@ -52,7 +55,7 @@ describe('InMemoryLessonProgress', () => {
 
         await store.forget('player-1');
 
-        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual({ 'tool-selection': null });
+        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual(toolSelectionNotDone);
     });
 
     it('keeps one player out of another player', async () => {
@@ -60,7 +63,7 @@ describe('InMemoryLessonProgress', () => {
 
         await store.markCompleted('player-1', 'tool-selection');
 
-        expect(await store.statusesFor('player-2', ['tool-selection'])).toEqual({ 'tool-selection': null });
+        expect(await store.statusesFor('player-2', ['tool-selection'])).toEqual(toolSelectionNotDone);
     });
 
     it('forgets every lesson of one player and no other', async () => {
@@ -70,12 +73,14 @@ describe('InMemoryLessonProgress', () => {
 
         await store.forget('player-1');
 
-        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual({ 'tool-selection': null });
+        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual(toolSelectionNotDone);
         expect(await store.statusesFor('player-2', ['tool-selection'])).toEqual({ 'tool-selection': 'completed' });
     });
 });
 
-/** QUIZ-661. A guest's lessons follow them onto the account at sign-in. */
+/**
+QUIZ-661. A guest's lessons follow them onto the account at sign-in.
+*/
 describe('reassigning lesson progress', () => {
     it('moves the completed and started lessons of the guest onto the account', async () => {
         const store = new InMemoryLessonProgress();
@@ -94,7 +99,7 @@ describe('reassigning lesson progress', () => {
 
         await store.reassign('guid-1', 'auth0|account-1');
 
-        expect(await store.statusesFor('guid-1', ['tool-selection'])).toEqual({ 'tool-selection': null });
+        expect(await store.statusesFor('guid-1', ['tool-selection'])).toEqual(toolSelectionNotDone);
     });
 
     it('keeps a lesson completed when the account had only started it', async () => {
@@ -112,7 +117,9 @@ describe('reassigning lesson progress', () => {
     });
 });
 
-/** QUIZ-659. The durable store, against a database that is never there. */
+/**
+QUIZ-659. The durable store, against a database that is never there.
+*/
 describe('PostgresLessonProgress', () => {
     it('keeps the lesson working when the start write fails', async () => {
         await expect(progressWithoutADatabase().markStarted('player-1', 'tool-selection')).resolves.toBe(undefined);
@@ -126,7 +133,7 @@ describe('PostgresLessonProgress', () => {
         const store = progressWithoutADatabase();
         await store.markCompleted('player-1', 'tool-selection');
 
-        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual({ 'tool-selection': null });
+        expect(await store.statusesFor('player-1', ['tool-selection'])).toEqual(toolSelectionNotDone);
     });
 
     it('asks nothing when the caller asks about no lessons', async () => {

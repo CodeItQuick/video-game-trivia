@@ -5,7 +5,7 @@
 // Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.folkloreByArea = void 0;
-/** The folklore rows of each area, including rows that no question keys. */
+// The folklore rows of each area, including rows that no question keys.
 exports.folkloreByArea = {
     "software_testing": [
         {

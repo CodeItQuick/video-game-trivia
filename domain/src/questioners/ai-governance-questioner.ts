@@ -1,9 +1,9 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import juniorQuestions from '../ai_governance_questions/junior.js';
-import midQuestions from '../ai_governance_questions/mid.js';
-import seniorQuestions from '../ai_governance_questions/senior.js';
-import staffQuestions from '../ai_governance_questions/staff.js';
-import { AI_GOVERNANCE_CATEGORIES } from '../ai_governance_questions/ai-governance-categories.js';
+import juniorQuestions from '../ai-governance-questions/junior.js';
+import midQuestions from '../ai-governance-questions/mid.js';
+import seniorQuestions from '../ai-governance-questions/senior.js';
+import staffQuestions from '../ai-governance-questions/staff.js';
+import { AI_GOVERNANCE_CATEGORIES } from '../ai-governance-questions/ai-governance-categories.js';
 
 export class AIGovernanceQuestioner extends TieredQuestioner {
     readonly categories: readonly string[] = AI_GOVERNANCE_CATEGORIES;

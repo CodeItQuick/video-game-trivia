@@ -1,26 +1,27 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 import { mount } from '@vue/test-utils';
 import GameOver from '../../src/quizzes/backend-developer/GameOver.vue';
 import { setAuth0Hook } from '../../src/auth';
 import { fakeAuth, LOGGED_OUT } from '../support/auth';
+import { noAuth0Hook } from '../fixtures/auth.json';
 
 /**
- * QUIZ-137. The end of the role test is the only moment the visitor has
- * something to lose, so it is where the account is asked for. The score comes
- * first and the prompt second, and declining costs one click.
- */
-const mountGameOver = (finalMmr = 2600) => mount(GameOver, { props: { finalMmr } });
+QUIZ-137. The end of the role test is the only moment the visitor has
+something to lose, so it is where the account is asked for. The score comes
+first and the prompt second, and declining costs one click.
+*/
+const mountGameOver = () => mount(GameOver, { props: { finalMmr: 2600 } });
 
 
-afterEach(() => setAuth0Hook(null));
+afterEach(() => setAuth0Hook(noAuth0Hook));
 
 describe('the role test result', () => {
   it('names the rating for the whole role', () => {
-    expect(mountGameOver(2600).text()).toContain('Backend Developer');
+    expect(mountGameOver().text()).toContain('Backend Developer');
   });
 
   it('shows the score whether or not an account is possible', () => {
-    expect(mountGameOver(2600).text()).toContain('2600');
+    expect(mountGameOver().text()).toContain('2600');
   });
 });
 
@@ -57,7 +58,7 @@ describe('offering the account at the end of the role test', () => {
 
   it('still shows the score after the prompt is declined', async () => {
     setAuth0Hook(() => fakeAuth(LOGGED_OUT));
-    const wrapper = mountGameOver(2600);
+    const wrapper = mountGameOver();
 
     await wrapper.find('#decline-account').trigger('click');
 

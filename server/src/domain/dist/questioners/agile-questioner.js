@@ -5,11 +5,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AgileQuestioner = void 0;
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
-const team_member_js_1 = __importDefault(require("../agile_questions/team_member.js"));
-const scrum_master_js_1 = __importDefault(require("../agile_questions/scrum_master.js"));
-const agile_coach_js_1 = __importDefault(require("../agile_questions/agile_coach.js"));
-const enterprise_coach_js_1 = __importDefault(require("../agile_questions/enterprise_coach.js"));
-const agile_categories_js_1 = require("../agile_questions/agile-categories.js");
+const team_member_js_1 = __importDefault(require("../agile-questions/team-member.js"));
+const scrum_master_js_1 = __importDefault(require("../agile-questions/scrum-master.js"));
+const agile_coach_js_1 = __importDefault(require("../agile-questions/agile-coach.js"));
+const enterprise_coach_js_1 = __importDefault(require("../agile-questions/enterprise-coach.js"));
+const agile_categories_js_1 = require("../agile-questions/agile-categories.js");
 class AgileQuestioner extends tiered_questioner_js_1.TieredQuestioner {
     categories = agile_categories_js_1.AGILE_CATEGORIES;
     constructor() {

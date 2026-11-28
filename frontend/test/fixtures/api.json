@@ -1,0 +1,20 @@
+{
+  "unknownAreaListing": { "lessons": [], "branchId": null, "trackId": null },
+  "ungroupedLessons": [
+    { "id": "tool-selection", "title": "How an agent chooses a tool", "questionCount": 1, "opening": "Have you ever opened a drawer?", "minutes": 4, "group": null },
+    { "id": "other", "title": "Another lesson", "questionCount": 3, "opening": "It starts here.", "minutes": 5, "group": null }
+  ],
+  "unstartedLesson": { "status": null },
+  "lastLesson": { "nextLesson": null },
+  "unbuiltBranchStanding": {
+    "questionerType": null,
+    "built": false,
+    "lessonCount": 0,
+    "lessonsCompleted": 0,
+    "rating": null,
+    "progress": null
+  },
+  "surveyWithNoTagMastery": { "tagMastery": null },
+  "bankWithNoBeliefAudit": { "beliefAudit": null },
+  "answerWithNoReview": { "questionReview": null }
+}

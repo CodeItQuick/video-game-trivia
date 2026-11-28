@@ -40,7 +40,7 @@ the numbers below are what the same commands report now.
 | `domain/src/statistics.ts` | 100% statements, 90% branches |
 | `leadership-questioner.ts` mutation score | 97.84%, 4 survivors, 0 uncovered |
 | `work-style-questioner.ts` mutation score | 81.54%, 12 survivors |
-| The three files still under 80% statements | `game-runner.ts`, `displayMessages.ts`, `game.ts` |
+| The three files still under 80% statements | `game-runner.ts`, `display-messages.ts`, `game.ts` |
 
 **Re-measured again 2026-08-30**, after a sweep of `domain` and `server`.
 
@@ -132,7 +132,7 @@ pipeline buys less than a person reading survivors.
   cannot tell you a reached file is tested, and in this repo it has already
   failed to.
 - **Read the logic-only figure.** Question banks and generated tables make the
-  headline meaningless. `weakest-covered.mjs` excludes `*_questions/`,
+  headline meaningless. `weakest-covered.mjs` excludes `*-questions/`,
   `generated/` and `tests/`.
 - **Never gate on a mutation score.** The cheapest way to raise it is a test
   that kills a mutant without asserting anything a reader would recognise.

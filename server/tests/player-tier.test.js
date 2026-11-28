@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 import { tierWithoutADatabase } from './support/player-tier.js';
 
@@ -62,7 +62,7 @@ describe('InMemoryPlayerTier', () => {
 
 describe('createPlayerTier', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
-        vi.stubEnv('DATABASE_URL', undefined);
+        vi.stubEnv('DATABASE_URL');
 
         expect(createPlayerTier()).toBeInstanceOf(InMemoryPlayerTier);
     });
@@ -108,7 +108,7 @@ describe('PostgresPlayerTier with the database down', () => {
         const logged = [];
         const store = new PostgresPlayerTier({
             connectionString: UNREACHABLE,
-            logger: { error: message => logged.push(message) }
+            logger: { error: message => { logged.push(message); } }
         });
 
         await store.record('player-1', 'developer', 'hard');

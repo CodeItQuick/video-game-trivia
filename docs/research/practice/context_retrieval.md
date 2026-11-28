@@ -1,7 +1,7 @@
 # Context & Retrieval: Practice Evidence
 
 - **Area:** `context_retrieval`
-- **Banks:** `domain/src/context_retrieval_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/context-retrieval-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 7
 - **Last researched:** 2026-11-01

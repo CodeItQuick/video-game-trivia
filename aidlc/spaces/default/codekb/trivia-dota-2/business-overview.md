@@ -9,7 +9,7 @@ The app is a quiz and assessment tool for the evaluation of developer skills. Th
 - **Role tracks.** Two tracks exist: Backend Developer and AI-Assisted Developer (`domain/src/role-track.ts`). Each branch of a track is one quiz. Context & Retrieval is the third branch of the AI-Assisted Developer track and depends on How LLMs Work. Reviewing AI-Generated Code (`ai-code-review`) is the fifth branch and depends on Prompting (`role-track.ts:74`). No branch depends on it. AI-Assisted Workflow (`ai-workflow`) is the sixth branch and depends on Prompting (`role-track.ts:75`). No branch depends on it. Vibe Coding is the seventh branch and depends on Prompting. Building on LLM APIs (`llm-apis`) is the eighth branch and depends on How LLMs Work. Agents & Tool Use depends on it (`role-track.ts:77-78`).
 - **Tiered quizzes.** Each bank has four tiers (easy, medium, hard, extreme) and a score unit called MMR per question. A player climbs the tiers in a sitting.
 - **Evidence ledgers.** Each AI and engineering area has a ledger in `docs/research/practice/<area>.md`. A ledger row is a claim with a grade (strong, moderate, contested, folklore, unsupported, retired), a boundary, sources, and the questions that it keys.
-- **Lessons.** A lesson is a set of step pages that teach a few ledger claims through games. The last page is a boss fight of bank questions on the same claims. Lessons exist for nine areas: Agents & Tool Use (26), Prompting (35), Evaluating LLM Output (24), How LLMs Work (29), Context & Retrieval (37), Vibe Coding (26), Agent Specs & Planning (35), Building on LLM APIs (40) and AI-Assisted Workflow (35). That is 287 lessons. Reviewing AI-Generated Code has no lesson.
+- **Lessons.** A lesson is a set of step pages that teach a few ledger claims through games. The last page is a boss fight of bank questions on the same claims. Lessons exist for nine areas: Agents & Tool Use (26), Prompting (35), Evaluating LLM Output (24), How LLMs Work (29), Context & Retrieval (37), Vibe Coding (26), Agent Specs & Planning (35), Building on LLM APIs (40) and AI-Assisted Workflow (35). That is 287 lessons at commit 187e9661.
 - **Progress.** The server records which branches and lessons a player started and completed, keyed by a browser GUID or an Auth0 subject.
 - **Results.** The results screen shows strengths, weaknesses and a link to the lessons for the weakest topic.
 
@@ -57,7 +57,11 @@ The glossary is `CONTEXT.md`. The main terms are quiz, bank, tier, MMR, category
 - The bank `domain/src/ai_code_review_questions/` holds 400 questions, 100 in each tier file, 66 or 67 in each category.
 - Six categories, in reading order: Generated Code Defects, Verification & Tests, Human Review, Trust & Acceptance, AI Reviewers, Pull Request Outcomes.
 - The ledger `docs/research/practice/ai_code_review.md` is at maturity L4 with 118 rows: 9 strong, 88 moderate, 13 folklore, 7 contested and 1 retired. It has 97 keyable claims. The counts per category are in `component-inventory.md`, "AI Code Review Ledger".
-- The area has no lesson today. The active intent `ai-review-lessons` adds the lessons in `domain/src/lessons/ai_code_review.ts`.
+- At commit 187e9661 the area had no lesson, and intent `ai-review-lessons` planned them. On 2026-11-27 the file `domain/src/lessons/ai_code_review.ts` exists (seen in the lint run). The `lint-error-fixes` scan did not count its lessons.
+
+## Code Quality Work
+
+- Intent `lint-error-fixes` (2026-11-27) fixes the lint errors that the new sonarjs and unicorn rules report. It adds no feature and changes no route on purpose. The inventory and the fix batches are in `code-quality-assessment.md`.
 
 ## Users
 

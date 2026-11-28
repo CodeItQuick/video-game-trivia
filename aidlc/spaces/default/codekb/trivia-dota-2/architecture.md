@@ -43,6 +43,7 @@ Text fallback: the ledger and the bank of an area produce the citations file. An
 4. `readingOrder` and `nextLessonOf` order the lessons of an area by `lessonGroups[area]`. An area with no groups lists its lessons in `allLessons` order under no heading.
 5. `GET /api/track` counts lessons per branch with `lessonCountFor(allLessons, areaOf(branch.id))`. The track page shows a Lessons link when the count is above zero.
 6. A new lesson area needs no route, schema or frontend change. `areaOf` maps the branch id to the area (`ai-code-review` to `ai_code_review`), and the frontend lesson views take the area from props and the API. The area-specific edits are listed in `dependencies.md`, "Internal Dependencies of the Lesson System".
+7. Null values cross the boundary. Domain functions and server stores return `null` for an absent value (for example a lesson `status`, `branchId`, `trackId`, a citation `year`). The API sends them as JSON `null`, and the frontend tests stub the same shape. A change to `undefined` drops the key from the JSON body.
 
 ### Key Design Decisions
 
@@ -52,10 +53,12 @@ Text fallback: the ledger and the bank of an area produce the citations file. An
 - **Group titles are bank category strings.** The results page maps a weakest topic tag to a lesson group with no extra table.
 - **Progress stores ids only.** A reworded lesson keeps its readers. A renamed id loses them (`server/migrations/010_lesson_progress.sql`).
 - **Security.** Lesson reads need no identity. Progress writes go through `resolvePlayer`: a verified Auth0 token wins over `?player_id=`, and a bad token gets 401.
+- **Lint per package.** Each package has its own flat config and plugins. Domain lints all its code. Server and frontend lint their tests only. Alternative: one root config for every package, which the repo does not use.
+- **Snake_case paths carry meaning.** The area id (`ai_code_review`) names the bank folder, the lesson file, the generated citations file and the ledger. The kebab-case rule (unicorn 80) breaks that link for folders and files, so a rename touches the generator and the ledger `Banks:` lines.
 
 ### Improvement Opportunities
 
-See `code-quality-assessment.md`. The main items: the per-area hand lists in `index.ts`, `groups.ts` and `boss-fight.ts`, tracked build output, and wrong build paths in the agent instructions.
+See `code-quality-assessment.md`. The main items: the per-area hand lists in `index.ts`, `groups.ts` and `boss-fight.ts`, tracked build output, wrong build paths in the agent instructions, 1337 lint errors in nine fix batches, and no lint on `server/src/` and `frontend/src/`.
 
 ## Interaction Diagrams
 
@@ -94,7 +97,7 @@ sequenceDiagram
   S-->>B: lessons with status, branchId, trackId
 ```
 
-Text fallback: the list page asks for the summaries of one area, and the server adds the status of each lesson for this player. For `ai_code_review` the list is empty until the first batch ships.
+Text fallback: the list page asks for the summaries of one area, and the server adds the status of each lesson for this player.
 
 Authoring and checking a lesson batch:
 
@@ -111,3 +114,17 @@ flowchart TD
 ```
 
 Text fallback: list the claims, write, register, build, fix breaches, read sentences against rows, look at pages, then stop for the user.
+
+Checking a lint fix batch:
+
+```mermaid
+flowchart TD
+  A[Fix one batch in domain, server or frontend] --> B[npm test in each changed package]
+  B --> C[npm run build in domain]
+  C -->|citations check fails| D[Generated file was edited: restore it from the generator]
+  D --> C
+  C -->|clean| E[npm run lint:domain, lint:server, lint:frontend]
+  E --> F[Count errors per rule against the inventory]
+```
+
+Text fallback: fix a batch, run the tests, build the domain, then run the three lints and compare the counts. A failed citations check means that a generated file changed by hand.

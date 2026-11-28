@@ -10,7 +10,9 @@ exports.lessonIndex = lessonIndex;
 exports.lessonCountFor = lessonCountFor;
 const lesson_text_js_1 = require("./lesson-text.js");
 const groups_js_1 = require("./groups.js");
-/** The first citation seen for each claim id. */
+/**
+The first citation seen for each claim id.
+*/
 function claimsById(citations) {
     const byId = new Map();
     for (const stemCitations of Object.values(citations)) {
@@ -21,22 +23,24 @@ function claimsById(citations) {
     }
     return byId;
 }
-/** A branch id uses '-', a ledger area uses '_'. */
+/**
+A branch id uses '-', a ledger area uses '_'.
+*/
 function areaOf(branchId) {
     return branchId.replaceAll('-', '_');
 }
 function buildLessonView(lesson, citations, tracks) {
     const byId = claimsById(citations);
-    const claims = lesson.claimIds.flatMap(claimId => {
+    const claims = [];
+    for (const claimId of lesson.claimIds) {
         const found = byId.get(claimId);
-        return found
-            ? [{ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources }]
-            : [];
-    });
+        if (found)
+            claims.push({ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources });
+    }
     // A stem counts once, and only when a listed claim carries the lesson's area.
     const questionCount = Object.values(citations).filter(stemCitations => stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area)).length;
-    let branchId = null;
-    let trackId = null;
+    let branchId;
+    let trackId;
     for (const track of tracks) {
         const branch = track.branches.find(b => areaOf(b.id) === lesson.area);
         if (branch) {
@@ -48,29 +52,31 @@ function buildLessonView(lesson, citations, tracks) {
     return { ...lesson, claims, questionCount, branchId, trackId };
 }
 /**
- * The lessons of one area in reading order, each with its group. QUIZ-657: the
- * list and the next-lesson link both read this, so they cannot disagree.
- */
+The lessons of one area in reading order, each with its group. QUIZ-657: the
+list and the next-lesson link both read this, so they cannot disagree.
+*/
 function readingOrder(lessons, area, groups = groups_js_1.lessonGroups[area] ?? []) {
     const ofArea = lessons.filter(lesson => lesson.area === area);
     return groups.length === 0
-        ? ofArea.map(lesson => ({ lesson, group: null }))
+        ? ofArea.map(lesson => ({ lesson }))
         : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
 }
 /**
- * The lesson after this one in its area's reading order, or null for the last.
- * QUIZ-657. QUIZ-676: the last lesson ends the branch, so it never wraps.
- */
+The lesson after this one in its area's reading order, or undefined for the last.
+QUIZ-657. QUIZ-676: the last lesson ends the branch, so it never wraps.
+*/
 function nextLessonOf(lessons, lesson, groups = groups_js_1.lessonGroups[lesson.area] ?? []) {
     const ordered = readingOrder(lessons, lesson.area, groups).map(placed => placed.lesson);
     const position = ordered.findIndex(candidate => candidate.id === lesson.id);
     // A lesson no group lists is off the path, so it leads nowhere.
     if (position === -1)
-        return null;
+        return undefined;
     const next = ordered[position + 1];
-    return next ? { id: next.id, title: next.title } : null;
+    return next ? { id: next.id, title: next.title } : undefined;
 }
-/** The lessons of one area, as list rows in group order. Reuses the view's question count. */
+/**
+The lessons of one area, as list rows in group order. Reuses the view's question count.
+*/
 function lessonSummaries(lessons, area, citations, groups = groups_js_1.lessonGroups[area] ?? []) {
     return readingOrder(lessons, area, groups).map(({ lesson, group }) => ({
         id: lesson.id,
@@ -81,12 +87,16 @@ function lessonSummaries(lessons, area, citations, groups = groups_js_1.lessonGr
         group,
     }));
 }
-/** The lessons that teach each claim, in lesson order. */
+/**
+The lessons that teach each claim, in lesson order.
+*/
 function lessonIndex(lessons) {
     const index = {};
     for (const lesson of lessons) {
         for (const claimId of lesson.claimIds) {
-            (index[claimId] ??= []).push({ id: lesson.id, title: lesson.title });
+            const teaching = index[claimId] ?? [];
+            teaching.push({ id: lesson.id, title: lesson.title });
+            index[claimId] = teaching;
         }
     }
     return index;

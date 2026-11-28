@@ -1,6 +1,6 @@
 ---
 name: keying-a-bank-to-its-ledger
-description: Use when an area needs to go from no evidence to a converted bank end to end — opening a ledger in docs/research/practice/, grading it, then rewriting domain/src/<area>_questions/*.ts against it. Also use when a ledger carries Questions references but the quiz shows no citations, when a bank ticket is blocked behind a ledger ticket, or when a converted tier keys a claim that turns out to be folklore.
+description: Use when an area needs to go from no evidence to a converted bank end to end — opening a ledger in docs/research/practice/, grading it, then rewriting domain/src/<area>-questions/*.ts against it. Also use when a ledger carries Questions references but the quiz shows no citations, when a bank ticket is blocked behind a ledger ticket, or when a converted tier keys a claim that turns out to be folklore.
 ---
 
 # Keying a Bank to its Ledger
@@ -14,7 +14,7 @@ owns the seam, and the seam is where the work silently fails.
 
 **Confirmed baseline:** `scripts/validate-citation-wiring.mjs` reports that
 `docs/research/practice/agile.md` carries **13 keyed question references and
-`agile` is not in `ENABLED_AREAS`**, so 0 of 10 `agile_coach.ts` stems appear in
+`agile` is not in `ENABLED_AREAS`**, so 0 of 10 `agile-coach.ts` stems appear in
 the generated citations file. Someone did the research, wrote the references, and
 shipped a bank that displays none of it. Nothing failed: `generate-citations.mjs`
 validates only the areas it was told about, so an unlisted area is not
@@ -79,7 +79,7 @@ ledger you can key against, and the maturity line is the only thing that says wh
 **No ledger yet:** `dsa` (QUIZ-093, and its ledger is deliberately thin —
 complexity is mathematics and must not be graded as an empirical finding).
 
-**Never:** `general_questions`, `work_style`, `dev_personality_questions`. The
+**Never:** `general_questions`, `work_style`, `dev-personality-questions`. The
 first is trivia; the other two are Likert instruments where "the correct answer
 is longer" has no meaning and `research-backed-questions` owns the evidence.
 
@@ -121,7 +121,7 @@ the claim selection for the second is made while the first is still being argued
 Print every stem:
 
 ```bash
-grep -h "        question:" domain/src/<area>_questions/*.ts
+grep -h "        question:" domain/src/<area>-questions/*.ts
 ```
 
 A bank of "What is X?" stems is the normal starting state and every question in
@@ -166,9 +166,9 @@ Follow `sharpening-quiz-questions`' Short-Form Conversion. Then the gate loop,
 which is where the time goes:
 
 ```bash
-node .claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs domain/src/<area>_questions
-node .claude/skills/sharpening-quiz-questions/scripts/question-friction.mjs domain/src/<area>_questions
-grep -c "—\|–" domain/src/<area>_questions/*.ts
+node .claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs domain/src/<area>-questions
+node .claude/skills/sharpening-quiz-questions/scripts/question-friction.mjs domain/src/<area>-questions
+grep -c "—\|–" domain/src/<area>-questions/*.ts
 ```
 
 **Expect to iterate, and expect the flag to move.** On `staff.ts#1` trimming four
@@ -230,6 +230,6 @@ landed against how many were wanted, and which claims stay uncovered.
   generator only checks that references resolve. Nothing verifies that the key is
   the true answer, and nothing can. **Re-read every `c` against its own question
   before committing a tier**, as a separate pass from the flag loop:
-  `grep -h "        c: " domain/src/<area>_questions/*.ts` next to the stems.
+  `grep -h "        c: " domain/src/<area>-questions/*.ts` next to the stems.
 - **Forgetting `ENABLED_AREAS`.** Everything passes. The ledger validates, the
   build is green, and the player sees no sources at all.

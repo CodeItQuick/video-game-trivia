@@ -6,26 +6,28 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.GameRunner = exports.prompt = void 0;
 const node_readline_1 = __importDefault(require("node:readline"));
 const game_js_1 = require("./game.js");
+// prompt resolves a string, so this coerces it as the global isNaN did (QUIZ-874).
+const isNotANumber = (value) => Number.isNaN(Number(value));
 const gamePrompter = {
     async promptNames(numberOfPlayers) {
         const playerNames = [];
-        let playerIdx = 0;
+        let playerIndex = 0;
         while (playerNames.length < numberOfPlayers) {
-            playerNames.push(await (0, exports.prompt)(`What is the name of the ${playerIdx + 1} player? `));
-            playerIdx++;
+            playerNames.push(await (0, exports.prompt)(`What is the name of the ${playerIndex + 1} player? `));
+            playerIndex++;
         }
         return playerNames;
     },
     async promptNumber(lowerBound = 0, upperBound = 8, queryName = `players`) {
         let numberPrompt = NaN;
-        while (isNaN(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
+        while (isNotANumber(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
             numberPrompt = await (0, exports.prompt)(`How many ${queryName}s in the game? Up to ${upperBound} ${queryName}s supported: `);
         }
         return numberPrompt;
     },
     async promptAnswer(lowerBound = 0, upperBound = 8, queryName = `answers`) {
         let numberPrompt = NaN;
-        while (isNaN(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
+        while (isNotANumber(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
             numberPrompt = await (0, exports.prompt)(`Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `);
         }
         return numberPrompt;
@@ -37,7 +39,7 @@ const prompt = (query) => new Promise((resolve) => {
 });
 exports.prompt = prompt;
 class GameRunner {
-    static async main(consoleWrapper = console, runner = gamePrompter) {
+    static async main({ consoleWrapper = console, runner = gamePrompter } = {}) {
         const { Questioner } = await import('./questioners/questioner.js');
         const game = new game_js_1.Game(new Questioner(), consoleWrapper);
         return [runner, game];
@@ -49,9 +51,9 @@ class GameRunner {
             game.add(player);
         }
     }
-    static evaluateAnswer(game, answerIdx) {
-        console.log("ANSWER: ", answerIdx);
-        const result = game.answerQuestion(answerIdx);
+    static evaluateAnswer(game, answerIndex) {
+        console.log(`ANSWER:  ${answerIndex}`);
+        const result = game.answerQuestion(answerIndex);
         if (result.isCorrect) {
             game.correctAnswer();
         }
@@ -68,16 +70,16 @@ class GameRunner {
         return winner;
     }
     static async takeTurnsIn(game, runner) {
-        let winner = false;
-        while (!winner) {
-            const answerIdx = await runner.promptAnswer(0, 4, "answer");
-            if (!answerIdx) {
+        let isWinner = false;
+        while (!isWinner) {
+            const answerIndex = await runner.promptAnswer(0, 4, "answer");
+            if (!answerIndex) {
                 break;
             }
             game.askQuestion();
-            winner = GameRunner.evaluateAnswer(game, answerIdx);
+            isWinner = this.evaluateAnswer(game, answerIndex);
         }
-        return winner;
+        return isWinner;
     }
 }
 exports.GameRunner = GameRunner;

@@ -8,6 +8,7 @@ import {
     trackProblems,
 } from '../src/role-track.js';
 import type { Branch, RoleTrack } from '../src/role-track.js';
+import { branchWithNoBank } from './fixtures/role-track.json';
 
 const branchOf = (
     id: string,
@@ -19,7 +20,9 @@ const trackWith = (branches: Branch[]): RoleTrack => ({ id: 'test', label: 'Test
 
 describe('trackProblems', () => {
     it('reports nothing for a track whose branches all name a registered questioner', () => {
-        expect(trackProblems(trackWith([branchOf('one'), branchOf('two', 'concurrency', ['one'])]))).toEqual([]);
+        const track = trackWith([branchOf('one'), branchOf('two', 'concurrency', ['one'])]);
+
+        expect(trackProblems(track)).toEqual([]);
     });
 
     it('reports a branch naming a questioner type nothing dispatches', () => {
@@ -31,7 +34,7 @@ describe('trackProblems', () => {
     });
 
     it('accepts a branch with no bank yet, because null is not a typo', () => {
-        expect(trackProblems(trackWith([branchOf('databases', null)]))).toEqual([]);
+        expect(trackProblems(trackWith([branchWithNoBank]))).toEqual([]);
     });
 
     it('reports a dependency on a branch outside the track', () => {
@@ -132,6 +135,6 @@ describe('the AI-Assisted Developer track, E24', () => {
 
 describe('roleTracks', () => {
     it('holds only sound tracks', () => {
-        expect(roleTracks.map(trackProblems)).toEqual(roleTracks.map(() => []));
+        expect(roleTracks.map(track => trackProblems(track))).toEqual(roleTracks.map(() => []));
     });
 });

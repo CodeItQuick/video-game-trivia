@@ -1,10 +1,10 @@
 import { TagPerformance } from './statistics.js';
 
 /**
- * One question of a bank, reduced to what the map needs: its tags, and whether
- * the player has already been asked it. The caller decides what "covered"
- * means, so this file needs neither the Question class nor the question key.
- */
+One question of a bank, reduced to what the map needs: its tags, and whether
+the player has already been asked it. The caller decides what "covered"
+means, so this file needs neither the Question class nor the question key.
+*/
 export interface BankQuestion {
     tags: string[];
     covered: boolean;
@@ -12,49 +12,55 @@ export interface BankQuestion {
 
 export interface TagMastery {
     tag: string;
-    /** How many questions in the bank carry this tag. */
+    /**
+    How many questions in the bank carry this tag.
+    */
     questions: number;
-    /** How many of them the player has been asked, across every sitting. */
+    /**
+    How many of them the player has been asked, across every sitting.
+    */
     covered: number;
-    /** How many of them the player answered correctly in this sitting. */
+    /**
+    How many of them the player answered correctly in this sitting.
+    */
     correct: number;
     untouched: boolean;
 }
 
 /**
- * The per-tag mastery map. QUIZ-076.
- *
- * A score says how a sitting went. A map says what is left, and an unfinished
- * thing pulls where a number does not, so the tags a player has never met are
- * the point of this list and sort to the front of it.
- *
- * `covered` counts every sitting, because that is what the answered-question
- * history holds. `correct` counts this sitting only, because correctness is
- * not stored. The two therefore disagree for a returning player, and the map
- * reads as coverage with the current run's accuracy beside it.
- */
+The per-tag mastery map. QUIZ-076.
+
+A score says how a sitting went. A map says what is left, and an unfinished
+thing pulls where a number does not, so the tags a player has never met are
+the point of this list and sort to the front of it.
+
+`covered` counts every sitting, because that is what the answered-question
+history holds. `correct` counts this sitting only, because correctness is
+not stored. The two therefore disagree for a returning player, and the map
+reads as coverage with the current run's accuracy beside it.
+*/
 export function masteryMap(bank: BankQuestion[], performance: TagPerformance[]): TagMastery[] {
     const correctByTag = new Map(performance.map(tag => [tag.tag, tag.correct]));
     const counts = new Map<string, { questions: number; covered: number }>();
 
-    bank.forEach(question => {
-        question.tags.forEach(tag => {
+    for (const question of bank) {
+        for (const tag of question.tags) {
             const current = counts.get(tag) ?? { questions: 0, covered: 0 };
             current.questions++;
             if (question.covered) current.covered++;
             counts.set(tag, current);
-        });
-    });
+        }
+    }
 
-    return Array.from(counts.entries())
-        .map(([tag, count]) => ({
-            tag,
-            questions: count.questions,
-            covered: count.covered,
-            correct: correctByTag.get(tag) ?? 0,
-            untouched: count.covered === 0
-        }))
-        .sort((first, second) =>
-            first.covered / first.questions - second.covered / second.questions
-            || first.tag.localeCompare(second.tag));
+    const map = Array.from(counts, ([tag, count]) => ({
+        tag,
+        questions: count.questions,
+        covered: count.covered,
+        correct: correctByTag.get(tag) ?? 0,
+        untouched: count.covered === 0
+    }));
+    map.sort((first, second) =>
+        first.covered / first.questions - second.covered / second.questions
+        || first.tag.localeCompare(second.tag));
+    return map;
 }

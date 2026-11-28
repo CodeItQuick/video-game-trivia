@@ -5,17 +5,17 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SoftwareTestingQuestioner = void 0;
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
-const junior_tester_js_1 = __importDefault(require("../software_testing_questions/junior_tester.js"));
-const mid_tester_js_1 = __importDefault(require("../software_testing_questions/mid_tester.js"));
-const senior_tester_js_1 = __importDefault(require("../software_testing_questions/senior_tester.js"));
-const staff_tester_js_1 = __importDefault(require("../software_testing_questions/staff_tester.js"));
-const testing_categories_js_1 = require("../software_testing_questions/testing-categories.js");
+const junior_tester_js_1 = __importDefault(require("../software-testing-questions/junior-tester.js"));
+const mid_tester_js_1 = __importDefault(require("../software-testing-questions/mid-tester.js"));
+const senior_tester_js_1 = __importDefault(require("../software-testing-questions/senior-tester.js"));
+const staff_tester_js_1 = __importDefault(require("../software-testing-questions/staff-tester.js"));
+const testing_categories_js_1 = require("../software-testing-questions/testing-categories.js");
 class SoftwareTestingQuestioner extends tiered_questioner_js_1.TieredQuestioner {
     /**
-     * QUIZ-159. The subcategories a sitting can be drafted from. A bank that
-     * declares them offers these and not its descriptive tags, which is what
-     * makes the picker a choice between six things rather than thirty.
-     */
+    QUIZ-159. The subcategories a sitting can be drafted from. A bank that
+    declares them offers these and not its descriptive tags, which is what
+    makes the picker a choice between six things rather than thirty.
+    */
     categories = testing_categories_js_1.TESTING_CATEGORIES;
     constructor() {
         super(junior_tester_js_1.default, mid_tester_js_1.default, senior_tester_js_1.default, staff_tester_js_1.default, {

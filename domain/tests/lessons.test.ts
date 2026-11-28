@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { allLessons } from '../src/lessons/index.js';
 import type { Graphic } from '../src/lessons/lesson.js';
-import { toolSelection } from '../src/lessons/agentic_coding.js';
+import { toolSelection } from '../src/lessons/agentic-coding.js';
 import { lessonGroups } from '../src/lessons/groups.js';
 import { bossQuestions, lessonBanks } from '../src/lessons/boss-fight.js';
 import { areaOf, lessonIndex } from '../src/lessons/lesson-view.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
-import midFundamentals from '../src/llm_fundamentals_questions/mid.js';
+import midFundamentals from '../src/llm-fundamentals-questions/mid.js';
 
 const toggleStates = () => (toolSelection.show.graphic as Extract<Graphic, { kind: 'toggle' }>).states;
 
@@ -55,10 +55,10 @@ describe('llm_fundamentals lessons', () => {
     });
 
     it('uses no contested or retired row as a claim or a myth', () => {
-        const left = ['37', '64', '01', '02', '03', '04', '05'].map(n => `llm_fundamentals-${n}`);
+        const left = new Set(['37', '64', '01', '02', '03', '04', '05'].map(n => `llm_fundamentals-${n}`));
         const used = fundamentals.flatMap(lesson => [...lesson.claimIds, lesson.myth?.claimId]);
 
-        expect(used.filter(claimId => left.includes(claimId))).toEqual([]);
+        expect(used.filter(claimId => left.has(claimId))).toEqual([]);
     });
 
     it('links a question keyed by a lesson claim to that lesson', () => {

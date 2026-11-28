@@ -1,7 +1,7 @@
 # Building on LLM APIs: Practice Evidence
 
 - **Area:** `llm_apis`
-- **Banks:** `domain/src/llm_apis_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/llm-apis-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 7
 - **Last researched:** 2026-11-01

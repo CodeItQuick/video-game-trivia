@@ -35,8 +35,6 @@ import { AISecurityQuestioner } from './ai-security-questioner.js';
 import { RoleTrackQuestioner } from './role-track-questioner.js';
 import { aiAssistedDeveloperTrack, backendDeveloperTrack, isBuilt, type RoleTrack } from '../role-track.js';
 
-export type QuestionerType = string;
-
 // Constructors rather than instances, so a bank is only loaded when a sitting
 // asks for it. An unlisted type still falls through to the developer bank, and
 // QUIZ-118 needs the list itself to catch a role branch that names a type
@@ -77,10 +75,10 @@ const QUESTIONERS: Record<string, () => IQuestioner> = {
 };
 
 /**
- * Ten questions across the whole role, built from the branches that have a
- * bank. A branch added without one is skipped rather than dispatched to the
- * developer fallback.
- */
+Ten questions across the whole role, built from the branches that have a
+bank. A branch added without one is skipped rather than dispatched to the
+developer fallback.
+*/
 function roleTest(track: RoleTrack): IQuestioner {
     return new RoleTrackQuestioner(
         track.branches
@@ -93,18 +91,17 @@ function roleTest(track: RoleTrack): IQuestioner {
 }
 
 /**
- * Every type the factory answers with something other than the fallback.
- *
- * `create` cannot report a miss, because the fallback is a real quiz: a typo
- * plays developer questions and looks like it worked. Anything that needs to
- * know whether a type exists asks this instead.
- */
+Every type the factory answers with something other than the fallback.
+
+`create` cannot report a miss, because the fallback is a real quiz: a typo
+plays developer questions and looks like it worked. Anything that needs to
+know whether a type exists asks this instead.
+*/
 export const REGISTERED_QUESTIONER_TYPES: readonly string[] = Object.keys(QUESTIONERS);
 
-export class QuestionerFactory {
-    static create(questionerType: QuestionerType): IQuestioner {
+export const QuestionerFactory = {
+    create(questionerType: string): IQuestioner {
         const make = QUESTIONERS[questionerType];
-        if (make) return make();
-        return new Questioner();
-    }
-}
+        return make ? make() : new Questioner();
+    },
+};

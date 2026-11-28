@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import onCallDeveloperQuestions from '../src/observability_questions/on_call_developer.js';
-import serviceOwnerQuestions from '../src/observability_questions/service_owner.js';
-import sreQuestions from '../src/observability_questions/sre.js';
-import principalSreQuestions from '../src/observability_questions/principal_sre.js';
-import { OBSERVABILITY_CATEGORIES } from '../src/observability_questions/observability-categories.js';
-import { categoryOf } from './support/categories.js';
+import onCallDeveloperQuestions from '../src/observability-questions/on-call-developer.js';
+import serviceOwnerQuestions from '../src/observability-questions/service-owner.js';
+import sreQuestions from '../src/observability-questions/sre.js';
+import principalSreQuestions from '../src/observability-questions/principal-sre.js';
+import { OBSERVABILITY_CATEGORIES } from '../src/observability-questions/observability-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-193. The observability bank is the third one grouped into subcategories
- * worth choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-193. The observability bank is the third one grouped into subcategories
+worth choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...onCallDeveloperQuestions,
     ...serviceOwnerQuestions,
@@ -54,38 +54,35 @@ describe('the Observability bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...OBSERVABILITY_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
 });
 
 /**
- * QUIZ-193. The depth each round of E18 buys cannot be quietly spent later, so
- * the floor ratchets to what the last round achieved. It is asserted here
- * rather than left to the picker, because QUIZ-158 would hide the breakage by
- * offering the category as unpickable instead of failing.
- *
- * **The opening number is a measurement, not a target.** Nothing in E18 deletes
- * a question, so the floor as filed can only fire if somebody removes one. It
- * starts biting at round 1, when each round raises it: round 3 then cannot skip
- * a category that rounds 1 and 2 fed, which is the failure the E16 rounds
- * actually risked.
- *
- * **The no-empty-cell rule arrived in QUIZ-201, not here.** Three of the
- * twenty-four cells were empty after QUIZ-192, so it shipped inside round 1 with
- * the questions that make it pass. A guard ships before the growth when it is
- * already true and inside the change when it is not, which is the rule QUIZ-166
- * taught E16 by breaking it.
- */
+QUIZ-193. The depth each round of E18 buys cannot be quietly spent later, so
+the floor ratchets to what the last round achieved. It is asserted here
+rather than left to the picker, because QUIZ-158 would hide the breakage by
+offering the category as unpickable instead of failing.
+
+**The opening number is a measurement, not a target.** Nothing in E18 deletes
+a question, so the floor as filed can only fire if somebody removes one. It
+starts biting at round 1, when each round raises it: round 3 then cannot skip
+a category that rounds 1 and 2 fed, which is the failure the E16 rounds
+actually risked.
+
+**The no-empty-cell rule arrived in QUIZ-201, not here.** Three of the
+twenty-four cells were empty after QUIZ-192, so it shipped inside round 1 with
+the questions that make it pass. A guard ships before the growth when it is
+already true and inside the change when it is not, which is the rule QUIZ-166
+taught E16 by breaking it.
+*/
 describe('the floor under each Observability category', () => {
     // Ratcheted by each round of E18 to what that round achieved. QUIZ-193 filed
     // it at four, which was Incident Response & Debugging as QUIZ-192 measured
     // it; QUIZ-201 took the thinnest to 16, QUIZ-202 to 28, QUIZ-203 to 40, QUIZ-204 to 52 and QUIZ-205 to 64.
     const QUESTIONS_PER_CATEGORY = 64;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = OBSERVABILITY_CATEGORIES.filter(
@@ -112,15 +109,15 @@ describe('the floor under each Observability category', () => {
 });
 
 /**
- * QUIZ-193, following QUIZ-166 and QUIZ-179. `TieredQuestioner.poolToDrawFrom`
- * picks a tier uniformly and then a question uniformly inside it, so exposure is
- * per tier and not per question. The tiers hold ten each today and that is what
- * keeps the draw even. Let one reach 100 while another stays at 30 and every
- * question in the small tier becomes more than three times likelier to be asked,
- * which quietly turns the tier a player is rated into a different quiz.
- *
- * This guards the bank as it stands and fails loudly if a round skews it.
- */
+QUIZ-193, following QUIZ-166 and QUIZ-179. `TieredQuestioner.poolToDrawFrom`
+picks a tier uniformly and then a question uniformly inside it, so exposure is
+per tier and not per question. The tiers hold ten each today and that is what
+keeps the draw even. Let one reach 100 while another stays at 30 and every
+question in the small tier becomes more than three times likelier to be asked,
+which quietly turns the tier a player is rated into a different quiz.
+
+This guards the bank as it stands and fails loudly if a round skews it.
+*/
 describe('the balance between the four Observability tiers', () => {
     // A tenth is wide enough for the odd extra question a category needs and
     // narrow enough that a tier cannot quietly run ahead of the others.

@@ -15,8 +15,8 @@ const run = (script, args) => spawnSync(process.execPath, [join(HERE, script), .
 
 function scratchBank() {
     const dir = mkdtempSync(join(tmpdir(), 'round-'));
-    mkdirSync(join(dir, 'agile_questions'));
-    cpSync(join(ROOT, 'domain/src/agile_questions/team_member.ts'), join(dir, 'agile_questions/team_member.ts'));
+    mkdirSync(join(dir, 'agile-questions'));
+    cpSync(join(ROOT, 'domain/src/agile-questions/team-member.ts'), join(dir, 'agile-questions/team-member.ts'));
     cpSync(join(ROOT, 'docs/research/practice/agile.md'), join(dir, 'agile.md'));
     return dir;
 }
@@ -26,8 +26,8 @@ const question = { question: 'What do adoption surveys show?', a: 'x', b: 'y', c
 test('append refuses a stem another bank already uses', () => {
     const dir = scratchBank();
     const batch = join(dir, 'batch.json');
-    writeFileSync(batch, JSON.stringify([{ file: 'team_member.ts', claim: 'agile-01', question }]));
-    const r = run('append-questions.mjs', [join(dir, 'agile_questions'), join(dir, 'agile.md'), batch, '--apply']);
+    writeFileSync(batch, JSON.stringify([{ file: 'team-member.ts', claim: 'agile-01', question }]));
+    const r = run('append-questions.mjs', [join(dir, 'agile-questions'), join(dir, 'agile.md'), batch, '--apply']);
     assert.equal(r.status, 1);
     assert.match(r.stderr, /already in/);
 });
@@ -35,17 +35,17 @@ test('append refuses a stem another bank already uses', () => {
 test('append writes the reference at the next index', () => {
     const dir = scratchBank();
     const batch = join(dir, 'batch.json');
-    writeFileSync(batch, JSON.stringify([{ file: 'team_member.ts', claim: 'agile-01', question: { ...question, question: 'A stem nobody has used yet?' } }]));
-    const r = run('append-questions.mjs', [join(dir, 'agile_questions'), join(dir, 'agile.md'), batch, '--apply']);
+    writeFileSync(batch, JSON.stringify([{ file: 'team-member.ts', claim: 'agile-01', question: { ...question, question: 'A stem nobody has used yet?' } }]));
+    const r = run('append-questions.mjs', [join(dir, 'agile-questions'), join(dir, 'agile.md'), batch, '--apply']);
     assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, /team_member\.ts#101:key -> agile-01/);
+    assert.match(r.stdout, /team-member\.ts#101:key -> agile-01/);
 });
 
 test('level refuses an index below --from and never names c', () => {
     const dir = scratchBank();
     const fixes = join(dir, 'fixes.json');
     writeFileSync(fixes, JSON.stringify([{ index: 3, b: 'nope' }, { index: 5, c: 'never' }]));
-    const r = run('level-answers.mjs', [join(dir, 'agile_questions/team_member.ts'), fixes, '--from', '4']);
+    const r = run('level-answers.mjs', [join(dir, 'agile-questions/team-member.ts'), fixes, '--from', '4']);
     assert.equal(r.status, 1);
     assert.match(r.stderr, /#3 is below --from 4/);
     assert.match(r.stderr, /#5 names c/);

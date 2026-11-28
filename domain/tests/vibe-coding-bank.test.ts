@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/vibe_coding_questions/junior.js';
-import midQuestions from '../src/vibe_coding_questions/mid.js';
-import seniorQuestions from '../src/vibe_coding_questions/senior.js';
-import staffQuestions from '../src/vibe_coding_questions/staff.js';
-import { VIBE_CODING_CATEGORIES } from '../src/vibe_coding_questions/vibe-coding-categories.js';
-import { categoryOf } from './support/categories.js';
+import juniorQuestions from '../src/vibe-coding-questions/junior.js';
+import midQuestions from '../src/vibe-coding-questions/mid.js';
+import seniorQuestions from '../src/vibe-coding-questions/senior.js';
+import staffQuestions from '../src/vibe-coding-questions/staff.js';
+import { VIBE_CODING_CATEGORIES } from '../src/vibe-coding-questions/vibe-coding-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-462. The Vibe Coding bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-462. The Vibe Coding bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,
@@ -52,7 +52,7 @@ describe('the Vibe Coding bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...VIBE_CODING_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -69,9 +69,6 @@ describe('the floor under each Vibe Coding category', () => {
     // 64, the size of the three 16-claim lines after round 4. QUIZ-473
     // raised it to 80, the size of every line after round 5.
     const QUESTIONS_PER_CATEGORY = 80;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = VIBE_CODING_CATEGORIES.filter(

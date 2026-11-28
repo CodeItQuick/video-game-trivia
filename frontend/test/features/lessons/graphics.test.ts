@@ -8,6 +8,7 @@ import FlowGraphic from '../../../src/features/lessons/graphics/FlowGraphic.vue'
 import { mermaidSource } from '../../../src/features/lessons/graphics/mermaid-source';
 import BarsGraphic from '../../../src/features/lessons/graphics/BarsGraphic.vue';
 import { barChartConfig, wrapLabel } from '../../../src/features/lessons/graphics/bar-chart-config';
+import { firstRowBadgeOnly } from '../../fixtures/lesson-graphics.json';
 
 const mermaidRender = vi.hoisted(() => vi.fn());
 const mermaidInitialize = vi.hoisted(() => vi.fn());
@@ -37,7 +38,7 @@ const TOGGLE = {
   prompt: 'Find where the session timeout is set.',
   states: [
     { label: '80 tools visible', caption: 'The 7 marked tools all search code.', items: names(80, 'many_') },
-    { label: '5 tools visible', caption: 'One search tool remains.', items: names(4, 'few_').concat({ name: 'grep_repo' }) },
+    { label: '5 tools visible', caption: 'One search tool remains.', items: [...names(4, 'few_'), { name: 'grep_repo' }] },
   ],
 };
 
@@ -87,9 +88,7 @@ describe('TableGraphic', () => {
   // QUIZ-729.
   it('puts the badge of each row under its first cell, and none on a row with no badge', () => {
     const graphic = { kind: 'table' as const, columns: ['Tool', 'Job'], rows: [['grep', 'search'], ['cat', 'read']] };
-    const rowBadges = [{ label: 'Search tools', grade: 'strong' as const }, null];
-
-    const wrapper = mount(TableGraphic, { props: { graphic, rowBadges } });
+    const wrapper = mount(TableGraphic, { props: { graphic, rowBadges: firstRowBadgeOnly } });
 
     expect(wrapper.findAll('tr').map(row => row.findAll('.table-badge span').map(part => part.text())))
       .toEqual([[], ['strong', 'Search tools'], []]);

@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/agent_specs_questions/junior.js';
-import midQuestions from '../src/agent_specs_questions/mid.js';
-import seniorQuestions from '../src/agent_specs_questions/senior.js';
-import staffQuestions from '../src/agent_specs_questions/staff.js';
-import { AGENT_SPECS_CATEGORIES } from '../src/agent_specs_questions/agent-specs-categories.js';
-import { categoryOf } from './support/categories.js';
+import juniorQuestions from '../src/agent-specs-questions/junior.js';
+import midQuestions from '../src/agent-specs-questions/mid.js';
+import seniorQuestions from '../src/agent-specs-questions/senior.js';
+import staffQuestions from '../src/agent-specs-questions/staff.js';
+import { AGENT_SPECS_CATEGORIES } from '../src/agent-specs-questions/agent-specs-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-475. The Agent Specs & Planning bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-475. The Agent Specs & Planning bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,
@@ -52,7 +52,7 @@ describe('the Agent Specs & Planning bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...AGENT_SPECS_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -72,9 +72,6 @@ describe('the floor under each Agent Specs & Planning category', () => {
     // QUIZ-486 raised it to 66, where every category holds 66 or 67
     // of the 400.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = AGENT_SPECS_CATEGORIES.filter(

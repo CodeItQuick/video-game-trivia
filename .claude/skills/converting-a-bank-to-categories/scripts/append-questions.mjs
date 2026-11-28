@@ -25,7 +25,7 @@ const escape = s => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
 function allStems(questionsRoot) {
     const owners = new Map();
-    for (const dir of readdirSync(questionsRoot).filter(d => d.endsWith('_questions'))) {
+    for (const dir of readdirSync(questionsRoot).filter(d => d.endsWith('-questions'))) {
         for (const file of readdirSync(join(questionsRoot, dir)).filter(f => f.endsWith('.ts'))) {
             const src = readFileSync(join(questionsRoot, dir, file), 'utf8');
             for (const m of src.matchAll(STEM)) owners.set(unescape(m[1]), `${dir}/${file}`);

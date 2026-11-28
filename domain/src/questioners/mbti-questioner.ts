@@ -1,20 +1,20 @@
 import {Question} from "../question";
-import introExtraversionQuestions from "../dev_personality_questions/intro_extra_questions";
-import intuitionSensingQuestions from "../dev_personality_questions/intuition_sensing_questions";
-import feelingThinkingQuestions from "../dev_personality_questions/feeling_thinking_questions";
-import judgingPerceivingQuestions from "../dev_personality_questions/judging_perceiving_questions";
+import introExtraversionQuestions from "../dev-personality-questions/intro-extra-questions";
+import intuitionSensingQuestions from "../dev-personality-questions/intuition-sensing-questions";
+import feelingThinkingQuestions from "../dev-personality-questions/feeling-thinking-questions";
+import judgingPerceivingQuestions from "../dev-personality-questions/judging-perceiving-questions";
 import {IQuestioner} from "./questioner-interface.js";
 
-/**
- * MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
- * - E/I (Extraversion/Introversion)
- * - S/N (Sensing/Intuition)
- * - T/F (Thinking/Feeling)
- * - J/P (Judging/Perceiving)
- */
-export class MBTIQuestioner implements IQuestioner {
-    readonly totalQuestionsNeeded = 24;
+type MbtiLetter = 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P';
 
+/**
+MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
+- E/I (Extraversion/Introversion)
+- S/N (Sensing/Intuition)
+- T/F (Thinking/Feeling)
+- J/P (Judging/Perceiving)
+*/
+export class MBTIQuestioner implements IQuestioner {
     private eQuestions: Array<Question> = new Array<Question>(); // Extraversion questions
     private iQuestions: Array<Question> = new Array<Question>(); // Introversion questions
     private sQuestions: Array<Question> = new Array<Question>(); // Sensing questions
@@ -26,7 +26,7 @@ export class MBTIQuestioner implements IQuestioner {
 
     
     private currentQuestion: Question | undefined;
-    private currentCategory: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P' | undefined;
+    private currentCategory: MbtiLetter | undefined;
 
     // Track question counts for equal distribution
     private questionCounts = {
@@ -45,6 +45,8 @@ export class MBTIQuestioner implements IQuestioner {
         TF: 0, // Thinking (+) vs Feeling (-)
         JP: 0  // Judging (+) vs Perceiving (-)
     };
+
+    readonly totalQuestionsNeeded = 24;
 
     constructor() {
         const standardAnswers: [string, string, string, string, string, string] = [
@@ -72,35 +74,34 @@ export class MBTIQuestioner implements IQuestioner {
         for (const source of allSources) {
             for (const q of source) {
                 const question = new Question(q.question, standardAnswers, 100, q.tags);
-                const matchedTag = q.tags.find(tag => tag in tagToPool);
+                const matchedTag = q.tags.find(tag => Object.hasOwn(tagToPool, tag));
                 if (matchedTag) tagToPool[matchedTag].push(question);
             }
         }
     }
 
     /**
-     * Selects the next category to ask from, ensuring equal distribution
-     * across all 4 MBTI dimensions (E/I, S/N, T/F, J/P)
-     */
-    private selectNextCategory(): 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P' {
+    Selects the next category to ask from, ensuring equal distribution
+    across all 4 MBTI dimensions (E/I, S/N, T/F, J/P)
+    */
+    private selectNextCategory(): MbtiLetter {
         const dimensionPairs: [string, string][] = [['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']];
-        const [option1, option2] = dimensionPairs[this.dimensionRotation % 4] as ['E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P', 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'];
+        const [option1, option2] = dimensionPairs[this.dimensionRotation % 4] as [MbtiLetter, MbtiLetter];
 
         this.dimensionRotation++;
 
         if (this.questionCounts[option1] <= this.questionCounts[option2]) {
             this.questionCounts[option1]++;
             return option1;
-        } else {
-            this.questionCounts[option2]++;
-            return option2;
         }
+        this.questionCounts[option2]++;
+        return option2;
     }
 
     /**
-     * Get a question from the specified category
-     */
-    private getQuestionFromCategory(category: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'): Question | undefined {
+    Get a question from the specified category
+    */
+    private getQuestionFromCategory(category: MbtiLetter): Question | undefined {
         const categoryToPool: Record<string, Question[]> = {
             E: this.eQuestions, I: this.iQuestions,
             S: this.sQuestions, N: this.nQuestions,
@@ -114,9 +115,9 @@ export class MBTIQuestioner implements IQuestioner {
             return undefined;
         }
 
-        const randQuestionIdx = Math.floor(Math.random() * questionPool.length);
-        const question = questionPool[randQuestionIdx];
-        questionPool.splice(randQuestionIdx, 1);
+        const randomQuestionIndex = Math.floor(Math.random() * questionPool.length);
+        const question = questionPool[randomQuestionIndex];
+        questionPool.splice(randomQuestionIndex, 1);
 
         return question;
     }
@@ -224,26 +225,26 @@ export class MBTIQuestioner implements IQuestioner {
         return { resetCorrect: false, resetWrong: false };
     }
 
-    public getPersonalityType(): string | null {
+    public getPersonalityType(): string | undefined {
         return this.calculateMBTIType();
     }
 
-    public getPersonalityScores(): Record<string, number> | null {
+    public getPersonalityScores(): Record<string, number> | undefined {
         return this.getMBTIScores();
     }
 
     /**
-     * Get the raw MBTI dimension scores
-     * Positive scores indicate: Extraversion, Intuition, Thinking, Judging
-     * Negative scores indicate: Introversion, Sensing, Feeling, Perceiving
-     */
+    Get the raw MBTI dimension scores
+    Positive scores indicate: Extraversion, Intuition, Thinking, Judging
+    Negative scores indicate: Introversion, Sensing, Feeling, Perceiving
+    */
     public getMBTIScores(): { EI: number; NS: number; TF: number; JP: number } {
         return { ...this.mbtiScores };
     }
 
     /**
-     * Calculate MBTI type based on accumulated scores from question responses
-     */
+    Calculate MBTI type based on accumulated scores from question responses
+    */
     public calculateMBTIType(): string {
         const eVsI = this.mbtiScores.EI >= 0 ? 'E' : 'I';
         const nVsS = this.mbtiScores.NS >= 0 ? 'N' : 'S';

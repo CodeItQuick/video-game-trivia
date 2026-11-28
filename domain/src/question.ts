@@ -40,12 +40,16 @@ export class Question {
         return this._explanation;
     }
 
-    /** The researched claims behind this question. Empty for most questions. */
+    /**
+    The researched claims behind this question. Empty for most questions.
+    */
     public citations() {
         return [...this._citations];
     }
 
-    /** The scenario the question asks about, held apart so the stem stays one sentence. */
+    /**
+    The scenario the question asks about, held apart so the stem stays one sentence.
+    */
     public setup() {
         return this._setup;
     }

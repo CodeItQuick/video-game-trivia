@@ -40,7 +40,7 @@ describe('bossQuestions', () => {
         const stems = ['Q1?', 'Q2?', 'Q3?', 'Q4?', 'Q5?', 'Q6?'];
         const citations = Object.fromEntries(stems.map(stem => [stem, [cite('a-1')]]));
 
-        expect(bossQuestions(lesson, citations, stems.map(raw))).toHaveLength(5);
+        expect(bossQuestions(lesson, citations, stems.map(stem => raw(stem)))).toHaveLength(5);
     });
 });
 
@@ -60,6 +60,6 @@ const canHoldBossFight = (shipped: Lesson) => bossQuestions(shipped, citationsBy
 describe('the shipped game lessons with a close', () => {
     it('each has fewer than three boss questions', () => {
         const closeLessons = allLessons.filter(shipped => pickedGames(shipped).length > 0).filter(shipped => shipped.close);
-        expect(closeLessons.filter(canHoldBossFight).map(shipped => shipped.id)).toEqual([]);
+        expect(closeLessons.filter(shipped => canHoldBossFight(shipped)).map(shipped => shipped.id)).toEqual([]);
     });
 });

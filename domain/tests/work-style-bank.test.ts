@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { workStyleBank } from '../src/work_style_questions/index.js';
+import { workStyleBank } from '../src/work-style-questions/index.js';
 import {
     QUESTIONS_PER_FACTOR,
-} from '../src/work_style_questions/work-style-question.js';
+} from '../src/work-style-questions/work-style-question.js';
 import {
     everyFactorHolding,
     factorsWithTooFewReverseScored,

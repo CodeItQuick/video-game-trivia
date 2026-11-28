@@ -3,7 +3,7 @@
 // evidence-based-practice-questions skill. See references/ledger-template.md
 // for the format and references/grading-rubric.md for the grades.
 //
-// Usage: node validate-ledger.mjs <ledger.md> [--bank-dir domain/src/<area>_questions]
+// Usage: node validate-ledger.mjs <ledger.md> [--bank-dir domain/src/<area>-questions]
 // Exits non-zero if any check fails.
 
 export const GRADES = new Set([
@@ -195,7 +195,7 @@ const LEVEL = maturity => Number(String(maturity).replace(/^L/, '')) || 0;
 /**
  * The bank files a ledger declares in scope, from its own `Banks:` line:
  *
- *   - **Banks:** `domain/src/software_testing_questions/{mid,senior}_tester.ts`
+ *   - **Banks:** `domain/src/software-testing-questions/{mid,senior}-tester.ts`
  *
  * Scope is declared once, in the ledger, and read from here by both this
  * validator and scripts/generate-citations.mjs. A tier the ledger does not

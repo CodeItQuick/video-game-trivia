@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/ai_governance_questions/junior.js';
-import midQuestions from '../src/ai_governance_questions/mid.js';
-import seniorQuestions from '../src/ai_governance_questions/senior.js';
-import staffQuestions from '../src/ai_governance_questions/staff.js';
-import { AI_GOVERNANCE_CATEGORIES } from '../src/ai_governance_questions/ai-governance-categories.js';
-import { categoryOf } from './support/categories.js';
+import juniorQuestions from '../src/ai-governance-questions/junior.js';
+import midQuestions from '../src/ai-governance-questions/mid.js';
+import seniorQuestions from '../src/ai-governance-questions/senior.js';
+import staffQuestions from '../src/ai-governance-questions/staff.js';
+import { AI_GOVERNANCE_CATEGORIES } from '../src/ai-governance-questions/ai-governance-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-424. The Responsible AI bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-424. The Responsible AI bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,
@@ -52,7 +52,7 @@ describe('the Responsible AI bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...AI_GOVERNANCE_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -69,9 +69,6 @@ describe('the floor under each Responsible AI category', () => {
     // QUIZ-434 raised it to 64, the size of Bias & Fairness after round 4.
     // QUIZ-435 raised it to 80, where every category holds 80 of the 400.
     const QUESTIONS_PER_CATEGORY = 80;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = AI_GOVERNANCE_CATEGORIES.filter(

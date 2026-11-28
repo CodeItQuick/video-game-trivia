@@ -645,7 +645,7 @@ export const statedReasonRealReason: Lesson = {
     order: ['idea', 'game', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const canTrainingMakeFaithful: Lesson = {
+export const trainingMakesFaithful: Lesson = {
     id: 'can-training-make-reasoning-faithful',
     area: 'prompting',
     title: 'Can training make reasoning faithful',

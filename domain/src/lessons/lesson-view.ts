@@ -17,11 +17,13 @@ export type LessonClaim = {
 export type LessonView = Lesson & {
     claims: LessonClaim[];
     questionCount: number;
-    branchId: string | null;
-    trackId: string | null;
+    branchId?: string;
+    trackId?: string;
 };
 
-/** The first citation seen for each claim id. */
+/**
+The first citation seen for each claim id.
+*/
 export function claimsById(citations: Citations): Map<string, PracticeCitation> {
     const byId = new Map<string, PracticeCitation>();
     for (const stemCitations of Object.values(citations)) {
@@ -32,27 +34,28 @@ export function claimsById(citations: Citations): Map<string, PracticeCitation> 
     return byId;
 }
 
-/** A branch id uses '-', a ledger area uses '_'. */
+/**
+A branch id uses '-', a ledger area uses '_'.
+*/
 export function areaOf(branchId: string): string {
     return branchId.replaceAll('-', '_');
 }
 
 export function buildLessonView(lesson: Lesson, citations: Citations, tracks: readonly RoleTrack[]): LessonView {
     const byId = claimsById(citations);
-    const claims = lesson.claimIds.flatMap(claimId => {
+    const claims = [];
+    for (const claimId of lesson.claimIds) {
         const found = byId.get(claimId);
-        return found
-            ? [{ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources }]
-            : [];
-    });
+        if (found) claims.push({ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources });
+    }
 
     // A stem counts once, and only when a listed claim carries the lesson's area.
     const questionCount = Object.values(citations).filter(stemCitations =>
         stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area)
     ).length;
 
-    let branchId: string | null = null;
-    let trackId: string | null = null;
+    let branchId: string | undefined;
+    let trackId: string | undefined;
     for (const track of tracks) {
         const branch = track.branches.find(b => areaOf(b.id) === lesson.area);
         if (branch) {
@@ -66,40 +69,42 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
 }
 
 /**
- * `opening` is the first sentence of the idea (QUIZ-582), and `minutes` the read time (QUIZ-583).
- * `group` is the heading the lesson sits under, or null for an area with no groups (QUIZ-584).
- */
-export type LessonSummary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null };
+`opening` is the first sentence of the idea (QUIZ-582), and `minutes` the read time (QUIZ-583).
+`group` is the heading the lesson sits under, or undefined for an area with no groups (QUIZ-584).
+*/
+export type LessonSummary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group?: string };
 
 /**
- * The lessons of one area in reading order, each with its group. QUIZ-657: the
- * list and the next-lesson link both read this, so they cannot disagree.
- */
+The lessons of one area in reading order, each with its group. QUIZ-657: the
+list and the next-lesson link both read this, so they cannot disagree.
+*/
 export function readingOrder(
     lessons: readonly Lesson[], area: string, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
-): { lesson: Lesson; group: string | null }[] {
+): { lesson: Lesson; group?: string }[] {
     const ofArea = lessons.filter(lesson => lesson.area === area);
     return groups.length === 0
-        ? ofArea.map(lesson => ({ lesson, group: null }))
+        ? ofArea.map(lesson => ({ lesson }))
         : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
 }
 
 /**
- * The lesson after this one in its area's reading order, or null for the last.
- * QUIZ-657. QUIZ-676: the last lesson ends the branch, so it never wraps.
- */
+The lesson after this one in its area's reading order, or undefined for the last.
+QUIZ-657. QUIZ-676: the last lesson ends the branch, so it never wraps.
+*/
 export function nextLessonOf(
     lessons: readonly Lesson[], lesson: Lesson, groups: readonly LessonGroup[] = lessonGroups[lesson.area] ?? [],
-): { id: string; title: string } | null {
+): { id: string; title: string } | undefined {
     const ordered = readingOrder(lessons, lesson.area, groups).map(placed => placed.lesson);
     const position = ordered.findIndex(candidate => candidate.id === lesson.id);
     // A lesson no group lists is off the path, so it leads nowhere.
-    if (position === -1) return null;
+    if (position === -1) return undefined;
     const next = ordered[position + 1];
-    return next ? { id: next.id, title: next.title } : null;
+    return next ? { id: next.id, title: next.title } : undefined;
 }
 
-/** The lessons of one area, as list rows in group order. Reuses the view's question count. */
+/**
+The lessons of one area, as list rows in group order. Reuses the view's question count.
+*/
 export function lessonSummaries(
     lessons: readonly Lesson[], area: string, citations: Citations, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
 ): LessonSummary[] {
@@ -113,12 +118,16 @@ export function lessonSummaries(
     }));
 }
 
-/** The lessons that teach each claim, in lesson order. */
+/**
+The lessons that teach each claim, in lesson order.
+*/
 export function lessonIndex(lessons: readonly Lesson[]): Record<string, { id: string; title: string }[]> {
     const index: Record<string, { id: string; title: string }[]> = {};
     for (const lesson of lessons) {
         for (const claimId of lesson.claimIds) {
-            (index[claimId] ??= []).push({ id: lesson.id, title: lesson.title });
+            const teaching = index[claimId] ?? [];
+            teaching.push({ id: lesson.id, title: lesson.title });
+            index[claimId] = teaching;
         }
     }
     return index;

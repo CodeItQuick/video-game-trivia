@@ -3,11 +3,11 @@ import { FolkloreQuestioner, folkloreQuestions, gradedClaims, areaLabel } from '
 import { drawTimes } from './support/sittings.js';
 
 /**
- * QUIZ-080. Nothing in this mode is authored: every claim and grade comes from
- * the evidence ledgers, so these tests read the real generated data rather than
- * a fixture. A ledger that loses its folklore claims fails them, which is the
- * point.
- */
+QUIZ-080. Nothing in this mode is authored: every claim and grade comes from
+the evidence ledgers, so these tests read the real generated data rather than
+a fixture. A ledger that loses its folklore claims fails them, which is the
+point.
+*/
 describe('the claims behind the folklore hunt', () => {
     it('names each claim once, however many questions cite it', () => {
         const claims = gradedClaims();
@@ -129,8 +129,8 @@ describe('FolkloreQuestioner', () => {
     it('reports no personality, because it measures knowledge', () => {
         const questioner = new FolkloreQuestioner();
 
-        expect(questioner.getPersonalityType()).toBeNull();
-        expect(questioner.getPersonalityScores()).toBeNull();
+        expect(questioner.getPersonalityType()).toBeUndefined();
+        expect(questioner.getPersonalityScores()).toBeUndefined();
     });
 
     it('answers a blank question once the claims run out, rather than throwing', () => {

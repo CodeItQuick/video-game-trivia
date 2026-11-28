@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { TieredQuestioner, RawQuestion } from '../src/questioners/tiered-questioner.js';
 import { Question } from '../src/question.js';
 import { indicesOtherThan } from './support/games.js';
+import { byCodeUnit, sortedCopy } from './support/sorting.js';
 import {
     OpenTieredQuestioner,
     climb,
@@ -18,8 +19,8 @@ import {
 import { seededRandom } from './support/random.js';
 
 const makeStubs = (n: number, mmr: number = 100): RawQuestion[] =>
-    Array.from({ length: n }, (_, i) => ({
-        question: `Question ${i}?`,
+    Array.from({ length: n }, (_, index) => ({
+        question: `Question ${index}?`,
         a: 'wrong1', b: 'wrong2', c: 'correct', d: 'partial',
         e: 'wrong3', f: 'wrong4',
         mmr,
@@ -80,7 +81,7 @@ describe('TieredQuestioner', () => {
     });
 
     it('draws from the whole of an uneven tier, not the size of the smallest one', () => {
-        // dev_questions is easy 50 / medium 162 / hard 170 / extreme 167. A
+        // dev-questions is easy 50 / medium 162 / hard 170 / extreme 167. A
         // Math.min across the four truncated every tier to 50, hiding 349
         // questions from every player. A short easy tier must not cap medium.
         const questioner = new TieredQuestioner(
@@ -98,20 +99,20 @@ describe('TieredQuestioner', () => {
         expect(q.totalQuestionsNeeded).toBe(10);
     });
 
-    it('getPersonalityType() returns null', () => {
+    it('getPersonalityType() returns undefined', () => {
         const q = makeQuestioner();
-        expect(q.getPersonalityType()).toBeNull();
+        expect(q.getPersonalityType()).toBeUndefined();
     });
 
-    it('getPersonalityScores() returns null', () => {
+    it('getPersonalityScores() returns undefined', () => {
         const q = makeQuestioner();
-        expect(q.getPersonalityScores()).toBeNull();
+        expect(q.getPersonalityScores()).toBeUndefined();
     });
 
     it('displayQuestionAndAnswers() returns 7-element array with four answers and two empty slots', () => {
         const q = makeQuestioner();
         const result = q.displayQuestionAndAnswers();
-        expect(result.length).toBe(7);
+        expect(result).toHaveLength(7);
         expect(result[0]).toMatch(/^Question \d+\?$/); // a makeStubs stem
         expect(result[5]).toBe('');
         expect(result[6]).toBe('');
@@ -122,7 +123,7 @@ describe('TieredQuestioner', () => {
 
         // Twenty draws, because the four are shuffled: one draw could pass by
         // luck. Asserting the whole set at once names the draw that differed.
-        const draws = Array.from({ length: 20 }, () => q.displayQuestionAndAnswers().slice(1, 5).sort());
+        const draws = Array.from({ length: 20 }, () => sortedCopy(q.displayQuestionAndAnswers().slice(1, 5), byCodeUnit));
 
         expect(draws).toEqual(draws.map(() => ['correct', 'wrong1', 'wrong2', 'wrong3']));
     });
@@ -135,7 +136,7 @@ describe('TieredQuestioner', () => {
         const table = orderingTable();
 
         expect(table).toHaveLength(24);
-        expect(table.map(row => [...row].sort((a, b) => a - b)))
+        expect(table.map(row => sortedCopy(row, (a, b) => a - b)))
             .toEqual(table.map(() => [0, 1, 2, 4]));
     });
 
@@ -154,7 +155,7 @@ describe('TieredQuestioner', () => {
         climb(q, 1);
         const extreme = q.displayQuestionAndAnswers()[0];
 
-        expect([easy, medium, hard, extreme].map(stem => stem.split(' ')[0]))
+        expect([easy, medium, hard, extreme].map(stem => stem.split(' ', 1)[0]))
             .toEqual(['easy', 'medium', 'hard', 'extreme']);
     });
 
@@ -219,8 +220,8 @@ describe('TieredQuestioner', () => {
         const q = makeQuestioner();
         q.displayQuestionAndAnswers();
         const ordering = q.getCurrentAnswerOrdering();
-        const correctIdx = ordering.indexOf(2);
-        expect(q.answer(correctIdx).isCorrect).toBe(true);
+        const correctIndex = ordering.indexOf(2);
+        expect(q.answer(correctIndex).isCorrect).toBe(true);
     });
 
     it('getCurrentQuestion() carries the explanation when the bank supplies one', () => {
@@ -239,7 +240,7 @@ describe('TieredQuestioner', () => {
     });
 
     it('getCurrentQuestion() attaches researched citations by matching the question stem', () => {
-        // Verbatim stem from senior_tester.ts#2, which the software_testing
+        // Verbatim stem from senior-tester.ts#2, which the software_testing
         // ledger keys to claim -17. If the stem is reworded, the generator
         // fails the build before this test can go stale.
         const stem = 'What is the strongest case for changing it?';
@@ -267,8 +268,8 @@ describe('TieredQuestioner', () => {
         const q = makeQuestioner();
         q.displayQuestionAndAnswers();
         const ordering = q.getCurrentAnswerOrdering();
-        const correctIdx = ordering.indexOf(2);
-        const wrongGuesses = indicesOtherThan(correctIdx, 4);
+        const correctIndex = ordering.indexOf(2);
+        const wrongGuesses = indicesOtherThan(correctIndex, 4);
 
         const scored = wrongGuesses.map(guess => ({ guess, ...q.answer(guess) }));
 
@@ -323,13 +324,13 @@ describe('TieredQuestioner resuming a returning player', () => {
 });
 
 
+// The tiers are private, and a question can only be prioritised as itself,
+// so the bank is read through the questioner rather than rebuilt here.
+const tier = (questioner: TieredQuestioner, name: 'easy' | 'hard') =>
+    (questioner as unknown as Record<string, Question[]>)[name]!;
+
 // QUIZ-079. A wrong answer comes back ahead of the tier's unseen questions.
 describe('TieredQuestioner asking a requeued question first', () => {
-    // The tiers are private, and a question can only be prioritised as itself,
-    // so the bank is read through the questioner rather than rebuilt here.
-    const tier = (questioner: TieredQuestioner, name: 'easy' | 'hard') =>
-        (questioner as unknown as Record<string, Question[]>)[name]!;
-
     it('draws a requeued question before the unseen ones in its tier', () => {
         const questioner = questionerWithNamedTiers();
         const requeued = tier(questioner, 'easy')[7]!;
@@ -346,7 +347,7 @@ describe('TieredQuestioner asking a requeued question first', () => {
         questioner.prioritise(requeued);
         const drawn = drawStems(questioner, 3);
 
-        expect(drawn.slice(0, 2).sort()).toEqual(requeued.map(question => question.message()).sort());
+        expect(sortedCopy(drawn.slice(0, 2), byCodeUnit)).toEqual(sortedCopy(requeued.map(question => question.message()), byCodeUnit));
         expect(requeued.map(question => question.message())).not.toContain(drawn[2]);
     });
 
@@ -361,10 +362,10 @@ describe('TieredQuestioner asking a requeued question first', () => {
 });
 
 /**
- * QUIZ-153. A branch sitting samples the whole bank instead of climbing to
- * where the player stops. The role test keeps the climb, because its
- * Junior-to-Staff result is only meaningful as a stall point.
- */
+QUIZ-153. A branch sitting samples the whole bank instead of climbing to
+where the player stops. The role test keeps the climb, because its
+Junior-to-Staff result is only meaningful as a stall point.
+*/
 describe('TieredQuestioner drawing every tier at random', () => {
     afterEach(() => vi.restoreAllMocks());
 
@@ -398,7 +399,7 @@ describe('TieredQuestioner drawing every tier at random', () => {
         vi.spyOn(Math, 'random').mockImplementation(seededRandom(1));
         const seen = new Set(drawCategories(questioner, 40));
 
-        expect([...seen].sort()).toEqual(['easy', 'extreme', 'hard', 'medium']);
+        expect(sortedCopy(seen, byCodeUnit)).toEqual(['easy', 'extreme', 'hard', 'medium']);
     });
 
     // The climbing draw starts at easy and needs two correct answers to leave
@@ -448,7 +449,7 @@ describe('TieredQuestioner drawing every tier at random', () => {
         questioner.drawEveryTierAtRandom();
 
         expect(drawStemsAndCategories(questioner, 5))
-            .toEqual(Array(5).fill({ stem: expect.stringMatching(/./), category: 'hard' }));
+            .toEqual(Array.from({ length: 5 }, () => ({ stem: expect.stringMatching(/./), category: 'hard' })));
     });
 
     it('answers a blank question only when the whole bank is spent', () => {

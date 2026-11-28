@@ -3,12 +3,16 @@ import { FlatCompat } from '@eslint/eslintrc';
 import js from '@eslint/js';
 import parser from '@typescript-eslint/parser';
 import aiFeedback from 'eslint-plugin-ai-feedback';
+import sonarjs from 'eslint-plugin-sonarjs';
+import unicorn from 'eslint-plugin-unicorn';
 
 const compat = new FlatCompat();
 
 export default [
   js.configs.recommended,
   ...compat.extends('plugin:@typescript-eslint/recommended'),
+  sonarjs.configs.recommended,
+  unicorn.configs.recommended,
   {
     files: ['**/*.ts'],
     languageOptions: {
@@ -29,4 +33,20 @@ export default [
     },
   },
   aiFeedback.configs['writing-tests'],
+  {
+    rules: {
+      // Domain terms, not abbreviations: DevOps, the MBTI letter pairs, and the
+      // full word "application" that the rule wants to shorten to "app".
+      'unicorn/name-replacements': ['error', {
+        allowList: {
+          DevOpsQuestioner: true,
+          DevOpsCategory: true,
+          eVsI: true,
+          jVsP: true,
+          applicationDeveloperQuestions: true,
+          'application-developer': true,
+        },
+      }],
+    },
+  },
 ];

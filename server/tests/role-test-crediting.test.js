@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
 import { seededRandom } from './support/random.js';
+import { tierStore as tiers } from './support/player-tier.js';
 import { RIGHT_ON_A_ZERO_DRAW, sitQuestions, stemsOf } from './support/sittings.js';
 
 // The app reaches its stores through require, so an import here would build a
@@ -9,46 +10,49 @@ import { RIGHT_ON_A_ZERO_DRAW, sitQuestions, stemsOf } from './support/sittings.
 const require = createRequire(import.meta.url);
 
 /**
- * QUIZ-133. The role sitting draws from thirteen banks. Filing its answers
- * under `backend-developer` would credit none of the branches the player just
- * played, and a second sitting would repeat the same ten questions.
- */
-let handler;
-let player;
-let nextPlayer = 0;
+QUIZ-133. The role sitting draws from thirteen banks. Filing its answers
+under `backend-developer` would credit none of the branches the player just
+played, and a second sitting would repeat the same ten questions.
+*/
+// A fresh app and a new player for each test, read through this holder.
+const state = { nextPlayer: 0 };
 
 // The sitting draws its banks and questions at random. A seeded draw repeats on
 // every run, so a count of branches cannot come up short by chance.
 beforeEach(async () => {
     vi.spyOn(Math, 'random').mockImplementation(seededRandom(1));
-    handler = await readyApp();
-    nextPlayer++;
-    player = `role-player-${nextPlayer}`;
+    state.handler = await readyApp();
+    state.nextPlayer++;
+    state.player = `role-player-${state.nextPlayer}`;
 });
 
 afterEach(() => vi.restoreAllMocks());
 
-/** Sits the role test as this player, answering `count` questions with `answerIndex`. */
+/**
+Sits the role test as this player, answering `count` questions with `answerIndex`.
+*/
 async function sitRoleTest(playerId, count, answerIndex = 1) {
-    const { start, asked, answers } = await sitQuestions(handler.fastify, `questioner_type=backend-developer&player_id=${playerId}`, count, answerIndex);
+    const { start, asked, answers } = await sitQuestions(state.handler.fastify, `questioner_type=backend-developer&player_id=${playerId}`, count, answerIndex);
     return { ...start, asked: stemsOf(asked), answers };
 }
 
-/** The branches of the Backend Developer track that have a bank. */
+/**
+The branches of the Backend Developer track that have a bank.
+*/
 function branchTypes() {
     const { backendDeveloperTrack, isBuilt } = require('../src/domain/dist/role-track');
-    return backendDeveloperTrack.branches.filter(isBuilt).map(branch => branch.questionerType);
+    return backendDeveloperTrack.branches.filter(branch => isBuilt(branch)).map(branch => branch.questionerType);
 }
 
 describe('the role test starts at all', () => {
     it('makes a game instance for a visitor with no player id', async () => {
-        const { start } = await sitQuestions(handler.fastify, 'questioner_type=backend-developer', 0);
+        const { start } = await sitQuestions(state.handler.fastify, 'questioner_type=backend-developer', 0);
 
         expect(start.gameInstanceMade).toBe(true);
     });
 
     it('serves ten questions that are not blank', async () => {
-        const sitting = await sitRoleTest(player, 10);
+        const sitting = await sitRoleTest(state.player, 10);
 
         expect(sitting.asked.filter(Boolean)).toHaveLength(10);
     });
@@ -58,9 +62,9 @@ describe('crediting a role sitting to the banks it drew from', () => {
     it('records answers against the branches, not against backend-developer', async () => {
         const { createAnsweredQuestions } = require('../src/answered-questions');
         const answered = createAnsweredQuestions();
-        await sitRoleTest(player, 10);
+        await sitRoleTest(state.player, 10);
 
-        const own = await answered.keysFor(player, 'backend-developer');
+        const own = await answered.keysFor(state.player, 'backend-developer');
 
         expect(own.size).toBe(0);
     });
@@ -68,10 +72,10 @@ describe('crediting a role sitting to the banks it drew from', () => {
     it('records ten answers spread across the branch banks', async () => {
         const { createAnsweredQuestions } = require('../src/answered-questions');
         const answered = createAnsweredQuestions();
-        await sitRoleTest(player, 10);
+        await sitRoleTest(state.player, 10);
 
         const perBranch = await Promise.all(
-            branchTypes().map(type => answered.keysFor(player, type)),
+            branchTypes().map(type => answered.keysFor(state.player, type)),
         );
 
         expect(perBranch.reduce((total, keys) => total + keys.size, 0)).toBe(10);
@@ -80,10 +84,10 @@ describe('crediting a role sitting to the banks it drew from', () => {
     it('touches ten different branches, so the rotation is real', async () => {
         const { createAnsweredQuestions } = require('../src/answered-questions');
         const answered = createAnsweredQuestions();
-        await sitRoleTest(player, 10);
+        await sitRoleTest(state.player, 10);
 
         const perBranch = await Promise.all(
-            branchTypes().map(type => answered.keysFor(player, type)),
+            branchTypes().map(type => answered.keysFor(state.player, type)),
         );
 
         expect(perBranch.filter(keys => keys.size > 0)).toHaveLength(10);
@@ -92,9 +96,9 @@ describe('crediting a role sitting to the banks it drew from', () => {
     it('gives the branches an accuracy, so the track can rate them', async () => {
         const { createAnsweredQuestions } = require('../src/answered-questions');
         const answered = createAnsweredQuestions();
-        await sitRoleTest(player, 10);
+        await sitRoleTest(state.player, 10);
 
-        const accuracy = await answered.accuracyFor(player, branchTypes());
+        const accuracy = await answered.accuracyFor(state.player, branchTypes());
 
         const graded = Object.values(accuracy).reduce((total, branch) => total + branch.answered, 0);
         expect(graded).toBe(10);
@@ -103,26 +107,24 @@ describe('crediting a role sitting to the banks it drew from', () => {
 });
 
 /**
- * QUIZ-154. A tier is a property of the climb, and the role test holds one
- * climb across thirteen banks. It used to be filed under the branch the last
- * question came from, so the role test wrote rows it could never read back and
- * overwrote branch tiers with a number from a different quiz.
- */
+QUIZ-154. A tier is a property of the climb, and the role test holds one
+climb across thirteen banks. It used to be filed under the branch the last
+question came from, so the role test wrote rows it could never read back and
+overwrote branch tiers with a number from a different quiz.
+*/
 describe('the tier a role sitting reaches', () => {
-    const tiers = () => require('../src/player-tier').createPlayerTier();
-
     it('is recorded under the track, not under a branch', async () => {
-        await sitRoleTest(player, 10);
+        await sitRoleTest(state.player, 10);
 
-        expect(await tiers().tierFor(player, 'backend-developer'))
+        expect(await tiers().tierFor(state.player, 'backend-developer'))
             .toMatch(/^(easy|medium|hard|extreme)$/);
     });
 
     it('leaves the branch tiers alone, so one quiz cannot rate another', async () => {
-        await sitRoleTest(player, 10);
+        await sitRoleTest(state.player, 10);
 
         const branchTiers = await Promise.all(
-            branchTypes().map(type => tiers().tierFor(player, type))
+            branchTypes().map(type => tiers().tierFor(state.player, type))
         );
 
         expect(branchTiers.filter(Boolean)).toEqual([]);
@@ -132,17 +134,17 @@ describe('the tier a role sitting reaches', () => {
     // three consecutive wrong. So the tier read back is the tier it started
     // from, which is the resume QUIZ-075 promised and never delivered here.
     it('starts the next role test where the last one reached', async () => {
-        await tiers().record(player, 'backend-developer', 'hard');
+        await tiers().record(state.player, 'backend-developer', 'hard');
 
-        await sitRoleTest(player, 1);
+        await sitRoleTest(state.player, 1);
 
-        expect(await tiers().tierFor(player, 'backend-developer')).toBe('hard');
+        expect(await tiers().tierFor(state.player, 'backend-developer')).toBe('hard');
     });
 
     it('starts a first role test at easy, like every new player', async () => {
-        await sitRoleTest(player, 1);
+        await sitRoleTest(state.player, 1);
 
-        expect(await tiers().tierFor(player, 'backend-developer')).toBe('easy');
+        expect(await tiers().tierFor(state.player, 'backend-developer')).toBe('easy');
     });
 });
 
@@ -151,23 +153,23 @@ describe('a player who sits the role test twice', () => {
     // about right answers, and the draw is fixed so that every answer is right.
     it('is not asked again a question they answered correctly', async () => {
         vi.mocked(Math.random).mockReturnValue(0);
-        const first = await sitRoleTest(player, 10, RIGHT_ON_A_ZERO_DRAW);
-        const second = await sitRoleTest(player, 10, RIGHT_ON_A_ZERO_DRAW);
+        const first = await sitRoleTest(state.player, 10, RIGHT_ON_A_ZERO_DRAW);
+        const second = await sitRoleTest(state.player, 10, RIGHT_ON_A_ZERO_DRAW);
 
-        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array(10).fill(true));
+        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array.from({ length: 10 }, () => true));
         expect(second.asked.filter(stem => first.asked.includes(stem))).toEqual([]);
     });
 
     it('does not filter one sitting by another player history', async () => {
-        await sitRoleTest(player, 10);
-        const other = await sitRoleTest(`${player}-other`, 10);
+        await sitRoleTest(state.player, 10);
+        const other = await sitRoleTest(`${state.player}-other`, 10);
 
         expect(other.asked.filter(stem => stem.length > 0)).toHaveLength(10);
     });
 
     it('reports how much of the role is left to explore', async () => {
-        const first = await sitRoleTest(player, 10);
-        const second = await sitRoleTest(player, 0);
+        const first = await sitRoleTest(state.player, 10);
+        const second = await sitRoleTest(state.player, 0);
 
         expect(second.questionsRemaining).toBe(first.questionsRemaining - 10);
     });
@@ -177,17 +179,17 @@ describe('a single-bank sitting is unchanged', () => {
     it('still records against its own type', async () => {
         const { createAnsweredQuestions } = require('../src/answered-questions');
         const answered = createAnsweredQuestions();
-        const app = handler.fastify;
+        const app = state.handler.fastify;
 
         const start = await app.inject({
             method: 'GET',
-            url: `/api/?questioner_type=security&player_id=${player}`,
+            url: `/api/?questioner_type=security&player_id=${state.player}`,
         });
         const { sessionId } = JSON.parse(start.body);
         await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
         await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
 
-        const keys = await answered.keysFor(player, 'security');
+        const keys = await answered.keysFor(state.player, 'security');
 
         expect(keys.size).toBe(1);
     });
@@ -200,18 +202,18 @@ describe('a single-bank sitting is unchanged', () => {
 describe('a finished sitting', () => {
     it('records the player who sat it', async () => {
         const { playToGameOver } = await import('./support/sittings.js');
-        const sessionId = await playToGameOver(handler.fastify, 'security', player);
+        const sessionId = await playToGameOver(state.handler.fastify, 'security', state.player);
 
-        const stored = await handler.resultsRepository.findById(sessionId);
-        expect(stored.playerId).toBe(player);
+        const stored = await state.handler.resultsRepository.findById(sessionId);
+        expect(stored.playerId).toBe(state.player);
     });
 
     it('records no player when the visitor sent no id', async () => {
         const { playToGameOver } = await import('./support/sittings.js');
-        const app = handler.fastify;
+        const app = state.handler.fastify;
         const sessionId = await playToGameOver(app, 'security');
 
-        const stored = await handler.resultsRepository.findById(sessionId);
+        const stored = await state.handler.resultsRepository.findById(sessionId);
         expect(stored.playerId).toBeNull();
     });
 });

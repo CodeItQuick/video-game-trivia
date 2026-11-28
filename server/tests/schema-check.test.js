@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
+import { byCodeUnit } from './support/sorting.js';
 
 const require = createRequire(import.meta.url);
 const {
@@ -10,27 +11,31 @@ const {
 } = require('../src/schema-check');
 
 /**
- * A stand-in for the Neon client that answers `information_schema.columns` from
- * a list of `table.column` names. QUIZ-142.
- */
+A stand-in for the Neon client that answers `information_schema.columns` from
+a list of `table.column` names. QUIZ-142.
+*/
 function databaseHolding(columns) {
     return {
         query: async () => columns.map(name => {
-            const [table_name, column_name] = name.split('.');
+            const [table_name, column_name] = name.split('.', 2);
             return { table_name, column_name };
         })
     };
 }
 
-/** A database that cannot be reached at all, which is not a schema fault. */
+/**
+A database that cannot be reached at all, which is not a schema fault.
+*/
 function unreachableDatabase() {
     return { query: async () => { throw new Error('fetch failed'); } };
 }
 
-/** Collects what the server logged, so a test can assert on the words. */
+/**
+Collects what the server logged, so a test can assert on the words.
+*/
 function recordingLogger() {
     const lines = [];
-    return { lines, error: line => lines.push(line) };
+    return { lines, error: line => { lines.push(line); } };
 }
 
 const ONE_TABLE = { results: { '001_results.sql': ['session_id', 'statistics'] } };
@@ -48,7 +53,7 @@ describe('expectedColumns', () => {
     it('covers every table the server writes to', () => {
         const tables = [...new Set(expectedColumns().map(entry => entry.table))];
 
-        expect(tables.sort()).toEqual([
+        expect(tables.toSorted(byCodeUnit)).toEqual([
             'answered_questions', 'branch_progress', 'lesson_progress', 'player_tier', 'results', 'sessions'
         ]);
     });

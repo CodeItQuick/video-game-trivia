@@ -5,48 +5,50 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.lessonBanks = void 0;
 exports.bossQuestions = bossQuestions;
-const junior_js_1 = __importDefault(require("../agentic_coding_questions/junior.js"));
-const mid_js_1 = __importDefault(require("../agentic_coding_questions/mid.js"));
-const senior_js_1 = __importDefault(require("../agentic_coding_questions/senior.js"));
-const staff_js_1 = __importDefault(require("../agentic_coding_questions/staff.js"));
-const junior_js_2 = __importDefault(require("../prompting_questions/junior.js"));
-const mid_js_2 = __importDefault(require("../prompting_questions/mid.js"));
-const senior_js_2 = __importDefault(require("../prompting_questions/senior.js"));
-const staff_js_2 = __importDefault(require("../prompting_questions/staff.js"));
-const junior_js_3 = __importDefault(require("../llm_evaluation_questions/junior.js"));
-const mid_js_3 = __importDefault(require("../llm_evaluation_questions/mid.js"));
-const senior_js_3 = __importDefault(require("../llm_evaluation_questions/senior.js"));
-const staff_js_3 = __importDefault(require("../llm_evaluation_questions/staff.js"));
-const junior_js_4 = __importDefault(require("../llm_fundamentals_questions/junior.js"));
-const mid_js_4 = __importDefault(require("../llm_fundamentals_questions/mid.js"));
-const senior_js_4 = __importDefault(require("../llm_fundamentals_questions/senior.js"));
-const staff_js_4 = __importDefault(require("../llm_fundamentals_questions/staff.js"));
-const junior_js_5 = __importDefault(require("../context_retrieval_questions/junior.js"));
-const mid_js_5 = __importDefault(require("../context_retrieval_questions/mid.js"));
-const senior_js_5 = __importDefault(require("../context_retrieval_questions/senior.js"));
-const staff_js_5 = __importDefault(require("../context_retrieval_questions/staff.js"));
-const junior_js_6 = __importDefault(require("../vibe_coding_questions/junior.js"));
-const mid_js_6 = __importDefault(require("../vibe_coding_questions/mid.js"));
-const senior_js_6 = __importDefault(require("../vibe_coding_questions/senior.js"));
-const staff_js_6 = __importDefault(require("../vibe_coding_questions/staff.js"));
-const junior_js_7 = __importDefault(require("../agent_specs_questions/junior.js"));
-const mid_js_7 = __importDefault(require("../agent_specs_questions/mid.js"));
-const senior_js_7 = __importDefault(require("../agent_specs_questions/senior.js"));
-const staff_js_7 = __importDefault(require("../agent_specs_questions/staff.js"));
-const junior_js_8 = __importDefault(require("../llm_apis_questions/junior.js"));
-const mid_js_8 = __importDefault(require("../llm_apis_questions/mid.js"));
-const senior_js_8 = __importDefault(require("../llm_apis_questions/senior.js"));
-const staff_js_8 = __importDefault(require("../llm_apis_questions/staff.js"));
-const junior_js_9 = __importDefault(require("../ai_workflow_questions/junior.js"));
-const mid_js_9 = __importDefault(require("../ai_workflow_questions/mid.js"));
-const senior_js_9 = __importDefault(require("../ai_workflow_questions/senior.js"));
-const staff_js_9 = __importDefault(require("../ai_workflow_questions/staff.js"));
-const junior_js_10 = __importDefault(require("../ai_code_review_questions/junior.js"));
-const mid_js_10 = __importDefault(require("../ai_code_review_questions/mid.js"));
-const senior_js_10 = __importDefault(require("../ai_code_review_questions/senior.js"));
-const staff_js_10 = __importDefault(require("../ai_code_review_questions/staff.js"));
+const junior_js_1 = __importDefault(require("../agentic-coding-questions/junior.js"));
+const mid_js_1 = __importDefault(require("../agentic-coding-questions/mid.js"));
+const senior_js_1 = __importDefault(require("../agentic-coding-questions/senior.js"));
+const staff_js_1 = __importDefault(require("../agentic-coding-questions/staff.js"));
+const junior_js_2 = __importDefault(require("../prompting-questions/junior.js"));
+const mid_js_2 = __importDefault(require("../prompting-questions/mid.js"));
+const senior_js_2 = __importDefault(require("../prompting-questions/senior.js"));
+const staff_js_2 = __importDefault(require("../prompting-questions/staff.js"));
+const junior_js_3 = __importDefault(require("../llm-evaluation-questions/junior.js"));
+const mid_js_3 = __importDefault(require("../llm-evaluation-questions/mid.js"));
+const senior_js_3 = __importDefault(require("../llm-evaluation-questions/senior.js"));
+const staff_js_3 = __importDefault(require("../llm-evaluation-questions/staff.js"));
+const junior_js_4 = __importDefault(require("../llm-fundamentals-questions/junior.js"));
+const mid_js_4 = __importDefault(require("../llm-fundamentals-questions/mid.js"));
+const senior_js_4 = __importDefault(require("../llm-fundamentals-questions/senior.js"));
+const staff_js_4 = __importDefault(require("../llm-fundamentals-questions/staff.js"));
+const junior_js_5 = __importDefault(require("../context-retrieval-questions/junior.js"));
+const mid_js_5 = __importDefault(require("../context-retrieval-questions/mid.js"));
+const senior_js_5 = __importDefault(require("../context-retrieval-questions/senior.js"));
+const staff_js_5 = __importDefault(require("../context-retrieval-questions/staff.js"));
+const junior_js_6 = __importDefault(require("../vibe-coding-questions/junior.js"));
+const mid_js_6 = __importDefault(require("../vibe-coding-questions/mid.js"));
+const senior_js_6 = __importDefault(require("../vibe-coding-questions/senior.js"));
+const staff_js_6 = __importDefault(require("../vibe-coding-questions/staff.js"));
+const junior_js_7 = __importDefault(require("../agent-specs-questions/junior.js"));
+const mid_js_7 = __importDefault(require("../agent-specs-questions/mid.js"));
+const senior_js_7 = __importDefault(require("../agent-specs-questions/senior.js"));
+const staff_js_7 = __importDefault(require("../agent-specs-questions/staff.js"));
+const junior_js_8 = __importDefault(require("../llm-apis-questions/junior.js"));
+const mid_js_8 = __importDefault(require("../llm-apis-questions/mid.js"));
+const senior_js_8 = __importDefault(require("../llm-apis-questions/senior.js"));
+const staff_js_8 = __importDefault(require("../llm-apis-questions/staff.js"));
+const junior_js_9 = __importDefault(require("../ai-workflow-questions/junior.js"));
+const mid_js_9 = __importDefault(require("../ai-workflow-questions/mid.js"));
+const senior_js_9 = __importDefault(require("../ai-workflow-questions/senior.js"));
+const staff_js_9 = __importDefault(require("../ai-workflow-questions/staff.js"));
+const junior_js_10 = __importDefault(require("../ai-code-review-questions/junior.js"));
+const mid_js_10 = __importDefault(require("../ai-code-review-questions/mid.js"));
+const senior_js_10 = __importDefault(require("../ai-code-review-questions/senior.js"));
+const staff_js_10 = __importDefault(require("../ai-code-review-questions/staff.js"));
 const BOSS_QUESTIONS = 5;
-/** The banks of each area that has lessons, every tier in one list. */
+/**
+The banks of each area that has lessons, every tier in one list.
+*/
 exports.lessonBanks = {
     agentic_coding: [...junior_js_1.default, ...mid_js_1.default, ...senior_js_1.default, ...staff_js_1.default],
     prompting: [...junior_js_2.default, ...mid_js_2.default, ...senior_js_2.default, ...staff_js_2.default],
@@ -60,22 +62,24 @@ exports.lessonBanks = {
     ai_code_review: [...junior_js_10.default, ...mid_js_10.default, ...senior_js_10.default, ...staff_js_10.default],
 };
 /**
- * Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
- * gets one question before any claim gets a second. The options are sorted, so the right answer,
- * which a bank always stores as `c`, does not sit in one place.
- */
+Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim
+gets one question before any claim gets a second. The options are sorted, so the right answer,
+which a bank always stores as `c`, does not sit in one place.
+*/
 function bossQuestions(lesson, citations, bank) {
     const keyed = (raw, claimId) => (citations[raw.question] ?? []).some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
     const byClaim = lesson.claimIds.map(claimId => bank.filter(raw => keyed(raw, claimId)).map(raw => ({ raw, claimId })));
     const picked = [];
     for (let round = 0; picked.length < BOSS_QUESTIONS && byClaim.some(list => list.length > round); round++) {
-        for (const candidate of byClaim.map(list => list[round])) {
-            if (candidate && picked.length < BOSS_QUESTIONS && !picked.some(p => p.raw === candidate.raw))
+        for (const list of byClaim) {
+            const candidate = list[round];
+            if (candidate && picked.length < BOSS_QUESTIONS && picked.every(p => p.raw !== candidate.raw))
                 picked.push(candidate);
         }
     }
     return picked.map(({ raw, claimId }) => {
-        const options = [raw.a, raw.b, raw.c, raw.e].sort((x, y) => x.localeCompare(y));
+        const options = [raw.a, raw.b, raw.c, raw.e];
+        options.sort((x, y) => x.localeCompare(y));
         return {
             claimId,
             setup: raw.setup ?? '',

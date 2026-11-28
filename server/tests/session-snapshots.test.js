@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);
@@ -9,7 +9,9 @@ const {
     createSessionSnapshots
 } = require('../src/session-snapshots');
 
-/** A Postgres store pointed at nothing, with its fallback logging silenced. */
+/**
+A Postgres store pointed at nothing, with its fallback logging silenced.
+*/
 function snapshotsWithoutADatabase() {
     return new PostgresSessionSnapshots({
         connectionString: UNREACHABLE,
@@ -61,7 +63,7 @@ describe('InMemorySessionSnapshots', () => {
 
 describe('createSessionSnapshots', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
-        vi.stubEnv('DATABASE_URL', undefined);
+        vi.stubEnv('DATABASE_URL');
 
         expect(createSessionSnapshots()).toBeInstanceOf(InMemorySessionSnapshots);
     });
@@ -108,7 +110,7 @@ describe('PostgresSessionSnapshots with the database down', () => {
         const logged = [];
         const store = new PostgresSessionSnapshots({
             connectionString: UNREACHABLE,
-            logger: { error: message => logged.push(message) }
+            logger: { error: message => { logged.push(message); } }
         });
 
         await store.save('session-1', 'opaque-snapshot');

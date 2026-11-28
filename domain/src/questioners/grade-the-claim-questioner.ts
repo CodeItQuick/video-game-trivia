@@ -4,24 +4,24 @@ import { EvidenceGrade, PracticeCitation } from '../generated/practice-citations
 import { areaLabel, gradedClaims, interleaveByArea } from './folklore-questioner.js';
 
 /**
- * Grade the claim. QUIZ-081.
- *
- * One claim, and the player says how well the evidence supports it. Reading a
- * grade is the skill the ledgers are for: an LLM states a contested finding in
- * the same voice as a replicated one, and so does a confident colleague.
- */
+Grade the claim. QUIZ-081.
+
+One claim, and the player says how well the evidence supports it. Reading a
+grade is the skill the ledgers are for: an LLM states a contested finding in
+the same voice as a replicated one, and so does a confident colleague.
+*/
 
 /**
- * The ladder the grades sit on, weakest evidence last. A neighbour on this
- * ladder is a near miss; two apart is a different belief about the evidence.
- */
+The ladder the grades sit on, weakest evidence last. A neighbour on this
+ladder is a near miss; two apart is a different belief about the evidence.
+*/
 export const GRADE_LADDER: EvidenceGrade[] = ['strong', 'moderate', 'contested', 'folklore'];
 
 /**
- * `unsupported` and `retired` are never offered, per the rubric: the first has
- * no evidence to grade and the second was withdrawn, so both would ask the
- * player to guess a bookkeeping state rather than read evidence.
- */
+`unsupported` and `retired` are never offered, per the rubric: the first has
+no evidence to grade and the second was withdrawn, so both would ask the
+player to guess a bookkeeping state rather than read evidence.
+*/
 const OFFERED: EvidenceGrade[] = GRADE_LADDER;
 
 const GRADE_LABELS: Record<string, string> = {
@@ -31,7 +31,9 @@ const GRADE_LABELS: Record<string, string> = {
     folklore: 'Folklore: widely repeated, never shown'
 };
 
-/** Half credit for a neighbouring grade, none for anything further. */
+/**
+Half credit for a neighbouring grade, none for anything further.
+*/
 export function creditFor(guessed: EvidenceGrade, actual: EvidenceGrade): number {
     const distance = Math.abs(GRADE_LADDER.indexOf(guessed) - GRADE_LADDER.indexOf(actual));
     if (distance === 0) return 1;
@@ -42,12 +44,16 @@ function shuffled<T>(items: T[]): T[] {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
         const swap = Math.floor(Math.random() * (index + 1));
-        [copy[index], copy[swap]] = [copy[swap]!, copy[index]!];
+        const held = copy[index]!;
+        copy[index] = copy[swap]!;
+        copy[swap] = held;
     }
     return copy;
 }
 
-/** One question per claim the rubric allows to be graded. */
+/**
+One question per claim the rubric allows to be graded.
+*/
 export function gradeQuestions(): Question[] {
     return gradedClaims()
         .filter(claim => OFFERED.includes(claim.grade))
@@ -115,10 +121,10 @@ export class GradeTheClaimQuestioner implements IQuestioner {
     }
 
     /**
-     * A neighbouring grade earns half credit. Calling `moderate` a `strong`
-     * misreads how far a finding generalises; calling folklore `strong` is a
-     * different mistake, and the score says so.
-     */
+    A neighbouring grade earns half credit. Calling `moderate` a `strong`
+    misreads how far a finding generalises; calling folklore `strong` is a
+    different mistake, and the score says so.
+    */
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
         const actual = this.currentGrades[this.currentOrdering.indexOf(2)];
         const guessed = this.currentGrades[guess];
@@ -128,7 +134,9 @@ export class GradeTheClaimQuestioner implements IQuestioner {
         return { isCorrect: credit === 1, partialCredit: credit };
     }
 
-    /** No tiers: a claim is as hard to grade as its evidence made it. */
+    /**
+    No tiers: a claim is as hard to grade as its evidence made it.
+    */
     public onAnswerResult(): { resetCorrect: boolean; resetWrong: boolean } {
         return { resetCorrect: false, resetWrong: false };
     }
@@ -138,11 +146,13 @@ export class GradeTheClaimQuestioner implements IQuestioner {
     public getCurrentQuestionMmr(): number { return this.currentQuestion?.mmr() ?? 100; }
     public getCurrentQuestionTags(): string[] { return this.currentQuestion?.tags() ?? []; }
     public getCurrentAnswerOrdering(): number[] { return this.currentOrdering; }
-    public getPersonalityType(): null { return null; }
-    public getPersonalityScores(): null { return null; }
+    public getPersonalityType(): undefined { return; }
+    public getPersonalityScores(): undefined { return; }
 }
 
-/** The grade an offered option stands for, read back off its label. */
+/**
+The grade an offered option stands for, read back off its label.
+*/
 function gradeOf(label: string): EvidenceGrade {
     const found = OFFERED.find(grade => GRADE_LABELS[grade] === label);
     return found ?? 'folklore';

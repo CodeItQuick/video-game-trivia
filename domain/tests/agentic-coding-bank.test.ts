@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import juniorQuestions from '../src/agentic_coding_questions/junior.js';
-import midQuestions from '../src/agentic_coding_questions/mid.js';
-import seniorQuestions from '../src/agentic_coding_questions/senior.js';
-import staffQuestions from '../src/agentic_coding_questions/staff.js';
-import { AGENTIC_CODING_CATEGORIES } from '../src/agentic_coding_questions/agentic-coding-categories.js';
-import { categoryOf } from './support/categories.js';
+import juniorQuestions from '../src/agentic-coding-questions/junior.js';
+import midQuestions from '../src/agentic-coding-questions/mid.js';
+import seniorQuestions from '../src/agentic-coding-questions/senior.js';
+import staffQuestions from '../src/agentic-coding-questions/staff.js';
+import { AGENTIC_CODING_CATEGORIES } from '../src/agentic-coding-questions/agentic-coding-categories.js';
+import { categoryOf, countIn } from './support/categories.js';
 
 /**
- * QUIZ-437. The Agents & Tool Use bank is grouped into subcategories worth
- * choosing between, and the topic picker reads the first tag of every
- * question. A question tagged outside the vocabulary is a topic nobody can
- * pick, so it fails here rather than going quietly missing from the picker.
- */
+QUIZ-437. The Agents & Tool Use bank is grouped into subcategories worth
+choosing between, and the topic picker reads the first tag of every
+question. A question tagged outside the vocabulary is a topic nobody can
+pick, so it fails here rather than going quietly missing from the picker.
+*/
 const bank = [
     ...juniorQuestions,
     ...midQuestions,
@@ -52,7 +52,7 @@ describe('the Agents & Tool Use bank', () => {
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(categoryOf));
+        const used = new Set(bank.map(question => categoryOf(question)));
 
         expect([...AGENTIC_CODING_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
@@ -69,9 +69,6 @@ describe('the floor under each Agents & Tool Use category', () => {
     // of Agent Loops & Tools and Multi-Agent Coordination after round 4, and
     // QUIZ-447 to 66, where every category holds 66 or 67 of the 400.
     const QUESTIONS_PER_CATEGORY = 66;
-
-    const countIn = (questions: { tags: string[] }[], category: string): number =>
-        questions.filter(question => categoryOf(question) === category).length;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = AGENTIC_CODING_CATEGORIES.filter(

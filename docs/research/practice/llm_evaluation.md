@@ -1,7 +1,7 @@
 # Evaluating LLM Output: Practice Evidence
 
 - **Area:** `llm_evaluation`
-- **Banks:** `domain/src/llm_evaluation_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/llm-evaluation-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L4
 - **Passes:** 7
 - **Last researched:** 2026-11-01

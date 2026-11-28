@@ -1,11 +1,12 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { deleteAccount } from '../src/delete-account';
 import { HOST } from './support/api';
+import { signedOutToken } from './fixtures/auth.json';
 
 /**
- * QUIZ-138. An account that cannot be deleted is a one-way door. This clears
- * what the browser holds once the server has deleted its side.
- */
+QUIZ-138. An account that cannot be deleted is a one-way door. This clears
+what the browser holds once the server has deleted its side.
+*/
 const storedBrowser = () => {
   localStorage.setItem('quiz.playerId', 'guid-1');
   localStorage.setItem('quiz.claimedBy', 'guid-1');
@@ -31,7 +32,7 @@ describe('deleting an account', () => {
   it('does nothing without a session, because there is no account to delete', async () => {
     okDelete();
 
-    expect(await deleteAccount(HOST, null)).toBe(false);
+    expect(await deleteAccount(HOST, signedOutToken)).toBe(false);
     expect(vi.mocked(fetch)).not.toHaveBeenCalled();
   });
 

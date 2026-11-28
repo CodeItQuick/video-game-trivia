@@ -1,8 +1,8 @@
 // Short-form gate for RawQuestion banks whose answers are 1-3 words.
 // See the Short-Form Rules section of SKILL.md.
 //
-//   node scripts/short-form-stats.mjs domain/src/software_testing_questions
-//   node scripts/short-form-stats.mjs domain/src/software_testing_questions/junior_tester.ts
+//   node scripts/short-form-stats.mjs domain/src/software-testing-questions
+//   node scripts/short-form-stats.mjs domain/src/software-testing-questions/junior-tester.ts
 //
 // Exits 1 when any question is flagged, so it can gate a commit.
 //

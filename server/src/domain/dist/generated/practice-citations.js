@@ -6,38 +6,36 @@
 // Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.citationsByStem = void 0;
-const software_testing_js_1 = require("./citations/software_testing.js");
+const software_testing_js_1 = require("./citations/software-testing.js");
 const security_js_1 = require("./citations/security.js");
-const system_design_js_1 = require("./citations/system_design.js");
+const system_design_js_1 = require("./citations/system-design.js");
 const agile_js_1 = require("./citations/agile.js");
 const devops_js_1 = require("./citations/devops.js");
-const code_quality_js_1 = require("./citations/code_quality.js");
+const code_quality_js_1 = require("./citations/code-quality.js");
 const frontend_js_1 = require("./citations/frontend.js");
 const observability_js_1 = require("./citations/observability.js");
 const databases_js_1 = require("./citations/databases.js");
-const llm_fundamentals_js_1 = require("./citations/llm_fundamentals.js");
-const ai_workflow_js_1 = require("./citations/ai_workflow.js");
+const llm_fundamentals_js_1 = require("./citations/llm-fundamentals.js");
+const ai_workflow_js_1 = require("./citations/ai-workflow.js");
 const prompting_js_1 = require("./citations/prompting.js");
-const context_retrieval_js_1 = require("./citations/context_retrieval.js");
-const llm_evaluation_js_1 = require("./citations/llm_evaluation.js");
-const llm_apis_js_1 = require("./citations/llm_apis.js");
-const ai_code_review_js_1 = require("./citations/ai_code_review.js");
-const ai_governance_js_1 = require("./citations/ai_governance.js");
-const agentic_coding_js_1 = require("./citations/agentic_coding.js");
-const ai_security_js_1 = require("./citations/ai_security.js");
-const vibe_coding_js_1 = require("./citations/vibe_coding.js");
-const agent_specs_js_1 = require("./citations/agent_specs.js");
-/**
- * Keyed by the exact question stem. TieredQuestioner receives bare question
- * arrays with no file identity, so the stem is what both sides can agree on.
- * The generator fails if a ledger reference no longer resolves, which is what
- * keeps this honest when a stem is reworded.
- *
- * A stem that two areas share takes the citations of the later area. The keys
- * are sorted by stem, because gradedClaims() keeps the last citation it meets
- * for each claim id.
- */
-exports.citationsByStem = Object.fromEntries(Object.entries({
+const context_retrieval_js_1 = require("./citations/context-retrieval.js");
+const llm_evaluation_js_1 = require("./citations/llm-evaluation.js");
+const llm_apis_js_1 = require("./citations/llm-apis.js");
+const ai_code_review_js_1 = require("./citations/ai-code-review.js");
+const ai_governance_js_1 = require("./citations/ai-governance.js");
+const agentic_coding_js_1 = require("./citations/agentic-coding.js");
+const ai_security_js_1 = require("./citations/ai-security.js");
+const vibe_coding_js_1 = require("./citations/vibe-coding.js");
+const agent_specs_js_1 = require("./citations/agent-specs.js");
+// Keyed by the exact question stem. TieredQuestioner receives bare question
+// arrays with no file identity, so the stem is what both sides can agree on.
+// The generator fails if a ledger reference no longer resolves, which is what
+// keeps this honest when a stem is reworded.
+//
+// A stem that two areas share takes the citations of the later area. The keys
+// are sorted by stem, because gradedClaims() keeps the last citation it meets
+// for each claim id.
+const entriesByStem = Object.entries({
     ...software_testing_js_1.citations,
     ...security_js_1.citations,
     ...system_design_js_1.citations,
@@ -59,4 +57,6 @@ exports.citationsByStem = Object.fromEntries(Object.entries({
     ...ai_security_js_1.citations,
     ...vibe_coding_js_1.citations,
     ...agent_specs_js_1.citations,
-}).sort(([a], [b]) => a.localeCompare(b)));
+});
+entriesByStem.sort(([a], [b]) => a.localeCompare(b));
+exports.citationsByStem = Object.fromEntries(entriesByStem);

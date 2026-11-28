@@ -1,14 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { topTierMmrFor } = require('../src/player-questioner');
 const { thresholdFor } = require('../src/domain/dist/branch-rating');
 
 /**
- * QUIZ-151. What completes a branch is six times the MMR of its bank's hardest
- * question, so the banks stay comparable without sharing a scale.
- */
+QUIZ-151. What completes a branch is six times the MMR of its bank's hardest
+question, so the banks stay comparable without sharing a scale.
+*/
 describe('topTierMmrFor', () => {
     it('reads the hardest question of a bank', () => {
         expect(topTierMmrFor('concurrency')).toBe(400);
@@ -18,7 +18,7 @@ describe('topTierMmrFor', () => {
     // single correct answer and ask six of everywhere else.
     it('follows an outlier scale rather than assuming 400', () => {
         expect(topTierMmrFor('code-quality')).toBe(2000);
-        expect(thresholdFor(topTierMmrFor('code-quality'))).toBe(12000);
+        expect(thresholdFor(topTierMmrFor('code-quality'))).toBe(12_000);
     });
 
     it('gives Fundamentals the same threshold as the other 400-top banks', () => {
@@ -26,11 +26,11 @@ describe('topTierMmrFor', () => {
     });
 
     /**
-     * `QuestionerFactory.create` cannot report a miss: an unknown type falls
-     * back to a real quiz. Without the registry check, a typo would take the
-     * developer bank's top tier as this branch's threshold and look like it
-     * worked, which is the trap the factory's own comment warns about.
-     */
+    `QuestionerFactory.create` cannot report a miss: an unknown type falls
+    back to a real quiz. Without the registry check, a typo would take the
+    developer bank's top tier as this branch's threshold and look like it
+    worked, which is the trap the factory's own comment warns about.
+    */
     it('answers zero for a type no questioner answers to', () => {
         expect(topTierMmrFor('code_quality')).toBe(0);
         expect(topTierMmrFor('not-a-quiz')).toBe(0);

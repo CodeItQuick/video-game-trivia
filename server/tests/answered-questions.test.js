@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 
 const require = createRequire(import.meta.url);
@@ -9,7 +9,9 @@ const {
     createAnsweredQuestions
 } = require('../src/answered-questions');
 
-/** A Postgres store pointed at nothing, with its fallback logging silenced. */
+/**
+A Postgres store pointed at nothing, with its fallback logging silenced.
+*/
 function answeredWithoutADatabase() {
     return new PostgresAnsweredQuestions({
         connectionString: UNREACHABLE,
@@ -49,7 +51,8 @@ describe('InMemoryAnsweredQuestions', () => {
         const answered = new InMemoryAnsweredQuestions();
         await answered.record('player-1', 'developer', 'q1');
 
-        (await answered.keysFor('player-1', 'developer')).add('q2');
+        const handedOut = await answered.keysFor('player-1', 'developer');
+        handedOut.add('q2');
 
         expect(await answered.keysFor('player-1', 'developer')).toEqual(new Set(['q1']));
     });
@@ -95,7 +98,7 @@ describe('InMemoryAnsweredQuestions', () => {
 
 describe('createAnsweredQuestions', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
-        vi.stubEnv('DATABASE_URL', undefined);
+        vi.stubEnv('DATABASE_URL');
 
         expect(createAnsweredQuestions()).toBeInstanceOf(InMemoryAnsweredQuestions);
     });
@@ -161,7 +164,7 @@ describe('PostgresAnsweredQuestions with the database down', () => {
         const logged = [];
         const store = new PostgresAnsweredQuestions({
             connectionString: UNREACHABLE,
-            logger: { error: message => logged.push(message) }
+            logger: { error: message => { logged.push(message); } }
         });
 
         await store.record('player-1', 'developer', 'q1');
@@ -182,7 +185,9 @@ describe('forgetting a player', () => {
 
         await store.forget('alice');
 
-        expect((await store.keysFor('alice', 'security')).size).toBe(0);
+        const keys = await store.keysFor('alice', 'security');
+
+        expect(keys.size).toBe(0);
     });
 
     it('removes the answers they got wrong', async () => {
@@ -192,7 +197,9 @@ describe('forgetting a player', () => {
 
         await store.forget('alice');
 
-        expect((await store.wrongKeysFor('alice', 'security')).size).toBe(0);
+        const wrongKeys = await store.wrongKeysFor('alice', 'security');
+
+        expect(wrongKeys.size).toBe(0);
     });
 
     it('removes the graded count that accuracy is built on', async () => {
@@ -202,7 +209,9 @@ describe('forgetting a player', () => {
 
         await store.forget('alice');
 
-        expect((await store.accuracyFor('alice', ['security'])).security).toEqual({
+        const accuracy = await store.accuracyFor('alice', ['security']);
+
+        expect(accuracy.security).toEqual({
             answered: 0,
             correct: 0,
         });

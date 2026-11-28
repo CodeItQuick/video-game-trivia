@@ -1,9 +1,9 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import juniorQuestions from '../llm_evaluation_questions/junior.js';
-import midQuestions from '../llm_evaluation_questions/mid.js';
-import seniorQuestions from '../llm_evaluation_questions/senior.js';
-import staffQuestions from '../llm_evaluation_questions/staff.js';
-import { LLM_EVALUATION_CATEGORIES } from '../llm_evaluation_questions/llm-evaluation-categories.js';
+import juniorQuestions from '../llm-evaluation-questions/junior.js';
+import midQuestions from '../llm-evaluation-questions/mid.js';
+import seniorQuestions from '../llm-evaluation-questions/senior.js';
+import staffQuestions from '../llm-evaluation-questions/staff.js';
+import { LLM_EVALUATION_CATEGORIES } from '../llm-evaluation-questions/llm-evaluation-categories.js';
 
 export class LLMEvaluationQuestioner extends TieredQuestioner {
     readonly categories: readonly string[] = LLM_EVALUATION_CATEGORIES;

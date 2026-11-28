@@ -1,9 +1,9 @@
 import { TieredQuestioner } from './tiered-questioner.js';
-import juniorQuestions from '../ai_workflow_questions/junior.js';
-import midQuestions from '../ai_workflow_questions/mid.js';
-import seniorQuestions from '../ai_workflow_questions/senior.js';
-import staffQuestions from '../ai_workflow_questions/staff.js';
-import { AI_WORKFLOW_CATEGORIES } from '../ai_workflow_questions/ai-workflow-categories.js';
+import juniorQuestions from '../ai-workflow-questions/junior.js';
+import midQuestions from '../ai-workflow-questions/mid.js';
+import seniorQuestions from '../ai-workflow-questions/senior.js';
+import staffQuestions from '../ai-workflow-questions/staff.js';
+import { AI_WORKFLOW_CATEGORIES } from '../ai-workflow-questions/ai-workflow-categories.js';
 
 export class AIWorkflowQuestioner extends TieredQuestioner {
     readonly categories: readonly string[] = AI_WORKFLOW_CATEGORIES;
