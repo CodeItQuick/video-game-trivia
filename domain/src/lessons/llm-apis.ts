@@ -2482,7 +2482,7 @@ export const aSmallModelWithMoreTries: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const isTheBiggerModelBetter: Lesson = {
+export const theBiggerModelBetter: Lesson = {
     id: 'is-the-bigger-model-better',
     area: 'llm_apis',
     title: 'Is the bigger model better?',
@@ -2654,7 +2654,7 @@ export const howMuchReasoningToPayFor: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const quiz819Lessons: readonly Lesson[] = [aSmallModelWithMoreTries, isTheBiggerModelBetter, howMuchReasoningToPayFor];
+export const quiz819Lessons: readonly Lesson[] = [aSmallModelWithMoreTries, theBiggerModelBetter, howMuchReasoningToPayFor];
 
 // ---- QUIZ-820: lessons 28 to 30, Cost & Model Selection and Latency & Streaming. ----
 

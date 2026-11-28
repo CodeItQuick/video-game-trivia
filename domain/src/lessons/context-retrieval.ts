@@ -1873,7 +1873,7 @@ export const quiz771Lessons: readonly Lesson[] = [noBestChunkSize, chunkingMoves
 
 // ---- QUIZ-772: lessons 19 to 21. Its batch replaces the empty array below. ----
 
-export const isSemanticChunkingWorthIt: Lesson = {
+export const semanticChunkingWorthIt: Lesson = {
     id: 'is-semantic-chunking-worth-it',
     area: 'context_retrieval',
     title: 'Is semantic chunking worth it',
@@ -2160,7 +2160,7 @@ export const morePassagesThenWorseAnswers: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const quiz772Lessons: readonly Lesson[] = [isSemanticChunkingWorthIt, whatEachChunkCarries, morePassagesThenWorseAnswers];
+export const quiz772Lessons: readonly Lesson[] = [semanticChunkingWorthIt, whatEachChunkCarries, morePassagesThenWorseAnswers];
 
 // ---- QUIZ-773: lessons 22 to 24, Context Selection. ----
 

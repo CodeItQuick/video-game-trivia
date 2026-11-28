@@ -19,7 +19,6 @@ The branch order is shuffled per sitting, so ten of the thirteen branches are
 covered and a second sitting covers a different ten.
 */
 class RoleTrackQuestioner {
-    totalQuestionsNeeded = 10;
     rotation;
     drawn = 0;
     current;
@@ -32,6 +31,7 @@ class RoleTrackQuestioner {
     rules stay in `TieredQuestioner` and are not written twice.
     */
     difficulty = 'easy';
+    totalQuestionsNeeded = 10;
     constructor(branches, shuffle = shuffleBranches) {
         this.rotation = shuffle(branches);
     }
@@ -116,7 +116,9 @@ function shuffleBranches(branches) {
     const shuffled = [...branches];
     for (let index = shuffled.length - 1; index > 0; index--) {
         const swap = Math.floor(Math.random() * (index + 1));
-        [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+        const held = shuffled[index];
+        shuffled[index] = shuffled[swap];
+        shuffled[swap] = held;
     }
     return shuffled;
 }

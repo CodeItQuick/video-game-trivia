@@ -34,7 +34,7 @@ const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex, n
 const { bossQuestions, lessonBanks } = require('./domain/dist/lessons/boss-fight');
 const { folkloreFor } = require('./domain/dist/folklore');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
-const { branchRating, thresholdFor, reachesThreshold } = require('./domain/dist/branch-rating');
+const { branchRating, thresholdFor, doesReachThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
 
 const fastify = Fastify({
@@ -233,7 +233,7 @@ async function recordOutcome(session, correct) {
     // QUIZ-152. Completion is permanent, so it is stamped the first time the
     // threshold is reached and never cleared. Progress is live and may fall
     // afterwards; the branch stays finished.
-    if (reachesThreshold(earned, thresholdFor(topTierMmrFor(branch)))) {
+    if (doesReachThreshold(earned, thresholdFor(topTierMmrFor(branch)))) {
         await progress.markComplete(session.playerId, branch);
     }
 }

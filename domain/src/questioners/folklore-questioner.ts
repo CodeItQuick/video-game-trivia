@@ -52,14 +52,16 @@ export function gradedClaims(): PracticeCitation[] {
     for (const citations of Object.values(citationsByStem)) {
         for (const citation of citations) byId.set(citation.claimId, citation);
     }
-    return [...byId.values()];
+    return Array.from(byId, ([, citation]) => citation);
 }
 
 function shuffled<T>(items: T[]): T[] {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
         const swap = Math.floor(Math.random() * (index + 1));
-        [copy[index], copy[swap]] = [copy[swap]!, copy[index]!];
+        const held = copy[index]!;
+        copy[index] = copy[swap]!;
+        copy[swap] = held;
     }
     return copy;
 }
@@ -81,7 +83,8 @@ export function folkloreQuestions(): Question[] {
     }
 
     const questions: Question[] = [];
-    for (const folklore of claims.filter(claim => claim.grade === 'folklore')) {
+    for (const folklore of claims) {
+        if (folklore.grade !== 'folklore') continue;
         const pool = supportedByArea.get(folklore.area) ?? [];
         if (pool.length < SUPPORTED_PER_QUESTION) continue;
 
@@ -114,7 +117,7 @@ export function interleaveByArea(questions: Question[]): Question[] {
         byArea.set(area, [...(byArea.get(area) ?? []), question]);
     }
 
-    const queues = shuffled([...byArea.values()].map(area => shuffled(area)));
+    const queues = shuffled(Array.from(byArea.values(), area => shuffled(area)));
     const ordered: Question[] = [];
     while (queues.some(queue => queue.length > 0)) {
         for (const queue of queues) {

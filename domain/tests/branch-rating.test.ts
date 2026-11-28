@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
     accuracyOf,
     branchRating,
-    reachesThreshold,
+    doesReachThreshold,
     thresholdFor,
     THRESHOLD_TOP_TIER_QUESTIONS,
     TOP_LEVEL,
@@ -104,17 +104,17 @@ describe('branchRating', () => {
     });
 });
 
-describe('reachesThreshold', () => {
+describe('doesReachThreshold', () => {
     it('is reached exactly at the threshold', () => {
-        expect(reachesThreshold(THRESHOLD, THRESHOLD)).toBe(true);
+        expect(doesReachThreshold(THRESHOLD, THRESHOLD)).toBe(true);
     });
 
     it('is not reached one short of it', () => {
-        expect(reachesThreshold(THRESHOLD - 1, THRESHOLD)).toBe(false);
+        expect(doesReachThreshold(THRESHOLD - 1, THRESHOLD)).toBe(false);
     });
 
     it('is never reached on a branch with no threshold', () => {
-        expect(reachesThreshold(5000, 0)).toBe(false);
+        expect(doesReachThreshold(5000, 0)).toBe(false);
     });
 });
 

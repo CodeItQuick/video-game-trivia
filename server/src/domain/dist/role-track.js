@@ -73,7 +73,7 @@ node would play the wrong quiz and look like it worked.
 function trackProblems(track) {
     const problems = [];
     const ids = track.branches.map(branch => branch.id);
-    track.branches.forEach((branch, position) => {
+    for (const [position, branch] of track.branches.entries()) {
         if (branch.questionerType !== null && !questioner_factory_js_1.REGISTERED_QUESTIONER_TYPES.includes(branch.questionerType)) {
             problems.push(`${branch.id} names questioner type ${branch.questionerType}, which no questioner answers to`);
         }
@@ -89,6 +89,6 @@ function trackProblems(track) {
         if (branch.dependsOn.includes(branch.id)) {
             problems.push(`${branch.id} depends on itself`);
         }
-    });
+    }
     return problems;
 }

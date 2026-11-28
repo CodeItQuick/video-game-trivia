@@ -22,7 +22,15 @@ scored -3, -1, 1, 3, signed by which pole the question belongs to. There is
 no correct answer and no mmr movement.
 */
 class LeadershipQuestioner {
-    totalQuestionsNeeded = 24;
+    static DIMENSION_PAIRS = [
+        ['D', 'F'], ['A', 'U'], ['T', 'P'], ['S', 'C'],
+    ];
+    static POLE_NAMES = {
+        D: 'Directive', F: 'Facilitative',
+        A: 'Analytical', U: 'Intuitive',
+        T: 'Task-Focused', P: 'People-Focused',
+        S: 'Assertive', C: 'Collaborative',
+    };
     pools = {
         D: [], F: [], A: [], U: [], T: [], P: [], S: [], C: [],
     };
@@ -37,15 +45,7 @@ class LeadershipQuestioner {
     styleScores = {
         DF: 0, AU: 0, TP: 0, SC: 0,
     };
-    static DIMENSION_PAIRS = [
-        ['D', 'F'], ['A', 'U'], ['T', 'P'], ['S', 'C'],
-    ];
-    static POLE_NAMES = {
-        D: 'Directive', F: 'Facilitative',
-        A: 'Analytical', U: 'Intuitive',
-        T: 'Task-Focused', P: 'People-Focused',
-        S: 'Assertive', C: 'Collaborative',
-    };
+    totalQuestionsNeeded = 24;
     constructor() {
         const standardAnswers = [
             'Mostly Disagree', 'Slightly Disagree', 'Slightly Agree', 'Mostly Agree', '', ''
@@ -69,7 +69,7 @@ class LeadershipQuestioner {
         for (const source of allSources) {
             for (const q of source) {
                 const question = new question_1.Question(q.question, standardAnswers, 100, q.tags);
-                const matchedTag = q.tags.find(tag => tag in tagToPole);
+                const matchedTag = q.tags.find(tag => Object.hasOwn(tagToPole, tag));
                 if (matchedTag)
                     this.pools[tagToPole[matchedTag]].push(question);
             }

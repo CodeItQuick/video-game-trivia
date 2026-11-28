@@ -96,7 +96,7 @@ export const TOP_LEVEL: Level = 4;
 /**
 The rating for a branch this player has met.
 
-`started` is whether the player has ever been asked a question here, and it
+`isStarted` is whether the player has ever been asked a question here, and it
 is not the same as progress being zero. A player who opened a branch and
 answered badly sits at the floor, which is a different thing from never
 having tried, and the two must read differently.
@@ -107,9 +107,9 @@ zero: an unreadable bank is not evidence about the player.
 export function branchRating(
     progress: number,
     threshold: number,
-    started: boolean,
+    isStarted: boolean,
 ): BranchRating {
-    if (!started || threshold <= 0) return UNPLAYED;
+    if (!isStarted || threshold <= 0) return UNPLAYED;
 
     const earned = Math.max(0, progress);
     const quarter = Math.min(
@@ -124,6 +124,6 @@ export function branchRating(
 /**
 Whether this much progress finishes the branch. Completion itself is stored.
 */
-export function reachesThreshold(progress: number, threshold: number): boolean {
+export function doesReachThreshold(progress: number, threshold: number): boolean {
     return threshold > 0 && progress >= threshold;
 }

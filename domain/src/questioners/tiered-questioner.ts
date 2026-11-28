@@ -30,6 +30,10 @@ export type CategoryLabels = {
 export type Difficulty = 'easy' | 'medium' | 'hard' | 'extreme';
 
 export class TieredQuestioner implements IQuestioner {
+    // Original answer positions that reach the player: a, b, c, e. Position 2
+    // (c) is the correct answer. Slots 3 and 5 are empty in a tiered bank.
+    protected static readonly DISPLAYED_ANSWER_INDEXES = [0, 1, 2, 4];
+
     private easy: Question[] = [];
     private medium: Question[] = [];
     private hard: Question[] = [];
@@ -57,10 +61,6 @@ export class TieredQuestioner implements IQuestioner {
     private readonly categoryLabels: CategoryLabels;
 
     readonly totalQuestionsNeeded = 10;
-
-    // Original answer positions that reach the player: a, b, c, e. Position 2
-    // (c) is the correct answer. Slots 3 and 5 are empty in a tiered bank.
-    protected static readonly DISPLAYED_ANSWER_INDEXES = [0, 1, 2, 4];
 
     // Every ordering of the four displayed answers, so c lands in each slot equally often.
     protected readonly randIdx: number[][] = [
@@ -126,32 +126,6 @@ export class TieredQuestioner implements IQuestioner {
         ));
     }
 
-    public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
-        this.currentQuestionIdxOrdering = Math.floor(Math.random() * this.randIdx.length);
-
-        const pool = this.poolToDrawFrom();
-        if (pool.length === 0) return ['', '', '', '', '', '', ''];
-
-        // A requeued question is asked before the tier's unseen ones, so it is
-        // a second attempt at something explained rather than a lottery.
-        const requeuedIndex = pool.findIndex(question => this.prioritised.includes(question));
-        const questionIndex = requeuedIndex === -1 ? Math.floor(Math.random() * pool.length) : requeuedIndex;
-        this.currentQuestion = pool[questionIndex];
-        pool.splice(questionIndex, 1);
-
-        const idxs = this.randIdx[this.currentQuestionIdxOrdering];
-        const q = this.currentQuestion!;
-        return [
-            q.message(),
-            q.answer(idxs[0]),
-            q.answer(idxs[1]),
-            q.answer(idxs[2]),
-            q.answer(idxs[3]),
-            '',
-            ''
-        ];
-    }
-
     /**
     The tier this question comes from: the player's own, or the nearest one
     that still holds a question.
@@ -203,6 +177,32 @@ export class TieredQuestioner implements IQuestioner {
 
         this.currentQuestionDifficulty = found[0];
         return found[1];
+    }
+
+    public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
+        this.currentQuestionIdxOrdering = Math.floor(Math.random() * this.randIdx.length);
+
+        const pool = this.poolToDrawFrom();
+        if (pool.length === 0) return ['', '', '', '', '', '', ''];
+
+        // A requeued question is asked before the tier's unseen ones, so it is
+        // a second attempt at something explained rather than a lottery.
+        const requeuedIndex = pool.findIndex(question => this.prioritised.includes(question));
+        const questionIndex = requeuedIndex === -1 ? Math.floor(Math.random() * pool.length) : requeuedIndex;
+        this.currentQuestion = pool[questionIndex];
+        pool.splice(questionIndex, 1);
+
+        const idxs = this.randIdx[this.currentQuestionIdxOrdering];
+        const q = this.currentQuestion!;
+        return [
+            q.message(),
+            q.answer(idxs[0]),
+            q.answer(idxs[1]),
+            q.answer(idxs[2]),
+            q.answer(idxs[3]),
+            '',
+            ''
+        ];
     }
 
     /**
@@ -271,14 +271,18 @@ export class TieredQuestioner implements IQuestioner {
         let isResetCorrect = false;
         let isResetWrong = false;
         if (consecutiveCorrect >= 2) {
-            if (this.currentQuestionDifficulty === 'easy')   this.currentQuestionDifficulty = 'medium';
-            else if (this.currentQuestionDifficulty === 'medium') this.currentQuestionDifficulty = 'hard';
-            else if (this.currentQuestionDifficulty === 'hard')   this.currentQuestionDifficulty = 'extreme';
+            switch (this.currentQuestionDifficulty) {
+                case 'easy': { this.currentQuestionDifficulty = 'medium'; break; }
+                case 'medium': { this.currentQuestionDifficulty = 'hard'; break; }
+                case 'hard': { this.currentQuestionDifficulty = 'extreme'; break; }
+            }
             isResetCorrect = true;
         } else if (consecutiveWrong >= 3) {
-            if (this.currentQuestionDifficulty === 'extreme') this.currentQuestionDifficulty = 'hard';
-            else if (this.currentQuestionDifficulty === 'hard')   this.currentQuestionDifficulty = 'medium';
-            else if (this.currentQuestionDifficulty === 'medium') this.currentQuestionDifficulty = 'easy';
+            switch (this.currentQuestionDifficulty) {
+                case 'extreme': { this.currentQuestionDifficulty = 'hard'; break; }
+                case 'hard': { this.currentQuestionDifficulty = 'medium'; break; }
+                case 'medium': { this.currentQuestionDifficulty = 'easy'; break; }
+            }
             isResetWrong = true;
         }
         return { resetCorrect: isResetCorrect, resetWrong: isResetWrong };

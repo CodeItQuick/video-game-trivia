@@ -15,8 +15,6 @@ MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
 - J/P (Judging/Perceiving)
 */
 export class MBTIQuestioner implements IQuestioner {
-    readonly totalQuestionsNeeded = 24;
-
     private eQuestions: Array<Question> = new Array<Question>(); // Extraversion questions
     private iQuestions: Array<Question> = new Array<Question>(); // Introversion questions
     private sQuestions: Array<Question> = new Array<Question>(); // Sensing questions
@@ -48,6 +46,8 @@ export class MBTIQuestioner implements IQuestioner {
         JP: 0  // Judging (+) vs Perceiving (-)
     };
 
+    readonly totalQuestionsNeeded = 24;
+
     constructor() {
         const standardAnswers: [string, string, string, string, string, string] = [
             'Mostly Disagree', 'Slightly Disagree', 'Slightly Agree', 'Mostly Agree', '', ''
@@ -74,7 +74,7 @@ export class MBTIQuestioner implements IQuestioner {
         for (const source of allSources) {
             for (const q of source) {
                 const question = new Question(q.question, standardAnswers, 100, q.tags);
-                const matchedTag = q.tags.find(tag => tag in tagToPool);
+                const matchedTag = q.tags.find(tag => Object.hasOwn(tagToPool, tag));
                 if (matchedTag) tagToPool[matchedTag].push(question);
             }
         }

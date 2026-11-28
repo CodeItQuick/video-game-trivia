@@ -53,13 +53,15 @@ function gradedClaims() {
         for (const citation of citations)
             byId.set(citation.claimId, citation);
     }
-    return [...byId.values()];
+    return Array.from(byId, ([, citation]) => citation);
 }
 function shuffled(items) {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
         const swap = Math.floor(Math.random() * (index + 1));
-        [copy[index], copy[swap]] = [copy[swap], copy[index]];
+        const held = copy[index];
+        copy[index] = copy[swap];
+        copy[swap] = held;
     }
     return copy;
 }
@@ -80,7 +82,9 @@ function folkloreQuestions() {
         supportedByArea.set(claim.area, [...(supportedByArea.get(claim.area) ?? []), claim]);
     }
     const questions = [];
-    for (const folklore of claims.filter(claim => claim.grade === 'folklore')) {
+    for (const folklore of claims) {
+        if (folklore.grade !== 'folklore')
+            continue;
         const pool = supportedByArea.get(folklore.area) ?? [];
         if (pool.length < SUPPORTED_PER_QUESTION)
             continue;
@@ -104,7 +108,7 @@ function interleaveByArea(questions) {
         const area = question.tags()[0] ?? '';
         byArea.set(area, [...(byArea.get(area) ?? []), question]);
     }
-    const queues = shuffled([...byArea.values()].map(area => shuffled(area)));
+    const queues = shuffled(Array.from(byArea.values(), area => shuffled(area)));
     const ordered = [];
     while (queues.some(queue => queue.length > 0)) {
         for (const queue of queues) {

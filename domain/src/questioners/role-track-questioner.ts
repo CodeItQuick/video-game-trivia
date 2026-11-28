@@ -37,8 +37,6 @@ The branch order is shuffled per sitting, so ten of the thirteen branches are
 covered and a second sitting covers a different ten.
 */
 export class RoleTrackQuestioner implements IQuestioner {
-    readonly totalQuestionsNeeded = 10;
-
     private readonly rotation: SampledBranch[];
     private drawn = 0;
     private current?: SampledBranch;
@@ -52,6 +50,8 @@ export class RoleTrackQuestioner implements IQuestioner {
     rules stay in `TieredQuestioner` and are not written twice.
     */
     private difficulty: Difficulty = 'easy';
+
+    readonly totalQuestionsNeeded = 10;
 
     constructor(branches: SampledBranch[], shuffle: (branches: SampledBranch[]) => SampledBranch[] = shuffleBranches) {
         this.rotation = shuffle(branches);
@@ -156,7 +156,9 @@ export function shuffleBranches(branches: SampledBranch[]): SampledBranch[] {
     const shuffled = [...branches];
     for (let index = shuffled.length - 1; index > 0; index--) {
         const swap = Math.floor(Math.random() * (index + 1));
-        [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+        const held = shuffled[index];
+        shuffled[index] = shuffled[swap];
+        shuffled[swap] = held;
     }
     return shuffled;
 }

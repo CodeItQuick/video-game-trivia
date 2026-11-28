@@ -449,7 +449,7 @@ describe('TieredQuestioner drawing every tier at random', () => {
         questioner.drawEveryTierAtRandom();
 
         expect(drawStemsAndCategories(questioner, 5))
-            .toEqual(new Array(5).fill({ stem: expect.stringMatching(/./), category: 'hard' }));
+            .toEqual(Array.from({ length: 5 }, () => ({ stem: expect.stringMatching(/./), category: 'hard' })));
     });
 
     it('answers a blank question only when the whole bank is spent', () => {

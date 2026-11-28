@@ -70,7 +70,11 @@ export function askUntilCited(game: Game, attempts: number) {
 The last "The category is …" line the game logged, or undefined before the first ask.
 */
 export function lastCategoryLogged(consoleWrapper: ConsoleWrapper): string | undefined {
-    return consoleWrapper.getMessages().filter(message => message.includes('The category is')).pop();
+    let last: string | undefined;
+    for (const message of consoleWrapper.getMessages()) {
+        if (message.includes('The category is')) last = message;
+    }
+    return last;
 }
 
 /**

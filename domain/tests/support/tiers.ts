@@ -59,10 +59,13 @@ export function orderingTable(): number[][] {
 How often the correct answer (original index 2) lands in each display slot.
 */
 export function correctAnswerSlotCounts(): number[] {
-    return orderingTable().reduce(
-        (counts, ordering) => counts.map((count, slot) => count + (ordering[slot] === 2 ? 1 : 0)),
-        [0, 0, 0, 0],
-    );
+    const counts = [0, 0, 0, 0];
+    for (const ordering of orderingTable()) {
+        for (const slot of counts.keys()) {
+            if (ordering[slot] === 2) counts[slot]++;
+        }
+    }
+    return counts;
 }
 
 /**

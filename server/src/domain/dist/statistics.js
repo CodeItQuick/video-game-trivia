@@ -3,13 +3,30 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Statistics = void 0;
 class Statistics {
     attempts = [];
+    getCategoriesInFirstSeenOrder() {
+        const categoryMap = new Map();
+        for (const attempt of this.attempts) {
+            const current = categoryMap.get(attempt.category) || { correct: 0, total: 0 };
+            current.total++;
+            if (attempt.correct) {
+                current.correct++;
+            }
+            categoryMap.set(attempt.category, current);
+        }
+        return Array.from(categoryMap, ([category, stats]) => ({
+            category,
+            correct: stats.correct,
+            total: stats.total,
+            percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
+        }));
+    }
     recordAttempt(question, category, // Can be difficulty level or MBTI dimension
-    tags, correct, mmrChange, questionMmr = Math.abs(mmrChange)) {
+    tags, isCorrect, mmrChange, questionMmr = Math.abs(mmrChange)) {
         this.attempts.push({
             question,
             category,
             tags,
-            correct,
+            correct: isCorrect,
             mmrChange,
             questionMmr
         });
@@ -31,18 +48,17 @@ class Statistics {
     }
     getTagPerformance() {
         const tagStats = new Map();
-        this.attempts.forEach(attempt => {
-            attempt.tags.forEach(tag => {
+        for (const attempt of this.attempts) {
+            for (const tag of attempt.tags) {
                 const current = tagStats.get(tag) || { correct: 0, total: 0 };
                 current.total++;
                 if (attempt.correct) {
                     current.correct++;
                 }
                 tagStats.set(tag, current);
-            });
-        });
-        const performance = Array.from(tagStats)
-            .map(([tag, stats]) => ({
+            }
+        }
+        const performance = Array.from(tagStats, ([tag, stats]) => ({
             tag,
             correct: stats.correct,
             total: stats.total,
@@ -68,44 +84,17 @@ class Statistics {
         return weak.slice(0, limit);
     }
     getCategoryBreakdown() {
-        const categoryMap = new Map();
-        this.attempts.forEach(attempt => {
-            const current = categoryMap.get(attempt.category) || { correct: 0, total: 0 };
-            current.total++;
-            if (attempt.correct) {
-                current.correct++;
-            }
-            categoryMap.set(attempt.category, current);
-        });
-        const breakdown = Array.from(categoryMap)
-            .map(([category, stats]) => ({
-            category,
-            correct: stats.correct,
-            total: stats.total,
-            percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
-        }));
+        const breakdown = this.getCategoriesInFirstSeenOrder();
         breakdown.sort((a, b) => b.total - a.total); // Sort by frequency
         return breakdown;
     }
     // Legacy method for backward compatibility with developer quiz
     getDifficultyBreakdown() {
-        const breakdown = {};
-        this.attempts.forEach(attempt => {
-            if (!breakdown[attempt.category]) {
-                breakdown[attempt.category] = { correct: 0, total: 0 };
-            }
-            breakdown[attempt.category].total++;
-            if (attempt.correct) {
-                breakdown[attempt.category].correct++;
-            }
-        });
-        return Object.entries(breakdown).reduce((byCategory, [category, stats]) => {
-            byCategory[category] = {
-                ...stats,
-                percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
-            };
-            return byCategory;
-        }, {});
+        const byCategory = {};
+        for (const { category, correct, total, percentage } of this.getCategoriesInFirstSeenOrder()) {
+            byCategory[category] = { correct, total, percentage };
+        }
+        return byCategory;
     }
     getTotalMmrGained() {
         return this.attempts.reduce((sum, attempt) => sum + attempt.mmrChange, 0);

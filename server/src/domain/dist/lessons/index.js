@@ -18,7 +18,7 @@ exports.allLessons = [
     agentic_coding_js_1.rulesFadeInSession, agentic_coding_js_1.agentMemoryKeeps, agentic_coding_js_1.howAgentsUseSkills, agentic_coding_js_1.stepByStepOrAllAtOnce, agentic_coding_js_1.whoCatchesMisalignment,
     agentic_coding_js_1.checkingPlanSteppingIn, agentic_coding_js_1.recoveringDriftedRun, agentic_coding_js_1.parallelAgentsOneRepository, agentic_coding_js_1.whatOrchestrationCosts, agentic_coding_js_1.teamOfAgentsHelps,
     prompting_js_1.whenChainOfThoughtHelps, prompting_js_1.askingModernModelToReason, prompting_js_1.whatInsideChainMatters, prompting_js_1.samplingManyChains,
-    prompting_js_1.statedReasonRealReason, prompting_js_1.canTrainingMakeFaithful, prompting_js_1.readingModelReasoning, prompting_js_1.howMuchFormatMovesModel,
+    prompting_js_1.statedReasonRealReason, prompting_js_1.trainingMakesFaithful, prompting_js_1.readingModelReasoning, prompting_js_1.howMuchFormatMovesModel,
     prompting_js_1.sameRequestDifferentWords, prompting_js_1.whatSensitivityDoesToScore, prompting_js_1.makingPromptLessFragile, prompting_js_1.wordingStructureThatHelp,
     prompting_js_1.choosingFewShotExamples, prompting_js_1.whatExamplesTeach, prompting_js_1.howManyExamples, prompting_js_1.howManyRulesPromptHolds, prompting_js_1.specificNotSameAsLong,
     prompting_js_1.promptsForCode, prompting_js_1.whatExpertPersonaDoes, prompting_js_1.whenPersonaHurts, prompting_js_1.personaWordingSimulatedPeople, prompting_js_1.politenessAndTone,

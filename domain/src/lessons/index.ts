@@ -7,7 +7,7 @@ import {
     parallelAgentsOneRepository, whatOrchestrationCosts, teamOfAgentsHelps,
 } from './agentic-coding.js';
 import {
-    askingModernModelToReason, canTrainingMakeFaithful, samplingManyChains, statedReasonRealReason, whatInsideChainMatters,
+    askingModernModelToReason, trainingMakesFaithful, samplingManyChains, statedReasonRealReason, whatInsideChainMatters,
     whenChainOfThoughtHelps, readingModelReasoning, howMuchFormatMovesModel, sameRequestDifferentWords,
     whatSensitivityDoesToScore, makingPromptLessFragile, wordingStructureThatHelp, choosingFewShotExamples,
     whatExamplesTeach, howManyExamples, howManyRulesPromptHolds, specificNotSameAsLong, promptsForCode,
@@ -38,7 +38,7 @@ export const allLessons: readonly Lesson[] = [
     rulesFadeInSession, agentMemoryKeeps, howAgentsUseSkills, stepByStepOrAllAtOnce, whoCatchesMisalignment,
     checkingPlanSteppingIn, recoveringDriftedRun, parallelAgentsOneRepository, whatOrchestrationCosts, teamOfAgentsHelps,
     whenChainOfThoughtHelps, askingModernModelToReason, whatInsideChainMatters, samplingManyChains,
-    statedReasonRealReason, canTrainingMakeFaithful, readingModelReasoning, howMuchFormatMovesModel,
+    statedReasonRealReason, trainingMakesFaithful, readingModelReasoning, howMuchFormatMovesModel,
     sameRequestDifferentWords, whatSensitivityDoesToScore, makingPromptLessFragile, wordingStructureThatHelp,
     choosingFewShotExamples, whatExamplesTeach, howManyExamples, howManyRulesPromptHolds, specificNotSameAsLong,
     promptsForCode, whatExpertPersonaDoes, whenPersonaHurts, personaWordingSimulatedPeople, politenessAndTone,

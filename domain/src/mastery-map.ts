@@ -44,22 +44,21 @@ export function masteryMap(bank: BankQuestion[], performance: TagPerformance[]):
     const counts = new Map<string, { questions: number; covered: number }>();
 
     for (const question of bank) {
-        question.tags.forEach(tag => {
+        for (const tag of question.tags) {
             const current = counts.get(tag) ?? { questions: 0, covered: 0 };
             current.questions++;
             if (question.covered) current.covered++;
             counts.set(tag, current);
-        });
+        }
     }
 
-    const map = Array.from(counts)
-        .map(([tag, count]) => ({
-            tag,
-            questions: count.questions,
-            covered: count.covered,
-            correct: correctByTag.get(tag) ?? 0,
-            untouched: count.covered === 0
-        }));
+    const map = Array.from(counts, ([tag, count]) => ({
+        tag,
+        questions: count.questions,
+        covered: count.covered,
+        correct: correctByTag.get(tag) ?? 0,
+        untouched: count.covered === 0
+    }));
     map.sort((first, second) =>
         first.covered / first.questions - second.covered / second.questions
         || first.tag.localeCompare(second.tag));

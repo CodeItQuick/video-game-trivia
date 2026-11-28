@@ -31,12 +31,12 @@ function areaOf(branchId) {
 }
 function buildLessonView(lesson, citations, tracks) {
     const byId = claimsById(citations);
-    const claims = lesson.claimIds.flatMap(claimId => {
+    const claims = [];
+    for (const claimId of lesson.claimIds) {
         const found = byId.get(claimId);
-        return found
-            ? [{ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources }]
-            : [];
-    });
+        if (found)
+            claims.push({ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources });
+    }
     // A stem counts once, and only when a listed claim carries the lesson's area.
     const questionCount = Object.values(citations).filter(stemCitations => stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area)).length;
     let branchId;

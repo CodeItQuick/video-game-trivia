@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.quiz752Lessons = exports.howManyItemsAndHowSure = exports.whereTheItemsComeFrom = exports.criteriaAndReferenceLabels = exports.quiz751Lessons = exports.howTeamsEvaluateToday = exports.arenaLeaderboards = exports.errorsInTheAnswerKey = exports.quiz750Lessons = exports.whatAReportedGapSays = exports.whatABenchmarkMeasures = exports.freshAndRewrittenTestItems = exports.quiz749Lessons = exports.howToDetectLeak = exports.whatContaminationDoesToScore = exports.howTestItemsLeak = exports.quiz748Lessons = exports.modelChangesUnderItsName = exports.howToRankCloseModels = exports.whatPassRateCounts = exports.quiz747Lessons = exports.sameInputDifferentResult = exports.whenJudgesAgree = exports.canJudgeGradeCorrectness = exports.quiz746Lessons = exports.aJudgeAgainstHumanLabels = exports.aJudgeOrAnOverlapMetric = exports.fixesForJudgeBias = exports.quiz745Lessons = exports.whatAJudgeKnowsAboutTheAuthor = exports.surfaceOverSubstance = exports.orderTemplateAndBaseline = void 0;
+exports.quiz752Lessons = exports.howManyItemsAndHowSure = exports.whereTheItemsComeFrom = exports.criteriaAndReferenceLabels = exports.quiz751Lessons = exports.howTeamsEvaluateToday = exports.arenaLeaderboards = exports.errorsInTheAnswerKey = exports.quiz750Lessons = exports.whatAReportedGapSays = exports.whatABenchmarkMeasures = exports.freshAndRewrittenTestItems = exports.quiz749Lessons = exports.howToDetectLeak = exports.whatContaminationDoesToScore = exports.howTestItemsLeak = exports.quiz748Lessons = exports.modelChangesUnderItsName = exports.howToRankCloseModels = exports.whatPassRateCounts = exports.quiz747Lessons = exports.sameInputDifferentResult = exports.whenJudgesAgree = exports.judgeGradesCorrectness = exports.quiz746Lessons = exports.aJudgeAgainstHumanLabels = exports.aJudgeOrAnOverlapMetric = exports.fixesForJudgeBias = exports.quiz745Lessons = exports.whatAJudgeKnowsAboutTheAuthor = exports.surfaceOverSubstance = exports.orderTemplateAndBaseline = void 0;
 // The lessons of Evaluating LLM Output, in eight batches (E52). The plan is
 // docs/notes/2026-11-13-llm-evaluation-lesson-plan.md.
 // ---- QUIZ-745: lessons 1 to 3, Judge Bias & Mitigation. ----
@@ -726,7 +726,7 @@ exports.aJudgeAgainstHumanLabels = {
 exports.quiz746Lessons = [exports.fixesForJudgeBias, exports.aJudgeOrAnOverlapMetric, exports.aJudgeAgainstHumanLabels];
 // ---- End of QUIZ-746. ----
 // ---- QUIZ-747: lessons 7 to 9, Judge Validation and Repeatability. ----
-exports.canJudgeGradeCorrectness = {
+exports.judgeGradesCorrectness = {
     id: 'can-a-judge-grade-correctness',
     area: 'llm_evaluation',
     title: 'Can a judge grade correctness',
@@ -1155,7 +1155,7 @@ exports.sameInputDifferentResult = {
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
-exports.quiz747Lessons = [exports.canJudgeGradeCorrectness, exports.whenJudgesAgree, exports.sameInputDifferentResult];
+exports.quiz747Lessons = [exports.judgeGradesCorrectness, exports.whenJudgesAgree, exports.sameInputDifferentResult];
 // ---- End of QUIZ-747. ----
 // ---- QUIZ-748: lessons 10 to 12, Repeatability. ----
 exports.whatPassRateCounts = {

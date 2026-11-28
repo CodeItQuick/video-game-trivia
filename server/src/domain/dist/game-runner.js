@@ -39,7 +39,7 @@ const prompt = (query) => new Promise((resolve) => {
 });
 exports.prompt = prompt;
 class GameRunner {
-    static async main(consoleWrapper = console, runner = gamePrompter) {
+    static async main({ consoleWrapper = console, runner = gamePrompter } = {}) {
         const { Questioner } = await import('./questioners/questioner.js');
         const game = new game_js_1.Game(new Questioner(), consoleWrapper);
         return [runner, game];
@@ -77,7 +77,7 @@ class GameRunner {
                 break;
             }
             game.askQuestion();
-            isWinner = GameRunner.evaluateAnswer(game, answerIndex);
+            isWinner = this.evaluateAnswer(game, answerIndex);
         }
         return isWinner;
     }

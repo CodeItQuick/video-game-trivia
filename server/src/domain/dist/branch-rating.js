@@ -4,7 +4,7 @@ exports.TOP_LEVEL = exports.UNPLAYED = exports.THRESHOLD_TOP_TIER_QUESTIONS = vo
 exports.thresholdFor = thresholdFor;
 exports.accuracyOf = accuracyOf;
 exports.branchRating = branchRating;
-exports.reachesThreshold = reachesThreshold;
+exports.doesReachThreshold = doesReachThreshold;
 /**
 The four rungs, named as the statistics screen already names them, so a
 player who reads both sees one ladder rather than two.
@@ -60,7 +60,7 @@ exports.TOP_LEVEL = 4;
 /**
 The rating for a branch this player has met.
 
-`started` is whether the player has ever been asked a question here, and it
+`isStarted` is whether the player has ever been asked a question here, and it
 is not the same as progress being zero. A player who opened a branch and
 answered badly sits at the floor, which is a different thing from never
 having tried, and the two must read differently.
@@ -68,8 +68,8 @@ having tried, and the two must read differently.
 A branch whose threshold is unknown rates as unplayed rather than dividing by
 zero: an unreadable bank is not evidence about the player.
 */
-function branchRating(progress, threshold, started) {
-    if (!started || threshold <= 0)
+function branchRating(progress, threshold, isStarted) {
+    if (!isStarted || threshold <= 0)
         return exports.UNPLAYED;
     const earned = Math.max(0, progress);
     const quarter = Math.min(RUNGS.length - 1, Math.floor((earned / threshold) * RUNGS.length));
@@ -79,6 +79,6 @@ function branchRating(progress, threshold, started) {
 /**
 Whether this much progress finishes the branch. Completion itself is stored.
 */
-function reachesThreshold(progress, threshold) {
+function doesReachThreshold(progress, threshold) {
     return threshold > 0 && progress >= threshold;
 }

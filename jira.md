@@ -33405,7 +33405,8 @@ and `unicorn/no-this-outside-of-class` report about 55 errors in `domain`,
 - The tests and the domain build pass
 
 ### QUIZ-873 · Remaining unicorn rules in domain
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-28. The 82 errors in `domain/src` and `domain/tests` are fixed by hand, and the empty `domain/test-mbti-manual.js` is deleted. `npm run lint:domain` reports 0 errors outside the two untracked E60 scratch helpers. Renames: `reachesThreshold` to `doesReachThreshold` (also in `server/src/app.js`), four lesson constants that began with `is` or `can`, and boolean parameters to `is…`. `GameRunner.main` takes an options object. `src/index.ts` has a `#!/usr/bin/env node` line and calls `void play()`, because the CommonJS build has no top-level await. Domain tests 986 pass, server tests 358 pass, and the domain build passes.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 The other unicorn rules report errors in `domain/src/` production code
 (`statistics.ts`, `mastery-map.ts`, `lesson-check.ts`, the questioners and
@@ -34314,6 +34315,6 @@ The cost: E60 cannot close, because `npm run lint:server` and
 | QUIZ-870 | Shared bank-test pattern                                                                                                      | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-871 | Array sort rules                                                                                                              | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-875 | Remaining unicorn rules in server and frontend tests                                                                          | E60 Lint Error Fixes                         | P3 | No        |

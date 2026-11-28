@@ -63,7 +63,7 @@ describe('Game turns', () => {
         runner.numPlayers = [3];
         runner.answers = [4, 3, 3, 3, 3, 3, 3, 3];
 
-        const [gameRunner, game] = await GameRunner.main(consoleWrapper, runner);
+        const [gameRunner, game] = await GameRunner.main({ consoleWrapper, runner });
         await GameRunner.createNewGame(gameRunner, game);
         await takeTurns(game, gameRunner, runner.answers.length);
 

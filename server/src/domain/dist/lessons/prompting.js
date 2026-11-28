@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.goodAtPrompting = exports.machineWrittenPrompts = exports.promptingOrFineTuning = exports.modelUpgradeBreaksPrompts = exports.promptsDoNotTravel = exports.promptingTechniquesAge = exports.retrievalHandoffsBranches = exports.agentDriftLongRuns = exports.feedbackTopicsStaleRequirements = exports.instructionsFadeOverTurns = exports.lostAcrossTurns = exports.pressureAndAuthority = exports.emotionTipsThreats = exports.politenessAndTone = exports.personaWordingSimulatedPeople = exports.whenPersonaHurts = exports.whatExpertPersonaDoes = exports.promptsForCode = exports.specificNotSameAsLong = exports.howManyRulesPromptHolds = exports.howManyExamples = exports.whatExamplesTeach = exports.choosingFewShotExamples = exports.wordingStructureThatHelp = exports.makingPromptLessFragile = exports.whatSensitivityDoesToScore = exports.sameRequestDifferentWords = exports.howMuchFormatMovesModel = exports.readingModelReasoning = exports.canTrainingMakeFaithful = exports.statedReasonRealReason = exports.samplingManyChains = exports.whatInsideChainMatters = exports.askingModernModelToReason = exports.whenChainOfThoughtHelps = void 0;
+exports.goodAtPrompting = exports.machineWrittenPrompts = exports.promptingOrFineTuning = exports.modelUpgradeBreaksPrompts = exports.promptsDoNotTravel = exports.promptingTechniquesAge = exports.retrievalHandoffsBranches = exports.agentDriftLongRuns = exports.feedbackTopicsStaleRequirements = exports.instructionsFadeOverTurns = exports.lostAcrossTurns = exports.pressureAndAuthority = exports.emotionTipsThreats = exports.politenessAndTone = exports.personaWordingSimulatedPeople = exports.whenPersonaHurts = exports.whatExpertPersonaDoes = exports.promptsForCode = exports.specificNotSameAsLong = exports.howManyRulesPromptHolds = exports.howManyExamples = exports.whatExamplesTeach = exports.choosingFewShotExamples = exports.wordingStructureThatHelp = exports.makingPromptLessFragile = exports.whatSensitivityDoesToScore = exports.sameRequestDifferentWords = exports.howMuchFormatMovesModel = exports.readingModelReasoning = exports.trainingMakesFaithful = exports.statedReasonRealReason = exports.samplingManyChains = exports.whatInsideChainMatters = exports.askingModernModelToReason = exports.whenChainOfThoughtHelps = void 0;
 exports.whenChainOfThoughtHelps = {
     id: 'when-chain-of-thought-helps',
     area: 'prompting',
@@ -641,7 +641,7 @@ exports.statedReasonRealReason = {
     // E51. The roulette asks for the hint figures before the finding page states them.
     order: ['idea', 'game', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
-exports.canTrainingMakeFaithful = {
+exports.trainingMakesFaithful = {
     id: 'can-training-make-reasoning-faithful',
     area: 'prompting',
     title: 'Can training make reasoning faithful',

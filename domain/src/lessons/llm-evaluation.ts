@@ -741,7 +741,7 @@ export const quiz746Lessons: readonly Lesson[] = [fixesForJudgeBias, aJudgeOrAnO
 
 // ---- QUIZ-747: lessons 7 to 9, Judge Validation and Repeatability. ----
 
-export const canJudgeGradeCorrectness: Lesson = {
+export const judgeGradesCorrectness: Lesson = {
     id: 'can-a-judge-grade-correctness',
     area: 'llm_evaluation',
     title: 'Can a judge grade correctness',
@@ -1173,7 +1173,7 @@ export const sameInputDifferentResult: Lesson = {
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
 
-export const quiz747Lessons: readonly Lesson[] = [canJudgeGradeCorrectness, whenJudgesAgree, sameInputDifferentResult];
+export const quiz747Lessons: readonly Lesson[] = [judgeGradesCorrectness, whenJudgesAgree, sameInputDifferentResult];
 
 // ---- End of QUIZ-747. ----
 

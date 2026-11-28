@@ -200,13 +200,13 @@ describe('lessonProblems findings', () => {
 
     // QUIZ-730. The lesson with one finding has 604 words, and an aside of 8 sentences adds 320.
     it('counts the words of an aside toward the limit', () => {
-        const aside = { heading: 'A', text: new Array(8).fill(sentence).join(' ') };
+        const aside = { heading: 'A', text: Array.from({ length: 8 }, () => sentence).join(' ') };
 
         expect(lessonProblems([withFindings([{ ...finding, aside }])], citations).slice(0, 1)).toEqual(['valid: 924 words, over 900']);
     });
 
     it('reports an aside of more than 5 sentences', () => {
-        const aside = { heading: 'A', text: new Array(6).fill('Short.').join(' ') };
+        const aside = { heading: 'A', text: Array.from({ length: 6 }, () => 'Short.').join(' ') };
 
         expect(lessonProblems([withFindings([{ ...finding, aside }])], citations)).toEqual(['valid: aside "Short. Short. Short. Short. Short. Short." has 6 sentences, over 5']);
     });

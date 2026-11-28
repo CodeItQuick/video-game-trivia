@@ -71,7 +71,8 @@ function bossQuestions(lesson, citations, bank) {
     const byClaim = lesson.claimIds.map(claimId => bank.filter(raw => keyed(raw, claimId)).map(raw => ({ raw, claimId })));
     const picked = [];
     for (let round = 0; picked.length < BOSS_QUESTIONS && byClaim.some(list => list.length > round); round++) {
-        for (const candidate of byClaim.map(list => list[round])) {
+        for (const list of byClaim) {
+            const candidate = list[round];
             if (candidate && picked.length < BOSS_QUESTIONS && picked.every(p => p.raw !== candidate.raw))
                 picked.push(candidate);
         }

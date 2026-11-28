@@ -73,7 +73,7 @@ function orderProblems(lesson: Lesson): string[] {
 
 function stringsIn(value: unknown): string[] {
     if (typeof value === 'string') return [value];
-    if (value && typeof value === 'object') return Object.values(value).flatMap(stringsIn);
+    if (value && typeof value === 'object') return Object.values(value).flatMap(item => stringsIn(item));
     return [];
 }
 
@@ -155,7 +155,8 @@ function unlistedClaimProblems(lesson: Lesson): string[] {
         ...lesson.findings.map(finding => finding.claimId),
         ...(lesson.apply ?? []).flatMap(step => (step.claimId ? [step.claimId] : [])),
     ];
-    for (const claimId of new Set(used)) {
+    const usedIds = new Set(used);
+    for (const claimId of usedIds) {
         if (!lesson.claimIds.includes(claimId)) problems.push(`${id}: ${claimId} is used but not in claimIds`);
     }
     return problems;
@@ -189,7 +190,8 @@ function puzzleProblems(lesson: Lesson, byId: ClaimsById): string[] {
     if (lesson.game) problems.push(...gameProblems(id, lesson.game, byId.get(lesson.game.claimId)?.claim));
     if (lesson.gapGuesser) problems.push(...gapGuesserProblems(id, lesson.gapGuesser, byId));
     const detective = lesson.detective;
-    if (detective && !detective.suspects[detective.culprit]) problems.push(`${id}: detective culprit ${detective.culprit} is not a suspect`);
+    const culprit = detective?.suspects[detective.culprit];
+    if (detective && !culprit) problems.push(`${id}: detective culprit ${detective.culprit} is not a suspect`);
     const answers = lesson.shipIt?.options.filter(option => !option.claimId).length;
     if (answers !== undefined && answers !== 1) problems.push(`${id}: ship it has ${answers} options with no claim, not 1`);
     return problems;
@@ -213,11 +215,12 @@ function lineupProblems(lesson: Lesson): string[] {
     for (const graphic of graphicsOf(lesson)) {
         if (graphic.kind !== 'lineup') continue;
         for (const card of graphic.cards) {
-            if (!graphic.bins[card.bin]) problems.push(`${id}: lineup card "${card.label}" names bin ${card.bin}, which does not exist`);
+            const bin = graphic.bins[card.bin];
+            if (!bin) problems.push(`${id}: lineup card "${card.label}" names bin ${card.bin}, which does not exist`);
         }
-        graphic.bins.forEach((bin, index) => {
+        for (const [index, bin] of graphic.bins.entries()) {
             if (graphic.cards.every(card => card.bin !== index)) problems.push(`${id}: lineup bin "${bin}" has no card`);
-        });
+        }
     }
     return problems;
 }
@@ -258,7 +261,8 @@ function paragraphProblems(lesson: Lesson): string[] {
 function applyStepProblems(lesson: Lesson): string[] {
     const { id } = lesson;
     const problems: string[] = [];
-    for (const step of lesson.apply ?? []) {
+    const steps = lesson.apply ?? [];
+    for (const step of steps) {
         const sentences = sentenceCount(step.text);
         if (sentences !== 1) problems.push(`${id}: apply step "${firstWords(step.text)}" has ${sentences} sentences`);
         const headlineWords = wordCount([step.headline ?? '']);
@@ -306,16 +310,16 @@ Three rounds, no tie, and a value that is not illustrative is in the claim text,
 function gameProblems(id: string, game: Game, claimText: string | undefined): string[] {
     const problems: string[] = [];
     if (game.rounds.length !== GAME_ROUNDS) problems.push(`${id}: game has ${game.rounds.length} rounds, not ${GAME_ROUNDS}`);
-    game.rounds.forEach((round, index) => {
+    for (const [index, round] of game.rounds.entries()) {
         const [a, b] = round.options;
         if (a.value === b.value) problems.push(`${id}: game round ${index + 1} is a tie`);
-        if (game.illustrative || claimText === undefined) return;
+        if (claimText === undefined || game.illustrative) continue;
         for (const option of round.options) {
             if (!hasValue(claimText, option.value)) {
                 problems.push(`${id}: game value ${option.value} is not in the text of ${game.claimId}`);
             }
         }
-    });
+    }
     return problems;
 }
 
@@ -365,7 +369,7 @@ export function claimsWithoutLesson(lessons: readonly Lesson[], citations: Citat
     for (const stemCitations of Object.values(citations)) {
         for (const c of stemCitations) {
             const isTeachable = c.grade === 'strong' || c.grade === 'moderate';
-            if (c.area === area && c.role === 'key' && isTeachable && !taught.has(c.claimId)) missing.add(c.claimId);
+            if (isTeachable && c.area === area && c.role === 'key' && !taught.has(c.claimId)) missing.add(c.claimId);
         }
     }
     const sorted = [...missing];

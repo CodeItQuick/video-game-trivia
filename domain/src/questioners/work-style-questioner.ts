@@ -37,7 +37,9 @@ function shuffled<T>(items: T[]): T[] {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
         const swapIndex = Math.floor(Math.random() * (index + 1));
-        [copy[index], copy[swapIndex]] = [copy[swapIndex] as T, copy[index] as T];
+        const held = copy[index] as T;
+        copy[index] = copy[swapIndex] as T;
+        copy[swapIndex] = held;
     }
     return copy;
 }
@@ -93,12 +95,12 @@ answer is weighted 1-5 and accumulated into its factor's raw score, then
 normalised to 0-100 for display.
 */
 export class WorkStyleQuestioner implements IQuestioner {
-    readonly totalQuestionsNeeded = QUESTIONS_PER_FACTOR * WORK_STYLE_FACTORS.length;
-
     private readonly drawn: DrawnQuestion[];
     private nextQuestionIndex = 0;
     private currentQuestion: DrawnQuestion | undefined;
     private readonly rawScores: Record<WorkStyleFactorTag, number>;
+
+    readonly totalQuestionsNeeded = QUESTIONS_PER_FACTOR * WORK_STYLE_FACTORS.length;
 
     constructor() {
         this.drawn = interleaveByFactor(workStyleBank).map(raw => ({
@@ -107,10 +109,9 @@ export class WorkStyleQuestioner implements IQuestioner {
             reverseScored: raw.reverseScored,
         }));
 
-        this.rawScores = WORK_STYLE_FACTORS.reduce((scores, factor) => {
-            scores[factor] = 0;
-            return scores;
-        }, {} as Record<WorkStyleFactorTag, number>);
+        this.rawScores = Object.fromEntries(
+            WORK_STYLE_FACTORS.map(factor => [factor, 0])
+        ) as Record<WorkStyleFactorTag, number>;
     }
 
     public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
@@ -201,9 +202,10 @@ export class WorkStyleQuestioner implements IQuestioner {
         const scores = this.getPersonalityScores();
         if (!scores) return undefined;
 
-        const strongest = WORK_STYLE_FACTORS.reduce((best, factor) =>
-            (scores[factor] ?? 0) > (scores[best] ?? 0) ? factor : best
-        );
+        let strongest = WORK_STYLE_FACTORS[0];
+        for (const factor of WORK_STYLE_FACTORS) {
+            if ((scores[factor] ?? 0) > (scores[strongest] ?? 0)) strongest = factor;
+        }
         return WORK_STYLE_FACTOR_LABELS[strongest];
     }
 
@@ -213,11 +215,10 @@ export class WorkStyleQuestioner implements IQuestioner {
     */
     public getPersonalityScores(): Record<string, number> | undefined {
         const range = MAX_RAW_FACTOR_SCORE - MIN_RAW_FACTOR_SCORE;
-        return WORK_STYLE_FACTORS.reduce((profile, factor) => {
-            const raw = this.rawScores[factor];
-            profile[factor] = Math.round(((raw - MIN_RAW_FACTOR_SCORE) / range) * 100);
-            return profile;
-        }, {} as Record<string, number>);
+        return Object.fromEntries(WORK_STYLE_FACTORS.map(factor => [
+            factor,
+            Math.round(((this.rawScores[factor] - MIN_RAW_FACTOR_SCORE) / range) * 100),
+        ]));
     }
 
     // --- Test and presentation helpers ---

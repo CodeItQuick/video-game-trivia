@@ -9,8 +9,8 @@ const THRESHOLD = thresholdFor(400);
 /**
 A branch with this much progress against the standard threshold.
 */
-const at = (progress: number, complete = progress >= THRESHOLD) =>
-    ({ progress, threshold: THRESHOLD, complete });
+const at = (progress: number, isComplete = progress >= THRESHOLD) =>
+    ({ progress, threshold: THRESHOLD, complete: isComplete });
 
 const UNSTARTED = at(0);
 const FINISHED = at(THRESHOLD);

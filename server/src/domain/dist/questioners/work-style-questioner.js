@@ -26,7 +26,9 @@ function shuffled(items) {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
         const swapIndex = Math.floor(Math.random() * (index + 1));
-        [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
+        const held = copy[index];
+        copy[index] = copy[swapIndex];
+        copy[swapIndex] = held;
     }
     return copy;
 }
@@ -72,21 +74,18 @@ answer is weighted 1-5 and accumulated into its factor's raw score, then
 normalised to 0-100 for display.
 */
 class WorkStyleQuestioner {
-    totalQuestionsNeeded = work_style_question_js_1.QUESTIONS_PER_FACTOR * work_style_question_js_1.WORK_STYLE_FACTORS.length;
     drawn;
     nextQuestionIndex = 0;
     currentQuestion;
     rawScores;
+    totalQuestionsNeeded = work_style_question_js_1.QUESTIONS_PER_FACTOR * work_style_question_js_1.WORK_STYLE_FACTORS.length;
     constructor() {
         this.drawn = interleaveByFactor(index_js_1.workStyleBank).map(raw => ({
             question: new question_js_1.Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]),
             factor: raw.factor,
             reverseScored: raw.reverseScored,
         }));
-        this.rawScores = work_style_question_js_1.WORK_STYLE_FACTORS.reduce((scores, factor) => {
-            scores[factor] = 0;
-            return scores;
-        }, {});
+        this.rawScores = Object.fromEntries(work_style_question_js_1.WORK_STYLE_FACTORS.map(factor => [factor, 0]));
     }
     displayQuestionAndAnswers() {
         const next = this.drawn[this.nextQuestionIndex];
@@ -162,7 +161,11 @@ class WorkStyleQuestioner {
         const scores = this.getPersonalityScores();
         if (!scores)
             return undefined;
-        const strongest = work_style_question_js_1.WORK_STYLE_FACTORS.reduce((best, factor) => (scores[factor] ?? 0) > (scores[best] ?? 0) ? factor : best);
+        let strongest = work_style_question_js_1.WORK_STYLE_FACTORS[0];
+        for (const factor of work_style_question_js_1.WORK_STYLE_FACTORS) {
+            if ((scores[factor] ?? 0) > (scores[strongest] ?? 0))
+                strongest = factor;
+        }
         return work_style_question_js_1.WORK_STYLE_FACTOR_LABELS[strongest];
     }
     /**
@@ -171,11 +174,10 @@ class WorkStyleQuestioner {
     */
     getPersonalityScores() {
         const range = MAX_RAW_FACTOR_SCORE - MIN_RAW_FACTOR_SCORE;
-        return work_style_question_js_1.WORK_STYLE_FACTORS.reduce((profile, factor) => {
-            const raw = this.rawScores[factor];
-            profile[factor] = Math.round(((raw - MIN_RAW_FACTOR_SCORE) / range) * 100);
-            return profile;
-        }, {});
+        return Object.fromEntries(work_style_question_js_1.WORK_STYLE_FACTORS.map(factor => [
+            factor,
+            Math.round(((this.rawScores[factor] - MIN_RAW_FACTOR_SCORE) / range) * 100),
+        ]));
     }
     // --- Test and presentation helpers ---
     getCurrentFactor() {

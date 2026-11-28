@@ -4,7 +4,7 @@ import type { BankQuestion } from '../src/mastery-map.js';
 import type { TagPerformance } from '../src/statistics.js';
 
 // A bank question reduced to the two fields the map reads.
-const question = (tags: string[], covered = false): BankQuestion => ({ tags, covered });
+const question = (tags: string[], isCovered = false): BankQuestion => ({ tags, covered: isCovered });
 
 const scored = (tag: string, correct: number, total: number): TagPerformance =>
     ({ tag, correct, total, percentage: (correct / total) * 100 });

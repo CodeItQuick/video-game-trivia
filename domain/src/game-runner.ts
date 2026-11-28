@@ -39,8 +39,10 @@ export const prompt = (query: string) =>
     });
 
 export class GameRunner {
-    public static async main(consoleWrapper: ConsoleWrapper | typeof console = console,
-                             runner: typeof gamePrompter = gamePrompter): Promise<[any, Game]> {
+    public static async main({ consoleWrapper = console, runner = gamePrompter }: {
+        consoleWrapper?: ConsoleWrapper | typeof console,
+        runner?: typeof gamePrompter,
+    } = {}): Promise<[any, Game]> {
         const { Questioner } = await import('./questioners/questioner.js');
         const game = new Game(new Questioner(), consoleWrapper);
         return [runner, game];
@@ -79,7 +81,7 @@ export class GameRunner {
                 break;
             }
             game.askQuestion();
-            isWinner = GameRunner.evaluateAnswer(game, answerIndex);
+            isWinner = this.evaluateAnswer(game, answerIndex);
         }
         return isWinner;
     }

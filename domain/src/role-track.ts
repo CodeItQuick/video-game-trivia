@@ -112,7 +112,7 @@ export function trackProblems(track: RoleTrack): string[] {
     const problems: string[] = [];
     const ids = track.branches.map(branch => branch.id);
 
-    track.branches.forEach((branch, position) => {
+    for (const [position, branch] of track.branches.entries()) {
         if (branch.questionerType !== null && !REGISTERED_QUESTIONER_TYPES.includes(branch.questionerType)) {
             problems.push(`${branch.id} names questioner type ${branch.questionerType}, which no questioner answers to`);
         }
@@ -128,7 +128,7 @@ export function trackProblems(track: RoleTrack): string[] {
         if (branch.dependsOn.includes(branch.id)) {
             problems.push(`${branch.id} depends on itself`);
         }
-    });
+    }
 
     return problems;
 }

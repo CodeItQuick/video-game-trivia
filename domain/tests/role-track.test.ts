@@ -20,7 +20,9 @@ const trackWith = (branches: Branch[]): RoleTrack => ({ id: 'test', label: 'Test
 
 describe('trackProblems', () => {
     it('reports nothing for a track whose branches all name a registered questioner', () => {
-        expect(trackProblems(trackWith([branchOf('one'), branchOf('two', 'concurrency', ['one'])]))).toEqual([]);
+        const track = trackWith([branchOf('one'), branchOf('two', 'concurrency', ['one'])]);
+
+        expect(trackProblems(track)).toEqual([]);
     });
 
     it('reports a branch naming a questioner type nothing dispatches', () => {
@@ -133,6 +135,6 @@ describe('the AI-Assisted Developer track, E24', () => {
 
 describe('roleTracks', () => {
     it('holds only sound tracks', () => {
-        expect(roleTracks.map(trackProblems)).toEqual(roleTracks.map(() => []));
+        expect(roleTracks.map(track => trackProblems(track))).toEqual(roleTracks.map(() => []));
     });
 });

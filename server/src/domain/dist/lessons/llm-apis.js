@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.whenTheModelIsRetired = exports.failuresYouDoNotSee = exports.quiz822Lessons = exports.retryingWithoutDoingItTwice = exports.rateLimitsAndRetries = exports.notWaitingOnEachToolCall = exports.quiz821Lessons = exports.whatStreamingFixes = exports.theLongTailOfOutput = exports.whereTheServerWaitComesFrom = exports.quiz820Lessons = exports.outputTokensSetTheTime = exports.howTheWaitFeels = exports.batchingTheWork = exports.quiz819Lessons = exports.howMuchReasoningToPayFor = exports.isTheBiggerModelBetter = exports.aSmallModelWithMoreTries = exports.quiz818Lessons = exports.routersThatFallShort = exports.whatARouterDecidesOn = exports.routingBetweenCheapAndExpensiveModels = exports.quiz817Lessons = exports.cachesThatMatchMore = exports.choosingTheSimilarityModel = exports.whenASemanticCacheIsWrong = exports.quiz816Lessons = exports.howMuchTrafficRepeats = exports.cacheMemoryAndEviction = exports.whatBreaksAPrefixCacheHit = exports.quiz815Lessons = exports.promptCachingAtTheProvider = exports.theSpeedAndRepairOfStructuredOutput = exports.pickingAnOutputFormat = exports.quiz814Lessons = exports.theSchemaIsAPromptToo = exports.whatConstrainedDecodingFixes = exports.aValidOutputCanBeWrong = exports.quiz813Lessons = exports.theSameFormatOnAnotherModel = exports.reasonFirstFormatSecond = exports.theFormatTax = exports.quiz812Lessons = exports.howTheCallIsMade = exports.whenAToolCallGoesWrong = exports.gettingTheArgumentsRight = exports.quiz811Lessons = exports.callsThatDependOnCalls = exports.whatMakesOneCallHarder = exports.fewerToolsInFrontOfTheModel = void 0;
+exports.whenTheModelIsRetired = exports.failuresYouDoNotSee = exports.quiz822Lessons = exports.retryingWithoutDoingItTwice = exports.rateLimitsAndRetries = exports.notWaitingOnEachToolCall = exports.quiz821Lessons = exports.whatStreamingFixes = exports.theLongTailOfOutput = exports.whereTheServerWaitComesFrom = exports.quiz820Lessons = exports.outputTokensSetTheTime = exports.howTheWaitFeels = exports.batchingTheWork = exports.quiz819Lessons = exports.howMuchReasoningToPayFor = exports.theBiggerModelBetter = exports.aSmallModelWithMoreTries = exports.quiz818Lessons = exports.routersThatFallShort = exports.whatARouterDecidesOn = exports.routingBetweenCheapAndExpensiveModels = exports.quiz817Lessons = exports.cachesThatMatchMore = exports.choosingTheSimilarityModel = exports.whenASemanticCacheIsWrong = exports.quiz816Lessons = exports.howMuchTrafficRepeats = exports.cacheMemoryAndEviction = exports.whatBreaksAPrefixCacheHit = exports.quiz815Lessons = exports.promptCachingAtTheProvider = exports.theSpeedAndRepairOfStructuredOutput = exports.pickingAnOutputFormat = exports.quiz814Lessons = exports.theSchemaIsAPromptToo = exports.whatConstrainedDecodingFixes = exports.aValidOutputCanBeWrong = exports.quiz813Lessons = exports.theSameFormatOnAnotherModel = exports.reasonFirstFormatSecond = exports.theFormatTax = exports.quiz812Lessons = exports.howTheCallIsMade = exports.whenAToolCallGoesWrong = exports.gettingTheArgumentsRight = exports.quiz811Lessons = exports.callsThatDependOnCalls = exports.whatMakesOneCallHarder = exports.fewerToolsInFrontOfTheModel = void 0;
 exports.quiz824Lessons = exports.whatAnIntegrationCostsToKeep = exports.anUpgradeThatRegresses = exports.quiz823Lessons = void 0;
 // The lessons of Building on LLM APIs, in fourteen batches (E57). The plan is
 // docs/notes/2026-11-22-llm-apis-lesson-plan.md. Each batch writes its
@@ -2441,7 +2441,7 @@ exports.aSmallModelWithMoreTries = {
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
-exports.isTheBiggerModelBetter = {
+exports.theBiggerModelBetter = {
     id: 'is-the-bigger-model-better',
     area: 'llm_apis',
     title: 'Is the bigger model better?',
@@ -2611,7 +2611,7 @@ exports.howMuchReasoningToPayFor = {
     },
     order: ['idea', 'gapGuesser', 'findings', 'show', 'shipIt', 'close', 'sources'],
 };
-exports.quiz819Lessons = [exports.aSmallModelWithMoreTries, exports.isTheBiggerModelBetter, exports.howMuchReasoningToPayFor];
+exports.quiz819Lessons = [exports.aSmallModelWithMoreTries, exports.theBiggerModelBetter, exports.howMuchReasoningToPayFor];
 // ---- QUIZ-820: lessons 28 to 30, Cost & Model Selection and Latency & Streaming. ----
 exports.batchingTheWork = {
     id: 'batching-the-work',

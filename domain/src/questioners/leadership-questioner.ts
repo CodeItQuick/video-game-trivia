@@ -21,7 +21,16 @@ scored -3, -1, 1, 3, signed by which pole the question belongs to. There is
 no correct answer and no mmr movement.
 */
 export class LeadershipQuestioner implements IQuestioner {
-    readonly totalQuestionsNeeded = 24;
+    private static readonly DIMENSION_PAIRS: [Pole, Pole][] = [
+        ['D', 'F'], ['A', 'U'], ['T', 'P'], ['S', 'C'],
+    ];
+
+    private static readonly POLE_NAMES: Record<Pole, string> = {
+        D: 'Directive',    F: 'Facilitative',
+        A: 'Analytical',   U: 'Intuitive',
+        T: 'Task-Focused', P: 'People-Focused',
+        S: 'Assertive',    C: 'Collaborative',
+    };
 
     private pools: Record<Pole, Array<Question>> = {
         D: [], F: [], A: [], U: [], T: [], P: [], S: [], C: [],
@@ -42,16 +51,7 @@ export class LeadershipQuestioner implements IQuestioner {
         DF: 0, AU: 0, TP: 0, SC: 0,
     };
 
-    private static readonly DIMENSION_PAIRS: [Pole, Pole][] = [
-        ['D', 'F'], ['A', 'U'], ['T', 'P'], ['S', 'C'],
-    ];
-
-    private static readonly POLE_NAMES: Record<Pole, string> = {
-        D: 'Directive',    F: 'Facilitative',
-        A: 'Analytical',   U: 'Intuitive',
-        T: 'Task-Focused', P: 'People-Focused',
-        S: 'Assertive',    C: 'Collaborative',
-    };
+    readonly totalQuestionsNeeded = 24;
 
     constructor() {
         const standardAnswers: [string, string, string, string, string, string] = [
@@ -79,7 +79,7 @@ export class LeadershipQuestioner implements IQuestioner {
         for (const source of allSources) {
             for (const q of source) {
                 const question = new Question(q.question, standardAnswers, 100, q.tags);
-                const matchedTag = q.tags.find(tag => tag in tagToPole);
+                const matchedTag = q.tags.find(tag => Object.hasOwn(tagToPole, tag));
                 if (matchedTag) this.pools[tagToPole[matchedTag] as Pole].push(question);
             }
         }

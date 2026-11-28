@@ -24,8 +24,10 @@ describe('interleaveByFactor', () => {
     it('orders only questions that exist in the bank', () => {
         const ordered = interleaveByFactor(workStyleBank);
 
-        expect(sortedCopy(new Set(ordered.map(q => q.question)), byCodeUnit))
-            .toEqual(sortedCopy(new Set(workStyleBank.map(q => q.question)), byCodeUnit));
+        const orderedStems = new Set(ordered.map(q => q.question));
+        const bankStems = new Set(workStyleBank.map(q => q.question));
+
+        expect(sortedCopy(orderedStems, byCodeUnit)).toEqual(sortedCopy(bankStems, byCodeUnit));
     });
 
     it('returns a permutation of the bank, not just the same set', () => {
@@ -47,7 +49,7 @@ describe('interleaveByFactor', () => {
 
     it('puts all nine factors in each window of nine', () => {
         expect(factorsPerWindow(interleaveByFactor(workStyleBank)))
-            .toEqual(new Array<number>(WINDOWS).fill(FACTORS));
+            .toEqual(Array.from({ length: WINDOWS }, () => FACTORS));
     });
 
     it('never places two questions of the same factor back to back', () => {
