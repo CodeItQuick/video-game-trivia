@@ -33436,6 +33436,24 @@ compare against the answer can fail.
 - `promptNumber` and `promptAnswer` return the type that they declare
 - A test types a non-number answer and sees the prompt ask again
 
+### QUIZ-875 · Remaining unicorn rules in server and frontend tests
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** QUIZ-872 on 2026-11-28.
+After QUIZ-859 to QUIZ-872, `server/tests` still reports 17 errors and
+`frontend/test` 12, from rules that no E60 story names: for example
+`no-return-array-push`, `no-unnecessary-parameters`,
+`no-array-callback-reference`, `consistent-boolean-name` and `no-new-array`.
+QUIZ-873 covers only `domain`.
+
+The cost: E60 cannot close, because `npm run lint:server` and
+`npm run lint:frontend` cannot reach 0 errors.
+
+**Value alone:** the server and frontend lint report 0 errors.
+
+**Acceptance Criteria:**
+- Each remaining error in `server/tests` and `frontend/test` is fixed by hand
+- The server and frontend tests pass with the same counts
+
 ---
 ## Summary Table
 
@@ -34298,3 +34316,4 @@ compare against the answer can fail.
 | QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-875 | Remaining unicorn rules in server and frontend tests                                                                          | E60 Lint Error Fixes                         | P3 | No        |
