@@ -1,6 +1,6 @@
 # Technology Stack
 
-Versions are the ranges in each `package.json`. The scan did not read the lock files for resolved versions. The focused scans of 2026-11-22 (`agent-specs-lessons`, `llm-apis-lessons`), 2026-11-24 (`ai-workflow-lessons`) and 2026-11-25 (`ai-review-lessons`) did not reread the manifests, so the versions below are from the 2026-11-21 run. The two most recent scans found no new library.
+Versions are the ranges in each `package.json`. The scan did not read the lock files for resolved versions. The focused scans of 2026-11-22 (`agent-specs-lessons`, `llm-apis-lessons`), 2026-11-24 (`ai-workflow-lessons`) and 2026-11-25 (`ai-review-lessons`) did not reread the manifests, so most versions below are from the 2026-11-21 run. The 2026-11-27 scan (`lint-error-fixes`) read the lint entries of the four manifests and the installed lint packages.
 
 ## Languages
 
@@ -52,5 +52,19 @@ Versions are the ranges in each `package.json`. The scan did not read the lock f
 | @vue/test-utils, jsdom | ^2.4.6, ^28.1.0 | Frontend tests |
 | @playwright/test | ^1.62.1 | `e2e/`, Chromium only |
 | @stryker-mutator/core, vitest-runner | ^10.0.0 | Mutation tests in each package |
-| eslint with @typescript-eslint | ^8.56.0 | Root and domain lint |
 | ts-node | ^10.9.2 | `domain` `start` script |
+
+## Lint Tools
+
+State on 2026-11-27. The two plugins marked new are uncommitted on branch `more-lessons-available`.
+
+| Tool | Range | Installed | Where |
+|---|---|---|---|
+| eslint | ^10.15.0 | 10.15.0 | `server`, `frontend`. `domain` has no direct entry and runs 10.15.0 from its `node_modules` |
+| @eslint/js, @eslint/eslintrc | ^10.0.1, ^3.3.3 | | `domain` (recommended rules and `FlatCompat`) |
+| @typescript-eslint/eslint-plugin, parser | ^8.56.0 | | `domain`. `frontend` has the parser at ^8.74.0 |
+| eslint-plugin-ai-feedback | GitHub `CodeItQuick/eslint-plugin-ai-feedback` | 1.1.0 | All three packages, `writing-tests` config |
+| eslint-plugin-sonarjs (new) | ^4.2.3 | 4.2.3 | All three packages, `recommended` config |
+| eslint-plugin-unicorn (new) | ^80.0.0 | 80.0.0 | All three packages, `recommended` config, no overrides |
+
+The lint configs and the error counts are in `code-quality-assessment.md`, "Lint Setup".
