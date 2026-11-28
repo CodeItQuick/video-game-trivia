@@ -33440,7 +33440,7 @@ compare against the answer can fail.
 **Type:** Refactor | **Priority:** P3
 **Discovered by:** QUIZ-872 on 2026-11-28.
 After QUIZ-859 to QUIZ-872, `server/tests` still reports 17 errors and
-`frontend/test` 12, from rules that no E60 story names: for example
+`frontend/test` 13, from rules that no E60 story names: for example
 `no-return-array-push`, `no-unnecessary-parameters`,
 `no-array-callback-reference`, `consistent-boolean-name` and `no-new-array`.
 QUIZ-873 covers only `domain`.
