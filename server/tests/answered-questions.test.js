@@ -164,7 +164,7 @@ describe('PostgresAnsweredQuestions with the database down', () => {
         const logged = [];
         const store = new PostgresAnsweredQuestions({
             connectionString: UNREACHABLE,
-            logger: { error: message => logged.push(message) }
+            logger: { error: message => { logged.push(message); } }
         });
 
         await store.record('player-1', 'developer', 'q1');

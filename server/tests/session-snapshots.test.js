@@ -110,7 +110,7 @@ describe('PostgresSessionSnapshots with the database down', () => {
         const logged = [];
         const store = new PostgresSessionSnapshots({
             connectionString: UNREACHABLE,
-            logger: { error: message => logged.push(message) }
+            logger: { error: message => { logged.push(message); } }
         });
 
         await store.save('session-1', 'opaque-snapshot');

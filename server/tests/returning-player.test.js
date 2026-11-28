@@ -61,7 +61,7 @@ describe('a player who comes back', () => {
         const first = await sitQuestions(state.handler.fastify, query, 10, RIGHT_ON_A_ZERO_DRAW);
         const second = await sitQuestions(state.handler.fastify, query, 10, RIGHT_ON_A_ZERO_DRAW);
 
-        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(new Array(10).fill(true));
+        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array.from({ length: 10 }, () => true));
         const firstStems = stemsOf(first.asked);
         expect(stemsOf(second.asked).filter(stem => firstStems.includes(stem))).toEqual([]);
     });

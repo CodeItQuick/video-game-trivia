@@ -41,8 +41,8 @@ const localVerifier = () =>
             jwtVerify(candidate, keys.publicKey, { issuer: ISSUER, audience: AUDIENCE }),
     });
 
-const request = (headers = {}, query = {}) => ({ headers, query });
-const withToken = (value, query = {}) => request({ authorization: `Bearer ${value}` }, query);
+const request = ({ headers = {}, query = {} } = {}) => ({ headers, query });
+const withToken = (value, query = {}) => request({ headers: { authorization: `Bearer ${value}` }, query });
 
 describe('reading the bearer token off a request', () => {
     it('finds the token', () => {
@@ -50,7 +50,7 @@ describe('reading the bearer token off a request', () => {
     });
 
     it('accepts the scheme in any case, because clients differ', () => {
-        expect(bearerToken(request({ authorization: 'bearer abc' }))).toBe('abc');
+        expect(bearerToken(request({ headers: { authorization: 'bearer abc' } }))).toBe('abc');
     });
 
     it('finds nothing when there is no header', () => {
@@ -58,11 +58,11 @@ describe('reading the bearer token off a request', () => {
     });
 
     it('ignores a scheme that is not bearer', () => {
-        expect(bearerToken(request({ authorization: 'Basic abc' }))).toBeNull();
+        expect(bearerToken(request({ headers: { authorization: 'Basic abc' } }))).toBeNull();
     });
 
     it('ignores a header with no token after the scheme', () => {
-        expect(bearerToken(request({ authorization: 'Bearer' }))).toBeNull();
+        expect(bearerToken(request({ headers: { authorization: 'Bearer' } }))).toBeNull();
     });
 });
 
@@ -142,7 +142,7 @@ describe('a request carrying a token that does not verify', () => {
 
 describe('a request carrying no token', () => {
     it('keeps the GUID, because the anonymous path is unchanged', async () => {
-        const identity = await resolvePlayer(request({}, { player_id: 'a-guid' }), localVerifier());
+        const identity = await resolvePlayer(request({ query: { player_id: 'a-guid' } }), localVerifier());
 
         expect(identity.playerId).toBe('a-guid');
     });

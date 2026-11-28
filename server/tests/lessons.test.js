@@ -100,8 +100,8 @@ describe('GET /api/folklore', () => {
 /**
 QUIZ-658. The store is one per process, so each test names its own player.
 */
-const complete = (lessonId, playerId, completed = true) =>
-    server.app.inject({ method: 'POST', url: `/api/lessons/${lessonId}/progress?player_id=${playerId}`, payload: { completed } });
+const complete = (lessonId, playerId, isCompleted = true) =>
+    server.app.inject({ method: 'POST', url: `/api/lessons/${lessonId}/progress?player_id=${playerId}`, payload: { completed: isCompleted } });
 const statusOf = async (playerId) => {
     const response = await server.app.inject({ method: 'GET', url: `/api/lessons?area=agentic_coding&player_id=${playerId}` });
     return JSON.parse(response.body).lessons.find(lesson => lesson.id === 'tool-selection').status;

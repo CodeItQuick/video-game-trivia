@@ -41,7 +41,7 @@ The branches of the Backend Developer track that have a bank.
 */
 function branchTypes() {
     const { backendDeveloperTrack, isBuilt } = require('../src/domain/dist/role-track');
-    return backendDeveloperTrack.branches.filter(isBuilt).map(branch => branch.questionerType);
+    return backendDeveloperTrack.branches.filter(branch => isBuilt(branch)).map(branch => branch.questionerType);
 }
 
 describe('the role test starts at all', () => {
@@ -156,7 +156,7 @@ describe('a player who sits the role test twice', () => {
         const first = await sitRoleTest(state.player, 10, RIGHT_ON_A_ZERO_DRAW);
         const second = await sitRoleTest(state.player, 10, RIGHT_ON_A_ZERO_DRAW);
 
-        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(new Array(10).fill(true));
+        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array.from({ length: 10 }, () => true));
         expect(second.asked.filter(stem => first.asked.includes(stem))).toEqual([]);
     });
 

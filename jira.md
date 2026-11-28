@@ -33438,7 +33438,8 @@ compare against the answer can fail.
 - A test types a non-number answer and sees the prompt ask again
 
 ### QUIZ-875 · Remaining unicorn rules in server and frontend tests
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-28. The 17 errors in `server/tests` and the 13 in `frontend/test` are fixed by hand, with no rule off. `npm run lint:server` and `npm run lint:frontend` report 0 errors. Helpers that always got one value lost the parameter, and `support/random.js` keeps its 32-bit wrap through an `Int32Array`. In `role-track.test.ts` a template literal keeps the lint from reading a selector string as an array callback. Server tests 358 pass and frontend tests 1391 pass, the same counts as before.
 **Discovered by:** QUIZ-872 on 2026-11-28.
 After QUIZ-859 to QUIZ-872, `server/tests` still reports 17 errors and
 `frontend/test` 13, from rules that no E60 story names: for example
@@ -34317,4 +34318,4 @@ The cost: E60 cannot close, because `npm run lint:server` and
 | QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                         | P3 | No        |
-| QUIZ-875 | Remaining unicorn rules in server and frontend tests                                                                          | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-875 | Remaining unicorn rules in server and frontend tests                                                                          | E60 Lint Error Fixes                         | P3 | Yes       |

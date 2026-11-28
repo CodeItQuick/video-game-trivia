@@ -6,8 +6,8 @@ import type { TagMastery } from '../../src/quizzes/statistics-types';
 // QUIZ-076. The map is read for what is missing from it, so each test names a
 // tag by whether the player has met it.
 
-const met = (tag: string, covered = 2): TagMastery =>
-  ({ tag, questions: 4, covered, correct: 1, untouched: false });
+const metCaching = (covered = 2): TagMastery =>
+  ({ tag: 'caching', questions: 4, covered, correct: 1, untouched: false });
 
 const gap = (tag: string): TagMastery =>
   ({ tag, questions: 4, covered: 0, correct: 0, untouched: true });
@@ -16,7 +16,7 @@ const mountMap = (mastery: TagMastery[]) => mount(TagMasteryMap, { props: { mast
 
 describe('TagMasteryMap', () => {
   it('renders a chip for every tag of the bank', () => {
-    const wrapper = mountMap([met('caching'), gap('sharding')]);
+    const wrapper = mountMap([metCaching(), gap('sharding')]);
 
     expect(wrapper.find('#mastery-chip-caching').exists()).toBe(true);
     expect(wrapper.find('#mastery-chip-sharding').exists()).toBe(true);
@@ -30,13 +30,13 @@ describe('TagMasteryMap', () => {
   });
 
   it('shows how much of a covered tag the player has seen', () => {
-    const wrapper = mountMap([met('caching', 3)]);
+    const wrapper = mountMap([metCaching(3)]);
 
     expect(wrapper.find('#mastery-chip-caching').text()).toContain('3/4 seen');
   });
 
   it('counts the gaps, so the map says what is left before it is read', () => {
-    const wrapper = mountMap([met('caching'), gap('sharding'), gap('queues')]);
+    const wrapper = mountMap([metCaching(), gap('sharding'), gap('queues')]);
 
     expect(wrapper.find('#mastery-gap-count').text()).toContain('2 of 3');
   });

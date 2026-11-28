@@ -17,7 +17,7 @@ const reviewOf = (...claimIds: string[]): QuestionReviewData => ({
   answers: ['a', 'b'],
   userAnswerIndex: 0,
   correctAnswerIndex: 1,
-  citations: claimIds.map(citation),
+  citations: claimIds.map(claimId => citation(claimId)),
 });
 
 const linksOf = (wrapper: ReturnType<typeof mount>) =>

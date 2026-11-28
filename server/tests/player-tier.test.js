@@ -108,7 +108,7 @@ describe('PostgresPlayerTier with the database down', () => {
         const logged = [];
         const store = new PostgresPlayerTier({
             connectionString: UNREACHABLE,
-            logger: { error: message => logged.push(message) }
+            logger: { error: message => { logged.push(message); } }
         });
 
         await store.record('player-1', 'developer', 'hard');

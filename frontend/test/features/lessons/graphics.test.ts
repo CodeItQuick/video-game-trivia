@@ -38,7 +38,7 @@ const TOGGLE = {
   prompt: 'Find where the session timeout is set.',
   states: [
     { label: '80 tools visible', caption: 'The 7 marked tools all search code.', items: names(80, 'many_') },
-    { label: '5 tools visible', caption: 'One search tool remains.', items: names(4, 'few_').concat({ name: 'grep_repo' }) },
+    { label: '5 tools visible', caption: 'One search tool remains.', items: [...names(4, 'few_'), { name: 'grep_repo' }] },
   ],
 };
 

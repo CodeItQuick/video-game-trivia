@@ -35,7 +35,7 @@ Collects what the server logged, so a test can assert on the words.
 */
 function recordingLogger() {
     const lines = [];
-    return { lines, error: line => lines.push(line) };
+    return { lines, error: line => { lines.push(line); } };
 }
 
 const ONE_TABLE = { results: { '001_results.sql': ['session_id', 'statistics'] } };

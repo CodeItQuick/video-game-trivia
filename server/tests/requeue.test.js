@@ -30,9 +30,9 @@ why `question-key.js` hashes the answers as well.
 function easyQuestions(count) {
     const questioner = QuestionerFactory.create(QUIZ);
     const stems = bankQuestions(QUIZ).map(question => question.message());
-    const appearsOnce = stem => stems.filter(other => other === stem).length === 1;
+    const isUnique = stem => stems.filter(other => other === stem).length === 1;
 
-    return questioner.easy.filter(question => appearsOnce(question.message())).slice(0, count);
+    return questioner.easy.filter(question => isUnique(question.message())).slice(0, count);
 }
 
 // A fresh app and a new player for each test, read through this holder.
@@ -49,7 +49,7 @@ beforeEach(async () => {
 Marks these questions as asked and answered wrongly, without playing.
 */
 const alreadyGotWrong = questions =>
-    recordWrongAnswers(answeredStore, state.player, QUIZ, questions.map(questionKey));
+    recordWrongAnswers(answeredStore, state.player, QUIZ, questions.map(question => questionKey(question)));
 
 /**
 Sits this quiz as this player, answering `count` questions with `answerIndex`.

@@ -54,7 +54,7 @@ describe('the topics a player drafts', () => {
         const { tags } = await offeredTags();
         const tooMany = tags.slice(0, MAX_DRAFTED_TAGS + 1).map(tag => tag.tag);
 
-        const sitting = await start(`&tags=${tooMany.map(encodeURIComponent).join(',')}`);
+        const sitting = await start(`&tags=${tooMany.map(tag => encodeURIComponent(tag)).join(',')}`);
 
         expect(sitting.draftedTags).toHaveLength(2); // MAX_DRAFTED_TAGS, player-questioner.js:121
     });
@@ -198,19 +198,19 @@ keeps the accident this test was written for illegal.
 */
 describe('the banks that offer a topic picker', () => {
     const { readdirSync, readFileSync } = require('node:fs');
-    const { join } = require('node:path');
+    const path = require('node:path');
     const { QuestionerFactory, REGISTERED_QUESTIONER_TYPES } = require('../src/domain/dist/questioners/questioner-factory');
 
-    const QUIZZES = join(import.meta.dirname, '..', '..', 'frontend', 'src', 'quizzes');
+    const QUIZZES = path.join(import.meta.dirname, '..', '..', 'frontend', 'src', 'quizzes');
 
     /**
     Every questioner type the frontend marks as offering a picker.
     */
     const pickableInTheInterface = () => readdirSync(QUIZZES, { withFileTypes: true })
         .filter(entry => entry.isDirectory())
-        .flatMap(entry => readdirSync(join(QUIZZES, entry.name))
+        .flatMap(entry => readdirSync(path.join(QUIZZES, entry.name))
             .filter(file => file.endsWith('.definition.ts'))
-            .map(file => readFileSync(join(QUIZZES, entry.name, file), 'utf8')))
+            .map(file => readFileSync(path.join(QUIZZES, entry.name, file), 'utf8')))
         .filter(source => /topicsPickable:\s*true/.test(source))
         .map(source => source.match(/questionerType:\s*'([^']+)'/)?.[1])
         .filter(Boolean)

@@ -63,18 +63,19 @@ const makeAnswerResponse = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
-const makeEndTurnResponse = (overrides: Record<string, unknown> = {}) => ({
+const makeEndTurnResponse = () => ({
   currentPlayer: PLAYER,
   correctAnswer: undefined,
   totalQuestionsAnswered: 1,
   currentPlayerCoins: 1,
   currentPlayerMMR: 2100,
-  ...overrides,
 });
 
 // Convenience: mount + flush the initial askQuestion call
-const mountGamePlayAndFlush = async (options: MountOptions = {}, askOverrides: Record<string, unknown> = {}) => {
-  mockFetchSequence(makeAskResponse(askOverrides));
+const mountGamePlayAndFlush = async (
+  { options = {}, ask = {} }: { options?: MountOptions; ask?: Record<string, unknown> } = {},
+) => {
+  mockFetchSequence(makeAskResponse(ask));
   return mountAndFlush(GamePlay, gameplayProperties(options));
 };
 
@@ -126,29 +127,29 @@ describe('GamePlay – askQuestion called on mount', () => {
 
 describe('GamePlay – progress bar rendering', () => {
   it('does not show the MBTI progress bar for developer type', async () => {
-    const wrapper = await mountGamePlayAndFlush({ questionerType: 'developer' });
+    const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'developer' } });
     expect(wrapper.text()).not.toContain('Personality Assessment');
   });
 
   it('shows the MBTI progress bar for mbti type', async () => {
-    const wrapper = await mountGamePlayAndFlush({ questionerType: 'mbti' });
+    const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'mbti' } });
     expect(wrapper.text()).toContain('Personality Assessment');
   });
 
   it('does not show the developer progress bar for mbti type', async () => {
-    const wrapper = await mountGamePlayAndFlush({ questionerType: 'mbti' });
+    const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'mbti' } });
     expect(wrapper.text()).not.toContain('Questions:');
   });
 
   // QUIZ-630. The label is 'Senior Developer Quiz' in developer-quiz.definition.ts,
   // and the trailing "Quiz" is dropped.
   it('names the quiz beside the question count', async () => {
-    const wrapper = await mountGamePlayAndFlush({ questionerType: 'developer' });
+    const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'developer' } });
     expect(wrapper.text()).toContain('Senior Developer · Question 1 of 10');
   });
 
   it('does not show the ask-question category', async () => {
-    const wrapper = await mountGamePlayAndFlush({ questionerType: 'developer' });
+    const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'developer' } });
     expect(wrapper.text()).not.toContain('The category is General');
   });
 
@@ -172,10 +173,9 @@ describe('GamePlay – quit', () => {
 
 describe('GamePlay – question display after askQuestion resolves', () => {
   it('shows the question text after fetch resolves', async () => {
-    const wrapper = await mountGamePlayAndFlush(
-      {},
-      { category: 'The category is General', question: ['What is 2+2?', '3', '4', '5', '6'] },
-    );
+    const wrapper = await mountGamePlayAndFlush({
+      ask: { category: 'The category is General', question: ['What is 2+2?', '3', '4', '5', '6'] },
+    });
     expect(wrapper.text()).toContain('What is 2+2?');
   });
 
@@ -192,19 +192,18 @@ describe('GamePlay – question display after askQuestion resolves', () => {
   });
 
   it('renders 4-button layout for developer quiz', async () => {
-    const wrapper = await mountGamePlayAndFlush(
-      {},
-      { category: 'The category is Senior Developer', question: ['Q?', 'a', 'b', 'c', 'e', '', ''] },
-    );
+    const wrapper = await mountGamePlayAndFlush({
+      ask: { category: 'The category is Senior Developer', question: ['Q?', 'a', 'b', 'c', 'e', '', ''] },
+    });
     const buttons = (wrapper.findComponent({ name: 'ButtonGroup' }).props('buttons') as { id: string }[]);
     expect(buttons).toHaveLength(4);
   });
 
   it('renders 4-button layout for mbti quiz', async () => {
-    const wrapper = await mountGamePlayAndFlush(
-      { questionerType: 'mbti' },
-      { category: 'The category is General', question: ['Q?', 'a', 'b', 'c', 'd'] },
-    );
+    const wrapper = await mountGamePlayAndFlush({
+      options: { questionerType: 'mbti' },
+      ask: { category: 'The category is General', question: ['Q?', 'a', 'b', 'c', 'd'] },
+    });
     const buttons = (wrapper.findComponent({ name: 'ButtonGroup' }).props('buttons') as { id: string }[]);
     expect(buttons).toHaveLength(4);
   });
@@ -311,11 +310,11 @@ describe('GamePlay – answerQuestion fetch', () => {
 
 
 // Answering advances on its own now: it calls end-turn and then re-asks.
-const mountAndAnswer = async (endTurnOverrides: Record<string, unknown> = {}) => {
+const mountAndAnswer = async () => {
   mockFetchSequence(
     makeAskResponse(),
     makeAnswerResponse(),
-    makeEndTurnResponse(endTurnOverrides),
+    makeEndTurnResponse(),
     makeAskResponse(), // re-asked once the turn ends
   );
   const wrapper = mountGamePlay();

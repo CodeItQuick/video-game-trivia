@@ -105,7 +105,8 @@ describe('leanStrength', () => {
     });
   }
 
-  for (const band of bands.filter(candidate => candidate.score > 0)) {
+  const positiveBands = bands.filter(candidate => candidate.score > 0);
+  for (const band of positiveBands) {
     it(`calls a score of -${band.score} ${band.strength} too`, () => {
       expect(leanStrength(-band.score)).toBe(band.strength);
     });

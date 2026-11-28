@@ -88,7 +88,8 @@ describe('a snapshot taken against a bank that has since changed', () => {
     });
 
     it('keeps a sitting whose questions are all still in the bank', () => {
-        expect(decodeSession(encodeSession(playedSession('developer'))))
-            .toMatchObject({ questionerType: 'developer', reviews: [{ questionText: 'asked' }] });
+        const encoded = encodeSession(playedSession('developer'));
+
+        expect(decodeSession(encoded)).toMatchObject({ questionerType: 'developer', reviews: [{ questionText: 'asked' }] });
     });
 });

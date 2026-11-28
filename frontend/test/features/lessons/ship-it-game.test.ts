@@ -53,7 +53,7 @@ describe('ShipItGame', () => {
     await optionNamed(wrapper, 'Run a few wordings.').trigger('click');
     await flushPromises();
 
-    expect(document.activeElement?.textContent).toBe('The spread shows the gap.');
+    expect(globalThis.document.activeElement?.textContent).toBe('The spread shows the gap.');
     wrapper.unmount();
   });
 

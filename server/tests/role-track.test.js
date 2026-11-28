@@ -54,7 +54,10 @@ describe('GET /api/track', () => {
         const response = await track();
         const { branches } = JSON.parse(response.body);
 
-        const mismarked = branches.filter(branch => branch.built !== (branch.questionerType !== null));
+        const mismarked = branches.filter(branch => {
+            const hasQuestioner = branch.questionerType !== null;
+            return branch.built !== hasQuestioner;
+        });
 
         expect(mismarked.map(branch => branch.id)).toEqual([]);
     });
