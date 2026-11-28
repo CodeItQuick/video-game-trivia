@@ -33156,6 +33156,8 @@ longer states, which `writing-a-lesson` forbids.
 
 ## E60 — Lint Error Fixes
 
+**E60 is complete, 2026-11-28.** `npm run lint:domain`, `npm run lint` in `server/` and `npm run lint` in `frontend/` report 0 errors under the SonarJS and Unicorn recommended rules, with 11, 5 and 5 warnings, 21 in all. No rule is off and no `eslint-disable` comment was added. The full suite passes: domain 988, server 358, frontend 1391, e2e 46. The `adversarial-pr-review` proposed 12 findings, and 8 survived refutation. Each has its own fix commit, `54d0863d` to `e72110fe`: a BOM before the shebang that broke `npm start` in `domain/`, the CLI `ANSWER:` spacing, a fractional seed in `seededRandom`, a test for the `sentencesOf` bound, and four stale skill paths. QUIZ-874 and QUIZ-877 came from the run and stay open.
+
 Filed on 2026-11-27. The user added `eslint-plugin-sonarjs` and
 `eslint-plugin-unicorn` with their `recommended` configs to the three lint
 configs. `npm run lint:domain` then reported 854 errors, `npm run lint:server`
