@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
 import { sitQuestions } from './support/sittings.js';
+import { UNDER_CONVERSION } from './support/under-conversion.js';
 
 /**
 QUIZ-078. A player picks up to two topics and is asked only about those.
@@ -214,21 +215,6 @@ describe('the banks that offer a topic picker', () => {
     const categorisedBanks = () => REGISTERED_QUESTIONER_TYPES
         .filter(type => QuestionerFactory.create(type).categories)
         .sort();
-
-    /**
-    Categorised on purpose and not yet pickable. Empty is the resting state:
-    `system-design` was listed between QUIZ-178 and QUIZ-187, and
-    `observability` between QUIZ-192 and QUIZ-206. Both left when round 1 of
-    their epic made the picker honest, and `agile` between QUIZ-249 and
-    QUIZ-260 for the same reason, and `security` between QUIZ-282 and QUIZ-291,
-    `llm-fundamentals` between QUIZ-345 and QUIZ-353, and `context-retrieval`
-    between QUIZ-358 and QUIZ-366, `ai-code-review` between QUIZ-397 and
-    QUIZ-405, `prompting` between QUIZ-332 and QUIZ-340, `llm-apis` between
-    QUIZ-384 and QUIZ-392, `llm-evaluation` between QUIZ-371 and QUIZ-379, and `agent-specs` between
-    QUIZ-474 and QUIZ-482.
-    `ai-security` sat here between QUIZ-448 and QUIZ-456.
-    */
-    const UNDER_CONVERSION = new Set();
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())

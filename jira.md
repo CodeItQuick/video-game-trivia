@@ -33350,7 +33350,8 @@ their names.
 - The rule reports 0 errors, and the tests and the domain build pass
 
 ### QUIZ-869 · SonarJS errors
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-28. The checks in `lessonProblems` moved into 16 small functions in the same order, `sentencesOf` allows up to four closing quotes after a full stop, and the repeated tests are now `it.each` tables with the same test count (commit e23bcd3d). The last error, `sonarjs/no-empty-collection` on `UNDER_CONVERSION`, went away when the set and its history comment moved to `server/tests/support/under-conversion.js`. `drafted-topics.test.js` imports it. The `converting-a-bank-to-categories` skill names the new file where it tells an author to add an area. The SonarJS rules report 0 errors in all three packages. The domain, server and frontend tests pass.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 The SonarJS rules report 26 errors: 13 in `domain`, 5 in `server/tests` and 8
 in `frontend/test`. The scan lists each file and line.
@@ -33360,16 +33361,6 @@ in `frontend/test`. The scan lists each file and line.
 **Acceptance Criteria:**
 - Each error is fixed by hand, with no behavior change
 - The tests and the domain build pass
-
-**Blocked 2026-11-27:** 22 of the 23 errors that were left are fixed. The
-checks in `lessonProblems` moved into 16 small functions in the same order,
-`sentencesOf` allows up to four closing quotes after a full stop, and the
-repeated tests are now `it.each` tables with the same test count. One error
-is left: `sonarjs/no-empty-collection` on `UNDER_CONVERSION` in
-`server/tests/drafted-topics.test.js`. The set is empty on purpose, and the
-`converting-a-bank-to-categories` skill tells an author to add an area to it.
-A removal breaks that procedure. The person must decide whether the slot
-moves, or the skill changes.
 
 ### QUIZ-870 · Shared bank-test pattern
 **Type:** Refactor | **Priority:** P3
@@ -34298,7 +34289,7 @@ compare against the answer can fail.
 | QUIZ-866 | No null in domain production code                                                                                             | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-867 | No null literal in tests                                                                                                      | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-868 | Name replacements by hand plus an allowList                                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-869 | SonarJS errors                                                                                                                | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-869 | SonarJS errors                                                                                                                | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-870 | Shared bank-test pattern                                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-871 | Array sort rules                                                                                                              | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                         | P3 | No        |
