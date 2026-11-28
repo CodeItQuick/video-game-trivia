@@ -33378,7 +33378,8 @@ The 21 domain bank tests share one shape: `bank.map(categoryOf)` and an inner
 - The domain tests pass with the same test count
 
 ### QUIZ-871 · Array sort rules
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-28. The domain `lib` is ES2022 and has no `toSorted`, so `domain/src` sorts a named copy in a statement: `boss-fight.ts`, `lesson-check.ts`, `mastery-map.ts`, `tiered-questioner.ts` and four methods of `statistics.ts`. `claimsWithoutLesson` sorts with a compare function that keeps the old order by UTF-16 code unit. The domain tests use `sortedCopy` and `byCodeUnit` from the new `domain/tests/support/sorting.ts`. The server tests run on Node 24 and use `toSorted` with `byCodeUnit` from the new `server/tests/support/sorting.js`, or with the compare function they had. The two rules report 0 errors in `domain/src`, `domain/tests` and `server/tests`. The domain (986) and server (358) tests and the domain build pass.
 **Discovered by:** the E60 lint scan on 2026-11-27.
 `unicorn/no-array-sort` and `unicorn/require-array-sort-compare` report about
 66 errors: 39 in hand-written `domain` code and 27 in `server/tests`.
@@ -34292,7 +34293,7 @@ compare against the answer can fail.
 | QUIZ-868 | Name replacements by hand plus an allowList                                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-869 | SonarJS errors                                                                                                                | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-870 | Shared bank-test pattern                                                                                                      | E60 Lint Error Fixes                         | P3 | Yes       |
-| QUIZ-871 | Array sort rules                                                                                                              | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-871 | Array sort rules                                                                                                              | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                         | P3 | No        |
 | QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                         | P3 | No        |

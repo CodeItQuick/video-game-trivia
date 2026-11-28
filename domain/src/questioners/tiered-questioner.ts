@@ -192,7 +192,8 @@ export class TieredQuestioner implements IQuestioner {
         }
 
         const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
-        const byDistance = [...tiers].sort(
+        const byDistance = [...tiers];
+        byDistance.sort(
             (left, right) =>
                 Math.abs(tiers.indexOf(left) - start) - Math.abs(tiers.indexOf(right) - start)
         );

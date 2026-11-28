@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
+import { byCodeUnit } from './support/sorting.js';
 
 /**
 QUIZ-118. The role and its branches, served from the domain graph rather than
@@ -45,7 +46,7 @@ describe('GET /api/track', () => {
 
         const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'progress', 'questionerType', 'rating'];
 
-        expect(body.branches.map(branch => Object.keys(branch).sort())).toEqual(body.branches.map(() => fields));
+        expect(body.branches.map(branch => Object.keys(branch).toSorted(byCodeUnit))).toEqual(body.branches.map(() => fields));
     });
 
     it('marks a branch as built exactly when it names a questioner', async () => {

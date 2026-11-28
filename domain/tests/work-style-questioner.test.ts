@@ -7,6 +7,7 @@ import {
     everyFactorAt, playSitting, favourTheFactor, opposeTheFactor, neutral,
     aboveTheScale, belowTheScale, favourPatienceOnly,
 } from "./support/sittings.js";
+import { byCodeUnit, sortedCopy } from './support/sorting.js';
 
 const SITTING = 99;
 const FACTORS = 9;
@@ -23,8 +24,8 @@ describe('interleaveByFactor', () => {
     it('orders only questions that exist in the bank', () => {
         const ordered = interleaveByFactor(workStyleBank);
 
-        expect([...new Set(ordered.map(q => q.question))].sort())
-            .toEqual([...new Set(workStyleBank.map(q => q.question))].sort());
+        expect(sortedCopy(new Set(ordered.map(q => q.question)), byCodeUnit))
+            .toEqual(sortedCopy(new Set(workStyleBank.map(q => q.question)), byCodeUnit));
     });
 
     it('returns a permutation of the bank, not just the same set', () => {
@@ -34,8 +35,8 @@ describe('interleaveByFactor', () => {
         const ordered = interleaveByFactor(workStyleBank);
 
         expect(ordered).not.toContain(undefined);
-        expect(ordered.map(q => q.question).sort())
-            .toEqual(workStyleBank.map(q => q.question).sort());
+        expect(sortedCopy(ordered.map(q => q.question), byCodeUnit))
+            .toEqual(sortedCopy(workStyleBank.map(q => q.question), byCodeUnit));
     });
 
     it('leaves the bank untouched', () => {
@@ -188,7 +189,7 @@ describe('WorkStyleQuestioner', () => {
         playSitting(questioner, neutral);
 
         const scores = questioner.getPersonalityScores() as Record<string, number>;
-        expect(Object.keys(scores).sort()).toEqual([...WORK_STYLE_FACTORS].sort());
+        expect(sortedCopy(Object.keys(scores), byCodeUnit)).toEqual(sortedCopy(WORK_STYLE_FACTORS, byCodeUnit));
     });
 
     it('names the strongest factor as the personality type', () => {
@@ -216,6 +217,6 @@ describe('WorkStyleQuestioner', () => {
         const second = new WorkStyleQuestioner().getDrawnQuestionTexts();
 
         expect(first.join('|')).not.toBe(second.join('|'));
-        expect([...first].sort()).toEqual([...second].sort());
+        expect(sortedCopy(first, byCodeUnit)).toEqual(sortedCopy(second, byCodeUnit));
     });
 });

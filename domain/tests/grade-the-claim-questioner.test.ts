@@ -6,6 +6,7 @@ import {
     GRADE_LADDER,
 } from '../src/questioners/grade-the-claim-questioner.js';
 import { drawTimes } from './support/sittings.js';
+import { byCodeUnit, sortedCopy } from './support/sorting.js';
 
 /**
 QUIZ-081. One claim, and the player says how well the evidence supports it.
@@ -82,7 +83,7 @@ describe('GradeTheClaimQuestioner', () => {
         const [stem, ...answers] = questioner.displayQuestionAndAnswers();
 
         expect(stem).toContain('How well does the evidence support');
-        expect([...answers.slice(0, 4)].sort()).toEqual([...GRADE_LABELS].sort());
+        expect(sortedCopy(answers.slice(0, 4), byCodeUnit)).toEqual(sortedCopy(GRADE_LABELS, byCodeUnit));
         expect(answers.slice(4)).toEqual(['', '']);
     });
 

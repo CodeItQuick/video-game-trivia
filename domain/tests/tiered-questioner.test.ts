@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { TieredQuestioner, RawQuestion } from '../src/questioners/tiered-questioner.js';
 import { Question } from '../src/question.js';
 import { indicesOtherThan } from './support/games.js';
+import { byCodeUnit, sortedCopy } from './support/sorting.js';
 import {
     OpenTieredQuestioner,
     climb,
@@ -122,7 +123,7 @@ describe('TieredQuestioner', () => {
 
         // Twenty draws, because the four are shuffled: one draw could pass by
         // luck. Asserting the whole set at once names the draw that differed.
-        const draws = Array.from({ length: 20 }, () => q.displayQuestionAndAnswers().slice(1, 5).sort());
+        const draws = Array.from({ length: 20 }, () => sortedCopy(q.displayQuestionAndAnswers().slice(1, 5), byCodeUnit));
 
         expect(draws).toEqual(draws.map(() => ['correct', 'wrong1', 'wrong2', 'wrong3']));
     });
@@ -135,7 +136,7 @@ describe('TieredQuestioner', () => {
         const table = orderingTable();
 
         expect(table).toHaveLength(24);
-        expect(table.map(row => [...row].sort((a, b) => a - b)))
+        expect(table.map(row => sortedCopy(row, (a, b) => a - b)))
             .toEqual(table.map(() => [0, 1, 2, 4]));
     });
 
@@ -346,7 +347,7 @@ describe('TieredQuestioner asking a requeued question first', () => {
         questioner.prioritise(requeued);
         const drawn = drawStems(questioner, 3);
 
-        expect(drawn.slice(0, 2).sort()).toEqual(requeued.map(question => question.message()).sort());
+        expect(sortedCopy(drawn.slice(0, 2), byCodeUnit)).toEqual(sortedCopy(requeued.map(question => question.message()), byCodeUnit));
         expect(requeued.map(question => question.message())).not.toContain(drawn[2]);
     });
 
@@ -398,7 +399,7 @@ describe('TieredQuestioner drawing every tier at random', () => {
         vi.spyOn(Math, 'random').mockImplementation(seededRandom(1));
         const seen = new Set(drawCategories(questioner, 40));
 
-        expect([...seen].sort()).toEqual(['easy', 'extreme', 'hard', 'medium']);
+        expect(sortedCopy(seen, byCodeUnit)).toEqual(['easy', 'extreme', 'hard', 'medium']);
     });
 
     // The climbing draw starts at easy and needs two correct answers to leave

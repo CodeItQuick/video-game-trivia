@@ -351,5 +351,7 @@ function claimsWithoutLesson(lessons, citations, area) {
                 missing.add(c.claimId);
         }
     }
-    return [...missing].sort();
+    const sorted = [...missing];
+    sorted.sort((left, right) => Number(left > right) - Number(left < right));
+    return sorted;
 }

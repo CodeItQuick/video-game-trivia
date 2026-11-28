@@ -77,7 +77,8 @@ function bossQuestions(lesson, citations, bank) {
         }
     }
     return picked.map(({ raw, claimId }) => {
-        const options = [raw.a, raw.b, raw.c, raw.e].sort((x, y) => x.localeCompare(y));
+        const options = [raw.a, raw.b, raw.c, raw.e];
+        options.sort((x, y) => x.localeCompare(y));
         return {
             claimId,
             setup: raw.setup ?? '',

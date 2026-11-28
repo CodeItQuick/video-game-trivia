@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
+import { byCodeUnit } from './support/sorting.js';
 
 const require = createRequire(import.meta.url);
 const {
@@ -52,7 +53,7 @@ describe('expectedColumns', () => {
     it('covers every table the server writes to', () => {
         const tables = [...new Set(expectedColumns().map(entry => entry.table))];
 
-        expect(tables.sort()).toEqual([
+        expect(tables.toSorted(byCodeUnit)).toEqual([
             'answered_questions', 'branch_progress', 'lesson_progress', 'player_tier', 'results', 'sessions'
         ]);
     });

@@ -141,7 +141,8 @@ class TieredQuestioner {
             return picked[1];
         }
         const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
-        const byDistance = [...tiers].sort((left, right) => Math.abs(tiers.indexOf(left) - start) - Math.abs(tiers.indexOf(right) - start));
+        const byDistance = [...tiers];
+        byDistance.sort((left, right) => Math.abs(tiers.indexOf(left) - start) - Math.abs(tiers.indexOf(right) - start));
         const found = byDistance.find(([, questions]) => questions.length > 0);
         if (!found)
             return [];

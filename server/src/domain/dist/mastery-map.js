@@ -25,14 +25,15 @@ function masteryMap(bank, performance) {
             counts.set(tag, current);
         });
     }
-    return Array.from(counts)
+    const map = Array.from(counts)
         .map(([tag, count]) => ({
         tag,
         questions: count.questions,
         covered: count.covered,
         correct: correctByTag.get(tag) ?? 0,
         untouched: count.covered === 0
-    }))
-        .sort((first, second) => first.covered / first.questions - second.covered / second.questions
+    }));
+    map.sort((first, second) => first.covered / first.questions - second.covered / second.questions
         || first.tag.localeCompare(second.tag));
+    return map;
 }

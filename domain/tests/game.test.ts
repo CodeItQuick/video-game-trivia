@@ -8,6 +8,7 @@ import {MBTIQuestioner} from "../src/questioners/mbti-questioner.js";
 import {WorkStyleQuestioner} from "../src/questioners/work-style-questioner.js";
 import {TieredQuestioner} from "../src/questioners/tiered-questioner.js";
 import seniorTesterQuestions from "../src/software-testing-questions/senior-tester.js";
+import { sortedCopy } from './support/sorting.js';
 import {
     answerCorrectly,
     answerWrongly,
@@ -705,7 +706,7 @@ describe('Game statistics recording', () => {
         game.correctAnswer();
 
         const recorded = game.getStatistics().getTagPerformance().map(entry => entry.tag);
-        expect(recorded).to.deep.eq([...tags].sort((a, b) => recorded.indexOf(a) - recorded.indexOf(b)));
+        expect(recorded).to.deep.eq(sortedCopy(tags, (a, b) => recorded.indexOf(a) - recorded.indexOf(b)));
         expect(recorded.length).to.be.greaterThan(0);
     });
 

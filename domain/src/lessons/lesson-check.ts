@@ -368,5 +368,7 @@ export function claimsWithoutLesson(lessons: readonly Lesson[], citations: Citat
             if (c.area === area && c.role === 'key' && isTeachable && !taught.has(c.claimId)) missing.add(c.claimId);
         }
     }
-    return [...missing].sort();
+    const sorted = [...missing];
+    sorted.sort((left, right) => Number(left > right) - Number(left < right));
+    return sorted;
 }

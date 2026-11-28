@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
 import { sitQuestions } from './support/sittings.js';
 import { UNDER_CONVERSION } from './support/under-conversion.js';
+import { byCodeUnit } from './support/sorting.js';
 
 /**
 QUIZ-078. A player picks up to two topics and is asked only about those.
@@ -81,7 +82,7 @@ describe('the topics a quiz offers', () => {
         const { tags, maxTags } = JSON.parse(response.body);
         const bank = bankQuestions(QUIZ);
         const holding = tag => bank.filter(question => question.tags().includes(tag)).length;
-        expect(tags.map(topic => topic.tag).sort()).toEqual([...new Set(bank.flatMap(question => question.tags()))].sort());
+        expect(tags.map(topic => topic.tag).toSorted(byCodeUnit)).toEqual([...new Set(bank.flatMap(question => question.tags()))].toSorted(byCodeUnit));
         expect(tags.map(topic => topic.questions)).toEqual(tags.map(topic => holding(topic.tag)));
         expect(maxTags).toBe(2); // MAX_DRAFTED_TAGS, player-questioner.js:121
     });
@@ -90,7 +91,7 @@ describe('the topics a quiz offers', () => {
         const response =await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
 
         const counts = JSON.parse(response.body).tags.map(tag => tag.questions);
-        expect([...counts].sort((first, next) => next - first)).toEqual(counts);
+        expect(counts.toSorted((first, next) => next - first)).toEqual(counts);
     });
 
     it('offers none for a survey, which has no bank to draft from', async () => {
@@ -116,7 +117,7 @@ describe('the topics a quiz offers', () => {
         const response =await app.inject({ method: 'GET', url: '/api/tags?questioner_type=software-testing' });
 
         const offered = JSON.parse(response.body).tags.map(topic => topic.tag);
-        expect([...offered].sort()).toEqual([...TESTING_CATEGORIES].sort());
+        expect([...offered].toSorted(byCodeUnit)).toEqual([...TESTING_CATEGORIES].toSorted(byCodeUnit));
     });
 });
 
@@ -173,7 +174,7 @@ describe('the topics a returning player is offered', () => {
         const { tags } = await offered(as(player));
         const counts = tags.map(topic => topic.questions);
 
-        expect([...counts].sort((first, next) => next - first)).toEqual(counts);
+        expect(counts.toSorted((first, next) => next - first)).toEqual(counts);
     });
 });
 
@@ -210,11 +211,11 @@ describe('the banks that offer a topic picker', () => {
         .filter(source => /topicsPickable:\s*true/.test(source))
         .map(source => source.match(/questionerType:\s*'([^']+)'/)?.[1])
         .filter(Boolean)
-        .sort();
+        .toSorted(byCodeUnit);
 
     const categorisedBanks = () => REGISTERED_QUESTIONER_TYPES
         .filter(type => QuestionerFactory.create(type).categories)
-        .sort();
+        .toSorted(byCodeUnit);
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())

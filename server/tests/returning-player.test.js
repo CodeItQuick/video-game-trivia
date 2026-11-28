@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
 import { RIGHT_ON_A_ZERO_DRAW, sitQuestions, sitUntilRecycled, stemsOf } from './support/sittings.js';
+import { byCodeUnit } from './support/sorting.js';
 
 // The app reaches its stores through require, and this file is a module, so an
 // import here would build a second in-memory store and read an empty one.
@@ -154,9 +155,9 @@ QUIZ-076. The map is a view over the history above: coverage across every
 sitting, with the accuracy of the current one beside it.
 */
 const FRONTEND = bankQuestions('frontend');
-const FRONTEND_TAGS = [...new Set(FRONTEND.flatMap(question => question.tags()))].sort();
+const FRONTEND_TAGS = [...new Set(FRONTEND.flatMap(question => question.tags()))].toSorted(byCodeUnit);
 const questionsHolding = tag => FRONTEND.filter(question => question.tags().includes(tag)).length;
-const tagNames = tags => tags.map(tag => tag.tag).sort();
+const tagNames = tags => tags.map(tag => tag.tag).toSorted(byCodeUnit);
 
 async function masteryMap(sessionId) {
     const response = await handler.fastify.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
@@ -170,7 +171,7 @@ describe('the per-tag mastery map', () => {
         const map = await masteryMap(first.sessionId);
 
         expect(tagNames(map)).toEqual(FRONTEND_TAGS);
-        expect(tagNames(map.filter(tag => !tag.untouched))).toEqual([...first.tags[0]].sort());
+        expect(tagNames(map.filter(tag => !tag.untouched))).toEqual([...first.tags[0]].toSorted(byCodeUnit));
     });
 
     it('reads a tag the player has never met as a gap rather than a zero score', async () => {
@@ -189,7 +190,7 @@ describe('the per-tag mastery map', () => {
         const tags = await masteryMap(second.sessionId);
         const covered = tags.filter(tag => !tag.untouched);
 
-        const asked = [...new Set([...first.tags, ...second.tags].flat())].sort();
+        const asked = [...new Set([...first.tags, ...second.tags].flat())].toSorted(byCodeUnit);
         expect(tagNames(covered)).toEqual(asked);
     });
 
@@ -200,7 +201,7 @@ describe('the per-tag mastery map', () => {
         const map = await masteryMap(second.sessionId);
         const covered = map.map(tag => tag.covered / tag.questions);
 
-        expect([...covered].sort((first, next) => first - next)).toEqual(covered);
+        expect(covered.toSorted((first, next) => first - next)).toEqual(covered);
     });
 
     it('is absent for a survey, which has no bank to cover', async () => {
