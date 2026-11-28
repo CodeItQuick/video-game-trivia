@@ -150,9 +150,12 @@ moved question silently re-points at someone else's claim.
 
 ### 6. Gate it
 
+`<area-kebab>` is the area with hyphens (`software-testing`). The ledger name
+keeps underscores (`software_testing`).
+
 ```bash
-node .claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs domain/src/<area>-questions
-node .claude/skills/sharpening-quiz-questions/scripts/question-friction.mjs domain/src/<area>-questions
+node .claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs domain/src/<area-kebab>-questions
+node .claude/skills/sharpening-quiz-questions/scripts/question-friction.mjs domain/src/<area-kebab>-questions
 node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md
 npm run generate:citations
 cd domain && npm test -- --run && npm run build && npm run lint
