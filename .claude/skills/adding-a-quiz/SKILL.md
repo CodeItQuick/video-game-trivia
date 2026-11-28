@@ -97,7 +97,7 @@ tickets nobody updated, and filing new ones, belongs to the other.
 
 ## Scope
 
-**In:** any quiz served by a `QuestionerType`, tiered or Likert, from the bank
+**In:** any quiz served by a `questionerType` string, tiered or Likert, from the bank
 files through to the built `server/src/domain/dist/` output.
 
 **Out permanently:** the wording of questions (the two skills above), and
@@ -118,7 +118,7 @@ every quiz, or `... . <quiz-id>` for the one being built.
 
 - **`questionerType` in the definition matches the string in
   `QuestionerFactory.create` exactly.** It is not type-checked —
-  `QuestionerType` is `string` — so a typo compiles, falls through the default,
+  `questionerType` is a plain `string` — so a typo compiles, falls through the default,
   and serves developer questions under the new quiz's name.
 - **The definition is both imported and pushed into `quizRegistry`.** An import
   with no array entry compiles, ships, and displays nothing.
