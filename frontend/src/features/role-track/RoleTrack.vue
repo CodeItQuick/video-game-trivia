@@ -87,7 +87,7 @@
               <span
                 v-else-if="branch.rating && branch.rating.level > 0"
                 class="chip chip--rated"
-              >{{ branch.rating.label }} · {{ branch.rating.progress }} / {{ branch.rating.threshold }}</span>
+              >{{ quizPercent(branch.rating) }}</span>
               <!-- QUIZ-152. Complete says so in words. The border alone would
                    leave the state unreadable to anyone who cannot separate it by
                    colour, and a player who has finished a branch is exactly who
@@ -272,6 +272,10 @@ const nextStepId = computed<string | undefined>(() => {
   if (!branches.some(branch => (branch.rating?.level ?? 0) > 0)) return undefined;
   return branches.find(branch => branch.built && !branch.progress?.complete)?.id;
 });
+
+/** QUIZ-887. The rung name and the raw MMR read as a code. A percentage of the threshold does not. */
+const quizPercent = (rating: BranchRating): string =>
+  `Quiz ${Math.min(100, Math.floor((rating.progress / rating.threshold) * 100))}%`;
 
 const startLabel = (branch: TrackBranch): string =>
   (branch.rating?.level ?? 0) > 0 ? 'Climb this branch' : 'Start this branch';

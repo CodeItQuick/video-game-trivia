@@ -203,11 +203,12 @@ describe('RoleTrack', () => {
     expect(wrapper.find('.track-subtitle').text()).toBe('Every branch of the role, in a recommended order. Each one tests what you know of one subject.');
   });
 
-  it('shows the rung a player reached on a branch they have sat', async () => {
+  // QUIZ-887. The rung name leaves the track page.
+  it('names no rung on a branch the player has sat', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-concurrency').text()).toContain('Senior');
+    expect(wrapper.find('#branch-concurrency').text()).not.toContain('Senior');
     expect(wrapper.find('#branch-concurrency .chip').classes()).toContain('chip--rated');
   });
 
@@ -351,11 +352,22 @@ describe('RoleTrack', () => {
 
   // QUIZ-151. The rung says how far along the branch the player is, against the
   // threshold that completes it.
-  it('shows how far into the branch the player is, beside the rung', async () => {
+  // QUIZ-887. 1500 of 2400 is 62.5%, and the figure rounds down.
+  it('shows how far into the branch quiz the player is, as a percentage', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-concurrency').text()).toContain('Senior · 1500 / 2400');
+    expect(wrapper.find('#branch-concurrency .chip--rated').text()).toBe('Quiz 62%');
+  });
+
+  it('caps the quiz percentage at 100', async () => {
+    mockFetchJson({
+      ...TRACK,
+      branches: [branch('concurrency', 'Concurrency', 'concurrency', [], rating(4, 'Staff', 2600))],
+    });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-concurrency .chip--rated').text()).toBe('Quiz 100%');
   });
 
   it('shows no progress figure on a branch the player has never started', async () => {

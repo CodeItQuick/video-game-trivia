@@ -33791,7 +33791,8 @@ the branch page, the main action reads a lesson, and each topic offers its own
 quiz.
 
 ### QUIZ-887 · Show quiz progress as a percentage, not a rung
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `RoleTrack.vue` shows `Quiz N%` in the rated chip, from `quizPercent`, rounded down and capped at 100. `role-track.test.ts` pins `Quiz 62%` for 1500 of 2400 and `Quiz 100%` for 2600.
 **Discovered by:** the grilling session on 2026-11-29. The user called
 `Junior · 0 / 2400` confusing. The 0 is net MMR floored at zero, so a player
 who sat the branch once can see 0.
@@ -34797,7 +34798,7 @@ opens it when no `?track=` is given.
 | QUIZ-884 | Move player-questioner.js into domain/src/questioners                                                                          | E62 Player Questioner In Domain              | P3 | Yes        |
 | QUIZ-885 | Let TieredQuestioner filter its own bank                                                                                       | E62 Player Questioner In Domain              | P3 | Yes        |
 | QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain              | P3 | Yes       |
-| QUIZ-887 | Show quiz progress as a percentage, not a rung                                                                               | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-887 | Show quiz progress as a percentage, not a rung                                                                               | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-888 | Make each branch card one link to its chapter                                                                                 | E63 Lessons First Track Page                 | P2 | No        |
 | QUIZ-889 | Give each topic on the branch page its own quiz                                                                               | E63 Lessons First Track Page                 | P2 | No        |
 | QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | No        |
