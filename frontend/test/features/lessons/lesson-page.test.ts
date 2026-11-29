@@ -436,12 +436,13 @@ describe('LessonPage', () => {
     expect(wrapper.find('.lesson-list-link').attributes('href')).toBe('?lessons=agentic_coding');
   });
 
+  // QUIZ-892. The track the app opens on is AI-Assisted Developer.
   it('links a lesson that is not found to the track the app opens on', async () => {
     mockFetchStatus(404);
 
     const wrapper = await mountLesson();
 
-    expect(wrapper.find('.lesson-not-found-track').attributes('href')).toBe('?track=backend-developer');
+    expect(wrapper.find('.lesson-not-found-track').attributes('href')).toBe('?track=ai-assisted-developer');
   });
 
   it('says what to do when the lesson does not load', async () => {

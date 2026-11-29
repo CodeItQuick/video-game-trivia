@@ -362,8 +362,15 @@ describe('GamePage - the track link', () => {
     expect(wrapper.find('#track-not-found a').attributes('href')).toBe('/');
   });
 
-  it('opens the first track when the URL names none', () => {
+  // QUIZ-892. Backend Developer is unlisted, so `/` opens the first listed track.
+  it('opens the first listed track when the URL names none', () => {
     const wrapper = mountMain('');
+
+    expect(wrapper.findComponent({ name: 'RoleTrack' }).props('trackId')).toBe('ai-assisted-developer');
+  });
+
+  it('still opens an unlisted track that the URL names', () => {
+    const wrapper = mountMain('?track=backend-developer');
 
     expect(wrapper.findComponent({ name: 'RoleTrack' }).props('trackId')).toBe('backend-developer');
   });
@@ -379,10 +386,10 @@ describe('GamePage - navbar', () => {
     expect(wrapper.findComponent({ name: 'Navbar' }).props('activeItem')).toBe('ai-assisted-developer');
   });
 
-  it('names every track and nothing else', () => {
+  // QUIZ-892. Backend Developer is unlisted until its branches have lessons.
+  it('names every listed track and nothing else', () => {
     const wrapper = mountMain();
     expect(wrapper.findComponent({ name: 'Navbar' }).props('items')).toEqual([
-      { id: 'backend-developer', label: 'Backend Developer' },
       { id: 'ai-assisted-developer', label: 'AI-Assisted Developer' },
     ]);
   });

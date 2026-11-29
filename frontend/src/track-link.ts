@@ -14,18 +14,27 @@ export interface LinkableTrack {
    * label the API returns, and that one is authoritative on the page itself.
    */
   label: string;
+  /**
+   * QUIZ-892. False keeps a track out of the navbar and away from `/`, while
+   * `?track=` still opens it, so an old link does not break.
+   */
+  listed: boolean;
 }
 
 /**
  * The tracks this app serves, in the order the chooser lists them. QUIZ-307.
+ * QUIZ-892: Backend Developer is unlisted until its branches have lessons.
  */
 export const LINKABLE_TRACKS: readonly LinkableTrack[] = [
-  { id: 'backend-developer', label: 'Backend Developer' },
-  { id: 'ai-assisted-developer', label: 'AI-Assisted Developer' },
+  { id: 'backend-developer', label: 'Backend Developer', listed: false },
+  { id: 'ai-assisted-developer', label: 'AI-Assisted Developer', listed: true },
 ];
 
-/** The track the app opens on while there is only one. QUIZ-298. */
-export const DEFAULT_TRACK: LinkableTrack = LINKABLE_TRACKS[0]!;
+/** The tracks the navbar names. */
+export const LISTED_TRACKS: readonly LinkableTrack[] = LINKABLE_TRACKS.filter(track => track.listed);
+
+/** The track the app opens on at `/`. QUIZ-298, QUIZ-892. */
+export const DEFAULT_TRACK: LinkableTrack = LISTED_TRACKS[0]!;
 
 /** Track ids that may be linked to. An unknown id is not one of them. */
 export const LINKABLE_TRACK_IDS: readonly string[] = LINKABLE_TRACKS.map(track => track.id);

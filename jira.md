@@ -33902,7 +33902,8 @@ its quiz.
 - The `/ 100` role score does not change
 
 ### QUIZ-892 · Hide the Backend Developer track until it has lessons
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `track-link.ts` gives each track a `listed` flag, and Backend Developer is `false`. `LISTED_TRACKS` feeds the navbar and `DEFAULT_TRACK`, so `/` opens AI-Assisted Developer, and `?track=backend-developer` still opens the hidden track. `game-page.test.ts` and `e2e/role-track.spec.ts` cover both.
 **Discovered by:** the E63 gap review on 2026-11-29. No Backend Developer
 branch has lessons, so QUIZ-888 would make eleven cards that open a chapter
 with no reading. The user chose to hide the track until its lessons exist.
@@ -34803,4 +34804,4 @@ opens it when no `?track=` is given.
 | QUIZ-889 | Give each topic on the branch page its own quiz                                                                               | E63 Lessons First Track Page                 | P2 | No        |
 | QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | No        |
 | QUIZ-891 | Complete a branch only when its lessons are complete too                                                                      | E63 Lessons First Track Page                 | P2 | No        |
-| QUIZ-892 | Hide the Backend Developer track until it has lessons                                                                         | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-892 | Hide the Backend Developer track until it has lessons                                                                         | E63 Lessons First Track Page                 | P2 | Yes       |

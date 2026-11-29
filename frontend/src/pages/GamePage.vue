@@ -10,7 +10,7 @@ import { quizRegistry } from '../quiz-registry/quiz-registry';
 import { startQuiz } from '../start-quiz';
 import { useAuthSession } from '../auth-session';
 import { lessonLinkFromLocation } from '../lesson-link';
-import { DEFAULT_TRACK, LINKABLE_TRACKS, trackFromLocation } from '../track-link';
+import { DEFAULT_TRACK, LISTED_TRACKS, trackFromLocation } from '../track-link';
 
 const props = defineProps<{ hostAddress: string }>()
 
@@ -53,7 +53,7 @@ const sessionId = ref<string>('');
 const questionerType = ref<string>(quizRegistry[0]?.id || '');
 
 // One navbar item per track, keyed by track id.
-const navItems = LINKABLE_TRACKS.map(track => ({ id: track.id, label: track.label }));
+const navItems = LISTED_TRACKS.map(track => ({ id: track.id, label: track.label }));
 const activeNavItem = requestedTrack ?? '';
 
 /** QUIZ-155. Why the questions in this sitting look familiar. Not an error. */
