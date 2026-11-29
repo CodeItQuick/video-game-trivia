@@ -1,4 +1,4 @@
-import {describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import {GameRunner} from '../src/game-runner.js';
 import {Game} from "../src/game.js";
 import {ConsoleWrapper} from "../src/console-wrapper.js";
@@ -9,6 +9,7 @@ import {WorkStyleQuestioner} from "../src/questioners/work-style-questioner.js";
 import {TieredQuestioner} from "../src/questioners/tiered-questioner.js";
 import seniorTesterQuestions from "../src/software-testing-questions/senior-tester.js";
 import { sortedCopy } from './support/sorting.js';
+import { seededRandom } from './support/random.js';
 import {
     answerCorrectly,
     answerWrongly,
@@ -57,7 +58,12 @@ const runner = {
 };
 
 describe('Game turns', () => {
+    afterEach(() => vi.restoreAllMocks());
+
     it('plays a three-player game through GameRunner and logs a score', async () => {
+        // Seeded, so the draw repeats. An unseeded draw where answer 3 was
+        // never correct printed no score line (QUIZ-886).
+        vi.spyOn(Math, 'random').mockImplementation(seededRandom(1));
         const consoleWrapper = new ConsoleWrapper()
         runner.names = ["Dan", "Evan", "Chet"]
         runner.numPlayers = [3];
@@ -68,8 +74,9 @@ describe('Game turns', () => {
         await takeTurns(game, gameRunner, runner.answers.length);
 
         const messages = consoleWrapper.getMessages();
-        // display-messages.ts:7. The counts and the MMR depend on the draw.
-        expect(messages.join('\n')).to.match(/\w now has \d+\/\d+ correct answers \(MMR: \d+\)/);
+        // display-messages.ts:7. The first score line of seed 1. A change to
+        // the developer bank changes the draw, and so this line.
+        expect(messages).to.include('Evan now has 1/2 correct answers (MMR: 2022.5)');
     });
 
     it('logs a player that joins, with their player number', () => {
