@@ -37,6 +37,7 @@ vi.mock('../../src/features/lessons/LessonList.vue', () => ({
   default: {
     name: 'LessonList',
     props: ['hostAddress', 'area'],
+    emits: ['gameCreated'],
     template: '<div data-testid="lesson-list" />',
   },
 }));
@@ -53,7 +54,7 @@ vi.mock('../../src/features/gameplay/GamePlay.vue', () => ({
 vi.mock('../../src/features/game-over/GameOver.vue', () => ({
   default: {
     name: 'GameOver',
-    props: ['finalMmr', 'correctAnswers', 'sessionId', 'hostAddress', 'questionerType'],
+    props: ['finalMmr', 'correctAnswers', 'sessionId', 'hostAddress', 'questionerType', 'topic'],
     emits: ['restart', 'replay'],
     template: '<div data-testid="game-over" />',
   },
@@ -337,6 +338,50 @@ describe('GamePage - replay starts the same quiz again', () => {
 
     expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(true);
     expect(wrapper.find('#replay-error').text()).toBe('Failed to start game. Please try again.');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// QUIZ-890. A sitting on one topic, started from a branch's lessons.
+// ---------------------------------------------------------------------------
+
+const playTopicToGameOver = async (wrapper: ReturnType<typeof mountMain>) => {
+  await flushPromises();
+  await wrapper.findComponent({ name: 'LessonList' }).vm.$emit('gameCreated', 'session-7', 'agentic-coding', undefined, 'Sandboxing');
+  await flushPromises();
+  await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 3500, 8);
+  await flushPromises();
+};
+
+describe('GamePage - a topic sitting', () => {
+  afterEach(() => {
+    vi.mocked(startQuiz).mockReset();
+    globalThis.history.replaceState(noHistoryState, '', '/');
+  });
+
+  it('hands the topic to the results screen', async () => {
+    const wrapper = mountMain('?lessons=agentic_coding');
+    await playTopicToGameOver(wrapper);
+
+    expect(wrapper.findComponent({ name: 'GameOver' }).props('topic')).toBe('Sandboxing');
+  });
+
+  it('replays the same topic', async () => {
+    vi.mocked(startQuiz).mockResolvedValue(startedSessionTwo);
+    const wrapper = mountMain('?lessons=agentic_coding');
+    await playTopicToGameOver(wrapper);
+    await replay(wrapper);
+
+    expect(startQuiz).toHaveBeenCalledWith('http://localhost:3000', 'agentic-coding', ['Sandboxing'], signedOutToken);
+  });
+
+  it('returns to the lessons after restart', async () => {
+    const wrapper = mountMain('?lessons=agentic_coding');
+    await playTopicToGameOver(wrapper);
+    await wrapper.findComponent({ name: 'GameOver' }).vm.$emit('restart');
+    await flushPromises();
+
+    expect(wrapper.findComponent({ name: 'LessonList' }).props('area')).toBe('agentic_coding');
   });
 });
 
