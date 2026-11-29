@@ -33496,6 +33496,142 @@ The cost: the "line coverage must not go down" check cannot be trusted for
 - The cause of the difference is named
 - The main tree and a clean worktree report the same server line coverage
 
+### QUIZ-882 · The domain lint reads the coverage report
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E61 lint check on 2026-11-29.
+`domain/eslint.config.js` ignores no folder. After `npm run coverage`, the
+gitignored `domain/coverage/` holds three generated `.js` files, and
+`npm run lint:domain` reports 3 errors in them, all
+`unicorn/no-abusive-eslint-disable`. A clean checkout reports 0.
+
+The cost: the error count of the domain lint depends on whether a coverage run
+happened, so a 0-error check can fail on a file that nobody wrote.
+
+**Value alone:** the domain lint reports the same count with or without a
+coverage report on disk.
+
+**Acceptance Criteria:**
+- With `domain/coverage/` on disk, `npm run lint:domain` reports 0 errors
+- No rule is turned off
+
+## E61 — Domain Scripts
+
+**E61 is complete, 2026-11-29.** The root `scripts/` folder holds only `hooks/`. `domain/scripts/` holds `generate-citations.mjs`, `check-lessons.ts`, `claims-without-lesson.ts` and `checks/lesson-check.ts`, and the check scripts run with `ts-node` on `domain/src`. The shipped dist holds no `lesson-check.js`. The full suite passes: domain 988, server 358, frontend 1391, e2e 46. The domain lint reports 0 errors and 11 warnings, apart from the coverage report (QUIZ-882). The `adversarial-pr-review` proposed 5 findings, and all 5 survived refutation. Each has its own fix commit, `84ab0e3f` to `c8f8afb5`: a source URL with parentheses, a Banks value on the next line, the order of two ref errors, and two stale sentences in `writing-a-lesson`. QUIZ-882 came from the run and stays open in E60. The domain build now prints a `DEP0180` warning from `ts-node`.
+
+Filed on 2026-11-29. The root `scripts/` folder holds two domain build scripts
+and one git hook. Only the domain build and the domain authoring skills use the
+two build scripts, so they belong in `domain/`. `domain/src/lessons/lesson-check.ts`
+runs only from those scripts and from tests, but tsc compiles it into the
+shipped server bundle in `server/src/domain/dist/`.
+
+Target layout:
+
+```
+scripts/hooks/commit-msg                  (unchanged)
+domain/scripts/generate-citations.mjs     (from scripts/)
+domain/scripts/check-lessons.ts           (from scripts/check-lessons.mjs)
+domain/scripts/claims-without-lesson.ts   (from .claude/skills/writing-a-lesson/scripts/)
+domain/scripts/checks/lesson-check.ts     (from domain/src/lessons/)
+```
+
+**The measure.** The root `scripts/` folder holds only `hooks/`. No live file
+names an old path. The tests, the domain build and the lint pass.
+
+**Rules.** `scripts/hooks/commit-msg` stays at the repo root, because it checks
+every commit and `core.hooksPath` points at it. The lesson checks run with
+`ts-node` on `domain/src`, not on the compiled dist. `ts-node` is already a
+domain dependency for `npm start`. Each move uses `git mv`, so the history
+follows the file. Dated notes in `docs/notes/` and the records in
+`aidlc/spaces/` keep the old paths as history.
+
+### QUIZ-878 · Move generate-citations.mjs into domain/scripts
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `604bfa24`. `domain/scripts/generate-citations.mjs` replaces the root copy. The root and domain npm scripts call it, and each file in `domain/src/generated/` changed only its header line. `npm run check:citations` passes.
+**Discovered by:** a question on 2026-11-29 about why a domain build script lives at the repo root.
+`scripts/generate-citations.mjs` writes only into `domain/src/generated/`, and
+the domain build runs it with `node ../scripts/generate-citations.mjs --check`.
+
+**Value alone:** the citation generator lives beside the files that it writes.
+
+**Work:**
+- `git mv scripts/generate-citations.mjs domain/scripts/generate-citations.mjs`
+- Add one `..` to `ROOT` and to the import of `validate-ledger.mjs`
+- Update the build script in `domain/package.json`, and `generate:citations` and `check:citations` in the root `package.json`
+- Regenerate, so that the header of each file in `domain/src/generated/` names the new path
+- Update the path in `docs/research/practice/README.md`, in the skills `sharpening-quiz-questions`, `evidence-based-practice-questions`, `keying-a-bank-to-its-ledger` and `verifying-tests`, in the comments of `validate-ledger.mjs` and `validate-citation-wiring.mjs`, and in `domain/src/questioners/tiered-questioner.ts`
+
+**Acceptance Criteria:**
+- `npm run check:citations` passes from the repo root
+- The files in `domain/src/generated/` change only in their header line
+- The tests, the domain build and the lint pass
+
+### QUIZ-879 · Move lesson-check.ts into domain/scripts/checks and run the check with ts-node
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `78c5e212`. `lesson-check.ts` is at `domain/scripts/checks/`, and `npm run check-lessons` runs `domain/scripts/check-lessons.ts` with `ts-node` and `domain/scripts/tsconfig.json`. A 16-word badge failed the build with exit 1. The dist holds no `lesson-check.js`. The domain build took 8.5 s, against 6.0 s before.
+**Discovered by:** a question on 2026-11-29 about what `lesson-check.ts` does.
+`lesson-check.ts` is the lesson validator. Only `scripts/check-lessons.mjs`, the
+skill script `claims-without-lesson.mjs` and two domain tests use it. The server
+never calls it, but tsc ships it in `server/src/domain/dist/lessons/`.
+
+**Value alone:** the build check leaves the shipped bundle, and it reads
+`domain/src` directly, not the compiled output.
+
+**Work:**
+- `git mv domain/src/lessons/lesson-check.ts domain/scripts/checks/lesson-check.ts`. Its imports become `../../src/lessons/*.js`
+- Rewrite `scripts/check-lessons.mjs` as `domain/scripts/check-lessons.ts`. It imports `./checks/lesson-check.js`, `../src/lessons/index.js` and `../src/generated/practice-citations.js`
+- The build becomes `node scripts/generate-citations.mjs --check && tsc && ts-node --project tsconfig.json scripts/check-lessons.ts`. Do not pass `--transpile-only`, because tsc no longer type-checks these files
+- Update the imports in `domain/tests/lesson-check.test.ts` and `domain/tests/boss-fight.test.ts`, and the `mutate` path in `domain/stryker.config.json`
+- Delete `server/src/domain/dist/lessons/lesson-check.js` and its `.d.ts`. tsc does not delete stale output
+- Measure the domain build time before and after. QUIZ-810 already shows a slow lesson-check test
+
+**Acceptance Criteria:**
+- A lesson that breaks a rule fails the domain build (break one, then revert it)
+- `server/src/domain/dist/lessons/` holds no `lesson-check.js`
+- `npm run lint:domain` lints `domain/scripts/` and reports no new error
+- The tests, the domain build and the lint pass
+
+### QUIZ-880 · Move claims-without-lesson into domain/scripts
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `78c5e212` and `c8f8afb5`. `npm run claims-without-lesson -- <area>` in `domain/` printed the same ids as the old script for `prompting`, `agentic_coding` and `security`. `writing-a-lesson` and `team.md` name the new paths.
+**Depends on:** QUIZ-879
+**Discovered by:** the QUIZ-879 plan on 2026-11-29.
+`.claude/skills/writing-a-lesson/scripts/claims-without-lesson.mjs` requires
+`dist/lessons/lesson-check.js`, which QUIZ-879 deletes. Without this ticket the
+skill script breaks.
+
+**Value alone:** `writing-a-lesson` lists the untaught claims of an area with
+one domain npm script.
+
+**Work:**
+- Move the script to `domain/scripts/claims-without-lesson.ts`, and add a domain npm script `claims-without-lesson`
+- Update `writing-a-lesson/SKILL.md` to call the npm script and to name `domain/scripts/check-lessons.ts`
+- Update the `scripts/check-lessons.mjs` path in `aidlc/spaces/default/memory/team.md`
+
+**Acceptance Criteria:**
+- Before the move, record the output of the old script for `prompting`. After the move, `npm --prefix domain run claims-without-lesson -- prompting` prints the same ids
+- No live file names `scripts/check-lessons.mjs` or `claims-without-lesson.mjs`
+- The tests, the domain build and the lint pass
+
+### QUIZ-881 · Lint errors in generate-citations.mjs
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `5ff9942f`, `84ab0e3f` and `d4a5a8e1`. The generator reports 0 lint errors. `domain/eslint.config.js` declares `console` and `process` for `scripts/**/*.mjs`, and no rule is off. A regenerate leaves `git status` clean, and the dry runs and the unknown-area error print the same text as before.
+**Discovered by:** QUIZ-879 on 2026-11-29. After QUIZ-878, `npm run lint:domain` lints the generator for the first time.
+`domain/scripts/generate-citations.mjs` reports 54 errors. 13 are `no-undef`
+on `console` and `process`, because the domain lint config gives `.mjs` files
+no Node globals. The rest are SonarJS and Unicorn rules: two functions over the
+cognitive complexity limit, three super-linear regexes, and mechanical rules.
+The root `scripts/` folder was never linted, so E60 did not see them.
+
+The cost: the domain lint reports 54 errors, so E61 cannot show 0 errors.
+
+**Value alone:** the domain lint reports 0 errors again, and the generator
+follows the same rules as the rest of `domain/`.
+
+**Acceptance Criteria:**
+- `npx eslint scripts/generate-citations.mjs` in `domain/` reports 0 errors, with no rule off and no `eslint-disable` comment
+- `npm run generate:citations` leaves `git status` clean
+- `--dry-run` and `--area agile --area security --dry-run` print the same output as before the change, and `--area nope` prints the same error
+
 ---
 ## Summary Table
 
@@ -34361,3 +34497,8 @@ The cost: the "line coverage must not go down" check cannot be trusted for
 | QUIZ-875 | Remaining unicorn rules in server and frontend tests                                                                          | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-876 | Four new lint warnings from the helpers that QUIZ-872 moved                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-877 | Server line coverage reads lower in the main tree than in a clean worktree                                                    | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-878 | Move generate-citations.mjs into domain/scripts                                                                               | E61 Domain Scripts                           | P3 | Yes        |
+| QUIZ-879 | Move lesson-check.ts into domain/scripts/checks and run the check with ts-node                                                | E61 Domain Scripts                           | P3 | Yes        |
+| QUIZ-880 | Move claims-without-lesson into domain/scripts                                                                                | E61 Domain Scripts                           | P3 | Yes        |
+| QUIZ-881 | Lint errors in generate-citations.mjs                                                                                          | E61 Domain Scripts                           | P3 | Yes        |
+| QUIZ-882 | The domain lint reads the coverage report                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
