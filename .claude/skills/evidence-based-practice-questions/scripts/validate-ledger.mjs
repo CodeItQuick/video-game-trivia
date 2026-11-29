@@ -201,9 +201,12 @@ const LEVEL = maturity => Number(String(maturity).replace(/^L/, '')) || 0;
  * validator and domain/scripts/generate-citations.mjs. A tier the ledger does not
  * list is out of scope, which is how an area keeps its entry tier excluded:
  * by leaving it out of Banks, not by being named in a table here.
+ *
+ * The value sits on the Banks line itself, as the generator requires. An empty
+ * Banks line declares no bank, and does not read the next line.
  */
 export function parseBanks(ledgerText) {
-    const line = ledgerText.match(/^-\s+\*\*Banks:\*\*\s*(.+?)\s*$/m);
+    const line = ledgerText.match(/^-\s+\*\*Banks:\*\*[ \t]*(.+?)[ \t]*$/m);
     if (!line) return [];
 
     const spec = line[1].replace(/`/g, '').trim();
