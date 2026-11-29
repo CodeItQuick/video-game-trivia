@@ -14,7 +14,7 @@ would build a second in-memory store and read an empty one.
 const require = createRequire(import.meta.url);
 const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
 const { questionKey } = require('../src/domain/dist/question-key.js');
-const { REQUEUE_LIMIT, bankQuestions } = require('../src/player-questioner.js');
+const { REQUEUE_LIMIT, bankQuestions } = require('../src/domain/dist/questioners/player-questioner.js');
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 
 const QUIZ = 'concurrency';

@@ -12,7 +12,7 @@ Needs no identity and stores nothing: the picks live in the request that
 starts the sitting.
 */
 const require = createRequire(import.meta.url);
-const { MAX_DRAFTED_TAGS, bankQuestions } = require('../src/player-questioner.js');
+const { MAX_DRAFTED_TAGS, bankQuestions } = require('../src/domain/dist/questioners/player-questioner.js');
 const { TESTING_CATEGORIES } = require('../src/domain/dist/software-testing-questions/testing-categories');
 
 const QUIZ = 'frontend';
@@ -56,7 +56,7 @@ describe('the topics a player drafts', () => {
 
         const sitting = await start(`&tags=${tooMany.map(tag => encodeURIComponent(tag)).join(',')}`);
 
-        expect(sitting.draftedTags).toHaveLength(2); // MAX_DRAFTED_TAGS, player-questioner.js:121
+        expect(sitting.draftedTags).toHaveLength(2); // MAX_DRAFTED_TAGS, player-questioner.ts:46
     });
 
     it('behave exactly as today when nothing is picked', async () => {
@@ -85,7 +85,7 @@ describe('the topics a quiz offers', () => {
         const holding = tag => bank.filter(question => question.tags().includes(tag)).length;
         expect(tags.map(topic => topic.tag).toSorted(byCodeUnit)).toEqual([...new Set(bank.flatMap(question => question.tags()))].toSorted(byCodeUnit));
         expect(tags.map(topic => topic.questions)).toEqual(tags.map(topic => holding(topic.tag)));
-        expect(maxTags).toBe(2); // MAX_DRAFTED_TAGS, player-questioner.js:121
+        expect(maxTags).toBe(2); // MAX_DRAFTED_TAGS, player-questioner.ts:46
     });
 
     it('lists the most common topic first', async () => {

@@ -23,7 +23,7 @@ const {
     reportedTags,
     topTierMmrFor,
     MAX_DRAFTED_TAGS,
-} = require('./player-questioner');
+} = require('./domain/dist/questioners/player-questioner');
 const { questionKey } = require('./domain/dist/question-key');
 const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = require('./auth');
 const { masteryMap } = require('./domain/dist/mastery-map');
@@ -360,7 +360,7 @@ fastify.get('/api/', async function (request, reply) {
             bankExhausted: drafted.length === 0,
             tooFewQuestions: drafted.length > 0,
             draftedTags: drafted,
-            questionsRemaining: remaining,
+            questionsRemaining: remaining ?? null,
             questionerType
         });
         return;
@@ -378,7 +378,7 @@ fastify.get('/api/', async function (request, reply) {
         gameInstanceMade: true,
         sessionId,
         questionerType,
-        questionsRemaining: remaining,
+        questionsRemaining: remaining ?? null,
         draftedTags: drafted,
         // QUIZ-155. The bank was spent and has come round again, so the player
         // is told rather than left to wonder why they are meeting repeats.

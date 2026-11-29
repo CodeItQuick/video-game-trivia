@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { topTierMmrFor } = require('../src/player-questioner');
+const { topTierMmrFor } = require('../src/domain/dist/questioners/player-questioner');
 const { thresholdFor } = require('../src/domain/dist/branch-rating');
 
 /**

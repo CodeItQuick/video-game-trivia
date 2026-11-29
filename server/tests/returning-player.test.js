@@ -7,7 +7,7 @@ import { byCodeUnit } from './support/sorting.js';
 // The app reaches its stores through require, and this file is a module, so an
 // import here would build a second in-memory store and read an empty one.
 const require = createRequire(import.meta.url);
-const { bankQuestions } = require('../src/player-questioner.js');
+const { bankQuestions } = require('../src/domain/dist/questioners/player-questioner.js');
 
 /**
 QUIZ-074. A topic bank holds 40 questions and a sitting serves 10, so a
