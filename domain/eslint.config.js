@@ -27,6 +27,11 @@ export default [
     },
   },
   {
+    // The build scripts run in Node. QUIZ-881.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { console: 'readonly', process: 'readonly' } },
+  },
+  {
     files: ['**/*.test.ts'],
     rules: {
       'no-undef': 'off',
