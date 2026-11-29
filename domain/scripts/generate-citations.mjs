@@ -75,22 +75,32 @@ function bankFilesFrom(ledgerText, area) {
 }
 
 /**
+The url and the trailing text after `](` at urlStart. The url ends at the first
+`)` that leaves a valid rest, so a url may hold parentheses, for example a
+SICI-style DOI. Undefined when no `)` fits.
+*/
+function urlAndTrailing(text, urlStart) {
+    for (let urlEnd = text.indexOf(')', urlStart + 1); urlEnd !== -1; urlEnd = text.indexOf(')', urlEnd + 1)) {
+        const url = text.slice(urlStart, urlEnd);
+        if (/\s/.test(url)) return;
+        const rest = text.slice(urlEnd + 1).trim();
+        if (rest === '' || (rest.startsWith('(') && rest.endsWith(')'))) return { url, trailing: rest.slice(1, -1) };
+    }
+}
+
+/**
 `N. [Title](url) (Authors, Year, 12 citations, Venue, DOI: x)` -> its parts,
-or undefined. Parsed by index, not by one regex, which backtracks. QUIZ-881.
+or undefined. Parsed by index, not by one regex, which backtracks. Each `](`
+is tried in order, as the lazy title of the old regex did. QUIZ-881.
 */
 function parseSourceLine(line) {
     const text = line.trimEnd();
     const head = /^(\d+)\.\s+\[/.exec(text);
     if (!head) return;
-    const titleEnd = text.indexOf('](', head[0].length);
-    const urlEnd = titleEnd === -1 ? -1 : text.indexOf(')', titleEnd + 2);
-    if (titleEnd <= head[0].length || urlEnd <= titleEnd + 2) return;
-    const url = text.slice(titleEnd + 2, urlEnd);
-    if (/\s/.test(url)) return;
-    const rest = text.slice(urlEnd + 1).trim();
-    const isTrailingValid = rest === '' || (rest.startsWith('(') && rest.endsWith(')'));
-    if (!isTrailingValid) return;
-    return { number: head[1], title: text.slice(head[0].length, titleEnd), url, trailing: rest.slice(1, -1) };
+    for (let titleEnd = text.indexOf('](', head[0].length + 1); titleEnd !== -1; titleEnd = text.indexOf('](', titleEnd + 1)) {
+        const parts = urlAndTrailing(text, titleEnd + 2);
+        if (parts) return { number: head[1], title: text.slice(head[0].length, titleEnd), ...parts };
+    }
 }
 
 function parseSourceEntries(ledgerText, area) {
