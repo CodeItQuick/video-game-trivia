@@ -152,6 +152,8 @@ interface Topic {
   title: string;
   lessonCount: number;
   lessonsCompleted: number;
+  /** QUIZ-890. The player scored 8 of 10 in a sitting on this topic alone. */
+  passed?: boolean;
 }
 
 interface TrackBranch {
@@ -256,8 +258,11 @@ const areaOf = (branch: TrackBranch): string => branch.id.replace(/-/g, '_');
 
 const topicsOf = (branch: TrackBranch): Topic[] => branch.topics ?? [];
 
-/** QUIZ-888. A topic is done when its lessons are. QUIZ-890 adds its quiz. */
-const topicDone = (topic: Topic): boolean => topic.lessonCount > 0 && topic.lessonsCompleted === topic.lessonCount;
+/**
+ * QUIZ-890. A topic is done when its lessons are complete and its quiz is
+ * passed. A topic with no lessons yet is done on the quiz alone.
+ */
+const topicDone = (topic: Topic): boolean => topic.passed === true && topic.lessonsCompleted === topic.lessonCount;
 
 const topicsDone = (branch: TrackBranch): number => topicsOf(branch).filter(topicDone).length;
 

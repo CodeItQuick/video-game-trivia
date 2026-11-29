@@ -285,7 +285,7 @@ describe('LessonList as a chapter', () => {
     await flushPromises();
 
     expect(startUrl()).toMatch(/\?questioner_type=agentic-coding&player_id=[^&]+&tags=Sandboxing$/);
-    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-9', 'agentic-coding', undefined]]);
+    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-9', 'agentic-coding', undefined, 'Sandboxing']]);
   });
 
   it('starts a sitting on the whole branch with no topic', async () => {
@@ -305,6 +305,16 @@ describe('LessonList as a chapter', () => {
 
     expect(wrapper.find('.error-banner span').text()).toBe('You have answered every question in this quiz. Try another one.');
     expect(wrapper.emitted('gameCreated')).toBeUndefined();
+  });
+
+  // QUIZ-890. A passed topic says so in words, and its quiz stays open.
+  it('says Quiz passed on a passed topic and offers its quiz again', async () => {
+    mockFetchByPath({ '/api/track': { branches: [{ ...BRANCH, topics: [{ ...BRANCH.topics[0], passed: true }, BRANCH.topics[1]] }] } }, GROUPED);
+
+    const wrapper = await mountList();
+
+    expect(wrapper.findAll('.lesson-group').map(group => [group.find('.lesson-group-passed').exists(), group.find('.lesson-group-quiz').text()]))
+      .toEqual([[true, 'Quiz again'], [false, 'Quiz this topic']]);
   });
 
   it('shows exactly one primary button', async () => {

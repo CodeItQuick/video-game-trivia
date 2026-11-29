@@ -67,7 +67,7 @@ afterEach(() => vi.unstubAllGlobals());
 QUIZ-888. The track is a table of contents: each card is one link to the
 branch's lessons, with a bar of its topics and one line of progress.
 */
-const topic = (title: string, lessonCount: number, lessonsCompleted: number) => ({ title, lessonCount, lessonsCompleted });
+const topic = (title: string, lessonCount: number, lessonsCompleted: number, isPassed = false) => ({ title, lessonCount, lessonsCompleted, passed: isPassed });
 
 const mountWith = (...branches: object[]) => {
   mockFetchJson({ ...TRACK, branches });
@@ -79,7 +79,7 @@ describe('RoleTrack branch card', () => {
     ...branch('prompting', 'Prompting', 'prompting'),
     lessonCount: 9,
     lessonsCompleted: 6,
-    topics: [topic('Chain of Thought', 3, 3), topic('Personas & Tone', 3, 0), topic('Few-Shot Examples', 3, 3)],
+    topics: [topic('Chain of Thought', 3, 3, true), topic('Personas & Tone', 3, 0), topic('Few-Shot Examples', 3, 3, true)],
   };
 
   it('links the whole card to the lessons of its branch', async () => {
@@ -123,6 +123,19 @@ describe('RoleTrack branch card', () => {
     const wrapper = await mountWith({ ...PROMPTING, lessonCount: 0, lessonsCompleted: 0, topics: [topic('Chain of Thought', 0, 0)] });
 
     expect(wrapper.find('#branch-prompting .branch__progress').text()).toBe('Lessons coming soon');
+  });
+
+  // QUIZ-890. Lessons alone do not finish a topic: its quiz must be passed too.
+  it('marks no topic done whose lessons are complete and whose quiz is not passed', async () => {
+    const wrapper = await mountWith({ ...PROMPTING, topics: [topic('Chain of Thought', 3, 3)] });
+
+    expect(wrapper.find('#branch-prompting .branch__topics-done').text()).toBe('0 of 1 topics done');
+  });
+
+  it('marks a topic with no lessons done once its quiz is passed', async () => {
+    const wrapper = await mountWith({ ...PROMPTING, lessonCount: 0, lessonsCompleted: 0, topics: [topic('Chain of Thought', 0, 0, true)] });
+
+    expect(wrapper.find('#branch-prompting .branch__topics-done').text()).toBe('1 of 1 topics done');
   });
 
   it('marks no topic done that has no lessons yet', async () => {

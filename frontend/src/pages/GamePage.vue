@@ -49,6 +49,8 @@ const gameInstance = ref(false);
 const gameOver = ref(false);
 const finalMMR = ref(0);
 const correctAnswers = ref(0);
+/** QUIZ-890. The topic a sitting from a branch's lessons was drafted to. Play again keeps it. */
+const topic = ref<string | null>(null);
 const sessionId = ref<string>('');
 const questionerType = ref<string>(quizRegistry[0]?.id || '');
 
@@ -104,7 +106,7 @@ const session = useAuthSession();
 const onReplay = async () => {
   replayError.value = null;
   const type = questionerType.value;
-  const started = await startQuiz(props.hostAddress, type, [], await session.token());
+  const started = await startQuiz(props.hostAddress, type, topic.value ? [topic.value] : [], await session.token());
   if (!started.sessionId) {
     replayError.value = started.error;
     return;
@@ -182,6 +184,7 @@ const handleBackToGame = () => {
             :session-id="sessionId"
             :host-address="props.hostAddress"
             :questioner-type="questionerType"
+            :topic="topic"
             @restart="onRestart"
             @replay="onReplay"
           />
@@ -192,7 +195,7 @@ const handleBackToGame = () => {
           <RoleTrack
             :host-address="props.hostAddress"
             :track-id="requestedTrack"
-            @game-created="(id, type, note) => { currentPage = 'quiz'; onGameCreated(id, type, note); }"
+            @game-created="(id, type, note) => { currentPage = 'quiz'; topic = null; onGameCreated(id, type, note); }"
           />
         </div>
 
@@ -206,7 +209,7 @@ const handleBackToGame = () => {
           <LessonList
             :host-address="props.hostAddress"
             :area="requestedLessonArea"
-            @game-created="(id, type, note) => { currentPage = 'quiz'; onGameCreated(id, type, note); }"
+            @game-created="(id, type, note, drafted) => { currentPage = 'quiz'; topic = drafted ?? null; onGameCreated(id, type, note); }"
           />
         </div>
 

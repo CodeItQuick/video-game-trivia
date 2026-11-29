@@ -1,0 +1,69 @@
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
+import { readyApp } from './support/app.js';
+import { RIGHT_ON_A_ZERO_DRAW } from './support/sittings.js';
+
+/**
+QUIZ-890. A sitting drafted to one topic passes it at 8 of 10 correct, and the
+track says which topics a player passed.
+*/
+const server = {};
+const WRONG = 1;
+const MAX_QUESTIONS = 40;
+
+beforeAll(async () => {
+    await readyApp();
+}, 60_000);
+
+beforeEach(async () => {
+    const ready = await readyApp();
+    server.app = ready.fastify;
+    // The draw at 0 puts the right answer at RIGHT_ON_A_ZERO_DRAW on every question.
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+});
+
+afterEach(() => vi.restoreAllMocks());
+
+const get = async url => {
+    const response = await server.app.inject({ method: 'GET', url });
+    return JSON.parse(response.body);
+};
+
+/**
+Sits one drafted sitting: `right` questions answered right, then wrong ones until it ends.
+*/
+const sitDrafted = async (playerId, tags, right) => {
+    const start = await get(`/api/?questioner_type=agentic-coding&player_id=${playerId}&tags=${tags.map(tag => encodeURIComponent(tag)).join(',')}`);
+    for (let asked = 0; asked < MAX_QUESTIONS; asked++) {
+        await get(`/api/ask-question?session_id=${start.sessionId}`);
+        const answer = await get(`/api/answer-question?session_id=${start.sessionId}&answer_idx=${asked < right ? RIGHT_ON_A_ZERO_DRAW : WRONG}`);
+        if (answer.gameOver) return;
+    }
+    throw new Error(`the sitting did not end within ${MAX_QUESTIONS} questions`);
+};
+
+const passedTopics = async playerId => {
+    const track = await get(`/api/track?track=ai-assisted-developer&player_id=${playerId}`);
+    return track.branches.find(branch => branch.id === 'agentic-coding').topics
+        .filter(topic => topic.passed)
+        .map(topic => topic.title);
+};
+
+describe('GET /api/track topic passes', () => {
+    it('passes a topic at 8 of 10 correct', async () => {
+        await sitDrafted('passer-8', ['Agent Loops & Tools'], 8);
+
+        expect(await passedTopics('passer-8')).toEqual(['Agent Loops & Tools']);
+    });
+
+    it('does not pass a topic at 7 of 10 correct', async () => {
+        await sitDrafted('passer-7', ['Agent Loops & Tools'], 7);
+
+        expect(await passedTopics('passer-7')).toEqual([]);
+    });
+
+    it('passes no topic from a sitting drafted to two', async () => {
+        await sitDrafted('passer-two', ['Agent Loops & Tools', 'Guardrails & Permissions'], 10);
+
+        expect(await passedTopics('passer-two')).toEqual([]);
+    });
+});

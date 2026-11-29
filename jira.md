@@ -33861,7 +33861,8 @@ page.
 - The header shows the same lesson count and Quiz % as the branch card on the track page
 
 ### QUIZ-890 · Record a topic pass at 8 of 10
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `server/src/topic-pass.js` stores passes (memory and Postgres), and migration `011_topic_pass.sql` adds the `topic_pass` table. A sitting drafted to one topic passes it at 8 of 10 (`TOPIC_PASS_MARK`). `/api/track` sends `passed` on each topic. The card counts a topic done when its lessons are complete and its quiz is passed. The chapter shows "✓ Quiz passed" and "Quiz again", and the results screen says "Topic passed." or "You need 8 to pass this topic.". Play again keeps the topic. A deploy must run `npm run migrate -- 011`, then `npm run check:schema`.
 **Depends on:** QUIZ-889
 **Discovered by:** the grilling session on 2026-11-29. The user chose that a
 topic is done only after its lessons **and** its quiz. The server stores MMR
@@ -34805,6 +34806,6 @@ opens it when no `?track=` is given.
 | QUIZ-887 | Show quiz progress as a percentage, not a rung                                                                               | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-888 | Make each branch card one link to its chapter                                                                                 | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-889 | Give each topic on the branch page its own quiz                                                                               | E63 Lessons First Track Page                 | P2 | Yes       |
-| QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-891 | Complete a branch only when its lessons are complete too                                                                      | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-892 | Hide the Backend Developer track until it has lessons                                                                         | E63 Lessons First Track Page                 | P2 | Yes       |

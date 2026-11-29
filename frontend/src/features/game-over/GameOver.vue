@@ -11,6 +11,8 @@ const props = defineProps<{
   sessionId: string;
   hostAddress: string;
   questionerType: string;
+  /** QUIZ-890. The one topic this sitting was drafted to, when it was. */
+  topic?: string | null;
 }>();
 
 const emit = defineEmits<{
@@ -22,6 +24,10 @@ const showStatistics = ref(false);
 const showQuestionHistory = ref(false);
 
 const quizDefinition = computed(() => quizDefinitionFor(props.questionerType));
+
+/** QUIZ-890. The server records a pass at the same mark, in `topic-pass.js`. */
+const TOPIC_PASS_MARK = 8;
+const topicPassed = computed(() => props.correctAnswers >= TOPIC_PASS_MARK);
 
 const requestNewInstance = () => {
   emit('restart');
@@ -43,6 +49,13 @@ const heading = computed(() =>
       id="right-answers"
       class="text-2xl font-semibold tabular-nums enter-step enter-step--1"
     >{{ correctAnswers }} of {{ quizDefinition.totalQuestions }} right</p>
+    <!-- QUIZ-890. A topic quiz says its pass mark, so a 7 does not read as a pass. -->
+    <p
+      v-if="topic && quizDefinition.answerStyle === 'multiple-choice'"
+      id="topic-result"
+      class="text-lg mt-1 enter-step enter-step--1"
+      :class="topicPassed ? 'text-sage-hover font-semibold' : 'text-text-secondary'"
+    >{{ topicPassed ? 'Topic passed.' : `You need ${TOPIC_PASS_MARK} to pass this topic.` }}</p>
 
     <component
       class="enter-step enter-step--2"

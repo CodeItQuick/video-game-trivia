@@ -20,6 +20,25 @@ describe('GameOver right answers', () => {
   });
 });
 
+const mountTopic = (correctAnswers: number, topic: string | undefined) =>
+  shallowMount(GameOver, {
+    props: { finalMmr: 1250, correctAnswers, sessionId: 's1', hostAddress: '', questionerType: 'prompting', topic },
+  });
+
+// QUIZ-890. A sitting on one topic says whether it passed the topic.
+describe('GameOver topic result', () => {
+  it.each([
+    [8, 'Topic passed.'],
+    [7, 'You need 8 to pass this topic.'],
+  ])('says the result at %i right', (correct, text) => {
+    expect(mountTopic(correct, 'Chain of Thought').find('#topic-result').text()).toBe(text);
+  });
+
+  it('shows no topic result for a sitting on the whole branch', () => {
+    expect(mountTopic(8, undefined).find('#topic-result').exists()).toBe(false);
+  });
+});
+
 describe('GameOver - one name for a sitting (QUIZ-628)', () => {
   it('calls a multiple-choice sitting a quiz', () => {
     expect(mountFor('developer').find('h1').text()).toBe('Quiz complete');

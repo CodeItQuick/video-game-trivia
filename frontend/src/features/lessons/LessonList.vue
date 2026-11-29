@@ -13,7 +13,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  gameCreated: [sessionId: string, questionerType: string, notice?: string];
+  gameCreated: [sessionId: string, questionerType: string, notice?: string, topic?: string];
 }>();
 
 type Summary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null; status: 'completed' | 'started' | null };
@@ -49,7 +49,7 @@ const load = async () => {
 // QUIZ-678. The list API names the branch by id only, and the track holds its label.
 // QUIZ-889. The track also holds the branch's quiz, its rating and its topics,
 // read as this player so the header agrees with the branch card.
-type Topic = { title: string; lessonCount: number; lessonsCompleted: number };
+type Topic = { title: string; lessonCount: number; lessonsCompleted: number; passed?: boolean };
 type Branch = {
   id: string;
   label: string;
@@ -105,12 +105,12 @@ onMounted(async () => {
 const sections = computed(() => {
   const lessons = listing.value?.lessons ?? [];
   const topics = branch.value?.topics;
-  if (topics?.length) return topics.map(topic => ({ title: topic.title as string | null, lessons: lessons.filter(lesson => lesson.group === topic.title) }));
-  const result: { title: string | null; lessons: Summary[] }[] = [];
+  if (topics?.length) return topics.map(topic => ({ title: topic.title as string | null, passed: topic.passed === true, lessons: lessons.filter(lesson => lesson.group === topic.title) }));
+  const result: { title: string | null; passed: boolean; lessons: Summary[] }[] = [];
   for (const lesson of lessons) {
     const last = result[result.length - 1];
     if (last && last.title === lesson.group) last.lessons.push(lesson);
-    else result.push({ title: lesson.group, lessons: [lesson] });
+    else result.push({ title: lesson.group, passed: false, lessons: [lesson] });
   }
   return result;
 });
@@ -153,7 +153,7 @@ const startTopicQuiz = async (topic: string | null) => {
   starting.value = topic ?? '';
   try {
     const started = await startQuiz(props.hostAddress, questionerType, topic ? [topic] : [], await session.token());
-    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType, started.notice);
+    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType, started.notice, topic ?? undefined);
     else quizError.value = started.error;
   } finally {
     starting.value = null;
@@ -227,13 +227,16 @@ const startTopicQuiz = async (topic: string | null) => {
                 <span class="sr-only">{{ section.lessons.filter(lesson => lesson.status === 'completed').length }} of {{ section.lessons.length }} lessons completed</span>
               </p>
             </div>
-            <AppButton
-              v-if="branch?.questionerType && section.title"
-              variant="text"
-              class="lesson-group-quiz"
-              :disabled="starting !== null"
-              @click="startTopicQuiz(section.title)"
-            >{{ starting === section.title ? 'Starting…' : 'Quiz this topic' }}</AppButton>
+            <!-- QUIZ-890. A passed topic says so, and its quiz can still be sat again. -->
+            <div v-if="branch?.questionerType && section.title" class="flex items-baseline gap-3">
+              <span v-if="section.passed" class="lesson-group-passed text-(length:--type-sm) font-semibold text-sage-hover">✓ Quiz passed</span>
+              <AppButton
+                variant="text"
+                class="lesson-group-quiz"
+                :disabled="starting !== null"
+                @click="startTopicQuiz(section.title)"
+              >{{ starting === section.title ? 'Starting…' : section.passed ? 'Quiz again' : 'Quiz this topic' }}</AppButton>
+            </div>
           </div>
           <p v-if="section.lessons.length === 0" class="lesson-group-soon text-text-secondary">Lessons coming soon</p>
           <!-- QUIZ-889. One short row a lesson: its status, its title and its read time. -->

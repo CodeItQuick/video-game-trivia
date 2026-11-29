@@ -13,6 +13,7 @@ const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
 const { createBranchProgress, progressDelta } = require('./branch-progress');
 const { createLessonProgress } = require('./lesson-progress');
+const { createTopicPasses, TOPIC_PASS_MARK } = require('./topic-pass');
 const { checkSchema } = require('./schema-check');
 const {
     questionerForPlayer,
@@ -82,6 +83,7 @@ const progress = createBranchProgress({ logger: fastify.log });
 
 // QUIZ-658. Which lessons each player has completed, keyed the same way.
 const lessonProgress = createLessonProgress({ logger: fastify.log });
+const topicPasses = createTopicPasses({ logger: fastify.log });
 
 // QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
 // caller typed, and an account would be addressable by anyone who guessed it.
@@ -156,6 +158,19 @@ async function recordCompletion(sessionId, session) {
         completedAt: new Date().toISOString(),
         statistics: statisticsPayload(session)
     });
+    await recordTopicPass(session);
+}
+
+/**
+ * QUIZ-890. A sitting drafted to exactly one topic passes it at TOPIC_PASS_MARK
+ * correct. A sitting drafted to two topics passes neither, and a sitting with
+ * no player has no one to record it for.
+ */
+async function recordTopicPass(session) {
+    const drafted = session.draftedTags ?? [];
+    if (!session.playerId || drafted.length !== 1) return;
+    if (session.game.getStatistics().getCorrectAnswers() < TOPIC_PASS_MARK) return;
+    await topicPasses.markPassed(session.playerId, session.questionerType, drafted[0]);
 }
 
 function generateSessionId() {
@@ -369,6 +384,8 @@ fastify.get('/api/', async function (request, reply) {
 
     const session = store.create(sessionId, questionerType, questioner);
     session.playerId = playerId;
+    // QUIZ-890. A sitting drafted to one topic can pass that topic.
+    session.draftedTags = drafted;
     // QUIZ-144. The sitting used to be started in two calls, the second one
     // carrying the name the player typed. With no name to carry it carried
     // nothing, so it is gone and the player is added here. That also closes
@@ -433,6 +450,8 @@ fastify.post('/api/claim', async function (request, reply) {
         results.reassign(browser, account),
         // QUIZ-661. The lessons a guest read follow them onto the account.
         lessonProgress.reassign(browser, account),
+        // QUIZ-890. So do the topics they passed.
+        topicPasses.reassign(browser, account),
     ]);
 
     reply.send({ claimed: true });
@@ -462,6 +481,7 @@ fastify.delete('/api/me', async function (request, reply) {
         tiers.forget(account),
         results.forgetPlayer(account),
         lessonProgress.forget(account),
+        topicPasses.forget(account),
     ]);
 
     // False when no management application is configured. The player is told,
@@ -544,7 +564,7 @@ fastify.get('/api/track', async function (request, reply) {
     const trackLessonIds = allLessons
         .filter(lesson => track.branches.some(branch => areaOf(branch.id) === lesson.area))
         .map(lesson => lesson.id);
-    const [reached, accuracy, earned, lessonStatuses] = await Promise.all([
+    const [reached, accuracy, earned, lessonStatuses, passes] = await Promise.all([
         playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
         // QUIZ-123. player_tier already holds one row per player per quiz, so
         // grouping it is the cohort. No player leaves the store with it.
@@ -554,7 +574,9 @@ fastify.get('/api/track', async function (request, reply) {
         playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({}),
         // QUIZ-150. One read for thirteen branches, as the tiers are read.
         playerId ? progress.progressesFor(playerId, built) : Promise.resolve({}),
-        playerId ? lessonProgress.statusesFor(playerId, trackLessonIds) : Promise.resolve({})
+        playerId ? lessonProgress.statusesFor(playerId, trackLessonIds) : Promise.resolve({}),
+        // QUIZ-890. The topics this player passed, for every branch at once.
+        playerId ? topicPasses.passedFor(playerId, built) : Promise.resolve({})
     ]);
 
     const branches = track.branches.map(branch => ({
@@ -575,7 +597,8 @@ fastify.get('/api/track', async function (request, reply) {
             .map(topic => ({
                 title: topic.title,
                 lessonCount: topic.lessonIds.length,
-                lessonsCompleted: topic.lessonIds.filter(id => lessonStatuses[id] === 'completed').length
+                lessonsCompleted: topic.lessonIds.filter(id => lessonStatuses[id] === 'completed').length,
+                passed: (passes[branch.questionerType] ?? []).includes(topic.title)
             })),
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.

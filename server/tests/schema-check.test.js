@@ -54,7 +54,7 @@ describe('expectedColumns', () => {
         const tables = [...new Set(expectedColumns().map(entry => entry.table))];
 
         expect(tables.toSorted(byCodeUnit)).toEqual([
-            'answered_questions', 'branch_progress', 'lesson_progress', 'player_tier', 'results', 'sessions'
+            'answered_questions', 'branch_progress', 'lesson_progress', 'player_tier', 'results', 'sessions', 'topic_pass'
         ]);
     });
 });
