@@ -67,17 +67,19 @@ afterEach(() => vi.unstubAllGlobals());
 QUIZ-888. The track is a table of contents: each card is one link to the
 branch's lessons, with a bar of its topics and one line of progress.
 */
+const topic = (title: string, lessonCount: number, lessonsCompleted: number) => ({ title, lessonCount, lessonsCompleted });
+
+const mountWith = (...branches: object[]) => {
+  mockFetchJson({ ...TRACK, branches });
+  return mountTrack();
+};
+
 describe('RoleTrack branch card', () => {
-  const topic = (title: string, lessonCount: number, lessonsCompleted: number) => ({ title, lessonCount, lessonsCompleted });
   const PROMPTING = {
     ...branch('prompting', 'Prompting', 'prompting'),
     lessonCount: 9,
     lessonsCompleted: 6,
     topics: [topic('Chain of Thought', 3, 3), topic('Personas & Tone', 3, 0), topic('Few-Shot Examples', 3, 3)],
-  };
-  const mountWith = (...branches: object[]) => {
-    mockFetchJson({ ...TRACK, branches });
-    return mountTrack();
   };
 
   it('links the whole card to the lessons of its branch', async () => {
@@ -184,11 +186,19 @@ describe('RoleTrack', () => {
       .toContain('After Concurrency and Databases & SQL');
   });
 
-  it('says nothing about what a starting branch comes after', async () => {
+  // QUIZ-146: a starting branch names no edge. QUIZ-152: an unfinished branch
+  // is not marked complete. QUIZ-668: a branch never sat shows no figure.
+  // QUIZ-887: the rung name leaves the track page.
+  it.each([
+    ['says nothing about what a starting branch comes after', '#branch-fundamentals', 'After'],
+    ['leaves an unfinished branch unmarked', '#branch-concurrency', 'Complete'],
+    ['shows no progress figure on a branch the player has never started', '#branch-fundamentals', '/'],
+    ['names no rung on a branch the player has sat', '#branch-concurrency', 'Senior'],
+  ])('%s', async (_name, selector, absent) => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-fundamentals').text()).not.toContain('After');
+    expect(wrapper.find(selector).text()).not.toContain(absent);
   });
 
   // QUIZ-146. The track is a graph, not a ladder. A single centred line said
@@ -235,14 +245,6 @@ describe('RoleTrack', () => {
     const wrapper = await mountTrack();
 
     expect(wrapper.find('.track-subtitle').text()).toBe('Every branch of the role, in a recommended order. Each one tests what you know of one subject.');
-  });
-
-  // QUIZ-887. The rung name leaves the track page.
-  it('names no rung on a branch the player has sat', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#branch-concurrency').text()).not.toContain('Senior');
   });
 
   // QUIZ-668. Twelve "Not started" chips repeated one fact on a new player's page.
@@ -332,13 +334,6 @@ describe('RoleTrack', () => {
     expect(wrapper.find('#branch-concurrency').classes()).toContain('branch--complete');
   });
 
-  it('leaves an unfinished branch unmarked', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#branch-concurrency').text()).not.toContain('Complete');
-  });
-
   // QUIZ-151. The rung says how far along the branch the player is, against the
   // threshold that completes it.
   // QUIZ-887. 1500 of 2400 is 62.5%, and the figure rounds down.
@@ -357,13 +352,6 @@ describe('RoleTrack', () => {
     const wrapper = await mountTrack();
 
     expect(wrapper.find('#branch-concurrency .branch__quiz').text()).toBe('· Quiz 100%');
-  });
-
-  it('shows no progress figure on a branch the player has never started', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#branch-fundamentals').text()).not.toContain('/');
   });
 
   // The rate a player answers correctly at is deliberately absent here. It
