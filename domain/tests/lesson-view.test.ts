@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { areaOf, buildLessonView, lessonCountFor, lessonIndex, lessonSummaries, nextLessonOf } from '../src/lessons/lesson-view.js';
+import { areaOf, branchTopics, buildLessonView, lessonCountFor, lessonIndex, lessonSummaries, nextLessonOf } from '../src/lessons/lesson-view.js';
 import { toolSelection } from '../src/lessons/agentic-coding.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
@@ -87,6 +87,32 @@ describe('lessonCountFor', () => {
             agentic: lessonCountFor([toolSelection], 'agentic_coding'),
             prompting: lessonCountFor([toolSelection], 'prompting'),
         }).toEqual({ agentic: 1, prompting: 0 });
+    });
+});
+
+// QUIZ-889. A topic is a lesson group; a category with no group is a topic with no lessons.
+describe('branchTopics', () => {
+    const groups = [{ title: 'Agent Loops & Tools', lessonIds: ['tool-selection', 'not-written'] }];
+
+    it('lists the groups first, with only the lessons that exist', () => {
+        expect(branchTopics([toolSelection], 'agentic_coding', ['Agent Loops & Tools'], groups))
+            .toEqual([{ title: 'Agent Loops & Tools', lessonIds: ['tool-selection'] }]);
+    });
+
+    it('adds a category with no group as a topic with no lessons', () => {
+        expect(branchTopics([toolSelection], 'agentic_coding', ['Agent Loops & Tools', 'Sandboxing'], groups))
+            .toEqual([
+                { title: 'Agent Loops & Tools', lessonIds: ['tool-selection'] },
+                { title: 'Sandboxing', lessonIds: [] },
+            ]);
+    });
+
+    it('lists the categories alone for an area with no lessons', () => {
+        expect(branchTopics([], 'ai_security', ['Prompt Injection', 'Data Leakage'], []))
+            .toEqual([
+                { title: 'Prompt Injection', lessonIds: [] },
+                { title: 'Data Leakage', lessonIds: [] },
+            ]);
     });
 });
 

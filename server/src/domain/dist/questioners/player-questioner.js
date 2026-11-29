@@ -7,6 +7,7 @@ exports.isRoleTrackType = isRoleTrackType;
 exports.topTierMmrFor = topTierMmrFor;
 exports.bankTags = bankTags;
 exports.reportedTags = reportedTags;
+exports.bankCategories = bankCategories;
 exports.bankQuestions = bankQuestions;
 const questioner_factory_js_1 = require("./questioner-factory.js");
 const tiered_questioner_js_1 = require("./tiered-questioner.js");

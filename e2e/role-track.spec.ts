@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { branchFor, trackBranches, COMPLETION_SENTENCE } from './support/quiz-catalog';
-import { openTrack, startBranch, playToGameOver } from './support/candidate';
+import { openTrack, startBranch, playToGameOver, questionHeading } from './support/candidate';
 
 /**
  * QUIZ-118 to QUIZ-120. The track is only worth the page if a player can start
@@ -56,6 +56,16 @@ test('the navbar does not name the unlisted track', async ({ page }) => {
 
     await expect(page.locator('nav').getByRole('button', { name: 'AI-Assisted Developer' })).toHaveCount(1);
     await expect(page.locator('nav').getByRole('button', { name: 'Backend Developer' })).toHaveCount(0);
+});
+
+// QUIZ-889. The chapter starts a quiz on one topic, through the same start as a branch.
+test('a topic quiz starts from the branch lessons', async ({ page }) => {
+    await page.goto('/?lessons=llm_fundamentals');
+
+    await page.locator('.lesson-group-quiz').first().click();
+
+    await expect(questionHeading(page)).toBeVisible();
+    await expect(page.getByText('Question 1 of 10')).toBeVisible();
 });
 
 test('a link naming a track that does not exist says so', async ({ page }) => {

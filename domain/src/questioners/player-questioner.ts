@@ -257,7 +257,7 @@ The field cannot change while the process lives, which is the same reasoning
 `topTierMmrCache` above already records.
 */
 const categoriesCache = new Map<string, readonly string[] | undefined>();
-function bankCategories(questionerType: string): readonly string[] | undefined {
+export function bankCategories(questionerType: string): readonly string[] | undefined {
     if (!categoriesCache.has(questionerType)) {
         const questioner = QuestionerFactory.create(questionerType) as IQuestioner & { categories?: readonly string[] };
         categoriesCache.set(questionerType, questioner.categories);

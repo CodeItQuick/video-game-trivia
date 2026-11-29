@@ -33833,7 +33833,8 @@ opens a branch's lessons.
 - A branch with no lessons (AI Security, Responsible AI) stays on the track and still links to a chapter. Its card says "Lessons coming soon" in place of the lesson count. Its chapter shows "Lessons coming soon" in each topic section in place of lesson rows, and keeps "Quiz this topic" and "Quiz the whole branch"
 
 ### QUIZ-889 · Give each topic on the branch page its own quiz
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `branchTopics` in `domain/src/lessons/lesson-view.ts` gives a branch's topics in reading order, and a bank category with no lesson group is a topic with no lessons. `/api/track` sends `topics` on each branch. `LessonList.vue` draws one section a topic with dots, "Quiz this topic" and "Lessons coming soon", short lesson rows, a header with "Lessons x of y · Quiz N%" and "Quiz the whole branch". The existing Start or Continue button is the one primary action and opens the first unread lesson, and that row says "Next". The rows drop the opening sentence and the question count. A sitting started here returns to this page. `TopicPicker.vue` is deleted. `e2e/role-track.spec.ts` starts a topic quiz from `?lessons=llm_fundamentals`.
 **Discovered by:** the grilling session on 2026-11-29. The user wanted lessons
 first and a quiz after each topic, then a whole-branch quiz at the end.
 `frontend/src/features/lessons/LessonList.vue` shows the lessons in topic
@@ -34801,7 +34802,7 @@ opens it when no `?track=` is given.
 | QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain              | P3 | Yes       |
 | QUIZ-887 | Show quiz progress as a percentage, not a rung                                                                               | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-888 | Make each branch card one link to its chapter                                                                                 | E63 Lessons First Track Page                 | P2 | No        |
-| QUIZ-889 | Give each topic on the branch page its own quiz                                                                               | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-889 | Give each topic on the branch page its own quiz                                                                               | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | No        |
 | QUIZ-891 | Complete a branch only when its lessons are complete too                                                                      | E63 Lessons First Track Page                 | P2 | No        |
 | QUIZ-892 | Hide the Backend Developer track until it has lessons                                                                         | E63 Lessons First Track Page                 | P2 | Yes       |

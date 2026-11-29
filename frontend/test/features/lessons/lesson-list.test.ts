@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
+import { flushPromises } from '@vue/test-utils';
 import LessonList from '../../../src/features/lessons/LessonList.vue';
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
@@ -49,55 +50,12 @@ describe('LessonList', () => {
     expect(wrapper.find('.lesson-list-title').attributes('href')).toBe('?lesson=tool-selection');
   });
 
-  it('writes the question count in the singular and the plural', async () => {
-    mockFetchJson(LISTING);
-
-    const wrapper = await mountList();
-
-    expect(wrapper.findAll('.lesson-list-count').map(count => count.text())).toEqual(['Backs 1 quiz question', 'Backs 3 quiz questions']);
-  });
-
-  it('draws each lesson as one card', async () => {
-    mockFetchJson(LISTING);
-
-    const wrapper = await mountList();
-
-    expect(wrapper.findAll('.lesson-card .rounded-lg').map(card => card.find('.lesson-list-title').text()))
-      .toEqual(['How an agent chooses a tool', 'Another lesson']);
-  });
-
-  // QUIZ-679. Muted, and still said in words by the status line.
-  it('mutes a completed card and leaves the others as they are', async () => {
-    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], ...unstartedLesson }] });
-
-    const wrapper = await mountList();
-
-    expect(wrapper.findAll('.lesson-card > div').map(card => card.classes().includes('lesson-card--completed'))).toEqual([true, false]);
-  });
-
-  it('stacks the cards in one column and shows two from the sm width', async () => {
-    mockFetchJson(LISTING);
-
-    const wrapper = await mountList();
-
-    expect(wrapper.find('ul').classes()).toEqual(expect.arrayContaining(['grid-cols-1', 'sm:grid-cols-2']));
-  });
-
   it('centers the list in the column of a lesson page', async () => {
     mockFetchJson(LISTING);
 
     const wrapper = await mountList();
 
     expect(wrapper.find('.lesson-list').classes()).toEqual(expect.arrayContaining(['max-w-3xl', 'mx-auto']));
-  });
-
-  it('shows the opening sentence and the read time on each card', async () => {
-    mockFetchJson(LISTING);
-
-    const wrapper = await mountList();
-
-    expect(wrapper.findAll('.lesson-card').map(card => [card.find('.lesson-list-opening').text(), card.find('.lesson-list-minutes').text()]))
-      .toEqual([['Have you ever opened a drawer?', '4 min read'], ['It starts here.', '5 min read']]);
   });
 
   it('draws no group heading for an area with no groups', async () => {
@@ -116,7 +74,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.findAll('.lesson-group').map(group => [group.find('.lesson-group-title').text(), group.findAll('.lesson-list-title').map(title => title.text())]))
+    expect(wrapper.findAll('.lesson-group').map(group => [group.find('.lesson-group-title').text(), group.findAll('.lesson-row-title').map(title => title.text())]))
       .toEqual([['Chain of thought', ['How an agent chooses a tool']], ['Personas & tone', ['Another lesson']]]);
   });
 
@@ -135,13 +93,12 @@ describe('LessonList', () => {
   });
 
   // QUIZ-658. In words on the card, and on no other card.
-  it('says Completed on a completed lesson and nothing on the others', async () => {
+  it('says Done on a completed lesson and Next on the first one not completed', async () => {
     mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], ...unstartedLesson }] });
 
     const wrapper = await mountList();
 
-    expect(wrapper.findAll('.lesson-card').map(card => card.find('.lesson-status').exists())).toEqual([true, false]);
-    expect(wrapper.find('.lesson-status').text()).toBe('✓ Completed');
+    expect(wrapper.findAll('.lesson-status').map(status => status.text())).toEqual(['✓ Done', 'Next']);
   });
 
   // QUIZ-660.
@@ -187,7 +144,7 @@ describe('LessonList', () => {
 
     expect(wrapper.findAll('.app-button--primary').map(button => [button.text(), button.attributes('href')]))
       .toEqual([['Continue: Another lesson →', '?lesson=other']]);
-    expect(wrapper.find('.lesson-list-completed').text()).toBe('1 of 2 completed');
+    expect(wrapper.find('.lesson-list-completed').text()).toBe('Lessons 1 of 2');
   });
 
   it('says Start on the button when the learner has read no lesson', async () => {
@@ -246,5 +203,123 @@ describe('LessonList', () => {
     const wrapper = await mountList();
 
     expect(wrapper.find('.error-dismiss').text()).toBe('Try again');
+  });
+
+  // QUIZ-889. One short row a lesson: status, title and read time.
+  it('shows each lesson as one row with its title and its read time', async () => {
+    mockFetchJson(LISTING);
+
+    const wrapper = await mountList();
+
+    expect(wrapper.findAll('.lesson-row').map(row => [row.find('.lesson-row-title').text(), row.find('.lesson-list-minutes').text()]))
+      .toEqual([['How an agent chooses a tool', '4 min'], ['Another lesson', '5 min']]);
+  });
+});
+
+// The start request a click sent, if any.
+const startUrl = () => vi.mocked(fetch).mock.calls.map(call => String(call[0])).find(url => url.includes('/api/?'));
+
+/**
+QUIZ-889. The branch page is the chapter: its topics, the quiz of each, and a
+quiz on the whole branch. The track names the topics and the quiz.
+*/
+describe('LessonList as a chapter', () => {
+  const GROUPED = {
+    ...LISTING,
+    lessons: [
+      { ...LISTING.lessons[0], group: 'Agent Loops & Tools', status: 'completed' },
+      { ...LISTING.lessons[1], group: 'Agent Loops & Tools', ...unstartedLesson },
+    ],
+  };
+  const BRANCH = {
+    id: 'agentic-coding',
+    label: 'Agents & Tool Use',
+    questionerType: 'agentic-coding',
+    rating: { level: 3, progress: 1500, threshold: 2400 },
+    topics: [
+      { title: 'Agent Loops & Tools', lessonCount: 2, lessonsCompleted: 1 },
+      { title: 'Sandboxing', lessonCount: 0, lessonsCompleted: 0 },
+    ],
+  };
+  const STARTED = { gameInstanceMade: true, sessionId: 'sitting-9' };
+  const mountChapter = (start: Record<string, unknown> = STARTED) => {
+    mockFetchByPath({ '/api/track': { branches: [BRANCH] }, '/api/?': start }, GROUPED);
+    return mountList();
+  };
+
+  it('shows the lesson count and the quiz percentage in the header', async () => {
+    const wrapper = await mountChapter();
+
+    expect(wrapper.find('.lesson-list-completed').text()).toBe('Lessons 1 of 2 · Quiz 62%');
+  });
+
+  it('draws one section a topic, in the order the track gives', async () => {
+    const wrapper = await mountChapter();
+
+    expect(wrapper.findAll('.lesson-group-title').map(title => title.text())).toEqual(['Agent loops & tools', 'Sandboxing']);
+  });
+
+  it('says lessons are coming soon in a topic that has none', async () => {
+    const wrapper = await mountChapter();
+
+    expect(wrapper.findAll('.lesson-group').map(group => group.find('.lesson-group-soon').exists())).toEqual([false, true]);
+    expect(wrapper.find('.lesson-group-soon').text()).toBe('Lessons coming soon');
+  });
+
+  it('says in words how many lessons of a topic are completed', async () => {
+    const wrapper = await mountChapter();
+
+    expect(wrapper.find('.lesson-group-dots .sr-only').text()).toBe('1 of 2 lessons completed');
+  });
+
+  it('offers a quiz on each topic', async () => {
+    const wrapper = await mountChapter();
+
+    expect(wrapper.findAll('.lesson-group-quiz').map(button => button.text())).toEqual(['Quiz this topic', 'Quiz this topic']);
+  });
+
+  it('starts a sitting narrowed to the topic, and hands it up', async () => {
+    const wrapper = await mountChapter();
+
+    await wrapper.findAll('.lesson-group-quiz')[1]!.trigger('click');
+    await flushPromises();
+
+    expect(startUrl()).toMatch(/\?questioner_type=agentic-coding&player_id=[^&]+&tags=Sandboxing$/);
+    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-9', 'agentic-coding', undefined]]);
+  });
+
+  it('starts a sitting on the whole branch with no topic', async () => {
+    const wrapper = await mountChapter();
+
+    await wrapper.find('.lesson-list-branch-quiz').trigger('click');
+    await flushPromises();
+
+    expect(startUrl()).toMatch(/\?questioner_type=agentic-coding&player_id=[^&]+$/);
+  });
+
+  it('says why a sitting did not start, and stays on the page', async () => {
+    const wrapper = await mountChapter({ bankExhausted: true });
+
+    await wrapper.find('.lesson-list-branch-quiz').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.find('.error-banner span').text()).toBe('You have answered every question in this quiz. Try another one.');
+    expect(wrapper.emitted('gameCreated')).toBeUndefined();
+  });
+
+  it('shows exactly one primary button', async () => {
+    const wrapper = await mountChapter();
+
+    expect(wrapper.findAll('.app-button--primary')).toHaveLength(1);
+  });
+
+  it('keeps its topic sections and quizzes when the branch has no lessons', async () => {
+    mockFetchByPath({ '/api/track': { branches: [BRANCH] } }, { ...LISTING, lessons: [] });
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('.lesson-list-empty').exists()).toBe(false);
+    expect(wrapper.findAll('.lesson-group-soon')).toHaveLength(2);
+    expect(wrapper.find('.lesson-list-completed').text()).toBe('Lessons coming soon · Quiz 62%');
   });
 });

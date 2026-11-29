@@ -7,6 +7,7 @@ exports.readingOrder = readingOrder;
 exports.nextLessonOf = nextLessonOf;
 exports.lessonSummaries = lessonSummaries;
 exports.lessonIndex = lessonIndex;
+exports.branchTopics = branchTopics;
 exports.lessonCountFor = lessonCountFor;
 const lesson_text_js_1 = require("./lesson-text.js");
 const groups_js_1 = require("./groups.js");
@@ -100,6 +101,21 @@ function lessonIndex(lessons) {
         }
     }
     return index;
+}
+/**
+The topics of a branch, in reading order, with the lessons of each. QUIZ-889.
+
+A topic is a lesson group, and each group takes a bank category as its title.
+A category with no group still is a topic, with no lessons, so a branch whose
+lessons are not written yet (AI Security, Responsible AI) still lists its topics.
+*/
+function branchTopics(lessons, area, categories, groups = groups_js_1.lessonGroups[area] ?? []) {
+    const ofArea = new Set(lessons.filter(lesson => lesson.area === area).map(lesson => lesson.id));
+    const grouped = groups.map(group => ({ title: group.title, lessonIds: group.lessonIds.filter(id => ofArea.has(id)) }));
+    const ungrouped = categories
+        .filter(category => groups.every(group => group.title !== category))
+        .map(title => ({ title, lessonIds: [] }));
+    return [...grouped, ...ungrouped];
 }
 function lessonCountFor(lessons, area) {
     return lessons.filter(lesson => lesson.area === area).length;

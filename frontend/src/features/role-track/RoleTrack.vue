@@ -121,19 +121,6 @@
               </div>
             </div>
 
-            <!-- QUIZ-162. A branch is where the subjects actually live, so
-                 the picker belongs here. QUIZ-654 closed it under the start
-                 button, because a full sitting needs no topics. QUIZ-664 moved
-                 it out of .branch__main, into the card's second grid row. -->
-            <TopicPicker
-              v-if="branch.questionerType && hasTopics(branch)"
-              class="branch__topics"
-              :picker-id="`branch-${branch.id}`"
-              :host-address="hostAddress"
-              :questioner-type="branch.questionerType"
-              :model-value="picked[branch.id] ?? []"
-              @update:model-value="value => (picked = { ...picked, [branch.id]: value })"
-            />
           </li>
       </ol>
     </div>
@@ -144,7 +131,6 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
-import TopicPicker from '../../components/TopicPicker.vue';
 import AppButton from '../../components/AppButton.vue';
 import { useAuthSession } from '../../auth-session';
 import { SITE_TITLE, pageTitle } from '../../page-title';
@@ -247,14 +233,6 @@ const definitionFor = (branch: TrackBranch) =>
 /** What this branch's quiz measures, from the registry. Empty on an unbuilt branch. */
 const measures = (branch: TrackBranch): string => definitionFor(branch)?.description ?? '';
 
-/**
- * QUIZ-159. Only a bank grouped into categories offers a picker, and the
- * registry is where that is recorded, so a branch card and a lobby card agree
- * without asking the server which banks are converted.
- */
-const hasTopics = (branch: TrackBranch): boolean =>
-  branch.questionerType !== null && definitionFor(branch)?.topicsPickable === true;
-
 const starting = ref<string | null>(null);
 
 /** QUIZ-662. The count appears once there is one, so a new player sees a plain link. */
@@ -280,14 +258,9 @@ const quizPercent = (rating: BranchRating): string =>
 const startLabel = (branch: TrackBranch): string =>
   (branch.rating?.level ?? 0) > 0 ? 'Climb this branch' : 'Start this branch';
 
-// QUIZ-162. One list per branch, held here rather than in the picker, because
-// this is what starts the sitting. A branch sitting goes through the ordinary
-// start endpoint, which already narrows a bank by tag.
-const picked = ref<Record<string, string[]>>({});
-
 const start = async (branch: TrackBranch) => {
   if (!branch.questionerType) return;
-  await startType(branch.id, branch.questionerType, picked.value[branch.id] ?? []);
+  await startType(branch.id, branch.questionerType, []);
 };
 
 /** The questioner behind the whole-role sitting, keyed by track id. QUIZ-132. */
@@ -451,8 +424,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   row-gap: 0;
 }
 
-.branch__main,
-.branch__topics {
+.branch__main {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
 }
@@ -465,19 +437,9 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   /* The same bottom padding with or without topics, so the bodies in a row
      size alike and their action rows stay level. */
   padding: 16px 20px 12px;
-  border-bottom: none;
-  border-radius: var(--corner-lg) var(--corner-lg) 0 0;
+  border-radius: var(--corner-lg);
 }
 
-.branch__topics {
-  align-self: start;
-  /* Overlaps the body by a pixel, so no seam shows between the two parts. */
-  margin-top: -1px;
-  padding: 1px 20px 16px;
-  border-top: none;
-  border-radius: 0 0 var(--corner-lg) var(--corner-lg);
-  box-shadow: var(--shadow-card);
-}
 
 /* A branch with no topic picker is one box. */
 .branch__main:last-child {
@@ -570,8 +532,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 /* A finished branch is still startable, so this changes its edge and nothing
    about whether it can be played. */
-.branch--complete .branch__main,
-.branch--complete .branch__topics {
+.branch--complete .branch__main {
   border-color: var(--color-sage);
 }
 

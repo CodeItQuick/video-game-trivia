@@ -85,7 +85,9 @@ const onRestart = () => {
   // QUIZ-120. Finishing returns to the track, which is where every sitting
   // now starts. The track re-fetches on mount, so the branch just climbed
   // shows its new rung without any state carried across.
-  currentPage.value = 'role-track';
+  // QUIZ-889. A sitting started from a branch's lessons returns there, since
+  // that page opened with no track to go back to.
+  currentPage.value = homePage;
   gameInstance.value = false;
   gameOver.value = false;
   finalMMR.value = 0;
@@ -201,7 +203,11 @@ const handleBackToGame = () => {
 
         <!-- QUIZ-540. The lessons of one branch. -->
         <div v-else-if="currentPage === 'lesson-list' && requestedLessonArea">
-          <LessonList :host-address="props.hostAddress" :area="requestedLessonArea" />
+          <LessonList
+            :host-address="props.hostAddress"
+            :area="requestedLessonArea"
+            @game-created="(id, type, note) => { currentPage = 'quiz'; onGameCreated(id, type, note); }"
+          />
         </div>
 
         <!-- QUIZ-492. The folklore of one area. -->

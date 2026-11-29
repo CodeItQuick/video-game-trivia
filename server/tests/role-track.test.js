@@ -45,7 +45,7 @@ describe('GET /api/track', () => {
         const response = await track();
         const body = JSON.parse(response.body);
 
-        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'progress', 'questionerType', 'rating'];
+        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'progress', 'questionerType', 'rating', 'topics'];
 
         expect(body.branches.map(branch => Object.keys(branch).toSorted(byCodeUnit))).toEqual(body.branches.map(() => fields));
     });
@@ -116,5 +116,43 @@ describe('GET /api/track lessonsCompleted', () => {
         const counts = await completedOn('track-reader-1');
 
         expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'] }).toEqual({ agentic: 1, prompting: 0 });
+    });
+});
+
+const topicsOf = async (branchId, playerId = 'topic-stranger') => {
+    const response = await track(`?track=ai-assisted-developer&player_id=${playerId}`);
+    const { branches } = JSON.parse(response.body);
+    return branches.find(branch => branch.id === branchId).topics;
+};
+
+// QUIZ-889. A topic is a lesson group, titled by a bank category.
+describe('GET /api/track topics', () => {
+    it('lists the topics of a branch in reading order, with their lesson counts', async () => {
+        const topics = await topicsOf('vibe-coding');
+
+        expect(topics).toHaveLength(5);
+        expect(topics.reduce((sum, topic) => sum + topic.lessonCount, 0)).toBe(26);
+    });
+
+    it('lists the categories of a branch with no lessons, each with none', async () => {
+        const topics = await topicsOf('ai-security');
+
+        expect(topics.map(topic => [topic.title, topic.lessonCount])).toEqual([
+            ['Prompt Injection & Leakage', 0],
+            ['Injection Defenses', 0],
+            ['Agent & Tool Attacks', 0],
+            ['Data & Memory Poisoning', 0],
+            ['Model Supply Chain', 0],
+            ['Hallucinated Packages', 0],
+        ]);
+    });
+
+    it('counts the lessons a player completed in the topic that holds them', async () => {
+        await server.app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress?player_id=topic-reader-1', payload: { completed: true } });
+
+        const topics = await topicsOf('agentic-coding', 'topic-reader-1');
+
+        expect(topics.find(topic => topic.title === 'Agent Loops & Tools').lessonsCompleted).toBe(1);
+        expect(topics.reduce((sum, topic) => sum + topic.lessonsCompleted, 0)).toBe(1);
     });
 });

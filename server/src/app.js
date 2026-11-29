@@ -22,6 +22,7 @@ const {
     bankTags,
     reportedTags,
     topTierMmrFor,
+    bankCategories,
     MAX_DRAFTED_TAGS,
 } = require('./domain/dist/questioners/player-questioner');
 const { questionKey } = require('./domain/dist/question-key');
@@ -30,7 +31,7 @@ const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
-const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex, nextLessonOf } = require('./domain/dist/lessons/lesson-view');
+const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex, nextLessonOf, branchTopics } = require('./domain/dist/lessons/lesson-view');
 const { bossQuestions, lessonBanks } = require('./domain/dist/lessons/boss-fight');
 const { folkloreFor } = require('./domain/dist/folklore');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
@@ -557,6 +558,14 @@ fastify.get('/api/track', async function (request, reply) {
         lessonsCompleted: allLessons
             .filter(lesson => lesson.area === areaOf(branch.id) && lessonStatuses[lesson.id] === 'completed')
             .length,
+        // QUIZ-889. Each topic in reading order, so the track and the chapter
+        // say how far into each one the player is.
+        topics: branchTopics(allLessons, areaOf(branch.id), branch.questionerType ? bankCategories(branch.questionerType) ?? [] : [])
+            .map(topic => ({
+                title: topic.title,
+                lessonCount: topic.lessonIds.length,
+                lessonsCompleted: topic.lessonIds.filter(id => lessonStatuses[id] === 'completed').length
+            })),
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
         // QUIZ-151. The rung is where the player's progress falls between zero
