@@ -253,4 +253,14 @@ export class MBTIQuestioner implements IQuestioner {
 
         return `${eVsI}${nVsS}${tVsF}${jVsP}`;
     }
+
+    /**
+    Every question of the eight letter pools. QUIZ-885: `topTierMmrFor` reads this.
+    */
+    public allQuestions(): Question[] {
+        return [
+            ...this.eQuestions, ...this.iQuestions, ...this.sQuestions, ...this.nQuestions,
+            ...this.tQuestions, ...this.fQuestions, ...this.jQuestions, ...this.pQuestions,
+        ];
+    }
 }

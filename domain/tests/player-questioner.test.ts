@@ -1,17 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { bankQuestions, questionerForPlayer } from '../src/questioners/player-questioner.js';
 import { questionKey } from '../src/question-key.js';
+import type { TieredQuestioner } from '../src/questioners/tiered-questioner.js';
 import type { IQuestioner } from '../src/questioners/questioner-interface.js';
-import type { Question } from '../src/question.js';
 
 // The concurrency bank holds 40 questions: 9 tagged Locks and 6 tagged Race Conditions, none with both.
 const keys = bankQuestions('concurrency')!.map(question => questionKey(question));
 
-// The tiers are private, so the questions a filtered questioner holds are read through its fields.
-const heldBy = (questioner: IQuestioner) => {
-    const tiers = questioner as unknown as Record<'easy' | 'medium' | 'hard' | 'extreme', Question[]>;
-    return tiers.easy.length + tiers.medium.length + tiers.hard.length + tiers.extreme.length;
-};
+// How many questions a filtered questioner still holds.
+const heldBy = (questioner: IQuestioner) => (questioner as TieredQuestioner).allQuestions().length;
 
 describe('questionerForPlayer', () => {
     it('leaves the whole bank for a player with no history', () => {

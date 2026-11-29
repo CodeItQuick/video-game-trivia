@@ -127,6 +127,10 @@ class GradeTheClaimQuestioner {
     getCurrentAnswerOrdering() { return this.currentOrdering; }
     getPersonalityType() { return; }
     getPersonalityScores() { return; }
+    /**
+    Every question it holds. QUIZ-885: `topTierMmrFor` reads this.
+    */
+    allQuestions() { return [...this.questions]; }
 }
 exports.GradeTheClaimQuestioner = GradeTheClaimQuestioner;
 /**

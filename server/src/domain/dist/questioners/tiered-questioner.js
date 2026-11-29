@@ -189,6 +189,23 @@ class TieredQuestioner {
     prioritise(questions) {
         this.prioritised = [...questions];
     }
+    /**
+    Every question the four tiers hold, easy first. QUIZ-885: the player
+    filter and the top-tier MMR read the bank through this, not through the
+    private fields.
+    */
+    allQuestions() {
+        return [...this.easy, ...this.medium, ...this.hard, ...this.extreme];
+    }
+    /**
+    Takes out every question that fails the test, in each tier. QUIZ-885.
+    */
+    keepOnly(isKept) {
+        this.easy = this.easy.filter(question => isKept(question));
+        this.medium = this.medium.filter(question => isKept(question));
+        this.hard = this.hard.filter(question => isKept(question));
+        this.extreme = this.extreme.filter(question => isKept(question));
+    }
     displayCategory() {
         return this.categoryLabels[this.currentQuestionDifficulty];
     }

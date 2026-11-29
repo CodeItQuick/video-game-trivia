@@ -77,29 +77,25 @@ export function questionerForPlayer(
     const requeued = [...wrongKeys].slice(0, REQUEUE_LIMIT);
     const requeuedKeys = new Set(requeued);
     const requeuedQuestions: Question[] = [];
-    const fields = questioner as unknown as Record<string, Question[]>;
 
-    let remaining = 0;
-    for (const [field, value] of bankFields(questioner)) {
-        fields[field] = value.filter(question => {
-            // QUIZ-078. A drafted topic narrows the bank before anything else
-            // does, because a player asked for these questions and not others.
-            if (tags.length > 0 && question.tags().every(tag => !tags.includes(tag))) return false;
+    questioner.keepOnly(question => {
+        // QUIZ-078. A drafted topic narrows the bank before anything else
+        // does, because a player asked for these questions and not others.
+        if (tags.length > 0 && question.tags().every(tag => !tags.includes(tag))) return false;
 
-            const key = questionKey(question);
-            // A requeued question is not filtered as "already seen": that
-            // exclusion is QUIZ-074's, and this is the one case it must not
-            // apply to.
-            if (requeuedKeys.has(key)) {
-                requeuedQuestions.push(question);
-                return true;
-            }
-            return !answeredKeys.has(key);
-        });
-        // Counted as what the player has never met, so a requeued question
-        // does not read as bank left to explore.
-        remaining += fields[field].filter(question => !answeredKeys.has(questionKey(question))).length;
-    }
+        const key = questionKey(question);
+        // A requeued question is not filtered as "already seen": that
+        // exclusion is QUIZ-074's, and this is the one case it must not
+        // apply to.
+        if (requeuedKeys.has(key)) {
+            requeuedQuestions.push(question);
+            return true;
+        }
+        return !answeredKeys.has(key);
+    });
+    // Counted as what the player has never met, so a requeued question
+    // does not read as bank left to explore.
+    const remaining = questioner.allQuestions().filter(question => !answeredKeys.has(questionKey(question))).length;
 
     questioner.prioritise(requeuedQuestions);
     // The draw is deliberately not chosen here. `roleTrackForPlayer` builds its
@@ -175,10 +171,8 @@ export function topTierMmrFor(questionerType: string): number {
     // top tier as this branch's threshold. The registry is what knows whether a
     // type exists, which is what the factory's own comment says to ask.
     if (REGISTERED_QUESTIONER_TYPES.includes(questionerType)) {
-        const questioner = QuestionerFactory.create(questionerType);
-        for (const [, questions] of bankFields(questioner)) {
-            for (const question of questions) top = Math.max(top, question.mmr());
-        }
+        const questions = questionsHeldBy(QuestionerFactory.create(questionerType));
+        for (const question of questions) top = Math.max(top, question.mmr());
     }
 
     // Zero reads as "cannot be rated", which `branchRating` answers as
@@ -188,15 +182,14 @@ export function topTierMmrFor(questionerType: string): number {
 }
 
 /**
-The tier arrays a questioner holds, by field name. A tiered questioner keeps
-one per difficulty and names them itself, so the fields are found by what
-they hold rather than by a list this file would have to keep in step.
+A questioner that can list its questions. The tiered banks, MBTI, folklore and
+grade-the-claim can. A Likert bank and a role track hold no `Question` list,
+so they list none, and their top-tier MMR is zero. QUIZ-885 replaced a read
+of the private fields with this.
 */
-function* bankFields(questioner: IQuestioner): Generator<[string, Question[]]> {
-    for (const [field, value] of Object.entries(questioner)) {
-        if (!Array.isArray(value) || value.length === 0 || value.some(item => !(item instanceof Question))) continue;
-        yield [field, value];
-    }
+function questionsHeldBy(questioner: IQuestioner): Question[] {
+    const holder = questioner as Partial<{ allQuestions(): Question[] }>;
+    return typeof holder.allQuestions === 'function' ? holder.allQuestions() : [];
 }
 
 /**
@@ -293,6 +286,6 @@ from one would lose exactly the tags it is meant to report.
 export function bankQuestions(questionerType: string): Question[] | undefined {
     const questioner = QuestionerFactory.create(questionerType);
     return questioner instanceof TieredQuestioner
-        ? [...bankFields(questioner)].flatMap(([, questions]) => questions)
+        ? questioner.allQuestions()
         : undefined;
 }

@@ -465,3 +465,24 @@ describe('TieredQuestioner drawing every tier at random', () => {
         expect(questioner.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
     });
 });
+
+// QUIZ-885. The player filter reads and narrows the bank through these, not through the private tiers.
+describe('TieredQuestioner listing and narrowing its bank', () => {
+    it('lists every question of the four tiers, easy first', () => {
+        const questioner = questionerWithNamedTiers(1);
+
+        expect(questioner.allQuestions().map(question => question.message())).toEqual([
+            'easy question 0?', 'medium question 0?', 'hard question 0?', 'extreme question 0?',
+        ]);
+    });
+
+    it('keeps only the questions that pass the test, in every tier', () => {
+        const questioner = questionerWithNamedTiers(2);
+
+        questioner.keepOnly(question => question.message().endsWith('1?'));
+
+        expect(questioner.allQuestions().map(question => question.message())).toEqual([
+            'easy question 1?', 'medium question 1?', 'hard question 1?', 'extreme question 1?',
+        ]);
+    });
+});

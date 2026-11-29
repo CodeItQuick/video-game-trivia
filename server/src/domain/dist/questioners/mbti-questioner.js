@@ -214,5 +214,14 @@ class MBTIQuestioner {
         const jVsP = this.mbtiScores.JP >= 0 ? 'J' : 'P';
         return `${eVsI}${nVsS}${tVsF}${jVsP}`;
     }
+    /**
+    Every question of the eight letter pools. QUIZ-885: `topTierMmrFor` reads this.
+    */
+    allQuestions() {
+        return [
+            ...this.eQuestions, ...this.iQuestions, ...this.sQuestions, ...this.nQuestions,
+            ...this.tQuestions, ...this.fQuestions, ...this.jQuestions, ...this.pQuestions,
+        ];
+    }
 }
 exports.MBTIQuestioner = MBTIQuestioner;

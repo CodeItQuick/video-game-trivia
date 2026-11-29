@@ -148,6 +148,11 @@ export class GradeTheClaimQuestioner implements IQuestioner {
     public getCurrentAnswerOrdering(): number[] { return this.currentOrdering; }
     public getPersonalityType(): undefined { return; }
     public getPersonalityScores(): undefined { return; }
+
+    /**
+    Every question it holds. QUIZ-885: `topTierMmrFor` reads this.
+    */
+    public allQuestions(): Question[] { return [...this.questions]; }
 }
 
 /**

@@ -11,7 +11,6 @@ exports.bankQuestions = bankQuestions;
 const questioner_factory_js_1 = require("./questioner-factory.js");
 const tiered_questioner_js_1 = require("./tiered-questioner.js");
 const role_track_questioner_js_1 = require("./role-track-questioner.js");
-const question_js_1 = require("../question.js");
 const question_key_js_1 = require("../question-key.js");
 /**
 How many of a player's wrong answers one sitting may bring back. QUIZ-079.
@@ -57,28 +56,24 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
     const requeued = [...wrongKeys].slice(0, exports.REQUEUE_LIMIT);
     const requeuedKeys = new Set(requeued);
     const requeuedQuestions = [];
-    const fields = questioner;
-    let remaining = 0;
-    for (const [field, value] of bankFields(questioner)) {
-        fields[field] = value.filter(question => {
-            // QUIZ-078. A drafted topic narrows the bank before anything else
-            // does, because a player asked for these questions and not others.
-            if (tags.length > 0 && question.tags().every(tag => !tags.includes(tag)))
-                return false;
-            const key = (0, question_key_js_1.questionKey)(question);
-            // A requeued question is not filtered as "already seen": that
-            // exclusion is QUIZ-074's, and this is the one case it must not
-            // apply to.
-            if (requeuedKeys.has(key)) {
-                requeuedQuestions.push(question);
-                return true;
-            }
-            return !answeredKeys.has(key);
-        });
-        // Counted as what the player has never met, so a requeued question
-        // does not read as bank left to explore.
-        remaining += fields[field].filter(question => !answeredKeys.has((0, question_key_js_1.questionKey)(question))).length;
-    }
+    questioner.keepOnly(question => {
+        // QUIZ-078. A drafted topic narrows the bank before anything else
+        // does, because a player asked for these questions and not others.
+        if (tags.length > 0 && question.tags().every(tag => !tags.includes(tag)))
+            return false;
+        const key = (0, question_key_js_1.questionKey)(question);
+        // A requeued question is not filtered as "already seen": that
+        // exclusion is QUIZ-074's, and this is the one case it must not
+        // apply to.
+        if (requeuedKeys.has(key)) {
+            requeuedQuestions.push(question);
+            return true;
+        }
+        return !answeredKeys.has(key);
+    });
+    // Counted as what the player has never met, so a requeued question
+    // does not read as bank left to explore.
+    const remaining = questioner.allQuestions().filter(question => !answeredKeys.has((0, question_key_js_1.questionKey)(question))).length;
     questioner.prioritise(requeuedQuestions);
     // The draw is deliberately not chosen here. `roleTrackForPlayer` builds its
     // thirteen branch questioners through this function, and those must keep
@@ -142,11 +137,9 @@ function topTierMmrFor(questionerType) {
     // top tier as this branch's threshold. The registry is what knows whether a
     // type exists, which is what the factory's own comment says to ask.
     if (questioner_factory_js_1.REGISTERED_QUESTIONER_TYPES.includes(questionerType)) {
-        const questioner = questioner_factory_js_1.QuestionerFactory.create(questionerType);
-        for (const [, questions] of bankFields(questioner)) {
-            for (const question of questions)
-                top = Math.max(top, question.mmr());
-        }
+        const questions = questionsHeldBy(questioner_factory_js_1.QuestionerFactory.create(questionerType));
+        for (const question of questions)
+            top = Math.max(top, question.mmr());
     }
     // Zero reads as "cannot be rated", which `branchRating` answers as
     // not started rather than as the bottom rung.
@@ -154,16 +147,14 @@ function topTierMmrFor(questionerType) {
     return top;
 }
 /**
-The tier arrays a questioner holds, by field name. A tiered questioner keeps
-one per difficulty and names them itself, so the fields are found by what
-they hold rather than by a list this file would have to keep in step.
+A questioner that can list its questions. The tiered banks, MBTI, folklore and
+grade-the-claim can. A Likert bank and a role track hold no `Question` list,
+so they list none, and their top-tier MMR is zero. QUIZ-885 replaced a read
+of the private fields with this.
 */
-function* bankFields(questioner) {
-    for (const [field, value] of Object.entries(questioner)) {
-        if (!Array.isArray(value) || value.length === 0 || value.some(item => !(item instanceof question_js_1.Question)))
-            continue;
-        yield [field, value];
-    }
+function questionsHeldBy(questioner) {
+    const holder = questioner;
+    return typeof holder.allQuestions === 'function' ? holder.allQuestions() : [];
 }
 /**
 The tags a quiz's bank carries, each with how many questions this player can
@@ -252,6 +243,6 @@ from one would lose exactly the tags it is meant to report.
 function bankQuestions(questionerType) {
     const questioner = questioner_factory_js_1.QuestionerFactory.create(questionerType);
     return questioner instanceof tiered_questioner_js_1.TieredQuestioner
-        ? [...bankFields(questioner)].flatMap(([, questions]) => questions)
+        ? questioner.allQuestions()
         : undefined;
 }
