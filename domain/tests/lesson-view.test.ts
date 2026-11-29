@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { areaOf, branchTopics, buildLessonView, lessonCountFor, lessonIndex, lessonSummaries, nextLessonOf } from '../src/lessons/lesson-view.js';
+import { areaOf, branchTopics, buildLessonView, lessonCountFor, areAllLessonsCompleted, lessonIndex, lessonSummaries, nextLessonOf } from '../src/lessons/lesson-view.js';
 import { toolSelection } from '../src/lessons/agentic-coding.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
@@ -113,6 +113,23 @@ describe('branchTopics', () => {
                 { title: 'Prompt Injection', lessonIds: [] },
                 { title: 'Data Leakage', lessonIds: [] },
             ]);
+    });
+});
+
+// QUIZ-891. The lessons are the second gate on a complete branch.
+describe('areAllLessonsCompleted', () => {
+    const other = { ...toolSelection, id: 'other' };
+
+    it('is false while one lesson of the area is not completed', () => {
+        expect(areAllLessonsCompleted([toolSelection, other], 'agentic_coding', { 'tool-selection': 'completed', other: 'started' })).toBe(false);
+    });
+
+    it('is true once every lesson of the area is completed', () => {
+        expect(areAllLessonsCompleted([toolSelection, other], 'agentic_coding', { 'tool-selection': 'completed', other: 'completed' })).toBe(true);
+    });
+
+    it('is true for an area with no lessons', () => {
+        expect(areAllLessonsCompleted([toolSelection], 'ai_security', {})).toBe(true);
     });
 });
 

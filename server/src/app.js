@@ -31,7 +31,7 @@ const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
-const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex, nextLessonOf, branchTopics } = require('./domain/dist/lessons/lesson-view');
+const { buildLessonView, lessonSummaries, lessonCountFor, areaOf, lessonIndex, nextLessonOf, branchTopics, areAllLessonsCompleted } = require('./domain/dist/lessons/lesson-view');
 const { bossQuestions, lessonBanks } = require('./domain/dist/lessons/boss-fight');
 const { folkloreFor } = require('./domain/dist/folklore');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
@@ -513,6 +513,17 @@ fastify.get('/api/tags', async function (request, reply) {
  * `player_tier` already holds where each sitting landed. One batch read covers
  * every branch.
  */
+/**
+ * QUIZ-891. A branch is complete when its quiz reached the threshold and every
+ * lesson of the branch is complete. The stored completion stays permanent; the
+ * lessons are a second gate on top of it. A branch with no lessons keeps the
+ * quiz rule alone.
+ */
+const lessonGated = (earned, branchId, lessonStatuses) => ({
+    ...earned,
+    complete: earned.complete && areAllLessonsCompleted(allLessons, areaOf(branchId), lessonStatuses)
+});
+
 fastify.get('/api/track', async function (request, reply) {
     const track = trackById(request.query?.track || 'backend-developer');
     if (!track) {
@@ -585,7 +596,7 @@ fastify.get('/api/track', async function (request, reply) {
         // same as a branch nobody has started.
         progress: branch.questionerType === null
             ? null
-            : (earned[branch.questionerType] ?? { progress: 0, complete: false })
+            : lessonGated(earned[branch.questionerType] ?? { progress: 0, complete: false }, branch.id, lessonStatuses)
     }));
 
     // QUIZ-122. The coverage travels with the score, so it cannot be read as

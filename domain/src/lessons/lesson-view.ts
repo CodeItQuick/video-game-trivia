@@ -152,6 +152,16 @@ export function branchTopics(
     return [...grouped, ...ungrouped];
 }
 
+/**
+Whether a player completed every lesson of an area. QUIZ-891: the second gate on
+a complete branch. True for an area with no lessons, which keeps the quiz rule alone.
+*/
+export function areAllLessonsCompleted(
+    lessons: readonly Lesson[], area: string, statuses: Readonly<Record<string, string | undefined>>,
+): boolean {
+    return lessons.filter(lesson => lesson.area === area).every(lesson => statuses[lesson.id] === 'completed');
+}
+
 export function lessonCountFor(lessons: readonly Lesson[], area: string): number {
     return lessons.filter(lesson => lesson.area === area).length;
 }

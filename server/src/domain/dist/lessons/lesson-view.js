@@ -8,6 +8,7 @@ exports.nextLessonOf = nextLessonOf;
 exports.lessonSummaries = lessonSummaries;
 exports.lessonIndex = lessonIndex;
 exports.branchTopics = branchTopics;
+exports.areAllLessonsCompleted = areAllLessonsCompleted;
 exports.lessonCountFor = lessonCountFor;
 const lesson_text_js_1 = require("./lesson-text.js");
 const groups_js_1 = require("./groups.js");
@@ -116,6 +117,13 @@ function branchTopics(lessons, area, categories, groups = groups_js_1.lessonGrou
         .filter(category => groups.every(group => group.title !== category))
         .map(title => ({ title, lessonIds: [] }));
     return [...grouped, ...ungrouped];
+}
+/**
+Whether a player completed every lesson of an area. QUIZ-891: the second gate on
+a complete branch. True for an area with no lessons, which keeps the quiz rule alone.
+*/
+function areAllLessonsCompleted(lessons, area, statuses) {
+    return lessons.filter(lesson => lesson.area === area).every(lesson => statuses[lesson.id] === 'completed');
 }
 function lessonCountFor(lessons, area) {
     return lessons.filter(lesson => lesson.area === area).length;

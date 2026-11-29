@@ -33885,7 +33885,8 @@ that they know it.
 - `npm run check:schema` passes after the migration
 
 ### QUIZ-891 · Complete a branch only when its lessons are complete too
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `/api/track` sends `progress.complete` as the stored completion and `areAllLessonsCompleted` (`domain/src/lessons/lesson-view.ts`). The stored completion stays permanent, and the lessons are a second gate on top of it, so a branch complete by MMR alone shows complete again once its lessons are. The track header count and the next-step branch read the same field. A branch with no lessons keeps the quiz rule alone. The domain tests pin the rule; the server change is one line of wiring, and no route test reaches a stored completion.
 **Discovered by:** the grilling session on 2026-11-29. The user chose that a
 branch needs both its lessons and its quiz threshold. Now `progress.complete`
 uses only the MMR.
@@ -34805,5 +34806,5 @@ opens it when no `?track=` is given.
 | QUIZ-888 | Make each branch card one link to its chapter                                                                                 | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-889 | Give each topic on the branch page its own quiz                                                                               | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | No        |
-| QUIZ-891 | Complete a branch only when its lessons are complete too                                                                      | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-891 | Complete a branch only when its lessons are complete too                                                                      | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-892 | Hide the Backend Developer track until it has lessons                                                                         | E63 Lessons First Track Page                 | P2 | Yes       |
