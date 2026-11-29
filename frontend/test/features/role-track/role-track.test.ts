@@ -198,7 +198,7 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find(selector).text()).not.toContain(absent);
+    expect(wrapper.find(`${selector}`).text()).not.toContain(absent);
   });
 
   // QUIZ-146. The track is a graph, not a ladder. A single centred line said
