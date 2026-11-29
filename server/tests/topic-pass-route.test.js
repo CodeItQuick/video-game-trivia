@@ -41,6 +41,15 @@ const sitDrafted = async (playerId, tags, right) => {
     throw new Error(`the sitting did not end within ${MAX_QUESTIONS} questions`);
 };
 
+/**
+Sits `sittings` failed sittings on one topic, in turn.
+*/
+const spendTopic = async (playerId, topic, sittings) => {
+    for (let sitting = 0; sitting < sittings; sitting++) {
+        await sitDrafted(playerId, [topic], 0);
+    }
+};
+
 const passedTopics = async playerId => {
     const track = await get(`/api/track?track=ai-assisted-developer&player_id=${playerId}`);
     return track.branches.find(branch => branch.id === 'agentic-coding').topics
@@ -69,9 +78,7 @@ describe('GET /api/track topic passes', () => {
 
     // A topic holds 66 to 80 questions, so twelve failed sittings spend every one.
     it('still starts a sitting on a topic the player has spent, by recycling it', async () => {
-        for (let sitting = 0; sitting < 12; sitting++) {
-            await sitDrafted('spender', ['Agent Loops & Tools'], 0);
-        }
+        await spendTopic('spender', 'Agent Loops & Tools', 12);
 
         const start = await get(`/api/?questioner_type=agentic-coding&player_id=spender&tags=${encodeURIComponent('Agent Loops & Tools')}`);
 
