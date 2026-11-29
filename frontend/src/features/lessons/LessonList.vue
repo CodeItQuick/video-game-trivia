@@ -146,6 +146,9 @@ const quizPercent = computed(() => {
 // QUIZ-889. A quiz on the whole branch, or on one topic: the same start, narrowed by one category.
 const starting = ref<string | null>(null);
 const quizError = ref<string | null>(null);
+// QUIZ-890. Every section has this button, so its accessible name adds the topic.
+const topicQuizLabel = (section: { title: string | null; passed: boolean }) =>
+  starting.value === section.title ? 'Starting…' : section.passed ? 'Quiz again' : 'Quiz this topic';
 const startTopicQuiz = async (topic: string | null) => {
   const questionerType = branch.value?.questionerType;
   if (!questionerType) return;
@@ -233,9 +236,10 @@ const startTopicQuiz = async (topic: string | null) => {
               <AppButton
                 variant="text"
                 class="lesson-group-quiz"
+                :aria-label="`${topicQuizLabel(section)}: ${sentenceCase(section.title)}`"
                 :disabled="starting !== null"
                 @click="startTopicQuiz(section.title)"
-              >{{ starting === section.title ? 'Starting…' : section.passed ? 'Quiz again' : 'Quiz this topic' }}</AppButton>
+              >{{ topicQuizLabel(section) }}</AppButton>
             </div>
           </div>
           <p v-if="section.lessons.length === 0" class="lesson-group-soon text-text-secondary">Lessons coming soon</p>

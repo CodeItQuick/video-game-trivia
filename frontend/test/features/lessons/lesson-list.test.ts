@@ -278,6 +278,13 @@ describe('LessonList as a chapter', () => {
     expect(wrapper.findAll('.lesson-group-quiz').map(button => button.text())).toEqual(['Quiz this topic', 'Quiz this topic']);
   });
 
+  it('names the topic in each quiz button for a screen reader', async () => {
+    const wrapper = await mountChapter();
+
+    expect(wrapper.findAll('.lesson-group-quiz').map(button => button.attributes('aria-label')))
+      .toEqual(['Quiz this topic: Agent loops & tools', 'Quiz this topic: Sandboxing']);
+  });
+
   it('starts a sitting narrowed to the topic, and hands it up', async () => {
     const wrapper = await mountChapter();
 
