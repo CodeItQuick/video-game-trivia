@@ -2,7 +2,7 @@ const { QuestionerFactory, REGISTERED_QUESTIONER_TYPES } = require('./domain/dis
 const { TieredQuestioner } = require('./domain/dist/questioners/tiered-questioner');
 const { RoleTrackQuestioner } = require('./domain/dist/questioners/role-track-questioner');
 const { Question } = require('./domain/dist/question');
-const { questionKey } = require('./question-key');
+const { questionKey } = require('./domain/dist/question-key');
 
 /**
  * A questioner with the questions this player has already answered taken out.

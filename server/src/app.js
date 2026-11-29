@@ -24,7 +24,7 @@ const {
     topTierMmrFor,
     MAX_DRAFTED_TAGS,
 } = require('./player-questioner');
-const { questionKey } = require('./question-key');
+const { questionKey } = require('./domain/dist/question-key');
 const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = require('./auth');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');

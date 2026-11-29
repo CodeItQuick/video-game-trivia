@@ -3,7 +3,7 @@ const { join } = require('node:path');
 const { gzipSync, gunzipSync } = require('node:zlib');
 
 const { QuestionerFactory } = require('./domain/dist/questioners/questioner-factory');
-const { questionKey } = require('./question-key');
+const { questionKey } = require('./domain/dist/question-key');
 
 const DIST = join(__dirname, 'domain/dist');
 

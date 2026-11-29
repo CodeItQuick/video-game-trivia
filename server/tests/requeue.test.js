@@ -13,7 +13,7 @@ would build a second in-memory store and read an empty one.
 */
 const require = createRequire(import.meta.url);
 const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
-const { questionKey } = require('../src/question-key.js');
+const { questionKey } = require('../src/domain/dist/question-key.js');
 const { REQUEUE_LIMIT, bankQuestions } = require('../src/player-questioner.js');
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 
@@ -25,7 +25,7 @@ its own tier, so one from `hard` would not be met until the player climbed.
 
 Only stems that appear once in the whole bank are used, because these tests
 recognise a question by its stem and two questions may share one. That is
-why `question-key.js` hashes the answers as well.
+why `domain/src/question-key.ts` hashes the answers as well.
 */
 function easyQuestions(count) {
     const questioner = QuestionerFactory.create(QUIZ);
