@@ -58,7 +58,9 @@ test('a failing API shows an error and offers a retry, not a blank screen', asyn
     // the failure lands on a deliberate action.
     await page.route('**/api/?questioner_type=*', route => route.abort('failed'));
 
-    await page.locator(`#start-branch-${tiered.branchId}`).click();
+    // QUIZ-888. The branch quiz starts on the branch's lessons.
+    await page.locator(`#branch-${tiered.branchId} a.branch__link`).click();
+    await page.locator('.lesson-list-branch-quiz').click();
 
     const alert = page.getByRole('alert');
     await expect(alert).toBeVisible();

@@ -33810,7 +33810,8 @@ The chip in `frontend/src/features/role-track/RoleTrack.vue` shows
 - A branch never sat shows no quiz figure, as now (QUIZ-668)
 
 ### QUIZ-888 · Make each branch card one link to its chapter
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. Each branch card in `RoleTrack.vue` is one `a.branch__link` to `?lessons=<area>`, with a chevron and no control inside it. It draws one segment a topic from `/api/track` `topics`, the line "N of M topics done" and the line "Lessons x of y · Quiz N%", or "Lessons coming soon". A small "Next step" label and a 2 px accent edge replace the chip. The branch quiz starts on the chapter, and a chapter with no topics (Fundamentals) still offers "Quiz the whole branch". `e2e/support/candidate.ts` starts a branch through the card and the chapter. The full e2e run passed 47 of 48, and the one failure passed three reruns: the QUIZ-796 flake.
 **Depends on:** QUIZ-887
 **Discovered by:** the grilling session on 2026-11-29. With topic tiles on the
 track page, twelve branches made 72 tiles. The user chose two pages, a table
@@ -34801,7 +34802,7 @@ opens it when no `?track=` is given.
 | QUIZ-885 | Let TieredQuestioner filter its own bank                                                                                       | E62 Player Questioner In Domain              | P3 | Yes        |
 | QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain              | P3 | Yes       |
 | QUIZ-887 | Show quiz progress as a percentage, not a rung                                                                               | E63 Lessons First Track Page                 | P2 | Yes       |
-| QUIZ-888 | Make each branch card one link to its chapter                                                                                 | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-888 | Make each branch card one link to its chapter                                                                                 | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-889 | Give each topic on the branch page its own quiz                                                                               | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | No        |
 | QUIZ-891 | Complete a branch only when its lessons are complete too                                                                      | E63 Lessons First Track Page                 | P2 | No        |

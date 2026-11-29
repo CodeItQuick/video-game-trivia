@@ -19,23 +19,22 @@ test('the track draws every branch of the role, each startable', async ({ page }
     await expect(page.locator('.branch')).toHaveCount(11);
     await expect(page.locator('.branch--unbuilt')).toHaveCount(0);
     await expect(page.locator('#branch-databases')).not.toContainText('No bank yet');
-    await expect(page.locator('#start-branch-databases')).toHaveCount(1);
+    await expect(page.locator('#branch-databases a.branch__link')).toHaveCount(1);
 });
 
-test('a branch is startable from the track and returns to it, rated', async ({ page }) => {
+test('a branch is startable from its lessons and the track shows it rated', async ({ page }) => {
     await openTrack(page);
+    await expect(page.locator('#branch-concurrency .branch__quiz')).toHaveCount(0);
 
-    await expect(page.locator('#branch-concurrency .chip--rated')).toHaveCount(0);
-    await page.locator('#start-branch-concurrency').click();
-
+    await startBranch(page, 'concurrency');
     await playToGameOver(page, concurrency);
-
     await page.getByRole('button', { name: 'Back to the track' }).click();
 
-    // Back on the track rather than on the lobby, and the branch just sat now
-    // carries the rung the sitting reached.
-    await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
-    await expect(page.locator('#branch-concurrency .chip--rated')).toHaveCount(1);
+    // QUIZ-889. The sitting started on the branch's lessons, so it returns
+    // there, and the header now carries the quiz figure.
+    await expect(page.locator('.lesson-list-completed')).toContainText('Quiz');
+    await page.locator('.lesson-back').click();
+    await expect(page.locator('#branch-concurrency .branch__quiz')).toHaveCount(1);
 });
 
 test('a track link opens the track directly', async ({ page }) => {

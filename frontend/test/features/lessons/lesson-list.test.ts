@@ -322,4 +322,14 @@ describe('LessonList as a chapter', () => {
     expect(wrapper.findAll('.lesson-group-soon')).toHaveLength(2);
     expect(wrapper.find('.lesson-list-completed').text()).toBe('Lessons coming soon · Quiz 62%');
   });
+
+  // A bank with no categories yet (Fundamentals) has no topics to draw.
+  it('offers the whole-branch quiz on a branch with no topics and no lessons', async () => {
+    mockFetchByPath({ '/api/track': { branches: [{ ...BRANCH, topics: [] }] } }, { ...LISTING, lessons: [] });
+
+    const wrapper = await mountList();
+
+    expect(wrapper.find('.lesson-list-branch-quiz').exists()).toBe(true);
+    expect(wrapper.find('.lesson-list-empty').exists()).toBe(false);
+  });
 });

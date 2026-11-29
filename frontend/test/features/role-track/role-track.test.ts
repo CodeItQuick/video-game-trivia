@@ -63,42 +63,76 @@ const mountTrack = async () => {
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe('RoleTrack lessons link', () => {
-  it('links to the lessons of a branch that has some', async () => {
-    mockFetchJson({ ...TRACK, branches: [{ ...branch('agentic-coding', 'Agentic Coding', 'agentic-coding'), lessonCount: 1 }] });
-    const wrapper = await mountTrack();
+/**
+QUIZ-888. The track is a table of contents: each card is one link to the
+branch's lessons, with a bar of its topics and one line of progress.
+*/
+describe('RoleTrack branch card', () => {
+  const topic = (title: string, lessonCount: number, lessonsCompleted: number) => ({ title, lessonCount, lessonsCompleted });
+  const PROMPTING = {
+    ...branch('prompting', 'Prompting', 'prompting'),
+    lessonCount: 9,
+    lessonsCompleted: 6,
+    topics: [topic('Chain of Thought', 3, 3), topic('Personas & Tone', 3, 0), topic('Few-Shot Examples', 3, 3)],
+  };
+  const mountWith = (...branches: object[]) => {
+    mockFetchJson({ ...TRACK, branches });
+    return mountTrack();
+  };
 
-    expect(wrapper.find('#lessons-branch-agentic-coding').attributes('href')).toBe('?lessons=agentic_coding');
+  it('links the whole card to the lessons of its branch', async () => {
+    const wrapper = await mountWith(PROMPTING);
+
+    expect(wrapper.find('#branch-prompting a.branch__link').attributes('href')).toBe('?lessons=prompting');
   });
 
-  it('puts the lessons link before the start button', async () => {
-    mockFetchJson({ ...TRACK, branches: [{ ...branch('agentic-coding', 'Agentic Coding', 'agentic-coding'), lessonCount: 1 }] });
-    const wrapper = await mountTrack();
+  it('writes the area of a branch with underscores in the link', async () => {
+    const wrapper = await mountWith(branch('agentic-coding', 'Agents & Tool Use', 'agentic-coding'));
 
-    expect(wrapper.findAll('.branch__actions > *').map(action => action.attributes('id')))
-      .toEqual(['lessons-branch-agentic-coding', 'start-branch-agentic-coding']);
+    expect(wrapper.find('#branch-agentic-coding a.branch__link').attributes('href')).toBe('?lessons=agentic_coding');
   });
 
-  // QUIZ-662.
-  it('names how many lessons the player completed beside the link', async () => {
-    mockFetchJson({ ...TRACK, branches: [{ ...branch('prompting', 'Prompting', 'prompting'), lessonCount: 35, lessonsCompleted: 4 }] });
-    const wrapper = await mountTrack();
+  it('holds no button or link inside the card link', async () => {
+    const wrapper = await mountWith(PROMPTING);
 
-    expect(wrapper.find('#lessons-branch-prompting').text()).toBe('Lessons · 4 of 35 completed');
+    expect(wrapper.findAll('#branch-prompting a.branch__link a, #branch-prompting a.branch__link button')).toHaveLength(0);
   });
 
-  it('shows the plain link before the player completes a lesson', async () => {
-    mockFetchJson({ ...TRACK, branches: [{ ...branch('prompting', 'Prompting', 'prompting'), lessonCount: 35 }] });
-    const wrapper = await mountTrack();
+  it('draws one segment a topic, and fills the done ones where they sit', async () => {
+    const wrapper = await mountWith(PROMPTING);
 
-    expect(wrapper.find('#lessons-branch-prompting').text()).toBe('Lessons');
+    expect(wrapper.findAll('#branch-prompting .branch__segment').map(segment => segment.classes().includes('branch__segment--done')))
+      .toEqual([true, false, true]);
   });
 
-  it('shows no link on a branch without lessons', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
+  it('counts the topics done', async () => {
+    const wrapper = await mountWith(PROMPTING);
 
-    expect(wrapper.find('#lessons-branch-fundamentals').exists()).toBe(false);
+    expect(wrapper.find('#branch-prompting .branch__topics-done').text()).toBe('2 of 3 topics done');
+  });
+
+  it('counts the lessons completed', async () => {
+    const wrapper = await mountWith(PROMPTING);
+
+    expect(wrapper.find('#branch-prompting .branch__progress').text()).toBe('Lessons 6 of 9');
+  });
+
+  it('says lessons are coming soon on a branch with none', async () => {
+    const wrapper = await mountWith({ ...PROMPTING, lessonCount: 0, lessonsCompleted: 0, topics: [topic('Chain of Thought', 0, 0)] });
+
+    expect(wrapper.find('#branch-prompting .branch__progress').text()).toBe('Lessons coming soon');
+  });
+
+  it('marks no topic done that has no lessons yet', async () => {
+    const wrapper = await mountWith({ ...PROMPTING, lessonCount: 0, lessonsCompleted: 0, topics: [topic('Chain of Thought', 0, 0)] });
+
+    expect(wrapper.find('#branch-prompting .branch__topics-done').text()).toBe('0 of 1 topics done');
+  });
+
+  it('draws no bar on a branch that sends no topics', async () => {
+    const wrapper = await mountWith(branch('fundamentals', 'Fundamentals', 'developer'));
+
+    expect(wrapper.find('#branch-fundamentals .branch__bar').exists()).toBe(false);
   });
 });
 
@@ -209,7 +243,6 @@ describe('RoleTrack', () => {
     const wrapper = await mountTrack();
 
     expect(wrapper.find('#branch-concurrency').text()).not.toContain('Senior');
-    expect(wrapper.find('#branch-concurrency .chip').classes()).toContain('chip--rated');
   });
 
   // QUIZ-668. Twelve "Not started" chips repeated one fact on a new player's page.
@@ -217,7 +250,7 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-fundamentals .chip--rated').exists()).toBe(false);
+    expect(wrapper.find('#branch-fundamentals .branch__quiz').exists()).toBe(false);
     expect(wrapper.find('#branch-fundamentals').text()).not.toContain('Not started');
   });
 
@@ -230,45 +263,12 @@ describe('RoleTrack', () => {
     expect(text).not.toContain('Not started');
   });
 
-  it('starts the branch quiz and hands the sitting up', async () => {
-    mockFetchByPath({ '/api/track': TRACK }, { gameInstanceMade: true, sessionId: 'sitting-7' });
-    const wrapper = await mountTrack();
-
-    await wrapper.find('#start-branch-concurrency').trigger('click');
-    await flushPromises();
-
-    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-7', 'concurrency', undefined]]);
-  });
-
-  // QUIZ-155. A spent bank comes round again. The sitting starts, and the
-  // notice travels with it so the player is told why the questions look
-  // familiar rather than being left to wonder.
-  it('carries the recycle notice up with the sitting', async () => {
-    mockFetchByPath({ '/api/track': TRACK }, { gameInstanceMade: true, sessionId: 'sitting-8', recycled: true });
-    const wrapper = await mountTrack();
-
-    await wrapper.find('#start-branch-concurrency').trigger('click');
-    await flushPromises();
-
-    const notice = (wrapper.emitted('gameCreated')![0] as [string, string, string])[2];
-    expect(notice).toContain('every question');
-    expect(wrapper.text()).not.toContain('every question');
-  });
-
-
-  it('invites a player back to climb a branch they have already sat', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#start-branch-concurrency').text()).toBe('Climb this branch');
-    expect(wrapper.find('#start-branch-fundamentals').text()).toBe('Start this branch');
-  });
 
   it('keeps the track on screen when a sitting will not start', async () => {
     mockFetchByPath({ '/api/track': TRACK }, { bankExhausted: true });
     const wrapper = await mountTrack();
 
-    await wrapper.find('#start-branch-concurrency').trigger('click');
+    await wrapper.find('#start-role-test').trigger('click');
     await flushPromises();
 
     expect(wrapper.text()).toContain('You have answered every question in this quiz.');
@@ -332,22 +332,11 @@ describe('RoleTrack', () => {
     expect(wrapper.find('#branch-concurrency').classes()).toContain('branch--complete');
   });
 
-  it('leaves an unfinished branch startable and unmarked', async () => {
+  it('leaves an unfinished branch unmarked', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
     expect(wrapper.find('#branch-concurrency').text()).not.toContain('Complete');
-    expect(wrapper.find('#start-branch-concurrency').exists()).toBe(true);
-  });
-
-  it('keeps a finished branch startable', async () => {
-    mockFetchJson({
-      ...TRACK,
-      branches: [branch('concurrency', 'Concurrency', 'concurrency', [], rating(4, 'Staff', 2400))],
-    });
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#start-branch-concurrency').exists()).toBe(true);
   });
 
   // QUIZ-151. The rung says how far along the branch the player is, against the
@@ -357,7 +346,7 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-concurrency .chip--rated').text()).toBe('Quiz 62%');
+    expect(wrapper.find('#branch-concurrency .branch__quiz').text()).toBe('· Quiz 62%');
   });
 
   it('caps the quiz percentage at 100', async () => {
@@ -367,7 +356,7 @@ describe('RoleTrack', () => {
     });
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-concurrency .chip--rated').text()).toBe('Quiz 100%');
+    expect(wrapper.find('#branch-concurrency .branch__quiz').text()).toBe('· Quiz 100%');
   });
 
   it('shows no progress figure on a branch the player has never started', async () => {
@@ -419,7 +408,7 @@ describe('RoleTrack – the next step', () => {
     const wrapper = await mountTrack();
 
     expect(nextSteps(wrapper)).toEqual(['branch-fundamentals']);
-    expect(wrapper.find('#branch-fundamentals .chip--next').text()).toBe('Next step');
+    expect(wrapper.find('#branch-fundamentals .branch__next').text()).toBe('Next step');
     expect(wrapper.find('#start-role-test').classes()).toContain('track-test__start--secondary');
   });
 

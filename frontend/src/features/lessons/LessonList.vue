@@ -187,8 +187,9 @@ const startTopicQuiz = async (topic: string | null) => {
       </a>
       <!-- QUIZ-694. The heading font, as on the results screens. Libre Baskerville loads at 700. -->
       <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-1">{{ branchLabel ? `${branchLabel} lessons` : 'Lessons' }}</h1>
-      <p v-if="sections.length === 0" class="lesson-list-empty mb-4">No lessons yet</p>
-      <template v-else>
+      <!-- QUIZ-889. The header and the branch quiz show also with no topics, so a
+           bank with no categories (Fundamentals) can still be sat from here. -->
+      <template v-if="sections.length || branch?.questionerType">
         <!-- QUIZ-889. The same two figures as the branch card on the track. -->
         <p class="lesson-list-completed text-(length:--type-sm) mb-4">
           {{ listing.lessons.length ? `Lessons ${completedCount} of ${listing.lessons.length}` : 'Lessons coming soon' }}<template v-if="quizPercent !== null"> · Quiz {{ quizPercent }}%</template>
@@ -209,6 +210,9 @@ const startTopicQuiz = async (topic: string | null) => {
           <span>{{ quizError }}</span>
           <button type="button" class="error-dismiss" @click="quizError = null">Dismiss</button>
         </div>
+      </template>
+      <p v-if="sections.length === 0 && !branch?.questionerType" class="lesson-list-empty mb-4">No lessons yet</p>
+      <template v-if="sections.length">
         <!-- QUIZ-685. A flex gap does not collapse, so the groups sit 32 px apart. -->
         <div class="lesson-groups flex flex-col gap-8 mt-6">
         <div v-for="section in sections" :key="section.title ?? ''" class="lesson-group">
