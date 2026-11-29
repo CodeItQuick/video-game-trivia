@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
 import { readyApp } from './support/app.js';
-import { RIGHT_ON_A_ZERO_DRAW } from './support/sittings.js';
+import { RIGHT_ON_A_ZERO_DRAW, getJson } from './support/sittings.js';
 
 /**
 QUIZ-890. A sitting drafted to one topic passes it at 8 of 10 correct, and the
@@ -23,19 +23,15 @@ beforeEach(async () => {
 
 afterEach(() => vi.restoreAllMocks());
 
-const get = async url => {
-    const response = await server.app.inject({ method: 'GET', url });
-    return JSON.parse(response.body);
-};
 
 /**
 Sits one drafted sitting: `right` questions answered right, then wrong ones until it ends.
 */
 const sitDrafted = async (playerId, tags, right) => {
-    const start = await get(`/api/?questioner_type=agentic-coding&player_id=${playerId}&tags=${tags.map(tag => encodeURIComponent(tag)).join(',')}`);
+    const start = await getJson(server.app, `/api/?questioner_type=agentic-coding&player_id=${playerId}&tags=${tags.map(tag => encodeURIComponent(tag)).join(',')}`);
     for (let asked = 0; asked < MAX_QUESTIONS; asked++) {
-        await get(`/api/ask-question?session_id=${start.sessionId}`);
-        const answer = await get(`/api/answer-question?session_id=${start.sessionId}&answer_idx=${asked < right ? RIGHT_ON_A_ZERO_DRAW : WRONG}`);
+        await getJson(server.app, `/api/ask-question?session_id=${start.sessionId}`);
+        const answer = await getJson(server.app, `/api/answer-question?session_id=${start.sessionId}&answer_idx=${asked < right ? RIGHT_ON_A_ZERO_DRAW : WRONG}`);
         if (answer.gameOver) return;
     }
     throw new Error(`the sitting did not end within ${MAX_QUESTIONS} questions`);
@@ -51,7 +47,7 @@ const spendTopic = async (playerId, topic, sittings) => {
 };
 
 const passedTopics = async playerId => {
-    const track = await get(`/api/track?track=ai-assisted-developer&player_id=${playerId}`);
+    const track = await getJson(server.app, `/api/track?track=ai-assisted-developer&player_id=${playerId}`);
     return track.branches.find(branch => branch.id === 'agentic-coding').topics
         .filter(topic => topic.passed)
         .map(topic => topic.title);
@@ -80,7 +76,7 @@ describe('GET /api/track topic passes', () => {
     it('still starts a sitting on a topic the player has spent, by recycling it', async () => {
         await spendTopic('spender', 'Agent Loops & Tools', 12);
 
-        const start = await get(`/api/?questioner_type=agentic-coding&player_id=spender&tags=${encodeURIComponent('Agent Loops & Tools')}`);
+        const start = await getJson(server.app, `/api/?questioner_type=agentic-coding&player_id=spender&tags=${encodeURIComponent('Agent Loops & Tools')}`);
 
         expect(start).toMatchObject({ gameInstanceMade: true, recycled: true });
     }, 60_000);

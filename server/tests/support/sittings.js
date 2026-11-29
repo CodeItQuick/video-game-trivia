@@ -76,3 +76,11 @@ export async function sitUntilRecycled(app, questionerType, playerId) {
     }
     throw new Error(`${questionerType} had not recycled after ${MAX_SITTINGS} sittings`);
 }
+
+/**
+The JSON body of a GET to `url`.
+*/
+export async function getJson(app, url) {
+    const response = await app.inject({ method: 'GET', url });
+    return JSON.parse(response.body);
+}
