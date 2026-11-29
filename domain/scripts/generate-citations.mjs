@@ -134,12 +134,15 @@ function stemsOf(bankFile) {
 }
 
 /**
-The question references of a claim that the UI shows. A malformed reference fails the run.
+The question references of a claim that the UI shows, in ledger order. A
+malformed reference fails the run when the loop reaches it, so an earlier
+reference reports its own error first.
 */
-function shownReferences(area, claim) {
-    const malformed = claim.questions.find(reference => reference.malformed);
-    if (malformed) throw new GenerationError(`${area}/${claim.id}: malformed question ref "${malformed.raw}"`);
-    return claim.questions.filter(reference => SHOWN_ROLES.has(reference.role));
+function* shownReferences(area, claim) {
+    for (const reference of claim.questions) {
+        if (reference.malformed) throw new GenerationError(`${area}/${claim.id}: malformed question ref "${reference.raw}"`);
+        if (SHOWN_ROLES.has(reference.role)) yield reference;
+    }
 }
 
 /**
