@@ -6921,6 +6921,7 @@ clean.
 
 ### QUIZ-152 · Complete a branch, and score the role from progress
 **Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Superseded in part:** 2026-11-29 by QUIZ-891. Completion is no longer permanent: a branch also needs all its lessons complete. The role score rule stays.
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 **Depends on:** QUIZ-151
 
@@ -33635,7 +33636,7 @@ follows the same rules as the rest of `domain/`.
 
 ## E62 — Player Questioner In Domain
 
-**E62 is complete, 2026-11-29.** `server/src/` holds no `player-questioner.js` and no `question-key.js`. The server requires both from `./domain/dist/`, and the domain sends `undefined` where the old module sent `null`, with `remaining ?? null` in `app.js`, so each API response is the same. `TieredQuestioner` lists and narrows its own bank, and no domain file reads a questioner's fields. The full suite passes: domain 999, server 358, frontend 1391, e2e 46. The `adversarial-pr-review` ran three hunters, and none proposed a finding. They compared the old and new modules on all 31 quiz types, 8,669 question keys and random filter cases, with 0 differences. QUIZ-886, a random-draw flake in `game.test.ts`, came from the run and stays open.
+**E62 is complete, 2026-11-29.** `server/src/` holds no `player-questioner.js` and no `question-key.js`. The server requires both from `./domain/dist/`, and the domain sends `undefined` where the old module sent `null`, with `remaining ?? null` in `app.js`, so each API response is the same. `TieredQuestioner` lists and narrows its own bank, and no domain file reads a questioner's fields. The full suite passes: domain 999, server 358, frontend 1391, e2e 46. The `adversarial-pr-review` ran three hunters, and none proposed a finding. They compared the old and new modules on all 31 quiz types, 8,669 question keys and random filter cases, with 0 differences. QUIZ-886, a random-draw flake in `game.test.ts`, came from the run and closed the same day.
 
 Filed on 2026-11-29. The server is to be a thin layer that calls the domain.
 `server/src/player-questioner.js` does not fit that. It holds the rules that
@@ -33735,7 +33736,8 @@ compiler checks it.
 - The tests, the domain build and the lint pass
 
 ### QUIZ-886 · The three-player GameRunner test fails when the draw gives no correct answer
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. The test seeds `Math.random` with `seededRandom(1)` from `tests/support/random.ts` and restores it in an `afterEach`. It now asserts the literal first score line of that seed, `Evan now has 1/2 correct answers (MMR: 2022.5)`, in place of a pattern. A change to the developer bank changes that line. 20 full domain runs in a row passed.
 **Discovered by:** the QUIZ-885 test run on 2026-11-29. One full domain run of four failed it, and it passed 4 times alone.
 `domain/tests/game.test.ts:60` answers `3` on every one of 8 turns, and the
 answer order is a random draw. `DisplayMessages.displayRewardPlayer` prints the
@@ -33749,6 +33751,147 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 **Acceptance Criteria:**
 - The test controls the draw, or picks the correct slot on each turn
 - 20 full domain runs in a row pass it
+
+---
+## E63 — Lessons First Track Page
+
+Filed on 2026-11-29 from a grilling session on the AI-Assisted Developer
+branch card. The card showed `Junior · 0 / 2400`, a "Next step" chip, a
+"Lessons" text link, a "Climb this branch" button and "Pick topics". The user
+found the rung and the MMR number confusing. The main button started a quiz,
+and the lessons were a small link.
+
+Each lesson group in `domain/src/lessons/groups.ts` uses a bank category as its
+title. So a branch already has one unit for reading and quizzing: **topic =
+lesson group = quiz category**.
+
+**Decisions (2026-11-29):**
+- Two pages, like a book. The track page is the table of contents. The branch
+  page (`?lessons=<area>`) is the chapter.
+- A branch is complete when all its lessons are complete **and** its quiz MMR
+  reached the threshold.
+- A topic is done when all its lessons are complete **and** the player scored
+  at least 8 of 10 in one sitting that draws only that topic. Attempts have no
+  limit.
+- A topic sitting counts toward the branch MMR, as a drafted sitting does now.
+- The rung names (Junior to Staff) leave the track page. Quiz progress shows as
+  `Quiz N%` of the threshold.
+- The track card says "N of M topics done". It never names a topic, so topics
+  done out of order need no special text.
+- "Pick topics" goes. "Quiz this topic" and "Quiz the whole branch" replace it.
+  The whole-branch quiz has no lock.
+- The role test keeps today's rule: primary until the player has a score on a
+  branch, secondary after.
+
+**Not decided:** what the `/ 100` role score in the track header measures. It
+stays as it is.
+
+**The measure.** A new player sees each branch as one link with a topic bar. On
+the branch page, the main action reads a lesson, and each topic offers its own
+quiz.
+
+### QUIZ-887 · Show quiz progress as a percentage, not a rung
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the grilling session on 2026-11-29. The user called
+`Junior · 0 / 2400` confusing. The 0 is net MMR floored at zero, so a player
+who sat the branch once can see 0.
+The chip in `frontend/src/features/role-track/RoleTrack.vue` shows
+`{{ rating.label }} · {{ rating.progress }} / {{ rating.threshold }}`.
+
+**Value alone:** the branch card says how far the quiz is in one plain number.
+
+**Work:**
+- Replace the chip text with `Quiz N%`, where N is `progress / threshold`, rounded down and capped at 100
+
+**Acceptance Criteria:**
+- No rung name (Junior, Mid, Senior, Staff) shows on the track page
+- 840 of 2400 shows `Quiz 35%`, and 2600 of 2400 shows `Quiz 100%`
+- A branch never sat shows no quiz figure, as now (QUIZ-668)
+
+### QUIZ-888 · Make each branch card one link to its chapter
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-887
+**Discovered by:** the grilling session on 2026-11-29. With topic tiles on the
+track page, twelve branches made 72 tiles. The user chose two pages, a table
+of contents and a chapter, to keep each page short.
+
+**Value alone:** the track page reads as a table of contents, and one click
+opens a branch's lessons.
+
+**Work:**
+- Make the whole branch card one link to `?lessons=<area>`, with a chevron, and remove its buttons
+- Add a segmented bar, one segment for each lesson group, in group order. A segment fills when the group's lessons are complete (QUIZ-890 adds the topic pass)
+- Add the line "N of M topics done" and the line "Lessons x of y · Quiz N%"
+- Replace the "Next step" chip with an accent border and a small "Next step" label on the same card
+
+**Acceptance Criteria:**
+- A branch card holds no button or link inside its link
+- Vibe Coding shows five segments, and How LLMs Work shows six
+- Topics done out of order fill their own segments and leave gaps
+- A keyboard user reaches each card with Tab and opens it with Enter
+
+### QUIZ-889 · Give each topic on the branch page its own quiz
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the grilling session on 2026-11-29. The user wanted lessons
+first and a quiz after each topic, then a whole-branch quiz at the end.
+`frontend/src/features/lessons/LessonList.vue` shows the lessons in topic
+sections and has no quiz.
+
+**Value alone:** a player can read a topic and quiz on that topic from the same
+page.
+
+**Work:**
+- Add "Quiz the whole branch" to the branch page header
+- Add "Quiz this topic" to each topic section. It starts a branch sitting drafted to that one category
+- Show each topic's progress as one dot for each lesson
+- Show a "Read" button on the first unread lesson in reading order
+- Remove "Pick topics" from the track page
+
+**Acceptance Criteria:**
+- "Quiz this topic" on Tokens & Training starts a sitting where every question carries that category
+- The `#<topic>` link from the results screen still scrolls to its section (QUIZ-629)
+- Exactly one primary button shows on the page
+
+### QUIZ-890 · Record a topic pass at 8 of 10
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-889
+**Discovered by:** the grilling session on 2026-11-29. The user chose that a
+topic is done only after its lessons **and** its quiz. The server stores MMR
+for each branch, not for each topic, so nothing records a topic result now.
+
+**Value alone:** a topic segment fills only when the player read it and showed
+that they know it.
+
+**Work:**
+- Store a pass for each player and each topic when a sitting drafted to that one topic ends with at least 8 of 10 correct
+- A migration adds the store. The deploy runs it before the code that uses it
+- Send the passed topics with `/api/track` and `/api/lessons`
+- A topic segment and a topic section show done only with all lessons complete and a pass
+
+**Acceptance Criteria:**
+- 8 of 10 records a pass, and 7 of 10 does not
+- A sitting drafted to two topics records no pass
+- A pass recorded before the lessons are complete counts when the last lesson is complete
+- `npm run check:schema` passes after the migration
+
+### QUIZ-891 · Complete a branch only when its lessons are complete too
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the grilling session on 2026-11-29. The user chose that a
+branch needs both its lessons and its quiz threshold. Now `progress.complete`
+uses only the MMR.
+
+**Value alone:** "✓ Complete" means that the player read the branch and passed
+its quiz.
+
+**Work:**
+- Set a branch complete only when all its lessons are complete and the MMR reached the threshold
+- Use the same rule for "N of M branches complete" in the track header and for the next-step branch
+
+**Acceptance Criteria:**
+- A branch at the threshold with one unread lesson does not show "✓ Complete"
+- A branch with no lessons keeps the MMR rule alone
+- A branch that is complete by MMR alone loses "✓ Complete" until its lessons are complete. This replaces the permanent completion of QUIZ-152
+- The `/ 100` role score does not change
 
 ---
 ## Summary Table
@@ -34623,4 +34766,9 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-883 | Move question-key.js into domain/src                                                                                          | E62 Player Questioner In Domain              | P3 | Yes        |
 | QUIZ-884 | Move player-questioner.js into domain/src/questioners                                                                          | E62 Player Questioner In Domain              | P3 | Yes        |
 | QUIZ-885 | Let TieredQuestioner filter its own bank                                                                                       | E62 Player Questioner In Domain              | P3 | Yes        |
-| QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain              | P3 | No        |
+| QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain              | P3 | Yes       |
+| QUIZ-887 | Show quiz progress as a percentage, not a rung                                                                               | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-888 | Make each branch card one link to its chapter                                                                                 | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-889 | Give each topic on the branch page its own quiz                                                                               | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-891 | Complete a branch only when its lessons are complete too                                                                      | E63 Lessons First Track Page                 | P2 | No        |
