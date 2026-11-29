@@ -1,6 +1,6 @@
 ---
 name: writing-a-lesson
-description: Use when a bank needs its next batch of lessons in domain/src/lessons/<area>.ts (kebab-case, so llm-apis.ts for llm_apis), or when a QUIZ- ticket asks for a lesson batch. Also use when scripts/check-lessons.mjs reports claims with no lesson. Also use when the domain build fails a lesson on its word count, a paragraph or an apply step. Also use when a reviewer finds lesson text that states more than its ledger row.
+description: Use when a bank needs its next batch of lessons in domain/src/lessons/<area>.ts (kebab-case, so llm-apis.ts for llm_apis), or when a QUIZ- ticket asks for a lesson batch. Also use when domain/scripts/check-lessons.ts reports claims with no lesson. Also use when the domain build fails a lesson on its word count, a paragraph or an apply step. Also use when a reviewer finds lesson text that states more than its ledger row.
 ---
 
 # Writing a Lesson
@@ -25,8 +25,8 @@ The build now catches the second failure. No script catches the first failure,
 so step 5 is a read of each sentence against its row.
 
 **Confirmed baseline:** on 2026-11-08,
-`node .claude/skills/writing-a-lesson/scripts/claims-without-lesson.mjs agentic_coding`
-listed 34 claims with no lesson, and `llm_apis` listed 116. `scripts/check-lessons.mjs`
+`npm run claims-without-lesson -- agentic_coding` in `domain/`
+listed 34 claims with no lesson, and `llm_apis` listed 116. `domain/scripts/check-lessons.ts`
 prints a count only for an area that already has a lesson. So it prints nothing
 for the next bank, and the ids come from the skill script (log entry 1).
 
@@ -42,7 +42,7 @@ through a skill" in the design note:
 | The ledger grades the claims | The same ledger, with no new research unless a lesson needs it |
 | `claim-budget.mjs` chooses claims for each tier | A script lists the claims in each bank that have no lesson |
 | Only `strong` and `moderate` claims key an answer | The same rule for what a lesson teaches as fact |
-| `generate-citations.mjs --check` fails the build | `scripts/check-lessons.mjs` checks each lesson against the rules in **Invariants** below |
+| `generate-citations.mjs --check` fails the build | `domain/scripts/check-lessons.ts` checks each lesson against the rules in **Invariants** below |
 | `sharpening-quiz-questions` sets the style | The skill sets the style and the word limit |
 | One ticket for each round, with a stop and a commit | One ticket for each batch of lessons, with a stop and a commit |
 
@@ -50,7 +50,7 @@ through a skill" in the design note:
 
 - "Write the next lessons for Agents & Tool Use"
 - "Add a lesson batch for `llm_apis`"
-- `scripts/check-lessons.mjs` prints `<area>: <n> claims have no lesson`
+- `domain/scripts/check-lessons.ts` prints `<area>: <n> claims have no lesson`
 - The domain build prints `<id>: <n> words`, a paragraph message or an apply step message
 - A reviewer says that a lesson sentence is not in its ledger row
 
@@ -76,7 +76,7 @@ lesson then has no question link (design note, question 4, and log entry 2).
 
 ## Invariants
 
-Check with `node scripts/check-lessons.mjs`. The domain build runs it last, so
+Check with `npm run check-lessons` in `domain/`. The domain build runs it last, so
 `npm run build` in `domain/` fails on each breach.
 
 - **A lesson has at most 900 words of prose.** That is a read of 4 minutes or
@@ -90,7 +90,7 @@ Check with `node scripts/check-lessons.mjs`. The domain build runs it last, so
   `<id>: game lesson has ...` for each missing part.
 - **Each prose paragraph has 3 to 5 sentences.** A paragraph of one or two
   sentences reads as a note, and the user rejected that in the QUIZ-542 read.
-  `sentenceCount` in `domain/src/lessons/lesson-check.ts` states the sentence rule.
+  `sentenceCount` in `domain/scripts/checks/lesson-check.ts` states the sentence rule.
 - **Each `apply` step is one sentence.** A step of two sentences is a paragraph in
   a list (log entry 48).
 - **The `order` names each page of the lesson once.** The page shows its steps
@@ -126,8 +126,7 @@ Build `domain/` first. The script reads the built output in
 for the area, and open the ledger:
 
 ```bash
-cd domain && npm run build && cd ..
-node .claude/skills/writing-a-lesson/scripts/claims-without-lesson.mjs <area>
+cd domain && npm run claims-without-lesson -- <area> && cd ..
 ```
 
 If the script exits 1, the area has no claim without a lesson. Check the area
@@ -334,7 +333,7 @@ in the `aside` of the first finding (log entry 343).
 Set `order` on the lesson: `['idea', 'gapGuesser', 'findings', 'show',
 'shipIt', 'close', 'sources']`, with `game` after `idea` and `detective` after
 `findings` when the lesson has them. `orderProblems` in
-`domain/src/lessons/lesson-check.ts` fails an order that leaves out a page or
+`domain/scripts/checks/lesson-check.ts` fails an order that leaves out a page or
 names a page that the lesson does not have.
 
 **The core (QUIZ-607).** Give each lesson these parts besides its findings:
@@ -367,7 +366,7 @@ A lesson can carry an optional `game` (QUIZ-595): three rounds in which the read
 picks the option with the higher value, then a `finding`. The page draws it after
 the idea. `same-request-different-words` is the worked example. Set
 `illustrative: true` unless every value is in the text of the game's claim, and
-`scripts/check-lessons.mjs` fails a sourced value that is not. Write the `finding`
+`domain/scripts/check-lessons.ts` fails a sourced value that is not. Write the `finding`
 from the claim row, as you write an apply step. A skill for games alone is
 deferred until three lessons carry one.
 
@@ -486,7 +485,7 @@ a short string, not in the finding text. Read these against the row once more:
   boundary does not fit, drop the model or a count, and keep the year and "one
   study" (log entry QUIZ-776-6).
 - A finding badge holds at most 8 words (`MAX_BADGE_WORDS` in
-  `domain/src/lessons/lesson-check.ts`). If the badge does not fit, drop a
+  `domain/scripts/checks/lesson-check.ts`). If the badge does not fit, drop a
   sample count first, because the finding text keeps it. Keep the year and the
   model, or "models not named". In E55, five batches wrote a badge over the
   limit, and a read fix pushed two more over (log entries QUIZ-787-6 and

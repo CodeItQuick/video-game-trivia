@@ -28,7 +28,7 @@
 ## Testing Posture
 
 - **Methodology**: test-after
-- **Methodology evidence**: The root `CLAUDE.md` says "Write tests after the production code is written" for feature work. The org default is also test-after. The git history shows no test-first commits for lesson batches. Lesson content is checked by the domain build (`scripts/check-lessons.mjs`), not by a test that is written first.
+- **Methodology evidence**: The root `CLAUDE.md` says "Write tests after the production code is written" for feature work. The org default is also test-after. The git history shows no test-first commits for lesson batches. Lesson content is checked by the domain build (`domain/scripts/check-lessons.ts`), not by a test that is written first.
 - **Ordering**: We write the production code or lesson content for a step, then update and run that layer's tests.
 - After each task, we run the tests, the TypeScript build and the linter, in that order (root `CLAUDE.md`, rule 4). The linter is `npm run lint:domain` from the root.
 - Test runner: Vitest in `domain/`, `server/` and `frontend/`. Playwright (Chromium only) for `e2e/`. Root `npm test` runs all four.

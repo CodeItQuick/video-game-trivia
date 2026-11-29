@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { claimsWithoutLesson, lessonProblems, sentenceCount } from '../src/lessons/lesson-check.js';
+import { claimsWithoutLesson, lessonProblems, sentenceCount } from '../scripts/checks/lesson-check.js';
 import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';

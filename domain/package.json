@@ -5,7 +5,9 @@
   "scripts": {
     "start": "ts-node --project tsconfig.json src/index.ts",
     "test": "vitest",
-    "build": "node scripts/generate-citations.mjs --check && tsc && node ../scripts/check-lessons.mjs",
+    "build": "node scripts/generate-citations.mjs --check && tsc && npm run check-lessons",
+    "check-lessons": "ts-node --project scripts/tsconfig.json scripts/check-lessons.ts",
+    "claims-without-lesson": "ts-node --project scripts/tsconfig.json scripts/claims-without-lesson.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { bossQuestions, lessonBanks } from '../src/lessons/boss-fight.js';
 import { allLessons } from '../src/lessons/index.js';
-import { pickedGames } from '../src/lessons/lesson-check.js';
+import { pickedGames } from '../scripts/checks/lesson-check.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
 import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
