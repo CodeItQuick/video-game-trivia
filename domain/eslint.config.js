@@ -9,6 +9,8 @@ import unicorn from 'eslint-plugin-unicorn';
 const compat = new FlatCompat();
 
 export default [
+  // Generated reports, gitignored. QUIZ-882.
+  { ignores: ['coverage/', 'reports/'] },
   js.configs.recommended,
   ...compat.extends('plugin:@typescript-eslint/recommended'),
   sonarjs.configs.recommended,

@@ -33497,7 +33497,8 @@ The cost: the "line coverage must not go down" check cannot be trusted for
 - The main tree and a clean worktree report the same server line coverage
 
 ### QUIZ-882 · The domain lint reads the coverage report
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `domain/eslint.config.js` ignores the gitignored `coverage/` and `reports/` folders. With `domain/coverage/` on disk, `npm run lint:domain` reports 0 errors and 11 warnings. No rule is off.
 **Discovered by:** the E61 lint check on 2026-11-29.
 `domain/eslint.config.js` ignores no folder. After `npm run coverage`, the
 gitignored `domain/coverage/` holds three generated `.js` files, and
@@ -33631,6 +33632,102 @@ follows the same rules as the rest of `domain/`.
 - `npx eslint scripts/generate-citations.mjs` in `domain/` reports 0 errors, with no rule off and no `eslint-disable` comment
 - `npm run generate:citations` leaves `git status` clean
 - `--dry-run` and `--area agile --area security --dry-run` print the same output as before the change, and `--area nope` prints the same error
+
+## E62 — Player Questioner In Domain
+
+Filed on 2026-11-29. The server is to be a thin layer that calls the domain.
+`server/src/player-questioner.js` does not fit that. It holds the rules that
+choose the questions of a sitting: it removes answered questions, requeues up
+to `REQUEUE_LIMIT` wrong answers, applies drafted topics, counts tags, and finds
+the top-tier MMR of a bank. None of it uses HTTP or a database. It also finds
+the tier arrays of a `TieredQuestioner` by reflection, because those arrays are
+private in TypeScript.
+
+Target layout:
+
+```
+domain/src/question-key.ts                     (from server/src/question-key.js)
+domain/src/questioners/player-questioner.ts    (from server/src/player-questioner.js)
+```
+
+**The measure.** `server/src/` holds no `player-questioner.js` and no
+`question-key.js`. The server imports both from `./domain/dist/`. Each API
+response is the same as before.
+
+**Rules.** The domain `tsconfig.json` already sets `"types": ["node"]`, so
+`node:crypto` is available there. Each move uses `git mv`, so the history
+follows the file. The behavior does not change in E62: a defect found during the
+move gets its own ticket. The domain does not import a store. `roleTrackForPlayer`
+receives the store as an argument, as it does now.
+
+### QUIZ-883 · Move question-key.js into domain/src
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** a review on 2026-11-29 of which server files hold domain rules.
+`questionKey` is the content key of a `Question`. `app.js`, `session-codec.js`
+and `player-questioner.js` use it, and the domain cannot, because it is in the
+server. QUIZ-884 needs it in the domain.
+
+**Value alone:** the key that names a question lives beside `Question`, and the
+domain can use it.
+
+**Work:**
+- `git mv server/src/question-key.js domain/src/question-key.ts`, and add the types
+- Change the imports in `server/src/app.js`, `server/src/session-codec.js`, `server/src/player-questioner.js` and `server/tests/requeue.test.js` to `./domain/dist/question-key`
+- Add `domain/tests/question-key.test.ts`: the same question gives the same key, a changed answer gives a new key, and two questions with one stem give two keys
+
+**Acceptance Criteria:**
+- `server/src/question-key.js` does not exist
+- A key from the domain function equals a key from the old function for the same question (record one literal before the move)
+- The tests, the domain build and the lint pass
+
+### QUIZ-884 · Move player-questioner.js into domain/src/questioners
+**Type:** Refactor | **Priority:** P3
+**Depends on:** QUIZ-883
+**Discovered by:** a review on 2026-11-29 of which server files hold domain rules.
+The server calls `questionerForPlayer`, `roleTrackForPlayer`, `bankTags`,
+`reportedTags`, `bankQuestions`, `isRoleTrackType` and `topTierMmrFor`, and
+reads `REQUEUE_LIMIT` and `MAX_DRAFTED_TAGS`. Only the server tests cover these
+rules, and they cover them through HTTP.
+
+**Value alone:** the rules that choose the questions of a sitting are in the
+domain, with domain tests, and the server calls them.
+
+**Work:**
+- `git mv server/src/player-questioner.js domain/src/questioners/player-questioner.ts`, and add the types
+- Give `roleTrackForPlayer` an interface for its store argument, with `keysFor` and `wrongKeysFor` only
+- Keep `bankFields` as it is. QUIZ-885 replaces it
+- Change the import in `server/src/app.js`, and in `server/tests/branch-threshold.test.js`, `drafted-topics.test.js`, `requeue.test.js` and `returning-player.test.js`, to `./domain/dist/questioners/player-questioner`
+- Update the path in `.claude/skills/converting-a-bank-to-categories/SKILL.md`
+- Add `domain/tests/player-questioner.test.ts`: the answered filter, the requeue limit, a drafted tag, and an exhausted bank
+
+**Acceptance Criteria:**
+- `server/src/player-questioner.js` does not exist
+- The server tests pass with no change other than the import paths
+- No live file names `server/src/player-questioner.js`
+- The tests, the domain build and the lint pass
+
+### QUIZ-885 · Let TieredQuestioner filter its own bank
+**Type:** Refactor | **Priority:** P3
+**Depends on:** QUIZ-884
+**Discovered by:** the QUIZ-884 plan on 2026-11-29.
+`bankFields` finds the tier arrays by reflection on the fields of a questioner,
+and `questionerForPlayer` writes over them. The arrays are `private` in
+`tiered-questioner.ts`, so a rename of a field breaks the filter, and the
+TypeScript build does not see it. In the domain, the questioner can do this
+work itself.
+
+**Value alone:** the filter uses a public method of `TieredQuestioner`, and the
+compiler checks it.
+
+**Work:**
+- Add a public method to `TieredQuestioner` that returns every question in the bank, and one that keeps only the questions that pass a predicate
+- Use them in `player-questioner.ts`, and delete `bankFields`
+- Add tests for the two methods in `domain/tests/tiered-questioner.test.ts`
+
+**Acceptance Criteria:**
+- No domain file reads a questioner's fields with `Object.entries`
+- The server tests pass with no change
+- The tests, the domain build and the lint pass
 
 ---
 ## Summary Table
@@ -34501,4 +34598,7 @@ follows the same rules as the rest of `domain/`.
 | QUIZ-879 | Move lesson-check.ts into domain/scripts/checks and run the check with ts-node                                                | E61 Domain Scripts                           | P3 | Yes        |
 | QUIZ-880 | Move claims-without-lesson into domain/scripts                                                                                | E61 Domain Scripts                           | P3 | Yes        |
 | QUIZ-881 | Lint errors in generate-citations.mjs                                                                                          | E61 Domain Scripts                           | P3 | Yes        |
-| QUIZ-882 | The domain lint reads the coverage report                                                                                      | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-882 | The domain lint reads the coverage report                                                                                      | E60 Lint Error Fixes                         | P3 | Yes        |
+| QUIZ-883 | Move question-key.js into domain/src                                                                                          | E62 Player Questioner In Domain              | P3 | No        |
+| QUIZ-884 | Move player-questioner.js into domain/src/questioners                                                                          | E62 Player Questioner In Domain              | P3 | No        |
+| QUIZ-885 | Let TieredQuestioner filter its own bank                                                                                       | E62 Player Questioner In Domain              | P3 | No        |
