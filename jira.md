@@ -33755,6 +33755,8 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 ---
 ## E63 — Lessons First Track Page
 
+**E63 is complete, 2026-11-29.** The track page is a table of contents: each branch card is one link to its chapter, with a topic bar, "N of M topics done" and "Lessons x of y · Quiz N%". No rung name shows, and "Pick topics" is gone. The chapter shows each topic's lessons as rows, with "Quiz this topic" and "Quiz the whole branch". A sitting on one topic passes it at 8 of 10 (migration `011_topic_pass.sql`), and a branch is complete only with its lessons and its quiz threshold. Backend Developer is hidden until it has lessons, so `/` opens AI-Assisted Developer. The full suite passes: domain 1005, server 374, frontend 1400, e2e 48. The `interface-review` fixed one finding, the topic in each topic quiz button's screen reader name. The `adversarial-pr-review` ran 8 hunters and 5 refuters: 14 of 15 findings survived. Three major ones were fixed: a spent topic now recycles (`ad15c9ad`), and route and page tests now cover the lesson gate and the topic replay. QUIZ-893 to QUIZ-897 hold the 11 minor ones.
+
 Filed on 2026-11-29 from a grilling session on the AI-Assisted Developer
 branch card. The card showed `Junior · 0 / 2400`, a "Next step" chip, a
 "Lessons" text link, a "Climb this branch" button and "Pick topics". The user
@@ -33862,7 +33864,7 @@ page.
 
 ### QUIZ-890 · Record a topic pass at 8 of 10
 **Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
-**Shipped:** 2026-11-29. `server/src/topic-pass.js` stores passes (memory and Postgres), and migration `011_topic_pass.sql` adds the `topic_pass` table. A sitting drafted to one topic passes it at 8 of 10 (`TOPIC_PASS_MARK`). `/api/track` sends `passed` on each topic. The card counts a topic done when its lessons are complete and its quiz is passed. The chapter shows "✓ Quiz passed" and "Quiz again", and the results screen says "Topic passed." or "You need 8 to pass this topic.". Play again keeps the topic. A deploy must run `npm run migrate -- 011`, then `npm run check:schema`.
+**Shipped:** 2026-11-29. `server/src/topic-pass.js` stores passes (memory and Postgres), and migration `011_topic_pass.sql` adds the `topic_pass` table. A sitting drafted to one topic passes it at 8 of 10 (`TOPIC_PASS_MARK`). `/api/track` sends `passed` on each topic. The card counts a topic done when its lessons are complete and its quiz is passed. The chapter shows "✓ Quiz passed" and "Quiz again", and the results screen says "Topic passed." or "You need 8 to pass this topic.". Play again keeps the topic. A deploy must run `npm run migrate -- 011`, then `npm run check:schema`. The chapter reads the passes from `/api/track`, not `/api/lessons` as the Work list said: the chapter already reads that route for its topics. The adversarial review found that a spent topic refused to start, so it could never be passed. `ad15c9ad` lets a sitting on one topic recycle that topic.
 **Depends on:** QUIZ-889
 **Discovered by:** the grilling session on 2026-11-29. The user chose that a
 topic is done only after its lessons **and** its quiz. The server stores MMR
@@ -33887,7 +33889,7 @@ that they know it.
 
 ### QUIZ-891 · Complete a branch only when its lessons are complete too
 **Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
-**Shipped:** 2026-11-29. `/api/track` sends `progress.complete` as the stored completion and `areAllLessonsCompleted` (`domain/src/lessons/lesson-view.ts`). The stored completion stays permanent, and the lessons are a second gate on top of it, so a branch complete by MMR alone shows complete again once its lessons are. The track header count and the next-step branch read the same field. A branch with no lessons keeps the quiz rule alone. The domain tests pin the rule; the server change is one line of wiring, and no route test reaches a stored completion.
+**Shipped:** 2026-11-29. `/api/track` sends `progress.complete` as the stored completion and `areAllLessonsCompleted` (`domain/src/lessons/lesson-view.ts`). The stored completion stays permanent, and the lessons are a second gate on top of it, so a branch complete by MMR alone shows complete again once its lessons are. The track header count and the next-step branch read the same field. A branch with no lessons keeps the quiz rule alone. The domain tests pin the rule, and `server/tests/lesson-gate-route.test.js` checks the route: a branch past its threshold with one unread lesson is not complete, then is complete after that lesson.
 **Discovered by:** the grilling session on 2026-11-29. The user chose that a
 branch needs both its lessons and its quiz threshold. Now `progress.complete`
 uses only the MMR.
@@ -33928,6 +33930,87 @@ opens it when no `?track=` is given.
 - The e2e tests that open `/` expect AI-Assisted Developer
 
 **Show the track again when:** Backend Developer has lessons for its branches.
+
+### QUIZ-893 · Show one primary button on a chapter whose lessons are all read
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E63 adversarial review on 2026-11-29. QUIZ-889 says that exactly one primary button
+shows on the branch page. In `frontend/src/features/lessons/LessonList.vue`
+the primary button is Start or Continue, with `v-if="nextUp"`. When every lesson
+is complete, or the branch has no lessons, the only header button is the
+secondary "Quiz the whole branch". The page then has no primary action at the
+moment that the whole-branch quiz is the next step. The test "shows exactly one
+primary button" mounts only a chapter with unread lessons.
+
+**Value alone:** a player who finished the reading sees the branch quiz as the next step.
+
+**Work:**
+- Make "Quiz the whole branch" primary when no lesson is left to read
+
+**Acceptance Criteria:**
+- A chapter with every lesson complete shows exactly one primary button, "Quiz the whole branch"
+- A chapter with no lessons shows the same
+- A chapter with unread lessons keeps Start or Continue as its one primary button
+
+### QUIZ-894 · Show a topic pass that fell back to memory, or stop saying it is kept
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E63 adversarial review on 2026-11-29. The doc of `PostgresTopicPasses` in
+`server/src/topic-pass.js` says that a failed write lands in memory, "so the
+result is not lost for the session". `passedFor` never reads that fallback, so
+a pass written while the database is down does not show until a later sitting
+passes the topic again. `server/tests/topic-pass.test.js` checks only that the
+failed write does not throw. `lesson-progress.js` states the same trade-off
+honestly.
+
+**Value alone:** the code and its doc agree on what a failed write keeps.
+
+**Work:**
+- Either merge the fallback into the result of `passedFor`, or correct the doc to say that a read answers nothing from the fallback
+
+**Acceptance Criteria:**
+- A test writes a pass to an unreachable database, reads it back, and asserts the chosen result
+
+### QUIZ-895 · Give the topic pass mark one source
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E63 adversarial review on 2026-11-29. `TOPIC_PASS_MARK = 8` is declared in
+`server/src/topic-pass.js` and again in
+`frontend/src/features/game-over/GameOver.vue`. Nothing ties the two. If one
+changes, the results screen says "Topic passed." for a sitting that the server
+did not record as a pass.
+
+**Value alone:** the results screen and the stored pass use the same mark.
+
+**Work:**
+- Send the mark from the server, for example on each topic of `/api/track` or with the end of the sitting, and read it in `GameOver.vue`
+
+**Acceptance Criteria:**
+- The frontend holds no literal pass mark
+- A test fails if the mark that the results screen uses differs from the server's
+
+### QUIZ-896 · Close the test gaps that the E63 review found
+**Type:** Test | **Priority:** P3
+**Discovered by:** the E63 adversarial review on 2026-11-29. Each gap below lets a regression pass the suite.
+- No route test checks that a claim moves topic passes to the account, or that a player delete removes them (`topicPasses.reassign` and `forget` in `server/src/app.js`).
+- `frontend/test/features/role-track/role-track.test.ts` has an `it.each` row that asserts the card text does not contain '/'. The quiz figure is now `Quiz N%`, so the row cannot fail.
+- E63 deleted the RoleTrack test "carries the recycle notice up with the sitting", and no test replaced it.
+- `frontend/test/features/lessons/lesson-list.test.ts` has no test of the header quiz figure at the 100% cap, or of no figure for a branch never sat.
+- `e2e/role-track.spec.ts` "a topic quiz starts from the branch lessons" checks only that a sitting starts, not that it is drafted to the topic.
+
+**Value alone:** each of these behaviors has a test that fails when it breaks.
+
+**Acceptance Criteria:**
+- Each gap above has a test, and each new test fails when the behavior it covers is removed
+
+### QUIZ-897 · Tidy two leftovers of the E63 change
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E63 adversarial review on 2026-11-29.
+- The comment above `onReplay` in `frontend/src/pages/GamePage.vue` says that topic picks are not carried, but the code now carries the topic of a topic sitting.
+- `startType` in `frontend/src/features/role-track/RoleTrack.vue` has one caller, so its `tags` and `startingId` parameters always get `[]` and `ROLE_TEST`.
+
+**Value alone:** the code says what it does, with no parameter that carries nothing.
+
+**Acceptance Criteria:**
+- The `onReplay` comment describes the topic replay
+- `startType` takes no parameter that has only one value
 
 ---
 ## Summary Table
@@ -34809,3 +34892,8 @@ opens it when no `?track=` is given.
 | QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-891 | Complete a branch only when its lessons are complete too                                                                      | E63 Lessons First Track Page                 | P2 | Yes       |
 | QUIZ-892 | Hide the Backend Developer track until it has lessons                                                                         | E63 Lessons First Track Page                 | P2 | Yes       |
+| QUIZ-893 | Show one primary button on a chapter whose lessons are all read | E63 Lessons First Track Page | P3 | No |
+| QUIZ-894 | Show a topic pass that fell back to memory, or stop saying it is kept | E63 Lessons First Track Page | P3 | No |
+| QUIZ-895 | Give the topic pass mark one source | E63 Lessons First Track Page | P3 | No |
+| QUIZ-896 | Close the test gaps that the E63 review found | E63 Lessons First Track Page | P3 | No |
+| QUIZ-897 | Tidy two leftovers of the E63 change | E63 Lessons First Track Page | P3 | No |
