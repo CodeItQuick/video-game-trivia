@@ -30725,6 +30725,7 @@ that the cut drops from the badge.
 
 ### QUIZ-796 · A branch play-through in role-track.spec.ts failed once and passed on rerun
 **Type:** Tech Debt | **Priority:** P3
+**Seen again:** 2026-11-29, in the E63 full run (47 of 48) and in 1 of 72 runs of `--repeat-each=3`. The failed assertion is `e2e/role-track.spec.ts:100`, `expect(await positionInSitting(page).textContent()).not.toBe(previousPosition)`: the position line did not change after an answer within the wait.
 **Discovered by:** the E55 Build and Test run on 2026-11-22. The full `npm test`
 failed one Playwright test in `e2e/role-track.spec.ts`, from the
 "every branch plays end to end" block ("<branch> reaches its own results
