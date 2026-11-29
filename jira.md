@@ -33829,6 +33829,7 @@ opens a branch's lessons.
 - Vibe Coding shows five segments, and How LLMs Work shows six
 - Topics done out of order fill their own segments and leave gaps
 - A keyboard user reaches each card with Tab and opens it with Enter
+- A branch with no lessons (AI Security, Responsible AI) stays on the track and still links to a chapter. Its card says "Lessons coming soon" in place of the lesson count. Its chapter shows "Lessons coming soon" in each topic section in place of lesson rows, and keeps "Quiz this topic" and "Quiz the whole branch"
 
 ### QUIZ-889 · Give each topic on the branch page its own quiz
 **Type:** Feature | **Priority:** P2
@@ -33845,12 +33846,16 @@ page.
 - Add "Quiz this topic" to each topic section. It starts a branch sitting drafted to that one category
 - Show each topic's progress as one dot for each lesson
 - Show a "Read" button on the first unread lesson in reading order
+- Replace the large lesson cards (E40) with short rows: a check mark when complete, the title and the minutes
+- Show "Lessons x of y · Quiz N%" in the branch page header
 - Remove "Pick topics" from the track page
 
 **Acceptance Criteria:**
 - "Quiz this topic" on Tokens & Training starts a sitting where every question carries that category
 - The `#<topic>` link from the results screen still scrolls to its section (QUIZ-629)
 - Exactly one primary button shows on the page
+- Each lesson is one row with its status, title and minutes, and the row opens the lesson
+- The header shows the same lesson count and Quiz % as the branch card on the track page
 
 ### QUIZ-890 · Record a topic pass at 8 of 10
 **Type:** Feature | **Priority:** P2
@@ -33872,6 +33877,8 @@ that they know it.
 - 8 of 10 records a pass, and 7 of 10 does not
 - A sitting drafted to two topics records no pass
 - A pass recorded before the lessons are complete counts when the last lesson is complete
+- After a topic sitting, the results screen gives the score and the pass mark: "7 of 10. You need 8 to pass this topic." or "8 of 10. Topic passed."
+- On the branch page, a passed topic shows "✓ Quiz passed" in place of "Quiz this topic", and a player can still start that topic quiz again
 - `npm run check:schema` passes after the migration
 
 ### QUIZ-891 · Complete a branch only when its lessons are complete too
@@ -33892,6 +33899,29 @@ its quiz.
 - A branch with no lessons keeps the MMR rule alone
 - A branch that is complete by MMR alone loses "✓ Complete" until its lessons are complete. This replaces the permanent completion of QUIZ-152
 - The `/ 100` role score does not change
+
+### QUIZ-892 · Hide the Backend Developer track until it has lessons
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the E63 gap review on 2026-11-29. No Backend Developer
+branch has lessons, so QUIZ-888 would make eleven cards that open a chapter
+with no reading. The user chose to hide the track until its lessons exist.
+`frontend/src/track-link.ts` lists it in `LINKABLE_TRACKS`, and `RoleTrack.vue`
+opens it when no `?track=` is given.
+
+**Value alone:** a player sees only the track that has lessons, and `/` opens it.
+
+**Work:**
+- Remove Backend Developer from the navbar
+- Open AI-Assisted Developer at `/`
+- Keep the track data, the banks and the questioners. Nothing is deleted
+
+**Acceptance Criteria:**
+- The navbar names only AI-Assisted Developer
+- `/` opens AI-Assisted Developer
+- `?track=backend-developer` still opens the track, so an old link does not break
+- The e2e tests that open `/` expect AI-Assisted Developer
+
+**Show the track again when:** Backend Developer has lessons for its branches.
 
 ---
 ## Summary Table
@@ -34772,3 +34802,4 @@ its quiz.
 | QUIZ-889 | Give each topic on the branch page its own quiz                                                                               | E63 Lessons First Track Page                 | P2 | No        |
 | QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | No        |
 | QUIZ-891 | Complete a branch only when its lessons are complete too                                                                      | E63 Lessons First Track Page                 | P2 | No        |
+| QUIZ-892 | Hide the Backend Developer track until it has lessons                                                                         | E63 Lessons First Track Page                 | P2 | No        |
