@@ -33635,6 +33635,8 @@ follows the same rules as the rest of `domain/`.
 
 ## E62 — Player Questioner In Domain
 
+**E62 is complete, 2026-11-29.** `server/src/` holds no `player-questioner.js` and no `question-key.js`. The server requires both from `./domain/dist/`, and the domain sends `undefined` where the old module sent `null`, with `remaining ?? null` in `app.js`, so each API response is the same. `TieredQuestioner` lists and narrows its own bank, and no domain file reads a questioner's fields. The full suite passes: domain 999, server 358, frontend 1391, e2e 46. The `adversarial-pr-review` ran three hunters, and none proposed a finding. They compared the old and new modules on all 31 quiz types, 8,669 question keys and random filter cases, with 0 differences. QUIZ-886, a random-draw flake in `game.test.ts`, came from the run and stays open.
+
 Filed on 2026-11-29. The server is to be a thin layer that calls the domain.
 `server/src/player-questioner.js` does not fit that. It holds the rules that
 choose the questions of a sitting: it removes answered questions, requeues up
@@ -33661,7 +33663,8 @@ move gets its own ticket. The domain does not import a store. `roleTrackForPlaye
 receives the store as an argument, as it does now.
 
 ### QUIZ-883 · Move question-key.js into domain/src
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `d97bb819`. `domain/src/question-key.ts` replaces the server file, and `app.js`, `session-codec.js`, `player-questioner` and `requeue.test.js` require it from the dist. `domain/tests/question-key.test.ts` pins `hHVSnlBQnwde`, the key that the old function gave the first `software_testing` question.
 **Discovered by:** a review on 2026-11-29 of which server files hold domain rules.
 `questionKey` is the content key of a `Question`. `app.js`, `session-codec.js`
 and `player-questioner.js` use it, and the domain cannot, because it is in the
@@ -33681,7 +33684,8 @@ domain can use it.
 - The tests, the domain build and the lint pass
 
 ### QUIZ-884 · Move player-questioner.js into domain/src/questioners
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `d6cecf8c`. `domain/src/questioners/player-questioner.ts` is typed, with an `AnsweredStore` type for the store. It returns `undefined` where the server module returned `null`, and `app.js` sends `questionsRemaining: remaining ?? null`. The server tests changed only their import paths. `domain/tests/player-questioner.test.ts` covers the answered filter, the requeue limit, a drafted tag, an exhausted bank and a Likert quiz.
 **Depends on:** QUIZ-883
 **Discovered by:** a review on 2026-11-29 of which server files hold domain rules.
 The server calls `questionerForPlayer`, `roleTrackForPlayer`, `bankTags`,
@@ -33707,7 +33711,8 @@ domain, with domain tests, and the server calls them.
 - The tests, the domain build and the lint pass
 
 ### QUIZ-885 · Let TieredQuestioner filter its own bank
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `aec5f238`. `TieredQuestioner` has `allQuestions()` and `keepOnly()`, and `bankFields` is deleted. `topTierMmrFor` also read MBTI, folklore and grade-the-claim by reflection, and a top MMR of zero would complete those branches on the first answer. So those three classes also got `allQuestions()`, which keeps their top MMR at 100. Two tests in `tiered-questioner.test.ts` cover the methods.
 **Depends on:** QUIZ-884
 **Discovered by:** the QUIZ-884 plan on 2026-11-29.
 `bankFields` finds the tier arrays by reflection on the fields of a questioner,
@@ -33728,6 +33733,22 @@ compiler checks it.
 - No domain file reads a questioner's fields with `Object.entries`
 - The server tests pass with no change
 - The tests, the domain build and the lint pass
+
+### QUIZ-886 · The three-player GameRunner test fails when the draw gives no correct answer
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the QUIZ-885 test run on 2026-11-29. One full domain run of four failed it, and it passed 4 times alone.
+`domain/tests/game.test.ts:60` answers `3` on every one of 8 turns, and the
+answer order is a random draw. `DisplayMessages.displayRewardPlayer` prints the
+line that the test matches only after a correct answer. If no turn draws the
+correct answer into slot 3, the line never prints, and the test fails.
+
+The cost: a red domain suite that no change caused, which reads as a regression.
+
+**Value alone:** the test gives the same result on every run.
+
+**Acceptance Criteria:**
+- The test controls the draw, or picks the correct slot on each turn
+- 20 full domain runs in a row pass it
 
 ---
 ## Summary Table
@@ -34599,6 +34620,7 @@ compiler checks it.
 | QUIZ-880 | Move claims-without-lesson into domain/scripts                                                                                | E61 Domain Scripts                           | P3 | Yes        |
 | QUIZ-881 | Lint errors in generate-citations.mjs                                                                                          | E61 Domain Scripts                           | P3 | Yes        |
 | QUIZ-882 | The domain lint reads the coverage report                                                                                      | E60 Lint Error Fixes                         | P3 | Yes        |
-| QUIZ-883 | Move question-key.js into domain/src                                                                                          | E62 Player Questioner In Domain              | P3 | No        |
-| QUIZ-884 | Move player-questioner.js into domain/src/questioners                                                                          | E62 Player Questioner In Domain              | P3 | No        |
-| QUIZ-885 | Let TieredQuestioner filter its own bank                                                                                       | E62 Player Questioner In Domain              | P3 | No        |
+| QUIZ-883 | Move question-key.js into domain/src                                                                                          | E62 Player Questioner In Domain              | P3 | Yes        |
+| QUIZ-884 | Move player-questioner.js into domain/src/questioners                                                                          | E62 Player Questioner In Domain              | P3 | Yes        |
+| QUIZ-885 | Let TieredQuestioner filter its own bank                                                                                       | E62 Player Questioner In Domain              | P3 | Yes        |
+| QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain              | P3 | No        |
