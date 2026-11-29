@@ -349,7 +349,10 @@ fastify.get('/api/', async function (request, reply) {
     // category that cannot fill a sitting as unpickable with its count, so the
     // refusal now happens before the pick rather than after it, and a player
     // who has spent every category recycles the whole bank by picking nothing.
-    const recycled = exhausted && !roleTest && drafted.length === 0;
+    //
+    // QUIZ-890. A sitting on one topic recycles that topic. A topic is passed
+    // only in a sitting on it alone, so a refusal here would leave it unpassable.
+    const recycled = exhausted && !roleTest && drafted.length <= 1;
     if (recycled) {
         ({ questioner, remaining, exhausted } =
             questionerForPlayer(questionerType, new Set(), gotWrong, drafted));

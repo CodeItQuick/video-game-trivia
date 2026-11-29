@@ -66,4 +66,15 @@ describe('GET /api/track topic passes', () => {
 
         expect(await passedTopics('passer-two')).toEqual([]);
     });
+
+    // A topic holds 66 to 80 questions, so twelve failed sittings spend every one.
+    it('still starts a sitting on a topic the player has spent, by recycling it', async () => {
+        for (let sitting = 0; sitting < 12; sitting++) {
+            await sitDrafted('spender', ['Agent Loops & Tools'], 0);
+        }
+
+        const start = await get(`/api/?questioner_type=agentic-coding&player_id=spender&tags=${encodeURIComponent('Agent Loops & Tools')}`);
+
+        expect(start).toMatchObject({ gameInstanceMade: true, recycled: true });
+    }, 60_000);
 });
