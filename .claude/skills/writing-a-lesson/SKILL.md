@@ -28,7 +28,7 @@ so step 5 is a read of each sentence against its row.
 `npm run claims-without-lesson -- agentic_coding` in `domain/`
 listed 34 claims with no lesson, and `llm_apis` listed 116. `domain/scripts/check-lessons.ts`
 prints a count only for an area that already has a lesson. So it prints nothing
-for the next bank, and the ids come from the skill script (log entry 1).
+for the next bank, and the ids come from `npm run claims-without-lesson` in `domain/` (log entry 1).
 
 The schema is `domain/src/lessons/lesson.ts`. The design note is
 `docs/notes/2026-11-07-lesson-format.md`. It holds the slots, the graphic kinds and
@@ -121,9 +121,8 @@ reads each batch before it ships (design note, "The conflict with E38").
 
 ### 1. List the candidates
 
-Build `domain/` first. The script reads the built output in
-`server/src/domain/dist`, so an old build gives an old list. Then run the script
-for the area, and open the ledger:
+The script reads `domain/src` directly, so it needs no build first. Run the
+script for the area, and open the ledger:
 
 ```bash
 cd domain && npm run claims-without-lesson -- <area> && cd ..
