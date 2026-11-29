@@ -507,7 +507,7 @@ cd domain && npm run build
 ```
 
 If the build says that `practice-citations.ts` or `folklore-claims.ts` is stale
-on a Windows checkout, run `node scripts/generate-citations.mjs` from the root.
+on a Windows checkout, run `node domain/scripts/generate-citations.mjs` from the root.
 If git then shows no content change, commit neither file. The cause is CRLF
 line ends (log entries 341 and E52-4). The same build marks about 200 files in
 `server/src/domain/dist/` as changed. Stage only the files that

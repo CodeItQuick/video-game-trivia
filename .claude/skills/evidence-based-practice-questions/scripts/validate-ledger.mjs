@@ -198,7 +198,7 @@ const LEVEL = maturity => Number(String(maturity).replace(/^L/, '')) || 0;
  *   - **Banks:** `domain/src/software-testing-questions/{mid,senior}-tester.ts`
  *
  * Scope is declared once, in the ledger, and read from here by both this
- * validator and scripts/generate-citations.mjs. A tier the ledger does not
+ * validator and domain/scripts/generate-citations.mjs. A tier the ledger does not
  * list is out of scope, which is how an area keeps its entry tier excluded:
  * by leaving it out of Banks, not by being named in a table here.
  */

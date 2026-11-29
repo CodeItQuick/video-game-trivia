@@ -9,9 +9,9 @@
 // maps claims to individual questions (`senior-tester.ts#2:key`). This script
 // inverts that mapping into something the runtime can look up.
 //
-//   node scripts/generate-citations.mjs                            # enabled areas
-//   node scripts/generate-citations.mjs --check                    # fail if stale
-//   node scripts/generate-citations.mjs --area agile --dry-run     # rehearse an area
+//   node domain/scripts/generate-citations.mjs                            # enabled areas
+//   node domain/scripts/generate-citations.mjs --check                    # fail if stale
+//   node domain/scripts/generate-citations.mjs --area agile --dry-run     # rehearse an area
 //
 // --area on its own writes the file, so it would replace the enabled areas'
 // output with just that area. Use --dry-run to preview an area's coverage.
@@ -27,9 +27,9 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { parseLedger } from '../.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs';
+import { parseLedger } from '../../.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const LEDGER_DIR = join(ROOT, 'docs/research/practice');
 const OUT_FILE = join(ROOT, 'domain/src/generated/practice-citations.ts');
 const FOLKLORE_FILE = join(ROOT, 'domain/src/generated/folklore-claims.ts');
@@ -195,7 +195,7 @@ function renderFolklore(areas) {
         .join('\n');
 
     return `// GENERATED FILE - DO NOT EDIT.
-// Produced by scripts/generate-citations.mjs from docs/research/practice/.
+// Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // Edit the ledger and regenerate: npm run generate:citations
 // Areas included: ${areas.join(', ')}
 
@@ -217,7 +217,7 @@ function indent(json, spaces) {
 }
 
 const HEADER = `// GENERATED FILE - DO NOT EDIT.
-// Produced by scripts/generate-citations.mjs from docs/research/practice/.
+// Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations`;
 

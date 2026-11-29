@@ -77,7 +77,7 @@ class TieredQuestioner {
         // Likert questioners fill all six; a tiered bank offers four.
         [raw.a, raw.b, raw.c, '', raw.e, ''], raw.mmr ?? defaultMmr, raw.tags ?? [], raw.explanation ?? '', 
         // Keyed by stem, since a bank array carries no file identity here.
-        // scripts/generate-citations.mjs fails the build if a ledger
+        // domain/scripts/generate-citations.mjs fails the build if a ledger
         // reference stops resolving, so a miss here means "not researched",
         // never "stem was reworded".
         practice_citations_js_1.citationsByStem[raw.question] ?? [], raw.setup ?? ''));

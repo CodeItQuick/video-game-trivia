@@ -127,7 +127,7 @@ ledger's `## Open gaps`. An honest gap beats a contrived reference.
 ### 2. Split each question
 
 Scenario into `setup`, one sentence into `question`. The stem must be **distinct
-from every other stem in the area**: `scripts/generate-citations.mjs` throws when
+from every other stem in the area**: `domain/scripts/generate-citations.mjs` throws when
 two questions share a byte-identical stem, and short generic stems collide easily.
 
 ### 3. Rewrite all four options

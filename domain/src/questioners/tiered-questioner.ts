@@ -118,7 +118,7 @@ export class TieredQuestioner implements IQuestioner {
             raw.tags ?? [],
             raw.explanation ?? '',
             // Keyed by stem, since a bank array carries no file identity here.
-            // scripts/generate-citations.mjs fails the build if a ledger
+            // domain/scripts/generate-citations.mjs fails the build if a ledger
             // reference stops resolving, so a miss here means "not researched",
             // never "stem was reworded".
             citationsByStem[raw.question] ?? [],
