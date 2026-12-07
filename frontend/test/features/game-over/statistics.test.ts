@@ -26,8 +26,10 @@ const statisticsProperties = ({
   questionerType = 'developer',
 }: MountOptions = {}) => ({ show, sessionId, hostAddress, questionerType });
 
-const mountStats = (options: MountOptions = {}) =>
-  mount(Statistics, { props: statisticsProperties(options) });
+const mountStats = (options: MountOptions = {}) => {
+  const properties = statisticsProperties(options);
+  return mount(Statistics, { props: properties });
+};
 
 const makeDeveloperStats = (overrides: Record<string, unknown> = {}) => ({
   totalAttempts: 10,
@@ -79,13 +81,15 @@ const mountStatsAndFlush = async (options: MountOptions = {}, stats: Record<stri
 describe('Statistics – visibility', () => {
   it('renders the modal when show is true', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
-    expect(wrapper.find('#statistics-modal').exists()).toBe(true);
+    const statisticsModal = wrapper.find('#statistics-modal');
+    expect(statisticsModal.exists()).toBe(true);
   });
 
   it('does not render the modal when show is false', () => {
     mockFetchJson(makeDeveloperStats());
     const wrapper = mountStats({ show: false });
-    expect(wrapper.find('#statistics-modal').exists()).toBe(false);
+    const statisticsModal = wrapper.find('#statistics-modal');
+    expect(statisticsModal.exists()).toBe(false);
   });
 });
 
@@ -162,10 +166,8 @@ describe('Statistics – fetchStatistics URL', () => {
 
 describe('Statistics – loading state', () => {
   it('shows "Loading statistics..." while fetch is in flight', () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockReturnValue(new Promise(() => {})), // never resolves
-    );
+    const neverResolves = new Promise(() => {});
+    vi.stubGlobal('fetch', vi.fn().mockReturnValue(neverResolves));
     const wrapper = mountStats({ show: true });
     expect(wrapper.text()).toContain('Loading statistics...');
   });
@@ -244,12 +246,14 @@ describe('Statistics – developer overall performance section', () => {
 
   it('applies the positive CSS class to a positive MMR value', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ totalMmrGained: 150 }));
-    expect(wrapper.find('#mmr-value-positive').exists()).toBe(true);
+    const mmrValuePositive = wrapper.find('#mmr-value-positive');
+    expect(mmrValuePositive.exists()).toBe(true);
   });
 
   it('applies the negative CSS class to a negative MMR value', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ totalMmrGained: -50 }));
-    expect(wrapper.find('#mmr-value-negative').exists()).toBe(true);
+    const mmrValueNegative = wrapper.find('#mmr-value-negative');
+    expect(mmrValueNegative.exists()).toBe(true);
   });
 });
 
@@ -353,7 +357,8 @@ describe('Statistics – developer all topics section', () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagPerformance: [{ tag: 'algorithms', correct: 4, total: 5, percentage: 80 }],
     }));
-    expect(wrapper.find('#chip-name-algorithms').text()).toBe('algorithms');
+    const chipNameAlgorithms = wrapper.find('#chip-name-algorithms');
+    expect(chipNameAlgorithms.text()).toBe('algorithms');
   });
 });
 
@@ -367,14 +372,17 @@ describe('Statistics – mastery map', () => {
       tagMastery: [{ tag: 'algorithms', questions: 4, covered: 0, correct: 0, untouched: true }],
     }));
 
-    expect(wrapper.find('#tag-mastery-map').exists()).toBe(true);
-    expect(wrapper.find('#mastery-chip-algorithms').text()).toContain('not asked yet');
+    const tagMasteryMap = wrapper.find('#tag-mastery-map');
+    expect(tagMasteryMap.exists()).toBe(true);
+    const masteryChipAlgorithms = wrapper.find('#mastery-chip-algorithms');
+    expect(masteryChipAlgorithms.text()).toContain('not asked yet');
   });
 
   it('shows no map for a survey, which has no bank to cover', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats(surveyWithNoTagMastery));
 
-    expect(wrapper.find('#tag-mastery-map').exists()).toBe(false);
+    const tagMasteryMap = wrapper.find('#tag-mastery-map');
+    expect(tagMasteryMap.exists()).toBe(false);
   });
 });
 
@@ -393,13 +401,15 @@ describe('Statistics – belief audit', () => {
       }],
     }));
 
-    expect(wrapper.find('#belief-audit').text()).toContain('A belief nothing supports');
+    const beliefAudit = wrapper.find('#belief-audit');
+    expect(beliefAudit.text()).toContain('A belief nothing supports');
   });
 
   it('shows no audit at all for a bank that cites no research', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats(bankWithNoBeliefAudit));
 
-    expect(wrapper.find('#belief-audit').exists()).toBe(false);
+    const beliefAudit = wrapper.find('#belief-audit');
+    expect(beliefAudit.exists()).toBe(false);
   });
 });
 
@@ -413,28 +423,32 @@ describe('Statistics – performance CSS classes', () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagPerformance: [{ tag: 'algorithms', correct: 8, total: 10, percentage: 80 }],
     }));
-    expect(wrapper.find('#topic-chip-algorithms').classes()).toContain('text-sage-hover');
+    const topicChipAlgorithms = wrapper.find('#topic-chip-algorithms');
+    expect(topicChipAlgorithms.classes()).toContain('text-sage-hover');
   });
 
   it('colours a topic chip neutral from 60% to below 80%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagPerformance: [{ tag: 'networking', correct: 6, total: 10, percentage: 60 }],
     }));
-    expect(wrapper.find('#topic-chip-networking').classes()).toContain('text-text-primary');
+    const topicChipNetworking = wrapper.find('#topic-chip-networking');
+    expect(topicChipNetworking.classes()).toContain('text-text-primary');
   });
 
   it('colours a topic chip amber from 40% to below 60%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagPerformance: [{ tag: 'security', correct: 4, total: 10, percentage: 40 }],
     }));
-    expect(wrapper.find('#topic-chip-security').classes()).toContain('text-amber');
+    const topicChipSecurity = wrapper.find('#topic-chip-security');
+    expect(topicChipSecurity.classes()).toContain('text-amber');
   });
 
   it('colours a topic chip error-red below 40%', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
       tagPerformance: [{ tag: 'cloud', correct: 3, total: 10, percentage: 30 }],
     }));
-    expect(wrapper.find('#topic-chip-cloud').classes()).toContain('text-error-text');
+    const topicChipCloud = wrapper.find('#topic-chip-cloud');
+    expect(topicChipCloud.classes()).toContain('text-error-text');
   });
 });
 
@@ -455,7 +469,8 @@ describe('Statistics – mbti personality type section', () => {
 
   it('displays the MBTI type code returned by the backend', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityType: 'INTJ' }));
-    expect(wrapper.find('#mbti-type-large').text()).toBe('INTJ');
+    const mbtiTypeLarge = wrapper.find('#mbti-type-large');
+    expect(mbtiTypeLarge.text()).toBe('INTJ');
   });
 
   it('displays the MBTI type name for a known type', async () => {
@@ -588,13 +603,15 @@ describe('Statistics - net MMR', () => {
   it('shows what the sitting earned when the server sends it', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ netMmr: 1650 }));
 
-    expect(wrapper.find('#net-mmr-positive').text()).toContain('+1650');
+    const netMmrPositive = wrapper.find('#net-mmr-positive');
+    expect(netMmrPositive.text()).toContain('+1650');
   });
 
   it('shows a losing sitting as a loss rather than hiding it', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ netMmr: -300 }));
 
-    expect(wrapper.find('#net-mmr-negative').text()).toContain('-300');
+    const netMmrNegative = wrapper.find('#net-mmr-negative');
+    expect(netMmrNegative.text()).toContain('-300');
   });
 
   // Zero is a real result, not an absent one: it is what a sitting that won and
@@ -602,13 +619,16 @@ describe('Statistics - net MMR', () => {
   it('shows a net of zero rather than treating it as missing', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ netMmr: 0 }));
 
-    expect(wrapper.find('#net-mmr-positive').text()).toContain('+0');
+    const netMmrPositive = wrapper.find('#net-mmr-positive');
+    expect(netMmrPositive.text()).toContain('+0');
   });
 
   it('shows nothing for a sitting the server sent no net for', async () => {
     const wrapper = await mountStatsAndFlush({}, makeDeveloperStats());
 
-    expect(wrapper.find('#net-mmr-positive').exists()).toBe(false);
-    expect(wrapper.find('#net-mmr-negative').exists()).toBe(false);
+    const netMmrPositive = wrapper.find('#net-mmr-positive');
+    expect(netMmrPositive.exists()).toBe(false);
+    const netMmrNegative = wrapper.find('#net-mmr-negative');
+    expect(netMmrNegative.exists()).toBe(false);
   });
 });
