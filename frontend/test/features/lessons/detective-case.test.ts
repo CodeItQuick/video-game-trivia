@@ -21,7 +21,9 @@ describe('DetectiveCase', () => {
   it('keeps each clue at its own height in the grid', () => {
     const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
 
-    expect(wrapper.find('.detective-clues').classes()).toContain('items-start');
+    const clueClasses = wrapper.find('.detective-clues').classes();
+
+    expect(clueClasses).toContain('items-start');
   });
 
   // QUIZ-704.
@@ -50,7 +52,9 @@ describe('DetectiveCase', () => {
 
     await wrapper.findAll('.detective-clue')[1]!.trigger('click');
 
-    expect(wrapper.findAll('.detective-clue-text').map(clue => clue.text())).toEqual(['Wording moves scores.']);
+    const clues = wrapper.findAll('.detective-clue-text');
+    const clueTexts = clues.map(clue => clue.text());
+    expect(clueTexts).toEqual(['Wording moves scores.']);
   });
 
   it('closes the case for the culprit and counts the clues opened', async () => {
@@ -60,7 +64,9 @@ describe('DetectiveCase', () => {
 
     await wrapper.findAll('.detective-suspect')[1]!.trigger('click');
 
-    expect(wrapper.findAll('.detective-verdict p').map(part => part.text()))
+    const parts = wrapper.findAll('.detective-verdict p');
+    const partTexts = parts.map(part => part.text());
+    expect(partTexts)
       .toEqual(['Right. The culprit is “The new wording”.', 'The wording.', 'You opened 1 of 2 clues.']);
   });
 
@@ -70,7 +76,11 @@ describe('DetectiveCase', () => {
     await wrapper.findAll('.detective-suspect')[0]!.trigger('click');
     await wrapper.findAll('.detective-suspect')[1]!.trigger('click');
 
-    expect(wrapper.find('.detective-verdict p').text()).toBe('Wrong. The culprit is “The new wording”.');
-    expect(wrapper.findAll('.detective-answer-label').map(label => label.text())).toEqual(['Your answer', 'Correct answer']);
+    const verdict = wrapper.find('.detective-verdict p').text();
+    const labels = wrapper.findAll('.detective-answer-label');
+    const labelTexts = labels.map(label => label.text());
+
+    expect(verdict).toBe('Wrong. The culprit is “The new wording”.');
+    expect(labelTexts).toEqual(['Your answer', 'Correct answer']);
   });
 });
