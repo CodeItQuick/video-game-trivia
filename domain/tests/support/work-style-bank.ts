@@ -12,36 +12,38 @@ failure names every factor that is wrong rather than the first.
 How many questions each factor holds.
 */
 export function questionsPerFactor(): Record<string, number> {
-    return Object.fromEntries(
-        WORK_STYLE_FACTORS.map(factor => [factor, workStyleBank.filter(q => q.factor === factor).length]),
-    );
+    const counts = WORK_STYLE_FACTORS.map(factor => {
+        const inFactor = workStyleBank.filter(q => q.factor === factor);
+        return [factor, inFactor.length] as const;
+    });
+    return Object.fromEntries(counts);
 }
 
 /**
 The same count for every factor, for comparing against.
 */
 export function everyFactorHolding(count: number): Record<string, number> {
-    return Object.fromEntries(WORK_STYLE_FACTORS.map(factor => [factor, count]));
+    const counts = WORK_STYLE_FACTORS.map(factor => [factor, count] as const);
+    return Object.fromEntries(counts);
 }
 
 /**
 Factor tags in the bank that are not one of the nine.
 */
 export function unknownFactorTags(): string[] {
-    return [...new Set(workStyleBank.map(q => q.factor))]
-        .filter(factor => !WORK_STYLE_FACTORS.includes(factor));
+    const factorTags = new Set(workStyleBank.map(q => q.factor));
+    return [...factorTags].filter(factor => !WORK_STYLE_FACTORS.includes(factor));
 }
 
 /**
 How many reverse-scored questions each factor holds.
 */
 export function reverseScoredPerFactor(): Record<string, number> {
-    return Object.fromEntries(
-        WORK_STYLE_FACTORS.map(factor => [
-            factor,
-            workStyleBank.filter(q => q.factor === factor && q.reverseScored).length,
-        ]),
-    );
+    const counts = WORK_STYLE_FACTORS.map(factor => {
+        const reverseScored = workStyleBank.filter(q => q.factor === factor && q.reverseScored);
+        return [factor, reverseScored.length] as const;
+    });
+    return Object.fromEntries(counts);
 }
 
 /**
@@ -53,7 +55,7 @@ naming the offenders instead means the assertion is `toEqual([])` and the
 message lists every factor that broke the rule.
 */
 export function factorsWithTooFewReverseScored(): string[] {
-    return Object.entries(reverseScoredPerFactor())
-        .filter(([, count]) => count > 0 && count < 3)
-        .map(([factor, count]) => `${factor} (${count})`);
+    const tooFew = Object.entries(reverseScoredPerFactor())
+        .filter(([, count]) => count > 0 && count < 3);
+    return tooFew.map(([factor, count]) => `${factor} (${count})`);
 }
