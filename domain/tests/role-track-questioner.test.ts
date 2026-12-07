@@ -127,7 +127,9 @@ describe('RoleTrackQuestioner — rotating across branches', () => {
     });
 
     it('names no branch before the first question is drawn', () => {
-        expect(sampler(['databases']).currentQuestionerType()).toBeUndefined();
+        const questioner = sampler(['databases']);
+
+        expect(questioner.currentQuestionerType()).toBeUndefined();
     });
 
     it('answers a blank question when the role has no built branch', () => {
@@ -181,7 +183,9 @@ describe('RoleTrackQuestioner — one tier across the whole sitting', () => {
     });
 
     it('does not climb when no question has been drawn', () => {
-        expect(sampler(['databases']).onAnswerResult(2, 0)).toEqual({
+        const questioner = sampler(['databases']);
+
+        expect(questioner.onAnswerResult(2, 0)).toEqual({
             resetCorrect: false,
             resetWrong: false,
         });
@@ -197,7 +201,9 @@ describe('RoleTrackQuestioner — delegating the question on the table', () => {
     });
 
     it('scores nothing correct before a question is drawn', () => {
-        expect(sampler(['databases']).answer(1)).toEqual({ isCorrect: false, partialCredit: 0 });
+        const questioner = sampler(['databases']);
+
+        expect(questioner.answer(1)).toEqual({ isCorrect: false, partialCredit: 0 });
     });
 
     it('takes the category from the branch that asked', () => {
@@ -216,7 +222,9 @@ describe('RoleTrackQuestioner — delegating the question on the table', () => {
     });
 
     it('is not a personality quiz', () => {
-        expect(sampler(['databases']).getPersonalityType()).toBeUndefined();
+        const questioner = sampler(['databases']);
+
+        expect(questioner.getPersonalityType()).toBeUndefined();
     });
 });
 
@@ -238,9 +246,9 @@ describe('the backend-developer sitting the factory builds', () => {
     it('builds each branch from a real bank', () => {
         const questioner = QuestionerFactory.create('backend-developer') as RoleTrackQuestioner;
 
-        const notTiered = questioner.branches()
-            .filter(branch => !(branch.questioner instanceof TieredQuestioner))
-            .map(branch => branch.questionerType);
+        const notTieredBranches = questioner.branches()
+            .filter(branch => !(branch.questioner instanceof TieredQuestioner));
+        const notTiered = notTieredBranches.map(branch => branch.questionerType);
 
         expect(notTiered).toEqual([]);
     });
@@ -251,15 +259,18 @@ describe('the backend-developer sitting the factory builds', () => {
         const [stem] = questioner.displayQuestionAndAnswers();
 
         // The first draw comes from the first branch of the shuffled rotation.
-        expect(stem).toBe(questioner.branches()[0]!.questioner.getCurrentQuestion()!.message());
+        const firstBranch = questioner.branches()[0]!;
+        const firstBranchQuestion = firstBranch.questioner.getCurrentQuestion()!;
+        expect(stem).toBe(firstBranchQuestion.message());
     });
 
     it('serves ten questions without running dry', () => {
         const questioner = QuestionerFactory.create('backend-developer');
 
         const stems = Array.from({ length: 10 }, () => questioner.displayQuestionAndAnswers()[0]);
+        const nonEmptyStems = stems.filter(stem => stem.length > 0);
 
-        expect(stems.filter(stem => stem.length > 0)).toHaveLength(10);
+        expect(nonEmptyStems).toHaveLength(10);
     });
 });
 
