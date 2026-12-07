@@ -80,7 +80,10 @@ which a bank always stores as `c`, does not sit in one place.
 export function bossQuestions(lesson: Lesson, citations: Citations, bank: readonly RawQuestion[]): BossQuestion[] {
     const keyed = (raw: RawQuestion, claimId: string) =>
         (citations[raw.question] ?? []).some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
-    const byClaim = lesson.claimIds.map(claimId => bank.filter(raw => keyed(raw, claimId)).map(raw => ({ raw, claimId })));
+    const byClaim = lesson.claimIds.map(claimId => {
+        const keyedToClaim = bank.filter(raw => keyed(raw, claimId));
+        return keyedToClaim.map(raw => ({ raw, claimId }));
+    });
 
     const picked: { raw: RawQuestion; claimId: string }[] = [];
     for (let round = 0; picked.length < BOSS_QUESTIONS && byClaim.some(list => list.length > round); round++) {
