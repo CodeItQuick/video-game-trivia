@@ -37,8 +37,12 @@ const gameplayProperties = ({
   questionerType = 'developer',
 }: MountOptions = {}) => ({ sessionId, hostAddress, questionerType });
 
-const mountGamePlay = (options: MountOptions = {}) =>
-  mount(GamePlay, { props: gameplayProperties(options) });
+const mountGamePlay = (options: MountOptions = {}) => {
+  const properties = gameplayProperties(options);
+  return mount(GamePlay, { props: properties });
+};
+
+const isAnswerCall = ([url]: unknown[]) => String(url).includes('/api/answer-question');
 
 // A minimal ask-question response that causes the question UI to appear
 const makeAskResponse = (overrides: Record<string, unknown> = {}) => ({
@@ -181,14 +185,16 @@ describe('GamePlay – question display after askQuestion resolves', () => {
 
   it('renders the ButtonGroup when a question is loaded', async () => {
     const wrapper = await mountGamePlayAndFlush();
-    expect(wrapper.findComponent({ name: 'ButtonGroup' }).exists()).toBe(true);
+    const group = wrapper.findComponent({ name: 'ButtonGroup' });
+    expect(group.exists()).toBe(true);
   });
 
   it('does not render the ButtonGroup before the fetch resolves', () => {
     mockFetchSequence(makeAskResponse());
     const wrapper = mountGamePlay();
     // flush not called yet
-    expect(wrapper.findComponent({ name: 'ButtonGroup' }).exists()).toBe(false);
+    const group = wrapper.findComponent({ name: 'ButtonGroup' });
+    expect(group.exists()).toBe(false);
   });
 
   it('renders 4-button layout for developer quiz', async () => {
@@ -265,8 +271,8 @@ describe('GamePlay – answerQuestion fetch', () => {
     group.vm.$emit('buttonClick', '2');
     await flushPromises();
 
-    const answerCalls = vi.mocked(fetch).mock.calls
-      .filter(([url]) => String(url).includes('/api/answer-question'));
+    const fetchCalls = vi.mocked(fetch).mock.calls;
+    const answerCalls = fetchCalls.filter(call => isAnswerCall(call));
     expect(answerCalls).toHaveLength(1);
   });
 
@@ -285,7 +291,8 @@ describe('GamePlay – answerQuestion fetch', () => {
 
     // answerCount: 4, src/quizzes/developer/developer-quiz.definition.ts:16
     const buttons = group.props('buttons') as { disabled?: boolean }[];
-    expect(buttons.map(b => b.disabled)).toEqual([true, true, true, true]);
+    const disabled = buttons.map(b => b.disabled);
+    expect(disabled).toEqual([true, true, true, true]);
 
     releaseAnswer();
     await flushPromises();
