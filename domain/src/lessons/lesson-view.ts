@@ -50,9 +50,10 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
     }
 
     // A stem counts once, and only when a listed claim carries the lesson's area.
-    const questionCount = Object.values(citations).filter(stemCitations =>
-        stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area)
-    ).length;
+    const citedStems = Object.values(citations).filter(stemCitations => {
+        return stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area);
+    });
+    const questionCount = citedStems.length;
 
     let branchId: string | undefined;
     let trackId: string | undefined;
@@ -82,9 +83,15 @@ export function readingOrder(
     lessons: readonly Lesson[], area: string, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
 ): { lesson: Lesson; group?: string }[] {
     const ofArea = lessons.filter(lesson => lesson.area === area);
-    return groups.length === 0
-        ? ofArea.map(lesson => ({ lesson }))
-        : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
+    if (groups.length === 0) return ofArea.map(lesson => ({ lesson }));
+    return groups.flatMap(group => {
+        const inGroup = group.lessonIds.flatMap(id => lessonsWithId(ofArea, id));
+        return inGroup.map(lesson => ({ lesson, group: group.title }));
+    });
+}
+
+function lessonsWithId(lessons: readonly Lesson[], id: string): Lesson[] {
+    return lessons.filter(lesson => lesson.id === id);
 }
 
 /**
@@ -108,14 +115,18 @@ The lessons of one area, as list rows in group order. Reuses the view's question
 export function lessonSummaries(
     lessons: readonly Lesson[], area: string, citations: Citations, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
 ): LessonSummary[] {
-    return readingOrder(lessons, area, groups).map(({ lesson, group }) => ({
-        id: lesson.id,
-        title: lesson.title,
-        questionCount: buildLessonView(lesson, citations, []).questionCount,
-        opening: sentencesOf(lesson.idea)[0],
-        minutes: readMinutes(lesson),
-        group,
-    }));
+    const ordered = readingOrder(lessons, area, groups);
+    return ordered.map(({ lesson, group }) => {
+        const { questionCount } = buildLessonView(lesson, citations, []);
+        return {
+            id: lesson.id,
+            title: lesson.title,
+            questionCount,
+            opening: sentencesOf(lesson.idea)[0],
+            minutes: readMinutes(lesson),
+            group,
+        };
+    });
 }
 
 /**
@@ -144,11 +155,15 @@ export function branchTopics(
     lessons: readonly Lesson[], area: string, categories: readonly string[],
     groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
 ): { title: string; lessonIds: string[] }[] {
-    const ofArea = new Set(lessons.filter(lesson => lesson.area === area).map(lesson => lesson.id));
-    const grouped = groups.map(group => ({ title: group.title, lessonIds: group.lessonIds.filter(id => ofArea.has(id)) }));
-    const ungrouped = categories
-        .filter(category => groups.every(group => group.title !== category))
-        .map(title => ({ title, lessonIds: [] }));
+    const areaLessons = lessons.filter(lesson => lesson.area === area);
+    const ofArea = new Set(areaLessons.map(lesson => lesson.id));
+    const grouped = groups.map(group => {
+        const lessonIds = group.lessonIds.filter(id => ofArea.has(id));
+        return { title: group.title, lessonIds };
+    });
+    const groupTitles = new Set(groups.map(group => group.title));
+    const unclaimed = categories.filter(category => !groupTitles.has(category));
+    const ungrouped = unclaimed.map(title => ({ title, lessonIds: [] }));
     return [...grouped, ...ungrouped];
 }
 
@@ -159,7 +174,8 @@ a complete branch. True for an area with no lessons, which keeps the quiz rule a
 export function areAllLessonsCompleted(
     lessons: readonly Lesson[], area: string, statuses: Readonly<Record<string, string | undefined>>,
 ): boolean {
-    return lessons.filter(lesson => lesson.area === area).every(lesson => statuses[lesson.id] === 'completed');
+    const ofArea = lessons.filter(lesson => lesson.area === area);
+    return ofArea.every(lesson => statuses[lesson.id] === 'completed');
 }
 
 export function lessonCountFor(lessons: readonly Lesson[], area: string): number {
