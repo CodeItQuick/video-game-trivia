@@ -18,7 +18,9 @@ export function factorsPerWindow(ordered: ReadonlyArray<{ factor: string }>): nu
     const counts: number[] = [];
 
     for (let start = 0; start < ordered.length; start += FACTORS) {
-        counts.push(new Set(ordered.slice(start, start + FACTORS).map(q => q.factor)).size);
+        const windowQuestions = ordered.slice(start, start + FACTORS);
+        const windowFactors = windowQuestions.map(q => q.factor);
+        counts.push(new Set(windowFactors).size);
     }
     return counts;
 }
@@ -47,7 +49,9 @@ export function distinctOrderings(calls: number): number {
     const signatures = new Set<string>();
 
     for (let call = 0; call < calls; call++) {
-        signatures.add(interleaveByFactor(workStyleBank).map(q => q.question).join('|'));
+        const ordering = interleaveByFactor(workStyleBank);
+        const stems = ordering.map(q => q.question);
+        signatures.add(stems.join('|'));
     }
     return signatures.size;
 }
