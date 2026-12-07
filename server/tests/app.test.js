@@ -300,7 +300,8 @@ describe('API endpoints', () => {
             const response =await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
             const { reviews } = JSON.parse(response.body);
             expect(reviews).toHaveLength(3);
-            expect(reviews.map(review => review.questionText)).toEqual(stems);
+            const reviewed = reviews.map(review => review.questionText);
+            expect(reviewed).toEqual(stems);
         });
 
         it('returns a review carrying the answers and the answered index', async () => {
@@ -502,7 +503,7 @@ describe('boot', () => {
     });
 
     it('builds the app when NODE_ENV is not set', () => {
-        expect(() => buildAppWithoutNodeEnvironment()).not.toThrow();
+        expect(buildAppWithoutNodeEnvironment).not.toThrow();
     });
 
     it('serves requests when NODE_ENV is not set', async () => {
@@ -513,19 +514,23 @@ describe('boot', () => {
     });
 
     it('does not allow the dev frontend origin when NODE_ENV is not set', async () => {
-        expect(await allowedOrigin(buildAppWithoutNodeEnvironment())).toBeUndefined();
+        const origin = await allowedOrigin(buildAppWithoutNodeEnvironment());
+        expect(origin).toBeUndefined();
     });
 
     it('allows the dev frontend origin when NODE_ENV is dev', async () => {
-        expect(await allowedOrigin(buildAppWithNodeEnvironment('dev'))).toBe('http://localhost:5173');
+        const origin = await allowedOrigin(buildAppWithNodeEnvironment('dev'));
+        expect(origin).toBe('http://localhost:5173');
     });
 
     it('tolerates whitespace around dev', async () => {
-        expect(await allowedOrigin(buildAppWithNodeEnvironment(' dev\n'))).toBe('http://localhost:5173');
+        const origin = await allowedOrigin(buildAppWithNodeEnvironment(' dev\n'));
+        expect(origin).toBe('http://localhost:5173');
     });
 
     it('does not allow the dev frontend origin in production', async () => {
-        expect(await allowedOrigin(buildAppWithNodeEnvironment('production'))).toBeUndefined();
+        const origin = await allowedOrigin(buildAppWithNodeEnvironment('production'));
+        expect(origin).toBeUndefined();
     });
 });
 
