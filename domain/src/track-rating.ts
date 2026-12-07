@@ -56,10 +56,11 @@ export function trackRating(standings: readonly (BranchStanding | null)[]): Trac
     const earned = rateable.reduce((sum, standing) => sum + Math.max(0, standing.progress), 0);
     const needed = rateable.reduce((sum, standing) => sum + Math.max(0, standing.threshold), 0);
 
+    // A role whose banks are all unreadable has nothing to divide by, which
+    // is a score of zero rather than a division by zero.
+    const score = needed === 0 ? 0 : Math.min(100, Math.round((earned / needed) * 100));
     return {
-        // A role whose banks are all unreadable has nothing to divide by, which
-        // is a score of zero rather than a division by zero.
-        score: needed === 0 ? 0 : Math.min(100, Math.round((earned / needed) * 100)),
+        score,
         complete: rateable.filter(standing => standing.complete).length,
         rateable: rateable.length,
     };
