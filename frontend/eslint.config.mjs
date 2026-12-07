@@ -9,4 +9,5 @@ export default [
   sonarjs.configs.recommended,
   unicorn.configs.recommended,
   aiFeedback.configs['writing-tests'],
+  aiFeedback.configs.readability,
 ];

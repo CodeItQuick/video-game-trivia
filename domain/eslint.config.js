@@ -40,6 +40,7 @@ export default [
     },
   },
   aiFeedback.configs['writing-tests'],
+  aiFeedback.configs.readability,
   {
     rules: {
       // Domain terms, not abbreviations: DevOps, the MBTI letter pairs, and the
