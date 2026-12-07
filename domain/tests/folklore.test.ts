@@ -4,11 +4,14 @@ import { citationsByStem } from '../src/generated/practice-citations.js';
 
 describe('folkloreFor', () => {
     it('lists all 23 folklore claims of agentic_coding, where only the three from pass 8 wait for a question', () => {
-        const keyed = new Set(Object.values(citationsByStem).flat().map(c => c.claimId));
+        const allCitations = Object.values(citationsByStem).flat();
+        const keyed = new Set(allCitations.map(c => c.claimId));
         const claims = folkloreFor('agentic_coding');
 
         expect(claims).toHaveLength(23);
-        expect(claims.filter(c => !keyed.has(c.claimId)).map(c => c.claimId)).toEqual([
+        const unkeyed = claims.filter(c => !keyed.has(c.claimId));
+        const unkeyedIds = unkeyed.map(c => c.claimId);
+        expect(unkeyedIds).toEqual([
             'agentic_coding-135', 'agentic_coding-142', 'agentic_coding-146',
         ]);
     });
@@ -41,6 +44,10 @@ describe('folkloreFor', () => {
         const stems = Object.keys(citationsByStem);
         const text = folkloreFor('prompting').map(c => c.claim + c.boundary);
 
-        expect(text.filter(t => stems.some(stem => t.includes(stem)))).toEqual([]);
+        const quoting = text.filter(t => {
+            return stems.some(stem => t.includes(stem));
+        });
+
+        expect(quoting).toEqual([]);
     });
 });
