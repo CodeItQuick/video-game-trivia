@@ -25,7 +25,9 @@ describe('questionKey', () => {
         const changed: Answers = [...firstTesterAnswers];
         changed[2] = 'Ask the requester to name the fields first';
 
-        expect(questionKey(new Question("What's your first move?", changed))).not.toBe('hHVSnlBQnwde');
+        const changedQuestion = new Question("What's your first move?", changed);
+
+        expect(questionKey(changedQuestion)).not.toBe('hHVSnlBQnwde');
     });
 
     it('gives two keys to two questions that share a stem', () => {
