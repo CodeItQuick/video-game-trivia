@@ -23,7 +23,9 @@ describe('GET /api/lessons/:id', () => {
     it('sends the boss questions of a lesson with a boss fight, one for each claim', async () => {
         const response = await server.app.inject({ method: 'GET', url: '/api/lessons/same-request-different-words' });
 
-        expect(JSON.parse(response.body).questions.map(question => question.claimId))
+        const { questions } = JSON.parse(response.body);
+        const claims = questions.map(question => question.claimId);
+        expect(claims)
             .toEqual(['prompting-19', 'prompting-107', 'prompting-108', 'prompting-109', 'prompting-110']);
     });
 
@@ -69,7 +71,8 @@ describe('GET /api/lessons?area=', () => {
         const response = await server.app.inject({ method: 'GET', url: '/api/lessons?area=agentic_coding' });
         const body = JSON.parse(response.body);
 
-        expect({ count: body.lessons.length, questionCount: body.lessons.find(lesson => lesson.id === 'tool-selection').questionCount, trackId: body.trackId })
+        const toolSelection = body.lessons.find(lesson => lesson.id === 'tool-selection');
+        expect({ count: body.lessons.length, questionCount: toolSelection.questionCount, trackId: body.trackId })
             .toEqual({ count: 26, questionCount: 1, trackId: 'ai-assisted-developer' });
     });
 
