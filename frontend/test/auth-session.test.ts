@@ -4,6 +4,7 @@ import { defineComponent, h } from 'vue';
 import { useAuthSession, type AuthSession } from '../src/auth-session';
 import { setAuth0Hook } from '../src/auth';
 import { fakeAuth } from './support/auth';
+import { mockFetchJson } from './support/fetch-stubs';
 import { noAuth0Hook } from './fixtures/auth.json';
 
 /**
@@ -19,12 +20,13 @@ The composable reads the plugin off the active instance, so it needs one.
 */
 const sessionFrom = (): AuthSession => {
   let captured!: AuthSession;
-  mount(defineComponent({
+  const probe = defineComponent({
     setup() {
       captured = useAuthSession();
       return renderNothing;
     },
-  }));
+  });
+  mount(probe);
   return captured;
 };
 
@@ -47,11 +49,14 @@ describe('useAuthSession — with no tenant configured', () => {
   });
 
   it('answers no token, so a request falls back to the anonymous path', async () => {
-    expect(await sessionFrom().token()).toBeNull();
+    const token = await sessionFrom().token();
+    expect(token).toBeNull();
   });
 
   it('does not throw when the log in control is somehow reached', () => {
-    expect(() => sessionFrom().logIn()).not.toThrow();
+    const session = sessionFrom();
+    const logIn = () => session.logIn();
+    expect(logIn).not.toThrow();
   });
 });
 
@@ -78,14 +83,15 @@ describe('useAuthSession — with a tenant and a session', () => {
 
   it('answers the access token', async () => {
     setAuth0Hook(() => fakeAuth());
-    expect(await sessionFrom().token()).toBe('a-token');
+    const token = await sessionFrom().token();
+    expect(token).toBe('a-token');
   });
 
   it('answers no token when the session cannot be refreshed', async () => {
-    setAuth0Hook(() => fakeAuth({
-      getAccessTokenSilently: vi.fn().mockRejectedValue(new Error('login required')),
-    }));
-    expect(await sessionFrom().token()).toBeNull();
+    const refreshThatFails = vi.fn().mockRejectedValue(new Error('login required'));
+    setAuth0Hook(() => fakeAuth({ getAccessTokenSilently: refreshThatFails }));
+    const token = await sessionFrom().token();
+    expect(token).toBeNull();
   });
 
   it('reports nobody logged in when the plugin throws', () => {
@@ -103,10 +109,7 @@ describe('useAuthSession — with a tenant and a session', () => {
 describe('startQuiz — carrying the account to the server', () => {
   it('sends no Authorization header when nobody is logged in', async () => {
     const { startQuiz } = await import('../src/start-quiz');
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 's-1' }),
-    }));
+    mockFetchJson({ gameInstanceMade: true, sessionId: 's-1' });
 
     await startQuiz('https://host', 'security');
 
@@ -115,10 +118,7 @@ describe('startQuiz — carrying the account to the server', () => {
 
   it('sends the bearer token when there is a session', async () => {
     const { startQuiz } = await import('../src/start-quiz');
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 's-1' }),
-    }));
+    mockFetchJson({ gameInstanceMade: true, sessionId: 's-1' });
 
     await startQuiz('https://host', 'security', [], 'a-token');
 
