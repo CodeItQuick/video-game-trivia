@@ -22,47 +22,51 @@ const token = async ({
     audience = AUDIENCE,
     issuer = ISSUER,
     expiresIn = '5m',
-} = {}) =>
-    new SignJWT({})
-        .setProtectedHeader({ alg: 'RS256' })
-        .setSubject('auth0|abc123')
-        .setIssuer(issuer)
-        .setAudience(audience)
-        .setIssuedAt()
-        .setExpirationTime(expiresIn)
-        .sign(key);
+} = {}) => {
+    const jwt = new SignJWT({});
+    jwt.setProtectedHeader({ alg: 'RS256' });
+    jwt.setSubject('auth0|abc123');
+    jwt.setIssuer(issuer);
+    jwt.setAudience(audience);
+    jwt.setIssuedAt();
+    jwt.setExpirationTime(expiresIn);
+    return jwt.sign(key);
+};
 
 /**
 A verifier that checks against the local key pair instead of a tenant.
 */
-const localVerifier = () =>
-    createTokenVerifier({
-        verify: candidate =>
-            jwtVerify(candidate, keys.publicKey, { issuer: ISSUER, audience: AUDIENCE }),
-    });
+const verifyLocally = candidate =>
+    jwtVerify(candidate, keys.publicKey, { issuer: ISSUER, audience: AUDIENCE });
+const localVerifier = () => createTokenVerifier({ verify: verifyLocally });
 
 const request = ({ headers = {}, query = {} } = {}) => ({ headers, query });
 const withToken = (value, query = {}) => request({ headers: { authorization: `Bearer ${value}` }, query });
 
 describe('reading the bearer token off a request', () => {
     it('finds the token', () => {
-        expect(bearerToken(withToken('abc'))).toBe('abc');
+        const found = bearerToken(withToken('abc'));
+        expect(found).toBe('abc');
     });
 
     it('accepts the scheme in any case, because clients differ', () => {
-        expect(bearerToken(request({ headers: { authorization: 'bearer abc' } }))).toBe('abc');
+        const asked = request({ headers: { authorization: 'bearer abc' } });
+        expect(bearerToken(asked)).toBe('abc');
     });
 
     it('finds nothing when there is no header', () => {
-        expect(bearerToken(request())).toBeNull();
+        const found = bearerToken(request());
+        expect(found).toBeNull();
     });
 
     it('ignores a scheme that is not bearer', () => {
-        expect(bearerToken(request({ headers: { authorization: 'Basic abc' } }))).toBeNull();
+        const asked = request({ headers: { authorization: 'Basic abc' } });
+        expect(bearerToken(asked)).toBeNull();
     });
 
     it('ignores a header with no token after the scheme', () => {
-        expect(bearerToken(request({ headers: { authorization: 'Bearer' } }))).toBeNull();
+        const asked = request({ headers: { authorization: 'Bearer' } });
+        expect(bearerToken(asked)).toBeNull();
     });
 });
 
