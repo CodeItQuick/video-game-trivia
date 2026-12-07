@@ -33,7 +33,8 @@ describe('trackRating', () => {
 
     it('sums the progress across branches rather than averaging their rungs', () => {
         // Half of one threshold and none of the other is a quarter of the role.
-        expect(trackRating([at(THRESHOLD / 2), UNSTARTED]).score).toBe(25);
+        const rating = trackRating([at(THRESHOLD / 2), UNSTARTED]);
+        expect(rating.score).toBe(25);
     });
 
     /**
@@ -41,7 +42,9 @@ describe('trackRating', () => {
     25% steps. Progress holds a finer figure and the roll-up now reports it.
     */
     it('reports a figure between the rungs, which a mean of rungs could not', () => {
-        expect(trackRating([at(600), at(300)]).score).toBe(19);
+        const rating = trackRating([at(600), at(300)]);
+
+        expect(rating.score).toBe(19);
     });
 
     it('counts a branch with no bank neither for nor against the player', () => {
@@ -57,14 +60,17 @@ describe('trackRating', () => {
     // Progress keeps rising after a branch is finished, so without the cap a
     // player who kept answering would read as more than a whole role.
     it('caps the score at a hundred however far past the threshold a player goes', () => {
-        expect(trackRating([at(THRESHOLD * 5, true)]).score).toBe(100);
+        const rating = trackRating([at(THRESHOLD * 5, true)]);
+
+        expect(rating.score).toBe(100);
     });
 
     // Completion is permanent. A branch that has been finished stays counted
     // even after progress falls back below its threshold.
     it('counts a finished branch whose progress has since fallen', () => {
-        expect(trackRating([at(0, true), UNSTARTED]))
-            .toEqual({ score: 0, complete: 1, rateable: 2 });
+        const rating = trackRating([at(0, true), UNSTARTED]);
+
+        expect(rating).toEqual({ score: 0, complete: 1, rateable: 2 });
     });
 
     it('treats a branch whose threshold is unknown as nothing to divide by', () => {
