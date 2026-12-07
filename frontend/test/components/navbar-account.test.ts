@@ -17,11 +17,15 @@ afterEach(() => setAuth0Hook(noAuth0Hook));
 
 describe('Navbar – with no tenant configured', () => {
   it('offers no log in control, because there is nothing to log in to', () => {
-    expect(mountNavbar().find('#log-in').exists()).toBe(false);
+    const logIn = mountNavbar().find('#log-in');
+
+    expect(logIn.exists()).toBe(false);
   });
 
   it('still renders the navigation it always did', () => {
-    expect(mountNavbar().text()).toContain('Developer Quizzes');
+    const text = mountNavbar().text();
+
+    expect(text).toContain('Developer Quizzes');
   });
 });
 
@@ -29,7 +33,9 @@ describe('Navbar – logged out', () => {
   it('offers a log in control', () => {
     setAuth0Hook(() => fakeAuth(LOGGED_OUT));
 
-    expect(mountNavbar().find('#log-in').text()).toBe('Log in');
+    const logIn = mountNavbar().find('#log-in');
+
+    expect(logIn.text()).toBe('Log in');
   });
 
   it('sends the player to Auth0 when it is clicked', async () => {
@@ -44,7 +50,9 @@ describe('Navbar – logged out', () => {
   it('shows no account name', () => {
     setAuth0Hook(() => fakeAuth(LOGGED_OUT));
 
-    expect(mountNavbar().find('[data-testid="account-name"]').exists()).toBe(false);
+    const accountName = mountNavbar().find('[data-testid="account-name"]');
+
+    expect(accountName.exists()).toBe(false);
   });
 });
 
@@ -52,15 +60,19 @@ describe('Navbar – logged in', () => {
   it('shows the account name', () => {
     setAuth0Hook(() => fakeAuth());
 
-    expect(mountNavbar().find('[data-testid="account-name"]').text()).toBe('Alice');
+    const accountName = mountNavbar().find('[data-testid="account-name"]');
+
+    expect(accountName.text()).toBe('Alice');
   });
 
   it('offers a log out control instead of a log in one', () => {
     setAuth0Hook(() => fakeAuth());
     const wrapper = mountNavbar();
+    const logOut = wrapper.find('#log-out');
+    const logIn = wrapper.find('#log-in');
 
-    expect(wrapper.find('#log-out').exists()).toBe(true);
-    expect(wrapper.find('#log-in').exists()).toBe(false);
+    expect(logOut.exists()).toBe(true);
+    expect(logIn.exists()).toBe(false);
   });
 
   it('returns the player to the site when they log out', async () => {
