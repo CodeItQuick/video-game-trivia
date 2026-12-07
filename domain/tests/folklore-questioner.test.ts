@@ -12,31 +12,32 @@ describe('the claims behind the folklore hunt', () => {
     it('names each claim once, however many questions cite it', () => {
         const claims = gradedClaims();
 
-        expect(new Set(claims.map(claim => claim.claimId)).size).toBe(claims.length);
+        const claimIds = claims.map(claim => claim.claimId);
+
+        expect(new Set(claimIds).size).toBe(claims.length);
     });
 
     it('builds one question per folklore claim that has supported company', () => {
         // Company is three strong or moderate claims from the same area:
         // SUPPORTED and SUPPORTED_PER_QUESTION in folklore-questioner.ts.
-        const supportedIn = (area: string) => gradedClaims()
-            .filter(claim => claim.area === area)
-            .filter(claim => ['strong', 'moderate'].includes(claim.grade)).length;
-        const withCompany = gradedClaims()
-            .filter(claim => claim.grade === 'folklore')
-            .filter(claim => supportedIn(claim.area) >= 3);
+        const supportedIn = (area: string) => {
+            const inArea = gradedClaims().filter(claim => claim.area === area);
+            return inArea.filter(claim => ['strong', 'moderate'].includes(claim.grade)).length;
+        };
+        const folklore = gradedClaims().filter(claim => claim.grade === 'folklore');
+        const withCompany = folklore.filter(claim => supportedIn(claim.area) >= 3);
 
-        expect(folkloreQuestions().map(question => question.answer(2)))
-            .toEqual(withCompany.map(claim => claim.claim));
+        const answers = folkloreQuestions().map(question => question.answer(2));
+
+        expect(answers).toEqual(withCompany.map(claim => claim.claim));
     });
 
     it('puts the unsupported claim in the answer slot the review reads as correct', () => {
-        const folkloreClaims = new Set(
-            gradedClaims().filter(claim => claim.grade === 'folklore').map(claim => claim.claim),
-        );
+        const folklore = gradedClaims().filter(claim => claim.grade === 'folklore');
+        const folkloreClaims = new Set(folklore.map(claim => claim.claim));
 
-        const notFolklore = folkloreQuestions()
-            .map(question => question.answer(2))
-            .filter(claim => !folkloreClaims.has(claim));
+        const answers = folkloreQuestions().map(question => question.answer(2));
+        const notFolklore = answers.filter(claim => !folkloreClaims.has(claim));
 
         expect(notFolklore).toEqual([]);
     });
@@ -44,8 +45,11 @@ describe('the claims behind the folklore hunt', () => {
     it('draws the other three claims from the same area, so the subject cannot give it away', () => {
         const areaOf = new Map(gradedClaims().map(claim => [claim.claim, claim.area]));
 
-        const areasPerQuestion = folkloreQuestions().map(question =>
-            new Set([0, 1, 2, 4].map(slot => areaOf.get(question.answer(slot)))).size);
+        const areasPerQuestion = folkloreQuestions().map(question => {
+            const answers = [0, 1, 2, 4].map(slot => question.answer(slot));
+            const areas = answers.map(answer => areaOf.get(answer));
+            return new Set(areas).size;
+        });
 
         expect(areasPerQuestion).toEqual(areasPerQuestion.map(() => 1));
     });
@@ -55,7 +59,8 @@ describe('the claims behind the folklore hunt', () => {
         const [, ...supported] = question.citations();
 
         expect(supported).toHaveLength(3);
-        expect(supported.filter(citation => citation.sources.length === 0)).toEqual([]);
+        const unsourced = supported.filter(citation => citation.sources.length === 0);
+        expect(unsourced).toEqual([]);
         expect(question.explanation()).toContain('folklore');
     });
 
@@ -71,7 +76,9 @@ describe('FolkloreQuestioner', () => {
         const [stem, ...answers] = questioner.displayQuestionAndAnswers();
 
         expect(stem).toContain('does the research not support');
-        expect(answers.slice(0, 4).filter(answer => answer === '')).toEqual([]);
+        const shown = answers.slice(0, 4);
+        const blanks = shown.filter(answer => answer === '');
+        expect(blanks).toEqual([]);
         expect(answers.slice(4)).toEqual(['', '']);
         expect(questioner.getAnswerCount()).toBe(4);
     });
@@ -109,7 +116,8 @@ describe('FolkloreQuestioner', () => {
 
         // The stems differ only by area, and a repeated stem reads as the same
         // question asked twice.
-        expect(areas.filter((area, index) => area === areas[index - 1])).toEqual([]);
+        const repeats = areas.filter((area, index) => area === areas[index - 1]);
+        expect(repeats).toEqual([]);
     });
 
     it('reports the area as its category, so the statistics break down by area', () => {
