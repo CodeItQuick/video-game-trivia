@@ -30,12 +30,14 @@ describe('toFactorScores', () => {
 
   it('returns factors in display order, not payload order', () => {
     const scores = toFactorScores({ 'locus-of-control': 30, patience: 80 });
-    expect(scores.map(factor => factor.slug)).toEqual(['patience', 'locus-of-control']);
+    const slugs = scores.map(factor => factor.slug);
+    expect(slugs).toEqual(['patience', 'locus-of-control']);
   });
 
   it('skips an absent factor rather than showing it as zero', () => {
     const scores = toFactorScores({ patience: 80 });
-    expect(scores.map(factor => factor.slug)).toEqual(['patience']);
+    const slugs = scores.map(factor => factor.slug);
+    expect(slugs).toEqual(['patience']);
   });
 
   it('keeps a genuine zero score, which is not the same as absent', () => {
