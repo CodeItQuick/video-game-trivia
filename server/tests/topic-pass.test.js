@@ -49,23 +49,28 @@ describe('InMemoryTopicPasses', () => {
 
         await store.reassign('browser', 'account');
 
-        expect([await store.passedFor('account', ['prompting']), await store.passedFor('browser', ['prompting'])])
+        const account = await store.passedFor('account', ['prompting']);
+        const browser = await store.passedFor('browser', ['prompting']);
+        expect([account, browser])
             .toEqual([{ prompting: ['Chain of Thought'] }, { prompting: [] }]);
     });
 });
 
+const silent = { error: () => {} };
 const passesWithoutADatabase = () =>
-    new PostgresTopicPasses({ connectionString: UNREACHABLE, logger: { error: () => {} } });
+    new PostgresTopicPasses({ connectionString: UNREACHABLE, logger: silent });
 
 describe('PostgresTopicPasses with no reachable database', () => {
     it('answers nothing passed when the read fails', async () => {
-        expect(await passesWithoutADatabase().passedFor('player-1', ['prompting'])).toEqual({ prompting: [] });
+        const passed = await passesWithoutADatabase().passedFor('player-1', ['prompting']);
+        expect(passed).toEqual({ prompting: [] });
     });
 
     it('does not throw when the write fails', async () => {
         const store = passesWithoutADatabase();
 
-        await expect(store.markPassed('player-1', 'prompting', 'Chain of Thought')).resolves.toBeUndefined();
+        const marking = store.markPassed('player-1', 'prompting', 'Chain of Thought');
+        await expect(marking).resolves.toBeUndefined();
     });
 });
 
@@ -73,6 +78,8 @@ describe('createTopicPasses', () => {
     it('falls back to memory when DATABASE_URL is not set', () => {
         vi.stubEnv('DATABASE_URL', '');
 
-        expect(createTopicPasses({ logger: { warn: () => {} } })).toBeInstanceOf(InMemoryTopicPasses);
+        const logger = { warn: () => {} };
+        const passes = createTopicPasses({ logger });
+        expect(passes).toBeInstanceOf(InMemoryTopicPasses);
     });
 });
