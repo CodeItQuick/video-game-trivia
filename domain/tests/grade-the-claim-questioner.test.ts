@@ -47,9 +47,8 @@ describe('the claims offered for grading', () => {
     it('offers only grades the rubric allows a player to pick', () => {
         const offered = new Set(['strong', 'moderate', 'contested', 'folklore']);
 
-        const outside = gradeQuestions()
-            .map(question => question.citations()[0]!.grade)
-            .filter(grade => !offered.has(grade));
+        const grades = gradeQuestions().map(question => question.citations()[0]!.grade);
+        const outside = grades.filter(grade => !offered.has(grade));
 
         expect(outside).toEqual([]);
     });
@@ -69,8 +68,11 @@ describe('the claims offered for grading', () => {
     });
 
     it('offers four different grades, one of them the right one', () => {
-        const gradesPerQuestion = gradeQuestions().slice(0, 20).map(question =>
-            new Set([0, 1, 2, 4].map(slot => question.answer(slot))).size);
+        const firstTwenty = gradeQuestions().slice(0, 20);
+        const gradesPerQuestion = firstTwenty.map(question => {
+            const grades = [0, 1, 2, 4].map(slot => question.answer(slot));
+            return new Set(grades).size;
+        });
 
         expect(gradesPerQuestion).toEqual(Array.from({ length: 20 }, () => 4));
     });
@@ -83,7 +85,8 @@ describe('GradeTheClaimQuestioner', () => {
         const [stem, ...answers] = questioner.displayQuestionAndAnswers();
 
         expect(stem).toContain('How well does the evidence support');
-        expect(sortedCopy(answers.slice(0, 4), byCodeUnit)).toEqual(sortedCopy(GRADE_LABELS, byCodeUnit));
+        const shown = answers.slice(0, 4);
+        expect(sortedCopy(shown, byCodeUnit)).toEqual(sortedCopy(GRADE_LABELS, byCodeUnit));
         expect(answers.slice(4)).toEqual(['', '']);
     });
 
@@ -116,7 +119,8 @@ describe('GradeTheClaimQuestioner', () => {
             return questioner.getCurrentCategory();
         });
 
-        expect(areas.filter((area, index) => area === areas[index - 1])).toEqual([]);
+        const repeats = areas.filter((area, index) => area === areas[index - 1]);
+        expect(repeats).toEqual([]);
     });
 
     it('reports the area as its category, so the statistics break down by area', () => {
