@@ -32,12 +32,12 @@ afterEach(() => vi.restoreAllMocks());
 /**
 The start body, with the question, category and tags of each question asked.
 */
-const sittingSummary = ({ start, asked }) => ({
-    ...start,
-    asked: asked.map(payload => payload.question),
-    categories: asked.map(payload => payload.category),
-    tags: asked.map(payload => payload.tags),
-});
+const sittingSummary = ({ start, asked }) => {
+    const questions = asked.map(payload => payload.question);
+    const categories = asked.map(payload => payload.category);
+    const tags = asked.map(payload => payload.tags);
+    return { ...start, asked: questions, categories, tags };
+};
 
 /**
 Starts a quiz as this player and answers `count` questions.
@@ -61,9 +61,13 @@ describe('a player who comes back', () => {
         const first = await sitQuestions(state.handler.fastify, query, 10, RIGHT_ON_A_ZERO_DRAW);
         const second = await sitQuestions(state.handler.fastify, query, 10, RIGHT_ON_A_ZERO_DRAW);
 
-        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array.from({ length: 10 }, () => true));
+        const firstMarks = first.answers.map(answer => answer.correctAnswer);
+        const allRight = Array.from({ length: 10 }, () => true);
+        expect(firstMarks).toEqual(allRight);
         const firstStems = stemsOf(first.asked);
-        expect(stemsOf(second.asked).filter(stem => firstStems.includes(stem))).toEqual([]);
+        const secondStems = stemsOf(second.asked);
+        const repeated = secondStems.filter(stem => firstStems.includes(stem));
+        expect(repeated).toEqual([]);
     });
 
     // QUIZ-155. A spent branch comes round again rather than refusing. Under
@@ -154,9 +158,17 @@ QUIZ-076. The map is a view over the history above: coverage across every
 sitting, with the accuracy of the current one beside it.
 */
 const FRONTEND = bankQuestions('frontend');
-const FRONTEND_TAGS = [...new Set(FRONTEND.flatMap(question => question.tags()))].toSorted(byCodeUnit);
-const questionsHolding = tag => FRONTEND.filter(question => question.tags().includes(tag)).length;
-const tagNames = tags => tags.map(tag => tag.tag).toSorted(byCodeUnit);
+const FRONTEND_QUESTION_TAGS = FRONTEND.map(question => question.tags());
+const FRONTEND_TAG_SET = new Set(FRONTEND_QUESTION_TAGS.flat());
+const FRONTEND_TAGS = [...FRONTEND_TAG_SET].toSorted(byCodeUnit);
+const questionsHolding = (tag) => {
+    const holders = FRONTEND_QUESTION_TAGS.filter(questionTags => questionTags.includes(tag));
+    return holders.length;
+};
+const tagNames = (tags) => {
+    const names = tags.map(tag => tag.tag);
+    return names.toSorted(byCodeUnit);
+};
 
 async function masteryMap(sessionId) {
     const response = await state.handler.fastify.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
@@ -170,7 +182,9 @@ describe('the per-tag mastery map', () => {
         const map = await masteryMap(first.sessionId);
 
         expect(tagNames(map)).toEqual(FRONTEND_TAGS);
-        expect(tagNames(map.filter(tag => !tag.untouched))).toEqual([...first.tags[0]].toSorted(byCodeUnit));
+        const touched = map.filter(tag => !tag.untouched);
+        const firstSittingTags = [...first.tags[0]].toSorted(byCodeUnit);
+        expect(tagNames(touched)).toEqual(firstSittingTags);
     });
 
     it('reads a tag the player has never met as a gap rather than a zero score', async () => {
@@ -189,7 +203,8 @@ describe('the per-tag mastery map', () => {
         const tags = await masteryMap(second.sessionId);
         const covered = tags.filter(tag => !tag.untouched);
 
-        const asked = [...new Set([...first.tags, ...second.tags].flat())].toSorted(byCodeUnit);
+        const askedTags = new Set([...first.tags, ...second.tags].flat());
+        const asked = [...askedTags].toSorted(byCodeUnit);
         expect(tagNames(covered)).toEqual(asked);
     });
 
@@ -200,7 +215,8 @@ describe('the per-tag mastery map', () => {
         const map = await masteryMap(second.sessionId);
         const covered = map.map(tag => tag.covered / tag.questions);
 
-        expect(covered.toSorted((first, next) => first - next)).toEqual(covered);
+        const leastFirst = covered.toSorted((first, next) => first - next);
+        expect(leastFirst).toEqual(covered);
     });
 
     it('is absent for a survey, which has no bank to cover', async () => {
