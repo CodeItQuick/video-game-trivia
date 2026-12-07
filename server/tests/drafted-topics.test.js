@@ -41,7 +41,9 @@ describe('the topics a player drafts', () => {
 
         const { asked } = await sitQuestions(server.app,`questioner_type=${QUIZ}&tags=${encodeURIComponent(picked)}`, 3);
 
-        expect(asked.map(question => question.tags).filter(questionTags => !questionTags.includes(picked))).toEqual([]);
+        const askedTags = asked.map(question => question.tags);
+        const offTopic = askedTags.filter(questionTags => !questionTags.includes(picked));
+        expect(offTopic).toEqual([]);
     });
 
     it('are reported back, so a screen can show what is being asked', async () => {
@@ -52,9 +54,11 @@ describe('the topics a player drafts', () => {
 
     it('stop at the limit, because an extra one comes from a URL and not from the picker', async () => {
         const { tags } = await offeredTags();
-        const tooMany = tags.slice(0, MAX_DRAFTED_TAGS + 1).map(tag => tag.tag);
+        const overLimit = tags.slice(0, MAX_DRAFTED_TAGS + 1);
+        const tooMany = overLimit.map(tag => tag.tag);
+        const encoded = tooMany.map(tag => encodeURIComponent(tag));
 
-        const sitting = await start(`&tags=${tooMany.map(tag => encodeURIComponent(tag)).join(',')}`);
+        const sitting = await start(`&tags=${encoded.join(',')}`);
 
         expect(sitting.draftedTags).toHaveLength(2); // MAX_DRAFTED_TAGS, player-questioner.ts:46
     });
@@ -82,9 +86,19 @@ describe('the topics a quiz offers', () => {
 
         const { tags, maxTags } = JSON.parse(response.body);
         const bank = bankQuestions(QUIZ);
-        const holding = tag => bank.filter(question => question.tags().includes(tag)).length;
-        expect(tags.map(topic => topic.tag).toSorted(byCodeUnit)).toEqual([...new Set(bank.flatMap(question => question.tags()))].toSorted(byCodeUnit));
-        expect(tags.map(topic => topic.questions)).toEqual(tags.map(topic => holding(topic.tag)));
+        const bankTags = bank.map(question => question.tags());
+        const holding = (tag) => {
+            const holders = bankTags.filter(questionTags => questionTags.includes(tag));
+            return holders.length;
+        };
+        const offeredNames = tags.map(topic => topic.tag);
+        const bankNames = new Set(bankTags.flat());
+        const offeredSorted = offeredNames.toSorted(byCodeUnit);
+        const bankSorted = [...bankNames].toSorted(byCodeUnit);
+        expect(offeredSorted).toEqual(bankSorted);
+        const offeredCounts = tags.map(topic => topic.questions);
+        const bankCounts = tags.map(topic => holding(topic.tag));
+        expect(offeredCounts).toEqual(bankCounts);
         expect(maxTags).toBe(2); // MAX_DRAFTED_TAGS, player-questioner.ts:46
     });
 
@@ -92,7 +106,8 @@ describe('the topics a quiz offers', () => {
         const response =await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
 
         const counts = JSON.parse(response.body).tags.map(tag => tag.questions);
-        expect(counts.toSorted((first, next) => next - first)).toEqual(counts);
+        const mostFirst = counts.toSorted((first, next) => next - first);
+        expect(mostFirst).toEqual(counts);
     });
 
     it('offers none for a survey, which has no bank to draft from', async () => {
@@ -176,8 +191,9 @@ describe('the topics a returning player is offered', () => {
 
         const { tags } = await offered(as(player));
         const counts = tags.map(topic => topic.questions);
+        const mostFirst = counts.toSorted((first, next) => next - first);
 
-        expect(counts.toSorted((first, next) => next - first)).toEqual(counts);
+        expect(mostFirst).toEqual(counts);
     });
 });
 
@@ -196,6 +212,8 @@ category holds enough questions to fill a sitting. Between the two it is
 categorised and hidden on purpose. Naming it here keeps that state legal and
 keeps the accident this test was written for illegal.
 */
+const questionerTypeOf = source => source.match(/questionerType:\s*'([^']+)'/)?.[1];
+
 describe('the banks that offer a topic picker', () => {
     const { readdirSync, readFileSync } = require('node:fs');
     const path = require('node:path');
@@ -206,23 +224,32 @@ describe('the banks that offer a topic picker', () => {
     /**
     Every questioner type the frontend marks as offering a picker.
     */
-    const pickableInTheInterface = () => readdirSync(QUIZZES, { withFileTypes: true })
-        .filter(entry => entry.isDirectory())
-        .flatMap(entry => readdirSync(path.join(QUIZZES, entry.name))
-            .filter(file => file.endsWith('.definition.ts'))
-            .map(file => readFileSync(path.join(QUIZZES, entry.name, file), 'utf8')))
-        .filter(source => /topicsPickable:\s*true/.test(source))
-        .map(source => source.match(/questionerType:\s*'([^']+)'/)?.[1])
-        .filter(Boolean)
-        .toSorted(byCodeUnit);
+    const definitionsIn = (entry) => {
+        const folder = path.join(QUIZZES, entry.name);
+        const read = file => readFileSync(path.join(folder, file), 'utf8');
+        const definitions = readdirSync(folder).filter(file => file.endsWith('.definition.ts'));
+        return definitions.map(file => read(file));
+    };
 
-    const categorisedBanks = () => REGISTERED_QUESTIONER_TYPES
-        .filter(type => QuestionerFactory.create(type).categories)
-        .toSorted(byCodeUnit);
+    const pickableInTheInterface = () => {
+        const entries = readdirSync(QUIZZES, { withFileTypes: true });
+        const folders = entries.filter(entry => entry.isDirectory());
+        const sources = folders.flatMap(entry => definitionsIn(entry));
+        const pickable = sources.filter(source => /topicsPickable:\s*true/.test(source));
+        const types = pickable.map(source => questionerTypeOf(source));
+        const named = types.filter(Boolean);
+        return named.toSorted(byCodeUnit);
+    };
+
+    const categorisedBanks = () => {
+        const declaring = REGISTERED_QUESTIONER_TYPES.filter(type => QuestionerFactory.create(type).categories);
+        return declaring.toSorted(byCodeUnit);
+    };
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
-        expect(pickableInTheInterface())
-            .toEqual(categorisedBanks().filter(type => !UNDER_CONVERSION.has(type)));
+        const banks = categorisedBanks();
+        const converted = banks.filter(type => !UNDER_CONVERSION.has(type));
+        expect(pickableInTheInterface()).toEqual(converted);
     });
 });
 
