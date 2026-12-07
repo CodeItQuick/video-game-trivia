@@ -15,7 +15,9 @@ const LINEUP = {
 
 const mountLineup = () => mount(LineupGraphic, { props: { graphic: LINEUP } });
 const sort = async (wrapper: ReturnType<typeof mount>, label: string, bin: number) => {
-  await wrapper.findAll('.lineup-card').find(card => card.text() === label)!.trigger('click');
+  const cards = wrapper.findAll('.lineup-card');
+  const picked = cards.find(card => card.text() === label)!;
+  await picked.trigger('click');
   await wrapper.findAll('.lineup-bin-target')[bin]!.trigger('click');
 };
 
@@ -23,7 +25,9 @@ describe('LineupGraphic', () => {
   it('starts with every card in the tray and every bin empty', () => {
     const wrapper = mountLineup();
 
-    expect(wrapper.findAll('.lineup-card').map(card => card.text())).toEqual(['Larger models', 'Clinical models']);
+    const cards = wrapper.findAll('.lineup-card');
+    const cardTexts = cards.map(card => card.text());
+    expect(cardTexts).toEqual(['Larger models', 'Clinical models']);
     expect(wrapper.findAll('.lineup-placed')).toHaveLength(0);
   });
 
@@ -41,10 +45,13 @@ describe('LineupGraphic', () => {
     await sort(wrapper, 'Larger models', 0);
 
     const placed = wrapper.findAll('.lineup-bin')[0]!.find('.lineup-placed');
-    expect(placed.find('.lineup-result').text()).toBe('More stable, 2024.');
+    const result = placed.find('.lineup-result').text();
+    const cards = wrapper.findAll('.lineup-card');
+    const cardTexts = cards.map(card => card.text());
+    expect(result).toBe('More stable, 2024.');
     expect(placed.classes()).toContain('border-correct');
     expect(placed.findAll('.lineup-belongs')).toHaveLength(0);
-    expect(wrapper.findAll('.lineup-card').map(card => card.text())).toEqual(['Clinical models']);
+    expect(cardTexts).toEqual(['Clinical models']);
   });
 
   it('marks a card in the wrong bin and names the right one', async () => {
@@ -54,7 +61,8 @@ describe('LineupGraphic', () => {
 
     const placed = wrapper.findAll('.lineup-bin')[0]!.find('.lineup-placed');
     expect(placed.classes()).toContain('border-incorrect');
-    expect(placed.find('.lineup-belongs').text()).toBe('Belongs in: More brittle');
+    const belongs = placed.find('.lineup-belongs').text();
+    expect(belongs).toBe('Belongs in: More brittle');
   });
 
   it('shows the tally once every card is placed', async () => {
@@ -63,7 +71,8 @@ describe('LineupGraphic', () => {
     await sort(wrapper, 'Larger models', 0);
     await sort(wrapper, 'Clinical models', 0);
 
-    expect(wrapper.find('.lineup-tally').text()).toBe('Score: 1 of 2.');
+    const tally = wrapper.find('.lineup-tally').text();
+    expect(tally).toBe('Score: 1 of 2.');
     expect(wrapper.findAll('.lineup-tray')).toHaveLength(0);
   });
 
@@ -71,8 +80,10 @@ describe('LineupGraphic', () => {
   it('puts every bin button in one row, one column for each bin', () => {
     const wrapper = mountLineup();
 
-    expect(wrapper.find('.lineup-bins').classes()).toContain('grid-cols-(--bin-columns)');
-    expect(wrapper.find('.lineup-bins').attributes('style')).toBe('--bin-columns: repeat(2, minmax(0, 1fr));');
+    const bins = wrapper.find('.lineup-bins');
+
+    expect(bins.classes()).toContain('grid-cols-(--bin-columns)');
+    expect(bins.attributes('style')).toBe('--bin-columns: repeat(2, minmax(0, 1fr));');
     expect(wrapper.findAll('.lineup-bins .lineup-bin-target')).toHaveLength(2);
   });
 
@@ -103,6 +114,8 @@ describe('LineupGraphic', () => {
   it('draws through GraphicView', () => {
     const wrapper = mount(GraphicView, { props: { graphic: LINEUP, alt: 'alt' } });
 
-    expect(wrapper.findComponent(LineupGraphic).exists()).toBe(true);
+    const lineup = wrapper.findComponent(LineupGraphic);
+
+    expect(lineup.exists()).toBe(true);
   });
 });
