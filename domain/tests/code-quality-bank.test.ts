@@ -33,15 +33,23 @@ describe('the Code Quality bank', () => {
     it('tags every question with exactly two tags', () => {
         const wrong = bank.filter(question => question.tags.length !== 2);
 
-        expect(wrong.map(question => question.question)).toEqual([]);
+        const wrongQuestions = wrong.map(question => question.question);
+
+        expect(wrongQuestions).toEqual([]);
     });
 
     it('opens every question with a known category', () => {
         const unknown = bank.filter(
-            question => !CODE_QUALITY_CATEGORIES.includes(categoryOf(question) as never),
+            question => {
+                const category = categoryOf(question);
+
+                return !CODE_QUALITY_CATEGORIES.includes(category as never);
+            },
         );
 
-        expect(unknown.map(question => question.question)).toEqual([]);
+        const unknownQuestions = unknown.map(question => question.question);
+
+        expect(unknownQuestions).toEqual([]);
     });
 
     it('uses a category nowhere but the first tag', () => {
@@ -49,13 +57,18 @@ describe('the Code Quality bank', () => {
             question => CODE_QUALITY_CATEGORIES.includes(question.tags[1] as never),
         );
 
-        expect(misplaced.map(question => question.question)).toEqual([]);
+        const misplacedQuestions = misplaced.map(question => question.question);
+
+        expect(misplacedQuestions).toEqual([]);
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(question => categoryOf(question)));
+        const categories = bank.map(question => categoryOf(question));
+        const used = new Set(categories);
 
-        expect([...CODE_QUALITY_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
+        const unused = [...CODE_QUALITY_CATEGORIES].filter(category => !used.has(category));
+
+        expect(unused).toEqual([]);
     });
 });
 
@@ -94,11 +107,12 @@ describe('the floor under each Code Quality category', () => {
         // role-track sitting draws uniformly across the stocked ones, so
         // drafting such a category quietly changes which rungs the player is
         // rated on. CONTEXT.md forbids exactly that.
-        const missing = CODE_QUALITY_CATEGORIES.flatMap(category =>
-            Object.entries(tiersByName)
-                .filter(([, questions]) => countIn(questions, category) === 0)
-                .map(([tier]) => `${category} is missing from ${tier}`),
-        );
+        const missing = CODE_QUALITY_CATEGORIES.flatMap(category => {
+            const emptyTiers = Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0);
+
+            return emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+        });
 
         expect(missing).toEqual([]);
     });

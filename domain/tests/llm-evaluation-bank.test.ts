@@ -31,15 +31,23 @@ describe('the evaluating LLM output bank', () => {
     it('tags every question with exactly two tags', () => {
         const wrong = bank.filter(question => question.tags.length !== 2);
 
-        expect(wrong.map(question => question.question)).toEqual([]);
+        const wrongQuestions = wrong.map(question => question.question);
+
+        expect(wrongQuestions).toEqual([]);
     });
 
     it('opens every question with a known category', () => {
         const unknown = bank.filter(
-            question => !LLM_EVALUATION_CATEGORIES.includes(categoryOf(question) as never),
+            question => {
+                const category = categoryOf(question);
+
+                return !LLM_EVALUATION_CATEGORIES.includes(category as never);
+            },
         );
 
-        expect(unknown.map(question => question.question)).toEqual([]);
+        const unknownQuestions = unknown.map(question => question.question);
+
+        expect(unknownQuestions).toEqual([]);
     });
 
     it('uses a category nowhere but the first tag', () => {
@@ -47,13 +55,18 @@ describe('the evaluating LLM output bank', () => {
             question => LLM_EVALUATION_CATEGORIES.includes(question.tags[1] as never),
         );
 
-        expect(misplaced.map(question => question.question)).toEqual([]);
+        const misplacedQuestions = misplaced.map(question => question.question);
+
+        expect(misplacedQuestions).toEqual([]);
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(question => categoryOf(question)));
+        const categories = bank.map(question => categoryOf(question));
+        const used = new Set(categories);
 
-        expect([...LLM_EVALUATION_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
+        const unused = [...LLM_EVALUATION_CATEGORIES].filter(category => !used.has(category));
+
+        expect(unused).toEqual([]);
     });
 });
 
@@ -83,11 +96,12 @@ describe('the floor under each evaluating LLM output category', () => {
         // QUIZ-372 deliberately left this out and QUIZ-378 adds it here, in the
         // same diff as the questions that make it pass. Two of 24 cells were
         // empty after the retag.
-        const missing = LLM_EVALUATION_CATEGORIES.flatMap(category =>
-            Object.entries(tiersByName)
-                .filter(([, questions]) => countIn(questions, category) === 0)
-                .map(([tier]) => `${category} is missing from ${tier}`),
-        );
+        const missing = LLM_EVALUATION_CATEGORIES.flatMap(category => {
+            const emptyTiers = Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0);
+
+            return emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+        });
 
         expect(missing).toEqual([]);
     });

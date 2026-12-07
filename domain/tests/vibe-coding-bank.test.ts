@@ -32,15 +32,23 @@ describe('the Vibe Coding bank', () => {
     it('tags every question with exactly two tags', () => {
         const wrong = bank.filter(question => question.tags.length !== 2);
 
-        expect(wrong.map(question => question.question)).toEqual([]);
+        const wrongQuestions = wrong.map(question => question.question);
+
+        expect(wrongQuestions).toEqual([]);
     });
 
     it('opens every question with a known category', () => {
         const unknown = bank.filter(
-            question => !VIBE_CODING_CATEGORIES.includes(categoryOf(question) as never),
+            question => {
+                const category = categoryOf(question);
+
+                return !VIBE_CODING_CATEGORIES.includes(category as never);
+            },
         );
 
-        expect(unknown.map(question => question.question)).toEqual([]);
+        const unknownQuestions = unknown.map(question => question.question);
+
+        expect(unknownQuestions).toEqual([]);
     });
 
     it('uses a category nowhere but the first tag', () => {
@@ -48,13 +56,18 @@ describe('the Vibe Coding bank', () => {
             question => VIBE_CODING_CATEGORIES.includes(question.tags[1] as never),
         );
 
-        expect(misplaced.map(question => question.question)).toEqual([]);
+        const misplacedQuestions = misplaced.map(question => question.question);
+
+        expect(misplacedQuestions).toEqual([]);
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(question => categoryOf(question)));
+        const categories = bank.map(question => categoryOf(question));
+        const used = new Set(categories);
 
-        expect([...VIBE_CODING_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
+        const unused = [...VIBE_CODING_CATEGORIES].filter(category => !used.has(category));
+
+        expect(unused).toEqual([]);
     });
 });
 
@@ -89,11 +102,12 @@ describe('the floor under each Vibe Coding category', () => {
         // same diff as the questions that make it pass. Whole-App Generation
         // held no junior question and Iteration & Repair no staff question
         // after the retag in QUIZ-461.
-        const missing = VIBE_CODING_CATEGORIES.flatMap(category =>
-            Object.entries(tiersByName)
-                .filter(([, questions]) => countIn(questions, category) === 0)
-                .map(([tier]) => `${category} is missing from ${tier}`),
-        );
+        const missing = VIBE_CODING_CATEGORIES.flatMap(category => {
+            const emptyTiers = Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0);
+
+            return emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+        });
 
         expect(missing).toEqual([]);
     });
