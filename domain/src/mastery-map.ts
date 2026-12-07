@@ -52,13 +52,16 @@ export function masteryMap(bank: BankQuestion[], performance: TagPerformance[]):
         }
     }
 
-    const map = Array.from(counts, ([tag, count]) => ({
-        tag,
-        questions: count.questions,
-        covered: count.covered,
-        correct: correctByTag.get(tag) ?? 0,
-        untouched: count.covered === 0
-    }));
+    const map = Array.from(counts, ([tag, count]) => {
+        const correct = correctByTag.get(tag) ?? 0;
+        return {
+            tag,
+            questions: count.questions,
+            covered: count.covered,
+            correct,
+            untouched: count.covered === 0
+        };
+    });
     map.sort((first, second) =>
         first.covered / first.questions - second.covered / second.questions
         || first.tag.localeCompare(second.tag));
