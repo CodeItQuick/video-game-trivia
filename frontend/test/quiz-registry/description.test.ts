@@ -23,7 +23,8 @@ describe('every quiz description', () => {
   // started twelve cards with the same words, and the subtitle now says it once.
   for (const quiz of quizRegistry) {
     it(`names what the score of ${quiz.id} measures rather than restating the label`, () => {
-      expect(quiz.description.slice(0, quiz.label.length).toLowerCase()).not.toBe(quiz.label.toLowerCase());
+      const opening = quiz.description.slice(0, quiz.label.length).toLowerCase();
+      expect(opening).not.toBe(quiz.label.toLowerCase());
     });
   }
 
