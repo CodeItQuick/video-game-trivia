@@ -8,8 +8,9 @@ const { toolSelectionNotDone, toolSelectionCompletedOnly } = require('./fixtures
 
 afterEach(() => vi.unstubAllEnvs());
 
+const silent = { error: () => {} };
 const progressWithoutADatabase = () =>
-    new PostgresLessonProgress({ connectionString: UNREACHABLE, logger: { error: () => {} } });
+    new PostgresLessonProgress({ connectionString: UNREACHABLE, logger: silent });
 
 /**
 QUIZ-658. Which lessons a player has completed.
@@ -113,7 +114,8 @@ describe('reassigning lesson progress', () => {
     });
 
     it('does not fail in Postgres when the database cannot be reached', async () => {
-        await expect(progressWithoutADatabase().reassign('guid-1', 'auth0|account-1')).resolves.toBe(undefined);
+        const writing = progressWithoutADatabase().reassign('guid-1', 'auth0|account-1');
+        await expect(writing).resolves.toBe(undefined);
     });
 });
 
@@ -122,11 +124,13 @@ QUIZ-659. The durable store, against a database that is never there.
 */
 describe('PostgresLessonProgress', () => {
     it('keeps the lesson working when the start write fails', async () => {
-        await expect(progressWithoutADatabase().markStarted('player-1', 'tool-selection')).resolves.toBe(undefined);
+        const writing = progressWithoutADatabase().markStarted('player-1', 'tool-selection');
+        await expect(writing).resolves.toBe(undefined);
     });
 
     it('keeps the lesson working when the completion write fails', async () => {
-        await expect(progressWithoutADatabase().markCompleted('player-1', 'tool-selection')).resolves.toBe(undefined);
+        const writing = progressWithoutADatabase().markCompleted('player-1', 'tool-selection');
+        await expect(writing).resolves.toBe(undefined);
     });
 
     it('answers nothing completed rather than half the data when a read fails', async () => {
@@ -137,7 +141,8 @@ describe('PostgresLessonProgress', () => {
     });
 
     it('asks nothing when the caller asks about no lessons', async () => {
-        expect(await progressWithoutADatabase().statusesFor('player-1', [])).toEqual({});
+        const statuses = await progressWithoutADatabase().statusesFor('player-1', []);
+        expect(statuses).toEqual({});
     });
 });
 
@@ -153,6 +158,8 @@ describe('createLessonProgress', () => {
     it('uses Postgres when DATABASE_URL names a database', () => {
         vi.stubEnv('DATABASE_URL', UNREACHABLE);
 
-        expect(createLessonProgress({ logger: { warn: vi.fn() } })).toBeInstanceOf(PostgresLessonProgress);
+        const logger = { warn: vi.fn() };
+        const progress = createLessonProgress({ logger });
+        expect(progress).toBeInstanceOf(PostgresLessonProgress);
     });
 });
