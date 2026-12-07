@@ -15,11 +15,12 @@ A stand-in for the Neon client that answers `information_schema.columns` from
 a list of `table.column` names. QUIZ-142.
 */
 function databaseHolding(columns) {
+    const rows = () => columns.map(name => {
+        const [table_name, column_name] = name.split('.', 2);
+        return { table_name, column_name };
+    });
     return {
-        query: async () => columns.map(name => {
-            const [table_name, column_name] = name.split('.', 2);
-            return { table_name, column_name };
-        })
+        query: async () => rows()
     };
 }
 
@@ -51,7 +52,8 @@ describe('expectedColumns', () => {
     // QUIZ-157. score_histogram is deliberately absent: nothing reads or writes
     // it since QUIZ-156, and migration 009 drops it.
     it('covers every table the server writes to', () => {
-        const tables = [...new Set(expectedColumns().map(entry => entry.table))];
+        const tableNames = expectedColumns().map(entry => entry.table);
+        const tables = [...new Set(tableNames)];
 
         expect(tables.toSorted(byCodeUnit)).toEqual([
             'answered_questions', 'branch_progress', 'lesson_progress', 'player_tier', 'results', 'sessions', 'topic_pass'
@@ -84,7 +86,8 @@ describe('missingColumns', () => {
     it('reports every column of a table that does not exist at all', async () => {
         const missing = await missingColumns(databaseHolding([]), ONE_TABLE);
 
-        expect(missing.map(entry => entry.column)).toEqual(['session_id', 'statistics']);
+        const absent = missing.map(entry => entry.column);
+        expect(absent).toEqual(['session_id', 'statistics']);
     });
 });
 
@@ -101,11 +104,9 @@ describe('checkSchema', () => {
 
     it('names the missing column and the migration that adds it', async () => {
         const logger = recordingLogger();
-        const database = databaseHolding(
-            expectedColumns()
-                .filter(({ column }) => column !== 'player_id')
-                .map(({ table, column }) => `${table}.${column}`)
-        );
+        const kept = expectedColumns().filter(({ column }) => column !== 'player_id');
+        const names = kept.map(({ table, column }) => `${table}.${column}`);
+        const database = databaseHolding(names);
 
         await checkSchema({ sql: database, logger });
 
@@ -128,7 +129,8 @@ describe('checkSchema', () => {
     it('reports no drift when the database cannot be reached', async () => {
         const logger = recordingLogger();
 
-        expect(await checkSchema({ sql: unreachableDatabase(), logger })).toEqual([]);
+        const missing = await checkSchema({ sql: unreachableDatabase(), logger });
+        expect(missing).toEqual([]);
         expect(logger.lines[0]).toContain('could not be checked');
     });
 
