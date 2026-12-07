@@ -10,8 +10,9 @@ const {
 } = require('../src/branch-progress');
 const { firstAnswerRight, firstAnswerWrong } = require('./fixtures/branch-progress.json');
 
+const silent = { error: () => {} };
 const progressWithoutADatabase = () =>
-    new PostgresBranchProgress({ connectionString: UNREACHABLE, logger: { error: () => {} } });
+    new PostgresBranchProgress({ connectionString: UNREACHABLE, logger: silent });
 
 describe('progressDelta', () => {
     it('adds what a question is worth the first time it is answered right', () => {
@@ -47,7 +48,8 @@ describe('progressDelta', () => {
 
 describe('InMemoryBranchProgress', () => {
     it('starts a branch at zero rather than at nothing', async () => {
-        expect(await new InMemoryBranchProgress().progressFor('nobody', 'dsa')).toBe(0);
+        const progress = await new InMemoryBranchProgress().progressFor('nobody', 'dsa');
+        expect(progress).toBe(0);
     });
 
     it('accumulates across sittings', async () => {
@@ -149,7 +151,8 @@ describe('InMemoryBranchProgress', () => {
 
 describe('PostgresBranchProgress', () => {
     it('answers zero rather than a figure built on half the data', async () => {
-        expect(await progressWithoutADatabase().progressFor('player-1', 'dsa')).toBe(0);
+        const progress = await progressWithoutADatabase().progressFor('player-1', 'dsa');
+        expect(progress).toBe(0);
     });
 
     it('answers zero for every branch when a batch read cannot run', async () => {
@@ -162,7 +165,8 @@ describe('PostgresBranchProgress', () => {
     });
 
     it('asks nothing when the caller asks about no branches', async () => {
-        expect(await progressWithoutADatabase().progressesFor('player-1', [])).toEqual({});
+        const read = await progressWithoutADatabase().progressesFor('player-1', []);
+        expect(read).toEqual({});
     });
 
     // The sitting must survive a database that is down, which is what the
