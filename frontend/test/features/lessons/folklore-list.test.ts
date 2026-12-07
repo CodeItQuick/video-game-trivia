@@ -24,8 +24,13 @@ describe('FolkloreList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.findAll('.folklore-claim').map(c => c.text())).toEqual(['Longer is better', 'Rules files always help']);
-    expect(wrapper.findAll('.folklore-boundary').map(c => c.text())).toEqual(['Contradicted in 2026', 'Not measured']);
+    const claims = wrapper.findAll('.folklore-claim');
+    const boundaries = wrapper.findAll('.folklore-boundary');
+    const claimTexts = claims.map(c => c.text());
+    const boundaryTexts = boundaries.map(c => c.text());
+
+    expect(claimTexts).toEqual(['Longer is better', 'Rules files always help']);
+    expect(boundaryTexts).toEqual(['Contradicted in 2026', 'Not measured']);
   });
 
   it('links back to the track', async () => {
@@ -33,7 +38,9 @@ describe('FolkloreList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.folklore-back').attributes('href')).toBe('?track=ai-assisted-developer');
+    const backLink = wrapper.find('.folklore-back').attributes('href');
+
+    expect(backLink).toBe('?track=ai-assisted-developer');
   });
 
   it('offers Try again when the request fails', async () => {
@@ -41,6 +48,8 @@ describe('FolkloreList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.error-dismiss').text()).toBe('Try again');
+    const dismiss = wrapper.find('.error-dismiss').text();
+
+    expect(dismiss).toBe('Try again');
   });
 });
