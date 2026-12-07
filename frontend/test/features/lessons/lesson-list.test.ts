@@ -4,6 +4,7 @@ import LessonList from '../../../src/features/lessons/LessonList.vue';
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
+import { hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
 import { ungroupedLessons, unstartedLesson, unknownAreaListing } from '../../fixtures/api.json';
 
 afterEach(() => {
@@ -30,7 +31,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-list-title').attributes('href')).toBe('?lesson=tool-selection&step=6');
+    expect(hrefAt(wrapper, '.lesson-list-title')).toBe('?lesson=tool-selection&step=6');
   });
 
   it('opens a completed lesson on its first step', async () => {
@@ -39,7 +40,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-list-title').attributes('href')).toBe('?lesson=tool-selection');
+    expect(hrefAt(wrapper, '.lesson-list-title')).toBe('?lesson=tool-selection');
   });
 
   it('links each title to its lesson', async () => {
@@ -47,7 +48,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-list-title').attributes('href')).toBe('?lesson=tool-selection');
+    expect(hrefAt(wrapper, '.lesson-list-title')).toBe('?lesson=tool-selection');
   });
 
   it('centers the list in the column of a lesson page', async () => {
@@ -55,7 +56,8 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-list').classes()).toEqual(expect.arrayContaining(['max-w-3xl', 'mx-auto']));
+    const classes = wrapper.find('.lesson-list').classes();
+    expect(classes).toEqual(expect.arrayContaining(['max-w-3xl', 'mx-auto']));
   });
 
   it('draws no group heading for an area with no groups', async () => {
@@ -74,7 +76,11 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.findAll('.lesson-group').map(group => [group.find('.lesson-group-title').text(), group.findAll('.lesson-row-title').map(title => title.text())]))
+    const groups = wrapper.findAll('.lesson-group').map(group => {
+      const titles = group.findAll('.lesson-row-title').map(title => title.text());
+      return [group.find('.lesson-group-title').text(), titles];
+    });
+    expect(groups)
       .toEqual([['Chain of thought', ['How an agent chooses a tool']], ['Personas & tone', ['Another lesson']]]);
   });
 
@@ -89,7 +95,8 @@ describe('LessonList', () => {
 
     await mountList();
 
-    expect(scrollIntoView.mock.contexts.map(heading => (heading as Element).textContent)).toEqual(['Personas & tone']);
+    const scrolledTo = scrollIntoView.mock.contexts.map(heading => (heading as Element).textContent);
+    expect(scrolledTo).toEqual(['Personas & tone']);
   });
 
   // QUIZ-658. In words on the card, and on no other card.
@@ -98,7 +105,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.findAll('.lesson-status').map(status => status.text())).toEqual(['✓ Done', 'Next']);
+    expect(textsAt(wrapper, '.lesson-status')).toEqual(['✓ Done', 'Next']);
   });
 
   // QUIZ-660.
@@ -107,7 +114,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-status').text()).toBe('Started');
+    expect(textAt(wrapper, '.lesson-status')).toBe('Started');
   });
 
   it('names the player when it asks for the list', async () => {
@@ -125,7 +132,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('h1').text()).toBe('Agents & Tool Use lessons');
+    expect(textAt(wrapper, 'h1')).toBe('Agents & Tool Use lessons');
   });
 
   // QUIZ-705.
@@ -142,9 +149,13 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.findAll('.app-button--primary').map(button => [button.text(), button.attributes('href')]))
+    const primaryButtons = wrapper.findAll('.app-button--primary').map(button => {
+      const label = button.text();
+      return [label, button.attributes('href')];
+    });
+    expect(primaryButtons)
       .toEqual([['Continue: Another lesson →', '?lesson=other']]);
-    expect(wrapper.find('.lesson-list-completed').text()).toBe('Lessons 1 of 2');
+    expect(textAt(wrapper, '.lesson-list-completed')).toBe('Lessons 1 of 2');
   });
 
   it('says Start on the button when the learner has read no lesson', async () => {
@@ -152,11 +163,12 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-list-continue').text()).toBe('Start: How an agent chooses a tool →');
+    expect(textAt(wrapper, '.lesson-list-continue')).toBe('Start: How an agent chooses a tool →');
   });
 
   it('shows no Continue button when every lesson is completed', async () => {
-    mockFetchJson({ ...LISTING, lessons: LISTING.lessons.map(lesson => ({ ...lesson, status: 'completed' })) });
+    const completed = LISTING.lessons.map(lesson => ({ ...lesson, status: 'completed' }));
+    mockFetchJson({ ...LISTING, lessons: completed });
 
     const wrapper = await mountList();
 
@@ -168,7 +180,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-back').attributes('href')).toBe('?track=ai-assisted-developer');
+    expect(hrefAt(wrapper, '.lesson-back')).toBe('?track=ai-assisted-developer');
   });
 
   // QUIZ-677. Above the first group, not under the last card.
@@ -177,7 +189,8 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-list').element.firstElementChild?.textContent?.trim()).toBe('Back to the track');
+    const list = wrapper.find('.lesson-list').element;
+    expect(list.firstElementChild?.textContent?.trim()).toBe('Back to the track');
   });
 
   it('says what to do when the request fails', async () => {
@@ -185,7 +198,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.error-banner span').text()).toBe('The lessons did not load. Check your connection, then try again.');
+    expect(textAt(wrapper, '.error-banner span')).toBe('The lessons did not load. Check your connection, then try again.');
   });
 
   it('says there are no lessons and links back to the start', async () => {
@@ -194,7 +207,7 @@ describe('LessonList', () => {
     const wrapper = await mountList();
 
     expect(wrapper.text()).toContain('No lessons yet');
-    expect(wrapper.find('.lesson-back').attributes('href')).toBe('/');
+    expect(hrefAt(wrapper, '.lesson-back')).toBe('/');
   });
 
   it('offers Try again when the request fails', async () => {
@@ -202,7 +215,7 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.error-dismiss').text()).toBe('Try again');
+    expect(textAt(wrapper, '.error-dismiss')).toBe('Try again');
   });
 
   // QUIZ-889. One short row a lesson: status, title and read time.
@@ -211,13 +224,20 @@ describe('LessonList', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.findAll('.lesson-row').map(row => [row.find('.lesson-row-title').text(), row.find('.lesson-list-minutes').text()]))
+    const rows = wrapper.findAll('.lesson-row').map(row => {
+      const title = row.find('.lesson-row-title').text();
+      return [title, row.find('.lesson-list-minutes').text()];
+    });
+    expect(rows)
       .toEqual([['How an agent chooses a tool', '4 min'], ['Another lesson', '5 min']]);
   });
 });
 
 // The start request a click sent, if any.
-const startUrl = () => vi.mocked(fetch).mock.calls.map(call => String(call[0])).find(url => url.includes('/api/?'));
+const startUrl = () => {
+  const urls = vi.mocked(fetch).mock.calls.map(call => String(call[0]));
+  return urls.find(url => url.includes('/api/?'));
+};
 
 /**
 QUIZ-889. The branch page is the chapter: its topics, the quiz of each, and a
@@ -250,38 +270,43 @@ describe('LessonList as a chapter', () => {
   it('shows the lesson count and the quiz percentage in the header', async () => {
     const wrapper = await mountChapter();
 
-    expect(wrapper.find('.lesson-list-completed').text()).toBe('Lessons 1 of 2 · Quiz 62%');
+    expect(textAt(wrapper, '.lesson-list-completed')).toBe('Lessons 1 of 2 · Quiz 62%');
   });
 
   it('draws one section a topic, in the order the track gives', async () => {
     const wrapper = await mountChapter();
 
-    expect(wrapper.findAll('.lesson-group-title').map(title => title.text())).toEqual(['Agent loops & tools', 'Sandboxing']);
+    expect(textsAt(wrapper, '.lesson-group-title')).toEqual(['Agent loops & tools', 'Sandboxing']);
   });
 
   it('says lessons are coming soon in a topic that has none', async () => {
     const wrapper = await mountChapter();
 
-    expect(wrapper.findAll('.lesson-group').map(group => group.find('.lesson-group-soon').exists())).toEqual([false, true]);
-    expect(wrapper.find('.lesson-group-soon').text()).toBe('Lessons coming soon');
+    const soonShown = wrapper.findAll('.lesson-group').map(group => {
+      const soon = group.find('.lesson-group-soon');
+      return soon.exists();
+    });
+    expect(soonShown).toEqual([false, true]);
+    expect(textAt(wrapper, '.lesson-group-soon')).toBe('Lessons coming soon');
   });
 
   it('says in words how many lessons of a topic are completed', async () => {
     const wrapper = await mountChapter();
 
-    expect(wrapper.find('.lesson-group-dots .sr-only').text()).toBe('1 of 2 lessons completed');
+    expect(textAt(wrapper, '.lesson-group-dots .sr-only')).toBe('1 of 2 lessons completed');
   });
 
   it('offers a quiz on each topic', async () => {
     const wrapper = await mountChapter();
 
-    expect(wrapper.findAll('.lesson-group-quiz').map(button => button.text())).toEqual(['Quiz this topic', 'Quiz this topic']);
+    expect(textsAt(wrapper, '.lesson-group-quiz')).toEqual(['Quiz this topic', 'Quiz this topic']);
   });
 
   it('names the topic in each quiz button for a screen reader', async () => {
     const wrapper = await mountChapter();
 
-    expect(wrapper.findAll('.lesson-group-quiz').map(button => button.attributes('aria-label')))
+    const quizLabels = wrapper.findAll('.lesson-group-quiz').map(button => button.attributes('aria-label'));
+    expect(quizLabels)
       .toEqual(['Quiz this topic: Agent loops & tools', 'Quiz this topic: Sandboxing']);
   });
 
@@ -310,7 +335,7 @@ describe('LessonList as a chapter', () => {
     await wrapper.find('.lesson-list-branch-quiz').trigger('click');
     await flushPromises();
 
-    expect(wrapper.find('.error-banner span').text()).toBe('You have answered every question in this quiz. Try another one.');
+    expect(textAt(wrapper, '.error-banner span')).toBe('You have answered every question in this quiz. Try another one.');
     expect(wrapper.emitted('gameCreated')).toBeUndefined();
   });
 
@@ -320,7 +345,11 @@ describe('LessonList as a chapter', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.findAll('.lesson-group').map(group => [group.find('.lesson-group-passed').exists(), group.find('.lesson-group-quiz').text()]))
+    const topics = wrapper.findAll('.lesson-group').map(group => {
+      const passed = group.find('.lesson-group-passed').exists();
+      return [passed, group.find('.lesson-group-quiz').text()];
+    });
+    expect(topics)
       .toEqual([[true, 'Quiz again'], [false, 'Quiz this topic']]);
   });
 
@@ -335,9 +364,10 @@ describe('LessonList as a chapter', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-list-empty').exists()).toBe(false);
+    const empty = wrapper.find('.lesson-list-empty');
+    expect(empty.exists()).toBe(false);
     expect(wrapper.findAll('.lesson-group-soon')).toHaveLength(2);
-    expect(wrapper.find('.lesson-list-completed').text()).toBe('Lessons coming soon · Quiz 62%');
+    expect(textAt(wrapper, '.lesson-list-completed')).toBe('Lessons coming soon · Quiz 62%');
   });
 
   // A bank with no categories yet (Fundamentals) has no topics to draw.
@@ -346,7 +376,9 @@ describe('LessonList as a chapter', () => {
 
     const wrapper = await mountList();
 
-    expect(wrapper.find('.lesson-list-branch-quiz').exists()).toBe(true);
-    expect(wrapper.find('.lesson-list-empty').exists()).toBe(false);
+    const branchQuiz = wrapper.find('.lesson-list-branch-quiz');
+    expect(branchQuiz.exists()).toBe(true);
+    const empty = wrapper.find('.lesson-list-empty');
+    expect(empty.exists()).toBe(false);
   });
 });
