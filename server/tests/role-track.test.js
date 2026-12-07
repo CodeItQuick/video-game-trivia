@@ -47,7 +47,12 @@ describe('GET /api/track', () => {
 
         const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'progress', 'questionerType', 'rating', 'topics'];
 
-        expect(body.branches.map(branch => Object.keys(branch).toSorted(byCodeUnit))).toEqual(body.branches.map(() => fields));
+        const branchFields = body.branches.map((branch) => {
+            const keys = Object.keys(branch);
+            return keys.toSorted(byCodeUnit);
+        });
+        const everyBranchFields = body.branches.map(() => fields);
+        expect(branchFields).toEqual(everyBranchFields);
     });
 
     it('marks a branch as built exactly when it names a questioner', async () => {
@@ -59,7 +64,8 @@ describe('GET /api/track', () => {
             return branch.built !== hasQuestioner;
         });
 
-        expect(mismarked.map(branch => branch.id)).toEqual([]);
+        const mismarkedIds = mismarked.map(branch => branch.id);
+        expect(mismarkedIds).toEqual([]);
     });
 
     it('has a bank behind every branch as of QUIZ-127', async () => {
@@ -68,7 +74,8 @@ describe('GET /api/track', () => {
 
         // The unbuilt case is still real for a branch added ahead of its bank,
         // and is covered in domain/tests/role-track.test.ts rather than here.
-        expect(branches.filter(branch => !branch.built)).toEqual([]);
+        const unbuilt = branches.filter(branch => !branch.built);
+        expect(unbuilt).toEqual([]);
     });
 
     it('names only branches of this track in dependsOn', async () => {
@@ -76,7 +83,8 @@ describe('GET /api/track', () => {
         const { branches } = JSON.parse(response.body);
         const ids = new Set(branches.map(branch => branch.id));
 
-        const foreign = branches.flatMap(branch => branch.dependsOn).filter(required => !ids.has(required));
+        const required = branches.flatMap(branch => branch.dependsOn);
+        const foreign = required.filter(dependency => !ids.has(dependency));
 
         expect(foreign).toEqual([]);
     });
@@ -131,13 +139,15 @@ describe('GET /api/track topics', () => {
         const topics = await topicsOf('vibe-coding');
 
         expect(topics).toHaveLength(5);
-        expect(topics.reduce((sum, topic) => sum + topic.lessonCount, 0)).toBe(26);
+        const lessons = topics.reduce((sum, topic) => sum + topic.lessonCount, 0);
+        expect(lessons).toBe(26);
     });
 
     it('lists the categories of a branch with no lessons, each with none', async () => {
         const topics = await topicsOf('ai-security');
 
-        expect(topics.map(topic => [topic.title, topic.lessonCount])).toEqual([
+        const counts = topics.map(topic => [topic.title, topic.lessonCount]);
+        expect(counts).toEqual([
             ['Prompt Injection & Leakage', 0],
             ['Injection Defenses', 0],
             ['Agent & Tool Attacks', 0],
@@ -152,7 +162,9 @@ describe('GET /api/track topics', () => {
 
         const topics = await topicsOf('agentic-coding', 'topic-reader-1');
 
-        expect(topics.find(topic => topic.title === 'Agent Loops & Tools').lessonsCompleted).toBe(1);
-        expect(topics.reduce((sum, topic) => sum + topic.lessonsCompleted, 0)).toBe(1);
+        const agentLoops = topics.find(topic => topic.title === 'Agent Loops & Tools');
+        expect(agentLoops.lessonsCompleted).toBe(1);
+        const completed = topics.reduce((sum, topic) => sum + topic.lessonsCompleted, 0);
+        expect(completed).toBe(1);
     });
 });
