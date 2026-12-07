@@ -18,11 +18,13 @@ describe('topTierMmrFor', () => {
     // single correct answer and ask six of everywhere else.
     it('follows an outlier scale rather than assuming 400', () => {
         expect(topTierMmrFor('code-quality')).toBe(2000);
-        expect(thresholdFor(topTierMmrFor('code-quality'))).toBe(12_000);
+        const threshold = thresholdFor(topTierMmrFor('code-quality'));
+        expect(threshold).toBe(12_000);
     });
 
     it('gives Fundamentals the same threshold as the other 400-top banks', () => {
-        expect(thresholdFor(topTierMmrFor('developer'))).toBe(2400);
+        const threshold = thresholdFor(topTierMmrFor('developer'));
+        expect(threshold).toBe(2400);
     });
 
     /**
@@ -37,7 +39,8 @@ describe('topTierMmrFor', () => {
     });
 
     it('turns an unknown type into no threshold rather than a borrowed one', () => {
-        expect(thresholdFor(topTierMmrFor('not-a-quiz'))).toBe(0);
+        const threshold = thresholdFor(topTierMmrFor('not-a-quiz'));
+        expect(threshold).toBe(0);
     });
 
     it('answers the same figure twice, since a bank is fixed for the process', () => {
