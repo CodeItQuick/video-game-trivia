@@ -89,10 +89,10 @@ export function drawCategories(questioner: TieredQuestioner, count: number): str
 Draws `count` questions, returning the stem and the tier of each.
 */
 export function drawStemsAndCategories(questioner: TieredQuestioner, count: number) {
-    return Array.from({ length: count }, () => ({
-        stem: questioner.displayQuestionAndAnswers()[0],
-        category: questioner.getCurrentCategory(),
-    }));
+    return Array.from({ length: count }, () => {
+        const stem = questioner.displayQuestionAndAnswers()[0];
+        return { stem, category: questioner.getCurrentCategory() };
+    });
 }
 
 /**
