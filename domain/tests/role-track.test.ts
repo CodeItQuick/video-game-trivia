@@ -26,7 +26,8 @@ describe('trackProblems', () => {
     });
 
     it('reports a branch naming a questioner type nothing dispatches', () => {
-        const problems = trackProblems(trackWith([branchOf('databases', 'databses')]));
+        const track = trackWith([branchOf('databases', 'databses')]);
+        const problems = trackProblems(track);
 
         expect(problems).toEqual([
             'databases names questioner type databses, which no questioner answers to',
@@ -34,11 +35,14 @@ describe('trackProblems', () => {
     });
 
     it('accepts a branch with no bank yet, because null is not a typo', () => {
-        expect(trackProblems(trackWith([branchWithNoBank]))).toEqual([]);
+        const track = trackWith([branchWithNoBank]);
+
+        expect(trackProblems(track)).toEqual([]);
     });
 
     it('reports a dependency on a branch outside the track', () => {
-        const problems = trackProblems(trackWith([branchOf('security', 'security', ['api-design'])]));
+        const track = trackWith([branchOf('security', 'security', ['api-design'])]);
+        const problems = trackProblems(track);
 
         expect(problems).toEqual([
             'security depends on api-design, which is not a branch of this track',
@@ -46,14 +50,16 @@ describe('trackProblems', () => {
     });
 
     it('reports a branch that depends on itself', () => {
-        const problems = trackProblems(trackWith([branchOf('concurrency', 'concurrency', ['concurrency'])]));
+        const track = trackWith([branchOf('concurrency', 'concurrency', ['concurrency'])]);
+        const problems = trackProblems(track);
 
         expect(problems).toContain('concurrency depends on itself');
     });
 
     // QUIZ-655. The page draws the branches in array order.
     it('reports a branch that comes before a branch it depends on', () => {
-        const problems = trackProblems(trackWith([branchOf('security', 'security', ['api-design']), branchOf('api-design')]));
+        const track = trackWith([branchOf('security', 'security', ['api-design']), branchOf('api-design')]);
+        const problems = trackProblems(track);
 
         expect(problems).toEqual(['security comes before api-design, which it depends on']);
     });
@@ -76,7 +82,8 @@ describe('backendDeveloperTrack', () => {
     });
 
     it('sends no two branches to the same quiz', () => {
-        const types = backendDeveloperTrack.branches.filter(isBuilt).map(branch => branch.questionerType);
+        const builtBranches = backendDeveloperTrack.branches.filter(isBuilt);
+        const types = builtBranches.map(branch => branch.questionerType);
 
         expect(new Set(types).size).toBe(types.length);
     });
@@ -85,7 +92,8 @@ describe('backendDeveloperTrack', () => {
         const roots = backendDeveloperTrack.branches.filter(branch => branch.dependsOn.length === 0);
 
         // src/role-track.ts backendDeveloperTrack: two branches list no dependsOn.
-        expect(roots.map(branch => branch.id)).toEqual(['fundamentals', 'agile']);
+        const rootIds = roots.map(branch => branch.id);
+        expect(rootIds).toEqual(['fundamentals', 'agile']);
     });
 });
 
@@ -112,11 +120,14 @@ describe('the AI-Assisted Developer track, E24', () => {
         const roots = aiAssistedDeveloperTrack.branches.filter(branch => branch.dependsOn.length === 0);
 
         // src/role-track.ts aiAssistedDeveloperTrack: two branches list no dependsOn.
-        expect(roots.map(branch => branch.id)).toEqual(['llm-fundamentals', 'prompting']);
+        const rootIds = roots.map(branch => branch.id);
+        expect(rootIds).toEqual(['llm-fundamentals', 'prompting']);
     });
 
     it('holds its branches in the QUIZ-655 recommended order', () => {
-        expect(aiAssistedDeveloperTrack.branches.map(branch => branch.id)).toEqual([
+        const branchIds = aiAssistedDeveloperTrack.branches.map(branch => branch.id);
+
+        expect(branchIds).toEqual([
             'llm-fundamentals',
             'prompting',
             'context-retrieval',
@@ -135,6 +146,9 @@ describe('the AI-Assisted Developer track, E24', () => {
 
 describe('roleTracks', () => {
     it('holds only sound tracks', () => {
-        expect(roleTracks.map(track => trackProblems(track))).toEqual(roleTracks.map(() => []));
+        const problemsByTrack = roleTracks.map(track => trackProblems(track));
+        const noProblemsByTrack = roleTracks.map(() => []);
+
+        expect(problemsByTrack).toEqual(noProblemsByTrack);
     });
 });
