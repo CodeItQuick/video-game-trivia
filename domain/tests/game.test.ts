@@ -205,7 +205,8 @@ describe('Questioner answer display', () => {
         const shown = questioner.displayQuestionAndAnswers();
         const current = questioner.getCurrentQuestion()!;
         // A developer question fills slots a, b, c and e, and leaves d empty.
-        const offered = [0, 1, 2, 3, 4, 5].map(index => current.answer(index)).filter(answer => answer !== '');
+        const answers = [0, 1, 2, 3, 4, 5].map(index => current.answer(index));
+        const offered = answers.filter(answer => answer !== '');
 
         expect(shown).to.have.length(7);
         expect(shown.slice(1, 5)).to.have.members(offered);
@@ -546,7 +547,8 @@ describe('Game personality passthroughs', () => {
         // so the two extra slots are never populated.
         expect(details.answers).to.have.length(4);
         expect(details.questionText.length).to.be.greaterThan(0);
-        expect(details.answers.filter(answer => answer === '')).to.deep.equal([]);
+        const blanks = details.answers.filter(answer => answer === '');
+        expect(blanks).to.deep.equal([]);
     });
 
     it('points correctAnswerIndex at the answer the questioner scores as correct', () => {
@@ -564,8 +566,11 @@ describe('Game personality passthroughs', () => {
     });
 
     it('reports the questions a sitting needs', () => {
-        expect(new Game(new Questioner(), new ConsoleWrapper()).getTotalQuestionsNeeded()).to.eq(10);
-        expect(new Game(new MBTIQuestioner(), new ConsoleWrapper()).getTotalQuestionsNeeded()).to.eq(24);
+        const developerGame = new Game(new Questioner(), new ConsoleWrapper());
+        const mbtiGame = new Game(new MBTIQuestioner(), new ConsoleWrapper());
+
+        expect(developerGame.getTotalQuestionsNeeded()).to.eq(10);
+        expect(mbtiGame.getTotalQuestionsNeeded()).to.eq(24);
     });
 
     // Was asserted against the developer bank, which had no setups until
@@ -600,7 +605,8 @@ describe('Game without a player', () => {
 
         game.correctAnswer();
 
-        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalAttempts()).to.eq(0);
         expect(game.currentPlayer()).to.eq(undefined);
     });
 
@@ -609,7 +615,8 @@ describe('Game without a player', () => {
 
         game.wrongAnswer();
 
-        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalAttempts()).to.eq(0);
     });
 
     it('scores nothing when partial credit arrives before a player joins', () => {
@@ -617,11 +624,14 @@ describe('Game without a player', () => {
 
         game.partialCreditAnswer(0.5);
 
-        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalAttempts()).to.eq(0);
     });
 
     it('reports no winner when there is no player to win', () => {
-        expect(new Game(new Questioner(), new ConsoleWrapper()).currentPlayerWon()).to.eq(false);
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+
+        expect(game.currentPlayerWon()).to.eq(false);
     });
 });
 
@@ -662,8 +672,9 @@ describe('Game partial credit', () => {
 
         game.partialCreditAnswer(0.5);
 
-        expect(game.getStatistics().getTotalAttempts()).to.eq(1);
-        expect(game.getStatistics().getCorrectAnswers()).to.eq(1);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalAttempts()).to.eq(1);
+        expect(statistics.getCorrectAnswers()).to.eq(1);
     });
 
     it('counts toward the streak that climbs a tier', () => {
@@ -687,7 +698,8 @@ describe('Game partial credit', () => {
         game.partialCreditAnswer(0.5);
 
         // game.ts:111. The MMR depends on the question drawn.
-        expect(consoleWrapper.getMessages().join('\n')).to.match(/Chet earned \d+ MMR \(50% credit\)\. Total MMR: \d+/);
+        const printed = consoleWrapper.getMessages().join('\n');
+        expect(printed).to.match(/Chet earned \d+ MMR \(50% credit\)\. Total MMR: \d+/);
     });
 });
 
@@ -700,7 +712,8 @@ describe('Game statistics recording', () => {
 
         // The questioner holds no current question, so there is nothing to
         // record against. The player still scores.
-        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalAttempts()).to.eq(0);
         expect(mmrOf(game)).to.be.greaterThan(2000);
     });
 
@@ -713,7 +726,8 @@ describe('Game statistics recording', () => {
         game.correctAnswer();
 
         const recorded = game.getStatistics().getTagPerformance().map(entry => entry.tag);
-        expect(recorded).to.deep.eq(sortedCopy(tags, (a, b) => recorded.indexOf(a) - recorded.indexOf(b)));
+        const byRecordedOrder = (a: string, b: string) => recorded.indexOf(a) - recorded.indexOf(b);
+        expect(recorded).to.deep.eq(sortedCopy(tags, byRecordedOrder));
         expect(recorded.length).to.be.greaterThan(0);
     });
 
@@ -724,17 +738,22 @@ describe('Game statistics recording', () => {
 
         game.wrongAnswer();
 
-        expect(Object.keys(game.getStatistics().getDifficultyBreakdown())).to.deep.eq(['easy']);
+        const breakdown = game.getStatistics().getDifficultyBreakdown();
+        expect(Object.keys(breakdown)).to.deep.eq(['easy']);
     });
 });
 
 describe('Game passthroughs to the questioner', () => {
     it('reports no tags before a question is asked', () => {
-        expect(new Game(new Questioner(), new ConsoleWrapper()).getCurrentQuestionTags()).to.deep.eq([]);
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+
+        expect(game.getCurrentQuestionTags()).to.deep.eq([]);
     });
 
     it('reports an empty setup before a question is asked', () => {
-        expect(new Game(new Questioner(), new ConsoleWrapper()).getCurrentQuestionSetup()).to.eq('');
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+
+        expect(game.getCurrentQuestionSetup()).to.eq('');
     });
 
     it('reports the setup of the asked question', () => {
@@ -781,7 +800,8 @@ describe('Game before a question is asked', () => {
 
         game.wrongAnswer();
 
-        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalAttempts()).to.eq(0);
     });
 
     it('records no attempt for partial credit', () => {
@@ -790,7 +810,8 @@ describe('Game before a question is asked', () => {
 
         game.partialCreditAnswer(0.5);
 
-        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalAttempts()).to.eq(0);
     });
 });
 
@@ -806,8 +827,9 @@ describe('Game MMR change recording', () => {
 
         game.correctAnswer();
 
-        expect(game.getStatistics().getTotalMmrGained()).to.eq(mmrOf(game) - before);
-        expect(game.getStatistics().getTotalMmrGained()).to.be.greaterThan(0);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalMmrGained()).to.eq(mmrOf(game) - before);
+        expect(statistics.getTotalMmrGained()).to.be.greaterThan(0);
     });
 
     it('records a wrong answer as a loss', () => {
@@ -818,8 +840,9 @@ describe('Game MMR change recording', () => {
 
         game.wrongAnswer();
 
-        expect(game.getStatistics().getTotalMmrGained()).to.eq(mmrOf(game) - before);
-        expect(game.getStatistics().getTotalMmrGained()).to.be.lessThan(0);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalMmrGained()).to.eq(mmrOf(game) - before);
+        expect(statistics.getTotalMmrGained()).to.be.lessThan(0);
     });
 
     it('records partial credit as a gain', () => {
@@ -830,7 +853,8 @@ describe('Game MMR change recording', () => {
 
         game.partialCreditAnswer(0.5);
 
-        expect(game.getStatistics().getTotalMmrGained()).to.eq(mmrOf(game) - before);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalMmrGained()).to.eq(mmrOf(game) - before);
     });
 
     it('counts a wrong answer as incorrect', () => {
@@ -840,9 +864,10 @@ describe('Game MMR change recording', () => {
 
         game.wrongAnswer();
 
-        expect(game.getStatistics().getIncorrectAnswers()).to.eq(1);
-        expect(game.getStatistics().getCorrectAnswers()).to.eq(0);
-        expect(game.getStatistics().getAccuracyRate()).to.eq(0);
+        const statistics = game.getStatistics();
+        expect(statistics.getIncorrectAnswers()).to.eq(1);
+        expect(statistics.getCorrectAnswers()).to.eq(0);
+        expect(statistics.getAccuracyRate()).to.eq(0);
     });
 
     it('counts a correct answer as correct', () => {
@@ -852,9 +877,10 @@ describe('Game MMR change recording', () => {
 
         game.correctAnswer();
 
-        expect(game.getStatistics().getCorrectAnswers()).to.eq(1);
-        expect(game.getStatistics().getIncorrectAnswers()).to.eq(0);
-        expect(game.getStatistics().getAccuracyRate()).to.eq(100);
+        const statistics = game.getStatistics();
+        expect(statistics.getCorrectAnswers()).to.eq(1);
+        expect(statistics.getIncorrectAnswers()).to.eq(0);
+        expect(statistics.getAccuracyRate()).to.eq(100);
     });
 });
 
@@ -928,7 +954,8 @@ describe('GameRunner turn loop', () => {
         const winner = await GameRunner.takeTurnsIn(game, prompterOffering([]));
 
         expect(winner).to.eq(false);
-        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+        const statistics = game.getStatistics();
+        expect(statistics.getTotalAttempts()).to.eq(0);
     });
 
     it('penalises an answer that earns no credit', async () => {
