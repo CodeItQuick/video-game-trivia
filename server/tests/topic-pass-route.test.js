@@ -28,7 +28,8 @@ afterEach(() => vi.restoreAllMocks());
 Sits one drafted sitting: `right` questions answered right, then wrong ones until it ends.
 */
 const sitDrafted = async (playerId, tags, right) => {
-    const start = await getJson(server.app, `/api/?questioner_type=agentic-coding&player_id=${playerId}&tags=${tags.map(tag => encodeURIComponent(tag)).join(',')}`);
+    const encoded = tags.map(tag => encodeURIComponent(tag));
+    const start = await getJson(server.app, `/api/?questioner_type=agentic-coding&player_id=${playerId}&tags=${encoded.join(',')}`);
     for (let asked = 0; asked < MAX_QUESTIONS; asked++) {
         await getJson(server.app, `/api/ask-question?session_id=${start.sessionId}`);
         const answer = await getJson(server.app, `/api/answer-question?session_id=${start.sessionId}&answer_idx=${asked < right ? RIGHT_ON_A_ZERO_DRAW : WRONG}`);
@@ -48,9 +49,9 @@ const spendTopic = async (playerId, topic, sittings) => {
 
 const passedTopics = async playerId => {
     const track = await getJson(server.app, `/api/track?track=ai-assisted-developer&player_id=${playerId}`);
-    return track.branches.find(branch => branch.id === 'agentic-coding').topics
-        .filter(topic => topic.passed)
-        .map(topic => topic.title);
+    const agenticCoding = track.branches.find(branch => branch.id === 'agentic-coding');
+    const passed = agenticCoding.topics.filter(topic => topic.passed);
+    return passed.map(topic => topic.title);
 };
 
 describe('GET /api/track topic passes', () => {
