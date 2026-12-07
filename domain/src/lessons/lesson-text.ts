@@ -64,7 +64,10 @@ export function asidesOf(lesson: Lesson): string[] {
 The words that the length rule counts: the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550.
 */
 export function lessonWordCount(lesson: Lesson): number {
-    return wordCount([...paragraphsOf(lesson), ...asidesOf(lesson), ...(lesson.apply ?? []).map(step => step.text)]);
+    const paragraphs = paragraphsOf(lesson);
+    const asides = asidesOf(lesson);
+    const applySteps = (lesson.apply ?? []).map(step => step.text);
+    return wordCount([...paragraphs, ...asides, ...applySteps]);
 }
 
 export function readMinutes(lesson: Lesson): number {
