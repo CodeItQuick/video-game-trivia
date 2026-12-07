@@ -8,8 +8,12 @@ import TieredStatistics from '../../src/components/TieredStatistics.vue';
 // and the folder name differ for `frontend` (frontend-specialisation).
 const definitions = import.meta.glob<Record<string, QuizDefinition>>('../../src/quizzes/*/*.definition.ts', { eager: true });
 const views = import.meta.glob<Component>('../../src/quizzes/*/{GameOver,Statistics}.vue', { eager: true, import: 'default' });
-const folderOf = Object.fromEntries(Object.entries(definitions)
-  .map(([path, module]) => [Object.values(module)[0].id, path.slice(0, path.lastIndexOf('/'))]));
+const folderEntries = Object.entries(definitions).map(([path, module]) => {
+  const { id } = Object.values(module)[0];
+  const folder = path.slice(0, path.lastIndexOf('/'));
+  return [id, folder];
+});
+const folderOf = Object.fromEntries(folderEntries);
 
 /**
 QUIZ-297. The check `lobby-smoke.spec.ts` used to make, without a browser.
