@@ -1,5 +1,10 @@
 import { vi } from 'vitest';
 
+const okResponse = (body: Record<string, unknown>) => {
+  const json = () => Promise.resolve(body);
+  return { ok: true, json };
+};
+
 /**
 The three answers a component can get from `fetch`, as global stubs. Each one
 answers every call the test makes. For a different response per call, use
@@ -8,10 +13,8 @@ answers every call the test makes. For a different response per call, use
 Call `vi.unstubAllGlobals()` in `afterEach`, which every spec here does.
 */
 export const mockFetchJson = (payload: Record<string, unknown>) => {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(payload) }),
-  );
+  const fetchStub = vi.fn().mockResolvedValue(okResponse(payload));
+  vi.stubGlobal('fetch', fetchStub);
 };
 
 /**
@@ -33,7 +36,7 @@ export const mockFetchHolding = (responses: Record<string, unknown>[], held: num
     const body = responses[Math.min(call, responses.length - 1)];
     if (call === held) await gate;
     call++;
-    return { ok: true, json: () => Promise.resolve(body) };
+    return okResponse(body);
   }));
   return () => release();
 };
@@ -50,10 +53,11 @@ Answers `body` to every URL except the one that contains `failingPath`,
 which is rejected like a server that is down.
 */
 export const mockFetchRejectingPath = (failingPath: string, body: Record<string, unknown>) => {
-  vi.stubGlobal('fetch', vi.fn((url: string) =>
-    url.includes(failingPath)
-      ? Promise.reject(new Error('network down'))
-      : Promise.resolve({ ok: true, json: () => Promise.resolve(body) })));
+  const answer = (url: string) => {
+    const isFailingPath = url.includes(failingPath);
+    return isFailingPath ? Promise.reject(new Error('network down')) : Promise.resolve(okResponse(body));
+  };
+  vi.stubGlobal('fetch', vi.fn(answer));
 };
 
 /**
@@ -64,7 +68,7 @@ export const mockFetchSequence = (...responses: Record<string, unknown>[]) => {
   vi.stubGlobal('fetch', vi.fn().mockImplementation(() => {
     const body = responses[Math.min(call, responses.length - 1)];
     call++;
-    return Promise.resolve({ ok: true, json: () => Promise.resolve(body) });
+    return Promise.resolve(okResponse(body));
   }));
 };
 
@@ -80,6 +84,6 @@ export const mockFetchByPath = (
   vi.stubGlobal('fetch', vi.fn((url: string) => {
     const match = Object.keys(bodies).find((path) => url.includes(path));
     const body = match === undefined ? otherwise : bodies[match];
-    return Promise.resolve({ ok: true, json: () => Promise.resolve(body) });
+    return Promise.resolve(okResponse(body));
   }));
 };
