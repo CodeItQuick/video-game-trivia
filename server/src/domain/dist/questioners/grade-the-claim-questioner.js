@@ -52,9 +52,8 @@ function shuffled(items) {
 One question per claim the rubric allows to be graded.
 */
 function gradeQuestions() {
-    return (0, folklore_questioner_js_1.gradedClaims)()
-        .filter(claim => OFFERED.includes(claim.grade))
-        .map(claim => gradeQuestion(claim));
+    const offered = (0, folklore_questioner_js_1.gradedClaims)().filter(claim => OFFERED.includes(claim.grade));
+    return offered.map(claim => gradeQuestion(claim));
 }
 function gradeQuestion(claim) {
     // The true grade sits in slot 2, which is what Game reads as correct, and
@@ -84,7 +83,10 @@ class GradeTheClaimQuestioner {
         this.currentQuestion = next;
         const displayed = shuffled([0, 1, 2, 4]);
         this.currentOrdering = displayed;
-        this.currentGrades = displayed.map(slot => gradeOf(next.answer(slot)));
+        this.currentGrades = displayed.map(slot => {
+            const answer = next.answer(slot);
+            return gradeOf(answer);
+        });
         return [
             next.message(),
             next.answer(displayed[0]),

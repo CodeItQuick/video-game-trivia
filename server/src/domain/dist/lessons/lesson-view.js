@@ -40,7 +40,10 @@ function buildLessonView(lesson, citations, tracks) {
             claims.push({ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources });
     }
     // A stem counts once, and only when a listed claim carries the lesson's area.
-    const questionCount = Object.values(citations).filter(stemCitations => stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area)).length;
+    const citedStems = Object.values(citations).filter(stemCitations => {
+        return stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area);
+    });
+    const questionCount = citedStems.length;
     let branchId;
     let trackId;
     for (const track of tracks) {
@@ -59,9 +62,15 @@ list and the next-lesson link both read this, so they cannot disagree.
 */
 function readingOrder(lessons, area, groups = groups_js_1.lessonGroups[area] ?? []) {
     const ofArea = lessons.filter(lesson => lesson.area === area);
-    return groups.length === 0
-        ? ofArea.map(lesson => ({ lesson }))
-        : groups.flatMap(group => group.lessonIds.flatMap(id => ofArea.filter(lesson => lesson.id === id).map(lesson => ({ lesson, group: group.title }))));
+    if (groups.length === 0)
+        return ofArea.map(lesson => ({ lesson }));
+    return groups.flatMap(group => {
+        const inGroup = group.lessonIds.flatMap(id => lessonsWithId(ofArea, id));
+        return inGroup.map(lesson => ({ lesson, group: group.title }));
+    });
+}
+function lessonsWithId(lessons, id) {
+    return lessons.filter(lesson => lesson.id === id);
 }
 /**
 The lesson after this one in its area's reading order, or undefined for the last.
@@ -80,14 +89,18 @@ function nextLessonOf(lessons, lesson, groups = groups_js_1.lessonGroups[lesson.
 The lessons of one area, as list rows in group order. Reuses the view's question count.
 */
 function lessonSummaries(lessons, area, citations, groups = groups_js_1.lessonGroups[area] ?? []) {
-    return readingOrder(lessons, area, groups).map(({ lesson, group }) => ({
-        id: lesson.id,
-        title: lesson.title,
-        questionCount: buildLessonView(lesson, citations, []).questionCount,
-        opening: (0, lesson_text_js_1.sentencesOf)(lesson.idea)[0],
-        minutes: (0, lesson_text_js_1.readMinutes)(lesson),
-        group,
-    }));
+    const ordered = readingOrder(lessons, area, groups);
+    return ordered.map(({ lesson, group }) => {
+        const { questionCount } = buildLessonView(lesson, citations, []);
+        return {
+            id: lesson.id,
+            title: lesson.title,
+            questionCount,
+            opening: (0, lesson_text_js_1.sentencesOf)(lesson.idea)[0],
+            minutes: (0, lesson_text_js_1.readMinutes)(lesson),
+            group,
+        };
+    });
 }
 /**
 The lessons that teach each claim, in lesson order.
@@ -111,11 +124,15 @@ A category with no group still is a topic, with no lessons, so a branch whose
 lessons are not written yet (AI Security, Responsible AI) still lists its topics.
 */
 function branchTopics(lessons, area, categories, groups = groups_js_1.lessonGroups[area] ?? []) {
-    const ofArea = new Set(lessons.filter(lesson => lesson.area === area).map(lesson => lesson.id));
-    const grouped = groups.map(group => ({ title: group.title, lessonIds: group.lessonIds.filter(id => ofArea.has(id)) }));
-    const ungrouped = categories
-        .filter(category => groups.every(group => group.title !== category))
-        .map(title => ({ title, lessonIds: [] }));
+    const areaLessons = lessons.filter(lesson => lesson.area === area);
+    const ofArea = new Set(areaLessons.map(lesson => lesson.id));
+    const grouped = groups.map(group => {
+        const lessonIds = group.lessonIds.filter(id => ofArea.has(id));
+        return { title: group.title, lessonIds };
+    });
+    const groupTitles = new Set(groups.map(group => group.title));
+    const unclaimed = categories.filter(category => !groupTitles.has(category));
+    const ungrouped = unclaimed.map(title => ({ title, lessonIds: [] }));
     return [...grouped, ...ungrouped];
 }
 /**
@@ -123,7 +140,8 @@ Whether a player completed every lesson of an area. QUIZ-891: the second gate on
 a complete branch. True for an area with no lessons, which keeps the quiz rule alone.
 */
 function areAllLessonsCompleted(lessons, area, statuses) {
-    return lessons.filter(lesson => lesson.area === area).every(lesson => statuses[lesson.id] === 'completed');
+    const ofArea = lessons.filter(lesson => lesson.area === area);
+    return ofArea.every(lesson => statuses[lesson.id] === 'completed');
 }
 function lessonCountFor(lessons, area) {
     return lessons.filter(lesson => lesson.area === area).length;

@@ -16,6 +16,9 @@ The answers are part of the key because two questions can share a stem.
 QUIZ-883 moved it from the server into the domain.
 */
 function questionKey(question) {
-    const text = [question.message(), ...ANSWER_SLOTS.map(slot => question.answer(slot))].join(' ');
-    return (0, node_crypto_1.createHash)('sha1').update(text).digest('base64').slice(0, 12);
+    const message = question.message();
+    const answers = ANSWER_SLOTS.map(slot => question.answer(slot));
+    const text = [message, ...answers].join(' ');
+    const digest = (0, node_crypto_1.createHash)('sha1').update(text).digest('base64');
+    return digest.slice(0, 12);
 }

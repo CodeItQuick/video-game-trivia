@@ -89,10 +89,11 @@ function folkloreQuestions() {
         if (pool.length < SUPPORTED_PER_QUESTION)
             continue;
         const supported = shuffled(pool).slice(0, SUPPORTED_PER_QUESTION);
-        questions.push(new question_js_1.Question(`Which of these claims about ${areaLabel(folklore.area)} does the research not support?`, 
+        const area = areaLabel(folklore.area);
+        questions.push(new question_js_1.Question(`Which of these claims about ${area} does the research not support?`, 
         // Slot 2 is the correct answer and slots 3 and 5 stay empty, the
         // same shape a tiered bank has, so Game reports the same review.
-        [supported[0].claim, supported[1].claim, folklore.claim, '', supported[2].claim, ''], 100, [areaLabel(folklore.area), 'folklore'], `"${folklore.claim}" is graded folklore: no study in the ledger supports it. `
+        [supported[0].claim, supported[1].claim, folklore.claim, '', supported[2].claim, ''], 100, [area, 'folklore'], `"${folklore.claim}" is graded folklore: no study in the ledger supports it. `
             + 'The other three are graded strong or moderate, and their sources are below.', [folklore, ...supported], ''));
     }
     return questions;
@@ -108,7 +109,8 @@ function interleaveByArea(questions) {
         const area = question.tags()[0] ?? '';
         byArea.set(area, [...(byArea.get(area) ?? []), question]);
     }
-    const queues = shuffled(Array.from(byArea.values(), area => shuffled(area)));
+    const shuffledAreas = Array.from(byArea.values(), area => shuffled(area));
+    const queues = shuffled(shuffledAreas);
     const ordered = [];
     while (queues.some(queue => queue.length > 0)) {
         for (const queue of queues) {
@@ -125,10 +127,11 @@ Every ordering of four answers, so the folklore claim lands in each slot equally
 function orderingsOf(slots) {
     if (slots.length <= 1)
         return [slots];
-    return slots.flatMap((slot, index) => orderingsOf([
-        ...slots.slice(0, index),
-        ...slots.slice(index + 1)
-    ]).map(rest => [slot, ...rest]));
+    return slots.flatMap((slot, index) => {
+        const others = [...slots.slice(0, index), ...slots.slice(index + 1)];
+        const orderingsOfOthers = orderingsOf(others);
+        return orderingsOfOthers.map(rest => [slot, ...rest]);
+    });
 }
 class FolkloreQuestioner {
     questions = interleaveByArea(folkloreQuestions());

@@ -46,7 +46,8 @@ whose first factor equals the previous round's last factor is rotated by one.
 function interleaveByFactor(bank) {
     const remaining = new Map();
     for (const factor of work_style_question_js_1.WORK_STYLE_FACTORS) {
-        remaining.set(factor, shuffled(bank.filter(question => question.factor === factor)));
+        const ofFactor = bank.filter(question => question.factor === factor);
+        remaining.set(factor, shuffled(ofFactor));
     }
     const ordered = [];
     for (let round = 0; round < work_style_question_js_1.QUESTIONS_PER_FACTOR; round++) {
@@ -80,11 +81,10 @@ class WorkStyleQuestioner {
     rawScores;
     totalQuestionsNeeded = work_style_question_js_1.QUESTIONS_PER_FACTOR * work_style_question_js_1.WORK_STYLE_FACTORS.length;
     constructor() {
-        this.drawn = interleaveByFactor(index_js_1.workStyleBank).map(raw => ({
-            question: new question_js_1.Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]),
-            factor: raw.factor,
-            reverseScored: raw.reverseScored,
-        }));
+        this.drawn = interleaveByFactor(index_js_1.workStyleBank).map(raw => {
+            const question = new question_js_1.Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]);
+            return { question, factor: raw.factor, reverseScored: raw.reverseScored };
+        });
         this.rawScores = Object.fromEntries(work_style_question_js_1.WORK_STYLE_FACTORS.map(factor => [factor, 0]));
     }
     displayQuestionAndAnswers() {
@@ -174,10 +174,11 @@ class WorkStyleQuestioner {
     */
     getPersonalityScores() {
         const range = MAX_RAW_FACTOR_SCORE - MIN_RAW_FACTOR_SCORE;
-        return Object.fromEntries(work_style_question_js_1.WORK_STYLE_FACTORS.map(factor => [
-            factor,
-            Math.round(((this.rawScores[factor] - MIN_RAW_FACTOR_SCORE) / range) * 100),
-        ]));
+        const scores = work_style_question_js_1.WORK_STYLE_FACTORS.map((factor) => {
+            const score = Math.round(((this.rawScores[factor] - MIN_RAW_FACTOR_SCORE) / range) * 100);
+            return [factor, score];
+        });
+        return Object.fromEntries(scores);
     }
     // --- Test and presentation helpers ---
     getCurrentFactor() {

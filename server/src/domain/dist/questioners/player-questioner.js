@@ -74,7 +74,11 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
     });
     // Counted as what the player has never met, so a requeued question
     // does not read as bank left to explore.
-    const remaining = questioner.allQuestions().filter(question => !answeredKeys.has((0, question_key_js_1.questionKey)(question))).length;
+    const neverMet = questioner.allQuestions().filter(question => {
+        const key = (0, question_key_js_1.questionKey)(question);
+        return !answeredKeys.has(key);
+    });
+    const remaining = neverMet.length;
     questioner.prioritise(requeuedQuestions);
     // The draw is deliberately not chosen here. `roleTrackForPlayer` builds its
     // thirteen branch questioners through this function, and those must keep

@@ -13,12 +13,10 @@ class Statistics {
             }
             categoryMap.set(attempt.category, current);
         }
-        return Array.from(categoryMap, ([category, stats]) => ({
-            category,
-            correct: stats.correct,
-            total: stats.total,
-            percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
-        }));
+        return Array.from(categoryMap, ([category, stats]) => {
+            const percentage = stats.total > 0 ? (stats.correct / stats.total) * 100 : 0;
+            return { category, correct: stats.correct, total: stats.total, percentage };
+        });
     }
     recordAttempt(question, category, // Can be difficulty level or MBTI dimension
     tags, isCorrect, mmrChange, questionMmr = Math.abs(mmrChange)) {
@@ -70,16 +68,14 @@ class Statistics {
     // QUIZ-626. Above half right is a strength and half or below is not, so a
     // topic sits in one list only and a 0% topic is never called strong.
     getStrongestTopics(limit = 3) {
-        const strong = this.getTagPerformance()
-            .filter(tp => tp.total >= 2) // Minimum 2 questions to be considered
-            .filter(tp => tp.percentage > 50);
+        // Minimum 2 questions to be considered
+        const strong = this.getTagPerformance().filter(tp => tp.total >= 2 && tp.percentage > 50);
         strong.sort((a, b) => b.percentage - a.percentage);
         return strong.slice(0, limit);
     }
     getWeakestTopics(limit = 3) {
-        const weak = this.getTagPerformance()
-            .filter(tp => tp.total >= 2) // Minimum 2 questions to be considered
-            .filter(tp => tp.percentage <= 50);
+        // Minimum 2 questions to be considered
+        const weak = this.getTagPerformance().filter(tp => tp.total >= 2 && tp.percentage <= 50);
         weak.sort((a, b) => a.percentage - b.percentage);
         return weak.slice(0, limit);
     }

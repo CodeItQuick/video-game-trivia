@@ -68,7 +68,10 @@ which a bank always stores as `c`, does not sit in one place.
 */
 function bossQuestions(lesson, citations, bank) {
     const keyed = (raw, claimId) => (citations[raw.question] ?? []).some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
-    const byClaim = lesson.claimIds.map(claimId => bank.filter(raw => keyed(raw, claimId)).map(raw => ({ raw, claimId })));
+    const byClaim = lesson.claimIds.map(claimId => {
+        const keyedToClaim = bank.filter(raw => keyed(raw, claimId));
+        return keyedToClaim.map(raw => ({ raw, claimId }));
+    });
     const picked = [];
     for (let round = 0; picked.length < BOSS_QUESTIONS && byClaim.some(list => list.length > round); round++) {
         for (const list of byClaim) {
