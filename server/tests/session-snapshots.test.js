@@ -13,9 +13,10 @@ const {
 A Postgres store pointed at nothing, with its fallback logging silenced.
 */
 function snapshotsWithoutADatabase() {
+    const silent = { error: () => {} };
     return new PostgresSessionSnapshots({
         connectionString: UNREACHABLE,
-        logger: { error: () => {} }
+        logger: silent
     });
 }
 
@@ -80,7 +81,8 @@ describe('createSessionSnapshots', () => {
 // minus its durability across processes.
 describe('PostgresSessionSnapshots with the database down', () => {
     it('saves without throwing', async () => {
-        await expect(snapshotsWithoutADatabase().save('session-1', 'opaque-snapshot')).resolves.toBeUndefined();
+        const saving = snapshotsWithoutADatabase().save('session-1', 'opaque-snapshot');
+        await expect(saving).resolves.toBeUndefined();
     });
 
     it('loads the snapshot back from memory', async () => {
@@ -92,7 +94,8 @@ describe('PostgresSessionSnapshots with the database down', () => {
     });
 
     it('returns null for a session it never stored', async () => {
-        expect(await snapshotsWithoutADatabase().load('session-1')).toBeNull();
+        const snapshot = await snapshotsWithoutADatabase().load('session-1');
+        expect(snapshot).toBeNull();
     });
 
     it('deletes the snapshot from memory even though the delete failed', async () => {
@@ -108,9 +111,10 @@ describe('PostgresSessionSnapshots with the database down', () => {
     // stops being durable, and nothing in the log says so.
     it('tells the logger it was given that it fell back', async () => {
         const logged = [];
+        const logger = { error: message => { logged.push(message); } };
         const store = new PostgresSessionSnapshots({
             connectionString: UNREACHABLE,
-            logger: { error: message => { logged.push(message); } }
+            logger
         });
 
         await store.save('session-1', 'opaque-snapshot');
