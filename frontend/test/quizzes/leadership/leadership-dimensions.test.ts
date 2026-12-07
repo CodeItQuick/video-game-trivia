@@ -10,7 +10,8 @@ import {
 
 describe('leadershipDimensions', () => {
   it('lists the four bipolar dimensions in display order', () => {
-    expect(leadershipDimensions.map(dimension => dimension.key)).toEqual(['DF', 'AU', 'TP', 'SC']);
+    const keys = leadershipDimensions.map(dimension => dimension.key);
+    expect(keys).toEqual(['DF', 'AU', 'TP', 'SC']);
   });
 
   it('keys each dimension by its own two pole letters', () => {
