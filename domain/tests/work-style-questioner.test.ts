@@ -18,7 +18,8 @@ describe('interleaveByFactor', () => {
     it('preserves all 99 bank questions', () => {
         const ordered = interleaveByFactor(workStyleBank);
         expect(ordered).toHaveLength(99);
-        expect(new Set(ordered.map(q => q.question)).size).toBe(99);
+        const stems = ordered.map(q => q.question);
+        expect(new Set(stems).size).toBe(99);
     });
 
     it('orders only questions that exist in the bank', () => {
@@ -37,19 +38,24 @@ describe('interleaveByFactor', () => {
         const ordered = interleaveByFactor(workStyleBank);
 
         expect(ordered).not.toContain(undefined);
-        expect(sortedCopy(ordered.map(q => q.question), byCodeUnit))
-            .toEqual(sortedCopy(workStyleBank.map(q => q.question), byCodeUnit));
+        const orderedStems = ordered.map(q => q.question);
+        const bankStems = workStyleBank.map(q => q.question);
+        expect(sortedCopy(orderedStems, byCodeUnit)).toEqual(sortedCopy(bankStems, byCodeUnit));
     });
 
     it('leaves the bank untouched', () => {
-        const before = workStyleBank.map(q => q.question).join('|');
+        const stemsBefore = workStyleBank.map(q => q.question);
+        const before = stemsBefore.join('|');
         interleaveByFactor(workStyleBank);
-        expect(workStyleBank.map(q => q.question).join('|')).toBe(before);
+        const stemsAfter = workStyleBank.map(q => q.question);
+        expect(stemsAfter.join('|')).toBe(before);
     });
 
     it('puts all nine factors in each window of nine', () => {
-        expect(factorsPerWindow(interleaveByFactor(workStyleBank)))
-            .toEqual(Array.from({ length: WINDOWS }, () => FACTORS));
+        const ordered = interleaveByFactor(workStyleBank);
+        const allNinePerWindow = Array.from({ length: WINDOWS }, () => FACTORS);
+
+        expect(factorsPerWindow(ordered)).toEqual(allNinePerWindow);
     });
 
     it('never places two questions of the same factor back to back', () => {
@@ -114,7 +120,9 @@ describe('WorkStyleQuestioner', () => {
     });
 
     it('shows a question every time until the sitting is complete', () => {
-        expect(playSitting(new WorkStyleQuestioner(), favourTheFactor)).not.toContain('');
+        const shown = playSitting(new WorkStyleQuestioner(), favourTheFactor);
+
+        expect(shown).not.toContain('');
     });
 
     it('keeps the question order fixed across the sitting', () => {
@@ -146,7 +154,9 @@ describe('WorkStyleQuestioner', () => {
     });
 
     it('orders exactly five answer indices, 0 through 4', () => {
-        expect(new WorkStyleQuestioner().getCurrentAnswerOrdering()).toEqual([0, 1, 2, 3, 4]);
+        const questioner = new WorkStyleQuestioner();
+
+        expect(questioner.getCurrentAnswerOrdering()).toEqual([0, 1, 2, 3, 4]);
     });
 
     it('clamps a guess beyond the five-point scale instead of over-scoring', () => {
@@ -191,7 +201,8 @@ describe('WorkStyleQuestioner', () => {
         playSitting(questioner, neutral);
 
         const scores = questioner.getPersonalityScores() as Record<string, number>;
-        expect(sortedCopy(Object.keys(scores), byCodeUnit)).toEqual(sortedCopy(WORK_STYLE_FACTORS, byCodeUnit));
+        const scoredFactors = Object.keys(scores);
+        expect(sortedCopy(scoredFactors, byCodeUnit)).toEqual(sortedCopy(WORK_STYLE_FACTORS, byCodeUnit));
     });
 
     it('names the strongest factor as the personality type', () => {
