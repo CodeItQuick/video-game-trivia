@@ -17,11 +17,13 @@ afterEach(() => setAuth0Hook(noAuth0Hook));
 
 describe('the role test result', () => {
   it('names the rating for the whole role', () => {
-    expect(mountGameOver().text()).toContain('Backend Developer');
+    const text = mountGameOver().text();
+    expect(text).toContain('Backend Developer');
   });
 
   it('shows the score whether or not an account is possible', () => {
-    expect(mountGameOver().text()).toContain('2600');
+    const text = mountGameOver().text();
+    expect(text).toContain('2600');
   });
 });
 
@@ -29,20 +31,23 @@ describe('offering the account at the end of the role test', () => {
   it('asks a logged-out visitor to keep the result', () => {
     setAuth0Hook(() => fakeAuth(LOGGED_OUT));
 
-    expect(mountGameOver().find('#keep-result').exists()).toBe(true);
+    const keepResult = mountGameOver().find('#keep-result');
+    expect(keepResult.exists()).toBe(true);
   });
 
   it('says what an account is for, not just that it exists', () => {
     setAuth0Hook(() => fakeAuth(LOGGED_OUT));
 
-    expect(mountGameOver().text()).toContain('carries your rating to any browser');
+    const text = mountGameOver().text();
+    expect(text).toContain('carries your rating to any browser');
   });
 
   it('sends the visitor to Auth0 when they accept', async () => {
     const auth = fakeAuth(LOGGED_OUT);
     setAuth0Hook(() => auth);
 
-    await mountGameOver().find('#keep-result').trigger('click');
+    const keepResult = mountGameOver().find('#keep-result');
+    await keepResult.trigger('click');
 
     expect(auth.loginWithRedirect).toHaveBeenCalledOnce();
   });
@@ -53,7 +58,8 @@ describe('offering the account at the end of the role test', () => {
 
     await wrapper.find('#decline-account').trigger('click');
 
-    expect(wrapper.find('#keep-result').exists()).toBe(false);
+    const keepResult = wrapper.find('#keep-result');
+    expect(keepResult.exists()).toBe(false);
   });
 
   it('still shows the score after the prompt is declined', async () => {
@@ -68,10 +74,12 @@ describe('offering the account at the end of the role test', () => {
   it('never asks a player who is already logged in', () => {
     setAuth0Hook(() => fakeAuth());
 
-    expect(mountGameOver().find('#keep-result').exists()).toBe(false);
+    const keepResult = mountGameOver().find('#keep-result');
+    expect(keepResult.exists()).toBe(false);
   });
 
   it('never asks when there is no tenant to log in to', () => {
-    expect(mountGameOver().find('#keep-result').exists()).toBe(false);
+    const keepResult = mountGameOver().find('#keep-result');
+    expect(keepResult.exists()).toBe(false);
   });
 });
