@@ -19,6 +19,8 @@ const otherTools = [
     'fill_form', 'set_env_var', 'get_env_var', 'rotate_secret', 'create_user', 'delete_user', 'list_users',
     'check_quota', 'estimate_cost', 'start_timer', 'stop_timer',
 ];
+const searchToolItems = searchTools.map(name => ({ name, mark: 'warn' as const }));
+const otherToolItems = otherTools.map(name => ({ name }));
 
 export const toolSelection: Lesson = {
     id: 'tool-selection',
@@ -42,10 +44,7 @@ export const toolSelection: Lesson = {
                 {
                     label: '80 tools visible',
                     caption: 'The 7 marked tools all search code.',
-                    items: [
-                        ...searchTools.map(name => ({ name, mark: 'warn' as const })),
-                        ...otherTools.map(name => ({ name })),
-                    ],
+                    items: [...searchToolItems, ...otherToolItems],
                 },
                 {
                     label: '5 tools visible',
