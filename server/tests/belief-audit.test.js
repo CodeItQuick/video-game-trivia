@@ -47,12 +47,14 @@ describe('the belief audit', () => {
         const { beliefAudit: audit } = await statisticsOf(sessionId);
 
         expect(audit).not.toHaveLength(0);
-        expect(audit).toEqual(audit.map(() => ({
+        const cited = {
             question: expect.stringMatching(/./),
             folklore: expect.stringMatching(/./),
             measuredInstead: expect.any(String),
             sources: expect.any(Array),
-        })));
+        };
+        const everyEntryCited = audit.map(() => cited);
+        expect(audit).toEqual(everyEntryCited);
     });
 
     it('is an empty list, not a missing one, for a researched run with no folklore wrong', async () => {
