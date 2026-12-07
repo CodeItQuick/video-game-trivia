@@ -47,7 +47,8 @@ describe('PostgresPlayerTier.tiersFor', () => {
     });
 
     it('asks nothing when the caller asks about no quizzes', async () => {
-        expect(await tierWithoutADatabase().tiersFor('player-1', [])).toEqual({});
+        const tiers = await tierWithoutADatabase().tiersFor('player-1', []);
+        expect(tiers).toEqual({});
     });
 });
 
@@ -145,7 +146,9 @@ describe('GET /api/track ratings', () => {
         // A branch with no bank rates null; that path is exercised in
         // domain/tests/branch-rating.test.ts, since this track has no such
         // branch left.
-        expect(branches.filter(branch => branch.rating === null).map(branch => branch.id)).toEqual([]);
+        const unrated = branches.filter(branch => branch.rating === null);
+        const unratedIds = unrated.map(branch => branch.id);
+        expect(unratedIds).toEqual([]);
     });
 
     it('rolls the branches up into one score for the role', async () => {
@@ -186,7 +189,9 @@ describe('GET /api/track ratings', () => {
 
         const built = branches.filter(branch => branch.built);
 
-        expect(built.map(branch => branch.progress)).toEqual(built.map(() => ({ progress: 0, complete: false })));
+        const progresses = built.map(branch => branch.progress);
+        const untouched = built.map(() => ({ progress: 0, complete: false }));
+        expect(progresses).toEqual(untouched);
     });
 
     it('carries no progress for a branch with no bank', async () => {
@@ -194,7 +199,8 @@ describe('GET /api/track ratings', () => {
         const unbuilt = branches.filter(branch => !branch.built);
 
         // Vacuous since QUIZ-127: this track has no unbuilt branch. QUIZ-512.
-        expect(unbuilt.filter(branch => branch.progress !== null)).toEqual([]);
+        const withProgress = unbuilt.filter(branch => branch.progress !== null);
+        expect(withProgress).toEqual([]);
     });
 
     it('reports progress on the branch a sitting actually answered', async () => {
@@ -232,6 +238,8 @@ describe('GET /api/track ratings', () => {
 
         const built = branches.filter(branch => branch.built);
 
-        expect(built.map(branch => branch.rating.level)).toEqual(built.map(() => 0));
+        const levels = built.map(branch => branch.rating.level);
+        const unrated = built.map(() => 0);
+        expect(levels).toEqual(unrated);
     });
 });
