@@ -13,9 +13,10 @@ const {
 A Postgres store pointed at nothing, with its fallback logging silenced.
 */
 function answeredWithoutADatabase() {
+    const silent = { error: () => {} };
     return new PostgresAnsweredQuestions({
         connectionString: UNREACHABLE,
-        logger: { error: () => {} }
+        logger: silent
     });
 }
 
@@ -114,7 +115,8 @@ describe('createAnsweredQuestions', () => {
 // picks Postgres. The sitting must survive that, minus its durability.
 describe('PostgresAnsweredQuestions with the database down', () => {
     it('records without throwing', async () => {
-        await expect(answeredWithoutADatabase().record('player-1', 'developer', 'q1')).resolves.toBeUndefined();
+        const recording = answeredWithoutADatabase().record('player-1', 'developer', 'q1');
+        await expect(recording).resolves.toBeUndefined();
     });
 
     // QUIZ-150. A failed write answers the fallback's memory of the previous
@@ -136,7 +138,8 @@ describe('PostgresAnsweredQuestions with the database down', () => {
     });
 
     it('answers an empty history for a quiz nothing recorded', async () => {
-        expect(await answeredWithoutADatabase().keysFor('player-1', 'developer')).toEqual(new Set());
+        const keys = await answeredWithoutADatabase().keysFor('player-1', 'developer');
+        expect(keys).toEqual(new Set());
     });
 
     // Deliberately not the fallback's copy. Nothing comes back, which is the
@@ -162,9 +165,10 @@ describe('PostgresAnsweredQuestions with the database down', () => {
     // stops being durable, and nothing in the log says so.
     it('tells the logger it was given that it fell back', async () => {
         const logged = [];
+        const logger = { error: message => { logged.push(message); } };
         const store = new PostgresAnsweredQuestions({
             connectionString: UNREACHABLE,
-            logger: { error: message => { logged.push(message); } }
+            logger
         });
 
         await store.record('player-1', 'developer', 'q1');
@@ -224,7 +228,8 @@ describe('forgetting a player', () => {
 
         await store.forget('alice');
 
-        expect([...(await store.keysFor('bob', 'security'))]).toEqual(['key-2']);
+        const kept = await store.keysFor('bob', 'security');
+        expect([...kept]).toEqual(['key-2']);
     });
 
     it('leaves a player whose id starts with the same characters alone', async () => {
@@ -234,6 +239,7 @@ describe('forgetting a player', () => {
 
         await store.forget('alice');
 
-        expect([...(await store.keysFor('alice-2', 'security'))]).toEqual(['key-2']);
+        const kept = await store.keysFor('alice-2', 'security');
+        expect([...kept]).toEqual(['key-2']);
     });
 });
