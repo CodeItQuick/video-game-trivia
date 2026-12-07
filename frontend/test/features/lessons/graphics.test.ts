@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { nextTick } from 'vue';
 import { mount } from '@vue/test-utils';
+import type { DOMWrapper } from '@vue/test-utils';
 import GraphicView from '../../../src/features/lessons/graphics/GraphicView.vue';
 import ToggleGraphic from '../../../src/features/lessons/graphics/ToggleGraphic.vue';
 import TableGraphic from '../../../src/features/lessons/graphics/TableGraphic.vue';
@@ -14,13 +15,14 @@ const mermaidRender = vi.hoisted(() => vi.fn());
 const mermaidInitialize = vi.hoisted(() => vi.fn());
 vi.mock('mermaid', () => ({ default: { initialize: mermaidInitialize, render: mermaidRender } }));
 
-vi.mock('vue-chartjs', () => ({
-  Bar: {
+vi.mock('vue-chartjs', () => {
+  const Bar = {
     setup() {
       throw new Error('canvas failed');
     },
-  },
-}));
+  };
+  return { Bar };
+});
 
 const BARS = {
   kind: 'bars' as const,
@@ -33,16 +35,29 @@ const COLORS = { bar: '#7a9', text: '#555' };
 const names = (count: number, prefix: string) =>
   Array.from({ length: count }, (_, index) => ({ name: `${prefix}${index}` }));
 
+const MANY_ITEMS = names(80, 'many_');
+const FEW_ITEMS = [...names(4, 'few_'), { name: 'grep_repo' }];
+
 const TOGGLE = {
   kind: 'toggle' as const,
   prompt: 'Find where the session timeout is set.',
   states: [
-    { label: '80 tools visible', caption: 'The 7 marked tools all search code.', items: names(80, 'many_') },
-    { label: '5 tools visible', caption: 'One search tool remains.', items: [...names(4, 'few_'), { name: 'grep_repo' }] },
+    { label: '80 tools visible', caption: 'The 7 marked tools all search code.', items: MANY_ITEMS },
+    { label: '5 tools visible', caption: 'One search tool remains.', items: FEW_ITEMS },
   ],
 };
 
 const itemCount = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.toggle-item').length;
+
+const badgeTextsOf = (row: DOMWrapper<Element>) => {
+  const parts = row.findAll('.table-badge span');
+  return parts.map(part => part.text());
+};
+
+const waitForDrawnSvg = (wrapper: ReturnType<typeof mount>) => vi.waitFor(() => {
+  const drawn = wrapper.find('#drawn');
+  expect(drawn.exists()).toBe(true);
+});
 
 describe('ToggleGraphic', () => {
   it('opens the first state, then the second on a click', async () => {
@@ -73,15 +88,21 @@ describe('ToggleGraphic', () => {
       states: [{ label: 'a', caption: 'c', items: [{ name: 'x', mark: 'warn' as const }, { name: 'y', mark: 'good' as const }] }],
     };
     const wrapper = mount(ToggleGraphic, { props: { graphic: marked } });
-    expect(wrapper.findAll('.toggle-item').map(item => item.text())).toEqual(['! x', '+ y']);
+    const items = wrapper.findAll('.toggle-item');
+    const itemTexts = items.map(item => item.text());
+    expect(itemTexts).toEqual(['! x', '+ y']);
   });
 });
 
 describe('TableGraphic', () => {
   it('shows each header and cell in a scrolling wrapper', () => {
     const wrapper = mount(TableGraphic, { props: { graphic: { kind: 'table', columns: ['Tool', 'Job'], rows: [['grep', 'search'], ['cat', 'read']] } } });
-    expect(wrapper.findAll('th[scope="col"]').map(cell => cell.text())).toEqual(['Tool', 'Job']);
-    expect(wrapper.findAll('td').map(cell => cell.text())).toEqual(['grep', 'search', 'cat', 'read']);
+    const headers = wrapper.findAll('th[scope="col"]');
+    const cells = wrapper.findAll('td');
+    const headerTexts = headers.map(cell => cell.text());
+    const cellTexts = cells.map(cell => cell.text());
+    expect(headerTexts).toEqual(['Tool', 'Job']);
+    expect(cellTexts).toEqual(['grep', 'search', 'cat', 'read']);
     expect(wrapper.classes()).toContain('overflow-x-auto');
   });
 
@@ -90,8 +111,9 @@ describe('TableGraphic', () => {
     const graphic = { kind: 'table' as const, columns: ['Tool', 'Job'], rows: [['grep', 'search'], ['cat', 'read']] };
     const wrapper = mount(TableGraphic, { props: { graphic, rowBadges: firstRowBadgeOnly } });
 
-    expect(wrapper.findAll('tr').map(row => row.findAll('.table-badge span').map(part => part.text())))
-      .toEqual([[], ['strong', 'Search tools'], []]);
+    const rows = wrapper.findAll('tr');
+    const badgesByRow = rows.map(row => badgeTextsOf(row));
+    expect(badgesByRow).toEqual([[], ['strong', 'Search tools'], []]);
   });
 });
 
@@ -159,7 +181,9 @@ describe('mermaidSource', () => {
   });
 
   it('throws for an edge to an unknown node', () => {
-    expect(() => mermaidSource({ ...FLOW, edges: [{ from: 'task', to: 'missing' }] })).toThrow('missing');
+    const toMissing = { ...FLOW, edges: [{ from: 'task', to: 'missing' }] };
+    const sourceOfMissing = () => mermaidSource(toMissing);
+    expect(sourceOfMissing).toThrow('missing');
   });
 });
 
@@ -167,14 +191,18 @@ describe('FlowGraphic', () => {
   it('shows the alt text and each label when Mermaid fails', async () => {
     mermaidRender.mockRejectedValue(new Error('render failed'));
     const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
-    await vi.waitFor(() => expect(wrapper.text()).toContain('Flow alt text'));
-    expect(wrapper.findAll('li').map(item => item.text())).toEqual(['Task', 'The "filter"']);
+    await vi.waitFor(() => {
+      expect(wrapper.text()).toContain('Flow alt text');
+    });
+    const items = wrapper.findAll('li');
+    const itemTexts = items.map(item => item.text());
+    expect(itemTexts).toEqual(['Task', 'The "filter"']);
   });
 
   it('puts the SVG in a scrolling container with the alt label', async () => {
     mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
     const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
-    await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
+    await waitForDrawnSvg(wrapper);
     expect(wrapper.classes()).toContain('overflow-x-auto');
     expect(wrapper.attributes('aria-label')).toBe('Flow alt text');
   });
@@ -184,7 +212,7 @@ describe('FlowGraphic', () => {
   it('scales the SVG to its column and uses the theme colors', async () => {
     mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
     const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
-    await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
+    await waitForDrawnSvg(wrapper);
     expect(mermaidInitialize).toHaveBeenLastCalledWith(
       expect.objectContaining({ theme: 'base', flowchart: { useMaxWidth: true, nodeSpacing: 24 } }),
     );
@@ -194,7 +222,7 @@ describe('FlowGraphic', () => {
   it('draws edge labels in dark text on the page color', async () => {
     mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
     const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
-    await vi.waitFor(() => expect(wrapper.find('#drawn').exists()).toBe(true));
+    await waitForDrawnSvg(wrapper);
     const config = mermaidInitialize.mock.lastCall?.[0];
     expect(config.themeCSS).toContain('.edgeLabel');
     expect(Object.keys(config.themeVariables)).toContain('edgeLabelBackground');
@@ -205,6 +233,7 @@ describe('GraphicView', () => {
   it('draws a flow graphic with FlowGraphic', () => {
     mermaidRender.mockResolvedValue({ svg: '<svg></svg>' });
     const wrapper = mount(GraphicView, { props: { graphic: FLOW, alt: 'Flow alt text' } });
-    expect(wrapper.findComponent(FlowGraphic).exists()).toBe(true);
+    const flow = wrapper.findComponent(FlowGraphic);
+    expect(flow.exists()).toBe(true);
   });
 });
