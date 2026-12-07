@@ -31,7 +31,8 @@ describe('LeadershipQuestioner', () => {
         const questioner = new LeadershipQuestioner();
         const categories = sitting(questioner, MOSTLY_AGREE);
         expect(categories).toHaveLength(24);
-        expect(categories.filter(category => category === '')).toEqual([]);
+        const blanks = categories.filter(category => category === '');
+        expect(blanks).toEqual([]);
     });
 
     it('splits a sitting evenly across the four dimensions', () => {
@@ -121,14 +122,19 @@ describe('LeadershipQuestioner', () => {
     });
 
     it('scores the four options on a symmetric scale', () => {
-        expect([0, 1, 2, 3].map(guess => leadershipScoreFor(guess))).toEqual([-3, -1, 1, 3]);
+        const scores = [0, 1, 2, 3].map(guess => leadershipScoreFor(guess));
+
+        expect(scores).toEqual([-3, -1, 1, 3]);
     });
 
     it('raises partial credit with agreement, and calls the agreeing half correct', () => {
         const results = [0, 1, 2, 3].map(guess => leadershipResultFor(guess));
 
-        expect(results.map(r => r.partialCredit)).toEqual([0, 1 / 3, 2 / 3, 1]);
-        expect(results.map(r => r.isCorrect)).toEqual([false, false, true, true]);
+        const credits = results.map(r => r.partialCredit);
+        const verdicts = results.map(r => r.isCorrect);
+
+        expect(credits).toEqual([0, 1 / 3, 2 / 3, 1]);
+        expect(verdicts).toEqual([false, false, true, true]);
     });
 
     it('gives the second letter of every dimension when the candidate favours those poles', () => {
@@ -189,15 +195,19 @@ describe('LeadershipQuestioner', () => {
         const questioner = new LeadershipQuestioner();
         const stem = questioner.displayQuestionAndAnswers()[0];
 
-        expect(questioner.getCurrentQuestion()?.message()).toBe(stem);
+        const current = questioner.getCurrentQuestion();
+
+        expect(current?.message()).toBe(stem);
     });
 
     it('draws randomly within a pole, so two candidates do not see the same questions', () => {
         // The first question of a sitting is always Directive, drawn from a
         // pool of four. Picking a fixed index would make every candidate's
         // first question identical.
-        const firstStems = Array.from({ length: 20 }, () =>
-            new LeadershipQuestioner().displayQuestionAndAnswers()[0]);
+        const firstStems = Array.from({ length: 20 }, () => {
+            const fresh = new LeadershipQuestioner();
+            return fresh.displayQuestionAndAnswers()[0];
+        });
 
         expect(new Set(firstStems).size).toBeGreaterThan(1);
     });
