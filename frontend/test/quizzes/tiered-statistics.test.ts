@@ -16,42 +16,48 @@ const tierNames = [
   ['extreme', '🔴 Expert'],
 ];
 
+const panelText = (...mountArguments: Parameters<typeof mountStatistics>) =>
+  mountStatistics(...mountArguments).text();
+
 for (const quiz of tieredStatistics) {
   describe(`${quiz.id} statistics`, () => {
     it('shows the score as correct out of attempted', () => {
-      expect(mountStatistics(quiz.component).text()).toContain('7/10');
+      expect(panelText(quiz.component)).toContain('7/10');
     });
 
     it('shows the accuracy rate to one decimal place', () => {
-      expect(mountStatistics(quiz.component, { accuracyRate: 66.666 }).text()).toContain('66.7%');
+      expect(panelText(quiz.component, { accuracyRate: 66.666 })).toContain('66.7%');
     });
 
     it('signs a positive MMR change with a plus', () => {
-      expect(mountStatistics(quiz.component, { totalMmrGained: 150 }).text()).toContain('+150');
+      expect(panelText(quiz.component, { totalMmrGained: 150 })).toContain('+150');
     });
 
     it('marks a positive MMR change as a gain', () => {
       const wrapper = mountStatistics(quiz.component, { totalMmrGained: 150 });
-      expect(wrapper.find('#mmr-value-positive').exists()).toBe(true);
+      const mmrValue = wrapper.find('#mmr-value-positive');
+      expect(mmrValue.exists()).toBe(true);
     });
 
     it('leaves a negative MMR change to carry its own minus sign', () => {
-      expect(mountStatistics(quiz.component, { totalMmrGained: -80 }).text()).toContain('-80');
+      expect(panelText(quiz.component, { totalMmrGained: -80 })).toContain('-80');
     });
 
     it('marks a negative MMR change as a loss', () => {
       const wrapper = mountStatistics(quiz.component, { totalMmrGained: -80 });
-      expect(wrapper.find('#mmr-value-negative').exists()).toBe(true);
+      const mmrValue = wrapper.find('#mmr-value-negative');
+      expect(mmrValue.exists()).toBe(true);
     });
 
     it('treats a zero MMR change as a gain rather than a loss', () => {
       const wrapper = mountStatistics(quiz.component, { totalMmrGained: 0 });
-      expect(wrapper.find('#mmr-value-positive').exists()).toBe(true);
+      const mmrValue = wrapper.find('#mmr-value-positive');
+      expect(mmrValue.exists()).toBe(true);
     });
 
     for (const [difficulty, name] of tierNames) {
       it(`calls the ${difficulty} tier ${name}`, () => {
-        expect(mountStatistics(quiz.component).text()).toContain(name);
+        expect(panelText(quiz.component)).toContain(name);
       });
     }
 
@@ -63,33 +69,35 @@ for (const quiz of tieredStatistics) {
     });
 
     it('shows each tier as correct out of asked', () => {
-      expect(mountStatistics(quiz.component).text()).toContain('2/4');
+      expect(panelText(quiz.component)).toContain('2/4');
     });
 
     it('shows a tier percentage to one decimal place', () => {
-      expect(mountStatistics(quiz.component).text()).toContain('50.0%');
+      expect(panelText(quiz.component)).toContain('50.0%');
     });
 
     it('lists a strongest topic', () => {
-      expect(mountStatistics(quiz.component).text()).toContain('algorithms');
+      expect(panelText(quiz.component)).toContain('algorithms');
     });
 
     it('lists a weakest topic', () => {
-      expect(mountStatistics(quiz.component).text()).toContain('databases');
+      expect(panelText(quiz.component)).toContain('databases');
     });
 
     it('rounds a topic percentage to a whole number', () => {
-      expect(mountStatistics(quiz.component).text()).toContain('33%');
+      expect(panelText(quiz.component)).toContain('33%');
     });
 
     it('gives every covered topic a chip', () => {
       const wrapper = mountStatistics(quiz.component);
-      expect(wrapper.find('#topic-chip-algorithms').exists()).toBe(true);
+      const chip = wrapper.find('#topic-chip-algorithms');
+      expect(chip.exists()).toBe(true);
     });
 
     it('names the topic on its chip', () => {
       const wrapper = mountStatistics(quiz.component);
-      expect(wrapper.find('#chip-name-databases').text()).toBe('databases');
+      const chipName = wrapper.find('#chip-name-databases').text();
+      expect(chipName).toBe('databases');
     });
 
     it('hides the strongest-topics section when nothing was answered well', () => {
@@ -111,7 +119,8 @@ for (const quiz of tieredStatistics) {
 
 describe('the tiered statistics catalog', () => {
   it('covers the eight quizzes that break a sitting down by difficulty', () => {
-    expect(tieredStatistics.map(quiz => quiz.id)).toEqual([
+    const ids = tieredStatistics.map(quiz => quiz.id);
+    expect(ids).toEqual([
       'agile',
       'code-quality',
       'developer',
