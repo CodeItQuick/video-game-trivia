@@ -48,7 +48,9 @@ describe('moving a browser history onto an account', () => {
 
         await answered.reassign(state.guid, state.account);
 
-        expect([...(await answered.keysFor(state.account, 'security'))]).toEqual(['key-1']);
+        const keys = await answered.keysFor(state.account, 'security');
+
+        expect([...keys]).toEqual(['key-1']);
     });
 
     it('leaves nothing behind on the browser', async () => {
@@ -69,7 +71,9 @@ describe('moving a browser history onto an account', () => {
 
         await answered.reassign(state.guid, state.account);
 
-        expect([...(await answered.wrongKeysFor(state.account, 'security'))]).toEqual(['key-1']);
+        const keys = await answered.wrongKeysFor(state.account, 'security');
+
+        expect([...keys]).toEqual(['key-1']);
     });
 
     it('moves the graded count, so the accuracy follows the player', async () => {
@@ -131,7 +135,8 @@ describe('moving a browser history onto an account', () => {
         await results.reassign(state.guid, state.account);
 
         const found = await results.findAll({ playerId: state.account, limit: 10, offset: 0 });
-        expect(found.map(record => record.sessionId)).toEqual(['s-1']);
+        const sessions = found.map(record => record.sessionId);
+        expect(sessions).toEqual(['s-1']);
     });
 
     it('leaves another browser alone', async () => {
@@ -141,7 +146,9 @@ describe('moving a browser history onto an account', () => {
 
         await answered.reassign(state.guid, state.account);
 
-        expect([...(await answered.keysFor(`${state.guid}-other`, 'security'))]).toEqual(['theirs']);
+        const keys = await answered.keysFor(`${state.guid}-other`, 'security');
+
+        expect([...keys]).toEqual(['theirs']);
     });
 
     it('moves nothing the second time, because the first move emptied it', async () => {
@@ -151,7 +158,9 @@ describe('moving a browser history onto an account', () => {
 
         await answered.reassign(state.guid, state.account);
 
-        expect([...(await answered.keysFor(state.account, 'security'))]).toEqual(['key-1']);
+        const keys = await answered.keysFor(state.account, 'security');
+
+        expect([...keys]).toEqual(['key-1']);
     });
 });
 
