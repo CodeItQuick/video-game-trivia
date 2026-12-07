@@ -61,9 +61,7 @@ function bankFilesFrom(ledgerText, area) {
 
     const open = spec.lastIndexOf('{');
     const close = spec.lastIndexOf('}');
-    const paths = open !== -1 && close > open + 1
-        ? spec.slice(open + 1, close).split(',').map(name => `${spec.slice(0, open)}${name.trim()}${spec.slice(close + 1)}`)
-        : [spec];
+    const paths = open !== -1 && close > open + 1 ? bracedPaths(spec, open, close) : [spec];
 
     return paths.map(relative => {
         const absolute = path.join(ROOT, relative);
@@ -71,6 +69,17 @@ function bankFilesFrom(ledgerText, area) {
             throw new GenerationError(`${area}: Banks names ${relative}, which does not exist`);
         }
         return absolute;
+    });
+}
+
+/**
+`dir/{a,b}.ts` with the braces at open and close -> ['dir/a.ts', 'dir/b.ts']
+*/
+function bracedPaths(spec, open, close) {
+    const names = spec.slice(open + 1, close).split(',');
+    return names.map(name => {
+        const trimmed = name.trim();
+        return `${spec.slice(0, open)}${trimmed}${spec.slice(close + 1)}`;
     });
 }
 
@@ -113,11 +122,12 @@ function parseSourceEntries(ledgerText, area) {
         // "V. Basili et al., 1987, 580 citations, IEEE ..." -> authors, year
         // QUIZ-861: an unknown year is left out, because unicorn/no-null rejects null.
         const year = Number((trailing.match(/,\s*(\d{4})\s*,/) ?? [])[1]);
+        const authors = (trailing.split(',', 1)[0] ?? '').trim();
         entries.set(Number(number), {
             n: Number(number),
             title,
             url,
-            authors: (trailing.split(',', 1)[0] ?? '').trim(),
+            authors,
             ...(year && { year }),
         });
     }
@@ -130,7 +140,10 @@ Question stems in file order, so a 1-based ledger index resolves to text.
 */
 function stemsOf(bankFile) {
     const source = readFileSync(bankFile, 'utf8');
-    return source.matchAll(QUESTION_STEM).map(m => m[1].replaceAll(String.raw`\'`, "'").replaceAll(String.raw`\"`, '"')).toArray();
+    const stems = source.matchAll(QUESTION_STEM).map(m => {
+        return m[1].replaceAll(String.raw`\'`, "'").replaceAll(String.raw`\"`, '"');
+    });
+    return stems.toArray();
 }
 
 /**
@@ -236,17 +249,20 @@ Every folklore row of a ledger, keyed or not. QUIZ-492: citationsByStem lists on
 */
 function folkloreOf(area) {
     const ledger = parseLedger(readFileSync(path.join(LEDGER_DIR, `${area}.md`), 'utf8'));
-    return ledger.claims
-        .filter(claim => claim.grade === 'folklore')
-        .map(claim => ({ claimId: claim.id, claim: claim.claim, boundary: claim.boundary ?? '' }));
+    const folklore = ledger.claims.filter(claim => claim.grade === 'folklore');
+    return folklore.map(claim => ({ claimId: claim.id, claim: claim.claim, boundary: claim.boundary ?? '' }));
 }
 
 function renderFolklore(areas) {
-    const body = areas
-        .map(area => [area, folkloreOf(area)])
-        .filter(([, rows]) => rows.length > 0)
-        .map(([area, rows]) => `    ${JSON.stringify(area)}: ${indent(JSON.stringify(rows, undefined, 4))},`)
-        .join('\n');
+    const rowsByArea = areas.map(area => {
+        const rows = folkloreOf(area);
+        return [area, rows];
+    });
+    const lines = [];
+    for (const [area, rows] of rowsByArea) {
+        if (rows.length > 0) lines.push(`    ${JSON.stringify(area)}: ${indent(JSON.stringify(rows, undefined, 4))},`);
+    }
+    const body = lines.join('\n');
 
     return `// GENERATED FILE - DO NOT EDIT.
 // Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
@@ -276,9 +292,11 @@ const HEADER = `// GENERATED FILE - DO NOT EDIT.
 //     npm run generate:citations`;
 
 function renderArea(area, entries) {
-    const body = entries
-        .map(([stem, citations]) => `    ${JSON.stringify(stem)}: ${indent(JSON.stringify(citations, undefined, 4))},`)
-        .join('\n');
+    const lines = entries.map(([stem, citations]) => {
+        const json = indent(JSON.stringify(citations, undefined, 4));
+        return `    ${JSON.stringify(stem)}: ${json},`;
+    });
+    const body = lines.join('\n');
 
     return `${HEADER}
 // Area: ${area}
@@ -295,9 +313,10 @@ ${body}
 const fileNameOf = area => area.replaceAll('_', '-');
 
 function renderEntry(areas) {
-    const imports = areas
-        .map(area => `import { citations as ${area} } from './citations/${fileNameOf(area)}.js';`)
-        .join('\n');
+    const importLines = areas.map(area => `import { citations as ${area} } from './citations/${fileNameOf(area)}.js';`);
+    const imports = importLines.join('\n');
+    const spreadLines = areas.map(area => `    ...${area},`);
+    const spreads = spreadLines.join('\n');
 
     return `${HEADER}
 // Areas included: ${areas.join(', ')}
@@ -345,7 +364,7 @@ export type PracticeCitation = {
 // are sorted by stem, because gradedClaims() keeps the last citation it meets
 // for each claim id.
 const entriesByStem = Object.entries({
-${areas.map(area => `    ...${area},`).join('\n')}
+${spreads}
 });
 entriesByStem.sort(([a], [b]) => a.localeCompare(b));
 
@@ -357,9 +376,12 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = Obj
 path -> expected text for every file the generator owns.
 */
 function expectedFiles(areas, byArea) {
-    const files = new Map([[OUT_FILE, renderEntry(areas)], [FOLKLORE_FILE, renderFolklore(areas)]]);
+    const entry = renderEntry(areas);
+    const folklore = renderFolklore(areas);
+    const files = new Map([[OUT_FILE, entry], [FOLKLORE_FILE, folklore]]);
     for (const area of areas) {
-        const text = renderArea(area, [...byArea.get(area)].toSorted(([a], [b]) => a.localeCompare(b)));
+        const sortedEntries = [...byArea.get(area)].toSorted(([a], [b]) => a.localeCompare(b));
+        const text = renderArea(area, sortedEntries);
         const lines = text.split('\n').length;
         if (lines > MAX_LINES) {
             throw new GenerationError(`${area}: its citations file has ${lines} lines, over the ${MAX_LINES} maximum`);
@@ -373,9 +395,9 @@ function expectedFiles(areas, byArea) {
 Files in the area folder that no area writes, for example after an area is removed.
 */
 function strayAreaFiles(files) {
-    return existsSync(AREA_DIR)
-        ? readdirSync(AREA_DIR).map(name => path.join(AREA_DIR, name)).filter(file => !files.has(file))
-        : [];
+    if (!existsSync(AREA_DIR)) return [];
+    const present = readdirSync(AREA_DIR).map(name => path.join(AREA_DIR, name));
+    return present.filter(file => !files.has(file));
 }
 
 /**
@@ -405,9 +427,8 @@ function reportArea(area, perBank) {
 }
 
 function checkFiles(files, stray, cited) {
-    const stale = [...files]
-        .filter(([file, text]) => !existsSync(file) || readFileSync(file, 'utf8') !== text)
-        .map(([file]) => file);
+    const staleEntries = [...files].filter(([file, text]) => !existsSync(file) || readFileSync(file, 'utf8') !== text);
+    const stale = staleEntries.map(([file]) => file);
     if (stale.length > 0 || stray.length > 0) {
         for (const file of [...stale, ...stray]) console.error(`stale: ${file.replace(ROOT, '.')}`);
         console.error('\nThe generated citations are stale. Run: npm run generate:citations');
@@ -433,7 +454,10 @@ function main(argv) {
 
     if (argv.includes('--check')) return checkFiles(files, stray, cited);
 
-    const largest = Math.max(...files.values().map(text => text.split('\n').length));
+    const lineCounts = files.values().map(text => {
+        return text.split('\n').length;
+    });
+    const largest = Math.max(...lineCounts);
 
     if (argv.includes('--dry-run')) {
         console.log(`\n${cited} questions cited, ${files.size} files, largest ${largest} lines (dry run, nothing written)`);
