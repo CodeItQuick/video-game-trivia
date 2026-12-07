@@ -143,8 +143,12 @@ describe('QuestionerFactory', () => {
     });
 
     it('gives each of the four new banks a ten-question sitting', () => {
-        const sittingLengths = Object.fromEntries(['databases', 'api-design', 'concurrency', 'observability']
-            .map(type => [type, QuestionerFactory.create(type).totalQuestionsNeeded]));
+        const newBanks = ['databases', 'api-design', 'concurrency', 'observability'];
+        const lengthByBank = newBanks.map(type => {
+            const questioner = QuestionerFactory.create(type);
+            return [type, questioner.totalQuestionsNeeded];
+        });
+        const sittingLengths = Object.fromEntries(lengthByBank);
 
         expect(sittingLengths).toEqual({ databases: 10, 'api-design': 10, concurrency: 10, observability: 10 });
     });
