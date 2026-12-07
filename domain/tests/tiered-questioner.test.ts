@@ -27,6 +27,8 @@ const makeStubs = (n: number, mmr: number = 100): RawQuestion[] =>
         tags: ['test']
     }));
 
+const ascending = (left: number, right: number): number => left - right;
+
 const labels = {
     easy:    'Easy Label',
     medium:  'Medium Label',
@@ -123,7 +125,10 @@ describe('TieredQuestioner', () => {
 
         // Twenty draws, because the four are shuffled: one draw could pass by
         // luck. Asserting the whole set at once names the draw that differed.
-        const draws = Array.from({ length: 20 }, () => sortedCopy(q.displayQuestionAndAnswers().slice(1, 5), byCodeUnit));
+        const draws = Array.from({ length: 20 }, () => {
+            const displayedAnswers = q.displayQuestionAndAnswers().slice(1, 5);
+            return sortedCopy(displayedAnswers, byCodeUnit);
+        });
 
         expect(draws).toEqual(draws.map(() => ['correct', 'wrong1', 'wrong2', 'wrong3']));
     });
@@ -136,8 +141,9 @@ describe('TieredQuestioner', () => {
         const table = orderingTable();
 
         expect(table).toHaveLength(24);
-        expect(table.map(row => sortedCopy(row, (a, b) => a - b)))
-            .toEqual(table.map(() => [0, 1, 2, 4]));
+        const sortedRows = table.map(row => sortedCopy(row, ascending));
+        const theFourSlotsPerRow = table.map(() => [0, 1, 2, 4]);
+        expect(sortedRows).toEqual(theFourSlotsPerRow);
     });
 
     it('lands the correct answer in each display slot equally often', () => {
@@ -155,8 +161,9 @@ describe('TieredQuestioner', () => {
         climb(q, 1);
         const extreme = q.displayQuestionAndAnswers()[0];
 
-        expect([easy, medium, hard, extreme].map(stem => stem.split(' ', 1)[0]))
-            .toEqual(['easy', 'medium', 'hard', 'extreme']);
+        const tierWords = [easy, medium, hard, extreme].map(stem => stem.split(' ', 1)[0]);
+
+        expect(tierWords).toEqual(['easy', 'medium', 'hard', 'extreme']);
     });
 
     it('climbs and falls through every difficulty in turn', () => {
@@ -212,8 +219,11 @@ describe('TieredQuestioner', () => {
     });
 
     it('reports the default mmr before any question is asked', () => {
-        expect(questionerWithNamedTiers().getCurrentQuestionMmr()).toBe(100);
-        expect(questionerWithNamedTiers().getCurrentQuestionTags()).toEqual([]);
+        const mmrQuestioner = questionerWithNamedTiers();
+        const tagsQuestioner = questionerWithNamedTiers();
+
+        expect(mmrQuestioner.getCurrentQuestionMmr()).toBe(100);
+        expect(tagsQuestioner.getCurrentQuestionTags()).toEqual([]);
     });
 
     it('answer() returns isCorrect true when correct answer position is chosen', () => {
@@ -230,13 +240,15 @@ describe('TieredQuestioner', () => {
             makeStubs(1), makeStubs(1), makeStubs(1), labels
         );
         q.displayQuestionAndAnswers();
-        expect(q.getCurrentQuestion()?.explanation()).toBe('Because.');
+        const current = q.getCurrentQuestion();
+        expect(current?.explanation()).toBe('Because.');
     });
 
     it('getCurrentQuestion() reports an empty explanation when the bank omits one', () => {
         const q = makeQuestioner();
         q.displayQuestionAndAnswers();
-        expect(q.getCurrentQuestion()?.explanation()).toBe('');
+        const current = q.getCurrentQuestion();
+        expect(current?.explanation()).toBe('');
     });
 
     it('getCurrentQuestion() attaches researched citations by matching the question stem', () => {
@@ -255,13 +267,15 @@ describe('TieredQuestioner', () => {
         expect(key?.claimId).toBe('software_testing-17');
         expect(key?.grade).toBe('strong');
         // The three sources src/generated/practice-citations.ts lists for that stem.
-        expect(key?.sources.map(source => source.n)).toEqual([18, 22, 23]);
+        const sourceNumbers = key?.sources.map(source => source.n);
+        expect(sourceNumbers).toEqual([18, 22, 23]);
     });
 
     it('getCurrentQuestion() reports no citations for a question outside any ledger', () => {
         const q = makeQuestioner();
         q.displayQuestionAndAnswers();
-        expect(q.getCurrentQuestion()?.citations()).toEqual([]);
+        const current = q.getCurrentQuestion();
+        expect(current?.citations()).toEqual([]);
     });
 
     it('answer() gives no partial credit - every answer but c scores zero', () => {
@@ -271,11 +285,13 @@ describe('TieredQuestioner', () => {
         const correctIndex = ordering.indexOf(2);
         const wrongGuesses = indicesOtherThan(correctIndex, 4);
 
-        const scored = wrongGuesses.map(guess => ({ guess, ...q.answer(guess) }));
+        const scored = wrongGuesses.map(guess => {
+            const result = q.answer(guess);
+            return { guess, ...result };
+        });
+        const allScoreZero = wrongGuesses.map(guess => ({ guess, isCorrect: false, partialCredit: 0 }));
 
-        expect(scored).toEqual(
-            wrongGuesses.map(guess => ({ guess, isCorrect: false, partialCredit: 0 })),
-        );
+        expect(scored).toEqual(allScoreZero);
     });
 });
 
@@ -347,8 +363,11 @@ describe('TieredQuestioner asking a requeued question first', () => {
         questioner.prioritise(requeued);
         const drawn = drawStems(questioner, 3);
 
-        expect(sortedCopy(drawn.slice(0, 2), byCodeUnit)).toEqual(sortedCopy(requeued.map(question => question.message()), byCodeUnit));
-        expect(requeued.map(question => question.message())).not.toContain(drawn[2]);
+        const requeuedStems = requeued.map(question => question.message());
+        const firstTwoDrawn = drawn.slice(0, 2);
+
+        expect(sortedCopy(firstTwoDrawn, byCodeUnit)).toEqual(sortedCopy(requeuedStems, byCodeUnit));
+        expect(requeuedStems).not.toContain(drawn[2]);
     });
 
     it('leaves a requeued question in another tier alone until the player is there', () => {
@@ -448,8 +467,11 @@ describe('TieredQuestioner drawing every tier at random', () => {
         );
         questioner.drawEveryTierAtRandom();
 
-        expect(drawStemsAndCategories(questioner, 5))
-            .toEqual(Array.from({ length: 5 }, () => ({ stem: expect.stringMatching(/./), category: 'hard' })));
+        const drawn = drawStemsAndCategories(questioner, 5);
+        const hardStem = { stem: expect.stringMatching(/./), category: 'hard' };
+        const fiveHardStems = Array.from({ length: 5 }, () => hardStem);
+
+        expect(drawn).toEqual(fiveHardStems);
     });
 
     it('answers a blank question only when the whole bank is spent', () => {
@@ -471,7 +493,8 @@ describe('TieredQuestioner listing and narrowing its bank', () => {
     it('lists every question of the four tiers, easy first', () => {
         const questioner = questionerWithNamedTiers(1);
 
-        expect(questioner.allQuestions().map(question => question.message())).toEqual([
+        const stems = questioner.allQuestions().map(question => question.message());
+        expect(stems).toEqual([
             'easy question 0?', 'medium question 0?', 'hard question 0?', 'extreme question 0?',
         ]);
     });
@@ -479,9 +502,13 @@ describe('TieredQuestioner listing and narrowing its bank', () => {
     it('keeps only the questions that pass the test, in every tier', () => {
         const questioner = questionerWithNamedTiers(2);
 
-        questioner.keepOnly(question => question.message().endsWith('1?'));
+        questioner.keepOnly(question => {
+            const stem = question.message();
+            return stem.endsWith('1?');
+        });
 
-        expect(questioner.allQuestions().map(question => question.message())).toEqual([
+        const stems = questioner.allQuestions().map(question => question.message());
+        expect(stems).toEqual([
             'easy question 1?', 'medium question 1?', 'hard question 1?', 'extreme question 1?',
         ]);
     });
