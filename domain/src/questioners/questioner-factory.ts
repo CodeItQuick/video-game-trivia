@@ -80,14 +80,12 @@ bank. A branch added without one is skipped rather than dispatched to the
 developer fallback.
 */
 function roleTest(track: RoleTrack): IQuestioner {
-    return new RoleTrackQuestioner(
-        track.branches
-            .filter(isBuilt)
-            .map(branch => ({
-                questionerType: branch.questionerType!,
-                questioner: QuestionerFactory.create(branch.questionerType!),
-            })),
-    );
+    const built = track.branches.filter(isBuilt);
+    const branchQuestioners = built.map(branch => {
+        const questionerType = branch.questionerType!;
+        return { questionerType, questioner: QuestionerFactory.create(questionerType) };
+    });
+    return new RoleTrackQuestioner(branchQuestioners);
 }
 
 /**
