@@ -78,7 +78,8 @@ describe('createPlayerTier', () => {
 // picks Postgres. The sitting must survive that, minus its durability.
 describe('PostgresPlayerTier with the database down', () => {
     it('records without throwing', async () => {
-        await expect(tierWithoutADatabase().record('player-1', 'developer', 'hard')).resolves.toBeUndefined();
+        const recording = tierWithoutADatabase().record('player-1', 'developer', 'hard');
+        await expect(recording).resolves.toBeUndefined();
     });
 
     it('reads the tier back from memory', async () => {
@@ -90,7 +91,8 @@ describe('PostgresPlayerTier with the database down', () => {
     });
 
     it('answers null for a quiz nothing recorded, so the player starts at easy', async () => {
-        expect(await tierWithoutADatabase().tierFor('player-1', 'developer')).toBeNull();
+        const tier = await tierWithoutADatabase().tierFor('player-1', 'developer');
+        expect(tier).toBeNull();
     });
 
     it('forgets the player in memory even though the delete failed', async () => {
@@ -106,9 +108,10 @@ describe('PostgresPlayerTier with the database down', () => {
     // stops being durable, and nothing in the log says so.
     it('tells the logger it was given that it fell back', async () => {
         const logged = [];
+        const logger = { error: message => { logged.push(message); } };
         const store = new PostgresPlayerTier({
             connectionString: UNREACHABLE,
-            logger: { error: message => { logged.push(message); } }
+            logger
         });
 
         await store.record('player-1', 'developer', 'hard');
