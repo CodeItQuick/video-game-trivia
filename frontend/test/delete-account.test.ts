@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { deleteAccount } from '../src/delete-account';
 import { HOST } from './support/api';
+import { mockFetchJson } from './support/fetch-stubs';
 import { signedOutToken } from './fixtures/auth.json';
 
 /**
@@ -12,11 +13,7 @@ const storedBrowser = () => {
   localStorage.setItem('quiz.claimedBy', 'guid-1');
 };
 
-const okDelete = () =>
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-    ok: true,
-    json: () => Promise.resolve({ deleted: true, auth0Deleted: true }),
-  }));
+const okDelete = () => mockFetchJson({ deleted: true, auth0Deleted: true });
 
 beforeEach(() => {
   localStorage.clear();
