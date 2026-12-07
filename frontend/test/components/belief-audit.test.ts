@@ -18,15 +18,22 @@ const mountAudit = (entries: BeliefEntry[]) => mount(BeliefAudit, { props: { ent
 
 describe('BeliefAudit', () => {
   it('names the belief the research does not support', () => {
-    expect(mountAudit([entry()]).text()).toContain('Training changes what employees do');
+    const wrapper = mountAudit([entry()]);
+    const text = wrapper.text();
+
+    expect(text).toContain('Training changes what employees do');
   });
 
   it('names what was measured instead', () => {
-    expect(mountAudit([entry()]).text()).toContain('Training changes what employees know');
+    const wrapper = mountAudit([entry()]);
+    const text = wrapper.text();
+
+    expect(text).toContain('Training changes what employees know');
   });
 
   it('links the sources behind the measured claim', () => {
-    const link = mountAudit([entry()]).find('a');
+    const wrapper = mountAudit([entry()]);
+    const link = wrapper.find('a');
 
     expect(link.attributes('href')).toBe('https://example.test');
     expect(link.text()).toBe('A measured study');
@@ -34,9 +41,11 @@ describe('BeliefAudit', () => {
 
   it('says a clean run is clean, rather than showing an empty panel', () => {
     const wrapper = mountAudit([]);
+    const clean = wrapper.find('#belief-audit-clean');
+    const panelText = wrapper.find('#belief-audit').text();
 
-    expect(wrapper.find('#belief-audit-clean').exists()).toBe(true);
-    expect(wrapper.find('#belief-audit').text()).toContain('None of the answers you got wrong');
+    expect(clean.exists()).toBe(true);
+    expect(panelText).toContain('None of the answers you got wrong');
   });
 
   it('shows a folklore claim the ledger has no measured claim for', () => {
