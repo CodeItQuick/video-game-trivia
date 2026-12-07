@@ -67,6 +67,7 @@
 | E58 | AI-Assisted Workflow Lessons | Write a lesson for each AI-Assisted Workflow claim that keys a question, 113 claims in 35 lessons under five groups, as E57 did for Building on LLM APIs. |
 | E59 | Reviewing AI-Generated Code Lessons | Write a lesson for each Reviewing AI-Generated Code claim that keys a question, 97 claims in 35 lessons under six groups, as E58 did for AI-Assisted Workflow. |
 | E60 | Lint Error Fixes | Fix the 1,337 errors that the SonarJS and Unicorn recommended rules report in the domain, server and frontend lint, with no rule off and no behavior change. |
+| E64 | Readability Warning Fixes | Fix the 1,022 warnings that the two readability rules of `eslint-plugin-ai-feedback` report in the domain, server and frontend lint, with no behavior change. |
 
 ---
 
@@ -34014,6 +34015,166 @@ did not record as a pass.
 - `startType` takes no parameter that has only one value
 
 ---
+
+## E64 — Readability Warning Fixes
+
+Filed on 2026-12-07. `eslint-plugin-ai-feedback` 1.2.0 added two rules,
+`max-expression-depth` and `no-chained-array-method`. Its commit `698008e` put
+them in a `readability` config, and the domain, server and frontend lint configs
+load it. The lint scope of each package then reported 0 errors and 1,022
+readability warnings in 127 files: 447 in `domain`, 122 in `server/tests` and
+453 in `frontend/test`. The user asked that all of them be fixed, although the
+team leaves warnings by default.
+
+**The measure.** The two readability rules report 0 warnings in the lint scope
+of each package: `domain` (`.`), `server/tests` and `frontend/test`. The lint
+reports 0 errors.
+
+**Rules.** No behavior change. A deep statement or a chain splits into `const`s
+with names, or a callback gets a block body. No rule is turned off, and no
+`eslint-disable` comment is added. A test keeps its expected values. Each story
+runs the lint and the tests of its own files. The domain build runs once, after
+the domain stories.
+
+**Pass criterion of each story.** The two rules report 0 warnings in the files
+of the story, those files report 0 lint errors, and their tests pass.
+
+### QUIZ-898 · Readability warnings in the domain source and scripts
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 16 files in `domain/src/` and `domain/scripts/` went from 78 readability warnings to 0. The type check, the 1,005 domain tests and the domain build pass, and `generate-citations.mjs --check` reports no change. `lesson-check.ts` builds its problem lists with `if` and `push`, and `statistics.ts` merges two pure filters into one.
+**Discovered by:** the E64 lint run on 2026-12-07.
+78 warnings in 16 files under `domain/src/` and `domain/scripts/`.
+
+**Value alone:** the production code of the domain reads one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in `domain/src/` and `domain/scripts/`
+- The domain tests and the domain build pass
+
+### QUIZ-899 · Readability warnings in the domain bank tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 25 bank test and support files went to 0 readability warnings. The 18 bank tests share one shape, and each now asserts a named `const`. Their tests pass.
+**Discovered by:** the E64 lint run on 2026-12-07.
+171 warnings in 25 files: the `*-bank.test.ts` files and `domain/tests/support/`.
+
+**Value alone:** the bank tests read one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-900 · Readability warnings in the domain game and lesson tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 11 domain test files went from about 128 readability warnings to 0, and 597 tests pass. The run found two old type errors in the tests, filed as QUIZ-907.
+**Discovered by:** the E64 lint run on 2026-12-07.
+131 warnings in 11 files: the belief audit, boss fight, folklore, game, citation,
+grade-the-claim, leadership and lesson tests in `domain/tests/`.
+
+**Value alone:** those tests read one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-901 · Readability warnings in the other domain tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 10 domain test files went from 67 readability warnings to 0, and 235 tests pass.
+**Discovered by:** the E64 lint run on 2026-12-07.
+67 warnings in the other 10 files of `domain/tests/`: mastery map, MBTI,
+question key, factory, role track, statistics, tiered, track rating and work
+style.
+
+**Value alone:** the domain tests report no readability warning.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-902 · Readability warnings in the server tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 22 server test files went from 122 readability warnings to 0, and 341 tests pass. `drafted-topics.test.js` was fixed before the epic, the same way.
+**Discovered by:** the E64 lint run on 2026-12-07.
+122 warnings in 22 files under `server/tests/`.
+
+**Value alone:** the server lint reports no readability warning.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in `server/tests/`
+- The server tests pass
+
+### QUIZ-903 · Readability warnings in the lesson page tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 4 lesson test files went from 123 readability warnings to 0, and 418 tests pass. The shared read helpers moved to the new `frontend/test/support/lesson-wrapper.ts`, because `no-copied-helper` reports a copy.
+**Discovered by:** the E64 lint run on 2026-12-07.
+123 warnings in the 4 `frontend/test/features/lessons/lesson-*.test.ts` files.
+`lesson-page.test.ts` alone holds 75.
+
+**Value alone:** the lesson page and lesson list tests read one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-904 · Readability warnings in the role track, game page and game over tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 6 role track, game page and game over test files went from 129 readability warnings to 0, and 179 tests pass.
+**Discovered by:** the E64 lint run on 2026-12-07.
+129 warnings in 6 files under `frontend/test/features/role-track/`,
+`frontend/test/pages/` and `frontend/test/features/game-over/`.
+
+**Value alone:** those tests read one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-905 · Readability warnings in the component and lesson game tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 14 component and lesson game test files went from 125 readability warnings to 0, and 136 tests pass.
+**Discovered by:** the E64 lint run on 2026-12-07.
+122 warnings in 14 files under `frontend/test/components/`,
+`frontend/test/features/gameplay/` and the lesson game tests in
+`frontend/test/features/lessons/`.
+
+**Value alone:** those tests read one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-906 · Readability warnings in the quiz and support tests of the frontend
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 19 quiz, registry, support and top-level test files went from 79 readability warnings to 0, and 883 tests pass with the tests that import the support files.
+**Discovered by:** the E64 lint run on 2026-12-07.
+79 warnings in the other 19 files of `frontend/test/`: the quiz tests, the quiz
+registry tests, the support files and the top-level tests.
+
+**Value alone:** the frontend lint reports no readability warning.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-907 · Type-check the domain tests
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-900 on 2026-12-07. The domain build runs `tsc` on
+`src/` only, so no check type-checks `domain/tests/`. A `tsc` run with a scratch
+config on 11 test files found two type errors that were there before E64:
+- `domain/tests/game.test.ts:72`: the prompter stub returns plain values where
+  the interface expects Promises.
+- `domain/tests/lessons.test.ts:69`: `used.filter(claimId => left.has(claimId))`
+  passes `string | undefined` where `string` is expected.
+
+The cost: a test can drift from the types of the code that it tests, and no
+check reports it.
+
+**Value alone:** a type error in a domain test fails a check.
+
+**Acceptance Criteria:**
+- A script type-checks `domain/tests/`
+- It reports 0 errors
+
+---
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -34898,3 +35059,13 @@ did not record as a pass.
 | QUIZ-895 | Give the topic pass mark one source | E63 Lessons First Track Page | P3 | No |
 | QUIZ-896 | Close the test gaps that the E63 review found | E63 Lessons First Track Page | P3 | No |
 | QUIZ-897 | Tidy two leftovers of the E63 change | E63 Lessons First Track Page | P3 | No |
+| QUIZ-898 | Readability warnings in the domain source and scripts | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-899 | Readability warnings in the domain bank tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-900 | Readability warnings in the domain game and lesson tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-901 | Readability warnings in the other domain tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-902 | Readability warnings in the server tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-903 | Readability warnings in the lesson page tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-904 | Readability warnings in the role track, game page and game over tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-905 | Readability warnings in the component and lesson game tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-906 | Readability warnings in the quiz and support tests of the frontend | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-907 | Type-check the domain tests | E64 Readability Warning Fixes | P3 | No |
