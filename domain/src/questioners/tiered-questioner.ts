@@ -156,8 +156,9 @@ export class TieredQuestioner implements IQuestioner {
             // from, and a uniform pick would step over that tier and leave the
             // second attempt to chance. Narrowing the draw to the tiers holding
             // one keeps the requeue a promise rather than a lottery.
-            const holdingRequeued = stocked.filter(([, questions]) =>
-                questions.some(question => this.prioritised.includes(question)));
+            const holdingRequeued = stocked.filter(([, questions]) => {
+                return questions.some(question => this.prioritised.includes(question));
+            });
             const pool = holdingRequeued.length > 0 ? holdingRequeued : stocked;
 
             const picked = pool[Math.floor(Math.random() * pool.length)];
@@ -167,10 +168,11 @@ export class TieredQuestioner implements IQuestioner {
 
         const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
         const byDistance = [...tiers];
-        byDistance.sort(
-            (left, right) =>
-                Math.abs(tiers.indexOf(left) - start) - Math.abs(tiers.indexOf(right) - start)
-        );
+        byDistance.sort((left, right) => {
+            const leftDistance = Math.abs(tiers.indexOf(left) - start);
+            const rightDistance = Math.abs(tiers.indexOf(right) - start);
+            return leftDistance - rightDistance;
+        });
 
         const found = byDistance.find(([, questions]) => questions.length > 0);
         if (!found) return [];
