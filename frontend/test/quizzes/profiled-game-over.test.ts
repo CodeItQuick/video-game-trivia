@@ -93,6 +93,7 @@ for (const quiz of profiledGameOvers) {
 
 describe('the profiling game-over catalog', () => {
   it('covers the three quizzes that fetch a profile', () => {
-    expect(profiledGameOvers.map(quiz => quiz.id)).toEqual(['mbti', 'work-style', 'leadership']);
+    const ids = profiledGameOvers.map(quiz => quiz.id);
+    expect(ids).toEqual(['mbti', 'work-style', 'leadership']);
   });
 });
