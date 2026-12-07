@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import { citationsByStem } from '../src/generated/practice-citations.js';
 
-const frontendSource = (n: number) => Object.values(citationsByStem).flat()
-    .filter(citation => citation.area === 'frontend')
-    .flatMap(citation => citation.sources)
-    .find(source => source.n === n);
+const frontendSource = (n: number) => {
+    const allCitations = Object.values(citationsByStem).flat();
+    const frontendCitations = allCitations.filter(citation => citation.area === 'frontend');
+    const sources = frontendCitations.flatMap(citation => citation.sources);
+    return sources.find(source => source.n === n);
+};
 
 describe('the generated citation sources', () => {
     it('carry no year key when the ledger gives no year (QUIZ-861)', () => {
