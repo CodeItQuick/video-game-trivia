@@ -7,16 +7,22 @@ const mountFor = (questionerType: string) =>
     props: { finalMmr: 1250, correctAnswers: 2, sessionId: 's1', hostAddress: '', questionerType },
   });
 
-const buttonNamed = (wrapper: ReturnType<typeof mountFor>, label: string) =>
-  wrapper.findAll('button').filter(button => button.text() === label);
+const buttonNamed = (wrapper: ReturnType<typeof mountFor>, label: string) => {
+  const buttons = wrapper.findAll('button');
+  return buttons.filter(button => button.text() === label);
+};
 
 describe('GameOver right answers', () => {
   it('leads with the right answers out of the quiz length', () => {
-    expect(mountFor('prompting').find('#right-answers').text()).toBe('2 of 10 right');
+    const rightAnswers = mountFor('prompting').find('#right-answers');
+
+    expect(rightAnswers.text()).toBe('2 of 10 right');
   });
 
   it('shows no right answers for a Likert quiz', () => {
-    expect(mountFor('work-style').find('#right-answers').exists()).toBe(false);
+    const rightAnswers = mountFor('work-style').find('#right-answers');
+
+    expect(rightAnswers.exists()).toBe(false);
   });
 });
 
@@ -31,21 +37,29 @@ describe('GameOver topic result', () => {
     [8, 'Topic passed.'],
     [7, 'You need 8 to pass this topic.'],
   ])('says the result at %i right', (correct, text) => {
-    expect(mountTopic(correct, 'Chain of Thought').find('#topic-result').text()).toBe(text);
+    const topicResult = mountTopic(correct, 'Chain of Thought').find('#topic-result');
+
+    expect(topicResult.text()).toBe(text);
   });
 
   it('shows no topic result for a sitting on the whole branch', () => {
-    expect(mountTopic(8, undefined).find('#topic-result').exists()).toBe(false);
+    const topicResult = mountTopic(8, undefined).find('#topic-result');
+
+    expect(topicResult.exists()).toBe(false);
   });
 });
 
 describe('GameOver - one name for a sitting (QUIZ-628)', () => {
   it('calls a multiple-choice sitting a quiz', () => {
-    expect(mountFor('developer').find('h1').text()).toBe('Quiz complete');
+    const heading = mountFor('developer').find('h1');
+
+    expect(heading.text()).toBe('Quiz complete');
   });
 
   it('keeps assessment for a Likert survey', () => {
-    expect(mountFor('mbti').find('h1').text()).toBe('Assessment complete');
+    const heading = mountFor('mbti').find('h1');
+
+    expect(heading.text()).toBe('Assessment complete');
   });
 
   it('labels the way back to the track as what it does', () => {
@@ -71,7 +85,8 @@ describe('GameOver - leaving the results (QUIZ-628)', () => {
 
     await wrapper.find('#play-again').trigger('click');
 
-    expect(wrapper.find('#play-again').text()).toBe('Play again');
+    const playAgain = wrapper.find('#play-again');
+    expect(playAgain.text()).toBe('Play again');
     expect(wrapper.emitted()).toHaveProperty('replay', [[]]);
     expect(wrapper.emitted()).not.toHaveProperty('restart');
   });
