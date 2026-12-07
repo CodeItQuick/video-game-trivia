@@ -13,14 +13,19 @@ const SHIP_IT: ShipIt = {
   ],
 };
 
-const optionNamed = (wrapper: ReturnType<typeof mount>, text: string) =>
-  wrapper.findAll('.ship-it-option').find(option => option.text() === text)!;
+const optionNamed = (wrapper: ReturnType<typeof mount>, text: string) => {
+  const options = wrapper.findAll('.ship-it-option');
+  return options.find(option => option.text() === text)!;
+};
 
 describe('ShipItGame', () => {
   it('lists the options in alphabetical order', () => {
     const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT } });
 
-    expect(wrapper.findAll('.ship-it-option').map(option => option.text())).toEqual(['Run a few wordings.', 'Ship it now.']);
+    const options = wrapper.findAll('.ship-it-option');
+    const optionTexts = options.map(option => option.text());
+
+    expect(optionTexts).toEqual(['Run a few wordings.', 'Ship it now.']);
   });
 
   it('rules out a wrong pick with its refutation and leaves the rest open', async () => {
@@ -28,8 +33,13 @@ describe('ShipItGame', () => {
 
     await optionNamed(wrapper, 'Ship it now.').trigger('click');
 
-    expect(wrapper.findAll('.ship-it-feedback').map(feedback => feedback.text())).toEqual(['The worst wording cannot be predicted.']);
-    expect(wrapper.findAll('.ship-it-option').map(option => option.attributes('disabled'))).toEqual([undefined, '']);
+    const feedbacks = wrapper.findAll('.ship-it-feedback');
+    const options = wrapper.findAll('.ship-it-option');
+    const feedbackTexts = feedbacks.map(feedback => feedback.text());
+    const disabled = options.map(option => option.attributes('disabled'));
+
+    expect(feedbackTexts).toEqual(['The worst wording cannot be predicted.']);
+    expect(disabled).toEqual([undefined, '']);
     expect(wrapper.findAll('.ship-it-result')).toHaveLength(0);
   });
 
@@ -77,7 +87,9 @@ describe('ShipItGame', () => {
 
     await optionNamed(wrapper, 'Run a few wordings.').trigger('click');
 
-    expect(wrapper.findAll('.ship-it-result p').map(part => part.text())).toEqual([
+    const parts = wrapper.findAll('.ship-it-result p');
+    const partTexts = parts.map(part => part.text());
+    expect(partTexts).toEqual([
       'Shipped, after 1 wrong call.',
       'Our conclusion from the findings above. No study tested it directly.',
     ]);
@@ -89,15 +101,21 @@ describe('ShipItGame in two parts', () => {
   it('poses the scenario alone, with no options', () => {
     const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT, part: 'scenario' } });
 
-    expect(wrapper.find('.ship-it-scenario').text()).toBe('The prompt changed.');
-    expect(wrapper.find('.ship-it-hold').text()).toBe('Hold your answer. The lesson comes back to this question at the end.');
+    const scenario = wrapper.find('.ship-it-scenario').text();
+    const hold = wrapper.find('.ship-it-hold').text();
+
+    expect(scenario).toBe('The prompt changed.');
+    expect(hold).toBe('Hold your answer. The lesson comes back to this question at the end.');
     expect(wrapper.findAll('.ship-it-option')).toHaveLength(0);
   });
 
   it('recalls the scenario above the options on the payoff page', () => {
     const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT, part: 'payoff' } });
 
-    expect(wrapper.findAll('.ship-it-recall, .ship-it-scenario').map(line => line.text()))
+    const lines = wrapper.findAll('.ship-it-recall, .ship-it-scenario');
+    const lineTexts = lines.map(line => line.text());
+
+    expect(lineTexts)
       .toEqual(['Back to the question from the start', 'The prompt changed.']);
     expect(wrapper.findAll('.ship-it-option')).toHaveLength(2);
     expect(wrapper.findAll('.ship-it-hold')).toHaveLength(0);
