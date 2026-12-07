@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { claimHistory, forgetClaim } from '../src/claim-history';
 import { HOST } from './support/api';
+import { mockFetchJson } from './support/fetch-stubs';
 import { signedOutToken } from './fixtures/auth.json';
 
 /**
@@ -8,11 +9,7 @@ QUIZ-136. The moment a player logs in the server knows them by their account,
 so the history this browser holds has to be handed over or the sitting they
 just finished stops being theirs.
 */
-const okClaim = (isClaimed = true) =>
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-    ok: true,
-    json: () => Promise.resolve({ claimed: isClaimed }),
-  }));
+const okClaim = (isClaimed = true) => mockFetchJson({ claimed: isClaimed });
 
 beforeEach(() => {
   localStorage.clear();
@@ -37,10 +34,9 @@ describe('claiming a browser history', () => {
 
     await claimHistory(HOST, 'a-token');
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/claim`,
-      expect.objectContaining({ method: 'POST', body: JSON.stringify({ playerId: 'guid-1' }) }),
-    );
+    const claimBody = JSON.stringify({ playerId: 'guid-1' });
+    const claimRequest = expect.objectContaining({ method: 'POST', body: claimBody });
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith(`${HOST}/api/claim`, claimRequest);
   });
 
   it('sends the account token, because only it says who is claiming', async () => {
