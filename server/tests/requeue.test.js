@@ -30,9 +30,13 @@ why `domain/src/question-key.ts` hashes the answers as well.
 function easyQuestions(count) {
     const questioner = QuestionerFactory.create(QUIZ);
     const stems = bankQuestions(QUIZ).map(question => question.message());
-    const isUnique = stem => stems.filter(other => other === stem).length === 1;
+    const isUnique = (question) => {
+        const stem = question.message();
+        return stems.filter(other => other === stem).length === 1;
+    };
 
-    return questioner.easy.filter(question => isUnique(question.message())).slice(0, count);
+    const unique = questioner.easy.filter(question => isUnique(question));
+    return unique.slice(0, count);
 }
 
 // A fresh app and a new player for each test, read through this holder.
@@ -48,8 +52,10 @@ beforeEach(async () => {
 /**
 Marks these questions as asked and answered wrongly, without playing.
 */
-const alreadyGotWrong = questions =>
-    recordWrongAnswers(answeredStore, state.player, QUIZ, questions.map(question => questionKey(question)));
+const alreadyGotWrong = (questions) => {
+    const keys = questions.map(question => questionKey(question));
+    return recordWrongAnswers(answeredStore, state.player, QUIZ, keys);
+};
 
 /**
 Sits this quiz as this player, answering `count` questions with `answerIndex`.
@@ -68,7 +74,9 @@ describe('a question answered wrongly', () => {
         // shows third: answer 3 is right and answer 1 is wrong.
         const RIGHT = 3;
         const WRONG = 1;
-        beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0));
+        beforeEach(() => {
+            vi.spyOn(Math, 'random').mockReturnValue(0);
+        });
         afterEach(() => vi.restoreAllMocks());
 
         it('is recorded as wrong', async () => {
@@ -123,7 +131,9 @@ describe('a question answered wrongly', () => {
 
         const { asked } = await sitThisQuiz(10);
 
-        const seenBefore = asked.filter(stem => missed.some(question => question.message() === stem));
+        const missedMessages = missed.map(question => question.message());
+        const missedStems = new Set(missedMessages);
+        const seenBefore = asked.filter(stem => missedStems.has(stem));
         expect(seenBefore.length).toBeLessThanOrEqual(REQUEUE_LIMIT);
         expect(asked).toHaveLength(10);
     });
