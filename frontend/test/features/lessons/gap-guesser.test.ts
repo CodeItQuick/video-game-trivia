@@ -21,7 +21,9 @@ describe('GapGuesser', () => {
   it('starts the slider at the middle of its range and hides the answer', () => {
     const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });
 
-    expect(wrapper.find('.gap-guess').text()).toBe('50 points');
+    const guess = wrapper.find('.gap-guess').text();
+
+    expect(guess).toBe('50 points');
     expect(wrapper.findAll('.gap-answer')).toHaveLength(0);
   });
 
@@ -30,9 +32,13 @@ describe('GapGuesser', () => {
 
     await guessAndLock(wrapper, 45);
 
-    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 45 points. Score: 100 of 100.');
-    expect(wrapper.find('.gap-reveal').text()).toBe('Up to 45.');
-    expect(wrapper.find('.gap-total').text()).toBe('Score: 100 of 200');
+    const answer = wrapper.find('.gap-answer').text();
+    const reveal = wrapper.find('.gap-reveal').text();
+    const total = wrapper.find('.gap-total').text();
+
+    expect(answer).toBe('Answer: 45 points. Score: 100 of 100.');
+    expect(reveal).toBe('Up to 45.');
+    expect(total).toBe('Score: 100 of 200');
   });
 
   it('takes 4 points for each unit away from the answer range', async () => {
@@ -42,7 +48,8 @@ describe('GapGuesser', () => {
 
     await guessAndLock(wrapper, 62);
 
-    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 40 to 57%. Score: 80 of 100.');
+    const answer = wrapper.find('.gap-answer').text();
+    expect(answer).toBe('Answer: 40 to 57%. Score: 80 of 100.');
   });
 
   it('scores 0 for a guess more than 25 units away, then shows the total', async () => {
@@ -53,16 +60,21 @@ describe('GapGuesser', () => {
 
     await wrapper.find('.gap-next').trigger('click');
 
-    expect(wrapper.find('.gap-final').text()).toBe('Score: 100 of 200.');
+    const final = wrapper.find('.gap-final').text();
+    expect(final).toBe('Score: 100 of 200.');
   });
 
   // QUIZ-695.
   it('keeps the guess and the counters at a fixed digit width', () => {
     const wrapper = mount(GapGuesser, { props: { guesser: GUESSER } });
 
-    expect(wrapper.find('.gap-guess').classes()).toContain('tabular-nums');
-    expect(wrapper.find('.gap-guess span').attributes('style')).toBe('min-width: 3ch;');
-    expect(wrapper.find('.gap-round').element.parentElement!.classList).toContain('tabular-nums');
+    const guessClasses = wrapper.find('.gap-guess').classes();
+    const guessStyle = wrapper.find('.gap-guess span').attributes('style');
+    const counters = wrapper.find('.gap-round').element.parentElement!;
+
+    expect(guessClasses).toContain('tabular-nums');
+    expect(guessStyle).toBe('min-width: 3ch;');
+    expect(counters.classList).toContain('tabular-nums');
   });
 
   // QUIZ-702.
@@ -72,8 +84,11 @@ describe('GapGuesser', () => {
 
     await slider.setValue(62);
 
+    const descriptionId = slider.attributes('aria-describedby');
+    const description = wrapper.find(`#${descriptionId}`).text();
+
     expect(slider.attributes('aria-valuetext')).toBe('62 points');
-    expect(wrapper.find(`#${slider.attributes('aria-describedby')}`).text()).toBe('How many points apart?');
+    expect(description).toBe('How many points apart?');
   });
 
   // QUIZ-704.
@@ -90,7 +105,8 @@ describe('GapGuesser', () => {
 
   // QUIZ-672.
   it('reports finished only after the total shows', async () => {
-    const wrapper = mount(GapGuesser, { props: { guesser: { heading: 'G', rounds: [GUESSER.rounds[0]!] } } });
+    const oneRound: Guesser = { heading: 'G', rounds: [GUESSER.rounds[0]!] };
+    const wrapper = mount(GapGuesser, { props: { guesser: oneRound } });
 
     await guessAndLock(wrapper, 45);
     await wrapper.find('.gap-next').trigger('click');
@@ -122,8 +138,11 @@ describe('GapGuesser', () => {
 
     await guessAndLock(wrapper, 4.1);
 
-    expect(wrapper.find('.gap-slider').attributes('step')).toBe('0.01');
-    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 3.97 points. Score: 99 of 100.');
+    const step = wrapper.find('.gap-slider').attributes('step');
+    const answer = wrapper.find('.gap-answer').text();
+
+    expect(step).toBe('0.01');
+    expect(answer).toBe('Answer: 3.97 points. Score: 99 of 100.');
   });
 
   it('scores a guess on a 0 to 1 slider as hard as one on 0 to 100', async () => {
@@ -132,7 +151,9 @@ describe('GapGuesser', () => {
 
     await guessAndLock(wrapper, 0.513);
 
-    expect(wrapper.find('.gap-answer').text()).toBe('Answer: 0.613 points. Score: 60 of 100.');
+    const answer = wrapper.find('.gap-answer').text();
+
+    expect(answer).toBe('Answer: 0.613 points. Score: 60 of 100.');
   });
 });
 
@@ -146,7 +167,9 @@ describe('GapGuesser with answers kept for the finding pages', () => {
 
     await guessAndLock(wrapper, 20);
 
-    expect(wrapper.find('.gap-answer').text()).toBe('Locked in: 20 points. The answer comes on the page that covers it.');
+    const answer = wrapper.find('.gap-answer').text();
+
+    expect(answer).toBe('Locked in: 20 points. The answer comes on the page that covers it.');
     expect(wrapper.findAll('.gap-reveal, .gap-total')).toHaveLength(0);
     expect(wrapper.emitted('guessed')).toEqual([['prompting-108', 20]]);
   });
