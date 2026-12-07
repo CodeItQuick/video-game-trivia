@@ -177,18 +177,21 @@ describe('lessonProblems findings', () => {
     const withFindings = (findings: Lesson['findings'], order: Lesson['order'] = valid.order) => ({ ...valid, findings, order });
 
     it('accepts one page for each finding', () => {
-        expect(lessonProblems([withFindings([finding, { ...finding, claimId: 'a-2' }])], citations)).toEqual([]);
+        const problems = lessonProblems([withFindings([finding, { ...finding, claimId: 'a-2' }])], citations);
+        expect(problems).toEqual([]);
     });
 
     it('applies the sentence rule and the claim check of a why paragraph to a finding', () => {
-        expect(lessonProblems([withFindings([{ ...finding, text: sentence, claimId: 'a-4' }])], citations))
+        const problems = lessonProblems([withFindings([{ ...finding, text: sentence, claimId: 'a-4' }])], citations);
+        expect(problems)
             .toEqual(['valid: a-4 is used but not in claimIds', `valid: 1 sentences, outside 3 to 5, in "word word word word word word"`]);
     });
 
     it('reports a long statement and a long badge on a finding', () => {
         const long = 'one two three four five six seven eight nine';
 
-        expect(lessonProblems([withFindings([{ ...finding, check: { statement: `${long} ${long} ${long}`, verdict: 'True' }, badge: long }])], citations))
+        const problems = lessonProblems([withFindings([{ ...finding, check: { statement: `${long} ${long} ${long}`, verdict: 'True' }, badge: long }])], citations);
+        expect(problems)
             .toEqual(['valid: statement "one two three four five six" has 27 words', 'valid: badge label "one two three four five six" has 9 words']);
     });
 
@@ -200,19 +203,24 @@ describe('lessonProblems findings', () => {
 
     // QUIZ-730. The lesson with one finding has 604 words, and an aside of 8 sentences adds 320.
     it('counts the words of an aside toward the limit', () => {
-        const aside = { heading: 'A', text: Array.from({ length: 8 }, () => sentence).join(' ') };
+        const asideText = Array.from({ length: 8 }, () => sentence).join(' ');
+        const aside = { heading: 'A', text: asideText };
 
-        expect(lessonProblems([withFindings([{ ...finding, aside }])], citations).slice(0, 1)).toEqual(['valid: 924 words, over 900']);
+        const problems = lessonProblems([withFindings([{ ...finding, aside }])], citations);
+        expect(problems.slice(0, 1)).toEqual(['valid: 924 words, over 900']);
     });
 
     it('reports an aside of more than 5 sentences', () => {
-        const aside = { heading: 'A', text: Array.from({ length: 6 }, () => 'Short.').join(' ') };
+        const asideText = Array.from({ length: 6 }, () => 'Short.').join(' ');
+        const aside = { heading: 'A', text: asideText };
 
-        expect(lessonProblems([withFindings([{ ...finding, aside }])], citations)).toEqual(['valid: aside "Short. Short. Short. Short. Short. Short." has 6 sentences, over 5']);
+        const problems = lessonProblems([withFindings([{ ...finding, aside }])], citations);
+        expect(problems).toEqual(['valid: aside "Short. Short. Short. Short. Short. Short." has 6 sentences, over 5']);
     });
 
     it('takes the findings and a myth on a finding as pages of the order', () => {
-        expect(lessonProblems([withFindings([{ ...finding, withMyth: true }], mythOnFinding)], citations)).toEqual([]);
+        const problems = lessonProblems([withFindings([{ ...finding, withMyth: true }], mythOnFinding)], citations);
+        expect(problems).toEqual([]);
     });
 });
 
@@ -234,11 +242,13 @@ const table = (claimIds: string[]) => ({ ...valid, show: { ...valid.show, graphi
 
 describe('lessonProblems table row claims', () => {
     it('accepts one claim of the lesson for each row', () => {
-        expect(lessonProblems([table(['a-1', 'a-2'])], citations)).toEqual([]);
+        const problems = lessonProblems([table(['a-1', 'a-2'])], citations);
+        expect(problems).toEqual([]);
     });
 
     it('reports a row claim count that is not the row count, and a claim that is not in claimIds', () => {
-        expect(lessonProblems([table(['a-4'])], citations))
+        const problems = lessonProblems([table(['a-4'])], citations);
+        expect(problems)
             .toEqual(['valid: a-4 is used but not in claimIds', 'valid: table has 1 row claims for 2 rows']);
     });
 });
@@ -248,11 +258,13 @@ const lineup = (cards: { label: string; bin: number; result: string }[]) =>
 
 describe('lessonProblems lineup', () => {
     it('accepts a lineup whose cards fill every bin', () => {
-        expect(lessonProblems([lineup([{ label: 'A', bin: 0, result: 'r' }, { label: 'B', bin: 1, result: 'r' }])], citations)).toEqual([]);
+        const problems = lessonProblems([lineup([{ label: 'A', bin: 0, result: 'r' }, { label: 'B', bin: 1, result: 'r' }])], citations);
+        expect(problems).toEqual([]);
     });
 
     it('reports a card with no such bin, and a bin with no card', () => {
-        expect(lessonProblems([lineup([{ label: 'A', bin: 0, result: 'r' }, { label: 'B', bin: 2, result: 'r' }])], citations)).toEqual([
+        const problems = lessonProblems([lineup([{ label: 'A', bin: 0, result: 'r' }, { label: 'B', bin: 2, result: 'r' }])], citations);
+        expect(problems).toEqual([
             'valid: lineup card "B" names bin 2, which does not exist',
             'valid: lineup bin "Down" has no card',
         ]);
@@ -266,16 +278,19 @@ const twoGraded = (first?: string, second?: string) => ({
 
 describe('lessonProblems apply headlines', () => {
     it('accepts headlines on every graded step and none on the ungraded one', () => {
-        expect(lessonProblems([twoGraded('Short', 'Short')], citations)).toEqual([]);
+        const problems = lessonProblems([twoGraded('Short', 'Short')], citations);
+        expect(problems).toEqual([]);
     });
 
     it('reports a headline of more than 10 words', () => {
-        expect(lessonProblems([twoGraded('one two three four five six seven eight nine ten eleven', 'Short')], citations))
+        const problems = lessonProblems([twoGraded('one two three four five six seven eight nine ten eleven', 'Short')], citations);
+        expect(problems)
             .toEqual(['valid: headline "one two three four five six" has 11 words']);
     });
 
     it('reports a lesson where only some graded steps have a headline', () => {
-        expect(lessonProblems([twoGraded('Short')], citations))
+        const problems = lessonProblems([twoGraded('Short')], citations);
+        expect(problems)
             .toEqual(['valid: game lesson has graded apply steps without headlines']);
     });
 });
@@ -294,7 +309,8 @@ describe('lessonProblems game', () => {    const game: Game = { heading: 'G', qu
     });
 
     it('reports a round count that is not 3, and a tied round', () => {
-        expect(lessonProblems([{ ...valid, game: { ...game, rounds: [round(1, 2), round(7, 7)] } }], citations))
+        const rounds = [round(1, 2), round(7, 7)];
+        expect(lessonProblems([{ ...valid, game: { ...game, rounds } }], citations))
             .toEqual(['valid: game has 2 rounds, not 3', 'valid: game round 2 is a tie']);
     });
 
@@ -311,29 +327,34 @@ describe('lessonProblems gap guesser', () => {
     const order = ['idea', 'game', 'show', 'gapGuesser', 'findings', 'myth', 'apply', 'shipIt', 'close', 'sources'] satisfies Lesson['order'];
 
     it('accepts an answer in the slider and in the claim text', () => {
-        expect(lessonProblems([{ ...valid, order, gapGuesser: guesser({}) }], citations)).toEqual([]);
+        const gapGuesser = guesser({});
+        expect(lessonProblems([{ ...valid, order, gapGuesser }], citations)).toEqual([]);
     });
 
     it('reports a round claim that is not in claimIds', () => {
-        expect(lessonProblems([{ ...valid, order, gapGuesser: guesser({ claimId: 'b-1' }) }], citations))
+        const gapGuesser = guesser({ claimId: 'b-1' });
+        expect(lessonProblems([{ ...valid, order, gapGuesser }], citations))
             .toEqual(['valid: b-1 is used but not in claimIds', 'valid: gap guesser round 1: value 12.5 is not in the text of b-1']);
     });
 
     it('reports a low above its high, and an answer value missing from the claim text', () => {
-        expect(lessonProblems([{ ...valid, order, gapGuesser: guesser({ low: 30 }) }], citations)).toEqual([
+        const gapGuesser = guesser({ low: 30 });
+        expect(lessonProblems([{ ...valid, order, gapGuesser }], citations)).toEqual([
             'valid: gap guesser round 1 has a low above its high',
             'valid: gap guesser round 1: value 30 is not in the text of a-1',
         ]);
     });
 
     it('reports an answer outside the slider', () => {
-        expect(lessonProblems([{ ...valid, order, gapGuesser: guesser({ max: 10 }) }], citations))
+        const gapGuesser = guesser({ max: 10 });
+        expect(lessonProblems([{ ...valid, order, gapGuesser }], citations))
             .toEqual(['valid: gap guesser round 1 has an answer outside the slider']);
     });
 
     it('accepts a value that the claim text writes with a thousands comma', () => {
         const commaCitations = { ...citations, 'Stem one?': [citation('a-1', 'strong', 'Claim a-1 is 2,500 tokens'), citation('a-2', 'moderate')] };
-        expect(lessonProblems([{ ...valid, order, gapGuesser: guesser({ max: 3000, low: 2500, high: 2500 }) }], commaCitations)).toEqual([]);
+        const gapGuesser = guesser({ max: 3000, low: 2500, high: 2500 });
+        expect(lessonProblems([{ ...valid, order, gapGuesser }], commaCitations)).toEqual([]);
     });
 });
 
@@ -377,8 +398,9 @@ describe('lessonProblems ship it', () => {
 
 describe('lessonProblems game lesson', () => {
     it('accepts a game lesson far below the word floor', () => {
-        expect(lessonProblems([{ ...valid, idea: 'Short.', findings: [{ ...finding, text: 'Short.' }], myth: undefined, applyIntro: 'Short.', close: 'Short.' }], citations)
-            .filter(problem => problem.includes('words'))).toEqual([]);
+        const problems = lessonProblems([{ ...valid, idea: 'Short.', findings: [{ ...finding, text: 'Short.' }], myth: undefined, applyIntro: 'Short.', close: 'Short.' }], citations);
+        const wordProblems = problems.filter(problem => problem.includes('words'));
+        expect(wordProblems).toEqual([]);
     });
 
     it('reports a graded apply step with no headline, and no takeaway step', () => {
@@ -437,13 +459,18 @@ describe('the shipped lessons', () => {
     });
 });
 
-const groupsOf = (...lessonIds: string[][]) => ({ [valid.area]: lessonIds.map((ids, index) => ({ title: `G${index}`, lessonIds: ids })) });
+const groupsOf = (...lessonIds: string[][]) => {
+    const groups = lessonIds.map((ids, index) => ({ title: `G${index}`, lessonIds: ids }));
+    return { [valid.area]: groups };
+};
 
 describe('lessonProblems groups', () => {
     it('reports a lesson in no group, a lesson in two, and an unknown id', () => {
         const other = { ...valid, id: 'other' };
 
-        expect(lessonProblems([valid, other], citations, groupsOf([valid.id, 'ghost'], [valid.id])).filter(p => p.includes('group')))
+        const problems = lessonProblems([valid, other], citations, groupsOf([valid.id, 'ghost'], [valid.id]));
+        const groupProblems = problems.filter(p => p.includes('group'));
+        expect(groupProblems)
             .toEqual([`other: in no ${valid.area} group`, `${valid.id}: in two ${valid.area} groups`, `${valid.area} groups: unknown lesson ghost`]);
     });
 
