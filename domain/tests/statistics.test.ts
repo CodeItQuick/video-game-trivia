@@ -84,7 +84,9 @@ describe('Statistics', () => {
         record(statistics, { tags: ['common'] });
         record(statistics, { tags: ['common'] });
 
-        expect(statistics.getTagPerformance().map(tp => tp.tag)).toEqual(['common', 'rare']);
+        const tagsByFrequency = statistics.getTagPerformance().map(tp => tp.tag);
+
+        expect(tagsByFrequency).toEqual(['common', 'rare']);
     });
 
     it('ignores a tag asked only once, which is too little to call a topic', () => {
@@ -93,8 +95,11 @@ describe('Statistics', () => {
         record(statistics, { tags: ['twice'], correct: true });
         record(statistics, { tags: ['twice'], correct: true });
 
-        expect(statistics.getStrongestTopics().map(tp => tp.tag)).toEqual(['twice']);
-        expect(statistics.getWeakestTopics().map(tp => tp.tag)).toEqual([]);
+        const strongest = statistics.getStrongestTopics().map(tp => tp.tag);
+        const weakest = statistics.getWeakestTopics().map(tp => tp.tag);
+
+        expect(strongest).toEqual(['twice']);
+        expect(weakest).toEqual([]);
     });
 
     it('puts a topic above half right in the strongest list only, and half or below in the weakest only', () => {
@@ -107,10 +112,10 @@ describe('Statistics', () => {
         record(statistics, { tags: ['all'], correct: true });
         record(statistics, { tags: ['all'], correct: true });
 
-        expect({
-            strongest: statistics.getStrongestTopics().map(tp => tp.tag),
-            weakest: statistics.getWeakestTopics().map(tp => tp.tag),
-        }).toEqual({ strongest: ['all'], weakest: ['none', 'half'] });
+        const strongest = statistics.getStrongestTopics().map(tp => tp.tag);
+        const weakest = statistics.getWeakestTopics().map(tp => tp.tag);
+
+        expect({ strongest, weakest }).toEqual({ strongest: ['all'], weakest: ['none', 'half'] });
     });
 
     it('ranks the strongest topics best first and the weakest worst first', () => {
@@ -127,8 +132,11 @@ describe('Statistics', () => {
         record(statistics, { tags: ['weak'], correct: false });
         record(statistics, { tags: ['weak'], correct: false });
 
-        expect(statistics.getStrongestTopics().map(tp => tp.tag)).toEqual(['strong', 'mostly']);
-        expect(statistics.getWeakestTopics().map(tp => tp.tag)).toEqual(['weak', 'middling']);
+        const strongest = statistics.getStrongestTopics().map(tp => tp.tag);
+        const weakest = statistics.getWeakestTopics().map(tp => tp.tag);
+
+        expect(strongest).toEqual(['strong', 'mostly']);
+        expect(weakest).toEqual(['weak', 'middling']);
     });
 
     it('returns three topics unless asked for another number', () => {
@@ -142,7 +150,8 @@ describe('Statistics', () => {
         recordTimes(statistics, 2, { tags: ['g'], correct: false });
 
         expect(statistics.getStrongestTopics()).toHaveLength(3);
-        expect(statistics.getStrongestTopics(1).map(tp => tp.tag)).toEqual(['a']);
+        const strongestOne = statistics.getStrongestTopics(1).map(tp => tp.tag);
+        expect(strongestOne).toEqual(['a']);
         expect(statistics.getWeakestTopics(2)).toHaveLength(2);
     });
 
@@ -186,7 +195,9 @@ describe('Statistics', () => {
 
 describe('Statistics.getNetMmr', () => {
     it('is zero for a sitting with no attempts', () => {
-        expect(new Statistics().getNetMmr()).toBe(0);
+        const statistics = new Statistics();
+
+        expect(statistics.getNetMmr()).toBe(0);
     });
 
     it('adds what a question is worth when the answer is right', () => {
