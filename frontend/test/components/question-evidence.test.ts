@@ -12,22 +12,30 @@ const citation = (claimId: string): PracticeCitation => ({
   sources: [],
 });
 
-const reviewOf = (...claimIds: string[]): QuestionReviewData => ({
-  questionText: 'Which one?',
-  answers: ['a', 'b'],
-  userAnswerIndex: 0,
-  correctAnswerIndex: 1,
-  citations: claimIds.map(claimId => citation(claimId)),
-});
+const reviewOf = (...claimIds: string[]): QuestionReviewData => {
+  const citations = claimIds.map(claimId => citation(claimId));
+  return {
+    questionText: 'Which one?',
+    answers: ['a', 'b'],
+    userAnswerIndex: 0,
+    correctAnswerIndex: 1,
+    citations,
+  };
+};
 
-const linksOf = (wrapper: ReturnType<typeof mount>) =>
-  wrapper.findAll('a[href^="?lesson="]').map((link) => link.attributes('href'));
+const mountEvidence = (evidence: InstanceType<typeof QuestionEvidence>['$props']) =>
+  mount(QuestionEvidence, { props: evidence });
+
+const linksOf = (wrapper: ReturnType<typeof mount>) => {
+  const links = wrapper.findAll('a[href^="?lesson="]');
+  return links.map((link) => link.attributes('href'));
+};
 
 describe('QuestionEvidence lessons', () => {
   it('shows two links for a claim in two lessons', () => {
     const lessonIndex = { 'x-1': [{ id: 'one', title: 'One' }, { id: 'two', title: 'Two' }] };
 
-    const wrapper = mount(QuestionEvidence, { props: { review: reviewOf('x-1'), lessonIndex } });
+    const wrapper = mountEvidence({ review: reviewOf('x-1'), lessonIndex });
 
     expect(linksOf(wrapper)).toEqual(['?lesson=one', '?lesson=two']);
   });
@@ -36,7 +44,7 @@ describe('QuestionEvidence lessons', () => {
     const lesson = { id: 'one', title: 'One' };
     const lessonIndex = { 'x-1': [lesson], 'x-2': [lesson] };
 
-    const wrapper = mount(QuestionEvidence, { props: { review: reviewOf('x-1', 'x-2'), lessonIndex } });
+    const wrapper = mountEvidence({ review: reviewOf('x-1', 'x-2'), lessonIndex });
 
     expect(linksOf(wrapper)).toEqual(['?lesson=one']);
   });
@@ -44,21 +52,23 @@ describe('QuestionEvidence lessons', () => {
   it('opens a lesson in a new tab without an opener', () => {
     const lessonIndex = { 'x-1': [{ id: 'one', title: 'One' }] };
 
-    const link = mount(QuestionEvidence, { props: { review: reviewOf('x-1'), lessonIndex } })
-      .find('a[href="?lesson=one"]');
+    const wrapper = mountEvidence({ review: reviewOf('x-1'), lessonIndex });
+    const link = wrapper.find('a[href="?lesson=one"]');
+    const opening = { target: link.attributes('target'), rel: link.attributes('rel') };
 
-    expect({ target: link.attributes('target'), rel: link.attributes('rel') })
-      .toEqual({ target: '_blank', rel: 'noopener' });
+    expect(opening).toEqual({ target: '_blank', rel: 'noopener' });
   });
 
   it('shows no Learn more heading for a claim in no lesson', () => {
-    const wrapper = mount(QuestionEvidence, { props: { review: reviewOf('x-9'), lessonIndex: { 'x-1': [] } } });
+    const lessonIndex = { 'x-1': [] };
+
+    const wrapper = mountEvidence({ review: reviewOf('x-9'), lessonIndex });
 
     expect(wrapper.text()).not.toContain('Learn more');
   });
 
   it('shows no Learn more heading without a lessonIndex prop', () => {
-    const wrapper = mount(QuestionEvidence, { props: { review: reviewOf('x-1') } });
+    const wrapper = mountEvidence({ review: reviewOf('x-1') });
 
     expect(wrapper.text()).not.toContain('Learn more');
   });
