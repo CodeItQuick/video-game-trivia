@@ -21,13 +21,15 @@ const MIN_PICKED_GAMES = 2;
 The games a writer picks for a lesson. QUIZ-607.
 */
 export function pickedGames(lesson: Lesson): string[] {
-    return [
+    const hasLineup = graphicsOf(lesson).some(graphic => graphic.kind === 'lineup');
+    const games = [
         lesson.game && 'roulette',
-        graphicsOf(lesson).some(graphic => graphic.kind === 'lineup') && 'lineup',
+        hasLineup && 'lineup',
         lesson.gapGuesser && 'gap guesser',
         lesson.detective && 'detective case',
         lesson.shipIt && 'ship it',
-    ].filter((name): name is string => typeof name === 'string');
+    ];
+    return games.filter((name): name is string => typeof name === 'string');
 }
 
 /**
@@ -38,12 +40,14 @@ function gameLessonProblems(lesson: Lesson): string[] {
     const picked = pickedGames(lesson).length;
     const apply = lesson.apply ?? [];
     const graded = apply.filter(step => step.claimId);
-    return [
-        ...(graded.every(step => step.headline) ? [] : [`${id}: game lesson has graded apply steps without headlines`]),
-        // With no apply page, the ship-it answer is the takeaway. QUIZ-727.
-        ...(apply.some(step => !step.claimId) || (!lesson.apply && lesson.shipIt) ? [] : [`${id}: game lesson has no takeaway step`]),
-        ...(picked >= MIN_PICKED_GAMES ? [] : [`${id}: game lesson has ${picked} picked games, not ${MIN_PICKED_GAMES} or more`]),
-    ];
+    const problems: string[] = [];
+    const headlinesComplete = graded.every(step => step.headline);
+    if (!headlinesComplete) problems.push(`${id}: game lesson has graded apply steps without headlines`);
+    // With no apply page, the ship-it answer is the takeaway. QUIZ-727.
+    const hasTakeaway = apply.some(step => !step.claimId) || (!lesson.apply && lesson.shipIt);
+    if (!hasTakeaway) problems.push(`${id}: game lesson has no takeaway step`);
+    if (picked < MIN_PICKED_GAMES) problems.push(`${id}: game lesson has ${picked} picked games, not ${MIN_PICKED_GAMES} or more`);
+    return problems;
 }
 
 /**
@@ -64,11 +68,18 @@ An order names each page of the lesson once, and no page that the lesson does no
 */
 function orderProblems(lesson: Lesson): string[] {
     const keys = stepKeysOf(lesson);
-    return [
-        ...lesson.order.filter(key => !keys.includes(key)).map(key => `${lesson.id}: order names ${key}, which the lesson does not have`),
-        ...keys.filter(key => !lesson.order.includes(key)).map(key => `${lesson.id}: order leaves out ${key}`),
-        ...keys.filter(key => lesson.order.filter(named => named === key).length > 1).map(key => `${lesson.id}: order names ${key} twice`),
-    ];
+    const problems: string[] = [];
+    for (const key of lesson.order) {
+        if (!keys.includes(key)) problems.push(`${lesson.id}: order names ${key}, which the lesson does not have`);
+    }
+    for (const key of keys) {
+        if (!lesson.order.includes(key)) problems.push(`${lesson.id}: order leaves out ${key}`);
+    }
+    for (const key of keys) {
+        const times = lesson.order.filter(named => named === key).length;
+        if (times > 1) problems.push(`${lesson.id}: order names ${key} twice`);
+    }
+    return problems;
 }
 
 function stringsIn(value: unknown): string[] {
@@ -78,7 +89,8 @@ function stringsIn(value: unknown): string[] {
 }
 
 function firstWords(paragraph: string): string {
-    return paragraph.split(/\s+/).slice(0, 6).join(' ');
+    const words = paragraph.split(/\s+/).slice(0, 6);
+    return words.join(' ');
 }
 
 function graphicsOf(lesson: Lesson): Graphic[] {
@@ -141,19 +153,42 @@ function claimGradeProblems(lesson: Lesson, byId: ClaimsById): string[] {
     return problems;
 }
 
+/**
+The claims of the bars graphics, then the claims of the table graphics.
+*/
+function graphicClaimIds(graphics: readonly Graphic[]): string[] {
+    const bars: string[] = [];
+    const tables: string[] = [];
+    for (const graphic of graphics) {
+        if (graphic.kind === 'bars') bars.push(graphic.claimId);
+        else if (graphic.kind === 'table') tables.push(...(graphic.claimIds ?? []));
+    }
+    return [...bars, ...tables];
+}
+
+/**
+The claim of each item that has one, in order.
+*/
+function claimIdsOf(items: readonly { claimId?: string }[]): string[] {
+    const ids: string[] = [];
+    for (const item of items) {
+        if (item.claimId) ids.push(item.claimId);
+    }
+    return ids;
+}
+
 function unlistedClaimProblems(lesson: Lesson): string[] {
     const { id } = lesson;
     const problems: string[] = [];
     const used = [
-        ...graphicsOf(lesson).flatMap(g => (g.kind === 'bars' ? [g.claimId] : [])),
-        ...graphicsOf(lesson).flatMap(g => (g.kind === 'table' ? g.claimIds ?? [] : [])),
+        ...graphicClaimIds(graphicsOf(lesson)),
         ...(lesson.myth ? [lesson.myth.claimId] : []),
         ...(lesson.game ? [lesson.game.claimId] : []),
         ...(lesson.gapGuesser?.rounds ?? []).map(round => round.claimId),
-        ...(lesson.detective?.clues ?? []).flatMap(clue => (clue.claimId ? [clue.claimId] : [])),
-        ...(lesson.shipIt?.options ?? []).flatMap(option => (option.claimId ? [option.claimId] : [])),
+        ...claimIdsOf(lesson.detective?.clues ?? []),
+        ...claimIdsOf(lesson.shipIt?.options ?? []),
         ...lesson.findings.map(finding => finding.claimId),
-        ...(lesson.apply ?? []).flatMap(step => (step.claimId ? [step.claimId] : [])),
+        ...claimIdsOf(lesson.apply ?? []),
     ];
     const usedIds = new Set(used);
     for (const claimId of usedIds) {
@@ -227,9 +262,10 @@ function lineupProblems(lesson: Lesson): string[] {
 
 function stemProblems(lesson: Lesson, stems: readonly string[]): string[] {
     const lessonStrings = stringsIn(lesson);
-    return stems
-        .filter(stem => lessonStrings.some(s => s.includes(stem)))
-        .map(stem => `${lesson.id}: text contains the question stem "${stem}"`);
+    const quoted = stems.filter(stem => {
+        return lessonStrings.some(s => s.includes(stem));
+    });
+    return quoted.map(stem => `${lesson.id}: text contains the question stem "${stem}"`);
 }
 
 function lengthProblems(lesson: Lesson): string[] {
@@ -292,16 +328,23 @@ Each finding has a short statement to judge at a glance and a short badge. QUIZ-
 function findingProblems(lesson: Lesson): string[] {
     const { id } = lesson;
     const { findings } = lesson;
-    const statementWords = findings.map(({ check }) => [check.statement, wordCount([check.statement])] as const);
-    const badgeWords = findings.map(({ badge }) => [badge, wordCount([badge])] as const);
-    return [
-        ...(findings.some(finding => finding.withMyth) && !lesson.myth ? [`${id}: a finding shows a myth that the lesson does not have`] : []),
-        ...statementWords.filter(([, words]) => words > MAX_STATEMENT_WORDS).map(([text, words]) => `${id}: statement "${firstWords(text)}" has ${words} words`),
-        ...badgeWords.filter(([, words]) => words > MAX_BADGE_WORDS).map(([text, words]) => `${id}: badge label "${firstWords(text)}" has ${words} words`),
-        // An aside counts toward the word limit, and it is short: at most as many sentences as a paragraph. QUIZ-730.
-        ...asidesOf(lesson).filter(text => sentenceCount(text) > MAX_SENTENCES)
-            .map(text => `${id}: aside "${firstWords(text)}" has ${sentenceCount(text)} sentences, over ${MAX_SENTENCES}`),
-    ];
+    const problems: string[] = [];
+    const mythMissing = findings.some(finding => finding.withMyth) && !lesson.myth;
+    if (mythMissing) problems.push(`${id}: a finding shows a myth that the lesson does not have`);
+    for (const { check } of findings) {
+        const words = wordCount([check.statement]);
+        if (words > MAX_STATEMENT_WORDS) problems.push(`${id}: statement "${firstWords(check.statement)}" has ${words} words`);
+    }
+    for (const { badge } of findings) {
+        const words = wordCount([badge]);
+        if (words > MAX_BADGE_WORDS) problems.push(`${id}: badge label "${firstWords(badge)}" has ${words} words`);
+    }
+    // An aside counts toward the word limit, and it is short: at most as many sentences as a paragraph. QUIZ-730.
+    for (const text of asidesOf(lesson)) {
+        const sentences = sentenceCount(text);
+        if (sentences > MAX_SENTENCES) problems.push(`${id}: aside "${firstWords(text)}" has ${sentences} sentences, over ${MAX_SENTENCES}`);
+    }
+    return problems;
 }
 
 /**
@@ -334,13 +377,14 @@ function gapGuesserProblems(id: string, guesser: GapGuesser, byId: ReturnType<ty
     return guesser.rounds.flatMap((round, index) => {
         const name = `${id}: gap guesser round ${index + 1}`;
         const text = byId.get(round.claimId)?.claim;
-        return [
-            ...(round.low > round.high ? [`${name} has a low above its high`] : []),
-            ...(round.low < round.min || round.high > round.max ? [`${name} has an answer outside the slider`] : []),
-            ...[...new Set([round.low, round.high])]
-                .filter(value => text !== undefined && !hasValue(text, value))
-                .map(value => `${name}: value ${value} is not in the text of ${round.claimId}`),
-        ];
+        const problems: string[] = [];
+        if (round.low > round.high) problems.push(`${name} has a low above its high`);
+        if (round.low < round.min || round.high > round.max) problems.push(`${name} has an answer outside the slider`);
+        const ends = [...new Set([round.low, round.high])];
+        for (const value of ends) {
+            if (text !== undefined && !hasValue(text, value)) problems.push(`${name}: value ${value} is not in the text of ${round.claimId}`);
+        }
+        return problems;
     });
 }
 
@@ -350,13 +394,21 @@ A lesson of a grouped area sits in exactly one group, and a group names only les
 function groupProblems(lessons: readonly Lesson[], groups: Readonly<Record<string, readonly LessonGroup[]>>): string[] {
     return Object.entries(groups).flatMap(([area, areaGroups]) => {
         const placed = areaGroups.flatMap(group => group.lessonIds);
-        const ofArea = lessons.filter(lesson => lesson.area === area).map(lesson => lesson.id);
+        const areaLessons = lessons.filter(lesson => lesson.area === area);
+        const ofArea = areaLessons.map(lesson => lesson.id);
         if (ofArea.length === 0) return [];
-        return [
-            ...ofArea.filter(id => !placed.includes(id)).map(id => `${id}: in no ${area} group`),
-            ...ofArea.filter(id => placed.filter(p => p === id).length > 1).map(id => `${id}: in two ${area} groups`),
-            ...placed.filter(id => !ofArea.includes(id)).map(id => `${area} groups: unknown lesson ${id}`),
-        ];
+        const problems: string[] = [];
+        for (const id of ofArea) {
+            if (!placed.includes(id)) problems.push(`${id}: in no ${area} group`);
+        }
+        for (const id of ofArea) {
+            const times = placed.filter(p => p === id).length;
+            if (times > 1) problems.push(`${id}: in two ${area} groups`);
+        }
+        for (const id of placed) {
+            if (!ofArea.includes(id)) problems.push(`${area} groups: unknown lesson ${id}`);
+        }
+        return problems;
     });
 }
 
