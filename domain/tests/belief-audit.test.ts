@@ -27,7 +27,9 @@ const answer = (over: Partial<AuditedAnswer> = {}): AuditedAnswer =>
 
 describe('beliefAudit', () => {
     it('lists a wrong answer whose question carries a folklore claim', () => {
-        expect(beliefAudit([answer()])).toEqual([{
+        const audited = beliefAudit([answer()]);
+
+        expect(audited).toEqual([{
             question: 'A question',
             folklore: folklore.claim,
             measuredInstead: measured.claim,
@@ -36,15 +38,21 @@ describe('beliefAudit', () => {
     });
 
     it('leaves a right answer alone, because the player already picked the measured claim', () => {
-        expect(beliefAudit([answer({ correct: true })])).toEqual([]);
+        const audited = beliefAudit([answer({ correct: true })]);
+
+        expect(audited).toEqual([]);
     });
 
     it('leaves a wrong answer alone when no claim on it is folklore', () => {
-        expect(beliefAudit([answer({ citations: [measured] })])).toEqual([]);
+        const audited = beliefAudit([answer({ citations: [measured] })]);
+
+        expect(audited).toEqual([]);
     });
 
     it('leaves a wrong answer alone when the question was never researched', () => {
-        expect(beliefAudit([answer({ citations: [] })])).toEqual([]);
+        const audited = beliefAudit([answer({ citations: [] })]);
+
+        expect(audited).toEqual([]);
     });
 
     it('reports the folklore claim even when the ledger cites no measured claim beside it', () => {
@@ -61,6 +69,8 @@ describe('beliefAudit', () => {
             answer({ question: 'Third' }),
         ]);
 
-        expect(audited.map(entry => entry.question)).toEqual(['First', 'Third']);
+        const questions = audited.map(entry => entry.question);
+
+        expect(questions).toEqual(['First', 'Third']);
     });
 });
