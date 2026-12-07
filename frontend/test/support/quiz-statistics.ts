@@ -88,5 +88,7 @@ export const unknownDifficultyBreakdown = {
 Mounts a statistics panel on `makeStats`. Every panel takes the same `stats`
 prop, so the folklore, grade-the-claim and tiered specs mount them one way.
 */
-export const mountStatistics = (component: Component, overrides: Partial<StatisticsData> = {}) =>
-  mount(component, { props: { stats: makeStats(overrides) } });
+export const mountStatistics = (component: Component, overrides: Partial<StatisticsData> = {}) => {
+  const stats = makeStats(overrides);
+  return mount(component, { props: { stats } });
+};
