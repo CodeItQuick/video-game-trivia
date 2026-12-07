@@ -41,7 +41,8 @@ The branches of the Backend Developer track that have a bank.
 */
 function branchTypes() {
     const { backendDeveloperTrack, isBuilt } = require('../src/domain/dist/role-track');
-    return backendDeveloperTrack.branches.filter(branch => isBuilt(branch)).map(branch => branch.questionerType);
+    const built = backendDeveloperTrack.branches.filter(branch => isBuilt(branch));
+    return built.map(branch => branch.questionerType);
 }
 
 describe('the role test starts at all', () => {
@@ -74,11 +75,12 @@ describe('crediting a role sitting to the banks it drew from', () => {
         const answered = createAnsweredQuestions();
         await sitRoleTest(state.player, 10);
 
-        const perBranch = await Promise.all(
-            branchTypes().map(type => answered.keysFor(state.player, type)),
-        );
+        const types = branchTypes();
+        const reads = types.map(type => answered.keysFor(state.player, type));
+        const perBranch = await Promise.all(reads);
 
-        expect(perBranch.reduce((total, keys) => total + keys.size, 0)).toBe(10);
+        const recorded = perBranch.reduce((total, keys) => total + keys.size, 0);
+        expect(recorded).toBe(10);
     });
 
     it('touches ten different branches, so the rotation is real', async () => {
@@ -86,11 +88,12 @@ describe('crediting a role sitting to the banks it drew from', () => {
         const answered = createAnsweredQuestions();
         await sitRoleTest(state.player, 10);
 
-        const perBranch = await Promise.all(
-            branchTypes().map(type => answered.keysFor(state.player, type)),
-        );
+        const types = branchTypes();
+        const reads = types.map(type => answered.keysFor(state.player, type));
+        const perBranch = await Promise.all(reads);
 
-        expect(perBranch.filter(keys => keys.size > 0)).toHaveLength(10);
+        const touched = perBranch.filter(keys => keys.size > 0);
+        expect(touched).toHaveLength(10);
     });
 
     it('gives the branches an accuracy, so the track can rate them', async () => {
@@ -116,16 +119,20 @@ describe('the tier a role sitting reaches', () => {
     it('is recorded under the track, not under a branch', async () => {
         await sitRoleTest(state.player, 10);
 
-        expect(await tiers().tierFor(state.player, 'backend-developer'))
+        const tier = await tiers().tierFor(state.player, 'backend-developer');
+        expect(tier)
             .toMatch(/^(easy|medium|hard|extreme)$/);
     });
 
     it('leaves the branch tiers alone, so one quiz cannot rate another', async () => {
         await sitRoleTest(state.player, 10);
 
-        const branchTiers = await Promise.all(
-            branchTypes().map(type => tiers().tierFor(state.player, type))
-        );
+        const types = branchTypes();
+        const reads = types.map((type) => {
+            const store = tiers();
+            return store.tierFor(state.player, type);
+        });
+        const branchTiers = await Promise.all(reads);
 
         expect(branchTiers.filter(Boolean)).toEqual([]);
     });
@@ -138,13 +145,17 @@ describe('the tier a role sitting reaches', () => {
 
         await sitRoleTest(state.player, 1);
 
-        expect(await tiers().tierFor(state.player, 'backend-developer')).toBe('hard');
+        const tier = await tiers().tierFor(state.player, 'backend-developer');
+
+        expect(tier).toBe('hard');
     });
 
     it('starts a first role test at easy, like every new player', async () => {
         await sitRoleTest(state.player, 1);
 
-        expect(await tiers().tierFor(state.player, 'backend-developer')).toBe('easy');
+        const tier = await tiers().tierFor(state.player, 'backend-developer');
+
+        expect(tier).toBe('easy');
     });
 });
 
@@ -156,15 +167,19 @@ describe('a player who sits the role test twice', () => {
         const first = await sitRoleTest(state.player, 10, RIGHT_ON_A_ZERO_DRAW);
         const second = await sitRoleTest(state.player, 10, RIGHT_ON_A_ZERO_DRAW);
 
-        expect(first.answers.map(answer => answer.correctAnswer)).toEqual(Array.from({ length: 10 }, () => true));
-        expect(second.asked.filter(stem => first.asked.includes(stem))).toEqual([]);
+        const firstMarks = first.answers.map(answer => answer.correctAnswer);
+        const allRight = Array.from({ length: 10 }, () => true);
+        expect(firstMarks).toEqual(allRight);
+        const repeated = second.asked.filter(stem => first.asked.includes(stem));
+        expect(repeated).toEqual([]);
     });
 
     it('does not filter one sitting by another player history', async () => {
         await sitRoleTest(state.player, 10);
         const other = await sitRoleTest(`${state.player}-other`, 10);
 
-        expect(other.asked.filter(stem => stem.length > 0)).toHaveLength(10);
+        const stems = other.asked.filter(stem => stem.length > 0);
+        expect(stems).toHaveLength(10);
     });
 
     it('reports how much of the role is left to explore', async () => {
