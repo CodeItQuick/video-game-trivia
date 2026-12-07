@@ -58,7 +58,8 @@ whose first factor equals the previous round's last factor is rotated by one.
 export function interleaveByFactor(bank: WorkStyleRawQuestion[]): WorkStyleRawQuestion[] {
     const remaining = new Map<WorkStyleFactorTag, WorkStyleRawQuestion[]>();
     for (const factor of WORK_STYLE_FACTORS) {
-        remaining.set(factor, shuffled(bank.filter(question => question.factor === factor)));
+        const ofFactor = bank.filter(question => question.factor === factor);
+        remaining.set(factor, shuffled(ofFactor));
     }
 
     const ordered: WorkStyleRawQuestion[] = [];
@@ -103,11 +104,10 @@ export class WorkStyleQuestioner implements IQuestioner {
     readonly totalQuestionsNeeded = QUESTIONS_PER_FACTOR * WORK_STYLE_FACTORS.length;
 
     constructor() {
-        this.drawn = interleaveByFactor(workStyleBank).map(raw => ({
-            question: new Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]),
-            factor: raw.factor,
-            reverseScored: raw.reverseScored,
-        }));
+        this.drawn = interleaveByFactor(workStyleBank).map(raw => {
+            const question = new Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]);
+            return { question, factor: raw.factor, reverseScored: raw.reverseScored };
+        });
 
         this.rawScores = Object.fromEntries(
             WORK_STYLE_FACTORS.map(factor => [factor, 0])
@@ -215,10 +215,11 @@ export class WorkStyleQuestioner implements IQuestioner {
     */
     public getPersonalityScores(): Record<string, number> | undefined {
         const range = MAX_RAW_FACTOR_SCORE - MIN_RAW_FACTOR_SCORE;
-        return Object.fromEntries(WORK_STYLE_FACTORS.map(factor => [
-            factor,
-            Math.round(((this.rawScores[factor] - MIN_RAW_FACTOR_SCORE) / range) * 100),
-        ]));
+        const scores = WORK_STYLE_FACTORS.map((factor): [WorkStyleFactorTag, number] => {
+            const score = Math.round(((this.rawScores[factor] - MIN_RAW_FACTOR_SCORE) / range) * 100);
+            return [factor, score];
+        });
+        return Object.fromEntries(scores);
     }
 
     // --- Test and presentation helpers ---
