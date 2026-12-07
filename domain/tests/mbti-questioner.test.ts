@@ -25,7 +25,8 @@ const mbtiResultFor = (guess: number) => {
 describe('MBTI Questioner', () => {
     it('should rotate through dimension pairs (E/I, S/N, T/F, J/P)', () => {
         const categories = categoriesOver(new MBTIQuestioner(), 8);
-        const firstFour = categories.slice(0, 4).map(category => mbtiDimensionPair(category));
+        const firstFourCategories = categories.slice(0, 4);
+        const firstFour = firstFourCategories.map(category => mbtiDimensionPair(category));
 
         // The first four questions cover all four pairs before any repeats.
         expect(new Set(firstFour).size).toBe(4);
@@ -90,7 +91,8 @@ describe('MBTI Questioner', () => {
     it('should track current question details', () => {
         const questioner = new MBTIQuestioner();
         const [stem] = questioner.displayQuestionAndAnswers();
-        expect(questioner.getCurrentQuestion()?.message()).toBe(stem);
+        const currentQuestion = questioner.getCurrentQuestion();
+        expect(currentQuestion?.message()).toBe(stem);
         expect(questioner.getCurrentQuestionMmr()).toBe(100);
         // The first question comes from the Extraversion pool, keyed by its tag.
         expect(questioner.getCurrentQuestionTags()).toContain('extraversion');
@@ -111,14 +113,19 @@ describe('MBTI Questioner', () => {
     });
 
     it('scores the four options on a symmetric scale', () => {
-        expect([0, 1, 2, 3].map(guess => mbtiScoreFor(guess))).toEqual([-3, -1, 1, 3]);
+        const scores = [0, 1, 2, 3].map(guess => mbtiScoreFor(guess));
+
+        expect(scores).toEqual([-3, -1, 1, 3]);
     });
 
     it('raises partial credit with agreement, and calls the agreeing half correct', () => {
         const results = [0, 1, 2, 3].map(guess => mbtiResultFor(guess));
 
-        expect(results.map(r => r.partialCredit)).toEqual([0, 1 / 3, 2 / 3, 1]);
-        expect(results.map(r => r.isCorrect)).toEqual([false, false, true, true]);
+        const partialCredits = results.map(r => r.partialCredit);
+        const correctness = results.map(r => r.isCorrect);
+
+        expect(partialCredits).toEqual([0, 1 / 3, 2 / 3, 1]);
+        expect(correctness).toEqual([false, false, true, true]);
     });
 
     it('cancels every dimension to zero when the candidate agrees with everything', () => {
@@ -144,9 +151,14 @@ describe('MBTI Questioner', () => {
         const questioner = new MBTIQuestioner();
         const categories = categoriesOver(questioner, 24);
 
-        expect(categories.map(category => mbtiDimensionPair(category)).filter(pair => pair === 'E/I')).toHaveLength(6);
-        expect(categories.filter(category => category.includes('Extraversion'))).toHaveLength(3);
-        expect(categories.filter(category => category.includes('Introversion'))).toHaveLength(3);
+        const pairs = categories.map(category => mbtiDimensionPair(category));
+        const extraversionIntroversionPairs = pairs.filter(pair => pair === 'E/I');
+        const extraversionCategories = categories.filter(category => category.includes('Extraversion'));
+        const introversionCategories = categories.filter(category => category.includes('Introversion'));
+
+        expect(extraversionIntroversionPairs).toHaveLength(6);
+        expect(extraversionCategories).toHaveLength(3);
+        expect(introversionCategories).toHaveLength(3);
     });
 
     it('never serves the same question twice', () => {
