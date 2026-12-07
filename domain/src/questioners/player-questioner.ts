@@ -95,7 +95,11 @@ export function questionerForPlayer(
     });
     // Counted as what the player has never met, so a requeued question
     // does not read as bank left to explore.
-    const remaining = questioner.allQuestions().filter(question => !answeredKeys.has(questionKey(question))).length;
+    const neverMet = questioner.allQuestions().filter(question => {
+        const key = questionKey(question);
+        return !answeredKeys.has(key);
+    });
+    const remaining = neverMet.length;
 
     questioner.prioritise(requeuedQuestions);
     // The draw is deliberately not chosen here. `roleTrackForPlayer` builds its
