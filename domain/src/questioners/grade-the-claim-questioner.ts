@@ -55,9 +55,8 @@ function shuffled<T>(items: T[]): T[] {
 One question per claim the rubric allows to be graded.
 */
 export function gradeQuestions(): Question[] {
-    return gradedClaims()
-        .filter(claim => OFFERED.includes(claim.grade))
-        .map(claim => gradeQuestion(claim));
+    const offered = gradedClaims().filter(claim => OFFERED.includes(claim.grade));
+    return offered.map(claim => gradeQuestion(claim));
 }
 
 function gradeQuestion(claim: PracticeCitation): Question {
@@ -99,7 +98,10 @@ export class GradeTheClaimQuestioner implements IQuestioner {
         this.currentQuestion = next;
         const displayed = shuffled([0, 1, 2, 4]);
         this.currentOrdering = displayed;
-        this.currentGrades = displayed.map(slot => gradeOf(next.answer(slot)));
+        this.currentGrades = displayed.map(slot => {
+            const answer = next.answer(slot);
+            return gradeOf(answer);
+        });
 
         return [
             next.message(),
