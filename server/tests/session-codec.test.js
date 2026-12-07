@@ -11,7 +11,9 @@ const silent = { info() {}, error() {} };
 
 // Math.random() at 0 draws the first question left in the tier
 // (tiered-questioner.ts:138), so every sitting here asks the same questions.
-beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0));
+beforeEach(() => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+});
 afterEach(() => vi.restoreAllMocks());
 
 /**
@@ -36,7 +38,8 @@ describe('session codec', () => {
         expect(restored.game.currentPlayer().mmr).toBe(session.game.currentPlayer().mmr);
         expect(restored.game.currentPlayer().mmr).toBeGreaterThan(2000);
         expect(restored.game.currentPlayer().correctAnswers).toBe(1);
-        expect(restored.game.getStatistics().getTotalAttempts()).toBe(1);
+        const statistics = restored.game.getStatistics();
+        expect(statistics.getTotalAttempts()).toBe(1);
         expect(restored.reviews).toEqual([{ questionText: 'asked' }]);
         expect(restored.questionerType).toBe('developer');
     });
@@ -79,12 +82,14 @@ function snapshotOfARewordedBank(questionerType) {
     const encoded = encodeSession(playedSession(questionerType));
     const text = gunzipSync(Buffer.from(encoded, 'base64')).toString();
 
-    return gzipSync(Buffer.from(text.replace(/"q":"[^"]+"/, '"q":"gone"'))).toString('base64');
+    const reworded = text.replace(/"q":"[^"]+"/, '"q":"gone"');
+    return gzipSync(Buffer.from(reworded)).toString('base64');
 }
 
 describe('a snapshot taken against a bank that has since changed', () => {
     it('reports the session as gone rather than one with a hole in it', () => {
-        expect(decodeSession(snapshotOfARewordedBank('developer'))).toBeNull();
+        const decoded = decodeSession(snapshotOfARewordedBank('developer'));
+        expect(decoded).toBeNull();
     });
 
     it('keeps a sitting whose questions are all still in the bank', () => {
