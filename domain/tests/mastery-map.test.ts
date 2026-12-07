@@ -47,10 +47,14 @@ describe('masteryMap', () => {
             question(['gap'])
         ];
 
-        expect(masteryMap(bank, []).map(tag => tag.tag)).toEqual(['gap', 'half', 'covered']);
+        const tagsInReadingOrder = masteryMap(bank, []).map(tag => tag.tag);
+
+        expect(tagsInReadingOrder).toEqual(['gap', 'half', 'covered']);
     });
 
     it('answers an empty map for a bank with no tags at all', () => {
-        expect(masteryMap([question([])], [])).toEqual([]);
+        const map = masteryMap([question([])], []);
+
+        expect(map).toEqual([]);
     });
 });
