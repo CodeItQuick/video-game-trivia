@@ -11,8 +11,9 @@ describe('lessonLinkFromLocation', () => {
   });
 
   it('reads a zero, negative, fractional or non-numeric step as the first', () => {
-    expect(['0', '-2', '1.5', 'x'].map(step => lessonLinkFromLocation(`?lesson=a&step=${step}`)))
-      .toEqual([1, 1, 1, 1].map(step => ({ kind: 'lesson', id: 'a', step })));
+    const links = ['0', '-2', '1.5', 'x'].map(step => lessonLinkFromLocation(`?lesson=a&step=${step}`));
+    const firstStep = { kind: 'lesson', id: 'a', step: 1 };
+    expect(links).toEqual([firstStep, firstStep, firstStep, firstStep]);
   });
 
   it('answers none for an empty param', () => {
