@@ -23,13 +23,17 @@ describe('buildLessonView question count', () => {
     it('counts a stem once when it lists two of the claims', () => {
         const citations = { 'Stem one?': [citation('a-1', 'a'), citation('a-2', 'a')] };
 
-        expect(buildLessonView(lessonOf('a', ['a-1', 'a-2']), citations, []).questionCount).toBe(1);
+        const view = buildLessonView(lessonOf('a', ['a-1', 'a-2']), citations, []);
+
+        expect(view.questionCount).toBe(1);
     });
 
     it('skips a stem whose listed claim has another area', () => {
         const citations = { 'Stem one?': [citation('a-1', 'b')] };
 
-        expect(buildLessonView(lessonOf('a', ['a-1']), citations, []).questionCount).toBe(0);
+        const view = buildLessonView(lessonOf('a', ['a-1']), citations, []);
+
+        expect(view.questionCount).toBe(0);
     });
 });
 
@@ -83,10 +87,12 @@ describe('lessonIndex', () => {
 
 describe('lessonCountFor', () => {
     it('counts the lessons of one area', () => {
-        expect({
+        const counts = {
             agentic: lessonCountFor([toolSelection], 'agentic_coding'),
             prompting: lessonCountFor([toolSelection], 'prompting'),
-        }).toEqual({ agentic: 1, prompting: 0 });
+        };
+
+        expect(counts).toEqual({ agentic: 1, prompting: 0 });
     });
 });
 
@@ -136,7 +142,8 @@ describe('areAllLessonsCompleted', () => {
 describe('lessonSummaries read time', () => {
     // 201 words at 200 a minute rounds up to 2.
     it('rounds the minutes up', () => {
-        const lesson = { ...toolSelection, idea: Array.from({ length: 201 }, () => 'word').join(' '), myth: undefined, applyIntro: '', apply: [], close: '' };
+        const idea = Array.from({ length: 201 }, () => 'word').join(' ');
+        const lesson = { ...toolSelection, idea, myth: undefined, applyIntro: '', apply: [], close: '' };
 
         expect(lessonSummaries([lesson], 'agentic_coding', {})[0].minutes).toBe(2);
     });
@@ -156,19 +163,25 @@ describe('lessonSummaries groups', () => {
     const groups = [{ title: 'Later', lessonIds: ['second'] }, { title: 'Earlier', lessonIds: ['first'] }];
 
     it('lists the lessons in group order, each with its group title', () => {
-        expect(lessonSummaries([first, second], 'agentic_coding', {}, groups).map(s => [s.id, s.group]))
-            .toEqual([['second', 'Later'], ['first', 'Earlier']]);
+        const summaries = lessonSummaries([first, second], 'agentic_coding', {}, groups);
+        const placed = summaries.map(s => [s.id, s.group]);
+
+        expect(placed).toEqual([['second', 'Later'], ['first', 'Earlier']]);
     });
 
     it('gives no group to a lesson in an area with no groups', () => {
-        expect(lessonSummaries([first], 'agentic_coding', {}, []).map(s => [s.id, s.group]))
-            .toEqual([['first', undefined]]);
+        const summaries = lessonSummaries([first], 'agentic_coding', {}, []);
+        const placed = summaries.map(s => [s.id, s.group]);
+
+        expect(placed).toEqual([['first', undefined]]);
     });
 
     it('puts the six Prompting groups in reading order on real data', () => {
         const titles = lessonSummaries(allLessons, 'prompting', citationsByStem).map(s => s.group);
 
-        expect([...new Set(titles)]).toEqual([
+        const groupsInOrder = [...new Set(titles)];
+
+        expect(groupsInOrder).toEqual([
             'Prompt Format & Wording', 'Instructions & Examples', 'Personas & Tone',
             'Chain of Thought & Faithfulness', 'Multi-Turn & Long Runs', 'Technique Choice & Portability',
         ]);
@@ -179,7 +192,9 @@ describe('lessonSummaries Agents & Tool Use groups', () => {
     it('puts the six Agents & Tool Use groups in reading order on real data', () => {
         const titles = lessonSummaries(allLessons, 'agentic_coding', citationsByStem).map(s => s.group);
 
-        expect([...new Set(titles)]).toEqual([
+        const groupsInOrder = [...new Set(titles)];
+
+        expect(groupsInOrder).toEqual([
             'Agent Loops & Tools', 'Context Files & Memory', 'Delegation & Oversight',
             'Verification & Benchmarks', 'Guardrails & Permissions', 'Multi-Agent Coordination',
         ]);
