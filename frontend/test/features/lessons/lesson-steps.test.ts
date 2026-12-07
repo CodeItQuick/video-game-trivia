@@ -6,7 +6,11 @@ import type { LessonView } from '../../../src/features/lessons/lesson-types';
 const ORDERED_LESSON = 'how-much-format-moves-a-model';
 const stepKeys = (lesson: (typeof allLessons)[number]) => lessonSteps(lesson as unknown as LessonView).map(step => step.key);
 // `findings:0`, `findings:1` and so on are the pages of the one `findings` key.
-const pagesOf = (lesson: (typeof allLessons)[number]) => [...new Set(stepKeys(lesson).map(key => key.split(':', 1)[0]))];
+const pagesOf = (lesson: (typeof allLessons)[number]) => {
+  const pageNames = stepKeys(lesson).map(key => key.split(':', 1)[0]);
+  return [...new Set(pageNames)];
+};
+const stepKeysEntry = (lesson: (typeof allLessons)[number]): [string, string[]] => [lesson.id, stepKeys(lesson)];
 
 describe('lessonSteps', () => {
   for (const lesson of allLessons) {
@@ -17,7 +21,8 @@ describe('lessonSteps', () => {
 
   // QUIZ-744. The snapshot holds the step keys of every lesson from before the old format was deleted.
   it('keeps the steps and their order of every lesson', () => {
-    expect(Object.fromEntries(allLessons.map(lesson => [lesson.id, stepKeys(lesson)]))).toMatchSnapshot();
+    const entries = allLessons.map(lesson => stepKeysEntry(lesson));
+    expect(Object.fromEntries(entries)).toMatchSnapshot();
   });
 
   it('gives each finding its own page', () => {
