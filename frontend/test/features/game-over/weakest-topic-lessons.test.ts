@@ -25,19 +25,22 @@ describe('WeakestTopicLessons', () => {
 
     const wrapper = await mountLink('prompting');
 
-    expect(wrapper.find('a').attributes('href')).toBe('?lessons=prompting#Personas%20%26%20Tone');
-    expect(wrapper.find('a').text()).toBe('Read the lessons for your weakest topic: Personas & Tone');
+    const link = wrapper.find('a');
+    expect(link.attributes('href')).toBe('?lessons=prompting#Personas%20%26%20Tone');
+    expect(link.text()).toBe('Read the lessons for your weakest topic: Personas & Tone');
   });
 
   it('turns the hyphens of the questioner type into the underscores of the lesson area', async () => {
+    const agenticListing = { ...PROMPTING_LISTING, lessons: [lesson('Multi-Agent Coordination')] };
     mockFetchByPath({
       '/api/statistics': { weakestTopics: [{ tag: 'Multi-Agent Coordination', correct: 0, total: 2, percentage: 0 }] },
-      '/api/lessons': { ...PROMPTING_LISTING, lessons: [lesson('Multi-Agent Coordination')] },
+      '/api/lessons': agenticListing,
     }, {});
 
     const wrapper = await mountLink('agentic-coding');
 
-    expect(wrapper.find('a').attributes('href')).toBe('?lessons=agentic_coding#Multi-Agent%20Coordination');
+    const link = wrapper.find('a');
+    expect(link.attributes('href')).toBe('?lessons=agentic_coding#Multi-Agent%20Coordination');
   });
 
   it('draws nothing when no topic is weak', async () => {
@@ -45,7 +48,8 @@ describe('WeakestTopicLessons', () => {
 
     const wrapper = await mountLink('prompting');
 
-    expect(wrapper.find('.weakest-topic-lessons').exists()).toBe(false);
+    const lessonsLink = wrapper.find('.weakest-topic-lessons');
+    expect(lessonsLink.exists()).toBe(false);
   });
 
   it('draws nothing when the area has no lessons', async () => {
@@ -56,7 +60,8 @@ describe('WeakestTopicLessons', () => {
 
     const wrapper = await mountLink('backend-developer');
 
-    expect(wrapper.find('.weakest-topic-lessons').exists()).toBe(false);
+    const lessonsLink = wrapper.find('.weakest-topic-lessons');
+    expect(lessonsLink.exists()).toBe(false);
   });
 
   it('draws nothing when a request fails', async () => {
@@ -64,6 +69,7 @@ describe('WeakestTopicLessons', () => {
 
     const wrapper = await mountLink('prompting');
 
-    expect(wrapper.find('.weakest-topic-lessons').exists()).toBe(false);
+    const lessonsLink = wrapper.find('.weakest-topic-lessons');
+    expect(lessonsLink.exists()).toBe(false);
   });
 });
