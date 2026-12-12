@@ -1,14 +1,15 @@
 const { neon } = require('@neondatabase/serverless');
+const { absent } = require('./absent.json');
 
 /**
- * The store for a session that is still being played, behind one interface so
- * the durable implementation can replace the in-memory one without touching
- * app.js. A snapshot is the opaque string that session-codec.js produces.
- *
- * QUIZ-099. The in-memory SessionStore is per process, and a serverless host
- * serves two consecutive requests from different processes, so a session that
- * lives only in a Map disappears between picking a quiz and submitting a name.
- */
+The store for a session that is still being played, behind one interface so
+the durable implementation can replace the in-memory one without touching
+app.js. A snapshot is the opaque string that session-codec.js produces.
+
+QUIZ-099. The in-memory SessionStore is per process, and a serverless host
+serves two consecutive requests from different processes, so a session that
+lives only in a Map disappears between picking a quiz and submitting a name.
+*/
 class InMemorySessionSnapshots {
     #snapshots = new Map();
 
@@ -17,7 +18,7 @@ class InMemorySessionSnapshots {
     }
 
     async load(sessionId) {
-        return this.#snapshots.get(sessionId) ?? null;
+        return this.#snapshots.get(sessionId) ?? absent;
     }
 
     async delete(sessionId) {
@@ -26,10 +27,10 @@ class InMemorySessionSnapshots {
 }
 
 /**
- * The durable store. It falls back to memory the same way the results
- * repository does: a suspended Neon project must cost durability across
- * processes, never the sitting the player is in the middle of.
- */
+The durable store. It falls back to memory the same way the results
+repository does: a suspended Neon project must cost durability across
+processes, never the sitting the player is in the middle of.
+*/
 class PostgresSessionSnapshots {
     #sql;
     #fallback = new InMemorySessionSnapshots();
@@ -57,7 +58,7 @@ class PostgresSessionSnapshots {
     async load(sessionId) {
         try {
             const rows = await this.#sql`SELECT snapshot FROM sessions WHERE session_id = ${sessionId}`;
-            if (rows.length) return rows[0].snapshot;
+            if (rows.length > 0) return rows[0].snapshot;
         } catch (error) {
             this.#logger.error(`[sessions] read fell back to memory: ${error.message}`);
         }
@@ -79,10 +80,11 @@ class PostgresSessionSnapshots {
 // SessionStore while agreeing about the snapshots, which is the whole point.
 const sharedMemorySnapshots = new InMemorySessionSnapshots();
 
-/** Postgres when DATABASE_URL names one, memory otherwise. */
+/**
+Postgres when DATABASE_URL names one, memory otherwise.
+*/
 function createSessionSnapshots({ logger } = {}) {
-    if (!process.env.DATABASE_URL) return sharedMemorySnapshots;
-    return new PostgresSessionSnapshots({ logger });
+    return process.env.DATABASE_URL ? new PostgresSessionSnapshots({ logger }) : sharedMemorySnapshots;
 }
 
 module.exports = { InMemorySessionSnapshots, PostgresSessionSnapshots, createSessionSnapshots };

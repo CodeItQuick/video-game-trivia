@@ -1,15 +1,16 @@
 const { neon } = require('@neondatabase/serverless');
+const { absent } = require('./absent.json');
 
 /**
- * The tier each player reached, behind the same interface as
- * `answered-questions.js`, so the durable implementation can replace the
- * in-memory one without touching app.js.
- *
- * QUIZ-075. `TieredQuestioner.onAnswerResult` climbs on two consecutive
- * correct and drops on three consecutive wrong. The adaptation was finished
- * and only the memory was missing, so every sitting re-derived a level the app
- * already knew.
- */
+The tier each player reached, behind the same interface as
+`answered-questions.js`, so the durable implementation can replace the
+in-memory one without touching app.js.
+
+QUIZ-075. `TieredQuestioner.onAnswerResult` climbs on two consecutive
+correct and drops on three consecutive wrong. The adaptation was finished
+and only the memory was missing, so every sitting re-derived a level the app
+already knew.
+*/
 class InMemoryPlayerTier {
     #tiers = new Map();
 
@@ -18,13 +19,13 @@ class InMemoryPlayerTier {
     }
 
     async tierFor(playerId, questionerType) {
-        return this.#tiers.get(`${playerId} ${questionerType}`) ?? null;
+        return this.#tiers.get(`${playerId} ${questionerType}`) ?? absent;
     }
 
     async tiersFor(playerId, questionerTypes) {
         const tiers = {};
         for (const questionerType of questionerTypes) {
-            tiers[questionerType] = this.#tiers.get(`${playerId} ${questionerType}`) ?? null;
+            tiers[questionerType] = this.#tiers.get(`${playerId} ${questionerType}`) ?? absent;
         }
         return tiers;
     }
@@ -41,20 +42,21 @@ class InMemoryPlayerTier {
     }
 
     async forget(playerId) {
-        for (const key of [...this.#tiers.keys()]) {
+        for (const key of this.#tiers.keys()) {
             if (key.startsWith(`${playerId} `)) this.#tiers.delete(key);
         }
     }
 
     /**
-     * Moves a browser's tiers onto an account. QUIZ-136.
-     *
-     * A tier the account already holds wins: it was reached while logged in, on
-     * a history the account already owns, so the anonymous one is the older
-     * claim and is dropped rather than allowed to lower the account.
-     */
+    Moves a browser's tiers onto an account. QUIZ-136.
+
+    A tier the account already holds wins: it was reached while logged in, on
+    a history the account already owns, so the anonymous one is the older
+    claim and is dropped rather than allowed to lower the account.
+    */
     async reassign(fromPlayerId, toPlayerId) {
-        for (const [key, tier] of [...this.#tiers]) {
+        const tiers = new Map(this.#tiers);
+        for (const [key, tier] of tiers) {
             if (!key.startsWith(`${fromPlayerId} `)) continue;
             const questionerType = key.slice(fromPlayerId.length + 1);
             const destination = `${toPlayerId} ${questionerType}`;
@@ -65,10 +67,10 @@ class InMemoryPlayerTier {
 }
 
 /**
- * The durable store. A read that fails answers null rather than the fallback's
- * copy: null starts the player at easy, which is the behaviour before this
- * ticket, while a stale tier would put a player somewhere they never reached.
- */
+The durable store. A read that fails answers null rather than the fallback's
+copy: null starts the player at easy, which is the behaviour before this
+ticket, while a stale tier would put a player somewhere they never reached.
+*/
 class PostgresPlayerTier {
     #sql;
     #fallback = new InMemoryPlayerTier();
@@ -99,7 +101,7 @@ class PostgresPlayerTier {
                 SELECT tier FROM player_tier
                 WHERE player_id = ${playerId} AND questioner_type = ${questionerType}
             `;
-            return rows[0]?.tier ?? null;
+            return rows[0]?.tier ?? absent;
         } catch (error) {
             this.#logger.error(`[tier] read fell back to memory: ${error.message}`);
             return this.#fallback.tierFor(playerId, questionerType);
@@ -107,16 +109,16 @@ class PostgresPlayerTier {
     }
 
     /**
-     * Every tier this player holds across a set of quizzes, in one query.
-     * QUIZ-119: a role track asks about thirteen branches at once, and thirteen
-     * round trips to read thirteen strings is the wrong shape.
-     *
-     * A read that fails answers null for every quiz, for the reason `tierFor`
-     * gives: null starts the player where they started before, and a stale tier
-     * would rate them somewhere they never reached.
-     */
+    Every tier this player holds across a set of quizzes, in one query.
+    QUIZ-119: a role track asks about thirteen branches at once, and thirteen
+    round trips to read thirteen strings is the wrong shape.
+
+    A read that fails answers null for every quiz, for the reason `tierFor`
+    gives: null starts the player where they started before, and a stale tier
+    would rate them somewhere they never reached.
+    */
     async tiersFor(playerId, questionerTypes) {
-        const missing = Object.fromEntries(questionerTypes.map(type => [type, null]));
+        const missing = Object.fromEntries(questionerTypes.map(type => [type, absent]));
         if (questionerTypes.length === 0) return {};
 
         try {
@@ -134,16 +136,16 @@ class PostgresPlayerTier {
     }
 
     /**
-     * How many players hold each tier, per quiz. QUIZ-123.
-     *
-     * The cohort a branch rating is ranked against. `player_tier` holds one row
-     * per player per quiz, so grouping it is already the distribution and needs
-     * no second store. The counts leave here with no player attached, the same
-     * way `score_histogram` is deliberately anonymous.
-     *
-     * A read that fails answers empty counts, which reads as a cohort too small
-     * to rank against rather than as a rank built on nothing.
-     */
+    How many players hold each tier, per quiz. QUIZ-123.
+
+    The cohort a branch rating is ranked against. `player_tier` holds one row
+    per player per quiz, so grouping it is already the distribution and needs
+    no second store. The counts leave here with no player attached, the same
+    way `score_histogram` is deliberately anonymous.
+
+    A read that fails answers empty counts, which reads as a cohort too small
+    to rank against rather than as a rank built on nothing.
+    */
     async distributionsFor(questionerTypes) {
         const empty = Object.fromEntries(questionerTypes.map(type => [type, {}]));
         if (questionerTypes.length === 0) return {};
@@ -174,7 +176,9 @@ class PostgresPlayerTier {
         }
     }
 
-    /** Moves a browser's tiers onto an account. QUIZ-136. */
+    /**
+    Moves a browser's tiers onto an account. QUIZ-136.
+    */
     async reassign(fromPlayerId, toPlayerId) {
         await this.#fallback.reassign(fromPlayerId, toPlayerId);
         try {
@@ -198,10 +202,11 @@ class PostgresPlayerTier {
 // One per process, not one per app, for the reason answered-questions.js gives.
 const sharedMemory = new InMemoryPlayerTier();
 
-/** Postgres when DATABASE_URL names one, memory otherwise. */
+/**
+Postgres when DATABASE_URL names one, memory otherwise.
+*/
 function createPlayerTier({ logger } = {}) {
-    if (!process.env.DATABASE_URL) return sharedMemory;
-    return new PostgresPlayerTier({ logger });
+    return process.env.DATABASE_URL ? new PostgresPlayerTier({ logger }) : sharedMemory;
 }
 
 module.exports = { InMemoryPlayerTier, PostgresPlayerTier, createPlayerTier };

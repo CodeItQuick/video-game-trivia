@@ -1,4 +1,4 @@
-const {join} = require("node:path");
+const path = require("node:path");
 const crypto = require('node:crypto');
 
 const Fastify = require('fastify');
@@ -38,6 +38,7 @@ const { folkloreFor } = require('./domain/dist/folklore');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
 const { branchRating, thresholdFor, doesReachThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
+const { absent } = require('./absent.json');
 
 const fastify = Fastify({
     logger: true
@@ -52,7 +53,7 @@ if ((process.env.NODE_ENV ?? '').trim() === 'dev') {
 
 // Register the @fastify/static plugin
 fastify.register(FastifyStatic, {
-    root: join(__dirname, '../public'),
+    root: path.join(__dirname, '../public'),
     prefix: '/', // serve the static files from the root URL
 });
 
@@ -96,20 +97,24 @@ const tokens = createTokenVerifier();
 checkSchema({ logger: fastify.log });
 
 /**
- * What the domain calls the one player in a sitting. QUIZ-144.
- *
- * `Game.add` needs a name and nothing reads this one: the Game Over screen
- * names nobody, and `results.player_name` is written null. It exists so the
- * domain keeps its shape without a name being asked for.
- */
+What the domain calls the one player in a sitting. QUIZ-144.
+
+`Game.add` needs a name and nothing reads this one: the Game Over screen
+names nobody, and `results.player_name` is written null. It exists so the
+domain keeps its shape without a name being asked for.
+*/
 const UNNAMED_PLAYER = 'player';
 
-/** Records the state a later request has to find. Call after every mutation. */
+/**
+Records the state a later request has to find. Call after every mutation.
+*/
 async function persist(sessionId, session) {
     await snapshots.save(sessionId, encodeSession(session));
 }
 
-/** The statistics the client reads, and the payload stored for a finished session. */
+/**
+The statistics the client reads, and the payload stored for a finished session.
+*/
 function statisticsPayload(session) {
     const stats = session.game.getStatistics();
 
@@ -139,10 +144,10 @@ function statisticsPayload(session) {
 }
 
 /**
- * Stores the result the first time a session is won. Both /api/end-turn and
- * /api/answer-question can flip the winner, and a won session keeps answering
- * requests, so the flag makes the write happen once.
- */
+Stores the result the first time a session is won. Both /api/end-turn and
+/api/answer-question can flip the winner, and a won session keeps answering
+requests, so the flag makes the write happen once.
+*/
 async function recordCompletion(sessionId, session) {
     if (!session.winner || session.recorded) return;
     session.recorded = true;
@@ -151,10 +156,10 @@ async function recordCompletion(sessionId, session) {
         questionerType: session.questionerType,
         // QUIZ-144. Nothing collects a name any more, so nothing is stored.
         // The column and its existing rows stay: they are history.
-        playerName: null,
+        playerName: absent,
         // QUIZ-110. The id was already in hand and was not written, so two
         // sittings by the same person were two unrelated rows.
-        playerId: session.playerId ?? null,
+        playerId: session.playerId ?? absent,
         completedAt: new Date().toISOString(),
         statistics: statisticsPayload(session)
     });
@@ -162,14 +167,13 @@ async function recordCompletion(sessionId, session) {
 }
 
 /**
- * QUIZ-890. A sitting drafted to exactly one topic passes it at TOPIC_PASS_MARK
- * correct. A sitting drafted to two topics passes neither, and a sitting with
- * no player has no one to record it for.
- */
+QUIZ-890. A sitting drafted to exactly one topic passes it at TOPIC_PASS_MARK
+correct. A sitting drafted to two topics passes neither, and a sitting with
+no player has no one to record it for.
+*/
 async function recordTopicPass(session) {
     const drafted = session.draftedTags ?? [];
-    if (!session.playerId || drafted.length !== 1) return;
-    if (session.game.getStatistics().getCorrectAnswers() < TOPIC_PASS_MARK) return;
+    if (!session.playerId || drafted.length !== 1 || (session.game.getStatistics().getCorrectAnswers() < TOPIC_PASS_MARK)) return;
     await topicPasses.markPassed(session.playerId, session.questionerType, drafted[0]);
 }
 
@@ -178,25 +182,25 @@ function generateSessionId() {
 }
 
 /**
- * Remembers the tier this sitting has reached. QUIZ-075.
- *
- * Written after every answer rather than at the end, because a sitting a
- * player abandons is still a sitting they learned from, and because nothing
- * marks the end of one for a player who simply closes the tab.
- */
+Remembers the tier this sitting has reached. QUIZ-075.
+
+Written after every answer rather than at the end, because a sitting a
+player abandons is still a sitting they learned from, and because nothing
+marks the end of one for a player who simply closes the tab.
+*/
 const TIERS = new Set(['easy', 'medium', 'hard', 'extreme']);
 
 /**
- * The quiz the question on the table belongs to. QUIZ-133.
- *
- * A sitting normally draws from one bank and `session.questionerType` names it.
- * The role-track sitting draws from thirteen, so filing its answers under
- * `backend-developer` would credit none of the branches the player just played,
- * and a second sitting would repeat the same ten questions.
- *
- * Every recorder routes through here, so a new sitting that crosses banks is
- * recorded correctly everywhere rather than in whichever place was patched.
- */
+The quiz the question on the table belongs to. QUIZ-133.
+
+A sitting normally draws from one bank and `session.questionerType` names it.
+The role-track sitting draws from thirteen, so filing its answers under
+`backend-developer` would credit none of the branches the player just played,
+and a second sitting would repeat the same ten questions.
+
+Every recorder routes through here, so a new sitting that crosses banks is
+recorded correctly everywhere rather than in whichever place was patched.
+*/
 function sourceTypeFor(session) {
     return session.game.getCurrentQuestionerType() ?? session.questionerType;
 }
@@ -222,9 +226,9 @@ async function recordTier(session) {
 }
 
 /**
- * Remembers how the question on the table went. QUIZ-079: a wrong answer comes
- * back in a later sitting, and answering it right takes it out of the queue.
- */
+Remembers how the question on the table went. QUIZ-079: a wrong answer comes
+back in a later sitting, and answering it right takes it out of the queue.
+*/
 async function recordOutcome(session, correct) {
     if (!session.playerId) return;
 
@@ -254,7 +258,9 @@ async function recordOutcome(session, correct) {
     }
 }
 
-/** Remembers the question on the table, so this player is not asked it again. */
+/**
+Remembers the question on the table, so this player is not asked it again.
+*/
 async function recordAnswered(session) {
     if (!session.playerId || session.winner) return;
 
@@ -268,7 +274,7 @@ async function requireSession(request, reply) {
     const sessionId = request.query?.session_id;
     if (!sessionId) {
         reply.code(400).send({ error: 'session_id is required' });
-        return null;
+        return;
     }
 
     let session = store.get(sessionId);
@@ -276,13 +282,13 @@ async function requireSession(request, reply) {
         const snapshot = await snapshots.load(sessionId);
         // decodeSession answers null when the bank moved under the snapshot,
         // which reads as a session that is gone rather than a broken one.
-        session = snapshot ? decodeSession(snapshot) : null;
+        session = snapshot ? decodeSession(snapshot) : undefined;
         if (session) store.put(sessionId, session);
     }
 
     if (!session) {
         reply.code(404).send({ error: 'Session not found' });
-        return null;
+        return;
     }
     return session;
 }
@@ -368,7 +374,7 @@ fastify.get('/api/', async function (request, reply) {
 
     // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
     // both start where they always did.
-    const reachedTier = playerId ? await tiers.tierFor(playerId, questionerType) : null;
+    const reachedTier = playerId ? await tiers.tierFor(playerId, questionerType) : undefined;
     if (reachedTier && typeof questioner.resumeAt === 'function') questioner.resumeAt(reachedTier);
 
     if (exhausted) {
@@ -379,7 +385,7 @@ fastify.get('/api/', async function (request, reply) {
             bankExhausted: drafted.length === 0,
             tooFewQuestions: drafted.length > 0,
             draftedTags: drafted,
-            questionsRemaining: remaining ?? null,
+            questionsRemaining: remaining ?? absent,
             questionerType
         });
         return;
@@ -399,7 +405,7 @@ fastify.get('/api/', async function (request, reply) {
         gameInstanceMade: true,
         sessionId,
         questionerType,
-        questionsRemaining: remaining ?? null,
+        questionsRemaining: remaining ?? absent,
         draftedTags: drafted,
         // QUIZ-155. The bank was spent and has come round again, so the player
         // is told rather than left to wonder why they are meeting repeats.
@@ -408,21 +414,21 @@ fastify.get('/api/', async function (request, reply) {
 })
 
 /**
- * Moves a browser's history onto the account that just logged in. QUIZ-136.
- *
- * A visitor sits the role test, likes the score, and registers. Under QUIZ-135
- * they become a new player id at that moment, so without this the sitting they
- * just finished belongs to the GUID and the account starts empty. That is the
- * worst possible moment to lose it.
- *
- * The account is the verified token and nothing else. The GUID is taken from
- * the request, because only that browser knows it.
- *
- * There is no record of which GUIDs have been claimed, and none is needed: the
- * rows move, so a second claim of the same GUID finds nothing left to move.
- * A player who keeps playing logged out on the same browser and claims again
- * later moves the new rows, which is what they would want.
- */
+Moves a browser's history onto the account that just logged in. QUIZ-136.
+
+A visitor sits the role test, likes the score, and registers. Under QUIZ-135
+they become a new player id at that moment, so without this the sitting they
+just finished belongs to the GUID and the account starts empty. That is the
+worst possible moment to lose it.
+
+The account is the verified token and nothing else. The GUID is taken from
+the request, because only that browser knows it.
+
+There is no record of which GUIDs have been claimed, and none is needed: the
+rows move, so a second claim of the same GUID finds nothing left to move.
+A player who keeps playing logged out on the same browser and claims again
+later moves the new rows, which is what they would want.
+*/
 fastify.post('/api/claim', async function (request, reply) {
     const identity = await resolvePlayer(request, tokens);
     if (identity.refused) {
@@ -438,7 +444,7 @@ fastify.post('/api/claim', async function (request, reply) {
     }
 
     const account = identity.playerId;
-    const browser = request.body?.playerId ?? request.query?.player_id ?? null;
+    const browser = request.body?.playerId ?? request.query?.player_id;
     if (!browser || browser === account) {
         reply.send({ claimed: false });
         return;
@@ -461,15 +467,15 @@ fastify.post('/api/claim', async function (request, reply) {
 });
 
 /**
- * Deletes an account and everything keyed to it. QUIZ-138.
- *
- * An account that cannot be deleted is a one-way door, and QUIZ-131 promises a
- * name is kept "until the user is wiped", which nothing could do before this.
- *
- * The local rows go first. If the Auth0 delete fails the player has still lost
- * their history, which is what they asked for; the other order would leave the
- * rows behind with no way to log in and ask again.
- */
+Deletes an account and everything keyed to it. QUIZ-138.
+
+An account that cannot be deleted is a one-way door, and QUIZ-131 promises a
+name is kept "until the user is wiped", which nothing could do before this.
+
+The local rows go first. If the Auth0 delete fails the player has still lost
+their history, which is what they asked for; the other order would leave the
+rows behind with no way to log in and ask again.
+*/
 fastify.delete('/api/me', async function (request, reply) {
     const identity = await resolvePlayer(request, tokens);
     if (identity.refused || !tokens.configured || !bearerToken(request) || !identity.playerId) {
@@ -495,11 +501,11 @@ fastify.delete('/api/me', async function (request, reply) {
 });
 
 /**
- * The topics a player can draft from, with how many questions each still holds
- * for them. QUIZ-158: the count is what this player can be asked, so the picker
- * can refuse a topic that cannot fill a sitting instead of offering it and
- * letting the start endpoint answer `tooFewQuestions`.
- */
+The topics a player can draft from, with how many questions each still holds
+for them. QUIZ-158: the count is what this player can be asked, so the picker
+can refuse a topic that cannot fill a sitting instead of offering it and
+letting the start endpoint answer `tooFewQuestions`.
+*/
 fastify.get('/api/tags', async function (request, reply) {
     const questionerType = request.query?.questioner_type || 'developer';
     if (HIDDEN_QUESTIONER_TYPES.has(questionerType)) {
@@ -526,22 +532,22 @@ fastify.get('/api/tags', async function (request, reply) {
 })
 
 /**
- * A role, its branches, and how far this player got on each. QUIZ-118, QUIZ-119.
- *
- * The graph lives in the domain rather than in the component that draws it, so
- * a branch naming a questioner type nothing dispatches fails a domain test
- * instead of quietly playing the developer bank.
- *
- * The rating is read, not computed: the quiz is already adaptive, and
- * `player_tier` already holds where each sitting landed. One batch read covers
- * every branch.
- */
+A role, its branches, and how far this player got on each. QUIZ-118, QUIZ-119.
+
+The graph lives in the domain rather than in the component that draws it, so
+a branch naming a questioner type nothing dispatches fails a domain test
+instead of quietly playing the developer bank.
+
+The rating is read, not computed: the quiz is already adaptive, and
+`player_tier` already holds where each sitting landed. One batch read covers
+every branch.
+*/
 /**
- * QUIZ-891. A branch is complete when its quiz reached the threshold and every
- * lesson of the branch is complete. The stored completion stays permanent; the
- * lessons are a second gate on top of it. A branch with no lessons keeps the
- * quiz rule alone.
- */
+QUIZ-891. A branch is complete when its quiz reached the threshold and every
+lesson of the branch is complete. The stored completion stays permanent; the
+lessons are a second gate on top of it. A branch with no lessons keeps the
+quiz rule alone.
+*/
 const lessonGated = (earned, branchId, lessonStatuses) => ({
     ...earned,
     complete: earned.complete && areAllLessonsCompleted(allLessons, areaOf(branchId), lessonStatuses)
@@ -567,7 +573,7 @@ fastify.get('/api/track', async function (request, reply) {
     const trackLessonIds = allLessons
         .filter(lesson => track.branches.some(branch => areaOf(branch.id) === lesson.area))
         .map(lesson => lesson.id);
-    const [reached, accuracy, earned, lessonStatuses, passes] = await Promise.all([
+    const [, accuracy, earned, lessonStatuses, passes] = await Promise.all([
         playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
         // QUIZ-123. player_tier already holds one row per player per quiz, so
         // grouping it is the cohort. No player leaves the store with it.
@@ -608,7 +614,7 @@ fastify.get('/api/track', async function (request, reply) {
         // QUIZ-151. The rung is where the player's progress falls between zero
         // and the branch threshold, not the tier they stalled at.
         rating: branch.questionerType === null
-            ? null
+            ? absent
             : branchRating(
                 earned[branch.questionerType]?.progress ?? 0,
                 thresholdFor(topTierMmrFor(branch.questionerType)),
@@ -621,7 +627,7 @@ fastify.get('/api/track', async function (request, reply) {
         // ever been finished. Null on a branch with no bank, which is not the
         // same as a branch nobody has started.
         progress: branch.questionerType === null
-            ? null
+            ? absent
             : lessonGated(earned[branch.questionerType] ?? { progress: 0, complete: false }, branch.id, lessonStatuses)
     }));
 
@@ -636,7 +642,7 @@ fastify.get('/api/track', async function (request, reply) {
         // rating: an unstarted branch rates as UNPLAYED, whose threshold is
         // zero, and taking that would leave it out of the denominator and
         // flatter the score.
-        rating: trackRating(branches.map(branch => branch.questionerType === null ? null : {
+        rating: trackRating(branches.map(branch => branch.questionerType === null ? absent : {
             progress: branch.progress?.progress ?? 0,
             threshold: thresholdFor(topTierMmrFor(branch.questionerType)),
             complete: branch.progress?.complete ?? false
@@ -645,9 +651,9 @@ fastify.get('/api/track', async function (request, reply) {
     });
 })
 /**
- * QUIZ-540. The lessons of one area, and the branch and track they belong to.
- * An unknown area gives an empty list and nulls.
- */
+QUIZ-540. The lessons of one area, and the branch and track they belong to.
+An unknown area gives an empty list and nulls.
+*/
 fastify.get('/api/lessons', async function (request, reply) {
     const area = String(request.query.area ?? '');
     const track = roleTracks.find(candidate => candidate.branches.some(b => areaOf(b.id) === area));
@@ -664,29 +670,29 @@ fastify.get('/api/lessons', async function (request, reply) {
         ? await lessonProgress.statusesFor(identity.playerId, summaries.map(summary => summary.id))
         : {};
     reply.send({
-        lessons: summaries.map(summary => ({ ...summary, group: summary.group ?? null, status: statuses[summary.id] ?? null })),
-        branchId: branch?.id ?? null,
-        trackId: track?.id ?? null
+        lessons: summaries.map(summary => ({ ...summary, group: summary.group ?? absent, status: statuses[summary.id] ?? absent })),
+        branchId: branch?.id ?? absent,
+        trackId: track?.id ?? absent
     });
 })
 /**
- * QUIZ-492. The folklore claims of one AI area, from the ledger. No question text.
- */
+QUIZ-492. The folklore claims of one AI area, from the ledger. No question text.
+*/
 fastify.get('/api/folklore', async function (request, reply) {
     const area = String(request.query.area ?? '');
     const track = roleTracks.find(candidate => candidate.branches.some(b => areaOf(b.id) === area));
-    reply.send({ claims: folkloreFor(area), trackId: track?.id ?? null });
+    reply.send({ claims: folkloreFor(area), trackId: track?.id ?? absent });
 })
 /**
- * QUIZ-541. The lessons for each claim id. It names no player, so it needs no token.
- */
+QUIZ-541. The lessons for each claim id. It names no player, so it needs no token.
+*/
 fastify.get('/api/lesson-index', async function (request, reply) {
     reply.send(lessonIndex(allLessons));
 })
 /**
- * QUIZ-539. A lesson with its claims, grades and sources, and how many
- * questions the claims key.
- */
+QUIZ-539. A lesson with its claims, grades and sources, and how many
+questions the claims key.
+*/
 fastify.get('/api/lessons/:id', async function (request, reply) {
     const lesson = allLessons.find(candidate => candidate.id === request.params.id);
     if (!lesson) {
@@ -698,15 +704,15 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
         ? { questions: bossQuestions(lesson, citationsByStem, lessonBanks[lesson.area] ?? []) }
         : {};
     // QUIZ-657, QUIZ-676. The next lesson in the reading order, or null for the last.
-    const nextLesson = nextLessonOf(allLessons, lesson) ?? null;
+    const nextLesson = nextLessonOf(allLessons, lesson) ?? absent;
     const view = buildLessonView(lesson, citationsByStem, roleTracks);
-    reply.send({ ...view, branchId: view.branchId ?? null, trackId: view.trackId ?? null, ...bossFight, nextLesson });
+    reply.send({ ...view, branchId: view.branchId ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson });
 })
 /**
- * QUIZ-658, QUIZ-660. Records that a player opened a step page of a lesson,
- * and with `completed` that it was the last one. The flag is trusted: it
- * changes only this player's own list.
- */
+QUIZ-658, QUIZ-660. Records that a player opened a step page of a lesson,
+and with `completed` that it was the last one. The flag is trusted: it
+changes only this player's own list.
+*/
 fastify.post('/api/lessons/:id/progress', async function (request, reply) {
     const lesson = allLessons.find(candidate => candidate.id === request.params.id);
     if (!lesson) {
@@ -776,22 +782,22 @@ fastify.get('/api/ask-question', async function (request, reply) {
 fastify.get('/api/answer-question', async function (request, reply) {
     const session = await requireSession(request, reply);
     if (!session) return;
-    let answerIdx = request.query?.answer_idx - 1;
+    let answerIndex = request.query?.answer_idx - 1;
 
-    console.log(answerIdx)
-    if (answerIdx === undefined || answerIdx === null || answerIdx < 0 || answerIdx > 5) {
+    console.log(answerIndex)
+    if (answerIndex === undefined || answerIndex === null || answerIndex < 0 || answerIndex > 5) {
         reply.send({ error: 'Wrong Input' });
         return;
     }
 
-    let questionReview = null;
+    let questionReview = absent;
 
     // Recorded before the answer is scored, because scoring can end the sitting
     // and the question on the table is the one that was just answered either way.
     await recordAnswered(session);
 
     if (!session.winner) {
-        const result = session.game.answerQuestion(answerIdx);
+        const result = session.game.answerQuestion(answerIndex);
         await recordOutcome(session, result.isCorrect);
 
         if (result.isCorrect) {
@@ -812,7 +818,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
         questionReview = {
             questionText: questionDetails.questionText,
             answers: questionDetails.answers,
-            userAnswerIndex: answerIdx,
+            userAnswerIndex: answerIndex,
             correctAnswerIndex: questionDetails.correctAnswerIndex,
             partialCredit: result.partialCredit,
             explanation: questionDetails.explanation,
@@ -846,18 +852,18 @@ fastify.get('/api/answer-question', async function (request, reply) {
 });
 
 /**
- * The per-tag mastery map for this player and this quiz. QUIZ-076.
- *
- * It is built here rather than in `statisticsPayload`, because it reads the
- * answered-question history and the stored result of a finished session must
- * stay a record of that sitting alone.
- *
- * A player who sends no id has no history, so every tag reads as a gap. That
- * is what losing the GUID looks like everywhere else as well.
- */
+The per-tag mastery map for this player and this quiz. QUIZ-076.
+
+It is built here rather than in `statisticsPayload`, because it reads the
+answered-question history and the stored result of a finished session must
+stay a record of that sitting alone.
+
+A player who sends no id has no history, so every tag reads as a gap. That
+is what losing the GUID looks like everywhere else as well.
+*/
 async function tagMasteryFor(session) {
     const bank = bankQuestions(session.questionerType);
-    if (!bank) return null;
+    if (!bank) return absent;
 
     const alreadyAnswered = session.playerId
         ? await answered.keysFor(session.playerId, session.questionerType)
@@ -876,19 +882,19 @@ async function tagMasteryFor(session) {
 
 
 /**
- * The wrong answers that were the widely held belief rather than the measured
- * one. QUIZ-082.
- *
- * Read off the reviews this sitting already stores, so it costs no new
- * pipeline and no new record: a review carries the citations of its question,
- * and a citation carries the grade the ledger gave it.
- *
- * Null for a sitting whose bank cites nothing, where an empty audit would
- * claim the player believes no folklore rather than that nothing was checked.
- */
+The wrong answers that were the widely held belief rather than the measured
+one. QUIZ-082.
+
+Read off the reviews this sitting already stores, so it costs no new
+pipeline and no new record: a review carries the citations of its question,
+and a citation carries the grade the ledger gave it.
+
+Null for a sitting whose bank cites nothing, where an empty audit would
+claim the player believes no folklore rather than that nothing was checked.
+*/
 function beliefAuditFor(session) {
     const reviewed = session.reviews.filter(review => review?.citations?.length);
-    if (reviewed.length === 0) return null;
+    if (reviewed.length === 0) return absent;
 
     return beliefAudit(reviewed.map(review => ({
         question: review.questionText,
@@ -962,9 +968,9 @@ fastify.get('/api/question-history', async function (request, reply) {
     reply.send({ reviews: session.reviews });
 });
 
-const handler = async function handler(req, res) {
+const handler = async function handler(request, response) {
     await fastify.ready();
-    fastify.server.emit('request', req, res);
+    fastify.server.emit('request', request, response);
 };
 handler.fastify = fastify;
 handler.sessionStore = store;
@@ -975,10 +981,12 @@ module.exports = handler;
 
 // called directly i.e. "node app"
 if (require.main === module) {
-    fastify.listen({port: 3000}, function (err, address) {
-        if (err) {
-            fastify.log.error(err)
-            process.exit(1)
+    fastify.listen({port: 3000}, function (error, address) {
+        if (!error) {
+            return;
         }
+
+        fastify.log.error(error)
+        process.exit(1)
     });
 }
