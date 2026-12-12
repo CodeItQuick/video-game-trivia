@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 import { tierWithoutADatabase } from './support/player-tier.js';
 
-const require = createRequire(import.meta.url);
+const thisModuleUrl = import.meta.url;
+const require = createRequire(thisModuleUrl);
 const {
     InMemoryPlayerTier,
     PostgresPlayerTier,
@@ -19,13 +20,17 @@ describe('InMemoryPlayerTier', () => {
 
         await tiers.record('player-1', 'developer', 'hard');
 
-        expect(await tiers.tierFor('player-1', 'developer')).toBe('hard');
+        const tier = await tiers.tierFor('player-1', 'developer');
+
+        expect(tier).toBe('hard');
     });
 
     it('returns null for a quiz the player has not sat', async () => {
         const tiers = new InMemoryPlayerTier();
 
-        expect(await tiers.tierFor('player-1', 'developer')).toBeNull();
+        const tier = await tiers.tierFor('player-1', 'developer');
+
+        expect(tier).toBeNull();
     });
 
     it('keeps each quiz on its own tier', async () => {
@@ -34,8 +39,10 @@ describe('InMemoryPlayerTier', () => {
         await tiers.record('player-1', 'developer', 'hard');
         await tiers.record('player-1', 'security', 'easy');
 
-        expect(await tiers.tierFor('player-1', 'developer')).toBe('hard');
-        expect(await tiers.tierFor('player-1', 'security')).toBe('easy');
+        const developerTier = await tiers.tierFor('player-1', 'developer');
+        expect(developerTier).toBe('hard');
+        const securityTier = await tiers.tierFor('player-1', 'security');
+        expect(securityTier).toBe('easy');
     });
 
     it('forgets every quiz a player sat', async () => {
@@ -45,8 +52,10 @@ describe('InMemoryPlayerTier', () => {
 
         await tiers.forget('player-1');
 
-        expect(await tiers.tierFor('player-1', 'developer')).toBeNull();
-        expect(await tiers.tierFor('player-1', 'security')).toBeNull();
+        const developerTier = await tiers.tierFor('player-1', 'developer');
+        expect(developerTier).toBeNull();
+        const securityTier = await tiers.tierFor('player-1', 'security');
+        expect(securityTier).toBeNull();
     });
 
     it('leaves another player alone when one is forgotten', async () => {
@@ -56,7 +65,8 @@ describe('InMemoryPlayerTier', () => {
 
         await tiers.forget('player-1');
 
-        expect(await tiers.tierFor('player-2', 'developer')).toBe('medium');
+        const tier = await tiers.tierFor('player-2', 'developer');
+        expect(tier).toBe('medium');
     });
 });
 
@@ -64,13 +74,15 @@ describe('createPlayerTier', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
         vi.stubEnv('DATABASE_URL');
 
-        expect(createPlayerTier()).toBeInstanceOf(InMemoryPlayerTier);
+        const store = createPlayerTier();
+        expect(store).toBeInstanceOf(InMemoryPlayerTier);
     });
 
     it('selects Postgres when DATABASE_URL names a database', () => {
         vi.stubEnv('DATABASE_URL', UNREACHABLE);
 
-        expect(createPlayerTier()).toBeInstanceOf(PostgresPlayerTier);
+        const store = createPlayerTier();
+        expect(store).toBeInstanceOf(PostgresPlayerTier);
     });
 });
 
@@ -78,7 +90,8 @@ describe('createPlayerTier', () => {
 // picks Postgres. The sitting must survive that, minus its durability.
 describe('PostgresPlayerTier with the database down', () => {
     it('records without throwing', async () => {
-        const recording = tierWithoutADatabase().record('player-1', 'developer', 'hard');
+        const tiers = tierWithoutADatabase();
+        const recording = tiers.record('player-1', 'developer', 'hard');
         await expect(recording).resolves.toBeUndefined();
     });
 
@@ -87,11 +100,14 @@ describe('PostgresPlayerTier with the database down', () => {
 
         await tiers.record('player-1', 'developer', 'hard');
 
-        expect(await tiers.tierFor('player-1', 'developer')).toBe('hard');
+        const tier = await tiers.tierFor('player-1', 'developer');
+
+        expect(tier).toBe('hard');
     });
 
     it('answers null for a quiz nothing recorded, so the player starts at easy', async () => {
-        const tier = await tierWithoutADatabase().tierFor('player-1', 'developer');
+        const tiers = tierWithoutADatabase();
+        const tier = await tiers.tierFor('player-1', 'developer');
         expect(tier).toBeNull();
     });
 
@@ -101,7 +117,9 @@ describe('PostgresPlayerTier with the database down', () => {
 
         await tiers.forget('player-1');
 
-        expect(await tiers.tierFor('player-1', 'developer')).toBeNull();
+        const tier = await tiers.tierFor('player-1', 'developer');
+
+        expect(tier).toBeNull();
     });
 
     // A silent fallback is the dangerous one: the app keeps working, the data
@@ -117,6 +135,7 @@ describe('PostgresPlayerTier with the database down', () => {
         await store.record('player-1', 'developer', 'hard');
 
         // player-tier.js:92
-        expect(logged).toEqual([expect.stringMatching(/^\[tier\] record fell back to memory: /)]);
+        const fallbackLine = expect.stringMatching(/^\[tier\] record fell back to memory: /);
+        expect(logged).toEqual([fallbackLine]);
     });
 });

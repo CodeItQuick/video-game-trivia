@@ -2,7 +2,8 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 
-const require = createRequire(import.meta.url);
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
 const {
     InMemoryAnsweredQuestions,
     PostgresAnsweredQuestions,
@@ -29,13 +30,15 @@ describe('InMemoryAnsweredQuestions', () => {
         await answered.record('player-1', 'developer', 'q1');
         await answered.record('player-1', 'developer', 'q2');
 
-        expect(await answered.keysFor('player-1', 'developer')).toEqual(new Set(['q1', 'q2']));
+        const keys = await answered.keysFor('player-1', 'developer');
+        expect([...keys]).toEqual(['q1', 'q2']);
     });
 
     it('answers an empty set for a quiz the player has not sat', async () => {
         const answered = new InMemoryAnsweredQuestions();
 
-        expect(await answered.keysFor('player-1', 'developer')).toEqual(new Set());
+        const keys = await answered.keysFor('player-1', 'developer');
+        expect([...keys]).toEqual([]);
     });
 
     it('keeps each quiz on its own history', async () => {
@@ -44,8 +47,10 @@ describe('InMemoryAnsweredQuestions', () => {
         await answered.record('player-1', 'developer', 'q1');
         await answered.record('player-1', 'security', 'q2');
 
-        expect(await answered.keysFor('player-1', 'developer')).toEqual(new Set(['q1']));
-        expect(await answered.keysFor('player-1', 'security')).toEqual(new Set(['q2']));
+        const developerKeys = await answered.keysFor('player-1', 'developer');
+        expect([...developerKeys]).toEqual(['q1']);
+        const securityKeys = await answered.keysFor('player-1', 'security');
+        expect([...securityKeys]).toEqual(['q2']);
     });
 
     it('hands out a copy, so a caller cannot edit the history', async () => {
@@ -55,7 +60,8 @@ describe('InMemoryAnsweredQuestions', () => {
         const handedOut = await answered.keysFor('player-1', 'developer');
         handedOut.add('q2');
 
-        expect(await answered.keysFor('player-1', 'developer')).toEqual(new Set(['q1']));
+        const keys = await answered.keysFor('player-1', 'developer');
+        expect([...keys]).toEqual(['q1']);
     });
 
     it('remembers a key the player got wrong', async () => {
@@ -63,7 +69,8 @@ describe('InMemoryAnsweredQuestions', () => {
 
         await answered.markAnswer('player-1', 'developer', 'q1', false);
 
-        expect(await answered.wrongKeysFor('player-1', 'developer')).toEqual(new Set(['q1']));
+        const wrongKeys = await answered.wrongKeysFor('player-1', 'developer');
+        expect([...wrongKeys]).toEqual(['q1']);
     });
 
     it('drops a key from the wrong list once the player gets it right', async () => {
@@ -72,7 +79,8 @@ describe('InMemoryAnsweredQuestions', () => {
 
         await answered.markAnswer('player-1', 'developer', 'q1', true);
 
-        expect(await answered.wrongKeysFor('player-1', 'developer')).toEqual(new Set());
+        const wrongKeys = await answered.wrongKeysFor('player-1', 'developer');
+        expect([...wrongKeys]).toEqual([]);
     });
 
     it('forgets both the history and the wrong answers of one player', async () => {
@@ -82,8 +90,10 @@ describe('InMemoryAnsweredQuestions', () => {
 
         await answered.forget('player-1');
 
-        expect(await answered.keysFor('player-1', 'developer')).toEqual(new Set());
-        expect(await answered.wrongKeysFor('player-1', 'developer')).toEqual(new Set());
+        const keys = await answered.keysFor('player-1', 'developer');
+        expect([...keys]).toEqual([]);
+        const wrongKeys = await answered.wrongKeysFor('player-1', 'developer');
+        expect([...wrongKeys]).toEqual([]);
     });
 
     it('leaves another player alone when one is forgotten', async () => {
@@ -93,7 +103,8 @@ describe('InMemoryAnsweredQuestions', () => {
 
         await answered.forget('player-1');
 
-        expect(await answered.keysFor('player-2', 'developer')).toEqual(new Set(['q2']));
+        const keys = await answered.keysFor('player-2', 'developer');
+        expect([...keys]).toEqual(['q2']);
     });
 });
 
@@ -101,13 +112,15 @@ describe('createAnsweredQuestions', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
         vi.stubEnv('DATABASE_URL');
 
-        expect(createAnsweredQuestions()).toBeInstanceOf(InMemoryAnsweredQuestions);
+        const store = createAnsweredQuestions();
+        expect(store).toBeInstanceOf(InMemoryAnsweredQuestions);
     });
 
     it('selects Postgres when DATABASE_URL names a database', () => {
         vi.stubEnv('DATABASE_URL', UNREACHABLE);
 
-        expect(createAnsweredQuestions()).toBeInstanceOf(PostgresAnsweredQuestions);
+        const store = createAnsweredQuestions();
+        expect(store).toBeInstanceOf(PostgresAnsweredQuestions);
     });
 });
 
@@ -115,7 +128,8 @@ describe('createAnsweredQuestions', () => {
 // picks Postgres. The sitting must survive that, minus its durability.
 describe('PostgresAnsweredQuestions with the database down', () => {
     it('records without throwing', async () => {
-        const recording = answeredWithoutADatabase().record('player-1', 'developer', 'q1');
+        const answered = answeredWithoutADatabase();
+        const recording = answered.record('player-1', 'developer', 'q1');
         await expect(recording).resolves.toBeUndefined();
     });
 
@@ -125,8 +139,10 @@ describe('PostgresAnsweredQuestions with the database down', () => {
     it('marks an answer without throwing, answering what it replaced', async () => {
         const answered = answeredWithoutADatabase();
 
-        await expect(answered.markAnswer('player-1', 'developer', 'q1', false)).resolves.toBeNull();
-        await expect(answered.markAnswer('player-1', 'developer', 'q1', true)).resolves.toBe(false);
+        const markingWrong = answered.markAnswer('player-1', 'developer', 'q1', false);
+        await expect(markingWrong).resolves.toBeNull();
+        const markingRight = answered.markAnswer('player-1', 'developer', 'q1', true);
+        await expect(markingRight).resolves.toBe(false);
     });
 
     it('reads the history back from memory', async () => {
@@ -134,12 +150,14 @@ describe('PostgresAnsweredQuestions with the database down', () => {
 
         await answered.record('player-1', 'developer', 'q1');
 
-        expect(await answered.keysFor('player-1', 'developer')).toEqual(new Set(['q1']));
+        const keys = await answered.keysFor('player-1', 'developer');
+        expect([...keys]).toEqual(['q1']);
     });
 
     it('answers an empty history for a quiz nothing recorded', async () => {
-        const keys = await answeredWithoutADatabase().keysFor('player-1', 'developer');
-        expect(keys).toEqual(new Set());
+        const answered = answeredWithoutADatabase();
+        const keys = await answered.keysFor('player-1', 'developer');
+        expect([...keys]).toEqual([]);
     });
 
     // Deliberately not the fallback's copy. Nothing comes back, which is the
@@ -149,7 +167,8 @@ describe('PostgresAnsweredQuestions with the database down', () => {
 
         await answered.markAnswer('player-1', 'developer', 'q1', false);
 
-        expect(await answered.wrongKeysFor('player-1', 'developer')).toEqual(new Set());
+        const wrongKeys = await answered.wrongKeysFor('player-1', 'developer');
+        expect([...wrongKeys]).toEqual([]);
     });
 
     it('forgets the player in memory even though the delete failed', async () => {
@@ -158,7 +177,8 @@ describe('PostgresAnsweredQuestions with the database down', () => {
 
         await answered.forget('player-1');
 
-        expect(await answered.keysFor('player-1', 'developer')).toEqual(new Set());
+        const keys = await answered.keysFor('player-1', 'developer');
+        expect([...keys]).toEqual([]);
     });
 
     // A silent fallback is the dangerous one: the app keeps working, the data
@@ -174,7 +194,8 @@ describe('PostgresAnsweredQuestions with the database down', () => {
         await store.record('player-1', 'developer', 'q1');
 
         // answered-questions.js:159
-        expect(logged).toEqual([expect.stringMatching(/^\[answered\] record fell back to memory: /)]);
+        expect(logged).toHaveLength(1);
+        expect(logged[0]).toMatch(/^\[answered\] record fell back to memory: /);
     });
 });
 

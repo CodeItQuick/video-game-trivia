@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'node:module';
 
-const require = createRequire(import.meta.url);
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
 const { SessionStore } = require('../src/session-store');
 const { newDeveloperSession } = require('./fixtures/session-store.json');
 
@@ -26,19 +27,22 @@ describe('SessionStore', () => {
 
             const created = store.create('abc', 'developer');
 
-            expect(store.get('abc')).toBe(created);
+            const found = store.get('abc');
+            expect(found).toBe(created);
             // session-store.js:21-29 says what create() stores.
             expect(created).toMatchObject({ ...newDeveloperSession, createdAt: CREATED_AT });
         });
 
         it('get returns undefined for an unknown id', () => {
-            expect(store.get('unknown')).toBeUndefined();
+            const found = store.get('unknown');
+            expect(found).toBeUndefined();
         });
 
         it('delete removes a session', () => {
             store.create('abc', 'developer');
             store.delete('abc');
-            expect(store.get('abc')).toBeUndefined();
+            const found = store.get('abc');
+            expect(found).toBeUndefined();
         });
 
         it('size reflects the number of stored sessions', () => {
@@ -58,17 +62,21 @@ describe('SessionStore', () => {
         it('keeps a session that is not yet eight hours old', () => {
             const s = new SessionStore({ cleanupInterval: 99_999_999 });
             const nearly = s.create('nearly', 'developer');
-            vi.advanceTimersByTime(EIGHT_HOURS - 60_000);
+            const justUnderEightHours = EIGHT_HOURS - 60_000;
+            vi.advanceTimersByTime(justUnderEightHours);
             s.cleanup();
-            expect(s.get('nearly')).toBe(nearly);
+            const kept = s.get('nearly');
+            expect(kept).toBe(nearly);
         });
 
         it('removes a session older than eight hours', () => {
             const s = new SessionStore({ cleanupInterval: 99_999_999 });
             s.create('ancient', 'developer');
-            vi.advanceTimersByTime(EIGHT_HOURS + 60_000);
+            const justOverEightHours = EIGHT_HOURS + 60_000;
+            vi.advanceTimersByTime(justOverEightHours);
             s.cleanup();
-            expect(s.get('ancient')).toBeUndefined();
+            const found = s.get('ancient');
+            expect(found).toBeUndefined();
         });
     });
 
@@ -77,13 +85,15 @@ describe('SessionStore', () => {
             store.create('old', 'developer');
             vi.advanceTimersByTime(1001);
             store.cleanup();
-            expect(store.get('old')).toBeUndefined();
+            const old = store.get('old');
+            expect(old).toBeUndefined();
         });
 
         it('keeps sessions newer than the TTL', () => {
             const fresh = store.create('fresh', 'developer');
             store.cleanup();
-            expect(store.get('fresh')).toBe(fresh);
+            const kept = store.get('fresh');
+            expect(kept).toBe(fresh);
         });
 
         it('removes only expired sessions when both exist', () => {
@@ -91,8 +101,10 @@ describe('SessionStore', () => {
             vi.advanceTimersByTime(1001);
             const fresh = store.create('fresh', 'developer');
             store.cleanup();
-            expect(store.get('old')).toBeUndefined();
-            expect(store.get('fresh')).toBe(fresh);
+            const old = store.get('old');
+            expect(old).toBeUndefined();
+            const kept = store.get('fresh');
+            expect(kept).toBe(fresh);
         });
 
         it('logs the number of removed and remaining sessions', () => {

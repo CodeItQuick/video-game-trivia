@@ -11,8 +11,10 @@ in its tier, and leaves the queue once it is answered correctly.
 The app reaches its stores through require, so this file does too: an import
 would build a second in-memory store and read an empty one.
 */
-const require = createRequire(import.meta.url);
-const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
+const answeredQuestions = require('../src/answered-questions.js');
+const answeredStore = answeredQuestions.createAnsweredQuestions();
 const { questionKey } = require('../src/domain/dist/question-key.js');
 const { REQUEUE_LIMIT, bankQuestions } = require('../src/domain/dist/questioners/player-questioner.js');
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
@@ -29,7 +31,8 @@ why `domain/src/question-key.ts` hashes the answers as well.
 */
 function easyQuestions(count) {
     const questioner = QuestionerFactory.create(QUIZ);
-    const stems = bankQuestions(QUIZ).map(question => question.message());
+    const bank = bankQuestions(QUIZ);
+    const stems = bank.map(question => question.message());
     const isUnique = (question) => {
         const stem = question.message();
         return stems.filter(other => other === stem).length === 1;
@@ -62,7 +65,8 @@ Sits this quiz as this player, answering `count` questions with `answerIndex`.
 Answers the stems asked, in order, and the last answer payload.
 */
 async function sitThisQuiz(count, answerIndex = 1) {
-    const { asked, lastAnswer } = await sitQuestions(state.app, `questioner_type=${QUIZ}&player_id=${state.player}`, count, answerIndex);
+    const query = `questioner_type=${QUIZ}&player_id=${state.player}`;
+    const { asked, lastAnswer } = await sitQuestions(state.app, query, count, answerIndex);
     // The payload's question is the stem followed by its answers.
     return { asked: asked.map(payload => payload.question[0]), lastAnswer };
 }
@@ -75,7 +79,8 @@ describe('a question answered wrongly', () => {
         const RIGHT = 3;
         const WRONG = 1;
         beforeEach(() => {
-            vi.spyOn(Math, 'random').mockReturnValue(0);
+            const random = vi.spyOn(Math, 'random');
+            random.mockReturnValue(0);
         });
         afterEach(() => vi.restoreAllMocks());
 
@@ -102,16 +107,19 @@ describe('a question answered wrongly', () => {
 
         const { asked } = await sitThisQuiz(1);
 
-        expect(asked[0]).toBe(missed.message());
+        const missedStem = missed.message();
+        expect(asked[0]).toBe(missedStem);
     });
 
     it('leaves the queue once it is answered correctly', async () => {
         const [missed] = easyQuestions(1);
         await alreadyGotWrong([missed]);
 
-        await answeredStore.markAnswer(state.player, QUIZ, questionKey(missed), true);
+        const missedKey = questionKey(missed);
+        await answeredStore.markAnswer(state.player, QUIZ, missedKey, true);
 
-        expect(await answeredStore.wrongKeysFor(state.player, QUIZ)).not.toContain(questionKey(missed));
+        const wrongKeys = await answeredStore.wrongKeysFor(state.player, QUIZ);
+        expect(wrongKeys).not.toContain(missedKey);
     });
 
     it('is not filtered out as a question the player has already seen', async () => {
@@ -122,11 +130,13 @@ describe('a question answered wrongly', () => {
 
         // QUIZ-074 removes an answered question from the bank. This is the one
         // case where that exclusion must not apply.
-        expect(asked).toContain(missed.message());
+        const missedStem = missed.message();
+        expect(asked).toContain(missedStem);
     });
 
     it('never crowds the unseen questions out of a sitting', async () => {
-        const missed = easyQuestions(REQUEUE_LIMIT + 2);
+        const overTheLimit = REQUEUE_LIMIT + 2;
+        const missed = easyQuestions(overTheLimit);
         await alreadyGotWrong(missed);
 
         const { asked } = await sitThisQuiz(10);

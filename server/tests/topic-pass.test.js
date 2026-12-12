@@ -2,7 +2,8 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 
-const require = createRequire(import.meta.url);
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
 const { InMemoryTopicPasses, PostgresTopicPasses, createTopicPasses } = require('../src/topic-pass');
 
 afterEach(() => vi.unstubAllEnvs());
@@ -14,7 +15,8 @@ describe('InMemoryTopicPasses', () => {
     it('answers no passed topic for a player who passed none', async () => {
         const store = new InMemoryTopicPasses();
 
-        expect(await store.passedFor('player-1', ['prompting'])).toEqual({ prompting: [] });
+        const passed = await store.passedFor('player-1', ['prompting']);
+        expect(passed).toEqual({ prompting: [] });
     });
 
     it('answers the topic a player passed, under its quiz', async () => {
@@ -22,7 +24,8 @@ describe('InMemoryTopicPasses', () => {
 
         await store.markPassed('player-1', 'prompting', 'Chain of Thought');
 
-        expect(await store.passedFor('player-1', ['prompting', 'agentic-coding']))
+        const passed = await store.passedFor('player-1', ['prompting', 'agentic-coding']);
+        expect(passed)
             .toEqual({ prompting: ['Chain of Thought'], 'agentic-coding': [] });
     });
 
@@ -31,7 +34,8 @@ describe('InMemoryTopicPasses', () => {
 
         await store.markPassed('player-1', 'prompting', 'Chain of Thought');
 
-        expect(await store.passedFor('player-2', ['prompting'])).toEqual({ prompting: [] });
+        const passed = await store.passedFor('player-2', ['prompting']);
+        expect(passed).toEqual({ prompting: [] });
     });
 
     it('forgets every pass of a deleted player', async () => {
@@ -40,7 +44,8 @@ describe('InMemoryTopicPasses', () => {
 
         await store.forget('gone');
 
-        expect(await store.passedFor('gone', ['prompting'])).toEqual({ prompting: [] });
+        const passed = await store.passedFor('gone', ['prompting']);
+        expect(passed).toEqual({ prompting: [] });
     });
 
     it('moves a browser\'s passes onto an account', async () => {
@@ -62,7 +67,8 @@ const passesWithoutADatabase = () =>
 
 describe('PostgresTopicPasses with no reachable database', () => {
     it('answers nothing passed when the read fails', async () => {
-        const passed = await passesWithoutADatabase().passedFor('player-1', ['prompting']);
+        const store = passesWithoutADatabase();
+        const passed = await store.passedFor('player-1', ['prompting']);
         expect(passed).toEqual({ prompting: [] });
     });
 

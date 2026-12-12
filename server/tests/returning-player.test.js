@@ -6,7 +6,8 @@ import { byCodeUnit } from './support/sorting.js';
 
 // The app reaches its stores through require, and this file is a module, so an
 // import here would build a second in-memory store and read an empty one.
-const require = createRequire(import.meta.url);
+const thisModuleUrl = import.meta.url;
+const require = createRequire(thisModuleUrl);
 const { bankQuestions } = require('../src/domain/dist/questioners/player-questioner.js');
 
 /**
@@ -42,21 +43,27 @@ const sittingSummary = ({ start, asked }) => {
 /**
 Starts a quiz as this player and answers `count` questions.
 */
-const sitFor = async (playerId, questionerType, count) =>
-    sittingSummary(await sitQuestions(state.handler.fastify, `questioner_type=${questionerType}&player_id=${playerId}`, count));
+const sitFor = async (playerId, questionerType, count) => {
+    const query = `questioner_type=${questionerType}&player_id=${playerId}`;
+    const sitting = await sitQuestions(state.handler.fastify, query, count);
+    return sittingSummary(sitting);
+};
 
 /**
 The same for a visitor with no GUID. The parameter is absent rather than the
 string "null", which the server would read as a player id like any other.
 */
-const sitAnonymously = async (count) =>
-    sittingSummary(await sitQuestions(state.handler.fastify, 'questioner_type=frontend', count));
+const sitAnonymously = async (count) => {
+    const sitting = await sitQuestions(state.handler.fastify, 'questioner_type=frontend', count);
+    return sittingSummary(sitting);
+};
 
 describe('a player who comes back', () => {
     // QUIZ-513. A wrong answer comes back by design (QUIZ-079), so the rule is
     // about right answers, and the draw is fixed so that every answer is right.
     it('is not asked again a question they answered correctly', async () => {
-        vi.spyOn(Math, 'random').mockReturnValue(0);
+        const randomSpy = vi.spyOn(Math, 'random');
+        randomSpy.mockReturnValue(0);
         const query = `questioner_type=frontend&player_id=${state.player}`;
         const first = await sitQuestions(state.handler.fastify, query, 10, RIGHT_ON_A_ZERO_DRAW);
         const second = await sitQuestions(state.handler.fastify, query, 10, RIGHT_ON_A_ZERO_DRAW);
@@ -113,7 +120,8 @@ describe('a player who comes back', () => {
     it("keeps one player's history out of another's", async () => {
         await sitFor(state.player, 'frontend', 10);
 
-        const stranger = await sitFor(`${state.player}-stranger`, 'frontend', 0);
+        const strangerPlayer = `${state.player}-stranger`;
+        const stranger = await sitFor(strangerPlayer, 'frontend', 0);
 
         expect(stranger.questionsRemaining).toBe(40);
     });
@@ -159,8 +167,10 @@ sitting, with the accuracy of the current one beside it.
 */
 const FRONTEND = bankQuestions('frontend');
 const FRONTEND_QUESTION_TAGS = FRONTEND.map(question => question.tags());
-const FRONTEND_TAG_SET = new Set(FRONTEND_QUESTION_TAGS.flat());
-const FRONTEND_TAGS = [...FRONTEND_TAG_SET].toSorted(byCodeUnit);
+const FRONTEND_TAG_LIST = FRONTEND_QUESTION_TAGS.flat();
+const FRONTEND_TAG_SET = new Set(FRONTEND_TAG_LIST);
+const FRONTEND_UNIQUE_TAGS = [...FRONTEND_TAG_SET];
+const FRONTEND_TAGS = FRONTEND_UNIQUE_TAGS.toSorted(byCodeUnit);
 const questionsHolding = (tag) => {
     const holders = FRONTEND_QUESTION_TAGS.filter(questionTags => questionTags.includes(tag));
     return holders.length;
@@ -171,7 +181,8 @@ const tagNames = (tags) => {
 };
 
 async function masteryMap(sessionId) {
-    const response = await state.handler.fastify.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+    const statisticsRequest = { method: 'GET', url: `/api/statistics?session_id=${sessionId}` };
+    const response = await state.handler.fastify.inject(statisticsRequest);
     return JSON.parse(response.body).tagMastery;
 }
 
@@ -181,10 +192,13 @@ describe('the per-tag mastery map', () => {
 
         const map = await masteryMap(first.sessionId);
 
-        expect(tagNames(map)).toEqual(FRONTEND_TAGS);
+        const mapTagNames = tagNames(map);
+        expect(mapTagNames).toEqual(FRONTEND_TAGS);
         const touched = map.filter(tag => !tag.untouched);
-        const firstSittingTags = [...first.tags[0]].toSorted(byCodeUnit);
-        expect(tagNames(touched)).toEqual(firstSittingTags);
+        const firstQuestionTags = [...first.tags[0]];
+        const firstSittingTags = firstQuestionTags.toSorted(byCodeUnit);
+        const touchedTagNames = tagNames(touched);
+        expect(touchedTagNames).toEqual(firstSittingTags);
     });
 
     it('reads a tag the player has never met as a gap rather than a zero score', async () => {
@@ -193,7 +207,8 @@ describe('the per-tag mastery map', () => {
         const tags = await masteryMap(first.sessionId);
         const gap = tags.find(tag => tag.untouched);
 
-        expect(gap).toMatchObject({ covered: 0, questions: questionsHolding(gap.tag) });
+        const gapQuestions = questionsHolding(gap.tag);
+        expect(gap).toMatchObject({ covered: 0, questions: gapQuestions });
     });
 
     it('counts a tag as covered once the player has been asked one of its questions', async () => {
@@ -203,9 +218,13 @@ describe('the per-tag mastery map', () => {
         const tags = await masteryMap(second.sessionId);
         const covered = tags.filter(tag => !tag.untouched);
 
-        const askedTags = new Set([...first.tags, ...second.tags].flat());
-        const asked = [...askedTags].toSorted(byCodeUnit);
-        expect(tagNames(covered)).toEqual(asked);
+        const bothSittingsTags = [...first.tags, ...second.tags];
+        const askedTagList = bothSittingsTags.flat();
+        const askedTags = new Set(askedTagList);
+        const uniqueAskedTags = [...askedTags];
+        const asked = uniqueAskedTags.toSorted(byCodeUnit);
+        const coveredTagNames = tagNames(covered);
+        expect(coveredTagNames).toEqual(asked);
     });
 
     it('sorts the gaps first, so the least covered tag is the one a player reads', async () => {
@@ -222,7 +241,8 @@ describe('the per-tag mastery map', () => {
     it('is absent for a survey, which has no bank to cover', async () => {
         const sitting = await sitFor(state.player, 'leadership', 1);
 
-        expect(await masteryMap(sitting.sessionId)).toBeNull();
+        const map = await masteryMap(sitting.sessionId);
+        expect(map).toBeNull();
     });
 });
 
@@ -231,7 +251,8 @@ describe('the per-tag mastery map', () => {
 QUIZ-075. The tier is stored, and the questioner names it by its own label,
 so the two are compared through the label the player actually reads.
 */
-const tierStore = require('../src/player-tier.js').createPlayerTier();
+const playerTier = require('../src/player-tier.js');
+const tierStore = playerTier.createPlayerTier();
 
 function labelFor(questionerType, tier) {
     const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
@@ -243,7 +264,8 @@ function labelFor(questionerType, tier) {
 describe('a player who reached a tier', () => {
     // QUIZ-153. A branch sitting samples the whole bank, so the first question
     // comes from whichever tier the draw picked rather than always from easy.
-    const EVERY_LABEL = ['easy', 'medium', 'hard', 'extreme']
+    const EVERY_TIER = ['easy', 'medium', 'hard', 'extreme'];
+    const EVERY_LABEL = EVERY_TIER
         .map(tier => labelFor('frontend', tier));
 
     it('starts a branch sitting at whichever tier the draw picked', async () => {
@@ -255,14 +277,16 @@ describe('a player who reached a tier', () => {
     it('meets more than one tier inside a single branch sitting', async () => {
         const sitting = await sitFor(state.player, 'frontend', 10);
 
-        expect(new Set(sitting.categories).size).toBeGreaterThan(1);
+        const distinctCategories = new Set(sitting.categories);
+        expect(distinctCategories.size).toBeGreaterThan(1);
     });
 
     it('has the tier they reached remembered', async () => {
         await sitFor(state.player, 'frontend', 10);
 
+        const tier = await tierStore.tierFor(state.player, 'frontend');
         expect(['easy', 'medium', 'hard', 'extreme'])
-            .toContain(await tierStore.tierFor(state.player, 'frontend'));
+            .toContain(tier);
     });
 
     // QUIZ-153. Resuming belongs to the role test, which still climbs. A branch
@@ -275,13 +299,15 @@ describe('a player who reached a tier', () => {
 
         const sitting = await sitFor(state.player, 'frontend', 10);
 
-        expect(new Set(sitting.categories).size).toBeGreaterThan(1);
+        const distinctCategories = new Set(sitting.categories);
+        expect(distinctCategories.size).toBeGreaterThan(1);
     });
 
     it("keeps one quiz's tier out of another's", async () => {
         await sitFor(state.player, 'frontend', 10);
 
-        expect(await tierStore.tierFor(state.player, 'concurrency')).toBeNull();
+        const tier = await tierStore.tierFor(state.player, 'concurrency');
+        expect(tier).toBeNull();
     });
 
     it('is a stranger again without a GUID, with the whole bank to draw from', async () => {
@@ -296,6 +322,7 @@ describe('a player who reached a tier', () => {
     it('leaves a survey out of the store, which has no tier to reach', async () => {
         await sitFor(state.player, 'leadership', 4);
 
-        expect(await tierStore.tierFor(state.player, 'leadership')).toBeNull();
+        const tier = await tierStore.tierFor(state.player, 'leadership');
+        expect(tier).toBeNull();
     });
 });

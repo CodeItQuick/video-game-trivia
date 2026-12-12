@@ -27,7 +27,8 @@ beforeEach(async () => {
 afterEach(() => vi.restoreAllMocks());
 
 const statisticsOf = async (sessionId) => {
-    const response = await server.app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+    const statisticsRequest = { method: 'GET', url: `/api/statistics?session_id=${sessionId}` };
+    const response = await server.app.inject(statisticsRequest);
     return JSON.parse(response.body);
 };
 
@@ -41,7 +42,9 @@ describe('the belief audit', () => {
     });
 
     it('names the measured claim and its sources beside each folklore one', async () => {
-        vi.spyOn(Math, 'random').mockImplementation(seededRandom(SOME_FOLKLORE_WRONG));
+        const randomSpy = vi.spyOn(Math, 'random');
+        const seeded = seededRandom(SOME_FOLKLORE_WRONG);
+        randomSpy.mockImplementation(seeded);
         const sessionId = await playToGameOver(server.app,'security');
 
         const { beliefAudit: audit } = await statisticsOf(sessionId);
@@ -58,7 +61,9 @@ describe('the belief audit', () => {
     });
 
     it('is an empty list, not a missing one, for a researched run with no folklore wrong', async () => {
-        vi.spyOn(Math, 'random').mockImplementation(seededRandom(NO_FOLKLORE_WRONG));
+        const randomSpy = vi.spyOn(Math, 'random');
+        const seeded = seededRandom(NO_FOLKLORE_WRONG);
+        randomSpy.mockImplementation(seeded);
         const sessionId = await playToGameOver(server.app,'security');
 
         const stats = await statisticsOf(sessionId);

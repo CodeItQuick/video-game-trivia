@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 import { storeResults } from './support/results.js';
 
-const require = createRequire(import.meta.url);
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
 const {
     InMemoryResultsRepository,
     PostgresResultsRepository,
@@ -37,13 +38,15 @@ describe('InMemoryResultsRepository', () => {
 
         await repository.save(SITTING);
 
-        expect(await repository.findById('session-1')).toEqual(SITTING);
+        const found = await repository.findById('session-1');
+        expect(found).toEqual(SITTING);
     });
 
     it('returns null for a session it never stored', async () => {
         const repository = new InMemoryResultsRepository();
 
-        expect(await repository.findById('session-1')).toBeNull();
+        const found = await repository.findById('session-1');
+        expect(found).toBeNull();
     });
 
     it('keeps the later sitting when a session id is saved twice', async () => {
@@ -62,13 +65,15 @@ describe('createResultsRepository', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
         vi.stubEnv('DATABASE_URL');
 
-        expect(createResultsRepository()).toBeInstanceOf(InMemoryResultsRepository);
+        const repository = createResultsRepository();
+        expect(repository).toBeInstanceOf(InMemoryResultsRepository);
     });
 
     it('selects Postgres when DATABASE_URL names a database', () => {
         vi.stubEnv('DATABASE_URL', UNREACHABLE);
 
-        expect(createResultsRepository()).toBeInstanceOf(PostgresResultsRepository);
+        const repository = createResultsRepository();
+        expect(repository).toBeInstanceOf(PostgresResultsRepository);
     });
 });
 
@@ -76,7 +81,8 @@ describe('createResultsRepository', () => {
 // picks Postgres. The sitting must survive that, minus its durability.
 describe('PostgresResultsRepository with the database down', () => {
     it('saves without throwing', async () => {
-        const saving = repositoryWithoutADatabase().save(SITTING);
+        const repository = repositoryWithoutADatabase();
+        const saving = repository.save(SITTING);
         await expect(saving).resolves.toBeUndefined();
     });
 
@@ -85,11 +91,13 @@ describe('PostgresResultsRepository with the database down', () => {
 
         await repository.save(SITTING);
 
-        expect(await repository.findById('session-1')).toEqual(SITTING);
+        const found = await repository.findById('session-1');
+        expect(found).toEqual(SITTING);
     });
 
     it('returns null for a session it never stored', async () => {
-        const record = await repositoryWithoutADatabase().findById('session-1');
+        const repository = repositoryWithoutADatabase();
+        const record = await repository.findById('session-1');
         expect(record).toBeNull();
     });
 });

@@ -7,10 +7,10 @@ import { tierWithoutADatabase } from './support/player-tier.js';
 QUIZ-119. The tier a player reached is already stored per quiz. The track
 reads it back, in one query rather than one per branch.
 */
-const require = createRequire(import.meta.url);
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
 const { InMemoryPlayerTier } = require('../src/player-tier');
 const { concurrencyHardDevopsUnsat, concurrencyUnsat, nothingRead } = require('./fixtures/track-rating.json');
-const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 
 describe('InMemoryPlayerTier.tiersFor', () => {
     it('reads every quiz the caller asks about in one answer', async () => {
@@ -18,7 +18,8 @@ describe('InMemoryPlayerTier.tiersFor', () => {
         await tiers.record('player-1', 'concurrency', 'hard');
         await tiers.record('player-1', 'security', 'easy');
 
-        expect(await tiers.tiersFor('player-1', ['concurrency', 'security'])).toEqual({
+        const read = await tiers.tiersFor('player-1', ['concurrency', 'security']);
+        expect(read).toEqual({
             concurrency: 'hard', security: 'easy'
         });
     });
@@ -27,14 +28,16 @@ describe('InMemoryPlayerTier.tiersFor', () => {
         const tiers = new InMemoryPlayerTier();
         await tiers.record('player-1', 'concurrency', 'hard');
 
-        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual(concurrencyHardDevopsUnsat);
+        const read = await tiers.tiersFor('player-1', ['concurrency', 'devops']);
+        expect(read).toEqual(concurrencyHardDevopsUnsat);
     });
 
     it('keeps one player out of another player\'s ratings', async () => {
         const tiers = new InMemoryPlayerTier();
         await tiers.record('player-1', 'concurrency', 'extreme');
 
-        expect(await tiers.tiersFor('player-2', ['concurrency'])).toEqual(concurrencyUnsat);
+        const read = await tiers.tiersFor('player-2', ['concurrency']);
+        expect(read).toEqual(concurrencyUnsat);
     });
 });
 
@@ -43,11 +46,13 @@ describe('PostgresPlayerTier.tiersFor', () => {
         const tiers = tierWithoutADatabase();
         await tiers.record('player-1', 'concurrency', 'extreme');
 
-        expect(await tiers.tiersFor('player-1', ['concurrency', 'devops'])).toEqual(nothingRead);
+        const read = await tiers.tiersFor('player-1', ['concurrency', 'devops']);
+        expect(read).toEqual(nothingRead);
     });
 
     it('asks nothing when the caller asks about no quizzes', async () => {
-        const tiers = await tierWithoutADatabase().tiersFor('player-1', []);
+        const store = tierWithoutADatabase();
+        const tiers = await store.tiersFor('player-1', []);
         expect(tiers).toEqual({});
     });
 });
@@ -64,7 +69,8 @@ describe('GET /api/track ratings', () => {
     const WRONG = 1;
 
     beforeEach(async () => {
-        vi.spyOn(Math, 'random').mockReturnValue(0);
+        const random = vi.spyOn(Math, 'random');
+        random.mockReturnValue(0);
         const ready = await readyApp();
         app = ready.fastify;
     });
@@ -72,7 +78,8 @@ describe('GET /api/track ratings', () => {
     afterEach(() => vi.restoreAllMocks());
 
     const trackFor = async (query) => {
-        const response = await app.inject({ method: 'GET', url: `/api/track${query}` });
+        const url = `/api/track${query}`;
+        const response = await app.inject({ method: 'GET', url });
         return JSON.parse(response.body);
     };
 
@@ -86,18 +93,20 @@ describe('GET /api/track ratings', () => {
     Plays one question of a quiz, which is what puts a tier in the store.
     */
     const sit = async (playerId, questionerType, answerIndex = WRONG) => {
-        const response = await app.inject({
-            method: 'GET', url: `/api/?questioner_type=${questionerType}&player_id=${playerId}`
-        });
+        const startUrl = `/api/?questioner_type=${questionerType}&player_id=${playerId}`;
+        const response = await app.inject({ method: 'GET', url: startUrl });
         const start = JSON.parse(response.body);
-        await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${start.sessionId}` });
-        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${start.sessionId}&answer_idx=${answerIndex}` });
+        const askUrl = `/api/ask-question?session_id=${start.sessionId}`;
+        await app.inject({ method: 'GET', url: askUrl });
+        const answerUrl = `/api/answer-question?session_id=${start.sessionId}&answer_idx=${answerIndex}`;
+        await app.inject({ method: 'GET', url: answerUrl });
     };
 
     it('rates a branch the player has never sat as not started', async () => {
         const branches = await branchesFor('?player_id=stranger');
 
-        expect(find(branches, 'concurrency').rating)
+        const concurrency = find(branches, 'concurrency');
+        expect(concurrency.rating)
             .toEqual({ level: 0, label: 'Not started', progress: 0, threshold: 0 });
     });
 
@@ -108,8 +117,9 @@ describe('GET /api/track ratings', () => {
 
         const branches = await branchesFor('?player_id=accurate-player');
 
-        expect(find(branches, 'concurrency').rating.accuracy).toBeUndefined();
-        expect(find(branches, 'concurrency').rating.tier).toBeUndefined();
+        const concurrency = find(branches, 'concurrency');
+        expect(concurrency.rating.accuracy).toBeUndefined();
+        expect(concurrency.rating.tier).toBeUndefined();
     });
 
     it('rates a branch the player has opened, however the answer went', async () => {
@@ -119,8 +129,9 @@ describe('GET /api/track ratings', () => {
 
         // A wrong first answer floors progress at zero, which is still the
         // bottom rung rather than "Not started": the player did try.
-        expect(find(branches, 'concurrency').rating.label).toBe('Junior');
-        expect(find(branches, 'concurrency').rating.level).toBe(1);
+        const concurrency = find(branches, 'concurrency');
+        expect(concurrency.rating.label).toBe('Junior');
+        expect(concurrency.rating.level).toBe(1);
     });
 
     it('carries the threshold the branch is measured against', async () => {
@@ -129,7 +140,8 @@ describe('GET /api/track ratings', () => {
         const branches = await branchesFor('?player_id=returning-player');
 
         // Six top-tier questions of a 400-top bank.
-        expect(find(branches, 'concurrency').rating.threshold).toBe(2400);
+        const concurrency = find(branches, 'concurrency');
+        expect(concurrency.rating.threshold).toBe(2400);
     });
 
     it('leaves the other branches of the track unrated by that sitting', async () => {
@@ -137,7 +149,8 @@ describe('GET /api/track ratings', () => {
 
         const branches = await branchesFor('?player_id=one-branch-only');
 
-        expect(find(branches, 'security').rating.level).toBe(0);
+        const security = find(branches, 'security');
+        expect(security.rating.level).toBe(0);
     });
 
     it('rates every branch that has a bank', async () => {
@@ -205,12 +218,11 @@ describe('GET /api/track ratings', () => {
 
     it('reports progress on the branch a sitting actually answered', async () => {
         await sit('earner', 'concurrency', RIGHT);
-        const [answered] = QuestionerFactory.create('concurrency').easy;
-
         const branches = await branchesFor('?player_id=earner');
 
         // A first right answer earns the question's MMR (branch-progress.js:41).
-        expect(find(branches, 'concurrency').progress).toEqual({ progress: answered.mmr(), complete: false });
+        const concurrency = find(branches, 'concurrency');
+        expect(concurrency.progress).toEqual({ progress: 100, complete: false });
     });
 
     it('leaves every other branch of the track at zero', async () => {
@@ -218,7 +230,8 @@ describe('GET /api/track ratings', () => {
 
         const branches = await branchesFor('?player_id=narrow-earner');
 
-        expect(find(branches, 'security').progress).toEqual({ progress: 0, complete: false });
+        const security = find(branches, 'security');
+        expect(security.progress).toEqual({ progress: 0, complete: false });
     });
 
     // Progress never goes below zero, so a player who opens a branch badly can
@@ -230,7 +243,8 @@ describe('GET /api/track ratings', () => {
         const branches = await branchesFor('?player_id=unlucky');
 
         // Two wrong answers floor at zero (branch-progress.js:59).
-        expect(find(branches, 'security').progress).toEqual({ progress: 0, complete: false });
+        const security = find(branches, 'security');
+        expect(security.progress).toEqual({ progress: 0, complete: false });
     });
 
     it('rates every built branch as not started when no player is named', async () => {

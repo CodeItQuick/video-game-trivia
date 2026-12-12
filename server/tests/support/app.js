@@ -1,6 +1,9 @@
 import { createRequire } from 'node:module';
 
-const require = createRequire(import.meta.url);
+const thisModuleUrl = import.meta.url;
+const require = createRequire(thisModuleUrl);
+
+const isAppOrDomainModule = key => key.includes('app.js') || key.includes('domain/dist');
 
 /**
 A Fastify instance that has never seen another test's state. app.js holds the
@@ -13,8 +16,9 @@ session store while agreeing about the snapshots, the way two processes and
 one database do in production.
 */
 export function buildHandler() {
-    for (const key of Object.keys(require.cache)) {
-        if (key.includes('app.js') || key.includes('domain/dist')) {
+    const cachedModules = Object.keys(require.cache);
+    for (const key of cachedModules) {
+        if (isAppOrDomainModule(key)) {
             delete require.cache[key];
         }
     }

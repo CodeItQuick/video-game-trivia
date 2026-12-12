@@ -7,7 +7,8 @@ import { RIGHT_ON_A_ZERO_DRAW, sitQuestions, stemsOf } from './support/sittings.
 
 // The app reaches its stores through require, so an import here would build a
 // second in-memory store and read an empty one.
-const require = createRequire(import.meta.url);
+const thisModuleUrl = import.meta.url;
+const require = createRequire(thisModuleUrl);
 
 /**
 QUIZ-133. The role sitting draws from thirteen banks. Filing its answers
@@ -20,7 +21,9 @@ const state = { nextPlayer: 0 };
 // The sitting draws its banks and questions at random. A seeded draw repeats on
 // every run, so a count of branches cannot come up short by chance.
 beforeEach(async () => {
-    vi.spyOn(Math, 'random').mockImplementation(seededRandom(1));
+    const randomSpy = vi.spyOn(Math, 'random');
+    const seeded = seededRandom(1);
+    randomSpy.mockImplementation(seeded);
     state.handler = await readyApp();
     state.nextPlayer++;
     state.player = `role-player-${state.nextPlayer}`;
@@ -32,7 +35,8 @@ afterEach(() => vi.restoreAllMocks());
 Sits the role test as this player, answering `count` questions with `answerIndex`.
 */
 async function sitRoleTest(playerId, count, answerIndex = 1) {
-    const { start, asked, answers } = await sitQuestions(state.handler.fastify, `questioner_type=backend-developer&player_id=${playerId}`, count, answerIndex);
+    const query = `questioner_type=backend-developer&player_id=${playerId}`;
+    const { start, asked, answers } = await sitQuestions(state.handler.fastify, query, count, answerIndex);
     return { ...start, asked: stemsOf(asked), answers };
 }
 
@@ -55,7 +59,8 @@ describe('the role test starts at all', () => {
     it('serves ten questions that are not blank', async () => {
         const sitting = await sitRoleTest(state.player, 10);
 
-        expect(sitting.asked.filter(Boolean)).toHaveLength(10);
+        const nonBlank = sitting.asked.filter(Boolean);
+        expect(nonBlank).toHaveLength(10);
     });
 });
 
@@ -101,9 +106,11 @@ describe('crediting a role sitting to the banks it drew from', () => {
         const answered = createAnsweredQuestions();
         await sitRoleTest(state.player, 10);
 
-        const accuracy = await answered.accuracyFor(state.player, branchTypes());
+        const types = branchTypes();
+        const accuracy = await answered.accuracyFor(state.player, types);
 
-        const graded = Object.values(accuracy).reduce((total, branch) => total + branch.answered, 0);
+        const branchAccuracies = Object.values(accuracy);
+        const graded = branchAccuracies.reduce((total, branch) => total + branch.answered, 0);
         expect(graded).toBe(10);
     });
 
@@ -119,7 +126,8 @@ describe('the tier a role sitting reaches', () => {
     it('is recorded under the track, not under a branch', async () => {
         await sitRoleTest(state.player, 10);
 
-        const tier = await tiers().tierFor(state.player, 'backend-developer');
+        const store = tiers();
+        const tier = await store.tierFor(state.player, 'backend-developer');
         expect(tier)
             .toMatch(/^(easy|medium|hard|extreme)$/);
     });
@@ -134,18 +142,20 @@ describe('the tier a role sitting reaches', () => {
         });
         const branchTiers = await Promise.all(reads);
 
-        expect(branchTiers.filter(Boolean)).toEqual([]);
+        const reachedTiers = branchTiers.filter(Boolean);
+        expect(reachedTiers).toEqual([]);
     });
 
     // One answer moves nothing: the climb needs two consecutive correct or
     // three consecutive wrong. So the tier read back is the tier it started
     // from, which is the resume QUIZ-075 promised and never delivered here.
     it('starts the next role test where the last one reached', async () => {
-        await tiers().record(state.player, 'backend-developer', 'hard');
+        const store = tiers();
+        await store.record(state.player, 'backend-developer', 'hard');
 
         await sitRoleTest(state.player, 1);
 
-        const tier = await tiers().tierFor(state.player, 'backend-developer');
+        const tier = await store.tierFor(state.player, 'backend-developer');
 
         expect(tier).toBe('hard');
     });
@@ -153,7 +163,8 @@ describe('the tier a role sitting reaches', () => {
     it('starts a first role test at easy, like every new player', async () => {
         await sitRoleTest(state.player, 1);
 
-        const tier = await tiers().tierFor(state.player, 'backend-developer');
+        const store = tiers();
+        const tier = await store.tierFor(state.player, 'backend-developer');
 
         expect(tier).toBe('easy');
     });
@@ -163,7 +174,8 @@ describe('a player who sits the role test twice', () => {
     // QUIZ-513. A wrong answer comes back by design (QUIZ-079), so the rule is
     // about right answers, and the draw is fixed so that every answer is right.
     it('is not asked again a question they answered correctly', async () => {
-        vi.mocked(Math.random).mockReturnValue(0);
+        const randomSpy = vi.mocked(Math.random);
+        randomSpy.mockReturnValue(0);
         const first = await sitRoleTest(state.player, 10, RIGHT_ON_A_ZERO_DRAW);
         const second = await sitRoleTest(state.player, 10, RIGHT_ON_A_ZERO_DRAW);
 
@@ -176,7 +188,8 @@ describe('a player who sits the role test twice', () => {
 
     it('does not filter one sitting by another player history', async () => {
         await sitRoleTest(state.player, 10);
-        const other = await sitRoleTest(`${state.player}-other`, 10);
+        const otherPlayer = `${state.player}-other`;
+        const other = await sitRoleTest(otherPlayer, 10);
 
         const stems = other.asked.filter(stem => stem.length > 0);
         expect(stems).toHaveLength(10);
@@ -186,7 +199,8 @@ describe('a player who sits the role test twice', () => {
         const first = await sitRoleTest(state.player, 10);
         const second = await sitRoleTest(state.player, 0);
 
-        expect(second.questionsRemaining).toBe(first.questionsRemaining - 10);
+        const explored = first.questionsRemaining - second.questionsRemaining;
+        expect(explored).toBe(10);
     });
 });
 
@@ -196,13 +210,16 @@ describe('a single-bank sitting is unchanged', () => {
         const answered = createAnsweredQuestions();
         const app = state.handler.fastify;
 
-        const start = await app.inject({
+        const startRequest = {
             method: 'GET',
             url: `/api/?questioner_type=security&player_id=${state.player}`,
-        });
+        };
+        const start = await app.inject(startRequest);
         const { sessionId } = JSON.parse(start.body);
-        await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+        const askRequest = { method: 'GET', url: `/api/ask-question?session_id=${sessionId}` };
+        await app.inject(askRequest);
+        const answerRequest = { method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` };
+        await app.inject(answerRequest);
 
         const keys = await answered.keysFor(state.player, 'security');
 

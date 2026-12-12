@@ -41,53 +41,67 @@ const verifyLocally = candidate =>
 const localVerifier = () => createTokenVerifier({ verify: verifyLocally });
 
 const request = ({ headers = {}, query = {} } = {}) => ({ headers, query });
-const withToken = (value, query = {}) => request({ headers: { authorization: `Bearer ${value}` }, query });
+const withToken = (value, query = {}) => {
+    const headers = { authorization: `Bearer ${value}` };
+    return request({ headers, query });
+};
 
 describe('reading the bearer token off a request', () => {
     it('finds the token', () => {
-        const found = bearerToken(withToken('abc'));
+        const asked = withToken('abc');
+        const found = bearerToken(asked);
         expect(found).toBe('abc');
     });
 
     it('accepts the scheme in any case, because clients differ', () => {
         const asked = request({ headers: { authorization: 'bearer abc' } });
-        expect(bearerToken(asked)).toBe('abc');
+        const found = bearerToken(asked);
+        expect(found).toBe('abc');
     });
 
     it('finds nothing when there is no header', () => {
-        const found = bearerToken(request());
+        const asked = request();
+        const found = bearerToken(asked);
         expect(found).toBeNull();
     });
 
     it('ignores a scheme that is not bearer', () => {
         const asked = request({ headers: { authorization: 'Basic abc' } });
-        expect(bearerToken(asked)).toBeNull();
+        const found = bearerToken(asked);
+        expect(found).toBeNull();
     });
 
     it('ignores a header with no token after the scheme', () => {
         const asked = request({ headers: { authorization: 'Bearer' } });
-        expect(bearerToken(asked)).toBeNull();
+        const found = bearerToken(asked);
+        expect(found).toBeNull();
     });
 });
 
 describe('a request carrying a valid token', () => {
     it('is the token subject', async () => {
-        const identity = await resolvePlayer(withToken(await token()), localVerifier());
+        const signed = await token();
+        const asked = withToken(signed);
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.playerId).toBe('auth0|abc123');
     });
 
     it('ignores the query param, so nobody can name someone else', async () => {
-        const identity = await resolvePlayer(
-            withToken(await token(), { player_id: 'somebody-elses-guid' }),
-            localVerifier(),
-        );
+        const signed = await token();
+        const asked = withToken(signed, { player_id: 'somebody-elses-guid' });
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.playerId).toBe('auth0|abc123');
     });
 
     it('is not refused', async () => {
-        const identity = await resolvePlayer(withToken(await token()), localVerifier());
+        const signed = await token();
+        const asked = withToken(signed);
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.refused).toBe(false);
     });
@@ -97,7 +111,9 @@ describe('a request carrying a token that does not verify', () => {
     it('is refused when the signature is forged', async () => {
         const forged = await token({ key: otherKeys.privateKey });
 
-        const identity = await resolvePlayer(withToken(forged), localVerifier());
+        const asked = withToken(forged);
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.refused).toBe(true);
     });
@@ -105,7 +121,9 @@ describe('a request carrying a token that does not verify', () => {
     it('is refused when the token has expired', async () => {
         const expired = await token({ expiresIn: '-1m' });
 
-        const identity = await resolvePlayer(withToken(expired), localVerifier());
+        const asked = withToken(expired);
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.refused).toBe(true);
     });
@@ -113,7 +131,9 @@ describe('a request carrying a token that does not verify', () => {
     it('is refused when the token was minted for another API', async () => {
         const wrongAudience = await token({ audience: 'https://someone-else/api' });
 
-        const identity = await resolvePlayer(withToken(wrongAudience), localVerifier());
+        const asked = withToken(wrongAudience);
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.refused).toBe(true);
     });
@@ -121,13 +141,17 @@ describe('a request carrying a token that does not verify', () => {
     it('is refused when the token came from another tenant', async () => {
         const wrongIssuer = await token({ issuer: 'https://attacker.example.com/' });
 
-        const identity = await resolvePlayer(withToken(wrongIssuer), localVerifier());
+        const asked = withToken(wrongIssuer);
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.refused).toBe(true);
     });
 
     it('is refused when the token is not a token at all', async () => {
-        const identity = await resolvePlayer(withToken('not-a-jwt'), localVerifier());
+        const asked = withToken('not-a-jwt');
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.refused).toBe(true);
     });
@@ -135,10 +159,9 @@ describe('a request carrying a token that does not verify', () => {
     it('names no player, so a refused request cannot fall through', async () => {
         const forged = await token({ key: otherKeys.privateKey });
 
-        const identity = await resolvePlayer(
-            withToken(forged, { player_id: 'a-guid' }),
-            localVerifier(),
-        );
+        const asked = withToken(forged, { player_id: 'a-guid' });
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.playerId).toBeNull();
     });
@@ -146,19 +169,25 @@ describe('a request carrying a token that does not verify', () => {
 
 describe('a request carrying no token', () => {
     it('keeps the GUID, because the anonymous path is unchanged', async () => {
-        const identity = await resolvePlayer(request({ query: { player_id: 'a-guid' } }), localVerifier());
+        const asked = request({ query: { player_id: 'a-guid' } });
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.playerId).toBe('a-guid');
     });
 
     it('is a stranger when it sends no GUID either', async () => {
-        const identity = await resolvePlayer(request(), localVerifier());
+        const asked = request();
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.playerId).toBeNull();
     });
 
     it('is never refused', async () => {
-        const identity = await resolvePlayer(request(), localVerifier());
+        const asked = request();
+        const verifier = localVerifier();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity.refused).toBe(false);
     });
@@ -168,14 +197,15 @@ const unconfigured = () => createTokenVerifier({ env: {} });
 
 describe('a server with no tenant configured', () => {
     it('cannot check tokens', () => {
-        expect(unconfigured().configured).toBe(false);
+        const verifier = unconfigured();
+        expect(verifier.configured).toBe(false);
     });
 
     it('ignores a token rather than refusing it, because the fault is local', async () => {
-        const identity = await resolvePlayer(
-            withToken(await token(), { player_id: 'a-guid' }),
-            unconfigured(),
-        );
+        const signed = await token();
+        const asked = withToken(signed, { player_id: 'a-guid' });
+        const verifier = unconfigured();
+        const identity = await resolvePlayer(asked, verifier);
 
         expect(identity).toEqual({ playerId: 'a-guid', refused: false });
     });
@@ -241,6 +271,7 @@ describe('the routes that read a player id', () => {
             url: '/api/?questioner_type=security&player_id=a-guid',
         });
 
-        expect(JSON.parse(response.body).gameInstanceMade).toBe(true);
+        const body = JSON.parse(response.body);
+        expect(body.gameInstanceMade).toBe(true);
     });
 });

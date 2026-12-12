@@ -21,8 +21,10 @@ beforeEach(async () => {
     server.app = ready.fastify;
 });
 
-const track = async (query = '') =>
-    await server.app.inject({ method: 'GET', url: `/api/track${query}` });
+const track = async (query = '') => {
+    const trackRequest = { method: 'GET', url: `/api/track${query}` };
+    return await server.app.inject(trackRequest);
+};
 
 describe('GET /api/track', () => {
     it('serves the backend developer track', async () => {
@@ -81,7 +83,8 @@ describe('GET /api/track', () => {
     it('names only branches of this track in dependsOn', async () => {
         const response = await track();
         const { branches } = JSON.parse(response.body);
-        const ids = new Set(branches.map(branch => branch.id));
+        const branchIds = branches.map(branch => branch.id);
+        const ids = new Set(branchIds);
 
         const required = branches.flatMap(branch => branch.dependsOn);
         const foreign = required.filter(dependency => !ids.has(dependency));
@@ -93,7 +96,8 @@ describe('GET /api/track', () => {
         const response = await track('?track=astronaut');
 
         expect(response.statusCode).toBe(404);
-        expect(JSON.parse(response.body)).toEqual({ error: 'Track not available' });
+        const body = JSON.parse(response.body);
+        expect(body).toEqual({ error: 'Track not available' });
     });
 });
 
@@ -101,7 +105,8 @@ describe('GET /api/track lessonCount', () => {
     it('counts the lessons of a branch on the AI track', async () => {
         const response = await track('?track=ai-assisted-developer');
         const { branches } = JSON.parse(response.body);
-        const counts = Object.fromEntries(branches.map(branch => [branch.id, branch.lessonCount]));
+        const countEntries = branches.map(branch => [branch.id, branch.lessonCount]);
+        const counts = Object.fromEntries(countEntries);
 
         expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'], evaluation: counts['llm-evaluation'], fundamentals: counts['llm-fundamentals'], retrieval: counts['context-retrieval'], vibe: counts['vibe-coding'], specs: counts['agent-specs'], apis: counts['llm-apis'], workflow: counts['ai-workflow'], review: counts['ai-code-review'] })
             .toEqual({ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 29, retrieval: 37, vibe: 26, specs: 35, apis: 40, workflow: 35, review: 35 });
@@ -109,9 +114,11 @@ describe('GET /api/track lessonCount', () => {
 });
 
 const completedOn = async (playerId) => {
-    const response = await track(`?track=ai-assisted-developer&player_id=${playerId}`);
+    const playerQuery = `?track=ai-assisted-developer&player_id=${playerId}`;
+    const response = await track(playerQuery);
     const { branches } = JSON.parse(response.body);
-    return Object.fromEntries(branches.map(branch => [branch.id, branch.lessonsCompleted]));
+    const completedEntries = branches.map(branch => [branch.id, branch.lessonsCompleted]);
+    return Object.fromEntries(completedEntries);
 };
 
 describe('GET /api/track lessonsCompleted', () => {
@@ -128,7 +135,8 @@ describe('GET /api/track lessonsCompleted', () => {
 });
 
 const topicsOf = async (branchId, playerId = 'topic-stranger') => {
-    const response = await track(`?track=ai-assisted-developer&player_id=${playerId}`);
+    const playerQuery = `?track=ai-assisted-developer&player_id=${playerId}`;
+    const response = await track(playerQuery);
     const { branches } = JSON.parse(response.body);
     return branches.find(branch => branch.id === branchId).topics;
 };

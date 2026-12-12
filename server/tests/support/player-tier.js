@@ -1,7 +1,8 @@
 import { createRequire } from 'node:module';
 import { UNREACHABLE } from './database.js';
 
-const require = createRequire(import.meta.url);
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
 const { PostgresPlayerTier } = require('../../src/player-tier');
 
 /**
@@ -15,4 +16,7 @@ export function tierWithoutADatabase() {
 /**
 The tier store the app would make now, read from the same environment.
 */
-export const tierStore = () => require('../../src/player-tier').createPlayerTier();
+export const tierStore = () => {
+    const playerTier = require('../../src/player-tier');
+    return playerTier.createPlayerTier();
+};

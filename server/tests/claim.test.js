@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
 import { tierStore } from './support/player-tier.js';
 
-const require = createRequire(import.meta.url);
+const thisModuleUrl = import.meta.url;
+const require = createRequire(thisModuleUrl);
 const { anonymousPlayerId } = require('./fixtures/claim.json');
 
 /**
@@ -27,7 +28,10 @@ beforeEach(async () => {
 
 afterEach(() => vi.unstubAllEnvs());
 
-const answeredStore = () => require('../src/answered-questions').createAnsweredQuestions();
+const answeredStore = () => {
+    const answeredQuestions = require('../src/answered-questions');
+    return answeredQuestions.createAnsweredQuestions();
+};
 
 /**
 A finished security sitting, as the results repository stores one.
@@ -98,7 +102,8 @@ describe('moving a browser history onto an account', () => {
 
         await answered.reassign(state.guid, state.account);
 
-        expect(await answered.wrongKeysFor(state.account, 'security')).toEqual(new Set());
+        const wrongKeys = await answered.wrongKeysFor(state.account, 'security');
+        expect(wrongKeys.size).toBe(0);
     });
 
     it('moves the tiers the browser reached', async () => {
@@ -107,7 +112,8 @@ describe('moving a browser history onto an account', () => {
 
         await tiers.reassign(state.guid, state.account);
 
-        expect(await tiers.tierFor(state.account, 'security')).toBe('hard');
+        const tier = await tiers.tierFor(state.account, 'security');
+        expect(tier).toBe('hard');
     });
 
     it('keeps the tier the account already reached', async () => {
@@ -117,7 +123,8 @@ describe('moving a browser history onto an account', () => {
 
         await tiers.reassign(state.guid, state.account);
 
-        expect(await tiers.tierFor(state.account, 'security')).toBe('extreme');
+        const tier = await tiers.tierFor(state.account, 'security');
+        expect(tier).toBe('extreme');
     });
 
     it('moves the finished results', async () => {
@@ -141,12 +148,13 @@ describe('moving a browser history onto an account', () => {
 
     it('leaves another browser alone', async () => {
         const answered = answeredStore();
+        const otherGuid = `${state.guid}-other`;
         await answered.record(state.guid, 'security', 'mine');
-        await answered.record(`${state.guid}-other`, 'security', 'theirs');
+        await answered.record(otherGuid, 'security', 'theirs');
 
         await answered.reassign(state.guid, state.account);
 
-        const keys = await answered.keysFor(`${state.guid}-other`, 'security');
+        const keys = await answered.keysFor(otherGuid, 'security');
 
         expect([...keys]).toEqual(['theirs']);
     });
@@ -235,18 +243,22 @@ describe('wiping an account', () => {
 
         await answered.record(state.account, 'security', 'key-1');
         await tiers.record(state.account, 'security', 'hard');
-        await results.save(securitySitting('s-1', state.account));
+        const sitting = securitySitting('s-1', state.account);
+        await results.save(sitting);
 
-        await Promise.all([
+        const forgetting = [
             answered.forget(state.account),
             tiers.forget(state.account),
             results.forgetPlayer(state.account),
-        ]);
+        ];
+        await Promise.all(forgetting);
 
         const keys = await answered.keysFor(state.account, 'security');
         expect(keys.size).toBe(0);
-        expect(await tiers.tierFor(state.account, 'security')).toBeNull();
-        expect(await results.findAll({ playerId: state.account, limit: 10, offset: 0 })).toEqual([]);
+        const tier = await tiers.tierFor(state.account, 'security');
+        expect(tier).toBeNull();
+        const found = await results.findAll({ playerId: state.account, limit: 10, offset: 0 });
+        expect(found).toEqual([]);
     });
 
     it('leaves a sitting that belongs to nobody alone', async () => {
@@ -257,7 +269,8 @@ describe('wiping an account', () => {
 
         await results.forgetPlayer(state.account);
 
-        expect(await results.findById('s-anon')).toEqual(anonymous);
+        const found = await results.findById('s-anon');
+        expect(found).toEqual(anonymous);
     });
 });
 
