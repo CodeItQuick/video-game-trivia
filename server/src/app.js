@@ -987,6 +987,6 @@ if (require.main === module) {
         }
 
         fastify.log.error(error)
-        process.exit(1)
+        throw error;
     });
 }
