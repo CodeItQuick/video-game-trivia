@@ -21,7 +21,7 @@ const audience = (import.meta.env.VITE_AUTH0_AUDIENCE ?? '').trim();
 /**
 True when a tenant is configured. False leaves the site anonymous-only.
 */
-export const auth0Configured = (): boolean => Boolean(domain && clientId);
+export const isAuth0Configured = (): boolean => Boolean(domain && clientId);
 
 export const auth0Audience = (): string => audience;
 
@@ -40,7 +40,7 @@ export type Auth0Vue = {
 The SDK's composable, once the plugin is installed. Undefined until then, and
 undefined forever when no tenant is configured.
 
-It is set by `installAuth0`, which `main.ts` awaits before mounting, so no
+It is set by `didInstallAuth0`, which `main.ts` awaits before mounting, so no
 component's setup can run while this is still resolving.
 */
 const auth0State: { useAuth0Hook?: () => Auth0Vue } = {};
@@ -54,8 +54,8 @@ The SDK is imported dynamically so a deployment with no tenant never
 downloads it, and a broken tenant cannot stop the app from mounting: a
 failure here leaves the site anonymous rather than blank.
 */
-export async function installAuth0(app: App): Promise<boolean> {
-  if (!auth0Configured()) return false;
+export async function didInstallAuth0(app: App): Promise<boolean> {
+  if (!isAuth0Configured()) return false;
 
   try {
     const { createAuth0, useAuth0 } = await import('@auth0/auth0-vue');

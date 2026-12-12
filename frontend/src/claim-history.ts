@@ -13,7 +13,7 @@ It runs once per account per browser. The marker is local because the claim
 is local: only this browser knows its GUID, and only this browser can be
 wrong about having sent it.
 */
-export async function claimHistory(
+export async function didClaimHistory(
   hostAddress: string,
   token: string | null,
 ): Promise<boolean> {

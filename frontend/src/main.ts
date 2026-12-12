@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
-import { installAuth0 } from './auth'
+import { didInstallAuth0 } from './auth'
 
 const app = createApp(App)
 
@@ -9,7 +9,7 @@ const app = createApp(App)
 // can run while the SDK is still loading. A checkout with no tenant, or a
 // tenant that will not load, mounts anonymous rather than blank.
 try {
-  await installAuth0(app)
+  await didInstallAuth0(app)
 } finally {
   app.mount('#app')
 }

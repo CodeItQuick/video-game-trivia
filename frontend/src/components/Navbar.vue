@@ -1,6 +1,6 @@
 ﻿<script setup lang="ts">
 import { useAuthSession } from '../auth-session';
-import { deleteAccount } from '../delete-account';
+import { didDeleteAccount } from '../delete-account';
 
 interface NavItem {
   id: string;
@@ -45,7 +45,7 @@ const session = useAuthSession();
 const removeAccount = async () => {
   if (!window.confirm('Delete your account and every result kept against it? This cannot be undone.')) return;
 
-  const deleted = await deleteAccount(props.hostAddress, await session.token());
+  const deleted = await didDeleteAccount(props.hostAddress, await session.token());
   if (deleted) session.logOut();
 };
 </script>
