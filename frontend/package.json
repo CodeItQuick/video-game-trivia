@@ -10,7 +10,7 @@
     "check:tokens": "node scripts/check-tokens.mjs",
     "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --environment jsdom",
     "mutate": "stryker run --buildCommand \"\" --mutate",
-    "lint": "eslint test"
+    "lint": "eslint test src"
   },
   "dependencies": {
     "@auth0/auth0-vue": "^2.9.0",

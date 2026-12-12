@@ -1,4 +1,4 @@
-// Lints the tests only, with the writing-tests rules.
+// Lints the tests and src, with the writing-tests rules.
 import parser from '@typescript-eslint/parser';
 import aiFeedback from 'eslint-plugin-ai-feedback';
 import sonarjs from 'eslint-plugin-sonarjs';
