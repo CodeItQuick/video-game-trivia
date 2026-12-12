@@ -15,8 +15,10 @@ if (!area) {
 
 const ids = claimsWithoutLesson(allLessons, citationsByStem, area);
 if (ids.length === 0) {
-    console.error(`${area}: no strong or moderate key claim without a lesson. Check the area name.`);
+    const message = `${area}: no strong or moderate key claim without a lesson. Check the area name.`;
+    console.error(message);
     process.exit(1);
 }
 for (const id of ids) console.log(id);
-console.log(`${area}: ${ids.length} claims have no lesson`);
+const summary = `${area}: ${ids.length} claims have no lesson`;
+console.log(summary);

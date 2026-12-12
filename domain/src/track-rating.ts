@@ -58,10 +58,18 @@ export function trackRating(standings: readonly (BranchStanding | null)[]): Trac
 
     // A role whose banks are all unreadable has nothing to divide by, which
     // is a score of zero rather than a division by zero.
-    const score = needed === 0 ? 0 : Math.min(100, Math.round((earned / needed) * 100));
+    const score = scoreOf(earned, needed);
     return {
         score,
         complete: rateable.filter(standing => standing.complete).length,
         rateable: rateable.length,
     };
+}
+
+function scoreOf(earned: number, needed: number): number {
+    if (needed === 0) return 0;
+
+    const percentage = (earned / needed) * 100;
+    const roundedPercentage = Math.round(percentage);
+    return Math.min(100, roundedPercentage);
 }

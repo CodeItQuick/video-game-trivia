@@ -4,29 +4,39 @@ import {Game} from './game.js';
 import {ConsoleWrapper} from "./console-wrapper";
 
 // prompt resolves a string, so this coerces it as the global isNaN did (QUIZ-874).
-const isNotANumber = (value: unknown) => Number.isNaN(Number(value));
+const isNotANumber = (value: unknown) => {
+    const number = Number(value);
+    return Number.isNaN(number);
+};
+
+const isOutOfRange = (value: number, lowerBound: number, upperBound: number) =>
+    isNotANumber(value) || value < lowerBound || value > upperBound;
 
 const gamePrompter = {
     async promptNames(numberOfPlayers: number) {
         const playerNames: string[] = [];
         let playerIndex = 0;
         while (playerNames.length < numberOfPlayers) {
-            playerNames.push(await prompt(`What is the name of the ${playerIndex + 1} player? `) as string);
+            const question = `What is the name of the ${playerIndex + 1} player? `;
+            const playerName = await prompt(question) as string;
+            playerNames.push(playerName);
             playerIndex++;
         }
         return playerNames;
     },
     async promptNumber(lowerBound: number = 0, upperBound: number = 8, queryName: string = `players`) {
         let numberPrompt: number = NaN;
-        while (isNotANumber(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
-            numberPrompt = await prompt(`How many ${queryName}s in the game? Up to ${upperBound} ${queryName}s supported: `) as number;
+        while (isOutOfRange(numberPrompt, lowerBound, upperBound)) {
+            const question = `How many ${queryName}s in the game? Up to ${upperBound} ${queryName}s supported: `;
+            numberPrompt = await prompt(question) as number;
         }
         return numberPrompt;
     },
     async promptAnswer(lowerBound: number = 0, upperBound: number = 8, queryName: string = `answers`) {
         let numberPrompt: number = NaN;
-        while (isNotANumber(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
-            numberPrompt = await prompt(`Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `) as number;
+        while (isOutOfRange(numberPrompt, lowerBound, upperBound)) {
+            const question = `Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `;
+            numberPrompt = await prompt(question) as number;
         }
         return numberPrompt;
     }
@@ -44,7 +54,8 @@ export class GameRunner {
         runner?: typeof gamePrompter,
     } = {}): Promise<[any, Game]> {
         const { Questioner } = await import('./questioners/questioner.js');
-        const game = new Game(new Questioner(), consoleWrapper);
+        const questioner = new Questioner();
+        const game = new Game(questioner, consoleWrapper);
         return [runner, game];
     }
 
@@ -57,7 +68,8 @@ export class GameRunner {
     }
 
     private static evaluateAnswer(game: Game, answerIndex: number): boolean {
-        console.log(`ANSWER:  ${answerIndex}`);
+        const answerLine = `ANSWER:  ${answerIndex}`;
+        console.log(answerLine);
         const result = game.answerQuestion(answerIndex);
         if (result.isCorrect) {
             game.correctAnswer();

@@ -26,7 +26,8 @@ The first citation seen for each claim id.
 */
 export function claimsById(citations: Citations): Map<string, PracticeCitation> {
     const byId = new Map<string, PracticeCitation>();
-    for (const stemCitations of Object.values(citations)) {
+    const citationLists = Object.values(citations);
+    for (const stemCitations of citationLists) {
         for (const citation of stemCitations) {
             if (!byId.has(citation.claimId)) byId.set(citation.claimId, citation);
         }
@@ -50,7 +51,8 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
     }
 
     // A stem counts once, and only when a listed claim carries the lesson's area.
-    const citedStems = Object.values(citations).filter(stemCitations => {
+    const citationLists = Object.values(citations);
+    const citedStems = citationLists.filter(stemCitations => {
         return stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area);
     });
     const questionCount = citedStems.length;
@@ -101,7 +103,8 @@ QUIZ-657. QUIZ-676: the last lesson ends the branch, so it never wraps.
 export function nextLessonOf(
     lessons: readonly Lesson[], lesson: Lesson, groups: readonly LessonGroup[] = lessonGroups[lesson.area] ?? [],
 ): { id: string; title: string } | undefined {
-    const ordered = readingOrder(lessons, lesson.area, groups).map(placed => placed.lesson);
+    const placedLessons = readingOrder(lessons, lesson.area, groups);
+    const ordered = placedLessons.map(placed => placed.lesson);
     const position = ordered.findIndex(candidate => candidate.id === lesson.id);
     // A lesson no group lists is off the path, so it leads nowhere.
     if (position === -1) return undefined;
@@ -156,12 +159,14 @@ export function branchTopics(
     groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
 ): { title: string; lessonIds: string[] }[] {
     const areaLessons = lessons.filter(lesson => lesson.area === area);
-    const ofArea = new Set(areaLessons.map(lesson => lesson.id));
+    const areaLessonIds = areaLessons.map(lesson => lesson.id);
+    const ofArea = new Set(areaLessonIds);
     const grouped = groups.map(group => {
         const lessonIds = group.lessonIds.filter(id => ofArea.has(id));
         return { title: group.title, lessonIds };
     });
-    const groupTitles = new Set(groups.map(group => group.title));
+    const titles = groups.map(group => group.title);
+    const groupTitles = new Set(titles);
     const unclaimed = categories.filter(category => !groupTitles.has(category));
     const ungrouped = unclaimed.map(title => ({ title, lessonIds: [] }));
     return [...grouped, ...ungrouped];

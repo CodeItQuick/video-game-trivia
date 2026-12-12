@@ -14,7 +14,8 @@ not stored. The two therefore disagree for a returning player, and the map
 reads as coverage with the current run's accuracy beside it.
 */
 function masteryMap(bank, performance) {
-    const correctByTag = new Map(performance.map(tag => [tag.tag, tag.correct]));
+    const correctEntries = performance.map(tag => [tag.tag, tag.correct]);
+    const correctByTag = new Map(correctEntries);
     const counts = new Map();
     for (const question of bank) {
         for (const tag of question.tags) {

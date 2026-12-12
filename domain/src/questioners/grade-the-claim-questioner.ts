@@ -35,7 +35,10 @@ const GRADE_LABELS: Record<string, string> = {
 Half credit for a neighbouring grade, none for anything further.
 */
 export function creditFor(guessed: EvidenceGrade, actual: EvidenceGrade): number {
-    const distance = Math.abs(GRADE_LADDER.indexOf(guessed) - GRADE_LADDER.indexOf(actual));
+    const guessedRung = GRADE_LADDER.indexOf(guessed);
+    const actualRung = GRADE_LADDER.indexOf(actual);
+    const signedDistance = guessedRung - actualRung;
+    const distance = Math.abs(signedDistance);
     if (distance === 0) return 1;
     return distance === 1 ? 0.5 : 0;
 }
@@ -43,7 +46,8 @@ export function creditFor(guessed: EvidenceGrade, actual: EvidenceGrade): number
 function shuffled<T>(items: T[]): T[] {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
-        const swap = Math.floor(Math.random() * (index + 1));
+        const randomPosition = Math.random() * (index + 1);
+        const swap = Math.floor(randomPosition);
         const held = copy[index]!;
         copy[index] = copy[swap]!;
         copy[swap] = held;
@@ -55,7 +59,8 @@ function shuffled<T>(items: T[]): T[] {
 One question per claim the rubric allows to be graded.
 */
 export function gradeQuestions(): Question[] {
-    const offered = gradedClaims().filter(claim => OFFERED.includes(claim.grade));
+    const claims = gradedClaims();
+    const offered = claims.filter(claim => OFFERED.includes(claim.grade));
     return offered.map(claim => gradeQuestion(claim));
 }
 
@@ -63,8 +68,13 @@ function gradeQuestion(claim: PracticeCitation): Question {
     // The true grade sits in slot 2, which is what Game reads as correct, and
     // the other three fill the displayed slots around it.
     const others = OFFERED.filter(grade => grade !== claim.grade);
+    const area = areaLabel(claim.area);
+    const stem = `How well does the evidence support this ${area} claim?`;
+    const tags = [area, 'evidence grading'];
+    const boundary = claim.boundary || 'The ledger records no boundary for this one.';
+    const explanation = `Graded ${claim.grade}. ${boundary}`;
     return new Question(
-        `How well does the evidence support this ${areaLabel(claim.area)} claim?`,
+        stem,
         [
             GRADE_LABELS[others[0]!]!,
             GRADE_LABELS[others[1]!]!,
@@ -74,17 +84,22 @@ function gradeQuestion(claim: PracticeCitation): Question {
             ''
         ],
         100,
-        [areaLabel(claim.area), 'evidence grading'],
-        `Graded ${claim.grade}. ${claim.boundary || 'The ledger records no boundary for this one.'}`,
+        tags,
+        explanation,
         [claim],
         claim.claim
     );
 }
 
+function interleavedGradeQuestions(): Question[] {
+    const questions = gradeQuestions();
+    return interleaveByArea(questions);
+}
+
 export class GradeTheClaimQuestioner implements IQuestioner {
     // Interleaved by area for the reason QUIZ-080 gives: the stems differ
     // only by area, and a repeated stem reads as the same question twice.
-    private questions: Question[] = interleaveByArea(gradeQuestions());
+    private questions: Question[] = interleavedGradeQuestions();
     private currentQuestion?: Question;
     private currentGrades: EvidenceGrade[] = [];
     private currentOrdering: number[] = [0, 1, 2, 4];

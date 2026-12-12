@@ -10,7 +10,8 @@ export class Turn {
     constructor() {}
 
     public addPlayer(name: string): void {
-        this.players.push(new Player(name))
+        const player = new Player(name);
+        this.players.push(player)
     }
 
     public rotatePlayer(): void {

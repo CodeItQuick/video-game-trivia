@@ -112,22 +112,27 @@ export function trackProblems(track: RoleTrack): string[] {
     const problems: string[] = [];
     const ids = track.branches.map(branch => branch.id);
 
-    for (const [position, branch] of track.branches.entries()) {
-        if (branch.questionerType !== null && !REGISTERED_QUESTIONER_TYPES.includes(branch.questionerType)) {
-            problems.push(`${branch.id} names questioner type ${branch.questionerType}, which no questioner answers to`);
+    const indexedBranches = track.branches.entries();
+    for (const [position, branch] of indexedBranches) {
+        const isUnknownType = branch.questionerType !== null && !REGISTERED_QUESTIONER_TYPES.includes(branch.questionerType);
+        if (isUnknownType) {
+            const message = `${branch.id} names questioner type ${branch.questionerType}, which no questioner answers to`;
+            problems.push(message);
         }
         for (const required of branch.dependsOn) {
             if (!ids.includes(required)) {
-                problems.push(`${branch.id} depends on ${required}, which is not a branch of this track`);
+                const message = `${branch.id} depends on ${required}, which is not a branch of this track`;
+                problems.push(message);
             }
             // QUIZ-655. The array order is the recommended order the page draws.
-            if (ids.indexOf(required) > position) {
-                problems.push(`${branch.id} comes before ${required}, which it depends on`);
-            }
+            const requiredPosition = ids.indexOf(required);
+            if (requiredPosition <= position) continue;
+            const message = `${branch.id} comes before ${required}, which it depends on`;
+            problems.push(message);
         }
-        if (branch.dependsOn.includes(branch.id)) {
-            problems.push(`${branch.id} depends on itself`);
-        }
+        if (!branch.dependsOn.includes(branch.id)) continue;
+        const message = `${branch.id} depends on itself`;
+        problems.push(message);
     }
 
     return problems;

@@ -29,6 +29,11 @@ export type CategoryLabels = {
 
 export type Difficulty = 'easy' | 'medium' | 'hard' | 'extreme';
 
+function randomIndex(length: number): number {
+    const randomPosition = Math.random() * length;
+    return Math.floor(randomPosition);
+}
+
 export class TieredQuestioner implements IQuestioner {
     // Original answer positions that reach the player: a, b, c, e. Position 2
     // (c) is the correct answer. Slots 3 and 5 are empty in a tiered bank.
@@ -109,21 +114,28 @@ export class TieredQuestioner implements IQuestioner {
     }
 
     private loadQuestions(rawList: RawQuestion[], defaultMmr: number): Question[] {
-        return rawList.map(raw => new Question(
-            raw.question,
-            // Slots 3 and 5 stay empty. Question holds a six-tuple because the
-            // Likert questioners fill all six; a tiered bank offers four.
-            [raw.a, raw.b, raw.c, '', raw.e, ''],
-            raw.mmr ?? defaultMmr,
-            raw.tags ?? [],
-            raw.explanation ?? '',
+        return rawList.map(raw => {
+            const mmr = raw.mmr ?? defaultMmr;
+            const tags = raw.tags ?? [];
+            const explanation = raw.explanation ?? '';
             // Keyed by stem, since a bank array carries no file identity here.
             // domain/scripts/generate-citations.mjs fails the build if a ledger
             // reference stops resolving, so a miss here means "not researched",
             // never "stem was reworded".
-            citationsByStem[raw.question] ?? [],
-            raw.setup ?? ''
-        ));
+            const citations = citationsByStem[raw.question] ?? [];
+            const setup = raw.setup ?? '';
+            return new Question(
+                raw.question,
+                // Slots 3 and 5 stay empty. Question holds a six-tuple because the
+                // Likert questioners fill all six; a tiered bank offers four.
+                [raw.a, raw.b, raw.c, '', raw.e, ''],
+                mmr,
+                tags,
+                explanation,
+                citations,
+                setup
+            );
+        });
     }
 
     /**
@@ -161,7 +173,7 @@ export class TieredQuestioner implements IQuestioner {
             });
             const pool = holdingRequeued.length > 0 ? holdingRequeued : stocked;
 
-            const picked = pool[Math.floor(Math.random() * pool.length)];
+            const picked = pool[randomIndex(pool.length)];
             this.currentQuestionDifficulty = picked[0];
             return picked[1];
         }
@@ -169,8 +181,10 @@ export class TieredQuestioner implements IQuestioner {
         const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
         const byDistance = [...tiers];
         byDistance.sort((left, right) => {
-            const leftDistance = Math.abs(tiers.indexOf(left) - start);
-            const rightDistance = Math.abs(tiers.indexOf(right) - start);
+            const leftOffset = tiers.indexOf(left) - start;
+            const leftDistance = Math.abs(leftOffset);
+            const rightOffset = tiers.indexOf(right) - start;
+            const rightDistance = Math.abs(rightOffset);
             return leftDistance - rightDistance;
         });
 
@@ -182,7 +196,7 @@ export class TieredQuestioner implements IQuestioner {
     }
 
     public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
-        this.currentQuestionIdxOrdering = Math.floor(Math.random() * this.randIdx.length);
+        this.currentQuestionIdxOrdering = randomIndex(this.randIdx.length);
 
         const pool = this.poolToDrawFrom();
         if (pool.length === 0) return ['', '', '', '', '', '', ''];
@@ -190,7 +204,7 @@ export class TieredQuestioner implements IQuestioner {
         // A requeued question is asked before the tier's unseen ones, so it is
         // a second attempt at something explained rather than a lottery.
         const requeuedIndex = pool.findIndex(question => this.prioritised.includes(question));
-        const questionIndex = requeuedIndex === -1 ? Math.floor(Math.random() * pool.length) : requeuedIndex;
+        const questionIndex = requeuedIndex === -1 ? randomIndex(pool.length) : requeuedIndex;
         this.currentQuestion = pool[questionIndex];
         pool.splice(questionIndex, 1);
 

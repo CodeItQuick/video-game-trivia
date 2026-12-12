@@ -60,7 +60,8 @@ export const THRESHOLD_TOP_TIER_QUESTIONS = 6;
 What completes a branch whose hardest question is worth `topTierMmr`.
 */
 export function thresholdFor(topTierMmr: number): number {
-    return Math.max(0, Math.round(topTierMmr)) * THRESHOLD_TOP_TIER_QUESTIONS;
+    const roundedMmr = Math.round(topTierMmr);
+    return Math.max(0, roundedMmr) * THRESHOLD_TOP_TIER_QUESTIONS;
 }
 
 /**
@@ -88,7 +89,11 @@ being feedback about a sitting and becomes a label on a person. It is kept
 because the results screen still reports one sitting's own accuracy.
 */
 export function accuracyOf(record: AnswerRecord | null | undefined): number | undefined {
-    return !record || record.answered <= 0 ? undefined : Math.round((record.correct / record.answered) * 100);
+    if (!record) return undefined;
+    if (record.answered <= 0) return undefined;
+
+    const percentage = (record.correct / record.answered) * 100;
+    return Math.round(percentage);
 }
 
 export const TOP_LEVEL: Level = 4;
@@ -109,13 +114,14 @@ export function branchRating(
     threshold: number,
     isStarted: boolean,
 ): BranchRating {
-    if (!isStarted || threshold <= 0) return UNPLAYED;
+    if (!isStarted) return UNPLAYED;
+    if (threshold <= 0) return UNPLAYED;
 
     const earned = Math.max(0, progress);
-    const quarter = Math.min(
-        RUNGS.length - 1,
-        Math.floor((earned / threshold) * RUNGS.length),
-    );
+    const lastRung = RUNGS.length - 1;
+    const scaledProgress = (earned / threshold) * RUNGS.length;
+    const reachedRung = Math.floor(scaledProgress);
+    const quarter = Math.min(lastRung, reachedRung);
     const rung = RUNGS[quarter];
 
     return { level: rung.level, label: rung.label, progress: earned, threshold };

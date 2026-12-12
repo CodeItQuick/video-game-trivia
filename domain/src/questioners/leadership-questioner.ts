@@ -103,7 +103,8 @@ export class LeadershipQuestioner implements IQuestioner {
         const pool = this.pools[pole];
         if (pool.length === 0) return undefined;
 
-        const randomQuestionIndex = Math.floor(Math.random() * pool.length);
+        const randomPosition = Math.random() * pool.length;
+        const randomQuestionIndex = Math.floor(randomPosition);
         const question = pool[randomQuestionIndex];
         pool.splice(randomQuestionIndex, 1);
 

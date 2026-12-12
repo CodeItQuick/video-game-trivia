@@ -40,8 +40,11 @@ export class Game {
 
     public add(name: string): void {
         this.turn.addPlayer(name);
-        this.console.log(name + " was added");
-        this.console.log(this._displayMessages.displayPlayerNumber(this.turn.numberOfPlayers()));
+        const addedMessage = name + " was added";
+        this.console.log(addedMessage);
+        const playerCount = this.turn.numberOfPlayers();
+        const playerNumberMessage = this._displayMessages.displayPlayerNumber(playerCount);
+        this.console.log(playerNumberMessage);
     }
 
     public answerQuestion(guess: number): { isCorrect: boolean; partialCredit: number } {
@@ -60,19 +63,24 @@ export class Game {
 
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
+            const questionText = currentQuestion.message();
+            const questionCategory = this.questioner.getCurrentCategory();
+            const questionTags = currentQuestion.tags();
             this.statistics.recordAttempt(
-                currentQuestion.message(),
-                this.questioner.getCurrentCategory(),
-                currentQuestion.tags(),
+                questionText,
+                questionCategory,
+                questionTags,
                 false,
                 mmrChange,
                 this.currentQuestionMmr
             );
         }
 
-        this.console.log(this._displayMessages.displayPenaltyMessage(
-            currentPlayer.name, currentPlayer.mmr, this.questioner.getCurrentCategory()
-        ));
+        const penaltyCategory = this.questioner.getCurrentCategory();
+        const penaltyMessage = this._displayMessages.displayPenaltyMessage(
+            currentPlayer.name, currentPlayer.mmr, penaltyCategory
+        );
+        this.console.log(penaltyMessage);
 
         const r = this.questioner.onAnswerResult(
             currentPlayer.consecutiveCorrect,
@@ -92,23 +100,28 @@ export class Game {
         currentPlayer.consecutiveWrong = 0;
 
         const mmrBefore = currentPlayer.mmr;
-        const partialMmr = Math.round(this.currentQuestionMmr * creditPercentage);
+        const unroundedPartialMmr = this.currentQuestionMmr * creditPercentage;
+        const partialMmr = Math.round(unroundedPartialMmr);
         currentPlayer.addPartialCredit(partialMmr);
         const mmrChange = currentPlayer.mmr - mmrBefore;
 
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
+            const questionText = currentQuestion.message();
+            const questionCategory = this.questioner.getCurrentCategory();
+            const questionTags = currentQuestion.tags();
             this.statistics.recordAttempt(
-                currentQuestion.message(),
-                this.questioner.getCurrentCategory(),
-                currentQuestion.tags(),
+                questionText,
+                questionCategory,
+                questionTags,
                 true,
                 mmrChange,
                 this.currentQuestionMmr
             );
         }
 
-        this.console.log(`${currentPlayer.name} earned ${partialMmr} MMR (${creditPercentage * 100}% credit). Total MMR: ${currentPlayer.mmr}`);
+        const partialCreditMessage = `${currentPlayer.name} earned ${partialMmr} MMR (${creditPercentage * 100}% credit). Total MMR: ${currentPlayer.mmr}`;
+        this.console.log(partialCreditMessage);
 
         const r = this.questioner.onAnswerResult(
             currentPlayer.consecutiveCorrect,
@@ -129,22 +142,26 @@ export class Game {
 
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
+            const questionText = currentQuestion.message();
+            const questionCategory = this.questioner.getCurrentCategory();
+            const questionTags = currentQuestion.tags();
             this.statistics.recordAttempt(
-                currentQuestion.message(),
-                this.questioner.getCurrentCategory(),
-                currentQuestion.tags(),
+                questionText,
+                questionCategory,
+                questionTags,
                 true,
                 mmrChange,
                 this.currentQuestionMmr
             );
         }
 
-        this.console.log(this._displayMessages.displayRewardPlayer(
+        const rewardMessage = this._displayMessages.displayRewardPlayer(
             currentPlayer.name,
             currentPlayer.correctAnswers,
             currentPlayer.totalQuestionsAnswered,
             currentPlayer.mmr
-        ));
+        );
+        this.console.log(rewardMessage);
 
         const r = this.questioner.onAnswerResult(
             currentPlayer.consecutiveCorrect,
@@ -171,9 +188,10 @@ export class Game {
         this.lastQuestionAnswers = [question[1], question[2], question[3], question[4]];
         this.lastAnswerOrdering = this.questioner.getCurrentAnswerOrdering();
         this.lastCorrectAnswerIndex = this.lastAnswerOrdering.indexOf(2);
-        this.lastQuestionExplanation = this.questioner.getCurrentQuestion()?.explanation() ?? '';
-        this.lastQuestionCitations = this.questioner.getCurrentQuestion()?.citations() ?? [];
-        this.lastQuestionSetup = this.questioner.getCurrentQuestion()?.setup() ?? '';
+        const currentQuestion = this.questioner.getCurrentQuestion();
+        this.lastQuestionExplanation = currentQuestion?.explanation() ?? '';
+        this.lastQuestionCitations = currentQuestion?.citations() ?? [];
+        this.lastQuestionSetup = currentQuestion?.setup() ?? '';
 
         this.console.log(category);
         this.console.log(question[0]);
@@ -212,7 +230,8 @@ export class Game {
     }
 
     public getCurrentQuestionSetup(): string {
-        return this.questioner.getCurrentQuestion()?.setup() ?? '';
+        const currentQuestion = this.questioner.getCurrentQuestion();
+        return currentQuestion?.setup() ?? '';
     }
 
     /**

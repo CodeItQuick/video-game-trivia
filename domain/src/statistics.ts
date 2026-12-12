@@ -119,14 +119,16 @@ export class Statistics {
     // topic sits in one list only and a 0% topic is never called strong.
     public getStrongestTopics(limit: number = 3): TagPerformance[] {
         // Minimum 2 questions to be considered
-        const strong = this.getTagPerformance().filter(tp => tp.total >= 2 && tp.percentage > 50);
+        const tagPerformance = this.getTagPerformance();
+        const strong = tagPerformance.filter(tp => tp.total >= 2 && tp.percentage > 50);
         strong.sort((a, b) => b.percentage - a.percentage);
         return strong.slice(0, limit);
     }
 
     public getWeakestTopics(limit: number = 3): TagPerformance[] {
         // Minimum 2 questions to be considered
-        const weak = this.getTagPerformance().filter(tp => tp.total >= 2 && tp.percentage <= 50);
+        const tagPerformance = this.getTagPerformance();
+        const weak = tagPerformance.filter(tp => tp.total >= 2 && tp.percentage <= 50);
         weak.sort((a, b) => a.percentage - b.percentage);
         return weak.slice(0, limit);
     }
@@ -140,7 +142,8 @@ export class Statistics {
     // Legacy method for backward compatibility with developer quiz
     public getDifficultyBreakdown(): { [key: string]: { correct: number; total: number; percentage: number } } {
         const byCategory: { [key: string]: { correct: number; total: number; percentage: number } } = {};
-        for (const { category, correct, total, percentage } of this.getCategoriesInFirstSeenOrder()) {
+        const categories = this.getCategoriesInFirstSeenOrder();
+        for (const { category, correct, total, percentage } of categories) {
             byCategory[category] = { correct, total, percentage };
         }
         return byCategory;

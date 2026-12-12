@@ -49,7 +49,8 @@ question stem, so one claim appears under every question it backs.
 */
 export function gradedClaims(): PracticeCitation[] {
     const byId = new Map<string, PracticeCitation>();
-    for (const citations of Object.values(citationsByStem)) {
+    const citationLists = Object.values(citationsByStem);
+    for (const citations of citationLists) {
         for (const citation of citations) byId.set(citation.claimId, citation);
     }
     return Array.from(byId, ([, citation]) => citation);
@@ -58,7 +59,8 @@ export function gradedClaims(): PracticeCitation[] {
 function shuffled<T>(items: T[]): T[] {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
-        const swap = Math.floor(Math.random() * (index + 1));
+        const randomPosition = Math.random() * (index + 1);
+        const swap = Math.floor(randomPosition);
         const held = copy[index]!;
         copy[index] = copy[swap]!;
         copy[swap] = held;
@@ -79,7 +81,8 @@ export function folkloreQuestions(): Question[] {
     const supportedByArea = new Map<string, PracticeCitation[]>();
     for (const claim of claims) {
         if (!SUPPORTED.has(claim.grade)) continue;
-        supportedByArea.set(claim.area, [...(supportedByArea.get(claim.area) ?? []), claim]);
+        const areaClaims = supportedByArea.get(claim.area) ?? [];
+        supportedByArea.set(claim.area, [...areaClaims, claim]);
     }
 
     const questions: Question[] = [];
@@ -88,20 +91,24 @@ export function folkloreQuestions(): Question[] {
         const pool = supportedByArea.get(folklore.area) ?? [];
         if (pool.length < SUPPORTED_PER_QUESTION) continue;
 
-        const supported = shuffled(pool).slice(0, SUPPORTED_PER_QUESTION);
+        const shuffledPool = shuffled(pool);
+        const supported = shuffledPool.slice(0, SUPPORTED_PER_QUESTION);
         const area = areaLabel(folklore.area);
-        questions.push(new Question(
-            `Which of these claims about ${area} does the research not support?`,
+        const stem = `Which of these claims about ${area} does the research not support?`;
+        const explanation = `"${folklore.claim}" is graded folklore: no study in the ledger supports it. `
+            + 'The other three are graded strong or moderate, and their sources are below.';
+        const question = new Question(
+            stem,
             // Slot 2 is the correct answer and slots 3 and 5 stay empty, the
             // same shape a tiered bank has, so Game reports the same review.
             [supported[0]!.claim, supported[1]!.claim, folklore.claim, '', supported[2]!.claim, ''],
             100,
             [area, 'folklore'],
-            `"${folklore.claim}" is graded folklore: no study in the ledger supports it. `
-            + 'The other three are graded strong or moderate, and their sources are below.',
+            explanation,
             [folklore, ...supported],
             ''
-        ));
+        );
+        questions.push(question);
     }
     return questions;
 }
@@ -115,13 +122,16 @@ export function interleaveByArea(questions: Question[]): Question[] {
     const byArea = new Map<string, Question[]>();
     for (const question of questions) {
         const area = question.tags()[0] ?? '';
-        byArea.set(area, [...(byArea.get(area) ?? []), question]);
+        const areaQuestions = byArea.get(area) ?? [];
+        byArea.set(area, [...areaQuestions, question]);
     }
 
-    const shuffledAreas = Array.from(byArea.values(), area => shuffled(area));
+    const questionsPerArea = byArea.values();
+    const shuffledAreas = Array.from(questionsPerArea, area => shuffled(area));
     const queues = shuffled(shuffledAreas);
     const ordered: Question[] = [];
-    while (queues.some(queue => queue.length > 0)) {
+    const hasQueuedQuestion = () => queues.some(queue => queue.length > 0);
+    while (hasQueuedQuestion()) {
         for (const queue of queues) {
             const next = queue.shift();
             if (next) ordered.push(next);
@@ -136,14 +146,20 @@ Every ordering of four answers, so the folklore claim lands in each slot equally
 function orderingsOf(slots: number[]): number[][] {
     if (slots.length <= 1) return [slots];
     return slots.flatMap((slot, index) => {
-        const others = [...slots.slice(0, index), ...slots.slice(index + 1)];
+        const nextIndex = index + 1;
+        const others = [...slots.slice(0, index), ...slots.slice(nextIndex)];
         const orderingsOfOthers = orderingsOf(others);
         return orderingsOfOthers.map(rest => [slot, ...rest]);
     });
 }
 
+function interleavedFolkloreQuestions(): Question[] {
+    const questions = folkloreQuestions();
+    return interleaveByArea(questions);
+}
+
 export class FolkloreQuestioner implements IQuestioner {
-    private questions: Question[] = interleaveByArea(folkloreQuestions());
+    private questions: Question[] = interleavedFolkloreQuestions();
     private currentQuestion?: Question;
     private currentOrdering: number[] = [0, 1, 2, 4];
     private readonly orderings = orderingsOf([0, 1, 2, 4]);
@@ -155,7 +171,9 @@ export class FolkloreQuestioner implements IQuestioner {
         if (!next) return ['', '', '', '', '', '', ''];
 
         this.currentQuestion = next;
-        this.currentOrdering = this.orderings[Math.floor(Math.random() * this.orderings.length)]!;
+        const randomPosition = Math.random() * this.orderings.length;
+        const orderingIndex = Math.floor(randomPosition);
+        this.currentOrdering = this.orderings[orderingIndex]!;
 
         return [
             next.message(),

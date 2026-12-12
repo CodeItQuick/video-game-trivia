@@ -115,7 +115,8 @@ branch comes first, which is the only way to assert on the rotation.
 function shuffleBranches(branches) {
     const shuffled = [...branches];
     for (let index = shuffled.length - 1; index > 0; index--) {
-        const swap = Math.floor(Math.random() * (index + 1));
+        const randomPosition = Math.random() * (index + 1);
+        const swap = Math.floor(randomPosition);
         const held = shuffled[index];
         shuffled[index] = shuffled[swap];
         shuffled[swap] = held;

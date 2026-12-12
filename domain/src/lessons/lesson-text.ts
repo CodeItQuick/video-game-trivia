@@ -11,7 +11,9 @@ The rate of the read time on a lesson card. QUIZ-583.
 const WORDS_PER_MINUTE = 200;
 
 export function wordCount(texts: string[]): number {
-    return texts.join(' ').split(/\s+/).filter(Boolean).length;
+    const joined = texts.join(' ');
+    const tokens = joined.split(/\s+/);
+    return tokens.filter(Boolean).length;
 }
 
 /**
@@ -21,7 +23,9 @@ stay whole, and a period after `et al`, `e.g`, `i.e` or `vs` ends nothing.
 The bound of four keeps the look-behind linear.
 */
 export function sentencesOf(paragraph: string): string[] {
-    const pieces = paragraph.trim().split(/(?<=[.?!]['"’”)]{0,4})\s+/).filter(Boolean);
+    const trimmed = paragraph.trim();
+    const splitPieces = trimmed.split(/(?<=[.?!]['"’”)]{0,4})\s+/);
+    const pieces = splitPieces.filter(Boolean);
     const sentences: string[] = [];
     let open = '';
     for (const piece of pieces) {
@@ -66,10 +70,12 @@ The words that the length rule counts: the paragraphs and the apply steps, not h
 export function lessonWordCount(lesson: Lesson): number {
     const paragraphs = paragraphsOf(lesson);
     const asides = asidesOf(lesson);
-    const applySteps = (lesson.apply ?? []).map(step => step.text);
+    const apply = lesson.apply ?? [];
+    const applySteps = apply.map(step => step.text);
     return wordCount([...paragraphs, ...asides, ...applySteps]);
 }
 
 export function readMinutes(lesson: Lesson): number {
-    return Math.ceil(lessonWordCount(lesson) / WORDS_PER_MINUTE);
+    const minutes = lessonWordCount(lesson) / WORDS_PER_MINUTE;
+    return Math.ceil(minutes);
 }

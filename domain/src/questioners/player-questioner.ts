@@ -74,14 +74,15 @@ export function questionerForPlayer(
         return { questioner, remaining: undefined, exhausted: false };
     }
 
-    const requeued = [...wrongKeys].slice(0, REQUEUE_LIMIT);
+    const wrongKeyList = [...wrongKeys];
+    const requeued = wrongKeyList.slice(0, REQUEUE_LIMIT);
     const requeuedKeys = new Set(requeued);
     const requeuedQuestions: Question[] = [];
 
     questioner.keepOnly(question => {
         // QUIZ-078. A drafted topic narrows the bank before anything else
         // does, because a player asked for these questions and not others.
-        if (tags.length > 0 && question.tags().every(tag => !tags.includes(tag))) return false;
+        if (isOutsideDraftedTags(question, tags)) return false;
 
         const key = questionKey(question);
         // A requeued question is not filtered as "already seen": that
@@ -95,7 +96,8 @@ export function questionerForPlayer(
     });
     // Counted as what the player has never met, so a requeued question
     // does not read as bank left to explore.
-    const neverMet = questioner.allQuestions().filter(question => {
+    const allQuestions = questioner.allQuestions();
+    const neverMet = allQuestions.filter(question => {
         const key = questionKey(question);
         return !answeredKeys.has(key);
     });
@@ -108,6 +110,16 @@ export function questionerForPlayer(
     // random draw ignores. QUIZ-153 turns the random draw on in `app.js`, where
     // the two formats actually part.
     return { questioner, remaining, exhausted: remaining < questioner.totalQuestionsNeeded };
+}
+
+/**
+True when a drafted topic list exists and this question carries none of its tags. QUIZ-078.
+*/
+function isOutsideDraftedTags(question: Question, tags: readonly string[]): boolean {
+    if (tags.length === 0) return false;
+
+    const questionTags = question.tags();
+    return questionTags.every(tag => !tags.includes(tag));
 }
 
 /**
@@ -127,7 +139,8 @@ export async function roleTrackForPlayer(
     playerId: string | undefined,
     answeredStore: AnsweredStore,
 ): Promise<PlayerSitting> {
-    const branches = (QuestionerFactory.create(questionerType) as RoleTrackQuestioner).branches();
+    const roleTrack = QuestionerFactory.create(questionerType) as RoleTrackQuestioner;
+    const branches = roleTrack.branches();
 
     let remaining = 0;
     const filtered: SampledBranch[] = [];
@@ -175,8 +188,12 @@ export function topTierMmrFor(questionerType: string): number {
     // top tier as this branch's threshold. The registry is what knows whether a
     // type exists, which is what the factory's own comment says to ask.
     if (REGISTERED_QUESTIONER_TYPES.includes(questionerType)) {
-        const questions = questionsHeldBy(QuestionerFactory.create(questionerType));
-        for (const question of questions) top = Math.max(top, question.mmr());
+        const questioner = QuestionerFactory.create(questionerType);
+        const questions = questionsHeldBy(questioner);
+        for (const question of questions) {
+            const questionMmr = question.mmr();
+            top = Math.max(top, questionMmr);
+        }
     }
 
     // Zero reads as "cannot be rated", which `branchRating` answers as
@@ -226,11 +243,14 @@ export function bankTags(
 
     const counts = new Map<string, number>();
     for (const question of bank) {
-        const isAnswered = answeredKeys.has(questionKey(question));
+        const key = questionKey(question);
+        const isAnswered = answeredKeys.has(key);
         // A tag every one of whose questions is answered still appears, at
         // zero: the picker shows it as unpickable rather than hiding it.
-        for (const tag of reportedTags(questionerType, question)) {
-            counts.set(tag, (counts.get(tag) ?? 0) + (isAnswered ? 0 : 1));
+        const questionTags = reportedTags(questionerType, question);
+        for (const tag of questionTags) {
+            const tagCount = (counts.get(tag) ?? 0) + (isAnswered ? 0 : 1);
+            counts.set(tag, tagCount);
         }
     }
 
@@ -248,7 +268,9 @@ second tag is descriptive, and a bank does not police its tag vocabulary, so
 reporting it would put a singleton beside a subject and call them peers.
 */
 export function reportedTags(questionerType: string, question: Question): string[] {
-    return bankCategories(questionerType) ? question.tags().slice(0, 1) : question.tags();
+    const categories = bankCategories(questionerType);
+    const questionTags = question.tags();
+    return categories ? questionTags.slice(0, 1) : questionTags;
 }
 
 /**

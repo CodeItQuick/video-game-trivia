@@ -25,7 +25,8 @@ Returns a shuffled copy of the input, leaving the input untouched.
 function shuffled(items) {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
-        const swapIndex = Math.floor(Math.random() * (index + 1));
+        const randomPosition = Math.random() * (index + 1);
+        const swapIndex = Math.floor(randomPosition);
         const held = copy[index];
         copy[index] = copy[swapIndex];
         copy[swapIndex] = held;
@@ -47,20 +48,24 @@ function interleaveByFactor(bank) {
     const remaining = new Map();
     for (const factor of work_style_question_js_1.WORK_STYLE_FACTORS) {
         const ofFactor = bank.filter(question => question.factor === factor);
-        remaining.set(factor, shuffled(ofFactor));
+        const shuffledOfFactor = shuffled(ofFactor);
+        remaining.set(factor, shuffledOfFactor);
     }
     const ordered = [];
     for (let round = 0; round < work_style_question_js_1.QUESTIONS_PER_FACTOR; round++) {
         const factorOrder = shuffled(work_style_question_js_1.WORK_STYLE_FACTORS);
         const previousFactor = ordered.at(-1)?.factor;
         if (factorOrder[0] === previousFactor) {
-            factorOrder.push(factorOrder.shift());
+            const firstFactor = factorOrder.shift();
+            factorOrder.push(firstFactor);
         }
         // Every factor pool holds exactly QUESTIONS_PER_FACTOR questions and the
         // loop runs that many rounds, so each shift yields one. A guard here
         // would be a branch no execution can take.
         for (const factor of factorOrder) {
-            ordered.push(remaining.get(factor).shift());
+            const pool = remaining.get(factor);
+            const nextQuestion = pool.shift();
+            ordered.push(nextQuestion);
         }
     }
     return ordered;
@@ -81,11 +86,13 @@ class WorkStyleQuestioner {
     rawScores;
     totalQuestionsNeeded = work_style_question_js_1.QUESTIONS_PER_FACTOR * work_style_question_js_1.WORK_STYLE_FACTORS.length;
     constructor() {
-        this.drawn = interleaveByFactor(index_js_1.workStyleBank).map(raw => {
+        const interleaved = interleaveByFactor(index_js_1.workStyleBank);
+        this.drawn = interleaved.map(raw => {
             const question = new question_js_1.Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]);
             return { question, factor: raw.factor, reverseScored: raw.reverseScored };
         });
-        this.rawScores = Object.fromEntries(work_style_question_js_1.WORK_STYLE_FACTORS.map(factor => [factor, 0]));
+        const zeroScores = work_style_question_js_1.WORK_STYLE_FACTORS.map(factor => [factor, 0]);
+        this.rawScores = Object.fromEntries(zeroScores);
     }
     displayQuestionAndAnswers() {
         const next = this.drawn[this.nextQuestionIndex];
@@ -119,7 +126,9 @@ class WorkStyleQuestioner {
     out-of-range weight would push a factor past its maximum raw score.
     */
     answer(guess) {
-        const selected = Math.min(Math.max(guess, 0), LIKERT_OPTION_COUNT - 1);
+        const nonNegativeGuess = Math.max(guess, 0);
+        const lastOption = LIKERT_OPTION_COUNT - 1;
+        const selected = Math.min(nonNegativeGuess, lastOption);
         const weight = selected + LOWEST_WEIGHT;
         if (this.currentQuestion) {
             const effectiveWeight = this.currentQuestion.reverseScored
@@ -163,7 +172,9 @@ class WorkStyleQuestioner {
             return undefined;
         let strongest = work_style_question_js_1.WORK_STYLE_FACTORS[0];
         for (const factor of work_style_question_js_1.WORK_STYLE_FACTORS) {
-            if ((scores[factor] ?? 0) > (scores[strongest] ?? 0))
+            const factorScore = scores[factor] ?? 0;
+            const strongestScore = scores[strongest] ?? 0;
+            if (factorScore > strongestScore)
                 strongest = factor;
         }
         return work_style_question_js_1.WORK_STYLE_FACTOR_LABELS[strongest];
@@ -175,7 +186,8 @@ class WorkStyleQuestioner {
     getPersonalityScores() {
         const range = MAX_RAW_FACTOR_SCORE - MIN_RAW_FACTOR_SCORE;
         const scores = work_style_question_js_1.WORK_STYLE_FACTORS.map((factor) => {
-            const score = Math.round(((this.rawScores[factor] - MIN_RAW_FACTOR_SCORE) / range) * 100);
+            const percentage = ((this.rawScores[factor] - MIN_RAW_FACTOR_SCORE) / range) * 100;
+            const score = Math.round(percentage);
             return [factor, score];
         });
         return Object.fromEntries(scores);

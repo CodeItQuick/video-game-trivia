@@ -17,12 +17,13 @@ function beliefAudit(answers) {
         if (!folklore)
             continue;
         const key = answer.citations.find(citation => citation.role === 'key');
-        entries.push({
+        const entry = {
             question: answer.question,
             folklore: folklore.claim,
             measuredInstead: key?.claim ?? '',
             sources: key?.sources ?? []
-        });
+        };
+        entries.push(entry);
     }
     return entries;
 }

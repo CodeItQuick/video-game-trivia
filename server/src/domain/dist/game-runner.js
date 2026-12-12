@@ -7,28 +7,36 @@ exports.GameRunner = exports.prompt = void 0;
 const node_readline_1 = __importDefault(require("node:readline"));
 const game_js_1 = require("./game.js");
 // prompt resolves a string, so this coerces it as the global isNaN did (QUIZ-874).
-const isNotANumber = (value) => Number.isNaN(Number(value));
+const isNotANumber = (value) => {
+    const number = Number(value);
+    return Number.isNaN(number);
+};
+const isOutOfRange = (value, lowerBound, upperBound) => isNotANumber(value) || value < lowerBound || value > upperBound;
 const gamePrompter = {
     async promptNames(numberOfPlayers) {
         const playerNames = [];
         let playerIndex = 0;
         while (playerNames.length < numberOfPlayers) {
-            playerNames.push(await (0, exports.prompt)(`What is the name of the ${playerIndex + 1} player? `));
+            const question = `What is the name of the ${playerIndex + 1} player? `;
+            const playerName = await (0, exports.prompt)(question);
+            playerNames.push(playerName);
             playerIndex++;
         }
         return playerNames;
     },
     async promptNumber(lowerBound = 0, upperBound = 8, queryName = `players`) {
         let numberPrompt = NaN;
-        while (isNotANumber(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
-            numberPrompt = await (0, exports.prompt)(`How many ${queryName}s in the game? Up to ${upperBound} ${queryName}s supported: `);
+        while (isOutOfRange(numberPrompt, lowerBound, upperBound)) {
+            const question = `How many ${queryName}s in the game? Up to ${upperBound} ${queryName}s supported: `;
+            numberPrompt = await (0, exports.prompt)(question);
         }
         return numberPrompt;
     },
     async promptAnswer(lowerBound = 0, upperBound = 8, queryName = `answers`) {
         let numberPrompt = NaN;
-        while (isNotANumber(numberPrompt) || numberPrompt < lowerBound || numberPrompt > upperBound) {
-            numberPrompt = await (0, exports.prompt)(`Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `);
+        while (isOutOfRange(numberPrompt, lowerBound, upperBound)) {
+            const question = `Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `;
+            numberPrompt = await (0, exports.prompt)(question);
         }
         return numberPrompt;
     }
@@ -41,7 +49,8 @@ exports.prompt = prompt;
 class GameRunner {
     static async main({ consoleWrapper = console, runner = gamePrompter } = {}) {
         const { Questioner } = await import('./questioners/questioner.js');
-        const game = new game_js_1.Game(new Questioner(), consoleWrapper);
+        const questioner = new Questioner();
+        const game = new game_js_1.Game(questioner, consoleWrapper);
         return [runner, game];
     }
     static async createNewGame(runner, game) {
@@ -52,7 +61,8 @@ class GameRunner {
         }
     }
     static evaluateAnswer(game, answerIndex) {
-        console.log(`ANSWER:  ${answerIndex}`);
+        const answerLine = `ANSWER:  ${answerIndex}`;
+        console.log(answerLine);
         const result = game.answerQuestion(answerIndex);
         if (result.isCorrect) {
             game.correctAnswer();

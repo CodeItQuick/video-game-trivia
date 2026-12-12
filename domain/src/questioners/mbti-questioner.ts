@@ -115,7 +115,8 @@ export class MBTIQuestioner implements IQuestioner {
             return undefined;
         }
 
-        const randomQuestionIndex = Math.floor(Math.random() * questionPool.length);
+        const randomPosition = Math.random() * questionPool.length;
+        const randomQuestionIndex = Math.floor(randomPosition);
         const question = questionPool[randomQuestionIndex];
         questionPool.splice(randomQuestionIndex, 1);
 

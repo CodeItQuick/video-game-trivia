@@ -18,7 +18,8 @@ QUIZ-883 moved it from the server into the domain.
 export function questionKey(question: Pick<Question, 'message' | 'answer'>): string {
     const message = question.message();
     const answers = ANSWER_SLOTS.map(slot => question.answer(slot));
-    const text = [message, ...answers].join(' ');
+    const parts = [message, ...answers];
+    const text = parts.join(' ');
     const digest = createHash('sha1').update(text).digest('base64');
     return digest.slice(0, 12);
 }
