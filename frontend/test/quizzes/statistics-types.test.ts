@@ -16,13 +16,16 @@ const tierNames = [
 
 describe('difficultyLabel', () => {
   for (const tier of tierNames) {
-    it(`names the ${tier.difficulty} tier ${tier.label}`, () => {
-      expect(difficultyLabel(tier.difficulty)).toBe(tier.label);
+    const name = `names the ${tier.difficulty} tier ${tier.label}`;
+    it(name, () => {
+      const label = difficultyLabel(tier.difficulty);
+      expect(label).toBe(tier.label);
     });
   }
 
   it('names a tier it does not know by its key', () => {
-    expect(difficultyLabel('legendary')).toBe('legendary');
+    const label = difficultyLabel('legendary');
+    expect(label).toBe('legendary');
   });
 });
 
@@ -42,24 +45,30 @@ const bands = [
 
 describe('getPerformanceClass', () => {
   for (const band of bands) {
-    it(`grades ${band.percentage}% as ${band.class}`, () => {
-      expect(getPerformanceClass(band.percentage)).toBe(band.class);
+    const name = `grades ${band.percentage}% as ${band.class}`;
+    it(name, () => {
+      const performanceClass = getPerformanceClass(band.percentage);
+      expect(performanceClass).toBe(band.class);
     });
   }
 });
 
 describe('getPerformanceFillClass', () => {
   for (const band of bands) {
-    it(`fills ${band.percentage}% with ${band.fill}`, () => {
-      expect(getPerformanceFillClass(band.percentage)).toBe(band.fill);
+    const name = `fills ${band.percentage}% with ${band.fill}`;
+    it(name, () => {
+      const fillClass = getPerformanceFillClass(band.percentage);
+      expect(fillClass).toBe(band.fill);
     });
   }
 });
 
 describe('getPerformanceChipClass', () => {
   for (const band of bands) {
-    it(`chips ${band.percentage}% as ${band.chip}`, () => {
-      expect(getPerformanceChipClass(band.percentage)).toBe(band.chip);
+    const name = `chips ${band.percentage}% as ${band.chip}`;
+    it(name, () => {
+      const chipClass = getPerformanceChipClass(band.percentage);
+      expect(chipClass).toBe(band.chip);
     });
   }
 });

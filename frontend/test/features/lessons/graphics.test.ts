@@ -56,19 +56,25 @@ const badgeTextsOf = (row: DOMWrapper<Element>) => {
 
 const waitForDrawnSvg = (wrapper: ReturnType<typeof mount>) => vi.waitFor(() => {
   const drawn = wrapper.find('#drawn');
-  expect(drawn.exists()).toBe(true);
+  const svgDrawn = drawn.exists();
+  expect(svgDrawn).toBe(true);
 });
 
 describe('ToggleGraphic', () => {
   it('opens the first state, then the second on a click', async () => {
     const wrapper = mount(ToggleGraphic, { props: { graphic: TOGGLE } });
-    expect(itemCount(wrapper)).toBe(80);
-    expect(wrapper.text()).toContain('The 7 marked tools all search code.');
+    const countBefore = itemCount(wrapper);
+    const textBefore = wrapper.text();
+    expect(countBefore).toBe(80);
+    expect(textBefore).toContain('The 7 marked tools all search code.');
 
-    await wrapper.findAll('button')[1].trigger('click');
+    const second = wrapper.findAll('button')[1];
+    await second.trigger('click');
 
-    expect(itemCount(wrapper)).toBe(5);
-    expect(wrapper.text()).toContain('One search tool remains.');
+    const countAfter = itemCount(wrapper);
+    const textAfter = wrapper.text();
+    expect(countAfter).toBe(5);
+    expect(textAfter).toContain('One search tool remains.');
   });
 
   it('keeps the open state on a second click of the open control', async () => {
@@ -78,7 +84,8 @@ describe('ToggleGraphic', () => {
     await second.trigger('click');
     await second.trigger('click');
 
-    expect(itemCount(wrapper)).toBe(5);
+    const count = itemCount(wrapper);
+    expect(count).toBe(5);
   });
 
   it('marks warn and good items with text', () => {
@@ -102,8 +109,9 @@ describe('TableGraphic', () => {
     const headerTexts = headers.map(cell => cell.text());
     const cellTexts = cells.map(cell => cell.text());
     expect(headerTexts).toEqual(['Tool', 'Job']);
+    const classes = wrapper.classes();
     expect(cellTexts).toEqual(['grep', 'search', 'cat', 'read']);
-    expect(wrapper.classes()).toContain('overflow-x-auto');
+    expect(classes).toContain('overflow-x-auto');
   });
 
   // QUIZ-729.
@@ -137,7 +145,8 @@ describe('barChartConfig', () => {
   });
 
   it('wraps a long label into lines of at most 15 characters', () => {
-    expect(wrapLabel('Inherited SWE-Bench Pro tests')).toEqual(['Inherited', 'SWE-Bench Pro', 'tests']);
+    const lines = wrapLabel('Inherited SWE-Bench Pro tests');
+    expect(lines).toEqual(['Inherited', 'SWE-Bench Pro', 'tests']);
   });
 
   it('draws every bar label, so a wrapped label does not hide the next one', () => {
@@ -155,9 +164,10 @@ describe('BarsGraphic', () => {
   it('shows the alt text, the values and the note when the chart fails', async () => {
     const wrapper = mount(BarsGraphic, { props: { graphic: { ...BARS, note: 'Measured on 40 runs.' }, alt: 'Bars alt text' } });
     await nextTick();
-    expect(wrapper.text()).toContain('Bars alt text');
-    expect(wrapper.text()).toContain('13.62');
-    expect(wrapper.text()).toContain('Measured on 40 runs.');
+    const text = wrapper.text();
+    expect(text).toContain('Bars alt text');
+    expect(text).toContain('13.62');
+    expect(text).toContain('Measured on 40 runs.');
   });
 });
 
@@ -170,7 +180,8 @@ const FLOW = {
 
 describe('mermaidSource', () => {
   it('maps ids to short names, escapes quotes and styles the highlight', () => {
-    expect(mermaidSource(FLOW)).toBe(
+    const source = mermaidSource(FLOW);
+    expect(source).toBe(
       'flowchart TB\n  n0["Task"]\n  n1["The #quot;filter#quot;"]\n  n0 --> n1\n  style n1 stroke-width:3px',
     );
   });
@@ -189,10 +200,12 @@ describe('mermaidSource', () => {
 
 describe('FlowGraphic', () => {
   it('shows the alt text and each label when Mermaid fails', async () => {
-    mermaidRender.mockRejectedValue(new Error('render failed'));
+    const renderFailure = new Error('render failed');
+    mermaidRender.mockRejectedValue(renderFailure);
     const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
     await vi.waitFor(() => {
-      expect(wrapper.text()).toContain('Flow alt text');
+      const text = wrapper.text();
+      expect(text).toContain('Flow alt text');
     });
     const items = wrapper.findAll('li');
     const itemTexts = items.map(item => item.text());
@@ -203,8 +216,10 @@ describe('FlowGraphic', () => {
     mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
     const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
     await waitForDrawnSvg(wrapper);
-    expect(wrapper.classes()).toContain('overflow-x-auto');
-    expect(wrapper.attributes('aria-label')).toBe('Flow alt text');
+    const classes = wrapper.classes();
+    const ariaLabel = wrapper.attributes('aria-label');
+    expect(classes).toContain('overflow-x-auto');
+    expect(ariaLabel).toBe('Flow alt text');
   });
 
   // A top-down flow scales to its column: two nodes side by side keep 15.2 px text at 375 px.
@@ -213,9 +228,8 @@ describe('FlowGraphic', () => {
     mermaidRender.mockResolvedValue({ svg: '<svg id="drawn"></svg>' });
     const wrapper = mount(FlowGraphic, { props: { graphic: FLOW, alt: 'Flow alt text' } });
     await waitForDrawnSvg(wrapper);
-    expect(mermaidInitialize).toHaveBeenLastCalledWith(
-      expect.objectContaining({ theme: 'base', flowchart: { useMaxWidth: true, nodeSpacing: 24 } }),
-    );
+    const themeAndFlowchart = expect.objectContaining({ theme: 'base', flowchart: { useMaxWidth: true, nodeSpacing: 24 } });
+    expect(mermaidInitialize).toHaveBeenLastCalledWith(themeAndFlowchart);
   });
 
   // Mermaid colors edge label text like node text, which is white, so the label needs its own color.
@@ -225,7 +239,8 @@ describe('FlowGraphic', () => {
     await waitForDrawnSvg(wrapper);
     const config = mermaidInitialize.mock.lastCall?.[0];
     expect(config.themeCSS).toContain('.edgeLabel');
-    expect(Object.keys(config.themeVariables)).toContain('edgeLabelBackground');
+    const themeVariableNames = Object.keys(config.themeVariables);
+    expect(themeVariableNames).toContain('edgeLabelBackground');
   });
 });
 
@@ -234,6 +249,7 @@ describe('GraphicView', () => {
     mermaidRender.mockResolvedValue({ svg: '<svg></svg>' });
     const wrapper = mount(GraphicView, { props: { graphic: FLOW, alt: 'Flow alt text' } });
     const flow = wrapper.findComponent(FlowGraphic);
-    expect(flow.exists()).toBe(true);
+    const drawn = flow.exists();
+    expect(drawn).toBe(true);
   });
 });

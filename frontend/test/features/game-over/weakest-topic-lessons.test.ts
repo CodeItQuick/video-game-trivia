@@ -26,8 +26,10 @@ describe('WeakestTopicLessons', () => {
     const wrapper = await mountLink('prompting');
 
     const link = wrapper.find('a');
-    expect(link.attributes('href')).toBe('?lessons=prompting#Personas%20%26%20Tone');
-    expect(link.text()).toBe('Read the lessons for your weakest topic: Personas & Tone');
+    const href = link.attributes('href');
+    const linkText = link.text();
+    expect(href).toBe('?lessons=prompting#Personas%20%26%20Tone');
+    expect(linkText).toBe('Read the lessons for your weakest topic: Personas & Tone');
   });
 
   it('turns the hyphens of the questioner type into the underscores of the lesson area', async () => {
@@ -40,7 +42,8 @@ describe('WeakestTopicLessons', () => {
     const wrapper = await mountLink('agentic-coding');
 
     const link = wrapper.find('a');
-    expect(link.attributes('href')).toBe('?lessons=agentic_coding#Multi-Agent%20Coordination');
+    const href = link.attributes('href');
+    expect(href).toBe('?lessons=agentic_coding#Multi-Agent%20Coordination');
   });
 
   it('draws nothing when no topic is weak', async () => {
@@ -49,7 +52,8 @@ describe('WeakestTopicLessons', () => {
     const wrapper = await mountLink('prompting');
 
     const lessonsLink = wrapper.find('.weakest-topic-lessons');
-    expect(lessonsLink.exists()).toBe(false);
+    const linkShown = lessonsLink.exists();
+    expect(linkShown).toBe(false);
   });
 
   it('draws nothing when the area has no lessons', async () => {
@@ -61,7 +65,8 @@ describe('WeakestTopicLessons', () => {
     const wrapper = await mountLink('backend-developer');
 
     const lessonsLink = wrapper.find('.weakest-topic-lessons');
-    expect(lessonsLink.exists()).toBe(false);
+    const linkShown = lessonsLink.exists();
+    expect(linkShown).toBe(false);
   });
 
   it('draws nothing when a request fails', async () => {
@@ -70,6 +75,7 @@ describe('WeakestTopicLessons', () => {
     const wrapper = await mountLink('prompting');
 
     const lessonsLink = wrapper.find('.weakest-topic-lessons');
-    expect(lessonsLink.exists()).toBe(false);
+    const linkShown = lessonsLink.exists();
+    expect(linkShown).toBe(false);
   });
 });

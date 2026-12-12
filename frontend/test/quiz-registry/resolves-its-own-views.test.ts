@@ -8,9 +8,11 @@ import TieredStatistics from '../../src/components/TieredStatistics.vue';
 // and the folder name differ for `frontend` (frontend-specialisation).
 const definitions = import.meta.glob<Record<string, QuizDefinition>>('../../src/quizzes/*/*.definition.ts', { eager: true });
 const views = import.meta.glob<Component>('../../src/quizzes/*/{GameOver,Statistics}.vue', { eager: true, import: 'default' });
-const folderEntries = Object.entries(definitions).map(([path, module]) => {
+const definitionEntries = Object.entries(definitions);
+const folderEntries = definitionEntries.map(([path, module]) => {
   const { id } = Object.values(module)[0];
-  const folder = path.slice(0, path.lastIndexOf('/'));
+  const lastSlash = path.lastIndexOf('/');
+  const folder = path.slice(0, lastSlash);
   return [id, folder];
 });
 const folderOf = Object.fromEntries(folderEntries);
@@ -33,7 +35,9 @@ describe('every quiz resolves its own views', () => {
   it('answers to a questionerType no other quiz claims', () => {
     const types = quizRegistry.map(quiz => quiz.questionerType);
 
-    expect(new Set(types).size, types.join(', ')).toBe(types.length);
+    const distinctCount = new Set(types).size;
+    const typeList = types.join(', ');
+    expect(distinctCount, typeList).toBe(types.length);
   });
 
   for (const quiz of quizRegistry) {
@@ -43,20 +47,24 @@ describe('every quiz resolves its own views', () => {
       ? { name: 'the shared statistics panel', component: TieredStatistics }
       : { name: 'its own statistics panel', component: ownStatistics };
 
-    it(`finds ${quiz.id} by its own questionerType, not the fallback`, () => {
-      expect(quizDefinitionFor(quiz.questionerType).id).toBe(quiz.id);
+    const findsName = `finds ${quiz.id} by its own questionerType, not the fallback`;
+    it(findsName, () => {
+      const found = quizDefinitionFor(quiz.questionerType);
+      expect(found.id).toBe(quiz.id);
     });
 
     // QUIZ-718: a folder with no GameOver.vue builds its screen from data in
     // its definition, which the uniqueness test below covers.
     const ownGameOver = views[`${folderOf[quiz.id]}/GameOver.vue`];
     if (ownGameOver !== undefined) {
-      it(`gives ${quiz.id} its own results screen`, () => {
+      const gameOverName = `gives ${quiz.id} its own results screen`;
+      it(gameOverName, () => {
         expect(quiz.gameOverComponent).toBe(ownGameOver);
       });
     }
 
-    it(`gives ${quiz.id} ${statistics.name}`, () => {
+    const statisticsName = `gives ${quiz.id} ${statistics.name}`;
+    it(statisticsName, () => {
       expect(quiz.statisticsComponent).toBe(statistics.component);
     });
   }
@@ -64,12 +72,14 @@ describe('every quiz resolves its own views', () => {
   it('gives no two quizzes the same results screen', () => {
     const screens = quizRegistry.map(quiz => quiz.gameOverComponent);
 
-    expect(new Set(screens).size).toBe(quizRegistry.length);
+    const distinctCount = new Set(screens).size;
+    expect(distinctCount).toBe(quizRegistry.length);
   });
 
   it('falls back to the developer quiz only for a type nothing claims', () => {
     // The fallback itself is correct behaviour and stays. What must not happen
     // is a real quiz reaching it, which the case above covers.
-    expect(quizDefinitionFor('no-questioner-answers-to-this').id).toBe('developer');
+    const fallback = quizDefinitionFor('no-questioner-answers-to-this');
+    expect(fallback.id).toBe('developer');
   });
 });

@@ -7,12 +7,14 @@ import { mountStatistics } from '../support/quiz-statistics';
 
 describe('grade-the-claim statistics', () => {
   it('shows the score as correct out of attempted', () => {
-    const text = mountStatistics(GradeTheClaimStatistics).text();
+    const wrapper = mountStatistics(GradeTheClaimStatistics);
+    const text = wrapper.text();
     expect(text).toContain('7/10');
   });
 
   it('shows no performance-by-difficulty section, because there are no tiers', () => {
-    const text = mountStatistics(GradeTheClaimStatistics).text();
+    const wrapper = mountStatistics(GradeTheClaimStatistics);
+    const text = wrapper.text();
     expect(text).not.toContain('Performance by Difficulty');
   });
 
@@ -21,7 +23,8 @@ describe('grade-the-claim statistics', () => {
       tagPerformance: [{ tag: 'Agile', correct: 1, total: 2, percentage: 50 }],
     });
 
-    const chipName = wrapper.find('#chip-name-Agile').text();
+    const chip = wrapper.find('#chip-name-Agile');
+    const chipName = chip.text();
     expect(chipName).toBe('Agile');
   });
 });

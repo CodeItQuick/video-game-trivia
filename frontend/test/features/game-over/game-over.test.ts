@@ -14,15 +14,19 @@ const buttonNamed = (wrapper: ReturnType<typeof mountFor>, label: string) => {
 
 describe('GameOver right answers', () => {
   it('leads with the right answers out of the quiz length', () => {
-    const rightAnswers = mountFor('prompting').find('#right-answers');
+    const wrapper = mountFor('prompting');
+    const rightAnswers = wrapper.find('#right-answers');
 
-    expect(rightAnswers.text()).toBe('2 of 10 right');
+    const rightAnswersText = rightAnswers.text();
+    expect(rightAnswersText).toBe('2 of 10 right');
   });
 
   it('shows no right answers for a Likert quiz', () => {
-    const rightAnswers = mountFor('work-style').find('#right-answers');
+    const wrapper = mountFor('work-style');
+    const rightAnswers = wrapper.find('#right-answers');
 
-    expect(rightAnswers.exists()).toBe(false);
+    const rightAnswersExists = rightAnswers.exists();
+    expect(rightAnswersExists).toBe(false);
   });
 });
 
@@ -37,36 +41,46 @@ describe('GameOver topic result', () => {
     [8, 'Topic passed.'],
     [7, 'You need 8 to pass this topic.'],
   ])('says the result at %i right', (correct, text) => {
-    const topicResult = mountTopic(correct, 'Chain of Thought').find('#topic-result');
+    const wrapper = mountTopic(correct, 'Chain of Thought');
+    const topicResult = wrapper.find('#topic-result');
 
-    expect(topicResult.text()).toBe(text);
+    const topicResultText = topicResult.text();
+    expect(topicResultText).toBe(text);
   });
 
   it('shows no topic result for a sitting on the whole branch', () => {
-    const topicResult = mountTopic(8, undefined).find('#topic-result');
+    const wrapper = mountTopic(8, undefined);
+    const topicResult = wrapper.find('#topic-result');
 
-    expect(topicResult.exists()).toBe(false);
+    const topicResultExists = topicResult.exists();
+    expect(topicResultExists).toBe(false);
   });
 });
 
 describe('GameOver - one name for a sitting (QUIZ-628)', () => {
   it('calls a multiple-choice sitting a quiz', () => {
-    const heading = mountFor('developer').find('h1');
+    const wrapper = mountFor('developer');
+    const heading = wrapper.find('h1');
 
-    expect(heading.text()).toBe('Quiz complete');
+    const headingText = heading.text();
+    expect(headingText).toBe('Quiz complete');
   });
 
   it('keeps assessment for a Likert survey', () => {
-    const heading = mountFor('mbti').find('h1');
+    const wrapper = mountFor('mbti');
+    const heading = wrapper.find('h1');
 
-    expect(heading.text()).toBe('Assessment complete');
+    const headingText = heading.text();
+    expect(headingText).toBe('Assessment complete');
   });
 
   it('labels the way back to the track as what it does', () => {
     const wrapper = mountFor('developer');
 
-    expect(buttonNamed(wrapper, 'Back to the track')).toHaveLength(1);
-    expect(buttonNamed(wrapper, 'Start another assessment')).toHaveLength(0);
+    const backButtons = buttonNamed(wrapper, 'Back to the track');
+    const startAnotherButtons = buttonNamed(wrapper, 'Start another assessment');
+    expect(backButtons).toHaveLength(1);
+    expect(startAnotherButtons).toHaveLength(0);
   });
 });
 
@@ -74,20 +88,24 @@ describe('GameOver - leaving the results (QUIZ-628)', () => {
   it('emits restart from Back to the track', async () => {
     const wrapper = mountFor('developer');
 
-    await buttonNamed(wrapper, 'Back to the track')[0].trigger('click');
+    const [backButton] = buttonNamed(wrapper, 'Back to the track');
+    await backButton.trigger('click');
 
-    expect(wrapper.emitted()).toHaveProperty('restart', [[]]);
-    expect(wrapper.emitted()).not.toHaveProperty('replay');
+    const events = wrapper.emitted();
+    expect(events).toHaveProperty('restart', [[]]);
+    expect(events).not.toHaveProperty('replay');
   });
 
   it('emits replay from Play again', async () => {
     const wrapper = mountFor('developer');
 
-    await wrapper.find('#play-again').trigger('click');
-
     const playAgain = wrapper.find('#play-again');
-    expect(playAgain.text()).toBe('Play again');
-    expect(wrapper.emitted()).toHaveProperty('replay', [[]]);
-    expect(wrapper.emitted()).not.toHaveProperty('restart');
+    await playAgain.trigger('click');
+
+    const playAgainText = playAgain.text();
+    expect(playAgainText).toBe('Play again');
+    const events = wrapper.emitted();
+    expect(events).toHaveProperty('replay', [[]]);
+    expect(events).not.toHaveProperty('restart');
   });
 });

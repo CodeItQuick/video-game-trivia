@@ -17,12 +17,14 @@ afterEach(() => setAuth0Hook(noAuth0Hook));
 
 describe('the role test result', () => {
   it('names the rating for the whole role', () => {
-    const text = mountGameOver().text();
+    const wrapper = mountGameOver();
+    const text = wrapper.text();
     expect(text).toContain('Backend Developer');
   });
 
   it('shows the score whether or not an account is possible', () => {
-    const text = mountGameOver().text();
+    const wrapper = mountGameOver();
+    const text = wrapper.text();
     expect(text).toContain('2600');
   });
 });
@@ -31,14 +33,17 @@ describe('offering the account at the end of the role test', () => {
   it('asks a logged-out visitor to keep the result', () => {
     setAuth0Hook(() => fakeAuth(LOGGED_OUT));
 
-    const keepResult = mountGameOver().find('#keep-result');
-    expect(keepResult.exists()).toBe(true);
+    const wrapper = mountGameOver();
+    const keepResult = wrapper.find('#keep-result');
+    const offered = keepResult.exists();
+    expect(offered).toBe(true);
   });
 
   it('says what an account is for, not just that it exists', () => {
     setAuth0Hook(() => fakeAuth(LOGGED_OUT));
 
-    const text = mountGameOver().text();
+    const wrapper = mountGameOver();
+    const text = wrapper.text();
     expect(text).toContain('carries your rating to any browser');
   });
 
@@ -46,7 +51,8 @@ describe('offering the account at the end of the role test', () => {
     const auth = fakeAuth(LOGGED_OUT);
     setAuth0Hook(() => auth);
 
-    const keepResult = mountGameOver().find('#keep-result');
+    const wrapper = mountGameOver();
+    const keepResult = wrapper.find('#keep-result');
     await keepResult.trigger('click');
 
     expect(auth.loginWithRedirect).toHaveBeenCalledOnce();
@@ -56,30 +62,38 @@ describe('offering the account at the end of the role test', () => {
     setAuth0Hook(() => fakeAuth(LOGGED_OUT));
     const wrapper = mountGameOver();
 
-    await wrapper.find('#decline-account').trigger('click');
+    const decline = wrapper.find('#decline-account');
+    await decline.trigger('click');
 
     const keepResult = wrapper.find('#keep-result');
-    expect(keepResult.exists()).toBe(false);
+    const offered = keepResult.exists();
+    expect(offered).toBe(false);
   });
 
   it('still shows the score after the prompt is declined', async () => {
     setAuth0Hook(() => fakeAuth(LOGGED_OUT));
     const wrapper = mountGameOver();
 
-    await wrapper.find('#decline-account').trigger('click');
+    const decline = wrapper.find('#decline-account');
+    await decline.trigger('click');
 
-    expect(wrapper.text()).toContain('2600');
+    const text = wrapper.text();
+    expect(text).toContain('2600');
   });
 
   it('never asks a player who is already logged in', () => {
     setAuth0Hook(() => fakeAuth());
 
-    const keepResult = mountGameOver().find('#keep-result');
-    expect(keepResult.exists()).toBe(false);
+    const wrapper = mountGameOver();
+    const keepResult = wrapper.find('#keep-result');
+    const offered = keepResult.exists();
+    expect(offered).toBe(false);
   });
 
   it('never asks when there is no tenant to log in to', () => {
-    const keepResult = mountGameOver().find('#keep-result');
-    expect(keepResult.exists()).toBe(false);
+    const wrapper = mountGameOver();
+    const keepResult = wrapper.find('#keep-result');
+    const offered = keepResult.exists();
+    expect(offered).toBe(false);
   });
 });

@@ -37,19 +37,23 @@ afterEach(() => {
 
 describe('useAuthSession — with no tenant configured', () => {
   it('reports that no account is available', () => {
-    expect(sessionFrom().available).toBe(false);
+    const session = sessionFrom();
+    expect(session.available).toBe(false);
   });
 
   it('reports nobody logged in', () => {
-    expect(sessionFrom().isAuthenticated.value).toBe(false);
+    const session = sessionFrom();
+    expect(session.isAuthenticated.value).toBe(false);
   });
 
   it('has no name to show', () => {
-    expect(sessionFrom().name.value).toBeNull();
+    const session = sessionFrom();
+    expect(session.name.value).toBeNull();
   });
 
   it('answers no token, so a request falls back to the anonymous path', async () => {
-    const token = await sessionFrom().token();
+    const session = sessionFrom();
+    const token = await session.token();
     expect(token).toBeNull();
   });
 
@@ -63,34 +67,42 @@ describe('useAuthSession — with no tenant configured', () => {
 describe('useAuthSession — with a tenant and a session', () => {
   it('reports that an account is available', () => {
     setAuth0Hook(() => fakeAuth());
-    expect(sessionFrom().available).toBe(true);
+    const session = sessionFrom();
+    expect(session.available).toBe(true);
   });
 
   it('reports the logged-in player', () => {
     setAuth0Hook(() => fakeAuth());
-    expect(sessionFrom().isAuthenticated.value).toBe(true);
+    const session = sessionFrom();
+    expect(session.isAuthenticated.value).toBe(true);
   });
 
   it('prefers the name Auth0 holds', () => {
     setAuth0Hook(() => fakeAuth());
-    expect(sessionFrom().name.value).toBe('Alice');
+    const session = sessionFrom();
+    expect(session.name.value).toBe('Alice');
   });
 
   it('falls back to the email when there is no name', () => {
     setAuth0Hook(() => fakeAuth({ user: { value: { email: 'alice@example.com' } } }));
-    expect(sessionFrom().name.value).toBe('alice@example.com');
+    const session = sessionFrom();
+    expect(session.name.value).toBe('alice@example.com');
   });
 
   it('answers the access token', async () => {
     setAuth0Hook(() => fakeAuth());
-    const token = await sessionFrom().token();
+    const session = sessionFrom();
+    const token = await session.token();
     expect(token).toBe('a-token');
   });
 
   it('answers no token when the session cannot be refreshed', async () => {
-    const refreshThatFails = vi.fn().mockRejectedValue(new Error('login required'));
+    const refreshError = new Error('login required');
+    const refreshMock = vi.fn();
+    const refreshThatFails = refreshMock.mockRejectedValue(refreshError);
     setAuth0Hook(() => fakeAuth({ getAccessTokenSilently: refreshThatFails }));
-    const token = await sessionFrom().token();
+    const session = sessionFrom();
+    const token = await session.token();
     expect(token).toBeNull();
   });
 
@@ -98,7 +110,8 @@ describe('useAuthSession — with a tenant and a session', () => {
     setAuth0Hook(() => {
       throw new Error('plugin not installed');
     });
-    expect(sessionFrom().available).toBe(false);
+    const session = sessionFrom();
+    expect(session.available).toBe(false);
   });
 });
 
@@ -113,7 +126,9 @@ describe('startQuiz — carrying the account to the server', () => {
 
     await startQuiz('https://host', 'security');
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('/api/'));
+    const fetchMock = vi.mocked(fetch);
+    const anApiUrl = expect.stringContaining('/api/');
+    expect(fetchMock).toHaveBeenCalledWith(anApiUrl);
   });
 
   it('sends the bearer token when there is a session', async () => {
@@ -122,8 +137,10 @@ describe('startQuiz — carrying the account to the server', () => {
 
     await startQuiz('https://host', 'security', [], 'a-token');
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      expect.stringContaining('/api/'),
+    const fetchMock = vi.mocked(fetch);
+    const anApiUrl = expect.stringContaining('/api/');
+    expect(fetchMock).toHaveBeenCalledWith(
+      anApiUrl,
       { headers: { Authorization: 'Bearer a-token' } },
     );
   });

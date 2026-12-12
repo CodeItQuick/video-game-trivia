@@ -7,12 +7,14 @@ A stand-in for the Auth0 plugin, logged in as Alice. Hand it to
 */
 export const fakeAuth = (overrides: Partial<Auth0Vue> = {}): Auth0Vue => {
   const alice = { name: 'Alice', email: 'alice@example.com' };
+  const getAccessTokenSilently = vi.fn();
+  getAccessTokenSilently.mockResolvedValue('a-token');
   return {
     isAuthenticated: { value: true },
     user: { value: alice },
     loginWithRedirect: vi.fn(),
     logout: vi.fn(),
-    getAccessTokenSilently: vi.fn().mockResolvedValue('a-token'),
+    getAccessTokenSilently,
     ...overrides,
   };
 };

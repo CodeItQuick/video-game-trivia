@@ -23,7 +23,8 @@ describe('WORK_STYLE_FACTOR_ORDER', () => {
 
 describe('toFactorScores', () => {
   it('labels a factor with its display name', () => {
-    expect(toFactorScores({ 'do-it-now': 62 })).toEqual([
+    const factors = toFactorScores({ 'do-it-now': 62 });
+    expect(factors).toEqual([
       { slug: 'do-it-now', label: 'Do It Now Approach', score: 62 },
     ]);
   });
@@ -41,17 +42,20 @@ describe('toFactorScores', () => {
   });
 
   it('keeps a genuine zero score, which is not the same as absent', () => {
-    expect(toFactorScores({ patience: 0 })).toEqual([
+    const factors = toFactorScores({ patience: 0 });
+    expect(factors).toEqual([
       { slug: 'patience', label: 'Patience', score: 0 },
     ]);
   });
 
   it('returns nothing for a missing profile', () => {
-    expect(toFactorScores(undefined)).toEqual([]);
+    const factors = toFactorScores(undefined);
+    expect(factors).toEqual([]);
   });
 
   it('ignores a slug the instrument does not measure', () => {
-    expect(toFactorScores({ 'not-a-factor': 99 })).toEqual([]);
+    const factors = toFactorScores({ 'not-a-factor': 99 });
+    expect(factors).toEqual([]);
   });
 });
 
@@ -70,8 +74,10 @@ describe('describeFactorBand', () => {
   ];
 
   for (const band of bands) {
-    it(`calls a score of ${band.score} ${band.description}`, () => {
-      expect(describeFactorBand(band.score)).toBe(band.description);
+    const testName = `calls a score of ${band.score} ${band.description}`;
+    it(testName, () => {
+      const description = describeFactorBand(band.score);
+      expect(description).toBe(band.description);
     });
   }
 });

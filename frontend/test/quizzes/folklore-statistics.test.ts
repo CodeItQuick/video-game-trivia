@@ -7,12 +7,14 @@ import { mountStatistics } from '../support/quiz-statistics';
 
 describe('folklore statistics', () => {
   it('shows the score as correct out of attempted', () => {
-    const text = mountStatistics(FolkloreStatistics).text();
+    const wrapper = mountStatistics(FolkloreStatistics);
+    const text = wrapper.text();
     expect(text).toContain('7/10');
   });
 
   it('shows no performance-by-difficulty section, because there are no tiers', () => {
-    const text = mountStatistics(FolkloreStatistics).text();
+    const wrapper = mountStatistics(FolkloreStatistics);
+    const text = wrapper.text();
     expect(text).not.toContain('Performance by Difficulty');
   });
 
@@ -21,7 +23,8 @@ describe('folklore statistics', () => {
       tagPerformance: [{ tag: 'Security', correct: 2, total: 3, percentage: 67 }],
     });
 
-    const chipName = wrapper.find('#chip-name-Security').text();
+    const chip = wrapper.find('#chip-name-Security');
+    const chipName = chip.text();
     expect(chipName).toBe('Security');
   });
 });

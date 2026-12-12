@@ -35,24 +35,29 @@ describe('QuestionEvidence lessons', () => {
   it('shows two links for a claim in two lessons', () => {
     const lessonIndex = { 'x-1': [{ id: 'one', title: 'One' }, { id: 'two', title: 'Two' }] };
 
-    const wrapper = mountEvidence({ review: reviewOf('x-1'), lessonIndex });
+    const review = reviewOf('x-1');
+    const wrapper = mountEvidence({ review, lessonIndex });
 
-    expect(linksOf(wrapper)).toEqual(['?lesson=one', '?lesson=two']);
+    const links = linksOf(wrapper);
+    expect(links).toEqual(['?lesson=one', '?lesson=two']);
   });
 
   it('shows one link for two claims of one lesson', () => {
     const lesson = { id: 'one', title: 'One' };
     const lessonIndex = { 'x-1': [lesson], 'x-2': [lesson] };
 
-    const wrapper = mountEvidence({ review: reviewOf('x-1', 'x-2'), lessonIndex });
+    const review = reviewOf('x-1', 'x-2');
+    const wrapper = mountEvidence({ review, lessonIndex });
 
-    expect(linksOf(wrapper)).toEqual(['?lesson=one']);
+    const links = linksOf(wrapper);
+    expect(links).toEqual(['?lesson=one']);
   });
 
   it('opens a lesson in a new tab without an opener', () => {
     const lessonIndex = { 'x-1': [{ id: 'one', title: 'One' }] };
 
-    const wrapper = mountEvidence({ review: reviewOf('x-1'), lessonIndex });
+    const review = reviewOf('x-1');
+    const wrapper = mountEvidence({ review, lessonIndex });
     const link = wrapper.find('a[href="?lesson=one"]');
     const opening = { target: link.attributes('target'), rel: link.attributes('rel') };
 
@@ -62,14 +67,18 @@ describe('QuestionEvidence lessons', () => {
   it('shows no Learn more heading for a claim in no lesson', () => {
     const lessonIndex = { 'x-1': [] };
 
-    const wrapper = mountEvidence({ review: reviewOf('x-9'), lessonIndex });
+    const review = reviewOf('x-9');
+    const wrapper = mountEvidence({ review, lessonIndex });
 
-    expect(wrapper.text()).not.toContain('Learn more');
+    const evidenceText = wrapper.text();
+    expect(evidenceText).not.toContain('Learn more');
   });
 
   it('shows no Learn more heading without a lessonIndex prop', () => {
-    const wrapper = mountEvidence({ review: reviewOf('x-1') });
+    const review = reviewOf('x-1');
+    const wrapper = mountEvidence({ review });
 
-    expect(wrapper.text()).not.toContain('Learn more');
+    const evidenceText = wrapper.text();
+    expect(evidenceText).not.toContain('Learn more');
   });
 });

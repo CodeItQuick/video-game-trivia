@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { claimHistory, forgetClaim } from '../src/claim-history';
 import { HOST } from './support/api';
-import { mockFetchJson } from './support/fetch-stubs';
+import { mockFetchJson, mockFetchRejected, mockFetchStatus } from './support/fetch-stubs';
 import { signedOutToken } from './fixtures/auth.json';
 
 /**
@@ -25,8 +25,10 @@ describe('claiming a browser history', () => {
   it('does nothing when nobody is logged in', async () => {
     okClaim();
 
-    expect(await claimHistory(HOST, signedOutToken)).toBe(false);
-    expect(vi.mocked(fetch)).not.toHaveBeenCalled();
+    const reported = await claimHistory(HOST, signedOutToken);
+    expect(reported).toBe(false);
+    const fetchStub = vi.mocked(fetch);
+    expect(fetchStub).not.toHaveBeenCalled();
   });
 
   it('sends the browser GUID to the claim endpoint', async () => {
@@ -36,7 +38,8 @@ describe('claiming a browser history', () => {
 
     const claimBody = JSON.stringify({ playerId: 'guid-1' });
     const claimRequest = expect.objectContaining({ method: 'POST', body: claimBody });
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(`${HOST}/api/claim`, claimRequest);
+    const fetchStub = vi.mocked(fetch);
+    expect(fetchStub).toHaveBeenCalledWith('http://localhost:3000/api/claim', claimRequest);
   });
 
   it('sends the account token, because only it says who is claiming', async () => {
@@ -51,7 +54,8 @@ describe('claiming a browser history', () => {
   it('reports the claim', async () => {
     okClaim();
 
-    expect(await claimHistory(HOST, 'a-token')).toBe(true);
+    const reported = await claimHistory(HOST, 'a-token');
+    expect(reported).toBe(true);
   });
 
   it('does not claim the same GUID twice', async () => {
@@ -61,7 +65,8 @@ describe('claiming a browser history', () => {
     const again = await claimHistory(HOST, 'a-token');
 
     expect(again).toBe(false);
-    expect(vi.mocked(fetch)).toHaveBeenCalledOnce();
+    const fetchStub = vi.mocked(fetch);
+    expect(fetchStub).toHaveBeenCalledOnce();
   });
 
   it('claims again after the marker is forgotten', async () => {
@@ -71,23 +76,26 @@ describe('claiming a browser history', () => {
 
     await claimHistory(HOST, 'a-token');
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledTimes(2);
+    const fetchStub = vi.mocked(fetch);
+    expect(fetchStub).toHaveBeenCalledTimes(2);
   });
 
   it('does not mark a claim the server refused, so the next login retries', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 401 }));
+    mockFetchStatus(401);
 
     await claimHistory(HOST, 'a-token');
     okClaim();
     await claimHistory(HOST, 'a-token');
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledOnce();
+    const fetchStub = vi.mocked(fetch);
+    expect(fetchStub).toHaveBeenCalledOnce();
   });
 
   it('reports nothing claimed when the request never lands', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network down')));
+    mockFetchRejected();
 
-    expect(await claimHistory(HOST, 'a-token')).toBe(false);
+    const reported = await claimHistory(HOST, 'a-token');
+    expect(reported).toBe(false);
   });
 
   it('does not mark a claim the server says it did not make', async () => {
@@ -95,6 +103,7 @@ describe('claiming a browser history', () => {
 
     await claimHistory(HOST, 'a-token');
 
-    expect(localStorage.getItem('quiz.claimedBy')).toBeNull();
+    const claimMarker = localStorage.getItem('quiz.claimedBy');
+    expect(claimMarker).toBeNull();
   });
 });

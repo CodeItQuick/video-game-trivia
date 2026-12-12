@@ -15,40 +15,55 @@ const mountLeadership = (personalityType?: string, personalityScores?: Leadershi
 };
 
 const mountProfiled = () => mountLeadership('DATS', SCORES);
-const profiledText = () => mountProfiled().text();
-const unprofiledText = (personalityType: string) => mountLeadership(personalityType, undefined).text();
+const profiledText = () => {
+  const wrapper = mountProfiled();
+  return wrapper.text();
+};
+const unprofiledText = (personalityType: string) => {
+  const wrapper = mountLeadership(personalityType, undefined);
+  return wrapper.text();
+};
 
 describe('leadership statistics – no profile', () => {
   it('says so when the sitting recorded no scores', () => {
-    expect(unprofiledText('DATS')).toContain(
+    const text = unprofiledText('DATS');
+    expect(text).toContain(
       'No leadership profile was recorded for this session',
     );
   });
 
   it('hides the lean commentary without scores', () => {
-    expect(unprofiledText('DATS')).not.toContain('Where You Lean');
+    const text = unprofiledText('DATS');
+    expect(text).not.toContain('Where You Lean');
   });
 
   it('still shows the four letters when only the style code came back', () => {
-    expect(unprofiledText('DATS')).toContain('Your Four Letters');
+    const text = unprofiledText('DATS');
+    expect(text).toContain('Your Four Letters');
   });
 
   it('hides the four letters when the style code is not four letters', () => {
-    expect(unprofiledText('DAT')).not.toContain('Your Four Letters');
+    const text = unprofiledText('DAT');
+    expect(text).not.toContain('Your Four Letters');
   });
 });
 
 describe('leadership statistics – the style', () => {
   it('shows the four-letter style code', () => {
-    expect(profiledText()).toContain('DATS');
+    const text = profiledText();
+    expect(text).toContain('DATS');
   });
 
   it('shows the readable name for that code', () => {
-    expect(profiledText()).toContain('The Directive Delivery Analyst');
+    const text = profiledText();
+    expect(text).toContain('The Directive Delivery Analyst');
   });
 
   it('labels each of the four letters', () => {
-    const letters = mountProfiled().findAll('section')[2].findAll('span');
+    const wrapper = mountProfiled();
+    const sections = wrapper.findAll('section');
+    const lettersSection = sections[2];
+    const letters = lettersSection.findAll('span');
     const letterTexts = letters.map(letter => letter.text());
     expect(letterTexts).toEqual([
       'D · Directive',
@@ -59,9 +74,21 @@ describe('leadership statistics – the style', () => {
   });
 });
 
+// What the panel says about the leanings in SCORES.
+const LEANING_COMMENTARY = [
+  ['names the pole a negative score leans toward', 'People-Focused'],
+  ['reads a score sitting on neutral as the positive pole', 'Assertive'],
+  ['calls out the dimension that leaned furthest', 'Your clearest preference is Directive over Facilitative'],
+  ['calls out the dimension that sat closest to the middle', 'You sit closest to the middle on Assertive'],
+  ['says that no end of a dimension is better than the other', 'There is no better or worse end of any dimension'],
+];
+
 describe('leadership statistics – the leanings', () => {
   it('orders the dimensions by how far they lean, strongest first', () => {
-    const poles = mountProfiled().findAll('section')[0].findAll('span.text-sm.text-text-primary');
+    const wrapper = mountProfiled();
+    const sections = wrapper.findAll('section');
+    const leaningsSection = sections[0];
+    const poles = leaningsSection.findAll('span.text-sm.text-text-primary');
     const poleNames = poles.map(pole => pole.text());
     expect(poleNames).toEqual([
       'Directive',
@@ -71,16 +98,18 @@ describe('leadership statistics – the leanings', () => {
     ]);
   });
 
-  it('names the pole a negative score leans toward', () => {
-    expect(profiledText()).toContain('People-Focused');
-  });
-
-  it('reads a score sitting on neutral as the positive pole', () => {
-    expect(profiledText()).toContain('Assertive');
-  });
+  for (const [testName, shownText] of LEANING_COMMENTARY) {
+    it(testName, () => {
+      const text = profiledText();
+      expect(text).toContain(shownText);
+    });
+  }
 
   it('grades how strongly each dimension leaned', () => {
-    const strengths = mountProfiled().findAll('section')[0].findAll('.border-amber');
+    const wrapper = mountProfiled();
+    const sections = wrapper.findAll('section');
+    const leaningsSection = sections[0];
+    const strengths = leaningsSection.findAll('.border-amber');
     const strengthLabels = strengths.map(strength => strength.text());
     expect(strengthLabels).toEqual([
       'Strong',
@@ -88,17 +117,5 @@ describe('leadership statistics – the leanings', () => {
       'Slight',
       'Balanced',
     ]);
-  });
-
-  it('calls out the dimension that leaned furthest', () => {
-    expect(profiledText()).toContain('Your clearest preference is Directive over Facilitative');
-  });
-
-  it('calls out the dimension that sat closest to the middle', () => {
-    expect(profiledText()).toContain('You sit closest to the middle on Assertive');
-  });
-
-  it('says that no end of a dimension is better than the other', () => {
-    expect(profiledText()).toContain('There is no better or worse end of any dimension');
   });
 });

@@ -16,13 +16,13 @@ const LISTING = {
   trackId: 'ai-assisted-developer',
 };
 
-const mountList = () => mountAndFlush(FolkloreList, { hostAddress: HOST, area: 'agent_specs' });
+const mountFolkloreList = () => mountAndFlush(FolkloreList, { hostAddress: HOST, area: 'agent_specs' });
 
 describe('FolkloreList', () => {
   it('shows each claim with its boundary', async () => {
     mockFetchJson(LISTING);
 
-    const wrapper = await mountList();
+    const wrapper = await mountFolkloreList();
 
     const claims = wrapper.findAll('.folklore-claim');
     const boundaries = wrapper.findAll('.folklore-boundary');
@@ -36,9 +36,10 @@ describe('FolkloreList', () => {
   it('links back to the track', async () => {
     mockFetchJson(LISTING);
 
-    const wrapper = await mountList();
+    const wrapper = await mountFolkloreList();
 
-    const backLink = wrapper.find('.folklore-back').attributes('href');
+    const backAnchor = wrapper.find('.folklore-back');
+    const backLink = backAnchor.attributes('href');
 
     expect(backLink).toBe('?track=ai-assisted-developer');
   });
@@ -46,9 +47,10 @@ describe('FolkloreList', () => {
   it('offers Try again when the request fails', async () => {
     mockFetchRejected();
 
-    const wrapper = await mountList();
+    const wrapper = await mountFolkloreList();
 
-    const dismiss = wrapper.find('.error-dismiss').text();
+    const dismissButton = wrapper.find('.error-dismiss');
+    const dismiss = dismissButton.text();
 
     expect(dismiss).toBe('Try again');
   });

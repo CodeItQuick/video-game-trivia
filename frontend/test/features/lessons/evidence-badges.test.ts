@@ -19,7 +19,8 @@ describe('EvidenceBadges', () => {
   it('keeps each badge at its own height in the grid', () => {
     const noBadges = { badges: [], claims: [] };
     const wrapper = mount(EvidenceBadges, { props: noBadges });
-    const badgeClasses = wrapper.find('.evidence-badges').classes();
+    const badgeList = wrapper.find('.evidence-badges');
+    const badgeClasses = badgeList.classes();
 
     expect(badgeClasses).toContain('items-start');
   });
@@ -28,9 +29,12 @@ describe('EvidenceBadges', () => {
     const wrapper = mountBadges([{ claimId: 'p-1', label: 'Paraphrase gap' }]);
 
     const badge = wrapper.find('.evidence-badge');
-    const grade = badge.find('.badge-grade').text();
-    const label = badge.find('.badge-label').text();
-    const source = badge.find('.badge-source').text();
+    const gradeElement = badge.find('.badge-grade');
+    const labelElement = badge.find('.badge-label');
+    const sourceElement = badge.find('.badge-source');
+    const grade = gradeElement.text();
+    const label = labelElement.text();
+    const source = sourceElement.text();
     expect(grade).toBe('moderate');
     expect(label).toBe('Paraphrase gap');
     expect(source).toBe('Bowen Cao et al., 2024');
@@ -42,12 +46,13 @@ describe('EvidenceBadges', () => {
     const boundaries = wrapper.findAll('details .badge-boundary');
     const boundaryTexts = boundaries.map(boundary => boundary.text());
     const secondBadge = wrapper.findAll('.evidence-badge')[1]!;
+    const secondBadgeSources = secondBadge.findAll('.badge-source');
 
     expect(boundaryTexts).toEqual([
       'Measured on ChatGPT and six open models.',
       'No limit is recorded for this grade.',
     ]);
-    expect(secondBadge.findAll('.badge-source')).toHaveLength(0);
+    expect(secondBadgeSources).toHaveLength(0);
   });
 
   it('skips a badge whose claim the lesson view does not carry', () => {

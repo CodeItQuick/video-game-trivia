@@ -13,7 +13,9 @@ answers every call the test makes. For a different response per call, use
 Call `vi.unstubAllGlobals()` in `afterEach`, which every spec here does.
 */
 export const mockFetchJson = (payload: Record<string, unknown>) => {
-  const fetchStub = vi.fn().mockResolvedValue(okResponse(payload));
+  const response = okResponse(payload);
+  const fetchStub = vi.fn();
+  fetchStub.mockResolvedValue(response);
   vi.stubGlobal('fetch', fetchStub);
 };
 
@@ -21,7 +23,10 @@ export const mockFetchJson = (payload: Record<string, unknown>) => {
 A request that never lands, which is what a component sees when the server is down.
 */
 export const mockFetchRejected = (message = 'network down') => {
-  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error(message)));
+  const failure = new Error(message);
+  const fetchStub = vi.fn();
+  fetchStub.mockRejectedValue(failure);
+  vi.stubGlobal('fetch', fetchStub);
 };
 
 /**
@@ -32,12 +37,16 @@ what a component sees while a request is in flight.
 export const mockFetchHolding = (responses: Record<string, unknown>[], held: number) => {
   const { promise: gate, resolve: release } = Promise.withResolvers<void>();
   let call = 0;
-  vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => {
-    const body = responses[Math.min(call, responses.length - 1)];
+  const lastIndex = responses.length - 1;
+  const fetchStub = vi.fn();
+  fetchStub.mockImplementation(async () => {
+    const index = Math.min(call, lastIndex);
+    const body = responses[index];
     if (call === held) await gate;
     call++;
     return okResponse(body);
-  }));
+  });
+  vi.stubGlobal('fetch', fetchStub);
   return () => release();
 };
 
@@ -45,7 +54,9 @@ export const mockFetchHolding = (responses: Record<string, unknown>[], held: num
 A response the server refused, with no body to read.
 */
 export const mockFetchStatus = (status: number) => {
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status }));
+  const fetchStub = vi.fn();
+  fetchStub.mockResolvedValue({ ok: false, status });
+  vi.stubGlobal('fetch', fetchStub);
 };
 
 /**
@@ -55,9 +66,15 @@ which is rejected like a server that is down.
 export const mockFetchRejectingPath = (failingPath: string, body: Record<string, unknown>) => {
   const answer = (url: string) => {
     const isFailingPath = url.includes(failingPath);
-    return isFailingPath ? Promise.reject(new Error('network down')) : Promise.resolve(okResponse(body));
+    if (isFailingPath) {
+      const failure = new Error('network down');
+      return Promise.reject(failure);
+    }
+    const response = okResponse(body);
+    return Promise.resolve(response);
   };
-  vi.stubGlobal('fetch', vi.fn(answer));
+  const fetchStub = vi.fn(answer);
+  vi.stubGlobal('fetch', fetchStub);
 };
 
 /**
@@ -65,11 +82,16 @@ Answers each call with the next response, then repeats the last one.
 */
 export const mockFetchSequence = (...responses: Record<string, unknown>[]) => {
   let call = 0;
-  vi.stubGlobal('fetch', vi.fn().mockImplementation(() => {
-    const body = responses[Math.min(call, responses.length - 1)];
+  const lastIndex = responses.length - 1;
+  const fetchStub = vi.fn();
+  fetchStub.mockImplementation(() => {
+    const index = Math.min(call, lastIndex);
+    const body = responses[index];
     call++;
-    return Promise.resolve(okResponse(body));
-  }));
+    const response = okResponse(body);
+    return Promise.resolve(response);
+  });
+  vi.stubGlobal('fetch', fetchStub);
 };
 
 /**
@@ -81,9 +103,12 @@ export const mockFetchByPath = (
   bodies: Record<string, Record<string, unknown>>,
   otherwise: Record<string, unknown>,
 ) => {
-  vi.stubGlobal('fetch', vi.fn((url: string) => {
-    const match = Object.keys(bodies).find((path) => url.includes(path));
+  const paths = Object.keys(bodies);
+  const fetchStub = vi.fn((url: string) => {
+    const match = paths.find((path) => url.includes(path));
     const body = match === undefined ? otherwise : bodies[match];
-    return Promise.resolve(okResponse(body));
-  }));
+    const response = okResponse(body);
+    return Promise.resolve(response);
+  });
+  vi.stubGlobal('fetch', fetchStub);
 };

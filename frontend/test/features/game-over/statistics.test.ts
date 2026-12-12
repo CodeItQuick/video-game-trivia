@@ -67,7 +67,8 @@ const makeMBTIStats = (overrides: Record<string, unknown> = {}) => ({
 
 const mountStatsAndFlush = async (options: MountOptions = {}, stats: Record<string, unknown> = makeDeveloperStats()) => {
   mockFetchJson(stats);
-  return mountAndFlush(Statistics, statisticsProperties(options));
+  const properties = statisticsProperties(options);
+  return mountAndFlush(Statistics, properties);
 };
 
 // ---------------------------------------------------------------------------
@@ -82,14 +83,17 @@ describe('Statistics – visibility', () => {
   it('renders the modal when show is true', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
     const statisticsModal = wrapper.find('#statistics-modal');
-    expect(statisticsModal.exists()).toBe(true);
+    const statisticsModalShown = statisticsModal.exists();
+    expect(statisticsModalShown).toBe(true);
   });
 
   it('does not render the modal when show is false', () => {
-    mockFetchJson(makeDeveloperStats());
+    const stats = makeDeveloperStats();
+    mockFetchJson(stats);
     const wrapper = mountStats({ show: false });
     const statisticsModal = wrapper.find('#statistics-modal');
-    expect(statisticsModal.exists()).toBe(false);
+    const statisticsModalShown = statisticsModal.exists();
+    expect(statisticsModalShown).toBe(false);
   });
 });
 
@@ -99,53 +103,64 @@ describe('Statistics – visibility', () => {
 
 describe('Statistics – fetchStatistics URL', () => {
   beforeEach(() => {
-    mockFetchJson(makeDeveloperStats());
+    const stats = makeDeveloperStats();
+    mockFetchJson(stats);
   });
 
   it('calls fetch once when show is true on mount', async () => {
     mountStats({ show: true });
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledOnce();
+    const fetchMock = vi.mocked(fetch);
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
   it('does not call fetch when show is false', () => {
     mountStats({ show: false });
-    expect(vi.mocked(fetch)).not.toHaveBeenCalled();
+    const fetchMock = vi.mocked(fetch);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('calls the statistics endpoint', async () => {
     mountStats({ show: true });
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('/api/statistics'));
+    const fetchMock = vi.mocked(fetch);
+    const requestedUrl = expect.stringContaining('/api/statistics');
+    expect(fetchMock).toHaveBeenCalledWith(requestedUrl);
   });
 
   it('includes the session id in the URL', async () => {
     mountStats({ show: true, sessionId: 'session-99' });
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('session_id=session-99'));
+    const fetchMock = vi.mocked(fetch);
+    const requestedUrl = expect.stringContaining('session_id=session-99');
+    expect(fetchMock).toHaveBeenCalledWith(requestedUrl);
   });
 
   it('uses the hostAddress prop as the base URL', async () => {
     mountStats({ show: true, hostAddress: 'https://custom.host' });
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('https://custom.host'));
+    const fetchMock = vi.mocked(fetch);
+    const requestedUrl = expect.stringContaining('https://custom.host');
+    expect(fetchMock).toHaveBeenCalledWith(requestedUrl);
   });
 
   it('constructs the full statistics URL correctly', async () => {
     mountStats({ show: true });
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/statistics?session_id=${SESSION}`,
+    const fetchMock = vi.mocked(fetch);
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://localhost:3000/api/statistics?session_id=session-42',
     );
   });
 
   it('re-fetches statistics when show toggles from false to true', async () => {
     const wrapper = mountStats({ show: false });
-    expect(vi.mocked(fetch)).not.toHaveBeenCalled();
+    const fetchMock = vi.mocked(fetch);
+    expect(fetchMock).not.toHaveBeenCalled();
 
     await wrapper.setProps({ show: true });
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledOnce();
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
   it('calls fetch a second time when show toggles off then on again', async () => {
@@ -156,7 +171,8 @@ describe('Statistics – fetchStatistics URL', () => {
     await wrapper.setProps({ show: true });
     await flushPromises();
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledTimes(2);
+    const fetchMock = vi.mocked(fetch);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -167,14 +183,18 @@ describe('Statistics – fetchStatistics URL', () => {
 describe('Statistics – loading state', () => {
   it('shows "Loading statistics..." while fetch is in flight', () => {
     const neverResolves = new Promise(() => {});
-    vi.stubGlobal('fetch', vi.fn().mockReturnValue(neverResolves));
+    const pendingFetch = vi.fn();
+    pendingFetch.mockReturnValue(neverResolves);
+    vi.stubGlobal('fetch', pendingFetch);
     const wrapper = mountStats({ show: true });
-    expect(wrapper.text()).toContain('Loading statistics...');
+    const text = wrapper.text();
+    expect(text).toContain('Loading statistics...');
   });
 
   it('hides the loading message after fetch resolves', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
-    expect(wrapper.text()).not.toContain('Loading statistics...');
+    const text = wrapper.text();
+    expect(text).not.toContain('Loading statistics...');
   });
 });
 
@@ -185,26 +205,34 @@ describe('Statistics – loading state', () => {
 describe('Statistics – close event', () => {
   it('emits close when the overlay backdrop is clicked', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
-    await wrapper.find('#statistics-overlay').trigger('click');
-    expect(wrapper.emitted('close')).toEqual([[]]);
+    const statisticsOverlay = wrapper.find('#statistics-overlay');
+    await statisticsOverlay.trigger('click');
+    const closeEvents = wrapper.emitted('close');
+    expect(closeEvents).toEqual([[]]);
   });
 
   it('emits close when the ✕ close button is clicked', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
-    await wrapper.find('#close-button').trigger('click');
-    expect(wrapper.emitted('close')).toEqual([[]]);
+    const closeButton = wrapper.find('#close-button');
+    await closeButton.trigger('click');
+    const closeEvents = wrapper.emitted('close');
+    expect(closeEvents).toEqual([[]]);
   });
 
   it('emits close exactly once per button click', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
-    await wrapper.find('#close-button').trigger('click');
-    expect(wrapper.emitted('close')).toHaveLength(1);
+    const closeButton = wrapper.find('#close-button');
+    await closeButton.trigger('click');
+    const closeEvents = wrapper.emitted('close');
+    expect(closeEvents).toHaveLength(1);
   });
 
   it('does not emit close when clicking inside the modal content', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
-    await wrapper.find('#statistics-modal').trigger('click');
-    expect(wrapper.emitted('close')).toBeUndefined();
+    const statisticsModal = wrapper.find('#statistics-modal');
+    await statisticsModal.trigger('click');
+    const closeEvents = wrapper.emitted('close');
+    expect(closeEvents).toBeUndefined();
   });
 });
 
@@ -215,45 +243,60 @@ describe('Statistics – close event', () => {
 describe('Statistics – developer overall performance section', () => {
   it('shows the overall performance section for developer quiz', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Overall Performance');
+    const text = wrapper.text();
+    expect(text).toContain('Overall Performance');
   });
 
   it('does not show the overall performance section for mbti quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).not.toContain('Overall Performance');
+    const stats = makeMBTIStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('Overall Performance');
   });
 
   it('renders the correct/total questions answered from the backend', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ correctAnswers: 7, totalAttempts: 10 }));
-    expect(wrapper.text()).toContain('7/10');
+    const stats = makeDeveloperStats({ correctAnswers: 7, totalAttempts: 10 });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).toContain('7/10');
   });
 
   it('renders the accuracy rate from the backend', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ accuracyRate: 70 }));
-    expect(wrapper.text()).toContain('70.0%');
+    const stats = makeDeveloperStats({ accuracyRate: 70 });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).toContain('70.0%');
   });
 
   it('renders a positive MMR with a + prefix', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ totalMmrGained: 150 }));
-    expect(wrapper.text()).toContain('+150');
+    const stats = makeDeveloperStats({ totalMmrGained: 150 });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).toContain('+150');
   });
 
   it('renders a negative MMR without a + prefix', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ totalMmrGained: -50 }));
-    expect(wrapper.text()).toContain('-50');
-    expect(wrapper.text()).not.toContain('+-50');
+    const stats = makeDeveloperStats({ totalMmrGained: -50 });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).toContain('-50');
+    expect(text).not.toContain('+-50');
   });
 
   it('applies the positive CSS class to a positive MMR value', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ totalMmrGained: 150 }));
+    const stats = makeDeveloperStats({ totalMmrGained: 150 });
+    const wrapper = await mountStatsAndFlush({}, stats);
     const mmrValuePositive = wrapper.find('#mmr-value-positive');
-    expect(mmrValuePositive.exists()).toBe(true);
+    const mmrValuePositiveShown = mmrValuePositive.exists();
+    expect(mmrValuePositiveShown).toBe(true);
   });
 
   it('applies the negative CSS class to a negative MMR value', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ totalMmrGained: -50 }));
+    const stats = makeDeveloperStats({ totalMmrGained: -50 });
+    const wrapper = await mountStatsAndFlush({}, stats);
     const mmrValueNegative = wrapper.find('#mmr-value-negative');
-    expect(mmrValueNegative.exists()).toBe(true);
+    const mmrValueNegativeShown = mmrValueNegative.exists();
+    expect(mmrValueNegativeShown).toBe(true);
   });
 });
 
@@ -270,31 +313,39 @@ describe('Statistics – developer difficulty breakdown', () => {
     ['maps "hard" to the Hard label', '🟠 Hard'],
   ])('%s', async (_title, shown) => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain(shown);
+    const text = wrapper.text();
+    expect(text).toContain(shown);
   });
 
   it('does not show the difficulty breakdown for mbti quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).not.toContain('Performance by Difficulty');
+    const stats = makeMBTIStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('Performance by Difficulty');
   });
 
   it('shows no rank name in the difficulty breakdown', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).not.toContain('Junior Developer');
+    const text = wrapper.text();
+    expect(text).not.toContain('Junior Developer');
   });
 
   it('shows the score for each difficulty', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       difficultyBreakdown: { easy: { correct: 3, total: 3, percentage: 100 } },
-    }));
-    expect(wrapper.text()).toContain('3/3');
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).toContain('3/3');
   });
 
   it('shows the percentage for each difficulty', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       difficultyBreakdown: { easy: { correct: 3, total: 3, percentage: 100 } },
-    }));
-    expect(wrapper.text()).toContain('100.0%');
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).toContain('100.0%');
   });
 });
 
@@ -305,36 +356,46 @@ describe('Statistics – developer difficulty breakdown', () => {
 describe('Statistics – developer strongest and weakest topics', () => {
   it('shows the strongest topics section for developer quiz', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Your Strongest Topics');
+    const text = wrapper.text();
+    expect(text).toContain('Your Strongest Topics');
   });
 
   it('shows the weakest topics section for developer quiz', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Areas for Improvement');
+    const text = wrapper.text();
+    expect(text).toContain('Areas for Improvement');
   });
 
   it('renders the strongest topic tag name', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       strongestTopics: [{ tag: 'algorithms', correct: 4, total: 5, percentage: 80 }],
-    }));
-    expect(wrapper.text()).toContain('algorithms');
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).toContain('algorithms');
   });
 
   it('renders the weakest topic tag name', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       weakestTopics: [{ tag: 'databases', correct: 1, total: 3, percentage: 33 }],
-    }));
-    expect(wrapper.text()).toContain('databases');
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).toContain('databases');
   });
 
   it('does not show the strongest topics section when the list is empty', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ strongestTopics: [] }));
-    expect(wrapper.text()).not.toContain('Your Strongest Topics');
+    const stats = makeDeveloperStats({ strongestTopics: [] });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('Your Strongest Topics');
   });
 
   it('does not show the weakest topics section when the list is empty', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ weakestTopics: [] }));
-    expect(wrapper.text()).not.toContain('Areas for Improvement');
+    const stats = makeDeveloperStats({ weakestTopics: [] });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('Areas for Improvement');
   });
 });
 
@@ -345,20 +406,25 @@ describe('Statistics – developer strongest and weakest topics', () => {
 describe('Statistics – developer all topics section', () => {
   it('shows the all topics section for developer quiz', async () => {
     const wrapper = await mountStatsAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('All Topics Covered');
+    const text = wrapper.text();
+    expect(text).toContain('All Topics Covered');
   });
 
   it('does not show the all topics section when the list is empty', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ tagPerformance: [] }));
-    expect(wrapper.text()).not.toContain('All Topics Covered');
+    const stats = makeDeveloperStats({ tagPerformance: [] });
+    const wrapper = await mountStatsAndFlush({}, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('All Topics Covered');
   });
 
   it('renders each tag name in the all topics section', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       tagPerformance: [{ tag: 'algorithms', correct: 4, total: 5, percentage: 80 }],
-    }));
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
     const chipNameAlgorithms = wrapper.find('#chip-name-algorithms');
-    expect(chipNameAlgorithms.text()).toBe('algorithms');
+    const chipNameAlgorithmsText = chipNameAlgorithms.text();
+    expect(chipNameAlgorithmsText).toBe('algorithms');
   });
 });
 
@@ -368,21 +434,26 @@ describe('Statistics – developer all topics section', () => {
 
 describe('Statistics – mastery map', () => {
   it('shows the map beside the quiz panel when the server sends one', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       tagMastery: [{ tag: 'algorithms', questions: 4, covered: 0, correct: 0, untouched: true }],
-    }));
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
 
     const tagMasteryMap = wrapper.find('#tag-mastery-map');
-    expect(tagMasteryMap.exists()).toBe(true);
+    const tagMasteryMapShown = tagMasteryMap.exists();
+    expect(tagMasteryMapShown).toBe(true);
     const masteryChipAlgorithms = wrapper.find('#mastery-chip-algorithms');
-    expect(masteryChipAlgorithms.text()).toContain('not asked yet');
+    const masteryChipAlgorithmsText = masteryChipAlgorithms.text();
+    expect(masteryChipAlgorithmsText).toContain('not asked yet');
   });
 
   it('shows no map for a survey, which has no bank to cover', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats(surveyWithNoTagMastery));
+    const stats = makeDeveloperStats(surveyWithNoTagMastery);
+    const wrapper = await mountStatsAndFlush({}, stats);
 
     const tagMasteryMap = wrapper.find('#tag-mastery-map');
-    expect(tagMasteryMap.exists()).toBe(false);
+    const tagMasteryMapShown = tagMasteryMap.exists();
+    expect(tagMasteryMapShown).toBe(false);
   });
 });
 
@@ -392,24 +463,28 @@ describe('Statistics – mastery map', () => {
 
 describe('Statistics – belief audit', () => {
   it('shows the audit when the server sends one', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       beliefAudit: [{
         question: 'A question',
         folklore: 'A belief nothing supports',
         measuredInstead: 'What was measured',
         sources: [],
       }],
-    }));
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
 
     const beliefAudit = wrapper.find('#belief-audit');
-    expect(beliefAudit.text()).toContain('A belief nothing supports');
+    const beliefAuditText = beliefAudit.text();
+    expect(beliefAuditText).toContain('A belief nothing supports');
   });
 
   it('shows no audit at all for a bank that cites no research', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats(bankWithNoBeliefAudit));
+    const stats = makeDeveloperStats(bankWithNoBeliefAudit);
+    const wrapper = await mountStatsAndFlush({}, stats);
 
     const beliefAudit = wrapper.find('#belief-audit');
-    expect(beliefAudit.exists()).toBe(false);
+    const beliefAuditShown = beliefAudit.exists();
+    expect(beliefAuditShown).toBe(false);
   });
 });
 
@@ -420,35 +495,43 @@ describe('Statistics – belief audit', () => {
 // The chip colours come from getPerformanceChipClass, src/quizzes/statistics-types.ts:118.
 describe('Statistics – performance CSS classes', () => {
   it('colours a topic chip sage at 80% or more', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       tagPerformance: [{ tag: 'algorithms', correct: 8, total: 10, percentage: 80 }],
-    }));
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
     const topicChipAlgorithms = wrapper.find('#topic-chip-algorithms');
-    expect(topicChipAlgorithms.classes()).toContain('text-sage-hover');
+    const topicChipAlgorithmsClasses = topicChipAlgorithms.classes();
+    expect(topicChipAlgorithmsClasses).toContain('text-sage-hover');
   });
 
   it('colours a topic chip neutral from 60% to below 80%', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       tagPerformance: [{ tag: 'networking', correct: 6, total: 10, percentage: 60 }],
-    }));
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
     const topicChipNetworking = wrapper.find('#topic-chip-networking');
-    expect(topicChipNetworking.classes()).toContain('text-text-primary');
+    const topicChipNetworkingClasses = topicChipNetworking.classes();
+    expect(topicChipNetworkingClasses).toContain('text-text-primary');
   });
 
   it('colours a topic chip amber from 40% to below 60%', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       tagPerformance: [{ tag: 'security', correct: 4, total: 10, percentage: 40 }],
-    }));
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
     const topicChipSecurity = wrapper.find('#topic-chip-security');
-    expect(topicChipSecurity.classes()).toContain('text-amber');
+    const topicChipSecurityClasses = topicChipSecurity.classes();
+    expect(topicChipSecurityClasses).toContain('text-amber');
   });
 
   it('colours a topic chip error-red below 40%', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({
+    const stats = makeDeveloperStats({
       tagPerformance: [{ tag: 'cloud', correct: 3, total: 10, percentage: 30 }],
-    }));
+    });
+    const wrapper = await mountStatsAndFlush({}, stats);
     const topicChipCloud = wrapper.find('#topic-chip-cloud');
-    expect(topicChipCloud.classes()).toContain('text-error-text');
+    const topicChipCloudClasses = topicChipCloud.classes();
+    expect(topicChipCloudClasses).toContain('text-error-text');
   });
 });
 
@@ -458,39 +541,53 @@ describe('Statistics – performance CSS classes', () => {
 
 describe('Statistics – mbti personality type section', () => {
   it('shows the developer personality type section for mbti quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).toContain('Your Developer Personality Type');
+    const stats = makeMBTIStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Your Developer Personality Type');
   });
 
   it('does not show the personality type section for developer quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' }, makeDeveloperStats());
-    expect(wrapper.text()).not.toContain('Your Developer Personality Type');
+    const stats = makeDeveloperStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' }, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('Your Developer Personality Type');
   });
 
   it('displays the MBTI type code returned by the backend', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityType: 'INTJ' }));
+    const stats = makeMBTIStats({ personalityType: 'INTJ' });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
     const mbtiTypeLarge = wrapper.find('#mbti-type-large');
-    expect(mbtiTypeLarge.text()).toBe('INTJ');
+    const mbtiTypeLargeText = mbtiTypeLarge.text();
+    expect(mbtiTypeLargeText).toBe('INTJ');
   });
 
   it('displays the MBTI type name for a known type', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityType: 'INTJ' }));
-    expect(wrapper.text()).toContain('The Architect');
+    const stats = makeMBTIStats({ personalityType: 'INTJ' });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('The Architect');
   });
 
   it('displays the MBTI type description for a known type', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityType: 'INTJ' }));
-    expect(wrapper.text()).toContain('optimize');
+    const stats = makeMBTIStats({ personalityType: 'INTJ' });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('optimize');
   });
 
   it('does not show the personality type section when personalityType is missing', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityType: '' }));
-    expect(wrapper.text()).not.toContain('Your Developer Personality Type');
+    const stats = makeMBTIStats({ personalityType: '' });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('Your Developer Personality Type');
   });
 
   it('shows the AI disclaimer in the personality type section', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).toContain('AI Simulated');
+    const stats = makeMBTIStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('AI Simulated');
   });
 });
 
@@ -500,57 +597,78 @@ describe('Statistics – mbti personality type section', () => {
 
 describe('Statistics – mbti dimension breakdown', () => {
   it('shows the personality dimensions section for mbti quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).toContain('Your Personality Dimensions');
+    const stats = makeMBTIStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Your Personality Dimensions');
   });
 
   it('does not show the personality dimensions section for developer quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' }, makeDeveloperStats());
-    expect(wrapper.text()).not.toContain('Your Personality Dimensions');
+    const stats = makeDeveloperStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'developer' }, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('Your Personality Dimensions');
   });
 
   it('labels positive EI score as Extraverted', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 3, NS: 0, TF: 0, JP: 0 } }));
-    expect(wrapper.text()).toContain('Extraverted');
+    const stats = makeMBTIStats({ personalityScores: { EI: 3, NS: 0, TF: 0, JP: 0 } });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Extraverted');
   });
 
   it('labels negative EI score as Introverted', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: -3, NS: 0, TF: 0, JP: 0 } }));
-    expect(wrapper.text()).toContain('Introverted');
+    const stats = makeMBTIStats({ personalityScores: { EI: -3, NS: 0, TF: 0, JP: 0 } });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Introverted');
   });
 
   it('labels positive NS score as Intuitive', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: 2, TF: 0, JP: 0 } }));
-    expect(wrapper.text()).toContain('Intuitive');
+    const stats = makeMBTIStats({ personalityScores: { EI: 0, NS: 2, TF: 0, JP: 0 } });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Intuitive');
   });
 
   it('labels negative NS score as Sensing', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: -2, TF: 0, JP: 0 } }));
-    expect(wrapper.text()).toContain('Sensing');
+    const stats = makeMBTIStats({ personalityScores: { EI: 0, NS: -2, TF: 0, JP: 0 } });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Sensing');
   });
 
   it('labels positive TF score as Thinking', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: 5, JP: 0 } }));
-    expect(wrapper.text()).toContain('Thinking');
+    const stats = makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: 5, JP: 0 } });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Thinking');
   });
 
   it('labels negative TF score as Feeling', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: -5, JP: 0 } }));
-    expect(wrapper.text()).toContain('Feeling');
+    const stats = makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: -5, JP: 0 } });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Feeling');
   });
 
   it('labels positive JP score as Judging', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: 0, JP: 1 } }));
-    expect(wrapper.text()).toContain('Judging');
+    const stats = makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: 0, JP: 1 } });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Judging');
   });
 
   it('labels negative JP score as Perceiving', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: 0, JP: -1 } }));
-    expect(wrapper.text()).toContain('Perceiving');
+    const stats = makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: 0, JP: -1 } });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Perceiving');
   });
 
   it('renders all four E/I, N/S, T/F, J/P dimension headings', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
+    const stats = makeMBTIStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
     const text = wrapper.text();
     expect(text).toContain('E/I');
     expect(text).toContain('N/S');
@@ -559,11 +677,10 @@ describe('Statistics – mbti dimension breakdown', () => {
   });
 
   it('does not show the dimensions section when personalityScores is missing', async () => {
-    const wrapper = await mountStatsAndFlush(
-      { questionerType: 'mbti' },
-      makeMBTIStats({ personalityScores: undefined }),
-    );
-    expect(wrapper.text()).not.toContain('Your Personality Dimensions');
+    const stats = makeMBTIStats({ personalityScores: undefined });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('Your Personality Dimensions');
   });
 });
 
@@ -573,25 +690,33 @@ describe('Statistics – mbti dimension breakdown', () => {
 
 describe('Statistics – mbti strongest, weakest and all categories', () => {
   it.each(['Your Strongest Areas', 'Areas to Explore', 'All Question Categories'])('shows "%s" for mbti quiz', async (heading) => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).toContain(heading);
+    const stats = makeMBTIStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain(heading);
   });
 
   it('does not show "Your Strongest Topics" label for mbti quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).not.toContain('Your Strongest Topics');
+    const stats = makeMBTIStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('Your Strongest Topics');
   });
 
   it('does not show "Areas for Improvement" label for mbti quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats());
-    expect(wrapper.text()).not.toContain('Areas for Improvement');
+    const stats = makeMBTIStats();
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).not.toContain('Areas for Improvement');
   });
 
   it('renders the strongest area tag name for mbti quiz', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({
+    const stats = makeMBTIStats({
       strongestTopics: [{ tag: 'Energy', correct: 6, total: 6, percentage: 100 }],
-    }));
-    expect(wrapper.text()).toContain('Energy');
+    });
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, stats);
+    const text = wrapper.text();
+    expect(text).toContain('Energy');
   });
 });
 
@@ -601,34 +726,43 @@ describe('Statistics – mbti strongest, weakest and all categories', () => {
 
 describe('Statistics - net MMR', () => {
   it('shows what the sitting earned when the server sends it', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ netMmr: 1650 }));
+    const stats = makeDeveloperStats({ netMmr: 1650 });
+    const wrapper = await mountStatsAndFlush({}, stats);
 
     const netMmrPositive = wrapper.find('#net-mmr-positive');
-    expect(netMmrPositive.text()).toContain('+1650');
+    const netMmrPositiveText = netMmrPositive.text();
+    expect(netMmrPositiveText).toContain('+1650');
   });
 
   it('shows a losing sitting as a loss rather than hiding it', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ netMmr: -300 }));
+    const stats = makeDeveloperStats({ netMmr: -300 });
+    const wrapper = await mountStatsAndFlush({}, stats);
 
     const netMmrNegative = wrapper.find('#net-mmr-negative');
-    expect(netMmrNegative.text()).toContain('-300');
+    const netMmrNegativeText = netMmrNegative.text();
+    expect(netMmrNegativeText).toContain('-300');
   });
 
   // Zero is a real result, not an absent one: it is what a sitting that won and
   // lost the same amount is worth.
   it('shows a net of zero rather than treating it as missing', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats({ netMmr: 0 }));
+    const stats = makeDeveloperStats({ netMmr: 0 });
+    const wrapper = await mountStatsAndFlush({}, stats);
 
     const netMmrPositive = wrapper.find('#net-mmr-positive');
-    expect(netMmrPositive.text()).toContain('+0');
+    const netMmrPositiveText = netMmrPositive.text();
+    expect(netMmrPositiveText).toContain('+0');
   });
 
   it('shows nothing for a sitting the server sent no net for', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDeveloperStats());
+    const stats = makeDeveloperStats();
+    const wrapper = await mountStatsAndFlush({}, stats);
 
     const netMmrPositive = wrapper.find('#net-mmr-positive');
-    expect(netMmrPositive.exists()).toBe(false);
+    const netMmrPositiveShown = netMmrPositive.exists();
+    expect(netMmrPositiveShown).toBe(false);
     const netMmrNegative = wrapper.find('#net-mmr-negative');
-    expect(netMmrNegative.exists()).toBe(false);
+    const netMmrNegativeShown = netMmrNegative.exists();
+    expect(netMmrNegativeShown).toBe(false);
   });
 });
