@@ -43,7 +43,7 @@ export function rememberStep(lessonId: string, step: number): void {
 export function rememberedStep(lessonId: string): number {
   try {
     const step = Number(localStorage.getItem(storageKey(lessonId)));
-    return Number.isInteger(step) && step >= 1 ? step : 1;
+    return Number.isSafeInteger(step) && step >= 1 ? step : 1;
   } catch {
     return 1;
   }
