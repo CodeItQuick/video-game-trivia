@@ -34254,15 +34254,23 @@ the files of the story, those files report 0 lint errors, and their tests pass.
 
 ### QUIZ-912 · Type-check the frontend tests
 **Type:** Bug | **Priority:** P3
-**Discovered by:** QUIZ-910 on 2026-12-12. No frontend tsconfig includes `test/`,
-so `tsc` and `vue-tsc` do not type-check the frontend tests. A `vue-tsc` run on
-`tsconfig.app.json` found four type errors in `frontend/test/support/fetch-stubs.ts`
-that were there before E65:
+**Discovered by:** QUIZ-910 on 2026-12-12. A `vue-tsc` run on `tsconfig.app.json`
+found four type errors in `frontend/test/support/fetch-stubs.ts` that were there
+before E65:
 - line 38: `Promise.withResolvers` needs lib `es2024`.
 - lines 47, 91 and 110: an indexed `Record | undefined` goes to `okResponse`.
 
-The cost: a frontend test can drift from the types of the code that it tests, and
-no check reports it. This is QUIZ-907 for the frontend.
+**Corrected 2026-12-12.** `tsconfig.app.json` includes `test/*.test.ts`, and
+`npm run build` in `frontend/` runs `vue-tsc -b`, so these errors failed the
+frontend build. The build failed from 2026-11-28 (`58e29d67`, QUIZ-872, which added
+`Promise.withResolvers`) and had four errors from 2026-12-07 (`ca340498`, E64). The
+tests, the e2e run and `vite build` do not type-check, so nothing showed it. The
+same day `okResponse` took `Record<string, unknown> | undefined` and
+`tsconfig.app.json` added the `ES2024.Promise` lib, and `vue-tsc -b` reports 0
+errors. The tests in the subfolders of `test/` are still not in the include list.
+
+The cost: a frontend test in a subfolder of `test/` can drift from the types of the
+code that it tests, and no check reports it. This is QUIZ-907 for the frontend.
 
 **Value alone:** a type error in a frontend test fails a check.
 
@@ -34308,6 +34316,20 @@ The most frequent are `unicorn/no-asterisk-prefix-in-documentation-comments`,
 
 The cost: `npm run lint` fails in `server/` and `frontend/` until they are fixed,
 so a new error there is hidden among the old ones.
+
+**Progress 2026-12-12.** Five parallel agents fixed 243 errors with no behavior
+change. The 43 `null`s that reach the API JSON, the database or an asserted value
+now read `absent` from `server/src/absent.json` and `frontend/src/absent.json`,
+as QUIZ-867 did with JSON fixtures. All suites, the domain build and the frontend
+build pass. 8 errors remain, each a change in behavior or in names that other
+files use:
+- `server/src/app.js:990`, `no-process-exit` in the start-up callback.
+- `frontend/src/auth.ts:24` and `:57`, `claim-history.ts:16`, `delete-account.ts:12`,
+  `consistent-boolean-name` on exports that other files import.
+- `frontend/src/features/lessons/graphics/mermaid-source.ts:5`,
+  `prefer-string-replace-all`, which needs the `ES2021.String` lib.
+- `frontend/src/features/lessons/lesson-steps.ts:46` and `lesson-link.ts:31`,
+  `prefer-number-is-safe-integer`, which changes how a step above 2^53 reads.
 
 **Value alone:** the server and frontend lint report 0 errors on all the code
 that they read.
