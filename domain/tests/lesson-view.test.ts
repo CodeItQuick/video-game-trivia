@@ -7,7 +7,7 @@ import { roleTracks } from '../src/role-track.js';
 import type { Lesson } from '../src/lessons/lesson.js';
 import { allLessons } from '../src/lessons/index.js';
 
-const citation = (claimId: string, area: string): PracticeCitation => ({
+const areaCitation = (claimId: string, area: string): PracticeCitation => ({
     area,
     claimId,
     claim: `Claim ${claimId}`,
@@ -21,17 +21,19 @@ const lessonOf = (area: string, claimIds: string[]): Lesson => ({ ...toolSelecti
 
 describe('buildLessonView question count', () => {
     it('counts a stem once when it lists two of the claims', () => {
-        const citations = { 'Stem one?': [citation('a-1', 'a'), citation('a-2', 'a')] };
+        const citations = { 'Stem one?': [areaCitation('a-1', 'a'), areaCitation('a-2', 'a')] };
 
-        const view = buildLessonView(lessonOf('a', ['a-1', 'a-2']), citations, []);
+        const lesson = lessonOf('a', ['a-1', 'a-2']);
+        const view = buildLessonView(lesson, citations, []);
 
         expect(view.questionCount).toBe(1);
     });
 
     it('skips a stem whose listed claim has another area', () => {
-        const citations = { 'Stem one?': [citation('a-1', 'b')] };
+        const citations = { 'Stem one?': [areaCitation('a-1', 'b')] };
 
-        const view = buildLessonView(lessonOf('a', ['a-1']), citations, []);
+        const lesson = lessonOf('a', ['a-1']);
+        const view = buildLessonView(lesson, citations, []);
 
         expect(view.questionCount).toBe(0);
     });
@@ -39,13 +41,15 @@ describe('buildLessonView question count', () => {
 
 describe('areaOf', () => {
     it('turns each dash into an underscore', () => {
-        expect(areaOf('agentic-coding')).toBe('agentic_coding');
+        const area = areaOf('agentic-coding');
+        expect(area).toBe('agentic_coding');
     });
 });
 
 describe('buildLessonView branch', () => {
     it('gives no ids when the area has no branch', () => {
-        const view = buildLessonView(lessonOf('no_such_area', []), {}, roleTracks);
+        const lesson = lessonOf('no_such_area', []);
+        const view = buildLessonView(lesson, {}, roleTracks);
 
         expect([view.branchId, view.trackId]).toEqual([undefined, undefined]);
     });
@@ -60,7 +64,8 @@ describe('buildLessonView branch', () => {
 
 describe('lessonSummaries', () => {
     it('lists only the lessons of the area', () => {
-        expect(lessonSummaries([toolSelection], 'agentic_coding', citationsByStem))
+        const agenticSummaries = lessonSummaries([toolSelection], 'agentic_coding', citationsByStem);
+        expect(agenticSummaries)
             .toEqual([{
                 id: 'tool-selection',
                 title: 'How an agent chooses a tool',
@@ -69,7 +74,8 @@ describe('lessonSummaries', () => {
                 minutes: 2,
                 group: 'Agent Loops & Tools',
             }]);
-        expect(lessonSummaries([toolSelection], 'prompting', citationsByStem)).toEqual([]);
+        const promptingSummaries = lessonSummaries([toolSelection], 'prompting', citationsByStem);
+        expect(promptingSummaries).toEqual([]);
     });
 });
 
@@ -78,7 +84,9 @@ describe('lessonIndex', () => {
         const first = { ...toolSelection, id: 'first', title: 'First', claimIds: ['a-1'] };
         const second = { ...toolSelection, id: 'second', title: 'Second', claimIds: ['a-1', 'a-2'] };
 
-        expect(lessonIndex([first, second])).toEqual({
+        const index = lessonIndex([first, second]);
+
+        expect(index).toEqual({
             'a-1': [{ id: 'first', title: 'First' }, { id: 'second', title: 'Second' }],
             'a-2': [{ id: 'second', title: 'Second' }],
         });
@@ -101,12 +109,14 @@ describe('branchTopics', () => {
     const groups = [{ title: 'Agent Loops & Tools', lessonIds: ['tool-selection', 'not-written'] }];
 
     it('lists the groups first, with only the lessons that exist', () => {
-        expect(branchTopics([toolSelection], 'agentic_coding', ['Agent Loops & Tools'], groups))
+        const topics = branchTopics([toolSelection], 'agentic_coding', ['Agent Loops & Tools'], groups);
+        expect(topics)
             .toEqual([{ title: 'Agent Loops & Tools', lessonIds: ['tool-selection'] }]);
     });
 
     it('adds a category with no group as a topic with no lessons', () => {
-        expect(branchTopics([toolSelection], 'agentic_coding', ['Agent Loops & Tools', 'Sandboxing'], groups))
+        const topics = branchTopics([toolSelection], 'agentic_coding', ['Agent Loops & Tools', 'Sandboxing'], groups);
+        expect(topics)
             .toEqual([
                 { title: 'Agent Loops & Tools', lessonIds: ['tool-selection'] },
                 { title: 'Sandboxing', lessonIds: [] },
@@ -114,7 +124,8 @@ describe('branchTopics', () => {
     });
 
     it('lists the categories alone for an area with no lessons', () => {
-        expect(branchTopics([], 'ai_security', ['Prompt Injection', 'Data Leakage'], []))
+        const topics = branchTopics([], 'ai_security', ['Prompt Injection', 'Data Leakage'], []);
+        expect(topics)
             .toEqual([
                 { title: 'Prompt Injection', lessonIds: [] },
                 { title: 'Data Leakage', lessonIds: [] },
@@ -127,25 +138,32 @@ describe('areAllLessonsCompleted', () => {
     const other = { ...toolSelection, id: 'other' };
 
     it('is false while one lesson of the area is not completed', () => {
-        expect(areAllLessonsCompleted([toolSelection, other], 'agentic_coding', { 'tool-selection': 'completed', other: 'started' })).toBe(false);
+        const completed = areAllLessonsCompleted([toolSelection, other], 'agentic_coding', { 'tool-selection': 'completed', other: 'started' });
+        expect(completed).toBe(false);
     });
 
     it('is true once every lesson of the area is completed', () => {
-        expect(areAllLessonsCompleted([toolSelection, other], 'agentic_coding', { 'tool-selection': 'completed', other: 'completed' })).toBe(true);
+        const completed = areAllLessonsCompleted([toolSelection, other], 'agentic_coding', { 'tool-selection': 'completed', other: 'completed' });
+        expect(completed).toBe(true);
     });
 
     it('is true for an area with no lessons', () => {
-        expect(areAllLessonsCompleted([toolSelection], 'ai_security', {})).toBe(true);
+        const completed = areAllLessonsCompleted([toolSelection], 'ai_security', {});
+        expect(completed).toBe(true);
     });
 });
 
 describe('lessonSummaries read time', () => {
     // 201 words at 200 a minute rounds up to 2.
     it('rounds the minutes up', () => {
-        const idea = Array.from({ length: 201 }, () => 'word').join(' ');
+        const words = Array.from({ length: 201 }, () => 'word');
+        const idea = words.join(' ');
         const lesson = { ...toolSelection, idea, myth: undefined, applyIntro: '', apply: [], close: '' };
 
-        expect(lessonSummaries([lesson], 'agentic_coding', {})[0].minutes).toBe(2);
+        const summaries = lessonSummaries([lesson], 'agentic_coding', {});
+        const minutes = summaries[0].minutes;
+
+        expect(minutes).toBe(2);
     });
 });
 
@@ -153,7 +171,10 @@ describe('lessonSummaries opening', () => {
     it('keeps a sentence whole across et al.', () => {
         const lesson = { ...toolSelection, idea: 'Smith et al. found it. It held.' };
 
-        expect(lessonSummaries([lesson], 'agentic_coding', {})[0].opening).toBe('Smith et al. found it.');
+        const summaries = lessonSummaries([lesson], 'agentic_coding', {});
+        const opening = summaries[0].opening;
+
+        expect(opening).toBe('Smith et al. found it.');
     });
 });
 
@@ -177,7 +198,8 @@ describe('lessonSummaries groups', () => {
     });
 
     it('puts the six Prompting groups in reading order on real data', () => {
-        const titles = lessonSummaries(allLessons, 'prompting', citationsByStem).map(s => s.group);
+        const summaries = lessonSummaries(allLessons, 'prompting', citationsByStem);
+        const titles = summaries.map(s => s.group);
 
         const groupsInOrder = [...new Set(titles)];
 
@@ -190,7 +212,8 @@ describe('lessonSummaries groups', () => {
 
 describe('lessonSummaries Agents & Tool Use groups', () => {
     it('puts the six Agents & Tool Use groups in reading order on real data', () => {
-        const titles = lessonSummaries(allLessons, 'agentic_coding', citationsByStem).map(s => s.group);
+        const summaries = lessonSummaries(allLessons, 'agentic_coding', citationsByStem);
+        const titles = summaries.map(s => s.group);
 
         const groupsInOrder = [...new Set(titles)];
 
@@ -211,25 +234,30 @@ describe('nextLessonOf', () => {
     const groups = [{ title: 'Later', lessonIds: ['second'] }, { title: 'Earlier', lessonIds: ['first'] }];
 
     it('leads the last lesson of a group to the first lesson of the next group', () => {
-        expect(nextLessonOf([first, second], second, groups)).toEqual({ id: 'first', title: 'First' });
+        const next = nextLessonOf([first, second], second, groups);
+        expect(next).toEqual({ id: 'first', title: 'First' });
     });
 
     // QUIZ-676. The last lesson ends the branch, so it does not go back to the first.
     it('leads the last lesson of an area nowhere', () => {
-        expect(nextLessonOf([first, second], first, groups)).toBeUndefined();
+        const next = nextLessonOf([first, second], first, groups);
+        expect(next).toBeUndefined();
     });
 
     it('leads a lesson no group lists nowhere', () => {
-        expect(nextLessonOf([first, second, stray], stray, groups)).toBeUndefined();
+        const next = nextLessonOf([first, second, stray], stray, groups);
+        expect(next).toBeUndefined();
     });
 
     it('follows allLessons order in an area with no groups', () => {
-        expect(nextLessonOf([first, second], first, [])).toEqual({ id: 'second', title: 'Second' });
+        const next = nextLessonOf([first, second], first, []);
+        expect(next).toEqual({ id: 'second', title: 'Second' });
     });
 
     it('crosses from Prompt Format & Wording to Instructions & Examples on real data', () => {
         const lastOfFormat = allLessons.find(lesson => lesson.id === 'wording-and-structure-that-help')!;
 
-        expect(nextLessonOf(allLessons, lastOfFormat)).toEqual({ id: 'choosing-few-shot-examples', title: 'Choosing few-shot examples' });
+        const next = nextLessonOf(allLessons, lastOfFormat);
+        expect(next).toEqual({ id: 'choosing-few-shot-examples', title: 'Choosing few-shot examples' });
     });
 });

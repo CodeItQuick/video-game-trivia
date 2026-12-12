@@ -8,8 +8,12 @@ export function seededRandom(seed: number): () => number {
     return () => {
         state[0] += 0x6D_2B_79_F5;
         const current = state[0];
-        let mixed = Math.imul(current ^ (current >>> 15), 1 | current);
-        mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed);
+        const currentShifted = current ^ (current >>> 15);
+        const currentOdd = 1 | current;
+        let mixed = Math.imul(currentShifted, currentOdd);
+        const mixedShifted = mixed ^ (mixed >>> 7);
+        const mixedOdd = 61 | mixed;
+        mixed ^= mixed + Math.imul(mixedShifted, mixedOdd);
         return ((mixed ^ (mixed >>> 14)) >>> 0) / 4_294_967_296;
     };
 }

@@ -63,7 +63,8 @@ describe('the Software Testing bank', () => {
         const categories = bank.map(question => categoryOf(question));
         const used = new Set(categories);
 
-        const unused = [...TESTING_CATEGORIES].filter(category => !used.has(category));
+        const allCategories = [...TESTING_CATEGORIES];
+        const unused = allCategories.filter(category => !used.has(category));
 
         expect(unused).toEqual([]);
     });
@@ -97,7 +98,8 @@ describe('the floor under each Testing category', () => {
         // A category living in one tier is a category the random draw meets
         // rarely, because the four tiers are drawn from independently.
         const thin = TESTING_CATEGORIES.filter(category => {
-            const stockedTiers = Object.values(tiersByName)
+            const tierQuestions = Object.values(tiersByName);
+            const stockedTiers = tierQuestions
                 .filter(questions => countIn(questions, category) > 0);
 
             return stockedTiers.length < TIERS_PER_CATEGORY;
@@ -123,8 +125,10 @@ describe('the balance between the four Testing tiers', () => {
     const TOLERANCE = 1.1;
 
     it('keeps the largest tier within a tenth of the smallest', () => {
-        const sizes = Object.entries(tiersByName).map(([name, questions]) => [name, questions.length] as const);
-        const smallest = Math.min(...sizes.map(([, size]) => size));
+        const tierEntries = Object.entries(tiersByName);
+        const sizes = tierEntries.map(([name, questions]) => [name, questions.length] as const);
+        const sizeValues = sizes.map(([, size]) => size);
+        const smallest = Math.min(...sizeValues);
 
         const runaway = sizes.filter(([, size]) => size > smallest * TOLERANCE);
 

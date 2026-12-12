@@ -18,7 +18,9 @@ describe('questionKey', () => {
     it('gives the same key as the server function did for the same question', () => {
         const question = new Question("What's your first move?", firstTesterAnswers);
 
-        expect(questionKey(question)).toBe('hHVSnlBQnwde');
+        const key = questionKey(question);
+
+        expect(key).toBe('hHVSnlBQnwde');
     });
 
     it('gives a new key when one answer changes', () => {
@@ -27,13 +29,18 @@ describe('questionKey', () => {
 
         const changedQuestion = new Question("What's your first move?", changed);
 
-        expect(questionKey(changedQuestion)).not.toBe('hHVSnlBQnwde');
+        const key = questionKey(changedQuestion);
+
+        expect(key).not.toBe('hHVSnlBQnwde');
     });
 
     it('gives two keys to two questions that share a stem', () => {
         const first = new Question('Which one?', ['a', 'b', 'c', '', 'e', '']);
         const second = new Question('Which one?', ['v', 'w', 'x', '', 'z', '']);
 
-        expect(questionKey(first)).not.toBe(questionKey(second));
+        const firstKey = questionKey(first);
+        const secondKey = questionKey(second);
+
+        expect(firstKey).not.toBe(secondKey);
     });
 });

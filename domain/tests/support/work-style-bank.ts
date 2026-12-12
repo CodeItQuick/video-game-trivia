@@ -20,19 +20,13 @@ export function questionsPerFactor(): Record<string, number> {
 }
 
 /**
-The same count for every factor, for comparing against.
-*/
-export function everyFactorHolding(count: number): Record<string, number> {
-    const counts = WORK_STYLE_FACTORS.map(factor => [factor, count] as const);
-    return Object.fromEntries(counts);
-}
-
-/**
 Factor tags in the bank that are not one of the nine.
 */
 export function unknownFactorTags(): string[] {
-    const factorTags = new Set(workStyleBank.map(q => q.factor));
-    return [...factorTags].filter(factor => !WORK_STYLE_FACTORS.includes(factor));
+    const factors = workStyleBank.map(q => q.factor);
+    const factorTags = new Set(factors);
+    const distinctTags = [...factorTags];
+    return distinctTags.filter(factor => !WORK_STYLE_FACTORS.includes(factor));
 }
 
 /**
@@ -55,7 +49,9 @@ naming the offenders instead means the assertion is `toEqual([])` and the
 message lists every factor that broke the rule.
 */
 export function factorsWithTooFewReverseScored(): string[] {
-    const tooFew = Object.entries(reverseScoredPerFactor())
+    const reverseCounts = reverseScoredPerFactor();
+    const reverseEntries = Object.entries(reverseCounts);
+    const tooFew = reverseEntries
         .filter(([, count]) => count > 0 && count < 3);
     return tooFew.map(([factor, count]) => `${factor} (${count})`);
 }

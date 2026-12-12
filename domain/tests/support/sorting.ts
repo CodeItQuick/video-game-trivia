@@ -1,7 +1,11 @@
 /**
 Orders strings as `Array#sort` with no compare function does: by UTF-16 code unit.
 */
-export const byCodeUnit = (left: string, right: string): number => Number(left > right) - Number(left < right);
+export const byCodeUnit = (left: string, right: string): number => {
+    const isAfter = left > right;
+    const isBefore = left < right;
+    return Number(isAfter) - Number(isBefore);
+};
 
 /**
 A sorted copy of the items. The items themselves keep their order.

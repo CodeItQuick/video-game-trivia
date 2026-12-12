@@ -20,13 +20,16 @@ const trackWith = (branches: Branch[]): RoleTrack => ({ id: 'test', label: 'Test
 
 describe('trackProblems', () => {
     it('reports nothing for a track whose branches all name a registered questioner', () => {
-        const track = trackWith([branchOf('one'), branchOf('two', 'concurrency', ['one'])]);
+        const branches = [branchOf('one'), branchOf('two', 'concurrency', ['one'])];
+        const track = trackWith(branches);
+        const problems = trackProblems(track);
 
-        expect(trackProblems(track)).toEqual([]);
+        expect(problems).toEqual([]);
     });
 
     it('reports a branch naming a questioner type nothing dispatches', () => {
-        const track = trackWith([branchOf('databases', 'databses')]);
+        const branches = [branchOf('databases', 'databses')];
+        const track = trackWith(branches);
         const problems = trackProblems(track);
 
         expect(problems).toEqual([
@@ -36,12 +39,14 @@ describe('trackProblems', () => {
 
     it('accepts a branch with no bank yet, because null is not a typo', () => {
         const track = trackWith([branchWithNoBank]);
+        const problems = trackProblems(track);
 
-        expect(trackProblems(track)).toEqual([]);
+        expect(problems).toEqual([]);
     });
 
     it('reports a dependency on a branch outside the track', () => {
-        const track = trackWith([branchOf('security', 'security', ['api-design'])]);
+        const branches = [branchOf('security', 'security', ['api-design'])];
+        const track = trackWith(branches);
         const problems = trackProblems(track);
 
         expect(problems).toEqual([
@@ -50,7 +55,8 @@ describe('trackProblems', () => {
     });
 
     it('reports a branch that depends on itself', () => {
-        const track = trackWith([branchOf('concurrency', 'concurrency', ['concurrency'])]);
+        const branches = [branchOf('concurrency', 'concurrency', ['concurrency'])];
+        const track = trackWith(branches);
         const problems = trackProblems(track);
 
         expect(problems).toContain('concurrency depends on itself');
@@ -58,7 +64,8 @@ describe('trackProblems', () => {
 
     // QUIZ-655. The page draws the branches in array order.
     it('reports a branch that comes before a branch it depends on', () => {
-        const track = trackWith([branchOf('security', 'security', ['api-design']), branchOf('api-design')]);
+        const branches = [branchOf('security', 'security', ['api-design']), branchOf('api-design')];
+        const track = trackWith(branches);
         const problems = trackProblems(track);
 
         expect(problems).toEqual(['security comes before api-design, which it depends on']);
@@ -67,25 +74,33 @@ describe('trackProblems', () => {
 
 describe('backendDeveloperTrack', () => {
     it('is sound', () => {
-        expect(trackProblems(backendDeveloperTrack)).toEqual([]);
+        const problems = trackProblems(backendDeveloperTrack);
+
+        expect(problems).toEqual([]);
     });
 
     it('holds eleven branches, all of them built, since QUIZ-303', () => {
+        const builtBranches = backendDeveloperTrack.branches.filter(isBuilt);
+
         expect(backendDeveloperTrack.branches).toHaveLength(11);
-        expect(backendDeveloperTrack.branches.filter(isBuilt)).toHaveLength(11);
+        expect(builtBranches).toHaveLength(11);
     });
 
     it('gives every branch a distinct id', () => {
         const ids = backendDeveloperTrack.branches.map(branch => branch.id);
 
-        expect(new Set(ids).size).toBe(ids.length);
+        const distinctIdCount = new Set(ids).size;
+
+        expect(distinctIdCount).toBe(ids.length);
     });
 
     it('sends no two branches to the same quiz', () => {
         const builtBranches = backendDeveloperTrack.branches.filter(isBuilt);
         const types = builtBranches.map(branch => branch.questionerType);
 
-        expect(new Set(types).size).toBe(types.length);
+        const distinctTypeCount = new Set(types).size;
+
+        expect(distinctTypeCount).toBe(types.length);
     });
 
     it('starts from a branch that depends on nothing', () => {
@@ -99,17 +114,23 @@ describe('backendDeveloperTrack', () => {
 
 describe('trackById', () => {
     it('finds the backend developer track', () => {
-        expect(trackById('backend-developer')).toBe(backendDeveloperTrack);
+        const track = trackById('backend-developer');
+
+        expect(track).toBe(backendDeveloperTrack);
     });
 
     it('answers undefined for a track that does not exist', () => {
-        expect(trackById('astronaut')).toBeUndefined();
+        const track = trackById('astronaut');
+
+        expect(track).toBeUndefined();
     });
 });
 
 describe('the AI-Assisted Developer track, E24', () => {
     it('is sound while its branches are being built', () => {
-        expect(trackProblems(aiAssistedDeveloperTrack)).toEqual([]);
+        const problems = trackProblems(aiAssistedDeveloperTrack);
+
+        expect(problems).toEqual([]);
     });
 
     it('draws all twelve branches', () => {

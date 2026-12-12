@@ -65,7 +65,8 @@ describe('the Reviewing AI-Generated Code bank', () => {
         const categories = bank.map(question => categoryOf(question));
         const used = new Set(categories);
 
-        const unused = [...AI_CODE_REVIEW_CATEGORIES].filter(category => !used.has(category));
+        const allCategories = [...AI_CODE_REVIEW_CATEGORIES];
+        const unused = allCategories.filter(category => !used.has(category));
 
         expect(unused).toEqual([]);
     });
@@ -99,7 +100,8 @@ describe('the floor under each Reviewing AI-Generated Code category', () => {
         // same diff as the questions that make it pass. Five of 24 cells were
         // empty after the retag.
         const missing = AI_CODE_REVIEW_CATEGORIES.flatMap(category => {
-            const emptyTiers = Object.entries(tiersByName)
+            const tiers = Object.entries(tiersByName);
+            const emptyTiers = tiers
                 .filter(([, questions]) => countIn(questions, category) === 0);
 
             return emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
@@ -117,9 +119,11 @@ describe('the balance between the four Reviewing AI-Generated Code tiers', () =>
     const TOLERANCE = 1.1;
 
     it('keeps the largest tier within a tenth of the smallest', () => {
-        const sizes = Object.entries(tiersByName)
+        const tiers = Object.entries(tiersByName);
+        const sizes = tiers
             .map(([name, questions]) => [name, questions.length] as const);
-        const smallest = Math.min(...sizes.map(([, size]) => size));
+        const sizeValues = sizes.map(([, size]) => size);
+        const smallest = Math.min(...sizeValues);
 
         const runaway = sizes.filter(([, size]) => size > smallest * TOLERANCE);
 

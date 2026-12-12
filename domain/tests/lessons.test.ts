@@ -59,11 +59,15 @@ describe('llm_fundamentals lessons', () => {
     });
 
     it('maps the How LLMs Work branch to the area', () => {
-        expect(areaOf('llm-fundamentals')).toBe('llm_fundamentals');
+        const area = areaOf('llm-fundamentals');
+
+        expect(area).toBe('llm_fundamentals');
     });
 
     it('uses no contested or retired row as a claim or a myth', () => {
-        const left = new Set(['37', '64', '01', '02', '03', '04', '05'].map(n => `llm_fundamentals-${n}`));
+        const leftRows = ['37', '64', '01', '02', '03', '04', '05'];
+        const leftClaimIds = leftRows.map(n => `llm_fundamentals-${n}`);
+        const left = new Set(leftClaimIds);
         const used = fundamentals.flatMap(lesson => [...lesson.claimIds, lesson.myth?.claimId]);
 
         const leftUsed = used.filter(claimId => left.has(claimId));
@@ -76,7 +80,9 @@ describe('llm_fundamentals lessons', () => {
         const keys = citations.filter(c => c.role === 'key');
         const keyed = keys.find(c => c.area === 'llm_fundamentals')!;
 
-        expect(lessonIndex(allLessons)[keyed.claimId]).toEqual([{ id: 'one-run-is-one-draw', title: 'One run is one draw' }]);
+        const lessonsForClaim = lessonIndex(allLessons)[keyed.claimId];
+
+        expect(lessonsForClaim).toEqual([{ id: 'one-run-is-one-draw', title: 'One run is one draw' }]);
     });
 });
 
@@ -103,7 +109,9 @@ describe('context_retrieval lessons', () => {
     });
 
     it('maps the Context & Retrieval branch to the area', () => {
-        expect(areaOf('context-retrieval')).toBe('context_retrieval');
+        const area = areaOf('context-retrieval');
+
+        expect(area).toBe('context_retrieval');
     });
 
     it('fills a boss fight from the area bank', () => {
@@ -134,7 +142,9 @@ describe('vibe_coding lessons', () => {
     });
 
     it('maps the Vibe Coding branch to the area', () => {
-        expect(areaOf('vibe-coding')).toBe('vibe_coding');
+        const area = areaOf('vibe-coding');
+
+        expect(area).toBe('vibe_coding');
     });
 
     it('fills a boss fight from the area bank', () => {
@@ -165,7 +175,9 @@ describe('agent_specs lessons', () => {
     });
 
     it('maps the Agent Specs & Planning branch to the area', () => {
-        expect(areaOf('agent-specs')).toBe('agent_specs');
+        const area = areaOf('agent-specs');
+
+        expect(area).toBe('agent_specs');
     });
 
     it('fills a boss fight from the area bank', () => {
@@ -196,7 +208,9 @@ describe('llm_apis lessons', () => {
     });
 
     it('maps the Building on LLM APIs branch to the area', () => {
-        expect(areaOf('llm-apis')).toBe('llm_apis');
+        const area = areaOf('llm-apis');
+
+        expect(area).toBe('llm_apis');
     });
 
     it('fills a boss fight from the area bank', () => {
@@ -227,7 +241,9 @@ describe('ai_workflow lessons', () => {
     });
 
     it('maps the AI-Assisted Workflow branch to the area', () => {
-        expect(areaOf('ai-workflow')).toBe('ai_workflow');
+        const area = areaOf('ai-workflow');
+
+        expect(area).toBe('ai_workflow');
     });
 
     it('fills a boss fight from the area bank', () => {
@@ -258,7 +274,9 @@ describe('ai_code_review lessons', () => {
     });
 
     it('maps the Reviewing AI-Generated Code branch to the area', () => {
-        expect(areaOf('ai-code-review')).toBe('ai_code_review');
+        const area = areaOf('ai-code-review');
+
+        expect(area).toBe('ai_code_review');
     });
 
     it('fills a boss fight from the area bank', () => {

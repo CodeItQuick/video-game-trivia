@@ -65,7 +65,8 @@ describe('the System Design bank', () => {
         const categories = bank.map(question => categoryOf(question));
         const used = new Set(categories);
 
-        const unused = [...SYSTEM_DESIGN_CATEGORIES].filter(category => !used.has(category));
+        const allCategories = [...SYSTEM_DESIGN_CATEGORIES];
+        const unused = allCategories.filter(category => !used.has(category));
 
         expect(unused).toEqual([]);
     });
@@ -106,7 +107,8 @@ describe('the floor under each System Design category', () => {
         // drafting such a category quietly changes which rungs the player is
         // rated on. CONTEXT.md forbids exactly that.
         const missing = SYSTEM_DESIGN_CATEGORIES.flatMap(category => {
-            const emptyTiers = Object.entries(tiersByName)
+            const tierEntries = Object.entries(tiersByName);
+            const emptyTiers = tierEntries
                 .filter(([, questions]) => countIn(questions, category) === 0);
 
             return emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
@@ -132,9 +134,11 @@ describe('the balance between the four System Design tiers', () => {
     const TOLERANCE = 1.1;
 
     it('keeps the largest tier within a tenth of the smallest', () => {
-        const sizes = Object.entries(tiersByName)
+        const tierEntries = Object.entries(tiersByName);
+        const sizes = tierEntries
             .map(([name, questions]) => [name, questions.length] as const);
-        const smallest = Math.min(...sizes.map(([, size]) => size));
+        const tierSizes = sizes.map(([, size]) => size);
+        const smallest = Math.min(...tierSizes);
 
         const runaway = sizes.filter(([, size]) => size > smallest * TOLERANCE);
 

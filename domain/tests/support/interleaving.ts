@@ -18,9 +18,11 @@ export function factorsPerWindow(ordered: ReadonlyArray<{ factor: string }>): nu
     const counts: number[] = [];
 
     for (let start = 0; start < ordered.length; start += FACTORS) {
-        const windowQuestions = ordered.slice(start, start + FACTORS);
+        const windowEnd = start + FACTORS;
+        const windowQuestions = ordered.slice(start, windowEnd);
         const windowFactors = windowQuestions.map(q => q.factor);
-        counts.push(new Set(windowFactors).size);
+        const distinctFactors = new Set(windowFactors).size;
+        counts.push(distinctFactors);
     }
     return counts;
 }
@@ -36,7 +38,8 @@ export function adjacentRepeatsAcross(attempts: number): string[] {
         for (let index = 1; index < ordered.length; index++) {
             const previous = ordered[index - 1]?.factor;
             const current = ordered[index]?.factor;
-            repeats.push(...(current === previous ? [`attempt ${attempt}, index ${index}: ${current}`] : []));
+            const repeat = current === previous ? [`attempt ${attempt}, index ${index}: ${current}`] : [];
+            repeats.push(...repeat);
         }
     }
     return repeats;
@@ -51,7 +54,8 @@ export function distinctOrderings(calls: number): number {
     for (let call = 0; call < calls; call++) {
         const ordering = interleaveByFactor(workStyleBank);
         const stems = ordering.map(q => q.question);
-        signatures.add(stems.join('|'));
+        const signature = stems.join('|');
+        signatures.add(signature);
     }
     return signatures.size;
 }

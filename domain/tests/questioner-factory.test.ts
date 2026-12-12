@@ -61,7 +61,8 @@ describe('QuestionerFactory', () => {
         ['folklore', 10],
         ['grade-the-claim', 10],
     ])('%s questioner has totalQuestionsNeeded of %i', (questionerType, needed) => {
-        expect(QuestionerFactory.create(questionerType).totalQuestionsNeeded).toBe(needed);
+        const questioner = QuestionerFactory.create(questionerType);
+        expect(questioner.totalQuestionsNeeded).toBe(needed);
     });
 
     it('creates a SystemDesignQuestioner for system-design type', () => {
@@ -127,19 +128,23 @@ describe('QuestionerFactory', () => {
 
 
     it('creates a DatabasesQuestioner for databases type', () => {
-        expect(QuestionerFactory.create('databases')).toBeInstanceOf(DatabasesQuestioner);
+        const questioner = QuestionerFactory.create('databases');
+        expect(questioner).toBeInstanceOf(DatabasesQuestioner);
     });
 
     it('creates an ApiDesignQuestioner for api-design type', () => {
-        expect(QuestionerFactory.create('api-design')).toBeInstanceOf(ApiDesignQuestioner);
+        const questioner = QuestionerFactory.create('api-design');
+        expect(questioner).toBeInstanceOf(ApiDesignQuestioner);
     });
 
     it('creates a ConcurrencyQuestioner for concurrency type', () => {
-        expect(QuestionerFactory.create('concurrency')).toBeInstanceOf(ConcurrencyQuestioner);
+        const questioner = QuestionerFactory.create('concurrency');
+        expect(questioner).toBeInstanceOf(ConcurrencyQuestioner);
     });
 
     it('creates an ObservabilityQuestioner for observability type', () => {
-        expect(QuestionerFactory.create('observability')).toBeInstanceOf(ObservabilityQuestioner);
+        const questioner = QuestionerFactory.create('observability');
+        expect(questioner).toBeInstanceOf(ObservabilityQuestioner);
     });
 
     it('gives each of the four new banks a ten-question sitting', () => {
@@ -156,120 +161,144 @@ describe('QuestionerFactory', () => {
 
 describe('the llm-fundamentals questioner, E24', () => {
     it('creates a LLMFundamentalsQuestioner for llm-fundamentals type', () => {
-        expect(QuestionerFactory.create('llm-fundamentals')).toBeInstanceOf(LLMFundamentalsQuestioner);
+        const questioner = QuestionerFactory.create('llm-fundamentals');
+        expect(questioner).toBeInstanceOf(LLMFundamentalsQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('llm-fundamentals').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('llm-fundamentals');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the ai-workflow questioner, E24', () => {
     it('creates a AIWorkflowQuestioner for ai-workflow type', () => {
-        expect(QuestionerFactory.create('ai-workflow')).toBeInstanceOf(AIWorkflowQuestioner);
+        const questioner = QuestionerFactory.create('ai-workflow');
+        expect(questioner).toBeInstanceOf(AIWorkflowQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('ai-workflow').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('ai-workflow');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the prompting questioner, E24', () => {
     it('creates a PromptingQuestioner for prompting type', () => {
-        expect(QuestionerFactory.create('prompting')).toBeInstanceOf(PromptingQuestioner);
+        const questioner = QuestionerFactory.create('prompting');
+        expect(questioner).toBeInstanceOf(PromptingQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('prompting').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('prompting');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the context-retrieval questioner, E24', () => {
     it('creates a ContextRetrievalQuestioner for context-retrieval type', () => {
-        expect(QuestionerFactory.create('context-retrieval')).toBeInstanceOf(ContextRetrievalQuestioner);
+        const questioner = QuestionerFactory.create('context-retrieval');
+        expect(questioner).toBeInstanceOf(ContextRetrievalQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('context-retrieval').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('context-retrieval');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the llm-evaluation questioner, E24', () => {
     it('creates a LLMEvaluationQuestioner for llm-evaluation type', () => {
-        expect(QuestionerFactory.create('llm-evaluation')).toBeInstanceOf(LLMEvaluationQuestioner);
+        const questioner = QuestionerFactory.create('llm-evaluation');
+        expect(questioner).toBeInstanceOf(LLMEvaluationQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('llm-evaluation').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('llm-evaluation');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the llm-apis questioner, E24', () => {
     it('creates a LLMApisQuestioner for llm-apis type', () => {
-        expect(QuestionerFactory.create('llm-apis')).toBeInstanceOf(LLMApisQuestioner);
+        const questioner = QuestionerFactory.create('llm-apis');
+        expect(questioner).toBeInstanceOf(LLMApisQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('llm-apis').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('llm-apis');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the ai-code-review questioner, E24', () => {
     it('creates a AICodeReviewQuestioner for ai-code-review type', () => {
-        expect(QuestionerFactory.create('ai-code-review')).toBeInstanceOf(AICodeReviewQuestioner);
+        const questioner = QuestionerFactory.create('ai-code-review');
+        expect(questioner).toBeInstanceOf(AICodeReviewQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('ai-code-review').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('ai-code-review');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the ai-governance questioner, E24', () => {
     it('creates a AIGovernanceQuestioner for ai-governance type', () => {
-        expect(QuestionerFactory.create('ai-governance')).toBeInstanceOf(AIGovernanceQuestioner);
+        const questioner = QuestionerFactory.create('ai-governance');
+        expect(questioner).toBeInstanceOf(AIGovernanceQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('ai-governance').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('ai-governance');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the agentic-coding questioner, E24', () => {
     it('creates a AgenticCodingQuestioner for agentic-coding type', () => {
-        expect(QuestionerFactory.create('agentic-coding')).toBeInstanceOf(AgenticCodingQuestioner);
+        const questioner = QuestionerFactory.create('agentic-coding');
+        expect(questioner).toBeInstanceOf(AgenticCodingQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('agentic-coding').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('agentic-coding');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the ai-security questioner, E24', () => {
     it('creates a AISecurityQuestioner for ai-security type', () => {
-        expect(QuestionerFactory.create('ai-security')).toBeInstanceOf(AISecurityQuestioner);
+        const questioner = QuestionerFactory.create('ai-security');
+        expect(questioner).toBeInstanceOf(AISecurityQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('ai-security').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('ai-security');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the vibe-coding questioner, E25', () => {
     it('creates a VibeCodingQuestioner for vibe-coding type', () => {
-        expect(QuestionerFactory.create('vibe-coding')).toBeInstanceOf(VibeCodingQuestioner);
+        const questioner = QuestionerFactory.create('vibe-coding');
+        expect(questioner).toBeInstanceOf(VibeCodingQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('vibe-coding').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('vibe-coding');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });
 
 describe('the agent-specs questioner, E25', () => {
     it('creates a AgentSpecsQuestioner for agent-specs type', () => {
-        expect(QuestionerFactory.create('agent-specs')).toBeInstanceOf(AgentSpecsQuestioner);
+        const questioner = QuestionerFactory.create('agent-specs');
+        expect(questioner).toBeInstanceOf(AgentSpecsQuestioner);
     });
 
     it('gives the bank a ten-question sitting', () => {
-        expect(QuestionerFactory.create('agent-specs').totalQuestionsNeeded).toBe(10);
+        const questioner = QuestionerFactory.create('agent-specs');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });

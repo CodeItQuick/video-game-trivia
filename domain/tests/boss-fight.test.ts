@@ -18,7 +18,8 @@ describe('bossQuestions', () => {
         const bank = [raw('One-a?'), raw('One-b?'), raw('Two-a?')];
         const citations = { 'One-a?': [cite('a-1')], 'One-b?': [cite('a-1')], 'Two-a?': [cite('a-2')] };
 
-        const asked = bossQuestions(lesson, citations, bank).map(q => q.question);
+        const bossFight = bossQuestions(lesson, citations, bank);
+        const asked = bossFight.map(q => q.question);
 
         expect(asked).toEqual(['One-a?', 'Two-a?', 'One-b?']);
     });
@@ -34,7 +35,8 @@ describe('bossQuestions', () => {
 
     it('sorts the options and points the answer at the stored c option', () => {
         const citations = { 'One?': [cite('a-1')] };
-        const [question] = bossQuestions(lesson, citations, [raw('One?')]);
+        const bank = [raw('One?')];
+        const [question] = bossQuestions(lesson, citations, bank);
 
         expect(question).toEqual({
             claimId: 'a-1', setup: '', question: 'One?', options: ['Alpha', 'Beta', 'Mu', 'Zeta'], answer: 2, explanation: 'Why One?',
@@ -43,20 +45,24 @@ describe('bossQuestions', () => {
 
     it('stops at five questions', () => {
         const stems = ['Q1?', 'Q2?', 'Q3?', 'Q4?', 'Q5?', 'Q6?'];
-        const citations = Object.fromEntries(stems.map(stem => {
+        const citationEntries = stems.map(stem => {
             const cited = [cite('a-1')];
             return [stem, cited];
-        }));
+        });
+        const citations = Object.fromEntries(citationEntries);
         const bank = stems.map(stem => raw(stem));
 
-        expect(bossQuestions(lesson, citations, bank)).toHaveLength(5);
+        const bossFight = bossQuestions(lesson, citations, bank);
+
+        expect(bossFight).toHaveLength(5);
     });
 });
 
 describe('the shipped boss fights', () => {
     const bossLessons = allLessons.filter(shipped => shipped.bossFight);
     for (const shipped of bossLessons) {
-        it(`${shipped.id} has at least three questions`, () => {
+        const title = `${shipped.id} has at least three questions`;
+        it(title, () => {
             const count = bossQuestions(shipped, citationsByStem, lessonBanks[shipped.area]!).length;
             expect(count).toBeGreaterThanOrEqual(3);
         });

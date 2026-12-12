@@ -14,44 +14,58 @@ describe('the claims behind the folklore hunt', () => {
 
         const claimIds = claims.map(claim => claim.claimId);
 
-        expect(new Set(claimIds).size).toBe(claims.length);
+        const distinctClaimIds = new Set(claimIds).size;
+        expect(distinctClaimIds).toBe(claims.length);
     });
 
     it('builds one question per folklore claim that has supported company', () => {
         // Company is three strong or moderate claims from the same area:
         // SUPPORTED and SUPPORTED_PER_QUESTION in folklore-questioner.ts.
+        const supportedGrades = new Set(['strong', 'moderate']);
         const supportedIn = (area: string) => {
-            const inArea = gradedClaims().filter(claim => claim.area === area);
-            return inArea.filter(claim => ['strong', 'moderate'].includes(claim.grade)).length;
+            const claimsForArea = gradedClaims();
+            const inArea = claimsForArea.filter(claim => claim.area === area);
+            return inArea.filter(claim => supportedGrades.has(claim.grade)).length;
         };
-        const folklore = gradedClaims().filter(claim => claim.grade === 'folklore');
+        const claims = gradedClaims();
+        const folklore = claims.filter(claim => claim.grade === 'folklore');
         const withCompany = folklore.filter(claim => supportedIn(claim.area) >= 3);
 
-        const answers = folkloreQuestions().map(question => question.answer(2));
+        const questions = folkloreQuestions();
+        const answers = questions.map(question => question.answer(2));
 
-        expect(answers).toEqual(withCompany.map(claim => claim.claim));
+        const companyClaims = withCompany.map(claim => claim.claim);
+        expect(answers).toEqual(companyClaims);
     });
 
     it('puts the unsupported claim in the answer slot the review reads as correct', () => {
-        const folklore = gradedClaims().filter(claim => claim.grade === 'folklore');
-        const folkloreClaims = new Set(folklore.map(claim => claim.claim));
+        const claims = gradedClaims();
+        const folklore = claims.filter(claim => claim.grade === 'folklore');
+        const folkloreTexts = folklore.map(claim => claim.claim);
+        const folkloreClaims = new Set(folkloreTexts);
 
-        const answers = folkloreQuestions().map(question => question.answer(2));
+        const questions = folkloreQuestions();
+        const answers = questions.map(question => question.answer(2));
         const notFolklore = answers.filter(claim => !folkloreClaims.has(claim));
 
         expect(notFolklore).toEqual([]);
     });
 
     it('draws the other three claims from the same area, so the subject cannot give it away', () => {
-        const areaOf = new Map(gradedClaims().map(claim => [claim.claim, claim.area]));
+        const claims = gradedClaims();
+        const claimAreaPairs = claims.map(claim => [claim.claim, claim.area] as const);
+        const areaOf = new Map(claimAreaPairs);
+        const shownSlots = [0, 1, 2, 4];
 
-        const areasPerQuestion = folkloreQuestions().map(question => {
-            const answers = [0, 1, 2, 4].map(slot => question.answer(slot));
+        const questions = folkloreQuestions();
+        const areasPerQuestion = questions.map(question => {
+            const answers = shownSlots.map(slot => question.answer(slot));
             const areas = answers.map(answer => areaOf.get(answer));
             return new Set(areas).size;
         });
 
-        expect(areasPerQuestion).toEqual(areasPerQuestion.map(() => 1));
+        const oneAreaEach = areasPerQuestion.map(() => 1);
+        expect(areasPerQuestion).toEqual(oneAreaEach);
     });
 
     it('carries the sources of the supported claims into the reveal', () => {
@@ -61,11 +75,13 @@ describe('the claims behind the folklore hunt', () => {
         expect(supported).toHaveLength(3);
         const unsourced = supported.filter(citation => citation.sources.length === 0);
         expect(unsourced).toEqual([]);
-        expect(question.explanation()).toContain('folklore');
+        const explanation = question.explanation();
+        expect(explanation).toContain('folklore');
     });
 
     it('names an area a ledger has no label for by its own key', () => {
-        expect(areaLabel('quantum_computing')).toBe('quantum_computing');
+        const label = areaLabel('quantum_computing');
+        expect(label).toBe('quantum_computing');
     });
 });
 
@@ -79,18 +95,24 @@ describe('FolkloreQuestioner', () => {
         const shown = answers.slice(0, 4);
         const blanks = shown.filter(answer => answer === '');
         expect(blanks).toEqual([]);
-        expect(answers.slice(4)).toEqual(['', '']);
-        expect(questioner.getAnswerCount()).toBe(4);
+        const unused = answers.slice(4);
+        expect(unused).toEqual(['', '']);
+        const answerCount = questioner.getAnswerCount();
+        expect(answerCount).toBe(4);
     });
 
     it('scores the unsupported claim as the right answer, wherever it landed', () => {
         const questioner = new FolkloreQuestioner();
         questioner.displayQuestionAndAnswers();
 
-        const folkloreSlot = questioner.getCurrentAnswerOrdering().indexOf(2);
+        const ordering = questioner.getCurrentAnswerOrdering();
+        const folkloreSlot = ordering.indexOf(2);
 
-        expect(questioner.answer(folkloreSlot).isCorrect).toBe(true);
-        expect(questioner.answer((folkloreSlot + 1) % 4).isCorrect).toBe(false);
+        const folkloreIsCorrect = questioner.answer(folkloreSlot).isCorrect;
+        expect(folkloreIsCorrect).toBe(true);
+        const nextSlot = (folkloreSlot + 1) % 4;
+        const nextIsCorrect = questioner.answer(nextSlot).isCorrect;
+        expect(nextIsCorrect).toBe(false);
     });
 
     it('hunts a different folklore claim each time, rather than repeating one', () => {
@@ -100,10 +122,12 @@ describe('FolkloreQuestioner', () => {
         // decoys and may well be reused by another area-mate.
         const hunted = Array.from({ length: 10 }, () => {
             questioner.displayQuestionAndAnswers();
-            return questioner.getCurrentQuestion()!.answer(2);
+            const current = questioner.getCurrentQuestion()!;
+            return current.answer(2);
         });
 
-        expect(new Set(hunted).size).toBe(hunted.length);
+        const distinctHunted = new Set(hunted).size;
+        expect(distinctHunted).toBe(hunted.length);
     });
 
     it('does not ask about the same area twice running while another area is left', () => {
@@ -124,27 +148,34 @@ describe('FolkloreQuestioner', () => {
         const questioner = new FolkloreQuestioner();
         questioner.displayQuestionAndAnswers();
 
-        expect(questioner.getCurrentCategory()).not.toBe('');
-        expect(questioner.displayCategory()).toContain(questioner.getCurrentCategory());
+        const category = questioner.getCurrentCategory();
+        expect(category).not.toBe('');
+        const displayed = questioner.displayCategory();
+        expect(displayed).toContain(category);
     });
 
     it('climbs nothing: there are no tiers to move between', () => {
         const questioner = new FolkloreQuestioner();
 
-        expect(questioner.onAnswerResult()).toEqual({ resetCorrect: false, resetWrong: false });
+        const result = questioner.onAnswerResult();
+        expect(result).toEqual({ resetCorrect: false, resetWrong: false });
     });
 
     it('reports no personality, because it measures knowledge', () => {
         const questioner = new FolkloreQuestioner();
 
-        expect(questioner.getPersonalityType()).toBeUndefined();
-        expect(questioner.getPersonalityScores()).toBeUndefined();
+        const personalityType = questioner.getPersonalityType();
+        expect(personalityType).toBeUndefined();
+        const personalityScores = questioner.getPersonalityScores();
+        expect(personalityScores).toBeUndefined();
     });
 
     it('answers a blank question once the claims run out, rather than throwing', () => {
         const questioner = new FolkloreQuestioner();
-        drawTimes(questioner, folkloreQuestions().length);
+        const questionCount = folkloreQuestions().length;
+        drawTimes(questioner, questionCount);
 
-        expect(questioner.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
+        const blank = questioner.displayQuestionAndAnswers();
+        expect(blank).toEqual(['', '', '', '', '', '', '']);
     });
 });

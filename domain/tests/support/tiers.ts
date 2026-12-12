@@ -39,11 +39,15 @@ export const TIER_LABELS = {
 A questioner whose four pools are told apart by their question text.
 */
 export function questionerWithNamedTiers(perTier = 20) {
+    const easy = tierQuestions('easy', perTier);
+    const medium = tierQuestions('medium', perTier);
+    const hard = tierQuestions('hard', perTier);
+    const extreme = tierQuestions('extreme', perTier);
     return new OpenTieredQuestioner(
-        tierQuestions('easy', perTier),
-        tierQuestions('medium', perTier),
-        tierQuestions('hard', perTier),
-        tierQuestions('extreme', perTier),
+        easy,
+        medium,
+        hard,
+        extreme,
         TIER_LABELS,
     );
 }
@@ -52,7 +56,8 @@ export function questionerWithNamedTiers(perTier = 20) {
 The answer-ordering table, as data.
 */
 export function orderingTable(): number[][] {
-    return questionerWithNamedTiers(1).orderings();
+    const questioner = questionerWithNamedTiers(1);
+    return questioner.orderings();
 }
 
 /**
@@ -60,8 +65,10 @@ How often the correct answer (original index 2) lands in each display slot.
 */
 export function correctAnswerSlotCounts(): number[] {
     const counts = [0, 0, 0, 0];
-    for (const ordering of orderingTable()) {
-        for (const slot of counts.keys()) {
+    const table = orderingTable();
+    for (const ordering of table) {
+        const slots = counts.keys();
+        for (const slot of slots) {
             if (ordering[slot] === 2) counts[slot]++;
         }
     }

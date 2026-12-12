@@ -64,7 +64,8 @@ describe('the context & retrieval bank', () => {
         const categories = bank.map(question => categoryOf(question));
         const used = new Set(categories);
 
-        const unused = [...CONTEXT_RETRIEVAL_CATEGORIES].filter(category => !used.has(category));
+        const allCategories = [...CONTEXT_RETRIEVAL_CATEGORIES];
+        const unused = allCategories.filter(category => !used.has(category));
 
         expect(unused).toEqual([]);
     });
@@ -97,7 +98,8 @@ describe('the floor under each context & retrieval category', () => {
         // same diff as the questions that make it pass. Four of 24 cells were
         // empty after the retag.
         const missing = CONTEXT_RETRIEVAL_CATEGORIES.flatMap(category => {
-            const emptyTiers = Object.entries(tiersByName)
+            const tierEntries = Object.entries(tiersByName);
+            const emptyTiers = tierEntries
                 .filter(([, questions]) => countIn(questions, category) === 0);
 
             return emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
@@ -115,9 +117,11 @@ describe('the balance between the four context & retrieval tiers', () => {
     const TOLERANCE = 1.1;
 
     it('keeps the largest tier within a tenth of the smallest', () => {
-        const sizes = Object.entries(tiersByName)
+        const tierEntries = Object.entries(tiersByName);
+        const sizes = tierEntries
             .map(([name, questions]) => [name, questions.length] as const);
-        const smallest = Math.min(...sizes.map(([, size]) => size));
+        const sizeValues = sizes.map(([, size]) => size);
+        const smallest = Math.min(...sizeValues);
 
         const runaway = sizes.filter(([, size]) => size > smallest * TOLERANCE);
 

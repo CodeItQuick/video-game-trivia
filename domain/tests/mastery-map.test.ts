@@ -11,7 +11,8 @@ const scored = (tag: string, correct: number, total: number): TagPerformance =>
 
 describe('masteryMap', () => {
     it('counts every question of the bank under each of its tags', () => {
-        const map = masteryMap([question(['seams', 'legacy']), question(['seams'])], []);
+        const bank = [question(['seams', 'legacy']), question(['seams'])];
+        const map = masteryMap(bank, []);
 
         expect(map).toEqual([
             { tag: 'legacy', questions: 1, covered: 0, correct: 0, untouched: true },
@@ -20,14 +21,16 @@ describe('masteryMap', () => {
     });
 
     it('reads a tag the player has never met as untouched rather than as a zero score', () => {
-        const map = masteryMap([question(['caching'])], []);
+        const bank = [question(['caching'])];
+        const map = masteryMap(bank, []);
 
         expect(map[0]!.untouched).toBe(true);
         expect(map[0]!.covered).toBe(0);
     });
 
     it('counts a tag as covered once the player has been asked one of its questions', () => {
-        const map = masteryMap([question(['caching'], true), question(['caching'])], []);
+        const bank = [question(['caching'], true), question(['caching'])];
+        const map = masteryMap(bank, []);
 
         expect(map[0]).toEqual({
             tag: 'caching', questions: 2, covered: 1, correct: 0, untouched: false
@@ -35,7 +38,9 @@ describe('masteryMap', () => {
     });
 
     it('takes the correct count from the tag statistics of this sitting', () => {
-        const map = masteryMap([question(['caching'], true)], [scored('caching', 1, 1)]);
+        const bank = [question(['caching'], true)];
+        const tagStatistics = [scored('caching', 1, 1)];
+        const map = masteryMap(bank, tagStatistics);
 
         expect(map[0]!.correct).toBe(1);
     });
@@ -47,13 +52,15 @@ describe('masteryMap', () => {
             question(['gap'])
         ];
 
-        const tagsInReadingOrder = masteryMap(bank, []).map(tag => tag.tag);
+        const map = masteryMap(bank, []);
+        const tagsInReadingOrder = map.map(tag => tag.tag);
 
         expect(tagsInReadingOrder).toEqual(['gap', 'half', 'covered']);
     });
 
     it('answers an empty map for a bank with no tags at all', () => {
-        const map = masteryMap([question([])], []);
+        const bank = [question([])];
+        const map = masteryMap(bank, []);
 
         expect(map).toEqual([]);
     });
