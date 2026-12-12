@@ -5,15 +5,18 @@ const LABEL_LINE_CHARS = 15;
 // Chart.js draws an array label as one line per item, so a long label wraps
 // instead of clipping on the left at 375 px.
 export function wrapLabel(label: string): string[] {
-  return label.split(' ').reduce<string[]>((lines, word) => {
-    const last = lines[lines.length - 1];
+  const lines: string[] = [];
+  let last: string | undefined;
+  for (const word of label.split(' ')) {
     if (last !== undefined && `${last} ${word}`.length <= LABEL_LINE_CHARS) {
-      lines[lines.length - 1] = `${last} ${word}`;
+      last += ` ${word}`;
     } else {
-      lines.push(word);
+      if (last !== undefined) lines.push(last);
+      last = word;
     }
-    return lines;
-  }, []);
+  }
+  if (last !== undefined) lines.push(last);
+  return lines;
 }
 
 export function barChartConfig(graphic: Extract<Graphic, { kind: 'bars' }>, colors: { bar: string; text: string }) {

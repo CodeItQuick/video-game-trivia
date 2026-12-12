@@ -1,10 +1,10 @@
 /**
- * The four bipolar dimensions, in the order both views display them.
- *
- * `positive` is the pole a positive score leans toward, matching
- * `LeadershipQuestioner`'s sign convention; `negative` is the other end. The
- * letter pair is the key used in `leadershipScores`.
- */
+The four bipolar dimensions, in the order both views display them.
+
+`positive` is the pole a positive score leans toward, matching
+`LeadershipQuestioner`'s sign convention; `negative` is the other end. The
+letter pair is the key used in `leadershipScores`.
+*/
 export interface LeadershipDimension {
   key: 'DF' | 'AU' | 'TP' | 'SC';
   positive: { letter: string; label: string };
@@ -34,7 +34,9 @@ export const leadershipDimensions: LeadershipDimension[] = [
   },
 ];
 
-/** The label for a single style letter, e.g. 'D' to 'Directive'. */
+/**
+The label for a single style letter, e.g. 'D' to 'Directive'.
+*/
 export const letterLabel = (letter: string): string => {
   for (const dimension of leadershipDimensions) {
     if (dimension.positive.letter === letter) return dimension.positive.label;
@@ -44,11 +46,11 @@ export const letterLabel = (letter: string): string => {
 };
 
 /**
- * A readable name for a four-letter style code, built from the two dimensions
- * candidates recognise themselves by: how they decide, and what they optimise
- * for. Sixteen codes would need sixteen invented names; two adjectives and a
- * noun stay honest about what was measured.
- */
+A readable name for a four-letter style code, built from the two dimensions
+candidates recognise themselves by: how they decide, and what they optimise
+for. Sixteen codes would need sixteen invented names; two adjectives and a
+noun stay honest about what was measured.
+*/
 export const styleName = (style: string): string => {
   if (style.length !== 4) return '';
 
@@ -61,16 +63,22 @@ export const styleName = (style: string): string => {
   return `The ${stance} ${emphasis} ${noun}`;
 };
 
-/** How far from neutral a score can sit, given 6 questions per dimension. */
+/**
+How far from neutral a score can sit, given 6 questions per dimension.
+*/
 export const MAX_DIMENSION_SCORE = 18;
 
-/** Position on a 0-100 axis, where 50 is neutral and 100 is the positive pole. */
+/**
+Position on a 0-100 axis, where 50 is neutral and 100 is the positive pole.
+*/
 export const axisPosition = (score: number): number => {
   const clamped = Math.max(-MAX_DIMENSION_SCORE, Math.min(MAX_DIMENSION_SCORE, score));
   return ((clamped + MAX_DIMENSION_SCORE) / (2 * MAX_DIMENSION_SCORE)) * 100;
 };
 
-/** A one-word read on how strongly a dimension leaned. */
+/**
+A one-word read on how strongly a dimension leaned.
+*/
 export const leanStrength = (score: number): string => {
   const magnitude = Math.abs(score);
   if (magnitude === 0) return 'Balanced';

@@ -21,14 +21,15 @@ export interface FactorScore {
 }
 
 /**
- * Turns the raw profile payload into an ordered, labelled list. Factors absent
- * from the payload are skipped rather than shown as zero, so a partial response
- * never reads as a genuine low score.
- */
+Turns the raw profile payload into an ordered, labelled list. Factors absent
+from the payload are skipped rather than shown as zero, so a partial response
+never reads as a genuine low score.
+*/
 export const toFactorScores = (profile: Record<string, number> | undefined): FactorScore[] => {
   const scores = profile ?? {};
+  const presentSlugs = Object.keys(scores);
   return WORK_STYLE_FACTOR_ORDER
-    .filter(slug => slug in scores)
+    .filter(slug => presentSlugs.includes(slug))
     .map(slug => ({
       slug,
       label: WORK_STYLE_FACTOR_LABELS[slug] ?? slug,

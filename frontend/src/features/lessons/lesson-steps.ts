@@ -16,20 +16,20 @@ const TITLES: Record<Exclude<StepKey, 'findings'>, (lesson: LessonView) => strin
 };
 
 /**
- * The pages of a lesson, in its `order`. QUIZ-603, QUIZ-725. The domain build checks that the order names
- * each page of the lesson once (`stepKeysOf`). `findings` is one page for each finding, keyed `findings:<index>`. QUIZ-726.
- */
+The pages of a lesson, in its `order`. QUIZ-603, QUIZ-725. The domain build checks that the order names
+each page of the lesson once (`stepKeysOf`). `findings` is one page for each finding, keyed `findings:<index>`. QUIZ-726.
+*/
 export function lessonSteps(lesson: LessonView): LessonStep[] {
   return lesson.order.flatMap(key => (key === 'findings'
     ? lesson.findings.map((finding, index) => ({ key: `findings:${index}`, title: finding.heading }))
-    : [{ key, title: TITLES[key](lesson) }]));
+    : { key, title: TITLES[key](lesson) }));
 }
 
 /**
- * QUIZ-675. The step where this browser left each lesson, so a card opens a
- * started lesson there. The server stores only started and completed, so a
- * second device opens on step 1. Storage that throws reads as step 1.
- */
+QUIZ-675. The step where this browser left each lesson, so a card opens a
+started lesson there. The server stores only started and completed, so a
+second device opens on step 1. Storage that throws reads as step 1.
+*/
 const storageKey = (lessonId: string) => `quiz.lessonStep.${lessonId}`;
 
 export function rememberStep(lessonId: string, step: number): void {

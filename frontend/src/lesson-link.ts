@@ -1,25 +1,27 @@
 /**
- * Reading a lesson id out of the page URL. QUIZ-539. The same query-param
- * approach as `track-link.ts`, since the app has no router.
- */
+Reading a lesson id out of the page URL. QUIZ-539. The same query-param
+approach as `track-link.ts`, since the app has no router.
+*/
 export type LessonLink =
   | { kind: 'none' }
   | { kind: 'lesson'; id: string; step: number }
   | { kind: 'list'; area: string }
   | { kind: 'folklore'; area: string };
 
-/** Read `?lesson=`. Never throws: a malformed query string or an empty param reads as none. */
+/**
+Read `?lesson=`. Never throws: a malformed query string or an empty param reads as none.
+*/
 export function lessonLinkFromLocation(search: string): LessonLink {
   let requested: string | null;
   let area: string | null;
   let folklore: string | null;
   let step: number;
   try {
-    const params = new URLSearchParams(search);
-    requested = params.get('lesson');
-    area = params.get('lessons');
-    folklore = params.get('folklore');
-    step = Number(params.get('step'));
+    const parameters = new URLSearchParams(search);
+    requested = parameters.get('lesson');
+    area = parameters.get('lessons');
+    folklore = parameters.get('folklore');
+    step = Number(parameters.get('step'));
   } catch {
     return { kind: 'none' };
   }
