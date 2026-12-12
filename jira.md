@@ -34300,7 +34300,8 @@ four old ones. The fix belongs in `eslint-plugin-ai-feedback`: an exemption for
 - The domain and frontend lint report 0 `ai-feedback` warnings with no `eslint-disable` comment
 
 ### QUIZ-914 · Lint errors in the server and frontend source
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-12. `npm run lint` reports 0 errors in `server/`, `frontend/` and `domain/`. The last 8 errors: four boolean-returning exports became `isAuth0Configured`, `didInstallAuth0`, `didClaimHistory` and `didDeleteAccount` (`71996819`). `mermaid-source.ts` uses `replaceAll`, with `ES2021.String` in the frontend lib (`bacd3181`). A lesson step that is not a safe integer reads as step 1 (`3e9b1808`). A failed `listen` throws after it logs, in place of `process.exit(1)` (`ed4c1be4`). All suites, the domain build and the frontend build pass.
 **Discovered by:** a question from the user on 2026-12-12, after E65. The server
 `lint` script was `eslint tests` and the frontend one was `eslint test`, so no
 lint run read `server/src/` or `frontend/src/`. E60 and E65 reported 0 errors for
@@ -35251,5 +35252,5 @@ The cost: half of the frontend source gets no lint, and nothing reports it.
 | QUIZ-911 | Name before use warnings in the server tests | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-912 | Type-check the frontend tests | E65 Name Before Use Warning Fixes | P3 | No |
 | QUIZ-913 | Four name before use warnings that a fix would break | E65 Name Before Use Warning Fixes | P3 | No |
-| QUIZ-914 | Lint errors in the server and frontend source | E65 Name Before Use Warning Fixes | P3 | No |
+| QUIZ-914 | Lint errors in the server and frontend source | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-915 | Lint the Vue files of the frontend | E65 Name Before Use Warning Fixes | P3 | No |
