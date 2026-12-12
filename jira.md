@@ -68,6 +68,7 @@
 | E59 | Reviewing AI-Generated Code Lessons | Write a lesson for each Reviewing AI-Generated Code claim that keys a question, 97 claims in 35 lessons under six groups, as E58 did for AI-Assisted Workflow. |
 | E60 | Lint Error Fixes | Fix the 1,337 errors that the SonarJS and Unicorn recommended rules report in the domain, server and frontend lint, with no rule off and no behavior change. |
 | E64 | Readability Warning Fixes | Fix the 1,022 warnings that the two readability rules of `eslint-plugin-ai-feedback` report in the domain, server and frontend lint, with no behavior change. |
+| E65 | Name Before Use Warning Fixes | Fix the 2,803 warnings that `eslint-plugin-ai-feedback` 1.3.0 reports in the domain, server and frontend lint, with no behavior change. |
 
 ---
 
@@ -34174,6 +34175,122 @@ check reports it.
 - A script type-checks `domain/tests/`
 - It reports 0 errors
 
+**Also found by:** E65 on 2026-12-12. A scratch `tsc` run found three more type
+errors that were there before E65: `domain/tests/game.test.ts:73` (the `runner`
+mock does not match the type of `GameRunner.main`) and
+`domain/tests/role-track-questioner.test.ts:47` and `:78` (`SpyQuestioner` does
+not match `IQuestioner`).
+
+---
+
+## E65 — Name Before Use Warning Fixes
+
+Filed on 2026-12-12. `eslint-plugin-ai-feedback` 1.3.0 (commit `d95c220`) added
+the rule `readability/name-before-use`. The lint scope of each package then
+reported 0 errors and 2,803 warnings: 2,775 from the new rule, and 28 from
+`no-same-name-helper`, `no-control-flow-in-helper` and
+`no-computed-expected-value`, which were there before. The user asked that all
+of them be fixed, although the team leaves warnings by default.
+
+**The measure.** The `ai-feedback` rules report 0 warnings in the lint scope of
+each package: `domain` (`.`), `server/tests` and `frontend/test`. The lint
+reports 0 errors.
+
+**Rules.** No behavior change. A computed value goes into a `const` with a name
+before the statement that uses it. No rule is turned off, and no `eslint-disable`
+comment is added. A test keeps every case and what it asserts. Ten agents fixed
+ten batches of files in parallel, each batch with no file in common with another.
+
+**Pass criterion of each story.** The `ai-feedback` rules report 0 warnings in
+the files of the story, those files report 0 lint errors, and their tests pass.
+
+### QUIZ-908 · Name before use warnings in the domain source and scripts
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-12. 26 files in `domain/src/` and `domain/scripts/` went from 306 warnings to 2. The 2 left are QUIZ-913. The type check, the 1,005 domain tests and the domain build pass, and `generate-citations.mjs --check` reports no change. `game.ts` `askQuestion` calls `getCurrentQuestion()` once, not three times.
+**Discovered by:** the E65 lint run on 2026-12-12.
+306 warnings in 26 files under `domain/src/` and `domain/scripts/`.
+
+**Value alone:** the production code of the domain names each value before it uses it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `domain/src/` and `domain/scripts/`, except the cases in QUIZ-913
+- The domain tests and the domain build pass
+
+### QUIZ-909 · Name before use warnings in the domain tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-12. 54 files in `domain/tests/` went from 906 warnings to 0. The 1,005 domain tests pass. Computed expected values in `branch-rating`, `game`, `mbti-questioner`, `leadership-questioner`, `grade-the-claim-questioner` and `work-style-bank` became literals. The `citation` helpers got three names. Two groups of same-shape tests became `it.each`.
+**Discovered by:** the E65 lint run on 2026-12-12.
+906 warnings in 54 files under `domain/tests/`.
+
+**Value alone:** the domain tests name each value before they assert on it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `domain/tests/`
+- The domain tests pass
+
+### QUIZ-910 · Name before use warnings in the frontend tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-12. 46 files in `frontend/test/` went from 1,057 warnings to 2. The 2 left are QUIZ-913. The 1,400 frontend tests and the 48 e2e tests pass. `mountList` and `claim` got distinct names. The `role-track.test.ts` `branch()` fixture takes an explicit `isComplete`. Groups of same-shape tests in `game-play`, `tiered-statistics` and `leadership/statistics` became one case table each.
+**Discovered by:** the E65 lint run on 2026-12-12.
+1,057 warnings in 46 files under `frontend/test/`.
+
+**Value alone:** the frontend tests name each value before they assert on it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `frontend/test/`, except the cases in QUIZ-913
+- The frontend tests pass
+
+### QUIZ-911 · Name before use warnings in the server tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-12. 31 files in `server/tests/` went from 534 warnings to 0. The 374 server tests pass. The loop helpers of `lesson-gate-route` and `topic-pass-route` moved into `server/tests/support/sittings.js`. Three asserts in `claim.test.js` and `answered-questions.test.js` compare the size or the spread keys of a `Set`, so they no longer check that the value is a `Set`.
+**Discovered by:** the E65 lint run on 2026-12-12.
+534 warnings in 31 files under `server/tests/`.
+
+**Value alone:** the server tests name each value before they assert on it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `server/tests/`
+- The server tests pass
+
+### QUIZ-912 · Type-check the frontend tests
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-910 on 2026-12-12. No frontend tsconfig includes `test/`,
+so `tsc` and `vue-tsc` do not type-check the frontend tests. A `vue-tsc` run on
+`tsconfig.app.json` found four type errors in `frontend/test/support/fetch-stubs.ts`
+that were there before E65:
+- line 38: `Promise.withResolvers` needs lib `es2024`.
+- lines 47, 91 and 110: an indexed `Record | undefined` goes to `okResponse`.
+
+The cost: a frontend test can drift from the types of the code that it tests, and
+no check reports it. This is QUIZ-907 for the frontend.
+
+**Value alone:** a type error in a frontend test fails a check.
+
+**Acceptance Criteria:**
+- A script type-checks `frontend/test/`
+- It reports 0 errors
+
+### QUIZ-913 · Four name before use warnings that a fix would break
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-908 and QUIZ-910 on 2026-12-12. `name-before-use` reports
+four warnings that no fix can clear without harm:
+- `domain/src/question-key.ts:23`, two warnings on
+  `createHash('sha1').update(text).digest('base64')`. A split chain makes
+  `sonarjs/hashing` report an error, because that rule allows sha1 only when it
+  sees `.digest()` chained to `createHash`.
+- `frontend/test/quiz-registry/resolves-its-own-views.test.ts:9` and `:10`, on
+  `import.meta.glob(...)`. Vite rewrites the call only when it is written
+  literally, so a hoisted `import.meta` stops the glob.
+
+The cost: the lint never reaches 0 warnings, so a new warning hides among the
+four old ones. The fix belongs in `eslint-plugin-ai-feedback`: an exemption for
+`import.meta.glob` and for a hash chain.
+
+**Value alone:** the lint reports 0 warnings, so any new warning is visible.
+
+**Acceptance Criteria:**
+- The domain and frontend lint report 0 `ai-feedback` warnings with no `eslint-disable` comment
+
 ---
 ## Summary Table
 
@@ -35069,3 +35186,9 @@ check reports it.
 | QUIZ-905 | Readability warnings in the component and lesson game tests | E64 Readability Warning Fixes | P3 | Yes |
 | QUIZ-906 | Readability warnings in the quiz and support tests of the frontend | E64 Readability Warning Fixes | P3 | Yes |
 | QUIZ-907 | Type-check the domain tests | E64 Readability Warning Fixes | P3 | No |
+| QUIZ-908 | Name before use warnings in the domain source and scripts | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-909 | Name before use warnings in the domain tests | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-910 | Name before use warnings in the frontend tests | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-911 | Name before use warnings in the server tests | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-912 | Type-check the frontend tests | E65 Name Before Use Warning Fixes | P3 | No |
+| QUIZ-913 | Four name before use warnings that a fix would break | E65 Name Before Use Warning Fixes | P3 | No |
