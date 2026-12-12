@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 
-const okResponse = (body: Record<string, unknown>) => {
+const okResponse = (body: Record<string, unknown> | undefined) => {
   const json = () => Promise.resolve(body);
   return { ok: true, json };
 };
