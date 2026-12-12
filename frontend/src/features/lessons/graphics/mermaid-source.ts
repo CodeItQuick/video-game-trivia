@@ -2,7 +2,7 @@ import type { Graphic } from '../lesson-types';
 
 type Flow = Extract<Graphic, { kind: 'flow' }>;
 
-const quote = (label: string) => label.replace(/"/g, '#quot;');
+const quote = (label: string) => label.replaceAll('"', '#quot;');
 
 export function mermaidSource(graphic: Flow): string {
   const index = new Map(graphic.nodes.map((node, position) => [node.id, `n${position}`]));
