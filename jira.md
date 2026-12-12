@@ -34291,6 +34291,43 @@ four old ones. The fix belongs in `eslint-plugin-ai-feedback`: an exemption for
 **Acceptance Criteria:**
 - The domain and frontend lint report 0 `ai-feedback` warnings with no `eslint-disable` comment
 
+### QUIZ-914 · Lint errors in the server and frontend source
+**Type:** Bug | **Priority:** P3
+**Discovered by:** a question from the user on 2026-12-12, after E65. The server
+`lint` script was `eslint tests` and the frontend one was `eslint test`, so no
+lint run read `server/src/` or `frontend/src/`. E60 and E65 reported 0 errors for
+the test folders only. On 2026-12-12 both scripts started to lint `src` too, with
+the built `server/src/dist/` and `server/src/domain/dist/` left out. They then
+reported:
+- `server/src/`: 190 errors and 300 warnings in 12 of 47 files.
+- `frontend/src/`: 96 errors and 47 warnings in 22 of 104 files.
+
+The most frequent are `unicorn/no-asterisk-prefix-in-documentation-comments`,
+`unicorn/no-null`, `unicorn/single-line-block-comment-style` and
+`ai-feedback/readability/name-before-use`.
+
+The cost: `npm run lint` fails in `server/` and `frontend/` until they are fixed,
+so a new error there is hidden among the old ones.
+
+**Value alone:** the server and frontend lint report 0 errors on all the code
+that they read.
+
+**Acceptance Criteria:**
+- `npm run lint` in `server/` and `frontend/` reports 0 errors, with no rule off and no behavior change
+
+### QUIZ-915 · Lint the Vue files of the frontend
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-914 on 2026-12-12. `frontend/eslint.config.mjs` sets a
+parser only for `**/*.ts`, so `eslint test src` does not read the 51 `.vue` files
+in `frontend/src/`. Their `<script>` blocks get no lint.
+
+The cost: half of the frontend source gets no lint, and nothing reports it.
+
+**Value alone:** a lint error in a Vue component fails `npm run lint`.
+
+**Acceptance Criteria:**
+- The frontend lint reads the `.vue` files in `frontend/src/`, with `vue-eslint-parser` or the like
+
 ---
 ## Summary Table
 
@@ -35192,3 +35229,5 @@ four old ones. The fix belongs in `eslint-plugin-ai-feedback`: an exemption for
 | QUIZ-911 | Name before use warnings in the server tests | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-912 | Type-check the frontend tests | E65 Name Before Use Warning Fixes | P3 | No |
 | QUIZ-913 | Four name before use warnings that a fix would break | E65 Name Before Use Warning Fixes | P3 | No |
+| QUIZ-914 | Lint errors in the server and frontend source | E65 Name Before Use Warning Fixes | P3 | No |
+| QUIZ-915 | Lint the Vue files of the frontend | E65 Name Before Use Warning Fixes | P3 | No |
