@@ -34347,7 +34347,8 @@ that they read.
 - `npm run lint` in `server/` and `frontend/` reports 0 errors, with no rule off and no behavior change
 
 ### QUIZ-915 · Lint the Vue files of the frontend
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `frontend/eslint.config.mjs` reads the `.vue` files with `vue-eslint-parser`, and a Vue file is named in PascalCase while the `.ts` files still check the directories (`172e71fb`). The lint then reported 280 errors and 349 warnings in 46 Vue files. `eslint --fix` with a curly-only config added the braces (`8553a7ff`), and four agents fixed the rest by hand (`0c7408cd`). Local null state became `undefined`, and a null that crosses a prop, an emit or a null comparison reads `absent` from `src/absent.json`. `withDefaults` props became Vue 3.5 props destructure. `FlowGraphic.vue` names its mermaid diagram `flow-` plus `crypto.randomUUID()`. The frontend lint reports 0 errors, vue-tsc reports 0 errors, the 1,400 frontend tests and the 48 e2e tests pass.
 **Discovered by:** QUIZ-914 on 2026-12-12. `frontend/eslint.config.mjs` sets a
 parser only for `**/*.ts`, so `eslint test src` does not read the 51 `.vue` files
 in `frontend/src/`. Their `<script>` blocks get no lint.
@@ -35386,7 +35387,7 @@ QUIZ-913 cases.
 | QUIZ-912 | Type-check the frontend tests | E65 Name Before Use Warning Fixes | P3 | No |
 | QUIZ-913 | Four name before use warnings that a fix would break | E65 Name Before Use Warning Fixes | P3 | No |
 | QUIZ-914 | Lint errors in the server and frontend source | E65 Name Before Use Warning Fixes | P3 | Yes |
-| QUIZ-915 | Lint the Vue files of the frontend | E65 Name Before Use Warning Fixes | P3 | No |
+| QUIZ-915 | Lint the Vue files of the frontend | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-916 | Missing braces in the server and frontend | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-917 | Readability warnings in the server app | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-918 | Readability warnings in the other server source | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
