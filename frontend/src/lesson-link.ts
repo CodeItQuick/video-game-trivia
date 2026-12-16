@@ -28,8 +28,8 @@ export function lessonLinkFromLocation(search: string): LessonLink {
 
   // QUIZ-540. One lesson wins over the list of a branch.
   // QUIZ-603. A missing or malformed step reads as the first.
-  if (requested) return { kind: 'lesson', id: requested, step: Number.isSafeInteger(step) && step >= 1 ? step : 1 };
-  if (area) return { kind: 'list', area };
+  if (requested) {return { kind: 'lesson', id: requested, step: Number.isSafeInteger(step) && step >= 1 ? step : 1 };}
+  if (area) {return { kind: 'list', area };}
   // QUIZ-492. The folklore of one area.
   return folklore ? { kind: 'folklore', area: folklore } : { kind: 'none' };
 }

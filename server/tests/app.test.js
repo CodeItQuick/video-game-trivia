@@ -657,7 +657,7 @@ describe('GET /api/results', () => {
 
     afterEach(() => {
         process.env.RESULTS_API_KEY = ORIGINAL_API_KEY;
-        if (ORIGINAL_API_KEY === undefined) delete process.env.RESULTS_API_KEY;
+        if (ORIGINAL_API_KEY === undefined) {delete process.env.RESULTS_API_KEY;}
     });
 
     /**

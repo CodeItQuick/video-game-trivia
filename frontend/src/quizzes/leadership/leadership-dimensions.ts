@@ -39,8 +39,8 @@ The label for a single style letter, e.g. 'D' to 'Directive'.
 */
 export const letterLabel = (letter: string): string => {
   for (const dimension of leadershipDimensions) {
-    if (dimension.positive.letter === letter) return dimension.positive.label;
-    if (dimension.negative.letter === letter) return dimension.negative.label;
+    if (dimension.positive.letter === letter) {return dimension.positive.label;}
+    if (dimension.negative.letter === letter) {return dimension.negative.label;}
   }
   return letter;
 };
@@ -52,7 +52,7 @@ for. Sixteen codes would need sixteen invented names; two adjectives and a
 noun stay honest about what was measured.
 */
 export const styleName = (style: string): string => {
-  if (style.length !== 4) return '';
+  if (style.length !== 4) {return '';}
 
   const [decide, think, focus] = [style[0], style[1], style[2]];
 
@@ -81,8 +81,8 @@ A one-word read on how strongly a dimension leaned.
 */
 export const leanStrength = (score: number): string => {
   const magnitude = Math.abs(score);
-  if (magnitude === 0) return 'Balanced';
-  if (magnitude <= 4) return 'Slight';
-  if (magnitude <= 10) return 'Clear';
+  if (magnitude === 0) {return 'Balanced';}
+  if (magnitude <= 4) {return 'Slight';}
+  if (magnitude <= 10) {return 'Clear';}
   return 'Strong';
 };

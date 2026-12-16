@@ -13,14 +13,14 @@ export async function didDeleteAccount(
   hostAddress: string,
   token: string | null,
 ): Promise<boolean> {
-  if (!token) return false;
+  if (!token) {return false;}
 
   try {
     const response = await fetch(`${hostAddress}/api/me`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
     });
-    if (!response.ok) return false;
+    if (!response.ok) {return false;}
 
     forgetThisBrowser();
     return true;

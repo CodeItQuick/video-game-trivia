@@ -17,10 +17,10 @@ export async function didClaimHistory(
   hostAddress: string,
   token: string | null,
 ): Promise<boolean> {
-  if (!token) return false;
+  if (!token) {return false;}
 
   const guid = playerId();
-  if (!guid || isAlreadyClaimed(guid)) return false;
+  if (!guid || isAlreadyClaimed(guid)) {return false;}
 
   try {
     const response = await fetch(`${hostAddress}/api/claim`, {
@@ -31,11 +31,11 @@ export async function didClaimHistory(
       },
       body: JSON.stringify({ playerId: guid }),
     });
-    if (!response.ok) return false;
+    if (!response.ok) {return false;}
 
     const body = await response.json();
     const isClaimed = Boolean(body?.claimed);
-    if (isClaimed) markClaimed(guid);
+    if (isClaimed) {markClaimed(guid);}
     return isClaimed;
   } catch {
     // A claim that does not land is retried on the next login rather than

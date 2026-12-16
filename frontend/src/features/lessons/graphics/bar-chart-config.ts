@@ -11,11 +11,11 @@ export function wrapLabel(label: string): string[] {
     if (last !== undefined && `${last} ${word}`.length <= LABEL_LINE_CHARS) {
       last += ` ${word}`;
     } else {
-      if (last !== undefined) lines.push(last);
+      if (last !== undefined) {lines.push(last);}
       last = word;
     }
   }
-  if (last !== undefined) lines.push(last);
+  if (last !== undefined) {lines.push(last);}
   return lines;
 }
 

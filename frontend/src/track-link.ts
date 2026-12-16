@@ -66,6 +66,6 @@ export function trackFromLocation(search: string): TrackLink {
     return { kind: 'none' };
   }
 
-  if (!requested) return { kind: 'none' };
+  if (!requested) {return { kind: 'none' };}
   return LINKABLE_TRACK_IDS.includes(requested) ? { kind: 'track', id: requested } : { kind: 'unknown' };
 }

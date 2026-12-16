@@ -36,7 +36,7 @@ class InMemoryLessonProgress {
     async statusesFor(playerId, lessonIds) {
         return Object.fromEntries(lessonIds.map(id => {
             const key = this.#key(playerId, id);
-            if (this.#completed.has(key)) return [id, 'completed'];
+            if (this.#completed.has(key)) {return [id, 'completed'];}
             return [id, this.#started.has(key) ? 'started' : absent];
         }));
     }
@@ -44,7 +44,7 @@ class InMemoryLessonProgress {
     async forget(playerId) {
         for (const set of [this.#started, this.#completed]) {
             for (const key of set) {
-                if (key.startsWith(`${playerId} `)) set.delete(key);
+                if (key.startsWith(`${playerId} `)) {set.delete(key);}
             }
         }
     }
@@ -57,7 +57,7 @@ class InMemoryLessonProgress {
         for (const set of [this.#started, this.#completed]) {
             const keys = new Set(set);
             for (const key of keys) {
-                if (!key.startsWith(`${fromPlayerId} `)) continue;
+                if (!key.startsWith(`${fromPlayerId} `)) {continue;}
                 set.add(this.#key(toPlayerId, key.slice(fromPlayerId.length + 1)));
                 set.delete(key);
             }
@@ -117,7 +117,7 @@ class PostgresLessonProgress {
 
     async statusesFor(playerId, lessonIds) {
         const none = Object.fromEntries(lessonIds.map(id => [id, absent]));
-        if (lessonIds.length === 0) return {};
+        if (lessonIds.length === 0) {return {};}
         try {
             const rows = await this.#sql`
                 SELECT lesson_id, completed_at FROM lesson_progress
@@ -172,7 +172,7 @@ const sharedMemory = new InMemoryLessonProgress();
 Postgres when DATABASE_URL names one, memory otherwise, said out loud.
 */
 function createLessonProgress({ logger } = {}) {
-    if (process.env.DATABASE_URL) return new PostgresLessonProgress({ logger });
+    if (process.env.DATABASE_URL) {return new PostgresLessonProgress({ logger });}
     (logger ?? console).warn('[lessons] DATABASE_URL is not set, so lesson progress is in memory and is lost at restart');
     return sharedMemory;
 }

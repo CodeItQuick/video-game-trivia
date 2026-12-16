@@ -52,7 +52,7 @@ class SessionStore {
         let removed = 0;
         for (const [id, session] of this.#sessions) {
             const isExpired = now - session.createdAt > this.#ttl;
-            if (!isExpired) continue;
+            if (!isExpired) {continue;}
             this.#sessions.delete(id);
             removed++;
         }

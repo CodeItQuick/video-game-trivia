@@ -27,7 +27,7 @@ export async function playToGameOver(app, questionerType, playerId) {
         await app.inject(askRequest);
         const answerRequest = { method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` };
         const response = await app.inject(answerRequest);
-        if (JSON.parse(response.body).gameOver) return sessionId;
+        if (JSON.parse(response.body).gameOver) {return sessionId;}
     }
 
     const unfinishedMessage = `${questionerType} did not finish within ${MAX_QUESTIONS} questions`;
@@ -82,7 +82,7 @@ export async function sitUntilRecycled(app, questionerType, playerId) {
     const query = `questioner_type=${questionerType}&player_id=${playerId}`;
     for (let sittings = 0; sittings < MAX_SITTINGS; sittings++) {
         const { start } = await sitQuestions(app, query, 10);
-        if (start.recycled) return { recycled: start, sittings };
+        if (start.recycled) {return { recycled: start, sittings };}
     }
     const notRecycledMessage = `${questionerType} had not recycled after ${MAX_SITTINGS} sittings`;
     throw new Error(notRecycledMessage);
@@ -110,7 +110,7 @@ export async function sitAllRight(app, player) {
         await getJson(app, askUrl);
         const answerUrl = `/api/answer-question?session_id=${start.sessionId}&answer_idx=${RIGHT_ON_A_ZERO_DRAW}`;
         const answer = await getJson(app, answerUrl);
-        if (answer.gameOver) return;
+        if (answer.gameOver) {return;}
     }
     const unendedMessage = `the sitting did not end within ${MAX_BRANCH_QUESTIONS} questions`;
     throw new Error(unendedMessage);
@@ -145,7 +145,7 @@ export async function sitDrafted(app, player, tags, right) {
         const answerIndex = asked < right ? RIGHT_ON_A_ZERO_DRAW : WRONG_ON_A_ZERO_DRAW;
         const answerUrl = `/api/answer-question?session_id=${start.sessionId}&answer_idx=${answerIndex}`;
         const answer = await getJson(app, answerUrl);
-        if (answer.gameOver) return;
+        if (answer.gameOver) {return;}
     }
     const unendedMessage = `the sitting did not end within ${MAX_BRANCH_QUESTIONS} questions`;
     throw new Error(unendedMessage);

@@ -28,14 +28,14 @@ class InMemoryTopicPasses {
         const passed = Object.fromEntries(questionerTypes.map(type => [type, []]));
         for (const key of this.#passed) {
             const [player, type, topic] = JSON.parse(key);
-            if (player === playerId && Object.hasOwn(passed, type)) passed[type].push(topic);
+            if (player === playerId && Object.hasOwn(passed, type)) {passed[type].push(topic);}
         }
         return passed;
     }
 
     async forget(playerId) {
         for (const key of this.#passed) {
-            if (JSON.parse(key)[0] === playerId) this.#passed.delete(key);
+            if (JSON.parse(key)[0] === playerId) {this.#passed.delete(key);}
         }
     }
 
@@ -46,7 +46,7 @@ class InMemoryTopicPasses {
         const keys = new Set(this.#passed);
         for (const key of keys) {
             const [player, type, topic] = JSON.parse(key);
-            if (player !== fromPlayerId) continue;
+            if (player !== fromPlayerId) {continue;}
             this.#passed.add(this.#key(toPlayerId, type, topic));
             this.#passed.delete(key);
         }
@@ -83,13 +83,13 @@ class PostgresTopicPasses {
 
     async passedFor(playerId, questionerTypes) {
         const passed = Object.fromEntries(questionerTypes.map(type => [type, []]));
-        if (questionerTypes.length === 0) return passed;
+        if (questionerTypes.length === 0) {return passed;}
         try {
             const rows = await this.#sql`
                 SELECT questioner_type, topic FROM topic_pass
                 WHERE player_id = ${playerId} AND questioner_type = ANY(${questionerTypes})
             `;
-            for (const row of rows) passed[row.questioner_type].push(row.topic);
+            for (const row of rows) {passed[row.questioner_type].push(row.topic);}
             return passed;
         } catch (error) {
             this.#logger.error(`[topics] read answered nothing: ${error.message}`);
@@ -138,7 +138,7 @@ const sharedMemory = new InMemoryTopicPasses();
 Postgres when DATABASE_URL names one, memory otherwise, said out loud.
 */
 function createTopicPasses({ logger } = {}) {
-    if (process.env.DATABASE_URL) return new PostgresTopicPasses({ logger });
+    if (process.env.DATABASE_URL) {return new PostgresTopicPasses({ logger });}
     (logger ?? console).warn('[topics] DATABASE_URL is not set, so topic passes are in memory and are lost at restart');
     return sharedMemory;
 }

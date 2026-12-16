@@ -38,9 +38,9 @@ export const toFactorScores = (profile: Record<string, number> | undefined): Fac
 };
 
 export const describeFactorBand = (score: number): string => {
-  if (score >= 75) return 'a defining strength';
-  if (score >= 55) return 'a consistent strength';
-  if (score >= 45) return 'balanced';
-  if (score >= 25) return 'situational';
+  if (score >= 75) {return 'a defining strength';}
+  if (score >= 55) {return 'a consistent strength';}
+  if (score >= 45) {return 'balanced';}
+  if (score >= 25) {return 'situational';}
   return 'a development area';
 };

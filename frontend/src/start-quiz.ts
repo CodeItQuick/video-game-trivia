@@ -48,7 +48,7 @@ export async function startQuiz(
       `${hostAddress}/api/?questioner_type=${questionerType}&player_id=${playerId()}${tags}`,
       ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
     );
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     const started = await response.json();
 
     if (started?.bankExhausted) {

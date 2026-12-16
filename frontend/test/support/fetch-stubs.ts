@@ -42,7 +42,7 @@ export const mockFetchHolding = (responses: Record<string, unknown>[], held: num
   fetchStub.mockImplementation(async () => {
     const index = Math.min(call, lastIndex);
     const body = responses[index];
-    if (call === held) await gate;
+    if (call === held) {await gate;}
     call++;
     return okResponse(body);
   });

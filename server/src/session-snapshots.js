@@ -58,7 +58,7 @@ class PostgresSessionSnapshots {
     async load(sessionId) {
         try {
             const rows = await this.#sql`SELECT snapshot FROM sessions WHERE session_id = ${sessionId}`;
-            if (rows.length > 0) return rows[0].snapshot;
+            if (rows.length > 0) {return rows[0].snapshot;}
         } catch (error) {
             this.#logger.error(`[sessions] read fell back to memory: ${error.message}`);
         }

@@ -27,7 +27,7 @@ class InMemoryAnsweredQuestions {
         const types = new Set();
         for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
             for (const key of map.keys()) {
-                if (key.startsWith(`${playerId} `)) types.add(key.slice(playerId.length + 1));
+                if (key.startsWith(`${playerId} `)) {types.add(key.slice(playerId.length + 1));}
             }
         }
         return types;
@@ -44,7 +44,7 @@ class InMemoryAnsweredQuestions {
     #setIn(map, playerId, questionerType) {
         const key = `${playerId} ${questionerType}`;
         const existing = map.get(key);
-        if (existing) return existing;
+        if (existing) {return existing;}
 
         const keys = new Set();
         map.set(key, keys);
@@ -71,8 +71,8 @@ class InMemoryAnsweredQuestions {
 
         const previous = graded.has(questionKey) ? !wrong.has(questionKey) : absent;
 
-        if (correct) wrong.delete(questionKey);
-        else wrong.add(questionKey);
+        if (correct) {wrong.delete(questionKey);}
+        else {wrong.add(questionKey);}
         graded.add(questionKey);
 
         return previous;
@@ -99,7 +99,7 @@ class InMemoryAnsweredQuestions {
     async forget(playerId) {
         for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
             for (const key of map.keys()) {
-                if (key.startsWith(`${playerId} `)) map.delete(key);
+                if (key.startsWith(`${playerId} `)) {map.delete(key);}
             }
         }
     }
@@ -120,11 +120,11 @@ class InMemoryAnsweredQuestions {
             for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
                 const source = map.get(`${fromPlayerId} ${questionerType}`);
                 map.delete(`${fromPlayerId} ${questionerType}`);
-                if (!source) continue;
+                if (!source) {continue;}
 
                 const destination = this.#setIn(map, toPlayerId, questionerType);
                 for (const questionKey of source) {
-                    if (!alreadyGraded.has(questionKey)) destination.add(questionKey);
+                    if (!alreadyGraded.has(questionKey)) {destination.add(questionKey);}
                 }
             }
         }
@@ -228,7 +228,7 @@ class PostgresAnsweredQuestions {
         const empty = Object.fromEntries(
             questionerTypes.map(type => [type, { answered: 0, correct: 0 }])
         );
-        if (questionerTypes.length === 0) return {};
+        if (questionerTypes.length === 0) {return {};}
 
         try {
             const rows = await this.#sql`

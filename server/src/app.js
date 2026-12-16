@@ -149,7 +149,7 @@ Stores the result the first time a session is won. Both /api/end-turn and
 requests, so the flag makes the write happen once.
 */
 async function recordCompletion(sessionId, session) {
-    if (!session.winner || session.recorded) return;
+    if (!session.winner || session.recorded) {return;}
     session.recorded = true;
     await results.save({
         sessionId,
@@ -173,7 +173,7 @@ no player has no one to record it for.
 */
 async function recordTopicPass(session) {
     const drafted = session.draftedTags ?? [];
-    if (!session.playerId || drafted.length !== 1 || (session.game.getStatistics().getCorrectAnswers() < TOPIC_PASS_MARK)) return;
+    if (!session.playerId || drafted.length !== 1 || (session.game.getStatistics().getCorrectAnswers() < TOPIC_PASS_MARK)) {return;}
     await topicPasses.markPassed(session.playerId, session.questionerType, drafted[0]);
 }
 
@@ -206,12 +206,12 @@ function sourceTypeFor(session) {
 }
 
 async function recordTier(session) {
-    if (!session.playerId) return;
+    if (!session.playerId) {return;}
 
     // A survey answers its current dimension here, which is not a tier and
     // nothing reads: only a tiered questioner can resume.
     const tier = session.game.getCurrentCategory();
-    if (!TIERS.has(tier)) return;
+    if (!TIERS.has(tier)) {return;}
 
     // QUIZ-154. The sitting's own type, not `sourceTypeFor`. A tier is a
     // property of the climb, and the role test holds one climb across thirteen
@@ -230,10 +230,10 @@ Remembers how the question on the table went. QUIZ-079: a wrong answer comes
 back in a later sitting, and answering it right takes it out of the queue.
 */
 async function recordOutcome(session, correct) {
-    if (!session.playerId) return;
+    if (!session.playerId) {return;}
 
     const question = session.game.getCurrentQuestion();
-    if (!question) return;
+    if (!question) {return;}
 
     const branch = sourceTypeFor(session);
     const previous = await answered.markAnswer(
@@ -262,10 +262,10 @@ async function recordOutcome(session, correct) {
 Remembers the question on the table, so this player is not asked it again.
 */
 async function recordAnswered(session) {
-    if (!session.playerId || session.winner) return;
+    if (!session.playerId || session.winner) {return;}
 
     const question = session.game.getCurrentQuestion();
-    if (!question) return;
+    if (!question) {return;}
 
     await answered.record(session.playerId, sourceTypeFor(session), questionKey(question));
 }
@@ -283,7 +283,7 @@ async function requireSession(request, reply) {
         // decodeSession answers null when the bank moved under the snapshot,
         // which reads as a session that is gone rather than a broken one.
         session = snapshot ? decodeSession(snapshot) : undefined;
-        if (session) store.put(sessionId, session);
+        if (session) {store.put(sessionId, session);}
     }
 
     if (!session) {
@@ -375,7 +375,7 @@ fastify.get('/api/', async function (request, reply) {
     // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
     // both start where they always did.
     const reachedTier = playerId ? await tiers.tierFor(playerId, questionerType) : undefined;
-    if (reachedTier && typeof questioner.resumeAt === 'function') questioner.resumeAt(reachedTier);
+    if (reachedTier && typeof questioner.resumeAt === 'function') {questioner.resumeAt(reachedTier);}
 
     if (exhausted) {
         reply.send({
@@ -733,7 +733,7 @@ fastify.post('/api/lessons/:id/progress', async function (request, reply) {
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);
-    if (!session) return;
+    if (!session) {return;}
 
     session.winner = session.game.currentPlayerWon();
     await recordCompletion(request.query.session_id, session);
@@ -756,7 +756,7 @@ fastify.get('/api/end-turn', async function (request, reply) {
 })
 fastify.get('/api/ask-question', async function (request, reply) {
     const session = await requireSession(request, reply);
-    if (!session) return;
+    if (!session) {return;}
 
     let question = { category: '', question: '', tags: [], setup: '' };
     if (!session.winner) {
@@ -781,7 +781,7 @@ fastify.get('/api/ask-question', async function (request, reply) {
 
 fastify.get('/api/answer-question', async function (request, reply) {
     const session = await requireSession(request, reply);
-    if (!session) return;
+    if (!session) {return;}
     let answerIndex = request.query?.answer_idx - 1;
 
     console.log(answerIndex)
@@ -863,7 +863,7 @@ is what losing the GUID looks like everywhere else as well.
 */
 async function tagMasteryFor(session) {
     const bank = bankQuestions(session.questionerType);
-    if (!bank) return absent;
+    if (!bank) {return absent;}
 
     const alreadyAnswered = session.playerId
         ? await answered.keysFor(session.playerId, session.questionerType)
@@ -894,7 +894,7 @@ claim the player believes no folklore rather than that nothing was checked.
 */
 function beliefAuditFor(session) {
     const reviewed = session.reviews.filter(review => review?.citations?.length);
-    if (reviewed.length === 0) return absent;
+    if (reviewed.length === 0) {return absent;}
 
     return beliefAudit(reviewed.map(review => ({
         question: review.questionText,
@@ -905,7 +905,7 @@ function beliefAuditFor(session) {
 
 fastify.get('/api/statistics', async function (request, reply) {
     const session = await requireSession(request, reply);
-    if (!session) return;
+    if (!session) {return;}
 
     reply.send({
         ...statisticsPayload(session),
@@ -930,7 +930,7 @@ function requireApiKey(request, reply) {
 }
 
 fastify.get('/api/results', async function (request, reply) {
-    if (!requireApiKey(request, reply)) return;
+    if (!requireApiKey(request, reply)) {return;}
 
     const requestedLimit = Number(request.query?.limit) || DEFAULT_PAGE_SIZE;
     const limit = Math.min(Math.max(requestedLimit, 1), MAX_PAGE_SIZE);
@@ -963,7 +963,7 @@ fastify.get('/api/results/:sessionId', async function (request, reply) {
 // to the next question show these at the end instead of after each answer.
 fastify.get('/api/question-history', async function (request, reply) {
     const session = await requireSession(request, reply);
-    if (!session) return;
+    if (!session) {return;}
 
     reply.send({ reviews: session.reviews });
 });

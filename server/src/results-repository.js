@@ -42,7 +42,7 @@ class InMemoryResultsRepository {
     */
     async reassign(fromPlayerId, toPlayerId) {
         for (const [sessionId, record] of this.#records) {
-            if (record.playerId !== fromPlayerId) continue;
+            if (record.playerId !== fromPlayerId) {continue;}
             this.#records.set(sessionId, { ...record, playerId: toPlayerId });
         }
     }
@@ -55,7 +55,7 @@ class InMemoryResultsRepository {
     */
     async forgetPlayer(playerId) {
         for (const [sessionId, record] of this.#records) {
-            if (record.playerId === playerId) this.#records.delete(sessionId);
+            if (record.playerId === playerId) {this.#records.delete(sessionId);}
         }
     }
 }
@@ -183,11 +183,11 @@ function whereClause({ questionerType, playerName, playerId, from, to }) {
         conditions.push(`${sql} $${values.length}`);
     };
 
-    if (questionerType) add('questioner_type =', questionerType);
-    if (playerName) add('player_name =', playerName);
-    if (playerId) add('player_id =', playerId);
-    if (from) add('completed_at >=', from);
-    if (to) add('completed_at <=', to);
+    if (questionerType) {add('questioner_type =', questionerType);}
+    if (playerName) {add('player_name =', playerName);}
+    if (playerId) {add('player_id =', playerId);}
+    if (from) {add('completed_at >=', from);}
+    if (to) {add('completed_at <=', to);}
 
     return [conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '', values];
 }

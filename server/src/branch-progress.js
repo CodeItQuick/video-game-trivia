@@ -40,7 +40,7 @@ as well as the credit.
 */
 function progressDelta({ correct, previous, questionMmr }) {
     const now = correct ? questionMmr : -questionMmr;
-    if (previous === null || previous === undefined) return now;
+    if (previous === null || previous === undefined) {return now;}
     const before = previous ? questionMmr : -questionMmr;
     return now - before;
 }
@@ -87,10 +87,10 @@ class InMemoryBranchProgress {
 
     async forget(playerId) {
         for (const key of this.#progress.keys()) {
-            if (key.startsWith(`${playerId} `)) this.#progress.delete(key);
+            if (key.startsWith(`${playerId} `)) {this.#progress.delete(key);}
         }
         for (const key of this.#completed) {
-            if (key.startsWith(`${playerId} `)) this.#completed.delete(key);
+            if (key.startsWith(`${playerId} `)) {this.#completed.delete(key);}
         }
     }
 
@@ -101,17 +101,17 @@ class InMemoryBranchProgress {
         // The loop adds to the map it walks, so it walks a copy.
         // eslint-disable-next-line unicorn/no-useless-spread
         for (const [key, value] of [...this.#progress]) {
-            if (!key.startsWith(`${fromPlayerId} `)) continue;
+            if (!key.startsWith(`${fromPlayerId} `)) {continue;}
             const questionerType = key.slice(fromPlayerId.length + 1);
             const destination = this.#key(toPlayerId, questionerType);
             // The account keeps its own row, the same rule the tier store uses.
-            if (!this.#progress.has(destination)) this.#progress.set(destination, value);
+            if (!this.#progress.has(destination)) {this.#progress.set(destination, value);}
             this.#progress.delete(key);
         }
         // The loop adds to the set it walks, so it walks a copy.
         // eslint-disable-next-line unicorn/no-useless-spread
         for (const key of [...this.#completed]) {
-            if (!key.startsWith(`${fromPlayerId} `)) continue;
+            if (!key.startsWith(`${fromPlayerId} `)) {continue;}
             const questionerType = key.slice(fromPlayerId.length + 1);
             this.#completed.add(this.#key(toPlayerId, questionerType));
             this.#completed.delete(key);
@@ -173,7 +173,7 @@ class PostgresBranchProgress {
         const empty = Object.fromEntries(
             questionerTypes.map(type => [type, { progress: 0, complete: false }])
         );
-        if (questionerTypes.length === 0) return {};
+        if (questionerTypes.length === 0) {return {};}
 
         try {
             const rows = await this.#sql`

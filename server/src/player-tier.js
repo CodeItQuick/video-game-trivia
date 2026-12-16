@@ -34,7 +34,7 @@ class InMemoryPlayerTier {
         const counts = Object.fromEntries(questionerTypes.map(type => [type, {}]));
         for (const [key, tier] of this.#tiers) {
             for (const questionerType of questionerTypes) {
-                if (!key.endsWith(` ${questionerType}`)) continue;
+                if (!key.endsWith(` ${questionerType}`)) {continue;}
                 counts[questionerType][tier] = (counts[questionerType][tier] ?? 0) + 1;
             }
         }
@@ -43,7 +43,7 @@ class InMemoryPlayerTier {
 
     async forget(playerId) {
         for (const key of this.#tiers.keys()) {
-            if (key.startsWith(`${playerId} `)) this.#tiers.delete(key);
+            if (key.startsWith(`${playerId} `)) {this.#tiers.delete(key);}
         }
     }
 
@@ -57,10 +57,10 @@ class InMemoryPlayerTier {
     async reassign(fromPlayerId, toPlayerId) {
         const tiers = new Map(this.#tiers);
         for (const [key, tier] of tiers) {
-            if (!key.startsWith(`${fromPlayerId} `)) continue;
+            if (!key.startsWith(`${fromPlayerId} `)) {continue;}
             const questionerType = key.slice(fromPlayerId.length + 1);
             const destination = `${toPlayerId} ${questionerType}`;
-            if (!this.#tiers.has(destination)) this.#tiers.set(destination, tier);
+            if (!this.#tiers.has(destination)) {this.#tiers.set(destination, tier);}
             this.#tiers.delete(key);
         }
     }
@@ -119,7 +119,7 @@ class PostgresPlayerTier {
     */
     async tiersFor(playerId, questionerTypes) {
         const missing = Object.fromEntries(questionerTypes.map(type => [type, absent]));
-        if (questionerTypes.length === 0) return {};
+        if (questionerTypes.length === 0) {return {};}
 
         try {
             const rows = await this.#sql`
@@ -127,7 +127,7 @@ class PostgresPlayerTier {
                 WHERE player_id = ${playerId} AND questioner_type = ANY(${questionerTypes})
             `;
             const tiers = { ...missing };
-            for (const row of rows) tiers[row.questioner_type] = row.tier;
+            for (const row of rows) {tiers[row.questioner_type] = row.tier;}
             return tiers;
         } catch (error) {
             this.#logger.error(`[tier] batch read answered nothing: ${error.message}`);
@@ -148,7 +148,7 @@ class PostgresPlayerTier {
     */
     async distributionsFor(questionerTypes) {
         const empty = Object.fromEntries(questionerTypes.map(type => [type, {}]));
-        if (questionerTypes.length === 0) return {};
+        if (questionerTypes.length === 0) {return {};}
 
         try {
             const rows = await this.#sql`

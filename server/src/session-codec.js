@@ -27,7 +27,7 @@ function buildClassRegistry() {
     const registry = {};
     const files = fs.readdirSync(DIST, { recursive: true });
     for (const file of files) {
-        if (!file.endsWith('.js') || SKIPPED_MODULES.has(file)) continue;
+        if (!file.endsWith('.js') || SKIPPED_MODULES.has(file)) {continue;}
         const exportedValues = Object.values(require(path.join(DIST, file)));
         for (const exported of exportedValues) {
             if (typeof exported === 'function' && exported.prototype) {
@@ -56,7 +56,7 @@ const questionIndexes = new Map();
 
 function questionIndex(questionerType) {
     const cached = questionIndexes.get(questionerType);
-    if (cached) return cached;
+    if (cached) {return cached;}
 
     const index = new Map();
     collectQuestions(QuestionerFactory.create(questionerType), index, new Set());
@@ -68,14 +68,14 @@ function questionIndex(questionerType) {
 Walks a fresh questioner and keys every Question it holds.
 */
 function collectQuestions(value, index, seen) {
-    if (value === null || typeof value !== 'object' || seen.has(value)) return;
+    if (value === null || typeof value !== 'object' || seen.has(value)) {return;}
     seen.add(value);
 
     if (value instanceof CLASSES.Question) {
         index.set(questionKey(value), value);
         return;
     }
-    for (const nested of Object.values(value)) collectQuestions(nested, index, seen);
+    for (const nested of Object.values(value)) {collectQuestions(nested, index, seen);}
 }
 
 /**
@@ -84,12 +84,12 @@ not travel as themselves: the game's reference to the console, which is not
 data, and a Question, which travels as a key into the bank it came from.
 */
 function tagValue(key, value) {
-    if (key === 'console') return;
-    if (value === null || typeof value !== 'object' || Array.isArray(value)) return value;
+    if (key === 'console') {return;}
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) {return value;}
 
     const name = Object.getPrototypeOf(value)?.constructor?.name;
-    if (!name || name === 'Object') return value;
-    if (name === 'Question') return { q: questionKey(value) };
+    if (!name || name === 'Object') {return value;}
+    if (name === 'Question') {return { q: questionKey(value) };}
     return { ...value, __class: name };
 }
 
@@ -97,17 +97,17 @@ function tagValue(key, value) {
 Puts back what tagValue took out. Records a key the bank no longer holds.
 */
 function restoreValue(index, missing, key, value) {
-    if (value === null || typeof value !== 'object') return value;
+    if (value === null || typeof value !== 'object') {return value;}
 
     if (value.q !== undefined) {
         const question = index.get(value.q);
-        if (!question) missing.push(value.q);
+        if (!question) {missing.push(value.q);}
         return question;
     }
-    if (value.__class === undefined) return value;
+    if (value.__class === undefined) {return value;}
 
     const constructor = CLASSES[value.__class];
-    if (!constructor) throw new Error(`No domain class named ${value.__class}`);
+    if (!constructor) {throw new Error(`No domain class named ${value.__class}`);}
     delete value.__class;
     return Object.setPrototypeOf(value, constructor.prototype);
 }
@@ -134,7 +134,7 @@ function decodeSession(encoded) {
     const missing = [];
 
     const session = JSON.parse(text, (key, value) => restoreValue(index, missing, key, value));
-    if (missing.length > 0) return absent;
+    if (missing.length > 0) {return absent;}
 
     session.game.console = console;
     return session;

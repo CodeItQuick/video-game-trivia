@@ -44,7 +44,7 @@ the active instance. Anywhere else it answers a logged-out session.
 */
 export function useAuthSession(): AuthSession {
   const useAuth0 = auth0Hook();
-  if (!useAuth0) return loggedOut();
+  if (!useAuth0) {return loggedOut();}
 
   let auth;
   try {

@@ -85,7 +85,7 @@ Answers the missing columns, so a caller can assert on them.
 */
 async function checkSchema({ sql, logger = console, connectionString } = {}) {
     const url = connectionString ?? process.env.DATABASE_URL;
-    if (!sql && !url) return [];
+    if (!sql && !url) {return [];}
 
     const client = sql ?? neon(url);
 
@@ -100,7 +100,7 @@ async function checkSchema({ sql, logger = console, connectionString } = {}) {
         return [];
     }
 
-    if (missing.length === 0) return [];
+    if (missing.length === 0) {return [];}
 
     const migrations = [...new Set(missing.map(({ migration }) => migration))].toSorted((left, right) => {
         const isAfter = left > right;

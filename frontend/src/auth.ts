@@ -55,7 +55,7 @@ downloads it, and a broken tenant cannot stop the app from mounting: a
 failure here leaves the site anonymous rather than blank.
 */
 export async function didInstallAuth0(app: App): Promise<boolean> {
-  if (!isAuth0Configured()) return false;
+  if (!isAuth0Configured()) {return false;}
 
   try {
     const { createAuth0, useAuth0 } = await import('@auth0/auth0-vue');

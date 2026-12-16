@@ -8,7 +8,7 @@ export function mermaidSource(graphic: Flow): string {
   const index = new Map(graphic.nodes.map((node, position) => [node.id, `n${position}`]));
   const nodeOf = (id: string) => {
     const name = index.get(id);
-    if (name === undefined) throw new Error(`Flow edge names unknown node "${id}"`);
+    if (name === undefined) {throw new Error(`Flow edge names unknown node "${id}"`);}
     return name;
   };
 

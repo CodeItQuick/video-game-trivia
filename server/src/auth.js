@@ -64,14 +64,14 @@ function createTokenVerifier({ env: environment = process.env, verify } = {}) {
         the answer is the same either way.
         */
         async subjectOf(token) {
-            if (!token) return;
+            if (!token) {return;}
 
             try {
                 if (verify) {
                     const verified = await verify(token);
                     return verified.payload?.sub;
                 }
-                if (!config) return;
+                if (!config) {return;}
 
                 const { createRemoteJWKSet, jwtVerify } = await jose();
                 if (!keys) {
@@ -136,7 +136,7 @@ async function deleteAuth0User(subject, { env: environment = process.env, fetchI
     const domain = (environment.AUTH0_DOMAIN ?? '').trim();
     const clientId = (environment.AUTH0_M2M_CLIENT_ID ?? '').trim();
     const clientSecret = (environment.AUTH0_M2M_CLIENT_SECRET ?? '').trim();
-    if (!domain || !clientId || !clientSecret || !subject) return false;
+    if (!domain || !clientId || !clientSecret || !subject) {return false;}
 
     try {
         const tokenResponse = await fetchImpl(`https://${domain}/oauth/token`, {
@@ -149,10 +149,10 @@ async function deleteAuth0User(subject, { env: environment = process.env, fetchI
                 audience: `https://${domain}/api/v2/`,
             }),
         });
-        if (!tokenResponse.ok) return false;
+        if (!tokenResponse.ok) {return false;}
 
         const { access_token: managementToken } = await tokenResponse.json();
-        if (!managementToken) return false;
+        if (!managementToken) {return false;}
 
         const deleted = await fetchImpl(
             `https://${domain}/api/v2/users/${encodeURIComponent(subject)}`,
